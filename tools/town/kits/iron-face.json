@@ -567,6 +567,58 @@
       ]
     },
     {
+      "id": "mine-supply-counter",
+      "name": "Mine_SupplyCounter",
+      "prefab": "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        7.5,
+        0,
+        -5.5
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.11
+    },
+    {
+      "id": "mine-supply-till",
+      "name": "Mine_SupplyTill",
+      "prefab": "{E3FCCFB7C6EA8356}Prefabs/Props/Commercial/LF_MinersSupplyTill_Mine.et",
+      "role": "till",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        7.5,
+        0,
+        -5.5
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 1.149,
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"highstone.mine-supply\""
+          },
+          "blocks": [],
+          "guid": "4FEB877C9AB64DA5"
+        },
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sOutletId": "\"miners_supply_mine\""
+          },
+          "blocks": [],
+          "guid": "4A229B0563651D3D"
+        }
+      ]
+    },
+    {
       "role": "interactable",
       "verb": "on floor",
       "mount": "terrain",
