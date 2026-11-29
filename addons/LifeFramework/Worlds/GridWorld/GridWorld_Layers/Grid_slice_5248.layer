@@ -1,0 +1,133 @@
+// Grid cell c29r1 for slice-5248: written by tools\cli grid place (docs/architecture/world-zones.md). Debug zone: low look bar.
+SCR_DestructibleEntity Grid_slice_5248_Fence_1 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 371 0 35
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_2 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 375.4 0 35
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_3 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 379.8 0 35
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_4 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 384.2 0 35
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_5 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 388.6 0 35
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_6 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 393 0 35
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_7 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 393 0 40
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_8 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 393 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_9 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 388.6 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_10 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 384.2 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_11 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 379.8 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_12 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 375.4 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5248_Fence_13 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 371 0 45
+ angleY 90
+}
+GenericEntity Grid_slice_5248_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5248"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 370.2 0.505 35.6
+ angleY -90
+}
+GenericEntity Grid_slice_5248_Spawn {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "GridCell"
+   m_sId "slice-5248"
+  }
+ }
+ coords 370.3 0 37.5
+ angleY 90
+}
+GenericEntity SO2_Tarp : "{C2789448B0BD05F8}Prefabs/Structures/Military/Camps/Canvas_Covers/CanvasCover_Medium_A_Base.et" {
+ coords 376.999 0 40.459
+}
+GenericEntity SO2_TraderTable : "{1A1020205E2B1710}Prefabs/Props/Military/Furniture/TableMilitary_USSR_01.et" {
+ coords 377 0.001 40.5
+ angleY 180
+}
+GenericEntity SO2_CrateA : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 379.499 0.022 43.204
+}
+GenericEntity SO2_CrateB : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 381.499 0.022 43.204
+ angleY 5
+}
+GenericEntity SO2_CrateC : "{88A1A9164B53E2E5}Prefabs/Props/Industrial/Pallets/MarsBox_01_green.et" {
+ coords 383.5 0 43.2
+}
+GenericEntity SO2_Jeans : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
+ coords 385.206 0.032 43.193
+ angleY 20
+}
+GenericEntity SO2_Radio : "{2F2BBFDA3A2C73D4}Prefabs/Props/Civilian/RadioSmall_01_black.et" {
+ coords 383.499 0.001 41.793
+ angleY 30
+}
+GameEntity SO2_Fire : "{0FB935C50541B694}Prefabs/Crafting/Fireplace.et" {
+ coords 383.945 0.187 38.92
+}
+GenericEntity SO2_StoolA : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 382.201 0 37.8
+}
+GenericEntity SO2_StoolB : "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et" {
+ coords 385.992 0.002 37.791
+ angleY 40
+}
+GenericEntity SO2_PostN_Wall : "{BE16EE8FAA315FE2}Prefabs/Props/Military/Sandbags/Sandbag_01_long_high_burlap.et" {
+ coords 373.977 0 43.591
+}
+GenericEntity SO2_PostN_End : "{B547CF929FCC6BB7}Prefabs/Props/Military/Sandbags/Sandbag_01_end_high_burlap.et" {
+ coords 376.397 0.061 43.602
+}
+GameEntity SO2_PostN_Lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 374.499 0.001 44.6
+}
+GenericEntity SO2_PostS_Wall : "{BE16EE8FAA315FE2}Prefabs/Props/Military/Sandbags/Sandbag_01_long_high_burlap.et" {
+ coords 391.023 0 36.609
+ angleY 180
+}
+GenericEntity SO2_PostS_End : "{B547CF929FCC6BB7}Prefabs/Props/Military/Sandbags/Sandbag_01_end_high_burlap.et" {
+ coords 388.603 0.061 36.598
+ angleY 180
+}
+GameEntity SO2_PostS_Lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 391.499 0.001 35.8
+}
+Vehicle SO2_Truck : "{1449105FD658EDFB}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_forest.et" {
+ coords 388.998 -0.429 41
+ angleY 90
+}
+GenericEntity SO2_RackCorner : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 373.504 0.004 37.487
+ angleY 15
+}
