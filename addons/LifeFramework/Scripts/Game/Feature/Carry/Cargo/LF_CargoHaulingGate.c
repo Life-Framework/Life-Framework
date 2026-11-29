@@ -10,12 +10,17 @@ class LF_CargoHaulingGate
 	//------------------------------------------------------------------------------------------------
 	//! True when `item` is a hauling load and `target` is not the hand-carry storage. A null target means "wherever
 	//! the inventory finds room", which is a pack, so it is refused too.
+	//! A chain good (ore, coal, crate) may also go into a vehicle's own storage (#5392): the room on the capacity
+	//! ladder is then checked by the trunk itself on the server (LF_VehicleLoadGate), so a drag cannot pass it.
 	static bool Refuses(IEntity item, BaseInventoryStorageComponent target)
 	{
 		if (!item || !LF_Component<LF_ShoulderCarryComponent>.Find(item))
 			return false;
 
-		return LF_HandInventoryStorageComponent.Cast(target) == null;
+		if (LF_HandInventoryStorageComponent.Cast(target) != null)
+			return false;
+
+		return !LF_VehicleLoadGate.IsTrunkFor(item, target);
 	}
 }
 

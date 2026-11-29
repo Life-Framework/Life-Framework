@@ -35,6 +35,13 @@ Vehicle : "{F1FBD0972FA5FE09}Prefabs/Vehicles/Wheeled/M923A1/M923A1_transport.et
     }
    }
    additionalActions + {
+    LF_VehicleLoadAction "{4B373EE00631B643}" {
+     ParentContextList {
+      "door_l01"
+      "door_r01"
+     }
+     "Sort Priority" 15
+    }
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
       "default"
