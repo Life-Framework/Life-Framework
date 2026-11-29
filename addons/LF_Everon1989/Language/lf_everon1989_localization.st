@@ -7669,6 +7669,11 @@ StringTable {
      Target_en_us "14"
      Comment "Livery plate on the front doors of the UAZ469 Rebel (written by tools\cli livery build)."
     }
+    CustomStringTableItem "{137AF761CBD4C57D}" {
+     Id "LF-Sign_Livery_UH1H_Civil_Title"
+     Target_en_us "AERO EVERON"
+     Comment "Tail-boom marking on the civil UH-1H, white with red trim (#5259)."
+    }
     CustomStringTableItem "{156BE656616C6972}" {
      Id "LF-Sign_LotPrice_Title"
      Target_en_us "%1 %2"

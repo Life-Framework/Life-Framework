@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7C5A6E1E93148B57}Prefabs/Vehicles/Air/LF_UH1H_Civil.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

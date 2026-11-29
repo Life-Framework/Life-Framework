@@ -241,6 +241,8 @@ Repainted vehicle bodies and door plates written by `tools\cli livery build`.
 | LF_S1203_CompanyFactory | Derived from Bohemia Interactive `S1203_body.emat` and `SignWall_01_90x45` (Arma Public License, base-game asset) | Factory-blue van repaint with the EVERON WORKS side plates for the S1203 | `addons/LF_Everon1989/Assets/Liveries/S1203/` |
 | LF_UAZ452_CompanyHardware | Derived from Bohemia Interactive `uaz452_body_VAI.emat` and `SignWall_01_90x45` (Arma Public License, base-game asset) | Red hardware van repaint with the EVERON HARDWARE side plates for the UAZ452 | `addons/LF_Everon1989/Assets/Liveries/UAZ452/` |
 | LF_Ural4320_CompanyTimber | Derived from Bohemia Interactive `Ural_4320_Body_CIV_Forest.emat` and `SignWall_01_90x45` (Arma Public License, base-game asset) | Forest-green timber truck repaint with the EVERON TIMBER cab-door plates for the Ural4320 | `addons/LF_Everon1989/Assets/Liveries/Ural4320/` |
+| LF_UH1H_Civil | Derived from Bohemia Interactive `UH_1H_Body01_CIV.emat` and `SignWall_01_90x45` (Arma Public License, base-game asset) | White and red civil repaint with the AERO EVERON tail-boom marking for the unarmed UH-1H (#5259) | `addons/LF_Everon1989/Prefabs/Vehicles/Air/` |
+
 
 ## Contraband labels
 
