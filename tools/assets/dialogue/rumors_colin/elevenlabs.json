@@ -118,6 +118,19 @@
       "request_id": "9xPjHBFvsjIGCAFEq9LD",
       "seconds": 7.41,
       "mouth": "67421486522996697452949946777656449946758957332654100000000002794119964232000000000163499499599544523100000000056419533542585323241366658733442111000"
+    },
+    "colin_airfield": {
+      "hash": "3f2ddb3f3b48ba49",
+      "date": "2026-11-29",
+      "voice_id": "mN8UWPJNnmcExNpfrkd2",
+      "voice_name": "Nicolas - French accent & cozy whisper",
+      "model": "eleven_multilingual_v2",
+      "text": "The airfield has a school now. They take pupils, if you can pay for the hours and keep your nerve.",
+      "chars": 98,
+      "chars_total": 39,
+      "request_id": "44XZVJv2wyDOnxm8Ylf6",
+      "seconds": 5.99,
+      "mouth": "741989999766478786992674268743100000000000073296318751844447751000000000277968632953798676419975675643166517752277665300"
     }
   },
   "voice": {
