@@ -61,7 +61,7 @@ class LF_Test_EveronOutpostStock : LF_Test
 				ctx.True(row.m_iPrice >= 1500 && row.m_iPrice <= 2500, label + " is $1,500 to $2,500");
 				ctx.Equal(2, row.m_iMinTier, label + " is tier 2");
 			}
-			else if (row.m_sId == "carton" || row.m_sId == "jeans")
+			else if (row.m_sId == "carton" || row.m_sId == "jeans" || row.m_sId == "leaf_seeds")
 			{
 				ctx.True(row.m_iPrice > 0, label + " has a price");
 				ctx.Equal(0, row.m_iMinTier, label + " is for anyone");
