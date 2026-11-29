@@ -1,0 +1,39 @@
+SCR_DestructibleBuildingEntity : "{E4934008EF927FFE}Prefabs/Structures/Industrial/Sheds/ShedMetal_02/ShedMetal_02_walls_base.et" {
+ ID "A50AD276E6A5AB6B"
+ {
+  SCR_DestructibleBuildingEntity : "{C7B5F0AEA246F0BE}Prefabs/Structures/Industrial/Sheds/ShedMetal_02/HouseAddons/ShedMetal_02_LeftWall.et" {
+   ID "B9D56DF9A2AD5336"
+   components {
+    Hierarchy "{CA397165B519D7ED}" {
+     PivotID "socket_left_wall"
+    }
+   }
+   Flags 0x180003 0
+   coords -7.777 -0.172 -0.21
+  }
+  SCR_DestructibleBuildingEntity : "{DBF039BA30EC733A}Prefabs/Structures/Industrial/Sheds/ShedMetal_02/HouseAddons/ShedMetal_02_Short_BackWall.et" {
+   ID "FF75C906E6842947"
+   components {
+    Hierarchy "{F647F25B06E87796}" {
+     PivotID "socket_short_back_wall"
+    }
+   }
+   Flags 0x80003 0
+   coords 0.14 -0.22 -4.977
+   scale 1.012
+  }
+  SCR_DestructibleBuildingEntity : "{DEBC2FB8DA61B83E}Prefabs/Structures/Industrial/Sheds/ShedMetal_02/ShedMetal_02_short_nowalls.et" {
+   ID "39206C81C5CD8030"
+  }
+  SCR_DestructibleBuildingEntity : "{FF3B646DFC1CF5EB}Prefabs/Structures/Industrial/Sheds/ShedMetal_02/HouseAddons/ShedMetal_02_RightWall.et" {
+   ID "99C4F39CE9085114"
+   components {
+    Hierarchy "{48AE0A0BB2A50FC8}" {
+     PivotID "socket_right_wall"
+    }
+   }
+   Flags 0x80003 0
+   coords 8.011 -0.182 -0.208
+  }
+ }
+}

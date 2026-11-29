@@ -99,6 +99,7 @@ export const RESTART_PROOFS = [
   { cls: "LF_Test_HouseUnlockPersist", what: "a house unlocked at its sign stays unlocked after a restart (#5369)", text: "[LFDebug:Houses] e2e restart: houses-e2e-unlocked-house is still unlocked and owned", line: /\[LFDebug:Houses\] e2e restart: houses-e2e-unlocked-house is still unlocked and owned/ },
   { cls: "LF_Test_ParkedCarRestart", what: "one locked parked car per marker after a restart (#4122)", text: "[LFDebug:ParkedCar] e2e restart: 1 car(s) at spot A, 1 at spot B", line: /\[LFDebug:ParkedCar\] e2e restart: 1 car\(s\) at spot A, 1 at spot B/ },
   { cls: "LF_Test_HangarPad", what: "a helicopter stored at the hangar is listed and takes out after a restart (#5286)", text: "[LFDebug:Hangar] e2e restart: e2e-hangar-pad taken out on the pad", line: /\[LFDebug:Hangar\] e2e restart: e2e-hangar-pad taken out on the pad/ },
+  { cls: "LF_Test_HideoutGarage", what: "a car parked in the hidden garage is still held and comes out on the shed pad after a restart (#5300)", text: "[LFDebug:HideoutGarage] e2e restart: e2e-hideout-garage-car came out of the hidden garage", line: /\[LFDebug:HideoutGarage\] e2e restart: e2e-hideout-garage-car came out of the hidden garage/ },
 ];
 
 // Pass 2's console.log text and the leg's class list (null: the whole tier) -> the proofs that never printed.
