@@ -1,0 +1,19 @@
+{
+  "section": "hideout_garage",
+  "class": "LF_HideoutGarageSavePayload",
+  "version": 1,
+  "roots": "LF_HideoutGarageRow",
+  "records": {
+    "LF_HideoutGarageRow": {
+      "fields": [
+        "int m_iVersion",
+        "string m_sHideoutId",
+        "string m_sOrgId",
+        "string m_sVehicleId",
+        "string m_sOwnerUid",
+        "string m_sPadId",
+        "string m_sParkerId"
+      ]
+    }
+  }
+}
