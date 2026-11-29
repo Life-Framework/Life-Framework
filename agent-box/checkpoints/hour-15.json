@@ -1,0 +1,21 @@
+{
+  "hour": 15,
+  "note": "leaf pressed at the still barn, the crew fund pays the lease, a pickup in the garage, underworld tier 2",
+  "cash": 600,
+  "bank": 12000,
+  "policeRank": 0,
+  "medicRank": 0,
+  "levels": {
+    "MINER": 10,
+    "SMELTING": 4,
+    "DELIVERY": 10,
+    "FARMER": 5
+  },
+  "standing": {
+    "UNDERWORLD": 450
+  },
+  "licences": "DRIVING_LICENCE,MINER_COAL,MINER_IRON",
+  "gang": "Everon Crew",
+  "fund": 2400,
+  "vehicle": "UAZ452"
+}

@@ -10,8 +10,10 @@
 [LF_TestInfo(LF_TestTier.WORLD, pack: true)]
 class LF_Test_EveronRumors : LF_Test
 {
-	static const int MIN_ROWS = 30;
+	static const int MIN_ROWS = 32;
 	static const string CHARACTER = "ev-rumor-char";
+	//! The bar Old Pascal drinks at (the barkeeper of Levie); the rumor only points there, Pascal himself is BB-3.
+	static const string BAR_PLACE = "levie.pub";
 
 	//------------------------------------------------------------------------------------------------
 	override string GetName()
@@ -25,8 +27,48 @@ class LF_Test_EveronRumors : LF_Test
 	{
 		ids.InsertAll({
 			"stillbarn.1", "chopyard.yard", "saint-philippe.fence", "ne-compound.truckyard",
-			"farmcompound.compound", "hilltopmast.a", "scrapyard.recycler", "saint-philippe-dock.warehouse"
+			"farmcompound.compound", "hilltopmast.a", "scrapyard.recycler", "saint-philippe-dock.warehouse",
+				BAR_PLACE
 		});
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Voiced and keyed lines whose rows wait for IN-3b: leaf clearings, the south outpost, the airfield school.
+	protected static void ParkedLines(array<string> keys)
+	{
+		keys.InsertAll({
+			"#LF-Dialogue_RumorsInformant_InfClearings", "#LF-Dialogue_RumorsBar_BarSouth", "#LF-Dialogue_RumorsColin_ColinAirfield"
+		});
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One live lead row: it exists, points at its place, is a crime row told by bar staff only, and its line is
+	//! recorded, translates, is US English and prints no hidden fact.
+	protected static void CheckLead(LF_TestContext ctx, LF_RumorsConfig config, string id, string place, map<string, ref LF_DialogueLine> lineByKey, array<string> french, array<string> hidden)
+	{
+		LF_RumorDef row;
+		foreach (LF_RumorDef def : config.m_aRumors)
+		{
+			if (def && def.m_sId == id)
+				row = def;
+		}
+
+		ctx.NotNull(row, id + ": the pack has the row");
+		if (!row)
+			return;
+
+		ctx.EqualStr(place, row.m_sPlaceId, id + ": points at its place");
+		ctx.True(row.m_bCrime, id + ": is a crime row");
+		ctx.True(row.m_aGivers && row.m_aGivers.Count() == 1 && row.m_aGivers[0] == "bar", id + ": is told by bar staff only");
+		LF_DialogueLine line;
+		ctx.True(lineByKey.Find(row.m_sLineKey, line) && line, id + ": its line is recorded");
+		ctx.True(HasText(row.m_sLineKey), id + ": its line key translates");
+		string caption = Plain(WidgetManager.Translate(row.m_sLineKey));
+		foreach (string word : french)
+			ctx.False(caption.Contains(" " + word + " "), id + ": no French word (" + word + ")");
+
+		foreach (string fact : hidden)
+			ctx.False(caption.Contains(" " + fact + " "), id + ": prints no hidden fact (" + fact + ")");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -236,8 +278,26 @@ class LF_Test_EveronRumors : LF_Test
 			}
 		}
 
-		ctx.True(crimeRows >= 6, string.Format("the pack has crime rumors (%1)", crimeRows));
+		ctx.True(crimeRows >= 8, string.Format("the pack has crime rumors (%1)", crimeRows));
 		ctx.True(gossipRows >= 12, string.Format("the gossips have rumors to tell (%1)", gossipRows));
+
+		// #5243 (IN-3): the barn's back room and Old Pascal at the bar are live crime rows told by bar staff only.
+		CheckLead(ctx, config, "bar_backroom", "stillbarn.1", lineByKey, french, hidden);
+		CheckLead(ctx, config, "bar_pascal", BAR_PLACE, lineByKey, french, hidden);
+
+		// The clearings, the south outpost and the airfield are voiced and keyed now; their rows wait for IN-3b (the
+		// places do not stand yet, validate-rumor-places refuses a row for one). Every key still translates in US English.
+		array<string> parked = {};
+		ParkedLines(parked);
+		foreach (string key : parked)
+		{
+			LF_DialogueLine parkedLine;
+			ctx.True(lineByKey.Find(key, parkedLine) && parkedLine, key + ": the parked line is recorded");
+			ctx.True(HasText(key), key + ": the parked line has its caption");
+			string parkedCaption = Plain(WidgetManager.Translate(key));
+			foreach (string word : french)
+				ctx.False(parkedCaption.Contains(" " + word + " "), key + ": no French word (" + word + ")");
+		}
 
 		// The pool applies the crime rule to the pack's rows (N32).
 		LF_MapKnown.ResetStatics();
@@ -254,8 +314,12 @@ class LF_Test_EveronRumors : LF_Test
 		ctx.True(offers.Count() > 0, "the bar tells a neutral player its plain rumors");
 		ctx.False(Offered(offers, "bar_still"), "the bar keeps the crime rumor from a neutral player");
 
+		ctx.False(Offered(offers, "bar_backroom") || Offered(offers, "bar_pascal"), "the bar keeps the barn room and Pascal from a neutral player");
+
 		offers = LF_RumorPool.Offers(CHARACTER, "bar", LF_ResidentMemory.TIER_FRIENDLY, state);
 		ctx.True(Offered(offers, "bar_still"), "the bar tells a friendly player the still barn");
+		ctx.True(Offered(offers, "bar_backroom"), "the bar tells a friendly player of the barn's back room");
+		ctx.True(Offered(offers, "bar_pascal"), "the bar tells a friendly player of Old Pascal");
 		ctx.False(Offered(offers, "inf_trucks"), "the bar does not tell the informant's rumors");
 
 		offers = LF_RumorPool.Offers(CHARACTER, "informant", LF_ResidentMemory.TIER_FRIENDLY, state);

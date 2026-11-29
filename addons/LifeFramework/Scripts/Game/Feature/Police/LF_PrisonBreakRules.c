@@ -1,41 +1,73 @@
 //------------------------------------------------------------------------------------------------
-//! Prison break rules (#3420, #798), pure logic with no world, entity or UI. A break is rare and
-//! player-started: it needs a free member of an organisation that has a member inside, enough
-//! officers on duty, and the island cooldown spent. A good start opens a short window; the
-//! prisoners choose to walk. The core ships it off (m_bEnabled 0); the owner turns it on.
-//! Callers pass the facts and the clock (unix seconds); TryStart is the one place that decides,
-//! and it logs every refusal as [LFDebug:PrisonBreak].
+//! Prison break rules (#3420, #798, D3 in #5215), pure logic with no world, entity or UI. A break is
+//! rare and player-started: it needs a free member of an organisation that has a member inside with
+//! enough of a sentence left, enough police on duty (a Sergeant or above counts double), and the
+//! island cooldown spent since the last break finished. The event (LF_PrisonBreakEvent) runs the
+//! phases; these are the numbers and the decision. The core ships it off (m_bEnabled 0); the pack
+//! turns it on. Callers pass the facts and the clock (unix seconds).
 [BaseContainerProps(configRoot: true)]
 class LF_PrisonBreakConfig
 {
 	static const ResourceName CONFIG_PATH = "{9F139D3FBF6AE924}Configs/Police/LF_PrisonBreak.conf";
 
-	static const int DEFAULT_MIN_OFFICERS = 3;	// lf-fixed: the shipped default, mirrors the attribute and the conf
-	static const int DEFAULT_COOLDOWN_SECONDS = 7200;	// lf-fixed: the shipped default, mirrors the attribute and the conf
+	static const int DEFAULT_MIN_OFFICERS = 2;	// lf-fixed: the shipped default (D3), mirrors the attribute and the conf
+	static const string DEFAULT_DOUBLE_RANK_ID = "sergeant";	// lf-fixed: the shipped default (D3), mirrors the attribute and the conf
+	static const int DEFAULT_MIN_SECONDS_LEFT = 300;	// lf-fixed: the shipped default (D3), mirrors the attribute and the conf
+	static const int DEFAULT_COOLDOWN_SECONDS = 5400;	// lf-fixed: the shipped default (D3), mirrors the attribute and the conf
+	static const int DEFAULT_PREP_SECONDS = 600;	// lf-fixed: the shipped default, mirrors the attribute and the conf
 	static const int DEFAULT_WINDOW_SECONDS = 90;	// lf-fixed: the shipped default, mirrors the attribute and the conf
-	static const int DEFAULT_ESCAPE_TERM_SECONDS = 300;	// lf-fixed: the shipped default, mirrors the attribute and the conf
+	static const int DEFAULT_EXTRACTION_SECONDS = 900;	// lf-fixed: the shipped default, mirrors the attribute and the conf
+	static const int DEFAULT_OUTCOME_SECONDS = 30;	// lf-fixed: the shipped default, mirrors the attribute and the conf
+	static const int DEFAULT_ESCAPE_TERM_SECONDS = 600;	// lf-fixed: the shipped default (D3), mirrors the attribute and the conf
+	static const int DEFAULT_BAR_SECONDS = 86400;	// lf-fixed: the shipped default (D3), mirrors the attribute and the conf
 
 	static const int OFFICERS_MIN = 0;	// lf-fixed: the schema limit, mirrors the attribute params
 	static const int OFFICERS_MAX = 32;	// lf-fixed: the schema limit, mirrors the attribute params
+	static const int MIN_SECONDS_LEFT_MAX = 7200;	// lf-fixed: the schema limit, two hours
 	static const int COOLDOWN_MAX = 86400;	// lf-fixed: the schema limit, one day
+	static const int PHASE_MIN = 10;	// lf-fixed: the schema limit, a phase shorter than this cannot be played
+	// The phase maxima add up to 2640 s, under LF_BigJobLock.MAX_RUN_SECONDS (2700): the lock never
+	// expires under a run that is still going.
+	static const int PREP_MAX = 900;	// lf-fixed: the schema limit, fifteen minutes
 	static const int WINDOW_MIN = 10;	// lf-fixed: the schema limit, a door shorter than this cannot be used
 	static const int WINDOW_MAX = 600;	// lf-fixed: the schema limit, ten minutes
+	static const int EXTRACTION_MAX = 1080;	// lf-fixed: the schema limit, eighteen minutes
+	static const int OUTCOME_MAX = 60;	// lf-fixed: the schema limit, one minute
 	static const int ESCAPE_TERM_MAX = 7200;	// lf-fixed: the schema limit, two hours
+	static const int BAR_MAX = 604800;	// lf-fixed: the schema limit, one week
 
 	[Attribute("0", UIWidgets.CheckBox, "Prison breaks are allowed. Off by default: the owner turns the feature on")]
 	bool m_bEnabled;
 
-	[Attribute("3", UIWidgets.Auto, "Officers that must be on duty before a break can start", params: "0 32")]
+	[Attribute("2", UIWidgets.Auto, "Police weight that must be on duty before a break can start: an officer counts 1, an officer at the double rank or above counts 2", params: "0 32")]
 	int m_iMinOfficersOnDuty;
 
-	[Attribute("7200", UIWidgets.Auto, "Seconds after a break starts before the next one may start, island wide", params: "0 86400")]
+	[Attribute("sergeant", UIWidgets.EditBox, "Police rank id (LF_PoliceConfig m_aRanks) from which an officer on duty counts double; empty or unknown: nobody counts double")]
+	string m_sDoubleRankId;
+
+	[Attribute("300", UIWidgets.Auto, "Seconds a member must have left to serve to count as inside", params: "0 7200")]
+	int m_iMinSecondsLeft;
+
+	[Attribute("5400", UIWidgets.Auto, "Seconds after a break finishes before the next one may start, island wide", params: "0 86400")]
 	int m_iCooldownSeconds;
 
-	[Attribute("90", UIWidgets.Auto, "Seconds the door stays open after a good start", params: "10 600")]
+	[Attribute("600", UIWidgets.Auto, "Seconds of the prep phase", params: "10 900")]
+	int m_iPrepSeconds;
+
+	[Attribute("90", UIWidgets.Auto, "Seconds of the escape phase: the door stays open this long after a good start", params: "10 600")]
 	int m_iWindowSeconds;
 
-	[Attribute("300", UIWidgets.Auto, "Seconds added to the rest of the sentence when an escapee is arrested again", params: "0 7200")]
+	[Attribute("900", UIWidgets.Auto, "Seconds of the extraction phase", params: "10 1080")]
+	int m_iExtractionSeconds;
+
+	[Attribute("30", UIWidgets.Auto, "Seconds the outcome is shown before the event finishes", params: "10 60")]
+	int m_iOutcomeSeconds;
+
+	[Attribute("600", UIWidgets.Auto, "Seconds added to the rest of the sentence when an escapee is arrested again", params: "0 7200")]
 	int m_iEscapeTermSeconds;
+
+	[Attribute("86400", UIWidgets.Auto, "Seconds a recaptured escapee is barred from counting for a break", params: "0 604800")]
+	int m_iBarSeconds;
 
 	protected static ref LF_PrisonBreakConfig s_Config;
 	protected static bool s_bLoadAttempted;
@@ -85,9 +117,15 @@ class LF_PrisonBreakConfig
 		LF_PrisonBreakConfig config = new LF_PrisonBreakConfig();
 		config.m_bEnabled = false;
 		config.m_iMinOfficersOnDuty = DEFAULT_MIN_OFFICERS;
+		config.m_sDoubleRankId = DEFAULT_DOUBLE_RANK_ID;
+		config.m_iMinSecondsLeft = DEFAULT_MIN_SECONDS_LEFT;
 		config.m_iCooldownSeconds = DEFAULT_COOLDOWN_SECONDS;
+		config.m_iPrepSeconds = DEFAULT_PREP_SECONDS;
 		config.m_iWindowSeconds = DEFAULT_WINDOW_SECONDS;
+		config.m_iExtractionSeconds = DEFAULT_EXTRACTION_SECONDS;
+		config.m_iOutcomeSeconds = DEFAULT_OUTCOME_SECONDS;
 		config.m_iEscapeTermSeconds = DEFAULT_ESCAPE_TERM_SECONDS;
+		config.m_iBarSeconds = DEFAULT_BAR_SECONDS;
 		return config;
 	}
 
@@ -98,21 +136,73 @@ class LF_PrisonBreakConfig
 	}
 
 	//------------------------------------------------------------------------------------------------
+	int MinSecondsLeft()
+	{
+		return Math.ClampInt(m_iMinSecondsLeft, 0, MIN_SECONDS_LEFT_MAX);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	int CooldownSeconds()
 	{
 		return Math.ClampInt(m_iCooldownSeconds, 0, COOLDOWN_MAX);
 	}
 
 	//------------------------------------------------------------------------------------------------
+	int PrepSeconds()
+	{
+		return Math.ClampInt(m_iPrepSeconds, PHASE_MIN, PREP_MAX);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The escape phase: the door stays open this long.
 	int WindowSeconds()
 	{
 		return Math.ClampInt(m_iWindowSeconds, WINDOW_MIN, WINDOW_MAX);
 	}
 
 	//------------------------------------------------------------------------------------------------
+	int ExtractionSeconds()
+	{
+		return Math.ClampInt(m_iExtractionSeconds, PHASE_MIN, EXTRACTION_MAX);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	int OutcomeSeconds()
+	{
+		return Math.ClampInt(m_iOutcomeSeconds, PHASE_MIN, OUTCOME_MAX);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	int EscapeTermSeconds()
 	{
 		return Math.ClampInt(m_iEscapeTermSeconds, 0, ESCAPE_TERM_MAX);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	int BarSeconds()
+	{
+		return Math.ClampInt(m_iBarSeconds, 0, BAR_MAX);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The police rank index from which an officer counts double, read from the police config (never
+	//! a coded index). -1 when the id is empty or no rank has it: nobody counts double.
+	int DoubleRankIndex()
+	{
+		if (m_sDoubleRankId.IsEmpty())
+			return -1;
+
+		LF_PoliceConfig police = LF_PoliceConfig.Get();
+		if (!police || !police.m_aRanks)
+			return -1;
+
+		foreach (int i, LF_PoliceRank rank : police.m_aRanks)
+		{
+			if (rank && rank.m_sId == m_sDoubleRankId)
+				return i;
+		}
+
+		return -1;
 	}
 }
 
@@ -128,10 +218,9 @@ class LF_PrisonBreakRules
 	static const string REFUSE_NO_MEMBER_INSIDE = "no-member-inside";
 	static const string REFUSE_TOO_FEW_OFFICERS = "too-few-officers";
 	static const string REFUSE_COOLDOWN = "cooldown";
-	static const string REFUSE_WINDOW_OPEN = "window-open";
 
-	//! Unix time of the last good start, 0 for none; the island has one cooldown.
-	protected static int s_iLastStartAt;
+	//! Unix time the last break finished, 0 for none; the island has one cooldown.
+	protected static int s_iLastFinishAt;
 	//! Unix time the open window ends, 0 for none.
 	protected static int s_iWindowEndsAt;
 
@@ -140,10 +229,10 @@ class LF_PrisonBreakRules
 	//! \param config The rules; null refuses (a missing file keeps breaks off).
 	//! \param starterFree The player who starts it is free: not cuffed, jailed or downed.
 	//! \param starterIsMember The starter belongs to an organisation.
-	//! \param membersInside Members of the starter's organisation currently serving a sentence.
-	//! \param officersOnDuty Officers on duty now.
+	//! \param membersInside Members of the starter's organisation that count (MemberCounts).
+	//! \param policeWeight PoliceWeight of the officers on duty now.
 	//! \param now Unix seconds.
-	static string Refuse(LF_PrisonBreakConfig config, bool starterFree, bool starterIsMember, int membersInside, int officersOnDuty, int now)
+	static string Refuse(LF_PrisonBreakConfig config, bool starterFree, bool starterIsMember, int membersInside, int policeWeight, int now)
 	{
 		if (!config || !config.m_bEnabled)
 			return REFUSE_OFF;
@@ -157,35 +246,55 @@ class LF_PrisonBreakRules
 		if (membersInside < 1)
 			return REFUSE_NO_MEMBER_INSIDE;
 
-		if (officersOnDuty < config.MinOfficers())
+		if (policeWeight < config.MinOfficers())
 			return REFUSE_TOO_FEW_OFFICERS;
 
-		if (IsWindowOpen(now))
-			return REFUSE_WINDOW_OPEN;
-
-		if (s_iLastStartAt > 0 && now < s_iLastStartAt + config.CooldownSeconds())
+		if (CooldownSecondsLeft(config, now) > 0)
 			return REFUSE_COOLDOWN;
 
 		return "";
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Starts a break when Refuse allows it: records the start and opens the window.
-	//! \param[out] refusal "" when it started, else the code from Refuse.
-	//! \return true when the window opened.
-	static bool TryStart(LF_PrisonBreakConfig config, bool starterFree, bool starterIsMember, int membersInside, int officersOnDuty, int now, out string refusal)
+	//! A member inside counts for a break when enough of the sentence is left and they are not barred.
+	static bool MemberCounts(LF_PrisonBreakConfig config, float secondsLeft, bool barred)
 	{
-		refusal = Refuse(config, starterFree, starterIsMember, membersInside, officersOnDuty, now);
-		if (!refusal.IsEmpty())
-		{
-			LF_Debug.Info(FEATURE, string.Format("break refused: %1", refusal));
+		if (!config || barred)
 			return false;
+
+		return secondsLeft >= config.MinSecondsLeft();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The police weight of the officers on duty: 1 each, 2 at `doubleFromRank` or above (-1: nobody
+	//! counts double).
+	static int PoliceWeight(notnull array<int> ranksOnDuty, int doubleFromRank)
+	{
+		int weight = 0;
+		foreach (int rank : ranksOnDuty)
+		{
+			if (doubleFromRank >= 0 && rank >= doubleFromRank)
+				weight += 2;
+			else
+				weight += 1;
 		}
 
-		s_iLastStartAt = now;
+		return weight;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The escape phase began: the door is open for the configured window.
+	static void OpenWindow(notnull LF_PrisonBreakConfig config, int now)
+	{
 		s_iWindowEndsAt = now + config.WindowSeconds();
-		LF_Debug.Info(FEATURE, string.Format("break started: door open %1 s, %2 members inside, %3 officers on duty", config.WindowSeconds(), membersInside, officersOnDuty));
-		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The break finished: the island cooldown starts at `now`.
+	static void NoteFinished(int now)
+	{
+		s_iLastFinishAt = now;
+		s_iWindowEndsAt = 0;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -209,18 +318,14 @@ class LF_PrisonBreakRules
 	//! Seconds until the next break may start, 0 when the cooldown is spent.
 	static int CooldownSecondsLeft(LF_PrisonBreakConfig config, int now)
 	{
-		if (!config || s_iLastStartAt <= 0)
+		if (!config || s_iLastFinishAt <= 0)
 			return 0;
 
-		int left = s_iLastStartAt + config.CooldownSeconds() - now;
-		if (left < 0)
-			return 0;
-
-		return left;
+		return LF_Utils.MaxInt(0, s_iLastFinishAt + config.CooldownSeconds() - now);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Closes the window early (the door is shut again). The cooldown keeps running.
+	//! Closes the window early (the door is shut again). The cooldown is not touched.
 	static void CloseWindow()
 	{
 		s_iWindowEndsAt = 0;
@@ -229,7 +334,7 @@ class LF_PrisonBreakRules
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
-		s_iLastStartAt = 0;
+		s_iLastFinishAt = 0;
 		s_iWindowEndsAt = 0;
 		LF_PrisonBreakConfig.Reload();
 	}

@@ -17,7 +17,7 @@
       "speed": 0.9
     }
   },
-  "budget_chars": 1000,
+  "budget_chars": 1200,
   "hear_range_m": 8,
   "start": "inf_trucks",
   "nodes": [
@@ -78,6 +78,19 @@
       "line": "inf_dock",
       "options": [
         {
+          "text": "more",
+          "next": "inf_clearings"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "inf_clearings",
+      "line": "inf_clearings",
+      "options": [
+        {
           "text": "bye"
         }
       ]
@@ -98,6 +111,9 @@
     },
     "inf_dock": {
       "text": "The dock warehouse has its lights on after the last boat. Crates go in light and come out heavy. I just walk past."
+    },
+    "inf_clearings": {
+      "text": "Leaf grows in two clearings up in the hills. Nobody planted it where a road could see."
     }
   },
   "replies": {

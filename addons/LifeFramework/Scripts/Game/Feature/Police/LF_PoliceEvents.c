@@ -130,3 +130,47 @@ class LF_OnFineIssued : LF_Event
 		return e;
 	}
 }
+
+//! The prison break event changed phase (#5308): prep, escape, extraction, outcome, and NONE when it
+//! finished. One per change, after the change (LF_PrisonBreakEvent).
+class LF_OnPrisonBreakPhase : LF_Event
+{
+	//! LF_EPrisonBreakPhase values.
+	int m_iOldPhase;
+	int m_iPhase;
+	//! Unix second the new phase ends, 0 for NONE.
+	int m_iEndsAt;
+	string m_sStarterUid;
+	//! Why it finished ("over", ...), empty on any other change.
+	string m_sReason;
+
+	static LF_OnPrisonBreakPhase Create(int oldPhase, int phase, int endsAt, string starterUid, string reason)
+	{
+		LF_OnPrisonBreakPhase e = new LF_OnPrisonBreakPhase();
+		e.m_iOldPhase = oldPhase;
+		e.m_iPhase = phase;
+		e.m_iEndsAt = endsAt;
+		e.m_sStarterUid = starterUid;
+		e.m_sReason = reason;
+		return e;
+	}
+}
+
+//! The prison break picked its extraction point (#5317, BB-6): the map marks it for the crew and the
+//! escapees. Server bus event, once per break at the start of the escape phase.
+class LF_OnPrisonBreakExtractPicked : LF_Event
+{
+	string m_sPointId;
+	vector m_vPosition;
+	//! Unix second the driver is at the point.
+	int m_iDriverAt;
+
+	static LF_OnPrisonBreakExtractPicked Create(string pointId, vector position, int driverAt)
+	{
+		LF_OnPrisonBreakExtractPicked e = new LF_OnPrisonBreakExtractPicked();
+		e.m_sPointId = pointId;
+		e.m_vPosition = position;
+		e.m_iDriverAt = driverAt;
+		return e;
+	}
+}

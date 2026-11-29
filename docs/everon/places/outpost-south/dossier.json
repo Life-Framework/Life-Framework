@@ -1,0 +1,1116 @@
+{
+ "schema": 1,
+ "place": {
+  "name": "xz-6333-4780",
+  "key": null,
+  "kind": null,
+  "source": "coordinates",
+  "slug": "outpost-south",
+  "x": 6333,
+  "y": 81,
+  "z": 4780
+ },
+ "radius": 150,
+ "generated": {
+  "at": "2026-11-29",
+  "tool": "tools\\cli scout",
+  "command": "tools\\cli scout 6333,4780 --radius 150",
+  "view": 60,
+  "gameBuild": "Arma Reforger build 26639613 (installed 2026-11-27)",
+  "world": "Worlds/CoreOnEveron/CoreOnEveron.ent"
+ },
+ "nearbyPlaces": [
+  {
+   "name": "Simon's Wood",
+   "kind": "natural",
+   "distance": 389,
+   "direction": "NW"
+  }
+ ],
+ "summary": {
+  "buildings": 6,
+  "byType": {
+   "farm": 1,
+   "shed": 5
+  },
+  "civic": 0,
+  "homes": 0,
+  "ruins": 0,
+  "enterable": 1,
+  "entrances": 5,
+  "doors": 5,
+  "props": 1,
+  "trees": 2,
+  "roads": 3,
+  "junctions": 1,
+  "freePlots": 8,
+  "waterBodies": 0,
+  "walls": 142,
+  "otherEntities": 3,
+  "portPieces": 0
+ },
+ "terrain": {
+  "min": 39,
+  "max": 96.4,
+  "mean": 76.1,
+  "range": 57.4,
+  "flatShare": 0.04,
+  "gentleShare": 0.25,
+  "steepShare": 0.22,
+  "steepest": {
+   "deg": 30.4,
+   "x": 6308,
+   "z": 4675
+  },
+  "tilt": {
+   "deg": 10.1,
+   "fallsToward": "S"
+  },
+  "waterShare": 0,
+  "nearestWater": null,
+  "notes": [
+   "ground 39 to 96.4 m (57.4 m of relief) within 150 m; mean 76.1 m",
+   "4% of the ground is under 3 degrees, 25% 3 to 8, 22% over 15",
+   "overall the ground falls 10.1 degrees toward the S",
+   "steepest ground 30.4 degrees at 6308, 4675"
+  ]
+ },
+ "water": {
+  "bodies": [],
+  "shore": [],
+  "note": "no lake or pond outline in the dump (the sea is read from the ground grid)"
+ },
+ "mainStreet": {
+  "road": "NE-SW road r01",
+  "roadId": "r01",
+  "buildingsAlong": 6,
+  "at": [
+   6341.2,
+   4802.5
+  ],
+  "runs": "NE-SW"
+ },
+ "roads": [
+  {
+   "id": "r01",
+   "name": "NE-SW road r01",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     6452.4,
+     4933.3
+    ],
+    [
+     6428.4,
+     4889.4
+    ],
+    [
+     6416.9,
+     4869.9
+    ],
+    [
+     6404.6,
+     4850.6
+    ],
+    [
+     6393.1,
+     4839.6
+    ],
+    [
+     6380.3,
+     4830.4
+    ],
+    [
+     6360.1,
+     4816.3
+    ],
+    [
+     6341.1,
+     4802.5
+    ],
+    [
+     6312.8,
+     4782.8
+    ],
+    [
+     6292.4,
+     4770.7
+    ],
+    [
+     6274.6,
+     4761.3
+    ],
+    [
+     6252.6,
+     4750
+    ],
+    [
+     6216.3,
+     4741.6
+    ],
+    [
+     6176.5,
+     4745.2
+    ]
+   ],
+   "length": 355.7
+  },
+  {
+   "id": "r03",
+   "name": "NW-SE road r03",
+   "cls": "RoadEntity",
+   "runs": "NW-SE",
+   "points": [
+    [
+     6424,
+     4881.7
+    ],
+    [
+     6401.5,
+     4896.1
+    ],
+    [
+     6376.3,
+     4912.8
+    ],
+    [
+     6345.5,
+     4934.5
+    ]
+   ],
+   "length": 94.6
+  },
+  {
+   "id": "r04",
+   "name": "NW-SE road r04",
+   "cls": "RoadEntity",
+   "runs": "NW-SE",
+   "points": [
+    [
+     6339.3,
+     4794.9
+    ],
+    [
+     6341.4,
+     4793.4
+    ],
+    [
+     6342.9,
+     4792.3
+    ],
+    [
+     6346.1,
+     4790
+    ],
+    [
+     6350.6,
+     4786.8
+    ],
+    [
+     6353.6,
+     4784.5
+    ],
+    [
+     6357.8,
+     4781.6
+    ],
+    [
+     6360.3,
+     4779.8
+    ],
+    [
+     6363.1,
+     4777.9
+    ],
+    [
+     6366.9,
+     4775.2
+    ],
+    [
+     6370.6,
+     4772.6
+    ],
+    [
+     6375.9,
+     4768.8
+    ],
+    [
+     6380,
+     4765.7
+    ],
+    [
+     6383.6,
+     4763.5
+    ],
+    [
+     6387.5,
+     4760.7
+    ],
+    [
+     6391.6,
+     4758.3
+    ],
+    [
+     6396.4,
+     4754.1
+    ],
+    [
+     6402.5,
+     4749.2
+    ],
+    [
+     6407.7,
+     4745.1
+    ],
+    [
+     6412.6,
+     4741.8
+    ],
+    [
+     6418.2,
+     4738.6
+    ],
+    [
+     6425.1,
+     4734.1
+    ],
+    [
+     6428.8,
+     4731.5
+    ],
+    [
+     6433.3,
+     4728.3
+    ],
+    [
+     6438.8,
+     4725.9
+    ],
+    [
+     6445.4,
+     4721.8
+    ],
+    [
+     6452.4,
+     4716.8
+    ],
+    [
+     6456.9,
+     4713.9
+    ],
+    [
+     6464.9,
+     4708.9
+    ],
+    [
+     6470.8,
+     4705.9
+    ]
+   ],
+   "length": 159.1
+  }
+ ],
+ "junctions": [
+  {
+   "x": 6423.9,
+   "z": 4881.8,
+   "roads": [
+    "r01",
+    "r03"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  }
+ ],
+ "buildings": [
+  {
+   "prefab": "{F5A2DC0597B53E19}Prefabs/Structures/Agriculture/Barn/Barn_E_02/Barn_E_02.et",
+   "path": "Prefabs/Structures/Agriculture/Barn/Barn_E_02/Barn_E_02.et",
+   "stem": "Barn_E_02",
+   "type": "farm",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6332.8,
+   "y": 80.7,
+   "z": 4779.5,
+   "yaw": 144,
+   "facing": "SE",
+   "scale": 1,
+   "distance": 0.5,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 9.5,
+    "d": 8.5,
+    "h": 5.1,
+    "area": 80.8,
+    "cx": 6332.8,
+    "cz": 4779.5,
+    "corners": [
+     [
+      6334.14,
+      4785.73
+     ],
+     [
+      6326.46,
+      4780.15
+     ],
+     [
+      6331.46,
+      4773.27
+     ],
+     [
+      6339.14,
+      4778.85
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 3.2,
+   "height": 5.1,
+   "interior": {
+    "value": "unknown",
+    "basis": "door entities but no walkable floor level in the model: look at it (`look --interior`)"
+   },
+   "doors": 4,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6333.3,
+     "y": 80.7,
+     "z": 4784.9,
+     "side": "back",
+     "facing": "N",
+     "edge": 0.2
+    },
+    {
+     "prefab": "",
+     "x": 6329.5,
+     "y": 80.7,
+     "z": 4782.1,
+     "side": "back",
+     "facing": "NW",
+     "edge": 0.2
+    },
+    {
+     "prefab": "",
+     "x": 6336.2,
+     "y": 80.7,
+     "z": 4777.1,
+     "side": "front",
+     "facing": "SE",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 6330.5,
+     "y": 80.7,
+     "z": 4782.9,
+     "side": "back",
+     "facing": "NW",
+     "edge": 0.2
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b01"
+  },
+  {
+   "prefab": "{270728E69E8B2D7E}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_01.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_01.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6330.5,
+   "y": 80.9,
+   "z": 4782.9,
+   "yaw": -36,
+   "facing": "NW",
+   "scale": 1,
+   "distance": 3.8,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.7,
+    "d": 0.1,
+    "h": 2.7,
+    "area": 0.2,
+    "cx": 6330.5,
+    "cz": 4782.9,
+    "corners": [
+     [
+      6329.84,
+      4782.36
+     ],
+     [
+      6331.22,
+      4783.36
+     ],
+     [
+      6331.16,
+      4783.44
+     ],
+     [
+      6329.78,
+      4782.44
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b02"
+  },
+  {
+   "prefab": "{4B531C06224FA250}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_02",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6329.5,
+   "y": 80.9,
+   "z": 4782.1,
+   "yaw": 144,
+   "facing": "SE",
+   "scale": 1,
+   "distance": 4.1,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.6,
+    "d": 0.1,
+    "h": 2.5,
+    "area": 0.2,
+    "cx": 6329.5,
+    "cz": 4782.1,
+    "corners": [
+     [
+      6330.12,
+      4782.61
+     ],
+     [
+      6328.82,
+      4781.67
+     ],
+     [
+      6328.88,
+      4781.59
+     ],
+     [
+      6330.18,
+      4782.53
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b03"
+  },
+  {
+   "prefab": "{4B531C06224FA250}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_02",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6336.2,
+   "y": 80.7,
+   "z": 4777.1,
+   "yaw": -36,
+   "facing": "NW",
+   "scale": 1,
+   "distance": 4.3,
+   "bearing": "SE",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.6,
+    "d": 0.1,
+    "h": 2.5,
+    "area": 0.2,
+    "cx": 6336.2,
+    "cz": 4777.1,
+    "corners": [
+     [
+      6335.58,
+      4776.59
+     ],
+     [
+      6336.88,
+      4777.53
+     ],
+     [
+      6336.82,
+      4777.61
+     ],
+     [
+      6335.52,
+      4776.67
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b04"
+  },
+  {
+   "prefab": "{9D6C69116A1DE3B0}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_L_EXT_COV_01.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_L_EXT_COV_01.et",
+   "stem": "Door_HouseAddon_Shed_E_L_EXT_COV_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6333.3,
+   "y": 80.9,
+   "z": 4784.9,
+   "yaw": 144,
+   "facing": "SE",
+   "scale": 1,
+   "distance": 4.9,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.9,
+    "d": 0.1,
+    "h": 2.7,
+    "area": 0.2,
+    "cx": 6333.3,
+    "cz": 4784.9,
+    "corners": [
+     [
+      6334.04,
+      4785.5
+     ],
+     [
+      6332.5,
+      4784.38
+     ],
+     [
+      6332.56,
+      4784.3
+     ],
+     [
+      6334.1,
+      4785.42
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b05"
+  },
+  {
+   "prefab": "{03F1BFA3E3AD3E57}Prefabs/Structures/Houses/Shed/Shed_02/Shed_02_big_V2.et",
+   "path": "Prefabs/Structures/Houses/Shed/Shed_02/Shed_02_big_V2.et",
+   "stem": "Shed_02_big_V2",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6401.6,
+   "y": 91.2,
+   "z": 4885.5,
+   "yaw": -145,
+   "facing": "SW",
+   "scale": 1,
+   "distance": 125.8,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 7,
+    "d": 3.7,
+    "h": 2.8,
+    "area": 25.9,
+    "cx": 6401.6,
+    "cz": 4885.5,
+    "corners": [
+     [
+      6405.53,
+      4885.01
+     ],
+     [
+      6399.79,
+      4889.02
+     ],
+     [
+      6397.67,
+      4885.99
+     ],
+     [
+      6403.41,
+      4881.98
+     ]
+    ]
+   },
+   "floors": 2,
+   "firstFloor": 0.1,
+   "basement": 0,
+   "height": 2.8,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor (2 floors)"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6404.3,
+     "y": 91.3,
+     "z": 4884,
+     "side": "left",
+     "facing": "SE",
+     "edge": 0.4
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b06"
+  }
+ ],
+ "props": [
+  {
+   "prefab": "{5F3F8B510E5F3E8F}Prefabs/Structures/Cultural/Calvaries/CalvarySmall_01.et",
+   "stem": "CalvarySmall_01",
+   "kind": "shrine",
+   "x": 6409.1,
+   "y": 73.3,
+   "z": 4740.2,
+   "yaw": 37.8,
+   "distance": 85.9,
+   "size": [
+    1.3,
+    3.7,
+    1.3
+   ]
+  }
+ ],
+ "propCounts": {
+  "shrine": 1
+ },
+ "freePlots": {
+  "plots": [
+   {
+    "id": "p1",
+    "x": 6302,
+    "z": 4861,
+    "width": 110,
+    "depth": 86,
+    "area": 9460,
+    "ground": {
+     "min": 82.4,
+     "max": 96.2
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 70.3
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "farm",
+     "stem": "Barn_E_02",
+     "distance": 81.8
+    },
+    "distance": 86.7
+   },
+   {
+    "id": "p2",
+    "x": 6263,
+    "z": 4799,
+    "width": 84,
+    "depth": 34,
+    "area": 2856,
+    "ground": {
+     "min": 76.5,
+     "max": 82.7
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 38.8
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "farm",
+     "stem": "Barn_E_02",
+     "distance": 66.2
+    },
+    "distance": 72.5
+   },
+   {
+    "id": "p3",
+    "x": 6421,
+    "z": 4787,
+    "width": 88,
+    "depth": 30,
+    "area": 2640,
+    "ground": {
+     "min": 77.2,
+     "max": 86.7
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r04",
+     "distance": 41
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "farm",
+     "stem": "Barn_E_02",
+     "distance": 82.3
+    },
+    "distance": 88.3
+   },
+   {
+    "id": "p4",
+    "x": 6375,
+    "z": 4870,
+    "width": 32,
+    "depth": 56,
+    "area": 1792,
+    "ground": {
+     "min": 88.8,
+     "max": 92.7
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 34.5
+    },
+    "nearestBuilding": {
+     "id": "b06",
+     "type": "shed",
+     "stem": "Shed_02_big_V2",
+     "distance": 27.7
+    },
+    "distance": 99.3
+   },
+   {
+    "id": "p5",
+    "x": 6427,
+    "z": 4822,
+    "width": 76,
+    "depth": 20,
+    "area": 1520,
+    "ground": {
+     "min": 82.4,
+     "max": 89
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 36.2
+    },
+    "nearestBuilding": {
+     "id": "b06",
+     "type": "shed",
+     "stem": "Shed_02_big_V2",
+     "distance": 64.5
+    },
+    "distance": 103
+   },
+   {
+    "id": "p6",
+    "x": 6321,
+    "z": 4915,
+    "width": 68,
+    "depth": 18,
+    "area": 1224,
+    "ground": {
+     "min": 93.1,
+     "max": 95.7
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r03",
+     "distance": 31.3
+    },
+    "nearestBuilding": {
+     "id": "b06",
+     "type": "shed",
+     "stem": "Shed_02_big_V2",
+     "distance": 82
+    },
+    "distance": 135.5
+   },
+   {
+    "id": "p7",
+    "x": 6236,
+    "z": 4771,
+    "width": 50,
+    "depth": 18,
+    "area": 900,
+    "ground": {
+     "min": 72.5,
+     "max": 76.1
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 24.2
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "farm",
+     "stem": "Barn_E_02",
+     "distance": 90.9
+    },
+    "distance": 97.4
+   },
+   {
+    "id": "p8",
+    "x": 6438,
+    "z": 4857,
+    "width": 30,
+    "depth": 30,
+    "area": 900,
+    "ground": {
+     "min": 87.1,
+     "max": 89.5
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 24.7
+    },
+    "nearestBuilding": {
+     "id": "b06",
+     "type": "shed",
+     "stem": "Shed_02_big_V2",
+     "distance": 42.7
+    },
+    "distance": 130.2
+   }
+  ],
+  "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"
+ },
+ "pictures": [
+  {
+   "role": "overview",
+   "file": "img/overview-top.jpg",
+   "caption": "from above, north up"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-wide.jpg",
+   "caption": "wide, from the south"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob270.jpg",
+   "caption": "from the west"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob000.jpg",
+   "caption": "from the north"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob090.jpg",
+   "caption": "from the east"
+  },
+  {
+   "role": "main-street",
+   "file": "img/main-street-wide.jpg",
+   "caption": "NE-SW road r01 (NE-SW), looking along it"
+  },
+  {
+   "role": "main-street",
+   "file": "img/main-street-ob090.jpg",
+   "caption": "from the east"
+  }
+ ],
+ "notes": [
+  "buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 2 of 6 matched an entity of the engine dump, which adds the door positions, and the other 4 have no entrances listed"
+ ],
+ "outpost": {
+  "site": {
+   "name": "Simon's Wood barn camp",
+   "note": "The lone Barn_E_02 (b01) on the hill road between Morton and La Valette, in the hills the gangs scope names for the south outpost. No farm compound stands here, so the camp is the barn plus open ground: the barn is the quartermaster's store and the drying rack's wall, the camp stands on the yard in front of its door (south-east) and on plot p2 below it. Survey picture: img/overview-top.jpg",
+   "centre": {
+    "x": 6340,
+    "z": 4777
+   },
+   "barn": {
+    "id": "b01",
+    "prefab": "Barn_E_02",
+    "x": 6332.8,
+    "z": 4779.5,
+    "yaw": 144,
+    "faces": "SE"
+   },
+   "distanceFromSaintPhilippeKm": 6.22,
+   "minimumKm": 3.9,
+   "directionFromSaintPhilippe": "SSE",
+   "distanceFromNorthOutpostKm": 3.85,
+   "nearestTown": {
+    "name": "La Valette",
+    "kind": "hamlet",
+    "distanceM": 960
+   },
+   "nearestMappedRoad": {
+    "id": "r04",
+    "distance": 15,
+    "at": [
+     6339.3,
+     4794.9
+    ],
+    "note": "the farm track r04 leaves the barn to the south-east; the hill road r01 (NE-SW) passes 25 m to the north-west of it, both inside the 150 m survey"
+   },
+   "hilltopMast": {
+    "distanceKm": 4.38,
+    "note": "the contested site 3.6 km east and 2.5 km south; the scope asked for a site away from it"
+   },
+   "cove": {
+    "name": "Goat Bay",
+    "x": 6295,
+    "z": 3957,
+    "distanceM": 821,
+    "direction": "S",
+    "note": "the bay is the nearest named water; the shore the boat contact (SO-15) lands on is chosen by SO-15 with `scout`, the survey here has no water inside 150 m"
+   }
+  },
+  "bounds": {
+   "kind": "rect",
+   "minX": 6322,
+   "maxX": 6358,
+   "minZ": 4760,
+   "maxZ": 4800,
+   "note": "proposed: the barn, its yard and the south-east lane; SO-2 fits the kit on this footprint and SO-6 writes the layer"
+  },
+  "safeZone": {
+   "x": 6340,
+   "z": 4777,
+   "radius": 60,
+   "component": "LF_OutpostComponent",
+   "outpostId": "south",
+   "note": "LF_Outposts.conf default radius; the zone key is outpost:south and the pack stock table `south` already exists"
+  },
+  "spots": [
+   {
+    "id": "trader-table",
+    "name": "The trader's table",
+    "purpose": "Marguerite sells smuggled goods and buys cartons here (contraband buyer); a trestle table under the barn's tarp roof, facing the yard",
+    "x": 6339.5,
+    "z": 4772.5,
+    "faces": "SE",
+    "places": "LF_OutpostBuyer rows on the buyer character (SO-4, SO-10)",
+    "component": "LF_OutpostComponent",
+    "outpostId": "south"
+   },
+   {
+    "id": "quartermaster-crate",
+    "name": "The quartermaster's crate",
+    "purpose": "The stock crate that sells from the `south` stock table (gang radio, M9, AKS-74U, M16A2); on the barn floor just inside the door",
+    "x": 6335.5,
+    "z": 4775.5,
+    "faces": "SE",
+    "places": "LF_OutpostStockComponent on the crate; it reads the stock table of the SAFE zone that holds it",
+    "component": "LF_OutpostStockComponent",
+    "outpostId": "south"
+   },
+   {
+    "id": "guard-post-north",
+    "name": "Guard post, north",
+    "purpose": "Watches the hill road r01 and the track mouth where r04 meets the camp; a sandbag nest by the track",
+    "x": 6341,
+    "z": 4796.5,
+    "faces": "N",
+    "places": "LF_Outpost_GuardGate1 (SO-4)",
+    "component": "LF_OutpostComponent",
+    "outpostId": "south"
+   },
+   {
+    "id": "guard-post-south",
+    "name": "Guard post, south",
+    "purpose": "Watches the lane down to the field and the slope toward Goat Bay; a crate and a lamp at the lane's head",
+    "x": 6350,
+    "z": 4762,
+    "faces": "SE",
+    "places": "LF_Outpost_GuardGate2 (SO-4)",
+    "component": "LF_OutpostComponent",
+    "outpostId": "south"
+   },
+   {
+    "id": "camp-fire",
+    "name": "The camp fire",
+    "purpose": "Where the crew sits and the smugglers wait for the boat; a fire ring with stools and a crate bench in the yard",
+    "x": 6346,
+    "z": 4780.5,
+    "places": "kit marker (a prefab-less row); no script component",
+    "component": null,
+    "outpostId": "south"
+   },
+   {
+    "id": "drying-rack-corner",
+    "name": "The drying rack's corner",
+    "purpose": "The corner behind the barn's north-west wall, out of sight of the road, where SO-8's drying rack stands and leaf dries (SO-9 chain)",
+    "x": 6325.5,
+    "z": 4786,
+    "faces": "SE",
+    "places": "LF_DryingRack chain station (SO-8, pack prefab, not yet written)",
+    "component": null,
+    "plannedComponent": "the chain-station component of Prefabs/Chains/LF_DryingRack.et (SO-8)",
+    "outpostId": "south"
+   },
+   {
+    "id": "truck-parking",
+    "name": "Truck parking",
+    "purpose": "Where a player's truck or van waits for a haul: the flat part of plot p2 beside the lane, nose toward the road",
+    "x": 6354,
+    "z": 4772,
+    "faces": "NW",
+    "places": "kit marker (a prefab-less row); no script component",
+    "component": null,
+    "outpostId": "south"
+   }
+  ],
+  "verified": "Site, barn, plots, terrain and roads are from the scout dump of 2026-11-29. The spot coordinates are proposals read against the survey picture and the barn's footprint (SO-1); SO-2 seats the kit on the ground and SO-6 reads them back from the layer, as for the north camp. No core script holds these numbers."
+ }
+}

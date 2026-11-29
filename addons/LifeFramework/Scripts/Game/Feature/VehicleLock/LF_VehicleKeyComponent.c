@@ -7,6 +7,11 @@
 //! to a whole prefab lineage). The inventory name "Vehicle Key [<id>]" is read per item from the
 //! replicated identifier by LF_KeyItemUIInfo (#2470); the prefab's shared UIInfo is never written.
 //!
+//! HOLDING. The prefab's gadget holds the key in the MX991 fist pose like the lockpick and the house key
+//! (#5337): the old gauze graph with m_eAnimVariable LF_ITEM had no pose in the character graph, so the
+//! take-in-hand never finished and "Give item" (which hands over what the hands hold) never saw a key.
+//! A key that changes hands keeps this component and its replicated identifier.
+//!
 //! PERSISTENCE. The item's own identifier is session state. LF_VehicleOwnership stores the key
 //! id on the vehicle record and, when the item is gone after a restart, spawns a key bound to
 //! that same id. A key that is still in the world is rebound instead of replaced.

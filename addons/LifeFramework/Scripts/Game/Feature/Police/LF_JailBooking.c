@@ -215,14 +215,14 @@ modded class SCR_ChimeraCharacter
 	protected int m_iLF_JailSecondsLeft;
 
 	//------------------------------------------------------------------------------------------------
-	//! Server only.
-	void LF_SetJailSecondsLeft(int seconds)
+	//! Server only. `forced` skips the step: the body has just been taken (a rejoin, #5235).
+	void LF_SetJailSecondsLeft(int seconds, bool forced = false)
 	{
 		if (!Replication.IsServer())
 			return;
 
 		int value = LF_Utils.MaxInt(seconds, 0);
-		if (!LF_JailClock.ShouldSync(m_iLF_JailSecondsLeft, value))
+		if (!LF_JailClock.ShouldSync(m_iLF_JailSecondsLeft, value, forced))
 			return;
 
 		m_iLF_JailSecondsLeft = value;
@@ -260,9 +260,13 @@ class LF_JailClock
 	protected static bool s_bTicking;
 
 	//------------------------------------------------------------------------------------------------
-	//! Pure: does the server write `next` over `current`?
-	static bool ShouldSync(int current, int next)
+	//! Pure: does the server write `next` over `current`? `forced` (the prisoner has just taken the body)
+	//! writes whatever the step says, so the rejoined HUD starts from the true time, not a stale one.
+	static bool ShouldSync(int current, int next, bool forced = false)
 	{
+		if (forced)
+			return current > 0 || next > 0;
+
 		if (current == next)
 			return false;
 
@@ -280,6 +284,39 @@ class LF_JailClock
 		SCR_ChimeraCharacter character = SCR_ChimeraCharacter.Cast(body);
 		if (character)
 			character.LF_SetJailSecondsLeft(Math.Ceil(remaining));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a player has just taken `body` (a rejoin into the logout body, a spawn). A serving
+	//! prisoner gets one fresh write at once instead of waiting up to a step (#5235).
+	static void OnTaken(int playerId, IEntity body)
+	{
+		SCR_ChimeraCharacter character = SCR_ChimeraCharacter.Cast(body);
+		if (!character || playerId <= 0)
+			return;
+
+		string playerUid = LF_Utils.GetPlayerUID(playerId);
+		if (playerUid.IsEmpty() || !LF_Jail.IsServing(playerUid))
+			return;
+
+		int seconds = Math.Ceil(LF_Jail.GetRemaining(playerUid));
+		character.LF_SetJailSecondsLeft(seconds, true);
+		LF_Debug.Info(LF_JailBooking.FEATURE, string.Format("jail clock written on take %1 seconds=%2", playerUid, seconds));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client: the local player has just taken `body`. The prop brings no change (and so no callback)
+	//! when the body already carried it, so the line is shown from the value on the body here.
+	static void OnLocalTaken(IEntity body)
+	{
+		SCR_ChimeraCharacter character = SCR_ChimeraCharacter.Cast(body);
+		if (!character)
+		{
+			Remove();
+			return;
+		}
+
+		OnLocal(character.LF_GetJailSecondsLeft());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -384,6 +421,26 @@ class LF_JailClock
 		Remove();
 		s_iBase = 0;
 		s_iBaseAtMs = 0;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Taking a body (a rejoin into the logout body, #5235): the server writes the true seconds at once
+//! and the local client shows the line from the body, so the clock is right on the first frame back.
+modded class SCR_PlayerController
+{
+	//------------------------------------------------------------------------------------------------
+	override void OnControlledEntityChanged(IEntity from, IEntity to)
+	{
+		super.OnControlledEntityChanged(from, to);
+
+		if (to && Replication.IsServer())
+			LF_JailClock.OnTaken(GetPlayerId(), to);
+
+		if (RplSession.Mode() == RplMode.Dedicated || GetGame().GetPlayerController() != this)
+			return;
+
+		LF_JailClock.OnLocalTaken(to);
 	}
 }
 

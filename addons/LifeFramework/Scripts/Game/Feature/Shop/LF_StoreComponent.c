@@ -288,6 +288,17 @@ class LF_StoreComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return Shelf points of a line, 0 when the store has no line for the prefab.
+	int GetSlotCount(ResourceName prefab)
+	{
+		LF_StoreLineState line = FindLine(prefab);
+		if (!line)
+			return 0;
+
+		return line.m_aSlots.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	int GetLineCount()
 	{
 		return m_aState.Count();
@@ -848,6 +859,24 @@ class LF_StoreComponent : ScriptComponent
 
 		line.m_iStock = LF_StoreRules.ClampStock(stock, line.m_iMax);
 		Sync(true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Test seam: the store as a fresh world builds it: no copy on the shelf, each line at its start
+	//! stock, not yet filled and the restock clock not started.
+	void ResetToFresh()
+	{
+		RemoveAllShelfItems();
+		BuildState();
+		m_bFilled = false;
+		m_fLastRestockMs = 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True once the first fill ran.
+	bool IsFilled()
+	{
+		return m_bFilled;
 	}
 
 	//------------------------------------------------------------------------------------------------

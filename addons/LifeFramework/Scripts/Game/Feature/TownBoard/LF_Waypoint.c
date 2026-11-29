@@ -246,17 +246,27 @@ class LF_WaypointHud
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Client: the local character is downed or dead (the death panel is up or about to be).
+	//! Pure: one rule for the body states that hide the marker and the objective line (#5228).
+	static bool HideForBody(bool downedOrDead, bool cuffed, bool escorted)
+	{
+		return downedOrDead || cuffed || escorted;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client: the local character is downed, dead, cuffed or being escorted to the cell (#5201, #5228).
 	static bool OwnerDownOrDead(IEntity character)
 	{
 		if (!character)
 			return false;
 
-		if (LF_Downed.IsDowned(character))
-			return true;
+		bool downedOrDead = LF_Downed.IsDowned(character);
+		if (!downedOrDead)
+		{
+			DamageManagerComponent damage = DamageManagerComponent.Cast(character.FindComponent(DamageManagerComponent));
+			downedOrDead = damage && damage.GetState() == EDamageState.DESTROYED;
+		}
 
-		DamageManagerComponent damage = DamageManagerComponent.Cast(character.FindComponent(DamageManagerComponent));
-		return damage && damage.GetState() == EDamageState.DESTROYED;
+		return HideForBody(downedOrDead, LF_Restraint.IsRestrained(character), LF_JailEscort.IsEscorted(LF_Utils.GetPlayerUid(character)));
 	}
 
 	//------------------------------------------------------------------------------------------------
