@@ -170,6 +170,22 @@ GenericEntity Fit_highstone_mine_mine_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Si
  coords 4959 113.859 8460
  angleY 180
 }
+GenericEntity Fit_highstone_mine_mine_supply_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 4963.5 113.985 8460.5
+ angleY 180
+}
+GenericEntity Fit_highstone_mine_mine_supply_till : "{E3FCCFB7C6EA8356}Prefabs/Props/Commercial/LF_MinersSupplyTill_Mine.et" {
+ components {
+  LF_PlaceComponent "{4FEB877C9AB64DA5}" {
+   m_sId "highstone.mine-supply"
+  }
+  LF_ShopComponent "{4A229B0563651D3D}" {
+   m_sOutletId "miners_supply_mine"
+  }
+ }
+ coords 4963.5 115.024 8460.5
+ angleY 180
+}
 GenericEntity Fit_highstone_mine_mine_ore_field {
  components {
   LF_PlaceComponent "{7D3E2A91C05B48F6}" {
