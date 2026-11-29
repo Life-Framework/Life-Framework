@@ -49,8 +49,9 @@ class LF_Test_HouseRegistryPersist : LF_Test
 			ctx.EqualStr(E2E_OWNER, restored.m_sOwnerKey, "the house keeps its owner after the restart");
 		}
 
-		// The row is this test's own; it is not saved again.
-		LF_Houses.ApplyAll(null);
+		// The row is this test's own; it is not saved again. Only this row goes: the next restart check of the
+		// book (LF_Test_HouseUnlockPersist, #5369) still reads its own.
+		LF_Test_HouseUnlockPersist.ForgetRow(E2E_HOUSE);
 		return;
 #endif
 
