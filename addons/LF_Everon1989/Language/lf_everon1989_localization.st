@@ -524,6 +524,11 @@ StringTable {
      Target_en_us "Harbor crates"
      Comment "Contract tracker title (#2709): the harbour master's early crates run (LF-ContractTracker_Title_<contractId>)."
     }
+    CustomStringTableItem "{1412E8B443AD45C9}" {
+     Id "LF-CrewRob_HandsUp"
+     Target_en_us "Hands where I can see them!"
+     Comment "Everon pack crew job (#5219): what the holder shouts at the fuel station clerk when the crew job starts."
+    }
     CustomStringTableItem "{3794F00000000008}" {
      Id "LF-Dialogue_AnniversaryMayor_Bye"
      Target_en_us "Till the day, then."
@@ -5493,6 +5498,16 @@ StringTable {
      Id "LF-Org_LedgerTitle"
      Target_en_us "{Org} Register - 1989 ledger"
      Comment "Registry ledger page title."
+    }
+    CustomStringTableItem "{CC950B1D4F03DDDD}" {
+     Id "LF-OutpostStock_Carton"
+     Target_en_us "Cigarette carton"
+     Comment "Item name on the south outpost crate's Buy action: smuggled goods (SO-3, #5251)."
+    }
+    CustomStringTableItem "{F8AF7A10ECEC91F7}" {
+     Id "LF-OutpostStock_Jeans"
+     Target_en_us "Smuggled jeans"
+     Comment "Item name on the south outpost crate's Buy action: smuggled goods (SO-3, #5251)."
     }
     CustomStringTableItem "{D1027E2373FE808E}" {
      Id "LF-Outpost_Buyer_Name"

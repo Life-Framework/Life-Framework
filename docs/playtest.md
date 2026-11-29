@@ -319,3 +319,4 @@ sentence that names a place makes it a prompt.
 - Marked notes (salmon-tinted cash): drop laundered marked notes next to a cash stack; `tools\cli look item Prefabs/Items/Money/LF_MarkedCash.et`.
 
 - Waypoint hide (#5228): a cop cuffs a new player who has not met the clerk; no marker and no objective line until released.
+- Harness `hurt <playerId> fall` and `cash <playerId> <amount>` (#5232): in any harness session `node agent-box/harness.mjs hurt 1 fall` downs the player with no downer (a medic can then treat them) and `cash 1 500` fills the wallet; no world setup. Proof: `LF_Test_HarnessHurtVerb`.

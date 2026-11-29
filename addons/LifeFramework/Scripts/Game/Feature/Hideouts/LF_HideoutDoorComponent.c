@@ -98,6 +98,9 @@ class LF_HideoutDoorComponent : ScriptComponent
 	[Attribute("0", UIWidgets.CheckBox, desc: "A hideout an organization can lease at the desk as its base. Any number per map; the first is where contraband starts from.")]
 	protected bool m_bOrganizationHideout;
 
+	[Attribute("0", UIWidgets.ComboBox, desc: "The one perk this base site offers its lessee (#5291). Read only on a door marked as an organization hideout; never saved.", enums: ParamEnumArray.FromEnum(LF_EHideoutPerk))]
+	protected LF_EHideoutPerk m_ePerk;
+
 	//! Name of the owning organization: written by the server (LF_Hideout.PushLock), read by clients.
 	[RplProp()]
 	protected string m_sOwnerName;
@@ -108,7 +111,16 @@ class LF_HideoutDoorComponent : ScriptComponent
 		super.OnPostInit(owner);
 		LF_Hideout.BindDoor(GetHideoutId(), owner);
 		if (m_bOrganizationHideout)
-			LF_Hideout.MarkBaseDoor(GetHideoutId(), owner);
+			LF_Hideout.MarkBaseDoor(GetHideoutId(), owner, m_ePerk);
+		else if (m_ePerk != LF_EHideoutPerk.NONE)
+			LF_Debug.Warn("Hideout", string.Format("perk %1 on hideout %2 ignored: the door is not an organization hideout", typename.EnumToString(LF_EHideoutPerk, m_ePerk), GetHideoutId()));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The perk attribute; LF_HideoutRegistry.PerkOf is the answer for a site.
+	LF_EHideoutPerk GetPerk()
+	{
+		return m_ePerk;
 	}
 
 	//------------------------------------------------------------------------------------------------
