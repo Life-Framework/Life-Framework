@@ -43,7 +43,67 @@ class LF_CrewRobConfig
 			s_Config = new LF_CrewRobConfig();
 		}
 
+		s_Config.ApplyLayers();
 		return s_Config;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Drops the cached table so the next Get() loads and layers it again.
+	static void Reload()
+	{
+		s_Config = null;
+		s_bLoadAttempted = false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Puts each pack overlay of this class (the mission header's m_aLF_ConfigOverlays, in load order)
+	//! over this instance, which holds the core `.conf`. An overlay sets only the fields it writes; a
+	//! field it leaves out keeps the core (or an earlier pack's) value. No pack: the core file alone.
+	void ApplyLayers()
+	{
+		array<ref Resource> resources = {};
+		array<ResourceName> names = {};
+		LF_ConfigOverlay.LoadPackOverlays(CONFIG_PATH, LF_CrewRobConfig, "crewRob", resources, names);
+		foreach (int i, Resource resource : resources)
+		{
+			int changed = ApplyPackContainer(resource.GetResource().ToBaseContainer());
+			LF_Debug.Info(FEATURE, string.Format("crew robbery: pack overlay %1 set %2 fields", names[i], changed));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Applies the fields one overlay container writes directly. \return How many it set.
+	int ApplyPackContainer(notnull BaseContainer root)
+	{
+		int changed;
+		if (root.IsVariableSetDirectly("m_iMinCrew") && root.Get("m_iMinCrew", m_iMinCrew))
+			changed++;
+		if (root.IsVariableSetDirectly("m_iTakePerSecond") && root.Get("m_iTakePerSecond", m_iTakePerSecond))
+			changed++;
+		if (root.IsVariableSetDirectly("m_iTakeCap") && root.Get("m_iTakeCap", m_iTakeCap))
+			changed++;
+		if (root.IsVariableSetDirectly("m_fResponseWindowSeconds") && root.Get("m_fResponseWindowSeconds", m_fResponseWindowSeconds))
+			changed++;
+		if (root.IsVariableSetDirectly("m_fIdleTimeoutSeconds") && root.Get("m_fIdleTimeoutSeconds", m_fIdleTimeoutSeconds))
+			changed++;
+
+		return changed;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! World end drops the cached table: the pack overlays depend on the mission header, so a grid play
+//! and then an Everon play in one Workbench session must not keep the first world's values.
+class LF_CrewRobConfig_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_CrewRobConfig";
+	}
+
+	override void Apply()
+	{
+		LF_CrewRobConfig.Reload();
 	}
 }
 
