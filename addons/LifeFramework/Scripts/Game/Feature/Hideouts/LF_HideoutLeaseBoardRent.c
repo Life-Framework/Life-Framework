@@ -1,0 +1,372 @@
+// LF_HideoutLeaseBoardRent.c - hideout rent (#5293, HO-2; plan docs/roadmap/next-release-0.4.0.md, D4).
+// A base lease costs LF_OrgConfig.HideoutRentPerDay() a day from the gang fund. The first day is taken
+// when the lease is signed (board or desk: LF_OrgHideoutLease.Lease); every day after that the rent
+// sweep takes the next one. A fund short of the rent counts one unpaid day and takes nothing; a later
+// paid day clears the count; LF_OrgConfig.HideoutRentUnpaidDays() unpaid days in a row release the
+// hideout (LF_Hideout.Release, reason "rent"). Captured sites (#2816) pay no rent: only a desk or board
+// lease starts a rent row. Saved in the "hideout_rent" section.
+//------------------------------------------------------------------------------------------------
+
+//------------------------------------------------------------------------------------------------
+//! One rented hideout: who pays, until when the rent is paid, and how many days in a row went unpaid.
+class LF_HideoutRentState : Managed
+{
+	string m_sHideoutId;
+	string m_sOrgId;
+	//! Unix second the paid time runs out; the sweep takes the next day's rent at or after it.
+	int m_iPaidUntil;
+	int m_iUnpaidDays;
+}
+
+//------------------------------------------------------------------------------------------------
+//! Saved form of LF_HideoutRentState (section "hideout_rent").
+class LF_HideoutRentRow : Managed
+{
+	static const int ROW_VERSION = 1;
+
+	int m_iVersion;
+	string m_sHideoutId;
+	string m_sOrgId;
+	int m_iPaidUntil;
+	int m_iUnpaidDays;
+
+	//------------------------------------------------------------------------------------------------
+	static LF_HideoutRentRow Create(string hideoutId, string orgId, int paidUntil, int unpaidDays)
+	{
+		LF_HideoutRentRow row = new LF_HideoutRentRow();
+		row.m_iVersion = ROW_VERSION;
+		row.m_sHideoutId = hideoutId;
+		row.m_sOrgId = orgId;
+		row.m_iPaidUntil = paidUntil;
+		row.m_iUnpaidDays = unpaidDays;
+		return row;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+class LF_HideoutRent
+{
+	static const string FEATURE = "HideoutRent";
+	//! The LF_Hideout.Release reason (and LF_OnHideoutReleased.m_sReason) of a lease lost to unpaid rent.
+	static const string REASON_RENT = "rent";
+	static const int DAY_SECONDS = 86400;	// lf-fixed: seconds in a day
+	static const int SWEEP_MS = 300000;	// lf-fixed: sweep period of the rent check, not a balance knob
+
+	protected static ref map<string, ref LF_HideoutRentState> s_mRent;
+	protected static bool s_bScheduled;
+
+	//------------------------------------------------------------------------------------------------
+	static void ResetStatics()
+	{
+		CancelSweep();
+		s_mRent = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static map<string, ref LF_HideoutRentState> Rent()
+	{
+		if (!s_mRent)
+			s_mRent = new map<string, ref LF_HideoutRentState>();
+
+		return s_mRent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The rent row of a hideout, or null when nobody pays rent on it.
+	static LF_HideoutRentState Find(string hideoutId)
+	{
+		if (!s_mRent || hideoutId.IsEmpty())
+			return null;
+
+		return s_mRent.Get(hideoutId);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: takes the first day's rent from the fund before a lease is signed.
+	//! \return The amount taken (0 when rent is off), or -1 when the fund is short (nothing is taken).
+	static int TakeFirstDay(notnull LF_Organization org, string hideoutId)
+	{
+		int rent = LF_OrgConfig.HideoutRentPerDay();
+		if (rent <= 0)
+			return 0;
+
+		if (!org.Debit(rent))
+		{
+			LF_Debug.Info(FEATURE, string.Format("lease refused: fund %1 of %2 is short of the first day's rent %3 for %4", org.GetFund(), org.GetId(), rent, hideoutId));
+			return -1;
+		}
+
+		return rent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the lease is signed and the first day is paid; the next rent is due a day after `now`.
+	static void Start(string hideoutId, string orgId, int now)
+	{
+		if (hideoutId.IsEmpty() || orgId.IsEmpty())
+			return;
+
+		LF_HideoutRentState state = new LF_HideoutRentState();
+		state.m_sHideoutId = hideoutId;
+		state.m_sOrgId = orgId;
+		state.m_iPaidUntil = now + DAY_SECONDS;
+		state.m_iUnpaidDays = 0;
+		Rent().Set(hideoutId, state);
+		ScheduleSweep();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: one pass over the rented hideouts. A row whose lease is gone (given up, lapsed, captured,
+	//! organization emptied) is dropped. A row whose paid time ran out pays one day from the fund or counts
+	//! one unpaid day; the unpaid limit releases the hideout. Never charges for more than one day a pass,
+	//! and a day missed while the server was down is not charged afterwards.
+	//! \param nowUnix Unix seconds to judge by; 0 reads the clock.
+	//! \return How many hideouts the pass released.
+	static int Sweep(int nowUnix = 0)
+	{
+		if (!Replication.IsServer() || !s_mRent)
+			return 0;
+
+		// A server that switched hideouts off keeps its leases as saved (#1075).
+		if (!LF_Systems.IsEnabled(LF_Hideout.SYSTEM))
+			return 0;
+
+		int now = nowUnix;
+		if (now <= 0)
+			now = System.GetUnixTime();
+
+		int rent = LF_OrgConfig.HideoutRentPerDay();
+		int limit = LF_OrgConfig.HideoutRentUnpaidDays();
+		array<string> gone = {};
+		array<string> evicted = {};
+		foreach (string hideoutId, LF_HideoutRentState state : s_mRent)
+		{
+			// A lease that ended, or a site now held as captured ground (which pays no rent), drops its row.
+			if (!state || LF_Hideout.GetOwner(hideoutId) != state.m_sOrgId || LF_Hideout.IsCaptured(hideoutId))
+			{
+				gone.Insert(hideoutId);
+				continue;
+			}
+
+			if (now < state.m_iPaidUntil)
+				continue;
+
+			LF_Organization org = LF_OrganizationManager.Get(state.m_sOrgId);
+			if (!org)
+			{
+				gone.Insert(hideoutId);
+				continue;
+			}
+
+			state.m_iPaidUntil = state.m_iPaidUntil + DAY_SECONDS;
+			if (state.m_iPaidUntil <= now)
+				state.m_iPaidUntil = now + DAY_SECONDS;
+
+			if (rent <= 0 || org.Debit(rent))
+			{
+				state.m_iUnpaidDays = 0;
+				LF_Debug.Info(FEATURE, string.Format("rent paid hideout=%1 org=%2 amount=%3 fund=%4", hideoutId, org.GetId(), rent, org.GetFund()));
+				continue;
+			}
+
+			state.m_iUnpaidDays++;
+			LF_Debug.Warn(FEATURE, string.Format("rent unpaid hideout=%1 org=%2 fund=%3 rent=%4 unpaid=%5 of %6", hideoutId, org.GetId(), org.GetFund(), rent, state.m_iUnpaidDays, limit));
+			if (limit > 0 && state.m_iUnpaidDays >= limit)
+				evicted.Insert(hideoutId);
+		}
+
+		foreach (string goneId : gone)
+		{
+			s_mRent.Remove(goneId);
+		}
+
+		int released;
+		foreach (string evictedId : evicted)
+		{
+			LF_HideoutRentState lost = s_mRent.Get(evictedId);
+			s_mRent.Remove(evictedId);
+			if (!LF_Hideout.Release(evictedId, REASON_RENT))
+				continue;
+
+			released++;
+			if (lost)
+				LF_Debug.Warn(FEATURE, string.Format("rent eviction hideout=%1 org=%2 after %3 unpaid days", evictedId, lost.m_sOrgId, lost.m_iUnpaidDays));
+		}
+
+		return released;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void ScheduleSweep()
+	{
+		if (s_bScheduled || !Replication.IsServer() || !GetGame() || !GetGame().GetCallqueue())
+			return;
+
+		s_bScheduled = true;
+		GetGame().GetCallqueue().CallLater(SweepTick, SWEEP_MS, false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void CancelSweep()
+	{
+		if (s_bScheduled && GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(SweepTick);
+
+		s_bScheduled = false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The timed sweep: one pass, then it queues itself again while any hideout pays rent.
+	protected static void SweepTick()
+	{
+		s_bScheduled = false;
+		Sweep();
+		if (s_mRent && !s_mRent.IsEmpty())
+			ScheduleSweep();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The "hideout_rent" rows, one per rented hideout.
+	static array<ref LF_HideoutRentRow> ExportAll()
+	{
+		array<ref LF_HideoutRentRow> rows = new array<ref LF_HideoutRentRow>();
+		if (!s_mRent)
+			return rows;
+
+		foreach (string hideoutId, LF_HideoutRentState state : s_mRent)
+		{
+			if (state)
+				rows.Insert(LF_HideoutRentRow.Create(hideoutId, state.m_sOrgId, state.m_iPaidUntil, state.m_iUnpaidDays));
+		}
+
+		return rows;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Replaces the rent table with saved rows (a second load ends in the same state). A row with no
+	//! hideout or organization is skipped. Null clears the table.
+	//! \return Rows applied.
+	static int ApplyAll(array<ref LF_HideoutRentRow> rows)
+	{
+		CancelSweep();
+		s_mRent = new map<string, ref LF_HideoutRentState>();
+		if (!rows)
+			return 0;
+
+		int applied;
+		foreach (LF_HideoutRentRow row : rows)
+		{
+			if (!row || row.m_sHideoutId.IsEmpty() || row.m_sOrgId.IsEmpty())
+			{
+				LF_Debug.Warn(FEATURE, "a saved rent row has no hideout or organization; skipped");
+				continue;
+			}
+
+			LF_HideoutRentState state = new LF_HideoutRentState();
+			state.m_sHideoutId = row.m_sHideoutId;
+			state.m_sOrgId = row.m_sOrgId;
+			state.m_iPaidUntil = row.m_iPaidUntil;
+			state.m_iUnpaidDays = LF_Utils.MaxInt(0, row.m_iUnpaidDays);
+			s_mRent.Set(row.m_sHideoutId, state);
+			applied++;
+		}
+
+		if (applied > 0)
+			ScheduleSweep();
+
+		return applied;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Gives every base lease the hideout table holds with no rent row one, its next rent due a day after
+	//! `now` (a save from before rent). A row already there is kept, so a second call adds nothing; a row
+	//! whose lease is gone goes with the next sweep. Captured sites pay none.
+	//! \return Rows seeded.
+	static int SeedBaseLeases(int now)
+	{
+		int seeded;
+		array<ref LF_HideoutRecord> records = LF_Hideout.ExportAll();
+		foreach (LF_HideoutRecord record : records)
+		{
+			if (!record || record.m_sOrganizationId.IsEmpty() || LF_Hideout.IsCaptured(record.m_sHideoutId))
+				continue;
+
+			LF_HideoutRentState held = Find(record.m_sHideoutId);
+			if (held && held.m_sOrgId == record.m_sOrganizationId)
+				continue;
+
+			Start(record.m_sHideoutId, record.m_sOrganizationId, now);
+			seeded++;
+		}
+
+		return seeded;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Save section "hideout_rent" (#5293): paid-until time and unpaid days of every rented hideout.
+class LF_HideoutRentSavePayload : LF_SavePayload
+{
+	static const string NAME = "hideout_rent";
+
+	//------------------------------------------------------------------------------------------------
+	override string Name()
+	{
+		return NAME;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override int Version()
+	{
+		return 1;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteSection(notnull SaveContext context)
+	{
+		array<ref LF_HideoutRentRow> rows = LF_HideoutRent.ExportAll();
+		context.WriteValue("rows", rows);
+		LF_Debug.Log("Persistence", string.Format("saved %1 hideout rent row(s)", rows.Count()));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool ReadSection(notnull LoadContext context, int savedVersion)
+	{
+		array<ref LF_HideoutRentRow> rows = new array<ref LF_HideoutRentRow>();
+		if (!context.ReadValue("rows", rows))
+		{
+			// Never leave the leases free for good: every base lease starts paying a day from now.
+			LF_HideoutRent.ApplyAll(null);
+			int seeded = LF_HideoutRent.SeedBaseLeases(System.GetUnixTime());
+			LF_Debug.Warn(LF_HideoutRent.FEATURE, string.Format("hideout rent failed to read; %1 base lease(s) start paying a day from now", seeded));
+			return false;
+		}
+
+		int applied = LF_HideoutRent.ApplyAll(rows);
+		LF_Debug.Info("Persistence", string.Format("loaded %1 of %2 hideout rent row(s)", applied, rows.Count()));
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A save from before rent: every base lease it holds starts paying, its first day free from the load.
+	override void OnAbsent()
+	{
+		int seeded = LF_HideoutRent.SeedBaseLeases(System.GetUnixTime());
+		LF_Debug.Info(LF_HideoutRent.FEATURE, string.Format("save has no hideout rent; %1 saved base lease(s) start paying a day from now", seeded));
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! World-end reset of LF_HideoutRent's statics (LF_StaticReset finds it by reflection).
+class LF_HideoutRent_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_HideoutRent";
+	}
+
+	override void Apply()
+	{
+		LF_HideoutRent.ResetStatics();
+	}
+}

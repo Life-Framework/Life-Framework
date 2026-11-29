@@ -137,6 +137,8 @@ Two **contested sites** (a hideout on the hilltop mast and the farm compound) ar
 
 Recruit face to face. Look at a player with no organization and pick **Invite to <name>** from the action list. They look back at you and pick **Join <name>** or **Decline <name>**; an offer lapses after 2 minutes. A leader looking at a member picks **Remove from <name>**. Nobody can remove the founder.
 
+A crew's own hideout costs **$300 a day** from the crew's fund. Leasing it (at the registry desk, or at the lease board inside the hideout: **Lease for $300 a day**) takes the first day at once and needs a rank that can buy; after that the rent comes out of the fund every 24 real hours. If the fund cannot pay, that day goes unpaid; two unpaid days in a row and the crew loses the hideout. **Read the lease** on the board shows who holds it, how many hours are paid and the unpaid days. **Give up the lease** hands it back.
+
 A new recruit is a **prospect** for the first 48 hours (real time, restarts included): they ride with the crew and use the gang radio, but cannot take money from the fund or open the stash. A leader can promote them early.
 
 A **gang radio** keeps the crew on its own channel. Carry one and pick **Tune to gang channel** from its action list: your crew hears you and nobody else does, even on the same frequency. When someone leaves or is removed, the channel changes and the radios of members who are online follow it; if you were away, or after a server restart, pick **Tune to gang channel** again.
