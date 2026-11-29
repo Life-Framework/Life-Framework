@@ -6745,6 +6745,186 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Fishing"
      Comment "Toast title for every fishing message (#2930)."
     }
+    CustomStringTableItem "{59C64C607C00A49B}" {
+     Id "LF-FlightDesk_Action"
+     Target_en_us "Book pilot check ({currency:sym}750)"
+     Comment "Scroll action at the flight school desk (#5341). $750 is LF_FlightCheck.FEE (D7)."
+    }
+    CustomStringTableItem "{5768FAF249D4ED5F}" {
+     Id "LF-FlightDesk_AlreadyBooked"
+     Target_en_us "Your pilot check is already booked. Finish the written sheet."
+     Comment "Flight desk: a second visit while a check is open (#5341)."
+    }
+    CustomStringTableItem "{74DCFC5625449B25}" {
+     Id "LF-FlightDesk_AlreadyHeld"
+     Target_en_us "You already hold a pilot license."
+     Comment "Flight desk refusal: the player holds the pilot license (#5341)."
+    }
+    CustomStringTableItem "{B0E7C634F3072F2C}" {
+     Id "LF-FlightDesk_Booked"
+     Target_en_us "Booked. {currency:sym}750 paid, not refunded. Fill in the written sheet."
+     Comment "Flight desk: the check is booked and the written sheet opens (#5341)."
+    }
+    CustomStringTableItem "{354DDC179046F469}" {
+     Id "LF-FlightDesk_Failed"
+     Target_en_us "The desk could not book your check. Try again."
+     Comment "Flight desk: the booking failed on the server (#5341)."
+    }
+    CustomStringTableItem "{4C780E54A825D4E5}" {
+     Id "LF-FlightDesk_NoCash"
+     Target_en_us "Refused: the pilot check costs {currency:sym}750 in carried cash."
+     Comment "Flight desk refusal: not enough carried cash (#5341)."
+    }
+    CustomStringTableItem "{05B87FD2C5277D1F}" {
+     Id "LF-FlightDesk_NoRun"
+     Target_en_us "You have no pilot check booked. Book one at the desk."
+     Comment "Flight desk: a sheet or gate arrived with no booking (#5341)."
+    }
+    CustomStringTableItem "{0CE0D2574E183AD0}" {
+     Id "LF-FlightDesk_Seized"
+     Target_en_us "Refused: your pilot license is seized."
+     Comment "Flight desk refusal: the pilot license is banned (#5341)."
+    }
+    CustomStringTableItem "{D4577BBEB732A92D}" {
+     Id "LF-FlightDesk_SheetPassed"
+     Target_en_us "Written sheet passed. The check flight is open: fly the four gates in order."
+     Comment "Flight desk: every answer was right, the check flight starts (#5341)."
+    }
+    CustomStringTableItem "{1442ACA5DDD00E23}" {
+     Id "LF-FlightDesk_SheetWrong"
+     Target_en_us "Question %1 is wrong. The fee is not refunded. Book the check again."
+     Comment "Flight desk: the sheet failed; %1 = the question number, one based (#5341)."
+    }
+    CustomStringTableItem "{C94E2D7B2333EF9B}" {
+     Id "LF-FlightDesk_Title"
+     Target_en_us "Flight school"
+     Comment "Notification title for every flight school desk answer (#5341)."
+    }
+    CustomStringTableItem "{553CE62DDDDDAA60}" {
+     Id "LF-FlightDesk_Wanted"
+     Target_en_us "Refused: you're wanted by the {police}."
+     Comment "Flight desk refusal: the player's wanted level is above zero (#5341)."
+    }
+    CustomStringTableItem "{C4A0135DF3AEA971}" {
+     Id "LF-FlightSheet_Close"
+     Target_en_us "Close"
+     Comment "Written sheet close button (#5341)."
+    }
+    CustomStringTableItem "{7963A6B103DED5A1}" {
+     Id "LF-FlightSheet_Intro"
+     Target_en_us "Answer all five questions."
+     Comment "Written sheet: first line before the question loads (#5341)."
+    }
+    CustomStringTableItem "{2D1FF0B6F62DBF65}" {
+     Id "LF-FlightSheet_Progress"
+     Target_en_us "Question %1 of %2"
+     Comment "Written sheet progress line (#5341). %1 = this question, %2 = the count."
+    }
+    CustomStringTableItem "{71CF34004FE07EC4}" {
+     Id "LF-FlightSheet_Q1"
+     Target_en_us "What do you check before you lift off?"
+     Comment "Written sheet question 1 (#5341)."
+    }
+    CustomStringTableItem "{E57D7A923CB332DB}" {
+     Id "LF-FlightSheet_Q1_1"
+     Target_en_us "Where the nearest bar is"
+     Comment "Written sheet question 1, choice 1."
+    }
+    CustomStringTableItem "{68F6B155938589A8}" {
+     Id "LF-FlightSheet_Q1_2"
+     Target_en_us "Fuel, clear space around the rotors and the weather"
+     Comment "Written sheet question 1, choice 2 (right)."
+    }
+    CustomStringTableItem "{44EAAC1311D31976}" {
+     Id "LF-FlightSheet_Q1_3"
+     Target_en_us "The paint on the tail"
+     Comment "Written sheet question 1, choice 3."
+    }
+    CustomStringTableItem "{84540BA910184726}" {
+     Id "LF-FlightSheet_Q2"
+     Target_en_us "The engine fails over open ground. What do you do first?"
+     Comment "Written sheet question 2 (#5341)."
+    }
+    CustomStringTableItem "{72ABAFB1BC394EDB}" {
+     Id "LF-FlightSheet_Q2_1"
+     Target_en_us "Lower the collective and glide to a clear spot"
+     Comment "Written sheet question 2, choice 1 (right)."
+    }
+    CustomStringTableItem "{0FA6D3E74E7D1AED}" {
+     Id "LF-FlightSheet_Q2_2"
+     Target_en_us "Pull the collective up hard"
+     Comment "Written sheet question 2, choice 2."
+    }
+    CustomStringTableItem "{864F44AC28F1560F}" {
+     Id "LF-FlightSheet_Q2_3"
+     Target_en_us "Switch off the radio"
+     Comment "Written sheet question 2, choice 3."
+    }
+    CustomStringTableItem "{EE0494CBBBCB20CC}" {
+     Id "LF-FlightSheet_Q3"
+     Target_en_us "Where may you set a helicopter down?"
+     Comment "Written sheet question 3 (#5341)."
+    }
+    CustomStringTableItem "{2B6CC3DA5398EB05}" {
+     Id "LF-FlightSheet_Q3_1"
+     Target_en_us "On a road with traffic on it"
+     Comment "Written sheet question 3, choice 1."
+    }
+    CustomStringTableItem "{EA161CF3B5F004F5}" {
+     Id "LF-FlightSheet_Q3_2"
+     Target_en_us "On any rooftop you like"
+     Comment "Written sheet question 3, choice 2."
+    }
+    CustomStringTableItem "{2EFA58EFC4529D3C}" {
+     Id "LF-FlightSheet_Q3_3"
+     Target_en_us "On a clear, open pad away from people and wires"
+     Comment "Written sheet question 3, choice 3 (right)."
+    }
+    CustomStringTableItem "{DD82B5E77DFCDB9C}" {
+     Id "LF-FlightSheet_Q4"
+     Target_en_us "You fail the check. What happens to the {currency:sym}750 fee?"
+     Comment "Written sheet question 4 (#5341)."
+    }
+    CustomStringTableItem "{629C24670571654C}" {
+     Id "LF-FlightSheet_Q4_1"
+     Target_en_us "It is refunded at the desk"
+     Comment "Written sheet question 4, choice 1."
+    }
+    CustomStringTableItem "{BE791D27082FD7FE}" {
+     Id "LF-FlightSheet_Q4_2"
+     Target_en_us "It is not refunded; you pay again to book"
+     Comment "Written sheet question 4, choice 2 (right)."
+    }
+    CustomStringTableItem "{6F6A894504815CE3}" {
+     Id "LF-FlightSheet_Q4_3"
+     Target_en_us "It is doubled next time"
+     Comment "Written sheet question 4, choice 3."
+    }
+    CustomStringTableItem "{4A4242A0130B03CB}" {
+     Id "LF-FlightSheet_Q5"
+     Target_en_us "In what order do you fly the check?"
+     Comment "Written sheet question 5 (#5341)."
+    }
+    CustomStringTableItem "{8AEA77625135186F}" {
+     Id "LF-FlightSheet_Q5_1"
+     Target_en_us "Lift off, hover at the first marker, cross the second, land on the pad"
+     Comment "Written sheet question 5, choice 1 (right)."
+    }
+    CustomStringTableItem "{B5A1192FC8C5EA15}" {
+     Id "LF-FlightSheet_Q5_2"
+     Target_en_us "Land on the pad first, then lift off and hover"
+     Comment "Written sheet question 5, choice 2."
+    }
+    CustomStringTableItem "{E0277417FD12659D}" {
+     Id "LF-FlightSheet_Q5_3"
+     Target_en_us "Cross the second marker before you lift off"
+     Comment "Written sheet question 5, choice 3."
+    }
+    CustomStringTableItem "{655E153E73594905}" {
+     Id "LF-FlightSheet_Title"
+     Target_en_us "Pilot license: written sheet"
+     Comment "Written sheet heading (#5341)."
+    }
     CustomStringTableItem "{FA4E9EE301A756F1}" {
      Id "LF-Fruit_Apples"
      Target_en_us "apples"
