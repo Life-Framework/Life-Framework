@@ -1,0 +1,42 @@
+GenericEntity : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
+ ID "62647DBF06AA5781"
+ components {
+  RplComponent "{B21ECF5E156E7CDD}" {
+   Enabled 1
+  }
+  LF_HideoutGarageComponent "{9282BA4B706CB378}" {
+   m_sHideoutId "farm_compound"
+   m_sPadId "farm_compound_shed"
+  }
+  LF_VehicleSpawnPointComponent "{6DB1E02380F559EA}" {
+   m_sShopId "farm_compound_shed"
+   m_vOffset 0 0 3.5
+   m_iSlots 1
+  }
+  ActionsManagerComponent "{93234FB382A6176D}" {
+   ActionContexts {
+    UserActionContext "{32EC4E52B029D50A}" {
+     ContextName "LF_HideoutGarage"
+     Position PointInfo "{377F71D63A920C15}" {
+      Offset 0 1.079 0
+     }
+     Radius 3
+    }
+   }
+   additionalActions {
+    LF_HideoutGarageAction "{8190B0B71E8F4C4D}" {
+     ParentContextList {
+      "LF_HideoutGarage"
+     }
+     m_eRow 0
+    }
+    LF_HideoutGarageAction "{D6BC57DCD602DC53}" {
+     ParentContextList {
+      "LF_HideoutGarage"
+     }
+     m_eRow 1
+    }
+   }
+  }
+ }
+}
