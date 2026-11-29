@@ -1,0 +1,57 @@
+GenericEntity : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
+ ID "AA11D5FF59607C00"
+ components {
+  RplComponent "{5236200FECB785D1}" {
+   Enabled 1
+  }
+  LF_ChainStationComponent "{91402D6AE2533119}" {
+   m_sChainId "tobacco"
+   m_sStepId "press"
+  }
+  LF_HideoutMachineComponent "{9EDE2C2CAFE4404F}" {
+  }
+  ActionsManagerComponent "{6BBCAFC1356C951B}" {
+   ActionContexts {
+    UserActionContext "{43EA717514C3E1DD}" {
+     ContextName "LF_ChainStation"
+     Position PointInfo "{191837EF55F9E0E3}" {
+      Offset 0 1.079 0
+     }
+     Radius 1.6
+    }
+   }
+   additionalActions {
+    LF_ChainStationAction "{A6F0A84741579F2D}" {
+     ParentContextList {
+      "LF_ChainStation"
+     }
+     UIInfo UIInfo "{908383BDF6820669}" {
+      Name "#LF-Chain_Load"
+     }
+     Duration 1
+     m_eMode LOAD
+    }
+    LF_ChainStationAction "{E54953EFE2C73BC2}" {
+     ParentContextList {
+      "LF_ChainStation"
+     }
+     UIInfo UIInfo "{DF9E9136E7F7C457}" {
+      Name "#LF-Chain_Work_Fresh"
+     }
+     Duration 2
+     m_eMode WORK
+    }
+    LF_ChainStationAction "{383A7AD3B41642A3}" {
+     ParentContextList {
+      "LF_ChainStation"
+     }
+     UIInfo UIInfo "{56147F3857EFC26E}" {
+      Name "#LF-Chain_Collect"
+     }
+     Duration 1
+     m_eMode COLLECT
+    }
+   }
+  }
+ }
+}

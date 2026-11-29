@@ -1,0 +1,97 @@
+// Grid cell c31r1 for slice-ho-8: written by tools\cli grid place (docs/architecture/world-zones.md). Debug zone: low look bar.
+SCR_DestructibleEntity Grid_slice_ho_8_Fence_1 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 395 0 35
+}
+SCR_DestructibleEntity Grid_slice_ho_8_Fence_2 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 400 0 35
+}
+SCR_DestructibleEntity Grid_slice_ho_8_Fence_3 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 405 0 35
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_ho_8_Fence_4 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 405 0 40
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_ho_8_Fence_5 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 405 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_ho_8_Fence_6 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 400 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_ho_8_Fence_7 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 395 0 45
+ angleY 90
+}
+GenericEntity Grid_slice_ho_8_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-ho-8"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 394.2 0.505 35.6
+ angleY -90
+}
+GenericEntity Grid_slice_ho_8_Spawn {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "GridCell"
+   m_sId "slice-ho-8"
+  }
+ }
+ coords 394.3 0 37.5
+ angleY 90
+}
+GenericEntity Grid_slice_ho_8_R0_1 : "{86E0A6D3358E7CA6}Prefabs/Hideouts/StillBarnPress.et" {
+ coords 402.571 0 37.002
+ angleY -90
+}
+GenericEntity Grid_slice_ho_8_R0_2 : "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et" {
+ coords 402.501 0.001 40
+ angleY -90
+}
+GenericEntity Grid_slice_ho_8_R0_3 : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
+ coords 402.45 0.36 43.028
+ angleY -90
+}
+GenericEntity Grid_slice_ho_8_R1_1 : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
+ coords 399.998 0.001 36.997
+ angleY -90
+}
+GenericEntity Grid_slice_ho_8_R1_2 : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 400 0.004 39.999
+ angleY -90
+}
+GenericEntity Grid_slice_ho_8_R1_3 : "{FA81E4DDBA1189AF}Prefabs/Props/Furniture/LampInterior_01.et" {
+ coords 400.006 0.004 43
+ angleY -90
+}
+SCR_DestructibleEntity Grid_slice_ho_8_Wall_1 : "{CC36B46D4FFB82EE}Prefabs/Structures/Walls/Brick/BrickWallOld_01/BrickWallOld_01_4m_A.et" {
+ coords 404.599 0 40.292
+ angleY 90
+}
+SCR_DestructibleEntity Grid_slice_ho_8_Wall_2 : "{CC36B46D4FFB82EE}Prefabs/Structures/Walls/Brick/BrickWallOld_01/BrickWallOld_01_4m_A.et" {
+ coords 404.599 0 44.292
+ angleY 90
+}
+GenericEntity Grid_slice_ho_8_Board : "{6E0624F154D539E3}Prefabs/Hideouts/StillBarnLeaseBoard.et" {
+ coords 404.409 0 38.49
+ angleY -90
+}
+GenericEntity Grid_slice_ho_8_R2_1 : "{7D52C517720EF2F6}Prefabs/Props/Industrial/BarrelMetal_01_grey.et" {
+ coords 397.499 0.017 37
+ angleY -90
+}
+GenericEntity Grid_slice_ho_8_R2_2 : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 397.497 0.022 39.999
+ angleY -90
+}
+GenericEntity Grid_slice_ho_8_R2_3 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 397.499 0.018 43
+ angleY -90
+}
