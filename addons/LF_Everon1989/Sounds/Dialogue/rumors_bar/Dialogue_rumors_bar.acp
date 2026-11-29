@@ -222,6 +222,72 @@ AudioClass {
    outState 35851
    outStatePort 79879
   }
+  SoundClass {
+   id 109577
+   name "SOUND_DLG_RUMORS_BAR_BAR_BACKROOM"
+   version 5
+   tl 680 1960
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 211986
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    127 0
+   }
+   outState 35851
+   outStatePort 79879
+  }
+  SoundClass {
+   id 110601
+   name "SOUND_DLG_RUMORS_BAR_BAR_PASCAL"
+   version 5
+   tl 680 2240
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 213010
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    127 0
+   }
+   outState 35851
+   outStatePort 79879
+  }
+  SoundClass {
+   id 111625
+   name "SOUND_DLG_RUMORS_BAR_BAR_SOUTH"
+   version 5
+   tl 680 2520
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 214034
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    127 0
+   }
+   outState 35851
+   outStatePort 79879
+  }
  }
  mixers {
   MixerClass {
@@ -260,6 +326,18 @@ AudioClass {
       }
       ConnectionClass connection {
        id 108553
+       port 65
+      }
+      ConnectionClass connection {
+       id 109577
+       port 65
+      }
+      ConnectionClass connection {
+       id 110601
+       port 65
+      }
+      ConnectionClass connection {
+       id 111625
        port 65
       }
      }
@@ -631,6 +709,147 @@ AudioClass {
     23 0
    }
   }
+  ShaderClass {
+   id 211986
+   name "SOUND_DLG_RUMORS_BAR_BAR_BACKROOM"
+   version 5
+   tl 432 1960
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 66588
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 51219
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 4117
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 314372
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    23 0
+   }
+  }
+  ShaderClass {
+   id 213010
+   name "SOUND_DLG_RUMORS_BAR_BAR_PASCAL"
+   version 5
+   tl 432 2240
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 66588
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 51219
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 4117
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 315396
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    23 0
+   }
+  }
+  ShaderClass {
+   id 214034
+   name "SOUND_DLG_RUMORS_BAR_BAR_SOUTH"
+   version 5
+   tl 432 2520
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 66588
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 51219
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 4117
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 316420
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    23 0
+   }
+  }
  }
  amplitudes {
   AmplitudeClass : "{011A82046959B996}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-45LUFS_to_-30LUFS_Weapons_Reload.conf" {
@@ -747,6 +966,42 @@ AudioClass {
     }
    }
   }
+  BankLocalClass {
+   id 314372
+   name "DLG_RUMORS_BAR_BAR_BACKROOM"
+   version 7
+   tl 150 1960
+   Volume 0
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{EC1CED43C1E6914E}Sounds/Dialogue/rumors_bar/rumors_bar_bar_backroom.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 315396
+   name "DLG_RUMORS_BAR_BAR_PASCAL"
+   version 7
+   tl 150 2240
+   Volume 0
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{F4D0596814CBE468}Sounds/Dialogue/rumors_bar/rumors_bar_bar_pascal.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 316420
+   name "DLG_RUMORS_BAR_BAR_SOUTH"
+   version 7
+   tl 150 2520
+   Volume 0
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{4032A3FBD65DFA9C}Sounds/Dialogue/rumors_bar/rumors_bar_bar_south.wav"
+    }
+   }
+  }
  }
  spatialities {
   SpatialityClass : "{68C6E66C2A370788}Sounds/_SharedData/Configs/Spatiality/Spatiality_Signal_Update.conf" {
@@ -809,6 +1064,18 @@ AudioClass {
       }
       ConnectionClass connection {
        id 108553
+       port 5
+      }
+      ConnectionClass connection {
+       id 109577
+       port 5
+      }
+      ConnectionClass connection {
+       id 110601
+       port 5
+      }
+      ConnectionClass connection {
+       id 111625
        port 5
       }
      }
@@ -874,6 +1141,18 @@ AudioClass {
        id 108553
        port 5
       }
+      ConnectionClass connection {
+       id 109577
+       port 5
+      }
+      ConnectionClass connection {
+       id 110601
+       port 5
+      }
+      ConnectionClass connection {
+       id 111625
+       port 5
+      }
      }
     }
     ConnectionsClass connections {
@@ -935,6 +1214,18 @@ AudioClass {
       }
       ConnectionClass connection {
        id 108553
+       port 5
+      }
+      ConnectionClass connection {
+       id 109577
+       port 5
+      }
+      ConnectionClass connection {
+       id 110601
+       port 5
+      }
+      ConnectionClass connection {
+       id 111625
        port 5
       }
      }

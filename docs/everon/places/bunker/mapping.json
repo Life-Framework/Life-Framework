@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "template": "bunker",
+  "place": "bunker",
+  "status": "approved",
+  "note": "Hand-written for #5303 (HO-7): a Bunker_01_3fp on the north-west coast, 600 m from Meaux and clear of every safe zone, chosen from the catalog's 57 bunker instances for one enterable building alone with open plots and one road within 60 m. The dossier is a scout of x 4031.5, z 9119 at radius 80. No town layer yet: the town card (HO-12) adds Place_bunker_1.layer. Approved with the card by the lead's standing rule (no maintainer approval since 2026-11-18).",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-11-29",
+    "buildings": 1,
+    "freePlots": 8
+  },
+  "slots": {
+    "1": {
+      "building": "b01",
+      "why": [
+        "Bunker_01_3fp (type military), 38 m2, two floors and a 2.3 m cellar, the only building within 80 m; the nearest road is NE-SW road r01, 50 m off, and free plot p5 sits 25 m from it",
+        "clear of every safe zone: the nearest labels are Crabapple Bay (431 m N), the harbor (491 m NE) and Meaux (601 m NE)"
+      ]
+    }
+  },
+  "hideout": {
+    "hideoutId": "bunker",
+    "perk": "BIG_STASH",
+    "slot": "1",
+    "building": "b01",
+    "layer": "Place_bunker_1.layer",
+    "placeId": "bunker.1",
+    "kit": "HO-10",
+    "town": "HO-12",
+    "purpose": "A gang's vault: three times the base stash (HO-4), in a coastal bunker nobody lives near.",
+    "room": "Bunker_01_3fp has two floors and a 2.3 m cellar (catalog, enterable). The stash room is the ground floor; the cellar is spare for the kit.",
+    "door": {
+      "entrance": "front, facing NW",
+      "x": 4029.7,
+      "z": 9120.5,
+      "note": "the front entrance in the dossier (the other front door is 0.4 m away, the same opening); carries LF_HideoutDoorComponent, m_sHideoutId bunker, m_bOrganizationHideout 1. The place layer is new (Place_bunker_1.layer, LF_PlaceComponent m_sKind Bunker, m_sId bunker.1)"
+    },
+    "stash": {
+      "x": 4031.5,
+      "z": 9119,
+      "note": "the footprint centre, ground floor; the members' stash (HO-3) with the big-stash perk (HO-4)"
+    },
+    "leaseBoard": {
+      "wall": "inside face of the south-east wall, opposite the front door",
+      "x": 4033,
+      "z": 9117.5,
+      "note": "the lease board (HO-2), a physical board on the wall; no pop-up window"
+    },
+    "approach": "On foot from free plot p5 (3993.5, 9133, 40 x 24 m, 25 m off the NE-SW road r01): about 40 m east-south-east across open ground to the NW door. The ground falls 9 degrees toward the NW and is steep (39 degrees) on the east side, so the way in is from the north-west.",
+    "note": "Proposed positions are world x/z from the dossier's building transform and entrances; the kit (HO-10) confirms them with `tools\\cli look --interior` before it builds."
+  }
+}
