@@ -19,6 +19,12 @@ Vehicle : "{C8B16ABCA57679A2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_
   }
   ActionsManagerComponent "{C97BE5489221AE18}" {
    additionalActions + {
+    LF_VehicleLoadAction "{186B0139BDE765A3}" {
+     ParentContextList {
+      "door_rear"
+     }
+     "Sort Priority" 15
+    }
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
       "default"

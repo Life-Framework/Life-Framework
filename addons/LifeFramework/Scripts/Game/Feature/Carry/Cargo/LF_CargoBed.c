@@ -17,8 +17,8 @@ enum LF_ECargoRefusal
 }
 
 //------------------------------------------------------------------------------------------------
-//! One kind of load a bed accepts. Rows are data in LF_CargoBed.Kinds(); the ore sack and the crate have no
-//! prefab yet, so the bed refuses them until the slice that adds them fills the row in.
+//! One kind of load a bed accepts. Rows are data in LF_CargoBed.Kinds(). The ore sack and the crate (#5392) have
+//! no bed model, so they ride unseen; their item prefab gives them back on unload (they belong in the trunk, D9).
 class LF_CargoKind
 {
 	string m_sKind;
@@ -56,8 +56,8 @@ class LF_CargoBed
 			s_aKinds = new array<ref LF_CargoKind>();
 			s_aKinds.Insert(LF_CargoKind.Make("log", 1, "{32F5A906D8A573BC}Prefabs/Resources/WoodCutting/WoodLog_01_Small.et", "{8D73FF908E973C20}Assets/Props/Forest/WoodPile_01/Dst/WoodLog_01_C_dst_01.xob"));
 			s_aKinds.Insert(LF_CargoKind.Make("hardwood", 2, "{FC7D57CC9C0798D7}Prefabs/Resources/WoodCutting/WoodLog_Hardwood.et", "{4CCEDF1BAD52818C}Assets/Props/Forest/WoodPile_01/WoodLog_01_B.xob"));
-			s_aKinds.Insert(LF_CargoKind.Make("ore", 1, "", ""));
-			s_aKinds.Insert(LF_CargoKind.Make("crate", 2, "", ""));
+			s_aKinds.Insert(LF_CargoKind.Make("ore", 1, "{AA9DB70C88287B30}Prefabs/Items/Haul/LF_OreSack.et", ""));
+			s_aKinds.Insert(LF_CargoKind.Make("crate", 2, "{70C382293F129701}Prefabs/Items/Haul/LF_GoodsCrate.et", ""));
 		}
 
 		return s_aKinds;
