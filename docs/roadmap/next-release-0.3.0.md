@@ -145,6 +145,7 @@ its scope file.
 | Rung | Target | Police on duty | Crew | Cooldown | Ships |
 |---|---|---|---|---|---|
 | 1 | Shop or fuel till | 0 (the alarm still calls) | 1 | 20 min per till | 0.3.0 (exists, checked by CR-A4) |
+| 1b | Fuel station crew job (`LF_CrewTill_Everon1989.et`) | 0 (the alarm still calls) | 2 (holder and a lookout; a third is a second lookout) | 45 min per station | 0.4.0 (CN-1, #5219) |
 | 2 | Store safe | 1 | 1 to 2 | 45 min | 0.3.0 (CR-A3, #2282) |
 | 3 | Cash van | 1 | 2 to 3 | 90 min | 0.3.0 (CR-A4, #3398) |
 | 4 | Hospital pharmacy | 1 medic or 2 police | 2 | 2 h, big-job lock | 0.3.0 (CR-D1 to D3) |

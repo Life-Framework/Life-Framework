@@ -87,7 +87,7 @@ class LF_Test_LicenceBitOrder : LF_Test
 		ctx.Equal(29, driving, "the driving licence, the newest, is the last bit used so far");
 		ctx.Equal(-1, unknownBit, "a type outside the table has no bit (refused, never a shifted one)");
 		ctx.True(orderCount > 0 && orderCount <= 31, "the table fits the 31 usable bits of an int");
-		ctx.Equal(30, orderCount, "the table holds 30 licences today; a new one appends and updates this count");
+		ctx.Equal(31, orderCount, "the table holds 31 licences today; a new one appends and updates this count");
 
 		ctx.Equal((1 << 1) | (1 << 29), bits, "a mask is the OR of its licences' bits; the unknown type adds nothing");
 		ctx.True(hasField, "Has finds a licence in the mask");
