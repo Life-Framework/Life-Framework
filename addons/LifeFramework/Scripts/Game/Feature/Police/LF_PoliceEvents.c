@@ -130,3 +130,28 @@ class LF_OnFineIssued : LF_Event
 		return e;
 	}
 }
+
+//! The prison break event changed phase (#5308): prep, escape, extraction, outcome, and NONE when it
+//! finished. One per change, after the change (LF_PrisonBreakEvent).
+class LF_OnPrisonBreakPhase : LF_Event
+{
+	//! LF_EPrisonBreakPhase values.
+	int m_iOldPhase;
+	int m_iPhase;
+	//! Unix second the new phase ends, 0 for NONE.
+	int m_iEndsAt;
+	string m_sStarterUid;
+	//! Why it finished ("over", ...), empty on any other change.
+	string m_sReason;
+
+	static LF_OnPrisonBreakPhase Create(int oldPhase, int phase, int endsAt, string starterUid, string reason)
+	{
+		LF_OnPrisonBreakPhase e = new LF_OnPrisonBreakPhase();
+		e.m_iOldPhase = oldPhase;
+		e.m_iPhase = phase;
+		e.m_iEndsAt = endsAt;
+		e.m_sStarterUid = starterUid;
+		e.m_sReason = reason;
+		return e;
+	}
+}
