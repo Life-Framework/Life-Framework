@@ -1,0 +1,8 @@
+GenericEntity : "{95D4766BBE46F23D}Prefabs/Items/Equipment/Backpacks/Backpack_IIFS_FieldPack.et" {
+ ID "9130D84727B55C75"
+ components {
+  SCR_UniversalInventoryStorageComponent "{5222CB03A40528FA}" {
+   m_fMaxWeight 205
+  }
+ }
+}
