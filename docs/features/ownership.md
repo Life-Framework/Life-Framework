@@ -293,6 +293,22 @@
   `[LFDebug:Hideout] released hideout=… org=… reason=idle N days`; the release frees the site like the
   emptied-organisation release. An old save seeds the clock at the first load, and a saved clock already past
   the limit at load (the server was down) gets one more day. Test `persist/hideout-lease-idle` (PERSISTENCE).
+- 🧪 **A base hideout lease costs rent from the gang fund** (#5293, HO-2 of #5214, merged, in-dev):
+  `LF_OrgHideoutLease.Lease` (desk and lease board alike) takes the first day's rent from the fund at once
+  (`LF_OrgConfig.HideoutRentPerDay()`, owner key `organizations.hideoutRentPerDay`, default 300, 0 = free); a
+  fund short of it is refused and a lease refused after the charge gives it back. A server sweep every
+  5 minutes (`LF_HideoutRent.Sweep`, `LF_HideoutLeaseBoardRent.c`) takes the next day once the paid time runs
+  out (`[LFDebug:HideoutRent] rent paid ...`); a fund short of the rent counts one unpaid day and takes nothing
+  (`rent unpaid ... unpaid=N of M`, a warning), a paid day clears the count, and
+  `HideoutRentUnpaidDays()` unpaid days in a row (`organizations.hideoutRentUnpaidDays`, default 2, 0 = never)
+  release the hideout through `LF_Hideout.Release(id, "rent")`, so `LF_OnHideoutReleased` carries reason
+  `rent`. One day at most is charged a pass, and days the server was down are not charged afterwards.
+  Captured sites pay no rent. The paid-until time and unpaid days are the `hideout_rent` save section; a save
+  from before it starts every base lease paying a day after the load. The **lease board**
+  (`LF_HideoutLeaseBoardComponent` naming its hideout id, `LF_HideoutLeaseBoard.c`) has three action rows:
+  **Lease for $300 a day**, **Give up the lease** and **Read the lease** (holder, hours of rent paid, unpaid
+  days, as toasts). The board prefab and its placement in the hideouts are a follow-up card. Tests
+  `hideouts/lease-board-rent` (LOGIC) and `hideouts/lease-board-rent-save` (PERSISTENCE, restart via `wt e2e`).
 - 🧪 **The ledger lets a holder give the lease up** (#2572, part of #2533, merged, in-dev): a member whose rank holds `BUY_UPGRADE` sees **Give up the lease** on the hideout row while the yard is theirs (`LF_OrgLedger.HideoutAction`; the same button is **Take the lease** when it is free). The ask is `LF_AskOrganizationLeaseRelease` / `RpcAsk_LF_OrganizationLeaseRelease` (`LF_OrganizationCharacter.c`, desk-only, PURCHASE rate bucket); the server calls `LF_OrgHideoutLease.Release`, which checks the right and that the organisation holds the lease and then `LF_Hideout.Release(..., "given up")` (gate shut, held ground lost). A refusal (no right, not our lease, away from the desk) toasts the player and logs `[LFDebug:Organizations] lease release refused: ...` as a warning. Test `organization/lease-release` (WORLD).
 - 🧪 **Every organisation hideout door is a base site** (#3408, part of #3339, merged, in-dev): the desk lease
   no longer looks up one fixed place. Each `LF_HideoutDoorComponent` with **organization hideout** set marks
@@ -310,6 +326,16 @@
   takes it. `LF_OnHideoutLeased` (a new lease) and `LF_OnHideoutReleased` (with the reason) are on the bus for the
   perk slices; a save load publishes neither. The holders keep saving in the `hideout` records, no new payload.
   Test `hideouts/registry-two-per-gang` (WORLD).
+- 🧪 **The press, a perk station only the holder can use** (#5302, HO-6, epic #4146, merged, in-dev):
+  `LF_HideoutMachineComponent` gains a required perk (`LF_EHideoutPerk`, default NONE). NONE keeps the old rule (the
+  holding organisation plus its processing upgrade). PRESS lets any member of the organisation that holds the
+  hideout work the station with no upgrade bought, but only when the hideout's own perk is PRESS; a member of another
+  organisation, a stranger, and the same station placed in a GARAGE hideout are refused with "Only the hideout's
+  holders can use the press." (`LF_EChainStation.NOT_HOLDER`, `#LF-Hideout_PressHoldersOnly`). The rule is
+  `LF_HideoutPerkStation.Allows`, called by `LF_ChainStationComponent` instead of `LF_Hideout.CanProcessUser`. The
+  press for chapter 5 is a chain station (chain `tobacco`, step `press`) plus `LF_HideoutMachineComponent` with the
+  hideout id and required perk PRESS, so the tobacco chain only adds config rows. Test `hideouts/perk-station-press`
+  (WORLD), fixture `Prefabs/Debug/LF_TestPressStation.et` on the core cider step.
 - ✅ (2026-11-19, #3410) Saint-Philippe has a registry: the site cabin `b49` beside the workshop row holds a clerk's
   desk (`LF_OrganizationDeskAction`), an office chair and the war board (`LF_OrgWarBoard.et`), with a "Registry"
   plate on the outside wall (core sign `org_registry`). Fitted from the `org` kit by `town fit saint-philippe org`

@@ -180,8 +180,13 @@ class LF_TestOrgSign
 		if (founder)
 		{
 			// A founder holds the right to lease; the first one in takes the yard if it is free.
+			// The test organisation has no fund yet, so the sign pays the first day's rent (#5293).
 			if (LF_OrgHideoutLease.StateFor(org.GetId(), LF_Hideout.OrgHideoutId()) == LF_EOrgLease.FREE)
-				LF_OrgHideoutLease.Lease(characterId, LF_Hideout.OrgHideoutId());
+			{
+				org.Credit(LF_OrgConfig.HideoutRentPerDay());
+				if (!LF_OrgHideoutLease.Lease(characterId, LF_Hideout.OrgHideoutId()))
+					org.Debit(LF_OrgConfig.HideoutRentPerDay());	// a refused lease keeps no free money
+			}
 
 			if (LF_OrgHideoutLease.StateFor(org.GetId(), LF_Hideout.OrgHideoutId()) == LF_EOrgLease.TAKEN)
 				message = "#LF-TestOrgSign_YardTaken";
