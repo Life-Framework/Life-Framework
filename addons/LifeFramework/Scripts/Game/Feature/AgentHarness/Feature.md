@@ -62,3 +62,5 @@ of the harness gate the RPC already passed. Dispatch is the client's `LF_AgentHa
 `LF_ApplyHarnessScanner`, like `staffapprove`.
 
 `LF_HurtHarness.c` and `LF_CashGrantHarness.c` are the `hurt <playerId> fall` and `cash <playerId> <amount>` verbs (#5232): the server downs a body with a null-instigator hit (no downer is recorded) or pays cash through `LF_EntityCashWallet.Put`; a missing player, unknown kind or non-positive amount logs an error and changes nothing. Test `LF_Test_HarnessHurtVerb`.
+
+`LF_PrisonBreakHarness.c` (in `Feature/Police/`) is the `prisonbreak escape|end` verb (#5315 follow-up): it forces the prison break event into its escape phase (a test config, the big-job lock, a 300 s window, and a marker extraction point when none is placed) or ends it, so a proof can blow the island jail's two charges without the contact's preconditions. Test `LF_Test_HarnessPrisonBreakVerb`.

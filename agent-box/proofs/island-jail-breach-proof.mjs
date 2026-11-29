@@ -2,14 +2,17 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { ROOT, arrive, clientBox, newestLog, parseState, sessionDir, sessionPaths } from "../session.mjs";
 
-// The Saint-Philippe jail's two-layer break and bail on the real island (the jail card after #4058).
-//   tools\cli session up --mission island --clients 2 --profile full --wait
+// The Saint-Philippe jail's two-layer break on the real island, as the escape step of the prison break (#5315, the jail card after #4058).
+//   tools\cli session up --mission island --clients 2 --profile lowspec --wait
 //   node agent-box/session.mjs island-jail-breach-proof
 //   tools\cli session down
-// Phase 1 is the island cop flow (A signs up, clocks in, B robs the fuel till twice so the sentence outlasts the break,
-// A cuffs B and books them at the booking desk). Phase 2 runs on the sentence that leaves running, with no pause: B stays in the cell (the cell door is named, so Confines holds), A charges the
-// cells first and is refused (#LF-JailBreak_OuterFirst), then blows the outer door, then the cells; B is freed from
-// custody. Every step prints PASS or FAIL.
+// Phase 1 is the island cop flow (A signs up, clocks in, B robs the fuel till, A cuffs B and books them at the booking desk).
+// Phase 2 runs on the sentence that leaves running, with no pause: B stays in the cell (the cell door is named, so Confines holds);
+// with no break running the outer door refuses a charge (#LF-JailBreak_NotNow); the harness verb `prisonbreak escape` puts the
+// break event in its escape phase (the contact NPC's real "Start the job" needs an organisation, police and the pack data, and has
+// its own proof); A's cell charge is refused (#LF-JailBreak_OuterFirst), the outer door blows, then the cells, and B escapes with
+// the sentence kept (not freed). Phase 3: A cuffs B and takes them back to the cell (the escort row on an escapee, #5319): B is recaptured with
+// the rest of the sentence plus the escape term; then the harness ends the break. Bail at the cell phone is proved by crime-playtest-proof. Every step prints PASS or FAIL.
 async function runIslandJailBreachProof() {
   const h = await import("../harness.mjs");
   const dir = sessionDir();
@@ -79,24 +82,8 @@ async function runIslandJailBreachProof() {
   if (state(1).duty !== "1") on(1, { verb: "use", className: "LF_DutyAction", entityName: DESK }, 10000);
   wait(3000);
   step("A is on duty", state(1).duty === "1" || /police/i.test(String(state(1).duty)), `duty=${state(1).duty}`);
-  // Staging before the arrest, so the break fits inside the sentence (900 s at one wanted): the cells are refused while the outer
-  // door stands, then the outer door is blown.
-  on(1, { verb: "charge" }, 10000);
-  on(1, { verb: "hold", item: "LF_Charge" }, 10000);
-  wait(1500);
-  on(1, { verb: "stand", entityName: CELL_DOOR, side: "e" });
-  wait(2500);
-  on(1, { verb: "look" });
-  const early = on(1, { verb: "use", className: "LF_BreachArmAction", entityName: CELL_DOOR }, 10000);
-  wait(2000);
-  const refusedLine = /OuterFirst|outer door|refused/i.test(serverLog().split(String.fromCharCode(10)).filter((l) => /LFDebug:(Breach|JailBreak)/.test(l)).slice(-6).join(" "));
-  step("the cells are refused while the outer door stands", open(1, "saint_philippe_jail_cell") === "0" && (early.status !== "ok" || refusedLine), `open=${open(1, "saint_philippe_jail_cell")} use=${early.status} ${early.detail}`);
-  on(1, { verb: "stand", entityName: OUTER_DOOR, side: "s" });
-  wait(2500);
-  on(1, { verb: "look" });
-  const outer = on(1, { verb: "use", className: "LF_BreachArmAction", entityName: OUTER_DOOR }, 10000);
-  wait(24000);
-  step("the outer door blows", outer.status === "ok" && open(1, "saint_philippe_jail_outer") === "1", `use=${outer.status} open=${open(1, "saint_philippe_jail_outer")}`);
+  // How many times the server refused a charge with this reason key ("arm on <door> refused for <uid>: <reason key>").
+  const refusals = (key) => serverLog().split(String.fromCharCode(10)).filter((l) => /LFDebug:JailBreak/.test(l) && /refused for/.test(l) && l.includes(key)).length;
   const scene = (arg, value) => on(2, { verb: "dialogue", arg, value }, 10000).detail;
   const rob = () => {
     on(2, { verb: "stand", entityName: TILL, side: "s" });
@@ -161,7 +148,7 @@ async function runIslandJailBreachProof() {
     wait(2500);
     answerTime();
   };
-  const arrestB = () => {
+  const cuffB = () => {
     on(1, { verb: "stand", entityName: suspect });
     wait(3000);
     on(1, { verb: "handsup", words: ["offer", String(bid)] }, 10000);
@@ -174,6 +161,9 @@ async function runIslandJailBreachProof() {
     wait(2000);
     on(1, { verb: "cuffing", playerId: Number(bid), kind: "cuff", mode: "finish" }, 10000);
     wait(2500);
+  };
+  const arrestB = () => {
+    cuffB();
     bookB();
   };
   arrestB();
@@ -194,44 +184,56 @@ async function runIslandJailBreachProof() {
   const held = serverLog();
   step("B walked to the outer door is pulled back into the cell (held)", /returned [^\n]* to the cell|moved [^\n]* to the cell/.test(held.slice(log0.length)) || (Number(state(2).jail) || 0) > 0, "no pull-back line after the teleport");
 
-  // The cells: A carries a fresh charge and blows them while B's sentence still runs.
-  on(1, { verb: "charge" }, 10000);
-  on(1, { verb: "hold", item: "LF_Charge" }, 10000);
-  wait(1500);
-  on(1, { verb: "stand", entityName: CELL_DOOR, side: "e" });
-  wait(2500);
-  on(1, { verb: "look" });
-  const cells = on(1, { verb: "use", className: "LF_BreachArmAction", entityName: CELL_DOOR }, 10000);
+  // 2. The charges are the escape step of the prison break (#5315): with no break running both doors refuse a charge.
+  const arm = (door, side) => {
+    on(1, { verb: "charge" }, 10000);
+    on(1, { verb: "hold", item: "LF_Charge" }, 10000);
+    wait(1500);
+    on(1, { verb: "stand", entityName: door, side });
+    wait(2500);
+    on(1, { verb: "look" });
+    return on(1, { verb: "use", className: "LF_BreachArmAction", entityName: door }, 10000);
+  };
+  const notNow0 = refusals("#LF-JailBreak_NotNow");
+  const early = arm(OUTER_DOOR, "s");
+  wait(2000);
+  step("the outer door refuses a charge while no break runs (Not now)", open(1, "saint_philippe_jail_outer") === "0" && (early.status !== "ok" || refusals("#LF-JailBreak_NotNow") > notNow0), `open=${open(1, "saint_philippe_jail_outer")} use=${early.status} ${early.detail}; NotNow lines ${notNow0} -> ${refusals("#LF-JailBreak_NotNow")}`);
+
+  // 3. The break reaches its escape phase. The harness forces it (`prisonbreak escape`: the break on, no police count, a 300 s window);
+  // the real start (the contact's "Start the job") has its own proof. Then the cells are refused while the outer door stands, the
+  // outer door blows, and the cells blow with B inside.
+  const phase = on(1, { verb: "prisonbreak", words: ["escape"] }, 10000);
+  wait(2000);
+  step("the break is in its escape phase", phase.status === "ok" && /forced into the escape phase/.test(serverLog()), `use=${phase.status} ${phase.detail}`);
+  const outerFirst0 = refusals("#LF-JailBreak_OuterFirst");
+  const cellsEarly = arm(CELL_DOOR, "e");
+  wait(2000);
+  step("the cells are refused while the outer door stands", open(1, "saint_philippe_jail_cell") === "0" && (cellsEarly.status !== "ok" || refusals("#LF-JailBreak_OuterFirst") > outerFirst0), `open=${open(1, "saint_philippe_jail_cell")} use=${cellsEarly.status} ${cellsEarly.detail}`);
+  const outer = arm(OUTER_DOOR, "s");
+  wait(24000);
+  step("the outer door blows in the escape phase", outer.status === "ok" && open(1, "saint_philippe_jail_outer") === "1", `use=${outer.status} open=${open(1, "saint_philippe_jail_outer")}`);
+  const cells = arm(CELL_DOOR, "e");
   wait(19000);
   const after = serverLog();
-  step("the cells blow and B is freed from custody", cells.status === "ok" && /cells saint_philippe_jail_cell blown by/.test(after) && /freed by a jailbreak/.test(after), `use=${cells.status}; blown=${/cells saint_philippe_jail_cell blown by/.test(after)} freed=${/freed by a jailbreak/.test(after)}`);
+  const blown = /cells saint_philippe_jail_cell blown by/.test(after);
+  const escaped = /escaped with the sentence kept/.test(after);
+  step("the cells blow and B escapes with the sentence kept", cells.status === "ok" && blown && escaped, `use=${cells.status}; blown=${blown} escaped=${escaped}`);
   const sirens = after.split(String.fromCharCode(10)).filter((l) => /alarm sounding at/.test(l) && /kind 'jail'/.test(l) && /Jail/.test(l)).length;
   step("both jail layers sounded the jailbreak siren (kind 'jail')", sirens >= 2, `siren lines=${sirens}; no-site lines=${after.split(String.fromCharCode(10)).filter((l) => /no alarm site/.test(l)).length}`);
-  step("B's sentence is over", (Number(state(2).jail) || 0) === 0, `jail=${state(2).jail}`);
+  const left1 = Number(state(2).jail) || 0;
+  step("B is on the run with the sentence kept (time still left)", left1 > 0 && /\[LFDebug:PrisonEscape\][^\n]*escaped custody/.test(after), `jail=${left1}`);
 
-  // 3. Bail: B is booked again after the break; A arrests B once more and B pays at the phone in the cell.
-  const PHONE = "Fit_saint_philippe_jail_jail_bail_phone";
-  on(1, { verb: "stand", entityName: suspect });
-  wait(3000);
-  arrestB();
-  wait(3000);
-  step("B is serving again", (Number(state(2).jail) || 0) > 0, `jail=${state(2).jail}`);
-  const bank0 = Number(state(2).bank) || 0;
-  // Every island sentence at one wanted is 900 s (15 min), and bail is $150 for each started minute left (the pack's
-  // LF_JailBreak_Everon1989.conf): $2,250 against a fresh account's $2,000 bank, which the game rightly refuses ("bank 2000 < bail 2250",
-  // #5047). B waits until the minutes left are affordable (about 100 s) and then pays, as a prisoner without the money would.
-  const perMinute = Number(/m_iBailPerMinute (\d+)/.exec(readFileSync(join(ROOT, "addons", "LF_Everon1989", "Configs", "Police", "LF_JailBreak_Everon1989.conf"), "utf8"))?.[1]) || 150;
-  const affordable = Math.floor(bank0 / perMinute) * 60;
-  for (let i = 0; i < 40 && (Number(state(2).jail) || 0) > affordable; i++) wait(10000);
-  on(2, { verb: "stand", entityName: PHONE });
+  // 4. Police take the escapee back (#5319): A cuffs B in the escape phase and the escort row on an escapee reads "Take back to cell"
+  // (the booking desk drops its offer for anyone still serving). B is back in the cell with the rest plus the escape term.
+  cuffB();
+  const takeBack = on(1, { verb: "use", className: "LF_JailEscortArrestAction", entityName: suspect }, 10000);
   wait(2500);
-  on(2, { verb: "look" });
-  const pay = on(2, { verb: "use", className: "LF_JailBailAction", entityName: PHONE }, 10000);
-  wait(2500);
-  const bank1 = Number(state(2).bank) || 0;
-  step("B pays bail at the cell phone from the bank and is released", pay.status === "ok" && bank1 < bank0 && (Number(state(2).jail) || 0) === 0 && /paid bail/.test(serverLog()), `use=${pay.status} bank ${bank0} -> ${bank1} jail=${state(2).jail}`);
+  const left2 = Number(state(2).jail) || 0;
+  step("B is taken back to the cell with the rest plus the escape term", takeBack.status === "ok" && left2 > left1 && /taken back to the cell by/.test(serverLog()), `use=${takeBack.status} jail ${left1} -> ${left2}`);
+  const harnessEnd = on(1, { verb: "prisonbreak", words: ["end"] }, 10000);
+  step("the harness ends the break and takes its marker away", harnessEnd.status === "ok" && /ended/.test(String(harnessEnd.detail)), `use=${harnessEnd.status} ${harnessEnd.detail}`);
 
-  const kept = serverLog().split(/\r?\n/).filter((l) => /LFDebug:(Jail|JailBreak|JailBail|Breach|Placement\] base-world clear: hid \d+ vanilla props in the box Fit_saint_philippe_jail)/.test(l));
+  const kept = serverLog().split(/\r?\n/).filter((l) => /LFDebug:(Jail|JailBreak|JailBail|PrisonBreak|PrisonEscape|AgentHarness|Breach|Placement\] base-world clear: hid \d+ vanilla props in the box Fit_saint_philippe_jail)/.test(l));
   writeFileSync(join(ROOT, "tmp", "island-jail-breach-server.txt"), kept.join("\n"));
   const failed = steps.filter((s) => !s.ok);
   console.log("");
@@ -242,6 +244,6 @@ async function runIslandJailBreachProof() {
 
 export default {
   name: "island-jail-breach-proof",
-  usage: "island-jail-breach-proof   (up --mission island --clients 2 --profile full)",
+  usage: "island-jail-breach-proof   (up --mission island --clients 2 --profile lowspec)",
   run: () => runIslandJailBreachProof(),
 };
