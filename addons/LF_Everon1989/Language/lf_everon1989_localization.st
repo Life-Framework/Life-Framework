@@ -4789,6 +4789,16 @@ StringTable {
      Target_en_us "A glass siphon of soda water. A squirt from the head and it fizzes."
      Comment "Item description: soda water."
     }
+    CustomStringTableItem "{3596301B6AB30F62}" {
+     Id "LF-Item_TobaccoLeaf"
+     Target_en_us "Green tobacco leaf"
+     Comment "Item name: a fresh tobacco leaf picked from the hidden crop; it must be dried at a rack before the press (SO-7, #5266)."
+    }
+    CustomStringTableItem "{4982A24F7A7FFAF0}" {
+     Id "LF-Item_TobaccoLeafDesc"
+     Target_en_us "A fresh green leaf, still damp. Hang it to dry. A police stop search lists it as tobacco and an officer can seize it."
+     Comment "Item description: green tobacco leaf (SO-7, #5266)."
+    }
     CustomStringTableItem "{B3E4A17C90D25F68}" {
      Id "LF-Item_TobaccoLeafDried"
      Target_en_us "Dried tobacco leaf"
@@ -4798,6 +4808,16 @@ StringTable {
      Id "LF-Item_TobaccoLeafDriedDesc"
      Target_en_us "A bundle of cured leaf, ready for the press. No tax stamp. A police stop search lists it as tobacco and an officer can seize it."
      Comment "Item description: dried tobacco leaf (#5263)."
+    }
+    CustomStringTableItem "{6C7B5AE3530C29B4}" {
+     Id "LF-Item_TobaccoSeeds"
+     Target_en_us "Leaf seeds"
+     Comment "Item name: the packet of seeds for the hidden leaf crop, sold at the south outpost crate (SO-7, #5266)."
+    }
+    CustomStringTableItem "{FCFDE08ED9F719EB}" {
+     Id "LF-Item_TobaccoSeedsDesc"
+     Target_en_us "A paper packet of leaf seeds, no label. Plant it on open ground, away from the road, and water it every few minutes. Growing it is a crime."
+     Comment "Item description: leaf seeds (SO-7, #5266)."
     }
     CustomStringTableItem "{304A16DFA044CEB6}" {
      Id "LF-Item_ToolAxeFine_Name"
@@ -5643,6 +5663,11 @@ StringTable {
      Id "LF-OutpostStock_Jeans"
      Target_en_us "Smuggled jeans"
      Comment "Item name on the south outpost crate's Buy action: smuggled goods (SO-3, #5251)."
+    }
+    CustomStringTableItem "{4B61826276D77CC0}" {
+     Id "LF-OutpostStock_LeafSeeds"
+     Target_en_us "Leaf seeds"
+     Comment "Item name on the south outpost crate's Buy action: a packet of leaf seeds for the hidden crop (SO-7, #5266)."
     }
     CustomStringTableItem "{D1027E2373FE808E}" {
      Id "LF-Outpost_Buyer_Name"
