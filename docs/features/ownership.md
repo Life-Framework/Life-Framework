@@ -162,6 +162,11 @@
   builds "House Key [id]" / "Vehicle Key [id]" per item from the replicated identifier (`#LF-ItemName_HouseKeyOf`,
   `#LF-ItemName_VehicleKeyOf`); nothing writes the shared prefab `UIInfo` any more. A late joiner gets the identifier with
   the item. An unbound key shows the plain prefab name. No save change.
+- 🟡 **A house key names its house** (#5335, WORLD `houses/key-item-name`, pack `everon/home-prices`): the key shows "House Key
+  [name]" where name is `LF_PropertyHouseDef.m_sDisplayName` from the property catalogue (`LF_PropertyConfig.HouseDisplayName`),
+  and the house identifier when the catalogue gives no name. The core names no house; the Saint-Philippe homes are named in the
+  pack overlay (street or landmark style, US English, e.g. "Old Hall Lane Cottage"). The catalogue loads from the client's own
+  addons (the same read the sale sign's Buy label uses), so the name resolves on every client. No save change.
 - 🟡 **A house key can be held and passed with "Give item"** (#5314, WORLD `houses/key-give`): `HouseKeyItem.et`
   holds the key in the MX991 fist pose the lockpick uses; the old gauze graph with `m_eAnimVariable LF_ITEM` had no
   pose, so the take-in-hand never finished and "Give item" never saw a key. The receiver is a key holder of the

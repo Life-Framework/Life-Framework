@@ -9,7 +9,7 @@
 //          m_sDebugIdentifier is the houseId, so the owner and the key pass the doors and the sale saves under the id) at the footprint centre,
 //          and LF_HouseSaleSign.et with the same houseId on the entrance wall, seated by the drop planner (tools/town/drops.mjs);
 //        addons/LF_Everon1989/Configs/Property/LF_Property_Everon1989/LF_Property_Homes_<Place>.conf (+ .meta)
-//          per home: an `m_aHouses` row (tier label and price by tier, TIERS below), in its own file of the overlay folder (#3555);
+//          per home: an `m_aHouses` row (tier label and price by tier, TIERS below, display name from the row's `homeName`), in its own file of the overlay folder (#3555);
 //        docs/everon/places/<place>/homes.json   the homes done; `town locks` reads it and drops their ForSaleSoon lock marker.
 // A home whose sign cannot be seated is left out whole (it keeps its ForSaleSoon lock), never half done. Rerun the script, never hand-edit.
 // Branch rule as `town drops`: the island layer is written only from ws/town-draft-<place>-homes (or --dry / --out-dir).
@@ -131,7 +131,10 @@ export function renderOverlay(rows) {
   const out = ["LF_PropertyConfig {", " m_aHouses {"];
   for (const r of rows) {
     const t = TIERS[r.tier];
-    out.push(`  LF_PropertyHouseDef "${guid(`home-row:${r.houseId}`)}" {`, '   m_sOp "add"', `   m_sHouseId "${r.houseId}"`, `   m_sTierLabel "${t.label}"`, `   m_iPrice ${t.price}`, "  }");
+    out.push(`  LF_PropertyHouseDef "${guid(`home-row:${r.houseId}`)}" {`, '   m_sOp "add"', `   m_sHouseId "${r.houseId}"`, `   m_sTierLabel "${t.label}"`);
+    // The house's own name (purpose.json `homeName`, US English, street or landmark style): the house key shows it (#5335).
+    if (r.homeName) out.push(`   m_sDisplayName "${r.homeName}"`);
+    out.push(`   m_iPrice ${t.price}`, "  }");
   }
   out.push(" }", "}", "");
   return out.join("\n");

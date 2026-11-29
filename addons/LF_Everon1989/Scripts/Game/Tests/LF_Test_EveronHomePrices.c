@@ -25,6 +25,7 @@ class LF_Test_EveronHomePrices : LF_Test
 			ctx.Equal(prices[i], LF_PropertyConfig.HousePrice(id), id + " costs its tier's price");
 		}
 
+		ctx.EqualStr("Old Hall Lane Cottage", LF_PropertyConfig.HouseDisplayName("saint-philippe.home.sp-b83"), "#5335: a Saint-Philippe home names itself for its key");
 		ctx.Equal(0, LF_PropertyConfig.PlotPrice("saint-philippe.home.sp-b83"), "a house id is no plot key");
 		ctx.True(LF_PropertyConfig.HousePrice("sale-house-a") > 0, "the core example house stays in the catalogue");
 
