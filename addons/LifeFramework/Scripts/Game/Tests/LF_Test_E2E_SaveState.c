@@ -466,6 +466,7 @@ class LF_Test_E2E_SaveStateWrite : LF_Test
 		ctx.True(LF_Hideout.TryUnlock(ORG_FOUNDER, HELD_SITE), "e2e the founder unlocks the held site before the save");
 		ctx.True(LF_Hideout.SetHeldGround(HELD_SITE, orgId, HELD_SECONDS, HELD_POINTS), "e2e the organization holds its site before the save");
 		ctx.True(LF_Hideout.HandOver(CAPTURED_SITE, orgId, "e2e"), "e2e the organization captures a second site beside its base before the save");
+		LF_Test_HideoutRegistryTwoPerGang.SeedE2E(ctx, orgId);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -751,6 +752,7 @@ class LF_Test_E2E_SaveStateVerify : LF_Test
 		ctx.True(LF_Hideout.IsCaptured(LF_Test_E2E_SaveStateWrite.CAPTURED_SITE), "e2e the captured site is still captured after the restart");
 		ctx.False(LF_Hideout.IsCaptured(LF_Test_E2E_SaveStateWrite.HELD_SITE), "e2e the base lease is still a base lease after the restart");
 		ctx.Equal(1, LF_Hideout.SitesOf(org.GetId(), true).Count(), "e2e the organization holds one captured site after the restart");
+		LF_Test_HideoutRegistryTwoPerGang.VerifyE2E(ctx, org.GetId(), LF_Test_E2E_SaveStateWrite.HELD_SITE);
 	}
 
 	//------------------------------------------------------------------------------------------------
