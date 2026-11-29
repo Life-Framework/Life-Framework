@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{905FDD950F127D60}Configs/Dialogue/LF_Dialogue_BreakRadio.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
