@@ -18,5 +18,43 @@
         "away from the farm's houses and from any road junction: the nearest road is 44 m off, so the inner circle stays on private ground"
       ]
     }
+  },
+  "hideout": {
+    "hideoutId": "farm_compound",
+    "perk": "GARAGE",
+    "slot": "compound",
+    "building": "b13",
+    "layer": "Place_farmcompound_compound.layer",
+    "placeId": "farmcompound.compound",
+    "kit": "HO-9",
+    "town": "HO-11",
+    "purpose": "A gang's hidden garage: one gang vehicle parked in a shed behind the barn, kept across restarts and skipped by a stop search (HO-5).",
+    "room": "The barn is the stash room; the garage is a new shed in free plot p4 (80 x 12 m, behind the barn) built by the kit.",
+    "door": {
+      "entrance": "the existing hideout door Fit_farmcompound_compound_barn_door",
+      "x": 6633.181,
+      "z": 5963.284,
+      "yaw": 38,
+      "note": "already in the layer with m_sHideoutId farm_compound and m_bOrganizationHideout 1"
+    },
+    "stash": {
+      "x": 6631.9,
+      "z": 5960.8,
+      "note": "2.2 m inside the door toward the barn centre (6629.8, 5959.2)"
+    },
+    "garage": {
+      "plot": "p4",
+      "x": 6649,
+      "z": 5976,
+      "note": "the shed garage, one vehicle; its roller door faces the compound yard"
+    },
+    "leaseBoard": {
+      "wall": "inside face of the barn's front wall, 2.2 m left of the door",
+      "x": 6631.45,
+      "z": 5964.64,
+      "note": "the lease board (HO-2); the compound's pole plate and strongbox stay for the contested site"
+    },
+    "approach": "Through the front fence line from the Chotain road; the nearest road is 44 m off, so the yard stays private.",
+    "note": "Proposed positions are world x/z from the dossier's building transform and entrances; the kit (HO-8, HO-9, HO-10) confirms them with `tools\\cli look --interior` before it builds."
   }
 }

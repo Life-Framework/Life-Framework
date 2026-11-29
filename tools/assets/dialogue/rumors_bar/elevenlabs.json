@@ -92,6 +92,45 @@
       "request_id": "Vem9CokYm7t7e5UNbGBv",
       "seconds": 6.81,
       "mouth": "37999997663999844999221796232753544738855544433345323104432211210000000496949966225555422657862116540365543221110013785743144233433222000"
+    },
+    "bar_backroom": {
+      "hash": "bfb55ef43becf203",
+      "date": "2026-11-29",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "That big barn has a back room nobody uses. Funny, then, how a lamp burns in it some nights.",
+      "chars": 91,
+      "chars_total": 36,
+      "request_id": "7iZSlv8YZM0CYiUOSMl1",
+      "seconds": 6.97,
+      "mouth": "69932994339999865557556399721575455893654477523322111000000000001996655474434321000000000059996565531169543322553311114422322211110000000000"
+    },
+    "bar_pascal": {
+      "hash": "3c2a15567bcb6daa",
+      "date": "2026-11-29",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "Old Pascal at the end of my bar knows the cells down at the station better than the sergeant does. Buy him a drink and ask nicely.",
+      "chars": 130,
+      "chars_total": 52,
+      "request_id": "D0eD5MV64q1jZwZmMS7Y",
+      "seconds": 8.37,
+      "mouth": "699689998236987871456657247663998765434686225225998864177656134224975225454299784655562279962543388764211101111100119989996934896441014555578764211566632123333310001000"
+    },
+    "bar_south": {
+      "hash": "ece837b6e242295e",
+      "date": "2026-11-29",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "There is a camp down on the south coast. They buy what the north will not touch, and they pay on the spot.",
+      "chars": 106,
+      "chars_total": 42,
+      "request_id": "TUzTRzQ8W1APEendA8YP",
+      "seconds": 6.5,
+      "mouth": "7996722987425977564532655211284211101000000002984999968226567862224544553122852122210000000256772999985332344432529541001100000000"
     }
   },
   "voice": {
