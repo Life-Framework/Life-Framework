@@ -1,0 +1,50 @@
+{
+  "id": "break_radio",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "start": {
+      "hash": "02c74a87bdb6c588",
+      "date": "2026-11-29",
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "voice_name": "Eric - Smooth, Trustworthy",
+      "model": "eleven_multilingual_v2",
+      "text": "All units, station jail, breakout in progress.",
+      "chars": 46,
+      "chars_total": 18,
+      "request_id": "x5AtXGse0x4MApRZh2t5",
+      "seconds": 2.45,
+      "mouth": "8999998862334288757857877535983676563587647543100"
+    },
+    "spotted": {
+      "hash": "449aca7d12636d57",
+      "date": "2026-11-29",
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "voice_name": "Eric - Smooth, Trustworthy",
+      "model": "eleven_multilingual_v2",
+      "text": "Escapee spotted.",
+      "chars": 16,
+      "chars_total": 6,
+      "request_id": "L8eVKPwY0iQqKLK7As9y",
+      "seconds": 1.07,
+      "mouth": "9953884565408985421000"
+    },
+    "over": {
+      "hash": "3012176b46f8b27b",
+      "date": "2026-11-29",
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "voice_name": "Eric - Smooth, Trustworthy",
+      "model": "eleven_multilingual_v2",
+      "text": "Break over.",
+      "chars": 11,
+      "chars_total": 4,
+      "request_id": "fsMZ13yH5680zUqgi3XF",
+      "seconds": 0.61,
+      "mouth": "9983875321000"
+    }
+  },
+  "voice": {
+    "id": "cjVigY5qzO86Huf0OWal",
+    "name": "Eric - Smooth, Trustworthy",
+    "source": "premade"
+  }
+}

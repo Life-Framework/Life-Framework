@@ -1,0 +1,54 @@
+SCR_ChimeraCharacter : "{9B443DD4C1F6DCAD}Prefabs/Characters/Factions/CIV/Character_CIV_baseLoadout.et" {
+ ID "5327D0A1C4E7B201"
+ components {
+  LF_PrisonBreakContactComponent "{5327D0A1C4E7B212}" {
+  }
+  ActionsManagerComponent "{520EA1D2F659CE02}" {
+   ActionContexts + {
+    UserActionContext "{5327D0A1C4E7B213}" {
+     ContextName "Talk"
+     Position PointInfo "{5327D0A1C4E7B214}" {
+      PivotID "Spine5"
+     }
+     Radius 2.4
+    }
+   }
+   additionalActions + {
+    LF_PrisonBreakContactAction "{5327D0A1C4E7B215}" {
+     ParentContextList {
+      "Talk"
+     }
+     UIInfo UIInfo "{5327D0A1C4E7B216}" {
+      Name "#LF-PrisonBreak_ActionAsk"
+     }
+    }
+    LF_PrisonBreakContactAction "{5327D0A1C4E7B217}" {
+     ParentContextList {
+      "Talk"
+     }
+     UIInfo UIInfo "{5327D0A1C4E7B218}" {
+      Name "#LF-PrisonBreak_ActionStart"
+     }
+     m_bStart 1
+    }
+   }
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Hat {
+     Enabled 1
+     Prefab "{67662815EFF734DD}Prefabs/Characters/HeadGear/Hat_FlatCap_01/Hat_FlatCap_01_darkgrey.et"
+    }
+    LoadoutSlotInfo Jacket {
+     Prefab "{52AB6EC3FE535303}Prefabs/Characters/Uniforms/Jacket_Suit_01/Jacket_Suit_01_Brown_V1.et"
+    }
+    LoadoutSlotInfo Pants {
+     Prefab "{5A8C9A020BD7ABA6}Prefabs/Characters/Uniforms/Pants_Trousers_01/Pants_Trousers_01_DarkGrey.et"
+    }
+    SCR_FeetLoadoutSlotInfo Boots {
+     Prefab "{DAAFD15478BDE1C3}Prefabs/Characters/Footwear/CombatBoots_US_01.et"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "break_driver",
+  "name": "BreakDriver",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Dialogue_BreakDriver_Name",
+  "voice": {
+    "id": "onwK4e9ZLuTAKqWW03F9",
+    "sex": "male",
+    "name": "Daniel - Steady Broadcaster",
+    "why": "The getaway driver says two words and means them. Daniel is a steady, even male premade voice; stability 0.7 and speed 0.9 keep it flat and quiet, no emphasis.",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.7,
+      "similarity_boost": 0.75,
+      "style": 0.05,
+      "speed": 0.9
+    }
+  },
+  "budget_chars": 100,
+  "hear_range_m": 6,
+  "start": "get_in",
+  "nodes": [
+    {
+      "id": "get_in",
+      "line": "get_in"
+    }
+  ],
+  "lines": {
+    "get_in": {
+      "text": "Get in."
+    },
+    "not_you": {
+      "text": "Not you.",
+      "for_key": "#LF-PrisonBreakExtract_NotEscapee", "key_pin": "1a0fd22b"
+    }
+  },
+  "replies": {}
+}

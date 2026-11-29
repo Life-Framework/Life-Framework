@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{9BBD68ED05FF860D}Sounds/Dialogue/break_driver/Dialogue_break_driver.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}
