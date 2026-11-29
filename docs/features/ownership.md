@@ -167,6 +167,12 @@
   and the house identifier when the catalogue gives no name. The core names no house; the Saint-Philippe homes are named in the
   pack overlay (street or landmark style, US English, e.g. "Old Hall Lane Cottage"). The catalogue loads from the client's own
   addons (the same read the sale sign's Buy label uses), so the name resolves on every client. No save change.
+- 🟡 **A house key can be held and passed with "Give item"** (#5314, WORLD `houses/key-give`): `HouseKeyItem.et`
+  holds the key in the MX991 fist pose the lockpick uses; the old gauze graph with `m_eAnimVariable LF_ITEM` had no
+  pose, so the take-in-hand never finished and "Give item" never saw a key. The receiver is a key holder of the
+  house at once and the giver is not (the identifier is an `RplProp` on the key). The key's name still reads
+  "House Key [id]": a house display name needs a catalogue field (follow-up). `VehicleKey.et` keeps the old
+  scaffold (follow-up). The hand-to-hand give between two players is a manual step.
 
 ### `LF_Hideout` — `Feature/Hideouts/` (verified 2026-10-11)
 - ✅ One building owned by one organization. Members unlock
@@ -280,8 +286,17 @@
   itself through `LF_Hideout.MarkBaseDoor` (place kind `HideoutBaseDoor`, its own hideout id); the first is
   still the `OrgHideout`/`primary` place contraband starts from. The desk offers an organisation
   `LF_Hideout.BaseSiteFor`: the base it already leases, else the first free site (primary first, then by id).
-  The one-base-lease limit stays (#2816). Saves were already keyed by each door's own hideout id, so an old
-  save loads unchanged. Test `hideout/lease-per-site` (WORLD).
+  The one-base-lease limit stays (#2816; raised to two by #5291 below). Saves were already keyed by each door's
+  own hideout id, so an old save loads unchanged. Test `hideout/lease-per-site` (WORLD).
+- 🧪 **Hideout registry, two per gang** (#5291, epic #4146, merged, in-dev): `LF_HideoutRegistry` answers `All()`,
+  `PerkOf`, `HolderOf`, `SitesOf` and `HasPerk` for every base site, found by component through `LF_Places`. Each
+  base door carries one perk attribute (`LF_EHideoutPerk`: NONE, PRESS, GARAGE, BIG_STASH, RADIO_RELAY; layer data,
+  never saved). An organisation leases up to `LF_Hideout.MAX_BASE_LEASES` (2, decision D4) bases at once; a third
+  is refused ("... the cap", logged). Captured ground still does not count. Its `org_base` place stays on its first
+  base with a door (the primary, else the lowest id), live and after a restart; when that lease ends the other base
+  takes it. `LF_OnHideoutLeased` (a new lease) and `LF_OnHideoutReleased` (with the reason) are on the bus for the
+  perk slices; a save load publishes neither. The holders keep saving in the `hideout` records, no new payload.
+  Test `hideouts/registry-two-per-gang` (WORLD).
 - ✅ (2026-11-19, #3410) Saint-Philippe has a registry: the site cabin `b49` beside the workshop row holds a clerk's
   desk (`LF_OrganizationDeskAction`), an office chair and the war board (`LF_OrgWarBoard.et`), with a "Registry"
   plate on the outside wall (core sign `org_registry`). Fitted from the `org` kit by `town fit saint-philippe org`

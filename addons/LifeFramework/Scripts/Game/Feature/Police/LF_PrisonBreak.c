@@ -1,7 +1,8 @@
 //------------------------------------------------------------------------------------------------
 //! The break (#3421, #798). A free member of an organisation that has a member inside forces the
-//! jail's outer door (the existing LF_Breach, the fence charge): when the rules (LF_PrisonBreakRules,
-//! #3420) allow it, a window opens, dispatch radios every officer, and the door stays open for it.
+//! jail's outer door (the existing LF_Breach, the fence charge): that is the escape phase of the break
+//! event (LF_PrisonBreakEvent, #5308), which checks the rules (LF_PrisonBreakRules) and holds the
+//! big-job lock. The window opens, dispatch radios every officer, and the door stays open for it.
 //! A prisoner who walks out while the window is open is `escaped`: still serving, the remaining time
 //! kept in the jail payload, no longer pulled back to the cell (LF_Jail.Confines). At the end of the
 //! window the door locks again (LF_Breach.Reset); whoever stayed in serves on.
@@ -113,7 +114,7 @@ class LF_PrisonBreak
 		if (bodyId != EntityID.INVALID && GetGame() && GetGame().GetWorld())
 			body = GetGame().GetWorld().FindEntityByID(bodyId);
 
-		Start(starterUid, StarterIsFree(starterUid, body), LF_AccountReplication.CountPoliceOnDuty(), System.GetUnixTime(), body);
+		Start(starterUid, StarterIsFree(starterUid, body), body);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -130,58 +131,56 @@ class LF_PrisonBreak
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Members of the organisation of `uid` who are serving a sentence, and whether `uid` is a member.
-	static int MembersInside(string uid, out bool isMember)
+	//! The two keys belong to the same organisation (or are the same player).
+	protected static bool SameCrew(string a, string b)
 	{
-		isMember = false;
-		LF_Organization org = LF_OrganizationManager.GetByCharacter(uid);
-		if (!org)
-			return 0;
+		if (a == b)
+			return true;
 
-		isMember = true;
-		array<string> ids = {};
-		org.GetMemberIds(ids);
-		int inside = 0;
-		foreach (string id : ids)
-		{
-			if (id != uid && LF_Jail.IsServing(id))
-				inside++;
-		}
+		LF_Organization orgA = LF_OrganizationManager.GetByCharacter(a);
+		LF_Organization orgB = LF_OrganizationManager.GetByCharacter(b);
+		if (!orgA || !orgB)
+			return false;
 
-		return inside;
+		return orgA.GetId() == orgB.GetId();
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Asks the rules for a break with the facts given. A good start opens the window on the jail door,
-	//! radios every officer (a jailbreak report) and schedules the close.
+	//! The breach at the jail door is the escape phase of the break event (LF_PrisonBreakEvent). With
+	//! no break running it starts one (BeginPrep: the D3 rules and the big-job lock) and moves straight
+	//! to the escape phase; in a running break's prep or escape phase a member of the same crew opens
+	//! the door for it. The door stays open while the escape phase lasts; dispatch radios every officer.
 	//! \return True when the window opened.
-	static bool Start(string starterUid, bool starterFree, int officersOnDuty, int now, IEntity body = null)
+	static bool Start(string starterUid, bool starterFree, IEntity body = null)
 	{
-		bool isMember;
-		int inside = MembersInside(starterUid, isMember);
-		string refusal;
-		if (!LF_PrisonBreakRules.TryStart(LF_PrisonBreakConfig.Get(), starterFree, isMember, inside, officersOnDuty, now, refusal))
+		if (!starterFree)
+		{
+			LF_Debug.Info(FEATURE, string.Format("break for %1 refused: %2", starterUid, LF_PrisonBreakRules.REFUSE_NOT_FREE));
+			return false;
+		}
+
+		LF_EPrisonBreakPhase phase = LF_PrisonBreakEvent.Phase();
+		if (phase == LF_EPrisonBreakPhase.NONE)
+		{
+			if (!LF_PrisonBreakEvent.BeginPrep(starterUid).IsEmpty())
+				return false;
+
+			phase = LF_PrisonBreakEvent.Phase();
+		}
+		else if (phase > LF_EPrisonBreakPhase.ESCAPE || !s_sWindowDoor.IsEmpty() || !SameCrew(starterUid, LF_PrisonBreakEvent.StarterUid()))
+		{
+			LF_Debug.Info(FEATURE, string.Format("break for %1 refused: %2 (phase %3)", starterUid, LF_PrisonBreakEvent.REFUSE_RUNNING, phase));
+			return false;
+		}
+
+		if (phase == LF_EPrisonBreakPhase.PREP && !LF_PrisonBreakEvent.Advance(LF_EPrisonBreakPhase.ESCAPE))
 			return false;
 
 		s_sWindowDoor = LF_Jail.DoorTargetId();
 		LF_PrisonEscape.OnOpened(starterUid);
-		LF_Dispatch.Report(starterUid, body, LF_WantedReports.OFFENCE_JAILBREAK, vector.Zero, officersOnDuty);
-
-		LF_PrisonBreakConfig config = LF_PrisonBreakConfig.Get();
-		if (config && GetGame() && GetGame().GetCallqueue())
-		{
-			GetGame().GetCallqueue().Remove(EndWindow);
-			GetGame().GetCallqueue().CallLater(EndWindow, config.WindowSeconds() * 1000, false);
-		}
-
+		LF_Dispatch.Report(starterUid, body, LF_WantedReports.OFFENCE_JAILBREAK, vector.Zero, LF_AccountReplication.CountPoliceOnDuty());
+		LF_Debug.Info(FEATURE, string.Format("break window open: door %1, %2 s left", s_sWindowDoor, LF_PrisonBreakRules.WindowSecondsLeft(LF_PrisonBreakEvent.Now())));
 		return true;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! The scheduled end of the window.
-	static void EndWindow()
-	{
-		Close();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -311,8 +310,7 @@ class LF_PrisonBreak
 		s_mStarters = null;
 		s_mStarterBodies = null;
 		s_sWindowDoor = "";
-		if (GetGame() && GetGame().GetCallqueue())
-			GetGame().GetCallqueue().Remove(EndWindow);
+		LF_PrisonBreakEvent.ResetStatics();
 	}
 }
 

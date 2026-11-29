@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{5ED4A7EBC891A63D}Configs/Crime/LF_CrewRob_Everon1989.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
