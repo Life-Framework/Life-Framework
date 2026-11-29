@@ -8,6 +8,7 @@
 // writes nothing; --span and --cell still override; open-PR claims carry their span. The bounds are fixtures
 // (the grid command's `readPrefab` seam), the place tool and the audit are stubs: no server boots here.
 // red-proof: with boundsWithChildren returning the root's bounds unchanged this printed "FAIL the root with its annex is a 2x2 block (got 2x1@0,1x2@90)" (2026-11-17).
+// red-proof: with visibleBounds ignoring rootMeshOff (the ghost root mesh kept) this printed "FAIL a walled shed whose root mesh is off is sized by what draws: 2x2 (got 3x2@0,2x3@90)" (2026-11-29, #5417); restored, it passes.
 // red-proof: with spanFor made `Math.floor((extent + margin) / CELL.size)` (no margin rounding up) this printed 22 FAILs, from
 // "a 15.3 x 12.7 m villa takes a 2x2 block" to "a 2x2 in an open PR is avoided" (2026-11-16); restored, it passes.
 
@@ -15,7 +16,7 @@ import { mkdirSync, readFileSync, existsSync, rmSync, writeFileSync } from "node
 import { dirname, join } from "node:path";
 import * as P from "../place/place.mjs";
 import { main as gridMain } from "../commands/grid.mjs";
-import { MARGIN, boundsWithChildren, chooseYaw, largestFree, noFitMessage, spanFor, spanOptions } from "../grid/autosize.mjs";
+import { MARGIN, boundsWithChildren, chooseYaw, largestFree, noFitMessage, rootMeshDisabled, spanFor, spanOptions, visibleBounds } from "../grid/autosize.mjs";
 import { CELLS_DIR, GRID_LAYERS, allCells, blockers, claimCellIds, claimRect, gapSide, layerOfSlug, openPrClaims } from "../lib/world-zones.mjs";
 import { scratchDir } from "../lib/scratch.mjs";
 
@@ -213,6 +214,58 @@ try {
   ok(boundsWithChildren(P, MAIN, 1, [root, socketed, noMesh]).min[2] === MAIN.min[2], "a socket child at 0 0 0 or a child with no mesh grew the box");
   const scaled = boundsWithChildren(P, { min: [-1, 0, -1], max: [1, 2, 1] }, 2, [{ x: 10, y: 0, z: 0, yaw: 0, scale: 1, bounds: box(2, 2, 2), coordsText: "10 0 0" }]);
   ok(Math.abs(scaled.max[0] * 2 - 11) < 1e-9, `bounds stay in the root's units under a root scale (got ${scaled.max[0]})`);
+}
+
+// ---- a shed whose root mesh is switched off is sized by its visible children (ShedMetal_02_walls_base: Enabled 0 on the
+// 31 m mesh it inherits, the 16 m bay drawn by a coordinate-less child prefab; #5417: it measured 31 x 11 m, a 3x2 block no cell had)
+{
+  const OFF = `SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Enabled 0
+   Object "{1BDC8B39F1162465}Assets/Structures/Industrial/Sheds/ShedMetal_02/ShedMetal_02.xob"
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   Enabled 0
+  }
+ }
+}`;
+  const CHILD_ON = `GenericEntity : "{0000000000000000}Prefabs/A.et" {
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Enabled 1
+   Object "{1BDC8B39F1162465}Assets/X.xob"
+  }
+ }
+}`;
+  const CHILD_NOTHING = `SCR_DestructibleBuildingEntity : "{0000000000000000}Prefabs/Parent.et" {
+ ID "A50AD276E6A5AB6B"
+}`;
+  const WITH_RIGID = `X : "{0000000000000000}Prefabs/B.et" {
+ components {
+  RigidBody "{506EDA9CBE1B57FF}" {
+   Enabled 0
+  }
+  MeshObject "{AAAAAAAAAAAAAAAA}" {
+   Object "{1BDC8B39F1162465}Assets/X.xob"
+  }
+ }
+}`;
+  ok(rootMeshDisabled([CHILD_NOTHING, OFF]) === true, "an inherited MeshObject with Enabled 0 is off");
+  ok(rootMeshDisabled([CHILD_ON, OFF]) === false, "a child that sets Enabled 1 on the mesh turns it back on");
+  ok(rootMeshDisabled([CHILD_NOTHING]) === false && rootMeshDisabled([]) === false, "no MeshObject block is not 'off'");
+  ok(rootMeshDisabled([WITH_RIGID]) === false, "another component's Enabled 0 does not switch the mesh off");
+
+  const GHOST = { min: [-15.56, -1.9, -5.53], max: [15.46, 5.23, 5.72] }; // the inherited 31 m mesh
+  const BAY = { min: [-8.01, -1.9, -5.53], max: [8.24, 5.23, 5.72] }; // the short_nowalls child at the pivot
+  const WALL = { name: "w", x: -7.78, y: -0.17, z: -0.21, yaw: 0, scale: 1, bounds: { min: [-0.32, -1.9, -5.05], max: [0.32, 4.16, 5.05] }, coordsText: "-7.777 -0.172 -0.21" };
+  const kids = [{ name: "root", isPrefabRoot: true, x: 0, y: 0, z: 0, yaw: 0, scale: 1, bounds: GHOST }, WALL, { name: "bay", x: 0, y: 0, z: 0, yaw: 0, scale: 1, bounds: BAY }];
+  const seen = visibleBounds(P, GHOST, 1, kids, true);
+  ok(spans(seen) === "2x2@0", `a walled shed whose root mesh is off is sized by what draws: 2x2 (got ${spans(seen)})`);
+  ok(spans(visibleBounds(P, GHOST, 1, kids, false)) !== "2x2@0", "with the root mesh on the 31 m box still counts (the off case is what changed)");
+  ok(visibleBounds(P, GHOST, 1, [], true) === GHOST, "no children and a root mesh that is off falls back to the root's box");
+  ok(boundsWithChildren(P, null, 1, []) === null, "no root box and no children is no box");
 }
 
 if (failed) {
