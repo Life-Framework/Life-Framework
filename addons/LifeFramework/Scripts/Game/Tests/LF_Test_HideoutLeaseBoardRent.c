@@ -1,0 +1,154 @@
+// red-proof: observed 2026-11-29 `tools/cli test --no-build --red LF_Test_HideoutLeaseBoardRent,LF_Test_HideoutLeaseBoardRentSave`: RED PROOF OK; with the sweeps skipped hideouts/lease-board-rent fails "the sweep 24 h later takes the second day" through "a lease given up pays no more rent". Before #5293 the lease took nothing ("the lease takes the first day: $700 left" fails). Green with `--only`.
+//! Hideout rent (#5293, HO-2), the sweep driven with a fake clock: a lease with $1,000 in the fund leaves
+//! $700; a sweep 24 h later leaves $400; with $100 in the fund a sweep counts one unpaid day and takes
+//! nothing; the next sweep releases the hideout with reason "rent" (LF_OnHideoutReleased). A member without
+//! the buy right is refused and the fund is unchanged; a fund short of the first day is refused; a paid day
+//! clears the unpaid count.
+[LF_TestInfo(LF_TestTier.LOGIC)]
+class LF_Test_HideoutLeaseBoardRent : LF_Test
+{
+	protected static const string FOUNDER = "rent-test-founder";
+	protected static const string MEMBER = "rent-test-member";
+	protected static const string SITE = "rent-test-site";
+	protected static const int T0 = 1800000000;
+	protected static const int DAY = 86400;
+
+	//------------------------------------------------------------------------------------------------
+	override string GetName()
+	{
+		return "hideouts/lease-board-rent";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void Run(LF_TestContext ctx)
+	{
+		LF_OrganizationManager.Reset();
+		LF_OrgInvites.Reset();
+		LF_Hideout.Reset();
+		LF_HideoutRent.ResetStatics();
+
+		LF_Test_HideoutLeaseBoardRentWatch watch = new LF_Test_HideoutLeaseBoardRentWatch();
+		LF_EventBus.Subscribe(LF_OnHideoutReleased, watch);
+
+		Body(ctx, watch);
+
+		LF_EventBus.Unsubscribe(LF_OnHideoutReleased, watch);
+		LF_HideoutRent.ResetStatics();
+		LF_OrgInvites.Reset();
+		LF_Hideout.Reset();
+		LF_OrganizationManager.Reset();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void Body(LF_TestContext ctx, LF_Test_HideoutLeaseBoardRentWatch watch)
+	{
+		ctx.Equal(300, LF_OrgConfig.HideoutRentPerDay(), "rent is $300 a day by default (D4)");
+		ctx.Equal(2, LF_OrgConfig.HideoutRentUnpaidDays(), "two unpaid days release the hideout by default");
+
+		LF_Organization org = LF_OrganizationManager.Create(FOUNDER, "Rent Test Crew");
+		ctx.NotNull(org, "the founder registers an organization");
+		if (!org)
+			return;
+
+		ctx.Equal(LF_EOrgOfferResult.OFFERED, LF_OrgInvites.Offer(FOUNDER, 1, MEMBER, 1000), "the founder offers a place");
+		ctx.Equal(LF_EOrgOfferResult.JOINED, LF_OrgInvites.Accept(MEMBER, FOUNDER, 1000), "the member joins");
+
+		// A fund short of the first day: refused, nothing taken.
+		org.Credit(100);
+		ctx.False(LF_OrgHideoutLease.Lease(FOUNDER, SITE, T0), "a fund short of the first day's rent cannot lease");
+		ctx.Equal(100, org.GetFund(), "the short fund is unchanged");
+		ctx.True(LF_Hideout.GetOwner(SITE).IsEmpty(), "the site stays free");
+		org.Credit(900);
+
+		// A member without the buy right: refused, the fund unchanged.
+		ctx.False(LF_OrgHideoutLease.Lease(MEMBER, SITE, T0), "a member without the buy right is refused");
+		ctx.Equal(1000, org.GetFund(), "the refusal leaves the fund at $1,000");
+
+		ctx.True(LF_OrgHideoutLease.Lease(FOUNDER, SITE, T0), "the founder leases with $1,000 in the fund");
+		ctx.Equal(700, org.GetFund(), "the lease takes the first day: $700 left");
+		LF_HideoutRentState rent = LF_HideoutRent.Find(SITE);
+		ctx.NotNull(rent, "the lease starts a rent row");
+		if (rent)
+			ctx.Equal(T0 + DAY, rent.m_iPaidUntil, "the first day is paid until 24 h after the lease");
+
+		// RedProof(): the sweeps are skipped, so every later rent assertion fails (`--red`).
+		Sweep(T0 + DAY - 1);
+		ctx.Equal(700, org.GetFund(), "a sweep before the day is up takes nothing");
+
+		Sweep(T0 + DAY);
+		ctx.Equal(400, org.GetFund(), "the sweep 24 h later takes the second day: $400 left");
+
+		// The fund drops to $100: one unpaid day, nothing taken.
+		ctx.True(org.Debit(300), "the gang spends $300");
+		Sweep(T0 + 2 * DAY);
+		ctx.Equal(100, org.GetFund(), "a short fund pays nothing");
+		rent = LF_HideoutRent.Find(SITE);
+		if (rent)
+			ctx.Equal(1, rent.m_iUnpaidDays, "the short day counts one unpaid day");
+		else
+			ctx.Fail("the rent row stays after one unpaid day");
+		ctx.EqualStr(org.GetId(), LF_Hideout.GetOwner(SITE), "one unpaid day keeps the lease");
+
+		// The second unpaid day releases the hideout.
+		Sweep(T0 + 3 * DAY);
+		ctx.True(LF_Hideout.GetOwner(SITE).IsEmpty(), "the second unpaid day in a row releases the hideout");
+		ctx.Equal(100, org.GetFund(), "the eviction takes nothing");
+		ctx.EqualStr(LF_HideoutRent.REASON_RENT, watch.m_sReason, "LF_OnHideoutReleased fires with reason rent");
+		ctx.EqualStr(SITE, watch.m_sHideoutId, "the event names the released site");
+		ctx.True(!LF_HideoutRent.Find(SITE), "the released site has no rent row");
+
+		// A paid day clears the count.
+		org.Credit(500);
+		ctx.True(LF_OrgHideoutLease.Lease(FOUNDER, SITE, T0 + 4 * DAY), "the gang leases again");
+		ctx.Equal(300, org.GetFund(), "the new lease takes its first day");
+		ctx.True(org.Debit(300), "the gang empties the fund");
+		Sweep(T0 + 5 * DAY);
+		org.Credit(300);
+		Sweep(T0 + 6 * DAY);
+		rent = LF_HideoutRent.Find(SITE);
+		if (rent)
+			ctx.Equal(0, rent.m_iUnpaidDays, "a paid day clears the unpaid count");
+		else
+			ctx.Fail("the rent row stays after a paid day");
+		Sweep(T0 + 7 * DAY);
+		ctx.EqualStr(org.GetId(), LF_Hideout.GetOwner(SITE), "unpaid days that are not in a row keep the lease");
+
+		// Given up at the board path: the rent row goes with the next sweep.
+		ctx.True(LF_OrgHideoutLease.Release(FOUNDER, SITE), "the founder gives the lease up");
+		Sweep(T0 + 8 * DAY);
+		ctx.True(!LF_HideoutRent.Find(SITE), "a lease given up pays no more rent");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void Sweep(int now)
+	{
+		if (!RedProof())
+			LF_HideoutRent.Sweep(now);
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Keeps the last LF_OnHideoutReleased the test saw.
+class LF_Test_HideoutLeaseBoardRentWatch : LF_EventSubscriber
+{
+	string m_sHideoutId;
+	string m_sReason;
+
+	//------------------------------------------------------------------------------------------------
+	override string GetName()
+	{
+		return "Test_HideoutLeaseBoardRent";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool Handle(notnull LF_Event busEvent)
+	{
+		LF_OnHideoutReleased released = LF_OnHideoutReleased.Cast(busEvent);
+		if (!released)
+			return false;
+
+		m_sHideoutId = released.m_sHideoutId;
+		m_sReason = released.m_sReason;
+		return true;
+	}
+}

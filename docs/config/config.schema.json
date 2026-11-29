@@ -973,6 +973,20 @@
           "minimum": 0,
           "maximum": 3650
         },
+        "hideoutRentPerDay": {
+          "type": "integer",
+          "description": "Gang fund dollars a base hideout lease costs per real day (#5293): the first day when the lease is signed, then one day every 24 hours; 0 = leases are free",
+          "default": 300,
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "hideoutRentUnpaidDays": {
+          "type": "integer",
+          "description": "Unpaid rent days in a row that release a hideout (#5293): a day the fund cannot pay counts one, a paid day clears the count; 0 = never released for rent",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 365
+        },
         "rankDefaults": {
           "type": "object",
           "description": "Rights of the default ranks a new organization starts with, one entry per rank id (founder, officer, member). A rank with no entry keeps its shipped rights. Applies to organizations founded after the change; a saved organization keeps its own ranks. Records are an object keyed by a stable key. The key is a default rank id: founder, officer or member. The entry starts from the shipped rights, so only the permissions written change. It applies to organizations founded afterwards; a saved organization keeps its own ranks.",

@@ -7993,6 +7993,131 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Break open the cash box"
      Comment "Action: the cash van rear box (#274)."
     }
+    CustomStringTableItem "{889F4CA5FFF17B50}" {
+     Id "LF-HideoutGarage_Empty"
+     Target_en_us "Nothing is parked here."
+     Comment "Hidden garage take out refused: the slot is empty."
+    }
+    CustomStringTableItem "{28B1B8FB6EF97075}" {
+     Id "LF-HideoutGarage_Full"
+     Target_en_us "The hidden garage already holds a vehicle."
+     Comment "Hidden garage park refused: the one slot is taken."
+    }
+    CustomStringTableItem "{A9CB056E2393033A}" {
+     Id "LF-HideoutGarage_NoCar"
+     Target_en_us "Pull your own vehicle up to the shed first."
+     Comment "Hidden garage park refused: no car of the player's near the shed."
+    }
+    CustomStringTableItem "{80DF5BC3182DEBD0}" {
+     Id "LF-HideoutGarage_NoPerk"
+     Target_en_us "This place has no hidden garage."
+     Comment "Hidden garage refused: the hideout's perk is not the garage."
+    }
+    CustomStringTableItem "{8EEA54AB3EFF8C7C}" {
+     Id "LF-HideoutGarage_NotYours"
+     Target_en_us "Only the owner can take this vehicle out."
+     Comment "Hidden garage take out refused: the taker does not own the parked vehicle."
+    }
+    CustomStringTableItem "{3C51D0A2E7F94B68}" {
+     Id "LF-HideoutGarage_PadBusy"
+     Target_en_us "Clear the spot by the shed first."
+     Comment "Hidden garage take out refused: the shed pad is blocked or missing."
+    }
+    CustomStringTableItem "{44852D6447E29023}" {
+     Id "LF-HideoutGarage_Parked"
+     Target_en_us "Parked out of sight. Nobody finds it here."
+     Comment "Hidden garage park done."
+    }
+    CustomStringTableItem "{FAEEF4991F76D545}" {
+     Id "LF-HideoutGarage_Refused"
+     Target_en_us "You can't use this garage."
+     Comment "Hidden garage refused: generic."
+    }
+    CustomStringTableItem "{F7CF972AE2C644F0}" {
+     Id "LF-HideoutGarage_RowPark"
+     Target_en_us "Park in the hidden garage"
+     Comment "Action row on the hideout shed: store the gang vehicle."
+    }
+    CustomStringTableItem "{062A306234F79FE0}" {
+     Id "LF-HideoutGarage_RowTakeOut"
+     Target_en_us "Take out"
+     Comment "Action row on the hideout shed: bring the parked vehicle out."
+    }
+    CustomStringTableItem "{88D755E18F0D28B3}" {
+     Id "LF-HideoutGarage_StoreRefused"
+     Target_en_us "Get everyone out of the vehicle first."
+     Comment "Hidden garage park refused: the store was refused (someone aboard)."
+    }
+    CustomStringTableItem "{4A916F207D0183B5}" {
+     Id "LF-HideoutGarage_Title"
+     Target_en_us "Hidden garage"
+     Comment "Toast title at a hideout's hidden garage (HO-5)."
+    }
+    CustomStringTableItem "{F974C0118D6118B9}" {
+     Id "LF-HideoutGarage_TookOut"
+     Target_en_us "The vehicle is out by the shed."
+     Comment "Hidden garage take out done."
+    }
+    CustomStringTableItem "{04644BCE9E374378}" {
+     Id "LF-HideoutLease_Free"
+     Target_en_us "Nobody holds this lease. Rent is {currency:sym}%1 a day from the gang fund."
+     Comment "Lease board read: no holder; %1 is the daily rent."
+    }
+    CustomStringTableItem "{F6C63F954574D5CE}" {
+     Id "LF-HideoutLease_GiveUp"
+     Target_en_us "Give up the lease"
+     Comment "Lease board action row."
+    }
+    CustomStringTableItem "{F194690771ACFFCB}" {
+     Id "LF-HideoutLease_GiveUpRefused"
+     Target_en_us "Only your gang can give up its own lease, and only a rank that can buy."
+     Comment "Lease board toast when giving up is refused."
+    }
+    CustomStringTableItem "{73C1063E2D7E5C4C}" {
+     Id "LF-HideoutLease_GivenUp"
+     Target_en_us "You gave up the lease. The door is locked."
+     Comment "Lease board toast after giving the lease up."
+    }
+    CustomStringTableItem "{650FDC75FBCC11B5}" {
+     Id "LF-HideoutLease_Holder"
+     Target_en_us "Leased to %1."
+     Comment "Lease board read: the gang that holds the lease."
+    }
+    CustomStringTableItem "{D39BF59B188E01AC}" {
+     Id "LF-HideoutLease_Lease"
+     Target_en_us "Lease for {currency:sym}%1 a day"
+     Comment "Lease board action row; %1 is the daily rent."
+    }
+    CustomStringTableItem "{37EC08CC3D7988F5}" {
+     Id "LF-HideoutLease_LeaseRefused"
+     Target_en_us "No lease. You need the rank to buy, a free hideout and {currency:sym}%1 in the gang fund."
+     Comment "Lease board toast when the lease is refused; %1 is the daily rent."
+    }
+    CustomStringTableItem "{9B139BE46B67C78A}" {
+     Id "LF-HideoutLease_Leased"
+     Target_en_us "The hideout is yours. {currency:sym}%1 came out of the gang fund for the first day."
+     Comment "Lease board toast after a lease; %1 is the daily rent."
+    }
+    CustomStringTableItem "{3E899C6FA079ADE6}" {
+     Id "LF-HideoutLease_PaidFor"
+     Target_en_us "Rent is paid for %1 more hours."
+     Comment "Lease board read: hours left of paid rent."
+    }
+    CustomStringTableItem "{A341C75974150DC5}" {
+     Id "LF-HideoutLease_Read"
+     Target_en_us "Read the lease"
+     Comment "Lease board action row."
+    }
+    CustomStringTableItem "{7518B8A11ED2598D}" {
+     Id "LF-HideoutLease_Title"
+     Target_en_us "Lease"
+     Comment "Toast title of the hideout lease board."
+    }
+    CustomStringTableItem "{97BB60BA4DFCA0BB}" {
+     Id "LF-HideoutLease_Unpaid"
+     Target_en_us "Unpaid rent days in a row: %1."
+     Comment "Lease board read: unpaid rent days in a row."
+    }
     CustomStringTableItem "{E33FDD3D631C2068}" {
      Id "LF-HideoutStash_Desc"
      Target_en_us "Shared storage of the organization that owns this hideout."
@@ -9863,6 +9988,26 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Keybind_VehicleLock"
      Target_en_us "Lock or unlock vehicle"
      Comment "Key binding menu label for the U key."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F1}" {
+     Id "LF-LandingRule_NoExit"
+     Target_en_us "Lift off and land on a marked pad first."
+     Comment "Get-out row refused after an off-pad helicopter landing in a town (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F2}" {
+     Id "LF-LandingRule_Refused"
+     Target_en_us "You landed off the pad. Lift off and land on a marked pad or outside the zone."
+     Comment "Toast to the pilot after an off-pad touchdown in a town (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F3}" {
+     Id "LF-LandingRule_Title"
+     Target_en_us "Landing"
+     Comment "Toast title of the landing rule (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F4}" {
+     Id "LF-LandingRule_Warn"
+     Target_en_us "Land only on a marked pad."
+     Comment "Toast to a pilot low over a town with no pad within 20 m (WW-13)."
     }
     CustomStringTableItem "{A81D7E3C7F1A56FE}" {
      Id "LF-Launder_Busy"
@@ -15133,6 +15278,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Jail"
      Comment "Title of the server-wide notice when a prison break is over (#5321). The pack names its jail."
     }
+    CustomStringTableItem "{17B5044F1405B4AA}" {
+     Id "LF-PrisonBreakSave_Settled"
+     Target_en_us "The prison break is over: everyone is back in the cell"
+     Comment "Toast to everyone: a prison break from before the restart was too old to resume; escapees are back in jail."
+    }
+    CustomStringTableItem "{FC10BC5B907EDD65}" {
+     Id "LF-PrisonBreakSave_Title"
+     Target_en_us "Prison break"
+     Comment "Toast title when a prison break saved before a restart cannot resume."
+    }
     CustomStringTableItem "{37561E112D24AE33}" {
      Id "LF-PrisonBreak_ActionAsk"
      Target_en_us "Ask about the cell"
@@ -16370,6 +16525,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-ResidentNeed_Refused"
      Target_en_us "I have nothing for you. Not after what I have heard."
      Comment "Toast: a resident who refuses the player offers no errand"
+    }
+    CustomStringTableItem "{B0874DD8EA66A066}" {
+     Id "LF-RestartHold_Held"
+     Target_en_us "Restart held: an event is running"
+     Comment "Toast to everyone: the scheduled restart waits until the running event ends (at most 30 minutes)."
+    }
+    CustomStringTableItem "{3205096795A95859}" {
+     Id "LF-RestartHold_Title"
+     Target_en_us "Server restart"
+     Comment "Toast title when a scheduled restart waits for a running server event."
     }
     CustomStringTableItem "{C96808FBA0407AFE}" {
      Id "LF-Restrain_Action"

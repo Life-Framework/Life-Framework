@@ -131,11 +131,15 @@ Breaking someone out takes **two breaching charges**, and only in the **escape p
 
 When the cells blow, **every prisoner in the cell escapes**: they keep the rest of their sentence and are wanted for escaping custody. Police can arrest an escapee and put them back in the cell. Whoever set the cell charge gets **+4 wanted** for the jailbreak. A prisoner cannot set a charge from inside. The doors seal themselves again after **10 minutes** (police can repair them sooner), and the jail cannot be charged again for **an hour** after a break.
 
+A scheduled server restart waits while a prison break runs ("Restart held: an event is running"), for up to 30 minutes. If the server goes down mid-break anyway, the break picks up where it was when the server is back: the same phase, the same time left, the same getaway point. A break that was down for more than 45 minutes is over: every escapee is back in the cell. The 24-hour bar after a break also survives a restart.
+
 ## Hideouts
 
 Two **contested sites** (a hideout on the hilltop mast and the farm compound) are fought over by organizations. Organizations are run from the **registry cabin** in town (map name *Organization office*, with the flag wall outside): the registrar founds a crew for **$250**, takes joins and files notices, and the **war board** there lists the fights. A war declaration costs **$2,500** from the crew's fund; the other crew has 15 minutes to answer, a war lasts 2 hours, and the same two crews can fight once a day. Each site has a flag pole: it flies the flag of the gang that holds the site, with the gang's name on the board below, and a plain white cloth when nobody does. Pick a new flag at the flag wall and your poles change within a few seconds.
 
 Recruit face to face. Look at a player with no organization and pick **Invite to <name>** from the action list. They look back at you and pick **Join <name>** or **Decline <name>**; an offer lapses after 2 minutes. A leader looking at a member picks **Remove from <name>**. Nobody can remove the founder.
+
+A crew's own hideout costs **$300 a day** from the crew's fund. Leasing it (at the registry desk, or at the lease board inside the hideout: **Lease for $300 a day**) takes the first day at once and needs a rank that can buy; after that the rent comes out of the fund every 24 real hours. If the fund cannot pay, that day goes unpaid; two unpaid days in a row and the crew loses the hideout. **Read the lease** on the board shows who holds it, how many hours are paid and the unpaid days. **Give up the lease** hands it back.
 
 A new recruit is a **prospect** for the first 48 hours (real time, restarts included): they ride with the crew and use the gang radio, but cannot take money from the fund or open the stash. A leader can promote them early.
 

@@ -142,6 +142,8 @@
     "deskRange": 5,
     "heldGroundMaxPoints": 1000,
     "hideoutLeaseIdleDays": 14,
+    "hideoutRentPerDay": 300,
+    "hideoutRentUnpaidDays": 2,
     "rankDefaults": {
       "officer": {
         "withdraw": true

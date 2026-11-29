@@ -1,0 +1,17 @@
+{
+  "section": "hideout_rent",
+  "class": "LF_HideoutRentSavePayload",
+  "version": 1,
+  "roots": "LF_HideoutRentRow",
+  "records": {
+    "LF_HideoutRentRow": {
+      "fields": [
+        "int m_iVersion",
+        "string m_sHideoutId",
+        "string m_sOrgId",
+        "int m_iPaidUntil",
+        "int m_iUnpaidDays"
+      ]
+    }
+  }
+}
