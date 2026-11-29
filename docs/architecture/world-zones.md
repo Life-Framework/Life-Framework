@@ -63,7 +63,9 @@ tools\cli look grid:<slug>             the look pictures of that cell, from its 
    is 0.36, 0.56 m; a Villa's pivot is 1.4 m off its centre), and the entity class read from the prefab's root
    (`SCR_DestructibleBuildingEntity` for the vanilla buildings), never hard-coded. A prefab with an annex child (FenceYard:
    Workshop_01_Main plus Workshop_01_Side) is measured as the root and its children together; a child at exactly `0 0 0`
-   (a socket-attached door or entry) adds nothing. The frame (poles, plates, gravel path) draws nothing on or inside a
+   (a socket-attached door or entry) adds nothing. A prefab whose root `MeshObject` is `Enabled 0` in its chain (the vanilla walled `ShedMetal_02_walls_base`
+   inherits the whole 31 m shed mesh switched off and draws its 16 m bay through a coordinate-less child) is sized by what draws:
+   its children, the coordinate-less ones included, not the ghost root mesh (#5417: it measured 31 x 11 m and asked for a 3x2 block; it is 16.4 x 11.2 m, 2x2). The frame (poles, plates, gravel path) draws nothing on or inside a
    claim that spans several cells.
 2. **Span.** `ceil((footprint + margin) / 12)` per axis, margin 4 m by default (2 m each side from the block's edge, 1 m
    inside the yard fence; `--margin M`). It tries yaw 0/180 and yaw 90/270 and takes the smaller block; of two blocks of the same

@@ -2594,6 +2594,51 @@ StringTable {
      Target_en_us "A radio, a pistol, a rifle. The crate shows what I will sell you today. The longer people have known you, the more of it I will show."
      Comment "Dialogue caption, spoken by the outpost_quartermaster NPC (voiced; tools/assets/dialogue/outpost_quartermaster). Changing it needs: tools\\cli asset dialogue outpost_quartermaster"
     }
+    CustomStringTableItem "{E5142E382FDD7325}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_Bye"
+     Target_en_us "Mind the road."
+     Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
+    }
+    CustomStringTableItem "{632EB4A6F984DB2B}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_Full"
+     Target_en_us "My purse is full for today. Come back tomorrow and I will buy again."
+     Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
+    }
+    CustomStringTableItem "{1492F6B3A10D0CA1}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_Greet"
+     Target_en_us "Marguerite. The boat brings what the north camp will not sell. Cartons, radios, a pistol if I like your face."
+     Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
+    }
+    CustomStringTableItem "{0434952D70ABB4A6}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_Refuse"
+     Target_en_us "We don't deal with the law here. Take the badge off and come back."
+     Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
+    }
+    CustomStringTableItem "{C09AEC8263E932BA}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_SayBadge"
+     Target_en_us "I'm on duty. I'd like to buy."
+     Comment "Dialogue reply the player can pick when talking to the outpost_south_marguerite NPC."
+    }
+    CustomStringTableItem "{98CB43999DB8472F}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the outpost_south_marguerite NPC."
+    }
+    CustomStringTableItem "{73AB0BD494537DD1}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_SayMore"
+     Target_en_us "Will you buy more from me?"
+     Comment "Dialogue reply the player can pick when talking to the outpost_south_marguerite NPC."
+    }
+    CustomStringTableItem "{E4055AFF26A8F806}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_SayStock"
+     Target_en_us "What are you selling?"
+     Comment "Dialogue reply the player can pick when talking to the outpost_south_marguerite NPC."
+    }
+    CustomStringTableItem "{1932534E721E4E73}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_Stock"
+     Target_en_us "Look in the crate. Nothing bigger than a pistol leaves this barn. The longer I have known you, the more I show."
+     Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
+    }
     CustomStringTableItem "{BC1BAB3B06E2E1D5}" {
      Id "LF-Dialogue_Passerby_AboutWhat"
      Target_en_us "Nothing much, and that is the point. A drink, the band if they turn up, somebody's uncle telling the same story about the war."
@@ -4789,6 +4834,16 @@ StringTable {
      Target_en_us "A glass siphon of soda water. A squirt from the head and it fizzes."
      Comment "Item description: soda water."
     }
+    CustomStringTableItem "{3596301B6AB30F62}" {
+     Id "LF-Item_TobaccoLeaf"
+     Target_en_us "Green tobacco leaf"
+     Comment "Item name: a fresh tobacco leaf picked from the hidden crop; it must be dried at a rack before the press (SO-7, #5266)."
+    }
+    CustomStringTableItem "{4982A24F7A7FFAF0}" {
+     Id "LF-Item_TobaccoLeafDesc"
+     Target_en_us "A fresh green leaf, still damp. Hang it to dry. A police stop search lists it as tobacco and an officer can seize it."
+     Comment "Item description: green tobacco leaf (SO-7, #5266)."
+    }
     CustomStringTableItem "{B3E4A17C90D25F68}" {
      Id "LF-Item_TobaccoLeafDried"
      Target_en_us "Dried tobacco leaf"
@@ -4798,6 +4853,16 @@ StringTable {
      Id "LF-Item_TobaccoLeafDriedDesc"
      Target_en_us "A bundle of cured leaf, ready for the press. No tax stamp. A police stop search lists it as tobacco and an officer can seize it."
      Comment "Item description: dried tobacco leaf (#5263)."
+    }
+    CustomStringTableItem "{6C7B5AE3530C29B4}" {
+     Id "LF-Item_TobaccoSeeds"
+     Target_en_us "Leaf seeds"
+     Comment "Item name: the packet of seeds for the hidden leaf crop, sold at the south outpost crate (SO-7, #5266)."
+    }
+    CustomStringTableItem "{FCFDE08ED9F719EB}" {
+     Id "LF-Item_TobaccoSeedsDesc"
+     Target_en_us "A paper packet of leaf seeds, no label. Plant it on open ground, away from the road, and water it every few minutes. Growing it is a crime."
+     Comment "Item description: leaf seeds (SO-7, #5266)."
     }
     CustomStringTableItem "{304A16DFA044CEB6}" {
      Id "LF-Item_ToolAxeFine_Name"
@@ -5634,6 +5699,11 @@ StringTable {
      Target_en_us "{Org} Register - 1989 ledger"
      Comment "Registry ledger page title."
     }
+    CustomStringTableItem "{3D807E8A390C234A}" {
+     Id "LF-OutpostSouth_Marguerite_Name"
+     Target_en_us "Marguerite"
+     Comment "South outpost (SO-4, #5254): the speaker line of Marguerite's dialogue."
+    }
     CustomStringTableItem "{CC950B1D4F03DDDD}" {
      Id "LF-OutpostStock_Carton"
      Target_en_us "Cigarette carton"
@@ -5643,6 +5713,11 @@ StringTable {
      Id "LF-OutpostStock_Jeans"
      Target_en_us "Smuggled jeans"
      Comment "Item name on the south outpost crate's Buy action: smuggled goods (SO-3, #5251)."
+    }
+    CustomStringTableItem "{4B61826276D77CC0}" {
+     Id "LF-OutpostStock_LeafSeeds"
+     Target_en_us "Leaf seeds"
+     Comment "Item name on the south outpost crate's Buy action: a packet of leaf seeds for the hidden crop (SO-7, #5266)."
     }
     CustomStringTableItem "{D1027E2373FE808E}" {
      Id "LF-Outpost_Buyer_Name"

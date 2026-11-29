@@ -1,0 +1,43 @@
+SCR_ChimeraCharacter : "{D9C9D205CD9D4A61}Prefabs/Characters/Outposts/LF_Outpost_Quartermaster.et" {
+ ID "7EB27B21859619DC"
+ components {
+  LF_DialogueComponent "{F1EEFFD01A8721B4}" {
+   m_sDialogueId "outpost_south_marguerite"
+  }
+  ActionsManagerComponent "{520EA1D2F659CE02}" {
+   ActionContexts + {
+    UserActionContext "{B6567B7BFF7264B2}" {
+     ContextName "Trade"
+     Position PointInfo "{B22A13DF8D26901A}" {
+      PivotID "Spine5"
+     }
+     Radius 1
+    }
+   }
+   additionalActions + {
+    LF_OutpostBuyerSellAction "{218188D82F6C4B34}" {
+     ParentContextList {
+      "Trade"
+     }
+     UIInfo UIInfo "{CB77488DFC29D285}" {
+      Name "#LF-OutpostBuyer_Sell"
+     }
+    }
+   }
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Hat {
+     Enabled 1
+     Prefab "{BE19A15F1073E7BD}Prefabs/Characters/HeadGear/Hat_Knitted_01/Hat_Knitted_01_black.et"
+    }
+    LoadoutSlotInfo Jacket {
+     Prefab "{7F1451790F3D75BD}Prefabs/Characters/Uniforms/Jacket_Raincoat_01/Jacket_Raincoat_01_green.et"
+    }
+    LoadoutSlotInfo Vest {
+     Enabled 0
+    }
+   }
+  }
+ }
+}

@@ -43,8 +43,9 @@ import { dirname, join } from "node:path";
 import { CELL, authoringBays, isAuthoringCell, isFrameClaim } from "../grid/lattice.mjs";
 import { loadWorld } from "../../agent-box/layers.mjs";
 import { withSpawn } from "../grid/cell-spawn.mjs";
-import { MARGIN, blockText, boundsWithChildren, chooseYaw, footprintOf, largestFree, noFitMessage, pivotAt, spanOptions } from "../grid/autosize.mjs";
-import { readResource } from "../actions/place-action-contexts.mjs";
+import { MARGIN, blockText, chooseYaw, footprintOf, largestFree, noFitMessage, pivotAt, rootMeshDisabled, spanOptions, visibleBounds } from "../grid/autosize.mjs";
+import { parentOf, readResource } from "../actions/place-action-contexts.mjs";
+import { parseTree, prefabOf } from "../actions/prop-on-surface.mjs";
 import { resolvePrefab } from "../lib/game-prefab.mjs";
 import {
   CELLS_DIR, GRID_LAYERS, PACK_GRID_LAYERS, SLUG_RX, allCells, allocate, blockers, cellBounds, claimCellIds, claimRect, entityPrefix, gapSide, gridLayersOfClaim, isPackPrefab, layerOfSlug, mainClaims, openPrClaims, parseCellId, readCells, rowLine, worktreeClaims, yardPlan, yawAlong,
@@ -237,7 +238,19 @@ async function readPrefab(root, P, arg, ctx) {
     try {
       const text = readResource(P.ROOT, r.path);
       const kids = text ? P.modelOf(P.ROOT, text, r.path, { prefabRoot: r.path }) : [];
-      sized = { ...info, bounds: boundsWithChildren(P, info.bounds, info.scale, kids) };
+      // A multi-part shed's root mesh can be switched off (Enabled 0) while a coordinate-less child prefab draws
+      // the visible part: size by what draws, not by the ghost mesh the root inherits.
+      const chain = [];
+      const seen = new Set();
+      for (let p = r.path, tx = text; tx && !seen.has(p); ) {
+        seen.add(p);
+        chain.push(tx);
+        p = parentOf(tx);
+        tx = p ? readResource(P.ROOT, p) : null;
+      }
+      const meshOff = rootMeshDisabled(chain);
+      if (meshOff) kids.push(...plainChildren(P, text));
+      sized = { ...info, bounds: visibleBounds(P, info.bounds, info.scale, kids, meshOff) };
     } catch {
       // a child the tool cannot read leaves the root's own bounds
     }
@@ -246,6 +259,27 @@ async function readPrefab(root, P, arg, ctx) {
     console.log(`grid: cannot size ${arg}: ${e.message}`);
     return null;
   }
+}
+
+// The child prefabs a prefab holds with no coords line (they stand at its pivot), as sizing children: their
+// own mesh bounds. A child with no mesh of its own gives none.
+function plainChildren(P, text) {
+  const out = [];
+  const walk = (block) => {
+    for (const k of block.kids) {
+      if (k.header === "components" || k.header.startsWith("$grp")) continue;
+      if (!k.props.coords) {
+        const prefab = prefabOf(k.header);
+        if (prefab) {
+          const info = P.prefabInfo(P.ROOT, prefab);
+          if (info.bounds) out.push({ name: prefab, x: 0, y: 0, z: 0, yaw: 0, scale: info.scale ?? 1, bounds: info.bounds });
+        }
+        walk(k);
+      }
+    }
+  };
+  for (const root of parseTree(text).kids) walk(root);
+  return out;
 }
 
 const nameOf = (ref) => String(ref).split("/").pop().replace(/.et$/, "");

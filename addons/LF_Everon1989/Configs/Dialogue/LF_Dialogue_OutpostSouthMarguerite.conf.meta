@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{EA9D8D159A744014}Configs/Dialogue/LF_Dialogue_OutpostSouthMarguerite.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
