@@ -1,0 +1,9 @@
+Vehicle : "{E1A105BE1A000001}Prefabs/Vehicles/Wheeled/S105/EL_S105_beige.et" {
+ ID "C32143D2B602F5B4"
+ components {
+  SCR_UniversalInventoryStorageComponent "{607097C4DCC32AFC}" {
+   MaxCumulativeVolume 900
+   m_fMaxWeight 49
+  }
+ }
+}

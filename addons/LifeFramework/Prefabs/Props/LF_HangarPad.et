@@ -1,0 +1,48 @@
+GenericEntity : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
+ ID "00AD3DC21C2911A3"
+ components {
+  LF_PlaceComponent "{2013283A4CA4863B}" {
+   m_sKind "HangarPad"
+   m_sId "hangar"
+  }
+  LF_HangarPadComponent "{8BE62809F4FE53DA}" {
+   m_sLotId "hangar"
+  }
+  LF_VehicleSpawnPointComponent "{1CD58663F75CC3DB}" {
+   m_sShopId "hangar"
+   m_vOffset 0 0 14
+   m_iSlots 1
+  }
+  ActionsManagerComponent "{28A34BDE7EF235F9}" {
+   ActionContexts {
+    UserActionContext "{BBEA7D3D7A5370B3}" {
+     ContextName "LF_HangarPad"
+     Position PointInfo "{48D98585C8B1661F}" {
+      Offset 0 1.079 0
+     }
+     Radius 3
+    }
+   }
+   additionalActions {
+    LF_HangarPadAction "{3D39671A21DC404D}" {
+     ParentContextList {
+      "LF_HangarPad"
+     }
+     m_eRow 0
+    }
+    LF_HangarPadAction "{7A11C0B5E2D94F06}" {
+     ParentContextList {
+      "LF_HangarPad"
+     }
+     m_eRow 1
+    }
+    LF_HangarPadAction "{C92E54A1B03D7E18}" {
+     ParentContextList {
+      "LF_HangarPad"
+     }
+     m_eRow 2
+    }
+   }
+  }
+ }
+}

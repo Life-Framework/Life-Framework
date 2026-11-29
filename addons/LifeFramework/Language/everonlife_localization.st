@@ -7658,6 +7658,81 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Radio set"
      Comment "Toast title for calls placed on a carried radio set."
     }
+    CustomStringTableItem "{1B5C472200846F73}" {
+     Id "LF-Hangar_Bought"
+     Target_en_us "Your helicopter is in the hangar. Take it out at the pad when you are ready to fly."
+     Comment "Hangar buy done."
+    }
+    CustomStringTableItem "{1495499239FF69A1}" {
+     Id "LF-Hangar_Busy"
+     Target_en_us "Your purchase is already going through."
+     Comment "Hangar buy refused: a second press of the same purchase."
+    }
+    CustomStringTableItem "{8A210554F81E121A}" {
+     Id "LF-Hangar_NeedsPilot"
+     Target_en_us "You need a pilot license to buy a helicopter. Take the check at the flight school."
+     Comment "Hangar buy refused: no pilot license."
+    }
+    CustomStringTableItem "{E39453AE08F893AD}" {
+     Id "LF-Hangar_NoneOnPad"
+     Target_en_us "Your helicopter is not on the pad."
+     Comment "Hangar put away refused: no helicopter of theirs by the pad."
+    }
+    CustomStringTableItem "{626CAC4127431637}" {
+     Id "LF-Hangar_NotSold"
+     Target_en_us "This hangar sells no helicopter."
+     Comment "Hangar buy refused: no catalogue row."
+    }
+    CustomStringTableItem "{C62A56D567CED7A5}" {
+     Id "LF-Hangar_NothingStored"
+     Target_en_us "You have no helicopter in this hangar."
+     Comment "Hangar take out refused: nothing stored here."
+    }
+    CustomStringTableItem "{EE50C4818F07306A}" {
+     Id "LF-Hangar_PadBusy"
+     Target_en_us "The pad is not clear."
+     Comment "Hangar take out or buy refused: something stands on the pad."
+    }
+    CustomStringTableItem "{AECF4FD3EC120744}" {
+     Id "LF-Hangar_PutAway"
+     Target_en_us "Your helicopter is in the hangar."
+     Comment "Hangar put away done."
+    }
+    CustomStringTableItem "{5A64B918784D9241}" {
+     Id "LF-Hangar_RowBuy"
+     Target_en_us "Buy: %1 (%2)"
+     Comment "Hangar action row: the helicopter name and price."
+    }
+    CustomStringTableItem "{665A4EFB0722CB1E}" {
+     Id "LF-Hangar_RowBuyNone"
+     Target_en_us "This hangar sells no helicopter"
+     Comment "Hangar action row when no catalogue row names the hangar."
+    }
+    CustomStringTableItem "{1C1D09CEB7CEB31E}" {
+     Id "LF-Hangar_RowPutAway"
+     Target_en_us "Put away the helicopter"
+     Comment "Hangar action row: store the helicopter standing on the pad."
+    }
+    CustomStringTableItem "{0CAAEB57E9C18507}" {
+     Id "LF-Hangar_RowTakeOut"
+     Target_en_us "Take out the helicopter"
+     Comment "Hangar action row: put the stored helicopter on the pad."
+    }
+    CustomStringTableItem "{D11E7570D5CA4A09}" {
+     Id "LF-Hangar_StoreRefused"
+     Target_en_us "Someone is still aboard. The helicopter stays on the pad."
+     Comment "Hangar put away refused: an occupant."
+    }
+    CustomStringTableItem "{A0E096A4B4CEF2D8}" {
+     Id "LF-Hangar_Title"
+     Target_en_us "Hangar"
+     Comment "Toast title at the hangar."
+    }
+    CustomStringTableItem "{1076DD04992BB1FB}" {
+     Id "LF-Hangar_TookOut"
+     Target_en_us "Your helicopter is on the pad."
+     Comment "Hangar take out done."
+    }
     CustomStringTableItem "{3656A1B2C3D4000B}" {
      Id "LF-Harvest_BoardAlreadyPosted"
      Target_en_us "This field already has its contract"
@@ -18873,6 +18948,51 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Hidden compartment"
      Comment "Title of a car's hidden compartment storage (#3434)."
     }
+    CustomStringTableItem "{BE28C040C71C82FF}" {
+     Id "LF-VehicleLoad_Full"
+     Target_en_us "The trunk is full: %1"
+     Comment "Toast and reason: no room for another sack; %1 is the count, such as 4 of 4 (#5268)."
+    }
+    CustomStringTableItem "{A236236365360C86}" {
+     Id "LF-VehicleLoad_Load"
+     Target_en_us "Load into the trunk"
+     Comment "Action on a vehicle while a chain good (ore, coal, crate) is on the shoulder (#5268)."
+    }
+    CustomStringTableItem "{51F616D07B3A99BE}" {
+     Id "LF-VehicleLoad_Locked"
+     Target_en_us "The vehicle is locked."
+     Comment "Toast and reason: a locked vehicle takes no load (#5268)."
+    }
+    CustomStringTableItem "{4E34877A581D5847}" {
+     Id "LF-VehicleLoad_NoLoad"
+     Target_en_us "You are not carrying anything."
+     Comment "Toast and reason: nothing on the shoulder to load (#5268)."
+    }
+    CustomStringTableItem "{83AACB38B9D56A4F}" {
+     Id "LF-VehicleLoad_NoRoom"
+     Target_en_us "It does not fit in the trunk."
+     Comment "Toast and reason: the native storage refused the sack (#5268)."
+    }
+    CustomStringTableItem "{1627DE3987102783}" {
+     Id "LF-VehicleLoad_NoTrunk"
+     Target_en_us "This vehicle has no trunk for cargo."
+     Comment "Toast and reason: the vehicle has no rung on the capacity ladder (#5268)."
+    }
+    CustomStringTableItem "{3882519998C5EF1F}" {
+     Id "LF-VehicleLoad_NotChainGood"
+     Target_en_us "Logs go on a truck bed."
+     Comment "Toast and reason: a log rides the cargo bed, not a trunk (#5268)."
+    }
+    CustomStringTableItem "{B8A28A4FBAC3D37F}" {
+     Id "LF-VehicleLoad_Title"
+     Target_en_us "Trunk"
+     Comment "Toast title for a refused trunk load (#5268)."
+    }
+    CustomStringTableItem "{096A9EC9745E8FE5}" {
+     Id "LF-VehicleLoad_TooFar"
+     Target_en_us "Step up to the vehicle first."
+     Comment "Toast and reason: the hauler is out of reach of the vehicle (#5268)."
+    }
     CustomStringTableItem "{C470CD4C9E58C70D}" {
      Id "LF-VehicleLock_NoTarget"
      Target_en_us "No vehicle of yours in reach"
@@ -18937,6 +19057,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Vehicle_OutOnLotTitle"
      Target_en_us "Your car"
      Comment "Toast title when the garage hands a car out to its owner."
+    }
+    CustomStringTableItem "{334A7F089FC1F3BD}" {
+     Id "LF-Vehicle_UH1HCivil"
+     Target_en_us "UH-1H (civil)"
+     Comment "Vehicle name: the civil UH-1H helicopter."
     }
     CustomStringTableItem "{6D1F8A3E2C94B057}" {
      Id "LF-Vehicle_Ural"
