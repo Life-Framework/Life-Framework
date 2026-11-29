@@ -843,7 +843,9 @@ class LF_VehicleOwnership
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static array<ref LF_VehicleRecord> StoredFor(string ownerUid)
+	//! The owner's stored vehicles. A helicopter kept at the hangar (#5286) is left out unless includeHangar:
+	//! the town garage lists, counts and retrieves from this, and only the hangar hands one out.
+	static array<ref LF_VehicleRecord> StoredFor(string ownerUid, bool includeHangar = false)
 	{
 		array<ref LF_VehicleRecord> found = new array<ref LF_VehicleRecord>();
 		foreach (string vehicleId : Order())
@@ -853,6 +855,9 @@ class LF_VehicleOwnership
 				continue;
 
 			if (record.m_sOwnerUid != ownerUid)
+				continue;
+
+			if (!includeHangar && record.m_sShopId == LF_HangarPad.DEFAULT_LOT_ID)
 				continue;
 
 			found.Insert(LF_VehicleRecord.Copy(record));
@@ -1459,6 +1464,10 @@ class LF_VehicleOwnership
 				continue;
 
 			if (record.m_bStored != stored)
+				continue;
+
+			// #5286: a helicopter kept at the hangar is the hangar's to hand out, never a town garage's.
+			if (stored && record.m_sShopId == LF_HangarPad.DEFAULT_LOT_ID)
 				continue;
 
 			return vehicleId;

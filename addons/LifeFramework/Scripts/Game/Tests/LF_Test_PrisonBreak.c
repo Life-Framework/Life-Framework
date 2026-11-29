@@ -1,4 +1,4 @@
-// red-proof: Observed 2026-11-19 with `tools/cli test --no-build --red LF_Test_PrisonBreak`: RED PROOF OK, with the break never started and the section load skipped, e.g. "the saved remaining time is back (expected 80, got 0)" and "loading twice does not duplicate the row (expected 1, got 0)". The unhooked run passes. Review 2026-11-19: "the escapee's clock holds while out (expected 80, got 50)" failed on the unfixed LF_Jail.TickOnline, passes with the escaped skip.
+// red-proof: Observed 2026-11-19 with `tools/cli test --no-build --red LF_Test_PrisonBreak`: RED PROOF OK, with the break never started and the section load skipped, e.g. "the saved remaining time is back (expected 80, got 0)" and "loading twice does not duplicate the row (expected 1, got 0)". The unhooked run passes. Review 2026-11-19: "the escapee's clock holds while out (expected 80, got 50)" failed on the unfixed LF_Jail.TickOnline, passes with the escaped skip. Run alone (2026-11-29, `--only LF_Test_PrisonBreak` before the fixture): failed with "the escape keeps the remaining time (expected 80, got 0)", because no extraction point was placed and the break ended at once; with `LF_TestPrisonBreakFixture.Point` it passes alone.
 
 //! The break (#3421): a member who passes the rules (#3420) forces the jail door, the window opens and
 //! dispatch radios the officers; a prisoner who walks out in it is `escaped` with the remaining time
@@ -58,6 +58,13 @@ class LF_Test_PrisonBreak : LF_Test
 
 		LF_PrisonBreakRules.ResetStatics();
 		LF_PrisonBreak.ResetStatics();
+		LF_PrisonBreakEvent.ResetStatics();
+
+		// The break's escape phase picks an extraction point; with none placed it ends at once and the
+		// window never opens, so this test places its own (and the jail cell below) and releases both.
+		IEntity extractPoint = LF_TestPrisonBreakFixture.Point(ctx);
+		if (!extractPoint)
+			return;
 
 		LF_PrisonBreakConfig config = LF_PrisonBreakConfig.CreateDefault();
 		config.m_bEnabled = true;
@@ -66,8 +73,7 @@ class LF_Test_PrisonBreak : LF_Test
 		config.m_iMinSecondsLeft = 0;
 		LF_PrisonBreakConfig.UseForTest(config);
 
-		LF_Jail.Configure(40, 200, 1, 4);
-		LF_Jail.SetCellOrigin(placed);
+		LF_TestPrisonBreakFixture.Cell();
 		LF_Jail.SetDoorTarget(doorId);
 		LF_Breach.Configure(doorId, 0, "");
 
@@ -82,7 +88,10 @@ class LF_Test_PrisonBreak : LF_Test
 		LF_Organization org = LF_OrganizationManager.Create(starterUid, "Breakout Crew");
 		ctx.NotNull(org, "the starter founds an organisation");
 		if (!org)
+		{
+			LF_TestPrisonBreakFixture.Release(extractPoint);
 			return;
+		}
 
 		ctx.True(LF_OrganizationManager.JoinDirect(org.GetId(), runnerUid, LF_OrganizationConfig.RANK_MEMBER), "the runner is a member");
 		ctx.True(LF_OrganizationManager.JoinDirect(org.GetId(), stayerUid, LF_OrganizationConfig.RANK_MEMBER), "the stayer is a member");
@@ -212,6 +221,9 @@ class LF_Test_PrisonBreak : LF_Test
 		ctx.True(LF_Jail.Recapture(E2E_RECAPTURED_KEY, 300, null), "the second e2e prisoner is recaptured before the save");
 		ctx.False(LF_PrisonBreak.IsEscaped(E2E_RECAPTURED_KEY), "the recapture clears the status before the save");
 		ctx.EqualFloat(900, LF_Jail.GetRemaining(E2E_RECAPTURED_KEY), 0.01, "the recaptured e2e prisoner serves the rest plus the term");
+
+		// The break this test started is still in its escape phase: end it, delete the point, restore the cell.
+		LF_TestPrisonBreakFixture.Release(extractPoint);
 	}
 
 	//------------------------------------------------------------------------------------------------
