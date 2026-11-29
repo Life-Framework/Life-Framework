@@ -155,3 +155,22 @@ class LF_OnPrisonBreakPhase : LF_Event
 		return e;
 	}
 }
+
+//! The prison break picked its extraction point (#5317, BB-6): the map marks it for the crew and the
+//! escapees. Server bus event, once per break at the start of the escape phase.
+class LF_OnPrisonBreakExtractPicked : LF_Event
+{
+	string m_sPointId;
+	vector m_vPosition;
+	//! Unix second the driver is at the point.
+	int m_iDriverAt;
+
+	static LF_OnPrisonBreakExtractPicked Create(string pointId, vector position, int driverAt)
+	{
+		LF_OnPrisonBreakExtractPicked e = new LF_OnPrisonBreakExtractPicked();
+		e.m_sPointId = pointId;
+		e.m_vPosition = position;
+		e.m_iDriverAt = driverAt;
+		return e;
+	}
+}

@@ -14778,6 +14778,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "This is not where this run's mail goes."
      Comment "Toast of the postal van run: wrong office for this step."
     }
+    CustomStringTableItem "{7B3E91D40A5C6F21}" {
+     Id "LF-PrisonBreakExtract_Action"
+     Target_en_us "Escape"
+     Comment "Hold action on the prison break extraction point: get in the car."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F26}" {
+     Id "LF-PrisonBreakExtract_Done"
+     Target_en_us "You got away. Your sentence is cleared."
+     Comment "Toast: the escapee got in the car and is out for good."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F23}" {
+     Id "LF-PrisonBreakExtract_NoCar"
+     Target_en_us "No car yet."
+     Comment "Toast: the hold was refused because the driver is not at the extraction point yet."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F24}" {
+     Id "LF-PrisonBreakExtract_NotEscapee"
+     Target_en_us "Only an escapee can get in."
+     Comment "Toast: the hold was refused because the player is not an escapee of the break."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F22}" {
+     Id "LF-PrisonBreakExtract_Title"
+     Target_en_us "Getaway"
+     Comment "Toast title for the prison break extraction hold."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F25}" {
+     Id "LF-PrisonBreakExtract_TooFar"
+     Target_en_us "Get closer to the car."
+     Comment "Toast: the hold was refused because the escapee stood too far from the car."
+    }
     CustomStringTableItem "{3A7C91E05B2D4F68}" {
      Id "LF-Process_Busy"
      Target_en_us "Still running. Wait for it to finish."
