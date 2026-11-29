@@ -1,0 +1,76 @@
+{
+  "id": "outpost_south_marguerite",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet": {
+      "hash": "85dd1f0ae67c5777",
+      "date": "2026-11-29",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "voice_name": "Will - Relaxed Optimist",
+      "model": "eleven_multilingual_v2",
+      "text": "Marguerite. The boat brings what the north camp will not sell. Cartons, radios, a pistol if I like your face.",
+      "chars": 109,
+      "chars_total": 88,
+      "request_id": "SOPOkR1EboLxvwfYw4xv",
+      "seconds": 6.89,
+      "mouth": "997999742100000000000000985999119977583887897523886377699645497542232000000000005998367553289978887654431069349854866369698436438863443100"
+    },
+    "stock": {
+      "hash": "9f6e770dbbbfddf3",
+      "date": "2026-11-29",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "voice_name": "Will - Relaxed Optimist",
+      "model": "eleven_multilingual_v2",
+      "text": "Look in the crate. Nothing bigger than a pistol leaves this barn. The longer I have known you, the more I show.",
+      "chars": 111,
+      "chars_total": 88,
+      "request_id": "VLefKFupiLtcvtXXvCvb",
+      "seconds": 6.53,
+      "mouth": "69859892669875211000000003973886497987773228633854775549731987763222100000000000000099999967999886477877667557777888644378653222100"
+    },
+    "full": {
+      "hash": "6a298e550d11b381",
+      "date": "2026-11-29",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "voice_name": "Will - Relaxed Optimist",
+      "model": "eleven_multilingual_v2",
+      "text": "My purse is full for today. Come back tomorrow and I will buy again.",
+      "chars": 68,
+      "chars_total": 54,
+      "request_id": "2om0PNCFir9nvClOjzI9",
+      "seconds": 3.55,
+      "mouth": "994698566439853644799742310000000399996247899886667767389766465432231000"
+    },
+    "refuse": {
+      "hash": "990251e1dfb88c7c",
+      "date": "2026-11-29",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "voice_name": "Will - Relaxed Optimist",
+      "model": "eleven_multilingual_v2",
+      "text": "We don't deal with the law here. Take the badge off and come back.",
+      "chars": 66,
+      "chars_total": 52,
+      "request_id": "YqaNmuASktcj7iIwOcQp",
+      "seconds": 3.08,
+      "mouth": "99974797737679854454322100000003991849885487445438657764211000"
+    },
+    "bye": {
+      "hash": "487b48d7760853bf",
+      "date": "2026-11-29",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "voice_name": "Will - Relaxed Optimist",
+      "model": "eleven_multilingual_v2",
+      "text": "Mind the road.",
+      "chars": 14,
+      "chars_total": 12,
+      "request_id": "YM3sWK6DWLTFDObVcyR8",
+      "seconds": 0.82,
+      "mouth": "99777859853211000"
+    }
+  },
+  "voice": {
+    "id": "bIHbv24MWmeRgasZH58o",
+    "name": "Will - Relaxed Optimist",
+    "source": "premade"
+  }
+}
