@@ -201,7 +201,7 @@ class LF_OrgHideoutLease
 		if (now <= 0)
 			now = System.GetUnixTime();
 
-		LF_HideoutRent.Start(hideoutId, org.GetId(), now);
+		LF_HideoutRent.Start(hideoutId, org.GetId(), now, true);
 
 		// A new lease starts with the gate shut: only members open it from here on.
 		LF_Hideout.LockDoor(characterId, hideoutId);

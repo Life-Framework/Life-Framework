@@ -340,6 +340,14 @@ modded class SCR_ChimeraCharacter
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: a fresh ledger page for this player after the fund moved without them (hideout rent,
+	//! #5408). An open ledger repaints; a closed one drops it. Spends no rate bucket.
+	void LF_RefreshOrganizationLedger()
+	{
+		LF_PushOrganizationView("");
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: the whole ledger page for this player, plus a notice key for the ink line.
 	protected void LF_PushOrganizationView(string notice)
 	{

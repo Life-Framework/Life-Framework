@@ -196,6 +196,17 @@ modded class ScriptedInventoryStorageManagerComponent
 			return false;
 		}
 
+		// A stack weighs its quantity (#5401): a drag onto a stack in another storage takes only what that
+		// storage's weight cap still allows.
+		int room = LF_QuantityComponent.RoomByWeight(quantityDestination, quantitySource);
+		if (room == 0)
+		{
+			LF_Debug.Warn("Quantity", "Quantity transfer refused: the destination storage is at its weight cap");
+			return false;
+		}
+		if (room > 0 && amount > room)
+			amount = room;
+
 		int transferred;
 		quantityDestination.Combine(quantitySource, amount, transferred);
 		return transferred > 0;

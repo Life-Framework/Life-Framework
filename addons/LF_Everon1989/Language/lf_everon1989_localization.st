@@ -7654,6 +7654,21 @@ StringTable {
      Target_en_us "Cut the wheat with a reaper hitched behind a tractor. Contracts are posted on the board by the gate. Price in dollars."
      Comment "Sign card for the wheat field chalk board, What section (#3656)."
     }
+    CustomStringTableItem "{312AB61E6C768119}" {
+     Id "LF-Sign_HideoutLease_Next"
+     Target_en_us "Read the lease for the terms."
+     Comment "Footer of the lease board on a hideout wall (#5408)."
+    }
+    CustomStringTableItem "{D49DEEE5EA8667DE}" {
+     Id "LF-Sign_HideoutLease_Title"
+     Target_en_us "Lease"
+     Comment "Title of the lease board on a hideout wall (#5408)."
+    }
+    CustomStringTableItem "{1EB27967CA2EF5C5}" {
+     Id "LF-Sign_HideoutLease_What"
+     Target_en_us "These premises are let to one gang at a time. Rent comes out of the gang fund every day."
+     Comment "Body of the lease board on a hideout wall (#5408)."
+    }
     CustomStringTableItem "{1314EC1ABCC618D6}" {
      Id "LF-Sign_Hideout_How"
      Target_en_us "Members open the gate|Inside, *Process contraband* at the machine|Keep the crew's goods in the chest: *Open hideout stash*"

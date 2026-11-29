@@ -76,6 +76,11 @@ class LF_QuantityComponentSerializer : ScriptedComponentSerializer
 		LF_QuantityComponent.SetTransferIntent(quantity.GetOwner(), true);
 		GetGame().GetCallqueue().Call(quantity.RemoveTransferIntent, quantity.GetOwner());
 
+		// The same frame window for the weight (#5401): the stack goes back into its storage at one unit's weight,
+		// so a trunk or stash saved heavier than its cap is not refused on load; the full weight returns next frame.
+		quantity.HoldStackWeight();
+		GetGame().GetCallqueue().Call(quantity.ReapplyStackWeight);
+
 		return true;
 	}
 }

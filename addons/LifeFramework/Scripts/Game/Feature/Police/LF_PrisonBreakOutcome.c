@@ -8,9 +8,11 @@
 //! - still out: left as escaped custody, wanted (the #3422 search).
 //! Every officer on duty at the settle gets PRISON_RECAPTURE ($50) per retaken escapee through
 //! LF_DutyBonus (the rank's hourly cap cuts it, logged) plus police XP. Every player gets one summary
-//! notice. The event's own clock then ends the outcome phase and Finish starts the cooldown.
+//! notice. The event's own clock then ends the outcome phase and Finish starts the cooldown. An ending
+//! that skips the outcome phase (a lost timer, no getaway point) settles in LF_PrisonBreakEvent.Finish,
+//! still once per break.
 //!
-//! Server only. Session state: the bar is BB-1's, BB-9 makes it survive a restart.
+//! Server only. The bars and the outcomes are saved with the "prisonbreak_event" section.
 class LF_PrisonBreakOutcome
 {
 	static const string FEATURE = "PrisonBreak";	// lf-fixed: the log tag, same as LF_PrisonBreakEvent.FEATURE
@@ -166,8 +168,26 @@ class LF_PrisonBreakOutcome
 
 		PayOfficers(retaken, prisoners);
 		LF_Debug.Info(FEATURE, string.Format("break settled: %1 got away, %2 back inside, %3 still out", gotAway, retaken, stillOut));
-		Announce(gotAway + stillOut, retaken);
+		// A break that ended before anyone left (in prep, or with no getaway point) has nothing to tell.
+		if (gotAway + retaken + stillOut > 0)
+			Announce(gotAway + stillOut, retaken);
+
 		return retaken;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether this break's outcome is settled (LF_PrisonBreakEvent.Finish settles one that is not).
+	static bool IsSettled()
+	{
+		return s_bSettled;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, from the resume of a saved break: a break saved in its outcome phase was settled
+	//! before the save; one saved earlier is not.
+	static void SetSettledForResume(bool settled)
+	{
+		s_bSettled = settled;
 	}
 
 	//------------------------------------------------------------------------------------------------

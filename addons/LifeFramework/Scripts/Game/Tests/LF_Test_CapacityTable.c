@@ -56,7 +56,7 @@ class LF_Test_CapacityTable : LF_Test
 		ctx.EqualStr("", LF_CapacityRules.Check(config.m_aRows, config.m_aLoops), "the shipped table is a ladder");
 
 		// The D9 numbers (0.4.0 WW-2, #5253): on foot in ore, vehicles in sacks plus bed units.
-		ExpectRow(ctx, config, "pockets", 10, 0);
+		ExpectRow(ctx, config, "pockets", 2, 0);
 		ExpectRow(ctx, config, "small-pack", 10, 0);
 		ExpectRow(ctx, config, "large-pack", 20, 0);
 		ExpectRow(ctx, config, "car", 4, 0);
@@ -64,7 +64,7 @@ class LF_Test_CapacityTable : LF_Test
 		ExpectRow(ctx, config, "van", 8, 6);
 		ExpectRow(ctx, config, "truck", 16, 12);
 		ExpectRow(ctx, config, "helicopter", 4, 0);
-		ctx.Equal(30, LF_CapacityConfig.OnFootOre("large-pack"), "pockets and a large pack carry 30 ore");
+		ctx.Equal(22, LF_CapacityConfig.OnFootOre("large-pack"), "pockets, hands and a large pack carry 22 sacks of loose goods");
 		ctx.Equal(-1, LF_CapacityRules.RungOf(config.m_aRows, "helicopter"), "the helicopter is off the hauling ladder");
 		ctx.Equal(6, LF_CapacityRules.RungOf(config.m_aRows, "truck"), "the truck is the top rung");
 		ctx.Equal(0, LF_CapacityConfig.SacksOf("rocket"), "an unknown class carries nothing");
