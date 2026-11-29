@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{5C0E83B71D49A26F}Prefabs/Items/Contraband/LF_TobaccoLeaf.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

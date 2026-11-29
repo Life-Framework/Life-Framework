@@ -10,7 +10,8 @@ GenericEntity : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
   }
   LF_VehicleSpawnPointComponent "{6DB1E02380F559EA}" {
    m_sShopId "farm_compound_shed"
-   m_vOffset 0 0 3.5
+   m_vOffset -3.5 0 0
+   m_vAngles 270 0 0
    m_iSlots 1
   }
   ActionsManagerComponent "{93234FB382A6176D}" {
