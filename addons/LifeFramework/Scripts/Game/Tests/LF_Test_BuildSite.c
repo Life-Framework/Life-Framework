@@ -25,6 +25,9 @@ class LF_Test_BuildSite : LF_Test
 		if (!character)
 			return null;
 
+		// Bags of cement and gravel are carried in a pack, as a player does under the carry ladder (#5401).
+		LF_TestCharacterFixture.WearHaulPack(ctx, character);
+
 		sign = LF_Utils.SpawnEntityPrefab(SIGN, character.GetOrigin() + "1 0 0");
 		ctx.NotNull(sign, "the plot sign prefab spawns");
 		if (!sign)

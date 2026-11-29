@@ -99,6 +99,8 @@ class LF_Test_ExportCraneHandIn : LF_Test
 		if (hauler)
 		{
 			LF_Utils.SetUidForTests(hauler, HAULER);
+			// Twenty iron bars (100 weight) ride in a large pack, as a player hauls them on foot (#5401).
+			LF_TestCharacterFixture.WearHaulPack(ctx, hauler);
 			spot = LF_Utils.SpawnEntityPrefab(SPOT, hauler.GetOrigin() + Vector(2, 0, 0));
 			ctx.NotNull(spot, "the crane spot spawns");
 		}

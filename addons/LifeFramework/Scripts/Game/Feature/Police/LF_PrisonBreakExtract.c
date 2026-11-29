@@ -38,6 +38,15 @@ class LF_PrisonBreakExtract
 	protected static ref map<string, string> s_mOutcomes;
 	//! Tests only: the pick index; negative picks at random.
 	protected static int s_iSeedOverride = -1;
+	//! True while a saved break resumes (LF_PrisonBreakEvent.ResumeSaved): the phase change picks nothing.
+	protected static bool s_bResuming;
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, from the resume of a saved break: while true the escape phase does not pick a point.
+	static void SetResuming(bool resuming)
+	{
+		s_bResuming = resuming;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	protected static map<string, string> Outcomes()
@@ -64,6 +73,10 @@ class LF_PrisonBreakExtract
 
 		if (phase == LF_EPrisonBreakPhase.ESCAPE)
 		{
+			// A break resumed from a save keeps (and announces) its saved point: no new pick.
+			if (s_bResuming)
+				return;
+
 			PickPoint(LF_PrisonBreakEvent.Now(), LF_PrisonBreakEvent.Prisoners());
 			return;
 		}
@@ -259,6 +272,7 @@ class LF_PrisonBreakExtract
 	{
 		ResetBreak();
 		s_iSeedOverride = -1;
+		s_bResuming = false;
 	}
 }
 

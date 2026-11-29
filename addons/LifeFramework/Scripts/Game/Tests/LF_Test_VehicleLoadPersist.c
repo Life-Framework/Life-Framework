@@ -16,6 +16,8 @@ class LF_Test_VehicleLoadPersist : LF_Test
 	static const string E2E_ID = "e2e-vehicle-load-car";
 	static const string E2E_OWNER = "e2e-vehicle-load-owner";
 	static const string E2E_PLATE = "EE VL 5392";
+	protected static const ResourceName HEAVY_PREFAB = "{5B10C0DE7A11E030}Prefabs/Items/Resources/Sandbag.et";
+	protected static const int HEAVY_STACK = 60;
 	//! Where the seeded car is parked from the pad slot it was collected on (clear of the pad and its desk).
 	protected static const vector E2E_PARK_OFFSET = "0 0 -40";
 
@@ -127,6 +129,34 @@ class LF_Test_VehicleLoadPersist : LF_Test
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! #5401: a stack weighs its quantity. One stack of 60 sandbags (600 weight) in a trunk capped at 400, made the
+	//! way an old save holds it (in as one unit, then topped up), so the restart must bring it back whole.
+	protected static bool LoadHeavyStack(LF_TestContext ctx, string vehicleId)
+	{
+		IEntity car = LF_VehicleOwnership.GetVehicle(vehicleId);
+		InventoryStorageManagerComponent trunk = LF_FeedFromVehicle.StorageOf(car);
+		if (!car || !trunk)
+			return false;
+
+		LF_VehicleLockComponent vehicleLock = LF_Component<LF_VehicleLockComponent>.Find(car);
+		if (vehicleLock)
+			vehicleLock.SetLocked(false);
+
+		bool ok;
+		IEntity stack = LF_Utils.SpawnEntityPrefab(HEAVY_PREFAB, car.GetOrigin() + "0 2 0");
+		LF_QuantityComponent quantity = LF_Component<LF_QuantityComponent>.Find(stack);
+		if (stack && quantity && trunk.TryInsertItem(stack))
+			ok = quantity.SetQuantity(HEAVY_STACK);
+		else
+			LF_TestCharacterFixture.Delete(stack);
+
+		if (vehicleLock)
+			vehicleLock.SetLocked(true);
+
+		return ok;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected static void CheckSacks(LF_TestContext ctx, string vehicleId, string prefix)
 	{
 		IEntity car = LF_VehicleOwnership.GetVehicle(vehicleId);
@@ -169,6 +199,7 @@ class LF_Test_VehicleLoadPersist : LF_Test
 		string reasonKey;
 		ctx.True(LF_VehicleOwnership.CollectFromImpound(E2E_ID, E2E_OWNER, payer, fee, pad, reasonKey), "e2e loaded car is put on the street");
 		ctx.True(LoadSacks(ctx, E2E_ID), "e2e loaded car holds its sacks before the save");
+		ctx.True(LoadHeavyStack(ctx, E2E_ID), "e2e loaded car holds a stack heavier than its trunk cap before the save");
 
 		// Off the pad: the impound has three slots and the other e2e seeds (the cargo-bed truck, restart-one-car)
 		// collect there after this test. A pad is taken by a car near its origin; the car stays on the street.
@@ -198,6 +229,7 @@ class LF_Test_VehicleLoadPersist : LF_Test
 		ctx.True(LF_VehicleOwnership.CollectFromImpound(E2E_ID, E2E_OWNER, payer, fee, E2EPad(), reasonKey), "e2e loaded car collected after the restart");
 		LF_VehicleOwnership.ApplyCargo(E2E_ID);
 		CheckSacks(ctx, E2E_ID, "e2e ");
+		ctx.Equal(HEAVY_STACK, LF_Test_VehicleStoreCargo.CountInCar(E2E_ID, HEAVY_PREFAB), "e2e the 60-sack stack (over the trunk's weight cap) is back whole after the restart");
 		LF_Debug.Info(LF_VehicleLoad.FEATURE, string.Format("e2e restart: %1 collected with %2 chain-good sack(s) in its trunk", E2E_ID, LF_VehicleLoad.Used(LF_VehicleOwnership.GetVehicle(E2E_ID))));
 		LF_VehicleOwnership.Store(E2E_ID, E2E_OWNER);
 		LF_TestCharacterFixture.Delete(payer);

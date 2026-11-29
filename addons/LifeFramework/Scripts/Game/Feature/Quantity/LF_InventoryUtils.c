@@ -51,8 +51,16 @@ modded class LF_InventoryUtils
 			array<LF_QuantityComponent> sortedQuantityComponents = LF_QuantityComponent.SortByQuantity(quantityComponents);
 			foreach (LF_QuantityComponent quantityComponent : sortedQuantityComponents)
 			{
+				// A stack weighs what it holds (#5401): top it up only as far as its storage's weight cap.
+				int topUp = remainingAmount;
+				int room = LF_QuantityComponent.RoomFor(quantityComponent, quantityComponent.UnitWeight(), topUp);
+				if (room == 0)
+					continue;
+				if (room > 0)
+					topUp = room;
+
 				int added;
-				quantityComponent.AddQuantity(remainingAmount, true, added);
+				quantityComponent.AddQuantity(topUp, true, added);
 				remainingAmount -= added;
 				if (remainingAmount <= 0) return amount;
 			}
@@ -94,8 +102,18 @@ modded class LF_InventoryUtils
 					int spawnedQuantity = quantityComponent.GetQuantity();
 					if (remainingAmount > spawnedQuantity)
 					{
+						// In a storage, grow the new stack only to the weight cap; the rest goes round again (another
+						// storage, the feet, or the refusal). On the ground it takes everything.
+						int grow = remainingAmount - spawnedQuantity;
+						if (inserted)
+						{
+							int growRoom = LF_QuantityComponent.RoomFor(quantityComponent, quantityComponent.UnitWeight(), grow);
+							if (growRoom >= 0)
+								grow = growRoom;
+						}
+
 						int added;
-						quantityComponent.AddQuantity(remainingAmount - spawnedQuantity, true, added);
+						quantityComponent.AddQuantity(grow, true, added);
 						remainingAmount -= added + spawnedQuantity;
 					}
 					else
