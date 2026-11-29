@@ -17,7 +17,7 @@
       "speed": 1
     }
   },
-  "budget_chars": 1700,
+  "budget_chars": 1900,
   "hear_range_m": 8,
   "start": "colin_cove",
   "nodes": [
@@ -130,6 +130,19 @@
       "line": "colin_chess",
       "options": [
         {
+          "text": "more",
+          "next": "colin_airfield"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "colin_airfield",
+      "line": "colin_airfield",
+      "options": [
+        {
           "text": "bye"
         }
       ]
@@ -162,6 +175,9 @@
     },
     "colin_chess": {
       "text": "Men play chess on the square for small stakes. Sit down, lose gracefully, and they will tell you everything."
+    },
+    "colin_airfield": {
+      "text": "The airfield has a school now. They take pupils, if you can pay for the hours and keep your nerve."
     }
   },
   "replies": {

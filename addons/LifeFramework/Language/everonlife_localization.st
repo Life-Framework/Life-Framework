@@ -4777,32 +4777,32 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{F36B1E4FCF515481}" {
      Id "LF-Credits_214"
-     Target_en_us "CONTRABAND LABELS"
+     Target_en_us "UH1H civil livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{1A410F6815AF10B2}" {
      Id "LF-Credits_215"
-     Target_en_us "Cigarette carton label"
+     Target_en_us "CONTRABAND LABELS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BD8D70A1D99DD608}" {
      Id "LF-Credits_216"
-     Target_en_us "Vodka bottle label"
+     Target_en_us "Cigarette carton label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0AC90225C1A0D9FD}" {
      Id "LF-Credits_217"
-     Target_en_us "WORK-SITE SOUNDS"
+     Target_en_us "Vodka bottle label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C2A33E2596D13DB2}" {
      Id "LF-Credits_218"
-     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
+     Target_en_us "WORK-SITE SOUNDS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C6A1555A111852AA}" {
      Id "LF-Credits_219"
-     Target_en_us "Desk sergeant's five lines"
+     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B8555A0EF2D6690B}" {
@@ -4812,11 +4812,16 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{D2E4EF8E85E93FA3}" {
      Id "LF-Credits_220"
-     Target_en_us "Booking typewriter and ink pad stamp sounds"
+     Target_en_us "Desk sergeant's five lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{2BF516A298D246D4}" {
      Id "LF-Credits_221"
+     Target_en_us "Booking typewriter and ink pad stamp sounds"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{A1FF308AABDDB73E}" {
+     Id "LF-Credits_222"
      Target_en_us "The north outpost's spoken lines: quartermaster"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
@@ -11392,6 +11397,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Week %1 edition"
      Comment "Courier dateline: the week of the year."
     }
+    CustomStringTableItem "{4B7E2D90A1C35F68}" {
+     Id "LF-NewspaperEdition_HiringHeadline"
+     Target_en_us "Now hiring"
+     Comment "Courier first-edition section: jobs a newcomer can start."
+    }
+    CustomStringTableItem "{D2158A6C3E9B07F4}" {
+     Id "LF-NewspaperEdition_HiringLine"
+     Target_en_us "%2 work is open to newcomers."
+     Comment "Courier first-edition line. %2 job name."
+    }
     CustomStringTableItem "{6A025FF8D8D24473}" {
      Id "LF-NewspaperEdition_MarketHeadline"
      Target_en_us "Market prices"
@@ -11401,6 +11416,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-NewspaperEdition_MarketLine"
      Target_en_us "%2: was %3, now %4."
      Comment "Courier market line. %2 good, %3 old price, %4 new price."
+    }
+    CustomStringTableItem "{97C0E4B5F1A82D36}" {
+     Id "LF-NewspaperEdition_MarketLineFlat"
+     Target_en_us "%2: %3 this week."
+     Comment "Courier first-edition market line, no move yet. %2 good, %3 price."
     }
     CustomStringTableItem "{1B319DCEBD1A3319}" {
      Id "LF-NewspaperEdition_OpeningLine"

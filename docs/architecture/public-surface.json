@@ -37,6 +37,7 @@
     "LF_LockerConfig",
     "LF_LootConfig",
     "LF_MapAreaConfig",
+    "LF_CrewRobConfig",
     "LF_MapPoiConfig",
     "LF_MapRunConfig",
     "LF_MarketConfig",

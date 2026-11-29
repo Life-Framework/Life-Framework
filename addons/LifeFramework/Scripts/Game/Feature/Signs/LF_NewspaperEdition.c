@@ -50,6 +50,12 @@ class LF_NewspaperEdition
 	protected static ref LF_NewspaperEditionSubscriber s_Subscriber;
 	protected static int s_iWeek = -1;
 	protected static bool s_bPublishQueued;
+	protected static bool s_bSeeded;
+	static const string KEY_HIRING_HEADLINE = "#LF-NewspaperEdition_HiringHeadline";
+	static const string KEY_HIRING_LINE = "#LF-NewspaperEdition_HiringLine";
+	static const string KEY_MARKET_FLAT = "#LF-NewspaperEdition_MarketLineFlat";
+	static const string KEY_MARKET_HEADLINE = "#LF-NewspaperEdition_MarketHeadline";
+	static const int SEED_MAX_LINES = 4; // lf-fixed: a first page of a few lines per story
 	static const int PUBLISH_DELAY_MS = 30000; // lf-fixed: a fresh page every half minute at most
 	//! Tests freeze the clock; 0 reads System.GetUnixTime.
 	protected static int s_iClockOverride;
@@ -413,6 +419,104 @@ class LF_NewspaperEdition
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! True once the world start printed a first edition and no fact has replaced it.
+	static bool IsSeeded()
+	{
+		return s_bSeeded;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: the first edition of a fresh world, with no fact in the log: this week's openings (the job
+	//! tracks a newcomer can start at once) and the market's standing prices. Names nobody, keeps no fact.
+	static LF_NewspaperIssue BuildFirstEdition(int week)
+	{
+		LF_NewspaperIssue issue = new LF_NewspaperIssue();
+		issue.m_sMasthead = LF_Newspaper.KEY_MASTHEAD;
+		issue.m_sDateline = LF_Terms.Text(KEY_DATELINE, WeekNumber(week).ToString());
+
+		string openings;
+		int printed;
+		LF_JobsConfig jobs = LF_JobsConfig.Get();
+		if (jobs && jobs.m_aTracks)
+		{
+			foreach (LF_JobTrackDef track : jobs.m_aTracks)
+			{
+				if (!track || printed >= SEED_MAX_LINES)
+					break;
+
+				string nameKey = LF_ItemCatalogue.JobNameKey(track.m_sJob);
+				if (nameKey == "#LF-Job_Name_Unknown")
+					continue;
+
+				if (!openings.IsEmpty())
+					openings += "<br/>";
+
+				openings += LF_Terms.Text(KEY_HIRING_LINE, "", Clean(LF_Terms.Text(nameKey)));
+				printed++;
+			}
+		}
+
+		if (!openings.IsEmpty())
+			issue.AddStory(KEY_HIRING_HEADLINE, openings);
+
+		string prices;
+		printed = 0;
+		LF_MarketConfig market = LF_MarketConfig.Get();
+		if (market && market.m_aGoods)
+		{
+			foreach (LF_MarketGoodDef good : market.m_aGoods)
+			{
+				if (!good || printed >= SEED_MAX_LINES)
+					break;
+
+				int price = LF_MarketBook.CurrentPriceAt(good.m_sGood, Now());
+				if (price <= 0)
+					price = good.m_iBase; // a market that does not follow the curve pays its fixed base
+
+				if (price <= 0)
+					continue;
+
+				if (!prices.IsEmpty())
+					prices += "<br/>";
+
+				prices += LF_Terms.Text(KEY_MARKET_FLAT, "", Clean(LF_GatherAction.ItemName(good.m_sGood)), Money(price));
+				printed++;
+			}
+		}
+
+		if (!prices.IsEmpty())
+			issue.AddStory(KEY_MARKET_HEADLINE, prices);
+
+		return issue;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, at world start: a world with no fact and no saved edition prints its first edition, so the
+	//! first Courier read is a front page, not the placeholder. A saved edition is never overwritten: a
+	//! load that comes later replaces this page, and one that came first leaves facts or back issues here.
+	static LF_NewspaperIssue PublishFirstEdition()
+	{
+		if (!Facts().IsEmpty() || !LF_NewspaperBackIssues.Rows().IsEmpty())
+			return null;
+
+		LF_NewspaperIssue issue = BuildFirstEdition(WeekOf(Now()));
+		if (issue.m_aStories.IsEmpty())
+		{
+			LF_Debug.Warn(LF_Newspaper.FEATURE, "no first edition: no openings or market prices to print");
+			return issue;
+		}
+
+		s_bSeeded = true;
+		LF_Newspaper.SetCurrent(issue);
+		LF_GameModeRoleplay mode = LF_GameModeRoleplay.Cast(GetGame().GetGameMode());
+		if (mode)
+			mode.SendNewspaperEdition(issue);
+
+		LF_Debug.Info(LF_Newspaper.FEATURE, string.Format("first edition printed: %1 stories", issue.m_aStories.Count()));
+		return issue;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: rebuilds this week's page, publishes it here and sends it to every client.
 	static LF_NewspaperIssue Publish()
 	{
@@ -420,6 +524,7 @@ class LF_NewspaperEdition
 		if (issue.m_aStories.IsEmpty())
 			return issue;
 
+		s_bSeeded = false;
 		LF_Newspaper.SetCurrent(issue);
 		LF_GameModeRoleplay mode = LF_GameModeRoleplay.Cast(GetGame().GetGameMode());
 		if (mode)
@@ -476,11 +581,13 @@ class LF_NewspaperEdition
 		s_aFacts = null;
 		s_iWeek = -1;
 		s_iClockOverride = 0;
+		s_bSeeded = false;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
+		s_bSeeded = false;
 		s_aFacts = null;
 		s_Subscriber = null;
 		s_bPublishQueued = false;
@@ -514,7 +621,10 @@ modded class LF_GameModeRoleplay
 	{
 		super.OnGameStart();
 		if (Replication.IsServer())
+		{
 			LF_NewspaperEdition.EnsureSubscribed();
+			LF_NewspaperEdition.PublishFirstEdition();
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -522,7 +632,7 @@ modded class LF_GameModeRoleplay
 	override void OnPlayerSpawned(int playerId, IEntity controlledEntity)
 	{
 		super.OnPlayerSpawned(playerId, controlledEntity);
-		if (Replication.IsServer() && !LF_NewspaperEdition.Facts().IsEmpty())
+		if (Replication.IsServer() && (!LF_NewspaperEdition.Facts().IsEmpty() || LF_NewspaperEdition.IsSeeded()))
 			SendNewspaperEdition(LF_Newspaper.Current());
 	}
 

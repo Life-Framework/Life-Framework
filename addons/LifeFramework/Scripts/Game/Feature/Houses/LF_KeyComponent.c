@@ -11,6 +11,11 @@
 //! never combine: CanCombine is prefab-based and would merge keys bound to different houses
 //! into one stack.
 //!
+//! HOLDING. The prefab's gadget holds the key in the MX991 fist pose like the lockpick (#5314): the old
+//! gauze graph with m_eAnimVariable LF_ITEM had no pose in the character graph, so the take-in-hand
+//! never finished and "Give item" (which hands over what the hands hold) never saw a key. A key that
+//! changes hands keeps this component and its replicated identifier, so the receiver opens the house.
+//!
 //! PERSISTENCE. A carried key's identifier is saved with the carried snapshot (LF_StorageSnapshot,
 //! the "itemkeys" payload) and bound again when the key is restored (#2410).
 //------------------------------------------------------------------------------------------------

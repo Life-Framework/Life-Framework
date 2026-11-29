@@ -47,8 +47,10 @@ class LF_PoliceCarPool
 	static const int SLOTS = 4;
 	//! Seconds between two draws by the same officer, so a held key cannot churn cars.
 	static const int COOLDOWN_SECONDS = 10; // lf-fixed: an anti-spam guard on one officer's draws, not a server tunable
-	//! A vehicle within this many metres of the bay blocks it.
+	//! A vehicle whose origin is within this many metres of the bay centre blocks it. The origin, not the bounds (#5227, the medic pool's #4881).
 	static const float BAY_CLEAR_METRES = 3.5;
+	//! The candidate query reaches this much further than the clear radius so a car's bounds are not missed; the origin test decides.
+	protected static const float BAY_QUERY_REACH = 4.0; // lf-fixed: a geometry bound (half a long car), not a tunable
 	//! The officer must stand this close to the board.
 	static const float REACH_METRES = 5; // lf-fixed: the board's interaction reach plus slack, a geometry bound
 	protected static const float SETTLE_LIFT = 1.2;
@@ -72,6 +74,14 @@ class LF_PoliceCarPool
 	}
 	protected static int s_iBayHits;
 	protected static EntityID s_IgnoreId;
+	protected static string s_sBayBlocker;
+	protected static vector s_vBayAt;
+
+	//! The car the last bay check found ("<prefab> (id ..) at .., N m from the bay centre"); empty when none.
+	static string LastBayBlocker()
+	{
+		return s_sBayBlocker;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
@@ -80,6 +90,7 @@ class LF_PoliceCarPool
 		s_mLastDraw = new map<string, float>();
 		s_iBayHits = 0;
 		s_IgnoreId = EntityID.INVALID;
+		s_sBayBlocker = string.Empty;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -193,7 +204,7 @@ class LF_PoliceCarPool
 			previousId = previous.GetID();
 
 		if (BayBlocked(transform[3], previousId))
-			return Refuse(REFUSED_BAY_BLOCKED, string.Format("draw refused: a vehicle stands in the bay at %1", transform[3]), refusalKey);
+			return Refuse(REFUSED_BAY_BLOCKED, string.Format("draw refused: a vehicle stands in the bay at %1: %2", transform[3], s_sBayBlocker), refusalKey);
 
 		if (previous)
 		{
@@ -277,16 +288,27 @@ class LF_PoliceCarPool
 	{
 		s_iBayHits = 0;
 		s_IgnoreId = ignore;
-		GetGame().GetWorld().QueryEntitiesBySphere(at, BAY_CLEAR_METRES, CollectVehicle, null, EQueryEntitiesFlags.DYNAMIC);
+		s_sBayBlocker = string.Empty;
+		s_vBayAt = at;
+		GetGame().GetWorld().QueryEntitiesBySphere(at, BAY_CLEAR_METRES + BAY_QUERY_REACH, CollectVehicle, null, EQueryEntitiesFlags.DYNAMIC);
 		return s_iBayHits > 0;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	protected static bool CollectVehicle(IEntity entity)
 	{
-		if (Vehicle.Cast(entity) && entity.GetID() != s_IgnoreId)
+		if (Vehicle.Cast(entity) && entity.GetID() != s_IgnoreId && vector.Distance(entity.GetOrigin(), s_vBayAt) <= BAY_CLEAR_METRES)
 		{
 			s_iBayHits++;
+			if (s_sBayBlocker.IsEmpty())
+			{
+				string prefabName = "no prefab";
+				EntityPrefabData prefabData = entity.GetPrefabData();
+				if (prefabData)
+					prefabName = prefabData.GetPrefabName();
+
+				s_sBayBlocker = string.Format("%1 (id %2) at %3, %4 m from the bay centre", prefabName, entity.GetID(), entity.GetOrigin(), vector.Distance(entity.GetOrigin(), s_vBayAt));
+			}
 			return false;
 		}
 

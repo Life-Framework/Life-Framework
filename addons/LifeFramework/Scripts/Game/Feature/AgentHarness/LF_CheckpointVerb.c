@@ -18,8 +18,9 @@
 class LF_Checkpoint
 {
 	static const string FEATURE = "Checkpoint";
-	static const int MAX_HOUR = 10; // lf-fixed: the arc has hours 0 to 10 and one file per hour (agent-box/checkpoints)
+	static const int MAX_HOUR = 25; // lf-fixed: the 0.4.0 arc runs to hour 25; a file exists for the hours the playtest rounds start from (agent-box/checkpoints)
 	static const string REASON = "checkpoint";
+	static const string TRUCK_LICENCE = "TRUCK_LICENCE";
 
 	//------------------------------------------------------------------------------------------------
 	//! \return The first path that holds the hour's file ($profile only: the dedicated server reads nothing else),
@@ -113,7 +114,9 @@ class LF_Checkpoint
 		failed += ApplyLevels(ctx, uid);
 		failed += ApplyStanding(ctx, uid);
 		failed += ApplyRanks(ctx, uid);
-		failed += ApplyLicences(ctx, character);
+		failed += ApplyLicences(ctx, uid, character);
+		failed += ApplyGang(ctx, uid, character);
+		failed += ApplyVehicle(ctx, uid);
 
 		LF_Debug.Info(FEATURE, string.Format("checkpoint applied to %1: cash %2, bank %3, %4 part(s) failed", uid, LF_MoneyUtils.GetCash(character), BankOf(uid), failed));
 		return failed;
@@ -289,7 +292,7 @@ class LF_Checkpoint
 
 	//------------------------------------------------------------------------------------------------
 	//! Unlocks every licence named in the comma list that the character does not hold yet; starter licences stay.
-	protected static int ApplyLicences(notnull JsonLoadContext ctx, IEntity character)
+	protected static int ApplyLicences(notnull JsonLoadContext ctx, string uid, IEntity character)
 	{
 		string list;
 		if (LF_ConfigReader.KindOf(ctx, "licences") != LF_EConfigJsonKind.STRING || !ctx.ReadValue("licences", list))
@@ -306,6 +309,13 @@ class LF_Checkpoint
 		{
 			string upper = name.Trim();
 			upper.ToUpper();
+			// The truck licence is a progression flag, not an LF_ELicenseType (LF_DrivingCheck).
+			if (upper == TRUCK_LICENCE)
+			{
+				LF_Progression.NoteFlag(uid, LF_DrivingCheck.LICENCE_FLAG);
+				continue;
+			}
+
 			LF_ELicenseType licence;
 			if (!LF_ItemCatalogue.ParseLicence(upper, licence))
 			{
@@ -322,6 +332,159 @@ class LF_Checkpoint
 		}
 
 		return failed;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The id the organization register knows the character by: the active character of the account, or the uid
+	//! when the account has none (a bare test body; logged).
+	protected static string GangCharacterId(string uid)
+	{
+		LF_PlayerAccountManager manager = LF_PlayerAccountManager.GetInstance();
+		LF_PlayerAccount account;
+		if (manager)
+			account = manager.GetAccount(uid);
+
+		LF_PlayerCharacter persona;
+		if (account)
+			persona = account.GetActiveCharacter();
+
+		if (persona && !persona.GetId().IsEmpty())
+			return persona.GetId();
+
+		LF_Debug.Warn(FEATURE, string.Format("checkpoint gang: %1 has no active character; the gang uses the uid as its member id", uid));
+		return uid;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The gang the file names, founded by the character (rank Leader) when it is not in one yet, and its fund set to
+	//! exactly `fund`. No gang in the file, or a fund with no gang, is logged and skipped.
+	protected static int ApplyGang(notnull JsonLoadContext ctx, string uid, IEntity character)
+	{
+		string name;
+		bool hasName = LF_ConfigReader.KindOf(ctx, "gang") == LF_EConfigJsonKind.STRING && ctx.ReadValue("gang", name) && !name.Trim().IsEmpty();
+		int fund;
+		bool hasFund = ReadInt(ctx, "fund", fund) && fund >= 0;
+		if (!hasName)
+		{
+			if (hasFund)
+			{
+				LF_Debug.Warn(FEATURE, "checkpoint gang: the file has a fund but no gang name; both skipped");
+				return 1;
+			}
+
+			LF_Debug.Info(FEATURE, "checkpoint gang: the file names no gang; skipped");
+			return 0;
+		}
+
+		string characterId = GangCharacterId(uid);
+		LF_Organization org = LF_OrganizationManager.GetByCharacter(characterId);
+		if (!org)
+		{
+			org = LF_OrganizationManager.Create(characterId, name);
+			if (!org)
+			{
+				LF_Debug.Error(FEATURE, string.Format("checkpoint gang: '%1' could not be founded (name taken or refused)", name));
+				return 1;
+			}
+		}
+		else if (LF_OrgRules.NameKey(org.GetName()) != LF_OrgRules.NameKey(name))
+		{
+			LF_Debug.Error(FEATURE, string.Format("checkpoint gang: the character already belongs to '%1', not '%2'; the gang and its fund are left alone", org.GetName(), name));
+			return 1;
+		}
+
+		if (org.GetRankId(characterId) != LF_OrganizationConfig.RANK_FOUNDER)
+		{
+			LF_Debug.Error(FEATURE, string.Format("checkpoint gang: the character is in '%1' but does not lead it; the fund is left alone", org.GetName()));
+			return 1;
+		}
+
+		if (!hasFund)
+		{
+			LF_Debug.Info(FEATURE, "checkpoint gang: the file has no fund; the fund is left alone");
+			return 0;
+		}
+
+		org.SetFund(fund);
+		return 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Puts the file's vehicle (a short catalogue name: S105, UAZ469, UAZ452, S1203) in the character's garage as a
+	//! stored record, once: a second apply with the same vehicle already parked adds nothing.
+	protected static int ApplyVehicle(notnull JsonLoadContext ctx, string uid)
+	{
+		string wanted;
+		if (LF_ConfigReader.KindOf(ctx, "vehicle") != LF_EConfigJsonKind.STRING || !ctx.ReadValue("vehicle", wanted) || wanted.Trim().IsEmpty())
+		{
+			LF_Debug.Info(FEATURE, "checkpoint vehicle: the file names no vehicle; skipped");
+			return 0;
+		}
+
+		ResourceName prefab = CatalogPrefab(wanted.Trim());
+		if (prefab.IsEmpty())
+		{
+			LF_Debug.Error(FEATURE, string.Format("checkpoint vehicle: '%1' is not a vehicle name (S105, UAZ469, UAZ452, S1203)", wanted));
+			return 1;
+		}
+
+		foreach (LF_VehicleRecord parked : LF_VehicleOwnership.StoredFor(uid))
+		{
+			if (parked && LF_Utils.SamePrefab(parked.m_sPrefab, prefab))
+				return 0;
+		}
+
+		if (LF_GarageSlots.UsedBy(uid) >= LF_GarageSlots.CapOf(uid))
+		{
+			LF_Debug.Error(FEATURE, string.Format("checkpoint vehicle: %1 has no free garage slot for %2", uid, wanted));
+			return 1;
+		}
+
+		string shopId;
+		string spawnPrefab = prefab;
+		string nameKey;
+		LF_VehicleOffer offer = LF_VehicleLotComponent.FindOfferOnAnyLot(prefab, shopId);
+		if (offer)
+		{
+			spawnPrefab = offer.GetSpawnPrefab();
+			nameKey = offer.GetNameKey();
+		}
+		else
+		{
+			LF_Debug.Warn(FEATURE, string.Format("checkpoint vehicle: no lot in this world offers %1; parked by prefab alone", wanted));
+		}
+
+		string vehicleId = PersistenceIdUtils.Generate();
+		string plate = LF_LicensePlateRegistry.Issue(new LF_LicensePlateGeneratorGeneric(), vehicleId);
+		if (!LF_VehicleOwnership.Register(vehicleId, uid, vehicleId, prefab, spawnPrefab, shopId, plate, nameKey, true))
+			return 1;
+
+		// Stored, as a loaded save would have it; the garage hands out a fresh key to the owner.
+		LF_VehicleRecord record = LF_VehicleOwnership.Export(vehicleId);
+		if (!record)
+			return 1;
+
+		record.m_bStored = true;
+		LF_VehicleOwnership.Apply(record);
+		LF_Debug.Info(FEATURE, string.Format("checkpoint vehicle: %1 plate=%2 parked in the garage of %3", wanted, plate, uid));
+		return 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static ResourceName CatalogPrefab(string name)
+	{
+		string upper = name;
+		upper.ToUpper();
+		if (upper == "S105")
+			return LF_VehicleCatalog.S105;
+		if (upper == "UAZ469")
+			return LF_VehicleCatalog.UAZ469;
+		if (upper == "UAZ452")
+			return LF_VehicleCatalog.UAZ452;
+		if (upper == "S1203")
+			return LF_VehicleCatalog.S1203;
+
+		return "";
 	}
 }
 
