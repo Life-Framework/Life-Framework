@@ -207,6 +207,15 @@
   keyed `hideout:Roadmap_Hideout` (not an entity id), so the stash keeps its
   items wherever the layer places it. See the placed-storage row under Carried
   inventory.
+- 🧪 **One members' stash per hideout** (#5296, HO-3; WORLD `hideout/stash-rights`, PERSISTENCE
+  `hideout/stash-rights-restart` in `wt e2e`). Each stash saves under its own `hideout:<id>` key, so two
+  hideouts of one gang, or of two gangs, never share or swap contents. A member whose rank has `USE_STASH`
+  opens every stash of the gang's hideouts; a prospect is refused at each with the prospect words
+  (`#LF-OrgProspect_Refused`), a stranger with `#LF-HideoutStash_NotMember`. When a lease ends (given up,
+  lapsed, captured away, gang emptied) `LF_HideoutStashRights` empties that hideout's stash, stores the empty
+  contents so a restart does not bring them back, and logs `stash emptied hideout=<id> org=<org> stashes=<n>
+  lost=<items> reason=lease ended`; the next holder starts empty. A stash spawned at runtime takes its
+  hideout with `LF_HideoutStashStorageManagerComponent.SetHideoutId` and its key with `AssignKey`.
 - ✅ `ExportAll` / `ApplyAll` put the organization id and the lock flag back,
   and a second apply does not change them. The game-mode serializer writes
   these records at version 3. A version 2 save has no hideout payload and does
