@@ -174,6 +174,7 @@
   drop planner's wall seat; a building whose entrance wall takes no sign uses another side), one `m_aHouses` row per home in
   `addons/LF_Everon1989/Configs/Property/LF_Property_Everon1989/LF_Property_Homes_SaintPhilippe.conf`, and `docs/everon/places/<place>/homes.json`,
   which `town locks` reads to drop those homes' ForSaleSoon markers. Layer `Homes_saint-philippe.layer`; a generated file, rerun the script.
+  Each row also carries `m_sDisplayName` from the purpose row's `homeName` (#5335), the name the house key shows.
 - 🟡 A sale sign stands beside the door frame (#3886): `town homes` takes a wall spot only when the sign is out of every door leaf's swing
   (1 m) and ground walk-up (3 m), by 0.2 m, using the door leaves in `tools/town/probes/doors-saint-philippe.json` (the audit's runtime
   dump); the planner slides the sign along the wall and tries the other sides. Selftest cases: a fixture sign beside, in front of and

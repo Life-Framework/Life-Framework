@@ -1,0 +1,11 @@
+GenericEntity : "{1A8791C2BC2B8B75}Prefabs/Structures/Military/Flags/FlagPole_01/FlagPole_01_empty.et" {
+ ID "21F7F329FB4FD2C9"
+ components {
+  LF_FlightCheckGateComponent "{0AC0BD2F782C660D}" {
+   m_fRadius 15
+  }
+  SCR_DestructionMultiPhaseComponent "{51BACBF3C4A56479}" {
+   Enabled 0
+  }
+ }
+}

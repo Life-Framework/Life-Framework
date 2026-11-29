@@ -1,0 +1,65 @@
+// Grid cell c29r6 for slice-5263: written by tools\cli grid place (docs/architecture/world-zones.md). Debug zone: low look bar.
+SCR_DestructibleEntity Grid_slice_5263_Fence_1 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 371 0 95
+}
+SCR_DestructibleEntity Grid_slice_5263_Fence_2 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 376 0 95
+}
+SCR_DestructibleEntity Grid_slice_5263_Fence_3 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 381 0 95
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_5263_Fence_4 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 381 0 100
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_5263_Fence_5 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 381 0 105
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5263_Fence_6 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 376 0 105
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5263_Fence_7 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 371 0 105
+ angleY 90
+}
+GenericEntity Grid_slice_5263_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5263"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 370.2 0.505 95.6
+ angleY -90
+}
+GenericEntity Grid_slice_5263_Spawn {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "GridCell"
+   m_sId "slice-5263"
+  }
+ }
+ coords 370.3 0 97.5
+ angleY 90
+}
+GenericEntity Grid_slice_5263_Stage1 : "{7E31A0B94C52D8F6}Prefabs/Vegetation/Crops/LF_TobaccoLeaf_Stage1.et" {
+ coords 371.993 0 97.019
+}
+GenericEntity Grid_slice_5263_Stage2 : "{3B90C7E1A4D2685F}Prefabs/Vegetation/Crops/LF_TobaccoLeaf_Stage2.et" {
+ coords 372.312 0 102.983
+}
+GenericEntity Grid_slice_5263_Stage3 : "{D4A86F23B1097C5E}Prefabs/Vegetation/Crops/LF_TobaccoLeaf_Stage3.et" {
+ coords 377.506 0 96.973
+}
+GenericEntity Grid_slice_5263_Dried : "{9A2D7F4E1B65C380}Prefabs/Items/Contraband/LF_TobaccoLeafDried.et" {
+ coords 372 0.055 100
+}
+GenericEntity Grid_slice_5263_Rack : "{58C1E9A07D3B4F26}Prefabs/Chains/LF_DryingRack.et" {
+ coords 378 0.772 103
+ angleY 90
+}

@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{7E31A0B94C52D8F6}Prefabs/Vegetation/Crops/LF_TobaccoLeaf_Stage1.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

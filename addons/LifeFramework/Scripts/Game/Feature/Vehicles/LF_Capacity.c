@@ -1,7 +1,10 @@
-// LF_Capacity.c: the capacity ladder (0.3.0 W16, #4189). One table says what the body, packs, car, pickup,
-// van and truck carry, in ore-sack units (a car 4, a van 8), and which vehicle each chain's best loop needs.
-// Data: Configs/Vehicles/LF_Capacity.conf. The crime scope reads the same table. Native storage first, the cargo
-// bed (Feature/Carry/Cargo) for bulky loads: a vehicle's total is its native sacks plus its bed units.
+// LF_Capacity.c: the capacity ladder (0.3.0 W16 #4189, v2 in 0.4.0 WW-2 #5253). One table says what a player
+// carries on foot (pockets, then a small or a large pack, in ore) and what each sold vehicle class carries
+// (car, pickup, van, truck, in ore-sack units: native sacks plus cargo bed units), with the helicopter beside the
+// ladder: fast, never the best hauler. It also says which vehicle each chain's best loop needs.
+// Data: Configs/Vehicles/LF_Capacity.conf; each row's m_sAudit says what vanilla gives against the target
+// (docs/balance/capacity-audit.md), so the storage overrides (WW-3 to WW-5) touch only the gaps. A sold prefab
+// finds its rung through the m_sCapacityClass on its price row (RowForPrefab).
 // tools/validation/validate-capacity-ladder.mjs checks the same ladder rule on the file text.
 
 //------------------------------------------------------------------------------------------------
@@ -9,23 +12,26 @@
 [BaseContainerProps()]
 class LF_CapacityRow : Managed
 {
-	[Attribute("", UIWidgets.EditBox, "Class: body, packs, car, pickup, van or truck")]
+	[Attribute("", UIWidgets.EditBox, "Class: pockets, small-pack, large-pack, car, pickup, van, truck or helicopter")]
 	string m_sClass;
 
-	[Attribute("0", UIWidgets.Auto, "Position on the ladder, 0 (body) up to 5 (truck)", params: "0 5")]
+	[Attribute("0", UIWidgets.Auto, "Position in the table, 0 (pockets) up to 7 (helicopter)", params: "0 7")]
 	int m_iRung;
 
-	[Attribute("", UIWidgets.ResourcePickerThumbnail, "The vehicle prefab that stands for the class. Empty for body and packs", "et")]
+	[Attribute("", UIWidgets.ResourcePickerThumbnail, "The vehicle prefab that stands for the class. Empty on foot, and for a class not sold yet", "et")]
 	ResourceName m_Prefab;
 
-	[Attribute("0", UIWidgets.Auto, "Sacks the native storage holds (body, packs, a car's boot)", params: "0 100")]
+	[Attribute("0", UIWidgets.Auto, "What the native storage holds: ore on foot (pockets, or what a pack adds), sacks in a vehicle", params: "0 100")]
 	int m_iNativeSacks;
 
-	[Attribute("0", UIWidgets.Auto, "Units of the vehicle's cargo bed; must equal the prefab's LF_CargoBedComponent capacity", params: "0 100")]
+	[Attribute("0", UIWidgets.Auto, "Units of the vehicle's cargo bed; a bed the prefab has must hold this many", params: "0 100")]
 	int m_iBedUnits;
 
+	[Attribute("", UIWidgets.EditBox, "What vanilla gives against this row (docs/balance/capacity-audit.md) and what closes the gap")]
+	string m_sAudit;
+
 	//------------------------------------------------------------------------------------------------
-	//! Sacks the rung carries in all.
+	//! What the rung carries in all: its native storage plus its bed.
 	int Total()
 	{
 		return m_iNativeSacks + m_iBedUnits;
@@ -54,7 +60,7 @@ class LF_CapacityLoop : Managed
 	[Attribute("0", UIWidgets.Auto, "Sacks of the chain's best single run", params: "1 100")]
 	int m_iBestRun;
 
-	[Attribute("", UIWidgets.EditBox, "The vehicle class the run needs: the smallest rung that holds it")]
+	[Attribute("", UIWidgets.EditBox, "The vehicle class the run needs: the smallest rung that holds it (car to truck)")]
 	string m_sNeeds;
 
 	//------------------------------------------------------------------------------------------------
@@ -72,26 +78,51 @@ class LF_CapacityLoop : Managed
 //! The ladder rule, pure: no config, no entities.
 class LF_CapacityRules
 {
-	static const int RUNGS = 6;	// lf-fixed: body, packs, car, pickup, van, truck
+	//! The table, in order. Rows 0 to 2 are on foot (ore), 3 to 6 the hauling ladder (sacks), 7 the helicopter.
+	static const ref array<string> CLASSES = {"pockets", "small-pack", "large-pack", "car", "pickup", "van", "truck", "helicopter"};
+	static const int FIRST_VEHICLE = 3;	// lf-fixed: car
+	static const int TOP_HAULER = 6;	// lf-fixed: truck
+	static const int HELICOPTER = 7;	// lf-fixed: beside the ladder
 
 	//------------------------------------------------------------------------------------------------
-	//! The first thing wrong with a ladder, or "" when it is sound: six rows on rungs 0 to 5, each
-	//! carrying strictly more than the one below it, and every loop needs the smallest class that holds
-	//! its run (so it does not fit the rung below).
+	//! The first thing wrong with a table, or "" when it is sound:
+	//! - the eight classes in order, each on its own rung;
+	//! - on foot: pockets carry something, a large pack adds more than a small one, and none has a bed;
+	//! - car, pickup, van, truck each carry strictly more than the one below;
+	//! - the helicopter carries something but less than the truck (fast, never the best hauler);
+	//! - every loop needs a hauling class that holds its run, and the class below (from the pickup up) does not.
 	static string Check(array<ref LF_CapacityRow> rows, array<ref LF_CapacityLoop> loops)
 	{
-		if (!rows || rows.Count() != RUNGS)
-			return "the ladder needs exactly 6 rows (body, packs, car, pickup, van, truck)";
+		if (!rows || rows.Count() != CLASSES.Count())
+			return "the table needs exactly 8 rows (pockets, small-pack, large-pack, car, pickup, van, truck, helicopter)";
 
 		for (int i = 0; i < rows.Count(); i++)
 		{
 			LF_CapacityRow row = rows[i];
-			if (!row || row.m_iRung != i)
-				return string.Format("row %1 is not on rung %1", i);
+			if (!row || row.m_sClass != CLASSES[i])
+				return string.Format("row %1 must be %2", i, CLASSES[i]);
 
-			if (i > 0 && row.Total() <= rows[i - 1].Total())
-				return string.Format("%1 carries %2, no more than %3 (%4)", row.m_sClass, row.Total(), rows[i - 1].m_sClass, rows[i - 1].Total());
+			if (row.m_iRung != i)
+				return string.Format("%1 is on rung %2, expected %3", row.m_sClass, row.m_iRung, i);
+
+			if (i < FIRST_VEHICLE && row.m_iBedUnits != 0)
+				return string.Format("%1 is on foot and has no cargo bed", row.m_sClass);
+
+			if (row.Total() <= 0)
+				return string.Format("%1 carries nothing", row.m_sClass);
 		}
+
+		if (rows[2].Total() <= rows[1].Total())
+			return string.Format("large-pack adds %1, no more than small-pack (%2)", rows[2].Total(), rows[1].Total());
+
+		for (int v = FIRST_VEHICLE + 1; v <= TOP_HAULER; v++)
+		{
+			if (rows[v].Total() <= rows[v - 1].Total())
+				return string.Format("%1 carries %2, no more than %3 (%4)", rows[v].m_sClass, rows[v].Total(), rows[v - 1].m_sClass, rows[v - 1].Total());
+		}
+
+		if (rows[HELICOPTER].Total() >= rows[TOP_HAULER].Total())
+			return string.Format("helicopter carries %1, as much as the truck (%2): it must never be the best hauler", rows[HELICOPTER].Total(), rows[TOP_HAULER].Total());
 
 		if (!loops)
 			return string.Empty;
@@ -102,13 +133,13 @@ class LF_CapacityRules
 				continue;
 
 			int rung = RungOf(rows, loop.m_sNeeds);
-			if (rung < 0)
-				return string.Format("chain %1 needs %2, which is not a class", loop.m_sChain, loop.m_sNeeds);
+			if (rung < FIRST_VEHICLE)
+				return string.Format("chain %1 needs %2, which is not a hauling class (car, pickup, van or truck)", loop.m_sChain, loop.m_sNeeds);
 
 			if (loop.m_iBestRun > rows[rung].Total())
 				return string.Format("chain %1 best run %2 does not fit a %3 (%4)", loop.m_sChain, loop.m_iBestRun, loop.m_sNeeds, rows[rung].Total());
 
-			if (rung > 0 && loop.m_iBestRun <= rows[rung - 1].Total())
+			if (rung > FIRST_VEHICLE && loop.m_iBestRun <= rows[rung - 1].Total())
 				return string.Format("chain %1 best run %2 fits a %3 (%4): it must need the next vehicle up", loop.m_sChain, loop.m_iBestRun, rows[rung - 1].m_sClass, rows[rung - 1].Total());
 		}
 
@@ -116,9 +147,24 @@ class LF_CapacityRules
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The rung of a class name, or -1.
+	//! The hauling rung of a class (0 pockets up to 6 truck), or -1 for an unknown class and for the
+	//! helicopter, which sits beside the ladder: owning one opens no hauling gate.
 	static int RungOf(array<ref LF_CapacityRow> rows, string className)
 	{
+		int index = IndexOf(rows, className);
+		if (index == HELICOPTER)
+			return -1;
+
+		return index;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The row index of a class, the helicopter included, or -1.
+	static int IndexOf(array<ref LF_CapacityRow> rows, string className)
+	{
+		if (!rows)
+			return -1;
+
 		foreach (int i, LF_CapacityRow row : rows)
 		{
 			if (row && row.m_sClass == className)
@@ -136,7 +182,7 @@ class LF_CapacityConfig
 	static const string FEATURE = "Vehicle";
 	static const ResourceName CONFIG_PATH = "{9C41D7E205B3A68F}Configs/Vehicles/LF_Capacity.conf";
 
-	[Attribute("", UIWidgets.Object, "The ladder, one row per rung, lowest first")]
+	[Attribute("", UIWidgets.Object, "The table, one row per rung, pockets first and the helicopter last")]
 	ref array<ref LF_CapacityRow> m_aRows;
 
 	[Attribute("", UIWidgets.Object, "Each chain's best loop and the vehicle it needs")]
@@ -183,32 +229,83 @@ class LF_CapacityConfig
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The row of a class, or null.
+	//! The row of a class (the helicopter included), or null.
 	LF_CapacityRow Find(string className)
 	{
-		int rung = LF_CapacityRules.RungOf(m_aRows, className);
-		if (rung < 0)
+		int index = LF_CapacityRules.IndexOf(m_aRows, className);
+		if (index < 0)
 			return null;
 
-		return m_aRows[rung];
+		return m_aRows[index];
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Sacks a class carries in all; 0 for an unknown class or no table (a caller never reads that as "carries nothing" by luck: it logs).
+	//! What a class carries in all (ore on foot, sacks in a vehicle); 0 for an unknown class or no table
+	//! (a caller never reads that as "carries nothing" by luck: it logs).
 	static int SacksOf(string className)
+	{
+		LF_CapacityRow row = RowOf(className);
+		if (!row)
+			return 0;
+
+		return row.Total();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Ore a player carries on foot with this tier: the pockets alone, or the pockets plus one pack.
+	//! 0 (logged) for a class that is not on foot.
+	static int OnFootOre(string className)
 	{
 		LF_CapacityConfig config = Get();
 		if (!config)
 			return 0;
 
-		LF_CapacityRow row = config.Find(className);
-		if (!row)
+		int index = LF_CapacityRules.IndexOf(config.m_aRows, className);
+		if (index < 0 || index >= LF_CapacityRules.FIRST_VEHICLE)
 		{
-			LF_Debug.Warn(FEATURE, "capacity table has no class " + className);
+			LF_Debug.Warn(FEATURE, "capacity table has no on-foot tier " + className);
 			return 0;
 		}
 
-		return row.Total();
+		int ore = config.m_aRows[0].Total();
+		if (index > 0)
+			ore += config.m_aRows[index].Total();
+
+		return ore;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The row of a class from the loaded table, or null (logged).
+	static LF_CapacityRow RowOf(string className)
+	{
+		LF_CapacityConfig config = Get();
+		if (!config)
+			return null;
+
+		LF_CapacityRow row = config.Find(className);
+		if (!row)
+			LF_Debug.Warn(FEATURE, "capacity table has no class " + className);
+
+		return row;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The rung of a sold vehicle prefab, through the m_sCapacityClass on its price row; null when the
+	//! prefab is not sold or its row names no class (an unclassed row is logged, so a gap shows).
+	static LF_CapacityRow RowForPrefab(ResourceName prefab)
+	{
+		LF_VehiclePricesConfig prices = LF_VehiclePricesConfig.Get();
+		if (!prices)
+			return null;
+
+		string capacityClass = prices.CapacityClassOf(prefab);
+		if (capacityClass.IsEmpty())
+		{
+			LF_Debug.Warn(FEATURE, "sold vehicle has no capacity class: " + prefab);
+			return null;
+		}
+
+		return RowOf(capacityClass);
 	}
 }
 

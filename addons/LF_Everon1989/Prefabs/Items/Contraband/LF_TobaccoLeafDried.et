@@ -1,0 +1,32 @@
+GenericEntity : "{8B993DEBBF41116C}Prefabs/Items/Core/RoleplayItem_Base.et" {
+ ID "6F2B91C4D8A37E15"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    CustomAttributes {
+     PreviewRenderAttributes "{7BDC48FD4E998DE1}" {
+      CameraPreset Front
+      CameraOrbitAngles -35 30 0
+      CameraDistanceToItem 0.5
+      FOV 10
+     }
+    }
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "#LF-Item_TobaccoLeafDried"
+     Description "#LF-Item_TobaccoLeafDriedDesc"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     Weight 0.3
+     SizeSetupStrategy Volume
+     ItemVolume 300
+    }
+   }
+  }
+  MeshObject "{5A4ACD10B8DA304F}" {
+   Object "{1957A7711996CE6A}Assets/Clutter/Vegetation/Debris/Leaves/c_fallen_leaves_01.xob"
+  }
+  LF_VehicleSearchGoodsComponent "{5A7C0E91D2B43F68}" {
+   m_eGoodsClass 1
+  }
+ }
+}
