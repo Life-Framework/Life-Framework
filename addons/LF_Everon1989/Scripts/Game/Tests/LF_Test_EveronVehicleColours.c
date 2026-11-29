@@ -10,7 +10,13 @@ class LF_Test_EveronVehicleColours : LF_Test
 	protected static const string CAR = "everon-colours-car";
 	protected static const string PLATE = "EV CL 4618";
 	protected static const int COLOUR_ROWS_S105 = 8;
-	protected static const ResourceName S105_DARKRED = "{47B64E73871753A7}Prefabs/Vehicles/Colours/LF_S105_DarkRed.et";
+	// #5256: colour 0 of each model is the pack child that carries the ladder storage.
+	protected static const ResourceName PACK_S105 = "{08B23F4ADFB0F046}Prefabs/Vehicles/Wheeled/S105/LF_S105_beige.et";
+	protected static const ResourceName PACK_DANA = "{6F7FD2D8C2C62CD2}Prefabs/Vehicles/Wheeled/V2101/LF_V2101_beige.et";
+	protected static const ResourceName PACK_SPUTNIK = "{DA2C3C26B69CE5A7}Prefabs/Vehicles/Wheeled/T601/LF_T601_beige.et";
+	protected static const ResourceName PACK_S1203 = "{C2C537CD09BB8EB6}Prefabs/Vehicles/Wheeled/S1203/LF_S1203_transport_beige.et";
+	protected static const ResourceName PACK_UAZ469 = "{D81890A5333A2798}Prefabs/Vehicles/Wheeled/UAZ469/LF_UAZ469_covered_CIV_blue.et";
+	protected static const ResourceName S105_DARKRED ="{47B64E73871753A7}Prefabs/Vehicles/Colours/LF_S105_DarkRed.et";
 
 	//------------------------------------------------------------------------------------------------
 	override string GetName()
@@ -75,11 +81,11 @@ class LF_Test_EveronVehicleColours : LF_Test
 			LF_VehicleColoursConfig.Use(colours);
 		}
 
-		CheckModel(ctx, colours, "S105", LF_VehicleCatalog.S105, LF_VehicleCatalog.S105_LOCKED, COLOUR_ROWS_S105 + 1);
-		CheckModel(ctx, colours, "Dana", LF_VehicleCatalog.DANA2101, LF_VehicleCatalog.DANA2101_LOCKED, 9);
-		CheckModel(ctx, colours, "Sputnik", LF_VehicleCatalog.SPUTNIK_T601, LF_VehicleCatalog.SPUTNIK_T601_LOCKED, 5);
-		CheckModel(ctx, colours, "S1203", LF_VehicleCatalog.S1203, LF_VehicleCatalog.S1203_LOCKED, 5);
-		CheckModel(ctx, colours, "UAZ469", LF_VehicleCatalog.UAZ469, LF_VehicleCatalog.UAZ469_LOCKED, 4);
+		CheckModel(ctx, colours, "S105", LF_VehicleCatalog.S105, PACK_S105, COLOUR_ROWS_S105 + 1);
+		CheckModel(ctx, colours, "Dana", LF_VehicleCatalog.DANA2101, PACK_DANA, 9);
+		CheckModel(ctx, colours, "Sputnik", LF_VehicleCatalog.SPUTNIK_T601, PACK_SPUTNIK, 5);
+		CheckModel(ctx, colours, "S1203", LF_VehicleCatalog.S1203, PACK_S1203, 5);
+		CheckModel(ctx, colours, "UAZ469", LF_VehicleCatalog.UAZ469, PACK_UAZ469, 4);
 		ctx.Equal(1, colours.CountFor(LF_VehicleCatalog.UAZ452), "a model with no vanilla colour to offer sells in one colour");
 
 		RespraySection(ctx, before, snapshotsBefore);
@@ -95,7 +101,7 @@ class LF_Test_EveronVehicleColours : LF_Test
 		if (!owner)
 			return;
 
-		LF_VehicleOwnership.Register(CAR, OWNER, CAR, LF_VehicleCatalog.S105, LF_VehicleCatalog.S105_LOCKED, "grid-lot", PLATE, "#EL-Vehicle_S105", true);
+		LF_VehicleOwnership.Register(CAR, OWNER, CAR, LF_VehicleCatalog.S105, PACK_S105, "grid-lot", PLATE, "#EL-Vehicle_S105", true);
 		int fee = LF_GarageConfig.ImpoundFee();
 		LF_MoneyUtils.AddCash(owner, fee);
 		string reasonKey;
@@ -152,7 +158,7 @@ class LF_Test_EveronVehicleColours : LF_Test
 		bool beige;
 		foreach (LF_LiveryOption left : after)
 		{
-			if (LF_VehiclePriceModel.SameResource(left.m_SpawnPrefab, LF_VehicleCatalog.S105_LOCKED))
+			if (LF_VehiclePriceModel.SameResource(left.m_SpawnPrefab, PACK_S105))
 				beige = true;
 		}
 
