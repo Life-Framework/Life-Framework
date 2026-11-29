@@ -15008,15 +15008,90 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Get closer to the car."
      Comment "Toast: the hold was refused because the escapee stood too far from the car."
     }
+    CustomStringTableItem "{37561E112D24AE33}" {
+     Id "LF-PrisonBreak_ActionAsk"
+     Target_en_us "Ask about the cell"
+     Comment "Prison break contact row (Feature/Police/LF_PrisonBreakContactActions.c): says what the break is still missing."
+    }
+    CustomStringTableItem "{5C2EEA37D5C99134}" {
+     Id "LF-PrisonBreak_ActionStart"
+     Target_en_us "Start the job"
+     Comment "Prison break contact row: begins the break's prep. Shown to a free member of an organisation with a member inside."
+    }
+    CustomStringTableItem "{C4A7E19B12FD09F7}" {
+     Id "LF-PrisonBreak_BigJob"
+     Target_en_us "Somebody else is on a big job tonight."
+     Comment "Contact line, refusal big-job-busy: another big job holds the lock."
+    }
+    CustomStringTableItem "{38708A753B8EA7F8}" {
+     Id "LF-PrisonBreak_Contact"
+     Target_en_us "Contact"
+     Comment "Toast title for the prison break contact's lines. The pack names the man."
+    }
+    CustomStringTableItem "{E4D0B2D4434676E2}" {
+     Id "LF-PrisonBreak_Cooldown"
+     Target_en_us "Too hot. Come back in %1 minutes."
+     Comment "Contact line, refusal cooldown. %1 is the minutes left."
+    }
     CustomStringTableItem "{6D85917A05C19188}" {
      Id "LF-PrisonBreak_EscapeeMark"
      Target_en_us "Escapee, last seen"
      Comment "Police map mark at an escaped prisoner's last sampled position during a prison break (#5319). Max 32 characters."
     }
+    CustomStringTableItem "{5971EE84B1CE979B}" {
+     Id "LF-PrisonBreak_NeedOfficers"
+     Target_en_us "Too many badges around, or too few: I need two on duty."
+     Comment "Contact line, refusal too-few-officers: the police weight on duty is under LF_PrisonBreakConfig m_iMinOfficersOnDuty."
+    }
+    CustomStringTableItem "{F1E731000E81C1C5}" {
+     Id "LF-PrisonBreak_NoneInside"
+     Target_en_us "None of yours is inside."
+     Comment "Contact line, refusal no-member-inside: nobody of the starter's organisation serves a sentence."
+    }
+    CustomStringTableItem "{0144141B8647F9C3}" {
+     Id "LF-PrisonBreak_NotFree"
+     Target_en_us "Not like this. Get yourself free first."
+     Comment "Contact line, refusal starter-not-free: the player is cuffed, jailed or downed."
+    }
+    CustomStringTableItem "{7DCFB6FAF382FBD1}" {
+     Id "LF-PrisonBreak_NotMember"
+     Target_en_us "I only deal with crews. Come back with one."
+     Comment "Contact line, refusal starter-not-member: the player belongs to no organisation."
+    }
+    CustomStringTableItem "{0A62D46D6930FB07}" {
+     Id "LF-PrisonBreak_Off"
+     Target_en_us "Not tonight. Nobody is doing that job."
+     Comment "Contact line, refusal off: prison breaks are switched off on this server."
+    }
+    CustomStringTableItem "{C2033B07CAD336A6}" {
+     Id "LF-PrisonBreak_Plan"
+     Target_en_us "You have %1 minutes to get ready. When the door opens, move fast."
+     Comment "Contact line after 'Start the job': the plan in one line. %1 is the prep minutes."
+    }
+    CustomStringTableItem "{10DC928EE88D9CBD}" {
+     Id "LF-PrisonBreak_Ready"
+     Target_en_us "Nothing is missing. Say the word and we start."
+     Comment "Contact line for 'Ask about the cell' when every rule is met."
+    }
+    CustomStringTableItem "{693048B942D671E8}" {
+     Id "LF-PrisonBreak_Running"
+     Target_en_us "It is already under way."
+     Comment "Contact line, refusal running: a break is in progress."
+    }
+    CustomStringTableItem "{34A08FCE0A6BFF12}" {
+     Id "LF-PrisonBreak_SentenceShort"
+     Target_en_us "Your man gets out in under five minutes anyway."
+     Comment "Contact line, refusal no-member-inside: a member serves but has under LF_PrisonBreakConfig m_iMinSecondsLeft left."
+    }
     CustomStringTableItem "{9DF9BE1C5D3296C6}" {
      Id "LF-PrisonBreak_TakeBack"
      Target_en_us "Take back to cell"
      Comment "Officer action row on a cuffed escaped prisoner: back in the cell at once (#5319)."
+    }
+    CustomStringTableItem "{08A5CC579C393DBC}" {
+     Id "LF-PrisonBreak_Unavailable"
+     Target_en_us "Not now."
+     Comment "Contact line for a broken request (bad-input, not-server, an unknown code)."
     }
     CustomStringTableItem "{3A7C91E05B2D4F68}" {
      Id "LF-Process_Busy"
