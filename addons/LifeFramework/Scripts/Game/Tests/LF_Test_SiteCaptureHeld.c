@@ -1,9 +1,9 @@
 // red-proof: 2026-11-18 `tools/cli test --no-build --red LF_Test_SiteCaptureHeld,LF_Test_SiteCapturePersist` printed RED PROOF OK: with the hook on (no HandOver) the capturer takes no site, so "a capturer that already leases a base takes the site" and the captured-ground checks fail. On the unfixed #2680 HandOver the same capture is refused ("organization already owns a hideout").
 // tier: WORLD (the annex hideout door is the captured site; its org_base place is what the test watches)
 //! sites/capture-held (#2816, gang war #1022): a captured contested site is held under a CAPTURED
-//! tenancy that does not count against the one-hideout-lease limit. An organization with its base
-//! captures a second site and holds both, a third too, and a second base lease at the desk is still
-//! refused. The old tenant's lease ends, the captured site never becomes the capturer's org_base,
+//! tenancy that does not count against the base-lease cap (two per gang, #5291). An organization with
+//! its base captures a second site and holds both, a third too, and still takes a second base at the
+//! desk but not a third. The old tenant's lease ends, the captured site never becomes the capturer's org_base,
 //! and an organization with only captured sites can still take a base. Releasing a captured site
 //! clears its tenancy.
 [LF_TestInfo(LF_TestTier.WORLD)]
@@ -80,8 +80,10 @@ class LF_Test_SiteCaptureHeld : LF_Test
 			ctx.Equal(0, held.m_iHoldPoints, "B starts at zero points");
 		}
 
-		// 3. The desk limit still holds for bases: B cannot lease a second base.
-		ctx.False(LF_Hideout.Assign(BASE_A, idB), "B cannot take a second base lease at the desk");
+		// 3. The desk cap still holds for bases (two per gang, #5291): captured ground does not count, a third base is refused.
+		ctx.True(LF_Hideout.Assign(BASE_A, idB), "B, holding captured ground, takes a second base at the desk");
+		ctx.False(LF_Hideout.Assign("capture-held-third", idB), "B cannot take a third base lease at the desk");
+		ctx.True(LF_Hideout.Release(BASE_A), "B gives its second base up");
 
 		// 4. A second capture: B holds three sites.
 		ctx.True(LF_Hideout.Assign(SITE_TWO, idA), "A leases another site");
@@ -93,12 +95,12 @@ class LF_Test_SiteCaptureHeld : LF_Test
 		ctx.True(LF_Hideout.Assign(BASE_A, idA), "A, with no lease left, takes a base");
 		ctx.True(LF_Hideout.HandOver(SITE_TWO, idC, "captured"), "C captures a site with no base");
 		ctx.True(LF_Hideout.Assign(BASE_C, idC), "C, holding only captured ground, still takes a base");
-		ctx.False(LF_Hideout.Assign("capture-held-extra", idC), "and only one base");
+		ctx.True(LF_Hideout.Assign("capture-held-extra", idC), "and a second base");
+		ctx.False(LF_Hideout.Assign("capture-held-extra-two", idC), "but not a third");
 
 		// 6. Giving a captured site up clears its tenancy: the site is free and not captured.
 		ctx.True(LF_Hideout.Release(annex), "B gives the annex site up");
 		ctx.False(LF_Hideout.IsCaptured(annex), "a free site is not captured ground");
-		ctx.True(LF_Hideout.Assign(annex, idA) == false, "A already has a base, so the freed site is not its second");
 		ctx.True(LF_Hideout.Release(BASE_A), "A gives its base up");
 		ctx.True(LF_Hideout.Assign(annex, idA), "A leases the freed site as a base");
 		ctx.False(LF_Hideout.IsCaptured(annex), "a desk lease is a base lease");

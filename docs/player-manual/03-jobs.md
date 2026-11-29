@@ -265,7 +265,7 @@ The drops are on the east side (a house near the district road) and four along t
 * **Where:** three spots. **Spring Pond** has a jetty in town, south-east of the square. **Fisherman's Bay** is a sheltered cove on the west coast
   (Gaspard, the old man on the bench in town, tells you about it once you land three fish). **Black Lake** is far to the south-east.
   The **smokehouse** is on the dock.
-* **How to start:** buy a **fishing rod ($60)** and a **bait tin ($30)** at the **seed and feed** store.
+* **How to start:** buy a **fishing rod ($30)** and a **bait tin ($5)** at the **seed and feed** store.
 * **What you do:** hold the rod, aim at the water within casting range and **fire** to cast. Wait **15 to 60 seconds** for a bite: the float is pulled under.
   **Fire again within 2 seconds** to land it. You can cast about 6 times a minute. Bait makes bites faster. A spot holds about 14 fish and refills one fish every 90 seconds.
   The pond gives **perch, carp and trout**; the bay and open sea give **mackerel, bass and tuna**; the fish depend on the time of day.

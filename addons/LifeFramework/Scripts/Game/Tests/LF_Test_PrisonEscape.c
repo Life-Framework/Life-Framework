@@ -29,6 +29,8 @@ class LF_Test_PrisonEscape : LF_Test
 		config.m_bEnabled = true;
 		config.m_iMinOfficersOnDuty = 0;
 		config.m_iEscapeTermSeconds = 300;
+		// The fixture sentences are 80 s; the D3 minimum left (300 s) is LF_Test_PrisonBreakEvent's.
+		config.m_iMinSecondsLeft = 0;
 		LF_PrisonBreakConfig.UseForTest(config);
 
 		LF_Jail.Configure(40, 200, 1, 4);

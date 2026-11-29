@@ -524,6 +524,11 @@ StringTable {
      Target_en_us "Harbor crates"
      Comment "Contract tracker title (#2709): the harbour master's early crates run (LF-ContractTracker_Title_<contractId>)."
     }
+    CustomStringTableItem "{1412E8B443AD45C9}" {
+     Id "LF-CrewRob_HandsUp"
+     Target_en_us "Hands where I can see them!"
+     Comment "Everon pack crew job (#5219): what the holder shouts at the fuel station clerk when the crew job starts."
+    }
     CustomStringTableItem "{3794F00000000008}" {
      Id "LF-Dialogue_AnniversaryMayor_Bye"
      Target_en_us "Till the day, then."
@@ -3154,6 +3159,11 @@ StringTable {
      Target_en_us "The orchard is a short drive out of Saint-Philippe. Pick the apples, press them into juice. Juice pays best here."
      Comment "Pack patch of the role_trader dialogue's line where (voiced; tools/assets/dialogue/role_trader_everon). Changing it needs: tools\\cli asset dialogue role_trader_everon"
     }
+    CustomStringTableItem "{A227388B8AA06D65}" {
+     Id "LF-Dialogue_RumorsBar_BarBackroom"
+     Target_en_us "That big barn has a back room nobody uses. Funny, then, how a lamp burns in it some nights."
+     Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
+    }
     CustomStringTableItem "{BF70A798F94ADAF2}" {
      Id "LF-Dialogue_RumorsBar_BarCarlot"
      Target_en_us "The car lot in town sells beaters cheap. Check the tires before you sign anything."
@@ -3179,6 +3189,16 @@ StringTable {
      Target_en_us "The hardware store has tools. A man with a pick works faster than a man without one."
      Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
     }
+    CustomStringTableItem "{752B3203E8FF58B0}" {
+     Id "LF-Dialogue_RumorsBar_BarPascal"
+     Target_en_us "Old Pascal at the end of my bar knows the cells down at the station better than the sergeant does. Buy him a drink and ask nicely."
+     Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
+    }
+    CustomStringTableItem "{D55245CADA1EE1A7}" {
+     Id "LF-Dialogue_RumorsBar_BarSouth"
+     Target_en_us "There is a camp down on the south coast. They buy what the north will not touch, and they pay on the spot."
+     Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
+    }
     CustomStringTableItem "{8278EA4BD20127C0}" {
      Id "LF-Dialogue_RumorsBar_BarStill"
      Target_en_us "The old barn off the road is not empty at night. Lights, a truck with no plates, a smell like sour mash. I pour what I pour and keep quiet."
@@ -3198,6 +3218,11 @@ StringTable {
      Id "LF-Dialogue_RumorsBar_SayMore"
      Target_en_us "Go on."
      Comment "Dialogue reply the player can pick when talking to the rumors_bar NPC."
+    }
+    CustomStringTableItem "{D32AB02E65415AEB}" {
+     Id "LF-Dialogue_RumorsColin_ColinAirfield"
+     Target_en_us "The airfield has a school now. They take pupils, if you can pay for the hours and keep your nerve."
+     Comment "Dialogue caption, spoken by the rumors_colin NPC (voiced; tools/assets/dialogue/rumors_colin). Changing it needs: tools\\cli asset dialogue rumors_colin"
     }
     CustomStringTableItem "{97741DAE168CC201}" {
      Id "LF-Dialogue_RumorsColin_ColinBlacklake"
@@ -3253,6 +3278,11 @@ StringTable {
      Id "LF-Dialogue_RumorsColin_SayMore"
      Target_en_us "Go on."
      Comment "Dialogue reply the player can pick when talking to the rumors_colin NPC."
+    }
+    CustomStringTableItem "{EC8F386AD141073A}" {
+     Id "LF-Dialogue_RumorsInformant_InfClearings"
+     Target_en_us "Leaf grows in two clearings up in the hills. Nobody planted it where a road could see."
+     Comment "Dialogue caption, spoken by the rumors_informant NPC (voiced; tools/assets/dialogue/rumors_informant). Changing it needs: tools\\cli asset dialogue rumors_informant"
     }
     CustomStringTableItem "{2FA98E3511DAB321}" {
      Id "LF-Dialogue_RumorsInformant_InfCompound"
@@ -5494,6 +5524,16 @@ StringTable {
      Target_en_us "{Org} Register - 1989 ledger"
      Comment "Registry ledger page title."
     }
+    CustomStringTableItem "{CC950B1D4F03DDDD}" {
+     Id "LF-OutpostStock_Carton"
+     Target_en_us "Cigarette carton"
+     Comment "Item name on the south outpost crate's Buy action: smuggled goods (SO-3, #5251)."
+    }
+    CustomStringTableItem "{F8AF7A10ECEC91F7}" {
+     Id "LF-OutpostStock_Jeans"
+     Target_en_us "Smuggled jeans"
+     Comment "Item name on the south outpost crate's Buy action: smuggled goods (SO-3, #5251)."
+    }
     CustomStringTableItem "{D1027E2373FE808E}" {
      Id "LF-Outpost_Buyer_Name"
      Target_en_us "Buyer"
@@ -7668,6 +7708,11 @@ StringTable {
      Id "LF-Sign_Livery_UAZ469_Rebel_Title"
      Target_en_us "14"
      Comment "Livery plate on the front doors of the UAZ469 Rebel (written by tools\cli livery build)."
+    }
+    CustomStringTableItem "{137AF761CBD4C57D}" {
+     Id "LF-Sign_Livery_UH1H_Civil_Title"
+     Target_en_us "AERO EVERON"
+     Comment "Tail-boom marking on the civil UH-1H, white with red trim (#5259)."
     }
     CustomStringTableItem "{156BE656616C6972}" {
      Id "LF-Sign_LotPrice_Title"

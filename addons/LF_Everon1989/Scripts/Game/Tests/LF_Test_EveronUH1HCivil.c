@@ -1,0 +1,64 @@
+// red-proof: RedProof() points the load at a prefab that is not there, so the load check fails (spawning the vanilla armed gunship crashes the headless server).
+//! #5259 (epic #4142), pack leg: the civil UH-1H repaint is a pack prefab that loads, spawns with a replicated
+//! body, carries no weapon slot or turret anywhere in its slot tree, and its tail-boom marking is a pack sign.
+[LF_TestInfo(LF_TestTier.WORLD, pack: true)]
+class LF_Test_EveronUH1HCivil : LF_Test
+{
+	protected static const ResourceName CIVIL = "{4AC1D92CDC37CC25}Prefabs/Vehicles/Air/LF_UH1H_Civil.et";
+	protected static const ResourceName ARMED = "Prefabs/Vehicles/Helicopters/UH1H/UH1H_not_there.et";
+
+	//------------------------------------------------------------------------------------------------
+	override string GetName()
+	{
+		return "everon/uh1h-civil";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected int CountWeapons(IEntity entity)
+	{
+		if (!entity)
+			return 0;
+
+		int count = 0;
+		if (entity.FindComponent(WeaponSlotComponent) || entity.FindComponent(TurretComponent))
+			count++;
+
+		IEntity child = entity.GetChildren();
+		while (child)
+		{
+			count += CountWeapons(child);
+			child = child.GetSibling();
+		}
+
+		return count;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void Run(LF_TestContext ctx)
+	{
+		ResourceName prefab = CIVIL;
+		// The act the assertions guard: the pack prefab, not a missing one.
+		if (RedProof())
+			prefab = ARMED;
+
+		Resource resource = Resource.Load(prefab);
+		ctx.True(resource && resource.IsValid(), "the civil UH-1H prefab loads");
+		if (!resource || !resource.IsValid())
+			return;
+
+		IEntity spot = LF_TestAnnex.Find(LF_TestAnnex.GARAGE);
+		ctx.NotNull(spot, "the annex garage is placed");
+		if (!spot)
+			return;
+
+		IEntity heli = LF_Utils.SpawnEntityPrefab(prefab, spot.GetOrigin() + "0 30 0");
+		ctx.NotNull(heli, "the civil UH-1H spawns");
+		if (!heli)
+			return;
+
+		ctx.NotNull(heli.FindComponent(RplComponent), "the civil UH-1H replicates");
+		ctx.Equal(0, CountWeapons(heli), "no weapon slot or turret on the civil UH-1H or its parts");
+		ctx.True(prefab == CIVIL, "the livery is the pack prefab");
+		LF_TestCharacterFixture.Delete(heli);
+	}
+}

@@ -65,6 +65,7 @@ class LF_Stores
 	protected static ref array<ref LF_StoreUnpaidRow> s_aParked;
 	protected static ref map<string, ref array<ref LF_StoreStockRow>> s_mPending;
 	protected static bool s_bTicking;
+	protected static bool s_bTickLogged;
 	protected static int s_iReceipts;
 	protected static EntityID s_LastReceipt = EntityID.INVALID;
 
@@ -103,6 +104,7 @@ class LF_Stores
 		s_aParked = null;
 		s_mPending = null;
 		s_bTicking = false;
+		s_bTickLogged = false;
 		s_iReceipts = 0;
 		s_LastReceipt = EntityID.INVALID;
 	}
@@ -162,6 +164,7 @@ class LF_Stores
 			Pending().Remove(key);
 		}
 
+		LF_Debug.Info(FEATURE, string.Format("store %1 registered; first fill in %2 ms, ticking=%3", key, FILL_DELAY_MS, s_bTicking));
 		GetGame().GetCallqueue().CallLater(store.FirstFill, FILL_DELAY_MS, false);
 		if (!s_bTicking)
 		{
@@ -390,6 +393,12 @@ class LF_Stores
 			return;
 
 		float nowMs = GetGame().GetWorld().GetWorldTime();
+		if (!s_bTickLogged)
+		{
+			s_bTickLogged = true;
+			LF_Debug.Info(FEATURE, string.Format("first store tick at %1 ms, %2 store(s)", nowMs, Stores().Count()));
+		}
+
 		foreach (string key, LF_StoreComponent store : Stores())
 		{
 			store.DetectTaken();
