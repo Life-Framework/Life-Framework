@@ -131,7 +131,7 @@ Breaking someone out takes **two breaching charges**, and only in the **escape p
 
 When the cells blow, **every prisoner in the cell escapes**: they keep the rest of their sentence and are wanted for escaping custody. Police can arrest an escapee and put them back in the cell. Whoever set the cell charge gets **+4 wanted** for the jailbreak. A prisoner cannot set a charge from inside. The doors seal themselves again after **10 minutes** (police can repair them sooner), and the jail cannot be charged again for **an hour** after a break.
 
-A scheduled server restart waits while a prison break runs ("Restart held: an event is running"), for up to 30 minutes. If the server goes down mid-break anyway, the break picks up where it was when the server is back: the same phase, the same time left, the same getaway point. A break that was down for more than 45 minutes is over: every escapee is back in the cell. The 24-hour bar after a break also survives a restart.
+A scheduled server restart waits while a prison break runs ("Restart held: an event is running"), for up to 30 minutes. If the server goes down mid-break anyway, the break picks up where it was when the server is back: the same phase, the same time left, the same getaway point. If it was in its escape phase with the door already forced, the door is open again for the time that phase had left. A break that was down for more than 45 minutes is over: everyone who walked out in it, crew or not, is back in the cell. The 24-hour bar after a break also survives a restart, and a prisoner taken back gets it however the break ends.
 
 ## Hideouts
 

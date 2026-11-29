@@ -21,7 +21,8 @@ enum LF_EPrisonBreakPhase
 //! LF_OnPrisonBreakPhase on the bus and writes the phase and its end time to the game mode's RplProp
 //! pair (JIP gets them in the snapshot).
 //!
-//! Server only. Session state: the bar list is persisted by a later card (BB-9); nothing here is saved.
+//! Server only. The running break and the bars are the "prisonbreak_event" save section
+//! (LF_PrisonBreakSave.c).
 class LF_PrisonBreakEvent
 {
 	static const string FEATURE = "PrisonBreak";	// lf-fixed: the log tag, same as LF_PrisonBreakRules.FEATURE
@@ -39,6 +40,8 @@ class LF_PrisonBreakEvent
 	protected static string s_sStarterUid;
 	//! Members of the starter's organisation who counted at BeginPrep.
 	protected static ref array<string> s_aPrisoners;
+	//! Everyone who walked out of the door in this break's window, crew or not (the stale settle).
+	protected static ref array<string> s_aWalkedOut;
 	//! Character key to the unix second their bar ends.
 	protected static ref map<string, int> s_mBars;
 	//! Tests only: a fixed unix clock; negative uses System.GetUnixTime.
@@ -168,6 +171,7 @@ class LF_PrisonBreakEvent
 		MembersInside(config, starterUid, now, isMember, inside);
 		s_sStarterUid = starterUid;
 		s_aPrisoners = inside;
+		s_aWalkedOut = null;
 		LF_Debug.Info(FEATURE, string.Format("break started by %1: %2 member(s) inside, police weight %3", starterUid, inside.Count(), PoliceWeightNow(config)));
 		Advance(LF_EPrisonBreakPhase.PREP);
 		return "";
@@ -238,6 +242,31 @@ class LF_PrisonBreakEvent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server, from LF_PrisonBreak.OnWalkedOut: `uid` walked out in this break's window.
+	static void NoteWalkedOut(string uid)
+	{
+		if (s_ePhase == LF_EPrisonBreakPhase.NONE || uid.IsEmpty())
+			return;
+
+		if (!s_aWalkedOut)
+			s_aWalkedOut = new array<string>();
+
+		if (!s_aWalkedOut.Contains(uid))
+			s_aWalkedOut.Insert(uid);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Everyone who walked out in this break's window: the crew's members and anyone else.
+	static array<string> WalkedOut()
+	{
+		array<string> uids = {};
+		if (s_aWalkedOut)
+			uids.Copy(s_aWalkedOut);
+
+		return uids;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static string StarterUid()
 	{
 		return s_sStarterUid;
@@ -299,6 +328,10 @@ class LF_PrisonBreakEvent
 			LF_PrisonBreakRules.OpenWindow(config, now);
 
 		Announce(old, "");
+		// A listener may end the break inside the change (no getaway point): then nothing moved on.
+		if (s_ePhase != phase)
+			return false;
+
 		ScheduleTick(PhaseSeconds(config, phase));
 		return true;
 	}
@@ -341,8 +374,9 @@ class LF_PrisonBreakEvent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: the break ended (the outcome is over, or a later card ends it early). Releases the
-	//! lock, locks the door and starts the island cooldown.
+	//! Server: the break ended (its outcome is over, its timer was lost, no getaway point, a test).
+	//! An ending that skipped the outcome phase settles the outcomes here (bars, recapture pay, the
+	//! summary notice), once per break. Releases the lock, locks the door and starts the island cooldown.
 	//! \return False when no break runs.
 	static bool Finish(string reason)
 	{
@@ -351,6 +385,12 @@ class LF_PrisonBreakEvent
 
 		int now = Now();
 		LF_EPrisonBreakPhase old = s_ePhase;
+		if (!LF_PrisonBreakOutcome.IsSettled())
+		{
+			LF_Debug.Info(FEATURE, string.Format("break by %1 ends (%2) in phase %3 before its outcome: settling now", s_sStarterUid, reason, old));
+			LF_PrisonBreakOutcome.Settle(now, Prisoners());
+		}
+
 		LF_PrisonBreak.Close();
 		LF_BigJobLock.Finish(JOB_KEY, LF_BigJobLock.Now());
 		LF_PrisonBreakRules.NoteFinished(now);
@@ -360,6 +400,7 @@ class LF_PrisonBreakEvent
 		Announce(old, reason);
 		s_sStarterUid = "";
 		s_aPrisoners = null;
+		s_aWalkedOut = null;
 		ScheduleTick(0);
 		return true;
 	}
@@ -414,6 +455,7 @@ class LF_PrisonBreakEvent
 		s_iPhaseEndsAt = 0;
 		s_sStarterUid = "";
 		s_aPrisoners = null;
+		s_aWalkedOut = null;
 		s_mBars = null;
 		s_iClockOverride = -1;
 		s_aTestRanks = null;
