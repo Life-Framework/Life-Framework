@@ -2594,6 +2594,51 @@ StringTable {
      Target_en_us "A radio, a pistol, a rifle. The crate shows what I will sell you today. The longer people have known you, the more of it I will show."
      Comment "Dialogue caption, spoken by the outpost_quartermaster NPC (voiced; tools/assets/dialogue/outpost_quartermaster). Changing it needs: tools\\cli asset dialogue outpost_quartermaster"
     }
+    CustomStringTableItem "{E5142E382FDD7325}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_Bye"
+     Target_en_us "Mind the road."
+     Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
+    }
+    CustomStringTableItem "{632EB4A6F984DB2B}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_Full"
+     Target_en_us "My purse is full for today. Come back tomorrow and I will buy again."
+     Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
+    }
+    CustomStringTableItem "{1492F6B3A10D0CA1}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_Greet"
+     Target_en_us "Marguerite. The boat brings what the north camp will not sell. Cartons, radios, a pistol if I like your face."
+     Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
+    }
+    CustomStringTableItem "{0434952D70ABB4A6}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_Refuse"
+     Target_en_us "We don't deal with the law here. Take the badge off and come back."
+     Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
+    }
+    CustomStringTableItem "{C09AEC8263E932BA}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_SayBadge"
+     Target_en_us "I'm on duty. I'd like to buy."
+     Comment "Dialogue reply the player can pick when talking to the outpost_south_marguerite NPC."
+    }
+    CustomStringTableItem "{98CB43999DB8472F}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the outpost_south_marguerite NPC."
+    }
+    CustomStringTableItem "{73AB0BD494537DD1}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_SayMore"
+     Target_en_us "Will you buy more from me?"
+     Comment "Dialogue reply the player can pick when talking to the outpost_south_marguerite NPC."
+    }
+    CustomStringTableItem "{E4055AFF26A8F806}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_SayStock"
+     Target_en_us "What are you selling?"
+     Comment "Dialogue reply the player can pick when talking to the outpost_south_marguerite NPC."
+    }
+    CustomStringTableItem "{1932534E721E4E73}" {
+     Id "LF-Dialogue_OutpostSouthMarguerite_Stock"
+     Target_en_us "Look in the crate. Nothing bigger than a pistol leaves this barn. The longer I have known you, the more I show."
+     Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
+    }
     CustomStringTableItem "{BC1BAB3B06E2E1D5}" {
      Id "LF-Dialogue_Passerby_AboutWhat"
      Target_en_us "Nothing much, and that is the point. A drink, the band if they turn up, somebody's uncle telling the same story about the war."
@@ -5653,6 +5698,11 @@ StringTable {
      Id "LF-Org_LedgerTitle"
      Target_en_us "{Org} Register - 1989 ledger"
      Comment "Registry ledger page title."
+    }
+    CustomStringTableItem "{3D807E8A390C234A}" {
+     Id "LF-OutpostSouth_Marguerite_Name"
+     Target_en_us "Marguerite"
+     Comment "South outpost (SO-4, #5254): the speaker line of Marguerite's dialogue."
     }
     CustomStringTableItem "{CC950B1D4F03DDDD}" {
      Id "LF-OutpostStock_Carton"
