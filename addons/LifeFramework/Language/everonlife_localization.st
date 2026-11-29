@@ -4825,6 +4825,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "The north outpost's spoken lines: quartermaster"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
+    CustomStringTableItem "{FBC5BB6E3FE8C6DE}" {
+     Id "LF-Credits_223"
+     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
     CustomStringTableItem "{53B28D555A161361}" {
      Id "LF-Credits_23"
      Target_en_us "ArchBuilder by Arribas, a Blender add-on, generates the buildings. Each user runs their own licensed copy; none of its source, keys or buyer details are in the repo."

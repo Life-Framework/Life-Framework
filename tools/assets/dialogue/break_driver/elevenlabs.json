@@ -1,0 +1,37 @@
+{
+  "id": "break_driver",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "get_in": {
+      "hash": "dcf38a7d4e97ad1d",
+      "date": "2026-11-29",
+      "voice_id": "onwK4e9ZLuTAKqWW03F9",
+      "voice_name": "Daniel - Steady Broadcaster",
+      "model": "eleven_multilingual_v2",
+      "text": "Get in.",
+      "chars": 7,
+      "chars_total": 10,
+      "request_id": "gkZ7SrH8bT06aQIxVVmD",
+      "seconds": 0.63,
+      "mouth": "9979875664100"
+    },
+    "not_you": {
+      "hash": "391c2e200f790d82",
+      "date": "2026-11-29",
+      "voice_id": "onwK4e9ZLuTAKqWW03F9",
+      "voice_name": "Daniel - Steady Broadcaster",
+      "model": "eleven_multilingual_v2",
+      "text": "Not you.",
+      "chars": 8,
+      "chars_total": 10,
+      "request_id": "VFIhuKVtMUiQ2Kl3mKTY",
+      "seconds": 0.82,
+      "mouth": "99751498654332000"
+    }
+  },
+  "voice": {
+    "id": "onwK4e9ZLuTAKqWW03F9",
+    "name": "Daniel - Steady Broadcaster",
+    "source": "premade"
+  }
+}

@@ -639,6 +639,41 @@ StringTable {
      Target_en_us "Why only two cartons?"
      Comment "Dialogue reply the player can pick when talking to the barkeeper NPC."
     }
+    CustomStringTableItem "{A6464669520D411D}" {
+     Id "LF-Dialogue_BreakDriver_GetIn"
+     Target_en_us "Get in."
+     Comment "Dialogue caption, spoken by the break_driver NPC (voiced; tools/assets/dialogue/break_driver). Changing it needs: tools\\cli asset dialogue break_driver"
+    }
+    CustomStringTableItem "{B5327A0000000012}" {
+     Id "LF-Dialogue_BreakDriver_Name"
+     Target_en_us "The driver"
+     Comment "Speaker name of the getaway driver's recorded lines (#5327)."
+    }
+    CustomStringTableItem "{93F3EC98812F0C7B}" {
+     Id "LF-Dialogue_BreakDriver_NotYou"
+     Target_en_us "Not you."
+     Comment "Dialogue caption, spoken by the break_driver NPC (voiced; tools/assets/dialogue/break_driver). Changing it needs: tools\\cli asset dialogue break_driver"
+    }
+    CustomStringTableItem "{B5327A0000000013}" {
+     Id "LF-Dialogue_BreakRadio_Name"
+     Target_en_us "Police radio"
+     Comment "Speaker name of the prison break radio lines (#5327)."
+    }
+    CustomStringTableItem "{0F02AFA86A8F7AF4}" {
+     Id "LF-Dialogue_BreakRadio_Over"
+     Target_en_us "Break over."
+     Comment "Dialogue caption, spoken by the break_radio NPC (voiced; tools/assets/dialogue/break_radio). Changing it needs: tools\\cli asset dialogue break_radio"
+    }
+    CustomStringTableItem "{466D834308BA2EE3}" {
+     Id "LF-Dialogue_BreakRadio_Spotted"
+     Target_en_us "Escapee spotted."
+     Comment "Dialogue caption, spoken by the break_radio NPC (voiced; tools/assets/dialogue/break_radio). Changing it needs: tools\\cli asset dialogue break_radio"
+    }
+    CustomStringTableItem "{3B4079F2FA93E2F7}" {
+     Id "LF-Dialogue_BreakRadio_Start"
+     Target_en_us "All units, station jail, breakout in progress."
+     Comment "Dialogue caption, spoken by the break_radio NPC (voiced; tools/assets/dialogue/break_radio). Changing it needs: tools\\cli asset dialogue break_radio"
+    }
     CustomStringTableItem "{3E9F5343A58B4851}" {
      Id "LF-Dialogue_CafeOwner_Bye"
      Target_en_us "Come back when you are hungry. Or lonely. It is the same to me."
@@ -2368,6 +2403,71 @@ StringTable {
      Id "LF-Dialogue_OldMan_Zone"
      Target_en_us "I lived near the zone. We were given one morning to pack. One suitcase each. I took my wife's coat and a jar of her cherry jam. The jam is gone. The coat I keep."
      Comment "Dialogue caption, spoken by the old_man NPC (voiced; tools/assets/dialogue/old_man). Changing it needs: tools\\cli asset dialogue old_man"
+    }
+    CustomStringTableItem "{A19D6F8EABFE8492}" {
+     Id "LF-Dialogue_OldPascal_BigJob"
+     Target_en_us "Somebody else is working a big job tonight. Wait your turn."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{E8A44B2FC39E4E28}" {
+     Id "LF-Dialogue_OldPascal_Cooldown"
+     Target_en_us "Too hot. Give it a while."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{B5327A0000000011}" {
+     Id "LF-Dialogue_OldPascal_Name"
+     Target_en_us "Old Pascal"
+     Comment "Speaker name of the prison break contact's recorded lines (#5327)."
+    }
+    CustomStringTableItem "{84CA6B6BACD4B367}" {
+     Id "LF-Dialogue_OldPascal_NoneInside"
+     Target_en_us "Nobody of yours is in the cell. Nothing for me to dig out."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{0C896BE98534563C}" {
+     Id "LF-Dialogue_OldPascal_NotFree"
+     Target_en_us "Not like this. Get yourself free first."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{750FD3086741313C}" {
+     Id "LF-Dialogue_OldPascal_NotMember"
+     Target_en_us "I only deal with crews. Come back with one."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{0B04D99DC7F4F956}" {
+     Id "LF-Dialogue_OldPascal_Off"
+     Target_en_us "Not tonight. Nobody is doing that job."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{90D42B0FB123BF91}" {
+     Id "LF-Dialogue_OldPascal_Officers"
+     Target_en_us "I need two badges on duty, no fewer. Otherwise there is no game."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{984281A7EFACE0CC}" {
+     Id "LF-Dialogue_OldPascal_Plan"
+     Target_en_us "You have a few minutes to get ready. When the door opens, move fast."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{C4A6586C380F1D09}" {
+     Id "LF-Dialogue_OldPascal_Ready"
+     Target_en_us "Nothing is missing. Say the word and we start."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{974CC945975FFBC6}" {
+     Id "LF-Dialogue_OldPascal_Running"
+     Target_en_us "It is already under way."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{3B083AF7FE0EA0E0}" {
+     Id "LF-Dialogue_OldPascal_SentenceShort"
+     Target_en_us "Your man walks out soon anyway. Not worth the noise."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
+    }
+    CustomStringTableItem "{2FF8F69CC1AF967C}" {
+     Id "LF-Dialogue_OldPascal_Unavailable"
+     Target_en_us "Not now."
+     Comment "Dialogue caption, spoken by the old_pascal NPC (voiced; tools/assets/dialogue/old_pascal). Changing it needs: tools\\cli asset dialogue old_pascal"
     }
     CustomStringTableItem "{3D6910B9305DDD13}" {
      Id "LF-Dialogue_OutpostBuyer_Bye"
@@ -5589,10 +5689,120 @@ StringTable {
      Target_en_us "Sack loaded (%1). When all are in, drive to the Meaux post office, marked on your map."
      Comment "Toast after a sack is loaded: names the destination office (pack override of the core row)."
     }
+    CustomStringTableItem "{B5327A0000000010}" {
+     Id "LF-PrisonBreakCast_RadioOver"
+     Target_en_us "Break over."
+     Comment "Police radio line when the break ends (#5327, voiced by break_radio)."
+    }
+    CustomStringTableItem "{B5327A000000000F}" {
+     Id "LF-PrisonBreakCast_RadioSpotted"
+     Target_en_us "Escapee spotted."
+     Comment "Police radio line when an escapee is seen (#5327, voiced by break_radio)."
+    }
+    CustomStringTableItem "{B5327A000000000E}" {
+     Id "LF-PrisonBreakCast_RadioStart"
+     Target_en_us "All units, station jail, breakout in progress."
+     Comment "Police radio line when a prison break opens its escape phase (#5327, voiced by break_radio)."
+    }
+    CustomStringTableItem "{B5327A000000000D}" {
+     Id "LF-PrisonBreakExtract_NotEscapee"
+     Target_en_us "Not you."
+     Comment "Everon pack override: the getaway driver's refusal to someone who is not an escapee (#5327)."
+    }
     CustomStringTableItem "{4E0580F1B20B89CD}" {
      Id "LF-PrisonBreakOutcome_Title"
      Target_en_us "Station jail"
      Comment "Everon names the jail in the prison-break outcome notice (#5321); overrides the core row."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA1}" {
+     Id "LF-PrisonBreakPoint_airfield-pulloff"
+     Target_en_us "Airfield pull-off"
+     Comment "Prison break extraction point name (#5326, BB-11): the gravel pull-off outside the airfield fence, north of Saint-Philippe."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA2}" {
+     Id "LF-PrisonBreakPoint_crabapple-ramp"
+     Target_en_us "Crabapple Bay boat ramp"
+     Comment "Prison break extraction point name (#5326, BB-11): the boat ramp on Crabapple Bay, south-west past Meaux."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA3}" {
+     Id "LF-PrisonBreakPoint_highstone-pulloff"
+     Target_en_us "Highstone pull-off"
+     Comment "Prison break extraction point name (#5326, BB-11): the pull-off under Tyrone Ridge on the Highstone road, south."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA4}" {
+     Id "LF-PrisonBreakPoint_meaux-farm-track"
+     Target_en_us "Meaux farm track"
+     Comment "Prison break extraction point name (#5326, BB-11): the farm track north of Meaux, south of town."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA5}" {
+     Id "LF-PrisonBreakPoint_powerplant-pulloff"
+     Target_en_us "Power plant pull-off"
+     Comment "Prison break extraction point name (#5326, BB-11): the service pull-off by the power plant on the east coast road."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA6}" {
+     Id "LF-PrisonBreakPoint_stillbarn-track"
+     Target_en_us "Stillbarn track"
+     Comment "Prison break extraction point name (#5326, BB-11): the dirt track by the old barn near Etoupe, south-east."
+    }
+    CustomStringTableItem "{B5327A0000000005}" {
+     Id "LF-PrisonBreak_BigJob"
+     Target_en_us "Somebody else is working a big job tonight. Wait your turn."
+     Comment "Everon pack override: Old Pascal's refusal while another big job holds the lock (#5327)."
+    }
+    CustomStringTableItem "{B5327A0000000004}" {
+     Id "LF-PrisonBreak_Cooldown"
+     Target_en_us "Too hot. Give it %1 minutes."
+     Comment "Everon pack override: Old Pascal's refusal during the cooldown; %1 is the minutes left (#5327)."
+    }
+    CustomStringTableItem "{B5327A0000000003}" {
+     Id "LF-PrisonBreak_NeedOfficers"
+     Target_en_us "I need two badges on duty, no fewer. Otherwise there is no game."
+     Comment "Everon pack override: Old Pascal's refusal when too few officers are on duty (#5327)."
+    }
+    CustomStringTableItem "{B5327A0000000001}" {
+     Id "LF-PrisonBreak_NoneInside"
+     Target_en_us "Nobody of yours is in the cell. Nothing for me to dig out."
+     Comment "Everon pack override: Old Pascal's answer when no member of the crew is serving a sentence (#5327)."
+    }
+    CustomStringTableItem "{B5327A0000000007}" {
+     Id "LF-PrisonBreak_NotFree"
+     Target_en_us "Not like this. Get yourself free first."
+     Comment "Everon pack override: Old Pascal's refusal to a player who is serving a sentence (#5327)."
+    }
+    CustomStringTableItem "{B5327A0000000006}" {
+     Id "LF-PrisonBreak_NotMember"
+     Target_en_us "I only deal with crews. Come back with one."
+     Comment "Everon pack override: Old Pascal's refusal to a player with no crew (#5327)."
+    }
+    CustomStringTableItem "{B5327A0000000008}" {
+     Id "LF-PrisonBreak_Off"
+     Target_en_us "Not tonight. Nobody is doing that job."
+     Comment "Everon pack override: Old Pascal's answer when the break is switched off (#5327)."
+    }
+    CustomStringTableItem "{B5327A000000000B}" {
+     Id "LF-PrisonBreak_Plan"
+     Target_en_us "You have %1 minutes to get ready. When the door opens, move fast."
+     Comment "Everon pack override: Old Pascal's plan when the prep starts; %1 is the prep minutes (#5327)."
+    }
+    CustomStringTableItem "{B5327A000000000C}" {
+     Id "LF-PrisonBreak_Ready"
+     Target_en_us "Nothing is missing. Say the word and we start."
+     Comment "Everon pack override: Old Pascal's answer when nothing is missing (#5327)."
+    }
+    CustomStringTableItem "{B5327A0000000009}" {
+     Id "LF-PrisonBreak_Running"
+     Target_en_us "It is already under way."
+     Comment "Everon pack override: Old Pascal's answer while a break runs (#5327)."
+    }
+    CustomStringTableItem "{B5327A0000000002}" {
+     Id "LF-PrisonBreak_SentenceShort"
+     Target_en_us "Your man walks out soon anyway. Not worth the noise."
+     Comment "Everon pack override: Old Pascal's answer when the member's sentence is almost over (#5327)."
+    }
+    CustomStringTableItem "{B5327A000000000A}" {
+     Id "LF-PrisonBreak_Unavailable"
+     Target_en_us "Not now."
+     Comment "Everon pack override: Old Pascal's answer when the break system is unavailable (#5327)."
     }
     CustomStringTableItem "{349723BC9C46DF3D}" {
      Id "LF-Process_SmeltIronBar"
