@@ -210,7 +210,11 @@ class LF_JailBreak
 
 		LF_PrisonBreak.ApplyAll(rows);
 		foreach (int i, string escaped : freed)
+		{
 			LF_PrisonEscape.OnEscaped(escaped, bodies[i]);
+			// The break's walked-out list (crew or not): an expired-break settle takes them all back.
+			LF_PrisonBreakEvent.NoteWalkedOut(escaped);
+		}
 
 		if (!armedBy.IsEmpty())
 			LF_PrisonEscape.OnOpened(armedBy);

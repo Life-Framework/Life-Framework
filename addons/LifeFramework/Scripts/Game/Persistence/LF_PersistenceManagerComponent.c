@@ -147,6 +147,13 @@ class LF_PersistenceManagerComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return True from OnGameEnd on: a save written now is the session's SHUTDOWN save.
+	bool IsSessionEnding()
+	{
+		return m_bSessionEnding;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return True while a save requested through this component is still in flight.
 	bool IsSaveInProgress()
 	{

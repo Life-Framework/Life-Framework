@@ -156,13 +156,23 @@ class LF_Test_BigJobLock : LF_Test
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! wt e2e reload boot: the e2e job is still in its cooldown after the restart.
+	//! wt e2e reload boot: the e2e job is still in its cooldown after the restart. Another job may hold
+	//! the lock at this boot (the prison break prisonbreak/save seeds and resumes, #5407): then the
+	//! refusal is BUSY, and the lock is left for that job's own check.
 	static void VerifyE2E(LF_TestContext ctx)
 	{
-		int left = LF_BigJobLock.CooldownLeft(E2E_JOB, LF_BigJobLock.Now());
+		int now = LF_BigJobLock.Now();
+		int left = LF_BigJobLock.CooldownLeft(E2E_JOB, now);
 		ctx.True(left > 0 && left <= LF_BigJobLock.COOLDOWN_BANK, string.Format("the e2e job's cooldown survives the restart (%1 s left)", left));
-		ctx.Equal(LF_EBigJobLock.COOLDOWN, LF_BigJobLock.TryBegin(E2E_JOB, CREW_B, LF_BigJobLock.COOLDOWN_BANK, LF_BigJobLock.Now()), "the e2e job is refused after the restart");
+		string other = LF_BigJobLock.RunningJob(now);
+		LF_EBigJobLock refusal = LF_BigJobLock.TryBegin(E2E_JOB, CREW_B, LF_BigJobLock.COOLDOWN_BANK, now);
+		if (other.IsEmpty())
+			ctx.Equal(LF_EBigJobLock.COOLDOWN, refusal, "the e2e job is refused after the restart");
+		else
+			ctx.Equal(LF_EBigJobLock.BUSY, refusal, string.Format("the e2e job is refused after the restart while %1 holds the lock", other));
+
 		LF_Debug.Info(LF_BigJobLock.FEATURE, string.Format("e2e restart: big job %1 cools down for %2 s more", E2E_JOB, left));
-		LF_BigJobLock.ResetStatics();
+		if (other.IsEmpty())
+			LF_BigJobLock.ResetStatics();
 	}
 }

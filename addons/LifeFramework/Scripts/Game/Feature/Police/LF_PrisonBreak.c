@@ -235,6 +235,7 @@ class LF_PrisonBreak
 			return false;
 
 		Escaped().Set(playerUid, remaining);
+		LF_PrisonBreakEvent.NoteWalkedOut(playerUid);
 		LF_Debug.Warn(FEATURE, string.Format("%1 walked out in the break window remaining=%2: status escaped", playerUid, remaining));
 		return true;
 	}
