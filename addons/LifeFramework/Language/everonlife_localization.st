@@ -8043,6 +8043,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Open"
      Comment "Prompt on a locked hideout door for a member of the owning organisation (#934)."
     }
+    CustomStringTableItem "{8D01D95FB788FBC2}" {
+     Id "LF-Hideout_PressHoldersOnly"
+     Target_en_us "Only the hideout's holders can use the press."
+     Comment "Chain station reason: a hideout press refuses anyone who is not in the organization that holds the hideout."
+    }
     CustomStringTableItem "{2C929FC1D06CD839}" {
      Id "LF-Hideout_Unowned"
      Target_en_us "Locked (no owner)"
