@@ -22,6 +22,18 @@
 - ✅ **Storage panel refresh joins vanilla batching** (#977, 2026-11-14): the quantity menu's three
   direct `Refresh()` calls now call `RequestRefresh()`, so a split or merge rebuilds each panel
   once; on gamepad the focused source panel consumes the request itself. The 10 ms debounce stays.
+- 🔧 (2026-11-29, #5401; merged, in-dev) **A stack weighs what it holds.** Before, a merged stack kept one
+  unit's weight: a worn pack "took" 60 sacks (59 merged into the first, which weighed 10), so no weight cap held a
+  stackable item (nearly every LF item: `RoleplayItem_Base` carries the component). `OnQuantityChanged` now sets
+  the item's additional weight to `unit × (quantity - 1)` (`LF_QuantityComponent.StackWeight`, on the authority and
+  proxies), so the engine's storage caps, the inventory screen's weight and encumbrance see the whole stack. Volume
+  stays one unit's (money weighs 0 and stacks to thousands; per-note volume would push it out of every pocket). A
+  merge into a stack in another storage, by pick-up (`TransferQuantity`) or by drag (`LF_ServerQuantityTransfer`,
+  refused and logged `Quantity transfer refused: the destination storage is at its weight cap`), takes only what
+  that storage's weight cap allows (`RoomByWeight`; one storage moves no weight). `Split` takes the units off the
+  source before inserting the new stack, and gives them back if the insert fails. Measured worn (ore sack =
+  Sandbag, weight 10): starter canvas 4, Veshmeshok and M70 10, Kolobok, ALICE, IIFS 20, pockets of the test
+  character 1. Tests `quantity/stack-weight` (WORLD), `everon/worn-carry` (pack leg).
 - ⚠️ `Split` with `splitSize` 0 spawns an item then deletes it via
   `SetQuantity(0)`; `ExtractQuantityComponents` inserts null components with
   no check; `HandleOnItemAdded` may refresh UI on a just-deleted entity.
