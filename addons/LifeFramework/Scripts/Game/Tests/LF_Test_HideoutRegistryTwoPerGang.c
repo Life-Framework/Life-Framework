@@ -14,6 +14,29 @@ class LF_Test_HideoutRegistryTwoPerGang : LF_Test
 	static const string SITE_PRESS = "test.registry.press";
 	static const string SITE_GARAGE = "test.registry.garage";
 	static const string SITE_STASH = "test.registry.stash";
+	//! The e2e organization's second base lease beside LF_Test_E2E_SaveStateWrite.HELD_SITE (D4 restart proof).
+	static const string E2E_SECOND_BASE = "e2e-second-base-site";
+
+	//------------------------------------------------------------------------------------------------
+	//! e2e pass 1: the organization that leased HELD_SITE leases a second base before the save.
+	static void SeedE2E(LF_TestContext ctx, string orgId)
+	{
+		ctx.True(LF_Hideout.Assign(E2E_SECOND_BASE, orgId), "e2e the organization leases a second base before the save (D4)");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! e2e pass 2: both base leases name the organization after the restart. A save from a build before
+	//! D4 could never hold a second base, so it skips.
+	static void VerifyE2E(LF_TestContext ctx, string orgId, string firstBase)
+	{
+		if (!LF_E2E.RequiresSeed("second base lease (D4, #5291)", LF_Hideout.GetOwner(E2E_SECOND_BASE) != ""))
+			return;
+
+		ctx.EqualStr(orgId, LF_HideoutRegistry.HolderOf(firstBase), "e2e the first base keeps its holder after the restart");
+		ctx.EqualStr(orgId, LF_HideoutRegistry.HolderOf(E2E_SECOND_BASE), "e2e the second base keeps its holder after the restart");
+		ctx.False(LF_Hideout.IsCaptured(E2E_SECOND_BASE), "e2e the second base is still a base lease after the restart");
+		LF_Debug.Info("Hideout", string.Format("e2e restart: org %1 holds base leases %2 and %3", orgId, firstBase, E2E_SECOND_BASE));
+	}
 
 	//------------------------------------------------------------------------------------------------
 	override string GetName()
