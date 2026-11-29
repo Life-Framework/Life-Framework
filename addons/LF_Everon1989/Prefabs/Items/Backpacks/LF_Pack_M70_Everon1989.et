@@ -1,8 +1,0 @@
-GenericEntity : "{FDA7B6630DB87991}Prefabs/Items/Equipment/Backpacks/Backpack_M70_Swiss.et" {
- ID "E446FDD41F9488B8"
- components {
-  SCR_UniversalInventoryStorageComponent "{5222CB03A40528FA}" {
-   m_fMaxWeight 105
-  }
- }
-}
