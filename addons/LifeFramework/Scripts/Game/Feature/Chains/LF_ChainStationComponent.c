@@ -13,7 +13,8 @@ enum LF_EChainStation
 	MISSING_INPUTS,
 	TOO_FAST,
 	FAILED,
-	SYSTEM_OFF	//!< The Chains system is off on this server (#1075).
+	SYSTEM_OFF,	//!< The Chains system is off on this server (#1075).
+	NOT_HOLDER	//!< A hideout perk station (the press, #5302) refuses anyone outside the holding organization.
 }
 
 //------------------------------------------------------------------------------------------------
@@ -613,8 +614,8 @@ class LF_ChainStationComponent : ScriptComponent
 			return LF_EChainStation.TOO_FAR;
 
 		LF_HideoutMachineComponent hideout = LF_Component<LF_HideoutMachineComponent>.Find(GetOwner());
-		if (hideout && !LF_Hideout.CanProcessUser(user, hideout.GetHideoutId()))
-			return LF_EChainStation.NO_ACCESS;
+		if (hideout && !LF_HideoutPerkStation.Allows(user, hideout))
+			return LF_HideoutPerkStation.RefusalFor(hideout);
 
 		LF_EChainGate gate = LF_ChainGate.ForPlayer(user, chain, step);
 		if (gate == LF_EChainGate.LICENSE)
@@ -836,6 +837,7 @@ class LF_ChainStationComponent : ScriptComponent
 			case LF_EChainStation.LEVEL: return "#LF-Chain_NeedLevel";
 			case LF_EChainStation.EQUIPMENT: return "#LF-Chain_NeedEquipment";
 			case LF_EChainStation.NO_ACCESS: return "#EL-Hideout_NoUpgrade";
+			case LF_EChainStation.NOT_HOLDER: return "#LF-Hideout_PressHoldersOnly";
 			case LF_EChainStation.MISSING_INPUTS: return "#LF-Chain_MissingInputs";
 			case LF_EChainStation.TOO_FAR: return "#LF-Chain_TooFar";
 			case LF_EChainStation.FAILED: return "#LF-Chain_Failed";

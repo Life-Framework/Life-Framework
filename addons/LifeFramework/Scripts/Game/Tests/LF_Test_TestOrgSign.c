@@ -42,6 +42,7 @@ class LF_Test_TestOrgSign : LF_Test
 
 		ctx.True(LF_OrganizationManager.FindByName("  test ORGANISATION ") == org, "it is found by name, case and spaces aside");
 		ctx.True(LF_OrgHideoutLease.StateFor(org.GetId(), LF_Hideout.OrgHideoutId()) == LF_EOrgLease.FREE, "the yard is free before the lease");
+		org.Credit(LF_OrgConfig.HideoutRentPerDay());	// #5293: the lease takes the first day's rent
 		ctx.True(LF_OrgHideoutLease.Lease(first, LF_Hideout.OrgHideoutId()), "the founder takes the yard");
 		ctx.EqualStr(org.GetId(), LF_Hideout.GetOwner(LF_Hideout.OrgHideoutId()), "the test organisation owns the yard");
 

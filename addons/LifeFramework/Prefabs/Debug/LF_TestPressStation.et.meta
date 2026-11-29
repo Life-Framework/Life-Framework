@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{FE0826C8ED2DA0D6}Prefabs/Items/Backpacks/LF_Pack_M70_Everon1989.et"
+ Name "{E1B3D4AFB814C43E}Prefabs/Debug/LF_TestPressStation.et"
  Configurations {
   EntityTemplateResourceClass PC {
   }
@@ -8,8 +8,6 @@ MetaFileClass {
   EntityTemplateResourceClass XBOX_SERIES : PC {
   }
   EntityTemplateResourceClass PS4 : PC {
-  }
-  EntityTemplateResourceClass PS5 : PC {
   }
   EntityTemplateResourceClass HEADLESS : PC {
   }
