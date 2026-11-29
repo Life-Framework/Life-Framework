@@ -1072,3 +1072,5 @@ The short container: a tally clerk leaves one container short on the books, and 
   used the account name (`LF_Utils.GetPlayerName`) for a stranger. `LF_ItemSearch.SuspectNameFor(officerUid,
   suspectUid)` gives the character name when `LF_Introductions.Knows(officer, suspect)`, else "an unknown person"
   (`#LF-Search_UnknownSuspect`): "Seized from an unknown person: M9". WORLD `catalogue/search-suspect-name`.
+
+The arrival marker and the pinned objective line ("New in town" is the objective line) hide while the local player is downed, dead, cuffed or escorted (`LF_WaypointHud.OwnerDownOrDead`, #5228); they return on release.
