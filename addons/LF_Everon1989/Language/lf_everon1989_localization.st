@@ -5594,6 +5594,36 @@ StringTable {
      Target_en_us "Station jail"
      Comment "Everon names the jail in the prison-break outcome notice (#5321); overrides the core row."
     }
+    CustomStringTableItem "{5A1189690EF6EEA1}" {
+     Id "LF-PrisonBreakPoint_airfield-pulloff"
+     Target_en_us "Airfield pull-off"
+     Comment "Prison break extraction point name (#5326, BB-11): the gravel pull-off outside the airfield fence, north of Saint-Philippe."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA2}" {
+     Id "LF-PrisonBreakPoint_crabapple-ramp"
+     Target_en_us "Crabapple Bay boat ramp"
+     Comment "Prison break extraction point name (#5326, BB-11): the boat ramp on Crabapple Bay, south-west past Meaux."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA3}" {
+     Id "LF-PrisonBreakPoint_highstone-pulloff"
+     Target_en_us "Highstone pull-off"
+     Comment "Prison break extraction point name (#5326, BB-11): the pull-off under Tyrone Ridge on the Highstone road, south."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA4}" {
+     Id "LF-PrisonBreakPoint_meaux-farm-track"
+     Target_en_us "Meaux farm track"
+     Comment "Prison break extraction point name (#5326, BB-11): the farm track north of Meaux, south of town."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA5}" {
+     Id "LF-PrisonBreakPoint_powerplant-pulloff"
+     Target_en_us "Power plant pull-off"
+     Comment "Prison break extraction point name (#5326, BB-11): the service pull-off by the power plant on the east coast road."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA6}" {
+     Id "LF-PrisonBreakPoint_stillbarn-track"
+     Target_en_us "Stillbarn track"
+     Comment "Prison break extraction point name (#5326, BB-11): the dirt track by the old barn near Etoupe, south-east."
+    }
     CustomStringTableItem "{349723BC9C46DF3D}" {
      Id "LF-Process_SmeltIronBar"
      Target_en_us "Smelt iron (2 nuggets and 1 coal make a bar)"

@@ -9,6 +9,8 @@
 class LF_PrisonBreakConfig
 {
 	static const ResourceName CONFIG_PATH = "{9F139D3FBF6AE924}Configs/Police/LF_PrisonBreak.conf";
+	//! The name pack overlay log lines use; there is no owner section.
+	static const string OVERLAY_NAME = "prisonbreak";
 
 	static const int DEFAULT_MIN_OFFICERS = 2;	// lf-fixed: the shipped default (D3), mirrors the attribute and the conf
 	static const string DEFAULT_DOUBLE_RANK_ID = "sergeant";	// lf-fixed: the shipped default (D3), mirrors the attribute and the conf
@@ -69,6 +71,9 @@ class LF_PrisonBreakConfig
 	[Attribute("86400", UIWidgets.Auto, "Seconds a recaptured escapee is barred from counting for a break", params: "0 604800")]
 	int m_iBarSeconds;
 
+	[Attribute("", UIWidgets.Auto, "Place ids of the extraction points (kind prison-break-extract) this server names; the pack writes them with a name string each (key PrisonBreakPoint_<id>). Core names none")]
+	ref array<string> m_aExtractPointIds;
+
 	protected static ref LF_PrisonBreakConfig s_Config;
 	protected static bool s_bLoadAttempted;
 
@@ -89,9 +94,107 @@ class LF_PrisonBreakConfig
 
 		s_Config = LF_PrisonBreakConfig.Cast(BaseContainerTools.CreateInstanceFromContainer(container.GetResource().ToBaseContainer()));
 		if (!s_Config)
+		{
 			LF_Debug.Error(LF_PrisonBreakRules.FEATURE, string.Format("prison break config has an unexpected root class, breaks stay off: %1", CONFIG_PATH));
+			return null;
+		}
 
+		s_Config.ApplyLayers();
 		return s_Config;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Lays each pack overlay of this class over the core values, in load order (LF_ConfigOverlay).
+	void ApplyLayers()
+	{
+		array<ref Resource> resources = {};
+		array<ResourceName> names = {};
+		LF_ConfigOverlay.LoadPackOverlays(CONFIG_PATH, LF_PrisonBreakConfig, OVERLAY_NAME, resources, names);
+		foreach (int i, Resource resource : resources)
+		{
+			int changed = ApplyPackContainer(resource.GetResource().ToBaseContainer());
+			LF_Debug.Info(LF_PrisonBreakRules.FEATURE, string.Format("prison break: pack overlay %1 changed %2 fields", names[i], changed));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Copies the fields one pack overlay writes directly; the getters clamp each to its schema limit.
+	//! \return Fields changed.
+	int ApplyPackContainer(notnull BaseContainer root)
+	{
+		int changed;
+		bool flag;
+		int value;
+		string text;
+		if (root.IsVariableSetDirectly("m_bEnabled") && root.Get("m_bEnabled", flag))
+		{
+			m_bEnabled = flag;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_iMinOfficersOnDuty") && root.Get("m_iMinOfficersOnDuty", value))
+		{
+			m_iMinOfficersOnDuty = value;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_sDoubleRankId") && root.Get("m_sDoubleRankId", text))
+		{
+			m_sDoubleRankId = text;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_iMinSecondsLeft") && root.Get("m_iMinSecondsLeft", value))
+		{
+			m_iMinSecondsLeft = value;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_iCooldownSeconds") && root.Get("m_iCooldownSeconds", value))
+		{
+			m_iCooldownSeconds = value;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_iEscapeTermSeconds") && root.Get("m_iEscapeTermSeconds", value))
+		{
+			m_iEscapeTermSeconds = value;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_iBarSeconds") && root.Get("m_iBarSeconds", value))
+		{
+			m_iBarSeconds = value;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_aExtractPointIds"))
+		{
+			array<string> ids = {};
+			if (root.Get("m_aExtractPointIds", ids))
+			{
+				m_aExtractPointIds = new array<string>();
+				m_aExtractPointIds.Copy(ids);
+				changed++;
+			}
+		}
+
+		return changed;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The place ids of the extraction points this server names, in file order; empty when none.
+	//! Each has a pack name string, key PrisonBreakPoint_<id> under the LF- prefix (BB-13 places them).
+	void ExtractPointIds(notnull array<string> ids)
+	{
+		if (!m_aExtractPointIds)
+			return;
+
+		foreach (string id : m_aExtractPointIds)
+		{
+			if (!id.IsEmpty())
+				ids.Insert(id);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
