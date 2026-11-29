@@ -1292,6 +1292,29 @@ class LF_StorageSnapshot
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! A restored stack no storage could take: its units go onto a carried stack of the same prefab (uncapped).
+	//! \return That stack, or null when there is none (the caller then deletes the item as before).
+	protected static LF_QuantityComponent JoinCarriedStack(InventoryStorageManagerComponent manager, LF_StorageItemRecord item)
+	{
+		if (item.m_iQuantity < 1)
+			return null;
+
+		array<IEntity> carried = LF_InventoryUtils.FindItemsByPrefab(manager, item.m_sPrefab);
+		foreach (IEntity other : carried)
+		{
+			LF_QuantityComponent stack = LF_Component<LF_QuantityComponent>.Find(other);
+			if (!stack || stack.GetRemainingCapacity() < item.m_iQuantity)
+				continue;
+
+			stack.AddQuantity(item.m_iQuantity);
+			LF_Debug.Warn(FEATURE, string.Format("restore: no storage took %1 x%2 under its weight cap; joined a carried stack", item.m_sPrefab, item.m_iQuantity));
+			return stack;
+		}
+
+		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected static IEntity SpawnInto(InventoryStorageManagerComponent manager, IEntity owner, array<BaseInventoryStorageComponent> storages, LF_StorageItemRecord item)
 	{
 		Resource resource = Resource.Load(item.m_sPrefab);
@@ -1312,17 +1335,24 @@ class LF_StorageSnapshot
 			return null;
 		}
 
-		SetQuantity(entity, item);
 		SetAmmo(entity, item);
 		SetSerial(entity, item);
 		SetStolen(entity, item);
 		SetHouseKey(entity, item);
 		SetToolCondition(entity, item);
 
-		// A restored stack keeps its own slot instead of merging into a neighbour.
-		bool isStack = entity.FindComponent(LF_QuantityComponent) != null;
+		// A restored stack keeps its own slot instead of merging into a neighbour. It goes in as one unit and takes its
+		// saved quantity after the insert: a stack weighs what it holds (#5401), and a save from before that must
+		// come back whole, never refused by a weight cap and deleted.
+		LF_QuantityComponent stack = LF_QuantityComponent.Cast(entity.FindComponent(LF_QuantityComponent));
+		bool isStack = stack != null;
 		if (isStack)
+		{
 			LF_QuantityComponent.SetTransferIntent(entity, true);
+			// A record with no quantity keeps the spawn's own (SetQuantity below ignores it), as before.
+			if (item.m_iQuantity >= 1)
+				stack.SetQuantity(1);
+		}
 
 		// The server's own insert: a restricted storage (hideout stash) takes this carrier-less item (#2584).
 		EntityID scope = LF_ServerInsertScope.Begin(entity);
@@ -1343,13 +1373,25 @@ class LF_StorageSnapshot
 		if (!inserted)
 		{
 			if (isStack)
+			{
 				LF_QuantityComponent.RemoveTransferIntent(entity);
+
+				// Every storage is at its weight cap (a save from before stacks weighed their quantity, #5401): join
+				// a carried stack of the same item rather than lose the units. The cap only refuses what comes next.
+				LF_QuantityComponent joined = JoinCarriedStack(manager, item);
+				if (joined)
+				{
+					SCR_EntityHelper.DeleteEntityAndChildren(entity);
+					return joined.GetOwner();
+				}
+			}
 
 			LF_Debug.Warn(FEATURE, string.Format("restore could not insert '%1' into %2 - deleting", item.m_sPrefab, LF_Utils.GetPrefabName(owner)));
 			SCR_EntityHelper.DeleteEntityAndChildren(entity);
 			return null;
 		}
 
+		SetQuantity(entity, item);
 		return entity;
 	}
 }

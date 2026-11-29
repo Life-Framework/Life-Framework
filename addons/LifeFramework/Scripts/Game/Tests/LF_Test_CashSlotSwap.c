@@ -33,6 +33,9 @@ class LF_Test_CashSlotSwap : LF_Test
 		if (!character)
 			return;
 
+		// The stand-in pack cash (iron nuggets) weighs 0.8 a piece: 50 of them ride in a pack (#5401).
+		LF_TestCharacterFixture.WearHaulPack(ctx, character);
+
 		ctx.Equal(237, LF_MoneyUtils.AddCash(character, 237), "237 cash saved under the core prefab");
 		ctx.Equal(237, LF_InventoryUtils.GetAmount(character, CORE_CASH), "the stacks are core MoneyStack");
 

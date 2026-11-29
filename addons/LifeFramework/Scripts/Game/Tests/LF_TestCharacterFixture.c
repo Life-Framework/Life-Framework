@@ -14,6 +14,34 @@ class LF_TestCharacterFixture
 	static const int RING_STEPS = 8;
 
 	//------------------------------------------------------------------------------------------------
+	//! A large pack (+20 sacks, 205 weight) for a test that carries a big load on foot (#5401: stacks weigh their
+	//! quantity, pockets and hands hold about one sack each, so a hauler carries in a pack as a player would).
+	static const ResourceName HAUL_PACK = "{247C5FDD5BAB8390}Prefabs/Debug/LF_TestHaulPack.et";
+
+	//------------------------------------------------------------------------------------------------
+	//! Puts the large pack on the character's back. \return true when it is worn (a FAIL is recorded otherwise).
+	static bool WearHaulPack(LF_TestContext ctx, IEntity character)
+	{
+		InventoryStorageManagerComponent manager = LF_InventoryUtils.GetResponsibleStorageManager(character);
+		IEntity pack = LF_Utils.SpawnEntityPrefab(HAUL_PACK, character.GetOrigin() + "0 2 0");
+		if (!manager || !pack)
+		{
+			ctx.Fail("fixture: the haul pack did not spawn: " + HAUL_PACK);
+			Delete(pack);
+			return false;
+		}
+
+		if (!manager.TryInsertItem(pack, EStoragePurpose.PURPOSE_LOADOUT_PROXY))
+		{
+			ctx.Fail("fixture: the character could not wear the haul pack");
+			Delete(pack);
+			return false;
+		}
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return The character, or null after recording the FAIL reason on ctx.
 	static IEntity Spawn(LF_TestContext ctx)
 	{
