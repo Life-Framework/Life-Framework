@@ -18868,6 +18868,51 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Hidden compartment"
      Comment "Title of a car's hidden compartment storage (#3434)."
     }
+    CustomStringTableItem "{BE28C040C71C82FF}" {
+     Id "LF-VehicleLoad_Full"
+     Target_en_us "The trunk is full: %1"
+     Comment "Toast and reason: no room for another sack; %1 is the count, such as 4 of 4 (#5268)."
+    }
+    CustomStringTableItem "{A236236365360C86}" {
+     Id "LF-VehicleLoad_Load"
+     Target_en_us "Load into the trunk"
+     Comment "Action on a vehicle while a chain good (ore, coal, crate) is on the shoulder (#5268)."
+    }
+    CustomStringTableItem "{51F616D07B3A99BE}" {
+     Id "LF-VehicleLoad_Locked"
+     Target_en_us "The vehicle is locked."
+     Comment "Toast and reason: a locked vehicle takes no load (#5268)."
+    }
+    CustomStringTableItem "{4E34877A581D5847}" {
+     Id "LF-VehicleLoad_NoLoad"
+     Target_en_us "You are not carrying anything."
+     Comment "Toast and reason: nothing on the shoulder to load (#5268)."
+    }
+    CustomStringTableItem "{83AACB38B9D56A4F}" {
+     Id "LF-VehicleLoad_NoRoom"
+     Target_en_us "It does not fit in the trunk."
+     Comment "Toast and reason: the native storage refused the sack (#5268)."
+    }
+    CustomStringTableItem "{1627DE3987102783}" {
+     Id "LF-VehicleLoad_NoTrunk"
+     Target_en_us "This vehicle has no trunk for cargo."
+     Comment "Toast and reason: the vehicle has no rung on the capacity ladder (#5268)."
+    }
+    CustomStringTableItem "{3882519998C5EF1F}" {
+     Id "LF-VehicleLoad_NotChainGood"
+     Target_en_us "Logs go on a truck bed."
+     Comment "Toast and reason: a log rides the cargo bed, not a trunk (#5268)."
+    }
+    CustomStringTableItem "{B8A28A4FBAC3D37F}" {
+     Id "LF-VehicleLoad_Title"
+     Target_en_us "Trunk"
+     Comment "Toast title for a refused trunk load (#5268)."
+    }
+    CustomStringTableItem "{096A9EC9745E8FE5}" {
+     Id "LF-VehicleLoad_TooFar"
+     Target_en_us "Step up to the vehicle first."
+     Comment "Toast and reason: the hauler is out of reach of the vehicle (#5268)."
+    }
     CustomStringTableItem "{C470CD4C9E58C70D}" {
      Id "LF-VehicleLock_NoTarget"
      Target_en_us "No vehicle of yours in reach"
