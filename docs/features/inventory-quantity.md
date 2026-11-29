@@ -31,7 +31,12 @@
   merge into a stack in another storage, by pick-up (`TransferQuantity`) or by drag (`LF_ServerQuantityTransfer`,
   refused and logged `Quantity transfer refused: the destination storage is at its weight cap`), takes only what
   that storage's weight cap allows (`RoomByWeight`; one storage moves no weight). `Split` takes the units off the
-  source before inserting the new stack, and gives them back if the insert fails. Measured worn (ore sack =
+  source before inserting the new stack, and gives them back if the insert fails. A scripted grant
+  (`LF_InventoryUtils.AddAmount`: mines, shops, processing) tops stacks up only to their storage's cap (`RoomFor`);
+  the rest goes to another storage, the feet (`dropOverflow`, with the toast) or the refusal. A save comes back
+  whole: a carried snapshot inserts a stack as one unit and sets its quantity after (a stack no storage takes joins a
+  carried stack of the same item, logged `restore: no storage took ...`), and a world-saved stack (trunk, stash)
+  holds one unit's weight for the frame it is put back (`HoldStackWeight`). Measured worn (ore sack =
   Sandbag, weight 10): starter canvas 4, Veshmeshok and M70 10, Kolobok, ALICE, IIFS 20, pockets of the test
   character 1. Tests `quantity/stack-weight` (WORLD), `everon/worn-carry` (pack leg).
 - ⚠️ `Split` with `splitSize` 0 spawns an item then deletes it via

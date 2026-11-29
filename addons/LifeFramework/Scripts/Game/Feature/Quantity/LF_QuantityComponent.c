@@ -176,13 +176,43 @@ class LF_QuantityComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Loads only (LF_QuantityComponentSerializer): the stack weighs one unit until ReapplyStackWeight, so a stack
+	//! saved heavier than its storage's cap is not refused while the engine puts it back.
+	void HoldStackWeight()
+	{
+		InventoryItemComponent item = LF_Component<InventoryItemComponent>.Find(GetOwner());
+		if (item)
+			item.SetAdditionalWeight(0);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void ReapplyStackWeight()
+	{
+		ApplyStackWeight();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! How many units of `source` the stack `destination` may take without its storage passing the weight cap.
 	//! A merge inside one storage moves no weight (the source already counts there), so it is unlimited (-1),
 	//! as is a destination outside a weight-capped storage.
 	static int RoomByWeight(notnull LF_QuantityComponent destination, notnull LF_QuantityComponent source)
 	{
-		float unit = source.UnitWeight();
-		if (unit <= 0)
+		InventoryItemComponent sourceItem = LF_Component<InventoryItemComponent>.Find(source.GetOwner());
+		BaseInventoryStorageComponent sourceStorage;
+		if (sourceItem && sourceItem.GetParentSlot())
+			sourceStorage = sourceItem.GetParentSlot().GetStorage();
+
+		return RoomFor(destination, source.UnitWeight(), source.GetQuantity(), sourceStorage);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! How many of `wanted` units (each `unit` heavy) the stack `destination` may grow by before its storage passes
+	//! the weight cap; -1 for no limit (a weightless unit, a stack on the ground or outside a weight-capped storage,
+	//! or units that already sit in that storage, `fromStorage`). Used for merges and for scripted grants
+	//! (LF_InventoryUtils.AddAmount), so a pick-up, a drag and a shop hand-out all stop at the same cap.
+	static int RoomFor(notnull LF_QuantityComponent destination, float unit, int wanted, BaseInventoryStorageComponent fromStorage = null)
+	{
+		if (unit <= 0 || wanted <= 0)
 			return -1;
 
 		InventoryItemComponent destinationItem = LF_Component<InventoryItemComponent>.Find(destination.GetOwner());
@@ -190,20 +220,12 @@ class LF_QuantityComponent : ScriptComponent
 			return -1;
 
 		SCR_UniversalInventoryStorageComponent storage = SCR_UniversalInventoryStorageComponent.Cast(destinationItem.GetParentSlot().GetStorage());
-		if (!storage)
-			return -1;
-
-		InventoryItemComponent sourceItem = LF_Component<InventoryItemComponent>.Find(source.GetOwner());
-		if (sourceItem && sourceItem.GetParentSlot() && sourceItem.GetParentSlot().GetStorage() == storage)
+		if (!storage || storage == fromStorage)
 			return -1;
 
 		int room;
-		while (storage.IsAdditionalWeightOk(unit * (room + 1)))
-		{
+		while (room < wanted && storage.IsAdditionalWeightOk(unit * (room + 1)))
 			room++;
-			if (room >= source.GetQuantity())
-				break;
-		}
 
 		return room;
 	}

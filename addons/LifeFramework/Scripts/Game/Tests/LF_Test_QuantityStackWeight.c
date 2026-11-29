@@ -65,5 +65,67 @@ class LF_Test_QuantityStackWeight : LF_Test
 
 		LF_TestCharacterFixture.Delete(sack);
 		LF_TestCharacterFixture.Delete(money);
+
+		IEntity character = LF_TestCharacterFixture.Spawn(ctx);
+		if (!character)
+			return;
+
+		InventoryStorageManagerComponent manager = LF_InventoryUtils.GetResponsibleStorageManager(character);
+
+		// A save restores a stack whole, even one heavier than its storage allows (a save from before stacks
+		// weighed their quantity): it goes in as one unit and takes its quantity after the insert.
+		LF_StorageSnapshotRecord record = new LF_StorageSnapshotRecord();
+		record.m_aItems = {};
+		// Two stacks: the hands (no weight cap) can take one, so the second needs the fix.
+		for (int r = 0; r < 2; r++)
+		{
+			LF_StorageItemRecord row = new LF_StorageItemRecord();
+			row.m_sPrefab = SANDBAG;
+			row.m_iQuantity = 30;
+			row.m_iStorage = 999;
+			record.m_aItems.Insert(row);
+		}
+		LF_StorageSnapshot.Apply(character, record);
+		ctx.Equal(60, LF_InventoryUtils.GetAmount(manager, SANDBAG), "two saved stacks of 30 sacks come back whole");
+		DeleteCarried(manager);
+
+		// A grant (a mine, a shop) fills the pockets only to their weight cap; the rest lands at the feet.
+		int given = LF_InventoryUtils.AddAmount(manager, SANDBAG, 30, true);
+		int carried = LF_InventoryUtils.GetAmount(manager, SANDBAG);
+		ctx.Equal(30, given, "the grant hands out all 30");
+		ctx.True(carried >= 1 && carried < 30, "the pockets keep only what their weight cap allows (" + carried + " of 30)");
+		DeleteCarried(manager);
+		DeleteLoose(character.GetOrigin());
+
+		LF_TestCharacterFixture.Delete(character);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void DeleteCarried(InventoryStorageManagerComponent manager)
+	{
+		array<IEntity> carried = LF_InventoryUtils.FindItemsByPrefab(manager, SANDBAG);
+		foreach (IEntity entity : carried)
+			LF_TestCharacterFixture.Delete(entity);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static ref array<IEntity> s_aLoose;
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool CollectLoose(IEntity entity)
+	{
+		if (LF_Utils.SamePrefab(LF_Utils.GetPrefabName(entity), SANDBAG) && !entity.GetParent())
+			s_aLoose.Insert(entity);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void DeleteLoose(vector at)
+	{
+		s_aLoose = {};
+		GetGame().GetWorld().QueryEntitiesBySphere(at, 3, CollectLoose);
+		foreach (IEntity entity : s_aLoose)
+			LF_TestCharacterFixture.Delete(entity);
+		s_aLoose = null;
 	}
 }
