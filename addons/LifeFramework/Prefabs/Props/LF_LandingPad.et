@@ -1,0 +1,14 @@
+StaticModelEntity : "{588306CBD43BCB6D}Prefabs/Decals/Markings/Runway/DecalModel_AircraftTirePrints_01_base.et" {
+ ID "6B2E41C7A09D3F58"
+ components {
+  MeshObject "{568A6DAED023D292}" {
+   Object "{93C3C2177BCA5A22}Assets/Decals/Markings/Runway/Helipad_Circle_01.xob"
+   LODFactors {
+    3 2 1
+   }
+   ClutterOccluder 1
+  }
+  LF_LandingPadComponent "{3F6A81D2C94B7E05}" {
+  }
+ }
+}

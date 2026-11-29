@@ -1,0 +1,43 @@
+{
+  "id": "break_radio",
+  "name": "BreakRadio",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Dialogue_BreakRadio_Name",
+  "voice": {
+    "id": "cjVigY5qzO86Huf0OWal",
+    "sex": "male",
+    "name": "Eric - Smooth, Trustworthy",
+    "why": "The station dispatcher on the police radio, the same calm level voice every officer hears on a call; the break lines are his.",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.65,
+      "similarity_boost": 0.75,
+      "style": 0.05,
+      "speed": 1.05
+    }
+  },
+  "budget_chars": 200,
+  "hear_range_m": 0,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "line": "start"
+    }
+  ],
+  "lines": {
+    "start": {
+      "text": "All units, station jail, breakout in progress.",
+      "for_key": "#LF-PrisonBreakCast_RadioStart", "key_pin": "e4d9d9d8"
+    },
+    "spotted": {
+      "text": "Escapee spotted.",
+      "for_key": "#LF-PrisonBreakCast_RadioSpotted", "key_pin": "c34fe7ed"
+    },
+    "over": {
+      "text": "Break over.",
+      "for_key": "#LF-PrisonBreakCast_RadioOver", "key_pin": "91c1d635"
+    }
+  },
+  "replies": {}
+}
