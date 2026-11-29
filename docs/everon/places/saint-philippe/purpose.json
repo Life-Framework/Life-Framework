@@ -44,6 +44,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b01",
+   "homeName": "Café Lane Farmhouse",
    "status": "planned",
    "card": "H1",
    "issue": 3211
@@ -136,6 +137,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.sp-b10",
+   "homeName": "Store Row Family House",
    "status": "planned",
    "card": "H1",
    "issue": 3211
@@ -211,6 +213,7 @@
    "tier": "T4",
    "price": 15000,
    "houseId": "saint-philippe.home.sp-b16",
+   "homeName": "Station Row Town House",
    "status": "planned",
    "card": "H1",
    "issue": 3211
@@ -244,6 +247,7 @@
    "tier": "T4",
    "price": 15000,
    "houseId": "saint-philippe.home.sp-b18",
+   "homeName": "Market Square Town House",
    "status": "planned",
    "card": "H1",
    "issue": 3211
@@ -495,6 +499,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b40",
+   "homeName": "Fire Station Road Farmhouse",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -558,6 +563,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b44",
+   "homeName": "Bank Road Farmhouse",
    "status": "planned",
    "card": "H4",
    "issue": 3214
@@ -605,6 +611,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.sp-b47",
+   "homeName": "Hostel Lane Family House",
    "status": "planned",
    "card": "H3",
    "issue": 3213
@@ -757,6 +764,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b60",
+   "homeName": "Garage Row Farmhouse",
    "status": "planned",
    "card": "H5",
    "issue": 3215
@@ -775,6 +783,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b63",
+   "homeName": "Gunsmith Lane Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -823,6 +832,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b68",
+   "homeName": "Barn Road Farmhouse",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -856,6 +866,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b72",
+   "homeName": "Schoolyard Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -889,6 +900,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b74",
+   "homeName": "Cow Lane Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -907,6 +919,7 @@
    "tier": "T6",
    "price": 30000,
    "houseId": "saint-philippe.home.sp-b75",
+   "homeName": "Marché Hill Villa",
    "status": "planned",
    "card": "H4",
    "issue": 3214
@@ -983,6 +996,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b81",
+   "homeName": "School Lane Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -1001,6 +1015,7 @@
    "tier": "T1",
    "price": 4000,
    "houseId": "saint-philippe.home.sp-b83",
+   "homeName": "Old Hall Lane Cottage",
    "status": "planned",
    "card": "H4",
    "issue": 3214
@@ -1049,6 +1064,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b87",
+   "homeName": "Pharmacy Lane Village House",
    "status": "planned",
    "card": "H3",
    "issue": 3213
@@ -1097,6 +1113,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b92",
+   "homeName": "Hillside Barn Farmhouse",
    "status": "planned",
    "card": "H5",
    "issue": 3215
@@ -1188,6 +1205,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b101",
+   "homeName": "Old Barn Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -1251,6 +1269,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b106",
+   "homeName": "Chapel Road Village House",
    "status": "planned",
    "card": "H4",
    "issue": 3214
@@ -1283,6 +1302,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b108",
+   "homeName": "Schoolhouse Hill Village House",
    "status": "planned",
    "card": "H3",
    "issue": 3213
@@ -1316,6 +1336,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.sp-b110",
+   "homeName": "Drugstore Corner Family House",
    "status": "planned",
    "card": "H3",
    "issue": 3213
@@ -1334,6 +1355,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.sp-b111",
+   "homeName": "Wayside Chapel Family House",
    "status": "planned",
    "card": "H4",
    "issue": 3214
@@ -1352,6 +1374,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b112",
+   "homeName": "Car Lot Lane Village House",
    "status": "planned",
    "card": "H5",
    "issue": 3215
@@ -1370,6 +1393,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b114",
+   "homeName": "Southgate Farmhouse",
    "status": "planned",
    "card": "H3",
    "issue": 3213
@@ -1433,6 +1457,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b119",
+   "homeName": "East Road Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -1541,6 +1566,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.di-b05",
+   "homeName": "Pink Chapel Farmhouse",
    "status": "planned",
    "card": "H6",
    "issue": 3216
@@ -1559,6 +1585,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.di-b10",
+   "homeName": "Mechanic Lane Farmhouse",
    "status": "planned",
    "card": "H6",
    "issue": 3216
@@ -1697,6 +1724,7 @@
    "tier": "T1",
    "price": 4000,
    "houseId": "saint-philippe.home.di-b34",
+   "homeName": "Chapel Hill Cottage",
    "status": "planned",
    "card": "H6",
    "issue": 3216
@@ -1745,6 +1773,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.di-b46",
+   "homeName": "Workshop Road Family House",
    "status": "planned",
    "card": "H5",
    "issue": 3215
@@ -1763,6 +1792,7 @@
    "tier": "T1",
    "price": 4000,
    "houseId": "saint-philippe.home.di-b48",
+   "homeName": "Southeast Road Cottage",
    "status": "planned",
    "card": "H5",
    "issue": 3215
@@ -1781,6 +1811,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.di-b53",
+   "homeName": "Outlook Road Family House",
    "status": "planned",
    "card": "H6",
    "issue": 3216
@@ -2053,6 +2084,7 @@
    "tier": "T6",
    "price": 30000,
    "houseId": "saint-philippe.home.dk-b45",
+   "homeName": "Dock Road Villa",
    "status": "planned",
    "card": "H6",
    "issue": 3216
