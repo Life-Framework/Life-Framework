@@ -9859,6 +9859,26 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Lock or unlock vehicle"
      Comment "Key binding menu label for the U key."
     }
+    CustomStringTableItem "{4D81C07A92E5B3F1}" {
+     Id "LF-LandingRule_NoExit"
+     Target_en_us "Lift off and land on a marked pad first."
+     Comment "Get-out row refused after an off-pad helicopter landing in a town (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F2}" {
+     Id "LF-LandingRule_Refused"
+     Target_en_us "You landed off the pad. Lift off and land on a marked pad or outside the zone."
+     Comment "Toast to the pilot after an off-pad touchdown in a town (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F3}" {
+     Id "LF-LandingRule_Title"
+     Target_en_us "Landing"
+     Comment "Toast title of the landing rule (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F4}" {
+     Id "LF-LandingRule_Warn"
+     Target_en_us "Land only on a marked pad."
+     Comment "Toast to a pilot low over a town with no pad within 20 m (WW-13)."
+    }
     CustomStringTableItem "{A81D7E3C7F1A56FE}" {
      Id "LF-Launder_Busy"
      Target_en_us "Someone else has a batch in."
