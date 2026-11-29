@@ -1,6 +1,7 @@
 // red-proof: observed on the unfixed code (plain UIInfo on the key prefabs, UpdateDisplayName calling UIInfo.SetName on the
 // shared prefab UIInfo): `- the house key's UIInfo is the inventory kind`, and the prefab name no longer read
 // '#EL-ItemName_HouseKey'. Green with LF_KeyItemUIInfo per item (#2470).
+// red-proof (#5335): RedProof() skips adding the named house to the catalogue, so `a house with a display name shows it on its key` fails.
 
 //! houses/key-item-name (#2470): every house and car key names its own house or vehicle in the inventory, read
 //! from the replicated identifier, and the UIInfo every key of the prefab shares keeps its prefab name.
@@ -96,5 +97,53 @@ class LF_Test_KeyItemName : LF_Test
 		SCR_EntityHelper.DeleteEntityAndChildren(keyA);
 		SCR_EntityHelper.DeleteEntityAndChildren(keyB);
 		SCR_EntityHelper.DeleteEntityAndChildren(car);
+
+		RunDisplayName(ctx);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! #5335: a house the property catalogue names shows that name on its key instead of its identifier; a house with no
+	//! name keeps "House Key [id]".
+	protected void RunDisplayName(LF_TestContext ctx)
+	{
+		LF_PropertyConfig.Reload();
+		LF_PropertyConfig config = LF_PropertyConfig.Get();
+		ctx.NotNull(config, "the property config loads");
+		if (!config)
+			return;
+
+		if (!config.m_aHouses)
+			config.m_aHouses = new array<ref LF_PropertyHouseDef>();
+
+		LF_PropertyHouseDef named = new LF_PropertyHouseDef();
+		named.m_sHouseId = "key-name-house-named";
+		named.m_sDisplayName = "Test Lane Cottage";
+		LF_PropertyHouseDef plain = new LF_PropertyHouseDef();
+		plain.m_sHouseId = "key-name-house-plain";
+		if (!RedProof())
+			config.m_aHouses.Insert(named);
+		config.m_aHouses.Insert(plain);
+
+		IEntity keyNamed = LF_Utils.SpawnEntityPrefab(HOUSE_KEY, "71 0 68");
+		IEntity keyPlain = LF_Utils.SpawnEntityPrefab(HOUSE_KEY, "72 0 68");
+		LF_KeyComponent namedComponent = LF_Component<LF_KeyComponent>.Find(keyNamed);
+		LF_KeyComponent plainComponent = LF_Component<LF_KeyComponent>.Find(keyPlain);
+		ctx.NotNull(namedComponent, "the named house's key carries LF_KeyComponent");
+		ctx.NotNull(plainComponent, "the unnamed house's key carries LF_KeyComponent");
+		if (namedComponent && plainComponent)
+		{
+			namedComponent.SetHouseIdentifier("key-name-house-named");
+			plainComponent.SetHouseIdentifier("key-name-house-plain");
+
+			string namedLabel = InventoryName(keyNamed);
+			string plainLabel = InventoryName(keyPlain);
+			ctx.True(namedLabel.Contains("Test Lane Cottage"), "a house with a display name shows it on its key (" + namedLabel + ")");
+			ctx.False(namedLabel.Contains("key-name-house-named"), "the named key no longer shows the raw identifier");
+			ctx.True(plainLabel.Contains("key-name-house-plain"), "a house with no display name falls back to its identifier (" + plainLabel + ")");
+		}
+
+		SCR_EntityHelper.DeleteEntityAndChildren(keyNamed);
+		SCR_EntityHelper.DeleteEntityAndChildren(keyPlain);
+		LF_PropertyConfig.Reload();
 	}
 };

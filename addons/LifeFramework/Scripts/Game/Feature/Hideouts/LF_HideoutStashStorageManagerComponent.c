@@ -50,6 +50,17 @@ class LF_HideoutStashStorageManagerComponent : ScriptedInventoryStorageManagerCo
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: ties a stash spawned at runtime to its hideout (a placed one has the id from its layer).
+	//! The stash's contents are saved under its LF_PersistentStorageComponent key (`hideout:<id>`).
+	void SetHideoutId(string hideoutId)
+	{
+		if (!Replication.IsServer() || hideoutId.IsEmpty())
+			return;
+
+		m_sHideoutId = hideoutId;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: whether this character entity may use the stash.
 	bool AllowsUser(IEntity user, bool report)
 	{

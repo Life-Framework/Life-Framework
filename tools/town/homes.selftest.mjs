@@ -50,6 +50,12 @@ const overlay = readFileSync(join(ROOT, CONF_DIR, "LF_Property_Homes_SaintPhilip
 check(overlay === renderOverlay(rows), "the committed overlay matches the script");
 for (const h of done) check(overlay.includes(`m_sHouseId "${h.houseId}"`) && overlay.includes(`m_iPrice ${TIERS[h.tier].price}`), `${h.id}: the overlay prices ${h.houseId}`);
 check(existsSync(join(ROOT, CONF_DIR, "LF_Property_Homes_SaintPhilippe.conf.meta")), "the overlay has a .meta");
+// #5335: every home names itself on its key; the names are unique, plain US English and reach the overlay.
+const names = rows.map((r) => r.homeName ?? "");
+check(names.every((n) => n.length > 0), "every home has a homeName (the house key shows it)");
+check(new Set(names).size === names.length, "home names are unique");
+check(rows.every((r) => overlay.includes(`m_sDisplayName "${r.homeName}"`)), "the overlay carries every home's display name");
+check(!renderOverlay([{ houseId: "h", tier: "T1" }]).includes("m_sDisplayName"), "a home with no homeName writes no display name (the key falls back to its id)");
 
 const locks = readFileSync(join(ROOT, LAYER_DIR, `Locks_${place}.layer`), "utf8");
 for (const h of done) check(!locks.includes(`Lock_${place.replace(/-/g, "_")}_${h.id.replace(":", "_")} `), `${h.id}: no lock marker on a home with a house marker`);
