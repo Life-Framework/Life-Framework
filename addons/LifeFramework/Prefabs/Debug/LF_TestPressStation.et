@@ -1,0 +1,11 @@
+GenericEntity {
+ ID "366FF35C212FDD5E"
+ components {
+  LF_ChainStationComponent "{5B0FF4D756858312}" {
+   m_sChainId "cider"
+   m_sStepId "press"
+  }
+  LF_HideoutMachineComponent "{BC0E645FA377A590}" {
+  }
+ }
+}

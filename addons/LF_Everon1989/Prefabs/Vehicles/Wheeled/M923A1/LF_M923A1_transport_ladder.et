@@ -1,0 +1,8 @@
+Vehicle : "{E1A923BE1A000001}Prefabs/Vehicles/Wheeled/M923A1/EL_M923A1_transport.et" {
+ ID "395FEDB19CD1B75C"
+ components {
+  SCR_UniversalInventoryStorageComponent "{5916C580F1DA28BB}" {
+   m_fMaxWeight 169
+  }
+ }
+}

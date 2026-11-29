@@ -326,6 +326,16 @@
   takes it. `LF_OnHideoutLeased` (a new lease) and `LF_OnHideoutReleased` (with the reason) are on the bus for the
   perk slices; a save load publishes neither. The holders keep saving in the `hideout` records, no new payload.
   Test `hideouts/registry-two-per-gang` (WORLD).
+- 🧪 **The press, a perk station only the holder can use** (#5302, HO-6, epic #4146, merged, in-dev):
+  `LF_HideoutMachineComponent` gains a required perk (`LF_EHideoutPerk`, default NONE). NONE keeps the old rule (the
+  holding organisation plus its processing upgrade). PRESS lets any member of the organisation that holds the
+  hideout work the station with no upgrade bought, but only when the hideout's own perk is PRESS; a member of another
+  organisation, a stranger, and the same station placed in a GARAGE hideout are refused with "Only the hideout's
+  holders can use the press." (`LF_EChainStation.NOT_HOLDER`, `#LF-Hideout_PressHoldersOnly`). The rule is
+  `LF_HideoutPerkStation.Allows`, called by `LF_ChainStationComponent` instead of `LF_Hideout.CanProcessUser`. The
+  press for chapter 5 is a chain station (chain `tobacco`, step `press`) plus `LF_HideoutMachineComponent` with the
+  hideout id and required perk PRESS, so the tobacco chain only adds config rows. Test `hideouts/perk-station-press`
+  (WORLD), fixture `Prefabs/Debug/LF_TestPressStation.et` on the core cider step.
 - ✅ (2026-11-19, #3410) Saint-Philippe has a registry: the site cabin `b49` beside the workshop row holds a clerk's
   desk (`LF_OrganizationDeskAction`), an office chair and the war board (`LF_OrgWarBoard.et`), with a "Registry"
   plate on the outside wall (core sign `org_registry`). Fitted from the `org` kit by `town fit saint-philippe org`
