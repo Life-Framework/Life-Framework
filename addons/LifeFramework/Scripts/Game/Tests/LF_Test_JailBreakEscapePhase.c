@@ -33,6 +33,8 @@ class LF_Test_JailBreakEscapePhase : LF_Test
 			LF_TestCharacterFixture.Delete(otherBody);
 			return;
 		}
+		// The escape phase picks an extraction point (#5365); with none placed the break ends at once.
+		IEntity extractPoint = LF_TestPrisonBreakFixture.Point(ctx);
 
 		LF_PrisonBreak.ResetStatics();
 		LF_PrisonBreakRules.ResetStatics();
@@ -66,6 +68,7 @@ class LF_Test_JailBreakEscapePhase : LF_Test
 		ctx.NotNull(others, "the other prisoner founds their own organisation");
 		if (!crew || !others)
 		{
+			LF_TestPrisonBreakFixture.Release(extractPoint);
 			LF_TestCharacterFixture.Delete(crewBody);
 			LF_TestCharacterFixture.Delete(otherBody);
 			return;
@@ -123,6 +126,7 @@ class LF_Test_JailBreakEscapePhase : LF_Test
 		LF_PrisonBreakEvent.Finish("test");
 		LF_Jail.Advance(crewUid, 100000);
 		LF_Jail.Advance(otherUid, 100000);
+		LF_TestPrisonBreakFixture.Release(extractPoint);
 		LF_TestCharacterFixture.Delete(crewBody);
 		LF_TestCharacterFixture.Delete(otherBody);
 		LF_OrganizationManager.LeaveDirect(crewUid);
