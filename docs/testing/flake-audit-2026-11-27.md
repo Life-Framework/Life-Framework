@@ -96,6 +96,24 @@ available):
 | 2 | 616 ms | 580 ms | PASS, 24 steps |
 | 3 | 656 ms | 677 ms | PASS, 24 steps |
 
+### `police/prison-break`, `prison-break-event`, `prison-escape` fail alone (#5308, 11-29, order dependence)
+
+Since #5340 (the prison break event shell) the break's escape phase picks an extraction point
+(`LF_PrisonBreakExtract.PickPoint`). With none placed it logs "no extraction point is placed" and finishes the break at
+once, which closes the escape window. `LF_Test_PrisonBreak` and `LF_Test_PrisonEscape` force the jail door and expect the
+window open; `LF_Test_PrisonBreakEvent` walks prep to escape to extraction. DebugWorld places no point, so all three
+passed in the full suite only when a test that ran before them had left one placed, and failed on their own, which is
+the first boot of `wt e2e` (`prison-break` there). `LF_Test_PrisonBreakEvent` also called `LF_Jail.Imprison` without
+setting a cell: `Imprison` refuses with no cell placed, so it passed only after another test had called
+`LF_Jail.SetCellOrigin`. Before the fix, `--only` of the six prison-break classes gave 3 failed (`prison-break`,
+`prison-break-event`, `prison-escape`: "expected 80, got 0", "prep -> escape (expected 2, got 0)", "expected 380, got 80").
+
+Fix: `LF_TestPrisonBreakFixture` (`Point` places one extraction point and registers it, `Cell` sets the jail cell,
+`Release` ends a break still running, deletes the point, drops its place and points the jail back at the world's placed
+cell). The three tests take it at the start and release it at the end; `LF_Test_PrisonBreakEvent` is `WORLD` now, since
+it spawns. The D3 rules and `LF_StaticReset.ResetAll` are untouched. After the fix each of the six prison-break classes
+passes with `--only` (`--no-cache`).
+
 ## Pipeline
 
 - `tools/main-guard.mjs` copies the raw transcripts a failing run names (`log=...`) to `tmp/logs/flakes/` (newest 80 kept)

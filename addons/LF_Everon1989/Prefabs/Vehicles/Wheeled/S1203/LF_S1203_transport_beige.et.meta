@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C2C537CD09BB8EB6}Prefabs/Vehicles/Wheeled/S1203/LF_S1203_transport_beige.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

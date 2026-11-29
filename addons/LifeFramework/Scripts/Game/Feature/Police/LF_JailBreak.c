@@ -1,13 +1,17 @@
 //------------------------------------------------------------------------------------------------
 //! The two-layer jailbreak. A jail with an outer door (LF_JailCellComponent.m_sOuterDoorTargetId)
 //! is broken in two charges on the existing LF_Breach path: the outer door first, then the cell door
-//! (LF_Jail.DoorTargetId). A charge on the cells while the outer door is still shut is refused, and
-//! so is a charge set by a prisoner who is serving (nobody breaches from inside) and any charge on
-//! either door inside the cooldown after the cells last blew.
+//! (LF_Jail.DoorTargetId). These two charges are the escape step of the prison break event (#5315,
+//! LF_PrisonBreakEvent): with the break on, a charge on either door is refused unless the event is in
+//! its escape phase ("Not now. The plan is not set."). A charge on the cells while the outer door is
+//! still shut is refused, and so is a charge set by a prisoner who is serving (nobody breaches from
+//! inside) and any charge on either door inside the cooldown after the cells last blew.
 //!
-//! When the cells blow, every prisoner whose body is in the cell is freed (LF_Jail.FreeInside): the
-//! sentence ends where they stand and they are posted as escaped custody (LF_PrisonEscape.OnEscaped,
-//! wanted). Whoever charged the cells already has the jailbreak offence from the arm
+//! When the cells blow, every prisoner whose body is in the cell becomes an escapee of the event: the
+//! rest of the sentence is kept (not ended), they are on the escaped list (LF_PrisonBreak.EscapedRemaining)
+//! and posted as escaped custody (LF_PrisonEscape.OnEscaped, wanted). The event's Prisoners() list is
+//! the crew's members counted when the break began; a prisoner of another organisation escapes too but
+//! is not the crew's. Whoever charged the cells already has the jailbreak offence from the arm
 //! (OFFENCE_PRISON_BREACH, a crime catalogue row, loud alarm, dispatch with the door's location).
 //! Each blown door seals itself again after LF_JailBreakConfig.ResealSeconds; police can repair it
 //! sooner with the breach repair action.
@@ -29,12 +33,36 @@ class LF_JailBreak
 	static const string REFUSE_FROM_INSIDE = "#LF-JailBreak_FromInside";
 	static const string REFUSE_OUTER_FIRST = "#LF-JailBreak_OuterFirst";
 	static const string REFUSE_COOLDOWN = "#LF-JailBreak_Cooldown";
+	static const string REFUSE_NOT_NOW = "#LF-JailBreak_NotNow";
 
 	//! Unix seconds the cells last blew, 0 when they have not this session.
 	protected static int s_iLastBreakAt;
 	//! Outer and cell door ids as every machine reads them from the placed cell (for the client offer).
 	protected static string s_sOfferOuterId;
 	protected static string s_sOfferCellId;
+	//! Tests only: a fixed event phase for the gate; negative reads the real event.
+	protected static int s_iTestPhase = -1;
+
+	//------------------------------------------------------------------------------------------------
+	//! The break event's phase as this machine knows it: the event on the server, the game mode's
+	//! replicated pair on a client.
+	static LF_EPrisonBreakPhase EventPhase()
+	{
+		if (s_iTestPhase >= 0)
+			return s_iTestPhase;
+
+		if (Replication.IsServer())
+			return LF_PrisonBreakEvent.Phase();
+
+		if (!GetGame())
+			return LF_EPrisonBreakPhase.NONE;
+
+		LF_GameModeRoleplay gameMode = LF_GameModeRoleplay.Cast(GetGame().GetGameMode());
+		if (!gameMode)
+			return LF_EPrisonBreakPhase.NONE;
+
+		return gameMode.LF_GetPrisonBreakPhase();
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Two-layer mode: the break is on and the jail names an outer door and a cell door.
@@ -72,6 +100,10 @@ class LF_JailBreak
 		int left = CooldownLeft(now);
 		if (left > 0)
 			return REFUSE_COOLDOWN;
+
+		// Both doors are the escape step: not before the event has reached it, not after it has left it.
+		if (EventPhase() != LF_EPrisonBreakPhase.ESCAPE)
+			return REFUSE_NOT_NOW;
 
 		if (IsCell(targetId) && LF_Breach.IsLocked(LF_Jail.OuterDoorTargetId()))
 			return REFUSE_OUTER_FIRST;
@@ -139,8 +171,9 @@ class LF_JailBreak
 
 	//------------------------------------------------------------------------------------------------
 	//! Server, from LF_Breach.Open. The outer door: its reseal is scheduled. The cells: every prisoner
-	//! inside is freed and wanted, the cooldown starts and both doors reseal later.
-	//! \return Prisoners freed (0 for the outer door or any other target).
+	//! inside escapes with the rest of the sentence kept and is posted wanted, the cooldown starts and
+	//! both doors reseal later.
+	//! \return Prisoners escaped (0 for the outer door or any other target).
 	static int OnOpened(string targetId, string armedBy, int now)
 	{
 		if (IsOuter(targetId))
@@ -154,16 +187,35 @@ class LF_JailBreak
 			return 0;
 
 		s_iLastBreakAt = now;
+		// The sentence is kept: note the time left of each prisoner in custody, let the jail pick out who
+		// stands in the cell, then put the time back and post them on the escaped list.
+		map<string, float> remaining = new map<string, float>();
+		array<ref LF_JailRecord> records = LF_Jail.ExportAll();
+		foreach (LF_JailRecord record : records)
+		{
+			if (LF_Jail.IsInCustody(record.m_sPlayerUid))
+				remaining.Set(record.m_sPlayerUid, record.m_fRemaining);
+		}
+
 		array<string> freed = {};
 		array<IEntity> bodies = {};
 		LF_Jail.FreeInside(freed, bodies);
-		foreach (int i, string uid : freed)
-			LF_PrisonEscape.OnEscaped(uid, bodies[i]);
+		array<ref LF_PrisonBreakRow> rows = LF_PrisonBreak.ExportAll();
+		foreach (string uid : freed)
+		{
+			float left = remaining.Get(uid);
+			LF_Jail.Apply(LF_JailRecord.Create(uid, left, true));
+			rows.Insert(LF_PrisonBreakRow.Create(uid, left));
+		}
+
+		LF_PrisonBreak.ApplyAll(rows);
+		foreach (int i, string escaped : freed)
+			LF_PrisonEscape.OnEscaped(escaped, bodies[i]);
 
 		if (!armedBy.IsEmpty())
 			LF_PrisonEscape.OnOpened(armedBy);
 
-		LF_Debug.Warn(FEATURE, string.Format("cells %1 blown by %2: %3 prisoner(s) freed, cooldown %4 s", targetId, armedBy, freed.Count(), LF_JailBreakConfig.Get().CooldownSeconds()));
+		LF_Debug.Warn(FEATURE, string.Format("cells %1 blown by %2: %3 prisoner(s) escaped with the sentence kept, cooldown %4 s", targetId, armedBy, freed.Count(), LF_JailBreakConfig.Get().CooldownSeconds()));
 		ScheduleReseal(false);
 		return freed.Count();
 	}
@@ -226,16 +278,28 @@ class LF_JailBreak
 		// The server (a listen host too) knows the doors: the same rule Arm applies.
 		if (Replication.IsServer())
 		{
+			if ((IsOuter(targetId) || IsCell(targetId)) && EventPhase() != LF_EPrisonBreakPhase.ESCAPE)
+				return REFUSE_NOT_NOW;
+
 			if (IsCell(targetId) && LF_Breach.IsLocked(LF_Jail.OuterDoorTargetId()))
 				return REFUSE_OUTER_FIRST;
 
 			return "";
 		}
 
-		if (targetId.IsEmpty() || s_sOfferOuterId.IsEmpty() || targetId != s_sOfferCellId)
+		if (targetId.IsEmpty() || s_sOfferOuterId.IsEmpty())
+			return "";
+
+		if (targetId != s_sOfferCellId && targetId != s_sOfferOuterId)
 			return "";
 
 		if (!LF_JailBreakConfig.Get().m_bBreakEnabled)
+			return "";
+
+		if (EventPhase() != LF_EPrisonBreakPhase.ESCAPE)
+			return REFUSE_NOT_NOW;
+
+		if (targetId != s_sOfferCellId)
 			return "";
 
 		IEntity outer = LF_Places.Find(LF_Breach.PLACE_KIND, s_sOfferOuterId);
@@ -250,6 +314,13 @@ class LF_JailBreak
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Tests: pin the event phase the gate reads (a negative value reads the real event again).
+	static void SetPhaseForTest(int phase)
+	{
+		s_iTestPhase = phase;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Tests: the cooldown clock.
 	static void SetLastBreakAtForTest(int at)
 	{
@@ -261,6 +332,7 @@ class LF_JailBreak
 	static void ResetForTest()
 	{
 		s_iLastBreakAt = 0;
+		s_iTestPhase = -1;
 		if (GetGame() && GetGame().GetCallqueue())
 		{
 			GetGame().GetCallqueue().Remove(ResealOuter);
@@ -272,6 +344,7 @@ class LF_JailBreak
 	static void ResetStatics()
 	{
 		s_iLastBreakAt = 0;
+		s_iTestPhase = -1;
 		s_sOfferOuterId = "";
 		s_sOfferCellId = "";
 		if (GetGame() && GetGame().GetCallqueue())

@@ -1,4 +1,4 @@
-Vehicle : "{E1A1203BE1A00001}Prefabs/Vehicles/Wheeled/S1203/EL_S1203_transport_beige.et" {
+Vehicle : "{C2C537CD09BB8EB6}Prefabs/Vehicles/Wheeled/S1203/LF_S1203_transport_beige.et" {
  ID "C0E4F844FD66A84A"
  components {
   MeshObject "{51DAA09FEFBFC0E7}" {
