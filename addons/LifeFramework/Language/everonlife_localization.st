@@ -4825,6 +4825,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "The north outpost's spoken lines: quartermaster"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
+    CustomStringTableItem "{FBC5BB6E3FE8C6DE}" {
+     Id "LF-Credits_223"
+     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
     CustomStringTableItem "{53B28D555A161361}" {
      Id "LF-Credits_23"
      Target_en_us "ArchBuilder by Arribas, a Blender add-on, generates the buildings. Each user runs their own licensed copy; none of its source, keys or buyer details are in the repo."
@@ -7993,6 +7998,71 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Break open the cash box"
      Comment "Action: the cash van rear box (#274)."
     }
+    CustomStringTableItem "{889F4CA5FFF17B50}" {
+     Id "LF-HideoutGarage_Empty"
+     Target_en_us "Nothing is parked here."
+     Comment "Hidden garage take out refused: the slot is empty."
+    }
+    CustomStringTableItem "{28B1B8FB6EF97075}" {
+     Id "LF-HideoutGarage_Full"
+     Target_en_us "The hidden garage already holds a vehicle."
+     Comment "Hidden garage park refused: the one slot is taken."
+    }
+    CustomStringTableItem "{A9CB056E2393033A}" {
+     Id "LF-HideoutGarage_NoCar"
+     Target_en_us "Pull your own vehicle up to the shed first."
+     Comment "Hidden garage park refused: no car of the player's near the shed."
+    }
+    CustomStringTableItem "{80DF5BC3182DEBD0}" {
+     Id "LF-HideoutGarage_NoPerk"
+     Target_en_us "This place has no hidden garage."
+     Comment "Hidden garage refused: the hideout's perk is not the garage."
+    }
+    CustomStringTableItem "{8EEA54AB3EFF8C7C}" {
+     Id "LF-HideoutGarage_NotYours"
+     Target_en_us "Only the owner can take this vehicle out."
+     Comment "Hidden garage take out refused: the taker does not own the parked vehicle."
+    }
+    CustomStringTableItem "{3C51D0A2E7F94B68}" {
+     Id "LF-HideoutGarage_PadBusy"
+     Target_en_us "Clear the spot by the shed first."
+     Comment "Hidden garage take out refused: the shed pad is blocked or missing."
+    }
+    CustomStringTableItem "{44852D6447E29023}" {
+     Id "LF-HideoutGarage_Parked"
+     Target_en_us "Parked out of sight. Nobody finds it here."
+     Comment "Hidden garage park done."
+    }
+    CustomStringTableItem "{FAEEF4991F76D545}" {
+     Id "LF-HideoutGarage_Refused"
+     Target_en_us "You can't use this garage."
+     Comment "Hidden garage refused: generic."
+    }
+    CustomStringTableItem "{F7CF972AE2C644F0}" {
+     Id "LF-HideoutGarage_RowPark"
+     Target_en_us "Park in the hidden garage"
+     Comment "Action row on the hideout shed: store the gang vehicle."
+    }
+    CustomStringTableItem "{062A306234F79FE0}" {
+     Id "LF-HideoutGarage_RowTakeOut"
+     Target_en_us "Take out"
+     Comment "Action row on the hideout shed: bring the parked vehicle out."
+    }
+    CustomStringTableItem "{88D755E18F0D28B3}" {
+     Id "LF-HideoutGarage_StoreRefused"
+     Target_en_us "Get everyone out of the vehicle first."
+     Comment "Hidden garage park refused: the store was refused (someone aboard)."
+    }
+    CustomStringTableItem "{4A916F207D0183B5}" {
+     Id "LF-HideoutGarage_Title"
+     Target_en_us "Hidden garage"
+     Comment "Toast title at a hideout's hidden garage (HO-5)."
+    }
+    CustomStringTableItem "{F974C0118D6118B9}" {
+     Id "LF-HideoutGarage_TookOut"
+     Target_en_us "The vehicle is out by the shed."
+     Comment "Hidden garage take out done."
+    }
     CustomStringTableItem "{04644BCE9E374378}" {
      Id "LF-HideoutLease_Free"
      Target_en_us "Nobody holds this lease. Rent is {currency:sym}%1 a day from the gang fund."
@@ -9923,6 +9993,26 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Keybind_VehicleLock"
      Target_en_us "Lock or unlock vehicle"
      Comment "Key binding menu label for the U key."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F1}" {
+     Id "LF-LandingRule_NoExit"
+     Target_en_us "Lift off and land on a marked pad first."
+     Comment "Get-out row refused after an off-pad helicopter landing in a town (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F2}" {
+     Id "LF-LandingRule_Refused"
+     Target_en_us "You landed off the pad. Lift off and land on a marked pad or outside the zone."
+     Comment "Toast to the pilot after an off-pad touchdown in a town (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F3}" {
+     Id "LF-LandingRule_Title"
+     Target_en_us "Landing"
+     Comment "Toast title of the landing rule (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F4}" {
+     Id "LF-LandingRule_Warn"
+     Target_en_us "Land only on a marked pad."
+     Comment "Toast to a pilot low over a town with no pad within 20 m (WW-13)."
     }
     CustomStringTableItem "{A81D7E3C7F1A56FE}" {
      Id "LF-Launder_Busy"
