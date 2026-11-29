@@ -1,0 +1,33 @@
+{
+  "section": "prisonbreak_event",
+  "class": "LF_PrisonBreakEventSavePayload",
+  "version": 1,
+  "roots": "LF_PrisonBreakEventRow,LF_PrisonBreakPrisonerRow,LF_PrisonBreakBarRow",
+  "records": {
+    "LF_PrisonBreakEventRow": {
+      "fields": [
+        "int m_iVersion",
+        "int m_iPhase",
+        "int m_iSecondsLeft",
+        "int m_iSavedAt",
+        "string m_sStarter",
+        "string m_sPointLabel",
+        "int m_iDriverSecondsLeft"
+      ]
+    },
+    "LF_PrisonBreakPrisonerRow": {
+      "fields": [
+        "int m_iVersion",
+        "string m_sKey",
+        "string m_sOutcome"
+      ]
+    },
+    "LF_PrisonBreakBarRow": {
+      "fields": [
+        "int m_iVersion",
+        "string m_sKey",
+        "int m_iUntil"
+      ]
+    }
+  }
+}

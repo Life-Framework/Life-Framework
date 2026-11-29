@@ -15118,6 +15118,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Get closer to the car."
      Comment "Toast: the hold was refused because the escapee stood too far from the car."
     }
+    CustomStringTableItem "{17B5044F1405B4AA}" {
+     Id "LF-PrisonBreakSave_Settled"
+     Target_en_us "The prison break is over: everyone is back in the cell"
+     Comment "Toast to everyone: a prison break from before the restart was too old to resume; escapees are back in jail."
+    }
+    CustomStringTableItem "{FC10BC5B907EDD65}" {
+     Id "LF-PrisonBreakSave_Title"
+     Target_en_us "Prison break"
+     Comment "Toast title when a prison break saved before a restart cannot resume."
+    }
     CustomStringTableItem "{37561E112D24AE33}" {
      Id "LF-PrisonBreak_ActionAsk"
      Target_en_us "Ask about the cell"
@@ -16355,6 +16365,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-ResidentNeed_Refused"
      Target_en_us "I have nothing for you. Not after what I have heard."
      Comment "Toast: a resident who refuses the player offers no errand"
+    }
+    CustomStringTableItem "{B0874DD8EA66A066}" {
+     Id "LF-RestartHold_Held"
+     Target_en_us "Restart held: an event is running"
+     Comment "Toast to everyone: the scheduled restart waits until the running event ends (at most 30 minutes)."
+    }
+    CustomStringTableItem "{3205096795A95859}" {
+     Id "LF-RestartHold_Title"
+     Target_en_us "Server restart"
+     Comment "Toast title when a scheduled restart waits for a running server event."
     }
     CustomStringTableItem "{C96808FBA0407AFE}" {
      Id "LF-Restrain_Action"
