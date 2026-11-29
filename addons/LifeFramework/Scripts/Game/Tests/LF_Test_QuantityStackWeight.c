@@ -117,23 +117,23 @@ class LF_Test_QuantityStackWeight : LF_Test
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static ref array<IEntity> s_aLoose;
+	protected ref array<IEntity> m_aLoose;
 
 	//------------------------------------------------------------------------------------------------
-	protected static bool CollectLoose(IEntity entity)
+	protected bool CollectLoose(IEntity entity)
 	{
 		if (LF_Utils.SamePrefab(LF_Utils.GetPrefabName(entity), SANDBAG) && !entity.GetParent())
-			s_aLoose.Insert(entity);
+			m_aLoose.Insert(entity);
 		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static void DeleteLoose(vector at)
+	protected void DeleteLoose(vector at)
 	{
-		s_aLoose = {};
+		m_aLoose = {};
 		GetGame().GetWorld().QueryEntitiesBySphere(at, 3, CollectLoose);
-		foreach (IEntity entity : s_aLoose)
+		foreach (IEntity entity : m_aLoose)
 			LF_TestCharacterFixture.Delete(entity);
-		s_aLoose = null;
+		m_aLoose = null;
 	}
 }

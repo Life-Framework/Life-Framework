@@ -36,7 +36,10 @@
   the rest goes to another storage, the feet (`dropOverflow`, with the toast) or the refusal. A save comes back
   whole: a carried snapshot inserts a stack as one unit and sets its quantity after (a stack no storage takes joins a
   carried stack of the same item, logged `restore: no storage took ...`), and a world-saved stack (trunk, stash)
-  holds one unit's weight for the frame it is put back (`HoldStackWeight`). Measured worn (ore sack =
+  holds one unit's weight for the frame it is put back (`HoldStackWeight`). A slot with no weight cap of its own
+  (the vanilla hand slot, max 0, no attributes) holds a stack of up to `UNCAPPED_SLOT_WEIGHT` 100 (10 sacks, or the
+  20 iron bars of an export hand-in); before that cap `RoomFor` gave such a slot no room at all and a grant of 2
+  bottles in the hand slot stopped at 1. Measured worn (ore sack =
   Sandbag, weight 10): starter canvas 4, Veshmeshok and M70 10, Kolobok, ALICE, IIFS 20, pockets of the test
   character 1. Tests `quantity/stack-weight` (WORLD), `everon/worn-carry` (pack leg).
 - ⚠️ `Split` with `splitSize` 0 spawns an item then deletes it via
