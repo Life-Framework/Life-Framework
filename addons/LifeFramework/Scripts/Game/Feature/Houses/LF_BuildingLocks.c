@@ -209,6 +209,10 @@ class LF_BuildingLocks
 		if (ownerKey.IsEmpty())
 			return key;
 
+		// The owner unlocked the house at its sign (#5312): everyone passes until it is locked again.
+		if (!house.IsHouseLocked())
+			return "";
+
 		if (user && LF_VehicleLockComponent.IdentifiersMatch(LF_Houses.CharacterKeyOf(user), ownerKey))
 			return "";
 

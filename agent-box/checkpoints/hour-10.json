@@ -1,6 +1,6 @@
 {
   "hour": 10,
-  "note": "past the arc: the truck yard is next",
+  "note": "past the arc: the truck yard is next; the crew just formed with a car in the garage",
   "cash": 450,
   "bank": 8450,
   "policeRank": 0,
@@ -14,5 +14,8 @@
   "standing": {
     "UNDERWORLD": 260
   },
-  "licences": "DRIVING_LICENCE,MINER_COAL,MINER_IRON"
+  "licences": "DRIVING_LICENCE,MINER_COAL,MINER_IRON",
+  "gang": "Everon Crew",
+  "fund": 600,
+  "vehicle": "S105"
 }
