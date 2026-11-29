@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "kit": "airfield",
+  "system": "",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/GridWorld/GridWorld_Layers/Grid_airfield_kit.layer",
+    "group": "AirfieldKit_*",
+    "origin": "AirfieldKit_FlightDesk",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -0.855,
+        -3.117
+      ],
+      "max": [
+        5.862,
+        12.374
+      ]
+    },
+    "front": null,
+    "counters": [
+      {
+        "id": "airfield-kit-flight-desk",
+        "wall": "-x",
+        "edgeGap": 0.855
+      }
+    ],
+    "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "airfield-kit-flight-desk",
+      "name": "AirfieldKit_FlightDesk",
+      "prefab": "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et",
+      "role": "counter",
+      "verb": "against wall",
+      "offset": [
+        0,
+        0.001,
+        0
+      ],
+      "yaw": 0,
+      "wall": "-x",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-kit-flight-desk-chair",
+      "name": "AirfieldKit_FlightDeskChair",
+      "prefab": "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -0.855,
+        0.011,
+        1.762
+      ],
+      "yaw": 180,
+      "wall": "-x",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-kit-office-table",
+      "name": "AirfieldKit_OfficeTable",
+      "prefab": "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.647,
+        0,
+        0.373
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-kit-office-chair",
+      "name": "AirfieldKit_OfficeChair",
+      "prefab": "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.645,
+        0.01,
+        1.762
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-kit-price-board",
+      "name": "AirfieldKit_PriceBoard",
+      "prefab": "{40B1E5FC57371D5E}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V1.et",
+      "role": "board",
+      "verb": "against wall",
+      "offset": [
+        1.339,
+        0.001,
+        -3.117
+      ],
+      "yaw": 0,
+      "wall": "-z",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-kit-windsock",
+      "name": "AirfieldKit_Windsock",
+      "prefab": "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        5.862,
+        0,
+        12.374
+      ],
+      "yaw": 90,
+      "wall": "+x",
+      "floor": "f0"
+    }
+  ]
+}

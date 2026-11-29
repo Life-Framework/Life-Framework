@@ -62,11 +62,6 @@
   "Assets/Props/Civilian/ClockPunch_01/ClockPunch_01.xob": {
    "surfaces": []
   },
-  "Assets/Props/Civilian/Globe_01/Globe_01.xob": {
-   "surfaces": [
-    [0.026, -0.105, 0.105, -0.026, 0.141]
-   ]
-  },
   "Assets/Props/Civilian/NoticeBoardCork_01/NoticeBoardCork_01.xob": {
    "surfaces": []
   },
@@ -98,13 +93,6 @@
     [0.5, -0.225, 0.225, -0.223, -0.019],
     [0.401, -0.225, 0.225, -0.223, -0.018],
     [0.106, -0.228, 0.228, -0.254, 0.235]
-   ]
-  },
-  "Assets/Props/Commercial/CoffeeGrinderShop_01/CoffeeGrinderShop_01.xob": {
-   "surfaces": [
-    [0.496, -0.11, 0.11, 0.001, 0.228],
-    [0.432, -0.11, 0.11, -0.189, 0],
-    [0.022, -0.11, 0.11, 0, 0.087]
    ]
   },
   "Assets/Props/Commercial/CounterShop_01/CounterShop_01.xob": {
@@ -165,12 +153,6 @@
   "Assets/Props/Crates/Crate_01.xob": {
    "surfaces": [
     [0.012, -0.274, 0.274, -0.177, 0.18]
-   ]
-  },
-  "Assets/Props/Forest/WoodPile_02/WoodPile_02_A.xob": {
-   "surfaces": [
-    [1.394, -0.389, 0.04, -0.503, 0.566],
-    [1.11, -0.138, 0.133, -0.519, 0.541]
    ]
   },
   "Assets/Props/Furniture/Armchair_03/Armchair_03.xob": {
@@ -863,13 +845,6 @@
     [0.818, -0.645, 0.647, 0.18, 0.274]
    ]
   },
-  "Assets/Props/VehicleParts/Wheel_M151A2/Tire_M151A2.xob": {
-   "surfaces": [
-    [0.228, -0.447, 0.447, -0.447, 0.447],
-    [0.226, -0.394, 0.394, -0.388, 0.388],
-    [0.226, -0.394, 0.394, -0.388, 0.388]
-   ]
-  },
   "Assets/Structures/Agriculture/VegetableBed_01/VegetableBed_01_small.xob": {
    "surfaces": [
     [0.301, -1.251, 1.263, -0.995, -0.767],
@@ -943,6 +918,9 @@
    "surfaces": []
   },
   "Assets/Structures/BuildingsParts/Signs/SignWall_01/SignWall_01_90x45.xob": {
+   "surfaces": []
+  },
+  "Assets/Structures/Civilian/ClothesLine/ClotheslineFrame_01.xob": {
    "surfaces": []
   },
   "Assets/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01.xob": {
@@ -1078,6 +1056,14 @@
   },
   "Assets/Structures/Signs/Warnings/Sign_Pole_A.xob": {
    "surfaces": []
+  },
+  "Assets/Vegetation/Plant/Arctium_lappa/p_Arctium_lappa_0s.xob": {
+   "surfaces": []
+  },
+  "Assets/Vegetation/Plant/Arctium_lappa/p_arctium_lappa_1s.xob": {
+   "surfaces": [
+    [1.078, -1.189, 1.143, -1.166, 1.166]
+   ]
   },
   "Assets/Vehicles/Attachments/SirenLights/Knob.xob": {
    "surfaces": []

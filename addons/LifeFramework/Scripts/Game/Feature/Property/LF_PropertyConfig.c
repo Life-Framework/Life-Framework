@@ -83,6 +83,9 @@ class LF_PropertyHouseDef : LF_ConfigRecord
 
 	[Attribute("0", UIWidgets.Auto, "Purchase price of the house. 0 means not for sale")]
 	int m_iPrice;
+
+	[Attribute("", UIWidgets.EditBox, "Display name of the house, shown on its key (a string key or plain words, US English). Empty: the key shows the house identifier. The core names nothing; a pack names its own houses (#5335)")]
+	string m_sDisplayName;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -309,6 +312,22 @@ class LF_PropertyConfig
 			return "";
 
 		return house.m_sTierLabel;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Display name of a house (#5335), read on the client by the key's UIInfo; a string key is translated.
+	//! Empty for an unknown house, a house the catalogue gives no name or a missing config: the caller falls back to the id.
+	static string HouseDisplayName(string houseId)
+	{
+		LF_PropertyConfig config = Get();
+		if (!config)
+			return "";
+
+		LF_PropertyHouseDef house = config.FindHouse(houseId);
+		if (!house || house.m_sDisplayName.IsEmpty())
+			return "";
+
+		return WidgetManager.Translate(house.m_sDisplayName);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -679,6 +698,16 @@ class LF_PropertyHouseList : LF_ConfigList
 			if (container.Get("m_sTierLabel", label))
 			{
 				house.m_sTierLabel = label;
+				changed++;
+			}
+		}
+
+		if (container.IsVariableSetDirectly("m_sDisplayName"))
+		{
+			string displayName;
+			if (container.Get("m_sDisplayName", displayName))
+			{
+				house.m_sDisplayName = displayName;
 				changed++;
 			}
 		}

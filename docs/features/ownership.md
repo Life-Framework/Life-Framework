@@ -162,6 +162,11 @@
   builds "House Key [id]" / "Vehicle Key [id]" per item from the replicated identifier (`#LF-ItemName_HouseKeyOf`,
   `#LF-ItemName_VehicleKeyOf`); nothing writes the shared prefab `UIInfo` any more. A late joiner gets the identifier with
   the item. An unbound key shows the plain prefab name. No save change.
+- 🟡 **A house key names its house** (#5335, WORLD `houses/key-item-name`, pack `everon/home-prices`): the key shows "House Key
+  [name]" where name is `LF_PropertyHouseDef.m_sDisplayName` from the property catalogue (`LF_PropertyConfig.HouseDisplayName`),
+  and the house identifier when the catalogue gives no name. The core names no house; the Saint-Philippe homes are named in the
+  pack overlay (street or landmark style, US English, e.g. "Old Hall Lane Cottage"). The catalogue loads from the client's own
+  addons (the same read the sale sign's Buy label uses), so the name resolves on every client. No save change.
 - 🟡 **A house key can be held and passed with "Give item"** (#5314, WORLD `houses/key-give`): `HouseKeyItem.et`
   holds the key in the MX991 fist pose the lockpick uses; the old gauze graph with `m_eAnimVariable LF_ITEM` had no
   pose, so the take-in-hand never finished and "Give item" never saw a key. The receiver is a key holder of the
@@ -217,6 +222,15 @@
   keyed `hideout:Roadmap_Hideout` (not an entity id), so the stash keeps its
   items wherever the layer places it. See the placed-storage row under Carried
   inventory.
+- 🧪 **One members' stash per hideout** (#5296, HO-3; WORLD `hideout/stash-rights`, PERSISTENCE
+  `hideout/stash-rights-restart` in `wt e2e`). Each stash saves under its own `hideout:<id>` key, so two
+  hideouts of one gang, or of two gangs, never share or swap contents. A member whose rank has `USE_STASH`
+  opens every stash of the gang's hideouts; a prospect is refused at each with the prospect words
+  (`#LF-OrgProspect_Refused`), a stranger with `#LF-HideoutStash_NotMember`. When a lease ends (given up,
+  lapsed, captured away, gang emptied) `LF_HideoutStashRights` empties that hideout's stash, stores the empty
+  contents so a restart does not bring them back, and logs `stash emptied hideout=<id> org=<org> stashes=<n>
+  lost=<items> reason=lease ended`; the next holder starts empty. A stash spawned at runtime takes its
+  hideout with `LF_HideoutStashStorageManagerComponent.SetHideoutId` and its key with `AssignKey`.
 - ✅ `ExportAll` / `ApplyAll` put the organization id and the lock flag back,
   and a second apply does not change them. The game-mode serializer writes
   these records at version 3. A version 2 save has no hideout payload and does

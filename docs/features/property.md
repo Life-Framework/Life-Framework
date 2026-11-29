@@ -174,6 +174,7 @@
   drop planner's wall seat; a building whose entrance wall takes no sign uses another side), one `m_aHouses` row per home in
   `addons/LF_Everon1989/Configs/Property/LF_Property_Everon1989/LF_Property_Homes_SaintPhilippe.conf`, and `docs/everon/places/<place>/homes.json`,
   which `town locks` reads to drop those homes' ForSaleSoon markers. Layer `Homes_saint-philippe.layer`; a generated file, rerun the script.
+  Each row also carries `m_sDisplayName` from the purpose row's `homeName` (#5335), the name the house key shows.
 - 🟡 A sale sign stands beside the door frame (#3886): `town homes` takes a wall spot only when the sign is out of every door leaf's swing
   (1 m) and ground walk-up (3 m), by 0.2 m, using the door leaves in `tools/town/probes/doors-saint-philippe.json` (the audit's runtime
   dump); the planner slides the sign along the wall and tries the other sides. Selftest cases: a fixture sign beside, in front of and
@@ -187,3 +188,6 @@
   fits a character's inventory, the kit counts at a build site) and `everon/door-kit-stock` (pack leg).
 
 - 🔧 (2026-11-27, playtest-1127-r4) **The house purchase toast no longer prints the internal house id.** `LF-Property_HouseBought` read "You bought house saint-philippe.home.sp-b83. The key is in your inventory."; the en_us text is now "You bought the house. The key is in your inventory." (the key is unchanged and the id is still passed, unused). Pictures: `website/public/docs-images/playtest-1127-r4/house-bought-raw-id-before.png`, `house-bought-fixed-after.png`. Merged, in-dev.
+
+- (2026-11-29, #5312) **Owner actions at the house sign.** A bought vanilla house has no door actions, so its sale sign (LF_HouseSignOwner.c) gives the owner and key holders *Lock house* / *Unlock house* and the owner alone *Make this my spawn* (LF_Properties.SetSpawnHouse). A sale locks a house-marker building; unlock sets the house's replicated lock flag false and LF_BuildingLocks.HouseReason lets strangers through. A house with no LF_HouseSpawnComponent wakes its player at the sign. Strangers see only Buy/Sold. Merged, in-dev.
+- (2026-11-29, #5369) **An unlocked house stays unlocked across a restart.** The lock flag already rides in the "houses" payload; the load re-applies the owner before the lock, so the sale lock that owner triggers is overridden by the saved state. `LF_Test_HouseUnlockPersist` proves it in session (both load orders) and across a real save, restart and load (`wt e2e`, restart line in `tools/test/e2e-shutdown.mjs`). Merged, in-dev.

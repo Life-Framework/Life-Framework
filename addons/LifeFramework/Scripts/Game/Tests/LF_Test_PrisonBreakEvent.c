@@ -1,7 +1,9 @@
 // red-proof: `tools\cli test --no-build --red LF_Test_PrisonBreakEvent,LF_Test_PrisonBreakRules` (2026-11-29):
 // RED PROOF OK, the hook skips the good BeginPrep, e.g. "one Sergeant is enough: the break starts
 // (expected '', got 'red')" and "prep lasts its configured length (expected 1800000600, got 0)".
-// Before LF_PrisonBreakEvent.c the test does not compile. The unhooked run passes.
+// Before LF_PrisonBreakEvent.c the test does not compile. The unhooked run passes. Run in a batch with no extraction
+// point (2026-11-29, before LF_TestPrisonBreakFixture): "prep -> escape (expected 2, got 0)"; it passes with the fixture's
+// point and cell.
 
 //------------------------------------------------------------------------------------------------
 //! Counts LF_OnPrisonBreakPhase and keeps the last phase it saw.
@@ -29,7 +31,7 @@ class LF_PrisonBreakPhaseProbe : LF_EventSubscriber
 //! finish, a running bank job) and accepts 300 s, two constables or one Sergeant, 5400 s. A good
 //! start holds the big-job lock; the clock walks prep, escape, extraction, outcome with one phase
 //! event per change; Finish releases the lock and starts the cooldown.
-[LF_TestInfo(LF_TestTier.LOGIC)]
+[LF_TestInfo(LF_TestTier.WORLD)]
 class LF_Test_PrisonBreakEvent : LF_Test
 {
 	protected static const int T0 = 1800000000;
@@ -43,6 +45,15 @@ class LF_Test_PrisonBreakEvent : LF_Test
 	{
 		LF_PrisonBreak.ResetStatics();
 		LF_PrisonBreakRules.ResetStatics();
+		LF_PrisonBreakEvent.ResetStatics();
+
+		// Own fixtures: an extraction point (the escape phase picks one; with none the break ends at once)
+		// and a jail cell (Imprison refuses with no cell), released at the end.
+		IEntity extractPoint = LF_TestPrisonBreakFixture.Point(ctx);
+		if (!extractPoint)
+			return;
+
+		LF_TestPrisonBreakFixture.Cell();
 
 		string starterUid = "pb-event-starter";
 		string shortUid = "pb-event-short";
@@ -66,7 +77,10 @@ class LF_Test_PrisonBreakEvent : LF_Test
 		LF_Organization org = LF_OrganizationManager.Create(starterUid, "Break Event Crew");
 		ctx.NotNull(org, "the starter founds an organisation");
 		if (!org)
+		{
+			LF_TestPrisonBreakFixture.Release(extractPoint);
 			return;
+		}
 
 		LF_OrganizationManager.JoinDirect(org.GetId(), shortUid, LF_OrganizationConfig.RANK_MEMBER);
 		LF_OrganizationManager.JoinDirect(org.GetId(), barredUid, LF_OrganizationConfig.RANK_MEMBER);
@@ -164,5 +178,6 @@ class LF_Test_PrisonBreakEvent : LF_Test
 		LF_OrganizationManager.LeaveDirect(starterUid);
 		LF_PrisonBreak.ResetStatics();
 		LF_PrisonBreakRules.ResetStatics();
+		LF_TestPrisonBreakFixture.Release(extractPoint);
 	}
 }
