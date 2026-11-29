@@ -19,11 +19,16 @@ class LF_Test_PrisonEscape : LF_Test
 		string runnerUid = "prison-escape-runner";
 		string stayerUid = "prison-escape-stayer";
 		string doorId = "prison-escape-door";
-		vector placed = "48 0 64";
 		vector outside = "48 0 90";
 
 		LF_PrisonBreakRules.ResetStatics();
 		LF_PrisonBreak.ResetStatics();
+		LF_PrisonBreakEvent.ResetStatics();
+
+		// The forced door starts the break; its escape phase needs an extraction point or it ends at once.
+		IEntity extractPoint = LF_TestPrisonBreakFixture.Point(ctx);
+		if (!extractPoint)
+			return;
 
 		LF_PrisonBreakConfig config = LF_PrisonBreakConfig.CreateDefault();
 		config.m_bEnabled = true;
@@ -33,8 +38,7 @@ class LF_Test_PrisonEscape : LF_Test
 		config.m_iMinSecondsLeft = 0;
 		LF_PrisonBreakConfig.UseForTest(config);
 
-		LF_Jail.Configure(40, 200, 1, 4);
-		LF_Jail.SetCellOrigin(placed);
+		LF_TestPrisonBreakFixture.Cell();
 		LF_Jail.SetDoorTarget(doorId);
 		LF_Breach.Configure(doorId, 0, "");
 
@@ -50,7 +54,10 @@ class LF_Test_PrisonEscape : LF_Test
 		LF_Organization org = LF_OrganizationManager.Create(starterUid, "Escape Crew");
 		ctx.NotNull(org, "the starter founds an organisation");
 		if (!org)
+		{
+			LF_TestPrisonBreakFixture.Release(extractPoint);
 			return;
+		}
 
 		ctx.True(LF_OrganizationManager.JoinDirect(org.GetId(), runnerUid, LF_OrganizationConfig.RANK_MEMBER), "the runner is a member");
 		ctx.True(LF_OrganizationManager.JoinDirect(org.GetId(), stayerUid, LF_OrganizationConfig.RANK_MEMBER), "the stayer is a member");
@@ -107,6 +114,6 @@ class LF_Test_PrisonEscape : LF_Test
 		LF_PrisonBreak.ResetStatics();
 		LF_PrisonBreakRules.ResetStatics();
 		LF_PrisonBreakConfig.Reload();
-		LF_Jail.SyncPlacedCell();
+		LF_TestPrisonBreakFixture.Release(extractPoint);
 	}
 }
