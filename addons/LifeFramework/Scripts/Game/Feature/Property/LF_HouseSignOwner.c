@@ -20,9 +20,7 @@ class LF_HouseSignOwner
 {
 	static const string FEATURE = "Property";
 	protected static const float CLIENT_QUERY_RADIUS = 80;	// lf-fixed: a house marker stands inside the building a few metres from its sign
-	protected static const int CLIENT_RETRY_MS = 2000;
 
-	protected static ref array<IEntity> s_aFound;
 	protected static LF_HouseManagerComponent s_pQueryHouse;
 	protected static string s_sQueryId;
 
