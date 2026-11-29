@@ -5714,6 +5714,36 @@ StringTable {
      Target_en_us "Station jail"
      Comment "Everon names the jail in the prison-break outcome notice (#5321); overrides the core row."
     }
+    CustomStringTableItem "{5A1189690EF6EEA1}" {
+     Id "LF-PrisonBreakPoint_airfield-pulloff"
+     Target_en_us "Airfield pull-off"
+     Comment "Prison break extraction point name (#5326, BB-11): the gravel pull-off outside the airfield fence, north of Saint-Philippe."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA2}" {
+     Id "LF-PrisonBreakPoint_crabapple-ramp"
+     Target_en_us "Crabapple Bay boat ramp"
+     Comment "Prison break extraction point name (#5326, BB-11): the boat ramp on Crabapple Bay, south-west past Meaux."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA3}" {
+     Id "LF-PrisonBreakPoint_highstone-pulloff"
+     Target_en_us "Highstone pull-off"
+     Comment "Prison break extraction point name (#5326, BB-11): the pull-off under Tyrone Ridge on the Highstone road, south."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA4}" {
+     Id "LF-PrisonBreakPoint_meaux-farm-track"
+     Target_en_us "Meaux farm track"
+     Comment "Prison break extraction point name (#5326, BB-11): the farm track north of Meaux, south of town."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA5}" {
+     Id "LF-PrisonBreakPoint_powerplant-pulloff"
+     Target_en_us "Power plant pull-off"
+     Comment "Prison break extraction point name (#5326, BB-11): the service pull-off by the power plant on the east coast road."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA6}" {
+     Id "LF-PrisonBreakPoint_stillbarn-track"
+     Target_en_us "Stillbarn track"
+     Comment "Prison break extraction point name (#5326, BB-11): the dirt track by the old barn near Etoupe, south-east."
+    }
     CustomStringTableItem "{B5327A0000000005}" {
      Id "LF-PrisonBreak_BigJob"
      Target_en_us "Somebody else is working a big job tonight. Wait your turn."
@@ -7573,6 +7603,21 @@ StringTable {
      Id "LF-Sign_Harvest_What"
      Target_en_us "Cut the wheat with a reaper hitched behind a tractor. Contracts are posted on the board by the gate. Price in dollars."
      Comment "Sign card for the wheat field chalk board, What section (#3656)."
+    }
+    CustomStringTableItem "{312AB61E6C768119}" {
+     Id "LF-Sign_HideoutLease_Next"
+     Target_en_us "Read the lease for the terms."
+     Comment "Footer of the lease board on a hideout wall (#5408)."
+    }
+    CustomStringTableItem "{D49DEEE5EA8667DE}" {
+     Id "LF-Sign_HideoutLease_Title"
+     Target_en_us "Lease"
+     Comment "Title of the lease board on a hideout wall (#5408)."
+    }
+    CustomStringTableItem "{1EB27967CA2EF5C5}" {
+     Id "LF-Sign_HideoutLease_What"
+     Target_en_us "These premises are let to one gang at a time. Rent comes out of the gang fund every day."
+     Comment "Body of the lease board on a hideout wall (#5408)."
     }
     CustomStringTableItem "{1314EC1ABCC618D6}" {
      Id "LF-Sign_Hideout_How"

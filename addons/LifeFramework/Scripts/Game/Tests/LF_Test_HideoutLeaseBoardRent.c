@@ -1,9 +1,10 @@
-// red-proof: observed 2026-11-29 `tools/cli test --no-build --red LF_Test_HideoutLeaseBoardRent,LF_Test_HideoutLeaseBoardRentSave`: RED PROOF OK; with the sweeps skipped hideouts/lease-board-rent fails "the sweep 24 h later takes the second day" through "a lease given up pays no more rent". Before #5293 the lease took nothing ("the lease takes the first day: $700 left" fails). Green with `--only`.
+// red-proof: observed 2026-11-29 `tools/cli test --no-build --red LF_Test_HideoutLeaseBoardRent,LF_Test_HideoutLeaseBoardRentSave`: RED PROOF OK; with the sweeps skipped hideouts/lease-board-rent fails "the sweep 24 h later takes the second day" through "a lease given up pays no more rent". Before #5293 the lease took nothing ("the lease takes the first day: $700 left" fails). Green with `--only`. #5408: the debt rows re-proven the same way (`--red LF_Test_HideoutLeaseBoardRent,LF_Test_HideoutLeaseBoardPaper`, RED PROOF OK, "the members hear the lease ended" among the failures); under #5293's rule a fund of one day cleared the count, so "today's day stays owed" and "skipping every other day ... ends the lease" would fail on that code (derived from the old rule; that combination was never booted).
 //! Hideout rent (#5293, HO-2), the sweep driven with a fake clock: a lease with $1,000 in the fund leaves
 //! $700; a sweep 24 h later leaves $400; with $100 in the fund a sweep counts one unpaid day and takes
 //! nothing; the next sweep releases the hideout with reason "rent" (LF_OnHideoutReleased). A member without
-//! the buy right is refused and the fund is unchanged; a fund short of the first day is refused; a paid day
-//! clears the unpaid count.
+//! the buy right is refused and the fund is unchanged; a fund short of the first day is refused. An unpaid
+//! day is a debt the next sweep takes with the day (#5408), so emptying the fund before every other sweep
+//! runs the debt up and ends the lease; the members hear each charge (LF_HideoutRentNotices).
 [LF_TestInfo(LF_TestTier.LOGIC)]
 class LF_Test_HideoutLeaseBoardRent : LF_Test
 {
@@ -26,6 +27,7 @@ class LF_Test_HideoutLeaseBoardRent : LF_Test
 		LF_OrgInvites.Reset();
 		LF_Hideout.Reset();
 		LF_HideoutRent.ResetStatics();
+		LF_HideoutRentNotices.ResetStatics();
 
 		LF_Test_HideoutLeaseBoardRentWatch watch = new LF_Test_HideoutLeaseBoardRentWatch();
 		LF_EventBus.Subscribe(LF_OnHideoutReleased, watch);
@@ -97,25 +99,51 @@ class LF_Test_HideoutLeaseBoardRent : LF_Test
 		ctx.EqualStr(SITE, watch.m_sHideoutId, "the event names the released site");
 		ctx.True(!LF_HideoutRent.Find(SITE), "the released site has no rent row");
 
-		// A paid day clears the count.
+		// The eviction keeps the two owed days: the next lease costs them on top of the first day.
+		ctx.Equal(2, LF_HideoutRent.CarriedDays(org.GetId()), "the eviction leaves two days owed with the gang");
 		org.Credit(500);
+		ctx.False(LF_OrgHideoutLease.Lease(FOUNDER, SITE, T0 + 4 * DAY), "a fund of $600 cannot lease while $600 is owed");
+		ctx.Equal(600, org.GetFund(), "the refused lease takes nothing");
+		org.Credit(600);
 		ctx.True(LF_OrgHideoutLease.Lease(FOUNDER, SITE, T0 + 4 * DAY), "the gang leases again");
-		ctx.Equal(300, org.GetFund(), "the new lease takes its first day");
+		ctx.Equal(300, org.GetFund(), "the new lease takes its first day and the two owed: $900");
+		ctx.Equal(0, LF_HideoutRent.CarriedDays(org.GetId()), "the new lease settles the owed days");
+
+		// An unpaid day is a debt (#5408): the next sweep that can pay takes it with the day.
 		ctx.True(org.Debit(300), "the gang empties the fund");
 		Sweep(T0 + 5 * DAY);
-		org.Credit(300);
+		ctx.EqualStr(LF_HideoutRentNotices.KEY_UNPAID, LF_HideoutRentNotices.LastKey(), "the members hear the rent went unpaid");
+		org.Credit(600);
 		Sweep(T0 + 6 * DAY);
+		ctx.Equal(0, org.GetFund(), "the next sweep takes the owed day with today's: $600");
 		rent = LF_HideoutRent.Find(SITE);
 		if (rent)
-			ctx.Equal(0, rent.m_iUnpaidDays, "a paid day clears the unpaid count");
+			ctx.Equal(0, rent.m_iUnpaidDays, "a paid debt leaves nothing owed");
 		else
-			ctx.Fail("the rent row stays after a paid day");
+			ctx.Fail("the rent row stays after the debt is paid");
+		ctx.EqualStr(LF_HideoutRentNotices.KEY_PAID, LF_HideoutRentNotices.LastKey(), "the members hear the rent was paid");
+
+		// Emptying the fund before every other sweep no longer halves the rent.
 		Sweep(T0 + 7 * DAY);
-		ctx.EqualStr(org.GetId(), LF_Hideout.GetOwner(SITE), "unpaid days that are not in a row keep the lease");
+		org.Credit(300);
+		Sweep(T0 + 8 * DAY);
+		ctx.Equal(0, org.GetFund(), "a fund of one day pays the oldest owed day");
+		rent = LF_HideoutRent.Find(SITE);
+		if (rent)
+			ctx.Equal(1, rent.m_iUnpaidDays, "today's day stays owed");
+		else
+			ctx.Fail("the rent row stays while one day is owed");
+		ctx.EqualStr(org.GetId(), LF_Hideout.GetOwner(SITE), "one owed day keeps the lease");
+		Sweep(T0 + 9 * DAY);
+		ctx.True(LF_Hideout.GetOwner(SITE).IsEmpty(), "skipping every other day runs the debt up to two days and ends the lease");
+		ctx.EqualStr(LF_HideoutRentNotices.KEY_EVICTED, LF_HideoutRentNotices.LastKey(), "the members hear the lease ended");
 
 		// Given up at the board path: the rent row goes with the next sweep.
+		org.Credit(900);
+		ctx.True(LF_OrgHideoutLease.Lease(FOUNDER, SITE, T0 + 10 * DAY), "the gang leases once more, paying the owed days");
+		ctx.Equal(0, org.GetFund(), "evicted twice, the gang still paid every day: $900");
 		ctx.True(LF_OrgHideoutLease.Release(FOUNDER, SITE), "the founder gives the lease up");
-		Sweep(T0 + 8 * DAY);
+		Sweep(T0 + 11 * DAY);
 		ctx.True(!LF_HideoutRent.Find(SITE), "a lease given up pays no more rent");
 	}
 

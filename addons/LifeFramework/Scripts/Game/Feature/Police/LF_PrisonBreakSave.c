@@ -93,12 +93,24 @@ modded class LF_PrisonBreakEvent
 		if (s_ePhase == LF_EPrisonBreakPhase.NONE || !s_aPrisoners)
 			return rows;
 
+		// The settled view: retaken (the tracker) or escaped (the tracker or the extraction).
 		foreach (string uid : s_aPrisoners)
 		{
-			rows.Insert(LF_PrisonBreakPrisonerRow.Create(uid, LF_PrisonBreakExtract.OutcomeOf(uid)));
+			rows.Insert(LF_PrisonBreakPrisonerRow.Create(uid, LF_PrisonBreakOutcome.OutcomeOf(uid)));
 		}
 
 		return rows;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Everyone who walked out in the running break's window (empty when none runs).
+	static array<string> ExportWalkedOut()
+	{
+		array<string> uids = {};
+		if (s_ePhase != LF_EPrisonBreakPhase.NONE && s_aWalkedOut)
+			uids.Copy(s_aWalkedOut);
+
+		return uids;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -119,20 +131,35 @@ modded class LF_PrisonBreakEvent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Replaces the bars with the saved ones still running at `now`. \return The number applied.
+	//! Adds the saved bars still running at `now`; a bar the session already holds keeps the later end,
+	//! so a second load (or a live re-apply after a settle) never shortens or drops one.
+	//! \return The number of saved bars applied.
 	static int ApplyBars(array<ref LF_PrisonBreakBarRow> rows, int now)
 	{
-		s_mBars = new map<string, int>();
+		if (!s_mBars)
+			s_mBars = new map<string, int>();
+
 		if (!rows)
 			return 0;
 
+		int applied = 0;
 		foreach (LF_PrisonBreakBarRow row : rows)
 		{
-			if (row && !row.m_sKey.IsEmpty() && row.m_iUntil > now)
-				s_mBars.Set(row.m_sKey, row.m_iUntil);
+			if (!row || row.m_sKey.IsEmpty() || row.m_iUntil <= now)
+				continue;
+
+			int held;
+			if (s_mBars.Find(row.m_sKey, held) && held >= row.m_iUntil)
+			{
+				applied++;
+				continue;
+			}
+
+			s_mBars.Set(row.m_sKey, row.m_iUntil);
+			applied++;
 		}
 
-		return s_mBars.Count();
+		return applied;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -140,8 +167,10 @@ modded class LF_PrisonBreakEvent
 	//! outcomes and the extraction pick, under the big-job lock again. A break saved longer ago than
 	//! MAX_RUN_SECONDS, or one that cannot take the lock, settles as everyone back in the cell. Applying
 	//! the same save twice changes nothing.
+	//! \param walkedOut Everyone who walked out in the saved break's window (crew or not); null for none.
 	//! \return The phase after the call.
-	static LF_EPrisonBreakPhase ResumeSaved(LF_PrisonBreakEventRow row, array<ref LF_PrisonBreakPrisonerRow> prisoners, int now)
+	//! \param doorOpen The jail door was held open by a breach when the save was written.
+	static LF_EPrisonBreakPhase ResumeSaved(LF_PrisonBreakEventRow row, array<ref LF_PrisonBreakPrisonerRow> prisoners, int now, array<string> walkedOut = null, bool doorOpen = false)
 	{
 		if (!row || row.m_iPhase <= LF_EPrisonBreakPhase.NONE || row.m_iPhase > LF_EPrisonBreakPhase.OUTCOME || row.m_sStarter.IsEmpty())
 		{
@@ -174,10 +203,21 @@ modded class LF_PrisonBreakEvent
 			}
 		}
 
+		// Back in the cell covers everyone who walked out in this break, not only the crew.
+		array<string> walkers = {};
+		if (walkedOut)
+		{
+			foreach (string walker : walkedOut)
+			{
+				if (!walker.IsEmpty() && !walkers.Contains(walker))
+					walkers.Insert(walker);
+			}
+		}
+
 		int age = now - row.m_iSavedAt;
 		if (age >= MAX_RUN_SECONDS)
 		{
-			SettleBackInCell(row.m_sStarter, uids, now, string.Format("saved %1 s ago, past the %2 s limit", age, MAX_RUN_SECONDS));
+			SettleBackInCell(row, prisoners, uids, walkers, now, string.Format("saved %1 s ago, past the %2 s limit", age, MAX_RUN_SECONDS));
 			return s_ePhase;
 		}
 
@@ -185,46 +225,74 @@ modded class LF_PrisonBreakEvent
 		int lockNow = LF_BigJobLock.Now();
 		if (LF_BigJobLock.RunningJob(lockNow) != JOB_KEY && LF_BigJobLock.TryBegin(JOB_KEY, row.m_sStarter, 0, lockNow) != LF_EBigJobLock.OK)
 		{
-			SettleBackInCell(row.m_sStarter, uids, now, "the big-job lock is taken");
+			SettleBackInCell(row, prisoners, uids, walkers, now, "the big-job lock is taken");
 			return s_ePhase;
 		}
 
 		LF_EPrisonBreakPhase old = s_ePhase;
 		s_sStarterUid = row.m_sStarter;
 		s_aPrisoners = uids;
+		s_aWalkedOut = walkers;
 		s_ePhase = row.m_iPhase;
 		s_iPhaseEndsAt = now + LF_Utils.MaxInt(0, row.m_iSecondsLeft);
 
-		// The settle of the outcome ran before the save; only the end is left.
+		// The settle of the outcome ran before the save (its bars are in the save); only the end is
+		// left, and Finish must not settle (and pay) a second time.
 		if (s_ePhase == LF_EPrisonBreakPhase.OUTCOME)
 		{
+			LF_PrisonBreakOutcome.SetSettledForResume(true);
 			LF_Debug.Info(FEATURE, string.Format("break by %1 was saved in its outcome; finishing it", s_sStarterUid));
 			Finish("over");
 			return s_ePhase;
 		}
 
+		// Saved before its outcome: whichever way it ends from here, it settles once.
+		LF_PrisonBreakOutcome.SetSettledForResume(false);
+
+		// The saved point and outcomes first, then the phase change, which then picks no new point.
+		LF_PrisonBreakExtract.SetResuming(true);
+		LF_PrisonBreakExtract.RestoreSaved(row.m_sPointLabel, row.m_iDriverSecondsLeft, prisoners, now);
 		if (old != s_ePhase)
 			Announce(old, "resumed");
 
-		// A resumed escape phase keeps its clock; the door itself stays locked after a restart.
-		if (s_ePhase != LF_EPrisonBreakPhase.NONE)
+		LF_PrisonBreakExtract.SetResuming(false);
+		// After the phase change: a resume into prep clears the tracker for a new break.
+		LF_PrisonBreakTrack.RestoreSaved(prisoners);
+		if (s_ePhase == LF_EPrisonBreakPhase.NONE)
+			return s_ePhase;
+
+		// A resumed escape phase has its window for the rest of the phase, as the live phase has; the
+		// door opens again only when a breach held it open at the save (an unbreached door stays shut,
+		// and the two-layer jail's charges free the cell themselves).
+		if (s_ePhase == LF_EPrisonBreakPhase.ESCAPE)
 		{
-			LF_PrisonBreakExtract.RestoreSaved(row.m_sPointLabel, row.m_iDriverSecondsLeft, prisoners, now);
-			// At least 1 s: a phase saved at its last second still needs its tick.
-			ScheduleTick(LF_Utils.MaxInt(1, row.m_iSecondsLeft));
-			LF_Debug.Info(FEATURE, string.Format("break by %1 resumed in phase %2: %3 s left, %4 prisoner(s), point '%5'", s_sStarterUid, s_ePhase, row.m_iSecondsLeft, uids.Count(), row.m_sPointLabel));
+			LF_PrisonBreakRules.OpenWindowUntil(s_iPhaseEndsAt);
+			if (doorOpen && !LF_JailBreak.IsTwoLayer())
+				LF_PrisonBreak.ReopenAfterRestart(s_iPhaseEndsAt, now);
 		}
 
+		// At least 1 s: a phase saved at its last second still needs its tick.
+		ScheduleTick(LF_Utils.MaxInt(1, row.m_iSecondsLeft));
+		LF_Debug.Info(FEATURE, string.Format("break by %1 resumed in phase %2: %3 s left, %4 prisoner(s), %5 walked out, point '%6'", s_sStarterUid, s_ePhase, row.m_iSecondsLeft, uids.Count(), walkers.Count(), row.m_sPointLabel));
 		return s_ePhase;
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! A saved break that cannot resume: every escapee back in the cell with no extra term, the island
-	//! cooldown starts, logged and announced.
-	protected static void SettleBackInCell(string starter, notnull array<string> uids, int now, string why)
+	//! A saved break that cannot resume: everyone who walked out (crew or not) back in the cell with
+	//! no extra term, a saved retake still earns its 24 h bar, the island cooldown starts, logged and
+	//! announced. No recapture pay: nobody is on duty at the boot that settles it.
+	protected static void SettleBackInCell(notnull LF_PrisonBreakEventRow row, array<ref LF_PrisonBreakPrisonerRow> prisoners, notnull array<string> uids, notnull array<string> walkers, int now, string why)
 	{
+		array<string> everyone = {};
+		everyone.Copy(uids);
+		foreach (string walker : walkers)
+		{
+			if (!everyone.Contains(walker))
+				everyone.Insert(walker);
+		}
+
 		int back = 0;
-		foreach (string uid : uids)
+		foreach (string uid : everyone)
 		{
 			if (!LF_PrisonBreak.IsEscaped(uid))
 				continue;
@@ -234,8 +302,22 @@ modded class LF_PrisonBreakEvent
 			back++;
 		}
 
+		// A break saved in its outcome was settled before the save; its bars are already back.
+		int barred = 0;
+		if (prisoners && row.m_iPhase != LF_EPrisonBreakPhase.OUTCOME)
+		{
+			foreach (LF_PrisonBreakPrisonerRow p : prisoners)
+			{
+				if (!p || p.m_sKey.IsEmpty() || p.m_sOutcome != LF_PrisonBreakTrack.OUTCOME_RETAKEN)
+					continue;
+
+				Bar(p.m_sKey, now + LF_PrisonBreakOutcome.BAR_SECONDS);
+				barred++;
+			}
+		}
+
 		LF_PrisonBreakRules.NoteFinished(now);
-		LF_Debug.Warn(FEATURE, string.Format("saved break by %1 not resumed (%2): everyone back in the cell, %3 escapee(s) retaken", starter, why, back));
+		LF_Debug.Warn(FEATURE, string.Format("saved break by %1 not resumed (%2): everyone back in the cell, %3 escapee(s) retaken, %4 barred", row.m_sStarter, why, back, barred));
 		LF_NotificationManagerComponent.NotifyAll("#LF-PrisonBreakSave_Title", "#LF-PrisonBreakSave_Settled", 8.0, LF_ENotificationType.INFO);
 	}
 
@@ -277,6 +359,74 @@ modded class LF_PrisonBreakRules
 		if (unixSeconds > s_iLastFinishAt)
 			s_iLastFinishAt = unixSeconds;
 	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A resumed escape phase: the window runs to the phase's saved end, not a fresh full window.
+	static void OpenWindowUntil(int endsAtUnix)
+	{
+		s_iWindowEndsAt = endsAtUnix;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! The door of a resumed escape phase.
+modded class LF_PrisonBreak
+{
+	//------------------------------------------------------------------------------------------------
+	//! Whether a breach holds the jail door open for the running window (the save writes it).
+	static bool HoldsDoor()
+	{
+		return !s_sWindowDoor.IsEmpty();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, from the resume of a break saved in its escape phase with the door breached open: the
+	//! window opens until the phase's end and the jail door opens again (a restart left it locked), so
+	//! a prisoner who walks out now is an escapee. The end of the escape phase locks it again (Close).
+	//! \return True when the window and the door are open.
+	static bool ReopenAfterRestart(int endsAtUnix, int now)
+	{
+		if (endsAtUnix <= now)
+			return false;
+
+		LF_PrisonBreakRules.OpenWindowUntil(endsAtUnix);
+		string doorId = LF_Jail.DoorTargetId();
+		if (doorId.IsEmpty())
+		{
+			LF_Debug.Error(FEATURE, "resumed escape phase: no jail door target is set, the door stays shut");
+			return false;
+		}
+
+		if (!LF_Breach.IsOpen(doorId) && !LF_Breach.Apply(LF_BreachRecord.Create(doorId, true)))
+		{
+			LF_Debug.Error(FEATURE, string.Format("resumed escape phase: door %1 could not be opened again", doorId));
+			return false;
+		}
+
+		// Held only once open: a door that failed to open leaves a later breach its record and dispatch.
+		s_sWindowDoor = doorId;
+		LF_Debug.Info(FEATURE, string.Format("break window open again after the restart: door %1, %2 s left", doorId, endsAtUnix - now));
+		return true;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! The tracker's retakes of a resumed break.
+modded class LF_PrisonBreakTrack
+{
+	//------------------------------------------------------------------------------------------------
+	//! Puts the saved "retaken" outcomes back, so the settle bars them and pays for them.
+	static void RestoreSaved(array<ref LF_PrisonBreakPrisonerRow> prisoners)
+	{
+		if (!prisoners)
+			return;
+
+		foreach (LF_PrisonBreakPrisonerRow p : prisoners)
+		{
+			if (p && !p.m_sKey.IsEmpty() && p.m_sOutcome == OUTCOME_RETAKEN)
+				RecordOutcome(p.m_sKey, OUTCOME_RETAKEN, "");
+		}
+	}
 }
 
 //------------------------------------------------------------------------------------------------
@@ -284,15 +434,17 @@ modded class LF_PrisonBreakRules
 modded class LF_PrisonBreakExtract
 {
 	//------------------------------------------------------------------------------------------------
-	//! Finds the saved point by its label and restarts the driver clock; restores the outcomes.
+	//! Finds the saved point by its label, restarts the driver clock and announces that point (never a
+	//! new pick); restores the escaped outcomes (the retakes are the tracker's).
 	static void RestoreSaved(string label, int driverSecondsLeft, array<ref LF_PrisonBreakPrisonerRow> prisoners, int now)
 	{
+		ResetBreak();
 		s_mOutcomes = new map<string, string>();
 		if (prisoners)
 		{
 			foreach (LF_PrisonBreakPrisonerRow p : prisoners)
 			{
-				if (p && !p.m_sKey.IsEmpty() && !p.m_sOutcome.IsEmpty())
+				if (p && !p.m_sKey.IsEmpty() && p.m_sOutcome == OUTCOME_ESCAPED)
 					s_mOutcomes.Set(p.m_sKey, p.m_sOutcome);
 			}
 		}
@@ -318,6 +470,8 @@ modded class LF_PrisonBreakExtract
 				GetGame().GetCallqueue().CallLater(LogDriverArrived, driverSecondsLeft * 1000, false);
 			}
 
+			LF_Debug.Info(FEATURE, string.Format("extraction point %1 restored from the save; the driver is there at %2", s_sPointLabel, s_iDriverDueAt));
+			LF_EventBus.Publish(LF_OnPrisonBreakExtractPicked.Create(s_sPointLabel, point.GetOrigin(), s_iDriverDueAt));
 			return;
 		}
 
@@ -347,6 +501,33 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 {
 	static const string NAME = "prisonbreak_event";
 
+#ifdef LF_E2E_HOST_STOP
+	protected static ref LF_PrisonBreakEventRow s_E2ESeed;
+	protected static ref array<ref LF_PrisonBreakPrisonerRow> s_aE2ESeedPrisoners;
+
+	//------------------------------------------------------------------------------------------------
+	//! wt e2e pass 1 only: a running break the shutdown save writes when no real break runs.
+	static void SeedForE2E(LF_PrisonBreakEventRow row, array<ref LF_PrisonBreakPrisonerRow> prisoners)
+	{
+		s_E2ESeed = row;
+		s_aE2ESeedPrisoners = prisoners;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool IsShutdownSave()
+	{
+		if (!GetGame())
+			return false;
+
+		BaseGameMode gameMode = GetGame().GetGameMode();
+		if (!gameMode)
+			return false;
+
+		LF_PersistenceManagerComponent manager = LF_PersistenceManagerComponent.Cast(gameMode.FindComponent(LF_PersistenceManagerComponent));
+		return manager && manager.IsSessionEnding();
+	}
+#endif
+
 	//------------------------------------------------------------------------------------------------
 	override string Name()
 	{
@@ -369,11 +550,29 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 			rows.Insert(row);
 
 		array<ref LF_PrisonBreakPrisonerRow> prisoners = LF_PrisonBreakEvent.ExportPrisoners();
+		array<string> walkedOut = LF_PrisonBreakEvent.ExportWalkedOut();
+#ifdef LF_E2E_HOST_STOP
+		// wt e2e pass 1: the SHUTDOWN save carries a running break for the reload boot to resume. It
+		// lives only in that save, so no later test of pass 1 (many reload every section) meets it.
+		if (rows.IsEmpty() && s_E2ESeed && IsShutdownSave())
+		{
+			s_E2ESeed.m_iSavedAt = now;
+			rows.Insert(s_E2ESeed);
+			if (s_aE2ESeedPrisoners)
+				prisoners = s_aE2ESeedPrisoners;
+		}
+#endif
 		array<ref LF_PrisonBreakBarRow> bars = LF_PrisonBreakEvent.ExportBars(now);
 		context.WriteValue("rows", rows);
 		context.WriteValue("prisoners", prisoners);
 		context.WriteValue("bars", bars);
 		context.WriteValue("lastFinish", LF_PrisonBreakRules.LastFinishAt());
+		context.WriteValue("walkedOut", walkedOut);
+		bool doorOpen = false;
+		if (row)
+			doorOpen = LF_PrisonBreak.HoldsDoor();
+
+		context.WriteValue("doorOpen", doorOpen);
 		LF_Debug.Log("Persistence", string.Format("saved %1 prison break(s), %2 prisoner(s), %3 bar(s)", rows.Count(), prisoners.Count(), bars.Count()));
 	}
 
@@ -393,10 +592,17 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 		if (context.ReadValue("lastFinish", lastFinish))
 			LF_PrisonBreakRules.ApplyLastFinish(lastFinish);
 
+		// Absent in a save from before #5407: nobody outside the crew is known to have walked out.
+		array<string> walkedOut = {};
+		context.ReadValue("walkedOut", walkedOut);
+		// Absent in an older save: the door is treated as shut (never opened for free).
+		bool doorOpen = false;
+		context.ReadValue("doorOpen", doorOpen);
+
 		int now = LF_PrisonBreakEvent.Now();
 		int applied = LF_PrisonBreakEvent.ApplyBars(bars, now);
 		if (!rows.IsEmpty())
-			LF_PrisonBreakEvent.ResumeSaved(rows.Get(0), prisoners, now);
+			LF_PrisonBreakEvent.ResumeSaved(rows.Get(0), prisoners, now, walkedOut, doorOpen);
 
 		LF_Debug.Info("Persistence", string.Format("prison break event: %1 saved break(s), %2 bar(s) restored", rows.Count(), applied));
 		return true;

@@ -3,7 +3,8 @@
 //! phase, seconds left, prisoners, outcomes and 24 h bars; applying the save twice changes nothing; a
 //! save without the section leaves no break; a break saved past MAX_RUN_SECONDS settles everyone back
 //! in the cell. LF_RestartClose holds a scheduled restart while the break runs, closes once it ends,
-//! and never holds past 30 min. Restart: `wt e2e` resumes a break and a bar seeded in pass 1.
+//! and never holds past 30 min. A stale settle also takes back a cellmate outside the crew (#5407).
+//! Restart: `wt e2e` resumes a bar and an escape-phase break seeded in pass 1 (window open, no new pick).
 [LF_TestInfo(LF_TestTier.PERSISTENCE)]
 class LF_Test_PrisonBreakSave : LF_Test
 {
@@ -13,6 +14,10 @@ class LF_Test_PrisonBreakSave : LF_Test
 	static const string P2 = "test-pbs-p2";
 	static const string BARRED = "test-pbs-barred";
 	static const string E2E_BARRED = "e2e-pbs-barred";
+	static const string E2E_STARTER = "e2e-pbs-starter";
+	static const string E2E_RETAKEN = "e2e-pbs-retaken";
+	static const int E2E_SECONDS_LEFT = 1500;
+	static const string CELLMATE = "test-pbs-cellmate";
 	static const string MARKER = "$profile:lf-test-restarthold";
 
 	override string GetName()
@@ -36,6 +41,7 @@ class LF_Test_PrisonBreakSave : LF_Test
 		if (LF_E2E.RequiresSection(LF_PrisonBreakEventSavePayload.NAME))
 		{
 			ctx.True(LF_PrisonBreakEvent.IsBarred(E2E_BARRED, LF_PrisonBreakEvent.Now()), "the bar seeded in pass 1 survives the restart");
+			VerifyE2EBreak(ctx);
 		}
 
 		Clean();
@@ -117,12 +123,22 @@ class LF_Test_PrisonBreakSave : LF_Test
 		escaped.Insert(LF_PrisonBreakRow.Create(P2, 300));
 		LF_PrisonBreak.ApplyAll(escaped);
 		ctx.True(LF_PrisonBreak.IsEscaped(P2), "the stale case seeds an escapee");
+		// A cellmate outside the crew walked out in the same window (#5407).
+		sentences = LF_Jail.ExportAll();
+		sentences.Insert(LF_JailRecord.Create(CELLMATE, 300, true));
+		LF_Jail.ApplyAll(sentences);
+		escaped = LF_PrisonBreak.ExportAll();
+		escaped.Insert(LF_PrisonBreakRow.Create(CELLMATE, 300));
+		LF_PrisonBreak.ApplyAll(escaped);
+		LF_PrisonBreakEvent.NoteWalkedOut(CELLMATE);
+		ctx.True(LF_PrisonBreak.IsEscaped(CELLMATE), "the stale case seeds a cellmate outside the crew");
 		string stale = Save(persistence, ctx);
 		ResetBreak();
 		LF_PrisonBreakEvent.SetClockForTests(T0 + LF_PrisonBreakEvent.MAX_RUN_SECONDS + 1);
 		Load(stale, ctx);
 		ctx.Equal(LF_EPrisonBreakPhase.NONE, LF_PrisonBreakEvent.Phase(), "a stale break does not resume");
 		ctx.False(LF_PrisonBreak.IsEscaped(P2), "a stale break puts its escapee back in the cell");
+		ctx.False(LF_PrisonBreak.IsEscaped(CELLMATE), "a stale break puts the cellmate outside the crew back in the cell too");
 		ctx.True(LF_BigJobLock.RunningJob(LF_BigJobLock.Now()) != LF_PrisonBreakEvent.JOB_KEY, "a stale break holds no big-job lock");
 		ctx.True(LF_PrisonBreakEvent.IsBarred(BARRED, T0 + LF_PrisonBreakEvent.MAX_RUN_SECONDS + 1), "a stale break keeps the bars");
 		LF_Jail.ApplyAll(keptJail);
@@ -131,10 +147,37 @@ class LF_Test_PrisonBreakSave : LF_Test
 		Clean();
 
 #ifdef LF_E2E_HOST_STOP
-		// Pass 1 of `wt e2e`: a bar on the real clock for pass 2 to find. No running break: pass 2 would
-		// resume it under the big-job lock before crime/big-job-lock checks its own e2e cooldown.
+		// Pass 1 of `wt e2e`: a bar on the real clock, and a break in its escape phase with a retake,
+		// written only into the shutdown save (no later test of this pass meets its lock).
 		LF_PrisonBreakEvent.Bar(E2E_BARRED, LF_PrisonBreakEvent.Now() + 86400);
+		LF_PrisonBreakEventRow row = new LF_PrisonBreakEventRow();
+		row.m_iVersion = LF_PrisonBreakEventRow.ROW_VERSION;
+		row.m_iPhase = LF_EPrisonBreakPhase.ESCAPE;
+		row.m_iSecondsLeft = E2E_SECONDS_LEFT;
+		row.m_sStarter = E2E_STARTER;
+		array<ref LF_PrisonBreakPrisonerRow> e2ePrisoners = new array<ref LF_PrisonBreakPrisonerRow>();
+		e2ePrisoners.Insert(LF_PrisonBreakPrisonerRow.Create(E2E_RETAKEN, LF_PrisonBreakTrack.OUTCOME_RETAKEN));
+		LF_PrisonBreakEventSavePayload.SeedForE2E(row, e2ePrisoners);
 #endif
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! wt e2e pass 2: the escape phase seeded in pass 1 runs again after the restart, with the window
+	//! open, no new getaway pick and its retake; ending it settles the retake's bar.
+	protected static void VerifyE2EBreak(LF_TestContext ctx)
+	{
+		int now = LF_PrisonBreakEvent.Now();
+		ctx.Equal(LF_EPrisonBreakPhase.ESCAPE, LF_PrisonBreakEvent.Phase(), "the break seeded in pass 1 runs again in its escape phase after the restart");
+		ctx.EqualStr(E2E_STARTER, LF_PrisonBreakEvent.StarterUid(), "the e2e break keeps its starter");
+		ctx.True(LF_PrisonBreakEvent.PhaseEndsAt() > now && LF_PrisonBreakEvent.PhaseEndsAt() <= now + E2E_SECONDS_LEFT, "the e2e break keeps the seconds it had left");
+		ctx.True(LF_PrisonBreakRules.IsWindowOpen(now), "the e2e break's escape window is open again");
+		ctx.EqualStr("", LF_PrisonBreakExtract.PickedLabel(), "the e2e break picks no new getaway point");
+		ctx.EqualStr(LF_PrisonBreakTrack.OUTCOME_RETAKEN, LF_PrisonBreakOutcome.OutcomeOf(E2E_RETAKEN), "the e2e break keeps its retake");
+		ctx.True(LF_BigJobLock.RunningJob(LF_BigJobLock.Now()) == LF_PrisonBreakEvent.JOB_KEY, "the e2e break holds the big-job lock again");
+		LF_PrisonBreakEvent.Finish("e2e");
+		ctx.True(LF_PrisonBreakEvent.IsBarred(E2E_RETAKEN, now + 3600), "ending the e2e break bars its retake");
+		// The restart proof line (tools/test/e2e-shutdown.mjs RESTART_PROOFS): printed only when the check ran.
+		LF_Debug.Info(LF_PrisonBreakEvent.FEATURE, string.Format("e2e restart: %1's break ran again in its escape phase", E2E_STARTER));
 	}
 
 	//------------------------------------------------------------------------------------------------
