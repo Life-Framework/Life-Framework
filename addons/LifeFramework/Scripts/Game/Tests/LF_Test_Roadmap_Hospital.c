@@ -1,5 +1,7 @@
 // red-proof: #2419 removed the dead till script (LF_Hospital.RobTill and helpers) and its assertions here; the cabinet
 // assertions are unchanged, and their original observed red run is in the git history of this file (2026-10-11).
+// #5198 (2026-11-29): with LF_HospitalTill.et restored to the unfixed prefab (no LF_TreatmentBillPayAction), `tools\cli test --no-build --only
+// LF_Test_Roadmap_HospitalWorld` failed `[LFTEST] FAIL e2e/roadmap-hospital` on "the clinic till prefab offers Pay bill"; with the action, green.
 [LF_TestInfo(LF_TestTier.LOGIC)]
 class LF_Test_Roadmap_Hospital : LF_Test
 {
@@ -113,6 +115,16 @@ class LF_Test_Roadmap_HospitalWorld : LF_Test
 			return;
 
 		ctx.True(HasRobAction(till), "till uses LF_RobAction");
+		// The shipped till prefab (the town's clinic counter) offers Pay bill beside Rob the till (#5198); the
+		// annex till above is a hand-built entity and stays as it was.
+		IEntity prefabTill = LF_Utils.SpawnEntityPrefab("{2D106F570E87D5D9}Prefabs/Props/Commercial/LF_HospitalTill.et", till.GetOrigin() + "0 0 10");
+		ctx.NotNull(prefabTill, "the hospital till prefab spawns");
+		if (prefabTill)
+		{
+			ctx.True(HasPayBillAction(prefabTill), "the clinic till prefab offers Pay bill (the bill says pay at the hospital desk, #5198)");
+			ctx.True(HasRobAction(prefabTill), "the clinic till prefab still offers Rob the till");
+			SCR_EntityHelper.DeleteEntityAndChildren(prefabTill);
+		}
 		ctx.True(HasCabinetAction(cabinet), "cabinet action is on the cabinet");
 		ctx.True(cabinetLock.IsLocked(), "cabinet is locked before the breach");
 
@@ -152,6 +164,24 @@ class LF_Test_Roadmap_HospitalWorld : LF_Test
 		foreach (BaseUserAction action : actionList)
 		{
 			if (LF_RobAction.Cast(action))
+				return true;
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool HasPayBillAction(IEntity entity)
+	{
+		ActionsManagerComponent actions = LF_Component<ActionsManagerComponent>.Find(entity);
+		if (!actions)
+			return false;
+
+		array<BaseUserAction> actionList = {};
+		actions.GetActionsList(actionList);
+		foreach (BaseUserAction action : actionList)
+		{
+			if (LF_TreatmentBillPayAction.Cast(action))
 				return true;
 		}
 

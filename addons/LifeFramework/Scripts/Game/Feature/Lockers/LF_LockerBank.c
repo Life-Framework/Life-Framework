@@ -269,6 +269,17 @@ class LF_LockerBank
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The toast after a rent (#5201): it names the price (%1) and says whether the rent runs out.
+	//! A period of 0 days never lapses, so one payment is for good.
+	static string RentedKey(int rentPeriodDays)
+	{
+		if (rentPeriodDays <= 0)
+			return "#LF-LockerBank_RentedOnce";
+
+		return "#LF-LockerBank_RentedPeriod";
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Localization key the renter sees for a result.
 	static string ResultKey(LF_ELockerBankResult result)
 	{

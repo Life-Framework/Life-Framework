@@ -34,6 +34,13 @@ class LF_LockerRentAction : ScriptedUserAction
 		}
 
 		LF_ELockerBankResult result = LF_LockerBank.RentNearest(pUserEntity);
+		if (result == LF_ELockerBankResult.RENTED)
+		{
+			// The toast names what the rent cost and whether it runs out (#5201).
+			LF_Utils.NotifyEntity(pUserEntity, LF_LockerBank.RentedKey(LF_LockerConfig.RentPeriodDays()), "#LF-LockerBank_Title", 5.0, LF_MoneyFormat.FormatMoney(LF_LockerConfig.RentPrice()));
+			return;
+		}
+
 		LF_Utils.NotifyEntity(pUserEntity, LF_LockerBank.ResultKey(result), "#LF-LockerBank_Title", 4.0);
 	}
 }
