@@ -4659,6 +4659,16 @@ StringTable {
      Target_en_us "A glass siphon of soda water. A squirt from the head and it fizzes."
      Comment "Item description: soda water."
     }
+    CustomStringTableItem "{B3E4A17C90D25F68}" {
+     Id "LF-Item_TobaccoLeafDried"
+     Target_en_us "Dried tobacco leaf"
+     Comment "Item name: a bundle of dried tobacco leaf, the untaxed-cigarette chain's raw input (#5263)."
+    }
+    CustomStringTableItem "{4D07C9F1A82E6B35}" {
+     Id "LF-Item_TobaccoLeafDriedDesc"
+     Target_en_us "A bundle of cured leaf, ready for the press. No tax stamp. A police stop search lists it as tobacco and an officer can seize it."
+     Comment "Item description: dried tobacco leaf (#5263)."
+    }
     CustomStringTableItem "{304A16DFA044CEB6}" {
      Id "LF-Item_ToolAxeFine_Name"
      Target_en_us "Fine axe"
