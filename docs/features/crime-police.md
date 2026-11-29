@@ -384,6 +384,9 @@
   note (`#LF-JailBook_FirstArrest`). **Prisoner clock:** `m_iLF_JailSecondsLeft` (RplProp on the character, written from
   `HandSlip`/`RefreshSlip`/`Release`, bumped only every 15 s or on a jump) drives a one-line HUD strip, "Jail: m:ss left"
   (`UI/Layouts/HUD/LF_JailClock.layout`), counted down locally between writes; harness `seen` prints `jailclock=`. Nothing new is saved.
+  A prisoner who takes his body back (a rejoin into the logout body, #5235) gets one forced write at once
+  (`SCR_PlayerController.OnControlledEntityChanged` → `LF_JailClock.OnTaken`, log `jail clock written on take`), and his client
+  shows the strip from the body's value, so the clock is right on the first frame back. Test `jail/clock-rejoin` (LOGIC).
   Test `jail/booking` (WORLD: refusals, reduced length, held in the cell, HUD seconds, release); session proof
   `session.mjs arrest-flow-proof` (clock in, wanted, cuff, waypoint, escort, car, booking at the cell, HUD clock; `--wait <s>` the release).
 
