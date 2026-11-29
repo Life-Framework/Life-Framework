@@ -187,3 +187,5 @@
   fits a character's inventory, the kit counts at a build site) and `everon/door-kit-stock` (pack leg).
 
 - 🔧 (2026-11-27, playtest-1127-r4) **The house purchase toast no longer prints the internal house id.** `LF-Property_HouseBought` read "You bought house saint-philippe.home.sp-b83. The key is in your inventory."; the en_us text is now "You bought the house. The key is in your inventory." (the key is unchanged and the id is still passed, unused). Pictures: `website/public/docs-images/playtest-1127-r4/house-bought-raw-id-before.png`, `house-bought-fixed-after.png`. Merged, in-dev.
+
+- (2026-11-29, #5312) **Owner actions at the house sign.** A bought vanilla house has no door actions, so its sale sign (LF_HouseSignOwner.c) gives the owner and key holders *Lock house* / *Unlock house* and the owner alone *Make this my spawn* (LF_Properties.SetSpawnHouse). A sale locks a house-marker building; unlock sets the house's replicated lock flag false and LF_BuildingLocks.HouseReason lets strangers through. A house with no LF_HouseSpawnComponent wakes its player at the sign. Strangers see only Buy/Sold. Merged, in-dev.

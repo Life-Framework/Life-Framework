@@ -11577,6 +11577,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Week %1 edition"
      Comment "Courier dateline: the week of the year."
     }
+    CustomStringTableItem "{4B7E2D90A1C35F68}" {
+     Id "LF-NewspaperEdition_HiringHeadline"
+     Target_en_us "Now hiring"
+     Comment "Courier first-edition section: jobs a newcomer can start."
+    }
+    CustomStringTableItem "{D2158A6C3E9B07F4}" {
+     Id "LF-NewspaperEdition_HiringLine"
+     Target_en_us "%2 work is open to newcomers."
+     Comment "Courier first-edition line. %2 job name."
+    }
     CustomStringTableItem "{6A025FF8D8D24473}" {
      Id "LF-NewspaperEdition_MarketHeadline"
      Target_en_us "Market prices"
@@ -11586,6 +11596,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-NewspaperEdition_MarketLine"
      Target_en_us "%2: was %3, now %4."
      Comment "Courier market line. %2 good, %3 old price, %4 new price."
+    }
+    CustomStringTableItem "{97C0E4B5F1A82D36}" {
+     Id "LF-NewspaperEdition_MarketLineFlat"
+     Target_en_us "%2: %3 this week."
+     Comment "Courier first-edition market line, no move yet. %2 good, %3 price."
     }
     CustomStringTableItem "{1B319DCEBD1A3319}" {
      Id "LF-NewspaperEdition_OpeningLine"
@@ -14962,6 +14977,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Postal_WrongOffice"
      Target_en_us "This is not where this run's mail goes."
      Comment "Toast of the postal van run: wrong office for this step."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F21}" {
+     Id "LF-PrisonBreakExtract_Action"
+     Target_en_us "Escape"
+     Comment "Hold action on the prison break extraction point: get in the car."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F26}" {
+     Id "LF-PrisonBreakExtract_Done"
+     Target_en_us "You got away. Your sentence is cleared."
+     Comment "Toast: the escapee got in the car and is out for good."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F23}" {
+     Id "LF-PrisonBreakExtract_NoCar"
+     Target_en_us "No car yet."
+     Comment "Toast: the hold was refused because the driver is not at the extraction point yet."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F24}" {
+     Id "LF-PrisonBreakExtract_NotEscapee"
+     Target_en_us "Only an escapee can get in."
+     Comment "Toast: the hold was refused because the player is not an escapee of the break."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F22}" {
+     Id "LF-PrisonBreakExtract_Title"
+     Target_en_us "Getaway"
+     Comment "Toast title for the prison break extraction hold."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F25}" {
+     Id "LF-PrisonBreakExtract_TooFar"
+     Target_en_us "Get closer to the car."
+     Comment "Toast: the hold was refused because the escapee stood too far from the car."
     }
     CustomStringTableItem "{3A7C91E05B2D4F68}" {
      Id "LF-Process_Busy"
