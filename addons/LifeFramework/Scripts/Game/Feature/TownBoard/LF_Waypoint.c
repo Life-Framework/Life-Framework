@@ -239,9 +239,24 @@ class LF_WaypointHud
 
 	//------------------------------------------------------------------------------------------------
 	//! Pure: the world marker stays off while a conversation scene or its camera is up.
-	static bool HiddenFor(bool dialogueOpen, bool dialogueCamera)
+	//! A downed or dead character sees no objective marker either: it drew over the death panel (#5201).
+	static bool HiddenFor(bool dialogueOpen, bool dialogueCamera, bool downedOrDead = false)
 	{
-		return dialogueOpen || dialogueCamera;
+		return dialogueOpen || dialogueCamera || downedOrDead;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client: the local character is downed or dead (the death panel is up or about to be).
+	static bool OwnerDownOrDead(IEntity character)
+	{
+		if (!character)
+			return false;
+
+		if (LF_Downed.IsDowned(character))
+			return true;
+
+		DamageManagerComponent damage = DamageManagerComponent.Cast(character.FindComponent(DamageManagerComponent));
+		return damage && damage.GetState() == EDamageState.DESTROYED;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -263,7 +278,7 @@ class LF_WaypointHud
 			return;
 
 		// A conversation owns the screen: the marker would draw over the reply hint (A11).
-		bool hidden = HiddenFor(LF_DialogueScene.IsOpen(), LF_DialogueCamera.IsActive());
+		bool hidden = HiddenFor(LF_DialogueScene.IsOpen(), LF_DialogueCamera.IsActive(), OwnerDownOrDead(me));
 		s_wRoot.SetVisible(!hidden);
 		if (hidden)
 			return;

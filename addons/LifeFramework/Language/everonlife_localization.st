@@ -5382,8 +5382,8 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{3152A1C0B7D34E03}" {
      Id "LF-Death_CostKeeps"
-     Target_en_us "What you carried stays with your body."
-     Comment "Death screen cost line: the dead body keeps the carried items (#3152)."
+     Target_en_us "What you carried stays with your body. You wake with a fresh starter kit."
+     Comment "Death screen cost line: the dead body keeps everything carried (cash too); the new body gets the starter kit (#3152, #5198)."
     }
     CustomStringTableItem "{3152A1C0B7D34E01}" {
      Id "LF-Death_CostWake"
@@ -10471,6 +10471,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-LockerBank_Rented"
      Target_en_us "You rented a locker here."
      Comment "Toast: the rent was paid and the locker at this bank is the player's."
+    }
+    CustomStringTableItem "{5201A1D7C3E94B10}" {
+     Id "LF-LockerBank_RentedOnce"
+     Target_en_us "You rented a locker here for %1. It never runs out."
+     Comment "Toast: the rent was paid and the rent never lapses (rentPeriodDays 0). %1 is the price (#5201)."
+    }
+    CustomStringTableItem "{5201A1D7C3E94B11}" {
+     Id "LF-LockerBank_RentedPeriod"
+     Target_en_us "You rented a locker here for %1. The rent runs out, so renew it at the locker bank."
+     Comment "Toast: the rent was paid and one payment covers a limited time. %1 is the price (#5201)."
     }
     CustomStringTableItem "{6A90D3BA614FE639}" {
      Id "LF-LockerBank_Title"
@@ -18240,8 +18250,8 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{544BAF6FFDCEE018}" {
      Id "LF-Trader_SellNothing"
-     Target_en_us "Sell goods"
-     Comment "Sell-all row when the player carries nothing this buyer takes (greyed)."
+     Target_en_us "Nothing to sell"
+     Comment "Sell-all row when the player carries nothing this buyer takes (greyed); it says why it is greyed (#5201)."
     }
     CustomStringTableItem "{114E334DB022DD7C}" {
      Id "LF-Trader_SellOne"

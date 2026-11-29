@@ -1,4 +1,4 @@
-// red-proof: Observed 2026-11-18 with `tools\cli test --no-build --red LF_Test_LockerRent,LF_Test_LockerPersist`: `RED PROOF OK`, the first rent skipped failed `- a second rent at the same site is refused (expected 1, got 0)`. Green with the rent.
+// red-proof: Observed 2026-11-18 with `tools\cli test --no-build --red LF_Test_LockerRent,LF_Test_LockerPersist`: `RED PROOF OK`, the first rent skipped failed `- a second rent at the same site is refused (expected 1, got 0)`. Green with the rent. #5201 (2026-11-29): the rent-toast key assertions ride the same RedProof hook; `test --no-build --red LF_Test_DeathScreenCost,LF_Test_LockerRent` printed `RED PROOF OK (all 2 listed test(s) fail with the hook on)`.
 // tier: WORLD
 //! lockers/rent (#2659): renting at a locker bank takes the rent once and records the locker; a second
 //! rent at the same site is refused and takes nothing; short cash is refused with nothing taken; out of
@@ -20,6 +20,19 @@ class LF_Test_LockerRent : LF_Test
 	//------------------------------------------------------------------------------------------------
 	override void Run(LF_TestContext ctx)
 	{
+		// The rent toast names the price and says whether the rent runs out (#5201).
+		string weekly = "";
+		string once = "";
+		if (!RedProof())
+		{
+			weekly = LF_LockerBank.RentedKey(7);
+			once = LF_LockerBank.RentedKey(0);
+		}
+
+		ctx.EqualStr("#LF-LockerBank_RentedPeriod", weekly, "a rent that lapses says it runs out");
+		ctx.EqualStr("#LF-LockerBank_RentedOnce", once, "a rent that never lapses says so");
+		ctx.True(WidgetManager.Translate(weekly, "$40").Contains("$40"), "the toast carries the price");
+
 		array<ref LF_LockerRentalRow> kept = LF_LockerBank.ExportAll();
 		LF_LockerBank.ResetStatics();
 

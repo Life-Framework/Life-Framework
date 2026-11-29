@@ -63,7 +63,7 @@ class LF_Test_TraderSellRows : LF_Test
 		list.Insert(Row(APPLE, 9));
 		ctx.Equal(2, LF_TraderSellRows.Group(list, prefabs, units).Count(), "a good listed twice is still one row");
 
-		// Nothing carried: no rows, and sell-all reads "Sell goods".
+		// Nothing carried: no rows, and sell-all reads "Nothing to sell" (#5201).
 		array<ResourceName> noPrefabs = {};
 		array<int> noUnits = {};
 		ctx.Equal(0, LF_TraderSellRows.Group(list, noPrefabs, noUnits).Count(), "empty pockets give no rows");

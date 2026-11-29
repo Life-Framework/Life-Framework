@@ -52,7 +52,7 @@ class LF_DeathScreen
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! "You wake at the hospital. The bill is $150. What you carried stays with your body." A bill
+	//! "You wake at the hospital. The bill is $150. What you carried stays with your body. You wake with a fresh starter kit." A bill
 	//! of 0 or less drops the bill sentence.
 	static string BuildCostText(int bill)
 	{
