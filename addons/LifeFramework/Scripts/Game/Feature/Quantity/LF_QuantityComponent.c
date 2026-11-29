@@ -146,6 +146,11 @@ class LF_QuantityComponent : ScriptComponent
 	//! limit, the inventory screen, encumbrance) see the whole stack. Volume stays one unit's: money is a
 	//! weightless stack of thousands, and a per-note volume would push it out of every pocket.
 	//! Runs on the authority and on proxies (the replicated quantity calls OnQuantityChanged).
+	//! Heaviest stack a slot with no weight cap of its own (the hand slot) may hold: 10 shoulder sacks, or the
+	//! 20 iron bars of an export hand-in.
+	static const float UNCAPPED_SLOT_WEIGHT = 100;
+
+	//------------------------------------------------------------------------------------------------
 	static float StackWeight(float unitWeight, int quantity)
 	{
 		if (unitWeight <= 0 || quantity <= 1)
@@ -222,6 +227,17 @@ class LF_QuantityComponent : ScriptComponent
 		SCR_UniversalInventoryStorageComponent storage = SCR_UniversalInventoryStorageComponent.Cast(destinationItem.GetParentSlot().GetStorage());
 		if (!storage || storage == fromStorage)
 			return -1;
+
+		// The hand slot and other engine slots declare no cap (max 0, no attributes; IsAdditionalWeightOk refuses
+		// every unit there). A stack held there may weigh up to UNCAPPED_SLOT_WEIGHT: what one pair of hands carries.
+		if (storage.GetMaxLoad() <= 0 || !storage.GetAttributes())
+		{
+			int handRoom;
+			while (handRoom < wanted && destinationItem.GetTotalWeight() + unit * (handRoom + 1) <= UNCAPPED_SLOT_WEIGHT)
+				handRoom++;
+
+			return handRoom;
+		}
 
 		int room;
 		while (room < wanted && storage.IsAdditionalWeightOk(unit * (room + 1)))

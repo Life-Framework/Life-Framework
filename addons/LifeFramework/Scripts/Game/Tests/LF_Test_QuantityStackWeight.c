@@ -97,6 +97,14 @@ class LF_Test_QuantityStackWeight : LF_Test
 		DeleteCarried(manager);
 		DeleteLoose(character.GetOrigin());
 
+		// A slot with no weight cap of its own (the hand slot, where a first grant often lands) still grows its stack.
+		ResourceName moonshine = "{5280F09CEB005042}Prefabs/Items/Drinks/Moonshine.et";
+		LF_InventoryUtils.AddAmount(manager, moonshine, 3);
+		ctx.Equal(3, LF_InventoryUtils.GetAmount(manager, moonshine), "a grant of three bottles is carried whole");
+		array<IEntity> bottles = LF_InventoryUtils.FindItemsByPrefab(manager, moonshine);
+		foreach (IEntity bottle : bottles)
+			LF_TestCharacterFixture.Delete(bottle);
+
 		LF_TestCharacterFixture.Delete(character);
 	}
 
