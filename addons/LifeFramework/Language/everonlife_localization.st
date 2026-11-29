@@ -11397,6 +11397,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Week %1 edition"
      Comment "Courier dateline: the week of the year."
     }
+    CustomStringTableItem "{4B7E2D90A1C35F68}" {
+     Id "LF-NewspaperEdition_HiringHeadline"
+     Target_en_us "Now hiring"
+     Comment "Courier first-edition section: jobs a newcomer can start."
+    }
+    CustomStringTableItem "{D2158A6C3E9B07F4}" {
+     Id "LF-NewspaperEdition_HiringLine"
+     Target_en_us "%2 work is open to newcomers."
+     Comment "Courier first-edition line. %2 job name."
+    }
     CustomStringTableItem "{6A025FF8D8D24473}" {
      Id "LF-NewspaperEdition_MarketHeadline"
      Target_en_us "Market prices"
@@ -11406,6 +11416,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-NewspaperEdition_MarketLine"
      Target_en_us "%2: was %3, now %4."
      Comment "Courier market line. %2 good, %3 old price, %4 new price."
+    }
+    CustomStringTableItem "{97C0E4B5F1A82D36}" {
+     Id "LF-NewspaperEdition_MarketLineFlat"
+     Target_en_us "%2: %3 this week."
+     Comment "Courier first-edition market line, no move yet. %2 good, %3 price."
     }
     CustomStringTableItem "{1B319DCEBD1A3319}" {
      Id "LF-NewspaperEdition_OpeningLine"
