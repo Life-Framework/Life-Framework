@@ -5494,6 +5494,16 @@ StringTable {
      Target_en_us "{Org} Register - 1989 ledger"
      Comment "Registry ledger page title."
     }
+    CustomStringTableItem "{CC950B1D4F03DDDD}" {
+     Id "LF-OutpostStock_Carton"
+     Target_en_us "Cigarette carton"
+     Comment "Item name on the south outpost crate's Buy action: smuggled goods (SO-3, #5251)."
+    }
+    CustomStringTableItem "{F8AF7A10ECEC91F7}" {
+     Id "LF-OutpostStock_Jeans"
+     Target_en_us "Smuggled jeans"
+     Comment "Item name on the south outpost crate's Buy action: smuggled goods (SO-3, #5251)."
+    }
     CustomStringTableItem "{D1027E2373FE808E}" {
      Id "LF-Outpost_Buyer_Name"
      Target_en_us "Buyer"
