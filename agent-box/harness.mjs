@@ -215,6 +215,18 @@ export function buildLine(id, spec) {
     if (!/^[A-Za-z0-9_-]{1,64}$/.test(spec.uid ?? "")) throw new Error(`staffapprove needs an account uid (1..64 of A-Za-z0-9_-): ${spec.uid}`);
     return `${id} staffapprove ${spec.uid}`;
   }
+  if (spec.verb === "hurt") {
+    // hurt <playerId> fall: downs that player the way a fall does, with no instigator (LF_HurtHarness, #5232).
+    if (!/^\d{1,9}$/.test(String(spec.player ?? ""))) throw new Error(`hurt needs a player id: ${spec.player}`);
+    if (spec.kind !== "fall") throw new Error(`hurt kind must be fall: ${spec.kind}`);
+    return `${id} hurt ${spec.player} ${spec.kind}`;
+  }
+  if (spec.verb === "cash") {
+    // cash <playerId> <amount>: gives that player cash through the wallet (LF_CashGrantHarness, #5232).
+    if (!/^\d{1,9}$/.test(String(spec.player ?? ""))) throw new Error(`cash needs a player id: ${spec.player}`);
+    if (!/^[1-9]\d{0,8}$/.test(String(spec.amount ?? ""))) throw new Error(`cash needs a positive whole amount: ${spec.amount}`);
+    return `${id} cash ${spec.player} ${spec.amount}`;
+  }
   if (spec.verb === "hold") {
     return `${id} hold ${token(spec.item, "item")}`;
   }
@@ -1845,6 +1857,8 @@ function usage() {
   node agent-box/harness.mjs reload [config|dialogue|config,dialogue]
   node agent-box/harness.mjs chat [admin|global|local|ooc] <text>   (one chat line as this client, e.g. chat !handled 3)
   node agent-box/harness.mjs staffapprove <account uid>   (server, harness gate; the staff API still needs an administrator)
+  node agent-box/harness.mjs hurt <playerId> fall   (server, harness gate: downs that player with no instigator, as a fall does)
+  node agent-box/harness.mjs cash <playerId> <amount>   (server, harness gate: gives that player cash through the wallet)
   node agent-box/harness.mjs quizclear   (server, LF_HARNESS build only: forget this client's rules-quiz pass)
   node agent-box/harness.mjs dialogue [caption <#key>|shown]
   node agent-box/harness.mjs input <MenuAction>
@@ -2013,6 +2027,15 @@ function main(argv) {
       // chat [admin|global|local|ooc] <text...>
       const named = /^(admin|global|local|ooc)$/.test(rest[0] ?? "") && rest.length > 1;
       return printResult(sendCommand({ verb: "chat", channel: named ? rest[0] : undefined, text: rest.slice(named ? 1 : 0).join(" ") }, 10000));
+    }
+    if (cmd === "hurt" || cmd === "cash") {
+      if (rest[0] === "--help" || rest[0] === "-h") {
+        console.log(cmd === "hurt"
+          ? "usage: node agent-box/harness.mjs hurt <playerId> fall\n  Downs that player the way a fall does: a lethal hit with no instigator, so no downer is recorded.\n  Server side, behind the harness gate. Logs [LFDebug:AgentHarness] hurt <uid> fall."
+          : "usage: node agent-box/harness.mjs cash <playerId> <amount>\n  Gives that player <amount> cash (a positive whole number) through the wallet, no shop trip.\n  Server side, behind the harness gate. Logs [LFDebug:AgentHarness] cash <amount> given to <uid>.");
+        return;
+      }
+      return printResult(sendCommand(cmd === "hurt" ? { verb: "hurt", player: rest[0], kind: rest[1] } : { verb: "cash", player: rest[0], amount: rest[1] }, 10000));
     }
     if (cmd === "staffapprove") {
       return printResult(sendCommand({ verb: "staffapprove", uid: rest[0] }, 10000));
