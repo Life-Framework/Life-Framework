@@ -31,8 +31,9 @@ export function spanFor(extent, margin = MARGIN) {
 // socket on the building (doors, entries) or stands at the root, inside its box either way. Pure.
 export function boundsWithChildren(P, bounds, scale, children = []) {
   const s = scale || 1;
-  const min = bounds.min.map((v) => v * s);
-  const max = bounds.max.map((v) => v * s);
+  // No root box (its mesh draws nothing, see rootMeshDisabled): the box is the children's alone.
+  const min = bounds ? bounds.min.map((v) => v * s) : [Infinity, Infinity, Infinity];
+  const max = bounds ? bounds.max.map((v) => v * s) : [-Infinity, -Infinity, -Infinity];
   for (const c of children) {
     if (!c || c.isPrefabRoot || !c.bounds) continue;
     if (c.coordsText && /^0(\.0+)?\s+0(\.0+)?\s+0(\.0+)?$/.test(String(c.coordsText).trim())) continue;
@@ -45,7 +46,46 @@ export function boundsWithChildren(P, bounds, scale, children = []) {
     min[1] = Math.min(min[1], c.y + c.bounds.min[1] * (c.scale ?? 1));
     max[1] = Math.max(max[1], c.y + c.bounds.max[1] * (c.scale ?? 1));
   }
+  if (!bounds && !Number.isFinite(min[0])) return null; // nothing visible at all
   return { min: min.map((v) => v / s), max: max.map((v) => v / s) };
+}
+
+// True when the prefab's own MeshObject is switched off: the nearest block in the chain that sets `Enabled` says 0.
+// `texts` are the prefab's text then its parents', child first. A vanilla multi-part shed (ShedMetal_02_walls_base)
+// inherits the whole 31 m shed mesh with `Enabled 0` and draws its visible bay through a coordinate-less child
+// prefab, so the root's measured box is a ghost that made the shed 31 x 11 m instead of 16 x 11 m. Pure.
+export function rootMeshDisabled(texts = []) {
+  for (const text of texts) {
+    const head = /MeshObject\s+"\{[0-9A-Fa-f]{16}\}"\s*\{/.exec(text);
+    if (!head) continue;
+    let depth = 1;
+    let i = head.index + head[0].length;
+    const from = i;
+    for (; i < text.length && depth > 0; i++) {
+      if (text[i] === "{") depth++;
+      else if (text[i] === "}") depth--;
+    }
+    // Only the block's own lines count, not an `Enabled` inside a nested block.
+    const own = text.slice(from, i - 1).split(/\r?\n/);
+    let d = 0;
+    for (const line of own) {
+      const t = line.trim();
+      if (d === 0) {
+        const m = /^Enabled\s+(\d)\b/.exec(t);
+        if (m) return m[1] === "0";
+      }
+      if (t.endsWith("{")) d++;
+      else if (t === "}") d--;
+    }
+  }
+  return false;
+}
+
+// The box a prefab is sized by: the root's mesh when it draws, plus every child; when the root's mesh is off
+// (`rootMeshOff`), the children alone, falling back to the root's box when there are none. Pure.
+export function visibleBounds(P, bounds, scale, children, rootMeshOff = false) {
+  const grown = boundsWithChildren(P, rootMeshOff ? null : bounds, scale, children);
+  return grown ?? bounds;
 }
 
 // What the bounds say at one yaw: world extents along x and z, the footprint centre relative to the pivot

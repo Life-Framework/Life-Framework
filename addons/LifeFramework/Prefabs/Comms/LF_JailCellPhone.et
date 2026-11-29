@@ -1,0 +1,28 @@
+SCR_DestructibleBuildingEntity : "{B5963E922C972A4A}Prefabs/Structures/Infrastructure/Landlines/PhoneBooth_E/PhoneBooth_E_01.et" {
+ ID "4125F6AAAEE2E2C9"
+ components {
+  ActionsManagerComponent "{AA5C130CC3413DD9}" {
+   ActionContexts {
+    UserActionContext "{EB84F6F47AA2E8FD}" {
+     ContextName "LF_JailCellPhone"
+     Position PointInfo "{DD62285AAA70DC75}" {
+      Offset 0 1.1 0
+     }
+     Radius 1.2
+    }
+   }
+   additionalActions {
+    LF_JailCallCrewAction "{1A553DB4C8FDD47D}" {
+     ParentContextList {
+      "LF_JailCellPhone"
+     }
+     UIInfo UIInfo "{47D535A3160F665C}" {
+      Name "#LF-JailCall_Action"
+      Description "#LF-JailCall_Title"
+     }
+    }
+   }
+  }
+ }
+ scale 0.8
+}
