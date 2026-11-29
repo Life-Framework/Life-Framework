@@ -162,6 +162,12 @@
   builds "House Key [id]" / "Vehicle Key [id]" per item from the replicated identifier (`#LF-ItemName_HouseKeyOf`,
   `#LF-ItemName_VehicleKeyOf`); nothing writes the shared prefab `UIInfo` any more. A late joiner gets the identifier with
   the item. An unbound key shows the plain prefab name. No save change.
+- 🟡 **A house key can be held and passed with "Give item"** (#5314, WORLD `houses/key-give`): `HouseKeyItem.et`
+  holds the key in the MX991 fist pose the lockpick uses; the old gauze graph with `m_eAnimVariable LF_ITEM` had no
+  pose, so the take-in-hand never finished and "Give item" never saw a key. The receiver is a key holder of the
+  house at once and the giver is not (the identifier is an `RplProp` on the key). The key's name still reads
+  "House Key [id]": a house display name needs a catalogue field (follow-up). `VehicleKey.et` keeps the old
+  scaffold (follow-up). The hand-to-hand give between two players is a manual step.
 
 ### `LF_Hideout` — `Feature/Hideouts/` (verified 2026-10-11)
 - ✅ One building owned by one organization. Members unlock
