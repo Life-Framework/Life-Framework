@@ -124,12 +124,12 @@ The **cash van** is easier and smaller. It parks at three stops in town for 5 mi
 
 ## Jailbreak
 
-Breaking someone out takes **two breaching charges**.
+Breaking someone out takes **two breaching charges**, and only in the **escape phase** of a prison break. Before that the jail doors refuse a charge ("Not now. The plan is not set.").
 
 1. **Outer door.** Charge the jail's outer door. The fuse is **20 seconds**. The alarm rings and dispatch hears where.
 2. **Cells.** With the outer door open, charge the cell door (**15 seconds**). The cells cannot be charged while the outer door is still shut.
 
-When the cells blow, **every prisoner in the cell is free**: their sentence ends, and they are wanted for escaping custody. Whoever set the cell charge gets **+4 wanted** for the jailbreak. A prisoner cannot set a charge from inside. The doors seal themselves again after **10 minutes** (police can repair them sooner), and the jail cannot be charged again for **an hour** after a break.
+When the cells blow, **every prisoner in the cell escapes**: they keep the rest of their sentence and are wanted for escaping custody. Police can arrest an escapee and put them back in the cell. Whoever set the cell charge gets **+4 wanted** for the jailbreak. A prisoner cannot set a charge from inside. The doors seal themselves again after **10 minutes** (police can repair them sooner), and the jail cannot be charged again for **an hour** after a break.
 
 ## Hideouts
 

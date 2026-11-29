@@ -28,6 +28,7 @@ class LF_Test_Roadmap_Jailbreak : LF_Test
 
 		// Two layers (#4336): the outer door first, then the cells. Config fuses are 0 so a charge blows at once.
 		LF_JailBreak.ResetForTest();
+		LF_JailBreak.SetPhaseForTest(LF_EPrisonBreakPhase.ESCAPE);
 		LF_JailBreakConfig config = LF_JailBreakConfig.CreateDefault();
 		config.m_fOuterFuseSeconds = 0;
 		config.m_fCellFuseSeconds = 0;
@@ -159,6 +160,7 @@ class LF_Test_Roadmap_JailbreakWorld : LF_Test
 		// Two layers (#4336): an outer door of this test's own, so the town's placed gate does not decide the rule.
 		string outerId = "roadmap-jailbreak-e2e-outer";
 		LF_JailBreak.ResetForTest();
+		LF_JailBreak.SetPhaseForTest(LF_EPrisonBreakPhase.ESCAPE);
 		LF_JailBreakConfig config = LF_JailBreakConfig.CreateDefault();
 		config.m_fOuterFuseSeconds = 0;
 		config.m_fCellFuseSeconds = 0;

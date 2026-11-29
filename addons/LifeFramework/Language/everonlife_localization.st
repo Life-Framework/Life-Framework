@@ -9373,6 +9373,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "You can't set a charge from inside the cell."
      Comment "Toast: a serving prisoner tried to charge a jail door."
     }
+    CustomStringTableItem "{3C91A7E05B2D4F68}" {
+     Id "LF-JailBreak_NotNow"
+     Target_en_us "Not now. The plan is not set."
+     Comment "Toast and offer reason: a jail door can only be charged in the escape phase of a prison break."
+    }
     CustomStringTableItem "{A5E0EB1EBEB9C3DF}" {
      Id "LF-JailBreak_OuterFirst"
      Target_en_us "Blow the outer door first."
