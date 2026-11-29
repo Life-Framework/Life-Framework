@@ -32,7 +32,7 @@ reads the real values back from the layer (the north camp's way). The component 
 | Spot | x, z | Purpose | Component |
 |---|---|---|---|
 | Safe zone | centre 6340, 4777, radius 60 m | the `outpost-site` row, the `LF_Outposts.conf` default radius | `LF_OutpostComponent` id `south` |
-| Trader's table | 6339.5, 4772.5, facing SE | Marguerite sells smuggled goods and buys cartons under the barn's tarp roof | `LF_OutpostBuyer` rows (SO-4, SO-10) |
+| Trader's table | 6339.5, 4772.5, facing SE | Marcel sells smuggled goods and buys cartons under the barn's tarp roof | `LF_OutpostBuyer` rows (SO-4, SO-10) |
 | Quartermaster's crate | 6335.5, 4775.5, facing SE | the `south` stock table: radio, M9, AKS-74U, M16A2 | `LF_OutpostStockComponent` |
 | Guard post, north | 6341, 4796.5, facing N | watches the hill road and the track mouth | `LF_Outpost_GuardGate1` (SO-4) |
 | Guard post, south | 6350, 4762, facing SE | watches the lane and the slope to the bay | `LF_Outpost_GuardGate2` (SO-4) |

@@ -1036,7 +1036,7 @@
    {
     "id": "trader-table",
     "name": "The trader's table",
-    "purpose": "Marguerite sells smuggled goods and buys cartons here (contraband buyer); a trestle table under the barn's tarp roof, facing the yard",
+    "purpose": "Marcel sells smuggled goods and buys cartons here (contraband buyer); a trestle table under the barn's tarp roof, facing the yard",
     "x": 6339.5,
     "z": 4772.5,
     "faces": "SE",
