@@ -5589,6 +5589,11 @@ StringTable {
      Target_en_us "Sack loaded (%1). When all are in, drive to the Meaux post office, marked on your map."
      Comment "Toast after a sack is loaded: names the destination office (pack override of the core row)."
     }
+    CustomStringTableItem "{4E0580F1B20B89CD}" {
+     Id "LF-PrisonBreakOutcome_Title"
+     Target_en_us "Station jail"
+     Comment "Everon names the jail in the prison-break outcome notice (#5321); overrides the core row."
+    }
     CustomStringTableItem "{349723BC9C46DF3D}" {
      Id "LF-Process_SmeltIronBar"
      Target_en_us "Smelt iron (2 nuggets and 1 coal make a bar)"
