@@ -144,6 +144,10 @@ class LF_HideoutState : Managed
 	//! (LF_Places "org_base", #2504); "" = none registered.
 	string m_sBaseOrgId;
 
+	//! Runtime only, never saved: the perk the base site's door offers (#5291, the door attribute; layer
+	//! data, set again by every world's doors). NONE for a site no door marked as a base.
+	LF_EHideoutPerk m_ePerk;
+
 	//------------------------------------------------------------------------------------------------
 	void ResetHeldGround()
 	{
@@ -177,6 +181,10 @@ class LF_Hideout
 	//! door with the "organization hideout" attribute registers here under its own hideout id, so a
 	//! world can place any number of base sites. The first of them is still "primary" above.
 	static const string PLACE_KIND_BASE_DOOR = "HideoutBaseDoor";
+
+	//! Base leases one organization may hold at once (#5291, decision D4: two hideouts per gang). A third
+	//! is refused. Captured sites (#2816) never count against it.
+	static const int MAX_BASE_LEASES = 2;	// lf-fixed: D4 design rule, not a balance knob
 
 	//! A door a member opened is relocked once no member stands this close to it (checked every sweep).
 	static const float RELOCK_RADIUS_M = 40;	// lf-fixed: door safety radius, not a balance knob
@@ -306,9 +314,10 @@ class LF_Hideout
 	//------------------------------------------------------------------------------------------------
 	//! Marks a door as a base site the desk leases (#3408): its door component calls this for a door
 	//! with the "organization hideout" attribute. The first marked door is also the "primary" place
-	//! contraband starts from; a later one takes no error for it.
+	//! contraband starts from; a later one takes no error for it. `perk` is the door's perk attribute
+	//! (#5291), kept on the site for LF_HideoutRegistry and never saved.
 	//! \return true when the door is a base site.
-	static bool MarkBaseDoor(string hideoutId, IEntity door)
+	static bool MarkBaseDoor(string hideoutId, IEntity door, LF_EHideoutPerk perk = LF_EHideoutPerk.NONE)
 	{
 		if (hideoutId.IsEmpty() || !door)
 		{
@@ -320,9 +329,24 @@ class LF_Hideout
 			return false;
 
 		LF_Places.Claim(PLACE_KIND_ORG_HIDEOUT, PLACE_ID_ORG_HIDEOUT, door);
-		Ensure(hideoutId);
-		LF_Debug.Log("Hideout", string.Format("base site hideout=%1", hideoutId));
+		LF_HideoutState state = Ensure(hideoutId);
+		state.m_ePerk = perk;
+		LF_Debug.Log("Hideout", string.Format("base site hideout=%1 perk=%2", hideoutId, typename.EnumToString(LF_EHideoutPerk, perk)));
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The perk a base site offers (#5291): NONE when no door marks the site as a base in LF_Places.
+	static LF_EHideoutPerk PerkOf(string hideoutId)
+	{
+		if (hideoutId.IsEmpty() || !LF_Places.Find(PLACE_KIND_BASE_DOOR, hideoutId))
+			return LF_EHideoutPerk.NONE;
+
+		LF_HideoutState state = Find(hideoutId);
+		if (!state)
+			return LF_EHideoutPerk.NONE;
+
+		return state.m_ePerk;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -433,8 +457,8 @@ class LF_Hideout
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Leases a free site to an organization as its base (the desk lease). An organization holds one
-	//! base: a second is refused. Captured sites (HandOver) do not count against that.
+	//! Leases a free site to an organization as its base (the desk lease). An organization holds up to
+	//! MAX_BASE_LEASES bases (#5291): one more is refused. Captured sites (HandOver) do not count against that.
 	static bool Assign(string hideoutId, string organizationId)
 	{
 		return AssignAs(hideoutId, organizationId, LF_EHideoutTenancy.BASE);
@@ -462,12 +486,13 @@ class LF_Hideout
 			return false;
 		}
 
-		if (tenancy == LF_EHideoutTenancy.BASE)
+		// Two base leases per gang (#5291, D4); a site the organization already leases is no new one.
+		if (tenancy == LF_EHideoutTenancy.BASE && GetOwner(hideoutId) != organizationId)
 		{
-			string ownedHideout = HideoutOf(organizationId);
-			if (!ownedHideout.IsEmpty() && ownedHideout != hideoutId)
+			array<string> bases = {};
+			if (BaseLeasesOf(organizationId, bases) >= MAX_BASE_LEASES)
 			{
-				Refuse("assign refused: organization already owns a hideout");
+				Refuse(string.Format("assign refused: organization already leases %1 hideouts, the cap", MAX_BASE_LEASES));
 				return false;
 			}
 		}
@@ -483,13 +508,16 @@ class LF_Hideout
 			state.m_iLastActive = System.GetUnixTime();
 
 		// A lease the organization already holds keeps its kind; only a new lease takes the one asked for.
-		if (state.m_sOrganizationId != organizationId)
+		bool newLease = state.m_sOrganizationId != organizationId;
+		if (newLease)
 			state.m_eTenancy = tenancy;
 
 		state.m_sOrganizationId = organizationId;
 		PushLock(state);
 		LF_Debug.Log("Hideout", string.Format("assigned hideout=%1 org=%2 tenancy=%3", hideoutId, organizationId, typename.EnumToString(LF_EHideoutTenancy, state.m_eTenancy)));
 		LF_EventBus.Publish(LF_OnHideoutLeaseChanged.Create(hideoutId, organizationId, true));	// #2834: an open ledger refreshes
+		if (newLease)
+			LF_EventBus.Publish(LF_OnHideoutLeased.Create(hideoutId, organizationId));	// #5291: the HO perks subscribe
 		return true;
 	}
 
@@ -517,7 +545,11 @@ class LF_Hideout
 		state.ResetHeldGround();
 		PushLock(state);
 		LF_Debug.Info("Hideout", string.Format("released hideout=%1 org=%2 reason=%3", hideoutId, organizationId, reason));
+
+		// The organization's other base lease (#5291, two per gang) takes the org_base place this one gave up.
+		PushLock(Find(OrgBaseSiteOf(organizationId)));
 		LF_EventBus.Publish(LF_OnHideoutLeaseChanged.Create(hideoutId, organizationId, false));	// #2834: an open ledger refreshes
+		LF_EventBus.Publish(LF_OnHideoutReleased.Create(hideoutId, organizationId, reason));	// #5291: the HO perks subscribe
 		return true;
 	}
 
@@ -525,7 +557,7 @@ class LF_Hideout
 	//! Hands a site to another organization (server; a contested-site capture, #2680): the old lease
 	//! is released with `reason` (its held ground goes with it), the new organization leases the site
 	//! and its held ground starts at zero. The site is held as CAPTURED (#2816): it never counts against
-	//! the one-lease limit, so an organization with a base captures any number of sites. Checked before
+	//! the base-lease cap (MAX_BASE_LEASES), so an organization with a base captures any number of sites. Checked before
 	//! anything changes, so a refusal leaves the old lease standing: the new organization must exist
 	//! and the hideout system must be on.
 	//! \return False when refused (GetLastRefusal says why).
@@ -1461,7 +1493,8 @@ class LF_Hideout
 	//! A leased hideout is its organization's base for placement (#2504): the door is registered in
 	//! LF_Places as "org_base" under the organization id, and the place goes when the lease does. Runs
 	//! from PushLock, so every lease change, load and door bind keeps it right, and is idempotent.
-	//! Server only. An organization that leases a second site takes its base over (last lease wins).
+	//! Server only. An organization with two base leases (#5291) keeps the place on its first base with a
+	//! door (OrgBaseSiteOf: the primary, else the lowest id), so a restart puts it back on the same site.
 	protected static void SyncOrgBase(notnull LF_HideoutState state, notnull IEntity door)
 	{
 		if (!Replication.IsServer())
@@ -1488,6 +1521,16 @@ class LF_Hideout
 		if (state.m_sOrganizationId.IsEmpty() || state.m_eTenancy == LF_EHideoutTenancy.CAPTURED)
 			return;
 
+		// The organization's other base (#5291) does not hold the place: it gives it up if a load gave it.
+		if (OrgBaseSiteOf(state.m_sOrganizationId) != state.m_sHideoutId)
+		{
+			if (LF_Places.Find(baseKind, state.m_sOrganizationId) == door)
+				LF_Places.Unregister(baseKind, state.m_sOrganizationId);
+
+			state.m_sBaseOrgId = "";
+			return;
+		}
+
 		// Checked against the registry, not m_sBaseOrgId alone: a load registers every lease as a base, so
 		// a captured door can take the place from the real base before the "tenancy" payload says which is
 		// which, leaving the base's m_sBaseOrgId stale (#2816 review). The resync then re-registers it.
@@ -1500,7 +1543,7 @@ class LF_Hideout
 
 		if (held)
 		{
-			LF_Debug.Info("Hideout", string.Format("base of org=%1 moves to hideout=%2: the last lease wins", state.m_sOrganizationId, state.m_sHideoutId));
+			LF_Debug.Info("Hideout", string.Format("base of org=%1 moves to hideout=%2: its first base", state.m_sOrganizationId, state.m_sHideoutId));
 			LF_Places.Unregister(baseKind, state.m_sOrganizationId);
 		}
 
@@ -1509,19 +1552,60 @@ class LF_Hideout
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The organization's base lease (the one-lease limit, #2816): captured sites do not count.
+	//! The organization's first base lease (#2816: captured sites do not count): of its base leases
+	//! (BaseLeasesOf) the primary, else the lowest id, so it is the same live and after a restart. "" for none.
 	protected static string HideoutOf(string organizationId)
 	{
-		if (!s_mHideouts || organizationId.IsEmpty())
+		array<string> leases = {};
+		if (BaseLeasesOf(organizationId, leases) == 0)
 			return "";
 
+		return leases[0];
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Every base lease of an organization (#5291, at most MAX_BASE_LEASES): the primary first, then by id.
+	//! Captured sites are not bases.
+	//! \return how many were added to into.
+	protected static int BaseLeasesOf(string organizationId, notnull array<string> into)
+	{
+		if (!s_mHideouts || organizationId.IsEmpty())
+			return 0;
+
+		array<string> ids = {};
 		foreach (string hideoutId, LF_HideoutState state : s_mHideouts)
 		{
-			if (!state || state.m_eTenancy == LF_EHideoutTenancy.CAPTURED)
-				continue;
+			if (state && state.m_eTenancy != LF_EHideoutTenancy.CAPTURED && state.m_sOrganizationId == organizationId)
+				ids.Insert(hideoutId);
+		}
 
-			if (state.m_sOrganizationId == organizationId)
-				return state.m_sHideoutId;
+		ids.Sort();
+		int at = ids.Find(OrgHideoutId());
+		if (at > 0)
+		{
+			ids.Remove(at);
+			ids.InsertAt(OrgHideoutId(), 0);
+		}
+
+		foreach (string id : ids)
+		{
+			into.Insert(id);
+		}
+
+		return ids.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The base lease of an organization whose door holds its org_base place (#5291): its first base
+	//! lease with a placed door. "" when none of its bases has a door.
+	protected static string OrgBaseSiteOf(string organizationId)
+	{
+		array<string> leases = {};
+		BaseLeasesOf(organizationId, leases);
+		foreach (string id : leases)
+		{
+			if (LF_Places.Find(PLACE_KIND_DOOR, id))
+				return id;
 		}
 
 		return "";

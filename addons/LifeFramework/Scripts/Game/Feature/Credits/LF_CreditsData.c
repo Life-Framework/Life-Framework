@@ -137,14 +137,15 @@ class LF_CreditsData
 		rows.Insert("R|#LF-Credits_211|");
 		rows.Insert("R|#LF-Credits_212|");
 		rows.Insert("R|#LF-Credits_213|");
-		rows.Insert("H|#LF-Credits_214|");
-		rows.Insert("R|#LF-Credits_215|");
+		rows.Insert("R|#LF-Credits_214|");
+		rows.Insert("H|#LF-Credits_215|");
 		rows.Insert("R|#LF-Credits_216|");
-		rows.Insert("H|#LF-Credits_217|");
-		rows.Insert("R|#LF-Credits_218|");
+		rows.Insert("R|#LF-Credits_217|");
+		rows.Insert("H|#LF-Credits_218|");
 		rows.Insert("R|#LF-Credits_219|");
 		rows.Insert("R|#LF-Credits_220|");
 		rows.Insert("R|#LF-Credits_221|");
+		rows.Insert("R|#LF-Credits_222|");
 		return rows;
 	}
 }

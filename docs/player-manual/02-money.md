@@ -38,7 +38,7 @@ Prices are the ones the alpha server charges. Full shop lists are in [Shops](05-
 | Shirt | $25 to $30 |
 | Trousers | $35 to $170 |
 | Jacket | $30 to $250 |
-| Fishing rod, bait tin | $60, $30 |
+| Fishing rod, bait tin | $30, $5 |
 | Shovel, axe, pickaxe | $45, $120, $150 |
 | Repair kit | $80 to $90 |
 | Handset radio | $250 |
