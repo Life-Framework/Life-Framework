@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{B7C40E5A92D3F168}Configs/Vehicles/LF_VehiclePrices_Everon1989/LF_Hangar_Everon1989.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

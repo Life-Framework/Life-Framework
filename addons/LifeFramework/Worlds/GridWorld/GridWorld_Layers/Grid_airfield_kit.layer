@@ -1,0 +1,93 @@
+// Grid cell c23r3 for airfield-kit: written by tools\cli grid place (docs/architecture/world-zones.md). Debug zone: low look bar.
+SCR_DestructibleEntity Grid_airfield_kit_Fence_1 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 299 0 59
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_2 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 303.4 0 59
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_3 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 307.8 0 59
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_4 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 312.2 0 59
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_5 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 316.6 0 59
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_6 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 321 0 59
+ angleY 270
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_7 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 321 0 64
+ angleY 270
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_8 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 321 0 69
+ angleY 180
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_9 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 316.6 0 69
+ angleY 180
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_10 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 312.2 0 69
+ angleY 180
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_11 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 307.8 0 69
+ angleY 180
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_12 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 303.4 0 69
+ angleY 180
+}
+SCR_DestructibleEntity Grid_airfield_kit_Fence_13 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 299 0 69
+ angleY 90
+}
+GenericEntity Grid_airfield_kit_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:airfield-kit"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 298.2 0.505 59.6
+ angleY -90
+}
+GenericEntity Grid_airfield_kit_Spawn {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "GridCell"
+   m_sId "airfield-kit"
+  }
+ }
+ coords 298.3 0 61.5
+ angleY 90
+}
+GenericEntity AirfieldKit_FlightDesk : "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et" {
+ coords 316.374 0.001 62.851
+ angleY -90
+}
+GenericEntity AirfieldKit_FlightDeskChair : "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et" {
+ coords 314.612 0.011 61.996
+ angleY 90
+}
+GenericEntity AirfieldKit_OfficeTable : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 316.001 0 66.498
+ angleY -90
+}
+GenericEntity AirfieldKit_OfficeChair : "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et" {
+ coords 314.612 0.01 66.496
+ angleY 90
+}
+GenericEntity AirfieldKit_PriceBoard : "{40B1E5FC57371D5E}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V1.et" {
+ coords 319.491 0.001 64.19
+ angleY -90
+}
+GenericEntity AirfieldKit_Windsock : "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et" {
+ coords 304 0 68.713
+}
