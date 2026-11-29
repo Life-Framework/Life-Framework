@@ -1,4 +1,4 @@
-// red-proof: pending the batched `test --no-build --red` run.
+// red-proof: observed 2026-11-29 `tools/cli test --no-build --red LF_Test_HideoutLeaseBoardRent,LF_Test_HideoutLeaseBoardPaper`: RED PROOF OK; with the first Give up press skipped it fails "a second press inside the window gives up" and "the ask is used up: the next press asks again". Green with `--only`.
 //! The lease board's paper and the Give up confirm (#5408). "Give up the lease" asks first: the first
 //! press ends nothing, a second press of the same character for the same hideout within the confirm
 //! window does, and a late second press only asks again. The lease paper prints the holder, the hours
