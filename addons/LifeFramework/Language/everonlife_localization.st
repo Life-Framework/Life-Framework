@@ -8125,13 +8125,18 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{789397BC8951C455}" {
      Id "LF-HideoutLease_PaperGiveUp"
-     Target_en_us "The holder may give up the lease at this board. Rent already paid is not returned."
+     Target_en_us "The holder may give up the lease at this board. Rent already paid is not returned, and rent still owed is taken with the gang's next lease."
      Comment "Lease paper term: giving up."
     }
     CustomStringTableItem "{00270074DCA63720}" {
      Id "LF-HideoutLease_PaperHolder"
      Target_en_us "Held by: %1"
      Comment "Lease paper: %1 is the holding gang's name."
+    }
+    CustomStringTableItem "{948BB6D493F82293}" {
+     Id "LF-HideoutLease_PaperNextCharge"
+     Target_en_us "The next charge is in %1 hours."
+     Comment "Lease paper while rent is owed: %1 whole hours to the next rent charge."
     }
     CustomStringTableItem "{474F78F4C303B2E4}" {
      Id "LF-HideoutLease_PaperNothingOwed"
@@ -8190,8 +8195,13 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{2B0DA4A1705B9646}" {
      Id "LF-HideoutRent_Unpaid"
-     Target_en_us "Hideout rent unpaid: the gang owes %1 (%2 of %3 days). Put money in the fund before the next sweep, or the lease ends."
+     Target_en_us "Hideout rent unpaid: the gang owes %1 (%2 of %3 days). The next charge takes it from the fund; at %3 days owed the lease ends."
      Comment "Toast to online gang members (#5408): %1 the money owed, %2 the days owed, %3 the days that end the lease."
+    }
+    CustomStringTableItem "{5D4B7257417D7B28}" {
+     Id "LF-HideoutRent_UnpaidPart"
+     Target_en_us "Hideout rent short: %4 taken from the gang fund, %1 still owed (%2 of %3 days). At %3 days owed the lease ends."
+     Comment "Toast to online gang members (#5408): the fund paid part; %1 still owed, %2 days owed, %3 the days that end the lease, %4 taken."
     }
     CustomStringTableItem "{E33FDD3D631C2068}" {
      Id "LF-HideoutStash_Desc"

@@ -29,6 +29,7 @@ class LF_Test_HideoutLeaseBoardPaper : LF_Test
 	//------------------------------------------------------------------------------------------------
 	protected void Confirm(LF_TestContext ctx)
 	{
+		ctx.False(LF_HideoutLeaseBoard.MayGiveUp(CHARACTER, SITE), "a character with no gang holding the lease is never asked");
 		int window = LF_HideoutLeaseBoard.CONFIRM_SECONDS;
 		// RedProof(): the first press is skipped, so the second one is only an ask and fails below.
 		if (!RedProof())

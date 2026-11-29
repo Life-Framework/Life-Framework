@@ -72,7 +72,13 @@ class LF_HideoutLeaseBoard
 		if (!LF_OrgHideoutLease.Lease(characterId, hideoutId))
 		{
 			LF_Debug.Info(FEATURE, string.Format("board lease refused hideout=%1 character=%2", hideoutId, characterId));
-			LF_Utils.NotifyEntity(user, "#LF-HideoutLease_LeaseRefused", TITLE, TOAST_SECONDS, LF_OrgConfig.HideoutRentPerDay().ToString());
+			// The amount the fund must hold: the first day plus any days an earlier lease left owed.
+			int cost = LF_OrgConfig.HideoutRentPerDay();
+			LF_Organization org = LF_OrganizationManager.GetByCharacter(characterId);
+			if (org)
+				cost = LF_HideoutRent.LeaseCost(org.GetId());
+
+			LF_Utils.NotifyEntity(user, "#LF-HideoutLease_LeaseRefused", TITLE, TOAST_SECONDS, cost.ToString());
 			return false;
 		}
 
@@ -96,6 +102,13 @@ class LF_HideoutLeaseBoard
 		if (now <= 0)
 			now = System.GetUnixTime();
 
+		// Only a holder who may give it up is asked; anyone else is refused at once and leaves no ask behind.
+		if (!MayGiveUp(characterId, hideoutId))
+		{
+			LF_Utils.NotifyEntity(user, "#LF-HideoutLease_GiveUpRefused", TITLE, TOAST_SECONDS);
+			return false;
+		}
+
 		if (!ConfirmGiveUp(characterId, hideoutId, now))
 		{
 			LF_Debug.Info(FEATURE, string.Format("give up asked hideout=%1 character=%2; waiting for the second press", hideoutId, characterId));
@@ -111,6 +124,18 @@ class LF_HideoutLeaseBoard
 
 		LF_Utils.NotifyEntity(user, "#LF-HideoutLease_GivenUp", TITLE, TOAST_SECONDS);
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The checks LF_OrgHideoutLease.Release makes, without releasing: the character's organization
+	//! holds this lease and their rank may buy.
+	static bool MayGiveUp(string characterId, string hideoutId)
+	{
+		LF_Organization org = LF_OrganizationManager.GetByCharacter(characterId);
+		if (!org || !org.Allows(characterId, LF_EOrganizationPermission.BUY_UPGRADE))
+			return false;
+
+		return LF_OrgHideoutLease.StateFor(org.GetId(), hideoutId) == LF_EOrgLease.OURS;
 	}
 
 	//------------------------------------------------------------------------------------------------

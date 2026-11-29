@@ -319,7 +319,10 @@
   (`LF_HideoutLeaseBoard.ConfirmGiveUp`). Unpaid rent is a debt: each due sweep owes today's day plus the
   days owed and takes as many whole days as the fund holds, oldest first (`rent paid ... days=N` /
   `rent unpaid ... owed=N of M days`), so emptying the fund before every other sweep no longer halves the
-  rent; two days owed still release the hideout. Every charge, short day and eviction toasts the online
+  rent; two days owed still release the hideout. Days still owed when a lease ends (rent eviction, given
+  up, captured) stay with the gang in a saved `debt|<orgId>` row of the `hideout_rent` section; its next lease
+  costs the first day plus those days (`LF_HideoutRent.LeaseCost`) and settles them, so an eviction cannot
+  be followed by a one-day re-lease. Every charge, short day and eviction toasts the online
   members (`LF_HideoutRentNotices`, `#LF-HideoutRent_*`) and repaints their gang ledger
   (`SCR_ChimeraCharacter.LF_RefreshOrganizationLedger`). Test `hideouts/lease-board-paper` (LOGIC) and the
   debt rows of `hideouts/lease-board-rent`.

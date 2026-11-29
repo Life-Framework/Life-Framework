@@ -13,6 +13,12 @@ class LF_HideoutLeasePaper
 	protected static ref LF_UIScreen s_Screen;
 
 	//------------------------------------------------------------------------------------------------
+	static void ResetStatics()
+	{
+		s_Screen = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The paper's parts, top to bottom.
 	static array<ref LF_UIPart> BuildParts(notnull LF_HideoutLeaseTerms terms)
 	{
@@ -24,11 +30,17 @@ class LF_HideoutLeasePaper
 		if (terms.IsHeld())
 		{
 			parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "LeaseHolder", WidgetManager.Translate("#LF-HideoutLease_PaperHolder", terms.m_sHolderName)));
-			parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "LeasePaid", WidgetManager.Translate("#LF-HideoutLease_PaperPaid", terms.m_iHoursPaid)));
+			// While days are owed the clock only counts to the next charge: nothing is paid for.
 			if (terms.m_iOwedDays > 0)
+			{
 				parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "LeaseOwed", WidgetManager.Translate("#LF-HideoutLease_PaperOwed", LF_MoneyFormat.FormatMoney(terms.m_iOwedDays * terms.m_iRentPerDay), terms.m_iOwedDays, terms.m_iOwedLimit)));
+				parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "LeasePaid", WidgetManager.Translate("#LF-HideoutLease_PaperNextCharge", terms.m_iHoursPaid)));
+			}
 			else
+			{
+				parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "LeasePaid", WidgetManager.Translate("#LF-HideoutLease_PaperPaid", terms.m_iHoursPaid)));
 				parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "LeaseOwed", "#LF-HideoutLease_PaperNothingOwed"));
+			}
 		}
 		else
 		{
@@ -78,6 +90,21 @@ class LF_HideoutLeasePaper
 
 		s_Screen.Close();
 		s_Screen = null;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! World-end reset of LF_HideoutLeasePaper's statics (LF_StaticReset finds it by reflection).
+class LF_HideoutLeasePaper_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_HideoutLeasePaper";
+	}
+
+	override void Apply()
+	{
+		LF_HideoutLeasePaper.ResetStatics();
 	}
 }
 

@@ -11,6 +11,7 @@ class LF_HideoutRentNotices
 	static const string TITLE = "#LF-HideoutLease_Title";
 	static const string KEY_PAID = "#LF-HideoutRent_Paid";
 	static const string KEY_UNPAID = "#LF-HideoutRent_Unpaid";
+	static const string KEY_UNPAID_PART = "#LF-HideoutRent_UnpaidPart";
 	static const string KEY_EVICTED = "#LF-HideoutRent_Evicted";
 	static const float MEMBER_SECONDS = 10.0;	// lf-fixed: a rent notice stays long enough to read once
 
@@ -62,7 +63,12 @@ class LF_HideoutRentNotices
 		if (!org)
 			return;
 
-		Raise(org, KEY_UNPAID, Pack(LF_MoneyFormat.FormatMoney(owedAmount), owedDays.ToString(), limit.ToString(), LF_MoneyFormat.FormatMoney(taken)), LF_ENotificationType.WARNING);
+		// %4 is what this sweep did take: a fund that paid the oldest owed day but not today's.
+		string key = KEY_UNPAID;
+		if (taken > 0)
+			key = KEY_UNPAID_PART;
+
+		Raise(org, key, Pack(LF_MoneyFormat.FormatMoney(owedAmount), owedDays.ToString(), limit.ToString(), LF_MoneyFormat.FormatMoney(taken)), LF_ENotificationType.WARNING);
 	}
 
 	//------------------------------------------------------------------------------------------------

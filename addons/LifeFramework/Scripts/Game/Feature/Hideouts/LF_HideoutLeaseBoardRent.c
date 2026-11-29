@@ -52,6 +52,8 @@ class LF_HideoutRent
 	static const string REASON_RENT = "rent";
 	static const int DAY_SECONDS = 86400;	// lf-fixed: seconds in a day
 	static const int SWEEP_MS = 300000;	// lf-fixed: sweep period of the rent check, not a balance knob
+	//! Key prefix of a row that holds the days an eviction left owed by a gang (DebtKey).
+	static const string DEBT_PREFIX = "debt|";
 
 	protected static ref map<string, ref LF_HideoutRentState> s_mRent;
 	protected static bool s_bScheduled;
@@ -83,29 +85,68 @@ class LF_HideoutRent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: takes the first day's rent from the fund before a lease is signed.
-	//! \return The amount taken (0 when rent is off), or -1 when the fund is short (nothing is taken).
-	static int TakeFirstDay(notnull LF_Organization org, string hideoutId)
+	//! The rent-table key of the days an eviction left owed by `orgId` (#5408). Such a row names no
+	//! hideout; the sweep keeps it and the gang's next lease collects it.
+	static string DebtKey(string orgId)
+	{
+		return DEBT_PREFIX + orgId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Days of rent an eviction left owed by `orgId`, 0 when none.
+	static int CarriedDays(string orgId)
+	{
+		LF_HideoutRentState debt = Find(DebtKey(orgId));
+		if (!debt)
+			return 0;
+
+		return LF_Utils.MaxInt(0, debt.m_iUnpaidDays);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! What a new lease costs `orgId` now: the first day plus any days an eviction left owed.
+	static int LeaseCost(string orgId)
 	{
 		int rent = LF_OrgConfig.HideoutRentPerDay();
 		if (rent <= 0)
 			return 0;
 
-		if (!org.Debit(rent))
+		return rent * (1 + CarriedDays(orgId));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: takes the first day's rent, and any days an eviction left owed, from the fund before a
+	//! lease is signed. The owed days stay on the books until Start settles them, so a lease refused
+	//! after the charge (which credits the amount back) keeps the debt.
+	//! \return The amount taken (0 when rent is off), or -1 when the fund is short (nothing is taken).
+	static int TakeFirstDay(notnull LF_Organization org, string hideoutId)
+	{
+		int cost = LeaseCost(org.GetId());
+		if (cost <= 0)
+			return 0;
+
+		if (!org.Debit(cost))
 		{
-			LF_Debug.Info(FEATURE, string.Format("lease refused: fund %1 of %2 is short of the first day's rent %3 for %4", org.GetFund(), org.GetId(), rent, hideoutId));
+			LF_Debug.Info(FEATURE, string.Format("lease refused: fund %1 of %2 is short of the first day's rent and owed days, %3, for %4", org.GetFund(), org.GetId(), cost, hideoutId));
 			return -1;
 		}
 
-		return rent;
+		return cost;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: the lease is signed and the first day is paid; the next rent is due a day after `now`.
-	static void Start(string hideoutId, string orgId, int now)
+	//! \param settlesDebt The lease paid the days an eviction left owed (TakeFirstDay): clear them.
+	static void Start(string hideoutId, string orgId, int now, bool settlesDebt = false)
 	{
 		if (hideoutId.IsEmpty() || orgId.IsEmpty())
 			return;
+
+		if (settlesDebt && s_mRent && s_mRent.Contains(DebtKey(orgId)))
+		{
+			LF_Debug.Info(FEATURE, string.Format("owed rent of %1 settled by the new lease of %2", orgId, hideoutId));
+			s_mRent.Remove(DebtKey(orgId));
+		}
 
 		LF_HideoutRentState state = new LF_HideoutRentState();
 		state.m_sHideoutId = hideoutId;
@@ -141,12 +182,30 @@ class LF_HideoutRent
 		int limit = LF_OrgConfig.HideoutRentUnpaidDays();
 		array<string> gone = {};
 		array<string> evicted = {};
+		array<string> carriedOrgs = {};
+		array<int> carriedDays = {};
 		foreach (string hideoutId, LF_HideoutRentState state : s_mRent)
 		{
+			// Owed days an eviction left: kept for the gang's next lease, dropped with the gang.
+			if (hideoutId.StartsWith(DEBT_PREFIX))
+			{
+				if (!state || !LF_OrganizationManager.Get(state.m_sOrgId))
+					gone.Insert(hideoutId);
+
+				continue;
+			}
+
 			// A lease that ended, or a site now held as captured ground (which pays no rent), drops its row.
 			if (!state || LF_Hideout.GetOwner(hideoutId) != state.m_sOrgId || LF_Hideout.IsCaptured(hideoutId))
 			{
 				gone.Insert(hideoutId);
+				// A lease given up or lost with days owed keeps the debt for the gang's next lease.
+				if (state && state.m_iUnpaidDays > 0 && LF_OrganizationManager.Get(state.m_sOrgId))
+				{
+					carriedOrgs.Insert(state.m_sOrgId);
+					carriedDays.Insert(state.m_iUnpaidDays);
+				}
+
 				continue;
 			}
 
@@ -181,7 +240,9 @@ class LF_HideoutRent
 			if (state.m_iUnpaidDays == 0)
 			{
 				LF_Debug.Info(FEATURE, string.Format("rent paid hideout=%1 org=%2 amount=%3 days=%4 fund=%5", hideoutId, org.GetId(), taken, paidDays, org.GetFund()));
-				LF_HideoutRentNotices.Paid(org, taken);
+				// Rent switched off (0) takes nothing: no daily "$0 paid" notice.
+				if (taken > 0)
+					LF_HideoutRentNotices.Paid(org, taken);
 				continue;
 			}
 
@@ -200,6 +261,12 @@ class LF_HideoutRent
 			s_mRent.Remove(goneId);
 		}
 
+		for (int i = 0; i < carriedOrgs.Count(); i++)
+		{
+			LF_Debug.Info(FEATURE, string.Format("lease of %1 ended with %2 days owed; the gang's next lease collects them", carriedOrgs[i], carriedDays[i]));
+			CarryDebt(carriedOrgs[i], carriedDays[i]);
+		}
+
 		int released;
 		foreach (string evictedId : evicted)
 		{
@@ -212,11 +279,34 @@ class LF_HideoutRent
 			if (!lost)
 				continue;
 
-			LF_Debug.Warn(FEATURE, string.Format("rent eviction hideout=%1 org=%2 with %3 days owed", evictedId, lost.m_sOrgId, lost.m_iUnpaidDays));
+			LF_Debug.Warn(FEATURE, string.Format("rent eviction hideout=%1 org=%2 with %3 days owed; the gang's next lease collects them", evictedId, lost.m_sOrgId, lost.m_iUnpaidDays));
+			CarryDebt(lost.m_sOrgId, lost.m_iUnpaidDays);
 			LF_HideoutRentNotices.Evicted(LF_OrganizationManager.Get(lost.m_sOrgId));
 		}
 
 		return released;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: adds `days` owed to the gang's carried debt, so a lease lost to rent cannot be taken again
+	//! for one day's rent (#5408 review). Saved with the rent rows.
+	protected static void CarryDebt(string orgId, int days)
+	{
+		if (orgId.IsEmpty() || days <= 0)
+			return;
+
+		string key = DebtKey(orgId);
+		LF_HideoutRentState debt = Rent().Get(key);
+		if (!debt)
+		{
+			debt = new LF_HideoutRentState();
+			debt.m_sHideoutId = key;
+			debt.m_sOrgId = orgId;
+			debt.m_iPaidUntil = 0;
+			Rent().Set(key, debt);
+		}
+
+		debt.m_iUnpaidDays = debt.m_iUnpaidDays + days;
 	}
 
 	//------------------------------------------------------------------------------------------------

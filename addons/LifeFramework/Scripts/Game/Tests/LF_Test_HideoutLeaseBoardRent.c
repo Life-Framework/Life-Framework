@@ -1,4 +1,4 @@
-// red-proof: observed 2026-11-29 `tools/cli test --no-build --red LF_Test_HideoutLeaseBoardRent,LF_Test_HideoutLeaseBoardRentSave`: RED PROOF OK; with the sweeps skipped hideouts/lease-board-rent fails "the sweep 24 h later takes the second day" through "a lease given up pays no more rent". Before #5293 the lease took nothing ("the lease takes the first day: $700 left" fails). Green with `--only`. #5408: the debt rows re-proven the same way (`--red LF_Test_HideoutLeaseBoardRent,LF_Test_HideoutLeaseBoardPaper`, RED PROOF OK, "the members hear the lease ended" among the failures); under #5293's rule a fund of one day cleared the count, so "today's day stays owed" and "skipping every other day ... ends the lease" would fail on that code (read from the rule, not run).
+// red-proof: observed 2026-11-29 `tools/cli test --no-build --red LF_Test_HideoutLeaseBoardRent,LF_Test_HideoutLeaseBoardRentSave`: RED PROOF OK; with the sweeps skipped hideouts/lease-board-rent fails "the sweep 24 h later takes the second day" through "a lease given up pays no more rent". Before #5293 the lease took nothing ("the lease takes the first day: $700 left" fails). Green with `--only`. #5408: the debt rows re-proven the same way (`--red LF_Test_HideoutLeaseBoardRent,LF_Test_HideoutLeaseBoardPaper`, RED PROOF OK, "the members hear the lease ended" among the failures); under #5293's rule a fund of one day cleared the count, so "today's day stays owed" and "skipping every other day ... ends the lease" would fail on that code (derived from the old rule; that combination was never booted).
 //! Hideout rent (#5293, HO-2), the sweep driven with a fake clock: a lease with $1,000 in the fund leaves
 //! $700; a sweep 24 h later leaves $400; with $100 in the fund a sweep counts one unpaid day and takes
 //! nothing; the next sweep releases the hideout with reason "rent" (LF_OnHideoutReleased). A member without
@@ -99,10 +99,17 @@ class LF_Test_HideoutLeaseBoardRent : LF_Test
 		ctx.EqualStr(SITE, watch.m_sHideoutId, "the event names the released site");
 		ctx.True(!LF_HideoutRent.Find(SITE), "the released site has no rent row");
 
-		// An unpaid day is a debt (#5408): the next sweep that can pay takes it with the day.
+		// The eviction keeps the two owed days: the next lease costs them on top of the first day.
+		ctx.Equal(2, LF_HideoutRent.CarriedDays(org.GetId()), "the eviction leaves two days owed with the gang");
 		org.Credit(500);
+		ctx.False(LF_OrgHideoutLease.Lease(FOUNDER, SITE, T0 + 4 * DAY), "a fund of $600 cannot lease while $600 is owed");
+		ctx.Equal(600, org.GetFund(), "the refused lease takes nothing");
+		org.Credit(600);
 		ctx.True(LF_OrgHideoutLease.Lease(FOUNDER, SITE, T0 + 4 * DAY), "the gang leases again");
-		ctx.Equal(300, org.GetFund(), "the new lease takes its first day");
+		ctx.Equal(300, org.GetFund(), "the new lease takes its first day and the two owed: $900");
+		ctx.Equal(0, LF_HideoutRent.CarriedDays(org.GetId()), "the new lease settles the owed days");
+
+		// An unpaid day is a debt (#5408): the next sweep that can pay takes it with the day.
 		ctx.True(org.Debit(300), "the gang empties the fund");
 		Sweep(T0 + 5 * DAY);
 		ctx.EqualStr(LF_HideoutRentNotices.KEY_UNPAID, LF_HideoutRentNotices.LastKey(), "the members hear the rent went unpaid");
@@ -132,8 +139,9 @@ class LF_Test_HideoutLeaseBoardRent : LF_Test
 		ctx.EqualStr(LF_HideoutRentNotices.KEY_EVICTED, LF_HideoutRentNotices.LastKey(), "the members hear the lease ended");
 
 		// Given up at the board path: the rent row goes with the next sweep.
-		org.Credit(300);
-		ctx.True(LF_OrgHideoutLease.Lease(FOUNDER, SITE, T0 + 10 * DAY), "the gang leases once more");
+		org.Credit(900);
+		ctx.True(LF_OrgHideoutLease.Lease(FOUNDER, SITE, T0 + 10 * DAY), "the gang leases once more, paying the owed days");
+		ctx.Equal(0, org.GetFund(), "evicted twice, the gang still paid every day: $900");
 		ctx.True(LF_OrgHideoutLease.Release(FOUNDER, SITE), "the founder gives the lease up");
 		Sweep(T0 + 11 * DAY);
 		ctx.True(!LF_HideoutRent.Find(SITE), "a lease given up pays no more rent");
