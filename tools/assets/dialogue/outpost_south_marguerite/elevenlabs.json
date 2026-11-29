@@ -3,17 +3,17 @@
   "service": "ElevenLabs text-to-speech",
   "lines": {
     "greet": {
-      "hash": "85dd1f0ae67c5777",
+      "hash": "6ef5e2714f963ff6",
       "date": "2026-11-29",
       "voice_id": "bIHbv24MWmeRgasZH58o",
       "voice_name": "Will - Relaxed Optimist",
       "model": "eleven_multilingual_v2",
-      "text": "Marguerite. The boat brings what the north camp will not sell. Cartons, radios, a pistol if I like your face.",
-      "chars": 109,
-      "chars_total": 88,
-      "request_id": "SOPOkR1EboLxvwfYw4xv",
-      "seconds": 6.89,
-      "mouth": "997999742100000000000000985999119977583887897523886377699645497542232000000000005998367553289978887654431069349854866369698436438863443100"
+      "text": "Marcel. The boat brings what the north camp will not sell. Cartons, radios, a pistol if I like your face.",
+      "chars": 105,
+      "chars_total": 130,
+      "request_id": "p2LwdbOHNPlXk62aTcXI",
+      "seconds": 7,
+      "mouth": "99974998422100000000000974997128976557397689633387744768954469754232000000000000005996466544310129989987654319527964686528678436445864343100"
     },
     "stock": {
       "hash": "9f6e770dbbbfddf3",

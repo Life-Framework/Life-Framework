@@ -25,7 +25,7 @@ restart proof, and about a third of the week's lanes is kept for fix cards from 
 hours 10 to 25 and makes the crew the centre of them.** Two friends rob a petrol station together the night they
 found their gang, with no police needed to start it. They lease the still barn as a hideout, keep their take in a
 members' stash and roll untaxed cigarettes at the barn's press from leaf they grew in a clearing. They sell the
-cartons to Marguerite at the new south outpost, whose boat brings what the north camp won't sell. When one of them
+cartons to Marcel at the new south outpost, whose boat brings what the north camp won't sell. When one of them
 is caught, the rest break that member out of the Saint-Philippe cell with charges on the door and a car waiting at a cove.
 Players on the legal side get vehicles and pockets that carry what each chain needs, loaded the game's own way.
 From hour 18 they can take a pilot license and buy a civilian helicopter. Anyone who buys a house can lock it and hand
@@ -39,7 +39,7 @@ server night of a break.
 |---|---|---|---|
 | 10 to 12 | **Crew:** two members walk into the Saint-Philippe fuel station, one holds the till, one watches the road on the gang radio, and they split the marked notes 40 m away. **Worker:** the haul ladder says the iron run wants a van; they load sacks into its own storage by hand | 1, 4 | The barkeeper: "The still barn's for rent, if you've got friends" |
 | 12 to 14 | The crew leases the still barn ($300 a day from the fund): the flag goes up on its pole, the stash crate takes the take, the press stands in the back room. Leaf seedlings from the barn's shelf go into a hidden clearing | 2, 5 | The leaf needs a day to dry. The rumor: "Someone at the south farm pays more than the bars" |
-| 14 to 16 | Dry the leaf at the rack, roll cartons at the press, sell them under the counter at the Chotain bar or, better, to Marguerite at the south outpost, who also sells the heist mask and smuggled goods. The farm compound's hidden garage keeps the gang van out of a stop search | 2, 5 | Underworld tier 2 (the north rifle rack). The *Courier*: "Contraband cigarettes found near Levie" |
+| 14 to 16 | Dry the leaf at the rack, roll cartons at the press, sell them under the counter at the Chotain bar or, better, to Marcel at the south outpost, who also sells the heist mask and smuggled goods. The farm compound's hidden garage keeps the gang van out of a stop search | 2, 5 | Underworld tier 2 (the north rifle rack). The *Courier*: "Contraband cigarettes found near Levie" |
 | 16 to 18 | One member is caught with cartons and booked for 15 minutes. From the cell phone they page the crew. A free member asks Old Pascal at the bar what is missing, the crew brings two charges and a car, and the break runs against the police on duty. Recaptured: back to the cell and barred for a day | 3 | The radio: "Pascal says the cops count you now" |
 | 18 to 20 | **Worker:** the export board by truck at master rates. The pilot license: a written sheet at the flight school and a check flight through four gates. **Officer:** tracking escapees on the pager, burning a leaf plot, recapture bonuses | 4, 3, 5 | The helicopter dealer's price board: UH-1H, $14,000 |
 | 20 to 25 | The worker's own UH-1H in a hangar on the airfield, landing only on marked pads in towns. The crew buys a house, locks it, cuts two spare keys and sets it as their spawn. A second hideout (two per gang) picks its perk | 4, 2 | Past 25: turf, wars over hideouts, the Correctional Center and the reserve (0.5) |
@@ -213,7 +213,7 @@ policy answer (N37).
 | SO-1 | Scout and map the south outpost site | `docs/everon/places/outpost-south/` | 30 | sonnet | - | M |
 | SO-2 | South dressing kit (the barn camp) | grid cell `slice-SO-2` | 45 | sonnet | SO-1 | M |
 | SO-3 | South stock table: smuggled goods, the mask, nothing above a pistol (D11) | pack `Configs/Outposts/` south rows | 30 | opus (money) | - | M |
-| SO-4 | Marguerite and two guards: NPCs, loadouts, voiced lines | pack `Prefabs/Characters/Outposts/South*`, voice | 45 | sonnet | SO-1 | M |
+| SO-4 | Marcel and two guards: NPCs, loadouts, voiced lines | pack `Prefabs/Characters/Outposts/South*`, voice | 45 | sonnet | SO-1 | M |
 | SO-5 | South ambience bed | pack `Sounds/Ambience/Outposts/South*` | 30 | haiku | - | M |
 | SO-6 | Town: the south outpost | its place layer | 45 | sonnet | SO-2 to SO-5 | M |
 | SO-7 | Leaf: hidden crop rows on the existing hidden-crop system, seedlings on the barn shelf | pack `Configs/Farming/` leaf rows | 45 | sonnet | - | M |

@@ -2606,7 +2606,7 @@ StringTable {
     }
     CustomStringTableItem "{1492F6B3A10D0CA1}" {
      Id "LF-Dialogue_OutpostSouthMarguerite_Greet"
-     Target_en_us "Marguerite. The boat brings what the north camp will not sell. Cartons, radios, a pistol if I like your face."
+     Target_en_us "Marcel. The boat brings what the north camp will not sell. Cartons, radios, a pistol if I like your face."
      Comment "Dialogue caption, spoken by the outpost_south_marguerite NPC (voiced; tools/assets/dialogue/outpost_south_marguerite). Changing it needs: tools\\cli asset dialogue outpost_south_marguerite"
     }
     CustomStringTableItem "{0434952D70ABB4A6}" {
@@ -5701,8 +5701,8 @@ StringTable {
     }
     CustomStringTableItem "{3D807E8A390C234A}" {
      Id "LF-OutpostSouth_Marguerite_Name"
-     Target_en_us "Marguerite"
-     Comment "South outpost (SO-4, #5254): the speaker line of Marguerite's dialogue."
+     Target_en_us "Marcel"
+     Comment "South outpost (SO-4, #5254): the speaker line of Marcel's dialogue."
     }
     CustomStringTableItem "{CC950B1D4F03DDDD}" {
      Id "LF-OutpostStock_Carton"

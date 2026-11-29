@@ -4822,7 +4822,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{A1FF308AABDDB73E}" {
      Id "LF-Credits_222"
-     Target_en_us "The south outpost trader's spoken lines: Marguerite"
+     Target_en_us "The south outpost trader's spoken lines: Marcel"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{FBC5BB6E3FE8C6DE}" {
