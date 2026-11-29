@@ -1,0 +1,9 @@
+Vehicle : "{E1A601BE1A000001}Prefabs/Vehicles/Wheeled/T601/EL_T601_beige.et" {
+ ID "1ACC51C6352A3DE2"
+ components {
+  SCR_UniversalInventoryStorageComponent "{6A52F7729A7257C0}" {
+   MaxCumulativeVolume 900
+   m_fMaxWeight 49
+  }
+ }
+}

@@ -1,4 +1,4 @@
-Vehicle : "{E1A469BE1A000001}Prefabs/Vehicles/Wheeled/UAZ469/EL_UAZ469_covered_CIV_blue.et" {
+Vehicle : "{D81890A5333A2798}Prefabs/Vehicles/Wheeled/UAZ469/LF_UAZ469_covered_CIV_blue.et" {
  ID "58F082B43E42AFE8"
  components {
   MeshObject "{51DAA09FEFBFC0E7}" {
