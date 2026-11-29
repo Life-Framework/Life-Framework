@@ -112,9 +112,9 @@ export async function main(args) {
   add("helicopter", "Prefabs/Vehicles/Helicopters/UH1H/UH1H_civ_base.et", "unsold, D9 row");
 
   // Clothing and packs on sale: every catalogue prefab that carries storage.
-  const cats = ["Clothing", "Packs"].map((n) => join(root, `addons/LF_Everon1989/Configs/Catalogue/LF_Catalogue_${n}_Everon1989.conf`));
+  const cat = join(root, "addons/LF_Everon1989/Configs/Catalogue/LF_Catalogue_Clothing_Everon1989.conf");
   const seenCloth = new Set();
-  for (const cat of cats.filter((f) => existsSync(f))) {
+  if (existsSync(cat)) {
     for (const m of readFileSync(cat, "utf8").matchAll(/m_Prefab\s+"\{[0-9A-Fa-f]{16}\}([^"]+\.et)"/g)) {
       if (seenCloth.has(m[1])) continue;
       seenCloth.add(m[1]);
