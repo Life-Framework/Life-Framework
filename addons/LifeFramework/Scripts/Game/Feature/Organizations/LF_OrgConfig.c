@@ -36,6 +36,10 @@ class LF_OrgConfig
 	static const int DEFAULT_HIDEOUT_LEASE_IDLE_DAYS = 14;
 	static const int HIDEOUT_LEASE_IDLE_DAYS_MIN = 0;	// lf-fixed: the schema limit, mirrors the attribute params
 	static const int HIDEOUT_LEASE_IDLE_DAYS_MAX = 3650;	// lf-fixed: the schema limit, mirrors the attribute params
+	static const int DEFAULT_HIDEOUT_RENT_PER_DAY = 300;
+	static const int DEFAULT_HIDEOUT_RENT_UNPAID_DAYS = 2;
+	static const int HIDEOUT_RENT_UNPAID_DAYS_MIN = 0;	// lf-fixed: the schema limit, mirrors the attribute params
+	static const int HIDEOUT_RENT_UNPAID_DAYS_MAX = 365;	// lf-fixed: the schema limit, mirrors the attribute params
 
 	[Attribute("250", UIWidgets.Auto, "Carried cash the founder hands over at the registry desk to found an organization", params: "0 10000000")]
 	int m_iFoundingFee;
@@ -69,6 +73,12 @@ class LF_OrgConfig
 
 	[Attribute("14", UIWidgets.Auto, "Real days a hideout lease may stand with no member of its organization connected before the lease lapses (#2573); 0 = leases never lapse", params: "0 3650")]
 	int m_iHideoutLeaseIdleDays;
+
+	[Attribute("300", UIWidgets.Auto, "Gang fund dollars a base hideout lease costs per real day (#5293): the first day when the lease is signed, then one day every 24 hours; 0 = leases are free", params: "0 10000000")]
+	int m_iHideoutRentPerDay;
+
+	[Attribute("2", UIWidgets.Auto, "Unpaid rent days in a row that release a hideout (#5293): a day the fund cannot pay counts one, a paid day clears the count; 0 = never released for rent", params: "0 365")]
+	int m_iHideoutRentUnpaidDays;
 
 	[Attribute("", UIWidgets.Object, "Rights of the default ranks a new organization starts with, one entry per rank id (founder, officer, member). A rank with no entry keeps its shipped rights. Applies to organizations founded after the change; a saved organization keeps its own ranks")]
 	ref array<ref LF_OrgRankDefault> m_aRankDefaults;
@@ -160,7 +170,7 @@ class LF_OrgConfig
 	//! \param[in] reader A reader on the section.
 	void ApplyOwner(notnull LF_ConfigReader reader)
 	{
-		array<string> ownerKeys = {"foundingFee", "nameMin", "nameMax", "offerMs", "maxCashMove", "priceExtraStorage", "priceProcessingSlot", "priceParkedVehicle", "deskRange", "heldGroundMaxPoints", "hideoutLeaseIdleDays", "rankDefaults", "wars"};
+		array<string> ownerKeys = {"foundingFee", "nameMin", "nameMax", "offerMs", "maxCashMove", "priceExtraStorage", "priceProcessingSlot", "priceParkedVehicle", "deskRange", "heldGroundMaxPoints", "hideoutLeaseIdleDays", "hideoutRentPerDay", "hideoutRentUnpaidDays", "rankDefaults", "wars"};
 		reader.WarnUnknownKeys(ownerKeys);
 		int nameMin = m_iNameMin;
 		int nameMax = m_iNameMax;
@@ -174,6 +184,8 @@ class LF_OrgConfig
 		reader.ReadInt("priceParkedVehicle", m_iPriceParkedVehicle, FEE_MIN, FEE_MAX);
 		reader.ReadInt("heldGroundMaxPoints", m_iHeldGroundMaxPoints, HELD_GROUND_POINTS_MIN, HELD_GROUND_POINTS_MAX);
 		reader.ReadInt("hideoutLeaseIdleDays", m_iHideoutLeaseIdleDays, HIDEOUT_LEASE_IDLE_DAYS_MIN, HIDEOUT_LEASE_IDLE_DAYS_MAX);
+		reader.ReadInt("hideoutRentPerDay", m_iHideoutRentPerDay, FEE_MIN, FEE_MAX);
+		reader.ReadInt("hideoutRentUnpaidDays", m_iHideoutRentUnpaidDays, HIDEOUT_RENT_UNPAID_DAYS_MIN, HIDEOUT_RENT_UNPAID_DAYS_MAX);
 		reader.ReadFloat("deskRange", m_fDeskRange, DESK_RANGE_MIN, DESK_RANGE_MAX);
 
 		if (m_iNameMin > m_iNameMax)
@@ -239,6 +251,8 @@ class LF_OrgConfig
 		ctx.WriteValue("priceProcessingSlot", m_iPriceProcessingSlot);
 		ctx.WriteValue("priceParkedVehicle", m_iPriceParkedVehicle);
 		ctx.WriteValue("deskRange", m_fDeskRange);
+		ctx.WriteValue("hideoutRentPerDay", m_iHideoutRentPerDay);	// #5293: the board row shows the price
+		ctx.WriteValue("hideoutRentUnpaidDays", m_iHideoutRentUnpaidDays);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -351,6 +365,28 @@ class LF_OrgConfig
 			return DEFAULT_HIDEOUT_LEASE_IDLE_DAYS;
 
 		return config.m_iHideoutLeaseIdleDays;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Gang fund dollars a base hideout lease costs per real day (#5293). 0 = free.
+	static int HideoutRentPerDay()
+	{
+		LF_OrgConfig config = Get();
+		if (!config || config.m_iHideoutRentPerDay < 0)
+			return DEFAULT_HIDEOUT_RENT_PER_DAY;
+
+		return config.m_iHideoutRentPerDay;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Unpaid rent days in a row that release a hideout (#5293). 0 = never.
+	static int HideoutRentUnpaidDays()
+	{
+		LF_OrgConfig config = Get();
+		if (!config || config.m_iHideoutRentUnpaidDays < 0)
+			return DEFAULT_HIDEOUT_RENT_UNPAID_DAYS;
+
+		return config.m_iHideoutRentUnpaidDays;
 	}
 }
 

@@ -7993,6 +7993,66 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Break open the cash box"
      Comment "Action: the cash van rear box (#274)."
     }
+    CustomStringTableItem "{04644BCE9E374378}" {
+     Id "LF-HideoutLease_Free"
+     Target_en_us "Nobody holds this lease. Rent is {currency:sym}%1 a day from the gang fund."
+     Comment "Lease board read: no holder; %1 is the daily rent."
+    }
+    CustomStringTableItem "{F6C63F954574D5CE}" {
+     Id "LF-HideoutLease_GiveUp"
+     Target_en_us "Give up the lease"
+     Comment "Lease board action row."
+    }
+    CustomStringTableItem "{F194690771ACFFCB}" {
+     Id "LF-HideoutLease_GiveUpRefused"
+     Target_en_us "Only your gang can give up its own lease, and only a rank that can buy."
+     Comment "Lease board toast when giving up is refused."
+    }
+    CustomStringTableItem "{73C1063E2D7E5C4C}" {
+     Id "LF-HideoutLease_GivenUp"
+     Target_en_us "You gave up the lease. The door is locked."
+     Comment "Lease board toast after giving the lease up."
+    }
+    CustomStringTableItem "{650FDC75FBCC11B5}" {
+     Id "LF-HideoutLease_Holder"
+     Target_en_us "Leased to %1."
+     Comment "Lease board read: the gang that holds the lease."
+    }
+    CustomStringTableItem "{D39BF59B188E01AC}" {
+     Id "LF-HideoutLease_Lease"
+     Target_en_us "Lease for {currency:sym}%1 a day"
+     Comment "Lease board action row; %1 is the daily rent."
+    }
+    CustomStringTableItem "{37EC08CC3D7988F5}" {
+     Id "LF-HideoutLease_LeaseRefused"
+     Target_en_us "No lease. You need the rank to buy, a free hideout and {currency:sym}%1 in the gang fund."
+     Comment "Lease board toast when the lease is refused; %1 is the daily rent."
+    }
+    CustomStringTableItem "{9B139BE46B67C78A}" {
+     Id "LF-HideoutLease_Leased"
+     Target_en_us "The hideout is yours. {currency:sym}%1 came out of the gang fund for the first day."
+     Comment "Lease board toast after a lease; %1 is the daily rent."
+    }
+    CustomStringTableItem "{3E899C6FA079ADE6}" {
+     Id "LF-HideoutLease_PaidFor"
+     Target_en_us "Rent is paid for %1 more hours."
+     Comment "Lease board read: hours left of paid rent."
+    }
+    CustomStringTableItem "{A341C75974150DC5}" {
+     Id "LF-HideoutLease_Read"
+     Target_en_us "Read the lease"
+     Comment "Lease board action row."
+    }
+    CustomStringTableItem "{7518B8A11ED2598D}" {
+     Id "LF-HideoutLease_Title"
+     Target_en_us "Lease"
+     Comment "Toast title of the hideout lease board."
+    }
+    CustomStringTableItem "{97BB60BA4DFCA0BB}" {
+     Id "LF-HideoutLease_Unpaid"
+     Target_en_us "Unpaid rent days in a row: %1."
+     Comment "Lease board read: unpaid rent days in a row."
+    }
     CustomStringTableItem "{E33FDD3D631C2068}" {
      Id "LF-HideoutStash_Desc"
      Target_en_us "Shared storage of the organization that owns this hideout."

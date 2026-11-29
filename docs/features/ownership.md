@@ -293,6 +293,22 @@
   `[LFDebug:Hideout] released hideout=… org=… reason=idle N days`; the release frees the site like the
   emptied-organisation release. An old save seeds the clock at the first load, and a saved clock already past
   the limit at load (the server was down) gets one more day. Test `persist/hideout-lease-idle` (PERSISTENCE).
+- 🧪 **A base hideout lease costs rent from the gang fund** (#5293, HO-2 of #5214, merged, in-dev):
+  `LF_OrgHideoutLease.Lease` (desk and lease board alike) takes the first day's rent from the fund at once
+  (`LF_OrgConfig.HideoutRentPerDay()`, owner key `organizations.hideoutRentPerDay`, default 300, 0 = free); a
+  fund short of it is refused and a lease refused after the charge gives it back. A server sweep every
+  5 minutes (`LF_HideoutRent.Sweep`, `LF_HideoutLeaseBoardRent.c`) takes the next day once the paid time runs
+  out (`[LFDebug:HideoutRent] rent paid ...`); a fund short of the rent counts one unpaid day and takes nothing
+  (`rent unpaid ... unpaid=N of M`, a warning), a paid day clears the count, and
+  `HideoutRentUnpaidDays()` unpaid days in a row (`organizations.hideoutRentUnpaidDays`, default 2, 0 = never)
+  release the hideout through `LF_Hideout.Release(id, "rent")`, so `LF_OnHideoutReleased` carries reason
+  `rent`. One day at most is charged a pass, and days the server was down are not charged afterwards.
+  Captured sites pay no rent. The paid-until time and unpaid days are the `hideout_rent` save section; a save
+  from before it starts every base lease paying a day after the load. The **lease board**
+  (`LF_HideoutLeaseBoardComponent` naming its hideout id, `LF_HideoutLeaseBoard.c`) has three action rows:
+  **Lease for $300 a day**, **Give up the lease** and **Read the lease** (holder, hours of rent paid, unpaid
+  days, as toasts). The board prefab and its placement in the hideouts are a follow-up card. Tests
+  `hideouts/lease-board-rent` (LOGIC) and `hideouts/lease-board-rent-save` (PERSISTENCE, restart via `wt e2e`).
 - 🧪 **The ledger lets a holder give the lease up** (#2572, part of #2533, merged, in-dev): a member whose rank holds `BUY_UPGRADE` sees **Give up the lease** on the hideout row while the yard is theirs (`LF_OrgLedger.HideoutAction`; the same button is **Take the lease** when it is free). The ask is `LF_AskOrganizationLeaseRelease` / `RpcAsk_LF_OrganizationLeaseRelease` (`LF_OrganizationCharacter.c`, desk-only, PURCHASE rate bucket); the server calls `LF_OrgHideoutLease.Release`, which checks the right and that the organisation holds the lease and then `LF_Hideout.Release(..., "given up")` (gate shut, held ground lost). A refusal (no right, not our lease, away from the desk) toasts the player and logs `[LFDebug:Organizations] lease release refused: ...` as a warning. Test `organization/lease-release` (WORLD).
 - 🧪 **Every organisation hideout door is a base site** (#3408, part of #3339, merged, in-dev): the desk lease
   no longer looks up one fixed place. Each `LF_HideoutDoorComponent` with **organization hideout** set marks
