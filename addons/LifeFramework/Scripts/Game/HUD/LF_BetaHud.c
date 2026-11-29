@@ -375,6 +375,14 @@ class LF_BetaHud : SCR_InfoDisplay
 		}
 
 		ApplyPrefs();
+		// The pinned objective line is off while downed or dead: it drew over the death panel (#5201).
+		if (m_wObjective)
+		{
+			bool objectiveOn = LF_HudPrefs.Get().IsOn(LF_HudPrefs.PART_OBJECTIVE) && !LF_WaypointHud.OwnerDownOrDead(LF_Utils.GetLocalCharacter());
+			if (objectiveOn != m_wObjective.IsVisible())
+				m_wObjective.SetVisible(objectiveOn);
+		}
+
 		// The brand mark sat on the map's grid numbers (first-2-hours review C6): off while the map is open.
 		if (m_wBrand)
 		{

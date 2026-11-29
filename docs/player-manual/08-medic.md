@@ -11,7 +11,7 @@ A lethal hit **knocks you down**; it does not kill you. While you are down you c
 
 ## After dying
 
-You **wake in a hospital bed** in the clinic. A **paper bill** for **$150** is put in your pack. Pay it at the **hospital till**: your money in the bank is never touched. What you carried **stays with your body** where you died.
+You **wake in a hospital bed** in the clinic. A **paper bill** for **$150** is put in your pack. Pay it at the **hospital till** (the clinic counter) or at the duty desk: your money in the bank is never touched. What you carried **stays with your body** where you died, and you wake with a fresh **starter kit**.
 A revive by a medic costs **$100** (half of it goes to the medic).
 
 ## The clinic

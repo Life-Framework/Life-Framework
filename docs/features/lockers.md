@@ -56,3 +56,4 @@
   short of the fee is refused, a second try finds nothing. Proof: `LF_Test_LostAndFound`, `LF_Test_LockerLapseOnOpen` (WORLD).
 - ⚠️ The prompt is hidden from non-owners on a listen host only; a dedicated client shows it and the server refuses with a toast.
   No box is placed in a world yet.
+- 🧪 (2026-11-29, #5201) **The rent toast names the price and says whether the rent runs out.** `LF_LockerBank.RentedKey(rentPeriodDays)`: "You rented a locker here for $40. The rent runs out, so renew it at the locker bank." (`#LF-LockerBank_RentedPeriod`), or "... It never runs out." at a period of 0 days (`#LF-LockerBank_RentedOnce`); `LF_LockerRentAction` sends the configured price. Test `lockers/rent`.

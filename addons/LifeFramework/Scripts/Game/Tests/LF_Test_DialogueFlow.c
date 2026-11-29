@@ -156,6 +156,8 @@ class LF_Test_DialogueFlow : LF_Test
 		ctx.False(LF_DialogueFacing.Turns(false, false, false), "a driven character is left alone");
 		ctx.True(LF_WaypointHud.HiddenFor(true, false) && LF_WaypointHud.HiddenFor(false, true), "the world waypoint is hidden while a conversation is up (A11)");
 		ctx.False(LF_WaypointHud.HiddenFor(false, false), "the world waypoint shows again when the talk is over");
+		ctx.True(LF_WaypointHud.HiddenFor(false, false, true), "the world waypoint is hidden while the character is downed or dead (#5201)");
+		ctx.False(LF_WaypointHud.OwnerDownOrDead(null), "no character is not downed");
 		vector positionRepeat;
 		LF_DialogueCamera.Frame(npcHead, playerHead, positionRepeat, lookAt, fov);
 		ctx.True(vector.Distance(position, positionRepeat) < 0.0001, "the framing depends on the two heads only, so the NPC's speaking cannot move it");
