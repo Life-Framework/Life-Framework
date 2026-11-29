@@ -1,0 +1,514 @@
+{
+ "schema": 1,
+ "place": {
+  "name": "xz-4032-9119",
+  "key": null,
+  "kind": null,
+  "source": "coordinates",
+  "slug": "bunker",
+  "x": 4031.5,
+  "y": 8.3,
+  "z": 9119
+ },
+ "radius": 80,
+ "generated": {
+  "at": "2026-11-29",
+  "tool": "tools\\cli scout",
+  "command": "tools\\cli scout 4031.5,9119 --radius 80",
+  "view": 60,
+  "gameBuild": "Arma Reforger build 26639613 (installed 2026-11-27)",
+  "world": "Worlds/CoreOnEveron/CoreOnEveron.ent"
+ },
+ "nearbyPlaces": [
+  {
+   "name": "Crabapple Bay",
+   "kind": "aquatic",
+   "distance": 431,
+   "direction": "N"
+  },
+  {
+   "name": "harbor",
+   "kind": "urban",
+   "distance": 491,
+   "direction": "NE"
+  },
+  {
+   "name": "Meaux",
+   "kind": "other",
+   "distance": 601,
+   "direction": "NE"
+  }
+ ],
+ "summary": {
+  "buildings": 1,
+  "byType": {
+   "military": 1
+  },
+  "civic": 0,
+  "homes": 0,
+  "ruins": 0,
+  "enterable": 1,
+  "entrances": 6,
+  "doors": 7,
+  "props": 0,
+  "trees": 0,
+  "roads": 1,
+  "junctions": 0,
+  "freePlots": 8,
+  "waterBodies": 0,
+  "walls": 0,
+  "otherEntities": 3,
+  "portPieces": 0
+ },
+ "terrain": {
+  "min": 0.1,
+  "max": 22.6,
+  "mean": 10,
+  "range": 22.5,
+  "flatShare": 0.12,
+  "gentleShare": 0.26,
+  "steepShare": 0.12,
+  "steepest": {
+   "deg": 38.9,
+   "x": 4041.5,
+   "z": 9119
+  },
+  "tilt": {
+   "deg": 9.1,
+   "fallsToward": "NW"
+  },
+  "waterShare": 0.06,
+  "nearestWater": {
+   "distance": 60.2,
+   "direction": "NW"
+  },
+  "notes": [
+   "ground 0.1 to 22.6 m (22.5 m of relief) within 80 m; mean 10 m",
+   "12% of the ground is under 3 degrees, 26% 3 to 8, 12% over 15",
+   "overall the ground falls 9.1 degrees toward the NW",
+   "steepest ground 38.9 degrees at 4041.5, 9119",
+   "open water (the sea or a lake) is 60.2 m away to the NW (6% of the circle is water)"
+  ]
+ },
+ "water": {
+  "bodies": [],
+  "shore": [],
+  "note": "no lake or pond outline in the dump (the sea is read from the ground grid)"
+ },
+ "mainStreet": {
+  "road": "NE-SW road r01",
+  "roadId": "r01",
+  "buildingsAlong": 0,
+  "at": [
+   3981.9,
+   9155.2
+  ],
+  "runs": "NE-SW"
+ },
+ "roads": [
+  {
+   "id": "r01",
+   "name": "NE-SW road r01",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     3947.1,
+     9129.3
+    ],
+    [
+     3981.9,
+     9155.2
+    ],
+    [
+     4004.4,
+     9209.5
+    ]
+   ],
+   "length": 102.2
+  }
+ ],
+ "junctions": [],
+ "buildings": [
+  {
+   "prefab": "{EE5219B38424AB12}Prefabs/Structures/Military/Bunkers/Bunker_01/Bunker_01_3fp.et",
+   "path": "Prefabs/Structures/Military/Bunkers/Bunker_01/Bunker_01_3fp.et",
+   "stem": "Bunker_01_3fp",
+   "type": "military",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 4031.5,
+   "y": 8.5,
+   "z": 9119,
+   "yaw": -46,
+   "facing": "NW",
+   "scale": 1,
+   "distance": 0,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.9,
+    "d": 6.3,
+    "h": 3.9,
+    "area": 37.2,
+    "cx": 4031.5,
+    "cz": 9119,
+    "corners": [
+     [
+      4031.72,
+      9114.69
+     ],
+     [
+      4035.82,
+      9118.93
+     ],
+     [
+      4031.28,
+      9123.31
+     ],
+     [
+      4027.18,
+      9119.07
+     ]
+    ]
+   },
+   "floors": 2,
+   "firstFloor": 0.2,
+   "basement": 2.3,
+   "height": 3.9,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 4 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 7,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 4031.5,
+     "y": 10.2,
+     "z": 9121.4,
+     "side": "right",
+     "facing": "N",
+     "edge": 1.3
+    },
+    {
+     "prefab": "",
+     "x": 4031.9,
+     "y": 10.2,
+     "z": 9121.3,
+     "side": "right",
+     "facing": "N",
+     "edge": 1.1
+    },
+    {
+     "prefab": "",
+     "x": 4029.1,
+     "y": 10.2,
+     "z": 9118.9,
+     "side": "left",
+     "facing": "W",
+     "edge": 1.2
+    },
+    {
+     "prefab": "",
+     "x": 4029.3,
+     "y": 10.2,
+     "z": 9118.6,
+     "side": "left",
+     "facing": "W",
+     "edge": 1.1
+    },
+    {
+     "prefab": "",
+     "x": 4030,
+     "y": 10.2,
+     "z": 9120.8,
+     "side": "front",
+     "facing": "NW",
+     "edge": 0.8
+    },
+    {
+     "prefab": "",
+     "x": 4029.7,
+     "y": 10.2,
+     "z": 9120.5,
+     "side": "front",
+     "facing": "NW",
+     "edge": 0.8
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b01"
+  }
+ ],
+ "props": [],
+ "propCounts": {},
+ "freePlots": {
+  "plots": [
+   {
+    "id": "p1",
+    "x": 4020.5,
+    "z": 9070,
+    "width": 58,
+    "depth": 42,
+    "area": 2436,
+    "ground": {
+     "min": 8.9,
+     "max": 19.4
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 91.4
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "military",
+     "stem": "Bunker_01_3fp",
+     "distance": 46.1
+    },
+    "distance": 50.2
+   },
+   {
+    "id": "p2",
+    "x": 4093.5,
+    "z": 9119,
+    "width": 20,
+    "depth": 72,
+    "area": 1440,
+    "ground": {
+     "min": 12,
+     "max": 21.4
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 117
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "military",
+     "stem": "Bunker_01_3fp",
+     "distance": 57.7
+    },
+    "distance": 62
+   },
+   {
+    "id": "p3",
+    "x": 4016.5,
+    "z": 9171,
+    "width": 26,
+    "depth": 48,
+    "area": 1248,
+    "ground": {
+     "min": 0.1,
+     "max": 1.6
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 25.9
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "military",
+     "stem": "Bunker_01_3fp",
+     "distance": 49.9
+    },
+    "distance": 54.1
+   },
+   {
+    "id": "p4",
+    "x": 4061.5,
+    "z": 9166,
+    "width": 36,
+    "depth": 30,
+    "area": 1080,
+    "ground": {
+     "min": 5,
+     "max": 11
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 69.4
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "military",
+     "stem": "Bunker_01_3fp",
+     "distance": 52.3
+    },
+    "distance": 55.8
+   },
+   {
+    "id": "p5",
+    "x": 3993.5,
+    "z": 9133,
+    "width": 40,
+    "depth": 24,
+    "area": 960,
+    "ground": {
+     "min": 0,
+     "max": 2.7
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 24.7
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "military",
+     "stem": "Bunker_01_3fp",
+     "distance": 36.4
+    },
+    "distance": 40.5
+   },
+   {
+    "id": "p6",
+    "x": 3961.5,
+    "z": 9112,
+    "width": 16,
+    "depth": 30,
+    "area": 480,
+    "ground": {
+     "min": 0,
+     "max": 2.4
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 22.5
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "military",
+     "stem": "Bunker_01_3fp",
+     "distance": 66.1
+    },
+    "distance": 70.3
+   },
+   {
+    "id": "p7",
+    "x": 4073.5,
+    "z": 9067,
+    "width": 20,
+    "depth": 20,
+    "area": 400,
+    "ground": {
+     "min": 19.2,
+     "max": 22.2
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 127.2
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "military",
+     "stem": "Bunker_01_3fp",
+     "distance": 63.4
+    },
+    "distance": 66.8
+   },
+   {
+    "id": "p8",
+    "x": 3979.5,
+    "z": 9077,
+    "width": 20,
+    "depth": 20,
+    "area": 400,
+    "ground": {
+     "min": 7.8,
+     "max": 11.5
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r01",
+     "distance": 61.5
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "military",
+     "stem": "Bunker_01_3fp",
+     "distance": 63.6
+    },
+    "distance": 66.8
+   }
+  ],
+  "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"
+ },
+ "pictures": [
+  {
+   "role": "overview",
+   "file": "img/overview-top.jpg",
+   "caption": "from above, north up"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-top-labelled.jpg",
+   "caption": "from above, north up, the mapped buildings labelled"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-wide.jpg",
+   "caption": "wide, from the south"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob270.jpg",
+   "caption": "from the west"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob000.jpg",
+   "caption": "from the north"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob090.jpg",
+   "caption": "from the east"
+  },
+  {
+   "role": "main-street",
+   "file": "img/main-street-wide.jpg",
+   "caption": "NE-SW road r01 (NE-SW), looking along it"
+  },
+  {
+   "role": "main-street",
+   "file": "img/main-street-ob090.jpg",
+   "caption": "from the east"
+  }
+ ],
+ "notes": [
+  "buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 1 of 1 matched an entity of the engine dump, which adds the door positions"
+ ],
+ "hideout": {
+  "hideoutId": "bunker",
+  "perk": "BIG_STASH",
+  "slot": "1",
+  "building": "b01",
+  "layer": "Place_bunker_1.layer",
+  "placeId": "bunker.1",
+  "kit": "HO-10",
+  "town": "HO-12",
+  "purpose": "A gang's vault: three times the base stash (HO-4), in a coastal bunker nobody lives near.",
+  "room": "Bunker_01_3fp has two floors and a 2.3 m cellar (catalog, enterable). The stash room is the ground floor; the cellar is spare for the kit.",
+  "door": {
+   "entrance": "front, facing NW",
+   "x": 4029.7,
+   "z": 9120.5,
+   "note": "the front entrance in the dossier (the other front door is 0.4 m away, the same opening); carries LF_HideoutDoorComponent, m_sHideoutId bunker, m_bOrganizationHideout 1. The place layer is new (Place_bunker_1.layer, LF_PlaceComponent m_sKind Bunker, m_sId bunker.1)"
+  },
+  "stash": {
+   "x": 4031.5,
+   "z": 9119,
+   "note": "the footprint centre, ground floor; the members' stash (HO-3) with the big-stash perk (HO-4)"
+  },
+  "leaseBoard": {
+   "wall": "inside face of the south-east wall, opposite the front door",
+   "x": 4033,
+   "z": 9117.5,
+   "note": "the lease board (HO-2), a physical board on the wall; no pop-up window"
+  },
+  "approach": "On foot from free plot p5 (3993.5, 9133, 40 x 24 m, 25 m off the NE-SW road r01): about 40 m east-south-east across open ground to the NW door. The ground falls 9 degrees toward the NW and is steep (39 degrees) on the east side, so the way in is from the north-west.",
+  "note": "Proposed positions are world x/z from the dossier's building transform and entrances; the kit (HO-10) confirms them with `tools\\cli look --interior` before it builds."
+ }
+}
