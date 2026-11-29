@@ -146,9 +146,9 @@ class LF_QuantityComponent : ScriptComponent
 	//! limit, the inventory screen, encumbrance) see the whole stack. Volume stays one unit's: money is a
 	//! weightless stack of thousands, and a per-note volume would push it out of every pocket.
 	//! Runs on the authority and on proxies (the replicated quantity calls OnQuantityChanged).
-	//! Heaviest stack a slot with no weight cap of its own (the hand slot) may hold: 10 shoulder sacks, or the
-	//! 20 iron bars of an export hand-in.
-	static const float UNCAPPED_SLOT_WEIGHT = 100;
+	//! Heaviest stack a slot with no weight cap of its own (the hand slot) may hold: about one shoulder sack (lead
+	//! decision 2026-11-29: hands 1 + pockets 1 + pack keeps the on-foot ladder below the vehicle loops).
+	static const float UNCAPPED_SLOT_WEIGHT = 10;
 
 	//------------------------------------------------------------------------------------------------
 	static float StackWeight(float unitWeight, int quantity)

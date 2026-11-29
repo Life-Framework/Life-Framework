@@ -37,6 +37,11 @@ class LF_Test_QuestBuildStage : LF_Test
 		LF_BuildSiteComponent site = LF_Test_BuildSite.SetUp(ctx, owner, sign);
 		IEntity friend = LF_TestCharacterFixture.Spawn(ctx);
 		IEntity stranger = LF_TestCharacterFixture.Spawn(ctx);
+		// They carry their bags in a pack, as a player does under the carry ladder (#5401).
+		if (friend)
+			LF_TestCharacterFixture.WearHaulPack(ctx, friend);
+		if (stranger)
+			LF_TestCharacterFixture.WearHaulPack(ctx, stranger);
 		string tier = LF_PropertyConfig.PlotTierId(PLOT);
 		LF_PropertyStageDef def = LF_BuildStageRules.Stage(tier, 2);
 		ctx.NotNull(def, "the example plot's tier has a stage 2");

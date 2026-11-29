@@ -18,13 +18,17 @@
 - 🔧 (2026-11-29, #5253 WW-2; merged, in-dev) **Ladder v2: the D9 numbers.** The table now has eight rows: on foot in ore (pockets 10, a small pack +10, a large pack +20, so 30 with a large pack: `LF_CapacityConfig.OnFootOre`), the hauling ladder in sacks plus bed units (car 4, pickup 6 + a 2-unit bed, van 8 + 6, truck 16 + 12) and the helicopter beside it (4 sacks: fast, never the best hauler, so it must carry less than the truck, `RungOf` gives it -1 and owning one opens no hauling gate). The loops are retuned to the new rungs: coal 5 needs a pickup, iron 12 a van, lumber 24 a truck. Each row's `m_sAudit` says what vanilla gives against the target (`docs/balance/capacity-audit.md`): pockets and packs fall short (WW-5 raises them), every vehicle carries far more than its rung (WW-3, WW-4 cap them), the van and truck beds already match and the pickup has no bed yet (WW-3 adds it; the validator prints a NOTE for a missing bed and fails only a bed that disagrees). `LF_CapacityConfig.RowForPrefab` looks a sold prefab's rung up through the `m_sCapacityClass` on its price row, and the validator fails a price row that names a class not in the table. Only the two trucks' price rows carry a class so far; the storage cards fill the rest.
 - 🔧 (2026-11-29, #5401; merged, in-dev) **The on-foot ladder holds in play, in shoulder sacks.** The unit is the
   shoulder sack (the 10-weight Sandbag / `LF_OreSack` unit), as for vehicles. Worn and filled the way a player does
-  (`everon/worn-carry`): the free starter canvas pack 4, the small packs 10, the large packs 20. **Pocket rung: 1
-  sack** (`LF_Capacity.conf` pockets row, was 10): pockets are not for sacks. The vanilla clothes stay as they are
-  (the smallest capacity: the whole suite's everyday loads, 2 cement bags, 3 moonshine bottles, 20 iron bars, cash,
-  fit in a fresh outfit's pockets plus one stack in the hand slot, capped at 100 weight). So on foot: pockets 1 +
-  pack (4, 10 or 20) + one stack of up to 10 sacks in the hand slot (session 2026-11-29: a worn Kolobok held 20, the
-  M88 trousers 1, the hand slot 10, then `no_room`). Before this, stacks weighed one unit and no pack cap held (inventory-quantity.md, "A stack weighs what it
-  holds"). Tests `everon/worn-carry`, `quantity/stack-weight`, `vehicles/capacity-table`.
+  (`everon/worn-carry`): the free starter canvas pack 4, the small packs 10, the large packs 20. **Body rung: 2
+  sacks** (`LF_Capacity.conf` pockets row, was 10): the pockets of a fresh outfit hold 1 (vanilla clothes, unchanged)
+  and the hand slot 1 (one stack of at most `LF_QuantityComponent.UNCAPPED_SLOT_WEIGHT` 10). So loose goods on
+  foot: 2, 6, 12 or 22 sacks with no, the starter, a small or a large pack. Big loads (20 iron bars, cement and gravel
+  bags) go in a pack, on a vehicle or over several trips; the tests that haul them wear a large pack
+  (`LF_TestCharacterFixture.WearHaulPack`, `Prefabs/Debug/LF_TestHaulPack.et`). **Chain goods** (ore, coal and crate
+  sacks) never go in a pocket, the hand slot or a pack (`LF_CargoHaulingGate`): on foot they ride the shoulder, one
+  at a time, so the car (4), pickup (6) and van (8) rungs and the coal 5 / iron 12 loops still need the vehicle.
+  Session 2026-11-29 (hand cap 100 then): a worn Kolobok held 20, the M88 trousers 1, then `no_room`. Before this,
+  stacks weighed one unit and no pack cap held (inventory-quantity.md, "A stack weighs what it holds"). Tests
+  `everon/worn-carry`, `quantity/stack-weight`, `vehicles/capacity-table`.
 
 ### `LF_VehicleLoad` — `Feature/Vehicles/LF_VehicleLoad.c`, `LF_VehicleLoadAction.c` (#5268 WW-6, 2026-11-29)
 - 🔧 (merged, in-dev) **Chain goods into the trunk.** A shoulder load of kind `ore`, `coal` or `crate` (logs stay on the cargo bed, D9) moves from the hands into the vehicle's own native storage, where feed from the truck (#4191) takes it and the vehicle record keeps it (#2809). The server decides every load (`LF_VehicleLoad.ServerLoad`, or `ServerRequest` by `RplId`): the hauler within the feed reach of the vehicle's box (3 m), the vehicle not locked, and fewer chain goods inside than its rung's native sacks on the capacity ladder (car 4; the rung's own prefab first, then the price row's class). Each refusal logs `[LFDebug:VehicleLoad] load refused: <why>` and toasts a `#LF-VehicleLoad_*` text ("The trunk is full: 4 of 4", "The vehicle is locked."). Test `vehicles/vehicle-load` (WORLD).
