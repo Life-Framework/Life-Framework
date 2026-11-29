@@ -14828,6 +14828,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Get closer to the car."
      Comment "Toast: the hold was refused because the escapee stood too far from the car."
     }
+    CustomStringTableItem "{6D85917A05C19188}" {
+     Id "LF-PrisonBreak_EscapeeMark"
+     Target_en_us "Escapee, last seen"
+     Comment "Police map mark at an escaped prisoner's last sampled position during a prison break (#5319). Max 32 characters."
+    }
+    CustomStringTableItem "{9DF9BE1C5D3296C6}" {
+     Id "LF-PrisonBreak_TakeBack"
+     Target_en_us "Take back to cell"
+     Comment "Officer action row on a cuffed escaped prisoner: back in the cell at once (#5319)."
+    }
     CustomStringTableItem "{3A7C91E05B2D4F68}" {
      Id "LF-Process_Busy"
      Target_en_us "Still running. Wait for it to finish."
