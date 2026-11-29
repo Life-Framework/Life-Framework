@@ -166,8 +166,12 @@
   holds the key in the MX991 fist pose the lockpick uses; the old gauze graph with `m_eAnimVariable LF_ITEM` had no
   pose, so the take-in-hand never finished and "Give item" never saw a key. The receiver is a key holder of the
   house at once and the giver is not (the identifier is an `RplProp` on the key). The key's name still reads
-  "House Key [id]": a house display name needs a catalogue field (follow-up). `VehicleKey.et` keeps the old
-  scaffold (follow-up). The hand-to-hand give between two players is a manual step.
+  "House Key [id]": a house display name needs a catalogue field (follow-up). The hand-to-hand give between two
+  players is a manual step.
+- 🟡 **A car key can be held and passed with "Give item"** (#5337, WORLD `vehicles/key-give`): `VehicleKey.et` (and
+  `LF_PoliceCarKey.et` through it) had the same gauze graph with `m_eAnimVariable LF_ITEM` and now holds the key in the
+  MX991 fist pose like the lockpick and the house key. The receiver is a car key holder at once and the giver is not
+  (the identifier is an `RplProp` on the key). The hand-to-hand give between two players is a manual step.
 
 ### `LF_Hideout` — `Feature/Hideouts/` (verified 2026-10-11)
 - ✅ One building owned by one organization. Members unlock
