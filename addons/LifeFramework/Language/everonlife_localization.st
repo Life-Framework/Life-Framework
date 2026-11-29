@@ -4777,32 +4777,32 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{F36B1E4FCF515481}" {
      Id "LF-Credits_214"
-     Target_en_us "CONTRABAND LABELS"
+     Target_en_us "UH1H civil livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{1A410F6815AF10B2}" {
      Id "LF-Credits_215"
-     Target_en_us "Cigarette carton label"
+     Target_en_us "CONTRABAND LABELS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BD8D70A1D99DD608}" {
      Id "LF-Credits_216"
-     Target_en_us "Vodka bottle label"
+     Target_en_us "Cigarette carton label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0AC90225C1A0D9FD}" {
      Id "LF-Credits_217"
-     Target_en_us "WORK-SITE SOUNDS"
+     Target_en_us "Vodka bottle label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C2A33E2596D13DB2}" {
      Id "LF-Credits_218"
-     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
+     Target_en_us "WORK-SITE SOUNDS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C6A1555A111852AA}" {
      Id "LF-Credits_219"
-     Target_en_us "Desk sergeant's five lines"
+     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B8555A0EF2D6690B}" {
@@ -4812,11 +4812,16 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{D2E4EF8E85E93FA3}" {
      Id "LF-Credits_220"
-     Target_en_us "Booking typewriter and ink pad stamp sounds"
+     Target_en_us "Desk sergeant's five lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{2BF516A298D246D4}" {
      Id "LF-Credits_221"
+     Target_en_us "Booking typewriter and ink pad stamp sounds"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{A1FF308AABDDB73E}" {
+     Id "LF-Credits_222"
      Target_en_us "The north outpost's spoken lines: quartermaster"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
