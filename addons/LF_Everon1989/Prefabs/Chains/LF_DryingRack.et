@@ -1,0 +1,61 @@
+GenericEntity {
+ ID "E2324C902085E4F3"
+ components {
+  MeshObject "{5387A4119B6CB2CA}" {
+   Object "{5F8CFB06FE1DC7A1}Assets/Structures/Civilian/ClothesLine/ClotheslineFrame_01.xob"
+  }
+  RigidBody "{89B3C2177E88EEBA}" {
+   ModelGeometry 1
+   Static 1
+  }
+  LF_ChainStationComponent "{77223A375C0EA668}" {
+   m_sChainId "tobacco"
+   m_sStepId "dry"
+  }
+  ActionsManagerComponent "{1AE7CDE4060F672F}" {
+   ActionContexts {
+    UserActionContext "{20ED9E4A6B17C386}" {
+     ContextName "LF_ChainStation"
+     Position PointInfo "{7DA5F4DD7070C956}" {
+      Offset 0 1.3 0
+     }
+     Radius 1.6
+    }
+   }
+   additionalActions {
+    LF_ChainStationAction "{2C49F78BBDD2AF35}" {
+     ParentContextList {
+      "LF_ChainStation"
+     }
+     UIInfo UIInfo "{47CC4D65EDC961B9}" {
+      Name "#LF-Chain_Load"
+     }
+     Duration 1
+     m_eMode LOAD
+    }
+    LF_ChainStationAction "{110486FCC2EDD823}" {
+     ParentContextList {
+      "LF_ChainStation"
+     }
+     UIInfo UIInfo "{D82228B2F09E595A}" {
+      Name "#LF-Chain_Work_Fresh"
+     }
+     Duration 2
+     m_eMode WORK
+    }
+    LF_ChainStationAction "{70B5A6E7F9DF2A30}" {
+     ParentContextList {
+      "LF_ChainStation"
+     }
+     UIInfo UIInfo "{E6DD18F828C7EC75}" {
+      Name "#LF-Chain_Collect"
+     }
+     Duration 1
+     m_eMode COLLECT
+    }
+   }
+  }
+  RplComponent "{A1F4C07B6E2D3958}" {
+  }
+ }
+}
