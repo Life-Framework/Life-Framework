@@ -8043,6 +8043,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Open"
      Comment "Prompt on a locked hideout door for a member of the owning organisation (#934)."
     }
+    CustomStringTableItem "{8D01D95FB788FBC2}" {
+     Id "LF-Hideout_PressHoldersOnly"
+     Target_en_us "Only the hideout's holders can use the press."
+     Comment "Chain station reason: a hideout press refuses anyone who is not in the organization that holds the hideout."
+    }
     CustomStringTableItem "{2C929FC1D06CD839}" {
      Id "LF-Hideout_Unowned"
      Target_en_us "Locked (no owner)"
@@ -15117,6 +15122,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-PrisonBreakExtract_TooFar"
      Target_en_us "Get closer to the car."
      Comment "Toast: the hold was refused because the escapee stood too far from the car."
+    }
+    CustomStringTableItem "{C0729E7D38B661E0}" {
+     Id "LF-PrisonBreakOutcome_Summary"
+     Target_en_us "Break over. Out / back inside: %1"
+     Comment "Server-wide notice when a prison break is over (#5321). %1 is two counts, e.g. '1 / 2': escapees still out or away, then those back in the cell."
+    }
+    CustomStringTableItem "{90FFE05450B5576D}" {
+     Id "LF-PrisonBreakOutcome_Title"
+     Target_en_us "Jail"
+     Comment "Title of the server-wide notice when a prison break is over (#5321). The pack names its jail."
     }
     CustomStringTableItem "{17B5044F1405B4AA}" {
      Id "LF-PrisonBreakSave_Settled"
