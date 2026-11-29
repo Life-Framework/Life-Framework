@@ -1,4 +1,4 @@
-// red-proof: with RedProof() on the booking and the gates are not run, so the charge, the run, the sheet and the licence checks fail (batched --red run, see the PR).
+// red-proof: RED-OK licence/flight-check, observed 2026-11-29 with `tools\cli test --no-build --red LF_Test_FlightCheck`: with the booking skipped, `a run is open`, `a wrong answer fails the sheet (expected 2, got 6)` and `the failed question is named (expected 2, got -1)` fail. Hook off: green (--only).
 //! licence/flight-check (#5277, D7): the pilot licence check. A player with $750 books and is charged once;
 //! a wrong sheet answer fails naming the question; a pass opens the flight; the four gates in order grant
 //! PILOT; a skipped gate fails naming it with no licence; a seized licence or a wanted level is refused at the desk.
