@@ -22,6 +22,7 @@ class LF_Test_JailBreakLayers : LF_Test
 		string cellId = "jb-layers-cell";
 
 		LF_JailBreak.ResetForTest();
+		LF_JailBreak.SetPhaseForTest(LF_EPrisonBreakPhase.ESCAPE);
 		LF_JailBreakConfig config = LF_JailBreakConfig.CreateDefault();
 		config.m_fOuterFuseSeconds = 0;
 		config.m_fCellFuseSeconds = 0;

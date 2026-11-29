@@ -1,7 +1,8 @@
 // red-proof: Observed 2026-11-22 with `tools/cli test --no-build --red LF_Test_JailBreakLayers,LF_Test_JailBreakFree,LF_Test_JailBail`: RED PROOF OK with the cell charge skipped: `the first prisoner's sentence ended`, `a freed prisoner is posted as escaped custody`, `the jailbreak is on the breaker's record`. The unhooked run passes.
-//! Blowing the cells of a two-layer jail (LF_JailBreak.OnOpened, LF_Jail.FreeInside) frees every
-//! prisoner whose body is in the cell: the sentence ends, they are posted as escaped custody and
-//! wanted. A prisoner with no body in the world (offline) is not in the cell and serves on.
+//! Blowing the cells of a two-layer jail (LF_JailBreak.OnOpened) in the escape phase frees every
+//! prisoner whose body is in the cell: they escape with the rest of the sentence kept, are posted as
+//! escaped custody and wanted. A prisoner with no body in the world (offline) is not in the cell and
+//! serves on.
 [LF_TestInfo(LF_TestTier.WORLD)]
 class LF_Test_JailBreakFree : LF_Test
 {
@@ -31,6 +32,7 @@ class LF_Test_JailBreakFree : LF_Test
 		}
 
 		LF_JailBreak.ResetForTest();
+		LF_JailBreak.SetPhaseForTest(LF_EPrisonBreakPhase.ESCAPE);
 		LF_JailBreakConfig config = LF_JailBreakConfig.CreateDefault();
 		config.m_fOuterFuseSeconds = 0;
 		config.m_fCellFuseSeconds = 0;
@@ -59,9 +61,13 @@ class LF_Test_JailBreakFree : LF_Test
 		if (!RedProof())
 			ctx.True(LF_Breach.Arm(cellId, breakerUid), "layer two: the cells");
 
-		ctx.False(LF_Jail.IsServing(firstUid), "the first prisoner's sentence ended");
-		ctx.False(LF_Jail.IsServing(secondUid), "the second prisoner's sentence ended");
-		ctx.True(LF_Jail.IsServing(offlineUid), "the offline prisoner serves on");
+		ctx.False(LF_Jail.IsInCustody(firstUid), "the first prisoner is out of custody");
+		ctx.False(LF_Jail.IsInCustody(secondUid), "the second prisoner is out of custody");
+		ctx.True(LF_PrisonBreak.IsEscaped(firstUid), "the first prisoner is an escapee, the sentence kept");
+		ctx.True(LF_PrisonBreak.IsEscaped(secondUid), "the second prisoner is an escapee, the sentence kept");
+		ctx.True(LF_PrisonBreak.EscapedRemaining(firstUid) > 100, "the first prisoner keeps the rest of the sentence");
+		ctx.True(LF_Jail.IsInCustody(offlineUid), "the offline prisoner serves on");
+		ctx.False(LF_PrisonBreak.IsEscaped(offlineUid), "the offline prisoner is not an escapee");
 		ctx.True(LF_PrisonEscape.HasWantedRow(firstUid, LF_PrisonEscape.OFFENCE_ESCAPED), "a freed prisoner is posted as escaped custody");
 		ctx.True(firstAccount.GetWantedLevel() >= 1, "a freed prisoner is wanted");
 		ctx.False(LF_PrisonEscape.HasWantedRow(offlineUid, LF_PrisonEscape.OFFENCE_ESCAPED), "the offline prisoner is not posted");
@@ -70,6 +76,10 @@ class LF_Test_JailBreakFree : LF_Test
 
 		// Clean up what this test made.
 		LF_Jail.Advance(offlineUid, 100000);
+		LF_Jail.Advance(firstUid, 100000);
+		LF_Jail.Advance(secondUid, 100000);
+		LF_PrisonBreak.ClearEscaped(firstUid);
+		LF_PrisonBreak.ClearEscaped(secondUid);
 		LF_TestCharacterFixture.Delete(first);
 		LF_TestCharacterFixture.Delete(second);
 		breaker.SetWantedLevel(0);
