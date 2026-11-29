@@ -131,6 +131,8 @@ Breaking someone out takes **two breaching charges**, and only in the **escape p
 
 When the cells blow, **every prisoner in the cell escapes**: they keep the rest of their sentence and are wanted for escaping custody. Police can arrest an escapee and put them back in the cell. Whoever set the cell charge gets **+4 wanted** for the jailbreak. A prisoner cannot set a charge from inside. The doors seal themselves again after **10 minutes** (police can repair them sooner), and the jail cannot be charged again for **an hour** after a break.
 
+A scheduled server restart waits while a prison break runs ("Restart held: an event is running"), for up to 30 minutes. If the server goes down mid-break anyway, the break picks up where it was when the server is back: the same phase, the same time left, the same getaway point. A break that was down for more than 45 minutes is over: every escapee is back in the cell. The 24-hour bar after a break also survives a restart.
+
 ## Hideouts
 
 Two **contested sites** (a hideout on the hilltop mast and the farm compound) are fought over by organizations. Organizations are run from the **registry cabin** in town (map name *Organization office*, with the flag wall outside): the registrar founds a crew for **$250**, takes joins and files notices, and the **war board** there lists the fights. A war declaration costs **$2,500** from the crew's fund; the other crew has 15 minutes to answer, a war lasts 2 hours, and the same two crews can fight once a day. Each site has a flag pole: it flies the flag of the gang that holds the site, with the gang's name on the board below, and a plain white cloth when nobody does. Pick a new flag at the flag wall and your poles change within a few seconds.
