@@ -7993,6 +7993,71 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Break open the cash box"
      Comment "Action: the cash van rear box (#274)."
     }
+    CustomStringTableItem "{889F4CA5FFF17B50}" {
+     Id "LF-HideoutGarage_Empty"
+     Target_en_us "Nothing is parked here."
+     Comment "Hidden garage take out refused: the slot is empty."
+    }
+    CustomStringTableItem "{28B1B8FB6EF97075}" {
+     Id "LF-HideoutGarage_Full"
+     Target_en_us "The hidden garage already holds a vehicle."
+     Comment "Hidden garage park refused: the one slot is taken."
+    }
+    CustomStringTableItem "{A9CB056E2393033A}" {
+     Id "LF-HideoutGarage_NoCar"
+     Target_en_us "Pull your own vehicle up to the shed first."
+     Comment "Hidden garage park refused: no car of the player's near the shed."
+    }
+    CustomStringTableItem "{80DF5BC3182DEBD0}" {
+     Id "LF-HideoutGarage_NoPerk"
+     Target_en_us "This place has no hidden garage."
+     Comment "Hidden garage refused: the hideout's perk is not the garage."
+    }
+    CustomStringTableItem "{8EEA54AB3EFF8C7C}" {
+     Id "LF-HideoutGarage_NotYours"
+     Target_en_us "Only the owner can take this vehicle out."
+     Comment "Hidden garage take out refused: the taker does not own the parked vehicle."
+    }
+    CustomStringTableItem "{3C51D0A2E7F94B68}" {
+     Id "LF-HideoutGarage_PadBusy"
+     Target_en_us "Clear the spot by the shed first."
+     Comment "Hidden garage take out refused: the shed pad is blocked or missing."
+    }
+    CustomStringTableItem "{44852D6447E29023}" {
+     Id "LF-HideoutGarage_Parked"
+     Target_en_us "Parked out of sight. Nobody finds it here."
+     Comment "Hidden garage park done."
+    }
+    CustomStringTableItem "{FAEEF4991F76D545}" {
+     Id "LF-HideoutGarage_Refused"
+     Target_en_us "You can't use this garage."
+     Comment "Hidden garage refused: generic."
+    }
+    CustomStringTableItem "{F7CF972AE2C644F0}" {
+     Id "LF-HideoutGarage_RowPark"
+     Target_en_us "Park in the hidden garage"
+     Comment "Action row on the hideout shed: store the gang vehicle."
+    }
+    CustomStringTableItem "{062A306234F79FE0}" {
+     Id "LF-HideoutGarage_RowTakeOut"
+     Target_en_us "Take out"
+     Comment "Action row on the hideout shed: bring the parked vehicle out."
+    }
+    CustomStringTableItem "{88D755E18F0D28B3}" {
+     Id "LF-HideoutGarage_StoreRefused"
+     Target_en_us "Get everyone out of the vehicle first."
+     Comment "Hidden garage park refused: the store was refused (someone aboard)."
+    }
+    CustomStringTableItem "{4A916F207D0183B5}" {
+     Id "LF-HideoutGarage_Title"
+     Target_en_us "Hidden garage"
+     Comment "Toast title at a hideout's hidden garage (HO-5)."
+    }
+    CustomStringTableItem "{F974C0118D6118B9}" {
+     Id "LF-HideoutGarage_TookOut"
+     Target_en_us "The vehicle is out by the shed."
+     Comment "Hidden garage take out done."
+    }
     CustomStringTableItem "{04644BCE9E374378}" {
      Id "LF-HideoutLease_Free"
      Target_en_us "Nobody holds this lease. Rent is {currency:sym}%1 a day from the gang fund."
