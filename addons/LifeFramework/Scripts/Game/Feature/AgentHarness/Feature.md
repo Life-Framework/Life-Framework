@@ -60,3 +60,5 @@ build gives that client `SESSION_ADMINISTRATOR` (`GrantAdminIfListed`, on connec
 make a rejoin see the quiz again. `LF_QuizHarness.Run` refuses with `error harness_only` unless `LF_DevGate.HarnessBuild()`, on top
 of the harness gate the RPC already passed. Dispatch is the client's `LF_AgentHarness` (`LF_AskHarnessScanner`) and the server's
 `LF_ApplyHarnessScanner`, like `staffapprove`.
+
+`LF_HurtHarness.c` and `LF_CashGrantHarness.c` are the `hurt <playerId> fall` and `cash <playerId> <amount>` verbs (#5232): the server downs a body with a null-instigator hit (no downer is recorded) or pays cash through `LF_EntityCashWallet.Put`; a missing player, unknown kind or non-positive amount logs an error and changes nothing. Test `LF_Test_HarnessHurtVerb`.
