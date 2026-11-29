@@ -8888,6 +8888,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Coal"
      Comment "Item name of the coal lump."
     }
+    CustomStringTableItem "{5FAE526B50FC809B}" {
+     Id "LF-Item_CoalSack_Description"
+     Target_en_us "A heavy sack of coal. Carry it on your shoulder or load it into a vehicle's trunk."
+     Comment "Item description of the coal sack (#5392)."
+    }
+    CustomStringTableItem "{5E9B309E1D885E25}" {
+     Id "LF-Item_CoalSack_Name"
+     Target_en_us "Coal sack"
+     Comment "Item name: a heavy sack of coal carried on the shoulder (#5392)."
+    }
     CustomStringTableItem "{DAB831471E8878CE}" {
      Id "LF-Item_Crackers"
      Target_en_us "Crackers"
@@ -9133,6 +9143,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Gang radio"
      Comment "Item name: a handheld radio a gang tunes to its own hidden channel (#4221)."
     }
+    CustomStringTableItem "{34983CD86DAF76C5}" {
+     Id "LF-Item_GoodsCrate_Description"
+     Target_en_us "A heavy wooden crate. Carry it on your shoulder or load it into a vehicle's trunk."
+     Comment "Item description of the goods crate (#5392)."
+    }
+    CustomStringTableItem "{EA4C9ADAA6044A80}" {
+     Id "LF-Item_GoodsCrate_Name"
+     Target_en_us "Goods crate"
+     Comment "Item name: a wooden crate of goods carried on the shoulder (#5392)."
+    }
     CustomStringTableItem "{E0C70F7F81117F7D}" {
      Id "LF-Item_Handcuffs_Description"
      Target_en_us "Steel chain handcuffs. Hold them and face a downed or held-up suspect to cuff them."
@@ -9222,6 +9242,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Item_MoneyBag_Desc"
      Target_en_us "A heavy sack of banknotes from the vault, carried by the neck."
      Comment "Bank money bag item description"
+    }
+    CustomStringTableItem "{5A3C2F8795B49CBE}" {
+     Id "LF-Item_OreSack_Description"
+     Target_en_us "A heavy sack of ore. Carry it on your shoulder or load it into a vehicle's trunk."
+     Comment "Item description of the ore sack (#5392)."
+    }
+    CustomStringTableItem "{EF6E07DDD7D63563}" {
+     Id "LF-Item_OreSack_Name"
+     Target_en_us "Ore sack"
+     Comment "Item name: a heavy sack of ore carried on the shoulder (#5392)."
     }
     CustomStringTableItem "{798CD609229F3E62}" {
      Id "LF-Item_Pager_Description"

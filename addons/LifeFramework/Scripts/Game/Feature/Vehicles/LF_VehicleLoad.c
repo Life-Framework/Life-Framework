@@ -95,8 +95,9 @@ class LF_VehicleLoad
 
 	//------------------------------------------------------------------------------------------------
 	//! \return The sacks \p vehicle's trunk takes: the native sacks of its rung on the capacity ladder, 0 (logged
-	//! by the ladder) for a vehicle that is not sold or has no class.
-	static int Capacity(IEntity vehicle)
+	//! by the ladder) for a vehicle that is not sold or has no class. \p quiet skips that warning for a check that
+	//! runs on every inventory query (LF_VehicleLoadGate).
+	static int Capacity(IEntity vehicle, bool quiet = false)
 	{
 		if (!vehicle)
 			return 0;
@@ -117,7 +118,9 @@ class LF_VehicleLoad
 		LF_CapacityRow row = LF_CapacityConfig.RowForPrefab(prefab);
 		if (!row)
 		{
-			LF_Debug.Warn(FEATURE, "no capacity rung for " + prefab);
+			if (!quiet)
+				LF_Debug.Warn(FEATURE, "no capacity rung for " + prefab);
+
 			return 0;
 		}
 

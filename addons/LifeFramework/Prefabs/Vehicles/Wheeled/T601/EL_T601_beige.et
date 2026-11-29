@@ -19,6 +19,12 @@ Vehicle : "{6303FEB76E4B719A}Prefabs/Vehicles/Wheeled/T601/T601_beige.et" {
   }
   ActionsManagerComponent "{C97BE5489221AE18}" {
    additionalActions + {
+    LF_VehicleLoadAction "{1DDA31B8E7403C69}" {
+     ParentContextList {
+      "hood_rear"
+     }
+     "Sort Priority" 15
+    }
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
       "default"
