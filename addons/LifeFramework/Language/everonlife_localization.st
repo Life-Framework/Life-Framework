@@ -9633,6 +9633,56 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Blow the outer door first."
      Comment "Toast and offer reason: the cell door waits until the jail's outer door is open."
     }
+    CustomStringTableItem "{A1B5FC00D0F20B9C}" {
+     Id "LF-JailCall_Action"
+     Target_en_us "Call my crew"
+     Comment "Action row on the wall phone in the cell (#5309)."
+    }
+    CustomStringTableItem "{B0762539BEAFC468}" {
+     Id "LF-JailCall_Cooldown"
+     Target_en_us "You already made a call. Try again in a few minutes."
+     Comment "Toast to the prisoner: one call per 5 minutes (#5309)."
+    }
+    CustomStringTableItem "{AF651428AD9EB357}" {
+     Id "LF-JailCall_HelpComing"
+     Target_en_us "Help is already coming."
+     Comment "Toast to the prisoner: a prison break is already in prep or running (#5309)."
+    }
+    CustomStringTableItem "{9E540317FC8DA246}" {
+     Id "LF-JailCall_NoAnswer"
+     Target_en_us "Nobody picks up."
+     Comment "Toast to the prisoner: no organization, or no free member online (#5309)."
+    }
+    CustomStringTableItem "{C1873640CFB0D579}" {
+     Id "LF-JailCall_NotInCell"
+     Target_en_us "You can only use this phone from inside the cell."
+     Comment "Toast: the caller is outside the cell volume (#5309)."
+    }
+    CustomStringTableItem "{D2984751D0C1E68A}" {
+     Id "LF-JailCall_NotServing"
+     Target_en_us "The line is for prisoners only."
+     Comment "Toast: the caller is not serving a sentence (#5309)."
+    }
+    CustomStringTableItem "{6B21D0E4C95A7F13}" {
+     Id "LF-JailCall_Page"
+     Target_en_us "%1 is in the cell at the station jail and wants out."
+     Comment "Page to a free crew member. %1 is the prisoner's name (#5309)."
+    }
+    CustomStringTableItem "{7C32E1F5DA6B8024}" {
+     Id "LF-JailCall_PagerLine"
+     Target_en_us "In the cell at the station jail, wants out"
+     Comment "Pager entry summary for the same page; the place field carries the prisoner's name (#5309)."
+    }
+    CustomStringTableItem "{8D43F206EB7C9135}" {
+     Id "LF-JailCall_Sent"
+     Target_en_us "Your crew has been paged."
+     Comment "Toast to the prisoner: the call went out to at least one free member (#5309)."
+    }
+    CustomStringTableItem "{53C4727A1714310A}" {
+     Id "LF-JailCall_Title"
+     Target_en_us "Cell phone"
+     Comment "Toast title for the cell phone and the page it sends (#5309)."
+    }
     CustomStringTableItem "{E723DD95A9CA332C}" {
      Id "LF-JailClock_Line"
      Target_en_us "Jail: %1 left"
