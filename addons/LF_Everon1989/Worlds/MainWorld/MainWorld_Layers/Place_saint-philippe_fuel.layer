@@ -13,6 +13,10 @@ GenericEntity Fit_saint_philippe_fuel_till : "{9D3A51E060EFE982}Prefabs/Props/Co
  coords 4618.306 19.939 10653.849
  angleY 74
 }
+GenericEntity Fit_saint_philippe_fuel_crew_till : "{B57AF09646D41AB4}Prefabs/Props/Commercial/LF_CrewTill_Everon1989.et" {
+ coords 4617.726 18.923 10656.056
+ angleY -100
+}
 GenericEntity Fit_saint_philippe_fuel_clerk : "{4C624B7D84E8BAFA}Prefabs/Characters/Npcs/Outfits/LF_Npc_FuelClerk_1.et" {
  coords 4618.888 18.9 10654.077
  angleY -100

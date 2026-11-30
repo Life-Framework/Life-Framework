@@ -62,17 +62,14 @@ class LF_CrewRobLookout
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: the dispatch record names the crew size. The call has already gone out with the
-	//! offence key; this puts the crew line on the record the board shows. \return True when changed.
-	static bool NameCrew(LF_DispatchRecord record, int crew)
+	//! The offence a call is voiced as: a crew line reads over the radio as the robbery it is (the
+	//! dispatcher has one recorded robbery line); any other key is its own.
+	static string VoicedOffence(string offence)
 	{
-		string key = CrewOffenceKey(crew);
-		if (!record || key.IsEmpty())
-			return false;
+		if (offence == KEY_MANY || offence == "#LF-CrewRob_Suspects2" || offence == "#LF-CrewRob_Suspects3" || offence == "#LF-CrewRob_Suspects4")
+			return LF_WantedReports.OFFENCE_ROBBERY;
 
-		record.m_sOffence = key;
-		LF_Debug.Info(FEATURE, string.Format("dispatch call #%1 names the crew: %2 suspects", record.m_iSequence, crew));
-		return true;
+		return offence;
 	}
 
 	//------------------------------------------------------------------------------------------------

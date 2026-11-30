@@ -6,9 +6,12 @@
 //         addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf
 // red-proof: written first, before tools/lib/economy-crime.mjs existed; the run failed at the import with
 // "Cannot find module .../economy-crime.mjs", so no expectation below could pass.
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CRIME_LINES, cleanPerHour, crimeSection, plannedInputs, readCrimeReadings } from "../lib/economy-crime.mjs";
+import { CREW_ROB_CONF, CREW_TILL_PREFAB, crewTillGross, crewTillInput } from "../lib/economy-crime-till.mjs";
+import { scratchDir } from "../lib/scratch.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const fails = [];
@@ -20,7 +23,7 @@ expect(cleanPerHour({ gross: 1000, failShare: 0.1, cost: 100 }, 35) === 485, `a 
 
 // 2. Every plan line is in the table with its band, and the civilian rung it sits above.
 const ids = CRIME_LINES.map((l) => l.id).join(",");
-expect(ids === "moonshine,chop-shop,run,till,crew,gang", `six crime lines in plan order (got ${ids})`);
+expect(ids === "moonshine,chop-shop,run,till,crew-till,crew,gang", `seven crime lines in plan order (got ${ids})`);
 expect(CRIME_LINES.find((l) => l.id === "moonshine")?.band.join("-") === "500-650", "moonshine band is $500 to $650");
 expect(CRIME_LINES.find((l) => l.id === "crew")?.rung === "master", "the crew evening sits on the master rung");
 
@@ -30,11 +33,12 @@ const inBand = {
   "chop-shop": { gross: 1300, failShare: 0.1, cost: 150 }, // 610
   run: { gross: 1900, failShare: 0.15, cost: 250 }, // 800
   till: { gross: 1900, failShare: 0.2, cost: 200 }, // 788
+  "crew-till": { gross: 2400, failShare: 0.3, cost: 150 }, // 942
   crew: { gross: 3000, failShare: 0.25, cost: 400 }, // 1062
   gang: { gross: 2800, failShare: 0.3, cost: 300 }, // 974
 };
 const ok = crimeSection({ cutPct: 35, inputs: inBand });
-expect(ok.rows.length === 6, `six rows (got ${ok.rows.length})`);
+expect(ok.rows.length === 7, `seven rows (got ${ok.rows.length})`);
 expect(ok.rows.every((r) => r.inBand), `every fixture line is inside its band (got ${ok.rows.filter((r) => !r.inBand).map((r) => r.id).join(",")})`);
 expect(ok.rows.find((r) => r.id === "moonshine")?.clean === 533, `moonshine reads $533 (got ${ok.rows.find((r) => r.id === "moonshine")?.clean})`);
 expect(ok.flags.length === 0, `no flag when every line clears its rung (got ${ok.flags.map((f) => f.id).join(",")})`);
@@ -60,6 +64,40 @@ expect(real.moonshinePrice === 80, `the pack moonshine buyer price reads $80 (go
 const planned = crimeSection({ cutPct: real.cutPct, inputs: plannedInputs(real) });
 expect(planned.rows.every((r) => r.inBand), `the planned run puts every line in band (got ${planned.rows.filter((r) => !r.inBand).map((r) => `${r.id}=${r.clean}`).join(",")})`);
 expect(planned.flags.length === 0, `the planned run flags nothing (got ${planned.flags.map((f) => f.id).join(",")})`);
+
+// 7. The crew till (CN-6, #5224): the take cap split by the crew, one job per station per cooldown across two stations.
+//    A fixture pack conf: cap 1800, crew 2, cooldown 2700 s (45 min) -> $900 a head a job, 2.667 jobs an hour, $2,400 gross a head.
+const writePack = (rootDir, cap, crew, cooldown) => {
+  mkdirSync(dirname(join(rootDir, CREW_ROB_CONF)), { recursive: true });
+  mkdirSync(dirname(join(rootDir, CREW_TILL_PREFAB)), { recursive: true });
+  writeFileSync(join(rootDir, CREW_ROB_CONF), `LF_CrewRobConfig {\n m_iMinCrew ${crew}\n m_iTakePerSecond 6\n m_iTakeCap ${cap}\n}\n`);
+  writeFileSync(join(rootDir, CREW_TILL_PREFAB), `GenericEntity : "{95FAE941AD7E2D3C}Prefabs/Props/Commercial/LF_CrewTill.et" {\n components {\n  ActionsManagerComponent "{C8DC7A0E9734D885}" {\n   additionalActions {\n    LF_RobAction "{077BE117A4E6B3F2}" {\n     m_fCooldown ${cooldown}\n     m_iMinPoliceOnDuty 0\n    }\n   }\n  }\n }\n}\n`);
+};
+const fixtureRow = (cap, crew = 2, cooldown = 2700) => {
+  const dir = scratchDir("lf-economy-crime-till-");
+  writePack(dir, cap, crew, cooldown);
+  const readings = readCrimeReadings(dir);
+  const section = crimeSection({ cutPct: 35, inputs: plannedInputs({ ...readings, cutPct: 35 }) });
+  return { readings, section, row: section.rows.find((r) => r.id === "crew-till") };
+};
+expect(crewTillGross({ takeCap: 1800, minCrew: 2, cooldownSeconds: 2700 }) === 2400, "cap 1800 split by 2, 2.667 jobs an hour, is $2,400 gross a head");
+expect(crewTillInput({}) === null, "no pack reading gives no input");
+const base = fixtureRow(1800);
+expect(base.readings.takeCap === 1800 && base.readings.minCrew === 2 && base.readings.cooldownSeconds === 2700, `the fixture reads cap 1800, crew 2, cooldown 2700 (got ${JSON.stringify(base.readings)})`);
+expect(base.row?.clean === 942, `the fixture's crew till reads $942 a head an hour (got ${base.row?.clean})`);
+expect(base.row?.inBand && !base.section.flags.some((f) => f.id === "crime-band:crew-till"), "$942 is inside the $800 to $1,100 band, no flag");
+expect(base.section.lines.some((l) => l.includes("Fuel crew till (rung 1b)") && l.includes("$942/h")), "the crew till prints as its own line, Fuel crew till (rung 1b)");
+const low = fixtureRow(1400); // 700 x 2.667 = 1867 x 0.7 x 0.65 - 150 = 699
+expect(low.row?.clean < 800 && !low.row.inBand, `a cap of 1400 lands under $800 (got ${low.row?.clean})`);
+expect(low.section.flags.some((f) => f.id === "crime-band:crew-till"), "a cap under the band is flagged crime-band:crew-till");
+const high = fixtureRow(2400); // 1200 x 2.667 = 3200 x 0.455 - 150 = 1306
+expect(high.row?.clean > 1100 && !high.row.inBand, `a cap of 2400 lands over $1,100 (got ${high.row?.clean})`);
+expect(high.section.flags.some((f) => f.id === "crime-band:crew-till"), "a cap over the band is flagged crime-band:crew-till");
+expect(crimeSection({ cutPct: 35, inputs: plannedInputs({ cutPct: 35 }) }).rows.find((r) => r.id === "crew-till")?.clean === null, "a pack with no crew conf prints NO INPUT, not an invented figure");
+
+// 8. The real pack: cap 1800, crew 2, cooldown 2700 s, which is $942 a head an hour, in band.
+expect(real.takeCap === 1800 && real.minCrew === 2 && real.cooldownSeconds === 2700, `the real pack reads cap 1800, crew 2, cooldown 2700 (got ${real.takeCap}, ${real.minCrew}, ${real.cooldownSeconds})`);
+expect(planned.rows.find((r) => r.id === "crew-till")?.clean === 942, `the real pack's crew till reads $942 (got ${planned.rows.find((r) => r.id === "crew-till")?.clean})`);
 
 if (fails.length) {
   for (const f of fails) console.error(f);
