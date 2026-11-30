@@ -292,8 +292,11 @@ class LF_CrewRob
 		if (job.m_Till)
 			alarmKind = job.m_Till.GetAlarmKind();
 
-		LF_DispatchRecord record = LF_Dispatch.Report(holder.m_sUid, holder.Body(), LF_WantedReports.OFFENCE_ROBBERY, job.m_vSpot, policeOnDuty, false, alarmKind);
-		LF_CrewRobLookout.NameCrew(record, job.m_aCrew.Count());
+		// The call and the officers' radio line carry the crew size; the crime on record stays a robbery.
+		string crewLine = LF_CrewRobLookout.CrewOffenceKey(job.m_aCrew.Count());
+		LF_DispatchRecord record = LF_Dispatch.Report(holder.m_sUid, holder.Body(), LF_WantedReports.OFFENCE_ROBBERY, job.m_vSpot, policeOnDuty, false, alarmKind, false, crewLine);
+		if (record && !crewLine.IsEmpty())
+			LF_Debug.Info(LF_CrewRobLookout.FEATURE, string.Format("dispatch call #%1 names the crew: %2 suspects", record.m_iSequence, job.m_aCrew.Count()));
 	}
 
 	//------------------------------------------------------------------------------------------------
