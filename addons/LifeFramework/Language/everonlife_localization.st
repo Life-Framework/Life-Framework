@@ -8188,10 +8188,25 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Fill a sack with %1 %2"
      Comment "Action on an iron or coal rock: put %1 (10) loose %2 (Iron Ore, Coal) into a sack carried on the shoulder (#5397)."
     }
+    CustomStringTableItem "{CD1D472120190087}" {
+     Id "LF-HaulSack_FillCrate"
+     Target_en_us "Pack a crate with %1 %2"
+     Comment "Action on a furnace, smelter, sawmill or juicer: %1 (10) of its product %2 (Iron Bar), held or lying at the station, go into a crate carried on the shoulder (#5397)."
+    }
+    CustomStringTableItem "{4B50F96AEC32B97E}" {
+     Id "LF-HaulSack_NoRoom"
+     Target_en_us "No room for what is inside. Make room first; the load stays closed."
+     Comment "Toast: a sack or crate would open into a full inventory, so it stays closed and nothing drops (#5397)."
+    }
     CustomStringTableItem "{F98406F8BC798D72}" {
      Id "LF-HaulSack_Short"
      Target_en_us "You need %1 %2 to fill a sack."
      Comment "Reason on the fill action: fewer loose pieces than a sack holds; %1 is the count, %2 the piece (#5397)."
+    }
+    CustomStringTableItem "{24A6DF0B87623876}" {
+     Id "LF-HaulSack_ShortCrate"
+     Target_en_us "You need %1 %2 to pack a crate."
+     Comment "Reason on the crate action: fewer pieces held or lying at the station than a crate holds; %1 is the count, %2 the piece (#5397)."
     }
     CustomStringTableItem "{176CD3A845B5C2EB}" {
      Id "LF-HaulSack_Take"
@@ -8202,6 +8217,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-HaulSack_Title"
      Target_en_us "Sack"
      Comment "Toast title for filling or taking a chain sack (#5397)."
+    }
+    CustomStringTableItem "{C22DD70A8CC5706C}" {
+     Id "LF-HaulSack_TooFarStation"
+     Target_en_us "Step up to the workshop first."
+     Comment "Toast: a crate is packed only by someone standing at the furnace, sawmill or press (#5397)."
     }
     CustomStringTableItem "{8E7F9FEC4361DC5D}" {
      Id "LF-HaulSack_TrunkEmpty"
@@ -9653,6 +9673,26 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "A frame of honeycomb, heavy with honey."
      Comment "Item description: honeycomb (#3447)."
     }
+    CustomStringTableItem "{F445E9F52D0BEABF}" {
+     Id "LF-Item_IronBarCrate_Description"
+     Target_en_us "Ten iron bars packed at the furnace. Buyers of iron bars take the crate as its ten bars."
+     Comment "Item description of the iron bar crate (#5397)."
+    }
+    CustomStringTableItem "{298EDF25C447E631}" {
+     Id "LF-Item_IronBarCrate_Name"
+     Target_en_us "Crate of iron bars"
+     Comment "Item name: a wooden crate holding 10 iron bars, carried on the shoulder or in a trunk (#5397)."
+    }
+    CustomStringTableItem "{5A95B5A60F8937CF}" {
+     Id "LF-Item_JuiceCrate_Description"
+     Target_en_us "Ten bottles of apple juice packed at the press. Buyers of juice take the crate as its ten bottles."
+     Comment "Item description of the apple juice crate (#5397)."
+    }
+    CustomStringTableItem "{C1F8C93C21AF84E0}" {
+     Id "LF-Item_JuiceCrate_Name"
+     Target_en_us "Crate of apple juice"
+     Comment "Item name: a wooden crate holding 10 bottles of apple juice (#5397)."
+    }
     CustomStringTableItem "{D905B60D78F7B540}" {
      Id "LF-Item_Keycard_Description"
      Target_en_us "A cloned access card. The serial is printed on the back."
@@ -9737,6 +9777,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Item_Parcel_Desc"
      Target_en_us "A taped cardboard parcel for the drop-off address."
      Comment "Courier parcel item description"
+    }
+    CustomStringTableItem "{D0BE96FC8FD2FFE9}" {
+     Id "LF-Item_PlankCrate_Description"
+     Target_en_us "Eight planks packed at the sawmill. Buyers of planks take the crate as its eight planks."
+     Comment "Item description of the plank crate (#5397)."
+    }
+    CustomStringTableItem "{62DEBFCBAC321F5C}" {
+     Id "LF-Item_PlankCrate_Name"
+     Target_en_us "Crate of planks"
+     Comment "Item name: a wooden crate holding 8 sawn planks (#5397)."
     }
     CustomStringTableItem "{A342651F913CD658}" {
      Id "LF-Item_RadarGun_Description"
@@ -19403,6 +19453,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "%1, right here"
      Comment "Where a town board card's place is when it stands beside the board. %1 place name."
     }
+    CustomStringTableItem "{5B1E7A40C93D2F86}" {
+     Id "LF-Trader_LoadCrate"
+     Target_en_us "crate"
+     Comment "Noun in the trader's whole-load row for a goods crate: 'Sell the whole crate'."
+    }
+    CustomStringTableItem "{A3D84F1B7E026C95}" {
+     Id "LF-Trader_LoadSack"
+     Target_en_us "sack"
+     Comment "Noun in the trader's whole-load row for an ore or coal sack: 'Sell the whole sack'."
+    }
+    CustomStringTableItem "{C70D92E4B58A1F63}" {
+     Id "LF-Trader_NotBuyingLoad"
+     Target_en_us "Not buying this load right now"
+     Comment "Why a whole-load sell row (a sack or crate) is greyed: the buyer is full for it, or sells only by the lot."
+    }
     CustomStringTableItem "{527C8125A5DCF53B}" {
      Id "LF-Trader_NotBuyingNow"
      Target_en_us "Not buying a single one right now"
@@ -19432,6 +19497,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Trader_SellAllAsk"
      Target_en_us "Sell all goods (%1)"
      Comment "Sell-all row before the prices arrived. %1 = units."
+    }
+    CustomStringTableItem "{E92C60B7D41A583F}" {
+     Id "LF-Trader_SellLoad"
+     Target_en_us "Sell the whole %1: {currency:sym}%2"
+     Comment "Trader row on a carried sack or crate: it sells the whole load, since the rest rarely fits in pockets. %1 = crate or sack, %2 = the price of the whole load."
+    }
+    CustomStringTableItem "{4F7B0D2E86C913A5}" {
+     Id "LF-Trader_SellLoadAsk"
+     Target_en_us "Sell the whole %1"
+     Comment "Whole-load sell row before the price arrived. %1 = crate or sack."
     }
     CustomStringTableItem "{544BAF6FFDCEE018}" {
      Id "LF-Trader_SellNothing"

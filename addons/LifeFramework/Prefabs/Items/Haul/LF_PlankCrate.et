@@ -1,0 +1,22 @@
+GenericEntity : "{70C382293F129701}Prefabs/Items/Haul/LF_GoodsCrate.et" {
+ ID "176CAB56C5F2F511"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "#LF-Item_PlankCrate_Name"
+     Description "#LF-Item_PlankCrate_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{59E108D9A227B7E3}" {
+     Weight 10
+     SizeSetupStrategy Volume
+     ItemVolume 100
+    }
+   }
+  }
+  LF_ShoulderCarryComponent "{DC5E49C8EB166223}" {
+   m_ContentPrefab "{45D1B36F99DD2FC3}Prefabs/Resources/WoodCutting/WoodPlank.et"
+   m_iContentAmount 8
+  }
+ }
+}

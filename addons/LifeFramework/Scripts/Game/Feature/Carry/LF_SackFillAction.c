@@ -1,18 +1,43 @@
 //------------------------------------------------------------------------------------------------
 //! "Fill a sack with 10 Iron Ore" (#5397): on a producing rock (the iron and coal rocks), shown while the shoulder is
-//! free. The miner's own loose pieces go into a new sack, which goes on the shoulder (LF_HaulSack.ServerFill). The
-//! client check only words the offer; PerformAction runs on the server, which checks everything again.
+//! free. The miner's own loose pieces go into a new sack, which goes on the shoulder (LF_HaulSack.ServerFill). On a
+//! station ("Pack a crate with 10 Iron Bars": furnace, smelter, sawmill, juicer) m_fGroundRadius also counts the
+//! product lying at the station's feet. The client check only words the offer; PerformAction runs on the server,
+//! which checks everything again.
 class LF_SackFillAction : ScriptedUserAction
 {
 	[Attribute("", UIWidgets.ResourcePickerThumbnail, "The chain sack this rock fills (LF_OreSack, LF_CoalSack); empty hides the action", "et")]
 	protected ResourceName m_SackPrefab;
 
+	[Attribute("0", UIWidgets.Auto, "Metres around the station whose loose pieces on the ground also count (0: the user's own only)", params: "0 10")]
+	protected float m_fGroundRadius;
+
 	protected LF_EHaulSackRefusal m_eLastRefusal;
+	protected int m_iCrate = -1;	//!< Cached IsCratePrefab: -1 unread, 0 a sack, 1 a crate (read once, not per frame)
+
+	//------------------------------------------------------------------------------------------------
+	protected bool IsCrate()
+	{
+		if (m_iCrate < 0)
+		{
+			m_iCrate = 0;
+			if (LF_HaulSack.IsCratePrefab(m_SackPrefab))
+				m_iCrate = 1;
+		}
+
+		return m_iCrate == 1;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	ResourceName GetSackPrefab()
 	{
 		return m_SackPrefab;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	float GetGroundRadius()
+	{
+		return m_fGroundRadius;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -24,7 +49,7 @@ class LF_SackFillAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		LF_EHaulSackRefusal refusal = LF_HaulSack.CheckFill(user, m_SackPrefab);
+		LF_EHaulSackRefusal refusal = LF_HaulSack.CheckFill(user, m_SackPrefab, GetOwner(), m_fGroundRadius);
 		if (refusal == LF_EHaulSackRefusal.NONE)
 		{
 			m_eLastRefusal = refusal;
@@ -33,7 +58,7 @@ class LF_SackFillAction : ScriptedUserAction
 
 		int needed;
 		ResourceName content = LF_HaulSack.PrefabContent(m_SackPrefab, needed);
-		SetCannotPerformReason(LF_Terms.Text(LF_HaulSack.RefusalKey(refusal), needed.ToString(), WidgetManager.Translate(LF_ShopManagerComponent.ResolveDisplayName(content))));
+		SetCannotPerformReason(LF_Terms.Text(LF_HaulSack.RefusalKey(refusal, IsCrate()), needed.ToString(), WidgetManager.Translate(LF_ShopManagerComponent.ResolveDisplayName(content))));
 		if (refusal != m_eLastRefusal)
 		{
 			m_eLastRefusal = refusal;
@@ -48,7 +73,10 @@ class LF_SackFillAction : ScriptedUserAction
 	{
 		int needed;
 		ResourceName content = LF_HaulSack.PrefabContent(m_SackPrefab, needed);
-		outName = LF_Terms.Text("#LF-HaulSack_Fill", needed.ToString(), WidgetManager.Translate(LF_ShopManagerComponent.ResolveDisplayName(content)));
+		string key = "#LF-HaulSack_Fill";
+		if (IsCrate())
+			key = "#LF-HaulSack_FillCrate";
+		outName = LF_Terms.Text(key, needed.ToString(), WidgetManager.Translate(LF_ShopManagerComponent.ResolveDisplayName(content)));
 		return true;
 	}
 
@@ -64,6 +92,6 @@ class LF_SackFillAction : ScriptedUserAction
 		if (!Replication.IsServer())
 			return;
 
-		LF_HaulSack.ServerFill(pUserEntity, m_SackPrefab);
+		LF_HaulSack.ServerFill(pUserEntity, m_SackPrefab, pOwnerEntity, m_fGroundRadius);
 	}
 }

@@ -4,8 +4,12 @@
 // fills a sack at the rock (LF_SackFillAction) and it goes on the shoulder; "Take a sack from the trunk"
 // (LF_VehicleUnloadAction) puts a loaded sack back on the shoulder; the buyer (LF_TraderSale) and the processor
 // (LF_ProcessAction, feed from the truck) count a sack as its pieces and open it when they take it. So a sack is worth
-// exactly its pieces at whatever price owner prices the piece, and nothing new is priced. The server decides every
-// fill, take and open; each logs `[LFDebug:HaulSack]` and a refusal is said in words.
+// exactly its pieces at whatever price owner prices the piece, and nothing new is priced. A goods crate (kind `crate`:
+// LF_IronBarCrate 10 iron bars, LF_PlankCrate 8 planks, LF_JuiceCrate 10 apple juice) is the same thing for a
+// station's product: the furnace, smelter, sawmill and juicer pack one from the pieces held and those lying at the
+// station's feet (LF_SackFillAction m_fGroundRadius). Opening never drops: pieces that do not fit leave the load
+// closed (Unpack). The server decides every fill, take and open; each logs `[LFDebug:HaulSack]` and a refusal is
+// said in words.
 
 enum LF_EHaulSackRefusal
 {
@@ -19,13 +23,58 @@ enum LF_EHaulSackRefusal
 	TOO_FAR,
 	LOCKED,
 	TRUNK_EMPTY,
-	FAILED		//!< The inventory did not take or give the item; nothing changed
+	FAILED,		//!< The inventory did not take or give the item; nothing changed
+	NO_ROOM		//!< The pieces do not fit where the sack opens; it stays closed
+}
+
+//------------------------------------------------------------------------------------------------
+//! Loose pieces of one good lying free (on the ground, in no storage) within a radius: what a station drops at its
+//! feet (#5397 goods crates). Query object because QueryEntitiesBySphere takes a method.
+class LF_HaulGroundQuery
+{
+	protected ResourceName m_Good;
+	protected array<IEntity> m_aOut;
+
+	//------------------------------------------------------------------------------------------------
+	void Find(vector center, float radius, ResourceName good, notnull array<IEntity> found)
+	{
+		if (radius <= 0 || good.IsEmpty())
+			return;
+
+		m_Good = good;
+		m_aOut = found;
+		GetGame().GetWorld().QueryEntitiesBySphere(center, radius, Add, null, EQueryEntitiesFlags.ALL);
+		m_aOut = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool Add(IEntity e)
+	{
+		if (!e || e.GetParent() || !LF_Utils.SamePrefab(LF_Utils.GetPrefabName(e), m_Good))
+			return true;
+
+		InventoryItemComponent item = LF_Component<InventoryItemComponent>.Find(e);
+		if (item && item.GetParentSlot())
+			return true;
+
+		// The server takes only what a machine dropped, never a store shelf's stock or a placed prop (review #5397).
+		// A client sees every free piece; the offer may show where the server then refuses in words.
+		if (Replication.IsServer() && !LF_ProcessDrop.IsDrop(e))
+			return true;
+
+		if (m_aOut.Find(e) < 0)
+			m_aOut.Insert(e);
+		return true;
+	}
 }
 
 //------------------------------------------------------------------------------------------------
 class LF_HaulSack
 {
 	static const string FEATURE = "HaulSack";
+	//! How far past a station's ground radius its packer may stand (the action's own reach).
+	// lf-fixed: anti-cheat reach slack, not a gameplay tunable
+	static const float FILL_REACH_M = 2;
 
 	protected static int s_iFills;
 	protected static int s_iOpens;
@@ -63,6 +112,17 @@ class LF_HaulSack
 	static bool IsSack(IEntity item)
 	{
 		return PiecesOf(item) > 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True when \p item is a loaded goods crate (a sack of kind `crate`), false for an ore or coal sack.
+	static bool IsCrate(IEntity item)
+	{
+		if (!IsSack(item))
+			return false;
+
+		LF_ShoulderCarryComponent profile = LF_Component<LF_ShoulderCarryComponent>.Find(item);
+		return profile && profile.GetKind() == "crate";
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -135,37 +195,132 @@ class LF_HaulSack
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Whether \p user can fill a \p sackPrefab now. Runs on either side; the server runs it again.
-	static LF_EHaulSackRefusal CheckFill(IEntity user, ResourceName sackPrefab)
+	//! \return The load kind of \p sackPrefab ("ore", "coal", "crate"), read from the prefab; empty when none.
+	static string PrefabKind(ResourceName sackPrefab)
+	{
+		if (sackPrefab.IsEmpty())
+			return string.Empty;
+
+		Resource resource = Resource.Load(sackPrefab);
+		if (!resource || !resource.IsValid())
+			return string.Empty;
+
+		IEntityComponentSource source = SCR_BaseContainerTools.FindComponentSource(resource, LF_ShoulderCarryComponent);
+		if (!source)
+			return string.Empty;
+
+		string kind;
+		source.Get("m_sKind", kind);
+		return kind;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool IsCratePrefab(ResourceName sackPrefab)
+	{
+		return PrefabKind(sackPrefab) == "crate";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The units of \p good lying free within \p radius of \p center (a station's output at its feet).
+	static int GroundUnits(vector center, float radius, ResourceName good)
+	{
+		array<IEntity> found = {};
+		LF_HaulGroundQuery query = new LF_HaulGroundQuery();
+		query.Find(center, radius, good, found);
+		int units;
+		foreach (IEntity e : found)
+		{
+			units += UnitsOf(e);
+		}
+
+		return units;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: takes up to \p needed units of \p good lying free within \p radius of \p center. \return Units taken.
+	static int TakeFromGround(vector center, float radius, ResourceName good, int needed)
+	{
+		if (!Replication.IsServer() || needed <= 0)
+			return 0;
+
+		array<IEntity> found = {};
+		LF_HaulGroundQuery query = new LF_HaulGroundQuery();
+		query.Find(center, radius, good, found);
+		int taken;
+		foreach (IEntity e : found)
+		{
+			int want = needed - taken;
+			if (want <= 0)
+				break;
+
+			int units = UnitsOf(e);
+			LF_QuantityComponent quantity = LF_Component<LF_QuantityComponent>.Find(e);
+			if (units > want && quantity)
+			{
+				int change;
+				quantity.RemoveQuantity(want, false, change);
+				taken += units - quantity.GetQuantity();
+				continue;
+			}
+
+			if (units > want)
+				continue;
+
+			SCR_EntityHelper.DeleteEntityAndChildren(e);
+			taken += units;
+		}
+
+		return taken;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether \p user can fill a \p sackPrefab now. Runs on either side; the server runs it again. A station
+	//! (\p groundRadius > 0) also counts the pieces lying free at its feet within that radius of \p station.
+	static LF_EHaulSackRefusal CheckFill(IEntity user, ResourceName sackPrefab, IEntity station = null, float groundRadius = 0)
 	{
 		int needed;
 		ResourceName content = PrefabContent(sackPrefab, needed);
 		int held = 0;
 		if (user && !content.IsEmpty())
 			held = LF_InventoryUtils.GetAmount(user, content);
+		if (station && groundRadius > 0 && !content.IsEmpty())
+			held += GroundUnits(station.GetOrigin(), groundRadius, content);
 
 		return DecideFill(user != null, !content.IsEmpty(), LF_ShoulderCarry.Carried(user) != null, held, needed);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: takes a sack's pieces from \p user and puts a filled \p sackPrefab on their shoulder. NONE when it did.
-	static LF_EHaulSackRefusal ServerFill(IEntity user, ResourceName sackPrefab)
+	//! Server: takes a sack's pieces from \p user (then from the ground at \p station within \p groundRadius) and
+	//! puts a filled \p sackPrefab on their shoulder. NONE when it did.
+	static LF_EHaulSackRefusal ServerFill(IEntity user, ResourceName sackPrefab, IEntity station = null, float groundRadius = 0)
 	{
 		if (!Replication.IsServer())
 			return LF_EHaulSackRefusal.NOT_SERVER;
 
-		LF_EHaulSackRefusal refusal = CheckFill(user, sackPrefab);
+		bool crate = IsCratePrefab(sackPrefab);
+		// The station's pieces are taken only by someone standing at it, whatever a client says.
+		if (user && station && groundRadius > 0 && vector.Distance(user.GetOrigin(), station.GetOrigin()) > groundRadius + FILL_REACH_M)
+			return Refuse(user, LF_EHaulSackRefusal.TOO_FAR, "fill", sackPrefab, crate);
+
+		LF_EHaulSackRefusal refusal = CheckFill(user, sackPrefab, station, groundRadius);
 		if (refusal != LF_EHaulSackRefusal.NONE)
-			return Refuse(user, refusal, "fill", sackPrefab);
+			return Refuse(user, refusal, "fill", sackPrefab, crate);
 
 		int needed;
 		ResourceName content = PrefabContent(sackPrefab, needed);
-		int removed = LF_InventoryUtils.RemoveAmount(user, content, needed);
-		if (removed != needed)
+		int fromHand = LF_Utils.MinInt(LF_InventoryUtils.GetAmount(user, content), needed);
+		int removed = 0;
+		if (fromHand > 0)
+			removed = LF_InventoryUtils.RemoveAmount(user, content, fromHand);
+		int fromGround = 0;
+		if (removed == fromHand && removed < needed && station)
+			fromGround = TakeFromGround(station.GetOrigin(), groundRadius, content, needed - removed);
+
+		if (removed + fromGround != needed)
 		{
-			if (removed > 0)
-				LF_InventoryUtils.AddAmount(user, content, removed, true);
-			return Refuse(user, LF_EHaulSackRefusal.FAILED, "fill: took " + removed.ToString() + " of " + needed.ToString() + " pieces", sackPrefab);
+			if (removed + fromGround > 0)
+				LF_InventoryUtils.AddAmount(user, content, removed + fromGround, true);
+			return Refuse(user, LF_EHaulSackRefusal.FAILED, "fill: took " + (removed + fromGround).ToString() + " of " + needed.ToString() + " pieces", sackPrefab, crate);
 		}
 
 		IEntity sack = LF_Utils.SpawnEntityPrefab(sackPrefab, user.GetOrigin() + "0 0.4 0");
@@ -174,11 +329,11 @@ class LF_HaulSack
 			if (sack)
 				SCR_EntityHelper.DeleteEntityAndChildren(sack);
 			LF_InventoryUtils.AddAmount(user, content, needed, true);
-			return Refuse(user, LF_EHaulSackRefusal.FAILED, "fill: the sack did not go on the shoulder", sackPrefab);
+			return Refuse(user, LF_EHaulSackRefusal.FAILED, "fill: the load did not go on the shoulder", sackPrefab, crate);
 		}
 
 		s_iFills = s_iFills + 1;
-		LF_Debug.Info(FEATURE, string.Format("filled %1 with %2 x%3 (fills %4)", LF_Utils.GetPrefabName(sack), content, needed, s_iFills));
+		LF_Debug.Info(FEATURE, string.Format("filled %1 with %2 x%3 (%4 held, %5 from the ground; fills %6)", LF_Utils.GetPrefabName(sack), content, needed, removed, fromGround, s_iFills));
 		return LF_EHaulSackRefusal.NONE;
 	}
 
@@ -223,16 +378,91 @@ class LF_HaulSack
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: opens \p sack into its pieces in \p manager (what does not fit drops beside the owner, never lost).
-	//! \return True when the sack is gone and its pieces were given.
-	static int Open(InventoryStorageManagerComponent manager, IEntity sack)
+	//! Server: opens \p sack into all its pieces in \p manager. Nothing ever drops: when they do not fit the sack stays
+	//! closed and the owner is told (#5397). \return The pieces stored, or -1 when the sack stays as it was.
+	static int Open(InventoryStorageManagerComponent manager, IEntity sack, IEntity tell = null)
 	{
-		if (!Replication.IsServer() || !manager || !IsSack(sack))
+		int pieces = PiecesOf(sack);
+		if (!Unpack(manager, sack, pieces, tell))
 			return -1;
 
+		return pieces;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: removes \p sack and puts \p give of its pieces loose into \p manager (a part sale keeps the rest of a
+	//! sack: give < pieces; give 0 just removes it). All or nothing: when the pieces do not fit, every piece added is
+	//! taken back, the sack stays (or is put back where it was) and the owner hears "#LF-HaulSack_NoRoom".
+	//! \return True when the sack is gone and the pieces are in \p manager.
+	static bool Unpack(InventoryStorageManagerComponent manager, IEntity sack, int give, IEntity tell = null)
+	{
+		if (!Replication.IsServer() || !manager || !IsSack(sack))
+			return false;
+
 		ResourceName content = ContentOf(sack);
-		int pieces = PiecesOf(sack);
 		ResourceName prefab = LF_Utils.GetPrefabName(sack);
+		IEntity owner = manager.GetOwner();
+		IEntity told = tell;
+		if (!told)
+			told = owner;
+		bool crate = IsCratePrefab(prefab);
+		if (give <= 0)
+			return DeleteSack(manager, sack, prefab);
+
+		// First with the sack still in place, so the common case (room to spare) never deletes before it knows.
+		int stored = LF_InventoryUtils.AddAmount(manager, content, give, false);
+		if (stored == give)
+		{
+			if (DeleteSack(manager, sack, prefab))
+			{
+				Opened(prefab, content, give);
+				return true;
+			}
+
+			LF_InventoryUtils.RemoveAmount(manager, content, stored);
+			Refuse(told, LF_EHaulSackRefusal.FAILED, "open: the load did not leave the inventory", prefab, crate);
+			return false;
+		}
+
+		if (stored > 0)
+			LF_InventoryUtils.RemoveAmount(manager, content, stored);
+
+		// The room the sack itself takes (a trunk's volume) may be what the pieces need: take it out and try again,
+		// and put it back where it was when they still do not fit.
+		IEntity carrier = null;
+		if (owner && LF_ShoulderCarry.Carried(owner) == sack)
+			carrier = owner;
+		InventoryStorageManagerComponent holder = LF_InventoryUtils.GetResponsibleStorageManager(sack);
+		if (!DeleteSack(manager, sack, prefab))
+		{
+			Refuse(told, LF_EHaulSackRefusal.NO_ROOM, "open: no room for " + give.ToString() + " pieces", prefab, crate);
+			return false;
+		}
+
+		stored = LF_InventoryUtils.AddAmount(manager, content, give, false);
+		if (stored == give)
+		{
+			Opened(prefab, content, give);
+			return true;
+		}
+
+		if (stored > 0)
+			LF_InventoryUtils.RemoveAmount(manager, content, stored);
+		PutBack(prefab, carrier, holder, owner);
+		Refuse(told, LF_EHaulSackRefusal.NO_ROOM, "open: " + stored.ToString() + " of " + give.ToString() + " pieces fit, the load stays closed", prefab, crate);
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void Opened(ResourceName prefab, ResourceName content, int pieces)
+	{
+		s_iOpens = s_iOpens + 1;
+		LF_Debug.Info(FEATURE, string.Format("opened %1: %2 x%3 stored", prefab, content, pieces));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool DeleteSack(InventoryStorageManagerComponent manager, IEntity sack, ResourceName prefab)
+	{
 		InventoryStorageManagerComponent holder = LF_InventoryUtils.GetResponsibleStorageManager(sack);
 		bool deleted = false;
 		if (holder)
@@ -240,22 +470,48 @@ class LF_HaulSack
 		if (!deleted)
 			deleted = manager.TryDeleteItem(sack);
 		if (!deleted)
+			LF_Debug.Warn(FEATURE, "open refused: the load did not leave the inventory: " + prefab);
+
+		return deleted;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A fresh \p prefab back where the opened one was: the carrier's shoulder, else the storage that held it. Never
+	//! lost: if neither takes it, it stands at the owner's feet and that is logged.
+	protected static void PutBack(ResourceName prefab, IEntity carrier, InventoryStorageManagerComponent holder, IEntity owner)
+	{
+		vector at = "0 0 0";
+		if (owner)
+			at = owner.GetOrigin() + "0 0.4 0";
+
+		IEntity sack = LF_Utils.SpawnEntityPrefab(prefab, at);
+		if (!sack)
 		{
-			LF_Debug.Warn(FEATURE, "open refused: the sack did not leave the inventory: " + prefab);
-			return -1;
+			LF_Debug.Error(FEATURE, "put back failed: the load did not spawn: " + prefab);
+			return;
 		}
 
-		int stored = LF_InventoryUtils.AddAmount(manager, content, pieces, true);
-		s_iOpens = s_iOpens + 1;
-		LF_Debug.Info(FEATURE, string.Format("opened %1: %2 x%3 (%4 stored, the rest dropped)", prefab, content, pieces, stored));
-		return stored;
+		if (carrier && LF_ShoulderCarry.Hoist(carrier, sack))
+			return;
+
+		// A character's storages are pockets and packs, where a shoulder load never goes (LF_CargoHaulingGate).
+		if (holder && !LF_Component<LF_HandInventoryStorageComponent>.Find(holder.GetOwner()))
+		{
+			EntityID scope = LF_ServerInsertScope.Begin(sack);
+			bool inserted = holder.TryInsertItem(sack);
+			LF_ServerInsertScope.End(scope);
+			if (inserted)
+				return;
+		}
+
+		LF_Debug.Error(FEATURE, string.Format("put back: %1 stands at the feet of %2", prefab, owner));
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: opens sacks of \p good in \p manager until it holds at least \p needed loose pieces (or no sack is left).
-	//! A sack whose pieces did not all fit (full pockets: the rest dropped beside the owner) stops it, so a short
-	//! inventory never opens every sack onto the ground (review #5397). \return The sacks opened.
-	static int OpenFor(InventoryStorageManagerComponent manager, ResourceName good, int needed)
+	//! A sack whose pieces do not fit stays closed and stops it, so nothing is opened onto the ground (review #5397).
+	//! \return The sacks opened.
+	static int OpenFor(InventoryStorageManagerComponent manager, ResourceName good, int needed, IEntity tell = null)
 	{
 		if (!Replication.IsServer() || !manager || good.IsEmpty())
 			return 0;
@@ -269,17 +525,10 @@ class LF_HaulSack
 			if (!LF_Utils.SamePrefab(ContentOf(sack), good))
 				continue;
 
-			int pieces = PiecesOf(sack);
-			int stored = Open(manager, sack);
-			if (stored < 0)
-				continue;
+			if (Open(manager, sack, tell) < 0)
+				break;
 
 			opened++;
-			if (stored < pieces)
-			{
-				LF_Debug.Warn(FEATURE, string.Format("open stopped: %1 of %2 pieces fit, the rest dropped; no further sack opened", stored, pieces));
-				break;
-			}
 		}
 
 		return opened;
@@ -353,10 +602,10 @@ class LF_HaulSack
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static LF_EHaulSackRefusal Refuse(IEntity user, LF_EHaulSackRefusal refusal, string what, string subject)
+	protected static LF_EHaulSackRefusal Refuse(IEntity user, LF_EHaulSackRefusal refusal, string what, string subject, bool crate = false)
 	{
 		LF_Debug.Warn(FEATURE, string.Format("%1 refused (%2): %3", what, typename.EnumToString(LF_EHaulSackRefusal, refusal), subject));
-		string key = RefusalKey(refusal);
+		string key = RefusalKey(refusal, crate);
 		if (user && !key.IsEmpty())
 			LF_Utils.NotifyEntity(user, key, "#LF-HaulSack_Title", 4.0);
 
@@ -364,11 +613,21 @@ class LF_HaulSack
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static string RefusalKey(LF_EHaulSackRefusal refusal)
+	static string RefusalKey(LF_EHaulSackRefusal refusal, bool crate = false)
 	{
 		switch (refusal)
 		{
 			case LF_EHaulSackRefusal.CARRYING: return "#LF-HaulSack_Carrying";
+			case LF_EHaulSackRefusal.NO_ROOM: return "#LF-HaulSack_NoRoom";
+		}
+
+		if (refusal == LF_EHaulSackRefusal.SHORT && crate)
+			return "#LF-HaulSack_ShortCrate";
+		if (refusal == LF_EHaulSackRefusal.TOO_FAR && crate)
+			return "#LF-HaulSack_TooFarStation";
+
+		switch (refusal)
+		{
 			case LF_EHaulSackRefusal.SHORT: return "#LF-HaulSack_Short";
 			case LF_EHaulSackRefusal.NO_VEHICLE: return "#LF-VehicleLoad_NoTrunk";
 			case LF_EHaulSackRefusal.TOO_FAR: return "#LF-VehicleLoad_TooFar";

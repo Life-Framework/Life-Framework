@@ -194,6 +194,7 @@ class LF_ProcessRun
 					continue;
 				}
 
+				LF_ProcessDrop.Mark(made);
 				int held = TakeIntoBundle(made, left);
 				dropped += held;
 				left -= held;

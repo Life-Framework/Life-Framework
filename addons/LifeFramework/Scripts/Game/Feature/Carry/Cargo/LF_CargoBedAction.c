@@ -49,7 +49,7 @@ class LF_CargoBedAction : ScriptedUserAction
 			if (!profile)
 				return ClientRefuse(LF_ECargoRefusal.NO_LOAD, user);
 
-			LF_ECargoRefusal refusal = m_Bed.DecideFor(user, LF_CargoBed.KindIndex(profile.GetKind()));
+			LF_ECargoRefusal refusal = m_Bed.DecideFor(user, LF_CargoBed.KindIndexOf(item));
 			if (refusal == LF_ECargoRefusal.NONE)
 			{
 				m_eLastRefusal = LF_ECargoRefusal.NONE;
