@@ -157,6 +157,17 @@ class LF_StorageSnapshot
 	static const string FEATURE = "CarriedInventory";
 
 	protected static ref map<string, ref LF_StorageSnapshotRecord> s_mSnapshots;
+	//! Depth of Apply calls running: a restore puts saved items back and no count cap refuses them.
+	protected static int s_iApplying;
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: whether a saved snapshot is being put back right now. A storage that caps how many
+	//! items it takes lets these through: a refused restore insert is deleted and the next capture
+	//! saves the cut (#5298). The cap refuses only what a player adds next.
+	static bool IsApplying()
+	{
+		return s_iApplying > 0;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	protected static map<string, ref LF_StorageSnapshotRecord> Snapshots()
@@ -536,6 +547,7 @@ class LF_StorageSnapshot
 	static void ResetStatics()
 	{
 		s_mSnapshots = null;
+		s_iApplying = 0;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -732,7 +744,9 @@ class LF_StorageSnapshot
 
 		array<IEntity> resolved = {};
 		resolved.Resize(record.m_aItems.Count());
+		s_iApplying++;
 		int spawned = ApplyChildren(manager, root, -1, record.m_aItems, resolved);
+		s_iApplying--;
 		LF_Debug.Info(FEATURE, string.Format("applied %1/%2: %3 record(s), %4 spawned", record.m_sOwnerKey, record.m_sSlot, record.m_aItems.Count(), spawned));
 		return spawned;
 	}

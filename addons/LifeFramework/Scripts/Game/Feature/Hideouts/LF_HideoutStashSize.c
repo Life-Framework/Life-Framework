@@ -55,6 +55,11 @@ modded class LF_HideoutStashStorageComponent
 				return true;
 		}
 
+		// A restore puts saved items back whatever the perk is now: a refused restore insert is deleted
+		// and the next capture saves the cut. The cap refuses only new items.
+		if (LF_StorageSnapshot.IsApplying())
+			return true;
+
 		array<IEntity> held = {};
 		GetAll(held, false);
 		string hideoutId = stash.GetHideoutId();

@@ -238,8 +238,10 @@
   rule is a `modded LF_HideoutStashStorageComponent.CanStoreItem` after the member and carrier checks; an item
   past the count is refused with `stash <id> refused <prefab>: it holds <n> of <cap> items`. The prefab's own
   volume and weight limits still apply. The two numbers are constants, not yet owner config rows
-  (`LF_OrgConfig` is outside the HO-4 card). A saved stash with more items than its perk allows loses the
-  extra on restore, so a perk is never taken off a door that has a full stash.
+  (`LF_OrgConfig` is outside the HO-4 card). The cap refuses only new items: a restore
+  (`LF_StorageSnapshot.IsApplying`) brings back every saved item even past the cap (a perk taken off the door, a
+  save from before the cap), and the stash then refuses the next item until it is under its count again
+  (WORLD `hideouts/stash-size-restore`).
 - ✅ `ExportAll` / `ApplyAll` put the organization id and the lock flag back,
   and a second apply does not change them. The game-mode serializer writes
   these records at version 3. A version 2 save has no hideout payload and does
