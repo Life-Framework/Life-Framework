@@ -34,7 +34,7 @@
     "trees": 0,
     "roads": 0,
     "junctions": 0,
-    "freePlots": 28,
+    "freePlots": 22,
     "waterBodies": 0,
     "walls": 0,
     "otherEntities": 0,
@@ -497,187 +497,39 @@
       },
       {
         "id": "north-p1",
-        "x": 6425,
-        "z": 9667,
-        "width": 48,
-        "depth": 50,
-        "area": 2400,
+        "x": 6680,
+        "z": 9619,
+        "width": 82,
+        "depth": 10,
+        "area": 820,
         "ground": {
-          "min": 7.9,
-          "max": 12.1
+          "min": -0.1,
+          "max": 3.7
         },
         "nearestRoad": {
-          "name": "E-W road r06",
-          "distance": 32.2
+          "name": "NW-SE road r03",
+          "distance": 13.4
         },
-        "nearestBuilding": {
-          "id": "b07",
-          "type": "ruin",
-          "stem": "HouseRuin_01_BrickPile_Big",
-          "distance": 31.6
-        },
-        "distance": 59
+        "nearestBuilding": null,
+        "distance": 54.6
       },
       {
         "id": "north-p2",
-        "x": 6524,
-        "z": 9601,
-        "width": 46,
-        "depth": 46,
-        "area": 2116,
+        "x": 6733,
+        "z": 9616,
+        "width": 16,
+        "depth": 24,
+        "area": 384,
         "ground": {
-          "min": 0.6,
-          "max": 4.1
+          "min": 3.5,
+          "max": 5.4
         },
         "nearestRoad": {
           "name": "E-W road r02",
-          "distance": 40.2
+          "distance": 35.6
         },
-        "nearestBuilding": {
-          "id": "b02",
-          "type": "ruin",
-          "stem": "HouseRuin_01_Wall",
-          "distance": 83
-        },
-        "distance": 68.6
-      },
-      {
-        "id": "north-p3",
-        "x": 6476,
-        "z": 9707,
-        "width": 30,
-        "depth": 42,
-        "area": 1260,
-        "ground": {
-          "min": 7,
-          "max": 10.6
-        },
-        "nearestRoad": {
-          "name": "NW-SE road r01",
-          "distance": 27.4
-        },
-        "nearestBuilding": {
-          "id": "b07",
-          "type": "ruin",
-          "stem": "HouseRuin_01_BrickPile_Big",
-          "distance": 94
-        },
-        "distance": 51.5
-      },
-      {
-        "id": "north-p4",
-        "x": 6436,
-        "z": 9624,
-        "width": 90,
-        "depth": 12,
-        "area": 1080,
-        "ground": {
-          "min": 5.9,
-          "max": 9.4
-        },
-        "nearestRoad": {
-          "name": "E-W road r06",
-          "distance": 12
-        },
-        "nearestBuilding": {
-          "id": "b01",
-          "type": "ruin",
-          "stem": "HouseRuin_01_Corner",
-          "distance": 6.6
-        },
-        "distance": 56.9
-      },
-      {
-        "id": "north-p5",
-        "x": 6480,
-        "z": 9582,
-        "width": 38,
-        "depth": 24,
-        "area": 912,
-        "ground": {
-          "min": 0.6,
-          "max": 1.7
-        },
-        "nearestRoad": {
-          "name": "E-W road r02",
-          "distance": 18.3
-        },
-        "nearestBuilding": {
-          "id": "b02",
-          "type": "ruin",
-          "stem": "HouseRuin_01_Wall",
-          "distance": 42.8
-        },
-        "distance": 74.1
-      },
-      {
-        "id": "north-p6",
-        "x": 6445,
-        "z": 9723,
-        "width": 28,
-        "depth": 22,
-        "area": 616,
-        "ground": {
-          "min": 9.7,
-          "max": 12.9
-        },
-        "nearestRoad": {
-          "name": "NW-SE road r01",
-          "distance": 20.3
-        },
-        "nearestBuilding": {
-          "id": "b07",
-          "type": "ruin",
-          "stem": "HouseRuin_01_BrickPile_Big",
-          "distance": 80.2
-        },
-        "distance": 77
-      },
-      {
-        "id": "north-p7",
-        "x": 6489,
-        "z": 9672,
-        "width": 24,
-        "depth": 24,
-        "area": 576,
-        "ground": {
-          "min": 9.1,
-          "max": 11.3
-        },
-        "nearestRoad": {
-          "name": "E-W road r04",
-          "distance": 17.2
-        },
-        "nearestBuilding": {
-          "id": "b01",
-          "type": "ruin",
-          "stem": "HouseRuin_01_Corner",
-          "distance": 76.8
-        },
-        "distance": 17.1
-      },
-      {
-        "id": "north-p8",
-        "x": 6543,
-        "z": 9663,
-        "width": 24,
-        "depth": 22,
-        "area": 528,
-        "ground": {
-          "min": 4.6,
-          "max": 8.2
-        },
-        "nearestRoad": {
-          "name": "E-W road r04",
-          "distance": 16.9
-        },
-        "nearestBuilding": {
-          "id": "b02",
-          "type": "ruin",
-          "stem": "HouseRuin_01_Wall",
-          "distance": 114.2
-        },
-        "distance": 60.4
+        "nearestBuilding": null,
+        "distance": 10
       },
       {
         "id": "south-p1",

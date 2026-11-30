@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "place": "lighthouse",
+  "slot": "north",
+  "plot": "north-p2",
+  "hostless": true,
+  "kit": "lighthouse-drop",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_lighthouse_north.layer",
+  "kinds": [],
+  "rows": 2,
+  "destruction": {
+    "mode": "none",
+    "reason": "hostless plot: no building stands in the slot"
+  },
+  "date": "2026-11-30"
+}
