@@ -6359,6 +6359,30 @@
      "distance": 207.8
     },
     "distance": 209
+   },
+   {
+    "id": "p9",
+    "x": 4880,
+    "z": 11775,
+    "width": 70,
+    "depth": 70,
+    "area": 4900,
+    "ground": {
+     "min": 28.5,
+     "max": 28.7
+    },
+    "nearestRoad": {
+     "name": "apron taxiway (not a surveyed road)",
+     "distance": 0
+    },
+    "nearestBuilding": {
+     "id": "b02",
+     "type": "airport",
+     "stem": "Hangar_01",
+     "distance": 20
+    },
+    "distance": 20,
+    "note": "added by hand for #5294 (slot apron): the paved apron in front of the hangar mouth, which the survey's plot finder skips (it keeps 4.5 m off a road line and the taxi lines are painted, not roads)"
    }
   ],
   "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"

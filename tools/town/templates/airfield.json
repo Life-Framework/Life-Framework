@@ -7,6 +7,17 @@
       "id": "desk", "required": true, "kit": "airfield-school", "host": "building", "poi": "none", "margin": 24,
       "needs": { "interior": "required", "minArea": 60, "prefer": "near", "types": ["airport"] },
       "places": ["FlightSchool"]
+    },
+    {
+      "id": "hangar", "required": true, "kit": "airfield-hangar", "host": "building", "poi": "none", "margin": 24,
+      "needs": { "interior": "required", "minArea": 400, "prefer": "near", "types": ["airport"] },
+      "places": ["HeliDealer"]
+    },
+    {
+      "id": "apron", "required": true, "kit": "airfield-apron", "host": "plot", "poi": "none",
+      "needs": { "interior": "optional", "prefer": "near" },
+      "plot": { "minWidth": 40, "minDepth": 40, "prefabs": [] },
+      "places": []
     }
   ]
 }
