@@ -386,7 +386,13 @@
   (`UI/Layouts/HUD/LF_JailClock.layout`), counted down locally between writes; harness `seen` prints `jailclock=`. Nothing new is saved.
   A prisoner who takes his body back (a rejoin into the logout body, #5235) gets one forced write at once
   (`SCR_PlayerController.OnControlledEntityChanged` → `LF_JailClock.OnTaken`, log `jail clock written on take`), and his client
-  shows the strip from the body's value, so the clock is right on the first frame back. Test `jail/clock-rejoin` (LOGIC).
+  shows the strip from the body's value, so the clock is right on the first frame back. Test `jail/clock-rejoin` (LOGIC). Session proof
+  `session.mjs jail-clock-rejoin` (#5349; `up --mission island --clients 2 --profile full`): runs `booking-desk-proof`'s cell path
+  (a `bookcharge robbery` sheet) so client 2 is serving, then `session rejoin 2`; client 2's first `state` with `jail=` is followed by
+  `seen` with `jailclock=shown@m:ss` inside 2 s and within 8 s of that `jail=`, and the server log holds the rejoin line and
+  `jail clock written on take <uid>`. A serving prisoner's logout body is despawned (`rejoined to jail`) and he is put back in the cell, so
+  that line, not `took back their logout body`, is the rejoin line for him. First live run (2026-11-30): `jail=863`, clock `shown@14:26`
+  (866 s) 220 ms later. `--selftest` runs the judge alone.
   Test `jail/booking` (WORLD: refusals, reduced length, held in the cell, HUD seconds, release); session proof
   `session.mjs arrest-flow-proof` (clock in, wanted, cuff, waypoint, escort, car, booking at the cell, HUD clock; `--wait <s>` the release).
 
