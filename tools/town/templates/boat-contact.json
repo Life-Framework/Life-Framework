@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "kind": "boat-contact",
+  "about": "The cove spots of the weekly smuggler's boat (#5287, SO-15): each is an invisible marker on flat shore a vehicle can reach, where the boat's crate lands. A slot is one spot, hostless on open ground, no sign and no map marker; the spot's place id is the id the pack's LF_BoatContact_Everon1989.conf names (written by the kit row, not the slot id, because the pack id uses an underscore). Tooling data: no coordinates and no place names.",
+  "slots": [
+    { "id": "south-cove", "required": true, "kit": "boat-contact", "host": "plot", "poi": "none", "needs": { "interior": "optional", "prefer": "far" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] }
+  ]
+}
