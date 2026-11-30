@@ -1,0 +1,1102 @@
+{
+ "schema": 1,
+ "place": {
+  "name": "xz-3921-10769",
+  "key": null,
+  "kind": null,
+  "source": "coordinates",
+  "slug": "lighthouse-west",
+  "x": 3921,
+  "y": 7.4,
+  "z": 10769
+ },
+ "radius": 100,
+ "generated": {
+  "at": "2026-11-30",
+  "tool": "tools\\cli scout",
+  "command": "tools\\cli scout 3921,10769 --radius 100",
+  "view": 60,
+  "gameBuild": "Arma Reforger build 26639613 (installed 2026-11-27)",
+  "world": "Worlds/CoreOnEveron/CoreOnEveron.ent"
+ },
+ "nearbyPlaces": [
+  {
+   "name": "Charlet Bay",
+   "kind": "aquatic",
+   "distance": 232,
+   "direction": "NE"
+  },
+  {
+   "name": "Saint-Philippe",
+   "kind": "other",
+   "distance": 510,
+   "direction": "E"
+  },
+  {
+   "name": "Saint-Philippe",
+   "kind": "urban",
+   "distance": 582,
+   "direction": "E"
+  },
+  {
+   "name": "Coalman's Brow",
+   "kind": "natural",
+   "distance": 591,
+   "direction": "SE"
+  },
+  {
+   "name": "factory",
+   "kind": "urban",
+   "distance": 650,
+   "direction": "E"
+  }
+ ],
+ "summary": {
+  "buildings": 1,
+  "byType": {
+   "garage": 1
+  },
+  "civic": 0,
+  "homes": 0,
+  "ruins": 0,
+  "enterable": 1,
+  "entrances": 1,
+  "doors": 4,
+  "props": 45,
+  "trees": 57,
+  "roads": 2,
+  "junctions": 1,
+  "freePlots": 3,
+  "waterBodies": 0,
+  "walls": 13,
+  "otherEntities": 15,
+  "portPieces": 8
+ },
+ "terrain": {
+  "min": 0,
+  "max": 7.6,
+  "mean": 3.2,
+  "range": 7.6,
+  "flatShare": 0.15,
+  "gentleShare": 0.31,
+  "steepShare": 0.3,
+  "steepest": {
+   "deg": 39,
+   "x": 3916,
+   "z": 10789
+  },
+  "tilt": {
+   "deg": 78.7,
+   "fallsToward": "NW"
+  },
+  "waterShare": 0.8,
+  "nearestWater": {
+   "distance": 20,
+   "direction": "W"
+  },
+  "notes": [
+   "ground 0 to 7.6 m (7.6 m of relief) within 100 m; mean 3.2 m",
+   "15% of the ground is under 3 degrees, 31% 3 to 8, 30% over 15",
+   "overall the ground falls 78.7 degrees toward the NW",
+   "steepest ground 39 degrees at 3916, 10789",
+   "open water (the sea or a lake) is 20 m away to the W (80% of the circle is water)"
+  ]
+ },
+ "water": {
+  "bodies": [],
+  "shore": [],
+  "note": "no lake or pond outline in the dump (the sea is read from the ground grid)"
+ },
+ "mainStreet": {
+  "road": "NW-SE road r01",
+  "roadId": "r01",
+  "buildingsAlong": 1,
+  "at": [
+   3931.6,
+   10767.6
+  ],
+  "runs": "N-S"
+ },
+ "roads": [
+  {
+   "id": "r01",
+   "name": "NW-SE road r01",
+   "cls": "RoadEntity",
+   "runs": "NW-SE",
+   "points": [
+    [
+     3931.6,
+     10767.6
+    ],
+    [
+     3932.8,
+     10763.4
+    ],
+    [
+     3937,
+     10759.3
+    ],
+    [
+     3943,
+     10755.1
+    ],
+    [
+     3950.9,
+     10748.8
+    ],
+    [
+     3956.1,
+     10742.8
+    ],
+    [
+     3968.2,
+     10723.4
+    ],
+    [
+     3976.1,
+     10710.9
+    ],
+    [
+     3983.1,
+     10701.4
+    ],
+    [
+     3990.6,
+     10692.1
+    ]
+   ],
+   "length": 97
+  },
+  {
+   "id": "r02",
+   "name": "NW-SE road r02",
+   "cls": "RoadEntity",
+   "runs": "NW-SE",
+   "points": [
+    [
+     4002.7,
+     10711.2
+    ],
+    [
+     3997,
+     10718
+    ],
+    [
+     3991.5,
+     10721.6
+    ],
+    [
+     3986.6,
+     10725.4
+    ],
+    [
+     3984.6,
+     10731.2
+    ],
+    [
+     3981.3,
+     10733
+    ],
+    [
+     3974.1,
+     10734.2
+    ],
+    [
+     3969.7,
+     10735.4
+    ],
+    [
+     3964,
+     10736.7
+    ],
+    [
+     3959.8,
+     10737.7
+    ],
+    [
+     3957.3,
+     10741
+    ]
+   ],
+   "length": 57.7
+  }
+ ],
+ "junctions": [
+  {
+   "x": 3957.3,
+   "z": 10741,
+   "roads": [
+    "r02",
+    "r01"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  }
+ ],
+ "buildings": [
+  {
+   "prefab": "{CF7E43120709D9BE}Prefabs/Structures/Industrial/Houses/Workshop_02/Workshop_02_grey.et",
+   "path": "Prefabs/Structures/Industrial/Houses/Workshop_02/Workshop_02_grey.et",
+   "stem": "Workshop_02_grey",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 3942.6,
+   "y": 7.3,
+   "z": 10771.9,
+   "yaw": -53,
+   "facing": "NW",
+   "scale": 1,
+   "distance": 21.8,
+   "bearing": "E",
+   "footprint": {
+    "source": "catalog",
+    "w": 8.9,
+    "d": 15.5,
+    "h": 6.2,
+    "area": 138,
+    "cx": 3943.79,
+    "cz": 10771,
+    "corners": [
+     [
+      3947.3,
+      10762.78
+     ],
+     [
+      3952.66,
+      10769.89
+     ],
+     [
+      3940.28,
+      10779.22
+     ],
+     [
+      3934.92,
+      10772.11
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 1,
+   "firstFloor": 0.5,
+   "basement": 3,
+   "height": 6.2,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 4 door entities and a walkable floor (1 floor)"
+   },
+   "doors": 4,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 3938.4,
+     "y": 7.8,
+     "z": 10775.8,
+     "side": "front",
+     "facing": "NW",
+     "edge": 0.5
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b01"
+  }
+ ],
+ "props": [
+  {
+   "prefab": "{6C60A5750A40FC63}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_25m_abandoned.et",
+   "stem": "PierWooden_01_25m_abandoned",
+   "kind": "pier-or-dock",
+   "x": 3946.8,
+   "y": -0.7,
+   "z": 10793.8,
+   "yaw": 44.6,
+   "distance": 35.8,
+   "size": [
+    16.7,
+    16.3,
+    16.9
+   ]
+  },
+  {
+   "prefab": "{6C60A5750A40FC63}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_25m_abandoned.et",
+   "stem": "PierWooden_01_25m_abandoned",
+   "kind": "pier-or-dock",
+   "x": 3921.9,
+   "y": -0.7,
+   "z": 10809.3,
+   "yaw": 27.1,
+   "distance": 40.3,
+   "size": [
+    11.6,
+    16.3,
+    20.4
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3948.7,
+   "y": -0.4,
+   "z": 10806.3,
+   "yaw": -49.9,
+   "distance": 46.4,
+   "size": [
+    7.4,
+    13.9,
+    8.7
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3952.9,
+   "y": -0.3,
+   "z": 10802.8,
+   "yaw": -49.9,
+   "distance": 46.5,
+   "size": [
+    7.4,
+    13.9,
+    8.7
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3943.4,
+   "y": -0.5,
+   "z": 10810.3,
+   "yaw": -49.9,
+   "distance": 47,
+   "size": [
+    7.4,
+    13.9,
+    8.7
+   ]
+  },
+  {
+   "prefab": "{046F9EF6593F91E4}Prefabs/Structures/Infrastructure/Naval/Piers/PierCover_01.et",
+   "stem": "PierCover_01",
+   "kind": "pier-or-dock",
+   "x": 3951.5,
+   "y": -4.7,
+   "z": 10805.1,
+   "yaw": -141.5,
+   "distance": 47.2,
+   "size": [
+    4.7,
+    5.8,
+    3.7
+   ]
+  },
+  {
+   "prefab": "{046F9EF6593F91E4}Prefabs/Structures/Infrastructure/Naval/Piers/PierCover_01.et",
+   "stem": "PierCover_01",
+   "kind": "pier-or-dock",
+   "x": 3946.8,
+   "y": -4.7,
+   "z": 10808.8,
+   "yaw": -141.5,
+   "distance": 47.4,
+   "size": [
+    4.7,
+    5.8,
+    3.7
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3939.8,
+   "y": -0.3,
+   "z": 10813.3,
+   "yaw": -49.9,
+   "distance": 48.1,
+   "size": [
+    7.4,
+    13.9,
+    8.7
+   ]
+  },
+  {
+   "prefab": "{046F9EF6593F91E4}Prefabs/Structures/Infrastructure/Naval/Piers/PierCover_01.et",
+   "stem": "PierCover_01",
+   "kind": "pier-or-dock",
+   "x": 3942.1,
+   "y": -4.7,
+   "z": 10812.5,
+   "yaw": -141.5,
+   "distance": 48.4,
+   "size": [
+    4.6,
+    5.8,
+    3.8
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3961.3,
+   "y": -0.5,
+   "z": 10796.2,
+   "yaw": -43,
+   "distance": 48.6,
+   "size": [
+    8.6,
+    13.8,
+    7.6
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3961.9,
+   "y": -0.6,
+   "z": 10796.7,
+   "yaw": -48.8,
+   "distance": 49.4,
+   "size": [
+    0.6,
+    17.6,
+    1.2
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3933.3,
+   "y": 0,
+   "z": 10817.7,
+   "yaw": -63.5,
+   "distance": 50.2,
+   "size": [
+    5.2,
+    13.9,
+    10.1
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3933.7,
+   "y": 0,
+   "z": 10818.4,
+   "yaw": -69.2,
+   "distance": 51,
+   "size": [
+    0.6,
+    17.6,
+    1.2
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3927.4,
+   "y": -0.2,
+   "z": 10820.8,
+   "yaw": -63.5,
+   "distance": 52.2,
+   "size": [
+    5.2,
+    13.9,
+    10.1
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3969,
+   "y": -0.7,
+   "z": 10789.5,
+   "yaw": -43,
+   "distance": 52.2,
+   "size": [
+    8.6,
+    13.8,
+    7.6
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3927.8,
+   "y": -0.3,
+   "z": 10821.4,
+   "yaw": -63.5,
+   "distance": 52.8,
+   "size": [
+    0.6,
+    17.6,
+    1.2
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3969.7,
+   "y": -0.8,
+   "z": 10789.9,
+   "yaw": -48.8,
+   "distance": 53,
+   "size": [
+    0.6,
+    17.6,
+    1.2
+   ]
+  },
+  {
+   "prefab": "{046F9EF6593F91E4}Prefabs/Structures/Infrastructure/Naval/Piers/PierCover_01.et",
+   "stem": "PierCover_01",
+   "kind": "pier-or-dock",
+   "x": 3925.4,
+   "y": -4.6,
+   "z": 10822.7,
+   "yaw": -155.1,
+   "distance": 53.9,
+   "size": [
+    5.3,
+    5.8,
+    2.5
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3922.4,
+   "y": -0.3,
+   "z": 10823.2,
+   "yaw": -63.5,
+   "distance": 54.2,
+   "size": [
+    5.2,
+    13.9,
+    10.1
+   ]
+  },
+  {
+   "prefab": "{6C60A5750A40FC63}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_25m_abandoned.et",
+   "stem": "PierWooden_01_25m_abandoned",
+   "kind": "pier-or-dock",
+   "x": 3901.4,
+   "y": -0.7,
+   "z": 10819.8,
+   "yaw": 27.1,
+   "distance": 54.5,
+   "size": [
+    11.6,
+    16.3,
+    20.4
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3922.6,
+   "y": -0.3,
+   "z": 10823.9,
+   "yaw": -63.5,
+   "distance": 54.9,
+   "size": [
+    0.6,
+    17.6,
+    1.1
+   ]
+  },
+  {
+   "prefab": "{046F9EF6593F91E4}Prefabs/Structures/Infrastructure/Naval/Piers/PierCover_01.et",
+   "stem": "PierCover_01",
+   "kind": "pier-or-dock",
+   "x": 3920,
+   "y": -4.6,
+   "z": 10825.2,
+   "yaw": -155.1,
+   "distance": 56.2,
+   "size": [
+    5.3,
+    5.8,
+    2.5
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3916.4,
+   "y": -0.4,
+   "z": 10825.9,
+   "yaw": -63.5,
+   "distance": 57.1,
+   "size": [
+    5.2,
+    13.9,
+    10.1
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3916.8,
+   "y": -0.2,
+   "z": 10826.5,
+   "yaw": -63.5,
+   "distance": 57.7,
+   "size": [
+    0.6,
+    17.6,
+    1.2
+   ]
+  },
+  {
+   "prefab": "{046F9EF6593F91E4}Prefabs/Structures/Infrastructure/Naval/Piers/PierCover_01.et",
+   "stem": "PierCover_01",
+   "kind": "pier-or-dock",
+   "x": 3914.6,
+   "y": -4.6,
+   "z": 10827.7,
+   "yaw": -155.1,
+   "distance": 59.1,
+   "size": [
+    5.3,
+    5.8,
+    2.6
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3912.1,
+   "y": -0.2,
+   "z": 10827.9,
+   "yaw": -63.5,
+   "distance": 59.6,
+   "size": [
+    5.2,
+    13.9,
+    10.1
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3912.6,
+   "y": -0.2,
+   "z": 10828.5,
+   "yaw": -69.2,
+   "distance": 60.1,
+   "size": [
+    0.6,
+    17.6,
+    1.2
+   ]
+  },
+  {
+   "prefab": "{6C60A5750A40FC63}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_25m_abandoned.et",
+   "stem": "PierWooden_01_25m_abandoned",
+   "kind": "pier-or-dock",
+   "x": 3982.7,
+   "y": -0.3,
+   "z": 10762.7,
+   "yaw": 50,
+   "distance": 62,
+   "size": [
+    18,
+    16.3,
+    15.5
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3904.4,
+   "y": -0.2,
+   "z": 10830.8,
+   "yaw": -63.5,
+   "distance": 64,
+   "size": [
+    5.2,
+    13.9,
+    10.1
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3904.9,
+   "y": -0.2,
+   "z": 10831.4,
+   "yaw": -69.2,
+   "distance": 64.5,
+   "size": [
+    0.6,
+    17.6,
+    1.1
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3987.3,
+   "y": -0.3,
+   "z": 10776,
+   "yaw": -48.3,
+   "distance": 66.6,
+   "size": [
+    7.7,
+    13.9,
+    8.4
+   ]
+  },
+  {
+   "prefab": "{046F9EF6593F91E4}Prefabs/Structures/Infrastructure/Naval/Piers/PierCover_01.et",
+   "stem": "PierCover_01",
+   "kind": "pier-or-dock",
+   "x": 3989.6,
+   "y": -4.7,
+   "z": 10775.2,
+   "yaw": -139.9,
+   "distance": 68.8,
+   "size": [
+    4.6,
+    5.8,
+    3.9
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3990.8,
+   "y": -0.5,
+   "z": 10773,
+   "yaw": -48.3,
+   "distance": 69.9,
+   "size": [
+    7.6,
+    13.9,
+    8.4
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3895.6,
+   "y": -0.2,
+   "z": 10834.1,
+   "yaw": -63.5,
+   "distance": 69.9,
+   "size": [
+    5.2,
+    13.9,
+    10.1
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3896.1,
+   "y": -0.2,
+   "z": 10834.8,
+   "yaw": -69.2,
+   "distance": 70.4,
+   "size": [
+    0.6,
+    17.6,
+    1.1
+   ]
+  },
+  {
+   "prefab": "{046F9EF6593F91E4}Prefabs/Structures/Infrastructure/Naval/Piers/PierCover_01.et",
+   "stem": "PierCover_01",
+   "kind": "pier-or-dock",
+   "x": 3994.1,
+   "y": -4.7,
+   "z": 10771.3,
+   "yaw": -139.9,
+   "distance": 73.2,
+   "size": [
+    4.5,
+    5.8,
+    3.9
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3995.9,
+   "y": -0.4,
+   "z": 10768.8,
+   "yaw": -48.3,
+   "distance": 74.9,
+   "size": [
+    7.7,
+    13.9,
+    8.5
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3887.8,
+   "y": -0.2,
+   "z": 10837.1,
+   "yaw": -63.5,
+   "distance": 75.8,
+   "size": [
+    5.2,
+    13.9,
+    10.1
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 3888.2,
+   "y": -0.3,
+   "z": 10837.8,
+   "yaw": -69.2,
+   "distance": 76.2,
+   "size": [
+    0.6,
+    17.6,
+    1.1
+   ]
+  },
+  {
+   "prefab": "{046F9EF6593F91E4}Prefabs/Structures/Infrastructure/Naval/Piers/PierCover_01.et",
+   "stem": "PierCover_01",
+   "kind": "pier-or-dock",
+   "x": 3998.7,
+   "y": -4.7,
+   "z": 10767.5,
+   "yaw": -139.9,
+   "distance": 77.7,
+   "size": [
+    4.5,
+    5.8,
+    3.8
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 4000.1,
+   "y": -0.3,
+   "z": 10765.2,
+   "yaw": -48.3,
+   "distance": 79.2,
+   "size": [
+    7.6,
+    13.9,
+    8.5
+   ]
+  },
+  {
+   "prefab": "{6C60A5750A40FC63}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_25m_abandoned.et",
+   "stem": "PierWooden_01_25m_abandoned",
+   "kind": "pier-or-dock",
+   "x": 4006.1,
+   "y": -0.3,
+   "z": 10734,
+   "yaw": 50,
+   "distance": 92,
+   "size": [
+    18,
+    16.3,
+    15.5
+   ]
+  },
+  {
+   "prefab": "{6C60A5750A40FC63}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_25m_abandoned.et",
+   "stem": "PierWooden_01_25m_abandoned",
+   "kind": "pier-or-dock",
+   "x": 4014.6,
+   "y": -0.3,
+   "z": 10741.1,
+   "yaw": 140,
+   "distance": 97.7,
+   "size": [
+    15.5,
+    16.3,
+    18
+   ]
+  },
+  {
+   "prefab": "{6C60A5750A40FC63}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_25m_abandoned.et",
+   "stem": "PierWooden_01_25m_abandoned",
+   "kind": "pier-or-dock",
+   "x": 4017.8,
+   "y": -0.3,
+   "z": 10741.3,
+   "yaw": -40,
+   "distance": 100.7,
+   "size": [
+    15.5,
+    16.3,
+    18
+   ]
+  },
+  {
+   "prefab": "{6C60A5750A40FC63}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_25m_abandoned.et",
+   "stem": "PierWooden_01_25m_abandoned",
+   "kind": "pier-or-dock",
+   "x": 4018.8,
+   "y": -0.3,
+   "z": 10744.1,
+   "yaw": 140,
+   "distance": 100.9,
+   "size": [
+    15.5,
+    16.3,
+    18
+   ]
+  }
+ ],
+ "propCounts": {
+  "pier-or-dock": 45
+ },
+ "freePlots": {
+  "plots": [
+   {
+    "id": "p1",
+    "x": 3920,
+    "z": 10771,
+    "width": 14,
+    "depth": 20,
+    "area": 280,
+    "ground": {
+     "min": 6.2,
+     "max": 7.6
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r01",
+     "distance": 12.1
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "garage",
+     "stem": "Workshop_02_grey",
+     "distance": 15
+    },
+    "distance": 2.2
+   },
+   {
+    "id": "p2",
+    "x": 3992,
+    "z": 10708,
+    "width": 10,
+    "depth": 10,
+    "area": 100,
+    "ground": {
+     "min": 1.9,
+     "max": 3
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r02",
+     "distance": 10.3
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "garage",
+     "stem": "Workshop_02_grey",
+     "distance": 70.7
+    },
+    "distance": 93.6
+   },
+   {
+    "id": "p3",
+    "x": 3984,
+    "z": 10742,
+    "width": 10,
+    "depth": 10,
+    "area": 100,
+    "ground": {
+     "min": -0.2,
+     "max": 1.4
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r02",
+     "distance": 9.4
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "garage",
+     "stem": "Workshop_02_grey",
+     "distance": 41.8
+    },
+    "distance": 68.5
+   }
+  ],
+  "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"
+ },
+ "pictures": [
+  {
+   "role": "overview",
+   "file": "img/overview-top.jpg",
+   "caption": "from above, north up"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-wide.jpg",
+   "caption": "wide, from the south"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob270.jpg",
+   "caption": "from the west"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob000.jpg",
+   "caption": "from the north"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob090.jpg",
+   "caption": "from the east"
+  },
+  {
+   "role": "main-street",
+   "file": "img/main-street-wide.jpg",
+   "caption": "NW-SE road r01 (N-S), looking along it"
+  },
+  {
+   "role": "main-street",
+   "file": "img/main-street-ob090.jpg",
+   "caption": "from the east"
+  }
+ ],
+ "notes": [
+  "buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 1 of 1 matched an entity of the engine dump, which adds the door positions",
+  "8 quay, pier and waterworks pieces are counted, not listed"
+ ]
+}
