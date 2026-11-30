@@ -81,6 +81,9 @@ async function runIslandVaultProof() {
   const newServer = serverLog().slice(serverBefore);
   const alarmLines = newServer.split("\n").filter((l) => /alarm|Bank|Police|dispatch/i.test(l)).slice(0, 25);
   console.log("server lines:\n" + alarmLines.join("\n"));
+  // #5336: the Everon vault's one bag holds $15,000.
+  const bagLine = /spawned 1 bags of 15000 at bank_vault|money bag filled with 15000 marked notes|15000 marked notes added/.exec(newServer);
+  check("the vault fills one $15,000 bag (#5336)", Boolean(bagLine), bagLine ? bagLine[0] : "no 15000 bag line in the server log");
   check("server logged alarm for the bank", /alarm sounding at .*bank/i.test(newServer) || /dispatch.*bank|bank.*dispatch/i.test(newServer), "see server lines above");
   for (const n of [1, 2]) {
     const cl = clientLog(n);

@@ -4,13 +4,15 @@
 // A line must sit inside its plan band, and at or above the floor of the civilian rung it sits above (RUNGS in
 // economy-perks.mjs). A line under that floor is flagged `crime-rung:<id>`. A line with no input prints as missing.
 //
-// Pack-read: the wash cut (LF_Launder_Everon1989.conf, m_iCutPct) and the moonshine buyer price (LF_BuyerPrices_Everon1989.conf).
+// Pack-read: the wash cut (LF_Launder_Everon1989.conf, m_iCutPct) and the moonshine buyer price (LF_BuyerPrices_Everon1989.conf);
+// the crew till (economy-crime-till.mjs) and the bank vault (economy-crime-bank.mjs) read their own pack rows.
 // Assumed, not yet in the pack: every other line's gross, cost and fail share (PLANNED_INPUTS). They print tagged "(assumed)"
 // until a pack config carries them.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RUNGS } from "./economy-perks.mjs";
 import { crewTillInput, readCrewTillReadings } from "./economy-crime-till.mjs";
+import { bankGateFlags, bankInput, readBankReadings } from "./economy-crime-bank.mjs";
 
 export const LAUNDER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf";
 export const BUYER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf";
@@ -26,6 +28,9 @@ export const CRIME_LINES = [
   { id: "till", label: "Till and store safe", tier: "rungs 1, 2", band: [700, 1000], rung: "mid" },
   // CN-6 (#5224): the fuel crew till, above the high civilian rung, medics and police; flagged when it leaves its band.
   { id: "crew-till", label: "Fuel crew till (rung 1b)", tier: "rung 1b", band: [800, 1100], rung: "high", bandFlag: true },
+  // #5336: the bank vault, the top crime rung. Its floor sits over the crew till's band top, so a bank share can never
+  // fall back under a crew till share; flagged when it leaves its band or sits at or under the crew till line.
+  { id: "bank", label: "Bank vault (rung 5, a head of 4)", tier: "rung 5", band: [1150, 2400], rung: "master", bandFlag: true, above: "crew-till" },
   { id: "crew", label: "Cash van, pharmacy, bank, as a crew evening", tier: "rungs 3 to 5", band: [1000, 1500], rung: "master" },
   { id: "gang", label: "Gang member across a night", tier: "all", band: [900, 1500], rung: "high" },
 ];
@@ -59,6 +64,7 @@ export function readCrimeReadings(root) {
     cutPct: cut ? Number(cut[1]) : null,
     moonshinePrice: price ? Number(price[1]) : null,
     ...readCrewTillReadings(root),
+    ...readBankReadings(root),
   };
 }
 
@@ -68,7 +74,8 @@ export function plannedInputs(readings) {
     ? undefined
     : { gross: readings.moonshinePrice * MOONSHINE_UNITS_PER_HOUR, failShare: 0.05, cost: 60 };
   const crewTill = crewTillInput(readings);
-  return { ...PLANNED_INPUTS, ...(moonshine ? { moonshine } : {}), ...(crewTill ? { "crew-till": crewTill } : {}) };
+  const bank = bankInput(readings);
+  return { ...PLANNED_INPUTS, ...(moonshine ? { moonshine } : {}), ...(crewTill ? { "crew-till": crewTill } : {}), ...(bank ? { bank } : {}) };
 }
 
 /**
@@ -90,6 +97,13 @@ export function crimeSection({ cutPct, inputs = {}, assumed = new Set(Object.key
     rows.push({ id: line.id, label: line.label, clean, band: line.band, rung: line.rung, inBand, underRung, assumed: assumed.has(line.id) });
     if (line.bandFlag && !inBand) flags.push({ kind: "crime-band", id: `crime-band:${line.id}`, text: `${line.label} clears ${money(clean)}/h, outside its band ${money(line.band[0])} to ${money(line.band[1])}` });
     if (underRung) flags.push({ kind: "crime-rung", id: `crime-rung:${line.id}`, text: `${line.label} clears ${money(clean)}/h, under the ${line.rung} rung floor ${money(rung.floor)}` });
+  }
+  // A line that must out-earn another crime line (the bank over the crew till, #5336).
+  for (const line of CRIME_LINES) {
+    if (!line.above) continue;
+    const me = rows.find((r) => r.id === line.id), below = rows.find((r) => r.id === line.above);
+    if (me?.clean == null || below?.clean == null || me.clean > below.clean) continue;
+    flags.push({ kind: "crime-ladder", id: `crime-ladder:${line.id}`, text: `${line.label} clears ${money(me.clean)}/h, at or under ${below.label} (${money(below.clean)}/h)` });
   }
   const lines = [];
   if (rows.length) {
@@ -115,5 +129,7 @@ export function crimeReport(root) {
   if (readings.cutPct == null) {
     return { rows: [], lines: [], flags: [{ kind: "crime-cut", id: "crime:cut", text: `crime: no wash cut found in ${LAUNDER_CONF}` }] };
   }
-  return crimeSection({ cutPct: readings.cutPct, inputs: plannedInputs(readings) });
+  const section = crimeSection({ cutPct: readings.cutPct, inputs: plannedInputs(readings) });
+  section.flags.push(...bankGateFlags(readings));
+  return section;
 }

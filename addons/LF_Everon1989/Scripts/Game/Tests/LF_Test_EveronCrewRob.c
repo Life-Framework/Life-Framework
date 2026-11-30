@@ -1,9 +1,10 @@
-// red-proof: Observed 2026-11-29 with `tools\cli test --no-build --only LF_Test_EveronCrewRob` before the overlay, the pack till and the string existed: FAIL "the take grows $6 a second (expected 6, got 5)", "the take stops at $1,800 (expected 1800, got 1500)", "the response window is two minutes (expected 120, got 90)", "the crew till needs no police on duty (expected 0, got -1)", "one crew job per station every 45 minutes (expected 2700, got -1)", "the clerk prompt resolves in the pack table (... got '#LF-CrewRob_HandsUp')". Green after.
+// red-proof: Observed 2026-11-29 with `tools\cli test --no-build --only LF_Test_EveronCrewRob` before the overlay, the pack till and the string existed: FAIL "the take grows $6 a second (expected 6, got 5)", "the take stops at $1,800 (expected 1800, got 1500)", "the response window is two minutes (expected 120, got 90)", "the crew till needs no police on duty (expected 0, got -1)", "one crew job per station every 45 minutes (expected 2700, got -1)", "the clerk prompt resolves in the pack table (... got '#LF-CrewRob_HandsUp')". Green after. #5336 bank leg: 2026-11-30 on the old pack conf (no bank_room row) failed "a crew share at the cap ($900) stays under a bank robber's share ($125 of $500 among 4)"; green with the $15,000 bag ($3,750 among 4).
 //! #5219 (CN-1 of #5213) in game: under the Everon 1989 header (the pack leg of `tools\cli test`), the
 //! crew job at the fuel stations loads the pack values. The crew robbery overlay is listed and layered
 //! over the core table (crew of 2, $6 a second, $1,800 cap, 120 s response window); the pack crew
 //! till starts with no police on duty and rests 45 minutes; a crew of two at the cap each takes more
-//! than a lone fuel till; the clerk prompt is a pack string.
+//! than a lone fuel till and less than a bank robber in a crew of four (#5336); the clerk prompt is a
+//! pack string.
 [LF_TestInfo(LF_TestTier.LOGIC, pack: true)]
 class LF_Test_EveronCrewRob : LF_Test
 {
@@ -11,6 +12,8 @@ class LF_Test_EveronCrewRob : LF_Test
 	static const ResourceName CREW_TILL = "{B57AF09646D41AB4}Prefabs/Props/Commercial/LF_CrewTill_Everon1989.et";
 	static const ResourceName FUEL_TILL = "{9D3A51E060EFE982}Prefabs/Props/Commercial/LF_FuelTill_Attended.et";
 	static const string HANDS_UP = "#LF-CrewRob_HandsUp";
+	//! The largest bank crew (robbery rung 5: a crew of 3 to 4), so the bank share is the smallest one.
+	static const int BANK_CREW_MAX = 4;
 
 	//------------------------------------------------------------------------------------------------
 	override string GetName()
@@ -56,9 +59,20 @@ class LF_Test_EveronCrewRob : LF_Test
 			ctx.Equal(150, fuelPayout, "a lone fuel till pays $150");
 			ctx.True(perHead > fuelPayout, string.Format("a crew share at the cap ($%1) beats a lone fuel till ($%2)", perHead, fuelPayout));
 			ctx.Equal(900, perHead, "a crew of two splits the cap $900 each");
-			// The bank leg of the acceptance (a crew share under a bank robber's share) waits on the bank
-			// haul: bank_room pays one $500 bag today (LF_Test_EveronSafeTypes locks it), $166 a head
-			// for a crew of three. Follow-up #5336.
+
+			// The bank leg of the acceptance (#5336): a crew share sits under a bank robber's share at
+			// the largest bank crew (rung 5: 3 to 4). The vault room fills its one placed bag.
+			LF_SafeTypeConfig.Reload();
+			LF_SafeTypeConfig safes = LF_SafeTypeConfig.Get();
+			LF_SafeTypeRow bank;
+			if (safes)
+				bank = safes.Find(LF_SafeTypeConfig.TYPE_BANK_ROOM);
+			ctx.NotNull(bank, "the layered safe table has bank_room");
+			if (bank)
+			{
+				int bankShare = bank.m_iCashPerBag / BANK_CREW_MAX;
+				ctx.True(perHead < bankShare, string.Format("a crew share at the cap ($%1) stays under a bank robber's share ($%2 of $%3 among %4)", perHead, bankShare, bank.m_iCashPerBag, BANK_CREW_MAX));
+			}
 		}
 
 		string handsUp = WidgetManager.Translate(HANDS_UP);
