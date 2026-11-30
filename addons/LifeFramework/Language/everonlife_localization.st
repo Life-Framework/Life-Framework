@@ -12162,6 +12162,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Rewards paid"
      Comment "Courier section headline."
     }
+    CustomStringTableItem "{A5C3E91D7B4F2068}" {
+     Id "LF-NewspaperEdition_ShopsHeadline"
+     Target_en_us "Shops open to newcomers"
+     Comment "Courier first-edition section: shops a fresh player can use."
+    }
+    CustomStringTableItem "{E81B46A2D09C735F}" {
+     Id "LF-NewspaperEdition_ShopsLine"
+     Target_en_us "%2 in %1: no license needed."
+     Comment "Courier first-edition shop line. %1 town, %2 shop name."
+    }
+    CustomStringTableItem "{3F7D20B9C6E1A584}" {
+     Id "LF-NewspaperEdition_ShopsLineNoTown"
+     Target_en_us "%2: no license needed."
+     Comment "Courier first-edition shop line outside any town. %2 shop name."
+    }
     CustomStringTableItem "{4DD4F07F0C812A8E}" {
      Id "LF-NewspaperEdition_Someone"
      Target_en_us "A resident"
