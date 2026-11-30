@@ -17,6 +17,7 @@ class LF_JailBreakConfig
 	static const int DEFAULT_BAIL_PER_MINUTE = 100;	// lf-fixed: the shipped default, mirrors the attribute and the conf
 	static const int DEFAULT_BAIL_MINIMUM = 250;	// lf-fixed: the shipped default, mirrors the attribute and the conf
 	static const int DEFAULT_BAIL_MAXIMUM = 20000;	// lf-fixed: the shipped default, mirrors the attribute and the conf
+	static const int DEFAULT_BAIL_FIRST_BOOKING_CAP = 0;	// lf-fixed: the shipped default (no cap), mirrors the attribute and the conf
 
 	static const float FUSE_MAX = 300;	// lf-fixed: the schema limit, five minutes
 	static const int RESEAL_MIN = 30;	// lf-fixed: the schema limit, a door shorter than this cannot be used
@@ -50,6 +51,9 @@ class LF_JailBreakConfig
 
 	[Attribute("20000", UIWidgets.Auto, "Largest bail, whatever the time left", params: "0 1000000")]
 	int m_iBailMaximum;
+
+	[Attribute("0", UIWidgets.Auto, "Largest bail on an account's first booking (0 = no cap), so a fresh account can pay at once", params: "0 1000000")]
+	int m_iBailFirstBookingCap;
 
 	protected static ref LF_JailBreakConfig s_Config;
 	protected static bool s_bLoadAttempted;
@@ -155,6 +159,12 @@ class LF_JailBreakConfig
 			changed++;
 		}
 
+		if (root.IsVariableSetDirectly("m_iBailFirstBookingCap") && root.Get("m_iBailFirstBookingCap", value))
+		{
+			m_iBailFirstBookingCap = value;
+			changed++;
+		}
+
 		return changed;
 	}
 
@@ -188,6 +198,7 @@ class LF_JailBreakConfig
 		config.m_iBailPerMinute = DEFAULT_BAIL_PER_MINUTE;
 		config.m_iBailMinimum = DEFAULT_BAIL_MINIMUM;
 		config.m_iBailMaximum = DEFAULT_BAIL_MAXIMUM;
+		config.m_iBailFirstBookingCap = DEFAULT_BAIL_FIRST_BOOKING_CAP;
 		return config;
 	}
 
@@ -232,5 +243,12 @@ class LF_JailBreakConfig
 	int BailMaximum()
 	{
 		return LF_Utils.MaxInt(LF_Utils.ClampInt(m_iBailMaximum, 0, BAIL_MAX), BailMinimum());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Largest bail on a first booking; 0 means no cap.
+	int BailFirstBookingCap()
+	{
+		return LF_Utils.ClampInt(m_iBailFirstBookingCap, 0, BAIL_MAX);
 	}
 }

@@ -10,6 +10,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RUNGS } from "./economy-perks.mjs";
+import { crewTillInput, readCrewTillReadings } from "./economy-crime-till.mjs";
 
 export const LAUNDER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf";
 export const BUYER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf";
@@ -23,6 +24,8 @@ export const CRIME_LINES = [
   { id: "chop-shop", label: "Chop shop (pays clean)", tier: 1, band: [600, 900], rung: "mid" },
   { id: "run", label: "Cigarette and vodka run", tier: 2, band: [750, 950], rung: "mid" },
   { id: "till", label: "Till and store safe", tier: "rungs 1, 2", band: [700, 1000], rung: "mid" },
+  // CN-6 (#5224): the fuel crew till, above the high civilian rung, medics and police; flagged when it leaves its band.
+  { id: "crew-till", label: "Fuel crew till (rung 1b)", tier: "rung 1b", band: [800, 1100], rung: "high", bandFlag: true },
   { id: "crew", label: "Cash van, pharmacy, bank, as a crew evening", tier: "rungs 3 to 5", band: [1000, 1500], rung: "master" },
   { id: "gang", label: "Gang member across a night", tier: "all", band: [900, 1500], rung: "high" },
 ];
@@ -55,6 +58,7 @@ export function readCrimeReadings(root) {
   return {
     cutPct: cut ? Number(cut[1]) : null,
     moonshinePrice: price ? Number(price[1]) : null,
+    ...readCrewTillReadings(root),
   };
 }
 
@@ -63,7 +67,8 @@ export function plannedInputs(readings) {
   const moonshine = readings.moonshinePrice == null
     ? undefined
     : { gross: readings.moonshinePrice * MOONSHINE_UNITS_PER_HOUR, failShare: 0.05, cost: 60 };
-  return { ...PLANNED_INPUTS, ...(moonshine ? { moonshine } : {}) };
+  const crewTill = crewTillInput(readings);
+  return { ...PLANNED_INPUTS, ...(moonshine ? { moonshine } : {}), ...(crewTill ? { "crew-till": crewTill } : {}) };
 }
 
 /**
@@ -83,6 +88,7 @@ export function crimeSection({ cutPct, inputs = {}, assumed = new Set(Object.key
     const inBand = clean >= line.band[0] && clean <= line.band[1];
     const underRung = clean < rung.floor;
     rows.push({ id: line.id, label: line.label, clean, band: line.band, rung: line.rung, inBand, underRung, assumed: assumed.has(line.id) });
+    if (line.bandFlag && !inBand) flags.push({ kind: "crime-band", id: `crime-band:${line.id}`, text: `${line.label} clears ${money(clean)}/h, outside its band ${money(line.band[0])} to ${money(line.band[1])}` });
     if (underRung) flags.push({ kind: "crime-rung", id: `crime-rung:${line.id}`, text: `${line.label} clears ${money(clean)}/h, under the ${line.rung} rung floor ${money(rung.floor)}` });
   }
   const lines = [];
@@ -98,4 +104,16 @@ export function crimeSection({ cutPct, inputs = {}, assumed = new Set(Object.key
     }
   }
   return { rows, lines, flags };
+}
+
+/**
+ * The crime table of the command (X-2, #4715; CN-6, #5224): the pack readings fed through the planned inputs.
+ * With no wash cut in the pack the table cannot be priced: no rows, one `crime-cut` flag, never a figure without the cut.
+ */
+export function crimeReport(root) {
+  const readings = readCrimeReadings(root);
+  if (readings.cutPct == null) {
+    return { rows: [], lines: [], flags: [{ kind: "crime-cut", id: "crime:cut", text: `crime: no wash cut found in ${LAUNDER_CONF}` }] };
+  }
+  return crimeSection({ cutPct: readings.cutPct, inputs: plannedInputs(readings) });
 }

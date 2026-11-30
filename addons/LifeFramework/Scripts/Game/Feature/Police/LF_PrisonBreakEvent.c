@@ -491,6 +491,12 @@ modded class LF_GameModeRoleplay
 	[RplProp()]
 	protected int m_iLF_PrisonBreakEndsAt;
 
+	//! The same end on the replicated server clock (LF_ProcessRunFxComponent.ServerNow), 0 when no break
+	//! runs. The HUD line counts against this, so a client whose own clock is off, or a late joiner, reads
+	//! the true time left. Written with the pair in the one bump: nothing goes over the network per second.
+	[RplProp()]
+	protected int m_iLF_PrisonBreakEndsAtServerClock;
+
 	//------------------------------------------------------------------------------------------------
 	//! Server: bumps only when the pair changes.
 	void LF_SetPrisonBreakPhase(int phase, int endsAt)
@@ -503,7 +509,15 @@ modded class LF_GameModeRoleplay
 
 		m_iLF_PrisonBreakPhase = phase;
 		m_iLF_PrisonBreakEndsAt = endsAt;
+		m_iLF_PrisonBreakEndsAtServerClock = LF_EventTimerLine.ServerClockEnd(endsAt, LF_PrisonBreakEvent.Now(), LF_ProcessRunFxComponent.ServerNow());
 		Replication.BumpMe();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The phase end in server-clock seconds, on any machine (0 when no break runs).
+	int LF_GetPrisonBreakEndsAtServerClock()
+	{
+		return m_iLF_PrisonBreakEndsAtServerClock;
 	}
 
 	//------------------------------------------------------------------------------------------------

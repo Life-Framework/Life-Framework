@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{AE0E143D42721CA4}Sounds/Dialogue/heli_dealer/Dialogue_heli_dealer.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

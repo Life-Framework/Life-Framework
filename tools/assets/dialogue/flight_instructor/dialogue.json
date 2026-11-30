@@ -1,0 +1,73 @@
+{
+  "id": "flight_instructor",
+  "name": "FlightInstructor",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Townsfolk_FlightInstructor_Name",
+  "voice": {
+    "id": "IKne3meq5aSn9XLyUdCD",
+    "sex": "male",
+    "name": "Charlie - Deep, Confident, Energetic",
+    "why": "Pete Harlan teaches people to fly a surplus Huey and has told the same safety talk a hundred times. Charlie is a confident, energetic young man, which reads as a pilot who is relaxed in the air and firm on the ground. No other speaker uses him, and he sits well apart from the foremen and the clerks.",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1
+    }
+  },
+  "budget_chars": 2000,
+  "hear_range_m": 8,
+  "start": "greet",
+  "nodes": [
+    {
+      "id": "greet",
+      "line": "greet",
+      "options": [
+        { "text": "brief", "next": "brief" },
+        { "text": "pass", "next": "pass" },
+        { "text": "fail", "next": "fail" },
+        { "text": "bye", "next": "bye" }
+      ]
+    },
+    { "id": "brief", "line": "brief", "options_from": "greet" },
+    { "id": "pass", "line": "pass", "options_from": "greet" },
+    {
+      "id": "fail",
+      "line": "fail",
+      "options": [
+        { "text": "retake", "next": "retake" },
+        { "text": "bye", "next": "bye" }
+      ]
+    },
+    { "id": "retake", "line": "retake", "options_from": "greet" },
+    { "id": "bye", "line": "bye" }
+  ],
+  "lines": {
+    "greet": {
+      "text": "Pete Harlan, flight school. Seven hundred fifty dollars at the desk buys the written sheet and one check flight. Pass both and you are a pilot."
+    },
+    "brief": {
+      "text": "Sheet first. Get every answer right and I lend you a helicopter. Then four gates, in order. Lift off. Hover at the first marker. Cross the second. Land on the pad."
+    },
+    "pass": {
+      "text": "Clear all four gates and the license is yours, on the spot. Then the dealer in the hangar office will sell you a machine of your own."
+    },
+    "fail": {
+      "text": "Miss a question and I name it. Miss a gate, or put her in the grass, and I name the gate you should have flown. The fee does not come back."
+    },
+    "retake": {
+      "text": "Everybody wobbles the first time. Pay the desk again and we go round once more. It is the hover that catches most people."
+    },
+    "bye": {
+      "text": "Eyes outside, nose level. Fly safe."
+    }
+  },
+  "replies": {
+    "brief": "How does the check flight work?",
+    "pass": "What do I get if I pass?",
+    "fail": "What happens if I fail?",
+    "retake": "Can I take it again?",
+    "bye": "Goodbye."
+  }
+}

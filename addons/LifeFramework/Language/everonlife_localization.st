@@ -2750,6 +2750,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Staff only"
      Comment "Door prompt on a building a lock marker shuts: staff only"
     }
+    CustomStringTableItem "{5B2E7A1C94D03F68}" {
+     Id "LF-BurnPlot_Action"
+     Target_en_us "Burn the plot"
+     Comment "Action on an illegal plant for an on-duty officer: a 5 s held action that burns every illegal plant within 4 m (#5275)."
+    }
+    CustomStringTableItem "{5B2E7A1C94D03F69}" {
+     Id "LF-BurnPlot_Done"
+     Target_en_us "You burn the plot: %1 illegal plant(s) destroyed."
+     Comment "Toast to the officer after Burn the plot. %1 = how many plants burned (#5275)."
+    }
+    CustomStringTableItem "{5B2E7A1C94D03F6A}" {
+     Id "LF-BurnPlot_LoadClass"
+     Target_en_us "Contraband load: class %1."
+     Comment "Toast to the officer: the search classed the leaf and cartons found as class A (up to 2 units), B (up to 10) or C (above). %1 = the letter (#5275)."
+    }
     CustomStringTableItem "{950C69C056C83985}" {
      Id "LF-BusStop_Action"
      Target_en_us "Take the bus"
@@ -4833,6 +4848,11 @@ CustomStringTableItem "{44869271883D0402}" {
     CustomStringTableItem "{2EF3422A1AF6784E}" {
      Id "LF-Credits_224"
      Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{A20CDFAC301566F7}" {
+     Id "LF-Credits_225"
+     Target_en_us "The flight instructor's"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{53B28D555A161361}" {

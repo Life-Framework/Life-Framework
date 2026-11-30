@@ -445,6 +445,44 @@ class LF_Plants
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Is this plant an illegal crop (m_bLegal false) (#5275). False for an unknown plant or crop.
+	static bool IsIllegal(string plantId)
+	{
+		LF_PlantRow row = Plants().Get(plantId);
+		if (!row)
+			return false;
+
+		LF_CropRow crop = FindCrop(row.m_sCropId);
+		return crop && !crop.m_bLegal;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: destroys every illegal plant within radius of centre (#5275, police Burn the plot): no
+	//! harvest, the rows and meshes go and the next save forgets them. Legal crops stay.
+	//! \param[out] outIds The ids burned.
+	//! \return How many plants were burned.
+	static int BurnIllegalWithin(vector centre, float radius, notnull array<string> outIds)
+	{
+		outIds.Clear();
+		if (!Replication.IsServer())
+			return 0;
+
+		foreach (string id, LF_PlantRow row : Plants())
+		{
+			if (vector.Distance(row.m_vPosition, centre) <= radius && IsIllegal(id))
+				outIds.Insert(id);
+		}
+
+		// Collect first, then remove: removing while walking the live map skips rows.
+		foreach (string burned : outIds)
+		{
+			Remove(burned);
+		}
+
+		return outIds.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The plant in words for the inspect prompt: a stage key and a water key, no numbers.
 	static bool Describe(string plantId, out string stageKey, out string waterKey)
 	{

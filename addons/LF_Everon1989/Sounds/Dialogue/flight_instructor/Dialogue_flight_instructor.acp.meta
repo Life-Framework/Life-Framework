@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{140BC0C15A541BB6}Sounds/Dialogue/flight_instructor/Dialogue_flight_instructor.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}
