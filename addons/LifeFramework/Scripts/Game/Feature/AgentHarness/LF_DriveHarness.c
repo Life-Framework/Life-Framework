@@ -120,6 +120,10 @@ class LF_DriveHarness
 	static const float LEG_MIN_MPS = 2.5; // lf-fixed: harness tuning
 	//! Road routes keep this far right of the road's middle line.
 	static const float LANE_M = 1.5; // lf-fixed: harness geometry
+	//! The route's lane is swept this far either side for a pole or a wall (a truck's half width plus a hand), and a blocked
+	//! lane blends to the middle line or the left lane over LANE_RAMP_PTS route points either side.
+	static const float LANE_CLEAR_M = 1.7; // lf-fixed: harness geometry
+	static const int LANE_RAMP_PTS = 4; // lf-fixed: harness geometry
 	//! The road box round start and goal: at least ROAD_MARGIN_M, else this share of the distance.
 	static const float ROAD_MARGIN_M = 250; // lf-fixed: harness geometry
 	static const float ROAD_MARGIN_SHARE = 0.3; // lf-fixed: harness geometry
@@ -3615,7 +3619,10 @@ class LF_DriveRoute
 				line.Insert(nodes[idx]);
 		}
 
-		// Keep right of the middle line, except the last point (the goal is where it is).
+		// Keep right of the middle line, except the last point (the goal is where it is) and where something stands in
+		// that lane: a roadside pole, a wall (#5501: a car at 44 km/h ran into a vanilla HV pole 1.4 m off the middle line).
+		array<float> lanes = {};
+		LanesAround(line, lanes);
 		for (int i6 = 0; i6 < line.Count(); i6++)
 		{
 			vector dir;
@@ -3633,7 +3640,7 @@ class LF_DriveRoute
 
 			dir.Normalize();
 			vector rightOf = Vector(dir[2], 0, -dir[0]);
-			route.Insert(line[i6] + rightOf * LF_DriveHarness.LANE_M);
+			route.Insert(line[i6] + rightOf * lanes[i6]);
 		}
 
 		// A waypoint out of a shut-in yard belongs to the first road point only.
@@ -3646,6 +3653,81 @@ class LF_DriveRoute
 		route.Insert(Vector(goal[0], 0, goal[2]));
 		LF_Debug.Info(LF_DriveHarness.FEATURE, string.Format("drive road route roads=%1 raw=%2 nodes=%3 joins=%4 points=%5 length=%6m straight=%7m", roads.Count(), rawPoints, n, joins.Count(), route.Count(), Math.Round(length), Math.Round(straight)));
 		return "";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One lane offset per route point (metres right of the middle line): LANE_M, unless the swept body in that lane
+	//! (LANE_CLEAR_M either side) meets a static prop or ground no car takes before the next point; then the first of
+	//! the LANE_TRIES that is clear (the middle line, then the left lane), else LANE_M stays. The blocked points and
+	//! the LANE_RAMP_PTS either side blend on (RampLanes), so the car swings round the prop and back.
+	static void LanesAround(notnull array<vector> line, notnull array<float> lanes)
+	{
+		int count = line.Count();
+		lanes.Clear();
+		for (int i = 0; i < count; i++)
+			lanes.Insert(LF_DriveHarness.LANE_M);
+
+		array<float> tries = {0, -LF_DriveHarness.LANE_M};
+		int moved;
+		for (int j = 0; j + 1 < count; j++)
+		{
+			vector dir = line[j + 1] - line[j];
+			dir[1] = 0;
+			if (dir.Length() < 0.01)
+				continue;
+
+			dir.Normalize();
+			vector right = Vector(dir[2], 0, -dir[0]);
+			if (LineClear(line[j] + right * LF_DriveHarness.LANE_M, line[j + 1] + right * LF_DriveHarness.LANE_M, LF_DriveHarness.LANE_CLEAR_M))
+				continue;
+
+			foreach (float lane : tries)
+			{
+				if (!LineClear(line[j] + right * lane, line[j + 1] + right * lane, LF_DriveHarness.LANE_CLEAR_M))
+					continue;
+
+				lanes[j] = lane;
+				lanes[j + 1] = lane;
+				moved++;
+				LF_Debug.Info(LF_DriveHarness.FEATURE, string.Format("drive road: lane at %1,%2 moved to %3 m (%4 stands in the right lane)", Math.Round(line[j][0]), Math.Round(line[j][2]), lane, s_sLastHit));
+				break;
+			}
+		}
+
+		if (moved > 0)
+			RampLanes(lanes, LF_DriveHarness.LANE_M, LF_DriveHarness.LANE_RAMP_PTS);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Blends the lane offsets back to `def` over `reach` points either side of every point that is not `def`: the
+	//! point k places off a moved lane takes the share (1 - k / (reach + 1)) of the move, the larger move where
+	//! two overlap. A moved point itself is never changed.
+	static void RampLanes(notnull array<float> lanes, float def, int reach)
+	{
+		int count = lanes.Count();
+		array<float> given = {};
+		given.Copy(lanes);
+		for (int i = 0; i < count; i++)
+		{
+			if (given[i] == def)
+				continue;
+
+			float move = given[i] - def;
+			for (int k = 1; k <= reach; k++)
+			{
+				float share = 1 - k / (reach + 1.0);
+				for (int dir = -1; dir <= 1; dir += 2)
+				{
+					int at = i + dir * k;
+					if (at < 0 || at >= count || given[at] != def)
+						continue;
+
+					float shift = move * share;
+					if (Math.AbsFloat(shift) > Math.AbsFloat(lanes[at] - def))
+						lanes[at] = def + shift;
+				}
+			}
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -4026,8 +4108,12 @@ class LF_DriveRoute
 	//! answer only to WORLD.
 	static const float OWN_CAR_M = 5; // lf-fixed: harness geometry
 
-	static bool LineClear(vector a, vector b)
+	static bool LineClear(vector a, vector b, float half = -1)
 	{
+		float halfWidth = LF_DriveHarness.SWEEP_HALF_M;
+		if (half > 0)
+			halfWidth = half;
+
 		// A scrap pile lower than a bumper still stops a truck that climbs it, and one a metre beside
 		// the middle line is under a truck's wheels: three lines, the middle and SWEEP_HALF_M either side.
 		vector dir = Vector(b[0] - a[0], 0, b[2] - a[2]);
@@ -4044,7 +4130,7 @@ class LF_DriveRoute
 			return false;
 		}
 
-		vector side = Vector(dir[2], 0, -dir[0]) * LF_DriveHarness.SWEEP_HALF_M;
+		vector side = Vector(dir[2], 0, -dir[0]) * halfWidth;
 		array<float> offsets = {0, -1, 1};
 		foreach (float o : offsets)
 		{

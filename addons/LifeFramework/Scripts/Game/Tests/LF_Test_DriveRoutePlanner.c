@@ -1,5 +1,5 @@
-// red-proof: RedProof() skips the route search, the corner speeds, the heap and the resample, so every
-// assertion below fails. RED-OK 2026-11-27 (tools\cli test --no-build --red LF_Test_DriveRoutePlanner).
+// red-proof: RedProof() skips the route search, the corner speeds, the heap, the resample and the lane ramp, so every
+// assertion below fails. RED-OK 2026-11-30 (tools\cli test --no-build --red LF_Test_DriveRoutePlanner).
 [LF_TestInfo(LF_TestTier.LOGIC)]
 class LF_Test_DriveRoutePlanner : LF_Test
 {
@@ -33,8 +33,12 @@ class LF_Test_DriveRoutePlanner : LF_Test
 		array<int> popped = {};
 		array<vector> resampled = {};
 		int joinCount;
+		// #5501: one lane point moved off the right lane (a pole stands in it) blends back over two points either side.
+		array<float> lanes = {1.5, 1.5, 1.5, 1.5, 0, 1.5, 1.5, 1.5, 1.5};
 		if (!RedProof())
 		{
+			LF_DriveRoute.RampLanes(lanes, 1.5, 2);
+
 			map<int, ref array<int>> joins = new map<int, ref array<int>>();
 			LF_DriveRoute.Joins(nodes, roadOf, 6, joins);
 			joinCount = joins.Count();
@@ -89,6 +93,14 @@ class LF_Test_DriveRoutePlanner : LF_Test
 		ctx.Equal(6, resampled.Count(), "10 m at a 2 m step is six points");
 		if (resampled.Count() == 6)
 			ctx.EqualFloat(10, resampled[5][0], 0.01, "the last point is kept");
+
+		ctx.EqualFloat(0, lanes[4], 0.001, "the moved lane point itself stays");
+		ctx.EqualFloat(0.5, lanes[3], 0.001, "the next point takes two thirds of the move (before)");
+		ctx.EqualFloat(0.5, lanes[5], 0.001, "the next point takes two thirds of the move (after)");
+		ctx.EqualFloat(1.0, lanes[2], 0.001, "the second point takes a third of the move (before)");
+		ctx.EqualFloat(1.0, lanes[6], 0.001, "the second point takes a third of the move (after)");
+		ctx.EqualFloat(1.5, lanes[1], 0.001, "beyond the ramp the right lane is kept");
+		ctx.EqualFloat(1.5, lanes[8], 0.001, "and at the far end");
 	}
 
 	protected void AddNode(array<vector> nodes, array<int> roadOf, vector p, int road)
