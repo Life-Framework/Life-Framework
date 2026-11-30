@@ -3198,8 +3198,10 @@ class LF_DriveHarness
 		return found;
 	}
 
-	//! A door leaf at least this wide (its longest bound, metres) is a gate or a boom barrier's bar; a house door
-	//! (about 1 m) beside the road is a wall to the harness, not a gate to open.
+	//! A door leaf at least this wide (its longest horizontal bound, metres) is a gate or a boom barrier's bar; a
+	//! house door or a phone booth's door (about 1 m wide, 2 m tall) beside the road is a wall to the harness, not a
+	//! gate to open. The height does not count: the booth door at the Saint-Philippe impound pad (#5471) is 2 m tall
+	//! and stopped a drive that a player makes with room to spare.
 	static const float GATE_MIN_M = 1.8; // lf-fixed: harness geometry
 
 	//------------------------------------------------------------------------------------------------
@@ -3216,7 +3218,7 @@ class LF_DriveHarness
 		vector mins, maxs;
 		e.GetBounds(mins, maxs);
 		vector size = maxs - mins;
-		return Math.Max(Math.Max(size[0], size[1]), size[2]) >= GATE_MIN_M;
+		return Math.Max(size[0], size[2]) >= GATE_MIN_M;
 	}
 
 	protected static IEntity s_pDoorCar;
