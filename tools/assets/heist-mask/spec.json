@@ -19,6 +19,10 @@
       "BCRMap": "build:HeistMask_BCR.tif",
       "NMOMap": "build:HeistMask_NMO.tif"
     },
+    "params": {
+      "MetalnessScale": 0,
+      "DielectricReflectance": 0.02
+    },
     "weights_from": "body",
     "smooth": 2,
     "clearance_m": 0.003,

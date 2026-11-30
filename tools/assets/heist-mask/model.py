@@ -15,13 +15,16 @@ import mask_shell as M
 job = json.load(open(argv[argv.index("--") + 1]))
 
 MOUTH = (0.0, 1.606, 0.024, 0.0065)   # centre x, centre z, half width, half height of the mouth slit
+# The outline: centre z and half height. It reaches z 1.558, under the chin (underside z 1.575), so the smoothing that
+# pulls the rim in still leaves the whole chin covered; the first cut stopped at 1.571 and showed skin below the mouth.
+OVAL_Z, OVAL_H = 1.671, 0.113
 
 
 def inside(c):
-    # a full oval from the chin to the hairline, ending in front of the ears
+    # a full oval from under the chin to the hairline, ending in front of the ears
     if c.y > -0.002:
         return False
-    nx, nz = c.x / 0.084, (c.z - 1.677) / 0.106
+    nx, nz = c.x / 0.084, (c.z - OVAL_Z) / OVAL_H
     return abs(nx) ** 2.6 + abs(nz) ** 2.6 < 1.0
 
 
@@ -86,13 +89,17 @@ def paint():
     scuff = np.clip((M.value_noise(n, 12, 9) - 0.60) * 4, 0, 1)
     ridge = cv.ellipse(0.0, 1.655, 0.020, 0.040, soft=0.02) + cv.ellipse(0.0, 1.735, 0.07, 0.012, soft=0.01)
     cv.over(scuff * np.clip(ridge, 0, 1) * 0.5, (0.200, 0.200, 0.210), 0.5)
-    edge = np.clip(1 - ((np.abs(cv.X / 0.084) ** 2.6 + np.abs((cv.Z - 1.677) / 0.106) ** 2.6) ** (1 / 2.6)), 0, 1)
+    edge = np.clip(1 - ((np.abs(cv.X / 0.084) ** 2.6 + np.abs((cv.Z - OVAL_Z) / OVAL_H) ** 2.6) ** (1 / 2.6)), 0, 1)
     cv.over(1 - M.smooth(0.0, 0.05, edge), (0.078, 0.078, 0.082), 0.5)
     # the elastic strap patch, near black
     px = int(M.STRAP_UV[0] * n)
     cv.rgb[:, : px + 24] = (0.020, 0.020, 0.022)
     cv.rough[:, : px + 24] = 0.85
     cv.height[:] = M.blur(cv.height, 1)
+    # Matte latex. At roughness 0.5-0.7 the near-black face showed almost nothing but its specular: worn in daylight the
+    # sky reflection was the whole picture and it read as chrome. The black knitted hat it is worn through has BCR
+    # roughness 0.80 on average; this maps the base 0.68 to 0.85 and the painted details (0.35-0.6) to 0.72-0.82.
+    cv.rough = np.clip(cv.rough * 0.4 + 0.58, 0.72, 0.95)
     return cv
 
 
