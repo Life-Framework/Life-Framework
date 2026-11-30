@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "place": "airfield",
+  "slot": "apron",
+  "plot": "p9",
+  "hostless": true,
+  "kit": "airfield-apron",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_airfield_apron.layer",
+  "kinds": [],
+  "rows": 7,
+  "destruction": {
+    "mode": "none",
+    "reason": "hostless plot: no building stands in the slot"
+  },
+  "date": "2026-11-30"
+}
