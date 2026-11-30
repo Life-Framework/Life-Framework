@@ -178,8 +178,8 @@ async function run(args) {
     step("2f gate 4: land engine off, the pilot license is granted", gateLog(landed, 3, "PASSED") && countLog(landed, "License", "pilot license granted") === 1, "flight check gate 3 ... PASSED; pilot license granted");
     wait(6000);
     const back = kv(heli("trainer").detail);
-    step("2g the trainer goes back to the school after the pass", back.out === "0" && countLog(logSince(mark), "License", "trainer back") >= 1, JSON.stringify(back));
-    on({ verb: "vehicle", words: ["exit"] }, 15000);
+    const afoot = on({ verb: "vehicle", words: ["state"] });
+    step("2g the student is put out and the trainer goes back after the pass", back.out === "0" && countLog(logSince(mark), "License", "trainer is deleted") >= 1 && !/seat=pilot/.test(String(afoot.detail)), `${JSON.stringify(back)}; ${afoot.status} ${afoot.detail}`);
   }
 
   // 3 the hangar buy: the price leaves the account; the helicopter is owned.

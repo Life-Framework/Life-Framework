@@ -7050,6 +7050,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Check flight passed. The trainer goes back to the school."
      Comment "The check flight passed; the trainer is taken back (#5295)."
     }
+    CustomStringTableItem "{976323880DD71A68}" {
+     Id "LF-FlightTrainer_EndTimeout"
+     Target_en_us "The check flight ran past %1 minutes and failed. The trainer goes back to the school."
+     Comment "The trainer was out longer than the lend allows; the check fails. %1 = minutes (#5295)."
+    }
     CustomStringTableItem "{66BF8FA8EEEFC996}" {
      Id "LF-FlightTrainer_EndWrecked"
      Target_en_us "The trainer was wrecked. The check flight failed."

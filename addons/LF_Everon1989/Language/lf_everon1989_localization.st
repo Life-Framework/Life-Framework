@@ -4466,7 +4466,7 @@ StringTable {
     }
     CustomStringTableItem "{02B60D317B5B7E6D}" {
      Id "LF-Handbook_Everon_FlyingBody3"
-     Target_en_us "Then the check flight, four gates in order: lift off, hover at the first marker for three seconds, fly through the second marker and land on the pad with the engine off. A marker flown out of order fails the run and names the gate that was due."
+     Target_en_us "Then the check flight. At the desk choose Take the trainer out: the school helicopter stands on the hangar pad, and only you can fly it. Four gates in order: lift off, hover at the first marker for three seconds, fly through the second marker and land on the pad with the engine off. A marker flown out of order fails the run and names the gate that was due."
      Comment "Everon handbook page Flying, paragraph 3 (#5246)."
     }
     CustomStringTableItem "{CBFDEA60A451335B}" {

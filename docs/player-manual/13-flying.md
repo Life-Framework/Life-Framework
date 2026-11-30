@@ -22,7 +22,21 @@ question it was ("Question 3 is wrong").
 
 ### The check flight
 
-Four gates, in this order, with a helicopter:
+You do not need your own helicopter. Once the sheet is passed, choose **Take the trainer out** at the desk: the school
+UH-1H stands on the hangar pad, and only you can fly it. One trainer per student; if the pad is taken, wait for it to clear.
+
+The trainer belongs to the school. You cannot store it, sell it or take it to a garage, and it is never kept across a
+restart. It goes back to the school:
+
+| When | What happens to the check |
+|---|---|
+| You pass or fail the last gate | You are put out beside it; the check is over |
+| You leave it empty for 3 minutes, or disconnect | It stays open: take the trainer out again at the desk |
+| You fly it more than 300 meters past the course | Failed |
+| It is out for more than 15 minutes | Failed |
+| It is wrecked | Failed |
+
+Four gates, in this order:
 
 | Gate | What you do |
 |---|---|
@@ -64,7 +78,7 @@ Inside a town you may touch down **only within 20 meters of a marked pad**.
 |---|---|
 | Pilot check | **$750**, once |
 | Sheet | 5 questions, first wrong answer fails |
-| Check flight | 4 gates: lift off, hover 3 s, cross, land engine off |
+| Check flight | 4 gates: lift off, hover 3 s, cross, land engine off, in the school trainer (15 min) |
 | UH-1H (civil) | **$14,000**, license required |
 | Cargo | 4 sacks |
 | Landing in towns | Marked pads only |

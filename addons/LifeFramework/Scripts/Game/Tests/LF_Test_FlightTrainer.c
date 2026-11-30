@@ -35,14 +35,15 @@ class LF_Test_FlightTrainer : LF_Test
 		AddRow();
 
 		// The pure rule, in its order.
-		ctx.Equal(LF_EFlightTrainerEnd.NONE, LF_FlightTrainer.Judge(true, true, false, 10, 100), "an open run, student near, trainer whole: it stays");
-		ctx.Equal(LF_EFlightTrainerEnd.RUN_OVER, LF_FlightTrainer.Judge(false, true, false, 0, 0), "a run that passed or failed sends the trainer back");
-		ctx.Equal(LF_EFlightTrainerEnd.WRECKED, LF_FlightTrainer.Judge(true, true, true, 0, 0), "a wrecked trainer goes back");
-		ctx.Equal(LF_EFlightTrainerEnd.GONE, LF_FlightTrainer.Judge(true, false, false, 0, 0), "a disconnected or dead student's trainer goes back");
-		ctx.Equal(LF_EFlightTrainerEnd.AWAY, LF_FlightTrainer.Judge(true, true, false, 0, LF_FlightTrainer.AWAY_METRES), "a trainer flown off the course goes back");
-		ctx.Equal(LF_EFlightTrainerEnd.LEFT, LF_FlightTrainer.Judge(true, true, false, LF_FlightTrainer.LEFT_SECONDS, 0), "a trainer left empty goes back");
-		ctx.True(LF_FlightTrainer.EndFailsCheck(LF_EFlightTrainerEnd.AWAY) && LF_FlightTrainer.EndFailsCheck(LF_EFlightTrainerEnd.WRECKED), "off the course or wrecked fails the check");
-		ctx.False(LF_FlightTrainer.EndFailsCheck(LF_EFlightTrainerEnd.LEFT) || LF_FlightTrainer.EndFailsCheck(LF_EFlightTrainerEnd.GONE), "left empty or a disconnect keeps the check open");
+		float leash = 350;
+		ctx.Equal(LF_EFlightTrainerEnd.NONE, LF_FlightTrainer.Judge(true, true, false, 10, 100, leash, 60), "an open run, student near, trainer whole: it stays");
+		ctx.Equal(LF_EFlightTrainerEnd.RUN_OVER, LF_FlightTrainer.Judge(false, true, false, 0, 0, leash, 0), "a run that passed or failed sends the trainer back");
+		ctx.Equal(LF_EFlightTrainerEnd.WRECKED, LF_FlightTrainer.Judge(true, true, true, 0, 0, leash, 0), "a wrecked trainer goes back");
+		ctx.Equal(LF_EFlightTrainerEnd.GONE, LF_FlightTrainer.Judge(true, false, false, 0, 0, leash, 0), "a disconnected or dead student's trainer goes back");
+		ctx.Equal(LF_EFlightTrainerEnd.AWAY, LF_FlightTrainer.Judge(true, true, false, 0, leash, leash, 0), "a trainer flown off the course goes back");
+		ctx.Equal(LF_EFlightTrainerEnd.TIMEOUT, LF_FlightTrainer.Judge(true, true, false, 0, 0, leash, LF_FlightTrainer.LEND_SECONDS), "a trainer out past the lend goes back");
+		ctx.Equal(LF_EFlightTrainerEnd.LEFT, LF_FlightTrainer.Judge(true, true, false, LF_FlightTrainer.LEFT_SECONDS, 0, leash, 0), "a trainer left empty goes back");
+		ctx.True(LF_FlightTrainer.EndFailsCheck(LF_EFlightTrainerEnd.AWAY) && LF_FlightTrainer.EndFailsCheck(LF_EFlightTrainerEnd.WRECKED) && LF_FlightTrainer.EndFailsCheck(LF_EFlightTrainerEnd.TIMEOUT), "off the course, out too long or wrecked fails the check");		ctx.False(LF_FlightTrainer.EndFailsCheck(LF_EFlightTrainerEnd.LEFT) || LF_FlightTrainer.EndFailsCheck(LF_EFlightTrainerEnd.GONE), "left empty or a disconnect keeps the check open");
 
 		IEntity padEntity = LF_Test_HangarPad.SpawnPad(ctx);
 		IEntity student = LF_TestCharacterFixture.Spawn(ctx);
@@ -98,9 +99,9 @@ class LF_Test_FlightTrainer : LF_Test
 		ctx.Equal(LF_EFlightTrainer.PAD_BUSY, LF_FlightTrainer.TakeOutFor(student2, UID2, PLAYER_ID2), "a second trainer is refused while the pad is taken");
 		ctx.Equal(1, LF_FlightTrainer.OutCount(), "only one trainer is out");
 
-		// Left empty: it goes back, the run stays open.
-		LF_FlightTrainer.TickOne(UID, LF_JobGuards.Now() + LF_FlightTrainer.LEFT_SECONDS + 1);
-		ctx.False(LF_FlightTrainer.HasTrainer(UID), "a trainer left empty goes back to the school");
+		// Nobody plays the student's body here (the fixture has no player: a disconnect): it goes back, the run stays open.
+		LF_FlightTrainer.TickOne(UID, LF_JobGuards.Now());
+		ctx.False(LF_FlightTrainer.HasTrainer(UID), "a trainer whose student is gone goes back to the school");
 		ctx.True(LF_FlightCheck.IsRunning(UID), "the check flight stays open after the trainer went back");
 
 		// The run ends (here failed): the trainer goes back on the next tick.

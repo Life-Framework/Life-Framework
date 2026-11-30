@@ -9,12 +9,14 @@
 //! The trainer is never owned and never saved: no ownership record (so no garage, sale, hangar put
 //! away, tow or impound can take it, they all work on owned records), and held out of the engine's
 //! world save, so a restart leaves nothing. A server tick sends it back to the school:
-//!   RUN_OVER  the check flight passed or failed (the student is put out first)
+//!   RUN_OVER  the check flight passed or failed
 //!   LEFT      nobody sat in it for LEFT_SECONDS (the run stays open; take it out again)
-//!   GONE      the student's body is gone or dead: a disconnect or a death (the run stays open)
-//!   AWAY      it flew AWAY_METRES from the pad: off the course, the check fails
+//!   GONE      the student no longer plays that body (disconnect, logout body) or it is dead (run stays open)
+//!   AWAY      it flew past the course (farthest gate plus COURSE_MARGIN): the check fails
+//!   TIMEOUT   out longer than LEND_SECONDS: the check fails (a check flight, not a free helicopter)
 //!   WRECKED   destroyed or deleted: the check fails
-//! One trainer per student; the desk refuses while the pad is taken.
+//! Every occupant is put out before the trainer is deleted, and it is deleted only once empty: a player is
+//! never deleted with a vehicle (#2411). One trainer per student; the desk refuses while the pad is taken.
 //------------------------------------------------------------------------------------------------
 enum LF_EFlightTrainer
 {
@@ -40,18 +42,24 @@ enum LF_EFlightTrainerEnd
 	LEFT,
 	GONE,
 	AWAY,
+	TIMEOUT,
 	WRECKED
 }
 
 //------------------------------------------------------------------------------------------------
-//! One trainer out: the aircraft, the student's body, the pad it left and since when nobody sat in it.
+//! One trainer out: the aircraft, the student, the pad it left, its leash, and its clocks.
 class LF_FlightTrainerRow : Managed
 {
 	EntityID m_Trainer = EntityID.INVALID;
 	EntityID m_Student = EntityID.INVALID;
+	int m_iPlayerId;
 	vector m_vPad;
+	float m_fAwayMetres;
+	float m_fOutSince;
 	float m_fEmptySince;
-	//! Ticks spent putting the student out after the run ended.
+	//! Why it is going back, once decided (it waits there until every occupant is out).
+	LF_EFlightTrainerEnd m_eEnd = LF_EFlightTrainerEnd.NONE;
+	//! Ticks spent putting occupants out.
 	int m_iPutOutTicks;
 }
 
@@ -72,9 +80,11 @@ class LF_FlightTrainer
 	static const string FEATURE = "License";
 	static const string TITLE_KEY = "#LF-FlightDesk_Title";
 	static const float LEFT_SECONDS = 180;		// lf-fixed: three minutes out of the trainer and it goes back
-	static const float AWAY_METRES = 2500;		// lf-fixed: the course is on the apron; this far is off the course
+	static const float COURSE_MARGIN = 300;		// lf-fixed: metres past the farthest gate before the trainer is off the course
+	static const float NO_COURSE_METRES = 500;	// lf-fixed: the leash when no gate is placed
+	static const float LEND_SECONDS = 900;		// lf-fixed: fifteen minutes for a four-gate course of about 50 m
 	static const int TICK_MS = 1000;			// lf-fixed: the watcher's rate; minute limits need no finer
-	static const int PUT_OUT_TICKS = 5;		// lf-fixed: seconds to let a remote client step out before the trainer goes
+	static const int PUT_OUT_WARN_TICKS = 30;	// lf-fixed: log every this many ticks an occupant will not get out
 
 	protected static ref map<string, ref LF_FlightTrainerRow> s_mOut;
 	protected static ref LF_FlightTrainerClock s_Clock;
@@ -168,8 +178,11 @@ class LF_FlightTrainer
 		LF_FlightTrainerRow row = new LF_FlightTrainerRow();
 		row.m_Trainer = trainer.GetID();
 		row.m_Student = user.GetID();
+		row.m_iPlayerId = playerId;
 		row.m_vPad = origin;
-		row.m_fEmptySince = LF_JobGuards.Now();
+		row.m_fAwayMetres = CourseLeash(origin);
+		row.m_fOutSince = LF_JobGuards.Now();
+		row.m_fEmptySince = row.m_fOutSince;
 		Out().Set(uid, row);
 		StartTicking();
 		LF_Debug.Info(FEATURE, string.Format("trainer out: %1 (player %2) has %3 on the hangar pad", uid, playerId, prefab));
@@ -183,7 +196,9 @@ class LF_FlightTrainer
 	//! \param wrecked The trainer is destroyed or gone.
 	//! \param emptySeconds How long nobody has sat in it.
 	//! \param padMetres Its distance from the pad it left.
-	static LF_EFlightTrainerEnd Judge(bool runOpen, bool studentHere, bool wrecked, float emptySeconds, float padMetres)
+	//! \param awayMetres Its leash (CourseLeash).
+	//! \param outSeconds How long it has been out.
+	static LF_EFlightTrainerEnd Judge(bool runOpen, bool studentHere, bool wrecked, float emptySeconds, float padMetres, float awayMetres, float outSeconds)
 	{
 		if (!runOpen)
 			return LF_EFlightTrainerEnd.RUN_OVER;
@@ -191,11 +206,14 @@ class LF_FlightTrainer
 		if (wrecked)
 			return LF_EFlightTrainerEnd.WRECKED;
 
+		if (padMetres >= awayMetres)
+			return LF_EFlightTrainerEnd.AWAY;
+
+		if (outSeconds >= LEND_SECONDS)
+			return LF_EFlightTrainerEnd.TIMEOUT;
+
 		if (!studentHere)
 			return LF_EFlightTrainerEnd.GONE;
-
-		if (padMetres >= AWAY_METRES)
-			return LF_EFlightTrainerEnd.AWAY;
 
 		if (emptySeconds >= LEFT_SECONDS)
 			return LF_EFlightTrainerEnd.LEFT;
@@ -207,7 +225,30 @@ class LF_FlightTrainer
 	//! Whether the end fails the check flight (the others leave it open to take the trainer out again).
 	static bool EndFailsCheck(LF_EFlightTrainerEnd end)
 	{
-		return end == LF_EFlightTrainerEnd.AWAY || end == LF_EFlightTrainerEnd.WRECKED;
+		return end == LF_EFlightTrainerEnd.AWAY || end == LF_EFlightTrainerEnd.WRECKED || end == LF_EFlightTrainerEnd.TIMEOUT;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! How far from the pad the trainer may fly: the farthest placed gate plus COURSE_MARGIN, or
+	//! NO_COURSE_METRES when no gate is placed.
+	static float CourseLeash(vector pad)
+	{
+		float farthest = -1;
+		for (int order = 0; order < LF_FlightCheck.GATE_COUNT; order++)
+		{
+			LF_FlightCheckGateComponent gate = LF_FlightCheckGateComponent.Find(order);
+			if (!gate || !gate.GetOwner())
+				continue;
+
+			float metres = vector.DistanceXZ(gate.GetOwner().GetOrigin(), pad);
+			if (metres > farthest)
+				farthest = metres;
+		}
+
+		if (farthest < 0)
+			return NO_COURSE_METRES;
+
+		return farthest + COURSE_MARGIN;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -281,36 +322,98 @@ class LF_FlightTrainer
 
 		IEntity trainer = GetGame().GetWorld().FindEntityByID(row.m_Trainer);
 		IEntity student = GetGame().GetWorld().FindEntityByID(row.m_Student);
-		bool studentHere = student && !IsDead(student);
-		bool wrecked = !trainer || IsWrecked(trainer);
-		float padMetres = 0;
-		if (trainer)
-			padMetres = vector.Distance(trainer.GetOrigin(), row.m_vPad);
-
-		if (trainer && LF_StolenVehicles.HasOccupant(trainer))
-			row.m_fEmptySince = now;
-
-		LF_EFlightTrainerEnd end = Judge(LF_FlightCheck.IsRunning(uid), studentHere, wrecked, now - row.m_fEmptySince, padMetres);
-		if (end == LF_EFlightTrainerEnd.NONE)
-			return;
-
-		// The run is over with the student still seated (the last gate is flown sitting): step them out
-		// first; a remote client takes a moment, then the trainer goes anyway.
-		if (trainer && student && Seated(student, trainer) && row.m_iPutOutTicks < PUT_OUT_TICKS)
+		if (row.m_eEnd == LF_EFlightTrainerEnd.NONE)
 		{
+			bool wrecked = !trainer || IsWrecked(trainer);
+			float padMetres = 0;
+			if (trainer)
+				padMetres = vector.DistanceXZ(trainer.GetOrigin(), row.m_vPad);
+
+			if (trainer && LF_StolenVehicles.HasOccupant(trainer))
+				row.m_fEmptySince = now;
+
+			LF_EFlightTrainerEnd end = Judge(LF_FlightCheck.IsRunning(uid), StudentHere(student, row.m_iPlayerId), wrecked, now - row.m_fEmptySince, padMetres, row.m_fAwayMetres, now - row.m_fOutSince);
+			if (end == LF_EFlightTrainerEnd.NONE)
+				return;
+
+			row.m_eEnd = end;
+			if (EndFailsCheck(end))
+				LF_FlightCheck.FailGate(uid);
+
+			LF_Debug.Info(FEATURE, string.Format("trainer back: %1's trainer goes back to the school (%2)", uid, typename.EnumToString(LF_EFlightTrainerEnd, end)));
+			if (student && StudentHere(student, row.m_iPlayerId))
+				LF_Utils.NotifyEntity(student, EndKey(end, uid), TITLE_KEY, 6.0, EndArg(end, uid));
+		}
+
+		// Never delete a vehicle with anyone in it: put every occupant out and wait for the seats to empty.
+		if (trainer && LF_StolenVehicles.HasOccupant(trainer))
+		{
+			PutOutAll(trainer);
 			row.m_iPutOutTicks = row.m_iPutOutTicks + 1;
-			PutOut(student, trainer);
+			if (row.m_iPutOutTicks % PUT_OUT_WARN_TICKS == 0)
+				LF_Debug.Warn(FEATURE, string.Format("trainer back: %1's trainer still has someone aboard after %2 tries; it waits", uid, row.m_iPutOutTicks));
+
 			return;
 		}
 
-		if (EndFailsCheck(end))
-			LF_FlightCheck.FailGate(uid);
-
-		LF_Debug.Info(FEATURE, string.Format("trainer back: %1's trainer goes back to the school (%2)", uid, typename.EnumToString(LF_EFlightTrainerEnd, end)));
-		if (student)
-			LF_Utils.NotifyEntity(student, EndKey(end, uid), TITLE_KEY, 6.0, EndArg(end, uid));
-
 		Return(uid);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Every character aboard out beside the trainer. A body this machine owns steps out here; a body a
+	//! remote client owns is moved through the vanilla Game Master path, which asks the owner (as
+	//! LF_VehicleEntryGuard does: a server-side get-out does not move a remote client's character).
+	protected static void PutOutAll(notnull IEntity trainer)
+	{
+		SCR_BaseCompartmentManagerComponent compartments = SCR_BaseCompartmentManagerComponent.Cast(trainer.FindComponent(SCR_BaseCompartmentManagerComponent));
+		if (!compartments)
+			return;
+
+		array<IEntity> occupants = {};
+		compartments.GetOccupants(occupants);
+		foreach (int i, IEntity occupant : occupants)
+		{
+			ChimeraCharacter character = ChimeraCharacter.Cast(occupant);
+			if (!character)
+				continue;
+
+			CompartmentAccessComponent access = character.GetCompartmentAccessComponent();
+			if (!access)
+				continue;
+
+			vector transform[4];
+			character.GetWorldTransform(transform);
+			vector beside = trainer.GetOrigin() - trainer.GetTransformAxis(0).Normalized() * (3.5 + i);
+			beside[1] = GetGame().GetWorld().GetSurfaceY(beside[0], beside[2]);
+			transform[3] = beside;
+
+			RplComponent rpl = RplComponent.Cast(character.FindComponent(RplComponent));
+			if (!rpl || rpl.IsOwner())
+			{
+				access.GetOutVehicle_NoDoor(transform, false, true);
+				continue;
+			}
+
+			SCR_EditableCharacterComponent editable = SCR_EditableCharacterComponent.Cast(character.FindComponent(SCR_EditableCharacterComponent));
+			if (editable)
+				editable.SetTransform(transform);
+			else
+				LF_Debug.Warn(FEATURE, "trainer back: an occupant cannot be put out (no SCR_EditableCharacterComponent)");
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The student is at the controls of their own body: alive, and still played by the same player (a
+	//! disconnect leaves a logout body nobody plays).
+	protected static bool StudentHere(IEntity student, int playerId)
+	{
+		if (!student || IsDead(student))
+			return false;
+
+		if (!GetGame() || !GetGame().GetPlayerManager())
+			return false;
+
+		return GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(student) == playerId;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -329,44 +432,6 @@ class LF_FlightTrainer
 
 		CharacterControllerComponent controller = character.GetCharacterController();
 		return controller && controller.GetLifeState() == ECharacterLifeState.DEAD;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected static bool Seated(notnull IEntity student, notnull IEntity trainer)
-	{
-		return SCR_CompartmentAccessComponent.GetVehicleIn(student) == trainer;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! Out beside the trainer: a body this machine owns steps out here; a remote one is moved by its owner.
-	protected static void PutOut(notnull IEntity student, notnull IEntity trainer)
-	{
-		ChimeraCharacter character = ChimeraCharacter.Cast(student);
-		if (!character)
-			return;
-
-		CompartmentAccessComponent access = character.GetCompartmentAccessComponent();
-		if (!access)
-			return;
-
-		vector transform[4];
-		character.GetWorldTransform(transform);
-		vector beside = trainer.GetOrigin() - trainer.GetTransformAxis(0).Normalized() * 3.5;
-		beside[1] = GetGame().GetWorld().GetSurfaceY(beside[0], beside[2]);
-		transform[3] = beside;
-
-		RplComponent rpl = RplComponent.Cast(character.FindComponent(RplComponent));
-		if (!rpl || rpl.IsOwner())
-		{
-			access.GetOutVehicle_NoDoor(transform, false, true);
-			return;
-		}
-
-		SCR_EditableCharacterComponent editable = SCR_EditableCharacterComponent.Cast(character.FindComponent(SCR_EditableCharacterComponent));
-		if (editable)
-			editable.SetTransform(transform);
-		else
-			LF_Debug.Warn(FEATURE, "trainer back: the student cannot be put out (no SCR_EditableCharacterComponent)");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -417,6 +482,7 @@ class LF_FlightTrainer
 			case LF_EFlightTrainerEnd.LEFT: return "#LF-FlightTrainer_EndLeft";
 			case LF_EFlightTrainerEnd.AWAY: return "#LF-FlightTrainer_EndAway";
 			case LF_EFlightTrainerEnd.WRECKED: return "#LF-FlightTrainer_EndWrecked";
+			case LF_EFlightTrainerEnd.TIMEOUT: return "#LF-FlightTrainer_EndTimeout";
 		}
 
 		return "#LF-FlightTrainer_EndGone";
@@ -431,6 +497,9 @@ class LF_FlightTrainer
 
 		if (end == LF_EFlightTrainerEnd.LEFT)
 			return Math.Round(LEFT_SECONDS / 60).ToString();
+
+		if (end == LF_EFlightTrainerEnd.TIMEOUT)
+			return Math.Round(LEND_SECONDS / 60).ToString();
 
 		return "";
 	}
