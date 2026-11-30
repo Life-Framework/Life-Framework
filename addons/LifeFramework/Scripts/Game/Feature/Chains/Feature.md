@@ -13,7 +13,7 @@ several stations. No menus and no progress bars.
 
 - **Config (#416).** `m_aChains` in `Configs/Resources/ResourceChains.conf`. A chain lists steps,
   the station type each needs, inputs and outputs, a licence and level gate, an equipment id,
-  and heat settings. A pack adds a chain by overriding the config. A malformed chain disables
+  and heat settings. A pack adds a chain with a chain overlay (#5269). A malformed chain disables
   itself (`LF_ChainCatalog`) and nothing else.
 - **Stations (#417).** `LF_ChainStationComponent` on a prop (`LF_ChainBarrel.et` is the barrel),
   with `LF_ChainStationAction` in three modes: load, work (a held action, one unit of work), collect.

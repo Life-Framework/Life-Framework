@@ -101,6 +101,13 @@ Everything is at the **still barn** in the barn compound. Three **mash barrels**
 The work can **go wrong**: a 6 percent chance on each work tick. Three strikes **ruin the batch** and the barrel **explodes**, hurting anyone close.
 The barn also gives off **smoke and heat** that police can follow. Some chains need a license or equipment; the refusal says which.
 
+## Untaxed tobacco
+
+1. **Grow:** plant **leaf seeds** (south outpost) on open ground and harvest four **green leaves** per plant.
+2. **Dry:** at a **drying rack** in a hidden clearing, **Load the batch** with 8 green leaves, **hold Work** (6 units) and **Collect** 8 **dried leaves**.
+3. **Roll:** at the **press** in a hideout whose perk is the press, members of the gang that holds the lease load 4 dried leaves, **hold Work** (8 units) and collect one **carton of cigarettes**. Anyone else is turned away.
+4. **Sell** the cartons to the bar buyers. Leaf, green or dried, and cartons are contraband: a police search finds and seizes them.
+
 ## Laundering
 
 Crime cash on this server is **marked**. Wash it at the **laundry station** in the still barn: you keep **65 percent** (the washer takes a 35 percent cut),
