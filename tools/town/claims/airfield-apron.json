@@ -7,7 +7,7 @@
   "kit": "airfield-apron",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_airfield_apron.layer",
   "kinds": [],
-  "rows": 7,
+  "rows": 8,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
