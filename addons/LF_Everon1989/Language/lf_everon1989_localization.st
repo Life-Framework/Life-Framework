@@ -6284,6 +6284,11 @@ StringTable {
      Target_en_us "Not now."
      Comment "Everon pack override: Old Pascal's answer when the break system is unavailable (#5327)."
     }
+    CustomStringTableItem "{F0664A70045CA212}" {
+     Id "LF-Prison_Coverall_Name"
+     Target_en_us "Prison Coverall"
+     Comment "Everon pack prison outfit item name: the orange coverall booked prisoners wear (tools/assets/prison-coverall)."
+    }
     CustomStringTableItem "{349723BC9C46DF3D}" {
      Id "LF-Process_SmeltIronBar"
      Target_en_us "Smelt iron (2 nuggets and 1 coal make a bar)"

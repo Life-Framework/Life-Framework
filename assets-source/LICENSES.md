@@ -23,11 +23,11 @@ Attribution Required: [Yes/No and how]
 ## Role uniforms (retextures of Bohemia Interactive garments)
 
 ```
-Asset Name: Police shirt, police trousers, police cap, doctor's white coat
+Asset Name: Police shirt, police trousers, police cap, doctor's white coat, prison coverall
 Author: Bohemia Interactive (base game garments); recoloured and overpainted by Life Framework
-Source: Arma Reforger base game (cotton shirt, trousers, peaked cap, suit jacket), through tools/assets/<slug>/spec.json
-License: Bohemia's terms apply to the derived textures (Arma Public License for the Workshop build); not MIT
-Usage: NPC and player role outfits (tools/assets/outfits/roles.json)
+Source: Arma Reforger base game (cotton shirt, trousers, peaked cap, suit jacket, tanker coverall), through tools/assets/<slug>/spec.json
+License: Bohemia's terms apply to the derived textures (Arma Public License for the Workshop build); not MIT. The stenciled lettering on the prison coverall (tools/assets/prison-coverall/paint.mjs) is our own work
+Usage: NPC and player role outfits (tools/assets/outfits/roles.json); the prison coverall in the Everon 1989 pack (LF_PrisonProperty_Everon1989.conf)
 Attribution Required: Bohemia Interactive, as for every base game asset. The maintainer decides whether these textures stay (docs/asset-pipeline/clothing.md "Licensing")
 ```
 

@@ -1,0 +1,4 @@
+MatPBRMulti : "{F1BE72E4767F5217}Assets/Characters/Uniforms/Suit_Tanker_US_01/Data/Suit_Tanker_US_01.emat" {
+ BCR_1 "{BB1020A497CAE84A}Assets/Characters/Uniforms/LF/PrisonCoverall/Data/PrisonCoverall_Worn_BCR.edds"
+ DirtBCRMap "{CCE2C0E2D9E7E33C}Assets/Characters/Uniforms/LF/PrisonCoverall/Data/PrisonCoverall_Worn_DirtBCR.edds"
+}
