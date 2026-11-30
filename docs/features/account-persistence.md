@@ -19,6 +19,45 @@
   wanted bumps and police-menu reads do not lose the account mid-session
   (the old evict-on-write churn is gone).
 
+### Two id keyspaces: character id and record key (audit #5512, 2026-11-30)
+A character has two ids, and they differ for every account's first character:
+- **character id** (`LF_PlayerCharacter.GetId()`, a generated GUID): `LF_Hideout.CharacterIdOf`,
+  `LF_OrganizationPlayer.CharacterId`, `LF_OrgMapMarks.CharacterIdOfPlayer/OfAccount`. Organisation
+  membership, ranks, invites and prospects, hideout leases, stash and door rights, the hideout garage
+  parker, convoy/contraband runs, the duty locker, last position, first spawn and the welcome guide.
+- **record key** (`LF_Utils.GetPlayerUID`; the account uid for slot 1, the character id for later
+  slots): jail, escort, restraint holds, wanted and crime record, dispatch, crew rob, the heist crew,
+  bank, lockers, vehicles, licences, phone call-backs and service calls, map-share members. Also
+  the known-map and map-mark stores (`LF_MapKnown`, `LF_MapMarksSync`, `LF_MapPlacesKnown`,
+  `LF_MapPrivatePlaces`), even though their fields are named `characterId`/`m_sCharacterId`.
+
+Translate at the boundary: `LF_PlayerAccountManager.CharacterIdOfKey(recordKey)` and
+`RecordKeyOfCharacterId(characterId)` (#5521). A test of a lookup that crosses the boundary uses a
+character whose two ids differ; equal ids hide the bug.
+
+Every place that carries an id from one keyspace into the other, audited 2026-11-30:
+
+| Site | Crossing | Verdict |
+|---|---|---|
+| `LF_PrisonBreakEvent.MembersInside`, `LF_PrisonBreakContact` (crew lists), `LF_JailCallCrew` (page the crew), `LF_PrisonBreak.SameCrew` | jail key → org lookup, org member ids → jail | bug, fixed in #5521 (`OrgOf`, `MemberKeys`) |
+| `LF_OrgLiveMarks` gang marks, in-custody grey | character id for the mark, `GetPlayerUID(playerId)` for `LF_Jail.IsInCustody` | safe: each id read from the player, each in its own store |
+| `LF_MapShares.MemberOf` / `InCustody` | `GetActiveCharacterKey` for PLAYER rows and jail, `CharacterIdOfAccount` for the org | safe (fixed earlier, see the comment there) |
+| `LF_HeistRun.OrgCrewNear` (heist crew minimum) | crew record keys → `LF_OrgWarKills.OrgIdOfUid` | safe: account by key, then its active character's id |
+| `LF_OrgWarKills.IsWarKill` (war kills) | killer/victim record keys → `OrgIdOfUid` | safe, same path |
+| `LF_CrewRob` crew, split, wanted, dispatch; `LF_CrewRobLookout` radio | record keys throughout; character id only for the gang band | safe |
+| `LF_HideoutGarage.Park/TakeOut` | `m_sOwnerUid` record key vs `LF_VehicleOwnership`; `m_sParkerId` character id vs `IsMember` | safe |
+| `LF_OrgWarDesk.Declare` | character id for the org, record key (`GetPlayerUid`) for the fee's money event | safe |
+| `LF_CharacterSwitch.ReadStateFor` | record key for jail, escort, holds, job run, race, combat; character id for `LF_Contraband.HasRun` | safe |
+| `LF_SiteAlerts`, `LF_PlayerMenuGangTab`, `LF_OrgWarAnnounce`, `LF_HideoutLeaseBoardNotices`, `LF_OrgReplication.FindOnline` | org member ids → online player | safe: each compares character ids (`CharacterIdOf`) |
+| `LF_OrganizationPlayer.MemberLines` | member ids → `FindCharacter` | safe: `FindCharacter` takes a character id |
+| `LF_PrisonBreakNotice` radio crew, `LF_PrisonBreakOutcome`, `LF_PrisonBreakExtract` | prisoners and starter, all jail keys | safe |
+| `LF_LockerStorageManagerComponent`, `LF_CivilianJob` carried snapshot | record key → `CharacterIdOfKey` for the snapshot | safe; `LF_StorageSnapshot` holds both keyspaces, split by slot: carried by character id, locker and lost-and-found by record key |
+| `LF_DoorUserAction` (hideout door; house door) | character id for hideouts; house keys are items matched by house id | safe |
+| `LF_IdCardClerk`, `LF_IdCheck`, `LF_DutyLocker` | character id for the card and locker; record key for wanted on an ID check | safe |
+| `LF_OutpostBuyer`, `LF_ConvoyActions`, `LF_Contraband` | character id throughout | safe |
+| `LF_HandsUp.OfferByUids`, `LF_BleedOut`, `LF_IncidentGm`, `LF_IncidentLog` | record key → player id by `GetPlayerUID(playerId)` | safe |
+| Client side (`LF_OrgReplication` view, hideout door prompt) | the client gets the org id and rights, never compares member ids | safe |
+
 ### `LF_PlayerAccountRecord` — `Feature/Account/Persistence/` (verified 2026-11-07)
 - ✅ Explicit persisted form of an account and its characters (faction,
   duty, wanted, roster, active index). `LF_PlayerAccountManager.ExportAll` /
