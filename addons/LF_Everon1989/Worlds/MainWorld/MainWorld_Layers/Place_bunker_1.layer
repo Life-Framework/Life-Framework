@@ -1,0 +1,45 @@
+GenericEntity Fit_bunker_1_Place {
+ components {
+  LF_PlaceComponent "{7FA3FCDCBA280164}" {
+   m_sKind "Bunker"
+   m_sId "bunker.1"
+  }
+  LF_FittedBuildingComponent "{85A1F37DB0209B03}" {
+  }
+ }
+ coords 4031.5 8.7 9119
+}
+GenericEntity Fit_bunker_1_source_bunker_door : "{99D61E9EDBDF3CC8}Prefabs/Structures/BuildingParts/Doors/EL_Door_Base.et" {
+ components {
+  LF_LockComponent "{5AC29970429B33BB}" {
+   m_bDebugLocked 1
+  }
+  LF_HideoutDoorComponent "{205C142A05C4A6B3}" {
+   m_sHideoutId "bunker"
+   m_bOrganizationHideout 1
+   m_ePerk 3
+  }
+ }
+ coords 4029.702 8.7 9120.737
+ angleY 134
+}
+GenericEntity Fit_bunker_1_source_bunker_stash : "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et" {
+ coords 4033.664 8.7 9118.162
+ angleY -46
+}
+GameEntity Fit_bunker_1_source_bunker_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4032.046 8.7 9120.141
+ angleY -46
+}
+GenericEntity Fit_bunker_1_source_bunker_lamp_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4032.046 8.98 9120.141
+ angleY -46
+}
+GenericEntity Fit_bunker_1_source_bunker_mars_box : "{88A1A9164B53E2E5}Prefabs/Props/Industrial/Pallets/MarsBox_01_green.et" {
+ coords 4031.034 8.7 9120.686
+ angleY -136
+}
+GenericEntity Fit_bunker_1_source_bunker_board : "{E006370F901A09E2}Prefabs/Hideouts/BunkerLeaseBoard.et" {
+ coords 4032.69 8.7 9116.878
+ angleY -46
+}
