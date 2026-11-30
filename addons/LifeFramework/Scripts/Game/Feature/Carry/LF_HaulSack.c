@@ -225,10 +225,10 @@ class LF_HaulSack
 	//------------------------------------------------------------------------------------------------
 	//! Server: opens \p sack into its pieces in \p manager (what does not fit drops beside the owner, never lost).
 	//! \return True when the sack is gone and its pieces were given.
-	static bool Open(InventoryStorageManagerComponent manager, IEntity sack)
+	static int Open(InventoryStorageManagerComponent manager, IEntity sack)
 	{
 		if (!Replication.IsServer() || !manager || !IsSack(sack))
-			return false;
+			return -1;
 
 		ResourceName content = ContentOf(sack);
 		int pieces = PiecesOf(sack);
@@ -242,18 +242,19 @@ class LF_HaulSack
 		if (!deleted)
 		{
 			LF_Debug.Warn(FEATURE, "open refused: the sack did not leave the inventory: " + prefab);
-			return false;
+			return -1;
 		}
 
 		int stored = LF_InventoryUtils.AddAmount(manager, content, pieces, true);
 		s_iOpens = s_iOpens + 1;
 		LF_Debug.Info(FEATURE, string.Format("opened %1: %2 x%3 (%4 stored, the rest dropped)", prefab, content, pieces, stored));
-		return true;
+		return stored;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: opens sacks of \p good in \p manager until it holds at least \p needed loose pieces (or no sack is left).
-	//! \return The sacks opened.
+	//! A sack whose pieces did not all fit (full pockets: the rest dropped beside the owner) stops it, so a short
+	//! inventory never opens every sack onto the ground (review #5397). \return The sacks opened.
 	static int OpenFor(InventoryStorageManagerComponent manager, ResourceName good, int needed)
 	{
 		if (!Replication.IsServer() || !manager || good.IsEmpty())
@@ -265,8 +266,20 @@ class LF_HaulSack
 			if (LF_InventoryUtils.GetAmount(manager, good) >= needed)
 				break;
 
-			if (LF_Utils.SamePrefab(ContentOf(sack), good) && Open(manager, sack))
-				opened++;
+			if (!LF_Utils.SamePrefab(ContentOf(sack), good))
+				continue;
+
+			int pieces = PiecesOf(sack);
+			int stored = Open(manager, sack);
+			if (stored < 0)
+				continue;
+
+			opened++;
+			if (stored < pieces)
+			{
+				LF_Debug.Warn(FEATURE, string.Format("open stopped: %1 of %2 pieces fit, the rest dropped; no further sack opened", stored, pieces));
+				break;
+			}
 		}
 
 		return opened;
