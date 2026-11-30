@@ -27,7 +27,8 @@
   ],
   "lines": {
     "get_in": {
-      "text": "Get in."
+      "text": "Get in.",
+      "for_key": "#LF-PrisonBreakExtract_Done", "key_pin": "4df05a3c", "pin_key": "#LF-Dialogue_BreakDriver_GetIn"
     },
     "not_you": {
       "text": "Not you.",

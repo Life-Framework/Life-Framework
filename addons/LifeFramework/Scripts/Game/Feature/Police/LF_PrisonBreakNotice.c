@@ -19,7 +19,10 @@ class LF_PrisonBreakNoticeSubscriber : LF_EventSubscriber
 //! station jail for Marc Duval, Luc Bernard") and each of those prisoners hears "Hold tight. Help is
 //! coming." Nobody else is told. When the escape phase starts, the jail siren sounds and dispatch
 //! takes a jailbreak call (the alarm kind LF_JailBreak.ALARM_KIND). Each phase of a break is told
-//! once, however many times its event arrives. The radio voice lines are BB-12; this sends the text.
+//! once, however many times its event arrives. The police radio speaks too (#5415): when the escape begins
+//! and when the break ends, every on-duty officer and each of the break's crew (its prisoners and starter)
+//! hears the pack's voiced radio line (LF_PrisonBreakConfig.m_sRadioDialogue; the core names none and the
+//! radio stays silent). A line goes to one player (LF_Dialogue.AnnounceToPlayer), whatever their distance.
 //!
 //! Server only; it listens to LF_OnPrisonBreakPhase from the world's start and keeps no save state.
 class LF_PrisonBreakNotice
@@ -29,6 +32,9 @@ class LF_PrisonBreakNotice
 	static const string TIP_KEY = "#LF-PrisonBreakNotice_Tip";
 	static const string HELP_KEY = "#LF-PrisonBreakNotice_Help";
 	static const string UNKNOWN_NAME_KEY = "#LF-PrisonBreakNotice_Inmate";
+	//! The radio lines' string keys; the pack's radio dialogue has a line voiced for each.
+	static const string RADIO_START_KEY = "#LF-PrisonBreakCast_RadioStart";
+	static const string RADIO_OVER_KEY = "#LF-PrisonBreakCast_RadioOver";
 	static const float NOTICE_SECONDS = 10.0;	// lf-fixed: how long a toast shows, not a rule
 	//! Notices kept in memory (SentAt); older ones are dropped.
 	static const int MAX_SENT = 64;	// lf-fixed: memory bound for the sent list, not a rule
@@ -40,6 +46,10 @@ class LF_PrisonBreakNotice
 	protected static string s_sEscapeCaller;
 	//! Notices given, `uid|key|argument`.
 	protected static ref array<string> s_aSent;
+	//! Radio lines said, `uid|key`; older ones are dropped like the notices.
+	protected static ref array<string> s_aRadio;
+	//! The running break's crew when the radio said its start line (the same people hear "break over").
+	protected static ref array<string> s_aRadioCrew;
 	//! Tests only: the connected players' keys (player id = index + 1); null uses the real players.
 	protected static ref array<string> s_aTestConnected;
 	//! Tests only: no toast is shown (a logic test has no notification manager).
@@ -121,9 +131,39 @@ class LF_PrisonBreakNotice
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Radio lines of `key` said to `uid` since the last reset.
+	static int RadioTo(string uid, string key)
+	{
+		if (!s_aRadio)
+			return 0;
+
+		string entry = uid + "|" + key;
+		int count;
+		foreach (string said : s_aRadio)
+		{
+			if (said == entry)
+				count++;
+		}
+
+		return count;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Radio lines said since the last reset.
+	static int RadioCount()
+	{
+		if (!s_aRadio)
+			return 0;
+
+		return s_aRadio.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
 		Uninstall();
+		s_aRadio = null;
+		s_aRadioCrew = null;
 		s_aTold = null;
 		s_sEscapeCaller = "";
 		s_aSent = null;
@@ -175,6 +215,7 @@ class LF_PrisonBreakNotice
 		{
 			s_aTold = null;
 			s_sEscapeCaller = "";
+			RadioOver();
 			return;
 		}
 
@@ -195,7 +236,10 @@ class LF_PrisonBreakNotice
 		if (phase.m_iPhase == LF_EPrisonBreakPhase.PREP)
 			TellPrep();
 		else
+		{
 			SoundEscape(phase.m_sStarterUid);
+			RadioStart(phase.m_sStarterUid);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -225,6 +269,76 @@ class LF_PrisonBreakNotice
 			accountUids.Insert(LF_Utils.GetAccountUID(playerId));
 			characterUids.Insert(LF_Utils.GetPlayerUID(playerId));
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Escape: the radio calls the breakout to every on-duty officer and the break's crew.
+	protected static void RadioStart(string starterUid)
+	{
+		s_aRadioCrew = new array<string>();
+		array<string> prisoners = LF_PrisonBreakEvent.Prisoners();
+		foreach (string prisoner : prisoners)
+		{
+			s_aRadioCrew.Insert(prisoner);
+		}
+
+		if (!starterUid.IsEmpty() && !s_aRadioCrew.Contains(starterUid))
+			s_aRadioCrew.Insert(starterUid);
+
+		SayRadio(RADIO_START_KEY);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The break ended: the radio calls it over to the same crew and every on-duty officer. A break that
+	//! never reached the escape (the radio said nothing) ends silently.
+	protected static void RadioOver()
+	{
+		if (!s_aRadioCrew)
+			return;
+
+		SayRadio(RADIO_OVER_KEY);
+		s_aRadioCrew = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: every on-duty officer and each of the crew hears the radio line voiced for `key`.
+	//! Nothing is said when the pack names no radio dialogue.
+	protected static void SayRadio(string key)
+	{
+		LF_PrisonBreakConfig config = LF_PrisonBreakConfig.Get();
+		if (!config || config.m_sRadioDialogue.IsEmpty())
+			return;
+
+		array<int> playerIds = {};
+		array<string> accountUids = {};
+		array<string> characterUids = {};
+		Connected(playerIds, accountUids, characterUids);
+		LF_PlayerAccountManager accounts = LF_PlayerAccountManager.GetInstance();
+		int heard;
+		for (int i = 0; i < playerIds.Count(); i++)
+		{
+			bool crew = s_aRadioCrew && s_aRadioCrew.Contains(characterUids[i]);
+			bool officer = accounts && LF_PoliceUtils.IsOnDutyOfficer(accounts.GetAccount(accountUids[i]));
+			if (!crew && !officer)
+				continue;
+
+			if (!s_aRadio)
+				s_aRadio = new array<string>();
+
+			s_aRadio.Insert(characterUids[i] + "|" + key);
+			while (s_aRadio.Count() > MAX_SENT)
+				s_aRadio.RemoveOrdered(0);
+
+			heard++;
+			if (s_bQuiet)
+				continue;
+
+			IEntity body = GetGame().GetPlayerManager().GetPlayerControlledEntity(playerIds[i]);
+			if (body)
+				LF_Dialogue.AnnounceToPlayer(playerIds[i], body, config.m_sRadioDialogue, key);
+		}
+
+		LF_Debug.Info(FEATURE, string.Format("radio '%1' said to %2 listener(s)", key, heard));
 	}
 
 	//------------------------------------------------------------------------------------------------
