@@ -135,6 +135,7 @@ class LF_Test_HouseSaleBuy : LF_Test
 		ctx.False(sign.IsOwned(), "a house with its owner cleared is for sale again");
 
 		LF_Properties.ResetStatics();
+		LF_HouseSpareKeyTestRows.Forget(HOUSE); // clearing the owner re-keyed the shared example house
 		Cleanup(buyer, second, poor, far, cuffed, downed, signEntity);
 	}
 

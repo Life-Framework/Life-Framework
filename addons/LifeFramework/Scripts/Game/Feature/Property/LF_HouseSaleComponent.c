@@ -304,7 +304,8 @@ class LF_HouseSaleComponent : ScriptComponent
 		if (record)
 			record.m_iPurchasedAt = System.GetUnixTime();
 
-		keyComponent.SetHouseIdentifier(houseId);
+		// Cut for the house's current lock: a house re-keyed before (a lock change, an earlier owner) refuses a plain key.
+		keyComponent.SetHouseIdentifier(LF_LockComponent.KeyIdFor(houseId, LF_HouseSpareKeys.GenerationOf(houseId)));
 		SCR_InventoryStorageManagerComponent inventory = LF_Component<SCR_InventoryStorageManagerComponent>.Find(buyer);
 		if (!inventory || !inventory.TryInsertItem(key))
 			LF_Debug.Warn(FEATURE, string.Format("the key to house %1 did not fit %2's inventory; it lies at their feet", houseId, ownerKey));

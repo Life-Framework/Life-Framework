@@ -258,7 +258,8 @@ class LF_PlacementPolicy
 
 	//------------------------------------------------------------------------------------------------
 	//! Pure. Fills the house facts: the owner is the character whose key is the house's owner key; a key
-	//! holder carries a key naming the house.
+	//! holder carries a key that opens the house's current lock (LF_LockComponent.KeyOpens: a key cut before "Change
+	//! the locks" no longer counts, one cut after it does).
 	static void FillHouse(string houseId, string ownerKey, string characterKey, notnull array<string> heldKeyHouseIds, notnull LF_PlacementWhoFacts facts)
 	{
 		facts.m_sHouseId = houseId;
@@ -270,7 +271,7 @@ class LF_PlacementPolicy
 
 		foreach (string held : heldKeyHouseIds)
 		{
-			if (LF_VehicleLockComponent.IdentifiersMatch(held, houseId))
+			if (LF_LockComponent.KeyOpens(held, houseId))
 				facts.m_bKeyHolder = true;
 		}
 	}

@@ -215,7 +215,8 @@ class LF_BuildSiteComponent : ScriptComponent
 		if (!key)
 			return false;
 
-		return LF_VehicleLockComponent.IdentifiersMatch(key.GetHouseIdentifier(), plotKey);
+		// The door rule: same house and its current lock generation (a re-keyed house refuses an old key, #5316).
+		return LF_LockComponent.KeyOpens(key.GetHouseIdentifier(), plotKey);
 	}
 
 	//------------------------------------------------------------------------------------------------

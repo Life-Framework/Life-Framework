@@ -102,6 +102,7 @@ class LF_Test_HouseSignOwnerActions : LF_Test
 		if (house)
 			SCR_EntityHelper.DeleteEntityAndChildren(house);
 
+		LF_HouseSpareKeyTestRows.Forget(HOUSE_ID); // its change of owner re-keyed the shared example house
 		LF_Houses.ResetStatics();
 		LF_Properties.ResetStatics();
 	}

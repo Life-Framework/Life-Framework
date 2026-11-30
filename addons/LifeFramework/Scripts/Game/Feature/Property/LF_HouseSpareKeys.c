@@ -10,6 +10,12 @@
 //! goes up (LF_LockComponent "KEY GENERATIONS"), so every key cut before stops opening it, the owner gets
 //! one fresh key and the spare count returns to zero. The owner still passes without a key.
 //!
+//! CHANGE OF OWNER. When an owner gives the house up or hands it on, the locks change by themselves
+//! (OnOwnerChanged), so the old owner's keys and spares stop working; a buyer's purchase key is cut for the
+//! current lock. Restoring a saved owner on load is no change of owner. Every key check (doors, the marker
+//! gate in LF_BuildSiteComponent.IsKeyFor, furniture placement in LF_PlacementPolicy.FillHouse) goes
+//! through LF_LockComponent.KeyOpens.
+//!
 //! WHO DECIDES. The server re-checks the owner in PerformAction and finds the house from the sign used,
 //! never from an id the client sends. The generation and spare count replicate on the house manager so a
 //! client's prompts and door checks match the server's.
@@ -298,16 +304,32 @@ class LF_HouseSpareKeys
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: a new owner starts with no spares out (the lock generation stays).
-	static void OnOwnerChanged(string houseId)
+	//! Server: a change of owner changes the locks. When an owner gives the house up or hands it on (a release,
+	//! a repossession, a transfer), the lock generation goes up, so the previous owner's keys and spares stop
+	//! opening it, and no spares are out. A buy from the market (no previous owner) keeps the lock the release
+	//! already changed; the purchase key is cut for it (LF_HouseSaleComponent.Buy). A load never comes here.
+	static void OnOwnerChanged(string houseId, string previousOwner)
 	{
-		LF_HouseSpareKeyRow row = Row(houseId, false);
-		if (!row || row.m_iSpares == 0)
+		if (houseId.IsEmpty())
 			return;
 
+		if (previousOwner.IsEmpty())
+		{
+			LF_HouseSpareKeyRow known = Row(houseId, false);
+			if (!known || known.m_iSpares == 0)
+				return;
+
+			known.m_iSpares = 0;
+			Publish(known);
+			LF_Debug.Info(FEATURE, string.Format("house %1 changed owner: spare count back to 0", houseId));
+			return;
+		}
+
+		LF_HouseSpareKeyRow row = Row(houseId, true);
+		row.m_iGeneration = row.m_iGeneration + 1;
 		row.m_iSpares = 0;
 		Publish(row);
-		LF_Debug.Info(FEATURE, string.Format("house %1 changed owner: spare count back to 0", houseId));
+		LF_Debug.Info(FEATURE, string.Format("house %1 left owner %2: locks changed to lock %3, every older key refused, spares 0", houseId, previousOwner, row.m_iGeneration));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -423,44 +445,25 @@ modded class LF_HouseManagerComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! True while a saved "houses" row is applied: restoring an owner is no change of owner, so it never re-keys.
+	protected bool m_bLfApplyingSaved;
+
+	//------------------------------------------------------------------------------------------------
+	override bool ApplyLockState(LF_HouseLockRecord record)
+	{
+		m_bLfApplyingSaved = true;
+		bool applied = super.ApplyLockState(record);
+		m_bLfApplyingSaved = false;
+		return applied;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void SetOwner(string ownerKey)
 	{
 		string previous = GetOwnerKey();
 		super.SetOwner(ownerKey);
-		if (Replication.IsServer() && previous != GetOwnerKey())
-			LF_HouseSpareKeys.OnOwnerChanged(GetHouseIdentifier());
-	}
-}
-
-//------------------------------------------------------------------------------------------------
-//! A vanilla house's marker gate (LF_BuildingLocks) and the sign's lock gate check keys here: the same
-//! generation rule as a door (LF_LockComponent.KeyOpens). A plot key is never re-keyed, so it is generation 0.
-modded class LF_BuildSiteComponent
-{
-	//! Replaces the whole body: a call from inside the class binds to the original static IsKeyFor, so
-	//! overriding that one did nothing (the first test run showed an old spare still passing the gate).
-	override static bool UserHoldsKey(IEntity user, string plotKey)
-	{
-		if (!user || plotKey.IsEmpty())
-			return false;
-
-		CharacterControllerComponent characterController = LF_Component<CharacterControllerComponent>.Find(user);
-		if (characterController && LF_HouseSpareKeys.ItemOpens(characterController.GetAttachedGadgetAtLeftHandSlot(), plotKey))
-			return true;
-
-		SCR_InventoryStorageManagerComponent inventoryManager = LF_Component<SCR_InventoryStorageManagerComponent>.Find(user);
-		if (!inventoryManager)
-			return false;
-
-		array<IEntity> items = {};
-		inventoryManager.GetItems(items);
-		foreach (IEntity item : items)
-		{
-			if (LF_HouseSpareKeys.ItemOpens(item, plotKey))
-				return true;
-		}
-
-		return false;
+		if (Replication.IsServer() && !m_bLfApplyingSaved && previous != GetOwnerKey())
+			LF_HouseSpareKeys.OnOwnerChanged(GetHouseIdentifier(), previous);
 	}
 }
 
