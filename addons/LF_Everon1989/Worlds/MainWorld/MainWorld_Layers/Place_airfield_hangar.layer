@@ -1,0 +1,23 @@
+GenericEntity Fit_airfield_hangar_Place {
+ components {
+  LF_PlaceComponent "{DE13D6145EE77999}" {
+   m_sKind "HeliDealer"
+   m_sId "airfield.hangar"
+  }
+  LF_FittedBuildingComponent "{01D215D35448C359}" {
+  }
+ }
+ coords 4931.1 28.6 11761.8
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_sales_table : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 4922.1 28.578 11761.8
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_dealer_chair : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 4923.3 28.6 11760.9
+ angleY -90
+}
+SCR_ChimeraCharacter Fit_airfield_hangar_airfield_hangar_dealer : "{6C15AD6764DB04FB}Prefabs/Characters/Airfield/LF_Npc_HeliDealer.et" {
+ coords 4923.3 28.6 11762.2
+ angleY -90
+}
