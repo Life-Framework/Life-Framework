@@ -589,6 +589,37 @@
       "class": "GenericEntity",
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "farm-bed-dog",
+      "name": "Hideout_Bed_dog",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3,
+        0,
+        16
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{4F065EB2DEE30ADD}Sounds/Ambience/Hideouts/Atmosphere_HideoutDog.acp\"",
+            "m_fRadius": "55",
+            "m_fHourFrom": "6",
+            "m_fHourTo": "23",
+            "m_sGroup": "\"hideout_farm_dog\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
     }
   ]
 }

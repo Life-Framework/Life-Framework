@@ -8,7 +8,7 @@
   "kinds": [
     "FarmCompound"
   ],
-  "rows": 33,
+  "rows": 34,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
