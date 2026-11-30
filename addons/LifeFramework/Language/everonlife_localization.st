@@ -19453,6 +19453,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "%1, right here"
      Comment "Where a town board card's place is when it stands beside the board. %1 place name."
     }
+    CustomStringTableItem "{5B1E7A40C93D2F86}" {
+     Id "LF-Trader_LoadCrate"
+     Target_en_us "crate"
+     Comment "Noun in the trader's whole-load row for a goods crate: 'Sell the whole crate'."
+    }
+    CustomStringTableItem "{A3D84F1B7E026C95}" {
+     Id "LF-Trader_LoadSack"
+     Target_en_us "sack"
+     Comment "Noun in the trader's whole-load row for an ore or coal sack: 'Sell the whole sack'."
+    }
+    CustomStringTableItem "{C70D92E4B58A1F63}" {
+     Id "LF-Trader_NotBuyingLoad"
+     Target_en_us "Not buying this load right now"
+     Comment "Why a whole-load sell row (a sack or crate) is greyed: the buyer is full for it, or sells only by the lot."
+    }
     CustomStringTableItem "{527C8125A5DCF53B}" {
      Id "LF-Trader_NotBuyingNow"
      Target_en_us "Not buying a single one right now"
@@ -19482,6 +19497,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Trader_SellAllAsk"
      Target_en_us "Sell all goods (%1)"
      Comment "Sell-all row before the prices arrived. %1 = units."
+    }
+    CustomStringTableItem "{E92C60B7D41A583F}" {
+     Id "LF-Trader_SellLoad"
+     Target_en_us "Sell the whole %1: {currency:sym}%2"
+     Comment "Trader row on a carried sack or crate: it sells the whole load, since the rest rarely fits in pockets. %1 = crate or sack, %2 = the price of the whole load."
+    }
+    CustomStringTableItem "{4F7B0D2E86C913A5}" {
+     Id "LF-Trader_SellLoadAsk"
+     Target_en_us "Sell the whole %1"
+     Comment "Whole-load sell row before the price arrived. %1 = crate or sack."
     }
     CustomStringTableItem "{544BAF6FFDCEE018}" {
      Id "LF-Trader_SellNothing"

@@ -156,6 +156,8 @@ class LF_BoatContact
 	protected static ref array<ref LF_BoatContactRow> s_aRows;
 	protected static bool s_bLoaded;
 	protected static ref map<string, ref LF_BoatContactDrop> s_mDrops;
+	//! Dev clock (the `boat clock` harness verb): the unix second the spots read instead of the real one; 0 is off.
+	protected static int s_iClockOverride;
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
@@ -163,6 +165,24 @@ class LF_BoatContact
 		s_aRows = null;
 		s_bLoaded = false;
 		s_mDrops = null;
+		s_iClockOverride = 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Dev harness: makes the spots read this unix second until reset (0 returns to the real clock).
+	static void SetClockOverride(int unix)
+	{
+		s_iClockOverride = unix;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The unix second the spots read: the dev override when one is set, else the real clock.
+	static int Now()
+	{
+		if (s_iClockOverride > 0)
+			return s_iClockOverride;
+
+		return System.GetUnixTime();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -381,6 +401,6 @@ class LF_BoatContactComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	protected void Tick()
 	{
-		LF_BoatContact.TickPlace(GetPlaceId(), System.GetUnixTime());
+		LF_BoatContact.TickPlace(GetPlaceId(), LF_BoatContact.Now());
 	}
 }
