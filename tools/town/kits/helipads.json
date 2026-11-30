@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kit": "helipads",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/sources/helipads.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        3.38,
+        -67.58
+      ],
+      "max": [
+        24.53,
+        -7.94
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Two marked landing pads (WW-13, #5290) on the town's open cobbles, no building: pad A inside the town's main safe zone, pad B on the edge of the hostel's, where a marked pad is the only legal touchdown. The rows are offsets in the frame of the pub b03 (the slot rides in the cafe's building), because the open cobbles are not a free plot of the survey: pad A at the crossing beside the church and the cafe kiosk, pad B on the market square beside the clinic. The kit never turns past the dossier yaw. Every row rests on the probed ground (`--terrain`). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "heli-pad-a",
+      "name": "HeliPadA",
+      "prefab": "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        24.53,
+        0,
+        -7.94
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "heli-pad-b",
+      "name": "HeliPadB",
+      "prefab": "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        3.38,
+        0,
+        -67.58
+      ],
+      "yaw": 0
+    }
+  ]
+}
