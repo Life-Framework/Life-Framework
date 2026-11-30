@@ -514,6 +514,11 @@ StringTable {
      Target_en_us "Logger down at the woodlot, saw cut to the leg"
      Comment "Casualty call summary on the medic board and pager (#4829): a hurt logger at the woodlot."
     }
+    CustomStringTableItem "{B62E9D0A47C3F158}" {
+     Id "LF-Chain_Tobacco_Name"
+     Target_en_us "Untaxed tobacco"
+     Comment "Name of the pack's tobacco chain in LF_Chain_Tobacco_Everon1989.conf (#5269)."
+    }
     CustomStringTableItem "{6F65DE9EB00006ED}" {
      Id "LF-CharSel_Title"
      Target_en_us "Civil Registry of Everon, Residents on File"
