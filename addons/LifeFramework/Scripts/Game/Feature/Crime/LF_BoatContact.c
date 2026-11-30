@@ -1,7 +1,8 @@
 //------------------------------------------------------------------------------------------------
 //! One weekly boat contact (#5287, SO-15): at the weekly session a smuggler's crate lands at a cove
-//! spot and stays for a window. The first crew to carry it to the outpost buyer sells it on the
-//! existing contraband path (LF_OutpostBuyer, LF_Contraband). The pack says when and where
+//! spot and stays for a window. The first crew to carry it to the outpost buyer sells it there: the
+//! boat crate is the run (#5577), so LF_OutpostBuyer takes a crate marked here without a convoy run,
+//! once, at the buyer's crate price. The pack says when and where
 //! (`LF_BoatContactConfig`); the core holds no time and no place.
 [BaseContainerProps()]
 class LF_BoatContactRow
@@ -156,6 +157,13 @@ class LF_BoatContact
 	protected static ref array<ref LF_BoatContactRow> s_aRows;
 	protected static bool s_bLoaded;
 	protected static ref map<string, ref LF_BoatContactDrop> s_mDrops;
+	//! Every crate the boat landed that has not been sold or taken back (#5577): the boat crate is the
+	//! run, so the outpost buyer takes a marked crate without a convoy run. Server only. The live mark is
+	//! the entity ID; a crate in an inventory snapshot (carried, a car's trunk, a stash) keeps it through a
+	//! relog and a restart because the snapshot records it (LF_StorageItemRecord.m_bBoatCrate, the
+	//! "boatcrate" section, #5581) and MarkBoatCrate puts it back on the restored entity. A crate left on
+	//! the ground is not saved at all.
+	protected static ref array<EntityID> s_aBoatCrates;
 	//! Dev clock (the `boat clock` harness verb): the unix second the spots read instead of the real one; 0 is off.
 	protected static int s_iClockOverride;
 
@@ -165,7 +173,85 @@ class LF_BoatContact
 		s_aRows = null;
 		s_bLoaded = false;
 		s_mDrops = null;
+		s_aBoatCrates = null;
 		s_iClockOverride = 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True when `crate` is a crate the boat landed and nobody has sold yet.
+	static bool IsBoatCrate(IEntity crate)
+	{
+		return crate && s_aBoatCrates && s_aBoatCrates.Find(crate.GetID()) >= 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: mark `crate` as a boat crate (the boat landed it, or a snapshot restore put a saved boat
+	//! crate back as a new entity, #5581). Marking twice is a no-op.
+	static void MarkBoatCrate(IEntity crate)
+	{
+		if (!crate || !Replication.IsServer() || IsBoatCrate(crate))
+			return;
+
+		if (!s_aBoatCrates)
+			s_aBoatCrates = {};
+
+		s_aBoatCrates.Insert(crate.GetID());
+		LF_Debug.Info(FEATURE, "boat contact: a crate carries the boat mark");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: `crate` is no boat crate (a snapshot restore matched it to a plain crate's record, #5581).
+	static void UnmarkBoatCrate(IEntity crate)
+	{
+		if (!crate || !Replication.IsServer() || !IsBoatCrate(crate))
+			return;
+
+		s_aBoatCrates.RemoveItem(crate.GetID());
+		LF_Debug.Info(FEATURE, "boat contact: a restore matched a boat crate to a plain record; its mark is off");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The first boat crate `user` carries (inventory, hands or gadget slot), or null.
+	static IEntity CarriedBoatCrate(IEntity user)
+	{
+		if (!user || !s_aBoatCrates || s_aBoatCrates.IsEmpty())
+			return null;
+
+		InventoryStorageManagerComponent storage = LF_InventoryUtils.GetResponsibleStorageManager(user);
+		if (storage)
+		{
+			foreach (IEntity stored : LF_InventoryUtils.FindItemsByPrefab(storage, LF_Contraband.ITEM))
+			{
+				if (IsBoatCrate(stored))
+					return stored;
+			}
+		}
+
+		foreach (IEntity held : LF_InventoryUtils.CollectCarried(user))
+		{
+			if (IsBoatCrate(held) && LF_Utils.SamePrefab(LF_Utils.GetPrefabName(held), LF_Contraband.ITEM))
+				return held;
+		}
+
+		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the buyer took boat crate `crate` from `user`: forget its mark and delete it, so it sells
+	//! once. \return True when the crate was a carried boat crate and is gone.
+	static bool ConsumeBoatCrate(IEntity user, IEntity crate)
+	{
+		if (!Replication.IsServer() || !user || !IsBoatCrate(crate))
+			return false;
+
+		s_aBoatCrates.RemoveItem(crate.GetID());
+		CharacterControllerComponent controller = LF_Component<CharacterControllerComponent>.Find(user);
+		if (controller && controller.GetAttachedGadgetAtLeftHandSlot() == crate)
+			controller.RemoveGadgetFromHand(true);
+
+		SCR_EntityHelper.DeleteEntityAndChildren(crate);
+		LF_Debug.Info(FEATURE, "boat contact: a boat crate was sold and is gone");
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -259,13 +345,14 @@ class LF_BoatContact
 		drop.m_iWindow = window;
 		drop.m_CrateId = crate.GetID();
 		s_mDrops.Set(placeId, drop);
+		MarkBoatCrate(crate);
 		LF_Debug.Info(FEATURE, string.Format("boat contact: a crate landed at '%1' for %2 min", placeId, row.m_iWindowMinutes));
 		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! The window closed: the boat takes back a crate nobody lifted. A crate in a crew's hands stays
-	//! theirs (it still sells on the contraband path).
+	//! theirs and keeps its boat mark (it still sells at the outpost buyer).
 	protected static void Withdraw(string placeId)
 	{
 		if (!s_mDrops)
@@ -280,8 +367,19 @@ class LF_BoatContact
 			return;
 
 		IEntity crate = GetGame().GetWorld().FindEntityByID(drop.m_CrateId);
-		if (!crate || crate.GetParent())
+		if (!crate)
+		{
+			// Gone already (sold, or deleted with a body): drop a stale mark.
+			if (s_aBoatCrates)
+				s_aBoatCrates.RemoveItem(drop.m_CrateId);
 			return;
+		}
+
+		if (crate.GetParent())
+			return;
+
+		if (s_aBoatCrates)
+			s_aBoatCrates.RemoveItem(drop.m_CrateId);
 
 		SCR_EntityHelper.DeleteEntityAndChildren(crate);
 		LF_Debug.Info(FEATURE, string.Format("boat contact: the boat took back the crate at '%1'", placeId));

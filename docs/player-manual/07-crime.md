@@ -66,6 +66,8 @@ The quartermaster does not know you at first. What he sells grows with your **st
 a gang radio ($60) for anyone, a pistol ($450) once you are Known, a rifle (AK-74, $2,000) once you are Trusted. A better piece is refused in words until then.
 Crime, gang work and trading at the outpost raise the same standing. Bar staff at the Chotain and Levie bars may pass on a tip once the town knows you; the place is marked on your map for that shift only.
 
+**The Saturday boat.** Every Saturday from 19:00 to 21:00 UK time a smuggler's boat leaves one contraband crate at a cove south of the south outpost; nothing marks the spot. Whoever lifts it first can sell it to the south outpost's contraband buyer: no convoy run and no gang needed, one crate, one sale. A crate still lying there at 21:00 goes back on the boat.
+
 ## Chop shop
 
 No car on the island is free. Every car you do not own is locked: the cars parked around town, the display cars at the car
@@ -148,7 +150,7 @@ A scheduled server restart waits while a prison break runs ("Restart held: an ev
 
 ## Hideouts
 
-Two **contested sites** (a hideout on the hilltop mast and the farm compound) are fought over by organizations. Organizations are run from the **registry cabin** in town (map name *Organization office*, with the flag wall outside): the registrar founds a crew for **$250**, takes joins and files notices, and the **war board** there lists the fights. A war declaration costs **$2,500** from the crew's fund; the other crew has 15 minutes to answer, a war lasts 2 hours, and the same two crews can fight once a day. Each site has a flag pole: it flies the flag of the gang that holds the site, with the gang's name on the board below, and a plain white cloth when nobody does. Pick a new flag at the flag wall and your poles change within a few seconds.
+Two **contested sites** (a hideout on the hilltop mast and the farm compound) are fought over by organizations. Organizations are run from the **registry cabin** in town (map name *Organization office*, with the flag wall outside): the registrar founds a crew for **$250**, takes joins and files notices, and the **war board** there lists the fights. A war declaration costs **$2,500** from the crew's fund; the other crew has 15 minutes to answer, a war lasts 2 hours, and the same two crews can fight once a day. The hilltop mast cannot be leased: the crew that holds it has the **radio relay**, its gang radios reaching twice as far (see [Your crew's hideout](10-hideout.md)). Each site has a flag pole: it flies the flag of the gang that holds the site, with the gang's name on the board below, and a plain white cloth when nobody does. Pick a new flag at the flag wall and your poles change within a few seconds.
 
 Recruit face to face. Look at a player with no organization and pick **Invite to <name>** from the action list. They look back at you and pick **Join <name>** or **Decline <name>**; an offer lapses after 2 minutes. A leader looking at a member picks **Remove from <name>**. Nobody can remove the founder.
 

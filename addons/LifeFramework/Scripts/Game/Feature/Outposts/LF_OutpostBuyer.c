@@ -11,6 +11,8 @@
 //! Order on the server (Sell): the officer refusal (LF_Outpost.RefusesService, told by NotifyRefusal),
 //! the crate carried, the seller's convoy run, the purse, cash first, then the crate, then the run is
 //! closed (one crate per run); a failure puts the cash, the crate and the purse back. A completed sale books the outpost standing (LF_OutpostStanding.OnSale).
+//! The boat crate is the run (#5577): a crate the weekly boat landed (LF_BoatContact.CarriedBoatCrate) sells
+//! without a convoy run, at the same row and purse, and that very crate is deleted so it sells once.
 //!
 //! Goods (0.4.0 SO-10, #5272): any other good with a pack row for "outpost:<id>" (the cigarette carton)
 //! sells without a convoy run, one unit a sale, to a seller at underworld tier GOODS_MIN_TIER or above
@@ -206,8 +208,11 @@ class LF_OutpostBuyer
 			return LF_EOutpostSell.NOTHING_CARRIED;
 		}
 
+		// The boat crate is the run (#5577): a crate the weekly boat landed sells without a convoy run,
+		// once. It goes first, so a crew on a run that also carries one keeps the run for a plain crate.
 		string characterId = LF_Hideout.CharacterIdOf(seller);
-		if (characterId.IsEmpty() || !LF_Contraband.HasRun(characterId))
+		IEntity boatCrate = LF_BoatContact.CarriedBoatCrate(seller);
+		if (!boatCrate && (characterId.IsEmpty() || !LF_Contraband.HasRun(characterId)))
 		{
 			LF_Debug.Info(FEATURE, string.Format("outpost %1 crate sale refused (NO_RUN): '%2' hauls no convoy run", outpostId, characterId));
 			Tell(seller, "#LF-OutpostBuyer_NoRun");
@@ -243,6 +248,25 @@ class LF_OutpostBuyer
 			LF_Debug.Error(FEATURE, string.Format("outpost %1 crate payout failed (%2 of %3), purse restored", outpostId, added, sale.m_iPayout));
 			Tell(seller, "#LF-OutpostBuyer_Unavailable");
 			return LF_EOutpostSell.UNPAYABLE;
+		}
+
+		if (boatCrate)
+		{
+			// That very crate goes, so its mark cannot sell twice and a plain crate beside it stays.
+			if (!LF_BoatContact.ConsumeBoatCrate(seller, boatCrate))
+			{
+				RollBack(seller, added, 0, row, before);
+				LF_Debug.Error(FEATURE, string.Format("outpost %1 boat crate sale: the crate was not taken, rolled back", outpostId));
+				Tell(seller, "#LF-OutpostBuyer_Unavailable");
+				return LF_EOutpostSell.NOT_REMOVED;
+			}
+
+			sold = 1;
+			paid = sale.m_iPayout;
+			LF_Debug.Info(FEATURE, string.Format("outpost %1 bought a boat crate from '%2' for %3 without a run (purse %4/%5)", outpostId, characterId, paid, purse.m_iRemaining, row.m_iCap));
+			LF_OutpostStanding.OnSale(seller, traderPos);
+			Tell(seller, "#LF-OutpostBuyer_Sold", LF_MoneyFormat.FormatMoney(paid));
+			return LF_EOutpostSell.SOLD;
 		}
 
 		int removed = LF_InventoryUtils.RemoveAmount(seller, LF_Contraband.ITEM, sale.m_iAccepted);
@@ -476,9 +500,12 @@ class LF_OutpostBuyerSellAction : ScriptedUserAction
 
 		int sold;
 		int paid;
-		// The crate sells when its hauler is on a run; otherwise a carried good (a carton, no run needed).
+		// The crate sells when its hauler is on a run or it is a boat crate (#5577); otherwise a carried good
+		// (a carton, no run needed).
 		ResourceName good = LF_OutpostBuyer.CarriedGood(pUserEntity, outpostId);
 		bool crateOnRun = LF_Contraband.CountCarried(pUserEntity) > 0 && LF_Contraband.HasRun(LF_Hideout.CharacterIdOf(pUserEntity));
+		if (!crateOnRun && LF_BoatContact.CarriedBoatCrate(pUserEntity))
+			crateOnRun = true;
 		if (!good.IsEmpty() && !crateOnRun)
 		{
 			LF_OutpostBuyer.SellGood(pUserEntity, outpostId, good, pOwnerEntity.GetOrigin(), LF_OutpostStock.TierOf(pUserEntity), System.GetUnixTime(), sold, paid);

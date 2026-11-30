@@ -1,0 +1,17 @@
+GenericEntity Fit_lighthouse_south_drop_pallet : "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et" {
+ components {
+  LF_SupplyDropComponent "{42364424FD0B56A1}" {
+   m_sPlaceId "lighthouse_south"
+  }
+ }
+ coords 6095 4.469 3381
+}
+GenericEntity Fit_lighthouse_south_drop_board : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "supply_drop"
+  }
+ }
+ coords 6097.2 4.428 3381.4
+ angleY 180
+}

@@ -247,6 +247,18 @@ class LF_PirateRadio
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! One line of evidence for the log: where the listener is, where the station is and the gap.
+	//! The "plays" line carries it so a range report reads the numbers beside the verdict (#5578).
+	static string ReachNote(vector listener)
+	{
+		vector origin;
+		if (!StationOrigin(origin))
+			return string.Format("listener at %1, no station origin here", listener);
+
+		return string.Format("listener at %1, station at %2, %3 m apart (range %4 m)", listener, origin, vector.Distance(listener, origin), s_fRangeM);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected static void Load()
 	{
 		if (s_bLoaded)

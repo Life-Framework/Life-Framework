@@ -405,7 +405,8 @@
   an `LF_StorageSnapshot` record in slot `prison_property`, keyed by the active character id (the uid for a body
   with no character). It is saved with the carried store (ammo, serials, stolen, house keys, tool condition ride
   along) and a load replaces the store, so a double load adds nothing. A bag already held is never booked twice; a
-  prisoner who respawns in custody without the outfit only gets the outfit (starter clothes' contents move over).
+  prisoner booked again without the outfit (a respawn in custody, or an escapee re-arrested in other clothes) only
+  gets the outfit: the pockets move over and the clothes taken off lie at the feet, never deleted.
   `LF_Jail.Release` calls `Restore` for a normal release (served, bail, zero length) when the body is the
   connected player's and alive: the outfit and any piece in a bagged slot come off, the bag goes back on through
   `LF_StorageSnapshot.Apply`, the outfit's pocket items (the sentence slip) move over as the same entities, and the

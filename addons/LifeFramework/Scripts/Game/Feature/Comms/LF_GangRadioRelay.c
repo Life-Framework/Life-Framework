@@ -8,7 +8,8 @@
 //! own range (by entity id, never saved), and every later Apply or Refresh sets BaseRange * factor or
 //! BaseRange again. LF_GangRadioTune.TuneTo applies it, Detune restores it, and a lease or release of a
 //! hideout (LF_OnHideoutLeased / LF_OnHideoutReleased) refreshes the radios the members carry on the band.
-//! A member offline, or a radio on the floor, gets the right range on its next tune.
+//! A radio that comes back with its character (a reload, a rejoin) is set by SyncCharacter from the saved hold,
+//! never from a saved range. A radio on the floor gets the right range on its next tune.
 class LF_GangRadioRelay
 {
 	//! The relay perk multiplies the radio's own range by this (D4: "doubled").
@@ -161,6 +162,43 @@ class LF_GangRadioRelay
 		}
 
 		return refreshed;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: radios a member brings back (a reload, a rejoin) take the range the gang's hold gives
+	//! them now, derived from the saved hold and never from a saved range. A radio that sits on the
+	//! gang's band is set; one off the band, or a character in no gang, is left alone.
+	//! \return How many radios were set.
+	static int SyncRadios(string characterId, notnull array<BaseRadioComponent> radios)
+	{
+		if (characterId.IsEmpty() || radios.IsEmpty())
+			return 0;
+
+		LF_Organization org = LF_OrganizationManager.GetByCharacter(characterId);
+		if (!org)
+			return 0;
+
+		int synced = Refresh(org.GetId(), radios);
+		if (synced > 0)
+			LF_Debug.Info(LF_GangRadio.FEATURE, string.Format("relay range synced on load org=%1 member=%2 radios=%3", org.GetId(), characterId, synced));
+
+		return synced;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a character spawned with its inventory back (LF_SpawnLogic.OnCharacterCreated); the
+	//! gang radios it carries get the range the gang's hold gives. \return How many radios were set.
+	static int SyncCharacter(IEntity character)
+	{
+		if (!character || !Replication.IsServer())
+			return 0;
+
+		array<BaseRadioComponent> radios = {};
+		LF_ServiceRadio.FindCarried(character, radios);
+		if (radios.IsEmpty())
+			return 0;
+
+		return SyncRadios(LF_OrganizationPlayer.CharacterId(character), radios);
 	}
 
 	//------------------------------------------------------------------------------------------------
