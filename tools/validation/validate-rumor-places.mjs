@@ -15,7 +15,10 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { loadPlaces } from "../map/lib/places.mjs";
+import { loadPlaces, PLACE_SOURCES } from "../map/lib/places.mjs";
+
+// An outpost registers through a component of its own that PLACE_SOURCES leaves out (it has no map POI row); a rumor may point at one.
+const SOURCES = { ...PLACE_SOURCES, LF_OutpostComponent: { kind: "outpost", idAttr: "m_sOutpostId" } };
 
 const CORE_RUMORS = "addons/LifeFramework/Configs/Residents/LF_Rumors.conf";
 const HEADERS = ["Missions/LF_Everon1989.conf", "Missions/LF_PlaytestTown.conf"];
@@ -68,7 +71,7 @@ export function checkRumorPlaces(root) {
   for (const world of ["main", "town"]) {
     let places = [];
     try {
-      places = loadPlaces(root, { world }).places;
+      places = loadPlaces(root, { world, sources: SOURCES }).places;
     } catch {
       places = []; // a tree with no such world: nothing registers there
     }
