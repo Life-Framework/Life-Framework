@@ -339,6 +339,7 @@ class LF_CrewRob
 		till.MarkRobbed(nowMs);
 		s_sLastRefusal = "";
 		Report(job, policeOnDuty);
+		LF_EventBus.Publish(LF_OnCrewRobStarted.Create(till.GetAlarmKind(), job.m_aCrew.Count()));	// #5245: the Courier's robbery column
 		Jobs().Insert(job);
 		if (!s_bTicking && GetGame())
 		{

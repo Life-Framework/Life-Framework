@@ -224,6 +224,7 @@ class LF_VehicleSearchGoods
 		outListing = Describe(totals);
 		s_mPending.Set(LF_ChainSearch.VehicleKey(vehicle), nowMs);
 		LF_Debug.Info(FEATURE, string.Format("stop search found %1 classed unit(s): %2", units, outListing));
+		LF_EventBus.Publish(LF_OnContrabandFound.Create(units, outListing));	// #5245: the Courier's contraband column
 		return units;
 	}
 

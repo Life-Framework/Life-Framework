@@ -170,7 +170,10 @@ class LF_PrisonBreakOutcome
 		LF_Debug.Info(FEATURE, string.Format("break settled: %1 got away, %2 back inside, %3 still out", gotAway, retaken, stillOut));
 		// A break that ended before anyone left (in prep, or with no getaway point) has nothing to tell.
 		if (gotAway + retaken + stillOut > 0)
+		{
 			Announce(gotAway + stillOut, retaken);
+			LF_EventBus.Publish(LF_OnPrisonBreakSettled.Create(gotAway + stillOut, retaken));	// #5245: the Courier's break column
+		}
 
 		return retaken;
 	}

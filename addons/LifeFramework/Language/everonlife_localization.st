@@ -12162,6 +12162,26 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Arrests this week"
      Comment "Courier section headline."
     }
+    CustomStringTableItem "{31C3FFDEC5C100E6}" {
+     Id "LF-NewspaperEdition_BreakHeadline"
+     Target_en_us "Break at the station"
+     Comment "Courier section headline for a prison break (#5245). Counts only."
+    }
+    CustomStringTableItem "{F78416D46659531B}" {
+     Id "LF-NewspaperEdition_BreakLine"
+     Target_en_us "%3 walked out of the cells; %4 taken back inside."
+     Comment "Courier prison break line (#5245). %3 got away, %4 taken back. Never names a prisoner. The pack names the town."
+    }
+    CustomStringTableItem "{C3E2924929C08D62}" {
+     Id "LF-NewspaperEdition_ContrabandHeadline"
+     Target_en_us "Contraband found"
+     Comment "Courier section headline for contraband found in a stop search (#5245)."
+    }
+    CustomStringTableItem "{A23D29C97329F4D3}" {
+     Id "LF-NewspaperEdition_ContrabandLine"
+     Target_en_us "Officers found %2 in a car search."
+     Comment "Courier contraband line (#5245). %2 the goods by class, e.g. 2 tobacco. No driver, no place."
+    }
     CustomStringTableItem "{22BD063C26FD5B70}" {
      Id "LF-NewspaperEdition_CrimeHeadline"
      Target_en_us "Crimes reported"
@@ -12186,6 +12206,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-NewspaperEdition_HiringLine"
      Target_en_us "%2 work is open to newcomers."
      Comment "Courier first-edition line. %2 job name."
+    }
+    CustomStringTableItem "{C3B90415643DD861}" {
+     Id "LF-NewspaperEdition_LeaseHeadline"
+     Target_en_us "New tenants"
+     Comment "Courier section headline for hideout leases (#5245). Never says which building or who."
+    }
+    CustomStringTableItem "{2FBCED1C71D43B83}" {
+     Id "LF-NewspaperEdition_LeaseLine"
+     Target_en_us "Buildings with new tenants this week: %3."
+     Comment "Courier lease line (#5245). %3 leases signed. Never names the building or the tenants."
     }
     CustomStringTableItem "{6A025FF8D8D24473}" {
      Id "LF-NewspaperEdition_MarketHeadline"
@@ -12231,6 +12261,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-NewspaperEdition_RewardsHeadline"
      Target_en_us "Rewards paid"
      Comment "Courier section headline."
+    }
+    CustomStringTableItem "{608B18226D7FB220}" {
+     Id "LF-NewspaperEdition_RobPlace_Bank"
+     Target_en_us "bank"
+     Comment "Courier: the place a crew robbery hit (#5245)."
+    }
+    CustomStringTableItem "{99F9BB5E52018E7D}" {
+     Id "LF-NewspaperEdition_RobPlace_Fuel"
+     Target_en_us "fuel station"
+     Comment "Courier: the place a crew robbery hit (#5245)."
+    }
+    CustomStringTableItem "{2F3B670E548EEF0B}" {
+     Id "LF-NewspaperEdition_RobPlace_Shop"
+     Target_en_us "shop"
+     Comment "Courier: the place a crew robbery hit (#5245)."
+    }
+    CustomStringTableItem "{C1666FB6D7CC226E}" {
+     Id "LF-NewspaperEdition_RobPlace_Till"
+     Target_en_us "till"
+     Comment "Courier: the place a crew robbery hit when the till has no alarm kind (#5245)."
+    }
+    CustomStringTableItem "{2A72B957D15B07A2}" {
+     Id "LF-NewspaperEdition_RobberyHeadline"
+     Target_en_us "Hold-ups"
+     Comment "Courier section headline for crew robberies (#5245)."
+    }
+    CustomStringTableItem "{044610CA797266E0}" {
+     Id "LF-NewspaperEdition_RobberyLine"
+     Target_en_us "A crew of %3 held up a %2."
+     Comment "Courier crew robbery line (#5245). %2 the kind of place (RobPlace keys), %3 crew size. Never names a robber."
     }
     CustomStringTableItem "{A5C3E91D7B4F2068}" {
      Id "LF-NewspaperEdition_ShopsHeadline"

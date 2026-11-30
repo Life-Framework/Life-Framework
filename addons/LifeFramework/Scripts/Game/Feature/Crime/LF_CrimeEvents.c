@@ -163,3 +163,20 @@ class LF_OnBreachOpened : LF_Event
 		return e;
 	}
 }
+
+//! A crew robbery began at a till (#5245, the Courier's robbery column): the till's alarm kind ("fuel",
+//! "shopbell", "bank", "" for the plain siren) and how many are in the crew. No uids: who robbed is an
+//! open case. Published once per job by LF_CrewRob.Start.
+class LF_OnCrewRobStarted : LF_Event
+{
+	string m_sAlarmKind;
+	int m_iCrewSize;
+
+	static LF_OnCrewRobStarted Create(string alarmKind, int crewSize)
+	{
+		LF_OnCrewRobStarted e = new LF_OnCrewRobStarted();
+		e.m_sAlarmKind = alarmKind;
+		e.m_iCrewSize = crewSize;
+		return e;
+	}
+}
