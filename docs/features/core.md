@@ -260,6 +260,12 @@
   `HandleAccessValidation` denies a non-consumable going into a living character's
   hierarchy) - WORLD `houses/key-give-held`; the real refusal shows only between
   two players (`session.mjs house-keys`).
+  A gadget held in the left hand is let go first: the giver's machine puts it
+  away (`ReleaseGadgetFromHand`) and asks 300 ms later, and the server never
+  moves a gadget a remote giver still holds (it looks again every 250 ms, then
+  refuses). Moved while held, it stayed in the giver's hand on every client and
+  the receiver's client never listed it until a rejoin (#5318). Proof:
+  `session.mjs give-item` (two clients, a house key and a lockpick).
 - ✅ Introduce: the target learns the user's character name (`LF_Introductions`,
   keyed by player uid, one way). Persisted as the `introductions` payload (save
   version 8); names re-sync to clients on every spawn. Gesture `Halt`.
