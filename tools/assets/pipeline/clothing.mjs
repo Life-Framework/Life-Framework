@@ -81,6 +81,7 @@ export function clothingSpecProblems(spec) {
         if (t.strength !== undefined && !unit(t.strength)) out.push(`${at}.maps.${map}.tint.strength must be 0..1`);
         for (const k of ["lum", "sat"]) if (t.mask?.[k] !== undefined && !range(t.mask[k])) out.push(`${at}.maps.${map}.tint.mask.${k} must be [lo, hi] in 0..1`);
       }
+      if (how.size !== undefined && ![512, 1024, 2048].includes(how.size)) out.push(`${at}.maps.${map}.size must be 512, 1024 or 2048 (a map scaled down from the vanilla one)`);
       if (how.paint !== undefined && !/^[\w-]+\.png$/.test(how.paint)) out.push(`${at}.maps.${map}.paint names a .png beside the spec`);
     }
   }
@@ -179,7 +180,7 @@ export function textureJobs(spec, vanilla, dir, specDir) {
         use: m.use, index: m.index || 0, map, vanilla: t.ref, size: [t.width, t.height],
         dds: join(dir, "vanilla", `${stem}.dds`), tif: join(dir, "clean", `${stem}.tif`),
         template: join(dir, "template", `${stem}.png`), swatch: join(dir, "clean", `${stem}_swatch.png`),
-        tint: how.tint || null, paint: how.paint ? join(specDir, how.paint) : null,
+        tint: how.tint || null, scale_to: how.size || null, paint: how.paint ? join(specDir, how.paint) : null,
       });
     }
   }
@@ -532,7 +533,7 @@ export function garmentProblems(spec, vanilla, ours) {
       if (m.missing) out.push(`${use} material ${pathOf(m.ref)} does not resolve`);
       for (const [k, t] of Object.entries(m.textures || {})) {
         if (t.error) out.push(`${use} material ${pathOf(m.ref)}: ${k} ${pathOf(t.ref)} does not resolve (${t.error})`);
-        else if (spec.budget?.texture_px && /BCR/.test(k) && Math.max(t.width, t.height) < spec.budget.texture_px) out.push(`${use} ${k} is ${t.width}x${t.height}, under the budget's ${spec.budget.texture_px}`);
+        else if (spec.budget?.texture_px && /BCR/.test(k) && !/^Dirt/.test(k) && Math.max(t.width, t.height) < spec.budget.texture_px) out.push(`${use} ${k} is ${t.width}x${t.height}, under the budget's ${spec.budget.texture_px}`);
       }
     }
   }

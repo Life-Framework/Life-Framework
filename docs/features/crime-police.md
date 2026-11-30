@@ -415,11 +415,18 @@
   (`LF_PrisonBreak.IsEscaped` at release) keeps the outfit; the bag comes back at the next spawn when not serving,
   as for a release with no body. A gear wipe (`keepCarriedGear` off) clears the slot and a cash wipe strips cash and
   marked notes from it (`LF_PersistenceKeep`). The core ships no outfit (prisoners keep their clothes, logged Info);
-  the pack overlay `LF_PrisonProperty_Everon1989.conf` names the vanilla one-piece coverall
-  `{1D99585CF8E34D91}Prefabs/Characters/Uniforms/Suit_Tanker_US_01/Suit_Tanker_US_01.et` (the rally suits are in an
-  addon the server does not load). A named outfit that does not load logs `LF_Debug.Error` and books without the
-  swap. Test `police/prison-property` (WORLD: booking, release, same-entity pockets, second release, save round
-  trip, missing outfit, the jail's own arrest and served release).
+  the pack overlay `LF_PrisonProperty_Everon1989.conf` names the pack's orange prison coverall
+  `{7A480CA08C3CE1BC}Prefabs/Characters/Uniforms/LF/PrisonCoverall.et` (#5331, merged in-dev): the vanilla tanker
+  coverall `Suit_Tanker_US_01` (same mesh, so it fits every body, slot, pockets and sounds inherited) reskinned washed
+  prison orange with stenciled black lettering, `NO. 4471` on the wearer's right chest and `EVERON CORRECTIONS`
+  across the back; one fixed number, the texture is shared by every prisoner. It is a `tools\cli asset` kind
+  `clothing` route (a) retexture (`tools/assets/prison-coverall/`: `spec.json`, `paint.mjs` writes `lettering.png`,
+  the 4096 vanilla maps scaled to 2048 by the spec's per-map `size`); the vanilla olive coverall is untouched (the
+  rally suits are in an addon the server does not load). A named outfit that does not load logs `LF_Debug.Error`
+  and books without the swap. Test `police/prison-property` (WORLD: booking, release, same-entity pockets, second
+  release, save round trip, missing outfit, the jail's own arrest and served release, all with the vanilla suit named
+  by the test); pack leg test `everon/prison-coverall` (the overlay names the orange coverall, which spawns with a
+  mesh in the jacket slot).
 
 ### `Feature/Police/LF_PoliceMenu.c` (arrest RPC and `LF_PoliceUtils`)
 - ✅ The duty NPC has no menu (#2535). The `LF_PoliceMenu` menu class, its layout,

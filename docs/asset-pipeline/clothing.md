@@ -217,6 +217,7 @@ a mip table, smallest first, of `COPY` or `LZ4 ` blocks (a u32 size, then linked
   `BCR_1`, `BCRMap`, `DirtBCRMap`. `tint` recolours the pixels inside the luminance and saturation mask so
   their mean becomes `rgb`, keeping weave, folds and roughness; `paint` lays a PNG on the vanilla layout
   over it. An entry with no maps still gets its own emat (the parity run).
+- A map can carry `size` (512, 1024 or 2048): the vanilla map is box-filtered down to it before `tint` and `paint`, so a 4096 vanilla garment (the tanker coverall, `tools/assets/prison-coverall`) is committed at 2048 instead of 17 MB per TIF at 4096 (the budget check skips `DirtBCRMap`, which vanilla ships at 1024). The worn pictures take the trousers off for a one-piece coverall that will not go on over them.
 - Routes (b) and (c) add `mesh`: `source` (a `.blend`/`.fbx`/`.glb` beside the spec, or `samples:vest`),
   `object` and `item_object` (the worn and the ground mesh; `item_source` when the ground mesh is in another
   file), `material`/`item_material` (the FBX material names), `maps` (`BCRMap`/`NMOMap` TIFs for the

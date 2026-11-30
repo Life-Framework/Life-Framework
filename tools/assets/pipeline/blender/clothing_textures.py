@@ -7,6 +7,7 @@
 #   tint      null, or { rgb: [r,g,b] 0..1, strength: 0..1, mask: { lum: [lo,hi], sat: [lo,hi] } }:
 #             recolour the pixels inside the mask so their mean becomes rgb, keeping the weave, the
 #             folds and the alpha channel (roughness in a _BCR map)
+#   scale_to  null, or a size (512..2048) to box-filter the vanilla map down to before tint and paint
 #   paint     null, or a PNG on the same layout, laid over the result by its own alpha
 # Writes <dir of the first tif>/textures.json with per-item numbers.
 import json, os, sys
@@ -66,6 +67,10 @@ def main():
     report = []
     for it in job["items"]:
         src = load(it["dds"])
+        n = int(it.get("scale_to") or 0)
+        if n and n < src.shape[1]:  # a vanilla 4096 map halved by box filter so the repo carries 2048
+            k = src.shape[1] // n
+            src = src.reshape(n, k, n, k, 4).mean(axis=(1, 3)).astype(np.float32)
         if it.get("template"):
             save_png(it["template"], src)
         out = src
