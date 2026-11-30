@@ -16,6 +16,8 @@ import Config from "@/pages/Config";
 import ConfigReference from "@/pages/ConfigReference";
 import Features from "@/pages/Features";
 import Gallery from "@/pages/Gallery";
+import Next from "@/pages/Next";
+import { SHOW_040 } from "@/lib/preview";
 import Playtest from "@/pages/Playtest";
 import News from "@/pages/News";
 import Join from "@/pages/Join";
@@ -50,6 +52,7 @@ const App = () => (
       <Route path="/" element={<Home />} />
       <Route path="/roadmap" element={<Roadmap />} />
       <Route path="/features" element={<Features />} />
+      {SHOW_040 && <Route path="/next" element={<Next />} />}
       <Route path="/gallery" element={<Gallery />} />
       <Route path="/playtest" element={<Playtest />} />
       <Route path="/news" element={<News />} />

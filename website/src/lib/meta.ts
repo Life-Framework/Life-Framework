@@ -1,6 +1,7 @@
 // Title, description, and share image for every route. The prerender writes these into each
 // page's <head>; the client updates the title on navigation.
 import { docs } from "@/lib/content";
+import { RELEASE_040_LIVE, SHOW_040 } from "@/lib/preview";
 
 // Where the site is served.
 export const SITE_URL = "https://life-framework.org";
@@ -101,6 +102,18 @@ const pages: Record<string, Omit<PageMeta, "path">> = {
     description: "Direction, decisions, the roadmap scopes, and the community guides, rendered from the repository.",
     og: "docs",
   },
+  // Hidden until the 0.4.0 release (src/lib/preview.ts): absent unless a preview build or the live flag asks for it.
+  ...(SHOW_040
+    ? {
+        "/next": {
+          title: "Coming in 0.4.0",
+          description:
+            "A look at the 0.4.0 alpha build in pictures: crew jobs and hideouts, the prison break, a pilot license and a civilian helicopter, the carry ladder, and the south outpost.",
+          og: "roadmap",
+          noindex: !RELEASE_040_LIVE,
+        },
+      }
+    : {}),
 };
 
 export function metaFor(pathname: string): PageMeta {
@@ -121,3 +134,6 @@ export const fullTitle = (m: PageMeta) => (m.path === "/" ? m.title : `${m.title
 export function allRoutes(): string[] {
   return [...Object.keys(pages), ...docs.filter((d) => d.href.startsWith("/docs/")).map((d) => d.href)];
 }
+
+// The routes that go in sitemap.xml: every route except an unlisted preview page.
+export const sitemapRoutes = (): string[] => allRoutes().filter((r) => r !== "/next" || RELEASE_040_LIVE);
