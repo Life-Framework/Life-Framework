@@ -5330,6 +5330,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Hold the till"
      Comment "Action name on a crew till: the holder keeps the spot while the take grows. (Feature/Crime/LF_CrewRobActions.c)"
     }
+    CustomStringTableItem "{1A8963B2D3092AF2}" {
+     Id "LF-CrewRob_ActionHoldSafe"
+     Target_en_us "Hold the safe"
+     Comment "Action name on a crew safe: the holder keeps the clerk at gunpoint while the take grows. (Feature/Crime/LF_CrewRobSafe.c)"
+    }
     CustomStringTableItem "{8EB8592BEBD4AE2D}" {
      Id "LF-CrewRob_ActionStart"
      Target_en_us "Start the job"
