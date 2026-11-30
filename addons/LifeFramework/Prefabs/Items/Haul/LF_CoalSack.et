@@ -7,6 +7,11 @@ GenericEntity : "{C418C6BBD8107C00}Prefabs/Items/Core/ShoulderCarryItem_Base.et"
      Name "#LF-Item_CoalSack_Name"
      Description "#LF-Item_CoalSack_Description"
     }
+    ItemPhysAttributes ItemPhysicalAttributes "{59E108D9A227B7E3}" {
+     Weight 10
+     SizeSetupStrategy Volume
+     ItemVolume 100
+    }
     ItemAnimationAttributes ItemAnimationAttributes "{59E108DB000CCEEB}" {
      HandAdditiveRotation 0 0 0
      HandAdditiveTranslation 0 0 0
