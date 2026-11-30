@@ -815,6 +815,11 @@
     [0.327, -0.565, 0.565, -1.209, 1.202]
    ]
   },
+  "Assets/Props/Services/PhoneWall_01/PhoneWall_01.xob": {
+   "surfaces": [
+    [0.402, -0.129, 0.129, 0, 0.173]
+   ]
+  },
   "Assets/Props/Services/Post/CounterPostOffice_01/CounterPostOffice_01.xob": {
    "surfaces": [
     [1.859, 0, 1.508, -0.209, -0.159],

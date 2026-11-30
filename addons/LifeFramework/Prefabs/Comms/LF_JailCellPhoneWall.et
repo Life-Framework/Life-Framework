@@ -1,0 +1,27 @@
+GenericEntity : "{5E2FB92225D25541}Prefabs/Props/Services/PhoneWall_01/PhoneWall_01_Base.et" {
+ ID "7B1C0E5D3A94F286"
+ components {
+  ActionsManagerComponent "{C4D81E6A09B3F752}" {
+   ActionContexts {
+    UserActionContext "{2E9A47D1B6C80F35}" {
+     ContextName "LF_JailCellPhone"
+     Position PointInfo "{91F3A0C85D2E6B47}" {
+      Offset 0 0 0.05
+     }
+     Radius 1.2
+    }
+   }
+   additionalActions {
+    LF_JailCallCrewAction "{6A0D5B93E1C72F48}" {
+     ParentContextList {
+      "LF_JailCellPhone"
+     }
+     UIInfo UIInfo "{D83E1A7F4B09C625}" {
+      Name "#LF-JailCall_Action"
+      Description "#LF-JailCall_Title"
+     }
+    }
+   }
+  }
+ }
+}
