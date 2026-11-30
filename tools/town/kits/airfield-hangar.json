@@ -51,7 +51,7 @@
     {
       "id": "airfield-hangar-dealer-chair",
       "name": "AirfieldHangar_DealerChair",
-      "prefab": "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et",
+      "prefab": "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
       "role": "dressing",
       "verb": "on floor",
       "offset": [
