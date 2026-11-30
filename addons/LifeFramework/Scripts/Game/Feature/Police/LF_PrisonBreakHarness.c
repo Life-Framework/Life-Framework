@@ -27,7 +27,7 @@ class LF_PrisonBreakHarness
 	//! Server: `escape` or `end`.
 	//! \param origin Where a marker goes when `escape` has to place one (the caller's body).
 	//! \return "ok <what happened>" or "error <reason>"; a failure changes nothing it did not already change.
-	static string Apply(string action, vector origin = "0 0 0")
+	static string Apply(string action, vector origin = "0 0 0", string arg = "", IEntity who = null)
 	{
 		if (action == "escape")
 			return Escape(origin);
@@ -35,8 +35,121 @@ class LF_PrisonBreakHarness
 		if (action == "end")
 			return End();
 
+		if (action == "tune")
+			return Tune(arg);
+
+		if (action == "jail")
+			return Jail(arg, who);
+
+		if (action == "crew")
+			return Crew(arg, who);
+
 		LF_Debug.Error(FEATURE, string.Format("prisonbreak refused: unknown action '%1'", action));
-		return "error usage_prisonbreak_escape_end";
+		return "error usage_prisonbreak_escape_end_tune_jail_crew";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! `tune <key>=<seconds or count>`: shortens one number of the live break config for this session (the
+	//! proof of the whole break cannot wait ten real minutes of prep). Keys: officers (police count),
+	//! prep, window, extraction (seconds) and lead (the driver's lead time). `end` loads the real config
+	//! again. Every change is logged.
+	protected static string Tune(string arg)
+	{
+		array<string> parts = {};
+		arg.Split("=", parts, true);
+		if (parts.Count() != 2)
+		{
+			LF_Debug.Error(FEATURE, string.Format("prisonbreak tune refused: '%1' is not key=value", arg));
+			return "error usage_tune_key_value";
+		}
+
+		string key = parts[0];
+		int value = parts[1].ToInt();
+		LF_PrisonBreakConfig config = LF_PrisonBreakConfig.Get();
+		if (!config)
+		{
+			LF_Debug.Error(FEATURE, "prisonbreak tune refused: the break config did not load");
+			return "error no_config";
+		}
+
+		if (key == "officers")
+			config.m_iMinOfficersOnDuty = value;
+		else if (key == "prep")
+			config.m_iPrepSeconds = value;
+		else if (key == "window")
+			config.m_iWindowSeconds = value;
+		else if (key == "extraction")
+			config.m_iExtractionSeconds = value;
+		else if (key == "lead")
+			LF_PrisonBreakExtract.SetDriverDelayForSession(value);
+		else
+		{
+			LF_Debug.Error(FEATURE, string.Format("prisonbreak tune refused: unknown key '%1'", key));
+			return "error unknown_key";
+		}
+
+		LF_Debug.Info(FEATURE, string.Format("prisonbreak tune: %1 set to %2 for this session (config officers %3, prep %4 s, window %5 s, extraction %6 s, driver lead %7 s)", key, value, config.MinOfficers(), config.PrepSeconds(), config.WindowSeconds(), config.ExtractionSeconds(), LF_PrisonBreakExtract.DriverDelaySeconds()));
+		return string.Format("ok prisonbreak tune %1=%2", key, value);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! `jail <seconds>`: the caller serves a sentence of that length in the island cell, with no arrest.
+	protected static string Jail(string arg, IEntity who)
+	{
+		string uid = LF_Hideout.CharacterIdOf(who);
+		int seconds = arg.ToInt();
+		if (uid.IsEmpty() || seconds <= 0)
+		{
+			LF_Debug.Error(FEATURE, string.Format("prisonbreak jail refused: uid '%1', seconds '%2'", uid, arg));
+			return "error usage_jail_seconds";
+		}
+
+		if (!LF_Jail.Imprison(uid, seconds, 1, who))
+		{
+			LF_Debug.Error(FEATURE, string.Format("prisonbreak jail refused for %1: no cell, or already serving", uid));
+			return "error no_jail";
+		}
+
+		LF_Debug.Info(FEATURE, string.Format("prisonbreak jail: %1 serves %2 s", uid, seconds));
+		return string.Format("ok prisonbreak jail %1 s", seconds);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! `crew <name>`: the caller founds the organisation `name`, or joins it as a plain member when it
+	//! exists (no registry desk, no invitation: the proof is about the break, not the founding).
+	protected static string Crew(string arg, IEntity who)
+	{
+		string uid = LF_Hideout.CharacterIdOf(who);
+		if (uid.IsEmpty() || arg.IsEmpty())
+		{
+			LF_Debug.Error(FEATURE, "prisonbreak crew refused: no character or no name");
+			return "error usage_crew_name";
+		}
+
+		string name = arg;
+		name.Replace("_", " ");
+		LF_Organization org = LF_OrganizationManager.FindByName(name);
+		if (!org)
+		{
+			org = LF_OrganizationManager.Create(uid, name);
+			if (!org)
+			{
+				LF_Debug.Error(FEATURE, string.Format("prisonbreak crew refused: %1 could not found '%2'", uid, name));
+				return "error no_found";
+			}
+
+			LF_Debug.Info(FEATURE, string.Format("prisonbreak crew: %1 founded '%2'", uid, name));
+			return "ok prisonbreak crew founded";
+		}
+
+		if (!LF_OrganizationManager.JoinDirect(org.GetId(), uid, LF_OrganizationConfig.RANK_MEMBER))
+		{
+			LF_Debug.Error(FEATURE, string.Format("prisonbreak crew refused: %1 could not join '%2'", uid, name));
+			return "error no_join";
+		}
+
+		LF_Debug.Info(FEATURE, string.Format("prisonbreak crew: %1 joined '%2'", uid, name));
+		return "ok prisonbreak crew joined";
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -127,6 +240,7 @@ class LF_PrisonBreakHarness
 	protected static string End()
 	{
 		bool finished = LF_PrisonBreakEvent.Finish("harness");
+		LF_PrisonBreakExtract.SetDriverDelayForSession(-1);
 		RemovePoint();
 		LF_PrisonBreakConfig.Reload();
 		if (!finished)
@@ -173,7 +287,7 @@ modded class LF_AgentHarnessVerbs
 			return true;
 		}
 
-		local.LF_AskHarnessPrisonBreak(cmd.Id, cmd.Arg1, local.GetOrigin());
+		local.LF_AskHarnessPrisonBreak(cmd.Id, cmd.Arg1, local.GetOrigin(), cmd.Arg2);
 		return true;
 	}
 }
@@ -183,27 +297,27 @@ modded class SCR_ChimeraCharacter
 {
 	//------------------------------------------------------------------------------------------------
 	//! Harness `prisonbreak`: this character asks the server to force or end the break, behind the dev gate.
-	void LF_AskHarnessPrisonBreak(int commandId, string action, vector origin)
+	void LF_AskHarnessPrisonBreak(int commandId, string action, vector origin, string arg = "")
 	{
 		if (Replication.IsServer())
 		{
-			LF_ApplyHarnessPrisonBreak(commandId, action, origin, true);
+			LF_ApplyHarnessPrisonBreak(commandId, action, origin, arg, true);
 			return;
 		}
 
-		Rpc(RpcAsk_LF_HarnessPrisonBreak, commandId, action, origin);
+		Rpc(RpcAsk_LF_HarnessPrisonBreak, commandId, action, origin, arg);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void RpcAsk_LF_HarnessPrisonBreak(int commandId, string action, vector origin)
+	protected void RpcAsk_LF_HarnessPrisonBreak(int commandId, string action, vector origin, string arg)
 	{
 		bool gateOpen = LF_DevGate.CheckHarnessRequest(this, "prisonbreak");
-		LF_ApplyHarnessPrisonBreak(commandId, action, origin, gateOpen);
+		LF_ApplyHarnessPrisonBreak(commandId, action, origin, arg, gateOpen);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void LF_ApplyHarnessPrisonBreak(int commandId, string action, vector origin, bool gateOpen)
+	protected void LF_ApplyHarnessPrisonBreak(int commandId, string action, vector origin, string arg, bool gateOpen)
 	{
 		if (!gateOpen)
 		{
@@ -211,7 +325,7 @@ modded class SCR_ChimeraCharacter
 			return;
 		}
 
-		string result = LF_PrisonBreakHarness.Apply(action, origin);
+		string result = LF_PrisonBreakHarness.Apply(action, origin, arg, this);
 		if (result.StartsWith("ok "))
 			LF_HarnessReply(commandId, "ok", result.Substring(3, result.Length() - 3));
 		else

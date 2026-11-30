@@ -236,6 +236,7 @@ class LF_PrisonBreakOutcome
 	{
 		s_iNotices++;
 		s_sLastNoticeArg = string.Format("%1 / %2", away, back);
+		LF_Debug.Info(FEATURE, string.Format("summary notice to everyone: %1 got away / %2 back inside", away, back));
 		LF_NotificationManagerComponent.NotifyAll(NOTICE_TITLE, NOTICE_MESSAGE, 8.0, LF_ENotificationType.INFO, s_sLastNoticeArg);
 	}
 

@@ -1,4 +1,4 @@
-// red-proof: `tools\cli test --no-build --red LF_Test_HarnessPrisonBreakVerb` (2026-11-29): RED PROOF OK, the hook skips the escape: "the verb placed one extraction marker (expected 1, got 0)", "the event is in its escape phase (expected 2, got 0)". The unhooked run passes.
+// red-proof: the hook skips the escape and the tune (tools\cli test --no-build --red LF_Test_HarnessPrisonBreakVerb, 2026-11-30: RED-OK, the escape and tune expectations fail with the hook on).
 //! The harness verb `prisonbreak escape|end` (#5315 follow-up): `escape` puts the break event in its
 //! escape phase with no starter preconditions (so the two jail charges are offered) and places a marker
 //! of its own when no extraction point exists (the break would end at once without one); `end` finishes
@@ -23,7 +23,7 @@ class LF_Test_HarnessPrisonBreakVerb : LF_Test
 		LF_Places.FindAll(LF_PrisonBreakExtract.PLACE_KIND, places);
 		ctx.Equal(0, places.Count(), "no extraction point is placed before the verb");
 
-		ctx.EqualStr("error usage_prisonbreak_escape_end", LF_PrisonBreakHarness.Apply("fly"), "an unknown action is refused");
+		ctx.EqualStr("error usage_prisonbreak_escape_end_tune_jail_crew", LF_PrisonBreakHarness.Apply("fly"), "an unknown action is refused");
 		ctx.Equal(LF_EPrisonBreakPhase.NONE, LF_PrisonBreakEvent.Phase(), "the refusal started no break");
 		ctx.EqualStr("ok prisonbreak idle", LF_PrisonBreakHarness.Apply("end"), "ending with no break running says so");
 
@@ -43,6 +43,25 @@ class LF_Test_HarnessPrisonBreakVerb : LF_Test
 		places.Clear();
 		LF_Places.FindAll(LF_PrisonBreakExtract.PLACE_KIND, places);
 		ctx.Equal(0, places.Count(), "the marker is gone with the break");
+
+		// `tune`: the police count and the driver's lead time shorten for the session; `end` puts the real ones back.
+		LF_PrisonBreakConfig config = LF_PrisonBreakConfig.Get();
+		ctx.NotNull(config, "the break config loads");
+		ctx.EqualStr("error unknown_key", LF_PrisonBreakHarness.Apply("tune", "0 0 0", "fly=1"), "an unknown tune key is refused");
+		ctx.EqualStr("error usage_tune_key_value", LF_PrisonBreakHarness.Apply("tune", "0 0 0", "officers"), "a tune with no value is refused");
+		ctx.EqualStr("error usage_jail_seconds", LF_PrisonBreakHarness.Apply("jail", "0 0 0", "600"), "a jail with no character is refused");
+		ctx.EqualStr("error usage_crew_name", LF_PrisonBreakHarness.Apply("crew", "0 0 0", "Crew"), "a crew with no character is refused");
+		string tuned = "";
+		if (!RedProof())
+			tuned = LF_PrisonBreakHarness.Apply("tune", "0 0 0", "officers=0");
+
+		ctx.EqualStr("ok prisonbreak tune officers=0", tuned, "the police count is tuned");
+		ctx.Equal(0, config.MinOfficers(), "the config now asks no officers on duty");
+		LF_PrisonBreakHarness.Apply("tune", "0 0 0", "lead=20");
+		ctx.Equal(20, LF_PrisonBreakExtract.DriverDelaySeconds(), "the driver's lead time is shortened");
+		LF_PrisonBreakHarness.Apply("end");
+		ctx.Equal(LF_PrisonBreakExtract.DRIVER_DELAY_SECONDS, LF_PrisonBreakExtract.DriverDelaySeconds(), "end puts the real lead time back");
+		ctx.Equal(LF_PrisonBreakConfig.DEFAULT_MIN_OFFICERS, LF_PrisonBreakConfig.Get().MinOfficers(), "end loads the real config again");
 
 		LF_TestPrisonBreakFixture.Release(null);
 		LF_PrisonBreakHarness.ResetStatics();

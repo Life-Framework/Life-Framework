@@ -39,6 +39,8 @@ class LF_PrisonBreakExtract
 	protected static ref map<string, string> s_mOutcomes;
 	//! Tests only: the pick index; negative picks at random.
 	protected static int s_iSeedOverride = -1;
+	//! Harness only (`prisonbreak tune lead`): the driver's lead time for this session; negative uses DRIVER_DELAY_SECONDS.
+	protected static int s_iDriverDelayOverride = -1;
 	//! True while a saved break resumes (LF_PrisonBreakEvent.ResumeSaved): the phase change picks nothing.
 	protected static bool s_bResuming;
 
@@ -56,6 +58,23 @@ class LF_PrisonBreakExtract
 			s_mOutcomes = new map<string, string>();
 
 		return s_mOutcomes;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Seconds from the pick to the driver: the decided five minutes, or the harness session's shorter lead.
+	static int DriverDelaySeconds()
+	{
+		if (s_iDriverDelayOverride >= 0)
+			return s_iDriverDelayOverride;
+
+		return DRIVER_DELAY_SECONDS;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Harness only: the driver's lead time for the next picks; negative goes back to the real one.
+	static void SetDriverDelayForSession(int seconds)
+	{
+		s_iDriverDelayOverride = seconds;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -114,14 +133,15 @@ class LF_PrisonBreakExtract
 		s_PointId = point.GetID();
 		s_sPointLabel = LabelOf(point);
 		s_iPickedAt = now;
-		s_iDriverDueAt = now + DRIVER_DELAY_SECONDS;
+		int delay = DriverDelaySeconds();
+		s_iDriverDueAt = now + delay;
 		s_bDriverLogged = false;
 		LF_Debug.Info(FEATURE, string.Format("extraction point %1 of %2 picked; the driver is there at %3", s_sPointLabel, places.Count(), s_iDriverDueAt));
 		LF_EventBus.Publish(LF_OnPrisonBreakExtractPicked.Create(s_sPointLabel, point.GetOrigin(), s_iDriverDueAt));
 		if (GetGame() && GetGame().GetCallqueue())
 		{
 			GetGame().GetCallqueue().Remove(LogDriverArrived);
-			GetGame().GetCallqueue().CallLater(LogDriverArrived, DRIVER_DELAY_SECONDS * 1000, false);
+			GetGame().GetCallqueue().CallLater(LogDriverArrived, delay * 1000, false);
 		}
 
 		return s_sPointLabel;
@@ -316,6 +336,7 @@ class LF_PrisonBreakExtract
 		s_sDriverSaid = "";
 		ResetBreak();
 		s_iSeedOverride = -1;
+		s_iDriverDelayOverride = -1;
 		s_bResuming = false;
 	}
 }
