@@ -13,7 +13,8 @@ class LF_GangRadioBand
 //! Pure band allocator: the channels from min to max in steps, less the reserved ones. A gang gets
 //! a random free channel (a rival cannot guess it from founding order) and keeps it until Release.
 //! Two gangs never hold one channel; a channel goes back to the free set only on Release.
-//! Server state, in memory: after a restart every gang is assigned again on first use.
+//! Server state, saved in the "gang_radio_bands" section (#5322): a restart gives every gang the
+//! band it held, so the radios saved on it still hear each other (Export / Restore).
 class LF_GangRadioBands
 {
 	protected int m_iMin;
@@ -107,6 +108,68 @@ class LF_GangRadioBands
 		m_mByFrequency.Set(band.m_iFrequency, orgId);
 		LF_Debug.Info(LF_GangRadio.FEATURE, string.Format("band assigned org=%1 frequency=%2 free=%3", orgId, band.m_iFrequency, free.Count() - 1));
 		return band;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Every held band, for the save.
+	void Export(notnull array<LF_GangRadioBand> outBands)
+	{
+		outBands.Clear();
+		foreach (string orgId, LF_GangRadioBand band : m_mByOrg)
+		{
+			if (band)
+				outBands.Insert(band);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Drops every held band (the load replaces them).
+	void Clear()
+	{
+		m_mByOrg.Clear();
+		m_mByFrequency.Clear();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Gives a gang the band it held before a restart: the same frequency and key.
+	//! \return False (and an Error) for an empty id or key, a frequency that is no gang channel in this
+	//! config, a gang that already holds a band, or a channel another gang holds.
+	bool Restore(string orgId, int frequency, string key)
+	{
+		if (orgId.IsEmpty() || key.IsEmpty())
+		{
+			LF_Debug.Error(LF_GangRadio.FEATURE, string.Format("saved band dropped: empty org id or key (org=%1 frequency=%2)", orgId, frequency));
+			return false;
+		}
+
+		array<int> channels = {};
+		Channels(channels);
+		if (channels.Find(frequency) < 0)
+		{
+			LF_Debug.Error(LF_GangRadio.FEATURE, string.Format("saved band dropped: org=%1 frequency=%2 is no gang channel now", orgId, frequency));
+			return false;
+		}
+
+		if (m_mByOrg.Contains(orgId))
+		{
+			LF_Debug.Error(LF_GangRadio.FEATURE, string.Format("saved band dropped: org=%1 already holds a band", orgId));
+			return false;
+		}
+
+		string holder = m_mByFrequency.Get(frequency);
+		if (!holder.IsEmpty())
+		{
+			LF_Debug.Error(LF_GangRadio.FEATURE, string.Format("saved band dropped: org=%1 frequency=%2 is held by org=%3", orgId, frequency, holder));
+			return false;
+		}
+
+		LF_GangRadioBand band = new LF_GangRadioBand();
+		band.m_sOrgId = orgId;
+		band.m_iFrequency = frequency;
+		band.m_sKey = key;
+		m_mByOrg.Set(orgId, band);
+		m_mByFrequency.Set(frequency, orgId);
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

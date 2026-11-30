@@ -20,8 +20,8 @@ enum LF_EGangRadioTune
 //! The band is redrawn (a new frequency and a new key) whenever a member leaves or is kicked
 //! (LF_OnOrganizationMemberLeft): the radios of the members still online move to the new band, the
 //! leaver's radio is taken off it, and a member who was offline retunes from the radio's action
-//! list. The band also lives only in memory, so after a restart every radio retunes the same way:
-//! a stale frequency or key is simply overwritten.
+//! list. The band is saved (LF_GangRadioBandSavePayload, #5322), so a radio left on it still hears
+//! the gang after a restart; the load also subscribes the rekey.
 class LF_GangRadioTune
 {
 	protected static ref LF_GangRadioMemberLeftListener s_Left;
