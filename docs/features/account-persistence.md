@@ -97,6 +97,13 @@ Every place that carries an id from one keyspace into the other, audited 2026-11
   none. `wt e2e` pass 1 ends through the host stop file on
   `EL_DebugTest.conf`, asserts the SHUTDOWN save landed before the statics
   reset, and pass 2 loads it (test `e2e/shutdown-save-loaded`, #830).
+- 🟡 Newest save always continues (#5211): save points are stamped in whole seconds and
+  `-loadSessionSave` picks the newest by that stamp, so a manual or autosave in the same second as
+  the shutdown save tied and a restart could load the older one. `host stop` and the scheduled
+  restart now close only in a later second than the last save (`LF_SaveTie`, log `stop waits one
+  poll`), and mid-session each new save point deletes older saves of its playthrough sharing its
+  second (`LF_SaveSelection.FindTiedOlderSaves`, log `deleting save point N ... shares second`).
+  Proof: `save/tie-order`, `save/tie-stop-waits`, `wt e2e`.
 - ✅ Persistence system resolution is stable across reloads: the systems config
   is now `Configs/Systems/LifeFrameworkSystems.conf` (unique GUID, referenced
   explicitly from both missions), replacing the GUID-colliding
