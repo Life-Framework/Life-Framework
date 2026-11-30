@@ -40,9 +40,9 @@
       "role": "interactable",
       "verb": "on floor",
       "offset": [
-        2.9,
-        0,
-        -1.2
+        4.8382,
+        0.391,
+        -3.8539
       ],
       "yaw": 90,
       "wall": "free",
@@ -56,9 +56,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        0.8,
-        0,
-        -3.4
+        -2.5905,
+        -0.187,
+        2.6588
       ],
       "yaw": 40,
       "wall": "free",
@@ -116,14 +116,15 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        2.4,
+        2.8381,
         0,
-        -4.6
+        -6.0339
       ],
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": 0.231
     },
     {
       "id": "light-drop",
@@ -132,14 +133,15 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        -1.6,
+        -1.7329,
         0,
-        -3.9
+        5.3261
       ],
-      "yaw": 0,
+      "yaw": 113,
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": 0.231
     }
   ]
 }
