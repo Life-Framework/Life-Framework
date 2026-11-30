@@ -1,0 +1,7 @@
+LF_NpcBaseEntity : "{5A67A05A4C46E724}Prefabs/Characters/Npcs/Outfits/LF_Npc_Farmer_1.et" {
+ ID "7FAA74E4A6687879"
+ components {
+  LF_WatcherComponent "{62EFAC7F7AB3540C}" {
+  }
+ }
+}
