@@ -13,9 +13,9 @@
 //! value actually changes. A changed flag does not broadcast itself; without BumpMe a locked
 //! door would still read as open on every client.
 //!
-//! KEY MATCHING. IsValidKey reuses the vehicle-lock matching rule
-//! (LF_VehicleLockComponent.IdentifiersMatch): both identifiers non-empty and equal. One rule,
-//! one implementation, shared by vehicles and houses.
+//! KEY MATCHING. IsValidKey goes through KeyOpens: the key's house (LF_VehicleLockComponent.IdentifiersMatch,
+//! both non-empty and equal) and the house's current lock generation ("Change the locks", #5316, see
+//! KEY GENERATIONS below). A house never re-keyed is generation 0, whose keys carry the plain house id.
 //!
 //! OWNER. m_sOwnerKey is the character key (LF_Houses.CharacterKeyOf) of the house owner, synced
 //! from LF_HouseManagerComponent. The owner passes a locked door without a key. Empty on doors that
@@ -222,7 +222,97 @@ class LF_LockComponent : ScriptComponent
 		if (!keyComponent)
 			return false;
 
-		return LF_VehicleLockComponent.IdentifiersMatch(keyComponent.GetHouseIdentifier(), m_sHouseIdentifier);
+		return KeyOpens(keyComponent.GetHouseIdentifier(), m_sHouseIdentifier);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! KEY GENERATIONS (#5316). "Change the locks" re-keys a house: its generation goes up and only a key
+	//! cut for the new generation opens it. A key's identifier is the house id for generation 0 (every key
+	//! made before re-keying existed) and "<house id>#k<generation>" after, so the identifier alone, which
+	//! the carried snapshot already saves, says which lock it was cut for. LF_HouseSpareKeys owns and saves
+	//! the generations and writes them here; a client learns them from the house's replicated generation.
+	static const string GENERATION_MARK = "#k";
+
+	protected static ref map<string, int> s_mKeyGenerations;
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The identifier a key cut for this house's lock generation carries.
+	static string KeyIdFor(string houseId, int generation)
+	{
+		if (houseId.IsEmpty() || generation <= 0)
+			return houseId;
+
+		return houseId + GENERATION_MARK + generation.ToString();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \param generation Set to the generation the key was cut for (0 for a plain house id).
+	//! \return The house id a key identifier was cut for, without its generation mark.
+	static string KeyBase(string keyId, out int generation)
+	{
+		generation = 0;
+		int mark = keyId.LastIndexOf(GENERATION_MARK);
+		if (mark <= 0)
+			return keyId;
+
+		string digits = keyId.Substring(mark + GENERATION_MARK.Length(), keyId.Length() - mark - GENERATION_MARK.Length()); // lf-bounded: a key identifier is a short house id
+		int parsed = digits.ToInt();
+		if (parsed <= 0 || parsed.ToString() != digits)
+			return keyId;
+
+		generation = parsed;
+		return keyId.Substring(0, mark); // lf-bounded: a key identifier is a short house id
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Records a house's current lock generation (the server's saved value, or a client's replicated view).
+	static void SetKeyGeneration(string houseId, int generation)
+	{
+		if (houseId.IsEmpty())
+			return;
+
+		if (!s_mKeyGenerations)
+			s_mKeyGenerations = new map<string, int>();
+
+		s_mKeyGenerations.Set(houseId, LF_Utils.MaxInt(generation, 0));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The house's current lock generation; 0 when it was never re-keyed.
+	static int KeyGenerationOf(string houseId)
+	{
+		int generation;
+		if (s_mKeyGenerations && s_mKeyGenerations.Find(houseId, generation))
+			return generation;
+
+		return 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The one rule for whether a key identifier opens a house's lock: the same house and, on the server, the
+	//! house's current generation. A client that has not received the house's generation yet matches on the
+	//! house alone (its prompt only; the server decides). Runs every frame from door actions, so no logging.
+	static bool KeyOpens(string keyId, string houseId)
+	{
+		int generation;
+		string houseOfKey = KeyBase(keyId, generation);
+		if (!LF_VehicleLockComponent.IdentifiersMatch(houseOfKey, houseId))
+			return false;
+
+		int current;
+		if (s_mKeyGenerations && s_mKeyGenerations.Find(houseId, current))
+			return generation == current;
+
+		if (!Replication.IsServer())
+			return true;
+
+		return generation == 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void ResetKeyGenerations()
+	{
+		s_mKeyGenerations = null;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -252,5 +342,20 @@ class LF_LockComponent : ScriptComponent
 		}
 
 		return false;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! World-end reset of LF_LockComponent's key generations (LF_StaticReset finds it by reflection).
+class LF_LockComponent_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_LockComponent";
+	}
+
+	override void Apply()
+	{
+		LF_LockComponent.ResetKeyGenerations();
 	}
 }
