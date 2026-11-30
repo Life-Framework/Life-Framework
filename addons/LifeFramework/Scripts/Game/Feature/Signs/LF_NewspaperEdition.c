@@ -353,7 +353,7 @@ class LF_NewspaperEdition
 				continue;
 
 			if (!body.IsEmpty())
-				body += "<br/>";
+				body += "|";
 
 			body += line;
 			printed++;
@@ -449,7 +449,7 @@ class LF_NewspaperEdition
 					continue;
 
 				if (!openings.IsEmpty())
-					openings += "<br/>";
+					openings += "|";
 
 				openings += LF_Terms.Text(KEY_HIRING_LINE, "", Clean(LF_Terms.Text(nameKey)));
 				printed++;
@@ -458,6 +458,13 @@ class LF_NewspaperEdition
 
 		if (!openings.IsEmpty())
 			issue.AddStory(KEY_HIRING_HEADLINE, openings);
+
+		// Shops a newcomer can use, found through LF_Places (#5368).
+		array<ref LF_NewspaperShopRow> shopRows = {};
+		LF_NewspaperEditionShops.Gather(shopRows);
+		string shops = LF_NewspaperEditionShops.Body(shopRows, LF_NewspaperEditionShops.MAX_LINES);
+		if (!shops.IsEmpty())
+			issue.AddStory(LF_NewspaperEditionShops.KEY_HEADLINE, shops);
 
 		string prices;
 		printed = 0;
@@ -477,7 +484,7 @@ class LF_NewspaperEdition
 					continue;
 
 				if (!prices.IsEmpty())
-					prices += "<br/>";
+					prices += "|";
 
 				prices += LF_Terms.Text(KEY_MARKET_FLAT, "", Clean(LF_GatherAction.ItemName(good.m_sGood)), Money(price));
 				printed++;

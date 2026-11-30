@@ -318,6 +318,7 @@ sentence that names a place makes it a prompt.
 - Resident witness (#2860): in the playtest town stand near a spawned resident and steal or shoplift in view (within 30 m); the log shows `[LFDebug:Residents] resident ... saw report #N` and `[LFDebug:Residents] memory: ... (crime_seen)`. Proof: `LF_Test_ResidentWitness`.
 - Marked notes (salmon-tinted cash): drop laundered marked notes next to a cash stack; `tools\cli look item Prefabs/Items/Money/LF_MarkedCash.et`.
 - **Courier first edition (#5230).** Start a fresh world and read any Everon Courier stand or paper: the front page lists "Now hiring" (job tracks open to a newcomer) and "Market prices" before any arrest or sale. A later arrest rebuilds the page as before.
+- **Courier lists shops (#5368).** In the same fresh-world Courier, "Shops open to newcomers" names the shops anyone can use ("Bakery in Saint-Philippe: no license needed."): the gun counter, the fence and the back rooms are not in it. Each section reads as a bullet list.
 
 - **House sign owner actions (#5312).** Buy a for-sale house at its sign, then use the same sign: *Unlock house* / *Lock house* and *Make this my spawn*; a stranger sees only *Sold*.
 
