@@ -66,6 +66,22 @@
       "free": true
     },
     {
+      "id": "crew-till",
+      "name": "RoadFuel_CrewTill",
+      "prefab": "{B57AF09646D41AB4}Prefabs/Props/Commercial/LF_CrewTill_Everon1989.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -0.9,
+        0.132,
+        1.22
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
       "id": "sign",
       "name": "RoadFuel_Sign",
       "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",

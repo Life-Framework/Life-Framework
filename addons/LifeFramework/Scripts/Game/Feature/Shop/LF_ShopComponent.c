@@ -60,6 +60,34 @@ class LF_ShopComponent : ScriptComponent
 		// so every way in and out of it (list, buy, price, raid) reads the catalogue and its gates.
 		if (m_bBackRoom && m_sOutletId.IsEmpty() && m_sStockId.IsEmpty())
 			m_sOutletId = LF_BackRoomRules.OUTLET_BACK_ROOM;
+
+		// Every shop is a place a system can find (the Courier lists the open ones). A mannequin shows
+		// a counter's goods; it is not a shop of its own.
+		if (!owner.FindComponent(LF_MannequinOutfitComponent))
+			LF_Places.Register(LF_NewspaperEditionShops.PLACE_KIND, string.Format("shop_%1", owner.GetID()), owner);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether a fresh player can use this shop: not a fence, not a back room, and it sells at least one
+	//! line with no license, job, rank, organization-right or crime-record gate (#5368).
+	bool IsOpenToNewcomer()
+	{
+		if (m_bFence || m_bBackRoom || !SellsAnything())
+			return false;
+
+		if (!m_sStockId.IsEmpty())
+			return LF_NewspaperEditionShops.StockOpen(GetStock());
+
+		if (!m_sOutletId.IsEmpty())
+			return LF_NewspaperEditionShops.OutletOpen(LF_ItemCatalogueConfig.Get(), m_sOutletId);
+
+		foreach (LF_ShopItem item : m_aShopItems)
+		{
+			if (item && !item.GetItemPrefab().IsEmpty() && item.GetMinCrimes() <= 0)
+				return true;
+		}
+
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------
