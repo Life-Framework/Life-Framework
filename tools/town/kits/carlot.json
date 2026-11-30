@@ -126,7 +126,7 @@
           "set": {
             "m_sShopId": "\"roadmap-garage\"",
             "m_vOffset": "3 0 14.5",
-            "m_iSlots": "2",
+            "m_iSlots": "1",
             "m_vSlotStep": "5 0 0",
             "m_vAngles": "0 0 0"
           },
@@ -208,7 +208,7 @@
           "set": {
             "m_sShopId": "\"roadmap-impound\"",
             "m_vOffset": "9 0 14.5",
-            "m_iSlots": "2",
+            "m_iSlots": "1",
             "m_vSlotStep": "5 0 0",
             "m_vAngles": "0 0 0"
           },
