@@ -6,7 +6,9 @@
   "hostless": true,
   "kit": "leaf-clearing-2",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_leaf-clearing-2_plot.layer",
-  "kinds": [],
+  "kinds": [
+    "LeafClearing"
+  ],
   "rows": 3,
   "destruction": {
     "mode": "none",

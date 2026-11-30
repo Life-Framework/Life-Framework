@@ -18,7 +18,9 @@
         "minDepth": 12,
         "prefabs": []
       },
-      "places": []
+      "places": [
+        "LeafClearing"
+      ]
     }
   ]
 }

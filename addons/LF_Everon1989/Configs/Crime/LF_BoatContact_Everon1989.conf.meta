@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{1AB84D8F2FCB9FD7}Configs/Crime/LF_BoatContact_Everon1989.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

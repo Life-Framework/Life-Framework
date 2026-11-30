@@ -38,3 +38,6 @@ GenericEntity Roadmap_Fuel_AlarmBox : "{CDE4035B661F9555}Prefabs/Structures/Buil
 GenericEntity Fuel_PumpHum : "{D88D0B05DF83772F}Prefabs/Atmosphere/LF_FuelPumpHum.et" {
  coords 273.2 0 235.3
 }
+GenericEntity Roadmap_Fuel_CrewTill : "{95FAE941AD7E2D3C}Prefabs/Props/Commercial/LF_CrewTill.et" {
+ coords 282.6 0.432 238.564
+}
