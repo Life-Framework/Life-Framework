@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{7D2F5B90E81A4C36}Configs/Signs/LF_Signs_Everon1989/LF_Signs_SupplyRun.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

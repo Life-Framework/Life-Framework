@@ -1,0 +1,51 @@
+GenericEntity : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ ID "895D8DAFCF9A6179"
+ components {
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+   Enabled 0
+  }
+  LF_SupplyDepotComponent "{90D2AE5D998030F0}" {
+   m_sPlaceId "depot"
+  }
+  ActionsManagerComponent "{416D461EC446DF1C}" {
+   ActionContexts {
+    UserActionContext "{8F8B10D4608DACFF}" {
+     ContextName "LF_SupplyDepot"
+     Position PointInfo "{1E0A8769C34B1290}" {
+      Offset 0 0.5 0
+     }
+     Radius 2.5
+    }
+   }
+   additionalActions {
+    LF_SupplyRunTakeAction "{3F6A0165C4A6E8B7}" {
+     ParentContextList {
+      "LF_SupplyDepot"
+     }
+     UIInfo UIInfo "{06C1EF1AAC322E4C}" {
+      Name "#LF-SupplyRun_Take"
+     }
+     Duration 1
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
+   ID "BBF4467C15E0E9FF"
+   coords -0.3 0.15 -0.25
+  }
+  GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
+   ID "4404D8091FAB26C6"
+   coords 0.3 0.15 -0.25
+  }
+  GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
+   ID "C4CCC008D72E66D3"
+   coords -0.3 0.15 0.3
+  }
+  GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
+   ID "D2F3AA8399F56CB2"
+   coords 0.3 0.15 0.3
+  }
+ }
+}

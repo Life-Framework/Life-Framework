@@ -15,6 +15,13 @@ GenericEntity : "{8594DC1E8A135607}Prefabs/Processor/ItemProcessor_Base.et" {
     }
    }
    additionalActions {
+    LF_SackFillAction "{C144B565F18C7EA2}" {
+     ParentContextList {
+      "default"
+     }
+     m_SackPrefab "{714A78DDE4D2E0C2}Prefabs/Items/Haul/LF_IronBarCrate.et"
+     m_fGroundRadius 4
+    }
     LF_ProcessAction "{598F21A877BE6DEE}" {
      ParentContextList {
       "default"

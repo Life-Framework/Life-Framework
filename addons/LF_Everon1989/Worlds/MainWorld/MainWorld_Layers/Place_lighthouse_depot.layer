@@ -1,0 +1,12 @@
+GenericEntity Fit_lighthouse_depot_depot_pallet : "{FAECFB5101428A56}Prefabs/Jobs/LF_SupplyDepot.et" {
+ coords 4915 28.594 11728
+}
+GenericEntity Fit_lighthouse_depot_depot_board : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "supply_depot"
+  }
+ }
+ coords 4917.4 28.594 11728.6
+ angleY 180
+}

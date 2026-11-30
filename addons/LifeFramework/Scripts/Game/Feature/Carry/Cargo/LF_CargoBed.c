@@ -64,6 +64,26 @@ class LF_CargoBed
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The bed row \p item loads as, or -1. The bed keeps only the kind and gives the row's prefab back, so a filled
+	//! chain good of another prefab (a crate of iron bars on the `crate` row) would come back empty: the bed does not
+	//! take it, the trunk does (#5397 review).
+	static int KindIndexOf(IEntity item)
+	{
+		LF_ShoulderCarryComponent profile = LF_Component<LF_ShoulderCarryComponent>.Find(item);
+		if (!profile)
+			return -1;
+
+		int index = KindIndex(profile.GetKind());
+		if (index < 0 || !LF_HaulSack.IsSack(item))
+			return index;
+
+		if (!LF_Utils.SamePrefab(Kinds()[index].m_ItemPrefab, LF_Utils.GetPrefabName(item)))
+			return -1;
+
+		return index;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The index of a kind, or -1.
 	static int KindIndex(string kind)
 	{
