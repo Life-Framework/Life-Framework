@@ -153,3 +153,31 @@ GenericEntity Fit_stillbarn_1_barn_fill_c : "{48C71AB2F68AE20A}Prefabs/Props/Lig
  coords 5359.866 23 9900.439
  angleY 107
 }
+GenericEntity Fit_stillbarn_1_still_bed_kettle : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
+ components {
+  LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
+   m_sSoundProject "{E689DE34BB40B25D}Sounds/Ambience/Hideouts/Atmosphere_HideoutKettle.acp"
+   m_fRadius 20
+   m_fHourFrom 6
+   m_fHourTo 22
+   m_sGroup "hideout_still_kettle"
+   m_iPriority 1
+  }
+ }
+ coords 5358.08 20.6 9899.73
+ angleY 107
+}
+GenericEntity Fit_stillbarn_1_still_bed_radio : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
+ components {
+  LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
+   m_sSoundProject "{D34AE1E6B360C56E}Sounds/Ambience/Hideouts/Atmosphere_HideoutStillRadio.acp"
+   m_fRadius 24
+   m_fHourFrom 8
+   m_fHourTo 23
+   m_sGroup "hideout_still_radio"
+   m_iPriority 1
+  }
+ }
+ coords 5362.863 20.6 9905.796
+ angleY 107
+}

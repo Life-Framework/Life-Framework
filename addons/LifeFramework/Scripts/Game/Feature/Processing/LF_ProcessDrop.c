@@ -11,6 +11,53 @@ class LF_ProcessDrop
 	// lf-fixed: geometry guard against a zero-length direction, not a gameplay tunable
 	static const float NO_SIDE_M = 0.05;
 
+	//! Server: the goods machines dropped this session, so "Pack a crate" (#5397) takes a station's own output and
+	//! never a store shelf's stock or a placed prop. Pruned of gone entities when it grows past PRUNE_AT.
+	protected static ref set<EntityID> s_Drops;
+	// lf-fixed: bookkeeping bound, not a gameplay tunable
+	protected static const int PRUNE_AT = 512;
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: records \p item as a machine's drop.
+	static void Mark(IEntity item)
+	{
+		if (!item || !Replication.IsServer())
+			return;
+
+		if (!s_Drops)
+			s_Drops = new set<EntityID>();
+		if (s_Drops.Count() >= PRUNE_AT)
+			Prune();
+		s_Drops.Insert(item.GetID());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return Whether \p item is a machine's drop (server only; false on a client).
+	static bool IsDrop(IEntity item)
+	{
+		return item && s_Drops && s_Drops.Contains(item.GetID());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void Prune()
+	{
+		set<EntityID> kept = new set<EntityID>();
+		BaseWorld world = GetGame().GetWorld();
+		foreach (EntityID id : s_Drops)
+		{
+			if (world && world.FindEntityByID(id))
+				kept.Insert(id);
+		}
+
+		s_Drops = kept;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void ResetStatics()
+	{
+		s_Drops = null;
+	}
+
 	//------------------------------------------------------------------------------------------------
 	//! \return The drop point for a machine at \p machineOrigin worked by a user at \p userOrigin: the
 	//! horizontal length of \p offset from the machine toward the user, at the offset's height. \p fallback
@@ -48,5 +95,20 @@ class LF_ProcessDrop
 			return local;
 
 		return Point(machine.GetOrigin(), user.GetOrigin(), offset, local);
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! World-end reset of LF_ProcessDrop's statics (LF_StaticReset finds it by reflection).
+class LF_ProcessDrop_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_ProcessDrop";
+	}
+
+	override void Apply()
+	{
+		LF_ProcessDrop.ResetStatics();
 	}
 }

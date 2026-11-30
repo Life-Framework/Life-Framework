@@ -18,6 +18,13 @@ GenericEntity : "{8594DC1E8A135607}Prefabs/Processor/ItemProcessor_Base.et" {
     }
    }
    additionalActions {
+    LF_SackFillAction "{56C6F9C438245AA0}" {
+     ParentContextList {
+      "default"
+     }
+     m_SackPrefab "{A5006012B5EE7C78}Prefabs/Items/Haul/LF_JuiceCrate.et"
+     m_fGroundRadius 4
+    }
     LF_ProcessAction "{598F21A877BE6DEE}" {
      UIInfo UIInfo "{59947AF4A11A18DC}" {
       Name "Make 1 apple juice with 3 apples"

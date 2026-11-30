@@ -1,0 +1,10 @@
+// Source of the `lighthouse-drop` kit (#5301, WW-20 of #5216): a lighthouse's drop spot by the keeper's cottage (#5299): a pallet with a crate stack and the Hand-in row, and a small board saying what the keeper wants.
+// Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned). The pallet's place id is `lighthouse_` plus the slot id (the kit's config row), the site id the pack's LF_SupplyRun_Everon1989.conf lists.
+// No world coordinates.
+GenericEntity Drop_Pallet : "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et" {
+ coords 0 0 0
+}
+GenericEntity Drop_Board : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ coords 2.2 0 0.4
+ angleY 180
+}

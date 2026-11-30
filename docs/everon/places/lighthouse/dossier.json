@@ -1,0 +1,1077 @@
+{
+  "schema": 1,
+  "place": {
+    "name": "Lighthouse supply run",
+    "key": null,
+    "kind": null,
+    "source": "hand-picked",
+    "slug": "lighthouse",
+    "x": 6483,
+    "y": null,
+    "z": 9656
+  },
+  "radius": 5000,
+  "generated": {
+    "at": "2026-11-30",
+    "tool": "tools\\cli scout",
+    "command": "tools\\cli scout 5216,12120 --radius 100 --quick --slug airfield-pulloff --out docs/everon/places/prison-break/airfield-pulloff ; tools\\cli scout 6083,9970 --radius 100 --quick --slug powerplant-pulloff --out docs/everon/places/prison-break/powerplant-pulloff ; tools\\cli scout 5475,9321 --radius 100 --quick --slug stillbarn-track --out docs/everon/places/prison-break/stillbarn-track ; tools\\cli scout 5316,8509 --radius 100 --quick --slug highstone-pulloff --out docs/everon/places/prison-break/highstone-pulloff ; tools\\cli scout 4463,9040 --radius 100 --quick --slug meaux-farm-track --out docs/everon/places/prison-break/meaux-farm-track ; tools\\cli scout 4186,9791 --radius 100 --quick --slug crabapple-ramp --out docs/everon/places/prison-break/crabapple-ramp",
+    "view": 60,
+    "gameBuild": "Arma Reforger build 26639613 (installed 2026-11-27)",
+    "world": "Worlds/CoreOnEveron/CoreOnEveron.ent"
+  },
+  "note": "Merged from the four lighthouse scouts (docs/everon/places/lighthouse-<slot>) and a hand-added 12 x 12 m plot (depot-p10) on the lawn south-east of the airfield apron for the depot; each plot id carries its slot as a prefix. Nothing here is surveyed again: refresh the scouts, not this file.",
+  "nearbyPlaces": [],
+  "summary": {
+    "buildings": 0,
+    "byType": {},
+    "civic": 0,
+    "homes": 0,
+    "ruins": 0,
+    "enterable": 0,
+    "entrances": 0,
+    "doors": 0,
+    "props": 0,
+    "trees": 0,
+    "roads": 0,
+    "junctions": 0,
+    "freePlots": 28,
+    "waterBodies": 0,
+    "walls": 0,
+    "otherEntities": 0,
+    "portPieces": 0
+  },
+  "roads": [],
+  "junctions": [],
+  "buildings": [],
+  "props": [],
+  "sites": [
+    {
+      "id": "airfield-pulloff",
+      "name": "Airfield pull-off",
+      "kind": "pull-off",
+      "x": 5216,
+      "z": 12120,
+      "ground": 1.7,
+      "distanceFromJail": 1520,
+      "bearingFromJail": 26,
+      "direction": "NNE",
+      "plot": "airfield-pulloff-p3",
+      "nearbyPlaces": [
+        {
+          "name": "Helmsman's Sip",
+          "kind": "natural",
+          "distance": 293,
+          "direction": "N"
+        },
+        {
+          "name": "Northern Shoals",
+          "kind": "aquatic",
+          "distance": 324,
+          "direction": "E"
+        },
+        {
+          "name": "military site",
+          "kind": "urban",
+          "distance": 345,
+          "direction": "SW"
+        },
+        {
+          "name": "Airport",
+          "kind": "other",
+          "distance": 458,
+          "direction": "SW"
+        }
+      ],
+      "roads": [
+        {
+          "id": "r02",
+          "runs": "N-S",
+          "length": 226.1
+        }
+      ],
+      "terrain": [
+        "ground 0 to 19.6 m (19.6 m of relief) within 100 m; mean 4.6 m",
+        "33% of the ground is under 3 degrees, 27% 3 to 8, 10% over 15",
+        "overall the ground falls 5.1 degrees toward the E",
+        "steepest ground 24.4 degrees at 5146, 12090",
+        "open water (the sea or a lake) is 53.9 m away to the E (15% of the circle is water)"
+      ],
+      "dossier": "airfield-pulloff/dossier.md"
+    },
+    {
+      "id": "powerplant-pulloff",
+      "name": "Power plant pull-off",
+      "kind": "pull-off",
+      "x": 6083,
+      "z": 9970,
+      "ground": 1.4,
+      "distanceFromJail": 1715,
+      "bearingFromJail": 117,
+      "direction": "ESE",
+      "plot": "powerplant-pulloff-p5",
+      "nearbyPlaces": [
+        {
+          "name": "power plant",
+          "kind": "urban",
+          "distance": 359,
+          "direction": "SW"
+        },
+        {
+          "name": "Kermovan",
+          "kind": "urban",
+          "distance": 418,
+          "direction": "SE"
+        },
+        {
+          "name": "Lighthouse",
+          "kind": "other",
+          "distance": 509,
+          "direction": "SE"
+        },
+        {
+          "name": "Tyrone Bay",
+          "kind": "aquatic",
+          "distance": 676,
+          "direction": "S"
+        },
+        {
+          "name": "Boulder Cape",
+          "kind": "natural",
+          "distance": 698,
+          "direction": "SE"
+        }
+      ],
+      "roads": [
+        {
+          "id": "r01",
+          "runs": "E-W",
+          "length": 225.9
+        },
+        {
+          "id": "r03",
+          "runs": "N-S",
+          "length": 86.7
+        },
+        {
+          "id": "r04",
+          "runs": "N-S",
+          "length": 72.3
+        },
+        {
+          "id": "r05",
+          "runs": "NW-SE",
+          "length": 33.5
+        }
+      ],
+      "terrain": [
+        "ground 0 to 13.5 m (13.5 m of relief) within 100 m; mean 5.6 m",
+        "20% of the ground is under 3 degrees, 55% 3 to 8, 8% over 15",
+        "overall the ground falls 4.1 degrees toward the N",
+        "steepest ground 34.1 degrees at 6098, 9945",
+        "open water (the sea or a lake) is 25.5 m away to the N (24% of the circle is water)"
+      ],
+      "dossier": "powerplant-pulloff/dossier.md"
+    },
+    {
+      "id": "stillbarn-track",
+      "name": "Still barn track",
+      "kind": "farm track",
+      "x": 5475,
+      "z": 9321,
+      "ground": 36.6,
+      "distanceFromJail": 1700,
+      "bearingFromJail": 147,
+      "direction": "SSE",
+      "plot": "stillbarn-track-p7",
+      "nearbyPlaces": [
+        {
+          "name": "Lacan's Head",
+          "kind": "natural",
+          "distance": 214,
+          "direction": "SE"
+        },
+        {
+          "name": "power plant",
+          "kind": "urban",
+          "distance": 538,
+          "direction": "NE"
+        },
+        {
+          "name": "Tyrone",
+          "kind": "other",
+          "distance": 593,
+          "direction": "SW"
+        },
+        {
+          "name": "Étoupe",
+          "kind": "urban",
+          "distance": 661,
+          "direction": "N"
+        }
+      ],
+      "roads": [
+        {
+          "id": "r02",
+          "runs": "E-W",
+          "length": 152.9
+        },
+        {
+          "id": "r03",
+          "runs": "N-S",
+          "length": 85.4
+        },
+        {
+          "id": "r04",
+          "runs": "NW-SE",
+          "length": 234.3
+        }
+      ],
+      "terrain": [
+        "ground 27.6 to 45.9 m (18.3 m of relief) within 100 m; mean 34.7 m",
+        "23% of the ground is under 3 degrees, 42% 3 to 8, 1% over 15",
+        "overall the ground falls 4.3 degrees toward the W",
+        "steepest ground 23 degrees at 5560, 9361"
+      ],
+      "dossier": "stillbarn-track/dossier.md"
+    },
+    {
+      "id": "highstone-pulloff",
+      "name": "Highstone pull-off",
+      "kind": "pull-off",
+      "x": 5316,
+      "z": 8509,
+      "ground": 30,
+      "distanceFromJail": 2367,
+      "bearingFromJail": 161,
+      "direction": "SSE",
+      "plot": "highstone-pulloff-p1",
+      "nearbyPlaces": [
+        {
+          "name": "HIGHSTONE",
+          "kind": "natural",
+          "distance": 304,
+          "direction": "W"
+        },
+        {
+          "name": "TYRONE RIDGE",
+          "kind": "natural",
+          "distance": 441,
+          "direction": "W"
+        },
+        {
+          "name": "Raccoon Rock",
+          "kind": "natural",
+          "distance": 625,
+          "direction": "SW"
+        },
+        {
+          "name": "Gorey",
+          "kind": "urban",
+          "distance": 632,
+          "direction": "SW"
+        }
+      ],
+      "roads": [
+        {
+          "id": "r02",
+          "runs": "NW-SE",
+          "length": 250.9
+        },
+        {
+          "id": "r05",
+          "runs": "NE-SW",
+          "length": 12.3
+        }
+      ],
+      "terrain": [
+        "ground 11.1 to 53.2 m (42.2 m of relief) within 100 m; mean 29.7 m",
+        "1% of the ground is under 3 degrees, 16% 3 to 8, 25% over 15",
+        "overall the ground falls 11.4 degrees toward the E",
+        "steepest ground 28 degrees at 5261, 8579"
+      ],
+      "dossier": "highstone-pulloff/dossier.md"
+    },
+    {
+      "id": "meaux-farm-track",
+      "name": "Meaux farm track",
+      "kind": "farm track",
+      "x": 4463,
+      "z": 9040,
+      "ground": 31.8,
+      "distanceFromJail": 1714,
+      "bearingFromJail": 183,
+      "direction": "S",
+      "plot": "meaux-farm-track-p4",
+      "nearbyPlaces": [
+        {
+          "name": "Meaux",
+          "kind": "other",
+          "distance": 432,
+          "direction": "N"
+        },
+        {
+          "name": "Tyrone",
+          "kind": "other",
+          "distance": 468,
+          "direction": "E"
+        },
+        {
+          "name": "harbor",
+          "kind": "urban",
+          "distance": 510,
+          "direction": "N"
+        },
+        {
+          "name": "TYRONE RIDGE",
+          "kind": "natural",
+          "distance": 621,
+          "direction": "SE"
+        },
+        {
+          "name": "Crabapple Bay",
+          "kind": "aquatic",
+          "distance": 659,
+          "direction": "NW"
+        }
+      ],
+      "roads": [
+        {
+          "id": "r02",
+          "runs": "N-S",
+          "length": 255.8
+        },
+        {
+          "id": "r04",
+          "runs": "NE-SW",
+          "length": 27.5
+        }
+      ],
+      "terrain": [
+        "ground 20.5 to 47.9 m (27.4 m of relief) within 100 m; mean 33.1 m",
+        "3% of the ground is under 3 degrees, 40% 3 to 8, 2% over 15",
+        "overall the ground falls 6.8 degrees toward the N",
+        "steepest ground 26.1 degrees at 4398, 9115"
+      ],
+      "dossier": "meaux-farm-track/dossier.md"
+    },
+    {
+      "id": "crabapple-ramp",
+      "name": "Crabapple ramp",
+      "kind": "ramp",
+      "x": 4186,
+      "z": 9791,
+      "ground": 5.7,
+      "distanceFromJail": 1029,
+      "bearingFromJail": 201,
+      "direction": "SSW",
+      "plot": "crabapple-ramp-p2",
+      "nearbyPlaces": [
+        {
+          "name": "Crabapple Bay",
+          "kind": "aquatic",
+          "distance": 279,
+          "direction": "SW"
+        },
+        {
+          "name": "harbor",
+          "kind": "urban",
+          "distance": 292,
+          "direction": "SE"
+        },
+        {
+          "name": "power plant",
+          "kind": "other",
+          "distance": 350,
+          "direction": "NE"
+        },
+        {
+          "name": "Meaux",
+          "kind": "other",
+          "distance": 465,
+          "direction": "SE"
+        },
+        {
+          "name": "Coalman's Brow",
+          "kind": "natural",
+          "distance": 578,
+          "direction": "N"
+        }
+      ],
+      "roads": [
+        {
+          "id": "r01",
+          "runs": "NE-SW",
+          "length": 20.8
+        },
+        {
+          "id": "r02",
+          "runs": "E-W",
+          "length": 218.7
+        },
+        {
+          "id": "r03",
+          "runs": "E-W",
+          "length": 229.8
+        }
+      ],
+      "terrain": [
+        "ground 0 to 17.6 m (17.6 m of relief) within 100 m; mean 5.7 m",
+        "16% of the ground is under 3 degrees, 43% 3 to 8, 8% over 15",
+        "overall the ground falls 5.3 degrees toward the SW",
+        "steepest ground 24.4 degrees at 4186, 9781",
+        "open water (the sea or a lake) is 50.2 m away to the S (26% of the circle is water)"
+      ],
+      "dossier": "crabapple-ramp/dossier.md"
+    }
+  ],
+  "freePlots": {
+    "plots": [
+      {
+        "id": "west-p1",
+        "x": 3920,
+        "z": 10771,
+        "width": 14,
+        "depth": 20,
+        "area": 280,
+        "ground": {
+          "min": 6.2,
+          "max": 7.6
+        },
+        "nearestRoad": {
+          "name": "NW-SE road r01",
+          "distance": 12.1
+        },
+        "nearestBuilding": {
+          "id": "b01",
+          "type": "garage",
+          "stem": "Workshop_02_grey",
+          "distance": 15
+        },
+        "distance": 2.2
+      },
+      {
+        "id": "west-p2",
+        "x": 3992,
+        "z": 10708,
+        "width": 10,
+        "depth": 10,
+        "area": 100,
+        "ground": {
+          "min": 1.9,
+          "max": 3
+        },
+        "nearestRoad": {
+          "name": "NW-SE road r02",
+          "distance": 10.3
+        },
+        "nearestBuilding": {
+          "id": "b01",
+          "type": "garage",
+          "stem": "Workshop_02_grey",
+          "distance": 70.7
+        },
+        "distance": 93.6
+      },
+      {
+        "id": "west-p3",
+        "x": 3984,
+        "z": 10742,
+        "width": 10,
+        "depth": 10,
+        "area": 100,
+        "ground": {
+          "min": -0.2,
+          "max": 1.4
+        },
+        "nearestRoad": {
+          "name": "NW-SE road r02",
+          "distance": 9.4
+        },
+        "nearestBuilding": {
+          "id": "b01",
+          "type": "garage",
+          "stem": "Workshop_02_grey",
+          "distance": 41.8
+        },
+        "distance": 68.5
+      },
+      {
+        "id": "north-p1",
+        "x": 6425,
+        "z": 9667,
+        "width": 48,
+        "depth": 50,
+        "area": 2400,
+        "ground": {
+          "min": 7.9,
+          "max": 12.1
+        },
+        "nearestRoad": {
+          "name": "E-W road r06",
+          "distance": 32.2
+        },
+        "nearestBuilding": {
+          "id": "b07",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 31.6
+        },
+        "distance": 59
+      },
+      {
+        "id": "north-p2",
+        "x": 6524,
+        "z": 9601,
+        "width": 46,
+        "depth": 46,
+        "area": 2116,
+        "ground": {
+          "min": 0.6,
+          "max": 4.1
+        },
+        "nearestRoad": {
+          "name": "E-W road r02",
+          "distance": 40.2
+        },
+        "nearestBuilding": {
+          "id": "b02",
+          "type": "ruin",
+          "stem": "HouseRuin_01_Wall",
+          "distance": 83
+        },
+        "distance": 68.6
+      },
+      {
+        "id": "north-p3",
+        "x": 6476,
+        "z": 9707,
+        "width": 30,
+        "depth": 42,
+        "area": 1260,
+        "ground": {
+          "min": 7,
+          "max": 10.6
+        },
+        "nearestRoad": {
+          "name": "NW-SE road r01",
+          "distance": 27.4
+        },
+        "nearestBuilding": {
+          "id": "b07",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 94
+        },
+        "distance": 51.5
+      },
+      {
+        "id": "north-p4",
+        "x": 6436,
+        "z": 9624,
+        "width": 90,
+        "depth": 12,
+        "area": 1080,
+        "ground": {
+          "min": 5.9,
+          "max": 9.4
+        },
+        "nearestRoad": {
+          "name": "E-W road r06",
+          "distance": 12
+        },
+        "nearestBuilding": {
+          "id": "b01",
+          "type": "ruin",
+          "stem": "HouseRuin_01_Corner",
+          "distance": 6.6
+        },
+        "distance": 56.9
+      },
+      {
+        "id": "north-p5",
+        "x": 6480,
+        "z": 9582,
+        "width": 38,
+        "depth": 24,
+        "area": 912,
+        "ground": {
+          "min": 0.6,
+          "max": 1.7
+        },
+        "nearestRoad": {
+          "name": "E-W road r02",
+          "distance": 18.3
+        },
+        "nearestBuilding": {
+          "id": "b02",
+          "type": "ruin",
+          "stem": "HouseRuin_01_Wall",
+          "distance": 42.8
+        },
+        "distance": 74.1
+      },
+      {
+        "id": "north-p6",
+        "x": 6445,
+        "z": 9723,
+        "width": 28,
+        "depth": 22,
+        "area": 616,
+        "ground": {
+          "min": 9.7,
+          "max": 12.9
+        },
+        "nearestRoad": {
+          "name": "NW-SE road r01",
+          "distance": 20.3
+        },
+        "nearestBuilding": {
+          "id": "b07",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 80.2
+        },
+        "distance": 77
+      },
+      {
+        "id": "north-p7",
+        "x": 6489,
+        "z": 9672,
+        "width": 24,
+        "depth": 24,
+        "area": 576,
+        "ground": {
+          "min": 9.1,
+          "max": 11.3
+        },
+        "nearestRoad": {
+          "name": "E-W road r04",
+          "distance": 17.2
+        },
+        "nearestBuilding": {
+          "id": "b01",
+          "type": "ruin",
+          "stem": "HouseRuin_01_Corner",
+          "distance": 76.8
+        },
+        "distance": 17.1
+      },
+      {
+        "id": "north-p8",
+        "x": 6543,
+        "z": 9663,
+        "width": 24,
+        "depth": 22,
+        "area": 528,
+        "ground": {
+          "min": 4.6,
+          "max": 8.2
+        },
+        "nearestRoad": {
+          "name": "E-W road r04",
+          "distance": 16.9
+        },
+        "nearestBuilding": {
+          "id": "b02",
+          "type": "ruin",
+          "stem": "HouseRuin_01_Wall",
+          "distance": 114.2
+        },
+        "distance": 60.4
+      },
+      {
+        "id": "south-p1",
+        "x": 6067,
+        "z": 3418,
+        "width": 90,
+        "depth": 44,
+        "area": 3960,
+        "ground": {
+          "min": -0.3,
+          "max": 5.4
+        },
+        "nearestRoad": {
+          "name": "NW-SE road r02",
+          "distance": 44.4
+        },
+        "nearestBuilding": {
+          "id": "b02",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 55.1
+        },
+        "distance": 38.3
+      },
+      {
+        "id": "south-p2",
+        "x": 6035,
+        "z": 3342,
+        "width": 114,
+        "depth": 16,
+        "area": 1824,
+        "ground": {
+          "min": -0.2,
+          "max": 2.9
+        },
+        "nearestRoad": {
+          "name": "NW-SE road r02",
+          "distance": 35.7
+        },
+        "nearestBuilding": {
+          "id": "b07",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 35.1
+        },
+        "distance": 44.3
+      },
+      {
+        "id": "south-p3",
+        "x": 6004,
+        "z": 3434,
+        "width": 32,
+        "depth": 48,
+        "area": 1536,
+        "ground": {
+          "min": 0.7,
+          "max": 5.4
+        },
+        "nearestRoad": {
+          "name": "E-W road r01",
+          "distance": 30.8
+        },
+        "nearestBuilding": {
+          "id": "b23",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 32.5
+        },
+        "distance": 72.1
+      },
+      {
+        "id": "south-p4",
+        "x": 6095,
+        "z": 3381,
+        "width": 42,
+        "depth": 26,
+        "area": 1092,
+        "ground": {
+          "min": 1.7,
+          "max": 4.7
+        },
+        "nearestRoad": {
+          "name": "NW-SE road r02",
+          "distance": 23.8
+        },
+        "nearestBuilding": {
+          "id": "b02",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 75.5
+        },
+        "distance": 41
+      },
+      {
+        "id": "south-p5",
+        "x": 6042,
+        "z": 3451,
+        "width": 40,
+        "depth": 18,
+        "area": 720,
+        "ground": {
+          "min": -0.1,
+          "max": 1.4
+        },
+        "nearestRoad": {
+          "name": "E-W road r01",
+          "distance": 62
+        },
+        "nearestBuilding": {
+          "id": "b18",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 64.4
+        },
+        "distance": 70
+      },
+      {
+        "id": "south-p6",
+        "x": 5965,
+        "z": 3373,
+        "width": 14,
+        "depth": 42,
+        "area": 588,
+        "ground": {
+          "min": 0.4,
+          "max": 1.3
+        },
+        "nearestRoad": {
+          "name": "E-W road r01",
+          "distance": 38.8
+        },
+        "nearestBuilding": {
+          "id": "b30",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 20.4
+        },
+        "distance": 89.5
+      },
+      {
+        "id": "south-p7",
+        "x": 5995,
+        "z": 3326,
+        "width": 34,
+        "depth": 12,
+        "area": 408,
+        "ground": {
+          "min": -0.1,
+          "max": 1.1
+        },
+        "nearestRoad": {
+          "name": "E-W road r01",
+          "distance": 70.7
+        },
+        "nearestBuilding": {
+          "id": "b15",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 40.9
+        },
+        "distance": 81.3
+      },
+      {
+        "id": "south-p8",
+        "x": 6061,
+        "z": 3386,
+        "width": 22,
+        "depth": 16,
+        "area": 352,
+        "ground": {
+          "min": 4.4,
+          "max": 4.8
+        },
+        "nearestRoad": {
+          "name": "NW-SE road r02",
+          "distance": 14.8
+        },
+        "nearestBuilding": {
+          "id": "b02",
+          "type": "ruin",
+          "stem": "HouseRuin_01_BrickPile_Big",
+          "distance": 41.2
+        },
+        "distance": 8.1
+      },
+      {
+        "id": "east-p1",
+        "x": 11403,
+        "z": 11260,
+        "width": 66,
+        "depth": 42,
+        "area": 2772,
+        "ground": {
+          "min": 62.2,
+          "max": 64.3
+        },
+        "nearestRoad": {
+          "name": "N-S road r01",
+          "distance": 42.2
+        },
+        "nearestBuilding": {
+          "id": "b02",
+          "type": "house",
+          "stem": "House_Village_E_1I01",
+          "distance": 44.9
+        },
+        "distance": 67.1
+      },
+      {
+        "id": "east-p2",
+        "x": 11375,
+        "z": 11122,
+        "width": 74,
+        "depth": 34,
+        "area": 2516,
+        "ground": {
+          "min": 59,
+          "max": 64.7
+        },
+        "nearestRoad": {
+          "name": "NE-SW road r03",
+          "distance": 59.1
+        },
+        "nearestBuilding": {
+          "id": "b01",
+          "type": "shed",
+          "stem": "Shed_01",
+          "distance": 73.4
+        },
+        "distance": 75.2
+      },
+      {
+        "id": "east-p3",
+        "x": 11294,
+        "z": 11197,
+        "width": 20,
+        "depth": 64,
+        "area": 1280,
+        "ground": {
+          "min": 59.5,
+          "max": 63.5
+        },
+        "nearestRoad": {
+          "name": "NE-SW road r03",
+          "distance": 35
+        },
+        "nearestBuilding": {
+          "id": "b05",
+          "type": "shed",
+          "stem": "Shed_03",
+          "distance": 11.4
+        },
+        "distance": 86
+      },
+      {
+        "id": "east-p4",
+        "x": 11385,
+        "z": 11183,
+        "width": 94,
+        "depth": 12,
+        "area": 1128,
+        "ground": {
+          "min": 65.6,
+          "max": 69.4
+        },
+        "nearestRoad": {
+          "name": "N-S road r01",
+          "distance": 51.8
+        },
+        "nearestBuilding": {
+          "id": "b01",
+          "type": "shed",
+          "stem": "Shed_01",
+          "distance": 12.8
+        },
+        "distance": 14.9
+      },
+      {
+        "id": "east-p5",
+        "x": 11335,
+        "z": 11262,
+        "width": 34,
+        "depth": 30,
+        "area": 1020,
+        "ground": {
+          "min": 59.3,
+          "max": 62.2
+        },
+        "nearestRoad": {
+          "name": "E-W road r04",
+          "distance": 20.8
+        },
+        "nearestBuilding": {
+          "id": "b03",
+          "type": "farmhouse",
+          "stem": "FarmHouse_E_1L01",
+          "distance": 25
+        },
+        "distance": 79.1
+      },
+      {
+        "id": "east-p6",
+        "x": 11460,
+        "z": 11202,
+        "width": 36,
+        "depth": 26,
+        "area": 936,
+        "ground": {
+          "min": 63.5,
+          "max": 66
+        },
+        "nearestRoad": {
+          "name": "N-S road r01",
+          "distance": 106.7
+        },
+        "nearestBuilding": {
+          "id": "b02",
+          "type": "house",
+          "stem": "House_Village_E_1I01",
+          "distance": 66
+        },
+        "distance": 80.2
+      },
+      {
+        "id": "east-p7",
+        "x": 11449,
+        "z": 11242,
+        "width": 22,
+        "depth": 34,
+        "area": 748,
+        "ground": {
+          "min": 62.5,
+          "max": 63.7
+        },
+        "nearestRoad": {
+          "name": "N-S road r01",
+          "distance": 88.4
+        },
+        "nearestBuilding": {
+          "id": "b02",
+          "type": "house",
+          "stem": "House_Village_E_1I01",
+          "distance": 61.7
+        },
+        "distance": 82.4
+      },
+      {
+        "id": "east-p8",
+        "x": 11392,
+        "z": 11167,
+        "width": 40,
+        "depth": 16,
+        "area": 640,
+        "ground": {
+          "min": 67.7,
+          "max": 69.4
+        },
+        "nearestRoad": {
+          "name": "NE-SW road r03",
+          "distance": 67.2
+        },
+        "nearestBuilding": {
+          "id": "b01",
+          "type": "shed",
+          "stem": "Shed_01",
+          "distance": 30.2
+        },
+        "distance": 32.3
+      },
+      {
+        "id": "depot-p10",
+        "x": 4915,
+        "z": 11728,
+        "width": 12,
+        "depth": 12,
+        "area": 144,
+        "ground": {
+          "min": 28.5,
+          "max": 28.7
+        },
+        "nearestRoad": {
+          "name": "apron taxiway (not a surveyed road)",
+          "distance": 12
+        },
+        "nearestBuilding": {
+          "id": "b02",
+          "type": "airport",
+          "stem": "Hangar_01",
+          "distance": 25
+        },
+        "distance": 0,
+        "handAdded": true
+      }
+    ]
+  },
+  "pictures": []
+}

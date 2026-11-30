@@ -13,6 +13,13 @@ GenericEntity : "{8594DC1E8A135607}Prefabs/Processor/ItemProcessor_Base.et" {
     }
    }
    additionalActions {
+    LF_SackFillAction "{A569DA26D1E25122}" {
+     ParentContextList {
+      "default"
+     }
+     m_SackPrefab "{FD97763E5E2FA8D9}Prefabs/Items/Haul/LF_PlankCrate.et"
+     m_fGroundRadius 4
+    }
     LF_ProcessAction "{598F21A877BE6DEE}" {
      UIInfo UIInfo "{5A5EE24316053903}" {
       Name "Saw logs into planks"

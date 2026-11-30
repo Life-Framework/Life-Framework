@@ -278,17 +278,14 @@ class LF_TraderSale
 	//! shrinks by `accepted`. \return false when the item could not be reduced.
 	protected static bool TakeUnits(SCR_InventoryStorageManagerComponent inventory, IEntity item, int accepted, int total)
 	{
-		// A sack sold in part (a "Sell 1" row, a premium purse that takes 6 of 10) opens: the rest stays with the
-		// seller as loose pieces (#5397).
+		// A sack or crate sold in part (a "Sell 1" row, a premium purse that takes 6 of 10) opens: the rest stays with
+		// the seller as loose pieces (#5397). When they do not fit, the load stays closed and the sale is undone.
 		if (LF_HaulSack.IsSack(item))
 		{
-			ResourceName content = LF_HaulSack.ContentOf(item);
-			if (!inventory.TryDeleteItem(item))
-				return false;
-
+			int rest = 0;
 			if (accepted < total)
-				LF_InventoryUtils.AddAmount(inventory, content, total - accepted, true);
-			return true;
+				rest = total - accepted;
+			return LF_HaulSack.Unpack(inventory, item, rest);
 		}
 
 		if (accepted >= total)

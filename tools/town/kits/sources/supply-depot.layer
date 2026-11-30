@@ -1,0 +1,10 @@
+// Source of the `supply-depot` kit (#5301, WW-20 of #5216): the airfield depot where a hauler takes the lighthouse supply crate (#5299), dressed as grid cell slice-5301 shows it.
+// Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned). The depot is the pallet with four crates and the Take row; the board beside it says what the depot is.
+// No world coordinates.
+GenericEntity Depot_Pallet : "{FAECFB5101428A56}Prefabs/Jobs/LF_SupplyDepot.et" {
+ coords 0 0 0
+}
+GenericEntity Depot_Board : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ coords 2.4 0 0.6
+ angleY 180
+}
