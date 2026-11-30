@@ -36,6 +36,8 @@ class LF_PrisonBreakNotice
 	protected static ref LF_PrisonBreakNoticeSubscriber s_Subscriber;
 	//! Phases already told in the running break, `starter|phase|endsAt`.
 	protected static ref array<string> s_aTold;
+	//! The starter the escape call was filed for in the running break, "" before it.
+	protected static string s_sEscapeCaller;
 	//! Notices given, `uid|key|argument`.
 	protected static ref array<string> s_aSent;
 	//! Tests only: the connected players' keys (player id = index + 1); null uses the real players.
@@ -123,9 +125,18 @@ class LF_PrisonBreakNotice
 	{
 		Uninstall();
 		s_aTold = null;
+		s_sEscapeCaller = "";
 		s_aSent = null;
 		s_aTestConnected = null;
 		s_bQuiet = false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Who the running break's escape call was filed against ("" when none was). The jail door's breach
+	//! (LF_PrisonBreak.Start) files no jailbreak call of its own while this is set: one break, one call.
+	static string EscapeCaller()
+	{
+		return s_sEscapeCaller;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -163,6 +174,7 @@ class LF_PrisonBreakNotice
 		if (phase.m_iPhase == LF_EPrisonBreakPhase.NONE)
 		{
 			s_aTold = null;
+			s_sEscapeCaller = "";
 			return;
 		}
 
@@ -307,12 +319,17 @@ class LF_PrisonBreakNotice
 		if (LF_Jail.HasCell())
 			site = LF_Jail.GetCellOrigin();
 
-		LF_DispatchRecord record = LF_Dispatch.Report(starterUid, null, LF_WantedReports.OFFENCE_JAILBREAK, site, -1, false, LF_JailBreak.ALARM_KIND);
+		// The starter's body, when they are in the world, so the call describes what they wear.
+		LF_PlayerAccount found;
+		IEntity body = LF_PoliceUtils.FindPlayerEntityByUid(starterUid, found);
+		LF_DispatchRecord record = LF_Dispatch.Report(starterUid, body, LF_WantedReports.OFFENCE_JAILBREAK, site, -1, false, LF_JailBreak.ALARM_KIND);
 		if (!record)
 		{
 			LF_Debug.Error(FEATURE, string.Format("escape dispatch call for %1 was not logged", starterUid));
 			return;
 		}
+
+		s_sEscapeCaller = starterUid;
 
 		LF_Debug.Info(FEATURE, string.Format("escape notice: jail siren and dispatch call #%1 for the jailbreak", record.m_iSequence));
 	}
