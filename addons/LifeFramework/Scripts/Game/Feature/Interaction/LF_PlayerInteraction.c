@@ -68,6 +68,11 @@ class LF_PlayerInteraction
 	static const int GESTURE_HALT = 2;
 	static const int GESTURE_POINT = 1;
 	static const int GESTURE_MS = 2000;
+	//! How long the giver's machine waits after letting a held gadget go before it asks the server for the give.
+	static const int RELEASE_BEFORE_GIVE_MS = 300; // lf-fixed: network ordering slack, not a gameplay tunable
+	//! The server's second look at a gadget a remote giver still holds: every HELD_RETRY_MS, HELD_RETRIES times.
+	static const int HELD_RETRY_MS = 250; // lf-fixed: network ordering slack, not a gameplay tunable
+	static const int HELD_RETRIES = 8; // lf-fixed: bounds the wait for the giver's release to about 2 s
 	static const string SOUND_HANDOVER = "SOUND_PICK_UP";
 	protected static const string DIGITS = "0123456789";
 
@@ -502,6 +507,55 @@ class LF_PlayerInteraction
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Lets go of item when it is the gadget in character's left hand (no animation), so it rests in its storage
+	//! slot again. \return true when it was held and has been let go.
+	static bool ReleaseGadgetFromHand(IEntity character, IEntity item)
+	{
+		if (!IsGadgetInLeftHand(character, item))
+			return false;
+
+		ChimeraCharacter.Cast(character).GetCharacterController().RemoveGadgetFromHand(true);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return true when item is the gadget in character's left hand on this machine.
+	static bool IsGadgetInLeftHand(IEntity character, IEntity item)
+	{
+		ChimeraCharacter chimera = ChimeraCharacter.Cast(character);
+		if (!chimera || !item)
+			return false;
+
+		CharacterControllerComponent controller = chimera.GetCharacterController();
+		return controller && controller.GetAttachedGadgetAtLeftHandSlot() == item;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return true when this machine drives character (its hands follow this machine): an AI or the host's own
+	//! character on the server, never a remote player's.
+	static bool DrivesCharacter(IEntity character)
+	{
+		RplComponent rpl = LF_Component<RplComponent>.Find(character);
+		return !rpl || rpl.IsOwner();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a give that waited for the giver's machine to let the held gadget go, tried again.
+	static void RetryGiveItem(RplId user, RplId target, RplId item, int gestureId, int heldRetries)
+	{
+		IEntity giver = LF_NetworkUtils.FindEntityByRplId(user);
+		IEntity receiver = LF_NetworkUtils.FindEntityByRplId(target);
+		IEntity given = LF_NetworkUtils.FindEntityByRplId(item);
+		if (!giver || !receiver || !given)
+		{
+			LF_Debug.Info("Interaction", "give item dropped: the giver, the receiver or the item is gone");
+			return;
+		}
+
+		GiveItem(giver, receiver, given, gestureId, heldRetries);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: the inventory move behind "Give item": the item leaves user's inventory for target's deposit storage.
 	//! No reach or life check (GiveItem made them). Each manager moves only what is its own: the base game refuses
 	//! to put an item that lives in another character's hierarchy into a living character's inventory (SCR
@@ -532,6 +586,11 @@ class LF_PlayerInteraction
 			return false;
 		}
 
+		// The giver's machine let a held gadget go before it asked (GiveItem waits for that); a character the server
+		// drives lets go here.
+		if (DrivesCharacter(user) && ReleaseGadgetFromHand(user, item))
+			LF_Debug.Info("Interaction", string.Format("give item: player %1 still held the item; the server let it go", userId));
+
 		InventoryStorageSlot parentSlot = itemComponent.GetParentSlot();
 		BaseInventoryStorageComponent from;
 		if (parentSlot)
@@ -555,7 +614,10 @@ class LF_PlayerInteraction
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: moves item from user to target. The item must sit in user's own inventory.
-	static bool GiveItem(IEntity user, IEntity target, IEntity item, int gestureId)
+	//! A gadget still in a remote giver's hand is not moved: moved while held, it stayed in the giver's hand on every
+	//! client and never reached the receiver's client inventory (#5318). The giver's machine lets go before it asks;
+	//! when the ask outruns that, the server looks again heldRetries times, then refuses.
+	static bool GiveItem(IEntity user, IEntity target, IEntity item, int gestureId, int heldRetries = HELD_RETRIES)
 	{
 		if (!ServerAllows(user, target, "give item"))
 			return false;
@@ -565,6 +627,20 @@ class LF_PlayerInteraction
 		if (!item || item == user || LF_InventoryUtils.GetStorageHierachyRoot(item) != user)
 		{
 			LF_Debug.Warn("Interaction", string.Format("give item refused: player %1 does not carry that item", userId));
+			LF_NotificationManagerComponent.NotifyPlayer(userId, "#LF-Interact_Title", "#LF-Interact_NothingInHand", 3.0, LF_ENotificationType.WARNING);
+			return false;
+		}
+
+		if (!DrivesCharacter(user) && IsGadgetInLeftHand(user, item))
+		{
+			if (heldRetries > 0)
+			{
+				LF_Debug.Info("Interaction", string.Format("give item waits: player %1 still holds the item", userId));
+				GetGame().GetCallqueue().CallLater(RetryGiveItem, HELD_RETRY_MS, false, LF_NetworkUtils.GetRplId(user), LF_NetworkUtils.GetRplId(target), LF_NetworkUtils.GetRplId(item), gestureId, heldRetries - 1);
+				return true;
+			}
+
+			LF_Debug.Warn("Interaction", string.Format("give item refused: player %1 never let go of the item in hand", userId));
 			LF_NotificationManagerComponent.NotifyPlayer(userId, "#LF-Interact_Title", "#LF-Interact_NothingInHand", 3.0, LF_ENotificationType.WARNING);
 			return false;
 		}
