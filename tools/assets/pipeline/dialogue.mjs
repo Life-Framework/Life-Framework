@@ -62,7 +62,9 @@ export const lineVoice = (spec, line) => line?.voice || spec.voice;
 
 export function lineHash(voice, text) {
   if (piper.isPiper(voice)) return createHash("sha1").update(JSON.stringify([voice.engine, voice.id, voice.length_scale ?? 1, text])).digest("hex").slice(0, 16);
-  return createHash("sha1").update(JSON.stringify([voice.id, voice.model || eleven.DEFAULT_MODEL, voice.settings || null, text])).digest("hex").slice(0, 16);
+  const parts = [voice.id, voice.model || eleven.DEFAULT_MODEL, voice.settings || null, text];
+  if (voice.fx) parts.push(voice.fx); // only when set: every older line keeps its hash
+  return createHash("sha1").update(JSON.stringify(parts)).digest("hex").slice(0, 16);
 }
 
 // A stable 16-hex id for an object inside a generated file, so a rerun does not churn them.
@@ -103,6 +105,7 @@ export function voiceProblems(spec) {
   const out = [];
   if (!spec.voice?.id) out.push("voice.id is missing (docs/asset-pipeline/dialogue.md \"Voices\")");
   out.push(...piper.voiceProblems(spec.voice));
+  out.push(...fxProblems(spec.voice));
   for (const [lineId, line] of Object.entries(spec.lines || {})) if (line.voice) out.push(...lineVoiceProblems(lineId, line.voice));
   if (!(spec.budget_chars > 0 && spec.budget_chars <= MAX_BUDGET)) out.push(`budget_chars must be 1 to ${MAX_BUDGET}`);
   return out;
@@ -281,13 +284,39 @@ async function ffmpegPath() {
   return ff.path;
 }
 
-// mp3 from the service -> trimmed, loudness-normalised mono 44.1 kHz 16-bit wav.
-export function processAudio(ffmpeg, src, dst) {
+// Voice effects a spec may name in `voice.fx` (a station broadcaster is not a clean studio take, #5288). The effect
+// is baked into the wav; the game plays the file as it is. Part of the line's hash, so a new effect re-makes the line.
+export const FX = {
+  // A shortwave broadcast: a narrow band, a crushed bit depth, hiss and sparse crackle under the voice, a lead-in
+  // of static before the voice and a tail of it after, so a looped line never cuts to silence.
+  radio: {
+    lead_s: 1.2,
+    tail_s: 2.8,
+    chain: "highpass=f=420,lowpass=f=3100,acrusher=bits=9:mode=lin:aa=1:mix=0.4,acompressor=threshold=0.06:ratio=8:attack=5:release=60:makeup=2",
+    hiss: "anoisesrc=color=pink:amplitude=0.045:sample_rate=44100,highpass=f=500,lowpass=f=4800",
+    crackle: "aevalsrc='if(lt(random(0),0.0006),(random(1)-0.5)*1.1,0)':s=44100,lowpass=f=5000",
+  },
+};
+
+export const fxProblems = (voice, where = "voice") => (voice?.fx && !FX[voice.fx] ? [`${where}.fx '${voice.fx}' is not a known effect (${Object.keys(FX).join(", ")})`] : []);
+
+// mp3 from the service -> trimmed, loudness-normalised mono 44.1 kHz 16-bit wav (with an optional effect).
+export function processAudio(ffmpeg, src, dst, fx = "") {
   const trim = "silenceremove=start_periods=1:start_duration=0:start_threshold=-45dB:detection=peak";
-  const af = `${trim},areverse,${trim},areverse,loudnorm=I=-20:TP=-2:LRA=11,afade=t=in:d=0.01,apad=pad_dur=0.12`;
+  const base = `${trim},areverse,${trim},areverse,loudnorm=I=-20:TP=-2:LRA=11`;
+  const out = ["-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", dst];
+  let args;
+  if (fx) {
+    const f = FX[fx];
+    if (!f) throw new Error(`unknown voice effect '${fx}'`);
+    const lead = Math.round(f.lead_s * 1000);
+    const graph = `[0:a]${base},${f.chain},adelay=${lead}|${lead},apad=pad_dur=${f.tail_s}[v];${f.hiss}[h];${f.crackle}[c];[v][h][c]amix=inputs=3:duration=first:normalize=0:weights=1 0.8 0.5,volume=7dB,alimiter=limit=0.9`;
+    args = ["-hide_banner", "-loglevel", "error", "-y", "-i", src, "-filter_complex", graph, ...out];
+  } else {
+    args = ["-hide_banner", "-loglevel", "error", "-y", "-i", src, "-af", `${base},afade=t=in:d=0.01,apad=pad_dur=0.12`, ...out];
+  }
   mkdirSync(dirname(dst), { recursive: true });
-  const res = spawnSync(ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-i", src, "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", dst],
-    { encoding: "utf8", timeout: 60000, windowsHide: true });
+  const res = spawnSync(ffmpeg, args, { encoding: "utf8", timeout: 60000, windowsHide: true });
   if (res.error || res.status !== 0) throw new Error(`ffmpeg failed on ${src}: ${res.error?.message || res.stderr.trim().split("\n").pop()}`);
 }
 
@@ -428,7 +457,7 @@ async function voiceStage(root, id, spec, { dryRun, force, fetchImpl, ffmpeg, co
     }
     const res = wavRes(spec, t.lineId);
     const wav = join(addon, res);
-    convert(ff, t.mp3, wav);
+    convert(ff, t.mp3, wav, t.voice.fx || "");
     if (!existsSync(wav + ".meta")) writeFileSync(wav + ".meta", wavMeta(res, freshGuid(used)));
     const env = envelope(readFileSync(wav));
     const old = prov.lines[t.lineId] || {};

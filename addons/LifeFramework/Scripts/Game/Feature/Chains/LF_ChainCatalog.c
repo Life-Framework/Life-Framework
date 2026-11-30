@@ -89,7 +89,10 @@ class LF_ChainCatalog
 		if (step.m_sStationType.IsEmpty())
 			return string.Format("step %1 names no station type", step.m_sStepId);
 
-		if (step.m_iWork < 1)
+		if (step.m_iCureSeconds < 0)
+			return string.Format("step %1 has a negative cure time", step.m_sStepId);
+
+		if (!step.IsTimed() && step.m_iWork < 1)
 			return string.Format("step %1 needs less than 1 work unit", step.m_sStepId);
 
 		if (step.m_iMinLevel < 0)

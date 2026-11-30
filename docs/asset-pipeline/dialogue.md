@@ -202,6 +202,15 @@ records `"engine": "piper"`. Credit the voice in `docs/credits.md`. The clerk's 
 - It does not write hooks, put the component on the prefab, or write tests.
 - It does not translate. Captions go through the string table; the voice is English.
 
+## A voice effect: `voice.fx` (2026-11-30, #5288)
+
+A voice that is not a clean studio take sets `"fx": "radio"` in `voice`. The stage then runs the effect in ffmpeg after the
+trim and loudness step and bakes it into the wav: a narrow band, a crushed bit depth, hiss and sparse crackle under the voice,
+1.2 s of static before the first word and 2.8 s after the last, so a looped line never goes quiet between plays. The effect is
+part of the line's hash (a new `fx` re-makes the line; a line without one keeps its hash). The effects are `FX` in
+`tools/assets/pipeline/dialogue.mjs`; an unknown name is refused before any character is bought. The pirate station
+(`tools/assets/dialogue/pirate_radio/`) is the one user.
+
 ## A spoken source needs a line (2026-11-27)
 
 `tools\cli validate` also runs `validate-npc-lines-voiced`. A hook that puts keys in `spoken` declares them above its class

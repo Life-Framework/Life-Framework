@@ -1,0 +1,48 @@
+{
+  "id": "pirate_radio",
+  "name": "PirateRadio",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Dialogue_PirateRadio_Name",
+  "voice": {
+    "id": "EXAVITQu4vr4xnSDxMaL",
+    "sex": "female",
+    "name": "Sarah - Mature, Reassuring, Confident",
+    "why": "The north outpost's pirate station is one unhurried woman reading the request show between records, with the boat's day buried in a dedication. Sarah is mature, steady and reassuring, which sells the cover: it sounds like a harmless late-night host. No other speaker uses her. The `radio` effect (narrow band, hiss, crackle, static before and after) is baked into the clips so a looped line never cuts to silence.",
+    "model": "eleven_multilingual_v2",
+    "fx": "radio",
+    "settings": {
+      "stability": 0.6,
+      "similarity_boost": 0.75,
+      "style": 0.1,
+      "speed": 0.95
+    }
+  },
+  "budget_chars": 700,
+  "hear_range_m": 0,
+  "start": "hint1",
+  "nodes": [
+    {
+      "id": "hint1",
+      "line": "hint1"
+    }
+  ],
+  "lines": {
+    "hint1": {
+      "text": "And that was Eddie Rabbitt. A word for the night shift: the gull comes in low at the south cove on Saturday. Mind the tide.",
+      "for_key": "#LF-PirateRadio_Hint1", "key_pin": "67378241"
+    },
+    "hint2": {
+      "text": "Next up, Fleetwood Mac. First, a message for Marcel: your fish are coming Saturday night, past the old rocks. Bring a dry crate.",
+      "for_key": "#LF-PirateRadio_Hint2", "key_pin": "ef2ffb19"
+    },
+    "hint3": {
+      "text": "Fog on the south shore this week, friends. The lamp stays dark and the boat stays close: Saturday, after the church bells.",
+      "for_key": "#LF-PirateRadio_Hint3", "key_pin": "0826abf8"
+    },
+    "hint4": {
+      "text": "That one goes out to the lads at the cove. The tide tables say Saturday evening. Be quiet, be quick, and leave the lights off.",
+      "for_key": "#LF-PirateRadio_Hint4", "key_pin": "713e1ab1"
+    }
+  },
+  "replies": {}
+}
