@@ -1,6 +1,6 @@
 {
   "hour": 15,
-  "note": "leaf pressed at the still barn, the crew fund pays the lease, a pickup in the garage, underworld tier 2",
+  "note": "the crew holds the still barn, lease paid for today, leaf pressed in its back room, a pickup in the garage, underworld tier 2",
   "cash": 600,
   "bank": 12000,
   "policeRank": 0,
@@ -17,5 +17,6 @@
   "licences": "DRIVING_LICENCE,MINER_COAL,MINER_IRON",
   "gang": "Everon Crew",
   "fund": 2400,
+  "hideout": "still_barn",
   "vehicle": "UAZ452"
 }

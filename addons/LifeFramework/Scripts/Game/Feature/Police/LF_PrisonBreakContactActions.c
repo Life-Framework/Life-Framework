@@ -33,7 +33,7 @@ class LF_PrisonBreakContactAction : ScriptedUserAction
 		if (!Replication.IsServer())
 			return true;
 
-		string uid = LF_Hideout.CharacterIdOf(user);
+		string uid = LF_PrisonBreakEvent.KeyOf(user);
 		return LF_PrisonBreakContact.OffersStart(true, !LF_Jail.IsServing(uid), LF_PrisonBreakContact.MembersServing(uid));
 	}
 
@@ -66,7 +66,7 @@ class LF_PrisonBreakContactAction : ScriptedUserAction
 			return;
 		}
 
-		string uid = LF_Hideout.CharacterIdOf(pUserEntity);
+		string uid = LF_PrisonBreakEvent.KeyOf(pUserEntity);
 		string arg;
 		string line;
 		if (m_bStart)

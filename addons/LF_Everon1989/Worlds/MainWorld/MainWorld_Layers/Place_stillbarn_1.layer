@@ -104,6 +104,38 @@ GenericEntity Fit_stillbarn_1_source_still_barn_lamp_e : "{FA81E4DDBA1189AF}Pref
  coords 5357.516 20.6 9894.464
  angleY 107
 }
+GenericEntity Fit_stillbarn_1_source_still_barn_hideout_door : "{99D61E9EDBDF3CC8}Prefabs/Structures/BuildingParts/Doors/EL_Door_Base.et" {
+ components {
+  LF_LockComponent "{5AC29970429B33BB}" {
+   m_bDebugLocked 1
+  }
+  LF_HideoutDoorComponent "{205C142A05C4A6B3}" {
+   m_sHideoutId "still_barn"
+   m_bOrganizationHideout 1
+   m_ePerk 1
+  }
+ }
+ coords 5356.138 20.6 9900.219
+ angleY 107
+}
+GenericEntity Fit_stillbarn_1_source_still_barn_hideout_press : "{86E0A6D3358E7CA6}Prefabs/Hideouts/StillBarnPress.et" {
+ components {
+  LF_HideoutMachineComponent "{9EDE2C2CAFE4404F}" {
+   m_sHideoutId "still_barn"
+   m_eRequiredPerk 1
+  }
+ }
+ coords 5363.881 20.6 9895.446
+ angleY -73
+}
+GenericEntity Fit_stillbarn_1_source_still_barn_hideout_stash : "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et" {
+ coords 5365.87 20.6 9901.949
+ angleY -73
+}
+GenericEntity Fit_stillbarn_1_source_still_barn_hideout_board : "{6E0624F154D539E3}Prefabs/Hideouts/StillBarnLeaseBoard.et" {
+ coords 5366.279 20.6 9903.288
+ angleY -73
+}
 GenericEntity Fit_stillbarn_1_barn_fill_w : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
  coords 5362.069 22.1 9905.935
  angleY 107

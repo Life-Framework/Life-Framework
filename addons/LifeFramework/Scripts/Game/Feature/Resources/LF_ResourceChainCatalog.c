@@ -152,8 +152,8 @@ class LF_ResourceChainCatalog
 	//------------------------------------------------------------------------------------------------
 	//! Adds the machine and node rows of each pack overlay (the mission header's m_aLF_ConfigOverlays, then
 	//! the folder beside a listed file) to the core config (#3450). A pack adds machines and gather nodes: an id
-	//! the config already has is refused and logged, so a pack never rewrites a core recipe or node. Chains are
-	//! not overlaid.
+	//! the config already has is refused and logged, so a pack never rewrites a core recipe or node. A pack adds
+	//! illicit chains the same way (#5269): a chain id the config already has is refused.
 	protected static void ApplyPackOverlays()
 	{
 		array<ref Resource> resources = {};
@@ -166,7 +166,59 @@ class LF_ResourceChainCatalog
 			int addedNodes = ApplyPackNodes(resource.GetResource().ToBaseContainer(), names[i]);
 			if (addedNodes > 0)
 				LF_Debug.Info("Resources", string.Format("chains: pack overlay %1 added %2 nodes", names[i], addedNodes));
+			int addedChains = ApplyPackChains(resource.GetResource().ToBaseContainer(), names[i]);
+			if (addedChains > 0)
+				LF_Debug.Info("Resources", string.Format("chains: pack overlay %1 added %2 illicit chains", names[i], addedChains));
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return Illicit chains added from one overlay's root container (an id the config already has is skipped).
+	//! LF_ChainCatalog validates each one when it builds.
+	protected static int ApplyPackChains(BaseContainer root, string source)
+	{
+		if (!root || !s_Config)
+			return 0;
+
+		if (!s_Config.m_aChains)
+			s_Config.m_aChains = {};
+
+		BaseContainerList entries = root.GetObjectArray("m_aChains");
+		if (!entries)
+			return 0;
+
+		int added;
+		for (int i = 0; i < entries.Count(); i++)
+		{
+			BaseContainer entry = entries.Get(i);
+			if (!entry)
+				continue;
+
+			LF_ChainDef chain = LF_ChainDef.Cast(BaseContainerTools.CreateInstanceFromContainer(entry));
+			if (!chain || chain.m_sChainId.IsEmpty())
+			{
+				LF_Debug.Error("Resources", string.Format("chains: %1 has a chain row with no id, skipped", source));
+				continue;
+			}
+
+			bool known;
+			foreach (LF_ChainDef have : s_Config.m_aChains)
+			{
+				if (have && have.m_sChainId == chain.m_sChainId)
+					known = true;
+			}
+
+			if (known)
+			{
+				LF_Debug.Warn("Resources", string.Format("chains: %1 names chain %2 the config already has, skipped", source, chain.m_sChainId));
+				continue;
+			}
+
+			s_Config.m_aChains.Insert(chain);
+			added++;
+		}
+
+		return added;
 	}
 
 	//------------------------------------------------------------------------------------------------

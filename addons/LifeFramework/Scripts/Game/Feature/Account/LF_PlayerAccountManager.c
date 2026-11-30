@@ -261,6 +261,22 @@ class LF_PlayerAccountManager : Managed
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The record key (LF_Utils.GetPlayerUID) of the resident character with this id, or the id itself
+	//! when none is resident. The reverse of CharacterIdOfKey: an organisation lists character ids,
+	//! the jail keys by record key (#5512). Creates no account.
+	static string RecordKeyOfCharacterId(string characterId)
+	{
+		if (characterId.IsEmpty() || !s_pInstance)
+			return characterId;
+
+		LF_PlayerCharacter character = s_pInstance.FindCharacter(characterId);
+		if (!character || character.GetRecordKey().IsEmpty())
+			return characterId;
+
+		return character.GetRecordKey();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Every key character-scoped records of this account can sit under: the account uid and the
 	//! record key of each character (slot 1 shares the uid, later slots have their own id). Records
 	//! written under an earlier active character stay under that key, so a lookup by account

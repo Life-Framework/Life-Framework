@@ -95,12 +95,12 @@ class LF_PrisonBreakContact
 	//! Members of `uid`'s organisation (not `uid`) who serve a sentence, whether or not it counts.
 	static int MembersServing(string uid)
 	{
-		LF_Organization org = LF_OrganizationManager.GetByCharacter(uid);
+		LF_Organization org = LF_PrisonBreakEvent.OrgOf(uid);
 		if (!org)
 			return 0;
 
 		array<string> ids = {};
-		org.GetMemberIds(ids);
+		LF_PrisonBreakEvent.MemberKeys(org, ids);
 		int serving;
 		foreach (string id : ids)
 		{
@@ -115,12 +115,12 @@ class LF_PrisonBreakContact
 	//! A member of `uid`'s organisation serves, not barred, with less than the minimum left.
 	protected static bool HasShortSentence(LF_PrisonBreakConfig config, string uid, int now)
 	{
-		LF_Organization org = LF_OrganizationManager.GetByCharacter(uid);
+		LF_Organization org = LF_PrisonBreakEvent.OrgOf(uid);
 		if (!org || !config)
 			return false;
 
 		array<string> ids = {};
-		org.GetMemberIds(ids);
+		LF_PrisonBreakEvent.MemberKeys(org, ids);
 		foreach (string id : ids)
 		{
 			if (id == uid || !LF_Jail.IsServing(id) || LF_PrisonBreakEvent.IsBarred(id, now))
