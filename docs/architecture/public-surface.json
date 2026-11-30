@@ -56,6 +56,7 @@
     "LF_PropertyConfig",
     "LF_PrefabSlotsConfig",
     "LF_PrisonBreakConfig",
+    "LF_PrisonPropertyConfig",
     "LF_QualificationConfig",
     "LF_QuestGiverConfig",
     "LF_ActivityConfig",
