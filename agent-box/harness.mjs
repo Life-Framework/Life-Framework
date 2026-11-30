@@ -20,7 +20,7 @@ import { checkChains, formatPlan, runChainProbes } from "./chains.mjs";
 import { findPad, loadPads, loadPlaced, loadWorld } from "./layers.mjs";
 import { claimPlay, decideClaim, rendererFor } from "./play-claim.mjs";
 import { readSession, sessionForBox } from "./session.mjs";
-import { sessionDirOfBox, takeHoldWarning, touchLease } from "../tools/lib/session-lease.mjs";
+import { inFlightBusyMs, sessionDirOfBox, takeHoldWarning, touchLease } from "../tools/lib/session-lease.mjs";
 import { judgeRoadmapRow, judgeStreet, menuActionFromLook, missingRoadmapNames, presentedMesh, renderRoadmapReport, roadmapSites, rowCamera, runRoadmapReport, runTownReport, selectRoadmapSites, siteLook, siteShotOffset, STREET_Z } from "./report.mjs";
 import { expandHandbookTour, selftest as handbookFlowSelftest } from "./handbook-flow.mjs";
 import { checkExpect, flowTable, parseExpect, parseState, parseStep, selftest as flowAssertsSelftest } from "./flow-asserts.mjs";
@@ -461,7 +461,7 @@ export function sendCommand(spec, timeoutMs = 8000) {
   for (const b of profileBoxes()) {
     const d = sessionDirOfBox(b);
     if (d) {
-      touchLease(d, spec.verb);
+      touchLease(d, spec.verb, inFlightBusyMs(spec.verb, timeoutMs));
       if (spec.verb === "capture") warnLowspecCapture(d);
       // The pool's hold cap: one line, once, when other sessions are queued behind this one.
       const warn = takeHoldWarning(d);
