@@ -292,7 +292,11 @@ class LF_CrewRob
 		if (job.m_Till)
 			alarmKind = job.m_Till.GetAlarmKind();
 
-		LF_Dispatch.Report(holder.m_sUid, holder.Body(), LF_WantedReports.OFFENCE_ROBBERY, job.m_vSpot, policeOnDuty, false, alarmKind);
+		// The call and the officers' radio line carry the crew size; the crime on record stays a robbery.
+		string crewLine = LF_CrewRobLookout.CrewOffenceKey(job.m_aCrew.Count());
+		LF_DispatchRecord record = LF_Dispatch.Report(holder.m_sUid, holder.Body(), LF_WantedReports.OFFENCE_ROBBERY, job.m_vSpot, policeOnDuty, false, alarmKind, false, crewLine);
+		if (record && !crewLine.IsEmpty())
+			LF_Debug.Info(LF_CrewRobLookout.FEATURE, string.Format("dispatch call #%1 names the crew: %2 suspects", record.m_iSequence, job.m_aCrew.Count()));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -394,13 +398,15 @@ class LF_CrewRob
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The holder is skipped (index 0): watching is the lookout's job. A lookout on a gang radio hears a
+	//! radio call, any other lookout the toast (LF_CrewRobLookout.Warn).
 	protected static void NotifyLookouts(LF_CrewRobJob job)
 	{
 		for (int i = 1; i < job.m_aCrew.Count(); i++)
 		{
 			IEntity body = job.m_aCrew[i].Body();
 			if (body)
-				LF_Utils.NotifyEntity(body, "#LF-CrewRob_PoliceNear", "#LF-CrewRob_Title", 4.0);
+				LF_CrewRobLookout.Warn(body);
 		}
 	}
 

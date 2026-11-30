@@ -4,13 +4,14 @@
 //! prisoners, the crew and the police on duty) and is gone when the event ends or the player is a
 //! bystander.
 //!
-//! Client only. It counts down from the replicated phase end time (the game mode's RplProp pair, JIP
-//! included), once a second on the local call queue: nothing goes over the network per second. The
-//! end time is the server's unix second, read against the client's own unix clock (both machines run
-//! on network time; a few seconds of skew only moves the shown time by as much).
+//! Client only. It counts down from the replicated phase end (the game mode's RplProp pair, JIP
+//! included), once a second on the local call queue: nothing goes over the network per second. The end
+//! is replicated in seconds of the server clock (ChimeraWorld.GetServerTimestamp, the same on every
+//! peer; the way the process machines count) and read against that clock here, never against the
+//! client's own wall clock: a PC whose clock is minutes off reads the true time left.
 //!
-//! Generic seam: Compose, LabelKey-style keys and ShouldShow take a label key and an end time, so
-//! another event adds a source in Read and reuses the line, the layout and the format.
+//! Generic seam: Compose, LabelKey-style keys and ShouldShow take a label key and an end time (server
+//! clock seconds), so another event adds a source in Read and reuses the line, the layout and the format.
 class LF_EventTimerLine
 {
 	static const string FEATURE = "EventTimer";	// lf-fixed: the [LFDebug:EventTimer] log tag
@@ -27,8 +28,8 @@ class LF_EventTimerLine
 	protected static string s_sShown;
 
 	//------------------------------------------------------------------------------------------------
-	//! Pure: the line text for a label key and an end time (unix seconds), "" when there is no event
-	//! (empty key, no end time) or the time is up.
+	//! Pure: the line text for a label key and an end time (server-clock seconds, \p now on the same
+	//! clock), "" when there is no event (empty key, no end time) or the time is up.
 	static string Compose(string labelKey, int endsAt, int now)
 	{
 		if (labelKey.IsEmpty() || endsAt <= 0 || endsAt <= now)
@@ -36,6 +37,18 @@ class LF_EventTimerLine
 
 		string clock = LF_JailBooking.Clock(endsAt - now);
 		return WidgetManager.Translate(LINE_KEY, WidgetManager.Translate(labelKey), clock);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure, server: a phase end given in unix seconds, as server-clock seconds. \p unixNow and
+	//! \p serverNow are the same instant on the two clocks; the difference (the time left) is all that
+	//! carries over. 0 when no end is set or it is spent; at least 1 otherwise (0 is "no event").
+	static int ServerClockEnd(int endsAtUnix, int unixNow, int serverNow)
+	{
+		if (endsAtUnix <= 0 || endsAtUnix <= unixNow)
+			return 0;
+
+		return LF_Utils.MaxInt(serverNow + (endsAtUnix - unixNow), 1);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -78,7 +91,7 @@ class LF_EventTimerLine
 			return;
 
 		labelKey = BreakLabelKey(gameMode.LF_GetPrisonBreakPhase());
-		endsAt = gameMode.LF_GetPrisonBreakEndsAt();
+		endsAt = gameMode.LF_GetPrisonBreakEndsAtServerClock();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -115,7 +128,7 @@ class LF_EventTimerLine
 		ReadBreak(labelKey, endsAt);
 		string text = "";
 		if (LocalInvolved(LF_Utils.GetLocalCharacter()))
-			text = Compose(labelKey, endsAt, System.GetUnixTime());
+			text = Compose(labelKey, endsAt, LF_ProcessRunFxComponent.ServerNow());
 
 		if (text.IsEmpty())
 		{
