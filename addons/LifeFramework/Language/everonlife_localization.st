@@ -4127,7 +4127,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{70843034317124F3}" {
      Id "LF-CounterOutlet_Full"
-     Target_en_us "That's enough for this week. Come back later."
+     Target_en_us "That's enough for now. Come back later."
      Comment "Toast: the bar's demand for the period is spent (#4200)."
     }
     CustomStringTableItem "{506F32AAE67FCF37}" {
@@ -13527,10 +13527,25 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Where did this come from? I only take crates that came up the road on a run."
      Comment "Toast: the seller has no running, driven convoy run to close (#4225)."
     }
+    CustomStringTableItem "{68EABF9028240138}" {
+     Id "LF-OutpostBuyer_NotTrusted"
+     Target_en_us "I don't buy that from strangers. Do more business with us first."
+     Comment "Toast: the outpost buyer refuses a carton from a seller below underworld tier 2 (#5272)."
+    }
     CustomStringTableItem "{42236C5858B2F6DA}" {
      Id "LF-OutpostBuyer_Sell"
      Target_en_us "Sell contraband crate (%1)"
      Comment "Action on the outpost buyer table (#4225). %1 = the price for the crate."
+    }
+    CustomStringTableItem "{1F7A3C9D52E84B06}" {
+     Id "LF-OutpostBuyer_SellAny"
+     Target_en_us "Sell contraband"
+     Comment "Action on the outpost buyer table when the user carries both a convoy crate and a good such as a carton (#5272): the crate sells on a run, else the good."
+    }
+    CustomStringTableItem "{CC29B6167002FC20}" {
+     Id "LF-OutpostBuyer_SellGood"
+     Target_en_us "Sell %1 (%2)"
+     Comment "Action on the outpost buyer table for a good that needs no convoy run, such as a cigarette carton (#5272). %1 = the item name, %2 = the price for one."
     }
     CustomStringTableItem "{FB3E7B610211031D}" {
      Id "LF-OutpostBuyer_Sold"

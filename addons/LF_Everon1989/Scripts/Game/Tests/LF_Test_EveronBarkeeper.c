@@ -2,9 +2,8 @@
 //! #4439 (crime B5, the barkeeper of 0.3.0; the plan's Josette, a man because every character body is male):
 //! under the Everon 1989 header (the pack leg of `tools\cli test`) the barkeeper prefab carries the under-the-counter
 //! outlet (`LF_CounterOutletComponent` and its sell action) with a buyer id whose demand rows buy cigarette cartons and
-//! vodka bottles at village bar prices, a weekly cap, and the pack's other bar has its own rows. The prices are inside
-//! the crime tier 1 band of the plan's economy table: what a full weekly purse of one bar pays is $500 to $650, one
-//! hour of the tier 1 crime run. His dialogue loads, is playable and fully voiced, and every node's line id resolves.
+//! vodka bottles at village bar prices, and the pack's other bar has its own rows. Since #5272 (SO-10) cartons are
+//! capped at 4 a day at $150 to $155, below the south outpost's $240 carton; vodka keeps its weekly cap. His dialogue loads, is playable and fully voiced, and every node's line id resolves.
 [LF_TestInfo(LF_TestTier.WORLD, pack: true)]
 class LF_Test_EveronBarkeeper : LF_Test
 {
@@ -15,6 +14,9 @@ class LF_Test_EveronBarkeeper : LF_Test
 	static const string BAR_CHOTAIN = "bar_chotain";
 	static const string BAR_LEVIE = "bar_levie";
 	static const int WEEK_HOURS = 168;
+	static const int DAY_HOURS = 24;
+	// The south quartermaster's carton price (SO-3): no carton buyer may pay that much.
+	static const int SOUTH_STOCK_CARTON = 240;
 	// Crime tier 1, expected clean per hour (docs/roadmap/next-release-0.3.0.md "The economy table").
 	static const int TIER1_LOW = 500;
 	static const int TIER1_HIGH = 650;
@@ -103,17 +105,19 @@ class LF_Test_EveronBarkeeper : LF_Test
 		if (!carton || !vodka)
 			return;
 
-		ctx.Equal(WEEK_HOURS, carton.m_iPeriodHours, buyer + " cartons: the cap is weekly");
+		// Cartons (#5272, SO-10): 4 a day, so a press run can be sold; vodka keeps its weekly cap.
+		ctx.Equal(DAY_HOURS, carton.m_iPeriodHours, buyer + " cartons: the cap is daily");
 		ctx.Equal(WEEK_HOURS, vodka.m_iPeriodHours, buyer + " vodka: the cap is weekly");
 		ctx.Equal(0, carton.m_iRefillPerHour, buyer + " cartons: a period row has no hourly refill");
 		ctx.Equal(0, vodka.m_iRefillPerHour, buyer + " vodka: a period row has no hourly refill");
-		ctx.True(carton.m_iCap >= 1 && carton.m_iCap <= 3, buyer + " takes one to three cartons a week");
+		ctx.Equal(4, carton.m_iCap, buyer + " takes four cartons a day");
 		ctx.True(vodka.m_iCap >= 3 && vodka.m_iCap <= 8, buyer + " takes three to eight bottles a week");
-		ctx.True(carton.m_iPrice >= 100 && carton.m_iPrice <= 200, buyer + " pays $100 to $200 a carton");
+		ctx.True(carton.m_iPrice >= 150 && carton.m_iPrice <= 155, buyer + " pays $150 to $155 a carton");
+		ctx.True(carton.m_iPrice < SOUTH_STOCK_CARTON, buyer + " pays less for a carton than the south outpost sells one for");
 		ctx.True(vodka.m_iPrice >= 30 && vodka.m_iPrice <= 80, buyer + " pays $30 to $80 a bottle");
 
-		int week = carton.m_iCap * carton.m_iPrice + vodka.m_iCap * vodka.m_iPrice;
-		ctx.True(week >= TIER1_LOW && week <= TIER1_HIGH, string.Format("%1: a full weekly purse pays $%2, inside the tier 1 hour of $%3 to $%4", buyer, week, TIER1_LOW, TIER1_HIGH));
+		int week = vodka.m_iCap * vodka.m_iPrice;
+		ctx.True(week <= TIER1_HIGH, string.Format("%1: a full weekly vodka purse pays $%2, at most the tier 1 hour of $%3", buyer, week, TIER1_HIGH));
 	}
 
 	//------------------------------------------------------------------------------------------------
