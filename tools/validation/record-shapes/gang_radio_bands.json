@@ -1,0 +1,16 @@
+{
+  "section": "gang_radio_bands",
+  "class": "LF_GangRadioBandSavePayload",
+  "version": 1,
+  "roots": "LF_GangRadioBandRow",
+  "records": {
+    "LF_GangRadioBandRow": {
+      "fields": [
+        "int m_iVersion",
+        "string m_sOrgId",
+        "int m_iFrequency",
+        "string m_sKey"
+      ]
+    }
+  }
+}

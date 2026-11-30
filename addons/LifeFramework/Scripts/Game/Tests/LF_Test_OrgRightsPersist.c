@@ -213,6 +213,9 @@ class LF_TestLegacySnapshot : Managed
 	//! Stolen flags of the inventory snapshots (#1855): an older save has no "itemstolen", so loading
 	//! one restores the e2e drill unflagged before the shutdown save.
 	protected ref array<ref LF_StorageItemStolenRecord> m_aStolen;
+	//! Gang radio bands (#5322): a reload whose register lacks the e2e crew drops its band row, and
+	//! the crew must still hold its band at the shutdown save.
+	protected ref array<ref LF_GangRadioBandRow> m_aGangBands;
 
 	//------------------------------------------------------------------------------------------------
 	static LF_TestLegacySnapshot Take()
@@ -229,6 +232,7 @@ class LF_TestLegacySnapshot : Managed
 		snapshot.m_aHeldGround = LF_Hideout.ExportHeldGround();
 		snapshot.m_aTenancy = LF_Hideout.ExportTenancy();
 		snapshot.m_aStolen = LF_StorageSnapshot.ExportItemStolen();
+		snapshot.m_aGangBands = LF_GangRadioBandSavePayload.ExportRows();
 		return snapshot;
 	}
 
@@ -266,5 +270,7 @@ class LF_TestLegacySnapshot : Managed
 		LF_Hideout.ApplyTenancy(m_aTenancy);
 		LF_Hideout.ApplyHeldGround(m_aHeldGround);
 		LF_StorageSnapshot.ApplyItemStolen(m_aStolen);
+		// After the organizations: a band row is kept only for a gang on the register.
+		LF_GangRadioBandSavePayload.ApplyAll(m_aGangBands, true);
 	}
 }
