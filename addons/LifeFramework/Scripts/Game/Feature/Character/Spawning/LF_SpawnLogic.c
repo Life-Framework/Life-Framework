@@ -560,6 +560,7 @@ class LF_SpawnLogic : SCR_SpawnLogic
 		LF_Stores.ReattachUnpaid(LF_Utils.GetPlayerUID(playerId), character);
 
 		LF_ServiceRadio.TuneForAccount(LF_PlayerAccountManager.GetInstance().GetFromCache(playerId), character);
+		LF_GangRadioRelay.SyncCharacter(character);	// the relay range is derived from the saved hold, never saved
 		BindAccountComponents(playerId, characterPersistenceId, character);
 
 		// After the inventory so the printed bill has a pocket to land in.
