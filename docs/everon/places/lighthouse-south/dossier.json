@@ -1,0 +1,2313 @@
+{
+ "schema": 1,
+ "place": {
+  "name": "xz-6054-3382",
+  "key": null,
+  "kind": null,
+  "source": "coordinates",
+  "slug": "lighthouse-south",
+  "x": 6054,
+  "y": 4.6,
+  "z": 3382
+ },
+ "radius": 100,
+ "generated": {
+  "at": "2026-11-30",
+  "tool": "tools\\cli scout",
+  "command": "tools\\cli scout 6054,3382 --radius 100",
+  "view": 60,
+  "gameBuild": "Arma Reforger build 26639613 (installed 2026-11-27)",
+  "world": "Worlds/CoreOnEveron/CoreOnEveron.ent"
+ },
+ "nearbyPlaces": [
+  {
+   "name": "Seagull Point",
+   "kind": "natural",
+   "distance": 85,
+   "direction": "W"
+  },
+  {
+   "name": "Goat Bay",
+   "kind": "aquatic",
+   "distance": 623,
+   "direction": "NE"
+  }
+ ],
+ "summary": {
+  "buildings": 31,
+  "byType": {
+   "ruin": 29,
+   "shed": 1,
+   "military": 1
+  },
+  "civic": 0,
+  "homes": 0,
+  "ruins": 29,
+  "enterable": 1,
+  "entrances": 0,
+  "doors": 4,
+  "props": 2,
+  "trees": 1,
+  "roads": 2,
+  "junctions": 1,
+  "freePlots": 8,
+  "waterBodies": 0,
+  "walls": 5,
+  "otherEntities": 7,
+  "portPieces": 20
+ },
+ "terrain": {
+  "min": 0,
+  "max": 5.6,
+  "mean": 2.7,
+  "range": 5.6,
+  "flatShare": 0.32,
+  "gentleShare": 0.43,
+  "steepShare": 0.04,
+  "steepest": {
+   "deg": 22.7,
+   "x": 6114,
+   "z": 3347
+  },
+  "tilt": {
+   "deg": 0.1,
+   "fallsToward": null
+  },
+  "waterShare": 0.33,
+  "nearestWater": {
+   "distance": 50,
+   "direction": "S"
+  },
+  "notes": [
+   "ground 0 to 5.6 m (5.6 m of relief) within 100 m; mean 2.7 m",
+   "32% of the ground is under 3 degrees, 43% 3 to 8, 4% over 15",
+   "the ground is level overall",
+   "steepest ground 22.7 degrees at 6114, 3347",
+   "open water (the sea or a lake) is 50 m away to the S (33% of the circle is water)"
+  ]
+ },
+ "water": {
+  "bodies": [],
+  "shore": [],
+  "note": "no lake or pond outline in the dump (the sea is read from the ground grid)"
+ },
+ "mainStreet": {
+  "road": "E-W road r01",
+  "roadId": "r01",
+  "buildingsAlong": 1,
+  "at": [
+   6016.9,
+   3394.2
+  ],
+  "runs": "NW-SE"
+ },
+ "roads": [
+  {
+   "id": "r01",
+   "name": "E-W road r01",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     6036.1,
+     3384.5
+    ],
+    [
+     5998.7,
+     3403.4
+    ],
+    [
+     5971.2,
+     3411.6
+    ],
+    [
+     5869.7,
+     3439.7
+    ]
+   ],
+   "length": 175.9
+  },
+  {
+   "id": "r02",
+   "name": "NW-SE road r02",
+   "cls": "RoadEntity",
+   "runs": "NW-SE",
+   "points": [
+    [
+     6034.8,
+     3386
+    ],
+    [
+     6037.5,
+     3384.7
+    ],
+    [
+     6039.8,
+     3382.9
+    ],
+    [
+     6041.8,
+     3381.1
+    ],
+    [
+     6043.9,
+     3379
+    ],
+    [
+     6046.7,
+     3376.4
+    ],
+    [
+     6048.3,
+     3375.1
+    ],
+    [
+     6051,
+     3374
+    ],
+    [
+     6054.2,
+     3372.9
+    ],
+    [
+     6055.9,
+     3371.7
+    ],
+    [
+     6060.2,
+     3370.9
+    ],
+    [
+     6062.3,
+     3370
+    ],
+    [
+     6066.5,
+     3368.8
+    ],
+    [
+     6070,
+     3367.4
+    ],
+    [
+     6072.8,
+     3364.4
+    ],
+    [
+     6077.3,
+     3362.8
+    ],
+    [
+     6080.2,
+     3361.2
+    ],
+    [
+     6084.4,
+     3359.6
+    ],
+    [
+     6089.9,
+     3357.4
+    ],
+    [
+     6093.3,
+     3353.8
+    ],
+    [
+     6094.5,
+     3352.6
+    ],
+    [
+     6095.7,
+     3351.7
+    ]
+   ],
+   "length": 71.5
+  }
+ ],
+ "junctions": [
+  {
+   "x": 6036.1,
+   "z": 3384.5,
+   "roads": [
+    "r01",
+    "r02"
+   ],
+   "arms": 2,
+   "kind": "bend-or-join"
+  }
+ ],
+ "buildings": [
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6017.4,
+   "y": 5.5,
+   "z": 3384.7,
+   "yaw": -86,
+   "facing": "W",
+   "scale": 0.74,
+   "distance": 36.7,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.7,
+    "d": 3.5,
+    "h": 0.5,
+    "area": 12.9,
+    "cx": 6017.4,
+    "cz": 3384.7,
+    "corners": [
+     [
+      6019.01,
+      3382.73
+     ],
+     [
+      6019.26,
+      3386.42
+     ],
+     [
+      6015.79,
+      3386.67
+     ],
+     [
+      6015.54,
+      3382.98
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b01"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6017.3,
+   "y": 5.5,
+   "z": 3387.7,
+   "yaw": 104,
+   "facing": "E",
+   "scale": 0.92,
+   "distance": 37.1,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.6,
+    "d": 4.3,
+    "h": 0.6,
+    "area": 19.9,
+    "cx": 6017.3,
+    "cz": 3387.7,
+    "corners": [
+     [
+      6015.76,
+      3390.45
+     ],
+     [
+      6014.65,
+      3385.99
+     ],
+     [
+      6018.84,
+      3384.95
+     ],
+     [
+      6019.95,
+      3389.41
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b02"
+  },
+  {
+   "prefab": "{9CFA6E8952B4E00D}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Wall.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Wall.et",
+   "stem": "HouseRuin_01_Wall",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6016,
+   "y": 4.2,
+   "z": 3385.1,
+   "yaw": 116,
+   "facing": "SE",
+   "scale": 0.96,
+   "distance": 38.1,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 11.1,
+    "d": 0.7,
+    "h": 2.2,
+    "area": 7.5,
+    "cx": 6015.9,
+    "cz": 3384.8,
+    "corners": [
+     [
+      6018.04,
+      3389.95
+     ],
+     [
+      6013.16,
+      3379.94
+     ],
+     [
+      6013.76,
+      3379.65
+     ],
+     [
+      6018.64,
+      3389.66
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.3,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b03"
+  },
+  {
+   "prefab": "{AAB9EC1130878E02}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Corner.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Corner.et",
+   "stem": "HouseRuin_01_Corner",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6015.8,
+   "y": 5.5,
+   "z": 3379.4,
+   "yaw": 116,
+   "facing": "SE",
+   "scale": 1,
+   "distance": 38.3,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 6.3,
+    "d": 5.1,
+    "h": 2.3,
+    "area": 32.1,
+    "cx": 6015.8,
+    "cz": 3379.4,
+    "corners": [
+     [
+      6014.89,
+      3383.35
+     ],
+     [
+      6012.13,
+      3377.69
+     ],
+     [
+      6016.71,
+      3375.45
+     ],
+     [
+      6019.47,
+      3381.11
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.3,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b04"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6015.4,
+   "y": 5.5,
+   "z": 3381.8,
+   "yaw": -46,
+   "facing": "NW",
+   "scale": 1.02,
+   "distance": 38.6,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.1,
+    "d": 4.8,
+    "h": 0.7,
+    "area": 24.4,
+    "cx": 6015.67,
+    "cz": 3381.97,
+    "corners": [
+     [
+      6015.62,
+      3378.47
+     ],
+     [
+      6019.17,
+      3382.14
+     ],
+     [
+      6015.72,
+      3385.47
+     ],
+     [
+      6012.17,
+      3381.8
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b05"
+  },
+  {
+   "prefab": "{5CDDDFB2D698DCC3}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_WoodPile.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_WoodPile.et",
+   "stem": "HouseRuin_01_WoodPile",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6015.5,
+   "y": 5.4,
+   "z": 3378.2,
+   "yaw": -42,
+   "facing": "NW",
+   "scale": 1.06,
+   "distance": 38.7,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.6,
+    "d": 5.1,
+    "h": 0.5,
+    "area": 28.6,
+    "cx": 6015.5,
+    "cz": 3378.2,
+    "corners": [
+     [
+      6015.11,
+      3374.43
+     ],
+     [
+      6019.29,
+      3378.19
+     ],
+     [
+      6015.89,
+      3381.97
+     ],
+     [
+      6011.71,
+      3378.21
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.5,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b06"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6015.8,
+   "y": 5.2,
+   "z": 3375.2,
+   "yaw": 1,
+   "facing": "N",
+   "scale": 0.99,
+   "distance": 38.8,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5,
+    "d": 4.7,
+    "h": 0.7,
+    "area": 23,
+    "cx": 6015.8,
+    "cz": 3375.2,
+    "corners": [
+     [
+      6013.28,
+      3372.92
+     ],
+     [
+      6018.23,
+      3372.83
+     ],
+     [
+      6018.32,
+      3377.48
+     ],
+     [
+      6013.37,
+      3377.57
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b07"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6012.6,
+   "y": 5.2,
+   "z": 3377.5,
+   "yaw": 23,
+   "facing": "NE",
+   "scale": 0.9,
+   "distance": 41.6,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.5,
+    "d": 4.2,
+    "h": 0.6,
+    "area": 19,
+    "cx": 6012.6,
+    "cz": 3377.5,
+    "corners": [
+     [
+      6009.7,
+      3376.43
+     ],
+     [
+      6013.84,
+      3374.67
+     ],
+     [
+      6015.5,
+      3378.57
+     ],
+     [
+      6011.36,
+      3380.33
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b08"
+  },
+  {
+   "prefab": "{8597237EA3C59701}Prefabs/Structures/Houses/Shed/Shed_03/Shed_03.et",
+   "path": "Prefabs/Structures/Houses/Shed/Shed_03/Shed_03.et",
+   "stem": "Shed_03",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6012.1,
+   "y": 5.5,
+   "z": 3384.7,
+   "yaw": -66,
+   "facing": "NW",
+   "scale": 1,
+   "distance": 42,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 6.8,
+    "d": 3.9,
+    "h": 3.7,
+    "area": 26.5,
+    "cx": 6012.1,
+    "cz": 3384.7,
+    "corners": [
+     [
+      6012.5,
+      3380.8
+     ],
+     [
+      6015.26,
+      3387.01
+     ],
+     [
+      6011.7,
+      3388.6
+     ],
+     [
+      6008.94,
+      3382.39
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 3.7,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b09"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6010.1,
+   "y": 5.4,
+   "z": 3380.1,
+   "yaw": -162,
+   "facing": "S",
+   "scale": 0.95,
+   "distance": 43.9,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.8,
+    "d": 4.5,
+    "h": 0.7,
+    "area": 21.2,
+    "cx": 6010.1,
+    "cz": 3380.1,
+    "corners": [
+     [
+      6013.05,
+      3381.49
+     ],
+     [
+      6008.53,
+      3382.96
+     ],
+     [
+      6007.15,
+      3378.71
+     ],
+     [
+      6011.67,
+      3377.24
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b10"
+  },
+  {
+   "prefab": "{9CFA6E8952B4E00D}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Wall.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Wall.et",
+   "stem": "HouseRuin_01_Wall",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6010,
+   "y": 5.5,
+   "z": 3379.2,
+   "yaw": 26,
+   "facing": "NE",
+   "scale": 0.96,
+   "distance": 44.1,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 11.1,
+    "d": 0.7,
+    "h": 2.2,
+    "area": 7.5,
+    "cx": 6010.32,
+    "cz": 3379.08,
+    "corners": [
+     [
+      6005.17,
+      3381.22
+     ],
+     [
+      6015.18,
+      3376.34
+     ],
+     [
+      6015.47,
+      3376.94
+     ],
+     [
+      6005.46,
+      3381.82
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.3,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b11"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6007.3,
+   "y": 5.1,
+   "z": 3380.9,
+   "yaw": -78,
+   "facing": "W",
+   "scale": 1.02,
+   "distance": 46.7,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.1,
+    "d": 4.8,
+    "h": 0.7,
+    "area": 24.4,
+    "cx": 6007.3,
+    "cz": 3380.9,
+    "corners": [
+     [
+      6009.11,
+      3377.91
+     ],
+     [
+      6010.17,
+      3382.9
+     ],
+     [
+      6005.49,
+      3383.89
+     ],
+     [
+      6004.43,
+      3378.9
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b12"
+  },
+  {
+   "prefab": "{22759E6CD7F7BFF8}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Corner_Stairs.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Corner_Stairs.et",
+   "stem": "HouseRuin_01_Corner_Stairs",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6006,
+   "y": 5.3,
+   "z": 3378.4,
+   "yaw": -64,
+   "facing": "NW",
+   "scale": 1,
+   "distance": 48.1,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 6.5,
+    "d": 6.4,
+    "h": 2.9,
+    "area": 41.6,
+    "cx": 6005.56,
+    "cz": 3378.1,
+    "corners": [
+     [
+      6007.01,
+      3373.78
+     ],
+     [
+      6009.86,
+      3379.62
+     ],
+     [
+      6004.11,
+      3382.42
+     ],
+     [
+      6001.26,
+      3376.58
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 1,
+   "firstFloor": -0.1,
+   "basement": 0,
+   "height": 2.9,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b13"
+  },
+  {
+   "prefab": "{F7919E01B9B17B3E}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "stem": "HouseRuin_01_BrickPile_Small",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6005.4,
+   "y": 5.2,
+   "z": 3382.3,
+   "yaw": 94,
+   "facing": "E",
+   "scale": 0.92,
+   "distance": 48.6,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 2.8,
+    "d": 2.7,
+    "h": 0.5,
+    "area": 7.4,
+    "cx": 6005.4,
+    "cz": 3382.3,
+    "corners": [
+     [
+      6004.17,
+      3383.77
+     ],
+     [
+      6003.97,
+      3381.02
+     ],
+     [
+      6006.63,
+      3380.83
+     ],
+     [
+      6006.83,
+      3383.58
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.5,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b14"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6005.6,
+   "y": 3,
+   "z": 3368.9,
+   "yaw": 58,
+   "facing": "NE",
+   "scale": 0.96,
+   "distance": 50.1,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.8,
+    "d": 4.5,
+    "h": 0.7,
+    "area": 21.7,
+    "cx": 6005.6,
+    "cz": 3368.9,
+    "corners": [
+     [
+      6002.41,
+      3369.74
+     ],
+     [
+      6004.96,
+      3365.67
+     ],
+     [
+      6008.79,
+      3368.06
+     ],
+     [
+      6006.24,
+      3372.13
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b15"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6004.8,
+   "y": 3.6,
+   "z": 3371.7,
+   "yaw": 122,
+   "facing": "SE",
+   "scale": 1.01,
+   "distance": 50.3,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.1,
+    "d": 4.7,
+    "h": 0.7,
+    "area": 24,
+    "cx": 6004.8,
+    "cz": 3371.7,
+    "corners": [
+     [
+      6004.13,
+      3375.1
+     ],
+     [
+      6001.45,
+      3370.82
+     ],
+     [
+      6005.47,
+      3368.3
+     ],
+     [
+      6008.15,
+      3372.58
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b16"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6002.2,
+   "y": 3.3,
+   "z": 3371.9,
+   "yaw": -132,
+   "facing": "SW",
+   "scale": 1.07,
+   "distance": 52.8,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.4,
+    "d": 5,
+    "h": 0.7,
+    "area": 26.9,
+    "cx": 6002.2,
+    "cz": 3371.9,
+    "corners": [
+     [
+      6005.86,
+      3371.59
+     ],
+     [
+      6002.28,
+      3375.57
+     ],
+     [
+      5998.54,
+      3372.21
+     ],
+     [
+      6002.12,
+      3368.23
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b17"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 6002.9,
+   "y": 5.5,
+   "z": 3396.1,
+   "yaw": -157,
+   "facing": "SW",
+   "scale": 1.08,
+   "distance": 53,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.4,
+    "d": 5.1,
+    "h": 0.8,
+    "area": 27.4,
+    "cx": 6002.9,
+    "cz": 3396.1,
+    "corners": [
+     [
+      6006.38,
+      3397.38
+     ],
+     [
+      6001.41,
+      3399.49
+     ],
+     [
+      5999.42,
+      3394.82
+     ],
+     [
+      6004.39,
+      3392.71
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b18"
+  },
+  {
+   "prefab": "{F7919E01B9B17B3E}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "stem": "HouseRuin_01_BrickPile_Small",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5998.6,
+   "y": 5.2,
+   "z": 3391.4,
+   "yaw": -105,
+   "facing": "W",
+   "scale": 1.02,
+   "distance": 56.2,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.1,
+    "d": 3,
+    "h": 0.5,
+    "area": 9.1,
+    "cx": 5998.6,
+    "cz": 3391.4,
+    "corners": [
+     [
+      6000.42,
+      3390.3
+     ],
+     [
+      5999.63,
+      3393.26
+     ],
+     [
+      5996.78,
+      3392.5
+     ],
+     [
+      5997.57,
+      3389.54
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.5,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b19"
+  },
+  {
+   "prefab": "{AAB9EC1130878E02}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Corner.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Corner.et",
+   "stem": "HouseRuin_01_Corner",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5998.3,
+   "y": 5.5,
+   "z": 3395.8,
+   "yaw": -156,
+   "facing": "SW",
+   "scale": 1,
+   "distance": 57.4,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 6.3,
+    "d": 5.1,
+    "h": 2.3,
+    "area": 32.1,
+    "cx": 5998.3,
+    "cz": 3395.8,
+    "corners": [
+     [
+      6002.21,
+      3396.85
+     ],
+     [
+      5996.46,
+      3399.41
+     ],
+     [
+      5994.39,
+      3394.75
+     ],
+     [
+      6000.14,
+      3392.19
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.3,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b20"
+  },
+  {
+   "prefab": "{F7919E01B9B17B3E}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "stem": "HouseRuin_01_BrickPile_Small",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5996.7,
+   "y": 5.1,
+   "z": 3392.3,
+   "yaw": 13,
+   "facing": "N",
+   "scale": 0.99,
+   "distance": 58.2,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 3,
+    "d": 2.9,
+    "h": 0.5,
+    "area": 8.5,
+    "cx": 5996.7,
+    "cz": 3392.3,
+    "corners": [
+     [
+      5994.93,
+      3391.24
+     ],
+     [
+      5997.82,
+      3390.57
+     ],
+     [
+      5998.47,
+      3393.36
+     ],
+     [
+      5995.58,
+      3394.03
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.5,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b21"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5997.3,
+   "y": 5.3,
+   "z": 3397.3,
+   "yaw": 0,
+   "facing": "N",
+   "scale": 0.96,
+   "distance": 58.7,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.8,
+    "d": 4.5,
+    "h": 0.7,
+    "area": 21.7,
+    "cx": 5997.3,
+    "cz": 3397.3,
+    "corners": [
+     [
+      5994.9,
+      3395.04
+     ],
+     [
+      5999.7,
+      3395.04
+     ],
+     [
+      5999.7,
+      3399.56
+     ],
+     [
+      5994.9,
+      3399.56
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b22"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5996.1,
+   "y": 5.3,
+   "z": 3399.4,
+   "yaw": 160,
+   "facing": "S",
+   "scale": 0.91,
+   "distance": 60.5,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.6,
+    "d": 4.3,
+    "h": 0.6,
+    "area": 19.5,
+    "cx": 5996.1,
+    "cz": 3399.4,
+    "corners": [
+     [
+      5997.51,
+      3402.19
+     ],
+     [
+      5993.23,
+      3400.63
+     ],
+     [
+      5994.69,
+      3396.61
+     ],
+     [
+      5998.97,
+      3398.17
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b23"
+  },
+  {
+   "prefab": "{3E7CF4C5E180F5D1}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Windows.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Windows.et",
+   "stem": "HouseRuin_01_Windows",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5994.3,
+   "y": 4.8,
+   "z": 3394.2,
+   "yaw": -63,
+   "facing": "NW",
+   "scale": 1,
+   "distance": 60.9,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 10.7,
+    "d": 0.7,
+    "h": 3.9,
+    "area": 7.5,
+    "cx": 5994.64,
+    "cz": 3394.63,
+    "corners": [
+     [
+      5992.52,
+      3389.7
+     ],
+     [
+      5997.38,
+      3399.24
+     ],
+     [
+      5996.76,
+      3399.56
+     ],
+     [
+      5991.9,
+      3390.02
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 3.9,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b24"
+  },
+  {
+   "prefab": "{9CFA6E8952B4E00D}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Wall.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Wall.et",
+   "stem": "HouseRuin_01_Wall",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5992,
+   "y": 4,
+   "z": 3389.6,
+   "yaw": 118,
+   "facing": "SE",
+   "scale": 1,
+   "distance": 62.5,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 11.6,
+    "d": 0.7,
+    "h": 2.3,
+    "area": 8.1,
+    "cx": 5991.9,
+    "cz": 3389.3,
+    "corners": [
+     [
+      5994.31,
+      3394.59
+     ],
+     [
+      5988.87,
+      3384.34
+     ],
+     [
+      5989.49,
+      3384.01
+     ],
+     [
+      5994.93,
+      3394.26
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.3,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b25"
+  },
+  {
+   "prefab": "{F7919E01B9B17B3E}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "stem": "HouseRuin_01_BrickPile_Small",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5989.8,
+   "y": 2.1,
+   "z": 3375,
+   "yaw": -136,
+   "facing": "SW",
+   "scale": 1.07,
+   "distance": 64.6,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.2,
+    "d": 3.1,
+    "h": 0.5,
+    "area": 10,
+    "cx": 5989.8,
+    "cz": 3375,
+    "corners": [
+     [
+      5992.03,
+      3375
+     ],
+     [
+      5989.72,
+      3377.23
+     ],
+     [
+      5987.57,
+      3375
+     ],
+     [
+      5989.88,
+      3372.77
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.5,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b26"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5989,
+   "y": 3.7,
+   "z": 3384.1,
+   "yaw": -101,
+   "facing": "W",
+   "scale": 1.07,
+   "distance": 65,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.4,
+    "d": 5,
+    "h": 0.7,
+    "area": 26.9,
+    "cx": 5989,
+    "cz": 3384.1,
+    "corners": [
+     [
+      5991.98,
+      3381.95
+     ],
+     [
+      5990.96,
+      3387.21
+     ],
+     [
+      5986.02,
+      3386.25
+     ],
+     [
+      5987.04,
+      3380.99
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b27"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5988.3,
+   "y": 3.7,
+   "z": 3383.1,
+   "yaw": 111,
+   "facing": "E",
+   "scale": 1.04,
+   "distance": 65.7,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.2,
+    "d": 4.9,
+    "h": 0.7,
+    "area": 25.4,
+    "cx": 5988.3,
+    "cz": 3383.1,
+    "corners": [
+     [
+      5986.95,
+      3386.4
+     ],
+     [
+      5985.09,
+      3381.55
+     ],
+     [
+      5989.65,
+      3379.8
+     ],
+     [
+      5991.51,
+      3384.65
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b28"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5987.8,
+   "y": 2.8,
+   "z": 3380.1,
+   "yaw": 1,
+   "facing": "N",
+   "scale": 1.04,
+   "distance": 66.2,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.2,
+    "d": 4.9,
+    "h": 0.7,
+    "area": 25.4,
+    "cx": 5987.8,
+    "cz": 3380.1,
+    "corners": [
+     [
+      5985.16,
+      3377.7
+     ],
+     [
+      5990.36,
+      3377.61
+     ],
+     [
+      5990.44,
+      3382.5
+     ],
+     [
+      5985.24,
+      3382.59
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b29"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5986.8,
+   "y": 3.1,
+   "z": 3382.5,
+   "yaw": -170,
+   "facing": "S",
+   "scale": 0.99,
+   "distance": 67.2,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5,
+    "d": 4.7,
+    "h": 0.7,
+    "area": 23,
+    "cx": 5986.8,
+    "cz": 3382.5,
+    "corners": [
+     [
+      5989.64,
+      3384.36
+     ],
+     [
+      5984.77,
+      3385.22
+     ],
+     [
+      5983.96,
+      3380.64
+     ],
+     [
+      5988.83,
+      3379.78
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b30"
+  },
+  {
+   "prefab": "{EE5219B38424AB12}Prefabs/Structures/Military/Bunkers/Bunker_01/Bunker_01_3fp.et",
+   "path": "Prefabs/Structures/Military/Bunkers/Bunker_01/Bunker_01_3fp.et",
+   "stem": "Bunker_01_3fp",
+   "type": "military",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6082.5,
+   "y": -3.7,
+   "z": 3296.2,
+   "yaw": -172,
+   "facing": "S",
+   "scale": 1,
+   "distance": 90.4,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.9,
+    "d": 6.3,
+    "h": 3.9,
+    "area": 37.2,
+    "cx": 6082.5,
+    "cz": 3296.2,
+    "corners": [
+     [
+      6085.86,
+      3298.91
+     ],
+     [
+      6080.02,
+      3299.73
+     ],
+     [
+      6079.14,
+      3293.49
+     ],
+     [
+      6084.98,
+      3292.67
+     ]
+    ]
+   },
+   "floors": 2,
+   "firstFloor": 0.2,
+   "basement": 2.3,
+   "height": 3.9,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 4 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 4,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b31"
+  }
+ ],
+ "props": [
+  {
+   "prefab": "{6C60A5750A40FC63}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_25m_abandoned.et",
+   "stem": "PierWooden_01_25m_abandoned",
+   "kind": "pier-or-dock",
+   "x": 5981.3,
+   "y": 0.3,
+   "z": 3361.2,
+   "yaw": 21.7,
+   "distance": 75.6,
+   "size": [
+    9.8,
+    16.3,
+    21.1
+   ]
+  },
+  {
+   "prefab": "{6C60A5750A40FC63}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_25m_abandoned.et",
+   "stem": "PierWooden_01_25m_abandoned",
+   "kind": "pier-or-dock",
+   "x": 5972.6,
+   "y": 0.5,
+   "z": 3339.3,
+   "yaw": 21.7,
+   "distance": 91.9,
+   "size": [
+    9.7,
+    16.3,
+    21.1
+   ]
+  }
+ ],
+ "propCounts": {
+  "pier-or-dock": 2
+ },
+ "freePlots": {
+  "plots": [
+   {
+    "id": "p1",
+    "x": 6067,
+    "z": 3418,
+    "width": 90,
+    "depth": 44,
+    "area": 3960,
+    "ground": {
+     "min": -0.3,
+     "max": 5.4
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r02",
+     "distance": 44.4
+    },
+    "nearestBuilding": {
+     "id": "b02",
+     "type": "ruin",
+     "stem": "HouseRuin_01_BrickPile_Big",
+     "distance": 55.1
+    },
+    "distance": 38.3
+   },
+   {
+    "id": "p2",
+    "x": 6035,
+    "z": 3342,
+    "width": 114,
+    "depth": 16,
+    "area": 1824,
+    "ground": {
+     "min": -0.2,
+     "max": 2.9
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r02",
+     "distance": 35.7
+    },
+    "nearestBuilding": {
+     "id": "b07",
+     "type": "ruin",
+     "stem": "HouseRuin_01_BrickPile_Big",
+     "distance": 35.1
+    },
+    "distance": 44.3
+   },
+   {
+    "id": "p3",
+    "x": 6004,
+    "z": 3434,
+    "width": 32,
+    "depth": 48,
+    "area": 1536,
+    "ground": {
+     "min": 0.7,
+     "max": 5.4
+    },
+    "nearestRoad": {
+     "name": "E-W road r01",
+     "distance": 30.8
+    },
+    "nearestBuilding": {
+     "id": "b23",
+     "type": "ruin",
+     "stem": "HouseRuin_01_BrickPile_Big",
+     "distance": 32.5
+    },
+    "distance": 72.1
+   },
+   {
+    "id": "p4",
+    "x": 6095,
+    "z": 3381,
+    "width": 42,
+    "depth": 26,
+    "area": 1092,
+    "ground": {
+     "min": 1.7,
+     "max": 4.7
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r02",
+     "distance": 23.8
+    },
+    "nearestBuilding": {
+     "id": "b02",
+     "type": "ruin",
+     "stem": "HouseRuin_01_BrickPile_Big",
+     "distance": 75.5
+    },
+    "distance": 41
+   },
+   {
+    "id": "p5",
+    "x": 6042,
+    "z": 3451,
+    "width": 40,
+    "depth": 18,
+    "area": 720,
+    "ground": {
+     "min": -0.1,
+     "max": 1.4
+    },
+    "nearestRoad": {
+     "name": "E-W road r01",
+     "distance": 62
+    },
+    "nearestBuilding": {
+     "id": "b18",
+     "type": "ruin",
+     "stem": "HouseRuin_01_BrickPile_Big",
+     "distance": 64.4
+    },
+    "distance": 70
+   },
+   {
+    "id": "p6",
+    "x": 5965,
+    "z": 3373,
+    "width": 14,
+    "depth": 42,
+    "area": 588,
+    "ground": {
+     "min": 0.4,
+     "max": 1.3
+    },
+    "nearestRoad": {
+     "name": "E-W road r01",
+     "distance": 38.8
+    },
+    "nearestBuilding": {
+     "id": "b30",
+     "type": "ruin",
+     "stem": "HouseRuin_01_BrickPile_Big",
+     "distance": 20.4
+    },
+    "distance": 89.5
+   },
+   {
+    "id": "p7",
+    "x": 5995,
+    "z": 3326,
+    "width": 34,
+    "depth": 12,
+    "area": 408,
+    "ground": {
+     "min": -0.1,
+     "max": 1.1
+    },
+    "nearestRoad": {
+     "name": "E-W road r01",
+     "distance": 70.7
+    },
+    "nearestBuilding": {
+     "id": "b15",
+     "type": "ruin",
+     "stem": "HouseRuin_01_BrickPile_Big",
+     "distance": 40.9
+    },
+    "distance": 81.3
+   },
+   {
+    "id": "p8",
+    "x": 6061,
+    "z": 3386,
+    "width": 22,
+    "depth": 16,
+    "area": 352,
+    "ground": {
+     "min": 4.4,
+     "max": 4.8
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r02",
+     "distance": 14.8
+    },
+    "nearestBuilding": {
+     "id": "b02",
+     "type": "ruin",
+     "stem": "HouseRuin_01_BrickPile_Big",
+     "distance": 41.2
+    },
+    "distance": 8.1
+   }
+  ],
+  "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"
+ },
+ "pictures": [
+  {
+   "role": "overview",
+   "file": "img/overview-top.jpg",
+   "caption": "from above, north up"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-wide.jpg",
+   "caption": "wide, from the south"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob270.jpg",
+   "caption": "from the west"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob000.jpg",
+   "caption": "from the north"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob090.jpg",
+   "caption": "from the east"
+  },
+  {
+   "role": "main-street",
+   "file": null,
+   "caption": "E-W road r01 (NW-SE), looking along it",
+   "missing": "no wide shot came back"
+  },
+  {
+   "role": "main-street",
+   "file": null,
+   "caption": "from the east",
+   "missing": "no ob090 shot came back"
+  }
+ ],
+ "notes": [
+  "buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 30 of 31 matched an entity of the engine dump, which adds the door positions, and the other 1 have no entrances listed",
+  "20 quay, pier and waterworks pieces are counted, not listed"
+ ]
+}

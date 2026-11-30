@@ -8999,6 +8999,36 @@ StringTable {
      Target_en_us "Groceries, drinks and the odd can of dressings."
      Comment "Sign card for the supermarket, What section."
     }
+    CustomStringTableItem "{15F9C7A3E4286DB0}" {
+     Id "LF-Sign_SupplyDepot_How"
+     Target_en_us "Hauling level 15. Carry the crate to a lighthouse by truck or helicopter; each keeper takes one a day. Set it down on the pallet by the cottage."
+     Comment "How line of the supply depot board (#5301)."
+    }
+    CustomStringTableItem "{47C2E91D6B30A8F5}" {
+     Id "LF-Sign_SupplyDepot_Title"
+     Target_en_us "Lighthouse Supply Depot"
+     Comment "Title of the board at the airfield supply depot (#5301)."
+    }
+    CustomStringTableItem "{B6A8D35E0F172C94}" {
+     Id "LF-Sign_SupplyDepot_What"
+     Target_en_us "Crates for the four lighthouses are taken here, one per hauler."
+     Comment "What line of the supply depot board (#5301)."
+    }
+    CustomStringTableItem "{D9034A7B1CE85F62}" {
+     Id "LF-Sign_SupplyDrop_How"
+     Target_en_us "Take a crate at the airfield depot, bring it by truck or helicopter and hand it in here. Hauling level 15. The first crate of the day pays; a second one is turned away."
+     Comment "How line of the lighthouse drop board (#5301)."
+    }
+    CustomStringTableItem "{8E41B6D2A05C93F7}" {
+     Id "LF-Sign_SupplyDrop_Title"
+     Target_en_us "Supply Drop"
+     Comment "Title of the board at a lighthouse's drop pallet (#5301)."
+    }
+    CustomStringTableItem "{2B75F0C9D814E63A}" {
+     Id "LF-Sign_SupplyDrop_What"
+     Target_en_us "The keeper wants one crate of supplies a day. Leave it on this pallet."
+     Comment "What line of the lighthouse drop board (#5301)."
+    }
     CustomStringTableItem "{DFA15542C4155B52}" {
      Id "LF-Sign_TestOrg_How"
      Target_en_us "Use Join test organization. The first one in founds it and takes the hideout yard. Use Leave organization to get out again."
