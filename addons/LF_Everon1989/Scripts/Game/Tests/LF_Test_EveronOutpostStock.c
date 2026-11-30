@@ -7,6 +7,7 @@
 //! SO-3 (#5251, D11): the south quartermaster sells smuggled goods (the cigarette carton, the gang radio, jeans and
 //! the M9 pistol) and nothing above a pistol; its carton costs more than any carton buyer pays, so a carton bought
 //! there and sold to a buyer always loses money.
+//! CN-7 (#5225, D10): the south table also sells the heist mask; the row rule accepts any row whose catalogue entry hides the face, at a price and for anyone, and still refuses anything above a pistol.
 //! Red (#5251): the south table sold the AKS-74U and the M16A2 and had no carton or jeans row.
 [LF_TestInfo(LF_TestTier.LOGIC, pack: true)]
 class LF_Test_EveronOutpostStock : LF_Test
@@ -66,11 +67,36 @@ class LF_Test_EveronOutpostStock : LF_Test
 				ctx.True(row.m_iPrice > 0, label + " has a price");
 				ctx.Equal(0, row.m_iMinTier, label + " is for anyone");
 			}
+			else if (ConcealsFace(prefab))
+			{
+				// CN-7 (#5225, D10): a disguise (the heist mask) is a smuggled good; its catalogue row hides the face.
+				ctx.True(row.m_iPrice > 0, label + " has a price");
+				ctx.Equal(0, row.m_iMinTier, label + " is for anyone");
+			}
 			else
 			{
-				ctx.Fail(label + " is not a pistol, a rifle, the gang radio or a smuggled good");
+				ctx.Fail(label + " is not a pistol, a rifle, the gang radio, a smuggled good or a face-hiding disguise");
 			}
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True when the pack catalogue marks this prefab as hiding the wearer's face (the heist mask, the balaclava).
+	protected static bool ConcealsFace(ResourceName prefab)
+	{
+		if (prefab.IsEmpty())
+			return false;
+
+		LF_ItemCatalogueConfig.Reload();
+		LF_ItemCatalogueConfig config = LF_ItemCatalogueConfig.Get();
+		if (!config)
+			return false;
+
+		bool face;
+		bool build;
+		array<ResourceName> worn = {prefab};
+		LF_ItemCatalogue.Concealment(config, worn, face, build);
+		return face;
 	}
 
 	//------------------------------------------------------------------------------------------------
