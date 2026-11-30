@@ -168,7 +168,7 @@ const CHAPTERS: Chapter[] = [
       },
       {
         head: "The tobacco chain",
-        text: "Plant leaf seeds on free ground or in a hidden clearing. Dry eight leaves at a rack for 30 minutes, then roll four into a carton at your hideout's press.",
+        text: "Plant leaf seeds on free ground or in a hidden clearing. Dry eight leaves at a rack for 15 minutes, then roll four into a carton at your hideout's press.",
       },
       {
         head: "Selling",

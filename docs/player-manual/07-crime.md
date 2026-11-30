@@ -106,8 +106,8 @@ The barn also gives off **smoke and heat** that police can follow. Some chains n
 
 ## Untaxed tobacco
 
-1. **Grow:** plant **leaf seeds** (south outpost) on open ground and harvest four **green leaves** per plant.
-2. **Dry:** at a **drying rack** in a hidden clearing, **Load the batch** with 8 green leaves and leave it: the leaves dry on their own in **30 minutes**. The rack shows **Ready in about N min** while they dry; then **Collect** 8 **dried leaves**. A server restart keeps the time left.
+1. **Grow:** plant **leaf seeds** (south outpost) on open ground and harvest four **green leaves** per plant. A plant is ripe in about **25 minutes**; water it every 5 to 15 minutes or it dies. Your first carton can sell about 45 minutes after you plant.
+2. **Dry:** at a **drying rack** in a hidden clearing, **Load the batch** with 8 green leaves and leave it: the leaves dry on their own in **15 minutes**. The rack shows **Ready in about N min** while they dry; then **Collect** 8 **dried leaves**. A server restart keeps the time left.
 3. **Roll:** at the **press** in a hideout whose perk is the press, members of the gang that holds the lease load 4 dried leaves, **hold Work** (8 units) and collect one **carton of cigarettes**. Anyone else is turned away.
 4. **Sell** the cartons. Leaf, green or dried, and cartons are contraband: a police search finds and seizes them.
    * **Bars** (Chotain, Levie, Saint-Philippe; on the map): pick **Sell under the counter** at the barkeeper. $150 to $155 a carton, up to 6 cartons per bar a day.
