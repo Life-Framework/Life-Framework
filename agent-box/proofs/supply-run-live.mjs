@@ -82,7 +82,7 @@ async function run(args) {
     const r = on({ verb: "use", className: "LF_SupplyRunDeliverAction", entityName: pallet }, 15000);
     wait(1800);
     const log = serverLog().slice(mark);
-    return { r, before, after: cash(), done: deliveredLine(log), served: new RegExp(`delivery refused: lighthouse_${slot} already has its crate`).test(log), log };
+    return { r, before, after: cash(), done: deliveredLine(log), served: new RegExp(`delivery refused: lighthouse_${slot} already has \\S+'s crate`).test(log), log };
   };
 
   // ---- 0. Hauling 15 ---------------------------------------------------------------------------------------------
