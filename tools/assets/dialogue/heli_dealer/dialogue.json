@@ -1,0 +1,61 @@
+{
+  "id": "heli_dealer",
+  "name": "HeliDealer",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Townsfolk_HeliDealer_Name",
+  "voice": {
+    "id": "cjVigY5qzO86Huf0OWal",
+    "sex": "male",
+    "name": "Eric - Smooth, Trustworthy",
+    "why": "Walter Vance sells one surplus Huey and sells it well. Eric is a smooth, trustworthy middle-aged American: a salesman you believe. Settings are slower and warmer than the dispatcher's, so the two do not read as one man.",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.75,
+      "style": 0.3,
+      "speed": 0.95
+    }
+  },
+  "budget_chars": 2000,
+  "hear_range_m": 8,
+  "start": "greet",
+  "nodes": [
+    {
+      "id": "greet",
+      "line": "greet",
+      "options": [
+        { "text": "pitch", "next": "pitch" },
+        { "text": "license", "next": "license" },
+        { "text": "sold", "next": "sold" },
+        { "text": "bye", "next": "bye" }
+      ]
+    },
+    { "id": "pitch", "line": "pitch", "options_from": "greet" },
+    { "id": "license", "line": "license", "options_from": "greet" },
+    { "id": "sold", "line": "sold", "options_from": "greet" },
+    { "id": "bye", "line": "bye" }
+  ],
+  "lines": {
+    "greet": {
+      "text": "Walter Vance, hangar office. One helicopter, one price, no haggling. Come and look."
+    },
+    "pitch": {
+      "text": "A surplus Huey, repainted for civilian work. Fourteen thousand dollars. She waits in the hangar until you want her, and the hangar keeps her safe."
+    },
+    "license": {
+      "text": "No pilot license, no sale. Go to the flight school first, pass the check, then come back and we will talk."
+    },
+    "sold": {
+      "text": "Pay at the hangar and she is yours. In town you land on a marked pad only. The gendarmes do not forgive a rooftop."
+    },
+    "bye": {
+      "text": "Fly safe, and bring her back in one piece."
+    }
+  },
+  "replies": {
+    "pitch": "What are you selling?",
+    "license": "Do I need a license?",
+    "sold": "How does buying work?",
+    "bye": "Goodbye."
+  }
+}
