@@ -78,6 +78,7 @@ class LF_PirateRadioSpeaker : LF_PirateRadioSink
 			return false;
 		}
 
+		LF_Debug.Info(LF_PirateRadio.FEATURE, string.Format("pirate radio voice up: event %1 in %2 (engine handle valid)", line.m_sEvent, FilePath.StripPath(config.m_sSoundProject)));
 		return true;
 	}
 
