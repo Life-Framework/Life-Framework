@@ -125,9 +125,12 @@ async function runHouseKeys(args) {
       before = doorIs(n, false);
     }
     const refusedBefore = refusals();
-    on(n, { verb: "use", className: "SCR_DoorUserAction" }, 10000);
+    const use = on(n, { verb: "use", className: "SCR_DoorUserAction" }, 10000);
     const after = doorIs(n, true, 5000);
-    const refused = refusals() - refusedBefore;
+    // A refusal is the server's warning or the client's own (the prompt greys out with the lock's reason, so the
+    // client never sends the open): both are what the player meets.
+    const clientRefused = use.status !== "ok" && /cannot_perform/.test(String(use.detail)) ? 1 : 0;
+    const refused = refusals() - refusedBefore + clientRefused;
     const opened = !isOpen(before) && isOpen(after);
     if (opened) {
       on(n, { verb: "use", className: "SCR_DoorUserAction" }, 10000);
@@ -193,12 +196,17 @@ async function runHouseKeys(args) {
   step("A holds a house key", isOk(held) && /held/.test(held.detail), held.detail);
   on(1, { verb: "stand", entityName: `Player${idB}` });
   wait(2500);
+  // The teleport to B can put the gadget back in its slot: take the key in hand again where the give happens.
+  on(1, { verb: "hold", item: "HouseKey" }, 10000);
+  wait(1500);
   const give = on(1, { verb: "use", className: "LF_GiveItemAction", entityName: `Player${idB}` }, 10000);
   wait(3000);
   const gaveLine = /gave \S*HouseKeyItem\S* to player/;
   step("A gave the key to B", isOk(give) && serverLogHas(gaveLine), `use ${give.status}; server log 'gave ... HouseKeyItem ... to player': ${serverLogHas(gaveLine)}`);
-  const heldB = on(2, { verb: "hold", item: "HouseKey" }, 10000);
-  step("B carries the house key", isOk(heldB), `hold ${heldB.status} ${heldB.detail}`);
+  // The server moves the key at once; B's client sees it in its own inventory once the move replicates, so poll.
+  const giveAt = Date.now();
+  const heldB = until(2, (n) => on(n, { verb: "hold", item: "HouseKey" }, 10000), isOk, 25000);
+  step("B carries the house key", isOk(heldB), `hold ${heldB.status} ${heldB.detail} after ${((Date.now() - giveAt) / 1000).toFixed(1)} s`);
 
   // 6. B (key holder) opens the door; A (owner) still does.
   const keyB = knock(2);
