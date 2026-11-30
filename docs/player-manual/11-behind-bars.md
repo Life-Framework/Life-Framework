@@ -40,7 +40,7 @@ farm track and the Crabapple ramp. Each has a parked car waiting. They have no m
 Police see every escapee as a mark on their map, refreshed about every **30 seconds**. A cuffed escapee has **Take back to cell**.
 
 * A prisoner taken back serves the rest of the sentence **plus 10 minutes**, and is **barred from breaks for 24 hours**.
-* A prisoner who got away has the rest of the sentence ended.
+* A prisoner who got away has the rest of the sentence ended, but **keeps the prison coverall**: an escaped convict is easy to spot. Their own clothes come back the next time they spawn (or at their next release if they are caught first).
 * A prisoner still out when the break ends stays in escaped custody and wanted.
 
 ## If you are on duty

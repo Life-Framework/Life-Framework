@@ -528,7 +528,13 @@ class LF_Jail
 		LF_Debug.Log("Jail", string.Format("sentence started %1 seconds=%2 wanted=%3", prisonerUid, seconds, wantedLevel));
 		LF_EventBus.Publish(LF_OnArrested.Create(prisonerUid, seconds, wantedLevel));
 		if (seconds > 0)
+		{
+			// Prison clothes first (#5331): the slip goes into the outfit's pocket.
+			if (body)
+				LF_PrisonProperty.Book(prisonerUid, body);
+
 			HandSlip(prisonerUid, body);
+		}
 
 		if (seconds <= 0)
 		{
@@ -808,8 +814,15 @@ class LF_Jail
 	//! Called on every spawn path (LF_SpawnLogic).
 	static void OnPlayerSpawned(string playerUid, IEntity body)
 	{
-		if (playerUid.IsEmpty() || !body || !IsServing(playerUid))
+		if (playerUid.IsEmpty() || !body)
 			return;
+
+		// Freed while away, or out through a break (#5331): their own clothes come back now.
+		if (!IsServing(playerUid))
+		{
+			LF_PrisonProperty.Restore(playerUid, body);
+			return;
+		}
 
 		if (!LF_Systems.IsEnabled(SYSTEM))
 			return;
@@ -821,6 +834,10 @@ class LF_Jail
 		}
 
 		MoveBody(body, s_vCellOrigin);
+		// Jailed while logged out (ImprisonOnReturn): booked at the rejoin. A held bag is never booked twice.
+		if (IsInCustody(playerUid))
+			LF_PrisonProperty.Book(playerUid, body);
+
 		HandSlip(playerUid, body);
 		LF_Debug.Info("Jail", string.Format("spawned prisoner %1 returned to the cell remaining=%2", playerUid, GetRemaining(playerUid)));
 	}
@@ -1227,6 +1244,16 @@ class LF_Jail
 		else
 		{
 			LF_Debug.Info("Jail", string.Format("released %1 with no body in the world", playerUid));
+		}
+
+		// A normal release swaps the clothes back at once; an escapee keeps the prison clothes and gets the bag at
+		// the next spawn (#5331). Only the connected player's own body gets it; a logout or dead body leaves the bag
+		// for the next spawn too.
+		if (body && !LF_PrisonBreak.IsEscaped(playerUid))
+		{
+			LF_PlayerAccount owner;
+			if (body == LF_PoliceUtils.FindPlayerEntityByUid(playerUid, owner) || LF_PrisonProperty.TakesStandIns())
+				LF_PrisonProperty.Restore(playerUid, body);
 		}
 
 		if (servedToast && GetGame() && GetGame().GetCallqueue())
