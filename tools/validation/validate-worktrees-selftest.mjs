@@ -4,11 +4,12 @@
 // ("couldn't read .git/packed-refs: Permission denied") is retried once instead of failing the check.
 // A `git` shim first on PATH injects both: on the first `for-each-ref` it removes the `gone` slug from
 // state.json (the prune) and fails with the packed-refs error (the transient read).
-// inputs: tools/validation/validate-worktrees.ps1, tools/validation/validate-worktrees-selftest.mjs
+// inputs: tools/validation/validate-worktrees.ps1, tools/validation/validate-worktrees-selftest.mjs, tools/lib/spawn-budget.mjs, tools/lib/check-budget.mjs
 // red-proof: 2026-11-15, with the retry removed from Invoke-Git "a transient packed-refs error is retried once" failed (1 call);
 // with Test-StillRegistered always true "a worktree pruned mid-scan is not an error" failed; both restored.
 // red-proof: 2026-11-30 (prune in flight), without the "removing" skip "a folder deleted by a live prune is not
 // a finding" failed (ERROR worktree 'gone' registered at missing path); restored.
+// red-proof: 2026-11-30 (stall), a 120 s wall-clock spawnSync timeout killed a healthy scan after a 368 s box stall (main guard 11-29); the scan now runs under spawnWithBudget, proved red/green in check-budget-selftest.
 // red-proof: 2026-11-27 (git budget), without the budget check an exhausted budget ran the status call:
 // "an exhausted git budget runs no status" failed.
 
@@ -19,6 +20,7 @@ import { dirname, join, resolve } from "node:path";
 import { safeRemoveTree } from "../link-safety.mjs";
 import { scratchDir } from "../lib/scratch.mjs";
 import { hermeticGitEnv, useHermeticGit } from "../lib/selftest-git.mjs";
+import { spawnWithBudget } from "../lib/spawn-budget.mjs";
 
 const failures = [];
 const check = (ok, name) => {
@@ -33,6 +35,10 @@ useHermeticGit();
 
 const ps1 = resolve(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "validate-worktrees.ps1");
 const realGit = spawnSync("where", ["git"], { encoding: "utf8", windowsHide: true }).stdout.split(/\r?\n/).find((l) => /git\.exe$/i.test(l.trim()))?.trim();
+
+// Each scan gets 120 s of its own time; a stall of the whole box is not counted (tools/lib/spawn-budget.mjs). A wall-clock
+// `spawnSync` timeout killed a healthy scan after a 368 s stall (main guard 2026-11-29, exit null on both runs).
+const SCAN_BUDGET_MS = 120000;
 
 const base = scratchDir("lf-vwt-");
 try {
@@ -76,7 +82,7 @@ process.exit(r.status ?? 1);
 `,
   );
 
-  const run = (withShim, tag) => {
+  const run = async (withShim, tag) => {
     writeState();
     const log = join(base, `git-${tag}.log`);
     const flag = join(base, `flag-${tag}`);
@@ -85,18 +91,18 @@ process.exit(r.status ?? 1);
       env.PATH = `${shimDir};${process.env.PATH ?? process.env.Path}`;
       env.LF_SHIM_FLAG = flag;
     }
-    const r = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", ps1], { cwd: fx, env, encoding: "utf8", windowsHide: true, timeout: 120000 });
+    const r = await spawnWithBudget("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", ps1], { cwd: fx, env, budgetMs: SCAN_BUDGET_MS });
     const calls = existsSync(log) ? readFileSync(log, "utf8").split(/\r?\n/).filter(Boolean) : [];
-    return { code: r.status, out: `${r.stdout}${r.stderr}`, calls };
+    return { code: r.status, out: `${r.stdout}${r.stderr}`, calls, timedOut: r.timedOut };
   };
 
   // control: no prune, no transient error: the missing path is still a finding, the ghost folder a warning
-  const c = run(false, "control");
+  const c = await run(false, "control");
   check(c.code === 1 && /registered at missing path/.test(c.out), `control: a registered missing path still fails the check (exit ${c.code}: ${c.out.slice(0, 200)})`);
   check(/WARN\s+worktree 'ghost' .* is not a git worktree/.test(c.out), "a registered folder with no .git is a warning, not a crash");
   check(!/fatal: not a git repository/.test(c.out), "no 'fatal: not a git repository' reaches the output");
 
-  const s = run(true, "shim");
+  const s = await run(true, "shim");
   check(s.calls.filter((l) => l.includes("for-each-ref")).length >= 2, `a transient packed-refs error is retried once (for-each-ref calls: ${s.calls.filter((l) => l.includes("for-each-ref")).length})`);
   check(!/ERROR .*gone/.test(s.out), "a worktree pruned mid-scan is not an error");
   check(s.code === 0 && /validate-worktrees: OK/.test(s.out), `the check passes (exit ${s.code}: ${s.out.slice(0, 300)})`);
@@ -110,7 +116,7 @@ process.exit(r.status ?? 1);
   state.worktrees.gone.status = "removing";
   state.worktrees.gone.pid = process.pid;
   state.worktrees.crashed = { path: join(base, "crashed"), branch: "ws/crashed", ports: { gamePort: 5, a2sPort: 6 }, status: "removing", pid: deadPid };
-  const p = run(false, "pruning");
+  const p = await run(false, "pruning");
   check(!/'gone'/.test(p.out), `a folder deleted by a live prune is not a finding (${p.out.slice(0, 300)})`);
   check(p.code === 1 && /ERROR worktree 'crashed' registered at missing path/.test(p.out), `a prune that died is still a finding (exit ${p.code}: ${p.out.slice(0, 300)})`);
 } finally {
@@ -171,7 +177,7 @@ process.exit(r.status ?? 1);
 `,
   );
 
-  const runLive = (tag, extraEnv = {}) => {
+  const runLive = async (tag, extraEnv = {}) => {
     const log = join(live, `git-${tag}.log`);
     const env = { ...hermeticGitEnv(), ...extraEnv };
     const pathValue = `${shimLive};${process.env.PATH ?? process.env.Path}`;
@@ -179,14 +185,14 @@ process.exit(r.status ?? 1);
     env.Path = pathValue;
     env.LF_SHIM_LOG = log;
     env.LF_REAL_GIT = realGit;
-    const r = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", ps1], { cwd: wtPath("curx"), env, encoding: "utf8", windowsHide: true, timeout: 120000 });
+    const r = await spawnWithBudget("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", ps1], { cwd: wtPath("curx"), env, budgetMs: SCAN_BUDGET_MS });
     const calls = existsSync(log) ? readFileSync(log, "utf8").split(/\r?\n/).filter(Boolean) : [];
     return { code: r.status, out: `${r.stdout}${r.stderr}`, calls };
   };
   const statusCalls = (r) => r.calls.filter((l) => l.includes(" status --porcelain"));
 
-  const r1 = runLive("one");
-  const r2 = runLive("two");
+  const r1 = await runLive("one");
+  const r2 = await runLive("two");
   check(r1.code === 0 && r2.code === 0, `the live check passes on both runs (exit ${r1.code}, ${r2.code}: ${r1.out.slice(0, 300)})`);
   check(!/stalex/.test(r1.out), "a worktree with no change in 24 h gets no warning (it is not checked)");
   check(statusCalls(r1).every((l) => !l.includes("wt-stalex")), "a stale worktree gets no git status");
@@ -199,7 +205,7 @@ process.exit(r.status ?? 1);
   check(/INFO\s+worktree hygiene: 1 clean and 1 edited/.test(r2.out), "a cached clean worktree is still counted");
   // The git budget (main guard 2026-11-24: three 600 s timeouts with hundreds of merged worktrees): with no seconds
   // left, a merged worktree not in the cache gets no status call and is counted in one INFO line; the check still passes.
-  const r3 = runLive("three", { LF_VALIDATE_WORKTREES_GIT_BUDGET_S: "0" });
+  const r3 = await runLive("three", { LF_VALIDATE_WORKTREES_GIT_BUDGET_S: "0" });
   check(r3.code === 0, `an exhausted git budget still passes (exit ${r3.code}: ${r3.out.slice(0, 300)})`);
   check(statusCalls(r3).length === 0, `an exhausted git budget runs no status (calls: ${statusCalls(r3).join(" | ")})`);
   check(/INFO\s+1 merged worktree\(s\) not status-checked/.test(r3.out), `the skipped worktree is counted in one INFO line (${r3.out.slice(0, 300)})`);

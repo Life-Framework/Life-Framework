@@ -5,9 +5,10 @@
 // hanging child that is killed. About 6 s.
 // red-proof: own() without `- (frozen - j.frozenAtStart)` -> "a freeze times out no check" and "a freeze is
 //   not the checks' time" fail (913.8 s, the 2026-11-14 numbers).
-// inputs: tools/lib/check-budget.mjs, tools/lib/wb-until.mjs, tools/validation/check-budget-selftest.mjs, tools/cli.mjs
+// inputs: tools/lib/check-budget.mjs, tools/lib/spawn-budget.mjs, tools/lib/wb-until.mjs, tools/validation/check-budget-selftest.mjs, tools/cli.mjs
 import { spawn } from "node:child_process";
 import { checkBudgetMs, createWatchdog, DEFAULT_CHECK_BUDGET_S } from "../lib/check-budget.mjs";
+import { spawnWithBudget } from "../lib/spawn-budget.mjs";
 import { killTreeSync, pidAlive } from "../lib/wb-until.mjs";
 
 const failures = [];
@@ -98,6 +99,19 @@ check(checkBudgetMs({}, 1200) === 1200000, "a slow check keeps its own longer bu
   const ms = Date.now() - t0;
   check(named.length === 1 && named[0] === "hang.mjs", `the hanging child is named (${named.join(", ")})`);
   check(ms < 30000 && !pidAlive(child.pid), `and killed within seconds (${ms} ms)`);
+}
+
+// --- spawnWithBudget (tools/lib/spawn-budget.mjs): a whole-box stall is not the child's time, a real hang is killed
+// (validate-worktrees-selftest, main guard 2026-11-29: a 120 s spawnSync timeout killed a healthy scan after a 368 s stall)
+{
+  let leap = 0; // the clock jumps while the child runs, as it does when the machine wakes from a stall
+  setTimeout(() => { leap = 20000; }, 400);
+  const r = await spawnWithBudget(process.execPath, ["-e", "setTimeout(() => console.log('done'), 1500)"], { budgetMs: 5000, tickMs: 200, graceMs: 1000, now: () => Date.now() + leap });
+  check(!r.timedOut && r.status === 0 && /done/.test(r.stdout), `a stall is not blamed on the child (status ${r.status}, timedOut ${r.timedOut}, own ${r.ownMs} ms, frozen ${r.frozenMs} ms)`);
+  check(r.frozenMs >= 15000 && r.ownMs < 5000, `the stall is reported (own ${r.ownMs} ms, frozen ${r.frozenMs} ms)`);
+  const t0 = Date.now();
+  const h = await spawnWithBudget(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { budgetMs: 1000, tickMs: 200 });
+  check(h.timedOut && h.status === 124 && Date.now() - t0 < 30000, `a hanging child is killed at its budget (status ${h.status}, ${Date.now() - t0} ms)`);
 }
 
 if (failures.length) {

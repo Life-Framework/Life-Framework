@@ -7,5 +7,6 @@ export function silentFailureNote(name, res) {
   const how = [`exit code ${res.status}`];
   if (res.signal) how.push(`signal ${res.signal}`);
   if (res.timedOut) how.push("killed at its time budget");
+  if (Number.isFinite(res.freeMb)) how.push(`${res.freeMb} MB RAM free when it ended`);
   return `  ${name} printed nothing and ended with ${how.join(", ")}`;
 }

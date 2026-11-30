@@ -16,6 +16,7 @@
 //      is the main checkout is denied for every session, a fresh agent with no claim included, and points at `wt new`; reads,
 //      fetch, git in the worktree or another repo, and LF_ALLOW_MAIN_GIT=1 (environment or inline) are allowed.
 // inputs: tools/lib/main-write-guard.mjs, tools/hooks/main-write-guard.mjs, .claude/settings.json
+// red-proof: 2026-11-30, with 96 CPU hogs beside it the old absolute limit failed "a hook call stays fast (median 1959 ms, max 6232 ms)"; the relative claim (hook against a bare node start) passed under the same load.
 // red-proof: 2026-11-18, with decideWrite's claim lookup (liveClaim) returning null the "main-launched agent with a claim" check
 // failed; 2026-11-19, with the shell branch of decideWrite removed 14 shell checks failed; with the repo.linked branch removed the "cwd is a worktree" checks failed; with GUARDED emptied every deny check failed; 2026-11-27, with gitSubIsWrite's GIT_WRITE lookup returning false the 12 git-guard deny checks failed; with firstWord skipping no shell keyword the four loop and branch checks failed; restored.
 import { mkdirSync, writeFileSync, existsSync, readFileSync, utimesSync, rmSync } from "node:fs";
@@ -101,8 +102,19 @@ const avg = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
 // A node start costs ~100 ms idle. On a PC running ~20 agents one call can take seconds (max 2647 ms on 2026-11-18, which the
 // main guard blamed on an unrelated merge, #3283; 41 s on 2026-11-23 on a frozen box), so the claim is the median alone: a real hang
 // is the 180 s spawn timeout above, which fails the deny and allow checks.
-const median = [...times].sort((a, b) => a - b)[Math.floor(times.length / 2)];
-check(median < 1500, `a hook call stays fast (median ${median} ms, max ${Math.max(...times)} ms)`);
+// A wall-clock limit alone still flaked on 2026-11-30 (median 1538 ms, max 2225 ms on a loaded box, main guard): the box was
+// slow, not the hook. So the hook is also judged against a bare `node -e 0` started beside each call: under load both
+// slow down together (hook 134 ms vs bare 100 ms idle), and the claim fails only when the hook is slow compared to
+// node starting at all (a hang is the 180 s spawn timeout above).
+const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+const bare = Array.from({ length: times.length }, () => {
+  const t = Date.now();
+  spawnSync(process.execPath, ["-e", "0"], { windowsHide: true, timeout: 180000 });
+  return Date.now() - t;
+});
+const hookMedian = median(times);
+const bareMedian = median(bare);
+check(hookMedian < 1500 || hookMedian < bareMedian * 4 + 300, `a hook call stays fast (median ${hookMedian} ms against ${bareMedian} ms for a bare node start, max ${Math.max(...times)} ms)`);
 
 // settings.json wires the hook for the write tools
 const settings = JSON.parse(readFileSync(fileURLToPath(new URL("../../.claude/settings.json", import.meta.url)), "utf8"));
