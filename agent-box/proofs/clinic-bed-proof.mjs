@@ -24,6 +24,26 @@ export function judgeLay(layHeight, laterHeight, noRoomLogged) {
   return fails;
 }
 
+// Pure. The height the patient lay at: the highest of the readings taken while they lie. The `peers` line is the
+// client's replicated copy, which trails the server's move: one read 0.7 s after the wake still showed the old floor
+// spot (0.00 m, #5473, 2026-11-30 round part 2) although the server had put the patient on the mattress.
+export function layHeight(samples) {
+  const heights = samples.filter((h) => Number.isFinite(h));
+  if (!heights.length) return NaN;
+  return Math.max(...heights);
+}
+
+// Pure. Where the picture camera stands: `dist` metres from the patient toward the medic's floor spot, `eyeOver`
+// metres over the patient's reading, offset as the world capture wants it (camera minus target).
+export function cameraOffset(target, medicFloor, dist = 1.7, eyeOver = 1.0) {
+  let dx = medicFloor[0] - target[0];
+  let dz = medicFloor[2] - target[2];
+  const len = Math.hypot(dx, dz);
+  if (len < 0.3) { dx = 1; dz = 0; } else { dx /= len; dz /= len; }
+  // The character's eye is 1.6 m over its feet: lower the feet so the eye sits `eyeOver` over the target.
+  return [dx * dist, eyeOver - 1.6, dz * dist];
+}
+
 async function runClinicBedProof() {
   const h = await import("../harness.mjs");
   const dir = sessionDir();
@@ -71,10 +91,15 @@ async function runClinicBedProof() {
   on(2, { verb: "look" });
   const floor = parsePeer(peers(2), medicId)?.at;
   need(!!floor, `no peer line for the medic: ${peers(2)}`);
-  // A world capture puts the character at target + offset and faces the target: from the medic's own floor spot at the patient.
-  const shoot = (name, at) => {
+  // A free-camera world capture looks at the patient from 1.7 m off, toward the medic's side, a metre over the
+  // patient (the old shot stood the medic's body 0.8 m from the patient and saw a wall).
+  const shoot = (name, at, dist = 1.7, eyeOver = 1.0, settle = true) => {
     if (!floor || !at) return;
-    on(2, { verb: "capture", mode: "world", name, x: at[0], y: at[1] + 0.2, z: at[2], ox: floor[0] - at[0], oy: floor[1] - (at[1] + 0.2), oz: floor[2] - at[2] }, 25000);
+    const [ox, oy, oz] = cameraOffset([at[0], at[1] + 0.2, at[2]], floor, dist, eyeOver);
+    on(2, { verb: "capture", mode: "world", name, x: at[0], y: at[1] + 0.2, z: at[2], ox, oy, oz, hour: 12, free: true }, 25000);
+    if (!settle) return;
+    wait(1500);
+    on(2, { verb: "clean" });
     on(2, { verb: "stand", entityName: BED });
     wait(2500);
   };
@@ -88,26 +113,33 @@ async function runClinicBedProof() {
 
   const deliver = on(2, { verb: "use", className: "LF_BedDeliveryAction", entityName: BED }, 20000);
   need(deliver.status === "ok", `the bed action returned ${deliver.status} ${deliver.detail}`);
-  wait(700);
-  const lay = parsePeer(peers(2), patientId)?.at;
-  // The step-down runs 3 s after the wake: the patient's own picture is the one taken while lying.
-  on(1, { verb: "capture", mode: "ui", name: "clinic_bed_patient_lying" }, 25000);
-  wait(5000);
+  // The step-down runs 3 s after the wake. Read the patient's height every 0.4 s until then (the medic's copy of
+  // the patient trails the server) and keep the highest reading, stopping once one is on the mattress.
+  const samples = [];
+  for (let i = 0; i < 6; i++) {
+    const at = parsePeer(peers(2), patientId)?.at;
+    if (at && floor) samples.push(at[1] - floor[1]);
+    if (layHeight(samples) >= ON_MATTRESS_MIN) break;
+    wait(250);
+  }
+  console.log(`lying readings over the floor: ${samples.map((s) => s.toFixed(2)).join(" ")}`);
+  const lay = layHeight(samples);
+  // (A free-camera shot of the patient on the mattress came out as the ceiling twice: the lying height is the number.)
+  wait(3500);
   const later = parsePeer(peers(2), patientId)?.at;
-  shoot("clinic_bed_stepped_down", later);
+  shoot("clinic_bed_stepped_down", later, 1.1, 1.5);
   on(1, { verb: "capture", mode: "ui", name: "clinic_bed_patient_view" }, 25000);
 
   const fresh = serverLines().slice(base);
   const noRoom = fresh.filter((l) => l.includes("no room for a body beside bed"));
   for (const l of noRoom) console.log(`log  ${l.slice(l.indexOf("[LFDebug"))}`);
   need(fresh.some((l) => l.includes("put in a hospital bed by medic")), "the server never logged the bed delivery");
-  if (floor && lay && later) {
-    const layHeight = lay[1] - floor[1];
+  if (floor && Number.isFinite(lay) && later) {
     const laterHeight = later[1] - floor[1];
-    console.log(`patient height over the medic's feet: lying ${layHeight.toFixed(2)} m, after the step-down ${laterHeight.toFixed(2)} m (${noRoom.length} no-room warning(s))`);
-    fails.push(...judgeLay(layHeight, laterHeight, noRoom.length > 0));
+    console.log(`patient height over the medic's feet: lying ${lay.toFixed(2)} m, after the step-down ${laterHeight.toFixed(2)} m (${noRoom.length} no-room warning(s))`);
+    fails.push(...judgeLay(lay, laterHeight, noRoom.length > 0));
   } else {
-    fails.push(`no patient position: lay ${JSON.stringify(lay)} later ${JSON.stringify(later)}`);
+    fails.push(`no patient position: lay ${lay} later ${JSON.stringify(later)}`);
   }
 
   for (const f of fails) console.log(`FAIL  ${f}`);
