@@ -13,8 +13,13 @@
 //   heli fly <x> <z> <height>  sets the helicopter the sender pilots that many metres above the ground at x,z,
 //                              at rest; a height under 1 sets it down on the ground (a touchdown)
 //   heli state                 `pos=x,y,z height=<m> pilot=0|1` of the helicopter the sender sits in
+//   heli hover <x> <z> <h> <ms>  holds the helicopter the sender sits in h metres above x,z, at rest, for ms
+//                              milliseconds (re-set every 100 ms: an engine-off airframe would fall), then lets go
+//   heli gates                 `gates=<n> 0:x,z;1:x,z;...`: the placed check-flight markers by order
+//   heli trainer               `out=0|1 open=0|1 next=<gate>`: the sender's school trainer and check flight
 //
-// `heli fly` is a stand-in: a teleport, not a flight (no lift, no rotor). The stand-in is said in the proof.
+// `heli fly` and `heli hover` are stand-ins: a teleport, not a flight (no lift, no rotor). The stand-in is said
+// in the proof. The check-flight gates still judge what they read off the seated pilot's helicopter.
 // HARNESS ONLY: it refuses in any build without -scrDefine LF_HARNESS.
 
 //------------------------------------------------------------------------------------------------
@@ -142,6 +147,50 @@ class LF_HeliHarness
 			return string.Format("ok town=%1 nearpad=%2 allowed=%3", town, near, LF_LandingRule.Allows(town, near));
 		}
 
+		if (word == "gates")
+		{
+			string marks;
+			int found = 0;
+			for (int order = 0; order < LF_FlightCheck.GATE_COUNT; order++)
+			{
+				LF_FlightCheckGateComponent gate = LF_FlightCheckGateComponent.Find(order);
+				if (!gate || !gate.GetOwner())
+					continue;
+
+				vector g = gate.GetOwner().GetOrigin();
+				marks += string.Format("%1:%2,%3;", order, Math.Round(g[0]), Math.Round(g[2]));
+				found++;
+			}
+
+			return string.Format("ok gates=%1 %2", found, marks);
+		}
+
+		if (word == "trainer")
+		{
+			int lent = 0;
+			if (LF_FlightTrainer.HasTrainer(uid))
+				lent = 1;
+
+			int open = 0;
+			if (LF_FlightCheck.IsRunning(uid))
+				open = 1;
+
+			return string.Format("ok out=%1 open=%2 next=%3", lent, open, LF_FlightCheck.NextGate(uid));
+		}
+
+		if (word == "hover")
+		{
+			Vehicle held = PilotedBy(character);
+			if (!held)
+				return "error not_in_a_vehicle";
+
+			if (words.Count() < 6)
+				return "error usage_heli_hover_x_z_height_ms";
+
+			LF_HeliHover.Start(held, words[2].ToFloat(), words[3].ToFloat(), words[4].ToFloat(), words[5].ToInt());
+			return string.Format("ok hover=%1,%2 height=%3 ms=%4", words[2], words[3], words[4], words[5]);
+		}
+
 		if (word == "fly" || word == "state")
 		{
 			Vehicle vehicle = PilotedBy(character);
@@ -199,6 +248,76 @@ class LF_HeliHarness
 }
 
 //------------------------------------------------------------------------------------------------
+//! `heli hover`: one helicopter held at a point, re-set every HOLD_MS until the time is up. Harness only.
+class LF_HeliHover
+{
+	static const int HOLD_MS = 100;	// lf-fixed: harness stand-in; an engine-off airframe falls under 1 m/s between sets
+
+	protected static EntityID s_Vehicle = EntityID.INVALID;
+	protected static float s_fX;
+	protected static float s_fZ;
+	protected static float s_fHeight;
+	protected static int s_iLeftMs;
+
+	//------------------------------------------------------------------------------------------------
+	static void Start(notnull Vehicle vehicle, float x, float z, float height, int ms)
+	{
+		Stop();
+		s_Vehicle = vehicle.GetID();
+		s_fX = x;
+		s_fZ = z;
+		s_fHeight = height;
+		s_iLeftMs = ms;
+		LF_HeliHarness.Place(vehicle, x, z, height);
+		LF_Debug.Info(LF_HeliHarness.FEATURE, string.Format("heli hover: held %1 m over %2,%3 for %4 ms as a stand-in for a hover", height, x, z, ms));
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().CallLater(Hold, HOLD_MS, true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void Hold()
+	{
+		s_iLeftMs -= HOLD_MS;
+		Vehicle vehicle;
+		if (GetGame() && GetGame().GetWorld())
+			vehicle = Vehicle.Cast(GetGame().GetWorld().FindEntityByID(s_Vehicle));
+
+		if (!vehicle || s_iLeftMs <= 0)
+		{
+			Stop();
+			return;
+		}
+
+		LF_HeliHarness.Place(vehicle, s_fX, s_fZ, s_fHeight);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void Stop()
+	{
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(Hold);
+
+		s_Vehicle = EntityID.INVALID;
+		s_iLeftMs = 0;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! World-end reset of LF_HeliHover's statics (LF_StaticReset finds it by reflection).
+class LF_HeliHover_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_HeliHover";
+	}
+
+	override void Apply()
+	{
+		LF_HeliHover.Stop();
+	}
+}
+
+//------------------------------------------------------------------------------------------------
 modded class LF_AgentHarnessVerbs
 {
 	override bool Handle(LF_AgentCommand cmd)
@@ -222,6 +341,9 @@ modded class LF_AgentHarnessVerbs
 
 		if (!cmd.Arg4.IsEmpty())
 			tool = tool + " " + cmd.Arg4;
+
+		if (!cmd.Arg5.IsEmpty())
+			tool = tool + " " + cmd.Arg5;
 
 		character.LF_AskHarnessHeli(cmd.Id, tool);
 		return true;

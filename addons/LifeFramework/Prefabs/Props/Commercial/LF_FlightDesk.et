@@ -20,6 +20,11 @@ GenericEntity : "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et" {
       "LF_FlightDesk"
      }
     }
+    LF_FlightTrainerAction "{5B2E8C41D07A93F6}" {
+     ParentContextList {
+      "LF_FlightDesk"
+     }
+    }
    }
   }
  }

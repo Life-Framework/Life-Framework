@@ -11,9 +11,10 @@ import { openKit, selftestKit } from "./_island-kit.mjs";
 //   real     the desk's $750 booking and the written sheet (the sheet's own buttons), the hangar's buy, take out and
 //            put away server functions (`heli buy|takeout|putaway`: LF_HangarPad, the rows' own reach check), the
 //            $14,000 charge, the landing rule (LF_LandingRule reading the seated pilot), the hangar save.
-//   stand-in `licence PILOT` grants the licence: the check flight has no helicopter to fly (no loan exists yet, a
-//            newcomer cannot buy one without the licence), and a session cannot fly; `heli fly` sets the helicopter
-//            at a height, then on the ground, like `truckcheck` sets the lent truck: a teleport, not a flight.
+//   real     the desk's "Take the trainer out" row (LF_FlightTrainer), the four gates judged by the server's gate
+//            tick off the seated pilot's helicopter, the pilot license those gates grant, the trainer sent back.
+//   stand-in a session cannot fly: `heli hover` holds the helicopter at a point (re-set every 100 ms) and `heli fly`
+//            sets it at a height or on the ground, like `truckcheck` sets the lent truck: a teleport, not a flight.
 // The town pad leg needs the two Saint-Philippe landing pads (WW-16); with none placed it prints SKIP, not PASS.
 const DESK = process.env.FLIGHT_DESK ?? "Fit_airfield_desk_airfield_school_flight_desk";
 const HANGAR = process.env.HANGAR_PAD ?? "Fit_airfield_apron_airfield_apron_hangar_pad";
@@ -35,6 +36,18 @@ export function parsePads(detail) {
   return m[2].split(";").filter((s) => /,/.test(s)).map((s) => s.split(",").map(Number)).filter((p) => p.length === 2 && p.every(Number.isFinite));
 }
 
+// Pure: `heli gates` answer "gates=4 0:10,20;1:30,40;..." -> [[order, x, z], ...].
+export function parseGates(detail) {
+  const m = /gates=(\d+)\s*(.*)$/.exec(String(detail ?? ""));
+  if (!m) return [];
+  return m[2].split(";").map((s) => /^(\d+):(-?[\d.]+),(-?[\d.]+)$/.exec(s.trim())).filter(Boolean).map((g) => [Number(g[1]), Number(g[2]), Number(g[3])]);
+}
+
+// Pure: the gate tick logged that gate `order` was met with this answer.
+export function gateLog(log, order, answer) {
+  return String(log).split("\n").some((l) => l.includes("[LFDebug:License]") && l.includes(`flight check gate ${order}:`) && l.includes(answer));
+}
+
 // Pure: how many log lines of a feature carry a phrase.
 export function countLog(log, feature, phrase) {
   return String(log).split("\n").filter((l) => l.includes(`[LFDebug:${feature}]`) && l.includes(phrase)).length;
@@ -50,6 +63,11 @@ export function selftest() {
   if (parsePads("pads=0 ").length !== 0) f.push("no pads parse");
   if (countLog("[LFDebug:Hangar] sold x\n[LFDebug:Hangar] took y\nnoise", "Hangar", "sold") !== 1) f.push("countLog");
   if (ANSWERS.length !== 5) f.push("five answers");
+  const g = parseGates("gates=2 0:4400,10600;3:-12.5,7;");
+  if (g.length !== 2 || g[1][0] !== 3 || g[1][1] !== -12.5) f.push("gates parse");
+  if (parseGates("gates=0 ").length !== 0) f.push("no gates parse");
+  if (!gateLog("[LFDebug:License] flight check gate 3: u met it, the check says PASSED", 3, "PASSED")) f.push("gateLog hit");
+  if (gateLog("[LFDebug:License] flight check gate 2: u met it, the check says GATE_OK", 3, "PASSED")) f.push("gateLog miss");
   return f;
 }
 
@@ -124,11 +142,45 @@ async function run(args) {
   wait(1500);
   step("1c all five answers are right: the check flight opens", countLog(logSince(mark), "License", "passed the written sheet and starts the flight") === 1, "[LFDebug:License] passed the written sheet");
 
-  // 2 the licence: the stand-in for the flight itself.
+  // 2 the check flight in the school trainer: the desk's "Take the trainer out", then the four gates.
   mark = serverLog().length;
-  on({ verb: "licence", name: "PILOT" }, 15000);
-  wait(2500);
-  step("2 the pilot licence is granted", /granted PILOT/i.test(logSince(mark)), "stand-in for the check flight; see the proof header");
+  const lend = on({ verb: "use", className: "LF_FlightTrainerAction", entityName: DESK }, 15000);
+  wait(3500);
+  step("2 the desk lends the school trainer on the hangar pad", lend.status === "ok" && countLog(logSince(mark), "License", "trainer out:") === 1, `${lend.status} ${lend.detail}`);
+  const trainerSeat = sitDown();
+  const ts = kv(on({ verb: "vehicle", words: ["state"] }).detail);
+  step("2a the student sits in the trainer's pilot seat", trainerSeat.status === "ok" && ts.seat === "pilot", `${trainerSeat.status} ${trainerSeat.detail} seat=${ts.seat}`);
+  shot("first_flight_trainer");
+  const gates = parseGates(heli("gates").detail);
+  step("2b the four check-flight markers stand on the apron", gates.length === 4, JSON.stringify(gates));
+  const pad = kv(heli("state").detail);
+  const [px, , pz] = String(pad.pos ?? "0,0,0").split(",").map(Number);
+  if (gates.length === 4) {
+    mark = serverLog().length;
+    heli("hover", String(px), String(pz), "10", "1500");
+    wait(2000);
+    step("2c gate 1: lift off", gateLog(logSince(mark), 0, "GATE_OK"), "flight check gate 0 ... GATE_OK");
+    const [, g1x, g1z] = gates[1];
+    mark = serverLog().length;
+    heli("hover", String(g1x), String(g1z), "8", "4500");
+    wait(5000);
+    step("2d gate 2: hover 3 s at the marker", gateLog(logSince(mark), 1, "GATE_OK"), "flight check gate 1 ... GATE_OK");
+    const [, g2x, g2z] = gates[2];
+    mark = serverLog().length;
+    heli("hover", String(g2x), String(g2z), "15", "1500");
+    wait(2000);
+    step("2e gate 3: cross the marker", gateLog(logSince(mark), 2, "GATE_OK"), "flight check gate 2 ... GATE_OK");
+    const [, g3x, g3z] = gates[3];
+    mark = serverLog().length;
+    heli("fly", String(g3x), String(g3z), "0");
+    wait(4000);
+    const landed = logSince(mark);
+    step("2f gate 4: land engine off, the pilot license is granted", gateLog(landed, 3, "PASSED") && countLog(landed, "License", "pilot license granted") === 1, "flight check gate 3 ... PASSED; pilot license granted");
+    wait(6000);
+    const back = kv(heli("trainer").detail);
+    step("2g the trainer goes back to the school after the pass", back.out === "0" && countLog(logSince(mark), "License", "trainer back") >= 1, JSON.stringify(back));
+    on({ verb: "vehicle", words: ["exit"] }, 15000);
+  }
 
   // 3 the hangar buy: the price leaves the account; the helicopter is owned.
   on({ verb: "stand", entityName: HANGAR, words: ["e3"] });
