@@ -125,6 +125,7 @@ export function checkDialogueRefs(files) {
     ["old_pascal", "spoken lines only: the prison break contact's answers (LF_Dialogue.Announce, #5415); his rows are the contact actions, no NPC opens it as a conversation"],
     ["break_driver", "spoken lines only: the getaway driver at the extraction point (LF_Dialogue.AnnounceAs, #5415); no NPC opens it as a conversation"],
     ["break_radio", "spoken lines only: the police radio over a break (LF_Dialogue.AnnounceToPlayer, #5415); nobody talks to a radio"],
+    ["pirate_radio", "spoken lines only: the pirate station's coded lines (LF_PirateRadioSpeaker, #5288); nobody talks to a radio"],
   ]);
   for (const [id, replies] of thin) {
     const packUsers = [...files].filter(([p, t]) => /\.(et|layer)$/.test(p) && !isTest(p) && !p.startsWith("addons/LifeFramework/") && t.includes(`m_sDialogueId "${id}"`)).map(([p]) => p);
