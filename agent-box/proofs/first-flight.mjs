@@ -1,0 +1,224 @@
+import { openKit, selftestKit } from "./_island-kit.mjs";
+
+// proof first-flight (#5295, WW-17, epic #4142): the helicopter climb end to end on Everon, in two phases around a
+// restart (`session.mjs restart` saves, stops, loads, rejoins):
+//   node agent-box/session.mjs up --mission island --profile full --wait
+//   node agent-box/session.mjs first-flight --phase fly      license, $14,000 buy, landings, hangar store
+//   node agent-box/session.mjs restart
+//   node agent-box/session.mjs first-flight --phase back     the hangar listing after the restart, take it out again
+//   node agent-box/session.mjs pull <dir> ; node agent-box/session.mjs down
+// What is real and what is a stand-in (said here and in the PR, never hidden):
+//   real     the desk's $750 booking and the written sheet (the sheet's own buttons), the hangar's buy, take out and
+//            put away server functions (`heli buy|takeout|putaway`: LF_HangarPad, the rows' own reach check), the
+//            $14,000 charge, the landing rule (LF_LandingRule reading the seated pilot), the hangar save.
+//   stand-in `licence PILOT` grants the licence: the check flight has no helicopter to fly (no loan exists yet, a
+//            newcomer cannot buy one without the licence), and a session cannot fly; `heli fly` sets the helicopter
+//            at a height, then on the ground, like `truckcheck` sets the lent truck: a teleport, not a flight.
+// The town pad leg needs the two Saint-Philippe landing pads (WW-16); with none placed it prints SKIP, not PASS.
+const DESK = process.env.FLIGHT_DESK ?? "Fit_airfield_desk_airfield_school_flight_desk";
+const HANGAR = process.env.HANGAR_PAD ?? "Fit_airfield_apron_airfield_apron_hangar_pad";
+const FEE = 750;
+const PRICE = 14000;
+// The written sheet's answer key (LF_FlightCheck.CorrectAnswers), 0 based choices.
+export const ANSWERS = [1, 0, 2, 1, 0];
+
+// Pure: the bool a `heli allow` answer carries ("town=1" or "town=true").
+export function flag(text, key) {
+  const m = new RegExp(`${key}=(\\w+)`).exec(String(text ?? ""));
+  return !!m && /^(1|true)$/i.test(m[1]);
+}
+
+// Pure: `heli pads` answer "pads=2 4400,10600;4000,10300;" -> [[x, z], ...].
+export function parsePads(detail) {
+  const m = /pads=(\d+)\s*(.*)$/.exec(String(detail ?? ""));
+  if (!m) return [];
+  return m[2].split(";").filter((s) => /,/.test(s)).map((s) => s.split(",").map(Number)).filter((p) => p.length === 2 && p.every(Number.isFinite));
+}
+
+// Pure: how many log lines of a feature carry a phrase.
+export function countLog(log, feature, phrase) {
+  return String(log).split("\n").filter((l) => l.includes(`[LFDebug:${feature}]`) && l.includes(phrase)).length;
+}
+
+export function selftest() {
+  const f = selftestKit();
+  if (!flag("town=1 nearpad=0 allowed=0", "town")) f.push("town=1 reads true");
+  if (flag("town=1 nearpad=0 allowed=0", "nearpad")) f.push("nearpad=0 reads false");
+  if (!flag("town=true nearpad=false allowed=false", "town")) f.push("town=true reads true");
+  const pads = parsePads("pads=2 4400,10600;4000,10300;");
+  if (pads.length !== 2 || pads[1][0] !== 4000) f.push("pads parse");
+  if (parsePads("pads=0 ").length !== 0) f.push("no pads parse");
+  if (countLog("[LFDebug:Hangar] sold x\n[LFDebug:Hangar] took y\nnoise", "Hangar", "sold") !== 1) f.push("countLog");
+  if (ANSWERS.length !== 5) f.push("five answers");
+  return f;
+}
+
+const kv = (detail) => Object.fromEntries(String(detail ?? "").split(/\s+/).filter((p) => p.includes("=")).map((p) => [p.slice(0, p.indexOf("=")), p.slice(p.indexOf("=") + 1)]));
+
+async function run(args) {
+  if (args.includes("--selftest")) {
+    const f = selftest();
+    for (const x of f) console.log(`FAIL  ${x}`);
+    console.log(f.length ? "first-flight selftest: FAIL" : "first-flight selftest: PASS");
+    return f.length ? 1 : 0;
+  }
+  const pi = args.indexOf("--phase");
+  const phase = pi >= 0 ? args[pi + 1] : "fly";
+  const k = await openKit("first-flight", { arriveFirst: phase === "fly" });
+  const { on, wait, step, state, shot, serverLog } = k;
+  const heli = (...words) => on({ verb: "heli", words }, 15000);
+  const worth = () => Number(state().cash || 0) + Number(state().bank || 0);
+  const logSince = (mark) => serverLog().slice(mark);
+  // A helicopter just handed out on the pad takes a few seconds to stand there: ask again (as enterWhenThere in drive-proof does).
+  const sitDown = () => {
+    let r;
+    for (let i = 0; i < 6; i++) {
+      r = on({ verb: "vehicle", words: ["enter", "driver", "r=40", "veh_UH1H"] }, 15000);
+      if (r.status === "ok") break;
+      wait(2000);
+    }
+    return r;
+  };
+
+  if (phase === "back") {
+    // After the restart: the helicopter is in the hangar's listing, and comes out again on the pad.
+    wait(2000);
+    on({ verb: "stand", entityName: HANGAR });
+    wait(2500);
+    const list = heli("list");
+    const d = kv(list.detail);
+    step("9 after the restart the hangar lists the helicopter", list.status === "ok" && !!d.stored && d.stored !== "none", `${list.detail}`);
+    const out = heli("takeout");
+    step("10 it comes out on the pad again", /takeout done/.test(String(out.detail)) && /vehicle=\S+/.test(String(out.detail)), `${out.detail}`);
+    wait(2500);
+    const after = kv(heli("list").detail);
+    step("10b one helicopter stands in the world, none stored", after.inworld === "1" && after.stored === "none", JSON.stringify(after));
+    const seat = sitDown();
+    step("11 the owner sits in the pilot seat of the helicopter taken out", seat.status === "ok", `${seat.status} ${seat.detail}`);
+    shot("first_flight_after_restart");
+    return k.finish();
+  }
+
+  // --- phase fly ---
+  on({ verb: "checkpoint", words: ["20"] }, 20000);
+  wait(3000);
+  const start = state();
+  const money0 = worth();
+    step("0 the account holds the fee and the price", money0 >= FEE + PRICE, `cash=${start.cash} bank=${start.bank}`);
+
+  // 1 the desk: the $750 booking and the written sheet, pressed the way a player does.
+  on({ verb: "stand", entityName: DESK, words: ["n2"] });
+  wait(2500);
+  let mark = serverLog().length;
+  const book = on({ verb: "use", className: "LF_FlightCheckDeskAction", entityName: DESK }, 15000);
+  wait(2500);
+  const moneyBooked = worth();
+  step("1 the desk takes the $750 fee", book.status === "ok" && money0 - moneyBooked === FEE && countLog(logSince(mark), "License", "paid 750 and sits the written sheet") === 1, `${book.status}; cash plus bank ${money0} -> ${moneyBooked}`);
+  const sheet = on({ verb: "flightsheet", words: ["state"] });
+  step("1b the written sheet is on screen", /open:/.test(String(sheet.detail)), String(sheet.detail));
+  shot("first_flight_sheet");
+  for (const a of ANSWERS) {
+    on({ verb: "click", widget: `FlightSheetChoice${a}` });
+    wait(900);
+  }
+  wait(1500);
+  step("1c all five answers are right: the check flight opens", countLog(logSince(mark), "License", "passed the written sheet and starts the flight") === 1, "[LFDebug:License] passed the written sheet");
+
+  // 2 the licence: the stand-in for the flight itself.
+  mark = serverLog().length;
+  on({ verb: "licence", name: "PILOT" }, 15000);
+  wait(2500);
+  step("2 the pilot licence is granted", /granted PILOT/i.test(logSince(mark)), "stand-in for the check flight; see the proof header");
+
+  // 3 the hangar buy: the price leaves the account; the helicopter is owned.
+  on({ verb: "stand", entityName: HANGAR, words: ["e3"] });
+  wait(2500);
+  const before = worth();
+  mark = serverLog().length;
+  const buy = heli("buy");
+  wait(2500);
+  const bought = kv(buy.detail);
+  const after = worth();
+  step("3 the hangar sells the UH-1H for $14,000", /buy done/.test(String(buy.detail)) && Number(bought.charged) === PRICE && before - after === PRICE, `${buy.detail}; account ${before} -> ${after}`);
+  step("3b the buy is logged by the hangar", countLog(logSince(mark), "Hangar", "sold") === 1, "[LFDebug:Hangar] sold");
+  const stored = kv(heli("list").detail);
+  step("3c it is stored in the hangar, nothing in the world", !!stored.stored && stored.stored !== "none" && stored.inworld === "0", JSON.stringify(stored));
+
+  // 4 take it out on the pad and sit in the pilot seat.
+  const out = heli("takeout");
+  wait(3500);
+  step("4 take out puts it on the pad", /takeout done/.test(String(out.detail)), `${out.detail}`);
+  const seat = sitDown();
+  const st = kv(on({ verb: "vehicle", words: ["state"] }).detail);
+  step("4b the owner sits in the pilot seat", seat.status === "ok" && st.seat === "pilot", `${seat.status} ${seat.detail} seat=${st.seat}`);
+  shot("first_flight_on_the_pad");
+  const home = kv(heli("state").detail);
+  const [hx, , hz] = String(home.pos ?? "0,0,0").split(",").map(Number);
+
+  // 5 the landing rule at the Saint-Philippe pads. A town landing off a pad is refused; on a pad it is allowed.
+  const pads = parsePads(heli("pads").detail);
+  let townPad = null;
+  let offPad = null;
+  for (const p of pads) {
+    const here = heli("allow", String(p[0]), String(p[1]));
+    if (!flag(here.detail, "town") || !flag(here.detail, "nearpad")) continue;
+    for (const [dx, dz] of [[60, 0], [-60, 0], [0, 60], [0, -60], [90, 0], [-90, 0]]) {
+      const there = heli("allow", String(p[0] + dx), String(p[1] + dz));
+      if (flag(there.detail, "town") && !flag(there.detail, "nearpad")) {
+        townPad = p;
+        offPad = [p[0] + dx, p[1] + dz];
+        break;
+      }
+    }
+    if (townPad) break;
+  }
+  if (!townPad) {
+    console.log(`SKIP  5 the town landing legs: no landing pad stands in a town zone (pads found: ${JSON.stringify(pads)}); the two Saint-Philippe pads (WW-16) are not in this build`);
+  } else {
+    mark = serverLog().length;
+    heli("fly", String(offPad[0]), String(offPad[1]), "40");
+    wait(1800);
+    heli("fly", String(offPad[0]), String(offPad[1]), "0");
+    wait(2500);
+    step("5 an off-pad town landing is refused", countLog(logSince(mark), "LandingRule", "refused: touchdown") >= 1, `${offPad}`);
+    const stuck = on({ verb: "vehicle", words: ["exit"] }, 15000);
+    step("5b nobody gets out after the refused landing", stuck.status !== "ok", `${stuck.status} ${stuck.detail}`);
+    mark = serverLog().length;
+    heli("fly", String(offPad[0]), String(offPad[1]), "40");
+    wait(1800);
+    heli("fly", String(townPad[0]), String(townPad[1]), "40");
+    wait(1800);
+    heli("fly", String(townPad[0]), String(townPad[1]), "0");
+    wait(2500);
+    step("6 the pad landing is allowed and frees the helicopter", countLog(logSince(mark), "LandingRule", "released") >= 1 && countLog(logSince(mark), "LandingRule", "refused: touchdown") === 0, `pad ${townPad}`);
+    shot("first_flight_town_pad");
+    heli("fly", String(townPad[0]), String(townPad[1]), "40");
+    wait(1800);
+  }
+
+  // 7 back to the hangar pad (outside every town), set down, get out and put it away.
+  heli("fly", String(hx), String(hz), "40");
+  wait(1800);
+  heli("fly", String(hx), String(hz), "0");
+  wait(2500);
+  const gone = on({ verb: "vehicle", words: ["exit"] }, 15000);
+  step("7 back at the hangar the pilot gets out", gone.status === "ok", `${gone.status} ${gone.detail}`);
+  on({ verb: "stand", entityName: HANGAR, words: ["e3"] });
+  wait(2500);
+  mark = serverLog().length;
+  const away = heli("putaway");
+  wait(2500);
+  step("8 the hangar stores it", /putaway done/.test(String(away.detail)) && countLog(logSince(mark), "Hangar", "put") >= 1, `${away.detail}`);
+  const listed = kv(heli("list").detail);
+  step("8b the listing names it", !!listed.stored && listed.stored !== "none" && listed.inworld === "0", JSON.stringify(listed));
+  console.log(`Now: node agent-box/session.mjs pull <dir>, then node agent-box/session.mjs restart, then first-flight --phase back (stored id ${listed.stored}).`);
+  return k.finish();
+}
+
+export default {
+  name: "first-flight",
+  usage: "first-flight --phase fly|back [--selftest]   (on `up --mission island --profile full`; `session.mjs restart` between the phases)",
+  // A reset clears the pockets and the owned helicopter; phase back reads what phase fly left.
+  noReset: true,
+  run: (ctx) => run(ctx?.args ?? []),
+};
