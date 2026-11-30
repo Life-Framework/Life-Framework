@@ -35,6 +35,11 @@ class LF_StorageItemRecord : Managed
 	[NonSerialized()]
 	float m_fToolCondition = -1;
 
+	//! A crate the weekly boat landed (LF_BoatContact, #5581). Travels in the separate "boatcrate"
+	//! save section, like the stolen flag.
+	[NonSerialized()]
+	bool m_bBoatCrate;
+
 	//------------------------------------------------------------------------------------------------
 	static LF_StorageItemRecord Create(string prefab, int quantity, int parent, int storage, int slot)
 	{
@@ -288,6 +293,7 @@ class LF_StorageSnapshot
 			copy.m_bStolen = source.m_bStolen;
 			copy.m_sHouseKey = source.m_sHouseKey;
 			copy.m_fToolCondition = source.m_fToolCondition;
+			copy.m_bBoatCrate = source.m_bBoatCrate;
 			int parent = source.m_iParent;
 			if (parent >= 0 && parent < heldIndex && held[parent])
 			{
@@ -709,6 +715,7 @@ class LF_StorageSnapshot
 					record.m_sSerial = serialComponent.GetSerial();
 
 				record.m_bStolen = LF_StolenGoods.IsStolen(item);
+				record.m_bBoatCrate = LF_BoatContact.IsBoatCrate(item);
 
 				LF_KeyComponent houseKey = LF_KeyComponent.Cast(item.FindComponent(LF_KeyComponent));
 				if (houseKey)
@@ -806,6 +813,7 @@ class LF_StorageSnapshot
 			SetStolen(occupants[match], item);
 			SetHouseKey(occupants[match], item);
 			SetToolCondition(occupants[match], item);
+			SetBoatCrate(occupants[match], item);
 		}
 
 		// What the snapshot does not list is not carried: default prefab contents included.
@@ -1024,6 +1032,18 @@ class LF_StorageSnapshot
 	{
 		if (item.m_bStolen && !LF_StolenGoods.IsStolen(entity))
 			LF_StolenGoods.Mark(entity);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a restored boat crate is a boat crate again (#5581), so a relog or a restart does not turn
+	//! it into a plain crate the outpost buyer refuses. The record decides: a live crate a plain record
+	//! claims (matched by prefab) loses its mark, so a mark is never copied onto a second crate.
+	protected static void SetBoatCrate(IEntity entity, LF_StorageItemRecord item)
+	{
+		if (item.m_bBoatCrate)
+			LF_BoatContact.MarkBoatCrate(entity);
+		else
+			LF_BoatContact.UnmarkBoatCrate(entity);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1354,6 +1374,7 @@ class LF_StorageSnapshot
 		SetStolen(entity, item);
 		SetHouseKey(entity, item);
 		SetToolCondition(entity, item);
+		SetBoatCrate(entity, item);
 
 		// A restored stack keeps its own slot instead of merging into a neighbour. It goes in as one unit and takes its
 		// saved quantity after the insert: a stack weighs what it holds (#5401), and a save from before that must

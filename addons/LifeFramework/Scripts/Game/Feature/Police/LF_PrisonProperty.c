@@ -426,6 +426,7 @@ class LF_PrisonProperty
 		copy.m_bStolen = item.m_bStolen;
 		copy.m_sHouseKey = item.m_sHouseKey;
 		copy.m_fToolCondition = item.m_fToolCondition;
+		copy.m_bBoatCrate = item.m_bBoatCrate;
 		return copy;
 	}
 
