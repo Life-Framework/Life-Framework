@@ -7834,6 +7834,21 @@ StringTable {
      Target_en_us "A sheltered cove below the lighthouse, with a bench and a lantern on its shore. Bass come in close at dusk."
      Comment "Sign card for the Fisherman's Bay plate, What section."
     }
+    CustomStringTableItem "{E06A7F731A017042}" {
+     Id "LF-Sign_FuelDepotPrice_Next"
+     Target_en_us "Load a tanker at the barrel, then drive it to a filling station."
+     Comment "Read card of the Montignac fuel depot price board: the next step."
+    }
+    CustomStringTableItem "{6D814779859D5CDC}" {
+     Id "LF-Sign_FuelDepotPrice_Title"
+     Target_en_us "Diesel $90 a liter"
+     Comment "Montignac fuel depot price board face (sign id fuel_depot_price, LF_Sign_Posts): the wholesale price per liter; keep in step with m_iWholesalePerLitre in LF_Fuel_Everon1989.conf."
+    }
+    CustomStringTableItem "{0550671324CFF085}" {
+     Id "LF-Sign_FuelDepotPrice_What"
+     Target_en_us "Diesel is loaded here at $90 a liter. The filling stations pay $135 a liter for every liter you deliver."
+     Comment "Read card of the Montignac fuel depot price board: wholesale load price and the station delivery pay (LF_Fuel_Everon1989.conf)."
+    }
     CustomStringTableItem "{D3B5326222E01DEA}" {
      Id "LF-Sign_FuelDepot_How"
      Target_en_us "Fill a tanker at the depot and drive it to a gas station."

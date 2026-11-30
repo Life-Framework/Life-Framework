@@ -25,6 +25,8 @@ waypoint button.
   wanted board's render target (`LF_WantedPosterFace`: cork, live window, freeze). `LF_TownBoardCardAction`
   (one per slot, local effect) opens `LF_TownBoardSheet` and reports `sign.read:<board sign id>` so the
   arrival quest's "read the town board" step still moves (the board keeps `LF_SignComponent` id `town_map`).
+  The board ignores any other sign id and always draws the town cards: a notice or price list goes on a sign
+  prefab (`LF_Sign_Posts.et`), never here (`validate-townboard-sign` fails a row with another id).
   `LF_Waypoint` and `LF_WaypointHud` hold the one mark and draw it (`UI/Layouts/HUD/LF_Waypoint.layout`,
   a HUD exception in `ui-kit-baseline.json`).
 - **Where a card points:** a place kind and id in `LF_Places`, kind `Sign` by default: every

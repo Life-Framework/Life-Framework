@@ -74,10 +74,13 @@ GenericEntity Fit_montignac_depot_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/
  coords 4614.404 158.324 6993.152
  angleY 177
 }
-GenericEntity Fit_montignac_depot_board : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+GenericEntity Fit_montignac_depot_board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
  components {
-  LF_SignComponent "{CB0DD0E500C1A1EE}" {
-   m_sSignId "price_board"
+  LF_SignComponent "{C8DC6C24E38F2C19}" {
+   m_sSignId "fuel_depot_price"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 4604.686 157.504 6993.244

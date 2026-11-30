@@ -257,7 +257,7 @@
     },
     {
       "id": "board",
-      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "prefab": "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et",
       "role": "board",
       "verb": "on floor",
       "mount": "terrain",
@@ -271,7 +271,10 @@
         {
           "component": "LF_SignComponent",
           "set": {
-            "m_sSignId": "\"price_board\""
+            "m_sSignId": "\"fuel_depot_price\"",
+            "m_vRimColor": "0.1 0.1 0.1",
+            "m_vPaintColor": "0.95 0.78 0.1",
+            "m_vTextColor": "0.1 0.1 0.1"
           },
           "blocks": []
         }
