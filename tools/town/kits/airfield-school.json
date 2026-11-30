@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kit": "airfield-school",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/sources/airfield-school.layer",
+    "group": "AirfieldSchool_*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0.207,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.207
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -0.855,
+        -3.7
+      ],
+      "max": [
+        1.339,
+        -2
+      ]
+    },
+    "front": null,
+    "counters": [
+      {
+        "id": "airfield-school-flight-desk",
+        "wall": "free",
+        "edgeGap": 0
+      }
+    ],
+    "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "airfield-school-flight-desk",
+      "name": "AirfieldSchool_FlightDesk",
+      "prefab": "{3272FEA02F3562EE}Prefabs/Props/Commercial/LF_FlightDesk.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        -2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-school-desk-chair",
+      "name": "AirfieldSchool_DeskChair",
+      "prefab": "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -0.855,
+        0.144,
+        -3.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-school-instructor",
+      "name": "AirfieldSchool_Instructor",
+      "prefab": "{6B6B8C458D2572A7}Prefabs/Characters/Airfield/LF_Npc_FlightInstructor.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        0.7,
+        0.206,
+        -3.7
+      ],
+      "yaw": 0,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "-z",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-school-price-board",
+      "name": "AirfieldSchool_PriceBoard",
+      "prefab": "{40B1E5FC57371D5E}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V1.et",
+      "role": "board",
+      "verb": "against wall",
+      "offset": [
+        1.339,
+        0.207,
+        -3.117
+      ],
+      "yaw": 0,
+      "wall": "+x",
+      "floor": "f0"
+    }
+  ]
+}

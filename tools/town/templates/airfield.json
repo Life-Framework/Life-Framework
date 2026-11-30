@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "airfield",
+  "about": "A small airfield with a flight school (0.4.0 Wings and wheels, #5294): the school in the control tower, the hangar and its dealer, and the apron's pads and check-flight markers. One slot per card. Same shape as town.json, including `poi`. Tooling data: no coordinates and no place names.",
+  "slots": [
+    {
+      "id": "desk", "required": true, "kit": "airfield-school", "host": "building", "poi": "none", "margin": 24,
+      "needs": { "interior": "required", "minArea": 60, "prefer": "near", "types": ["airport"] },
+      "places": ["FlightSchool"]
+    }
+  ]
+}
