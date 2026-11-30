@@ -8,11 +8,11 @@
   "kinds": [
     "StillBarn"
   ],
-  "rows": 16,
+  "rows": 20,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_stillbarn_1_Place"
   },
-  "date": "2026-11-26"
+  "date": "2026-11-30"
 }
