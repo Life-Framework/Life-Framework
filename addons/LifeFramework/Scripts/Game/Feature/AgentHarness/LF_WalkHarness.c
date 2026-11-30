@@ -180,6 +180,281 @@ class LF_WalkHarness
 }
 
 //------------------------------------------------------------------------------------------------
+//! `walk <player> <x z>` (#5233): a player's character goes to a spot on foot at walking speed, a step every tick, never
+//! set there in one move. Server side, behind the dev gate and the LF_HARNESS build (LF_ParkAtHarness.Run forwards the
+//! `walkplayer` tool word). The step is kinematic (the origin moves a walking pace each tick, no animation), which is
+//! what a second player needs to arrive at a counter while the proof films the first; the client's own input walk is
+//! `walk to x,z`. The player is found by name (case blind, the whole name or a part of it) or by player id.
+//------------------------------------------------------------------------------------------------
+class LF_PlayerWalk : Managed
+{
+	EntityID m_Id;
+	vector m_vTarget;
+	string m_sName;
+	float m_fEndMs; // lf-float: world time in ms for a harness walk, not a saved value
+	string m_sState = "walking";
+
+	//------------------------------------------------------------------------------------------------
+	void Tick()
+	{
+		IEntity entity = GetGame().GetWorld().FindEntityByID(m_Id);
+		if (!entity)
+		{
+			Finish("lost");
+			LF_Debug.Warn(LF_PlayerWalkHarness.FEATURE, string.Format("walk %1: the character is gone", m_sName));
+			return;
+		}
+
+		string state = LF_PlayerWalkHarness.Advance(entity, m_vTarget, LF_PlayerWalkHarness.TICK_MS / 1000, LF_PlayerWalkHarness.WALK_MPS);
+		if (state == "arrived")
+		{
+			Finish(state);
+			LF_Debug.Info(LF_PlayerWalkHarness.FEATURE, string.Format("walk %1 arrived at %2", m_sName, entity.GetOrigin()));
+			return;
+		}
+
+		if (GetGame().GetWorld().GetWorldTime() >= m_fEndMs)
+		{
+			Finish("timeout");
+			LF_Debug.Warn(LF_PlayerWalkHarness.FEATURE, string.Format("walk %1 timed out %2 m short", m_sName, Math.Round(vector.DistanceXZ(entity.GetOrigin(), m_vTarget))));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void Finish(string state)
+	{
+		m_sState = state;
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(Tick);
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+class LF_PlayerWalkHarness
+{
+	static const string FEATURE = "AgentHarness";
+	static const string VERB = "walkplayer";
+	static const float WALK_MPS = 1.7; // lf-fixed: a walking pace, metres per second
+	static const float RUN_MPS = 5.5; // lf-fixed: the ceiling a harness walk must stay under
+	static const float TICK_MS = 100; // lf-fixed: harness tuning
+	static const float ARRIVE_M = 1.0; // lf-fixed: harness geometry
+	static const float MAX_SECONDS = 300; // lf-fixed: harness guard
+
+	protected static ref array<ref LF_PlayerWalk> s_aWalks;
+
+	//------------------------------------------------------------------------------------------------
+	static void ResetStatics()
+	{
+		if (s_aWalks)
+		{
+			foreach (LF_PlayerWalk walk : s_aWalks)
+			{
+				if (walk.m_sState == "walking" && GetGame() && GetGame().GetCallqueue())
+					GetGame().GetCallqueue().Remove(walk.Tick);
+			}
+		}
+
+		s_aWalks = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: whether a player's name is the one asked for: the same name, or the asked words inside it, case blind.
+	static bool NameMatches(string have, string want)
+	{
+		string wantLower = want;
+		wantLower.TrimInPlace();
+		if (wantLower.IsEmpty())
+			return false;
+
+		wantLower.ToLower();
+		string haveLower = have;
+		haveLower.ToLower();
+		return haveLower == wantLower || haveLower.Contains(wantLower);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: whether the first word of a `walk` is a player (not "to", "state" or a number of seconds).
+	static bool IsPlayerForm(string first)
+	{
+		if (first.IsEmpty() || first == "to" || first == "state")
+			return false;
+
+		return first.ToFloat() <= 0 && first != "0";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The server tool string of a `walk <player...> <x> <z>` command.
+	static string ToolOf(LF_AgentCommand cmd)
+	{
+		string tool = VERB + " " + cmd.Arg1;
+		if (!cmd.Arg2.IsEmpty())
+			tool = tool + " " + cmd.Arg2;
+
+		if (!cmd.Arg3.IsEmpty())
+			tool = tool + " " + cmd.Arg3;
+
+		if (!cmd.Arg4.IsEmpty())
+			tool = tool + " " + cmd.Arg4;
+
+		if (!cmd.Arg5.IsEmpty())
+			tool = tool + " " + cmd.Arg5;
+
+		return tool;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The id of the player called that (a name, part of one, or a player id), or -1.
+	static int FindPlayerId(string name)
+	{
+		PlayerManager manager = GetGame().GetPlayerManager();
+		if (!manager)
+			return -1;
+
+		string trimmed = name;
+		trimmed.TrimInPlace();
+		if (trimmed.IsEmpty())
+			return -1;
+
+		array<int> ids = {};
+		manager.GetPlayers(ids);
+		int found = -1;
+		foreach (int id : ids)
+		{
+			if (trimmed == id.ToString())
+				return id;
+
+			string have = manager.GetPlayerName(id);
+			if (have == trimmed)
+				return id;
+
+			if (found < 0 && NameMatches(have, trimmed))
+				found = id;
+		}
+
+		return found;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The character a player controls, or null.
+	static IEntity FindPlayer(string name)
+	{
+		int id = FindPlayerId(name);
+		if (id < 0)
+			return null;
+
+		return GetGame().GetPlayerManager().GetPlayerControlledEntity(id);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: the next position, at most `speed` x `dt` metres toward the target in the ground plane, height kept.
+	static vector StepToward(vector from, vector target, float dt, float speed)
+	{
+		float left = vector.DistanceXZ(from, target);
+		if (left < 0.001)
+			return from;
+
+		float step = Math.Min(speed * dt, left); // lf-float: a metre distance, never large
+		vector next = from;
+		next[0] = from[0] + (target[0] - from[0]) / left * step;
+		next[2] = from[2] + (target[2] - from[2]) / left * step;
+		return next;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One step of a walk for a character: "arrived" when it is within ARRIVE_M of the target, else "walking" after it
+	//! moved up to `speed` x `dt` metres toward it, set on the ground there.
+	static string Advance(IEntity entity, vector target, float dt, float speed)
+	{
+		if (!entity)
+			return "lost";
+
+		vector at = entity.GetOrigin();
+		if (vector.DistanceXZ(at, target) <= ARRIVE_M)
+			return "arrived";
+
+		vector next = StepToward(at, target, dt, speed);
+		next[1] = GetGame().GetWorld().GetSurfaceY(next[0], next[2]);
+		entity.SetOrigin(next);
+		entity.Update();
+		if (vector.DistanceXZ(next, target) <= ARRIVE_M)
+			return "arrived";
+
+		return "walking";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: `walkplayer <player...> <x> <z>` from the sending character: the named player walks to that spot.
+	//! \return "ok walkplayer ..." or "error <reason>"
+	static string Run(IEntity sender, string tool)
+	{
+		if (!LF_DevGate.HarnessBuild())
+		{
+			LF_Debug.Warn(FEATURE, "walkplayer refused: not a LF_HARNESS build");
+			return "error harness_only";
+		}
+
+		array<string> words = {};
+		tool.Split(" ", words, true);
+		if (words.Count() < 4)
+			return "error usage_walk_player_x_z";
+
+		int count = words.Count();
+		string name;
+		for (int i = 1; i < count - 2; i++)
+		{
+			if (!name.IsEmpty())
+				name += " ";
+
+			name += words[i];
+		}
+
+		vector target = Vector(words[count - 2].ToFloat(), 0, words[count - 1].ToFloat());
+		IEntity entity = FindPlayer(name);
+		if (!entity)
+		{
+			LF_Debug.Error(FEATURE, string.Format("walkplayer refused: no player called '%1'", name));
+			return "error no_such_player " + name;
+		}
+
+		if (!s_aWalks)
+			s_aWalks = {};
+
+		foreach (LF_PlayerWalk running : s_aWalks)
+		{
+			if (running.m_sState == "walking" && running.m_Id == entity.GetID())
+			{
+				running.m_vTarget = target;
+				return string.Format("ok walkplayer %1 redirected", name);
+			}
+		}
+
+		LF_PlayerWalk walk = new LF_PlayerWalk();
+		walk.m_Id = entity.GetID();
+		walk.m_vTarget = target;
+		walk.m_sName = name;
+		walk.m_fEndMs = GetGame().GetWorld().GetWorldTime() + MAX_SECONDS * 1000;
+		s_aWalks.Insert(walk);
+		GetGame().GetCallqueue().CallLater(walk.Tick, TICK_MS, true);
+		LF_Debug.Info(FEATURE, string.Format("walkplayer %1: from %2 to %3 at %4 m/s", name, entity.GetOrigin(), target, WALK_MPS));
+		return string.Format("ok walkplayer %1 left=%2", name, Math.Round(vector.DistanceXZ(entity.GetOrigin(), target)));
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+class LF_PlayerWalkHarness_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_PlayerWalkHarness";
+	}
+
+	override void Apply()
+	{
+		LF_PlayerWalkHarness.ResetStatics();
+	}
+}
+
+//------------------------------------------------------------------------------------------------
 modded class SCR_CharacterControllerComponent
 {
 	override void OnPrepareControls(IEntity owner, ActionManager am, float dt, bool player)
@@ -204,6 +479,20 @@ modded class LF_AgentHarnessVerbs
 			return super.Handle(cmd);
 
 		string result;
+		if (LF_PlayerWalkHarness.IsPlayerForm(cmd.Arg1))
+		{
+			// `walk <player> <x> <z>`: the server walks that player's character (LF_ParkAtHarness.Run forwards it).
+			SCR_ChimeraCharacter sender = LF_Utils.GetLocalCharacter();
+			if (!sender)
+			{
+				LF_AgentHarness.Answer(cmd.Id, "error", "no_character");
+				return true;
+			}
+
+			sender.LF_AskHarnessScanner(cmd.Id, LF_PlayerWalkHarness.ToolOf(cmd));
+			return true;
+		}
+
 		if (cmd.Arg1 == "to")
 		{
 			result = LF_WalkHarness.StartTo(cmd.Arg2, cmd.Arg3.ToFloat(), cmd.Arg4.ToFloat());
