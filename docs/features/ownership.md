@@ -231,6 +231,15 @@
   contents so a restart does not bring them back, and logs `stash emptied hideout=<id> org=<org> stashes=<n>
   lost=<items> reason=lease ended`; the next holder starts empty. A stash spawned at runtime takes its
   hideout with `LF_HideoutStashStorageManagerComponent.SetHideoutId` and its key with `AssignKey`.
+- 🧪 **Perk: big stash** (#5298, HO-4; WORLD `hideouts/stash-size`). A stash holds `LF_HideoutStashSize.BASE_ITEMS`
+  (40) items, a stack of cash or any LF stackable counting once; the stash of a hideout whose door perk is
+  `BIG_STASH` (the bunker, read from `LF_HideoutRegistry.PerkOf`) holds `BIG_FACTOR` (3) times that, 120. Every
+  other perk, and a site no door marks, keeps 40. The map maker sets the perk on the door and nothing else. The
+  rule is a `modded LF_HideoutStashStorageComponent.CanStoreItem` after the member and carrier checks; an item
+  past the count is refused with `stash <id> refused <prefab>: it holds <n> of <cap> items`. The prefab's own
+  volume and weight limits still apply. The two numbers are constants, not yet owner config rows
+  (`LF_OrgConfig` is outside the HO-4 card). A saved stash with more items than its perk allows loses the
+  extra on restore, so a perk is never taken off a door that has a full stash.
 - ✅ `ExportAll` / `ApplyAll` put the organization id and the lock flag back,
   and a second apply does not change them. The game-mode serializer writes
   these records at version 3. A version 2 save has no hideout payload and does
