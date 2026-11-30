@@ -15,6 +15,8 @@
 //   heli state                 `pos=x,y,z height=<m> pilot=0|1` of the helicopter the sender sits in
 //   heli hover <x> <z> <h> <ms>  holds the helicopter the sender sits in h metres above x,z, at rest, for ms
 //                              milliseconds (re-set every 100 ms: an engine-off airframe would fall), then lets go
+//   heli exitrow               `exitrows=<n> refused=<n> mayexit=0|1`: the get-out and jump-out rows of the helicopter
+//                              the sender pilots, asked whether they would let the sender out (the landing hold)
 //   heli gates                 `gates=<n> 0:x,z;1:x,z;...`: the placed check-flight markers by order
 //   heli trainer               `out=0|1 open=0|1 next=<gate>`: the sender's school trainer and check flight
 //
@@ -99,6 +101,38 @@ class LF_HeliHarness
 			physics.SetVelocity(vector.Zero);
 			physics.SetAngularVelocity(vector.Zero);
 			physics.SetActive(ActiveState.ACTIVE);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Counts the get-out and jump-out rows under an entity and how many of them refuse the user (depth is bounded).
+	protected static void CountExitRows(IEntity entity, IEntity user, out int rows, out int refused, int depth)
+	{
+		if (!entity || depth > 6)
+			return;
+
+		BaseActionsManagerComponent mgr = BaseActionsManagerComponent.Cast(entity.FindComponent(BaseActionsManagerComponent));
+		if (mgr)
+		{
+			array<BaseUserAction> actions = {};
+			mgr.GetActionsList(actions);
+			foreach (BaseUserAction action : actions)
+			{
+				if (!SCR_GetOutAction.Cast(action) && !SCR_JumpOutAction.Cast(action))
+					continue;
+
+				rows++;
+				ScriptedUserAction scripted = ScriptedUserAction.Cast(action);
+				if (scripted && !scripted.CanBePerformedScript(user))
+					refused++;
+			}
+		}
+
+		IEntity child = entity.GetChildren();
+		while (child)
+		{
+			CountExitRows(child, user, rows, refused, depth + 1);
+			child = child.GetSibling();
 		}
 	}
 
@@ -189,6 +223,20 @@ class LF_HeliHarness
 
 			LF_HeliHover.Start(held, words[2].ToFloat(), words[3].ToFloat(), words[4].ToFloat(), words[5].ToInt());
 			return string.Format("ok hover=%1,%2 height=%3 ms=%4", words[2], words[3], words[4], words[5]);
+		}
+
+		if (word == "exitrow")
+		{
+			// What the vanilla get-out and jump-out rows answer for the sender in the helicopter they pilot: the same
+			// CanBePerformedScript a rider's press reaches, asked of every such row on the helicopter and its children.
+			Vehicle seated = PilotedBy(character);
+			if (!seated)
+				return "error not_in_a_vehicle";
+
+			int rows = 0;
+			int refused = 0;
+			CountExitRows(seated, character, rows, refused, 0);
+			return string.Format("ok exitrows=%1 refused=%2 mayexit=%3", rows, refused, LF_LandingRule.MayExitVehicle(seated));
 		}
 
 		if (word == "fly" || word == "state")
