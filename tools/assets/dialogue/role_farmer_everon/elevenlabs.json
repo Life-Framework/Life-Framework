@@ -1,0 +1,89 @@
+{
+  "id": "role_farmer_everon",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "show_goods_reply": {
+      "hash": "72e77f66d0ce0e63",
+      "date": "2026-11-30",
+      "voice_id": "TTyZrDYo6LQowrH8mixJ",
+      "voice_name": "Joseph Ortman - Deep & Raspy",
+      "model": "eleven_multilingual_v2",
+      "text": "Take a look. Cash only.",
+      "chars": 23,
+      "chars_total": 9,
+      "request_id": "A4WwkrBHtydkm88oIOip",
+      "seconds": 1.12,
+      "mouth": "49579974002676326543000"
+    },
+    "greet": {
+      "hash": "1426eb1255ee2f9c",
+      "date": "2026-11-30",
+      "voice_id": "TTyZrDYo6LQowrH8mixJ",
+      "voice_name": "Joseph Ortman - Deep & Raspy",
+      "model": "eleven_multilingual_v2",
+      "text": "Hm. Not many strangers come by my fields.",
+      "chars": 41,
+      "chars_total": 16,
+      "request_id": "3uvutCHQlgwVs18oacx8",
+      "seconds": 2.2,
+      "mouth": "19962000168547972188976313876665423997431100"
+    },
+    "what": {
+      "hash": "8deb079389934930",
+      "date": "2026-11-30",
+      "voice_id": "TTyZrDYo6LQowrH8mixJ",
+      "voice_name": "Joseph Ortman - Deep & Raspy",
+      "model": "eleven_multilingual_v2",
+      "text": "I work this land. Beans, cabbages, a row of corn. It keeps me busy and it keeps me out of town.",
+      "chars": 95,
+      "chars_total": 38,
+      "request_id": "op6JA9keynE8TudYtT3u",
+      "seconds": 7.09,
+      "mouth": "8998998117622665443200000000999997621100002699676378731100000016799998213688877620000000000005326732599499956776512762157665412665432000000000"
+    },
+    "where": {
+      "hash": "1b808adb91f2973f",
+      "date": "2026-11-30",
+      "voice_id": "TTyZrDYo6LQowrH8mixJ",
+      "voice_name": "Joseph Ortman - Deep & Raspy",
+      "model": "eleven_multilingual_v2",
+      "text": "The road is back that way. Past the last fence it is only trees and mud. I would not go wandering.",
+      "chars": 98,
+      "chars_total": 39,
+      "request_id": "iQVvS5QRe1CWkqRWYKRk",
+      "seconds": 6.17,
+      "mouth": "8999999697449973078624975431000000049972169998721188752657478776222898774767776532100000000006987967947774038865666534332000"
+    },
+    "rumour": {
+      "hash": "8a0e85bc365daa75",
+      "date": "2026-11-30",
+      "voice_id": "TTyZrDYo6LQowrH8mixJ",
+      "voice_name": "Joseph Ortman - Deep & Raspy",
+      "model": "eleven_multilingual_v2",
+      "text": "Folk come through at odd hours. I notice. I mind my own business, but I notice.",
+      "chars": 79,
+      "chars_total": 32,
+      "request_id": "m9VnZcFaoOUtzD264wgt",
+      "seconds": 4.71,
+      "mouth": "12993059972269999414998867777643211168798854212667877777788749973543100454555677643110000011000"
+    },
+    "bye": {
+      "hash": "94a15115f0695a8d",
+      "date": "2026-11-30",
+      "voice_id": "TTyZrDYo6LQowrH8mixJ",
+      "voice_name": "Joseph Ortman - Deep & Raspy",
+      "model": "eleven_multilingual_v2",
+      "text": "Mind the fences on your way out.",
+      "chars": 32,
+      "chars_total": 13,
+      "request_id": "0Qtu31Qvjd5WA0PNHFBi",
+      "seconds": 1.41,
+      "mouth": "69999822985254555555555443000"
+    }
+  },
+  "voice": {
+    "id": "TTyZrDYo6LQowrH8mixJ",
+    "name": "Joseph Ortman - Deep & Raspy",
+    "source": "voice library"
+  }
+}

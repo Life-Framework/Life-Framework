@@ -1,0 +1,44 @@
+{
+  "id": "role_farmer_everon",
+  "name": "RoleFarmerEveron",
+  "patches": "role_farmer",
+  "addon": "LF_Everon1989",
+  "voice": {
+    "id": "TTyZrDYo6LQowrH8mixJ",
+    "sex": "male",
+    "name": "Joseph Ortman - Deep & Raspy",
+    "public_owner_id": "e3f59c5c065dae143d73d51c5a4a6fa45d1f39e239c78b3fc1557a641de97381",
+    "why": "A deep, gruff, weathered American voice for the farmers who watch their fields: a man who has worked the same land for forty years and notices every stranger on it. Not used by any other NPC. The game has male bodies only; the voice is male.",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    }
+  },
+  "budget_chars": 700,
+  "lines": {
+    "show_goods_reply": {
+      "for_key": "#LF-Shopkeeper_ShowGoodsReply",
+      "key_pin": "b32a83e9",
+      "text": "Take a look. Cash only."
+    },
+    "greet": {
+      "text": "Hm. Not many strangers come by my fields."
+    },
+    "what": {
+      "text": "I work this land. Beans, cabbages, a row of corn. It keeps me busy and it keeps me out of town."
+    },
+    "where": {
+      "text": "The road is back that way. Past the last fence it is only trees and mud. I would not go wandering."
+    },
+    "rumour": {
+      "text": "Folk come through at odd hours. I notice. I mind my own business, but I notice."
+    },
+    "bye": {
+      "text": "Mind the fences on your way out."
+    }
+  },
+  "replies": {}
+}

@@ -3304,6 +3304,36 @@ StringTable {
      Target_en_us "What do you do at the bank?"
      Comment "Dialogue reply the player can pick when talking to the resident_teller NPC."
     }
+    CustomStringTableItem "{4D4E696152D40373}" {
+     Id "LF-Dialogue_RoleFarmerEveron_Bye"
+     Target_en_us "Mind the fences on your way out."
+     Comment "Pack patch of the role_farmer dialogue's line bye (voiced; tools/assets/dialogue/role_farmer_everon). Changing it needs: tools\\cli asset dialogue role_farmer_everon"
+    }
+    CustomStringTableItem "{8903E55A8BD78624}" {
+     Id "LF-Dialogue_RoleFarmerEveron_Greet"
+     Target_en_us "Hm. Not many strangers come by my fields."
+     Comment "Pack patch of the role_farmer dialogue's line greet (voiced; tools/assets/dialogue/role_farmer_everon). Changing it needs: tools\\cli asset dialogue role_farmer_everon"
+    }
+    CustomStringTableItem "{A5557A42B1C39728}" {
+     Id "LF-Dialogue_RoleFarmerEveron_Rumour"
+     Target_en_us "Folk come through at odd hours. I notice. I mind my own business, but I notice."
+     Comment "Pack patch of the role_farmer dialogue's line rumour (voiced; tools/assets/dialogue/role_farmer_everon). Changing it needs: tools\\cli asset dialogue role_farmer_everon"
+    }
+    CustomStringTableItem "{DCAEA0ED173C7085}" {
+     Id "LF-Dialogue_RoleFarmerEveron_ShowGoodsReply"
+     Target_en_us "Take a look. Cash only."
+     Comment "Pack patch of the role_farmer dialogue's line show_goods_reply (voiced; tools/assets/dialogue/role_farmer_everon). Changing it needs: tools\\cli asset dialogue role_farmer_everon"
+    }
+    CustomStringTableItem "{D579242DDF5D87C6}" {
+     Id "LF-Dialogue_RoleFarmerEveron_What"
+     Target_en_us "I work this land. Beans, cabbages, a row of corn. It keeps me busy and it keeps me out of town."
+     Comment "Pack patch of the role_farmer dialogue's line what (voiced; tools/assets/dialogue/role_farmer_everon). Changing it needs: tools\\cli asset dialogue role_farmer_everon"
+    }
+    CustomStringTableItem "{F718D69429701E33}" {
+     Id "LF-Dialogue_RoleFarmerEveron_Where"
+     Target_en_us "The road is back that way. Past the last fence it is only trees and mud. I would not go wandering."
+     Comment "Pack patch of the role_farmer dialogue's line where (voiced; tools/assets/dialogue/role_farmer_everon). Changing it needs: tools\\cli asset dialogue role_farmer_everon"
+    }
     CustomStringTableItem "{D29F985D42EAC058}" {
      Id "LF-Dialogue_RoleFenceEveron_Bye"
      Target_en_us "We never spoke."
