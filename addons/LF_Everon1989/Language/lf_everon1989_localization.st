@@ -4724,6 +4724,16 @@ StringTable {
      Target_en_us "The underworld"
      Comment "Everon handbook page title: Underworld (#4710)."
     }
+    CustomStringTableItem "{F4C5826F8C2E5452}" {
+     Id "LF-HeistMask_Description"
+     Target_en_us "A plain gray rubber face mask with eye holes and a mouth slit. Anyone wearing it can't be recognized by their face."
+     Comment "Headgear item description (tools/assets/heist-mask, CN-7 #5225)."
+    }
+    CustomStringTableItem "{DC4A57BCBA334CA0}" {
+     Id "LF-HeistMask_Name"
+     Target_en_us "Rubber Face Mask"
+     Comment "Headgear item name (tools/assets/heist-mask, CN-7 #5225)."
+    }
     CustomStringTableItem "{6A9E43847B4BBA58}" {
      Id "LF-ID_CardTitle"
      Target_en_us "Republic of Everon, Identity Card"
@@ -6048,6 +6058,11 @@ StringTable {
      Id "LF-OutpostStock_Carton"
      Target_en_us "Cigarette carton"
      Comment "Item name on the south outpost crate's Buy action: smuggled goods (SO-3, #5251)."
+    }
+    CustomStringTableItem "{5600EAE96C3287AB}" {
+     Id "LF-OutpostStock_HeistMask"
+     Target_en_us "Rubber face mask"
+     Comment "Item name on the south outpost crate's Buy action: the crew's face cover (CN-7, #5225)."
     }
     CustomStringTableItem "{F8AF7A10ECEC91F7}" {
      Id "LF-OutpostStock_Jeans"
