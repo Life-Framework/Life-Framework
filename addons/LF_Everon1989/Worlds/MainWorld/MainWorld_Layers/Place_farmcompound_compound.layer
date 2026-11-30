@@ -174,3 +174,17 @@ GenericEntity Fit_farmcompound_compound_farm_glow_plate : "{86D9B6CC9F81ADAF}Pre
  coords 6637.434 117.899 5977.093
  angleY 38
 }
+GenericEntity Fit_farmcompound_compound_farm_bed_dog : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
+ components {
+  LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
+   m_sSoundProject "{4F065EB2DEE30ADD}Sounds/Ambience/Hideouts/Atmosphere_HideoutDog.acp"
+   m_fRadius 55
+   m_fHourFrom 6
+   m_fHourTo 23
+   m_sGroup "hideout_farm_dog"
+   m_iPriority 1
+  }
+ }
+ coords 6642.015 116.405 5969.961
+ angleY 38
+}
