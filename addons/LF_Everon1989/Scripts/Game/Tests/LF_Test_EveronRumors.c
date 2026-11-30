@@ -14,6 +14,11 @@ class LF_Test_EveronRumors : LF_Test
 	static const string CHARACTER = "ev-rumor-char";
 	//! The bar Old Pascal drinks at (the barkeeper of Levie); the rumor only points there, Pascal himself is BB-3.
 	static const string BAR_PLACE = "levie.pub";
+	//! The informant's line about the two hidden leaf clearings; its row waits for a town-draft card to register the places.
+	static const string PARKED_CLEARINGS = "#LF-Dialogue_RumorsInformant_InfClearings";
+	//! The south outpost registers as kind outpost, id south; the airfield school's desk is airfield.desk.
+	static const string OUTPOST_PLACE = "south";
+	static const string AIRFIELD_PLACE = "airfield.desk";
 
 	//------------------------------------------------------------------------------------------------
 	override string GetName()
@@ -33,12 +38,32 @@ class LF_Test_EveronRumors : LF_Test
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Voiced and keyed lines whose rows wait for IN-3b: leaf clearings, the south outpost, the airfield school.
-	protected static void ParkedLines(array<string> keys)
+	//! One live row on a place the island layers register (validate-rumor-places checks the id): it exists, points at
+	//! its place, is told by exactly the giver given, and its line is recorded, translates and is US English.
+	//! A row that points at a hidden place gives a hint in words: the caption never prints a map pin or coordinates.
+	protected static void CheckRow(LF_TestContext ctx, LF_RumorsConfig config, string id, string place, string giver, map<string, ref LF_DialogueLine> lineByKey, array<string> french)
 	{
-		keys.InsertAll({
-			"#LF-Dialogue_RumorsInformant_InfClearings", "#LF-Dialogue_RumorsBar_BarSouth", "#LF-Dialogue_RumorsColin_ColinAirfield"
-		});
+		LF_RumorDef row;
+		foreach (LF_RumorDef def : config.m_aRumors)
+		{
+			if (def && def.m_sId == id)
+				row = def;
+		}
+
+		ctx.NotNull(row, id + ": the pack has the row");
+		if (!row)
+			return;
+
+		ctx.EqualStr(place, row.m_sPlaceId, id + ": points at its place");
+		ctx.True(row.m_aGivers && row.m_aGivers.Find(giver) != -1, id + ": is told by " + giver);
+		LF_DialogueLine line;
+		ctx.True(lineByKey.Find(row.m_sLineKey, line) && line, id + ": its line is recorded");
+		ctx.True(HasText(row.m_sLineKey), id + ": its line key translates");
+		string caption = Plain(WidgetManager.Translate(row.m_sLineKey));
+		foreach (string word : french)
+			ctx.False(caption.Contains(" " + word + " "), id + ": no French word (" + word + ")");
+
+		ctx.False(caption.Contains(" marker ") || caption.Contains(" pin ") || caption.Contains(" coordinates "), id + ": a hint, not a pin");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -285,19 +310,18 @@ class LF_Test_EveronRumors : LF_Test
 		CheckLead(ctx, config, "bar_backroom", "stillbarn.1", lineByKey, french, hidden);
 		CheckLead(ctx, config, "bar_pascal", BAR_PLACE, lineByKey, french, hidden);
 
-		// The clearings, the south outpost and the airfield are voiced and keyed now; their rows wait for IN-3b (the
-		// places do not stand yet, validate-rumor-places refuses a row for one). Every key still translates in US English.
-		array<string> parked = {};
-		ParkedLines(parked);
-		foreach (string key : parked)
-		{
-			LF_DialogueLine parkedLine;
-			ctx.True(lineByKey.Find(key, parkedLine) && parkedLine, key + ": the parked line is recorded");
-			ctx.True(HasText(key), key + ": the parked line has its caption");
-			string parkedCaption = Plain(WidgetManager.Translate(key));
-			foreach (string word : french)
-				ctx.False(parkedCaption.Contains(" " + word + " "), key + ": no French word (" + word + ")");
-		}
+		// #5244 (IN-3b): the south outpost (the bar) and the airfield school (Colin).
+		CheckRow(ctx, config, "bar_south", OUTPOST_PLACE, "bar", lineByKey, french);
+		CheckRow(ctx, config, "colin_airfield", AIRFIELD_PLACE, "gossip", lineByKey, french);
+
+		// The leaf clearings register no place yet (an island layer change is a town-draft card); the informant's line
+		// is voiced and keyed, so it still has to translate in US English until its row lands.
+		LF_DialogueLine parkedLine;
+		ctx.True(lineByKey.Find(PARKED_CLEARINGS, parkedLine) && parkedLine, PARKED_CLEARINGS + ": the parked line is recorded");
+		ctx.True(HasText(PARKED_CLEARINGS), PARKED_CLEARINGS + ": the parked line has its caption");
+		string parkedCaption = Plain(WidgetManager.Translate(PARKED_CLEARINGS));
+		foreach (string word : french)
+			ctx.False(parkedCaption.Contains(" " + word + " "), PARKED_CLEARINGS + ": no French word (" + word + ")");
 
 		// The pool applies the crime rule to the pack's rows (N32).
 		LF_MapKnown.ResetStatics();
