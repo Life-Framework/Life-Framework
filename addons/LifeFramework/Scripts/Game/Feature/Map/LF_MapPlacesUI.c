@@ -534,6 +534,8 @@ class LF_MapPlacesUI : SCR_MapUIBaseComponent
 	protected static const float MERGED_ZOOM_STEP = 1.5;	// lf-fixed
 	protected static const float MERGED_MAX_ZOOM = 8;	// lf-fixed: a view 50 m wide, closer than any two places on the island
 	protected static const string PROBE_PARAM = "lfMapPlacesProbe";
+	protected static const int ZOOM_BUTTON_EVERY = 20;	// lf-fixed: frames between tries to find the vanilla zoom buttons
+	protected static const int ZOOM_BUTTON_TRIES = 30;	// lf-fixed: tries before the buttons are left where they are
 
 	protected Widget m_wLayer;
 	protected Widget m_wCard;
@@ -550,6 +552,8 @@ class LF_MapPlacesUI : SCR_MapUIBaseComponent
 	protected ref array<float> m_aSizes = {};
 	protected ref array<float> m_aScreenX = {};
 	protected ref array<float> m_aScreenY = {};
+	protected bool m_bZoomButtonsMoved;
+	protected int m_iZoomTick;
 	protected int m_iHovered = -1;
 	protected int m_iPinned = -1;
 	protected int m_iCardGroup = -1;
@@ -629,6 +633,14 @@ class LF_MapPlacesUI : SCR_MapUIBaseComponent
 		if (!m_wLayer)
 			return;
 
+		// The vanilla zoom buttons are built a few frames after the map opens; move them off the scale bar once.
+		if (!m_bZoomButtonsMoved && m_iZoomTick < ZOOM_BUTTON_EVERY * ZOOM_BUTTON_TRIES)
+		{
+			m_iZoomTick++;
+			if (m_iZoomTick % ZOOM_BUTTON_EVERY == 0)
+				m_bZoomButtonsMoved = LF_MapLabels.ClearScaleBar();
+		}
+
 		int hovered = MarkAt(SCR_MapCursorInfo.x, SCR_MapCursorInfo.y);
 		if (hovered == m_iHovered)
 			return;
@@ -693,6 +705,8 @@ class LF_MapPlacesUI : SCR_MapUIBaseComponent
 		m_iHovered = -1;
 		m_iPinned = -1;
 		m_iCardGroup = -1;
+		m_bZoomButtonsMoved = false;
+		m_iZoomTick = 0;
 		super.OnMapClose(config);
 	}
 
@@ -1198,6 +1212,26 @@ class LF_MapPlacesUI : SCR_MapUIBaseComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The harness `maplabels` read: the cluster marks drawn now and how many carry a count text.
+	//! \param clusters marks that fold two or more places and are on screen
+	//! \param counted of those, the marks whose count widget is visible with the member count written
+	void HarnessClusters(out int clusters, out int counted)
+	{
+		clusters = 0;
+		counted = 0;
+		for (int i = 0; i < m_aGroups.Count() && i < m_aWidgets.Count(); i++)
+		{
+			if (m_aGroups[i].IsSingle() || !m_aWidgets[i].IsVisible())
+				continue;
+
+			clusters++;
+			TextWidget count = m_aCounts[i];
+			if (count && count.IsVisible() && count.GetText() == m_aGroups[i].m_aMembers.Count().ToString())
+				counted++;
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected void HideCard()
 	{
 		m_iCardGroup = -1;
@@ -1298,5 +1332,149 @@ class LF_MapPlacesUI : SCR_MapUIBaseComponent
 
 		Rebuild();
 		return line;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Session harness for the map's corner labels (#5229, proof `map-labels`):
+//!   maplabels            clusters=N counted=M plus the corner text widgets: name:text@x,y,w,h (reference units)
+modded class LF_AgentHarnessVerbs
+{
+	override bool Handle(LF_AgentCommand cmd)
+	{
+		if (cmd.Verb != "maplabels")
+			return super.Handle(cmd);
+
+		string detail;
+		bool ok = LF_MapLabels.Read(detail);
+		if (ok)
+			LF_AgentHarness.Answer(cmd.Id, "ok", detail);
+		else
+			LF_AgentHarness.Answer(cmd.Id, "error", detail);
+
+		return true;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Finds the vanilla zoom buttons and scale bar text on the open map and keeps them apart.
+class LF_MapLabels
+{
+	//! The lower-left corner of the map where the zoom buttons and the scale bar sit, in reference units.
+	static const float CORNER_W = 700;	// lf-fixed: the scale bar and the zoom buttons beside it
+	static const float CORNER_H = 150;	// lf-fixed: three label rows above the bottom edge
+	static const string ZOOM_OUT_TEXT = "Zoom out";	// lf-fixed: the vanilla hint text the buttons carry
+	static const string ZOOM_FRAME = "rootFrame";	// lf-fixed: the vanilla widget holding both zoom hints
+	static const float ZOOM_SHIFT = 400;	// lf-fixed: reference units; clears the 360-wide scale bar and its length label
+
+	//------------------------------------------------------------------------------------------------
+	//! The visible text widgets under `root` whose box lies in the lower-left corner.
+	static void CornerTexts(Widget root, float width, float height, notnull array<TextWidget> into)
+	{
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		Widget child = root;
+		while (child)
+		{
+			TextWidget text = TextWidget.Cast(child);
+			if (text && text.IsVisible())
+			{
+				float px;
+				float py;
+				text.GetScreenPos(px, py);
+				px = workspace.DPIUnscale(px);
+				py = workspace.DPIUnscale(py);
+				if (px < CORNER_W && py > height - CORNER_H)
+					into.Insert(text);
+			}
+
+			Widget inner = child.GetChildren();
+			if (inner)
+				CornerTexts(inner, width, height, into);
+
+			child = child.GetSibling();
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The vanilla zoom buttons (a "rootFrame" holding the "Zoom in" and "Zoom out" hints) sit on the map's scale
+	//! bar, so the label covers its "0". They move right of the bar once the map has built them. The scale bar is
+	//! drawn by the map itself, which is why the buttons move and not the bar.
+	//! \return true when the buttons were found and moved (or are already clear), false to try again later
+	static bool ClearScaleBar()
+	{
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		if (!workspace)
+			return false;
+
+		float width = workspace.DPIUnscale(workspace.GetWidth());
+		float height = workspace.DPIUnscale(workspace.GetHeight());
+		array<TextWidget> texts = {};
+		CornerTexts(workspace, width, height, texts);
+		foreach (TextWidget text : texts)
+		{
+			if (text.GetText() != ZOOM_OUT_TEXT)
+				continue;
+
+			Widget frame = text.GetParent();
+			while (frame && frame.GetName() != ZOOM_FRAME)
+				frame = frame.GetParent();
+
+			if (!frame || !FrameWidget.Cast(frame.GetParent()))
+			{
+				LF_Debug.Warn(LF_MapPlacesUI.FEATURE, "the zoom buttons' frame was not found; they stay over the scale bar");
+				return true;
+			}
+
+			FrameSlot.Move(frame, ZOOM_SHIFT, 0);
+			LF_Debug.Info(LF_MapPlacesUI.FEATURE, string.Format("zoom buttons moved %1 units right of the scale bar", ZOOM_SHIFT));
+			return true;
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool Read(out string detail)
+	{
+		SCR_MapEntity mapEntity = SCR_MapEntity.GetMapInstance();
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		if (!mapEntity || !mapEntity.IsOpen() || !workspace)
+		{
+			detail = "map_not_open";
+			return false;
+		}
+
+		int clusters;
+		int counted;
+		LF_MapPlacesUI places = LF_MapPlacesUI.Cast(mapEntity.GetMapUIComponent(LF_MapPlacesUI));
+		if (places)
+			places.HarnessClusters(clusters, counted);
+
+		float width = workspace.DPIUnscale(workspace.GetWidth());
+		float height = workspace.DPIUnscale(workspace.GetHeight());
+		array<TextWidget> texts = {};
+		CornerTexts(workspace, width, height, texts);
+		detail = string.Format("clusters=%1 counted=%2", clusters, counted);
+		foreach (TextWidget text : texts)
+		{
+			float x;
+			float y;
+			float w;
+			float h;
+			text.GetScreenPos(x, y);
+			text.GetScreenSize(w, h);
+			string chain;
+			Widget up = text.GetParent();
+			for (int depth = 0; depth < 6 && up; depth++)
+			{
+				chain = chain + ">" + up.GetName();
+				up = up.GetParent();
+			}
+
+			detail = detail + string.Format(" [%1:%2@%3,%4,%5,%6]", text.GetName(), text.GetText(), Math.Round(workspace.DPIUnscale(x)), Math.Round(workspace.DPIUnscale(y)), Math.Round(workspace.DPIUnscale(w)), Math.Round(workspace.DPIUnscale(h)));
+			detail = detail + chain;
+		}
+
+		return true;
 	}
 }
