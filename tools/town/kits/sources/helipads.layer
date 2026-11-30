@@ -1,12 +1,12 @@
 // Source of the `helipads` kit (tools/town/kits/helipads.json, #5294, WW-16): the two marked landing pads of Saint-Philippe (the WW-13 landing rule,
 // #5290: a pad is the only legal touchdown inside a town zone). `town fit` reads each row's prefab GUIDs from here.
-// Coordinates are offsets in the frame of the pub b03 the slot rides in (its footprint centre, yaw 172). Pad A stands on the town square, pad B on the market
-// square beside the clinic. The pad is the core prefab Prefabs/Props/LF_LandingPad.et (the helicopter circle decal), so it needs no cones.
+// Coordinates are offsets in the frame of the pub b03 the slot rides in (its footprint centre, yaw 172). Pad A stands on the fuel station apron, pad B on the church
+// forecourt by the hostel. The pad is the core prefab Prefabs/Props/LF_LandingPad.et (the helicopter circle decal), so it needs no cones.
 GenericEntity HeliPadA : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
- coords 23.7 0 12.37
+ coords 65.378 0 16.108
  angleY 0
 }
 GenericEntity HeliPadB : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
- coords 1.24 0 -61.22
+ coords -22.554 0 -29.346
  angleY 0
 }

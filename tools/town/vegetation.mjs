@@ -44,7 +44,15 @@ export function parseScanLine(line) {
   for (const m of t.slice(5).matchAll(/(\w+)=(\S+)/g)) kv[m[1]] = m[2];
   const p = String(kv.p ?? "").split(",").map(Number);
   if (!kv.prefab || p.length !== 3 || p.some((n) => !Number.isFinite(n))) return null;
-  return { prefab: kv.prefab, name: kv.name ?? "", x: p[0], y: p[1], z: p[2], top: kv.top === "1", cls: kv.class ?? "", mesh: kv.mesh ?? "", vis: kv.vis === undefined ? 1 : Number(kv.vis) };
+  const out = { prefab: kv.prefab, name: kv.name ?? "", x: p[0], y: p[1], z: p[2], top: kv.top === "1", cls: kv.class ?? "", mesh: kv.mesh ?? "", vis: kv.vis === undefined ? 1 : Number(kv.vis) };
+  // `bmin=`/`bmax=` (world bounds) are in lines from a build that has them (the helipad clearance study, #5294).
+  const lo = String(kv.bmin ?? "").split(",").map(Number);
+  const hi = String(kv.bmax ?? "").split(",").map(Number);
+  if (lo.length === 3 && hi.length === 3 && [...lo, ...hi].every(Number.isFinite)) {
+    out.bmin = lo;
+    out.bmax = hi;
+  }
+  return out;
 }
 
 // Mean ground y of the slot's terrain probe file, or the --ground flag; 0 when neither is there.
