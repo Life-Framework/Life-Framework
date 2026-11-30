@@ -63,6 +63,11 @@ GameEntity Fit_outpost_south_camp_so2_post_s_lantern : "{50E6A3845C9F20FD}Prefab
  angleY -36
 }
 Vehicle Fit_outpost_south_camp_so2_truck : "{1449105FD658EDFB}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_forest.et" {
+ components {
+  LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
+   m_bDebugLocked 1
+  }
+ }
  coords 6354 81.07 4772.04
  angleY -36
 }
