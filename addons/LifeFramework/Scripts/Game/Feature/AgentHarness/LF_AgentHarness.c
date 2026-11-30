@@ -2478,7 +2478,7 @@ class LF_AgentHarness
 		line += " " + BodyToken(character);
 		line += " " + VitalsToken(character);
 		line += string.Format(" idcard=%1 quests=%2", IdCardToken(character, account), QuestToken(character));
-		return line + " " + KeepsToken(uid);
+		return line + " " + KeepsToken(uid, LF_Hideout.CharacterIdOf(character));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -2486,7 +2486,7 @@ class LF_AgentHarness
 	//! count (-1 with no stash placed), cars stored in the garage, and the plate of the car in the world.
 	//! parkedat is that car's origin (x,y,z, "none" without one): a proof finds it there after a restart,
 	//! when the purchase is in an older server log (#4954).
-	protected static string KeepsToken(string uid)
+	protected static string KeepsToken(string uid, string characterId = "")
 	{
 		int jail = 0;
 		int stored = 0;
@@ -2512,7 +2512,7 @@ class LF_AgentHarness
 		}
 
 		int stash = -1;
-		IEntity stashEntity = LF_HideoutStashStorageManagerComponent.FindOwnedStash();
+		IEntity stashEntity = LF_HideoutStashStorageManagerComponent.FindOwnedStash(characterId);
 		if (stashEntity)
 		{
 			BaseInventoryStorageComponent storage = LF_Component<LF_HideoutStashStorageComponent>.Find(stashEntity);

@@ -48,6 +48,11 @@
   matched by the station's `m_sStationKey` (unique and stable, not the entity id). A saved batch
   that arrives before its station waits and is applied when the station registers; a batch for a
   chain or step the station no longer runs is dropped and logged. Loading twice converges.
+- 🧪 **A placed station with no key is saved under its entity name** (#5529; PERSISTENCE
+  `persist/chain-station-name-key`). The drying racks of both leaf clearings and the still-barn press set no
+  `m_sStationKey`, so a loaded batch was never saved and a restart lost the leaves. A station with an empty key
+  now takes `name:` plus its layer entity name (unique in the world, stable across restarts, as placed storages
+  already do; the prefix keeps it apart from row keys); a key set on the row still wins. Play mode only. A station spawned in script has no name and stays unsaved, as before.
 - ✅ The core ships `Prefabs/Chains/LF_ChainBarrel.et` (the vanilla open metal barrel with the
   station component, the sound data and the three actions) and three of them on DebugWorld at
   `300 0 322`, `304 0 322` and `308 0 322` (`Street_Chains.layer`, site `Chains_Site`, chain

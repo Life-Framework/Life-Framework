@@ -61,6 +61,9 @@ class LF_ChainStationComponent : ScriptComponent
 	//! The system a server switches the stations off with (#1075). A saved batch stays in its station.
 	static const string SYSTEM = "Chains";
 
+	//! Prefix of a key taken from the entity name (#5529), so it never meets a key a layer row sets.
+	static const string NAME_KEY_PREFIX = "name:";
+
 	[Attribute("", UIWidgets.EditBox, "Stable key, unique in the world. The saved batch is matched by it")]
 	protected string m_sStationKey;
 
@@ -133,7 +136,28 @@ class LF_ChainStationComponent : ScriptComponent
 		if (!Replication.IsServer())
 			return;
 
+		// The Workbench edit world is not a game: a name key there would collide with the play-mode copy.
+		if (GetGame() && GetGame().InPlayMode())
+			AdoptEntityName(owner);
 		LF_ChainStations.Register(this);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A station placed with no m_sStationKey is saved under "name:" + its entity name (#5529): a layer entity's
+	//! name is unique in its world and stays the same across restarts, as the placed storages already
+	//! use it (LF_PersistentStorageComponent). A station spawned in script has no name and stays unkeyed.
+	//! \return true when the key came from the name.
+	bool AdoptEntityName(IEntity owner)
+	{
+		if (!m_sStationKey.IsEmpty() || !owner)
+			return false;
+
+		string name = owner.GetName();
+		if (name.IsEmpty())
+			return false;
+
+		m_sStationKey = NAME_KEY_PREFIX + name;
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

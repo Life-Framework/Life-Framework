@@ -545,7 +545,7 @@ modded class SCR_ChimeraCharacter
 		{
 			// Stands in for dragging an apple into the stash on the inventory screen (#348): the same
 			// move the screen asks of the server, so the member check in CanStoreItem decides.
-			IEntity stash = LF_HideoutStashStorageManagerComponent.FindOwnedStash();
+			IEntity stash = LF_HideoutStashStorageManagerComponent.FindOwnedStash(LF_Hideout.CharacterIdOf(this));
 			BaseInventoryStorageComponent target;
 			if (stash)
 				target = LF_Component<LF_HideoutStashStorageComponent>.Find(stash);
