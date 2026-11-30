@@ -348,6 +348,11 @@
       "id": "residents", "required": false, "kit": "residents", "host": "building", "poi": "none",
       "needs": { "interior": "optional", "minArea": 60, "prefer": "near", "maxDistance": 130, "types": ["townhouse", "house", "villa"] },
       "places": ["House"]
+    },
+    {
+      "id": "helipads", "required": false, "kit": "helipads", "host": "street", "with": "cafe", "poi": "none", "margin": 130,
+      "needs": { "interior": "optional", "prefer": "near", "maxDistance": 90 },
+      "places": []
     }
   ]
 }

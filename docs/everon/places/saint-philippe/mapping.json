@@ -739,6 +739,16 @@
       "why": [
         "Card #4707: the green road signs on the verges, not in a plot or a building. Each drop is the nearest surveyed building to one sign, so the 40 m margin keeps every sign within reach of a building that exists: the south entry on r37 (b126, 38 m), the east entry on r06 (districts b46, 13 m) and the Stillbarn T (stillbarn b03, 23 m; the junction sign stands on the road, the barn is the only survey beside it)"
       ]
+    },
+    "helipads": {
+      "building": "b03",
+      "shared": true,
+      "why": [
+        "Card #5294 (WW-16, 0.4.0 Wings and wheels): the two marked landing pads (WW-13, #5290: a pad is the only legal touchdown in a town zone), so a pilot can fly into town at all. The survey's free plots are walled gardens and yards east of the town, so the pads stand on the open cobbles instead and the slot rides in the pub b03, the building the cafe, bar and square-life slots already share: the rows are building-local offsets and nothing the maintainer placed moves",
+        "pad A: the town square's cobbles beside the cafe kiosk (the strict placement audit's one clean spot of a probe grid over the town's open ground; the survey's widest open circles were road crossings, where the audit finds the decal hanging off the road mesh), inside the main safe zone (16 m from its centre) and 23 m from the pub",
+        "pad B: the market square beside the butcher and the clothing shop, 27 m from the clinic (b39) and 28 m from the hostel's safe zone centre (r 25 m), so a landing within 20 m of this pad is judged against that zone"
+      ],
+      "kit": "helipads"
     }
   }
 }
