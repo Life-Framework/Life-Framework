@@ -1,4 +1,4 @@
-// red-proof: 2026-11-30 `tools/cli test --no-build --red LF_Test_PirateRadio,LF_Test_EveronPirateRadio`: RED-OK everon/pirate-radio (the hook installs an empty station instead of loading the pack rows).
+// red-proof: 2026-11-30 `tools/cli test --no-build --red LF_Test_PirateRadioPlayer,LF_Test_EveronPirateRadio`: RED-OK everon/pirate-radio (15 assertions fail: the hook installs an empty station, so no frequency, no rows, no dialogue and no reach).
 //------------------------------------------------------------------------------------------------
 //! everon/pirate-radio (#5288, IN-14): under the Everon 1989 header (the pack leg) the pirate station is
 //! on a frequency of its own (on the R148 grid, outside the gang range and the service radios), every
@@ -32,6 +32,27 @@ class LF_Test_EveronPirateRadio : LF_Test
 			seen.Set(LF_PirateRadio.Hear(frequency, 1209859200 + week * 7 * 86400), true);
 
 		ctx.Equal(4, seen.Count(), "the pack gives four different lines over four boat weeks");
+
+		// #5288 playback: every row's key has a recording in the pack dialogue, and the station has a reach.
+		ctx.True(LF_PirateRadio.RangeM() > 0, "the station reaches some distance around its outpost");
+		string dialogueId = LF_PirateRadio.DialogueId();
+		ctx.True(!dialogueId.IsEmpty(), "the pack names the dialogue that holds the recordings");
+		LF_DialogueConfig voiced = LF_Dialogue.ConfigById(dialogueId);
+		ctx.NotNull(voiced, "the recordings' dialogue '" + dialogueId + "' resolves through the pack index");
+		if (voiced)
+		{
+			ctx.True(!voiced.m_sSoundProject.IsEmpty() && Resource.Load(voiced.m_sSoundProject).IsValid(), "the dialogue's audio project loads");
+			foreach (string key, bool unused : seen)
+			{
+				LF_DialogueLine clip = LF_DialogueFlow.FindLine(voiced, LF_DialogueFlow.SpokenFor(voiced, key));
+				ctx.NotNull(clip, "the key " + key + " has a recorded line");
+				if (!clip)
+					continue;
+
+				ctx.True(!clip.m_sEvent.IsEmpty() && clip.m_fSeconds > 3, "the line for " + key + " has a sound event and a real length");
+				ctx.EqualStr(WidgetManager.Translate(key), WidgetManager.Translate(clip.m_sTextKey), "the caption of " + key + " is the line's own text");
+			}
+		}
 
 		LF_PirateRadio.ResetStatics();
 	}
