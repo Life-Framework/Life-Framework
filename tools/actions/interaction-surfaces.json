@@ -845,6 +845,9 @@
     [0.818, -0.645, 0.647, 0.18, 0.274]
    ]
   },
+  "Assets/Rocks/Granite/GraniteStone_02.xob": {
+   "surfaces": []
+  },
   "Assets/Structures/Agriculture/VegetableBed_01/VegetableBed_01_small.xob": {
    "surfaces": [
     [0.301, -1.251, 1.263, -0.995, -0.767],

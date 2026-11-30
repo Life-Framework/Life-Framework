@@ -47,6 +47,23 @@ export function touchLease(dir, verb = "", busyMs = 0) {
   writeLease(dir, { ...lease, lastCommandAt: new Date(now).toISOString(), lastVerb: String(verb).slice(0, 40), ...busy });
 }
 
+// Verbs that keep running after they answer (a walk to a spot, a drive, a flow): a proof sends one and then waits or
+// polls, so the session must read as busy while it goes (#5233).
+export const LONG_VERBS = new Set(["walk", "walkplayer", "drive", "vehicle", "flow", "journey"]);
+export const LONG_VERB_BUSY_MS = 5 * 60000;
+export const SLOW_COMMAND_MS = 15000;
+export const BUSY_CEILING_MS = 15 * 60000;
+const BUSY_BEAT_MS = 30000;
+
+// How long a harness command in flight keeps its session busy: 0 for a quick one, its timeout plus a beat for a slow
+// one, at least five minutes for a long verb. A hung proof is still bounded by the pool's extra window.
+export function inFlightBusyMs(verb, timeoutMs = 0) {
+  let ms = 0;
+  if (timeoutMs > SLOW_COMMAND_MS) ms = timeoutMs + BUSY_BEAT_MS;
+  if (LONG_VERBS.has(String(verb))) ms = Math.max(ms, LONG_VERB_BUSY_MS, timeoutMs + BUSY_BEAT_MS);
+  return Math.min(ms, BUSY_CEILING_MS);
+}
+
 // `session.mjs lease [minutes]`: this session stays up for that long even idle.
 export function extendLease(dir, minutes) {
   const lease = readLease(dir);

@@ -2750,6 +2750,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Staff only"
      Comment "Door prompt on a building a lock marker shuts: staff only"
     }
+    CustomStringTableItem "{5B2E7A1C94D03F68}" {
+     Id "LF-BurnPlot_Action"
+     Target_en_us "Burn the plot"
+     Comment "Action on an illegal plant for an on-duty officer: a 5 s held action that burns every illegal plant within 4 m (#5275)."
+    }
+    CustomStringTableItem "{5B2E7A1C94D03F69}" {
+     Id "LF-BurnPlot_Done"
+     Target_en_us "You burn the plot: %1 illegal plant(s) destroyed."
+     Comment "Toast to the officer after Burn the plot. %1 = how many plants burned (#5275)."
+    }
+    CustomStringTableItem "{5B2E7A1C94D03F6A}" {
+     Id "LF-BurnPlot_LoadClass"
+     Target_en_us "Contraband load: class %1."
+     Comment "Toast to the officer: the search classed the leaf and cartons found as class A (up to 2 units), B (up to 10) or C (above). %1 = the letter (#5275)."
+    }
     CustomStringTableItem "{950C69C056C83985}" {
      Id "LF-BusStop_Action"
      Target_en_us "Take the bus"
@@ -8037,6 +8052,41 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Harvest_UnloadSold"
      Target_en_us "Sold the grain for {currency:sym}%1"
      Comment "Toast (#3294): the hopper was sold. %1 = cash paid."
+    }
+    CustomStringTableItem "{31C736FAF616D8AD}" {
+     Id "LF-HaulSack_Carrying"
+     Target_en_us "Your shoulder already carries a load."
+     Comment "Toast and reason: a sack cannot be filled or taken while something rides the shoulder (#5397)."
+    }
+    CustomStringTableItem "{7009154646579848}" {
+     Id "LF-HaulSack_Failed"
+     Target_en_us "The sack could not be moved. Nothing changed."
+     Comment "Toast: the inventory refused the sack; the pieces stay where they were (#5397)."
+    }
+    CustomStringTableItem "{D19E8583CDA5EA0F}" {
+     Id "LF-HaulSack_Fill"
+     Target_en_us "Fill a sack with %1 %2"
+     Comment "Action on an iron or coal rock: put %1 (10) loose %2 (Iron Ore, Coal) into a sack carried on the shoulder (#5397)."
+    }
+    CustomStringTableItem "{F98406F8BC798D72}" {
+     Id "LF-HaulSack_Short"
+     Target_en_us "You need %1 %2 to fill a sack."
+     Comment "Reason on the fill action: fewer loose pieces than a sack holds; %1 is the count, %2 the piece (#5397)."
+    }
+    CustomStringTableItem "{176CD3A845B5C2EB}" {
+     Id "LF-HaulSack_Take"
+     Target_en_us "Take a sack from the trunk"
+     Comment "Action on a vehicle: the first ore or coal sack in the trunk goes on the shoulder (#5397)."
+    }
+    CustomStringTableItem "{20BF70E4EC31AE71}" {
+     Id "LF-HaulSack_Title"
+     Target_en_us "Sack"
+     Comment "Toast title for filling or taking a chain sack (#5397)."
+    }
+    CustomStringTableItem "{8E7F9FEC4361DC5D}" {
+     Id "LF-HaulSack_TrunkEmpty"
+     Target_en_us "The trunk holds no sacks."
+     Comment "Toast and reason: the vehicle has no ore, coal or crate sack to take (#5397)."
     }
     CustomStringTableItem "{9306F928F7A81EBC}" {
      Id "LF-Heist_Armory_Open"
@@ -17949,6 +17999,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-SiteStrongbox_Title"
      Target_en_us "Strongbox"
      Comment "Toast title for the site strongbox (#2684)."
+    }
+    CustomStringTableItem "{C61A08F4E39B275D}" {
+     Id "LF-SpareKey_ChangeLocks"
+     Target_en_us "Change the locks"
+     Comment "House sign action for the owner: re-key the house so every earlier key stops working"
+    }
+    CustomStringTableItem "{5B0E93C7A2F14D68}" {
+     Id "LF-SpareKey_Cut"
+     Target_en_us "Cut a spare key ({currency:sym}%1, %2 of %3 out)"
+     Comment "House sign action for the owner: pay %1 dollars for a spare key; %2 spares are out of at most %3"
+    }
+    CustomStringTableItem "{2E7D45B1F0C8A396}" {
+     Id "LF-SpareKey_Full"
+     Target_en_us "%1 of %2 spare keys out"
+     Comment "Why the spare key action is greyed: the owner already has the most spares out"
+    }
+    CustomStringTableItem "{0D48B6F2E7A1C953}" {
+     Id "LF-SpareKey_RefuseHouse"
+     Target_en_us "No house behind this sign"
+     Comment "Spare key refusal: the sign has no house"
+    }
+    CustomStringTableItem "{B8D6E4239A07F15C}" {
+     Id "LF-SpareKey_RefuseKey"
+     Target_en_us "The key could not be made"
+     Comment "Spare key or lock change refusal: the key item failed to spawn"
+    }
+    CustomStringTableItem "{4AC7105E9B3DF862}" {
+     Id "LF-SpareKey_RefuseMoney"
+     Target_en_us "Not enough money for a spare key"
+     Comment "Spare key refusal: the owner cannot pay the fee from bank or cash"
+    }
+    CustomStringTableItem "{E3B92C057F416AD8}" {
+     Id "LF-SpareKey_RefuseOwner"
+     Target_en_us "Only the owner can do that"
+     Comment "Spare key or lock change refusal: the user does not own the house"
+    }
+    CustomStringTableItem "{97F3A1E6045DBC28}" {
+     Id "LF-SpareKey_RefuseServer"
+     Target_en_us "Only the server cuts keys"
+     Comment "Internal refusal: a spare key request ran off the server"
     }
     CustomStringTableItem "{134044FE4B970260}" {
      Id "LF-SpawnHub_Close"

@@ -77,7 +77,8 @@ class LF_TraderSellRows
 				if (!item)
 					continue;
 
-				prefabs.Insert(LF_Utils.GetPrefabName(item));
+				// A chain sack sells as its pieces (#5397): 10 iron ore at the iron ore row.
+				prefabs.Insert(LF_HaulSack.GoodOf(item));
 				units.Insert(UnitsOf(item));
 			}
 		}
@@ -88,11 +89,7 @@ class LF_TraderSellRows
 	//------------------------------------------------------------------------------------------------
 	static int UnitsOf(IEntity item)
 	{
-		LF_QuantityComponent quantity = LF_Component<LF_QuantityComponent>.Find(item);
-		if (!quantity)
-			return 1;
-
-		return quantity.GetQuantity();
+		return LF_HaulSack.UnitsOf(item);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -160,13 +157,21 @@ class LF_TraderSellRows
 	//! Client: the first carried entity of `prefab` (what a "Sell 1" row sells), or null.
 	static IEntity FirstCarried(IEntity user, ResourceName prefab)
 	{
+		// Loose pieces first; a chain sack of the good (#5397) only when none is loose.
+		IEntity sack;
 		foreach (IEntity item : LF_TraderSale.CarriedItems(user))
 		{
-			if (item && LF_Utils.SamePrefab(LF_Utils.GetPrefabName(item), prefab))
+			if (!item || !LF_Utils.SamePrefab(LF_HaulSack.GoodOf(item), prefab))
+				continue;
+
+			if (!LF_HaulSack.IsSack(item))
 				return item;
+
+			if (!sack)
+				sack = item;
 		}
 
-		return null;
+		return sack;
 	}
 }
 

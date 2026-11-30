@@ -12,13 +12,105 @@ class LF_ParkAtHarness
 	static const string FEATURE = "AgentHarness";
 	static const string VERB = "parkat";
 	static const string STOLEN_VERB = "markstolen";
+	static const float DEFAULT_BESIDE_METRES = 4;	// lf-fixed: a car width and a half clear of a player
 	static const float DEFAULT_METRES = 8;	// lf-fixed: inside the run-plate reach (30 m), clear of a car length
 
 	//------------------------------------------------------------------------------------------------
 	//! Pure: whether a harness tool string is this verb.
 	static bool IsVerb(string tool)
 	{
-		return tool.StartsWith(VERB + " ") || tool == STOLEN_VERB || tool.StartsWith(STOLEN_VERB + " ");
+		return tool.StartsWith(VERB + " ") || tool == STOLEN_VERB || tool.StartsWith(STOLEN_VERB + " ") || tool.StartsWith(LF_PlayerWalkHarness.VERB + " ");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: the transform that puts a car beside a character: `metres` out along the character's right, facing the
+	//! way it faces, at the character's height.
+	static void BesideTransform(IEntity character, float metres, vector transform[4])
+	{
+		character.GetWorldTransform(transform);
+		// The axis can carry the entity's scale: use its direction only, from the character's own origin.
+		vector right = transform[0];
+		right[1] = 0;
+		right.Normalize();
+		transform[3] = character.GetOrigin() + right * metres;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: set a car at a transform, at rest, telling the replication node it moved.
+	static void SetCar(IEntity vehicle, vector transform[4])
+	{
+		vector previous = vehicle.GetOrigin();
+		vector spot = transform[3];
+		spot[1] = GetGame().GetWorld().GetSurfaceY(spot[0], spot[2]) + 0.5;
+		transform[3] = spot;
+		vehicle.SetWorldTransform(transform);
+		vehicle.Update();
+		// A replicated entity moved far on the server stays where it was for the clients unless its node is told.
+		RplComponent rpl = RplComponent.Cast(vehicle.FindComponent(RplComponent));
+		if (rpl)
+			rpl.ForceNodeMovement(previous);
+
+		Physics physics = vehicle.GetPhysics();
+		if (physics)
+		{
+			physics.SetVelocity(vector.Zero);
+			physics.SetAngularVelocity(vector.Zero);
+			physics.SetActive(ActiveState.ACTIVE);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: `parkat <player...> [metres]` with no placed entity of that name: the sender's newest car goes beside
+	//! the named player's character (default 4 m to its right).
+	static string RunBesidePlayer(IEntity character, array<string> words)
+	{
+		float metres = DEFAULT_BESIDE_METRES;
+		int last = words.Count();
+		IEntity anchor;
+		string name;
+		// The whole rest is a name; failing that, a trailing number is the distance.
+		for (int i = 1; i < last; i++)
+		{
+			if (!name.IsEmpty())
+				name += " ";
+
+			name += words[i];
+		}
+
+		anchor = LF_PlayerWalkHarness.FindPlayer(name);
+		if (!anchor && last > 2)
+		{
+			name = "";
+			for (int j = 1; j < last - 1; j++)
+			{
+				if (!name.IsEmpty())
+					name += " ";
+
+				name += words[j];
+			}
+
+			anchor = LF_PlayerWalkHarness.FindPlayer(name);
+			if (anchor)
+				metres = words[last - 1].ToFloat();
+		}
+
+		if (!anchor)
+		{
+			LF_Debug.Error(FEATURE, string.Format("parkat refused: no placed entity or player called '%1'", name));
+			return "error no_player " + name;
+		}
+
+		string vehicleId = LF_VehicleOwnership.LatestInWorld(LF_Utils.GetPlayerUid(character));
+		IEntity vehicle = LF_VehicleOwnership.GetVehicle(vehicleId);
+		if (!vehicle)
+			return "error no_vehicle";
+
+		vector transform[4];
+		BesideTransform(anchor, metres, transform);
+		SetCar(vehicle, transform);
+		string plate = LF_VehicleOwnership.GetPlate(vehicleId);
+		LF_Debug.Info(FEATURE, string.Format("parkat: %1 set %2 m beside player %3, now at %4 heading %5", plate, metres, name, vehicle.GetOrigin(), vehicle.GetYawPitchRoll()[0]));
+		return "ok parkat plate=" + plate + " beside=" + name;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -56,6 +148,9 @@ class LF_ParkAtHarness
 		if (tool == STOLEN_VERB || tool.StartsWith(STOLEN_VERB + " "))
 			return RunMarkStolen(character);
 
+		if (tool.StartsWith(LF_PlayerWalkHarness.VERB + " "))
+			return LF_PlayerWalkHarness.Run(character, tool);
+
 		if (!LF_DevGate.HarnessBuild())
 		{
 			LF_Debug.Warn(FEATURE, "parkat refused: not a LF_HARNESS build");
@@ -69,7 +164,7 @@ class LF_ParkAtHarness
 
 		IEntity anchor = GetGame().GetWorld().FindEntityByName(words[1]);
 		if (!anchor)
-			return "error no_entity " + words[1];
+			return RunBesidePlayer(character, words);
 
 		float metres = DEFAULT_METRES;
 		if (words.Count() > 2)
@@ -80,27 +175,10 @@ class LF_ParkAtHarness
 		if (!vehicle)
 			return "error no_vehicle";
 
-		vector previous = vehicle.GetOrigin();
 		vector transform[4];
 		anchor.GetWorldTransform(transform);
-		vector spot = transform[3] + transform[2] * metres;
-		spot[1] = GetGame().GetWorld().GetSurfaceY(spot[0], spot[2]) + 0.5;
-		transform[3] = spot;
-		vehicle.SetWorldTransform(transform);
-		vehicle.Update();
-		// A replicated entity moved far on the server stays where it was for the clients unless its node is told.
-		RplComponent rpl = RplComponent.Cast(vehicle.FindComponent(RplComponent));
-		if (rpl)
-			rpl.ForceNodeMovement(previous);
-
-		Physics physics = vehicle.GetPhysics();
-		if (physics)
-		{
-			physics.SetVelocity(vector.Zero);
-			physics.SetAngularVelocity(vector.Zero);
-			physics.SetActive(ActiveState.ACTIVE);
-		}
-
+		transform[3] = transform[3] + transform[2] * metres;
+		SetCar(vehicle, transform);
 		string plate = LF_VehicleOwnership.GetPlate(vehicleId);
 		LF_Debug.Info(FEATURE, string.Format("parkat: %1 set %2 m ahead of %3", plate, metres, words[1]));
 		return "ok parkat plate=" + plate;
@@ -132,6 +210,12 @@ modded class LF_AgentHarnessVerbs
 		string tool = LF_ParkAtHarness.VERB + " " + cmd.Arg1;
 		if (!cmd.Arg2.IsEmpty())
 			tool = tool + " " + cmd.Arg2;
+
+		if (!cmd.Arg3.IsEmpty())
+			tool = tool + " " + cmd.Arg3;
+
+		if (!cmd.Arg4.IsEmpty())
+			tool = tool + " " + cmd.Arg4;
 
 		character.LF_AskHarnessScanner(cmd.Id, tool);
 		return true;

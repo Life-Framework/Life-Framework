@@ -18,6 +18,13 @@ class LF_ShoulderCarryComponent : ScriptComponent
 	[Attribute("0.7", UIWidgets.Slider, "Speed cap while carried, a fraction of jog speed", "0.1 1 0.05")]
 	protected float m_fSpeedCap;
 
+	//! What a chain sack holds (#5397): its loose pieces, so a sack is sold, fed and opened as exactly these.
+	[Attribute("", UIWidgets.ResourcePickerThumbnail, "The loose piece a chain sack holds (empty: not a sack of pieces)", "et")]
+	protected ResourceName m_ContentPrefab;
+
+	[Attribute("0", UIWidgets.Auto, "How many of those pieces one sack holds (the capacity ladder's sack unit)", params: "0 100")]
+	protected int m_iContentAmount;
+
 	protected EntityID m_Carrier = EntityID.INVALID;
 	protected float m_fPrevSpeed = 1;
 
@@ -25,6 +32,18 @@ class LF_ShoulderCarryComponent : ScriptComponent
 	string GetKind()
 	{
 		return m_sKind;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	ResourceName GetContentPrefab()
+	{
+		return m_ContentPrefab;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	int GetContentAmount()
+	{
+		return m_iContentAmount;
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -154,7 +154,8 @@ modded class LF_ProcessAction
 		array<ref LF_ProcessingInput> inputs = ScaleInputs(m_aProcessingInputs, batches);
 		array<ref LF_ProcessingOutput> outputs = ScaleOutputs(m_aProcessingOutputs, batches);
 
-		// Every input leaves the vehicle together, or none does.
+		// Every input leaves the vehicle together, or none does. The trunk's chain sacks of an input open first (#5397).
+		OpenSacksFor(vehicleStorage, inputs);
 		if (!TryConsumeInputs(vehicleStorage, inputs))
 			return;
 

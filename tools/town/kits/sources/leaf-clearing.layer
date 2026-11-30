@@ -1,0 +1,15 @@
+// Source of the `leaf-clearing` kit (tools/town/kits/leaf-clearing.json, SO-12 #5278): a hidden woodland clearing for the leaf crop. `town fit` reads each row's prefab GUIDs from here.
+// Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned). The planting patch is the open ground between the rows; the barrel and
+// bucket are the water to carry, the rack is the SO-8 drying rack (pack prefab Prefabs/Chains/LF_DryingRack.et).
+GenericEntity Leaf_WaterBarrel : "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et" {
+ coords 5.2 0 -2.4
+ angleY 20
+}
+GenericEntity Leaf_WaterBucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 4.3 0 -2.9
+ angleY 110
+}
+GenericEntity Leaf_DryingRack : "{58C1E9A07D3B4F26}Prefabs/Chains/LF_DryingRack.et" {
+ coords -5.2 0 3.2
+ angleY 90
+}
