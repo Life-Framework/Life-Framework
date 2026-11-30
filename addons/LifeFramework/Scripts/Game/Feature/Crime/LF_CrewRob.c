@@ -50,6 +50,10 @@ class LF_CrewRobJob : Managed
 {
 	//! Weak: the till's action goes when its entity does, and the job then ends as GONE.
 	LF_RobAction m_Till;
+	//! Weak: the crew safe's start action (LF_CrewRobSafe, #5226) when the job robs a safe, not a till.
+	LF_CrewRobSafeStartAction m_Safe;
+	//! The alarm kind the job sounds (an LF_AlarmKind id), "" for the plain siren.
+	string m_sAlarmKind;
 	ref array<ref LF_CrewRobMember> m_aCrew = {};
 	vector m_vSpot;
 	float m_fRadius;
@@ -70,6 +74,13 @@ class LF_CrewRobJob : Managed
 			return null;
 
 		return m_aCrew[0];
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The till or safe being robbed is still there.
+	bool HasTarget()
+	{
+		return m_Till || m_Safe;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -274,6 +285,22 @@ class LF_CrewRob
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The running job of the crew safe `safe`, or null.
+	static LF_CrewRobJob JobOfSafe(LF_CrewRobSafeStartAction safe)
+	{
+		if (!safe)
+			return null;
+
+		foreach (LF_CrewRobJob job : Jobs())
+		{
+			if (job.m_Safe == safe)
+				return job;
+		}
+
+		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: why a crew robbery of `till` cannot start now, or empty. Reads only, logs nothing.
 	//! \param policeOnDuty On-duty police now. \param nowMs World time.
 	static string StartRefusal(LF_RobAction till, notnull array<ref LF_CrewRobMember> crew, int policeOnDuty, float nowMs)
@@ -330,16 +357,27 @@ class LF_CrewRob
 			job.m_fRadius = DEFAULT_RADIUS;
 
 		job.m_fPoliceRadius = till.GetPoliceRadius();
+		job.m_sAlarmKind = till.GetAlarmKind();
+		till.MarkRobbed(nowMs);
+		Launch(job, crew, policeOnDuty);
+		return "";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a judged job begins (a till's from Start, a safe's from LF_CrewRobSafe.Start): the crew
+	//! joins it, the crime is booked on every member, the alarm sounds once and the judging ticks.
+	//! The caller has passed every gate and started its own cooldown.
+	static void Launch(notnull LF_CrewRobJob job, notnull array<ref LF_CrewRobMember> crew, int policeOnDuty)
+	{
 		job.m_iLastTickMs = System.GetTickCount();
 		foreach (LF_CrewRobMember member : crew)
 		{
 			job.m_aCrew.Insert(member);
 		}
 
-		till.MarkRobbed(nowMs);
 		s_sLastRefusal = "";
 		Report(job, policeOnDuty);
-		LF_EventBus.Publish(LF_OnCrewRobStarted.Create(till.GetAlarmKind(), job.m_aCrew.Count()));	// #5245: the Courier's robbery column
+		LF_EventBus.Publish(LF_OnCrewRobStarted.Create(job.m_sAlarmKind, job.m_aCrew.Count()));	// #5245: the Courier's robbery column
 		Jobs().Insert(job);
 		if (!s_bTicking && GetGame())
 		{
@@ -347,9 +385,8 @@ class LF_CrewRob
 			GetGame().GetCallqueue().CallLater(Tick, TICK_MS, true);
 		}
 
-		LF_Debug.Info(FEATURE, string.Format("crew job begins at %1: %2 in the crew, holder uid %3", spot, crew.Count(), crew[0].m_sUid));
-		AttendantSays(spot, SAY_START);
-		return "";
+		LF_Debug.Info(FEATURE, string.Format("crew job begins at %1: %2 in the crew, holder uid %3", job.m_vSpot, crew.Count(), crew[0].m_sUid));
+		AttendantSays(job.m_vSpot, SAY_START);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -369,10 +406,7 @@ class LF_CrewRob
 		}
 
 		LF_CrewRobMember holder = job.Holder();
-		string alarmKind;
-		if (job.m_Till)
-			alarmKind = job.m_Till.GetAlarmKind();
-
+		string alarmKind = job.m_sAlarmKind;
 		// The call and the officers' radio line carry the crew size; the crime on record stays a robbery.
 		string crewLine = LF_CrewRobLookout.CrewOffenceKey(job.m_aCrew.Count());
 		LF_DispatchRecord record = LF_Dispatch.Report(holder.m_sUid, holder.Body(), LF_WantedReports.OFFENCE_ROBBERY, job.m_vSpot, policeOnDuty, false, alarmKind, false, crewLine);
@@ -385,7 +419,13 @@ class LF_CrewRob
 	//! \return The refusal, or empty.
 	static string Hold(LF_RobAction till, LF_CrewRobMember who)
 	{
-		LF_CrewRobJob job = JobOf(till);
+		return HoldJob(JobOf(till), who);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the holder starts holding `job` (a till's or a safe's). \return The refusal, or empty.
+	static string HoldJob(LF_CrewRobJob job, LF_CrewRobMember who)
+	{
 		string refusal = HolderRefusal(job, who);
 		if (refusal.IsEmpty() && job.m_bHolding)
 			refusal = REFUSED_ALREADY_HOLDING;
@@ -426,7 +466,7 @@ class LF_CrewRob
 			return LF_ECrewRobEnd.GONE;
 
 		IEntity holder = job.Holder().Body();
-		if (!holder || !job.m_Till)
+		if (!holder || !job.HasTarget())
 			return LF_ECrewRobEnd.GONE;
 
 		// Cuffed ends it like downed: the server decides, not the holder's client (#2417).
@@ -498,7 +538,14 @@ class LF_CrewRob
 	//! \return The refusal, or empty when the job paid (LastPaid is the total).
 	static string TakeMoney(LF_RobAction till, LF_CrewRobMember who)
 	{
-		LF_CrewRobJob job = JobOf(till);
+		return TakeJob(JobOf(till), who);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the holder takes the money of `job` (a till's or a safe's): the one payout path,
+	//! split among the crew present. \return The refusal, or empty when the job paid.
+	static string TakeJob(LF_CrewRobJob job, LF_CrewRobMember who)
+	{
 		string refusal = HolderRefusal(job, who);
 		if (refusal.IsEmpty() && job.Take() <= 0)
 			refusal = REFUSED_NOTHING;

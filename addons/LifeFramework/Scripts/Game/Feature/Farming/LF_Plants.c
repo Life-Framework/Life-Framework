@@ -368,6 +368,7 @@ class LF_Plants
 		RefreshVisual(row);
 		StartTicking();
 		LF_Debug.Info(FEATURE, string.Format("%1 planted %2 as %3 at %4", ownerKey, crop.m_sCropId, plantId, spot));
+		LF_Watcher.OnAct(user, !crop.m_bLegal);
 		return LF_EPlantResult.OK;
 	}
 
@@ -401,6 +402,7 @@ class LF_Plants
 
 		row.m_iWateredAt = Now();
 		LF_Debug.Info(FEATURE, string.Format("%1 watered %2 (%3)", LF_Utils.GetPlayerUID(user), plantId, row.m_sCropId));
+		LF_Watcher.OnAct(user, !crop.m_bLegal);
 		return LF_EPlantResult.OK;
 	}
 
@@ -441,6 +443,7 @@ class LF_Plants
 		if (jobManager)
 			jobManager.OnGatherCompleted(user, crop.m_HarvestPrefab);
 
+		LF_Watcher.OnAct(user, !crop.m_bLegal);
 		return LF_EPlantResult.OK;
 	}
 

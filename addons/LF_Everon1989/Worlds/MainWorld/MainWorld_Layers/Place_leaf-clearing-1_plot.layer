@@ -1,3 +1,12 @@
+GenericEntity Fit_leaf_clearing_1_plot_Place {
+ components {
+  LF_PlaceComponent "{5605BF9D530F86F3}" {
+   m_sKind "LeafClearing"
+   m_sId "leaf-clearing-1.plot"
+  }
+ }
+ coords 4999 45.5 9502
+}
 GenericEntity Fit_leaf_clearing_1_plot_clear_box1 {
  components {
   LF_BaseWorldClearComponent "{D7FED0E90CE3F59A}" {
