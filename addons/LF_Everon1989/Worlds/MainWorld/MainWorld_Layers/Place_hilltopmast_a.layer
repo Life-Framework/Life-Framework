@@ -68,7 +68,7 @@ GenericEntity Fit_hilltopmast_a_hideout_stash : "{FD1CCD705B12BBCB}Prefabs/Props
    m_sHideoutId "hilltop_mast"
   }
  }
- coords 9946.7 315.4 2284.827
+ coords 9946.7 315.425 2284.827
  angleY 180
 }
 GenericEntity Fit_hilltopmast_a_hideout_board : "{BF976A813678EC74}Prefabs/Hideouts/HilltopMastLeaseBoard.et" {

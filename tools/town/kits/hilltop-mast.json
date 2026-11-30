@@ -217,7 +217,8 @@
           },
           "blocks": []
         }
-      ]
+      ],
+      "lift": 0.025
     },
     {
       "id": "hideout-board",
