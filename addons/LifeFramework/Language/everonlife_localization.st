@@ -5325,6 +5325,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Lookout: an officer is coming!"
      Comment "Toast to the lookouts when an on-duty officer comes within range of the till. (Feature/Crime/LF_CrewRobActions.c)"
     }
+    CustomStringTableItem "{3930B91C65872081}" {
+     Id "LF-CrewRob_PoliceRadio"
+     Target_en_us "Cops coming!"
+     Comment "Radio call to a lookout carrying a gang radio on the gang band when an on-duty officer comes within range of the till. (Feature/Crime/LF_CrewRobLookout.c)"
+    }
     CustomStringTableItem "{46FA120726B4AAC4}" {
      Id "LF-CrewRob_Refused_Busy"
      Target_en_us "A job is already running at this till."
@@ -5359,6 +5364,26 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-CrewRob_Started"
      Target_en_us "The job is on. The holder holds the till; stay close."
      Comment "Toast to every crew member when a crew till robbery starts. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{6840C6E361DF4A61}" {
+     Id "LF-CrewRob_Suspects2"
+     Target_en_us "Armed robbery in progress: 2 suspects"
+     Comment "Dispatch board line of a crew till robbery, crew of 2. (Feature/Crime/LF_CrewRobLookout.c)"
+    }
+    CustomStringTableItem "{680A400A9463CB91}" {
+     Id "LF-CrewRob_Suspects3"
+     Target_en_us "Armed robbery in progress: 3 suspects"
+     Comment "Dispatch board line of a crew till robbery, crew of 3. (Feature/Crime/LF_CrewRobLookout.c)"
+    }
+    CustomStringTableItem "{93258A93C17DBB24}" {
+     Id "LF-CrewRob_Suspects4"
+     Target_en_us "Armed robbery in progress: 4 suspects"
+     Comment "Dispatch board line of a crew till robbery, crew of 4. (Feature/Crime/LF_CrewRobLookout.c)"
+    }
+    CustomStringTableItem "{90F6DE235AEC9245}" {
+     Id "LF-CrewRob_SuspectsMany"
+     Target_en_us "Armed robbery in progress: a large crew"
+     Comment "Dispatch board line of a crew till robbery with more than 4 in the crew. (Feature/Crime/LF_CrewRobLookout.c)"
     }
     CustomStringTableItem "{0E341FD4A5F997EA}" {
      Id "LF-CrewRob_Title"
@@ -6444,6 +6469,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-EventMap_Place"
      Target_en_us "Event"
      Comment "Map mark and area label: where a story event is running, shown to everyone until it ends. A pack may override the Id with a place or event name."
+    }
+    CustomStringTableItem "{F1A4B8E26C3D7095}" {
+     Id "LF-EventTimer_BreakEscape"
+     Target_en_us "Escape"
+     Comment "HUD event timer label: the prison break escape phase."
+    }
+    CustomStringTableItem "{5D90C3E7A1B2486F}" {
+     Id "LF-EventTimer_BreakExtraction"
+     Target_en_us "Extraction"
+     Comment "HUD event timer label: the prison break extraction phase."
+    }
+    CustomStringTableItem "{A6E3F1D9B8C52047}" {
+     Id "LF-EventTimer_BreakOutcome"
+     Target_en_us "Wrap-up"
+     Comment "HUD event timer label: the prison break outcome phase."
+    }
+    CustomStringTableItem "{8C2F6D0A4E1B9573}" {
+     Id "LF-EventTimer_BreakPrep"
+     Target_en_us "Prep"
+     Comment "HUD event timer label: the prison break prep phase."
+    }
+    CustomStringTableItem "{3B7E1A9C5D204F68}" {
+     Id "LF-EventTimer_Line"
+     Target_en_us "%1: %2"
+     Comment "HUD event timer line (#5325); %1 is the phase label, %2 is m:ss left."
     }
     CustomStringTableItem "{7D3E91A4C26B58F1}" {
      Id "LF-EvidenceConvoy_Title"
