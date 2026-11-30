@@ -1,0 +1,468 @@
+{
+ "schema": 1,
+ "place": {
+  "name": "xz-5475-9321",
+  "key": null,
+  "kind": null,
+  "source": "coordinates",
+  "slug": "stillbarn-track",
+  "x": 5475,
+  "y": 36.6,
+  "z": 9321
+ },
+ "radius": 100,
+ "generated": {
+  "at": "2026-11-30",
+  "tool": "tools\\cli scout",
+  "command": "tools\\cli scout 5475,9321 --radius 100",
+  "view": 60,
+  "gameBuild": "Arma Reforger build 26639613 (installed 2026-11-27)",
+  "world": "Worlds/CoreOnEveron/CoreOnEveron.ent"
+ },
+ "nearbyPlaces": [
+  {
+   "name": "Lacan's Head",
+   "kind": "natural",
+   "distance": 214,
+   "direction": "SE"
+  },
+  {
+   "name": "power plant",
+   "kind": "urban",
+   "distance": 538,
+   "direction": "NE"
+  },
+  {
+   "name": "Tyrone",
+   "kind": "other",
+   "distance": 593,
+   "direction": "SW"
+  },
+  {
+   "name": "Étoupe",
+   "kind": "urban",
+   "distance": 661,
+   "direction": "N"
+  }
+ ],
+ "summary": {
+  "buildings": 0,
+  "byType": {},
+  "civic": 0,
+  "homes": 0,
+  "ruins": 0,
+  "enterable": 0,
+  "entrances": 0,
+  "doors": 0,
+  "props": 0,
+  "trees": 5,
+  "roads": 3,
+  "junctions": 0,
+  "freePlots": 8,
+  "waterBodies": 0,
+  "walls": 3,
+  "otherEntities": 2,
+  "portPieces": 0
+ },
+ "terrain": {
+  "min": 27.6,
+  "max": 45.9,
+  "mean": 34.7,
+  "range": 18.3,
+  "flatShare": 0.23,
+  "gentleShare": 0.42,
+  "steepShare": 0.01,
+  "steepest": {
+   "deg": 23,
+   "x": 5560,
+   "z": 9361
+  },
+  "tilt": {
+   "deg": 4.3,
+   "fallsToward": "W"
+  },
+  "waterShare": 0,
+  "nearestWater": null,
+  "notes": [
+   "ground 27.6 to 45.9 m (18.3 m of relief) within 100 m; mean 34.7 m",
+   "23% of the ground is under 3 degrees, 42% 3 to 8, 1% over 15",
+   "overall the ground falls 4.3 degrees toward the W",
+   "steepest ground 23 degrees at 5560, 9361"
+  ]
+ },
+ "water": {
+  "bodies": [],
+  "shore": [],
+  "note": "no lake or pond outline in the dump (the sea is read from the ground grid)"
+ },
+ "mainStreet": {
+  "road": "NW-SE road r04",
+  "roadId": "r04",
+  "buildingsAlong": 0,
+  "at": [
+   5475.1,
+   9321.1
+  ],
+  "runs": "NW-SE"
+ },
+ "roads": [
+  {
+   "id": "r02",
+   "name": "E-W road r02",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     5572.3,
+     9365.1
+    ],
+    [
+     5518,
+     9379.1
+    ],
+    [
+     5482.8,
+     9391.2
+    ],
+    [
+     5426.5,
+     9410.6
+    ]
+   ],
+   "length": 152.9
+  },
+  {
+   "id": "r03",
+   "name": "N-S road r03",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     5584.3,
+     9342.4
+    ],
+    [
+     5566.3,
+     9328.8
+    ],
+    [
+     5565.1,
+     9312.2
+    ],
+    [
+     5570.3,
+     9291.9
+    ],
+    [
+     5566.1,
+     9267
+    ]
+   ],
+   "length": 85.4
+  },
+  {
+   "id": "r04",
+   "name": "NW-SE road r04",
+   "cls": "RoadEntity",
+   "runs": "NW-SE",
+   "points": [
+    [
+     5360.1,
+     9339.8
+    ],
+    [
+     5377.2,
+     9341.3
+    ],
+    [
+     5383.1,
+     9343.9
+    ],
+    [
+     5388.5,
+     9345.1
+    ],
+    [
+     5391.2,
+     9342.3
+    ],
+    [
+     5401.4,
+     9343
+    ],
+    [
+     5415,
+     9342.9
+    ],
+    [
+     5431.2,
+     9340.2
+    ],
+    [
+     5444.1,
+     9339.1
+    ],
+    [
+     5450.4,
+     9339.8
+    ],
+    [
+     5455.5,
+     9336
+    ],
+    [
+     5460,
+     9330.8
+    ],
+    [
+     5466.8,
+     9329.4
+    ],
+    [
+     5470.9,
+     9325.9
+    ],
+    [
+     5475.3,
+     9320.8
+    ],
+    [
+     5482.1,
+     9316.5
+    ],
+    [
+     5487.5,
+     9310.6
+    ],
+    [
+     5493.5,
+     9304.5
+    ],
+    [
+     5501.7,
+     9300
+    ],
+    [
+     5505.1,
+     9293.4
+    ],
+    [
+     5510.5,
+     9290.4
+    ],
+    [
+     5512.9,
+     9285.8
+    ],
+    [
+     5518.9,
+     9277.7
+    ],
+    [
+     5524.9,
+     9272.1
+    ],
+    [
+     5531.8,
+     9269
+    ],
+    [
+     5536.4,
+     9265.3
+    ],
+    [
+     5546.8,
+     9251.4
+    ],
+    [
+     5551.1,
+     9245.2
+    ]
+   ],
+   "length": 234.3
+  }
+ ],
+ "junctions": [],
+ "buildings": [],
+ "props": [],
+ "propCounts": {},
+ "freePlots": {
+  "plots": [
+   {
+    "id": "p1",
+    "x": 5446,
+    "z": 9278,
+    "width": 70,
+    "depth": 70,
+    "area": 4900,
+    "ground": {
+     "min": 29.5,
+     "max": 34.3
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r04",
+     "distance": 51.9
+    },
+    "nearestBuilding": null,
+    "distance": 51.9
+   },
+   {
+    "id": "p2",
+    "x": 5434,
+    "z": 9370,
+    "width": 58,
+    "depth": 46,
+    "area": 2668,
+    "ground": {
+     "min": 27.6,
+     "max": 35.2
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r04",
+     "distance": 29.9
+    },
+    "nearestBuilding": null,
+    "distance": 63.9
+   },
+   {
+    "id": "p3",
+    "x": 5495,
+    "z": 9351,
+    "width": 36,
+    "depth": 52,
+    "area": 1872,
+    "ground": {
+     "min": 36.4,
+     "max": 42.1
+    },
+    "nearestRoad": {
+     "name": "E-W road r02",
+     "distance": 34.1
+    },
+    "nearestBuilding": null,
+    "distance": 36.1
+   },
+   {
+    "id": "p4",
+    "x": 5497,
+    "z": 9255,
+    "width": 28,
+    "depth": 56,
+    "area": 1568,
+    "ground": {
+     "min": 31.7,
+     "max": 33.9
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r04",
+     "distance": 31.5
+    },
+    "nearestBuilding": null,
+    "distance": 69.6
+   },
+   {
+    "id": "p5",
+    "x": 5396,
+    "z": 9308,
+    "width": 26,
+    "depth": 58,
+    "area": 1508,
+    "ground": {
+     "min": 29,
+     "max": 32.5
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r04",
+     "distance": 34.5
+    },
+    "nearestBuilding": null,
+    "distance": 80.1
+   },
+   {
+    "id": "p6",
+    "x": 5528,
+    "z": 9313,
+    "width": 50,
+    "depth": 20,
+    "area": 1000,
+    "ground": {
+     "min": 34.3,
+     "max": 42.7
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r04",
+     "distance": 28.6
+    },
+    "nearestBuilding": null,
+    "distance": 53.6
+   },
+   {
+    "id": "p7",
+    "x": 5432,
+    "z": 9324,
+    "width": 42,
+    "depth": 18,
+    "area": 756,
+    "ground": {
+     "min": 31.9,
+     "max": 35.3
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r04",
+     "distance": 16.1
+    },
+    "nearestBuilding": null,
+    "distance": 43.1
+   },
+   {
+    "id": "p8",
+    "x": 5497,
+    "z": 9405,
+    "width": 40,
+    "depth": 16,
+    "area": 640,
+    "ground": {
+     "min": 35.4,
+     "max": 38.1
+    },
+    "nearestRoad": {
+     "name": "E-W road r02",
+     "distance": 17.7
+    },
+    "nearestBuilding": null,
+    "distance": 86.8
+   }
+  ],
+  "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"
+ },
+ "pictures": [
+  {
+   "role": "overview",
+   "file": "img/overview-top.jpg",
+   "caption": "from above, north up"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-wide.jpg",
+   "caption": "wide, from the south"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob270.jpg",
+   "caption": "from the west"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob000.jpg",
+   "caption": "from the north"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob090.jpg",
+   "caption": "from the east"
+  }
+ ],
+ "notes": [
+  "buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 0 of 0 matched an entity of the engine dump, which adds the door positions"
+ ]
+}
