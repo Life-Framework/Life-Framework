@@ -49,6 +49,7 @@ named but does not load as an `LF_PackManifest` also refuses.
 | Medic fleet | `LF_MedicFleetConfig` (no core `.conf`): a pack lists one ambulance prefab per medic rank id; a later row for the same rank wins; the core ships no car (#4432) | class listed |
 | Taxi fares | `LF_TaxiFareConfig` (`Configs/Jobs/LF_TaxiFares.conf`): a pack sets the floor, rate per metre, cap and short hop field by field (#3164) | class listed |
 | Export orders | `LF_ExportOrderConfig` (no core file): a pack sets the open slots, refill minutes, level gate, job, premium, XP, late standing and its order kinds (`m_aTemplates`: goods, count, wholesale, game minutes) (#4410) | class listed |
+| Supply run | `LF_SupplyRunConfig` (no core file): a pack sets the job track, level gate, XP and its lighthouses (`m_aSites`: place id, name, pay, run minutes); the drop spot component carries the site's id (#5299) | class listed |
 | Trade unlocks | `LF_TradeUnlocksConfig` (no core `.conf`): a pack lists rows of trade, level 2 to 30 and a text key; a later row for the same trade and level wins (#4185) | class listed |
 | Bus fares | `LF_BusStopConfig` (`Configs/Travel/LF_BusStops.conf`): a pack sets the base fare, fare per km, cap, the wait and its cap, the stop reach, cancel radius, cooldowns, pursuit radius and fade field by field | class listed |
 | Market goods | `LF_MarketConfig` (`Configs/Market/LF_Market.conf`): a pack adds, patches or removes a good's price curve by the good's prefab GUID, and may switch the market on with `m_bEnabled` on the overlay root (#3018) | class listed |

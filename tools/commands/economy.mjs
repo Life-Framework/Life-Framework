@@ -7,6 +7,7 @@ import { dutyReport } from "../lib/economy-duty.mjs";
 import { perksReport } from "../lib/economy-perks.mjs";
 import { buildExport, renderExport } from "../lib/economy-export.mjs";
 import { airReport } from "../lib/economy-air.mjs";
+import { supplyReport } from "../lib/economy-supply.mjs";
 import { crimeReport } from "../lib/economy-crime.mjs";
 
 export const help = "economy [--mission LF_Everon1989] [--run-minutes parcel=6,fuel=8,taxi=10] [--taxi-metres 2000] [--wholesale-carry] [--hours 1,2,4,6] [--root <dir>] [--json]   what a newcomer earns and can buy by hour 1, 2, 4 and 6 (core + pack overlays + server/flagship/config.json): rank duty pay with each rank's shift, bonus cap and rung (the 0.3.0 pay ladder, #4178), taxi fares, contracts, licence fees, and flags for loops, empty fish and zero pay; the lumber loops (#3270) and the mining chains (#3240) with steady and first-hour $/h and a flag for a loop under the Cadet shift, then each chain with full perks (WK-W11_2: double yield and good word) beside the novice line, flagged under its rung or past crime (--wholesale-carry keeps the wholesale curve between hours); the smelting ladder (#4861, #4869): iron by pickup at each smelter step level, flagged past its rung";
@@ -70,6 +71,9 @@ export async function main(args = []) {
   // The air section (#5297, D7): the pilot license and the UH-1H as hours of work on each rung.
   report.air = airReport({ addonsDir: join(opt.root, "addons") });
   report.flags.push(...report.air.flags);
+  // The supply run (#5299, D8): the lighthouse crate as dollars an hour, flagged outside the high civilian band.
+  report.supply = supplyReport({ addonsDir: join(opt.root, "addons") });
+  report.flags.push(...report.supply.flags);
   // The crime table (#4715, CN-6 #5224): its band and rung flags join the flags.
   report.crime = crimeReport(opt.root);
   report.flags.push(...report.crime.flags);
@@ -88,7 +92,10 @@ export async function main(args = []) {
     // The air section follows the export orders, before the flags.
     const airAt = lines.findIndex((l) => /^flags?\b/i.test(l));
     lines.splice(airAt < 0 ? lines.length : airAt, 0, ...report.air.lines);
-    // The crime table follows the air section, before the flags.
+    // The supply run follows the air section, before the flags.
+    const supplyAt = lines.findIndex((l) => /^flags?\b/i.test(l));
+    lines.splice(supplyAt < 0 ? lines.length : supplyAt, 0, ...report.supply.lines);
+    // The crime table follows the supply run, before the flags.
     const crimeAt = lines.findIndex((l) => /^flags?\b/i.test(l));
     lines.splice(crimeAt < 0 ? lines.length : crimeAt, 0, ...report.crime.lines);
     for (const line of lines) console.log(line);
