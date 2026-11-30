@@ -508,66 +508,130 @@ class LF_NewspaperEdition
 		issue.m_sMasthead = LF_Newspaper.KEY_MASTHEAD;
 		issue.m_sDateline = LF_Terms.Text(KEY_DATELINE, WeekNumber(week).ToString());
 
-		string openings;
-		int printed;
-		LF_JobsConfig jobs = LF_JobsConfig.Get();
-		if (jobs && jobs.m_aTracks)
-		{
-			foreach (LF_JobTrackDef track : jobs.m_aTracks)
-			{
-				if (!track || printed >= SEED_MAX_LINES)
-					break;
-
-				string nameKey = LF_ItemCatalogue.JobNameKey(track.m_sJob);
-				if (nameKey == "#LF-Job_Name_Unknown")
-					continue;
-
-				if (!openings.IsEmpty())
-					openings += "|";
-
-				openings += LF_Terms.Text(KEY_HIRING_LINE, "", Clean(LF_Terms.Text(nameKey)));
-				printed++;
-			}
-		}
-
+		string openings = HiringBody();
 		if (!openings.IsEmpty())
 			issue.AddStory(KEY_HIRING_HEADLINE, openings);
 
-		// Shops a newcomer can use, found through LF_Places (#5368).
-		array<ref LF_NewspaperShopRow> shopRows = {};
-		LF_NewspaperEditionShops.Gather(shopRows);
-		string shops = LF_NewspaperEditionShops.Body(shopRows, LF_NewspaperEditionShops.MAX_LINES);
+		string shops = ShopsBody();
 		if (!shops.IsEmpty())
 			issue.AddStory(LF_NewspaperEditionShops.KEY_HEADLINE, shops);
 
-		string prices;
-		printed = 0;
-		LF_MarketConfig market = LF_MarketConfig.Get();
-		if (market && market.m_aGoods)
-		{
-			foreach (LF_MarketGoodDef good : market.m_aGoods)
-			{
-				if (!good || printed >= SEED_MAX_LINES)
-					break;
-
-				int price = LF_MarketBook.CurrentPriceAt(good.m_sGood, Now());
-				if (price <= 0)
-					price = good.m_iBase; // a market that does not follow the curve pays its fixed base
-
-				if (price <= 0)
-					continue;
-
-				if (!prices.IsEmpty())
-					prices += "|";
-
-				prices += LF_Terms.Text(KEY_MARKET_FLAT, "", Clean(LF_GatherAction.ItemName(good.m_sGood)), Money(price));
-				printed++;
-			}
-		}
-
+		string prices = PricesBody();
 		if (!prices.IsEmpty())
 			issue.AddStory(KEY_MARKET_HEADLINE, prices);
 
+		return issue;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The job tracks a newcomer can start at once, one line each. Empty when the config names none.
+	static string HiringBody()
+	{
+		string openings;
+		int printed;
+		LF_JobsConfig jobs = LF_JobsConfig.Get();
+		if (!jobs || !jobs.m_aTracks)
+			return openings;
+
+		foreach (LF_JobTrackDef track : jobs.m_aTracks)
+		{
+			if (!track || printed >= SEED_MAX_LINES)
+				break;
+
+			string nameKey = LF_ItemCatalogue.JobNameKey(track.m_sJob);
+			if (nameKey == "#LF-Job_Name_Unknown")
+				continue;
+
+			if (!openings.IsEmpty())
+				openings += "|";
+
+			openings += LF_Terms.Text(KEY_HIRING_LINE, "", Clean(LF_Terms.Text(nameKey)));
+			printed++;
+		}
+
+		return openings;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Shops a newcomer can use, found through LF_Places (#5368). Empty when the map has none.
+	static string ShopsBody()
+	{
+		array<ref LF_NewspaperShopRow> shopRows = {};
+		LF_NewspaperEditionShops.Gather(shopRows);
+		return LF_NewspaperEditionShops.Body(shopRows, LF_NewspaperEditionShops.MAX_LINES);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The market's standing prices at the current clock, one line per good. Empty when there is no market.
+	static string PricesBody()
+	{
+		string prices;
+		int printed;
+		LF_MarketConfig market = LF_MarketConfig.Get();
+		if (!market || !market.m_aGoods)
+			return prices;
+
+		foreach (LF_MarketGoodDef good : market.m_aGoods)
+		{
+			if (!good || printed >= SEED_MAX_LINES)
+				break;
+
+			int price = LF_MarketBook.CurrentPriceAt(good.m_sGood, Now());
+			if (price <= 0)
+				price = good.m_iBase; // a market that does not follow the curve pays its fixed base
+
+			if (price <= 0)
+				continue;
+
+			if (!prices.IsEmpty())
+				prices += "|";
+
+			prices += LF_Terms.Text(KEY_MARKET_FLAT, "", Clean(LF_GatherAction.ItemName(good.m_sGood)), Money(price));
+			printed++;
+		}
+
+		return prices;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: the standing columns (market prices, hiring, shops open to newcomers) fill the page after the
+	//! week's event stories, up to LF_Newspaper.MAX_STORIES. Events keep their slots; a standing column whose
+	//! headline an event story already prints (a market move) is not printed twice.
+	static void AddStandingColumns(LF_NewspaperIssue issue)
+	{
+		if (!issue)
+			return;
+
+		AddStanding(issue, KEY_MARKET_HEADLINE, PricesBody());
+		AddStanding(issue, KEY_HIRING_HEADLINE, HiringBody());
+		AddStanding(issue, LF_NewspaperEditionShops.KEY_HEADLINE, ShopsBody());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void AddStanding(LF_NewspaperIssue issue, string headline, string body)
+	{
+		if (body.IsEmpty() || issue.m_aStories.Count() >= LF_Newspaper.MAX_STORIES)
+			return;
+
+		foreach (LF_NewspaperStory story : issue.m_aStories)
+		{
+			if (story && story.m_sHeadline == headline)
+				return;
+		}
+
+		issue.AddStory(headline, body);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: the page on sale: this week's event stories (Build), then the standing columns in the slots left.
+	//! A week with no event story stays empty (the world keeps its first edition or the placeholder).
+	static LF_NewspaperIssue BuildPage(array<ref LF_NewspaperFact> facts, int week, LF_NewspaperSectionsConfig config)
+	{
+		LF_NewspaperIssue issue = Build(facts, week, config);
+		if (issue.m_aStories.IsEmpty())
+			return issue;
+
+		AddStandingColumns(issue);
 		return issue;
 	}
 
@@ -601,7 +665,7 @@ class LF_NewspaperEdition
 	//! Server: rebuilds this week's page, publishes it here and sends it to every client.
 	static LF_NewspaperIssue Publish()
 	{
-		LF_NewspaperIssue issue = Build(Facts(), WeekOf(Now()), LF_NewspaperSectionsConfig.Get());
+		LF_NewspaperIssue issue = BuildPage(Facts(), WeekOf(Now()), LF_NewspaperSectionsConfig.Get());
 		if (issue.m_aStories.IsEmpty())
 			return issue;
 

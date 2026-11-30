@@ -212,7 +212,7 @@ class LF_NewspaperSavePayload : LF_SavePayload
 		int week = EditionWeek();
 		if (week > 0)
 		{
-			LF_NewspaperIssue edition = LF_NewspaperEdition.Build(LF_NewspaperEdition.Facts(), week, LF_NewspaperSectionsConfig.Get());
+			LF_NewspaperIssue edition = LF_NewspaperEdition.BuildPage(LF_NewspaperEdition.Facts(), week, LF_NewspaperSectionsConfig.Get());
 			if (edition && !edition.m_aStories.IsEmpty())
 				LF_NewspaperBackIssues.Keep(week, LF_NewspaperEdition.Encode(edition));
 		}
