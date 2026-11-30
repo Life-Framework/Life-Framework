@@ -22,6 +22,9 @@ class LF_CrewRobConfig
 	[Attribute("120", UIWidgets.Auto, "Seconds the take may stay the same (holder off the spot, not holding, or at the cap) before the job ends unpaid and the till is free; 0 turns the time-out off", params: "0 3600")]
 	float m_fIdleTimeoutSeconds;
 
+	[Attribute("", UIWidgets.EditBox, "Dialogue id (the registry's) whose recorded lines the till's attendant says during a job: #LF-CrewRob_ClerkOkay at the start, _ClerkRegister when the till is held, _ClerkGone when the crew has taken the money. Empty (core): the attendant is silent")]
+	string m_sAttendantDialogue;
+
 	protected static ref LF_CrewRobConfig s_Config;
 	protected static bool s_bLoadAttempted;
 
@@ -85,6 +88,8 @@ class LF_CrewRobConfig
 		if (root.IsVariableSetDirectly("m_fResponseWindowSeconds") && root.Get("m_fResponseWindowSeconds", m_fResponseWindowSeconds))
 			changed++;
 		if (root.IsVariableSetDirectly("m_fIdleTimeoutSeconds") && root.Get("m_fIdleTimeoutSeconds", m_fIdleTimeoutSeconds))
+			changed++;
+		if (root.IsVariableSetDirectly("m_sAttendantDialogue") && root.Get("m_sAttendantDialogue", m_sAttendantDialogue))
 			changed++;
 
 		return changed;

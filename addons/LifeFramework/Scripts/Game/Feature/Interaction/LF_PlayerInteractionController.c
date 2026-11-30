@@ -73,6 +73,15 @@ modded class SCR_PlayerController
 			return;
 		}
 
+		// A gadget in the left hand is let go here first: the owner drives its hands, and the server's move cannot.
+		// Moved while still held, the key stayed in the giver's hand on every client and never reached the
+		// receiver's client inventory until a rejoin (#5318). The ask waits for the release to reach the server.
+		if (LF_PlayerInteraction.ReleaseGadgetFromHand(GetControlledEntity(), item))
+		{
+			GetGame().GetCallqueue().CallLater(LF_AskGiveItem, LF_PlayerInteraction.RELEASE_BEFORE_GIVE_MS, false, target, LF_NetworkUtils.GetRplId(item));
+			return;
+		}
+
 		LF_AskGiveItem(target, LF_NetworkUtils.GetRplId(item));
 	}
 

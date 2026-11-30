@@ -22,11 +22,36 @@ class LF_Dialogue
 	static const float REACH = 4.0; // lf-fixed: follows the talk action's own 3 m, not a balance value
 
 	protected static ref map<int, ref LF_DialogueSession> s_mSessions;
+	protected static ref map<string, ref LF_DialogueConfig> s_mById;
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
 		s_mSessions = null;
+		s_mById = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The playable dialogue the registry names `id` (pack patches applied), loaded once; null (logged)
+	//! when no addon registers it or it is broken. For a line another feature speaks (AnnounceAs).
+	static LF_DialogueConfig ConfigById(string id)
+	{
+		if (id.IsEmpty())
+			return null;
+
+		if (!s_mById)
+			s_mById = new map<string, ref LF_DialogueConfig>();
+
+		LF_DialogueConfig config;
+		if (s_mById.Find(id, config))
+			return config;
+
+		ResourceName path = LF_DialogueRegistry.Resolve(id);
+		if (!path.IsEmpty())
+			config = LF_DialogueConfig.Layered(path);
+
+		s_mById.Set(id, config);
+		return config;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -264,6 +289,35 @@ class LF_Dialogue
 
 		LF_Debug.Info(FEATURE, string.Format("'%1' says '%2' to whoever is near", config.m_sId, line));
 		Overhear(0, npc, config, line);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the NPC says the line `key` has in another dialogue (`dialogueId`, by the registry), not
+	//! in its own: a moment of a feature that has its own voice, such as the crew job's attendant
+	//! (LF_CrewRob). Clients resolve the same dialogue by id (LF_DialogueVoice.SayList).
+	//! \return True when the line was sent.
+	static bool AnnounceAs(IEntity npc, string dialogueId, string key)
+	{
+		if (!Replication.IsServer() || !npc)
+			return false;
+
+		LF_DialogueConfig config = ConfigById(dialogueId);
+		if (!config)
+		{
+			LF_Debug.Warn(FEATURE, string.Format("'%1' not said: no playable dialogue '%2'", key, dialogueId));
+			return false;
+		}
+
+		string lineId = LF_DialogueFlow.SpokenFor(config, key);
+		if (lineId == key)
+		{
+			LF_Debug.Warn(FEATURE, string.Format("'%1' not said: '%2' has no line voiced for that key", key, dialogueId));
+			return false;
+		}
+
+		LF_Debug.Info(FEATURE, string.Format("an NPC says '%1/%2' to whoever is near", dialogueId, lineId));
+		Overhear(0, npc, config, LF_DialogueFlow.EntryFrom(dialogueId, lineId));
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -165,16 +165,28 @@ class LF_DialogueVoice
 	//! A bystander: say every entry of an answer, one after another.
 	static void SayList(IEntity npc, string spoken)
 	{
-		LF_DialogueConfig config = LF_DialogueComponent.ConfigOf(npc);
-		if (!config || spoken.IsEmpty())
-			return;
-
 		array<string> entries = {};
 		spoken.Split(LF_DialogueFlow.SEPARATOR, entries, true);
 		if (entries.IsEmpty())
 			return;
 
+		// An entry "dialogue@line" is another dialogue's line (LF_Dialogue.AnnounceAs); any other is the NPC's own.
 		string first = entries[0];
+		LF_DialogueConfig config;
+		string otherId = LF_DialogueFlow.DialogueOfEntry(first);
+		if (otherId.IsEmpty())
+		{
+			config = LF_DialogueComponent.ConfigOf(npc);
+		}
+		else
+		{
+			config = LF_Dialogue.ConfigById(otherId);
+			first = LF_DialogueFlow.LineOfEntry(first);
+		}
+
+		if (!config)
+			return;
+
 		entries.RemoveOrdered(0);
 		Say(npc, config, first, entries);
 	}

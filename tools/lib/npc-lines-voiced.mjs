@@ -88,11 +88,13 @@ export function hookClasses(files) {
 export function announceSites(files) {
   const out = [];
   for (const { file, text } of files) {
-    for (const m of text.matchAll(/\bLF_Dialogue\.Announce\s*\(\s*[A-Za-z_][\w.]*\s*,\s*([^;]*?)\)\s*;/g)) {
+    // `AnnounceAs(npc, dialogueId, key)` says a line of another dialogue; its key is the last argument.
+    for (const m of text.matchAll(/\bLF_Dialogue\.Announce(As)?\s*\(\s*[A-Za-z_][\w.]*\s*,\s*([^;]*?)\)\s*;/g)) {
       const at = lineOf(text, m.index);
       const lines = text.split("\n");
       const near = lines.slice(Math.max(0, at - 4), at).join("\n");
-      out.push({ file, line: at, key: /^"(#LF-[A-Za-z0-9_]+)"$/.exec(m[1].trim())?.[1] || null, declared: tagged(near, "lf-spoken") });
+      const arg = m[1] ? m[2].split(",").pop() : m[2];
+      out.push({ file, line: at, key: /^"(#LF-[A-Za-z0-9_]+)"$/.exec(arg.trim())?.[1] || null, declared: tagged(near, "lf-spoken") });
     }
   }
   return out;
