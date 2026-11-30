@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { RUNGS } from "./economy-perks.mjs";
 import { crewTillInput, readCrewTillReadings } from "./economy-crime-till.mjs";
 import { bankGateFlags, bankInput, readBankReadings } from "./economy-crime-bank.mjs";
+import { readTobaccoReadings, tobaccoInput } from "./economy-crime-tobacco.mjs";
 
 export const LAUNDER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf";
 export const BUYER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf";
@@ -31,6 +32,8 @@ export const CRIME_LINES = [
   // #5336: the bank vault, the top crime rung. Its floor sits over the crew till's band top, so a bank share can never
   // fall back under a crew till share; flagged when it leaves its band or sits at or under the crew till line.
   { id: "bank", label: "Bank vault (rung 5, a head of 4)", tier: "rung 5", band: [1150, 2400], rung: "master", bandFlag: true, above: "crew-till" },
+  // SO-14 (#5284): the untaxed-tobacco chain (seed, leaf, rack, press, carton), tier 2, above the mid civilian rung at hour 12 to 14.
+  { id: "tobacco", label: "Untaxed tobacco (seed to carton)", tier: 2, band: [550, 850], rung: "mid", bandFlag: true },
   { id: "crew", label: "Cash van, pharmacy, bank, as a crew evening", tier: "rungs 3 to 5", band: [1000, 1500], rung: "master" },
   { id: "gang", label: "Gang member across a night", tier: "all", band: [900, 1500], rung: "high" },
 ];
@@ -65,6 +68,7 @@ export function readCrimeReadings(root) {
     moonshinePrice: price ? Number(price[1]) : null,
     ...readCrewTillReadings(root),
     ...readBankReadings(root),
+    ...readTobaccoReadings(root),
   };
 }
 
@@ -75,7 +79,8 @@ export function plannedInputs(readings) {
     : { gross: readings.moonshinePrice * MOONSHINE_UNITS_PER_HOUR, failShare: 0.05, cost: 60 };
   const crewTill = crewTillInput(readings);
   const bank = bankInput(readings);
-  return { ...PLANNED_INPUTS, ...(moonshine ? { moonshine } : {}), ...(crewTill ? { "crew-till": crewTill } : {}), ...(bank ? { bank } : {}) };
+  const tobacco = tobaccoInput(readings);
+  return { ...PLANNED_INPUTS, ...(moonshine ? { moonshine } : {}), ...(crewTill ? { "crew-till": crewTill } : {}), ...(bank ? { bank } : {}), ...(tobacco ? { tobacco } : {}) };
 }
 
 /**
@@ -94,7 +99,7 @@ export function crimeSection({ cutPct, inputs = {}, assumed = new Set(Object.key
     const clean = cleanPerHour(input, cutPct);
     const inBand = clean >= line.band[0] && clean <= line.band[1];
     const underRung = clean < rung.floor;
-    rows.push({ id: line.id, label: line.label, clean, band: line.band, rung: line.rung, inBand, underRung, assumed: assumed.has(line.id) });
+    rows.push({ id: line.id, label: line.label, clean, band: line.band, rung: line.rung, inBand, underRung, assumed: assumed.has(line.id), note: input.note });
     if (line.bandFlag && !inBand) flags.push({ kind: "crime-band", id: `crime-band:${line.id}`, text: `${line.label} clears ${money(clean)}/h, outside its band ${money(line.band[0])} to ${money(line.band[1])}` });
     if (underRung) flags.push({ kind: "crime-rung", id: `crime-rung:${line.id}`, text: `${line.label} clears ${money(clean)}/h, under the ${line.rung} rung floor ${money(rung.floor)}` });
   }
@@ -114,7 +119,8 @@ export function crimeSection({ cutPct, inputs = {}, assumed = new Set(Object.key
       const where = r.clean == null ? "" : r.inBand ? `, in band` : `, OUT OF BAND`;
       const under = r.underRung ? `  UNDER ITS RUNG (${r.rung})` : "";
       const assumed = r.assumed ? " (assumed)" : "";
-      lines.push(`  CRIME ${r.label}:${tag}${assumed}, ${band}${where}, above ${r.rung} rung${under}`);
+      const note = r.note ? ` [${r.note}]` : "";
+      lines.push(`  CRIME ${r.label}:${tag}${assumed}, ${band}${where}, above ${r.rung} rung${under}${note}`);
     }
   }
   return { rows, lines, flags };
