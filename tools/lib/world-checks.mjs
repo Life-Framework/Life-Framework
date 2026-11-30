@@ -35,6 +35,7 @@ export const LAYOUT_CHECKS = [
   "validate-player-props.mjs",
   "validate-road-ids.mjs",
   "validate-prop-on-surface.mjs",
+  "validate-stash-bound.mjs", // a placed hideout stash with no hideout id and no base door near it (#5528)
 ];
 
 // The LAYOUT checks that read only town layers. The town is hand-edited and must never block anyone

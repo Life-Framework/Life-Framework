@@ -234,6 +234,13 @@
   contents so a restart does not bring them back, and logs `stash emptied hideout=<id> org=<org> stashes=<n>
   lost=<items> reason=lease ended`; the next holder starts empty. A stash spawned at runtime takes its
   hideout with `LF_HideoutStashStorageManagerComponent.SetHideoutId` and its key with `AssignKey`.
+- 🧪 **A stash with no hideout id belongs to the door beside it** (#5528; WORLD `hideouts/stash-binds-door`). A
+  placed stash whose layer row sets no `m_sHideoutId` binds to the nearest hideout base door within
+  `DOOR_REACH_M` (30 m), else the organization hideout as before. Until then every island stash (bunker, farm
+  compound, still barn) fell back to the map's primary hideout, so the gang leasing the still barn or the farm
+  could not open its own stash, the bunker's gang could open all three, and a bunker release emptied all three.
+  `FindOwnedStash(characterId)` (the harness `stash` tool and the `stash=` keeps token) returns the stash that
+  character may use first. Contents were never mixed: each stash saves under its own entity name.
 - 🧪 **Perk: big stash** (#5298, HO-4; WORLD `hideouts/stash-size`). A stash holds `LF_HideoutStashSize.BASE_ITEMS`
   (40) items, a stack of cash or any LF stackable counting once; the stash of a hideout whose door perk is
   `BIG_STASH` (the bunker, read from `LF_HideoutRegistry.PerkOf`) holds `BIG_FACTOR` (3) times that, 120. Every

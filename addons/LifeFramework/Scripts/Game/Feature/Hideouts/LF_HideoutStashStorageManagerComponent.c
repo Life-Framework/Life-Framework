@@ -13,17 +13,27 @@ class LF_HideoutStashStorageManagerComponentClass : ScriptedInventoryStorageMana
 //------------------------------------------------------------------------------------------------
 class LF_HideoutStashStorageManagerComponent : ScriptedInventoryStorageManagerComponent
 {
-	[Attribute("", UIWidgets.EditBox, desc: "Hideout id (the layer sets it; empty uses the organization hideout). Members of the organization that owns it use the stash.")]
+	[Attribute("", UIWidgets.EditBox, desc: "Hideout id. Empty binds the stash to the nearest hideout base door within 30 m (#5528), else the organization hideout. Members of the organization that owns it use the stash.")]
 	protected string m_sHideoutId;
+
+	//! How far a stash with no hideout id looks for the base door of its hideout (#5528). Hideouts
+	//! stand kilometres apart; a stash stands inside its building, a few metres from the door.
+	static const float DOOR_REACH_M = 30; // lf-fixed: a binding radius for placed stashes, not a gameplay knob; a stash that needs another sets m_sHideoutId
+
+	//! The hideout id found from the nearest base door; kept once found (a door never moves).
+	protected string m_sBoundHideoutId;
 
 	//------------------------------------------------------------------------------------------------
 	//! Returns the stash entity of a hideout that an organization owns, else the first stash, else
-	//! null. Stashes are found through the placed persistent storages (server only).
-	static IEntity FindOwnedStash()
+	//! null. With a character id, a stash that character may use comes first (#5528), so a gang
+	//! reaches its own hideout's stash and not another's. Stashes are found through the placed
+	//! persistent storages (server only).
+	static IEntity FindOwnedStash(string characterId = "")
 	{
 		array<IEntity> placed = {};
 		LF_PersistentStorageComponent.GetPlaced(placed);
 		IEntity first = null;
+		IEntity held = null;
 		foreach (IEntity entity : placed)
 		{
 			LF_HideoutStashStorageManagerComponent stash = LF_Component<LF_HideoutStashStorageManagerComponent>.Find(entity);
@@ -33,20 +43,65 @@ class LF_HideoutStashStorageManagerComponent : ScriptedInventoryStorageManagerCo
 			if (!first)
 				first = entity;
 
-			if (!LF_Hideout.GetOwner(stash.GetHideoutId()).IsEmpty())
+			string hideoutId = stash.GetHideoutId();
+			if (!characterId.IsEmpty() && LF_Hideout.AllowsStash(characterId, hideoutId, false))
 				return entity;
+
+			if (!held && !LF_Hideout.GetOwner(hideoutId).IsEmpty())
+				held = entity;
 		}
+
+		if (held)
+			return held;
 
 		return first;
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The hideout this stash belongs to: its own attribute, else the nearest base door's hideout
+	//! within DOOR_REACH_M, else the organization hideout (a stash placed with no door near it).
 	string GetHideoutId()
 	{
 		if (!m_sHideoutId.IsEmpty())
 			return m_sHideoutId;
 
+		if (m_sBoundHideoutId.IsEmpty())
+			m_sBoundHideoutId = NearestDoorHideoutId(GetOwner(), DOOR_REACH_M);
+
+		if (!m_sBoundHideoutId.IsEmpty())
+			return m_sBoundHideoutId;
+
 		return LF_Hideout.OrgHideoutId();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The hideout id of the base door nearest to entity within reach metres, or "" (none registered
+	//! yet, or all too far). Base doors register through LF_Hideout.MarkBaseDoor on the server.
+	static string NearestDoorHideoutId(IEntity entity, float reach)
+	{
+		if (!entity)
+			return "";
+
+		array<string> ids = {};
+		LF_Hideout.BaseSiteIds(ids);
+		vector at = entity.GetOrigin();
+		float best = reach * reach;
+		string found = "";
+		foreach (string hideoutId : ids)
+		{
+			IEntity door = LF_Places.Find(LF_Hideout.PLACE_KIND_BASE_DOOR, hideoutId);
+			if (!door)
+				continue;
+
+			float distSq = vector.DistanceSq(at, door.GetOrigin());
+			if (distSq > best)
+				continue;
+
+			best = distSq;
+			found = hideoutId;
+		}
+
+		return found;
 	}
 
 	//------------------------------------------------------------------------------------------------
