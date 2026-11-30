@@ -1,6 +1,17 @@
 GenericEntity : "{F36375B16DB07ABD}Prefabs/Resources/Mining/MinableOre.et" {
  ID "59A73088FCD22CE8"
  components {
+  ActionsManagerComponent "{8E616E7A8F35E3F6}" {
+   additionalActions + {
+    LF_SackFillAction "{8B38A532CA992225}" {
+     ParentContextList {
+      "LF_SackFill"
+     }
+     "Sort Priority" 10
+     m_SackPrefab "{AA9DB70C88287B30}Prefabs/Items/Haul/LF_OreSack.et"
+    }
+   }
+  }
   LF_OreNodeComponent "{A8F5AC7296FF2BF9}" {
    m_sNodeId "iron"
   }

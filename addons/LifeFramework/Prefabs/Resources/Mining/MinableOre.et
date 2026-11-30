@@ -33,6 +33,17 @@ GenericEntity {
   }
   RplComponent "{59F0709385A13E0D}" {
   }
+  ActionsManagerComponent "{8E616E7A8F35E3F6}" {
+   ActionContexts {
+    UserActionContext "{F1BC25C75C3FE383}" {
+     ContextName "LF_SackFill"
+     Position PointInfo "{617BACDE177EC801}" {
+      Offset 0 0.8 0
+     }
+     Radius 2.2
+    }
+   }
+  }
  }
  Flags 0x403 0
 }

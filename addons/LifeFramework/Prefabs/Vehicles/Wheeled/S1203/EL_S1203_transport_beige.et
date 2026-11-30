@@ -41,6 +41,12 @@ Vehicle : "{543799AC5C52989C}Prefabs/Vehicles/Wheeled/S1203/S1203_transport_beig
      }
      "Sort Priority" 15
     }
+    LF_VehicleUnloadAction "{31D87FAA475433B0}" {
+     ParentContextList {
+      "door_rear"
+     }
+     "Sort Priority" 16
+    }
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
       "default"
