@@ -24,6 +24,7 @@ holstered, the hands are busy and a gadget in the hands replicates natively, lat
 - **Refusals** (each logs `[LFDebug:Carry]`): no profile, carrier down, a load already carried, the item
   already in a slot, out of reach, no hand-carry storage.
 - **Proof:** `carry/shoulder-carry` (WORLD), `node agent-box/session.mjs shoulder-carry`.
+- **Harness stand-in (#5274):** `shouldergive <ore|coal|crate>` (`LF_ShoulderGiveHarness`) hoists one chain good through the same rule for the `haul-ladder` proof; test `harness/shoulder-give` (WORLD).
 
 ## Truck cargo bed (#3265)
 
