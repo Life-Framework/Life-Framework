@@ -61,7 +61,7 @@
     {
       "id": "drop-board",
       "name": "Drop_Board",
-      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "prefab": "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et",
       "role": "board",
       "verb": "on floor",
       "offset": [
