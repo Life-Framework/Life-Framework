@@ -2904,6 +2904,31 @@ StringTable {
      Target_en_us "Where can I find things around here?"
      Comment "Dialogue reply the player can pick when talking to the passerby NPC."
     }
+    CustomStringTableItem "{D8D7D5CAD22FDE75}" {
+     Id "LF-Dialogue_PirateRadio_Hint1"
+     Target_en_us "And that was Eddie Rabbitt. A word for the night shift: the gull comes in low at the south cove on Saturday. Mind the tide."
+     Comment "Dialogue caption, spoken by the pirate_radio NPC (voiced; tools/assets/dialogue/pirate_radio). Changing it needs: tools\\cli asset dialogue pirate_radio"
+    }
+    CustomStringTableItem "{46F23E870A6EFB21}" {
+     Id "LF-Dialogue_PirateRadio_Hint2"
+     Target_en_us "Next up, Fleetwood Mac. First, a message for Marcel: your fish are coming Saturday night, past the old rocks. Bring a dry crate."
+     Comment "Dialogue caption, spoken by the pirate_radio NPC (voiced; tools/assets/dialogue/pirate_radio). Changing it needs: tools\\cli asset dialogue pirate_radio"
+    }
+    CustomStringTableItem "{68F05C64601AFA00}" {
+     Id "LF-Dialogue_PirateRadio_Hint3"
+     Target_en_us "Fog on the south shore this week, friends. The lamp stays dark and the boat stays close: Saturday, after the church bells."
+     Comment "Dialogue caption, spoken by the pirate_radio NPC (voiced; tools/assets/dialogue/pirate_radio). Changing it needs: tools\\cli asset dialogue pirate_radio"
+    }
+    CustomStringTableItem "{DDEC5E6611EC6518}" {
+     Id "LF-Dialogue_PirateRadio_Hint4"
+     Target_en_us "That one goes out to the lads at the cove. The tide tables say Saturday evening. Be quiet, be quick, and leave the lights off."
+     Comment "Dialogue caption, spoken by the pirate_radio NPC (voiced; tools/assets/dialogue/pirate_radio). Changing it needs: tools\\cli asset dialogue pirate_radio"
+    }
+    CustomStringTableItem "{5EEBD2A2A69BBAC3}" {
+     Id "LF-Dialogue_PirateRadio_Name"
+     Target_en_us "Pirate station"
+     Comment "Speaker name of the north outpost's pirate radio lines (#5288); the station is not a person you can talk to."
+    }
     CustomStringTableItem "{B59194FE8B41BBA8}" {
      Id "LF-Dialogue_Registrar_Bye"
      Target_en_us "Next."
@@ -6096,7 +6121,7 @@ StringTable {
     }
     CustomStringTableItem "{984722B1ACE2BBE9}" {
      Id "LF-PirateRadio_Hint1"
-     Target_en_us "...and that was Eddie Rabbitt. A word for the night shift: the gull comes in low at the south cove on Saturday. Mind the tide."
+     Target_en_us "And that was Eddie Rabbitt. A word for the night shift: the gull comes in low at the south cove on Saturday. Mind the tide."
      Comment "Pirate radio coded line, boat week 1 (#5288): the next boat at the south cove."
     }
     CustomStringTableItem "{B795C04796D63EED}" {
