@@ -35,7 +35,7 @@ expect(cleanPerHour({ gross: 1000, failShare: 0.1, cost: 100 }, 35) === 485, `a 
 
 // 2. Every plan line is in the table with its band, and the civilian rung it sits above.
 const ids = CRIME_LINES.map((l) => l.id).join(",");
-expect(ids === "moonshine,chop-shop,run,till,crew-till,bank,crew,gang", `eight crime lines in plan order (got ${ids})`);
+expect(ids === "moonshine,chop-shop,run,till,crew-till,bank,tobacco,crew,gang", `nine crime lines in plan order (got ${ids})`);
 expect(CRIME_LINES.find((l) => l.id === "moonshine")?.band.join("-") === "500-650", "moonshine band is $500 to $650");
 expect(CRIME_LINES.find((l) => l.id === "crew")?.rung === "master", "the crew evening sits on the master rung");
 
@@ -47,11 +47,12 @@ const inBand = {
   till: { gross: 1900, failShare: 0.2, cost: 200 }, // 788
   "crew-till": { gross: 2400, failShare: 0.3, cost: 150 }, // 942
   bank: { gross: 3750, failShare: 0.35, cost: 250 }, // 3750 x 0.65 x 0.65 - 250 = 1334
+  tobacco: { gross: 1405, failShare: 0.15, cost: 120 }, // 1405 x 0.85 x 0.65 - 120 = 656
   crew: { gross: 3000, failShare: 0.25, cost: 400 }, // 1062
   gang: { gross: 2800, failShare: 0.3, cost: 300 }, // 974
 };
 const ok = crimeSection({ cutPct: 35, inputs: inBand });
-expect(ok.rows.length === 8, `eight rows (got ${ok.rows.length})`);
+expect(ok.rows.length === 9, `nine rows (got ${ok.rows.length})`);
 expect(ok.rows.every((r) => r.inBand), `every fixture line is inside its band (got ${ok.rows.filter((r) => !r.inBand).map((r) => r.id).join(",")})`);
 expect(ok.rows.find((r) => r.id === "moonshine")?.clean === 533, `moonshine reads $533 (got ${ok.rows.find((r) => r.id === "moonshine")?.clean})`);
 expect(ok.flags.length === 0, `no flag when every line clears its rung (got ${ok.flags.map((f) => f.id).join(",")})`);

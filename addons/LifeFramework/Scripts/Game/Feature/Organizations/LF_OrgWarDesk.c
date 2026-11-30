@@ -26,7 +26,7 @@ class LF_OrgWarDesk
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: the character declares war on targetOrgId under the configured rules, now. playerUid is
-	//! the asking player's account uid, the subject of the fee's money event.
+	//! the asking character's record key (LF_Utils.GetPlayerUID), the subject of the fee's money event.
 	static string Declare(string characterId, string playerUid, string targetOrgId, out string warId)
 	{
 		return DeclareAt(characterId, playerUid, targetOrgId, System.GetUnixTime(), LF_OrgWarConfig.Rules(), warId);

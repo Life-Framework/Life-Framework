@@ -671,11 +671,22 @@ modded class SCR_ChimeraCharacter
 
 			int ripeStages = LF_PlantRules.BuildStages(ripening).Count();
 			float stepSeconds = ripening.m_iGrowthSeconds / (ripeStages - 1) + 1;	// lf-float: one stage of farming-clock seconds
+			// A stage longer than the crop's water window (tobacco: 1201 s stages, 900 s window) would kill the plant in one
+			// jump, so the clock moves in chunks inside the window and the plant is watered after each (#5281).
+			if (ripening.m_iWaterMaxSeconds > 0 && stepSeconds >= ripening.m_iWaterMaxSeconds)
+				stepSeconds = ripening.m_iWaterMaxSeconds - 1;
+
+			float remaining = ripening.m_iGrowthSeconds + 1;	// lf-float: farming-clock seconds left to ripe
 			LF_InventoryUtils.AddAmount(this, LF_Plants.WATER_BOTTLE, 1, true);
-			for (int i = 1; i < ripeStages; i++)
+			while (remaining > 0)
 			{
-				LF_Plants.AdvanceClock(stepSeconds);
-				if (i < ripeStages - 1)
+				float chunk = stepSeconds;	// lf-float: one chunk of farming-clock seconds
+				if (chunk > remaining)
+					chunk = remaining;
+
+				LF_Plants.AdvanceClock(chunk);
+				remaining -= chunk;
+				if (remaining > 0)
 					LF_Plants.Water(this, LF_Plants.FindNearest(GetOrigin(), LF_Plants.REACH));
 			}
 

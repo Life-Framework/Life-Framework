@@ -1,0 +1,16 @@
+// Kit source for the airfield flight school (#5294): the action desk, the instructor and the room's furniture, lifted from the
+// airfield-kit and slice-5292 grid cells with the action desk in place of the plain one. The frame is the control tower's own
+// (extract with `--origin 0,0,0`); the rows stand on the tiled hall west of the tower's open middle, the clerk's side of the
+// desk against the west wall and the customer's side toward the east doors. No world coordinates.
+GenericEntity AirfieldSchool_FlightDesk : "{3272FEA02F3562EE}Prefabs/Props/Commercial/LF_FlightDesk.et" {
+ coords 0 -0.206 -2.0
+}
+GenericEntity AirfieldSchool_DeskChair : "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et" {
+ coords -0.855 -0.062 -3.6
+}
+SCR_ChimeraCharacter AirfieldSchool_Instructor : "{6B6B8C458D2572A7}Prefabs/Characters/Airfield/LF_Npc_FlightInstructor.et" {
+ coords 0.7 0 -3.7
+}
+GenericEntity AirfieldSchool_PriceBoard : "{40B1E5FC57371D5E}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V1.et" {
+ coords 1.339 0.001 -3.117
+}
