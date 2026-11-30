@@ -34,7 +34,9 @@ class LF_Test_PlacesBankBag : LF_Test
 		LF_Bank.FillVaultBag(VAULT_ID, 250);
 		ctx.True(LF_Places.Find(LF_Bank.BAG_PLACE_KIND, VAULT_ID) == null, "a vault with no bag placed has none");
 
-		IEntity bag = LF_Utils.SpawnEntityPrefab(LF_Bank.BagPrefab(), vault.GetOrigin() + "0 -20 0", "0 0 0", false);
+		// The annex vault stands in for the test vault: the haul fills only a bag in its vault room (#5505).
+		ctx.True(LF_Places.Register(LF_Bank.PLACE_KIND, VAULT_ID, vault), "the annex vault stands in for the test vault");
+		IEntity bag = LF_Utils.SpawnEntityPrefab(LF_Bank.BagPrefab(), vault.GetOrigin() + "0 -2 0", "0 0 0", false);
 		ctx.NotNull(bag, "an unnamed bag spawns");
 		if (!bag)
 			return;
@@ -51,5 +53,6 @@ class LF_Test_PlacesBankBag : LF_Test
 
 		SCR_EntityHelper.DeleteEntityAndChildren(bag);
 		ctx.True(LF_Places.Find(LF_Bank.BAG_PLACE_KIND, VAULT_ID) == null, "a deleted bag is not found");
+		LF_Places.Unregister(LF_Bank.PLACE_KIND, VAULT_ID);
 	}
 }
