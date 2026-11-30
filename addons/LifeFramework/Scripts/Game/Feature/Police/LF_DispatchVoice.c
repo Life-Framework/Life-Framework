@@ -38,7 +38,7 @@ class LF_DispatchVoice
 			return pick;
 		}
 
-		pick.m_Type = VoicedFor(config, offence);
+		pick.m_Type = VoicedFor(config, LF_CrewRobLookout.VoicedOffence(offence));
 		if (!pick.m_Type)
 			LF_Debug.Warn(FEATURE, string.Format("dispatch voice: no voiced type line for '%1'; the call lands without it", offence));
 
