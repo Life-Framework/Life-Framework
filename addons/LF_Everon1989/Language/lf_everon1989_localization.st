@@ -681,7 +681,7 @@ StringTable {
     }
     CustomStringTableItem "{650D1E6518498F3C}" {
      Id "LF-Dialogue_Barkeeper_Buy"
-     Target_en_us "Cartons and vodka, yes. Use the counter, not your mouth. Four cartons a day, a few bottles. More than that and the owner notices."
+     Target_en_us "Cartons and vodka, yes. Use the counter, not your mouth. Six cartons a day, a few bottles. More than that and the owner notices."
      Comment "Dialogue caption, spoken by the barkeeper NPC (voiced; tools/assets/dialogue/barkeeper). Changing it needs: tools\\cli asset dialogue barkeeper"
     }
     CustomStringTableItem "{8B26882A22293458}" {
@@ -736,7 +736,7 @@ StringTable {
     }
     CustomStringTableItem "{AB03BC8431143041}" {
      Id "LF-Dialogue_Barkeeper_SayWhy"
-     Target_en_us "Why only two cartons?"
+     Target_en_us "Why only six cartons?"
      Comment "Dialogue reply the player can pick when talking to the barkeeper NPC."
     }
     CustomStringTableItem "{A6464669520D411D}" {

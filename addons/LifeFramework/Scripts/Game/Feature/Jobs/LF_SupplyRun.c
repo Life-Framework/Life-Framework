@@ -1,9 +1,10 @@
 //------------------------------------------------------------------------------------------------
-//! The lighthouse supply run (#5299, epic #4142, D8). Each lighthouse keeper wants one supply crate a
-//! real day. A hauler at the gate level (Hauling is the DELIVERY track, level 15) takes a crate at the
-//! depot (it lands on the shoulder like any chain good), carries it by truck or helicopter and hands it
-//! in at the lighthouse's drop spot: the first crate there that day pays, a second one is refused in
-//! words and stays with the hauler. The pay goes through the cash funnel every job uses
+//! The lighthouse supply run (#5299, epic #4142, D8). Each lighthouse keeper takes one supply crate a
+//! real day from each hauler (#5211: per hauler, so several haulers can each run every lighthouse a day,
+//! the loop that pays a helicopter back). A hauler at the gate level (Hauling is the DELIVERY track,
+//! level 15) takes a crate at the depot (it lands on the shoulder like any chain good), carries it by
+//! truck or helicopter and hands it in at the lighthouse's drop spot: the hauler's first crate there that
+//! day pays, their second one is refused in words and stays with them. The pay goes through the cash funnel every job uses
 //! (`LF_MoneyUtils.AddCash`) and the job XP through `LF_JobLevels`; there is no new money path.
 //!
 //! The depot and the drop spots are components found through LF_Places (kinds `supply_depot` and
@@ -26,7 +27,7 @@ class LF_SupplyRun
 	static const string REFUSE_SERVED = "#LF-SupplyRun_RefuseServed";
 	static const string REFUSE_FAR = "#LF-SupplyRun_RefuseFar";
 
-	//! lighthouse id -> the real day (unix days) it was last served.
+	//! "<hauler uid>|<lighthouse id>" -> the real day (unix days) that hauler last served that lighthouse.
 	protected static ref map<string, int> s_mServed;
 	protected static int s_iDayForTest = -1;
 
@@ -64,11 +65,18 @@ class LF_SupplyRun
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! \return True when the lighthouse has had its crate on the real day `day`.
-	static bool IsServed(string siteId, int day)
+	//! \return The day book key of one hauler at one lighthouse.
+	protected static string ServedKey(string uid, string siteId)
+	{
+		return uid + "|" + siteId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True when hauler `uid` has brought the lighthouse its crate on the real day `day`.
+	static bool IsServed(string uid, string siteId, int day)
 	{
 		int last;
-		if (!Served().Find(siteId, last))
+		if (!Served().Find(ServedKey(uid, siteId), last))
 			return false;
 
 		return last == day;
@@ -158,7 +166,7 @@ class LF_SupplyRun
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: `user` hands the crate in at the drop spot `drop`: from the shoulder, or from the trunk of
-	//! a vehicle backed up to the spot. A lighthouse already served today refuses it and nothing moves.
+	//! a vehicle backed up to the spot. A lighthouse this hauler already served today refuses it and nothing moves.
 	//! \param[out] paid The cash handed over, 0 on a refusal.
 	//! \param[out] siteName The lighthouse's name, for the toast.
 	//! \return Empty on success, else the refusal as a string key.
@@ -196,9 +204,9 @@ class LF_SupplyRun
 		}
 
 		int today = Today();
-		if (IsServed(site.m_sId, today))
+		if (IsServed(uid, site.m_sId, today))
 		{
-			LF_Debug.Info(FEATURE, string.Format("delivery refused: %1 already has its crate for day %2 (%3)", site.m_sId, today, uid));
+			LF_Debug.Info(FEATURE, string.Format("delivery refused: %1 already has %2's crate for day %3", site.m_sId, uid, today));
 			return REFUSE_SERVED;
 		}
 
@@ -209,7 +217,7 @@ class LF_SupplyRun
 			return REFUSE_NO_CRATE;
 		}
 
-		Served().Set(site.m_sId, today);
+		Served().Set(ServedKey(uid, site.m_sId), today);
 		paid = site.m_iPay;
 		int given = LF_MoneyUtils.AddCash(user, paid, "supply-run", "", true);
 		if (given != paid)

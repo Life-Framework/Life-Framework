@@ -47,7 +47,7 @@ class LF_Test_EveronSafeTypes : LF_Test
 		ctx.NotNull(box, "the store_box row survives the overlay");
 		if (box)
 		{
-			ctx.Equal(120, box.m_iCashPerBag, "the pack patches the store_box haul to 120");
+			ctx.Equal(500, box.m_iCashPerBag, "the pack patches the store_box haul to 500");
 			ctx.EqualFloat(10, box.m_fFuseSeconds, 0.001, "the patch leaves the store_box timer alone");
 		}
 

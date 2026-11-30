@@ -1,9 +1,11 @@
 // The lines `tools\cli economy` left out and the daily caps that bound its $/h lines (#5211, the 0.4.0 ladder sweep).
 // Each $/h line above it assumes the loop can be repeated all evening; several real lines cannot:
 //   store safe   the pack `store_box` row (one bag of m_iCashPerBag per cooldown) x the stores that hold one on Everon
-//   boat crate   one crate a week at the south cove, sold once to the outpost buyer at the fence price plus 15%
+//   boat crate   one crate a week at the south cove, sold once at an outpost: its own "outpost:<id>:boat" row when the pack
+//                gives one (#5211: $1,500 at the south), else the crate row (the fence price plus 15%)
 //   goods crates a crate is worth exactly its pieces (LF_HaulSack.c); priced at the best town buyer row
-//   supply run   one crate a real day per lighthouse, server-wide (LF_SupplyRun.c): the daily pool and the UH-1H payback
+//   supply run   one crate a real day per lighthouse from each hauler (LF_SupplyRun.c, #5211): a hauler's daily pool and
+//                the UH-1H payback; flagged only on the old server-wide day book
 //   carton market every carton buyer's cap a day: the server-wide ceiling of the tobacco line
 //   hideout rent the D4 rent a day against the press it unlocks (the tobacco line's daily run)
 // Pack-read: everything named in the constants below. Assumed: the wash cut and fail share come from the crime table.
@@ -22,6 +24,9 @@ export const CONTRABAND_CRATE_GUID = "{968892A9535FE6A4}";
 export const ORG_CONFIG_SCRIPT = "addons/LifeFramework/Scripts/Game/Feature/Organizations/LF_OrgConfig.c";
 export const HAUL_PREFABS = "addons/LifeFramework/Prefabs/Items/Haul";
 export const MARKET_DIR = "addons/LF_Everon1989/Configs/Market";
+export const SUPPLY_SCRIPT = "addons/LifeFramework/Scripts/Game/Feature/Jobs/LF_SupplyRun.c";
+/** The boat crate's own outpost purse (LF_OutpostBuyer.BoatBuyerId): "outpost:<id>:boat". */
+export const BOAT_BUYER = /^outpost:[^:]+:boat$/;
 /** Share of store-safe jobs lost to the alarm (the till line's planning figure). */
 export const STORE_SAFE_FAIL_SHARE = 0.2;
 
@@ -50,15 +55,31 @@ export function readBuyerRows(root) {
 
 const guidOf = (resource) => /^\{[0-9A-F]{16}\}/i.exec(resource ?? "")?.[0]?.toUpperCase() ?? "";
 
-/** The pack and core readings this section needs; each field null where a file or row is missing. */
-export function readLimitReadings(root) {
-  const read = (rel) => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), "utf8") : "");
-  const safe = read(SAFE_CONF);
+/** The pack's store_box row and the stores on Everon that hold one: { storeBox, storeCount } (storeBox null when missing). */
+export function readStoreSafes(root) {
+  const conf = join(root, SAFE_CONF);
+  const safe = existsSync(conf) ? readFileSync(conf, "utf8") : "";
   const box = safe.split(/LF_SafeTypeRow\b/).find((b) => /m_sId\s+"store_box"/.test(b)) ?? "";
   const layersDir = join(root, MAIN_WORLD_LAYERS);
   const storeCount = existsSync(layersDir)
     ? readdirSync(layersDir).filter((n) => n.endsWith(".layer") && readFileSync(join(layersDir, n), "utf8").includes(STORE_BOX_PREFAB)).length
     : 0;
+  return {
+    storeBox: box ? { cashPerBag: num(box, /m_iCashPerBag\s+(\d+)/), bagCount: num(box, /m_iBagCount\s+(\d+)/) ?? 1, cooldownSeconds: num(box, /m_fCooldownSeconds\s+(\d+(?:\.\d+)?)/), minPolice: num(box, /m_iMinPoliceOnDuty\s+(\d+)/) ?? 0 } : null,
+    storeCount,
+  };
+}
+
+/** Whether LF_SupplyRun keys its day book by hauler (#5211) rather than one crate a lighthouse for the whole server. */
+export function supplyDayPerHauler(root) {
+  const path = join(root, SUPPLY_SCRIPT);
+  return existsSync(path) && /ServedKey\(uid, site\.m_sId\)/.test(readFileSync(path, "utf8"));
+}
+
+/** The pack and core readings this section needs; each field null where a file or row is missing. */
+export function readLimitReadings(root) {
+  const read = (rel) => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), "utf8") : "");
+  const { storeBox, storeCount } = readStoreSafes(root);
   const boat = read(BOAT_CONF);
   const buyerScript = read(OUTPOST_BUYER_SCRIPT);
   const crates = [];
@@ -73,8 +94,9 @@ export function readLimitReadings(root) {
   }
   const org = read(ORG_CONFIG_SCRIPT);
   return {
-    storeBox: box ? { cashPerBag: num(box, /m_iCashPerBag\s+(\d+)/), bagCount: num(box, /m_iBagCount\s+(\d+)/) ?? 1, cooldownSeconds: num(box, /m_fCooldownSeconds\s+(\d+(?:\.\d+)?)/), minPolice: num(box, /m_iMinPoliceOnDuty\s+(\d+)/) ?? 0 } : null,
+    storeBox,
     storeCount,
+    supplyPerHauler: supplyDayPerHauler(root),
     boatWindows: (boat.match(/LF_BoatContactRow\b/g) ?? []).length,
     boatWindowMinutes: num(boat, /m_iWindowMinutes\s+(\d+)/),
     fencePayout: num(read(CONTRABAND_SCRIPT), /static const int PAYOUT = (\d+);/),
@@ -109,18 +131,20 @@ export function limitsSection(r, ctx = {}) {
     const clean = Math.round(grossAll * (1 - STORE_SAFE_FAIL_SHARE) * (1 - cut));
     rows.storeSafe = { perJob, stores: r.storeCount, grossAll: Math.round(grossAll), clean };
     lines.push(`  STORE SAFE ${money(perJob)} a job (${r.storeBox.bagCount} bag), ${Math.round(r.storeBox.cooldownSeconds / 60)} min cooldown, ${r.storeBox.minPolice} police on duty, ${r.storeCount} stores on Everon: ${money(grossAll)}/h gross for the whole server, ${money(clean)}/h clean${clean < entry.floor ? "  UNDER THE ENTRY RUNG" : ""}`);
-    if (clean < entry.floor) flags.push({ kind: "limit-store-safe", id: "limit:store-safe", text: `store safe: every store safe on Everon clears ${money(clean)}/h for the whole server, under the $${entry.floor} entry rung (the "Till and store safe" crime line assumes $700 to $1,000 a head)` });
+    if (clean < entry.floor) flags.push({ kind: "limit-store-safe", id: "limit:store-safe", text: `store safe: every store safe on Everon clears ${money(clean)}/h for the whole server, under the $${entry.floor} entry rung` });
   }
 
-  // Boat crate: one a week, the built-in outpost crate row (no pack row prices the contraband crate).
-  const boatRow = r.buyers.find((b) => b.buyer.startsWith("outpost:") && guidOf(b.good) === CONTRABAND_CRATE_GUID);
+  // Boat crate: one a week, at the outpost's own boat row (#5211), else the outpost crate row (built-in unless a pack row prices it).
+  const crateRows = r.buyers.filter((b) => b.buyer.startsWith("outpost:") && guidOf(b.good) === CONTRABAND_CRATE_GUID);
+  const boatRow = crateRows.find((b) => BOAT_BUYER.test(b.buyer)) ?? crateRows.find((b) => !BOAT_BUYER.test(b.buyer));
   const boatPrice = boatRow ? boatRow.price : priceAboveFence(r.fencePayout, r.outpostPremiumPct ?? 15);
   if (r.boatWindows > 0 && boatPrice > 0) {
     const hours = (r.boatWindowMinutes ?? 120) / 60;
     const perHour = Math.round((boatPrice * (1 - cut)) / hours);
     rows.boatCrate = { price: boatPrice, perWeek: boatPrice * r.boatWindows, windowHours: hours, cleanPerWindowHour: perHour, fromPack: Boolean(boatRow) };
-    lines.push(`  BOAT CRATE ${r.boatWindows} crate a week, sold once at the outpost for ${money(boatPrice)} (${boatRow ? "pack row" : `built-in: fence $${r.fencePayout} + ${r.outpostPremiumPct}%`}), ${money(perHour)}/h clean over the ${hours} h window${perHour < entry.floor ? "  UNDER THE ENTRY RUNG" : ""}`);
-    if (perHour < entry.floor) flags.push({ kind: "limit-boat-crate", id: "limit:boat-crate", text: `boat crate: ${money(boatPrice)} a week (${money(perHour)}/h clean over its ${hours} h window), under the $${entry.floor} entry rung; no pack row prices the contraband crate at the outposts` });
+    rows.boatCrate.buyer = boatRow?.buyer ?? null;
+    lines.push(`  BOAT CRATE ${r.boatWindows} crate a week, sold once at the outpost for ${money(boatPrice)} (${boatRow ? `pack row ${boatRow.buyer}` : `built-in: fence $${r.fencePayout} + ${r.outpostPremiumPct}%`}), ${money(perHour)}/h clean over the ${hours} h window${perHour < entry.floor ? "  UNDER THE ENTRY RUNG" : ""}`);
+    if (perHour < entry.floor) flags.push({ kind: "limit-boat-crate", id: "limit:boat-crate", text: `boat crate: ${money(boatPrice)} a week (${money(perHour)}/h clean over its ${hours} h window), under the $${entry.floor} entry rung${boatRow ? "" : "; no pack row prices the boat crate at the outposts"}` });
   }
 
   // Goods crates: worth their pieces at the best town buyer row.
@@ -134,14 +158,20 @@ export function limitsSection(r, ctx = {}) {
     lines.push(`  CRATE ${c.id}: ${c.amount} ${name}${best ? ` x ${money(best.price)} (${best.buyer}) = ${money(best.price * c.amount)} a crate` : ", no buyer demand row (sold at a shop counter; see the ORCHARD line)"}`);
   }
 
-  // Supply run: a crate a real day per lighthouse, server-wide.
+  // Supply run: a crate a real day per lighthouse, from each hauler (#5211) or, on the old day book, for the whole server.
   const sites = ctx.supplySites ?? [];
   if (sites.length) {
     const pool = sites.reduce((s, x) => s + x.pay, 0), minutes = sites.reduce((s, x) => s + x.minutes, 0);
     const days = ctx.helicopter > 0 ? Math.round((ctx.helicopter / pool) * 10) / 10 : null;
-    rows.supplyDay = { pool, minutes, perHour: Math.round((pool * 60) / minutes), heliDays: days };
-    lines.push(`  SUPPLY DAY ${sites.length} crates a real day for the whole server: ${money(pool)} in ${minutes} min (${money((pool * 60) / minutes)}/h), then nothing until tomorrow${days ? `; the UH-1H is ${days} days of every crate` : ""}`);
-    if (days && days > 7) flags.push({ kind: "limit-supply-day", id: "limit:supply-day", text: `supply run: one crate a day per lighthouse caps the server at ${money(pool)} a day, so the $${ctx.helicopter.toLocaleString("en-US")} UH-1H takes ${days} days of every crate (D8 wants a loop that pays it back)` });
+    const perHauler = Boolean(r.supplyPerHauler);
+    const heliHours = ctx.helicopter > 0 ? Math.round((ctx.helicopter / ((pool * 60) / minutes)) * 10) / 10 : null;
+    rows.supplyDay = { pool, minutes, perHour: Math.round((pool * 60) / minutes), heliDays: days, perHauler, heliHours };
+    if (perHauler) {
+      lines.push(`  SUPPLY DAY ${sites.length} crates a real day for each hauler: ${money(pool)} in ${minutes} min (${money((pool * 60) / minutes)}/h), then nothing for that hauler until tomorrow; any number of haulers run it${days ? `; the UH-1H is ${days} days of one hauler's crates (${heliHours} h of runs), fewer for a crew` : ""}`);
+    } else {
+      lines.push(`  SUPPLY DAY ${sites.length} crates a real day for the whole server: ${money(pool)} in ${minutes} min (${money((pool * 60) / minutes)}/h), then nothing until tomorrow${days ? `; the UH-1H is ${days} days of every crate` : ""}`);
+      if (days && days > 7) flags.push({ kind: "limit-supply-day", id: "limit:supply-day", text: `supply run: one crate a day per lighthouse caps the server at ${money(pool)} a day, so the $${ctx.helicopter.toLocaleString("en-US")} UH-1H takes ${days} days of every crate (D8 wants a loop that pays it back)` });
+    }
   }
 
   // Carton market: every carton buyer's cap a day.

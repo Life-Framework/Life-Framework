@@ -2,7 +2,9 @@
 // crime). Each crime line's expected clean $/h (gross after the pack's wash cut, less fail share and inputs) must sit in
 // its band from the plan, and a line under the civilian rung it sits above is flagged. Fixtures are fed by hand; the
 // pack's wash cut (35) and moonshine buyer price (80) are read from the real configs.
-// inputs: tools/lib/economy-crime.mjs, tools/lib/economy-crime-bank.mjs, tools/lib/economy-perks.mjs (RUNGS),
+// inputs: tools/lib/economy-crime.mjs, tools/lib/economy-crime-bank.mjs, tools/lib/economy-crime-store.mjs, tools/lib/economy-perks.mjs (RUNGS),
+//         addons/LF_Everon1989/Prefabs/Props/Commercial/*.et, addons/LF_Everon1989/Prefabs/Buildings/Supermarket/*.et,
+//         addons/LifeFramework/Prefabs/Props/Commercial/*.et, addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/*.layer,
 //         addons/LifeFramework/Configs/Crime/LF_SafeTypes.conf, addons/LF_Everon1989/Configs/Crime/LF_SafeTypes_Everon1989.conf,
 //         addons/LF_Everon1989/Configs/Crime/LF_HeistBank_Everon1989.conf,
 //         addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf
@@ -22,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import { CRIME_LINES, cleanPerHour, crimeSection, plannedInputs, readCrimeReadings } from "../lib/economy-crime.mjs";
 import { CREW_ROB_CONF, CREW_TILL_PREFAB, crewTillGross, crewTillInput } from "../lib/economy-crime-till.mjs";
 import { bankFailShare, bankGateFlags, bankGross, bankInput, layeredBankRow } from "../lib/economy-crime-bank.mjs";
+import { parseTill, storeLine, storeTillInput } from "../lib/economy-crime-store.mjs";
 import { main as economyMain } from "../commands/economy.mjs";
 import { scratchDir } from "../lib/scratch.mjs";
 
@@ -157,6 +160,20 @@ expect(real.bankVaultCooldown === 10800 && real.bankHeistPolice === 2 && real.ba
 const realBank = planned.rows.find((r) => r.id === "bank");
 expect(realBank?.clean === 1334 && realBank.clean > planned.rows.find((r) => r.id === "crew-till").clean, `the real bank reads $1,334, over the crew till (got ${realBank?.clean})`);
 expect(bankGateFlags(real).length === 0, `the real pack raises no bank gate flag (got ${bankGateFlags(real).map((f) => f.id).join(",")})`);
+
+// 8d. The till and store safe line reads the pack (#5211): a till's take is the middle of its payout range, a solo robber
+//     makes 4 stops an hour, and a stop at a store with a safe cracks it while the safe's cooldown allows.
+expect(parseTill("LF_RobAction {\n m_iMoneyAmount 150\n m_iMinPayout 120\n m_iMaxPayout 180\n m_fCooldown 600\n}")?.take === 150, "a $120 to $180 till takes $150 on average");
+expect(parseTill("LF_RobAction {\n m_iMoneyAmount 120\n m_fCooldown 600\n}")?.take === 120 && parseTill("no action") === null, "a fixed till takes its amount; a prefab with no rob action is no till");
+const storeFixture = { tills: [{ name: "a", take: 120, cooldownSeconds: 600, count: 4 }, { name: "b", take: 180, cooldownSeconds: 600, count: 1 }], storeBox: { cashPerBag: 500, bagCount: 1, cooldownSeconds: 2700 }, storeCount: 2 };
+const store = storeLine(storeFixture);
+expect(store?.gross === 1861 && store.meanTake === 132 && store.tillRobs === 4, `4 stops at a $132 mean till plus 2.67 safes at $500 is $1,861 gross (got ${JSON.stringify(store)})`);
+const poor = storeLine({ ...storeFixture, storeBox: { ...storeFixture.storeBox, cashPerBag: 120 } });
+expect(poor?.gross === 848 && cleanPerHour(storeTillInput({ ...storeFixture, storeBox: { ...storeFixture.storeBox, cashPerBag: 120 } }), 35) === 241, `the old $120 bag gave $848 gross, $241 clean (got ${poor?.gross})`);
+expect(storeLine({ ...storeFixture, tills: [] }) === null, "no placed till, no line");
+const realTill = planned.rows.find((r) => r.id === "till");
+expect(realTill?.clean === 768 && realTill.inBand && !realTill.assumed, `the real till and store safe line reads $768, in band, from the pack (got ${realTill?.clean}, assumed ${realTill?.assumed})`);
+expect(real.tills?.reduce((s, t) => s + t.count, 0) === 5 && real.storeBox?.cashPerBag === 500, `the real pack places 5 shop tills and a $500 store safe bag (got ${JSON.stringify(real.tills)})`);
 
 // 9. The command prints the crime table (it did not until now) and carries it in --json with its flags.
 const runEconomy = async (args) => {

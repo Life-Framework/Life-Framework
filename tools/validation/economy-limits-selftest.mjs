@@ -1,8 +1,13 @@
 // Proves the limits section of `tools\cli economy` (#5211, the 0.4.0 ladder sweep): the store safe, the weekly boat crate,
 // the goods crates, and the daily caps of the supply run, the carton market and the hideout rent. Fixtures fix the math;
 // the real pack must read the store_box row, the two Everon stores, the $230 boat crate, the $1,750 supply day, the
-// 24-carton market and the $300 rent (D4), and the duty section must label the D3 recapture bonus as police.
-// inputs: tools/lib/economy-limits.mjs, tools/lib/economy-duty.mjs, tools/commands/economy.mjs, tools/validation/economy-limits-selftest.mjs, addons/LF_Everon1989/Configs/Crime/LF_SafeTypes_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_BoatContact_Everon1989.conf, addons/LF_Everon1989/Configs/Market/LF_BuyerDemand_Outposts_Everon1989.conf, addons/LF_Everon1989/Configs/Market/LF_BuyerDemand_Bars_Everon1989.conf, addons/LifeFramework/Scripts/Game/Feature/Organizations/LF_OrgConfig.c, addons/LifeFramework/Scripts/Game/Feature/Crime/LF_Contraband.c
+// 24-carton market and the $300 rent (D4), and the duty section must label the D3 recapture bonus as police. After the
+// lead's decisions of 2026-11-30 (#5211) the real pack reads the $500 store safe bag, the $1,500 boat crate on the south
+// boat row, the per-hauler supply day and the 38-carton market, none of them flagged.
+// red-proof (#5211): 2026-11-30 against the lib before the decisions it printed 6 FAIL lines, among them "FAIL the boat
+// row, not the crate row, prices the boat crate (got 260 from undefined)" and "FAIL a per-hauler supply day is not a
+// server cap and is not flagged"; on the old $120 pack row "FAIL the pack store_box row is $500 a bag".
+// inputs: tools/lib/economy-limits.mjs, tools/lib/economy-duty.mjs, tools/commands/economy.mjs, tools/validation/economy-limits-selftest.mjs, addons/LifeFramework/Scripts/Game/Feature/Jobs/LF_SupplyRun.c, addons/LF_Everon1989/Configs/Crime/LF_SafeTypes_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_BoatContact_Everon1989.conf, addons/LF_Everon1989/Configs/Market/LF_BuyerDemand_Outposts_Everon1989.conf, addons/LF_Everon1989/Configs/Market/LF_BuyerDemand_Bars_Everon1989.conf, addons/LifeFramework/Scripts/Game/Feature/Organizations/LF_OrgConfig.c, addons/LifeFramework/Scripts/Game/Feature/Crime/LF_Contraband.c
 // red-proof: 2026-11-30 run against a stub limitsSection that returned no rows, lines or flags: it printed 12 FAIL lines,
 // among them "FAIL a $120 store safe at 2 stores is $320/h gross (got undefined)", "FAIL the boat crate is the fence price
 // plus 15% ($230, got undefined)" and "FAIL the supply day pool is $1,000 and the UH-1H 14 days of it"; with the lib it
@@ -51,14 +56,32 @@ expect(s.rows.hideoutRent?.share === 23 && !s.flags.some((f) => f.id === "limit:
 const rich = limitsSection({ ...fixture, storeBox: { ...fixture.storeBox, cashPerBag: 2000 }, rentPerDay: 5000 }, ctx);
 expect(!rich.flags.some((f) => f.id === "limit:store-safe") && rich.flags.some((f) => f.id === "limit:hideout-rent"), "a rich store safe is not flagged and a rent above a run is");
 
+// 1b. The lead's decisions (#5211, 2026-11-30): a boat row on its own purse prices the boat crate, not the convoy crate
+//     row beside it; a per-hauler supply day is no server cap and raises no flag.
+const CRATE = "{968892A9535FE6A4}Prefabs/Items/Contraband/LF_ContrabandCrate.et";
+const boatFixture = { ...fixture, buyers: [...fixture.buyers, { buyer: "outpost:south", good: CRATE, price: 260, cap: 6, periodHours: 24 }, { buyer: "outpost:south:boat", good: CRATE, price: 1500, cap: 1, periodHours: 24 }] };
+const boat = limitsSection(boatFixture, ctx);
+expect(boat.rows.boatCrate?.price === 1500 && boat.rows.boatCrate?.buyer === "outpost:south:boat", `the boat row, not the crate row, prices the boat crate (got ${boat.rows.boatCrate?.price} from ${boat.rows.boatCrate?.buyer})`);
+expect(boat.rows.boatCrate?.cleanPerWindowHour === 488 && !boat.flags.some((f) => f.id === "limit:boat-crate"), `a $1,500 boat crate clears $488/h over its window and is not flagged (got ${boat.rows.boatCrate?.cleanPerWindowHour})`);
+const crateOnly = limitsSection({ ...fixture, buyers: [...fixture.buyers, { buyer: "outpost:south", good: CRATE, price: 260, cap: 6, periodHours: 24 }] }, ctx);
+expect(crateOnly.rows.boatCrate?.price === 260, `with no boat row the outpost crate row prices it (got ${crateOnly.rows.boatCrate?.price})`);
+const hauler = limitsSection({ ...fixture, supplyPerHauler: true }, ctx);
+expect(hauler.rows.supplyDay?.perHauler === true && hauler.rows.supplyDay?.heliDays === 14 && !hauler.flags.some((f) => f.id === "limit:supply-day"), `a per-hauler supply day is not a server cap and is not flagged (got ${JSON.stringify(hauler.rows.supplyDay)})`);
+expect(hauler.lines.some((l) => l.includes("for each hauler")), "the per-hauler supply day says so");
+
 // 2. The real pack.
 const real = readLimitReadings(root);
-expect(real.storeBox?.cashPerBag === 120 && real.storeBox?.cooldownSeconds === 2700, `the pack store_box row is $120 a bag, 45 min (got ${JSON.stringify(real.storeBox)})`);
+expect(real.storeBox?.cashPerBag === 500 && real.storeBox?.cooldownSeconds === 2700, `the pack store_box row is $500 a bag (#5211), 45 min (got ${JSON.stringify(real.storeBox)})`);
 expect(real.storeCount === 2, `two Everon stores hold a store safe (got ${real.storeCount})`);
 expect(real.fencePayout === 200 && real.outpostPremiumPct === 15 && real.boatWindows === 1, "the boat crate reads the $200 fence, 15% and one weekly window");
 expect(real.rentPerDay === 300, `the hideout rent is $300 a day, D4 (got ${real.rentPerDay})`);
 expect(real.buyers.filter((b) => b.good.startsWith(CARTON)).length === 5, "five carton buyer rows");
 expect(real.crates.some((c) => c.id === "IronBarCrate" && c.amount === 10), "the iron bar crate holds 10 bars");
+expect(real.supplyPerHauler === true, "LF_SupplyRun keys its day book by hauler (#5211)");
+const realSection = limitsSection(real, { ...ctx, supplySites: [] });
+expect(realSection.rows.storeSafe?.perJob === 500 && !realSection.flags.some((f) => f.id === "limit:store-safe"), `the real store safe ($500 a bag) clears the entry rung (got ${JSON.stringify(realSection.rows.storeSafe)})`);
+expect(realSection.rows.boatCrate?.price === 1500 && realSection.rows.boatCrate?.buyer === "outpost:south:boat" && !realSection.flags.some((f) => f.id === "limit:boat-crate"), `the real boat crate sells at the south boat row for $1,500 (got ${JSON.stringify(realSection.rows.boatCrate)})`);
+expect(realSection.rows.cartonMarket?.cartonsPerDay === 38 && !realSection.flags.some((f) => f.id === "limit:cartons"), `the real carton buyers take 38 a day, more than two 16-carton runs (got ${realSection.rows.cartonMarket?.cartonsPerDay})`);
 
 // 3. The D3 recapture bonus is labelled police, and the command wires the section in.
 expect(readBonusTable(root).find((b) => b.kind === "PRISON_RECAPTURE")?.role === "police", "the recapture bonus is a police bonus");
