@@ -722,7 +722,9 @@ function invokeScriptAsync(full, opts = {}) {
     child.stdout.on("data", (d) => { stdout += d; });
     child.stderr.on("data", (d) => { stderr += d; });
     child.on("error", (e) => done({ status: 1, stdout, stderr: stderr + `failed to spawn ${cmd}: ${e.message}` }));
-    child.on("close", (code, signal) => done({ status: code ?? 1, signal, stdout, stderr }));
+    // freeMb: the box's free RAM as the check ended, for the silent exit-1 flakes (test-cache, town-map, world-sync,
+    // 2026-11-27..29: no output, no signal, nothing to read) so the next one can be matched against memory pressure.
+    child.on("close", (code, signal) => done({ status: code ?? 1, signal, stdout, stderr, freeMb: Math.round(os.freemem() / 1048576) }));
     // kill(why): end the check and its children now and settle with a failure (the budget ran out).
     // Settles without waiting for `close`: a grandchild holding the pipes open must not hold the run.
     onSpawn?.({

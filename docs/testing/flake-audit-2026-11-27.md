@@ -128,6 +128,32 @@ file. The marker prints after the manual save, so the SHUTDOWN save's second is 
 `e2e-shutdown-selftest` pins the gap (red at 0 ms). A `wt e2e` after the fix: marker leg stop "after 2 s", saves
 stamped 1796077067 (MANUAL) and 1796077070 (SHUTDOWN), marker loaded, green.
 
+### Validate selftests that failed once, 11-27..11-30 (#5211)
+
+Five main-guard entries, each read from the failing run's own log (the linked probe log is the passing recheck).
+
+| Selftest (hit) | What the failing log says | Cause | State |
+|---|---|---|---|
+| `validate-worktrees-selftest` (11-29 19:42) | `FAIL ... (77.8 s; plus 368 s this process was frozen)`, then `the live check passes on both runs (exit null, 0)` and the cache-count checks | The whole box stalled for 368 s. The selftest ran its two PowerShell scans with `spawnSync(..., { timeout: 120000 })`, a wall-clock timer: on wake the first scan was already past 120 s, was killed (exit null) and every assertion that reads its output or its cache failed. | **Fixed.** `tools/lib/spawn-budget.mjs` runs the scan async under the validate runner's own freeze-aware watchdog (`check-budget.mjs`): a late tick is a stall and is subtracted; a real hang is still killed with its tree at 120 s of its own time. `check-budget-selftest`: a 20 s clock leap is not the child's time (green), a hanging child is killed (124). Red: the same leap with freeze detection off gives `status 124 timedOut true own 20414 frozen 0`. |
+| `main-write-guard-selftest` (11-30 17:22, also 11-18, 11-23) | `a hook call stays fast (median 1538 ms, max 2225 ms)`; the recheck ran at 362 ms | An absolute wall-clock limit (median < 1500 ms) on a node start. The 11-23 fix made it a median and still left a number that is a statement about the box. | **Fixed.** The hook median is also compared with a bare `node -e 0` started beside it (4x plus 300 ms); idle it is 134 ms against 100 ms. Reproduced with 96 CPU hogs (6 per core): unfixed `FAIL ... median 1959 ms, max 6232 ms`; fixed green (average 1764 ms, bare node slowed alike). |
+| `world-sync-selftest` (11-27 16:33) | `FAIL section '6 failure after the working tree moved' exited 1`, with **no** output from that section | The section process ended with exit 1, no stdout, no stderr, no signal: not an assertion (those print `FAIL ...`) and not a throw (that prints a stack). | **Unresolved**, see below. |
+| `test-cache-selftest` (11-29 17:30) | `printed nothing and ended with exit code 1` after 0.7 s | Same shape. | **Unresolved**, see below. |
+| `town-map-selftest` (11-28 11:29) | `printed nothing and ended with exit code 1` after 9.7 s | Same shape. | **Unresolved**, see below. |
+
+**The three silent exit-1 runs.** In each, a node child of the validate runner (the world-sync one is a section child of
+the selftest) ended with exit 1 and wrote nothing, so there is no assertion to read. Ruled out: (1) an assertion or throw
+(both print before the exit); (2) lost stdout at `process.exit(1)` after `console.log` (200 child processes beside 24
+more, pipes read by an async parent, 0 empty outputs; Node already makes Windows stdio pipes blocking); (3) shared state:
+all three use `scratchDir`, hermetic or private temp repos and no fixed paths; (4) a clock or second boundary, none in
+the code; (5) a kill by our own tools (`tool-orphans` needs a parent gone and 6 h of age; the validate watchdog prints
+`TIMEOUT` and exits 124); (6) a race between two copies: 16 copies of `test-cache` and `town-map` at once, three rounds,
+beside 96 CPU hogs, gave 48 of 48 green runs and no empty output. What is left is the process being ended from outside
+(an exit code of 1 is what `TerminateProcess` / `taskkill /F` leave) or by the box running out of commit memory; it
+fits the paging-file errors the 11-22 entries had, but nothing in the logs proves it. **Evidence added instead of a
+guess:** the validate runner now records the free RAM as each check ends, and the silent-failure line prints it
+(`printed nothing and ended with exit code 1, 812 MB RAM free when it ended`; `selftest-git-selftest` pins it). The next
+silent exit shows whether memory was short. No retry was added: a retry would hide the cause.
+
 ## Pipeline
 
 - `tools/main-guard.mjs` copies the raw transcripts a failing run names (`log=...`) to `tmp/logs/flakes/` (newest 80 kept)

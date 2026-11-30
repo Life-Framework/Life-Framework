@@ -174,6 +174,7 @@ console.log("ok");
   check(silentFailureNote("x.mjs", { status: 1, stdout: "", stderr: " \n" }).includes("printed nothing and ended with exit code 1"), "silent failure gets no note");
   check(silentFailureNote("x.mjs", { status: 1, signal: "SIGTERM", stdout: "", stderr: "" }).includes("signal SIGTERM"), "a signal is not in the note");
   check(silentFailureNote("x.mjs", { status: 124, timedOut: true, stdout: "", stderr: "" }).includes("time budget"), "a timeout is not in the note");
+  check(silentFailureNote("x.mjs", { status: 1, stdout: "", stderr: "", freeMb: 812 }).includes("812 MB RAM free"), "the note lost the free RAM reading");
   check(silentFailureNote("x.mjs", { status: 1, stdout: "FAIL thing", stderr: "" }) === "", "a failure that explained itself got a note");
   check(silentFailureNote("x.mjs", { status: 0, stdout: "", stderr: "" }) === "", "a pass got a note");
 
