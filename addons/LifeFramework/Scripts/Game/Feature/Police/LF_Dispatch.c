@@ -68,8 +68,10 @@ class LF_Dispatch
 	//! Server: report a crime. site is where the alarm sounds (the till, the vault door, the
 	//! cabinet); a zero vector sounds no alarm (a murder in the street, the logic-tier seam).
 	//! \param officersOnDuty On-duty police when the crime started; negative counts them now.
+	//! \param callSummary The offence key the call and the officers' radio line carry when it reads fuller than
+	//! the crime on record ("Armed robbery in progress: 2 suspects", #5220); empty keeps `offence`.
 	//! \return The dispatch record, or null when the crime report was refused (no player uid).
-	static LF_DispatchRecord Report(string playerUid, IEntity suspect, string offence, vector site, int officersOnDuty = -1, bool forceLoud = false, string alarmKind = "", bool deferPieces = false)
+	static LF_DispatchRecord Report(string playerUid, IEntity suspect, string offence, vector site, int officersOnDuty = -1, bool forceLoud = false, string alarmKind = "", bool deferPieces = false, string callSummary = "")
 	{
 		if (LF_Systems.Refuses("Police", "dispatch report"))
 			return null;
@@ -100,7 +102,11 @@ class LF_Dispatch
 		if (channels.IsEmpty())
 			channels = "radio,board";
 
-		LF_OnServiceCall call = LF_OnServiceCall.Create(playerUid, "police", report.m_sPlace, offence, channels, site, route.m_aReceivers);
+		string summary = offence;
+		if (!callSummary.IsEmpty())
+			summary = callSummary;
+
+		LF_OnServiceCall call = LF_OnServiceCall.Create(playerUid, "police", report.m_sPlace, summary, channels, site, route.m_aReceivers);
 		call.m_sClothing = report.m_sClothing;
 		call.m_sVehicle = report.m_sVehicle;
 		call.m_iOnDuty = officers;
