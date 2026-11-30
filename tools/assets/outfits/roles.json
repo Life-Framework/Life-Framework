@@ -91,11 +91,7 @@
     {
       "id": "farmer", "name": "Farmer", "base": "default",
       "outfits": [["denim_brown", "trousers_brown", "boots_soviet_dirty", "cap_flat_grey"], ["shirt_v4_dirty", "trousers_grey_dirty", "boots_soviet_dirty", "knit_brown"]],
-      "greet": "Afternoon. Mind the beds, I just planted.",
-      "what": "Cabbages, mostly. Plant them, water them, pull them. They sell at the market square when they are ready.",
-      "where": "The market square is down the main street. The traders there pay fair for a good cabbage.",
-      "rumour": "Somebody has been pulling cabbages at night. I have started to sleep with the window open.",
-      "bye": "Good luck."
+      "dialogue": "role_farmer"
     },
     {
       "id": "miner", "name": "Quarry worker", "base": "default",

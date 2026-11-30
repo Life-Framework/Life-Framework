@@ -31,7 +31,7 @@ class LF_RolesTable
 		role.AddOutfit("{C001B9088678C653}Prefabs/Characters/Npcs/Outfits/LF_Npc_Medic_1.et", true);
 		role.AddOutfit("{66FA74AC82E09853}Prefabs/Characters/Npcs/Outfits/LF_Npc_Medic_2.et", true);
 		roles.Insert(role);
-		role = new LF_RoleDef("farmer", false, "");
+		role = new LF_RoleDef("farmer", false, "role_farmer");
 		role.AddOutfit("{5A67A05A4C46E724}Prefabs/Characters/Npcs/Outfits/LF_Npc_Farmer_1.et", true);
 		role.AddOutfit("{C923B573678EE7BB}Prefabs/Characters/Npcs/Outfits/LF_Npc_Farmer_2.et", true);
 		roles.Insert(role);
