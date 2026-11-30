@@ -105,3 +105,15 @@ export function crimeSection({ cutPct, inputs = {}, assumed = new Set(Object.key
   }
   return { rows, lines, flags };
 }
+
+/**
+ * The crime table of the command (X-2, #4715; CN-6, #5224): the pack readings fed through the planned inputs.
+ * With no wash cut in the pack the table cannot be priced: no rows, one `crime-cut` flag, never a figure without the cut.
+ */
+export function crimeReport(root) {
+  const readings = readCrimeReadings(root);
+  if (readings.cutPct == null) {
+    return { rows: [], lines: [], flags: [{ kind: "crime-cut", id: "crime:cut", text: `crime: no wash cut found in ${LAUNDER_CONF}` }] };
+  }
+  return crimeSection({ cutPct: readings.cutPct, inputs: plannedInputs(readings) });
+}

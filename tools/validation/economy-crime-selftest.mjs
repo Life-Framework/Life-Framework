@@ -5,12 +5,15 @@
 // inputs: tools/lib/economy-crime.mjs, tools/lib/economy-perks.mjs (RUNGS),
 //         addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf
 // red-proof: written first, before tools/lib/economy-crime.mjs existed; the run failed at the import with
-// "Cannot find module .../economy-crime.mjs", so no expectation below could pass.
+// "Cannot find module .../economy-crime.mjs", so no expectation below could pass. Section 9 (the command prints the table)
+// was added on the unwired command: it failed "tools\cli economy prints the crime header", "...the Fuel crew till (rung 1b)
+// line", "...every crime line" and "--json carries the crime rows"; with the wiring it prints "economy-crime-selftest: OK".
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CRIME_LINES, cleanPerHour, crimeSection, plannedInputs, readCrimeReadings } from "../lib/economy-crime.mjs";
 import { CREW_ROB_CONF, CREW_TILL_PREFAB, crewTillGross, crewTillInput } from "../lib/economy-crime-till.mjs";
+import { main as economyMain } from "../commands/economy.mjs";
 import { scratchDir } from "../lib/scratch.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -98,6 +101,21 @@ expect(crimeSection({ cutPct: 35, inputs: plannedInputs({ cutPct: 35 }) }).rows.
 // 8. The real pack: cap 1800, crew 2, cooldown 2700 s, which is $942 a head an hour, in band.
 expect(real.takeCap === 1800 && real.minCrew === 2 && real.cooldownSeconds === 2700, `the real pack reads cap 1800, crew 2, cooldown 2700 (got ${real.takeCap}, ${real.minCrew}, ${real.cooldownSeconds})`);
 expect(planned.rows.find((r) => r.id === "crew-till")?.clean === 942, `the real pack's crew till reads $942 (got ${planned.rows.find((r) => r.id === "crew-till")?.clean})`);
+
+// 9. The command prints the crime table (it did not until now) and carries it in --json with its flags.
+const runEconomy = async (args) => {
+  const out = [], log = console.log;
+  console.log = (...a) => out.push(a.join(" "));
+  try { await economyMain(args); } finally { console.log = log; }
+  return out.join("\n");
+};
+const text = await runEconomy([]);
+expect(/^crime \(expected clean/m.test(text), "tools\\cli economy prints the crime header");
+expect(/CRIME Fuel crew till \(rung 1b\):\s+\$942\/h/.test(text), "tools\\cli economy prints the Fuel crew till (rung 1b) line");
+expect(CRIME_LINES.every((l) => text.includes(`CRIME ${l.label}:`)), "tools\\cli economy prints every crime line");
+const json = JSON.parse(await runEconomy(["--json"]));
+expect(json.crime?.rows?.length === CRIME_LINES.length && json.crime.rows.find((r) => r.id === "crew-till")?.clean === 942, "--json carries the crime rows");
+expect(Array.isArray(json.crime?.flags) && json.crime.flags.every((f) => json.flags.some((g) => g.id === f.id)), "the crime flags join the report flags");
 
 if (fails.length) {
   for (const f of fails) console.error(f);
