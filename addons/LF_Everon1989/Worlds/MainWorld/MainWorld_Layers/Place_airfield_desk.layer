@@ -10,18 +10,18 @@ GenericEntity Fit_airfield_desk_Place {
  coords 4923.4 28.8 11791.6
 }
 GenericEntity Fit_airfield_desk_airfield_school_flight_desk : "{3272FEA02F3562EE}Prefabs/Props/Commercial/LF_FlightDesk.et" {
- coords 4921.4 28.801 11791.6
+ coords 4921.4 28.593 11791.6
  angleY 90
 }
 GenericEntity Fit_airfield_desk_airfield_school_desk_chair : "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et" {
- coords 4919.8 28.811 11792.455
+ coords 4919.8 28.737 11792.455
  angleY 90
 }
 SCR_ChimeraCharacter Fit_airfield_desk_airfield_school_instructor : "{6B6B8C458D2572A7}Prefabs/Characters/Airfield/LF_Npc_FlightInstructor.et" {
- coords 4919.7 28.8 11790.9
+ coords 4919.7 28.799 11790.9
  angleY 90
 }
 GenericEntity Fit_airfield_desk_airfield_school_price_board : "{40B1E5FC57371D5E}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V1.et" {
- coords 4916.82 28.801 11790.261
+ coords 4916.82 28.8 11790.261
  angleY 90
 }

@@ -3,10 +3,10 @@
 // (extract with `--origin 0,0,0`); the rows stand on the tiled hall west of the tower's open middle, the clerk's side of the
 // desk against the west wall and the customer's side toward the east doors. No world coordinates.
 GenericEntity AirfieldSchool_FlightDesk : "{3272FEA02F3562EE}Prefabs/Props/Commercial/LF_FlightDesk.et" {
- coords 0 0.001 -2.0
+ coords 0 -0.206 -2.0
 }
 GenericEntity AirfieldSchool_DeskChair : "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et" {
- coords -0.855 0.011 -3.6
+ coords -0.855 -0.062 -3.6
 }
 SCR_ChimeraCharacter AirfieldSchool_Instructor : "{6B6B8C458D2572A7}Prefabs/Characters/Airfield/LF_Npc_FlightInstructor.et" {
  coords 0.7 0 -3.7
