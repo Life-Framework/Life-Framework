@@ -44,11 +44,11 @@
       ]
     },
     "east": {
-      "plot": "east-p4",
+      "plot": "east-p8",
       "kit": "lighthouse-drop",
       "hostless": true,
       "why": [
-        "free plot p4 (94 x 12 m, ground 65.6 to 69.4 m) 15 m from the lighthouse, beside the keeper's cottage and the shed b01 (13 m), on the heath above Erquy"
+        "free plot p8 (40 x 16 m, ground 67.7 to 69.4 m) on the heath 15 m south of the lighthouse tower (LighthouseSmall_01 at 11390, 11181): the first plot p4 centred inside the tower footprint and walled the board in, so the drop stands clear of the tower, 32 m from the keeper shed"
       ]
     }
   }
