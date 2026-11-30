@@ -1036,11 +1036,14 @@ class LF_StorageSnapshot
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: a restored boat crate is a boat crate again (#5581), so a relog or a restart does not turn
-	//! it into a plain crate the outpost buyer refuses. A record that is not one never clears a live mark.
+	//! it into a plain crate the outpost buyer refuses. The record decides: a live crate a plain record
+	//! claims (matched by prefab) loses its mark, so a mark is never copied onto a second crate.
 	protected static void SetBoatCrate(IEntity entity, LF_StorageItemRecord item)
 	{
 		if (item.m_bBoatCrate)
 			LF_BoatContact.MarkBoatCrate(entity);
+		else
+			LF_BoatContact.UnmarkBoatCrate(entity);
 	}
 
 	//------------------------------------------------------------------------------------------------

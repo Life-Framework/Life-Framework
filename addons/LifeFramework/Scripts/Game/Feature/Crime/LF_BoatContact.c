@@ -200,6 +200,17 @@ class LF_BoatContact
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: `crate` is no boat crate (a snapshot restore matched it to a plain crate's record, #5581).
+	static void UnmarkBoatCrate(IEntity crate)
+	{
+		if (!crate || !Replication.IsServer() || !IsBoatCrate(crate))
+			return;
+
+		s_aBoatCrates.RemoveItem(crate.GetID());
+		LF_Debug.Info(FEATURE, "boat contact: a restore matched a boat crate to a plain record; its mark is off");
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return The first boat crate `user` carries (inventory, hands or gadget slot), or null.
 	static IEntity CarriedBoatCrate(IEntity user)
 	{

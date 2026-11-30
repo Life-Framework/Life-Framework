@@ -1,4 +1,4 @@
-// red-proof: observed 2026-11-30 `tools\cli test --red LF_Test_BoatCratePersist`: RED-OK persist/boat-crate, "relog: exactly one restored crate is a boat crate (expected 1, got 0)" and "restart: exactly one restored crate is a boat crate (expected 1, got 0)" with the mark dropped and the section read skipped. Green with `--only`.
+// red-proof: observed 2026-11-30 `tools\cli test --red LF_Test_BoatCratePersist`: RED-OK persist/boat-crate, "relog: exactly one restored crate is a boat crate (expected 1, got 0)" and "restart: exactly one restored crate is a boat crate (expected 1, got 0)" with the mark dropped and the section read skipped; and with SetBoatCrate's unmark branch disabled, "copy: a plain record claiming the live crate takes its mark off" failed (interrogate finding, 2026-11-30). Green with `--only`.
 //! persist/boat-crate (#5581): a boat crate (LF_BoatContact) carried by a hauler keeps its mark when it comes
 //! back as a new entity. Relog: the carried snapshot in memory is applied onto a fresh body and the restored
 //! crate is a boat crate again. Restart: the store is saved, the snapshots forgotten, the "carried" payload and
@@ -72,6 +72,7 @@ class LF_Test_BoatCratePersist : LF_Test
 			ClearMarks(captured);
 
 		ctx.True(CheckRestore(ctx, captured, "relog"), "relog: the restored hauler carries a boat crate");
+		CheckNoCopy(ctx);
 
 		JsonSaveContext saveContext = new JsonSaveContext(false);
 		ctx.True(LF_PersistenceComponentSerializer.SerializeStore(persistence, saveContext) == ESerializeResult.OK, "the store serializes");
@@ -159,6 +160,31 @@ class LF_Test_BoatCratePersist : LF_Test
 		LF_InventoryUtils.RemoveAmount(body, LF_Contraband.ITEM, LF_Contraband.CountCarried(body));
 		LF_TestCharacterFixture.Delete(body);
 		return found;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A snapshot that lists a plain crate, applied onto a body whose live crate is marked (the duty
+	//! locker's kit swap), takes the mark off: the record decides, so no mark is copied onto a second crate.
+	protected void CheckNoCopy(LF_TestContext ctx)
+	{
+		IEntity body = LF_TestCharacterFixture.Spawn(ctx);
+		if (!body)
+			return;
+
+		IEntity crate = LF_Utils.SpawnEntityPrefab(LF_Contraband.ITEM, body.GetOrigin() + "2 0.5 0");
+		InventoryStorageManagerComponent manager = LF_InventoryUtils.GetResponsibleStorageManager(body);
+		ctx.True(crate && manager && manager.TryInsertItem(crate), "copy: the body lifts a crate");
+		LF_StorageSnapshotRecord plain = LF_StorageSnapshot.Capture("boat-crate-persist-plain", "probe", body);
+		LF_BoatContact.MarkBoatCrate(crate);
+		ctx.True(LF_BoatContact.IsBoatCrate(crate), "copy: the live crate is marked");
+		if (plain)
+			LF_StorageSnapshot.Apply(body, plain);
+
+		ctx.False(LF_BoatContact.IsBoatCrate(crate), "copy: a plain record claiming the live crate takes its mark off");
+		LF_InventoryUtils.RemoveAmount(body, LF_Contraband.ITEM, LF_Contraband.CountCarried(body));
+		if (crate && !crate.GetParent())
+			SCR_EntityHelper.DeleteEntityAndChildren(crate);
+		LF_TestCharacterFixture.Delete(body);
 	}
 
 	//------------------------------------------------------------------------------------------------

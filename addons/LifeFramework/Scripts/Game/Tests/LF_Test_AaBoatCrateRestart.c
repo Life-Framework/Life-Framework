@@ -1,4 +1,4 @@
-// red-proof: the reload-boot half of the #5581 restart proof; the same section read skipped is observed red in persist/boat-crate (2026-11-30 `--red`: "restart: exactly one restored crate is a boat crate (expected 1, got 0)"), and this check reads the mark the real restart loaded (`wt e2e`).
+// red-proof: observed 2026-11-30 `tools/cli.mjs wt e2e boat-crate-mark-5581` with the writer saving its crate unmarked: the reload boot failed "e2e the boat crate keeps its mark across the restart"; green with the writer restored.
 //! persist/boat-crate-restart (#5581): after a real save, restart and load (`wt e2e`), the stored snapshot
 //! LF_Test_ZzBoatCrateRestart left still names its second crate as a boat crate and its first as plain (the
 //! "boatcrate" section). The class name sorts it first on purpose: later persistence tests load older saves
