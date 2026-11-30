@@ -21,6 +21,11 @@ GenericEntity Source_Bunker_Door : "{99D61E9EDBDF3CC8}Prefabs/Structures/Buildin
  angleY 180
 }
 GenericEntity Source_Bunker_Stash : "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et" {
+ components {
+  LF_HideoutStashStorageManagerComponent "{E7B14A09000C5EB1}" {
+   m_sHideoutId "bunker"
+  }
+ }
  coords 0 0 -2.3
 }
 GenericEntity Source_Bunker_ShelfL : "{0A4218ED97A10411}Prefabs/Props/Furniture/ShelfBarracks_01.et" {
