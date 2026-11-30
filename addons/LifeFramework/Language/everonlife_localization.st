@@ -3290,6 +3290,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Take the product"
      Comment "Chain station action: take a finished batch out (#417)."
     }
+    CustomStringTableItem "{F74726ED732FE939}" {
+     Id "LF-Chain_Cure_Left"
+     Target_en_us "Ready in about %1 min"
+     Comment "Greyed chain station row while a timed batch cures on its own (#5519). %1 = whole minutes left."
+    }
+    CustomStringTableItem "{23961B5EB0487BCD}" {
+     Id "LF-Chain_Curing"
+     Target_en_us "Leave it until it is ready"
+     Comment "Why the timed chain station row cannot be used: the batch needs time, not work (#5519)."
+    }
     CustomStringTableItem "{C4A100000000A019}" {
      Id "LF-Chain_Failed"
      Target_en_us "That did not work"
