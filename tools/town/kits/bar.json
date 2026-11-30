@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kit": "bar",
+  "system": "bar",
+  "source": {
+    "file": "tools/town/kits/sources/cafe.layer",
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{0B1B8B16E7E9481F}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_Base.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -7,
+        -4.7
+      ],
+      "max": [
+        9.5,
+        -1.5
+      ]
+    },
+    "front": "+x",
+    "counters": [],
+    "adapt": "The vanilla village pub (PubVillage_E_2L01 family), the cafe slot's own frame (kit/cafe.json): a bar along local z -4.5, tables and chairs on the -z side, the street door on the +x wall at about z -2. The bar slot adds the people and props of the room's regulars to the same pub, so the kit shares the cafe's building and anchor. Old Pascal, the prison break contact (#5311, #5327), is a placed character the way the outpost quartermaster is (`class SCR_ChimeraCharacter`: a bare character with no AI group stands where it is put): he sits at the back of the room, away from the street door, and the player walks up to him for the two contact rows. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "bar-pascal",
+      "name": "Bar_OldPascal",
+      "prefab": "{5327D0A1C4E7B2A1}Prefabs/Characters/Break/LF_Npc_OldPascal.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        2,
+        0,
+        -3
+      ],
+      "yaw": 0,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

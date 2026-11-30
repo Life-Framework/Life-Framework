@@ -4,14 +4,14 @@
   "addon": "LF_Everon1989",
   "speaker_key": "#LF-Dialogue_OldPascal_Name",
   "voice": {
-    "id": "kiw9hkUW1gcPQwsQSs4e",
+    "id": "JC5CBXLZbkEMt52L9Raa",
     "sex": "male",
-    "name": "Cyril - French-Accented Narrator",
-    "public_owner_id": "cd5d69d8f50d13ba7e8de0bb17a5fa90f3fbdea89f02a381972d0e9e3f75479a",
-    "why": "Old Pascal is an Everon local in his sixties who has outlived three sheriffs and says little. A French-accented narrator voice slowed to 0.88 reads as slow and dry, a long way from the barkeeper and the night-shift worker.",
+    "name": "Mark - Senior American male",
+    "public_owner_id": "5748ba2bb81b514c1ca7fff02aec7d4cfec14b59cfef591a93fc1d1344cf494f",
+    "why": "Old Pascal is an Everon local in his sixties who has outlived three sheriffs and says little. Mark is a calm senior American male voice from the library; stability 0.55 and speed 0.88 slow it to dry and unhurried, a long way from the shipment go-between (Cyril) that Pascal shared a voice with before he could speak in the world.",
     "model": "eleven_multilingual_v2",
     "settings": {
-      "stability": 0.5,
+      "stability": 0.55,
       "similarity_boost": 0.75,
       "style": 0.1,
       "speed": 0.88

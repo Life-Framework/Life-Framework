@@ -34,6 +34,7 @@ class LF_PrisonBreakExtract
 	protected static int s_iPickedAt;
 	protected static int s_iDriverDueAt;
 	protected static bool s_bDriverLogged;
+	protected static string s_sDriverSaid;
 	//! Character key to the outcome recorded this break.
 	protected static ref map<string, string> s_mOutcomes;
 	//! Tests only: the pick index; negative picks at random.
@@ -243,6 +244,48 @@ class LF_PrisonBreakExtract
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: the getaway driver says the line voiced for `key` at the extraction point, to whoever is
+	//! within the dialogue's hear range. The speaker is the point itself (the car and the driver are not
+	//! entities of their own). Only a refusal with a recorded line is spoken (a stranger asking, "Not
+	//! you."), and the escape itself ("Get in."). The core names no dialogue: the point stays silent.
+	//! Returns true when the line was sent.
+	static bool DriverSays(IEntity point, string key)
+	{
+		LF_PrisonBreakConfig config = LF_PrisonBreakConfig.Get();
+		if (!point || !config || config.m_sDriverDialogue.IsEmpty())
+			return false;
+
+		// lf-spoken: #LF-PrisonBreakExtract_Done #LF-PrisonBreakExtract_NotEscapee
+		if (!LF_Dialogue.AnnounceAs(point, config.m_sDriverDialogue, key))
+			return false;
+
+		s_sDriverSaid = key;
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: what the driver says for the result of a finished hold: "Get in." for an escape ("" is
+	//! no refusal), "Not you." for someone who is not an escapee, nothing for a refusal that only needs
+	//! the toast (too far, no car yet). Returns true when he spoke.
+	static bool DriverAnswers(IEntity point, string refusal)
+	{
+		if (refusal.IsEmpty())
+			return DriverSays(point, "#LF-PrisonBreakExtract_Done");
+
+		if (refusal == REFUSE_NOT_ESCAPEE)
+			return DriverSays(point, "#LF-PrisonBreakExtract_NotEscapee");
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The key the driver last said this world, "" before any (tests and the log's proof).
+	static string DriverSaid()
+	{
+		return s_sDriverSaid;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The outcome recorded for `uid` this break, "" when none.
 	static string OutcomeOf(string uid)
 	{
@@ -270,6 +313,7 @@ class LF_PrisonBreakExtract
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
+		s_sDriverSaid = "";
 		ResetBreak();
 		s_iSeedOverride = -1;
 		s_bResuming = false;
@@ -323,6 +367,8 @@ class LF_PrisonBreakEscapeAction : ScriptedUserAction
 		string uid = LF_Utils.GetPlayerUid(pUserEntity);
 		bool nearCar = vector.Distance(pUserEntity.GetOrigin(), pOwnerEntity.GetOrigin()) <= LF_PrisonBreakExtract.NEAR_METERS;
 		string refusal = LF_PrisonBreakExtract.TryEscape(uid, pOwnerEntity, nearCar, LF_PrisonBreakEvent.Now());
+		LF_PrisonBreakExtract.DriverAnswers(pOwnerEntity, refusal);
+
 		int playerId = 0;
 		if (GetGame() && GetGame().GetPlayerManager())
 			playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(pUserEntity);

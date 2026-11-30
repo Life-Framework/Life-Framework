@@ -198,6 +198,21 @@ class LF_PrisonBreakContact
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: the contact says the recorded line voiced for `key` (an answer above) to whoever is
+	//! within hearing, in the dialogue the pack names (LF_PrisonBreakConfig.m_sContactDialogue). The core
+	//! names none: the answer stays a toast.
+	//! Returns true when the line was sent.
+	static bool Say(IEntity contact, string key)
+	{
+		LF_PrisonBreakConfig config = LF_PrisonBreakConfig.Get();
+		if (!contact || !config || config.m_sContactDialogue.IsEmpty())
+			return false;
+
+		// lf-spoken: #LF-PrisonBreak_Plan #LF-PrisonBreak_Ready #LF-PrisonBreak_NoneInside #LF-PrisonBreak_SentenceShort #LF-PrisonBreak_NeedOfficers #LF-PrisonBreak_Cooldown #LF-PrisonBreak_BigJob #LF-PrisonBreak_NotMember #LF-PrisonBreak_NotFree #LF-PrisonBreak_Off #LF-PrisonBreak_Running #LF-PrisonBreak_Unavailable
+		return LF_Dialogue.AnnounceAs(contact, config.m_sContactDialogue, key);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: "Start the job". Begins the prep (BeginPrep takes the big-job lock).
 	//! \return The line key to speak: the plan after a start, else the refusal's line.
 	//! \param[out] started The prep began.

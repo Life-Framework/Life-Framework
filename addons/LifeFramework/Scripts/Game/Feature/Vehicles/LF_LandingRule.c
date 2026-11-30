@@ -4,8 +4,10 @@
 // LF_LandingPadComponent, found by kind through LF_Places, never by coordinates). Below WARN_HEIGHT with no pad
 // within PAD_RADIUS the pilot is warned in words (a toast, not a window). After an off-pad touchdown in a town
 // nobody can get out (the vanilla get-out action refuses) until the helicopter lifts off and lands on a pad or
-// outside every town zone. The server decides; each pilot's client is told which helicopters are held so the
-// action row hides there too (LF_LandingRuleClient.c). Nothing is saved: a restart frees every helicopter.
+// outside every town zone. The server decides and writes the hold as a replicated flag on the vehicle, so the
+// action row hides on every rider's machine, late boarders and late joiners included (LF_LandingRuleClient.c,
+// #5411). A hover below LOW_HOVER_HEIGHT that is almost still counts as a touchdown: riders could step out of it.
+// Nothing is saved: a restart frees every helicopter.
 
 //------------------------------------------------------------------------------------------------
 class LF_LandingRule
@@ -20,6 +22,12 @@ class LF_LandingRule
 	static const float PAD_RADIUS = 20;	// lf-fixed: the D7 rule, a marked pad is one UH-1H rotor span plus room
 	//! The pilot is warned below this height above ground.
 	static const float WARN_HEIGHT = 30;	// lf-fixed: the D7 rule
+	//! A hover lower than this (meters above the terrain) and slower than LOW_HOVER_SPEED is a touchdown (#5411).
+	static const float LOW_HOVER_HEIGHT = 3;	// lf-fixed: low enough to step out, not a tunable
+	//! Meters per second; below this a low hover is a hold-still drop-off, not a pass.
+	static const float LOW_HOVER_SPEED = 2;	// lf-fixed: not a tunable
+	//! A helicopter that moves this far (flat) while down is judged again (a hover-taxi onto or off a pad).
+	static const float REJUDGE_DISTANCE = 5;	// lf-fixed: well inside PAD_RADIUS, not a tunable
 	static const int TICK_MS = 500;	// lf-fixed: detection cadence, not a gameplay tunable
 	static const int WARN_GAP_MS = 8000;	// lf-fixed: one warning per pilot per 8 s, not a tunable
 
@@ -27,6 +35,8 @@ class LF_LandingRule
 	protected static ref array<EntityID> s_aHeld;
 	//! Helicopters seen in the air since their last touchdown (a touchdown is the air-to-ground change).
 	protected static ref array<EntityID> s_aAirborne;
+	//! Where each helicopter that is down was last judged (cleared when it flies again).
+	protected static ref map<EntityID, vector> s_mGroundAt;
 	protected static ref map<int, int> s_mLastWarn;
 	protected static bool s_bStarted;
 	protected static int s_iRefused;
@@ -40,6 +50,7 @@ class LF_LandingRule
 		s_bStarted = false;
 		s_aHeld = null;
 		s_aAirborne = null;
+		s_mGroundAt = null;
 		s_mLastWarn = null;
 		s_iRefused = 0;
 	}
@@ -151,7 +162,7 @@ class LF_LandingRule
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The get-out check for any machine: the server's held list, or the one its pilot's client was told.
+	//! The get-out check for any machine: the server's held list, or the vehicle's replicated hold flag.
 	static bool MayExitVehicle(IEntity vehicle)
 	{
 		if (!vehicle)
@@ -160,18 +171,33 @@ class LF_LandingRule
 		if (!MayExit(vehicle.GetID()))
 			return false;
 
-		return !LF_LandingRuleClient.IsHeld(vehicle);
+		Vehicle asVehicle = Vehicle.Cast(vehicle);
+		if (!asVehicle)
+			return true;
+
+		return !asVehicle.LF_IsLandingHeld();
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Pure: whether a reading is a touchdown: ground contact, or a hover low and slow enough to step out of.
+	static bool CountsAsGround(bool contact, float height, float speed)
+	{
+		if (contact)
+			return true;
+
+		return height < LOW_HOVER_HEIGHT && speed < LOW_HOVER_SPEED;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: write the hold to the vehicle's replicated flag (every machine reads it).
 	protected static void SendHold(EntityID vehicleId, bool held)
 	{
 		if (!Replication.IsServer() || !GetGame() || !GetGame().GetWorld())
 			return;
 
-		IEntity vehicle = GetGame().GetWorld().FindEntityByID(vehicleId);
+		Vehicle vehicle = Vehicle.Cast(GetGame().GetWorld().FindEntityByID(vehicleId));
 		if (vehicle)
-			LF_LandingRuleClient.Tell(vehicle, held);
+			vehicle.LF_SetLandingHeld(held);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -218,13 +244,19 @@ class LF_LandingRule
 
 			vector point = vehicle.GetOrigin();
 			float height = point[1] - GetGame().GetWorld().GetSurfaceY(point[0], point[2]);
-			Step(vehicle.GetID(), playerId, point, height, simulation.HasAnyGroundContact());
+			// The low-hover test measures the skids (the lowest point of the bounds), not the origin.
+			vector mins;
+			vector maxs;
+			vehicle.GetWorldBounds(mins, maxs);
+			float clearance = mins[1] - GetGame().GetWorld().GetSurfaceY(point[0], point[2]);
+			float speed = simulation.GetVelocity().Length();
+			Step(vehicle.GetID(), playerId, point, height, CountsAsGround(simulation.HasAnyGroundContact(), clearance, speed));
 		}
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! A held helicopter nobody can lift off (deleted, or no player in the pilot's seat: dead, gone) is freed, so no
-	//! rider is trapped for good.
+	//! A held helicopter nobody can lift off (deleted, destroyed, or no player in the pilot's seat: dead, gone) is
+	//! freed, so no rider is trapped for good.
 	protected static void ReleaseGrounded()
 	{
 		if (!s_aHeld || s_aHeld.IsEmpty())
@@ -237,13 +269,15 @@ class LF_LandingRule
 			Vehicle vehicle = Vehicle.Cast(GetGame().GetWorld().FindEntityByID(vehicleId));
 			if (vehicle)
 			{
+				DamageManagerComponent damage = DamageManagerComponent.Cast(vehicle.FindComponent(DamageManagerComponent));
 				IEntity pilot = vehicle.GetPilot();
-				if (pilot && GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(pilot) > 0)
+				bool wrecked = damage && damage.IsDestroyed();
+				if (!wrecked && pilot && GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(pilot) > 0)
 					continue;
 			}
 
 			s_aHeld.RemoveItem(vehicleId);
-			LF_Debug.Info(FEATURE, "released: the held helicopter is gone or has no pilot to lift it off");
+			LF_Debug.Info(FEATURE, "released: the held helicopter is gone, wrecked or has no pilot to lift it off");
 			if (vehicle)
 				SendHold(vehicleId, false);
 		}
@@ -253,8 +287,17 @@ class LF_LandingRule
 	//! Tests: forget the held, airborne and warning state without stopping the live tick.
 	static void ClearState()
 	{
+		if (s_aHeld)
+		{
+			foreach (EntityID vehicleId : s_aHeld)
+			{
+				SendHold(vehicleId, false);
+			}
+		}
+
 		s_aHeld = null;
 		s_aAirborne = null;
+		s_mGroundAt = null;
 		s_mLastWarn = null;
 		s_iRefused = 0;
 	}
@@ -268,6 +311,9 @@ class LF_LandingRule
 
 		if (!onGround)
 		{
+			if (s_mGroundAt)
+				s_mGroundAt.Remove(vehicleId);
+
 			if (!s_aAirborne.Contains(vehicleId))
 				s_aAirborne.Insert(vehicleId);
 
@@ -277,10 +323,24 @@ class LF_LandingRule
 			return;
 		}
 
-		if (!s_aAirborne.Contains(vehicleId))
+		if (!s_mGroundAt)
+			s_mGroundAt = new map<EntityID, vector>();
+
+		if (s_aAirborne.Contains(vehicleId))
+		{
+			s_aAirborne.RemoveItem(vehicleId);
+			s_mGroundAt.Set(vehicleId, point);
+			Touchdown(vehicleId, playerId, point);
+			return;
+		}
+
+		// Still down (on the skids or in a low hover): a hover-taxi or crawl of more than REJUDGE_DISTANCE is judged
+		// again, so taxiing onto a pad frees the helicopter and crawling off one holds it.
+		vector last;
+		if (!s_mGroundAt.Find(vehicleId, last) || vector.DistanceSqXZ(last, point) < REJUDGE_DISTANCE * REJUDGE_DISTANCE)
 			return;
 
-		s_aAirborne.RemoveItem(vehicleId);
+		s_mGroundAt.Set(vehicleId, point);
 		Touchdown(vehicleId, playerId, point);
 	}
 }
