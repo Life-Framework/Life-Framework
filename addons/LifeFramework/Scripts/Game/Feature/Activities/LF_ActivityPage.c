@@ -218,7 +218,18 @@ class LF_ActivityPage
 		if (row.m_eState == LF_EActivityState.ACTIVE)
 			return LF_Terms.Text("#LF-Activity_FactsStep", (row.m_iStep + 1).ToString(), row.m_iSteps.ToString(), LF_Terms.Text(row.m_sStepTitleKey));
 
-		return LF_Terms.Text("#LF-Activity_FactsSteps", row.m_iSteps.ToString());
+		return StepsText(row.m_iSteps);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! "1 short step, with a waypoint." or "4 short steps, each with a waypoint." (one key per number,
+	//! so a one-step row never reads "1 short steps").
+	static string StepsText(int count)
+	{
+		if (count == 1)
+			return LF_Terms.Text("#LF-Activity_FactsStepOne");
+
+		return LF_Terms.Text("#LF-Activity_FactsSteps", count.ToString());
 	}
 
 	//------------------------------------------------------------------------------------------------

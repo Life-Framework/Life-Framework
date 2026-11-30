@@ -2205,10 +2205,15 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Step %1 of %2: %3"
      Comment "Next tab line for a running activity. %1 step number, %2 step count, %3 the step's title."
     }
+    CustomStringTableItem "{EF3F0550425B6438}" {
+     Id "LF-Activity_FactsStepOne"
+     Target_en_us "1 short step, with a waypoint."
+     Comment "Next tab line for an activity not started that has exactly one step."
+    }
     CustomStringTableItem "{C70A4369B3A513B9}" {
      Id "LF-Activity_FactsSteps"
      Target_en_us "%1 short steps, each with a waypoint."
-     Comment "Next tab line for an activity not started. %1 is the number of steps."
+     Comment "Next tab line for an activity not started. %1 is the number of steps (2 or more; one step uses LF-Activity_FactsStepOne)."
     }
     CustomStringTableItem "{6E9D97E2C0EE30C6}" {
      Id "LF-Activity_Guide"
