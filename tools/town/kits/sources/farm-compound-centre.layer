@@ -6,3 +6,16 @@ GenericEntity FarmCompound_Centre {
  }
  coords 0 0 0
 }
+// HO-11 (#5307): the hidden garage shed's clutter, lifted from the HO-9 grid cell (Grid_slice_ho_9.layer, #5305).
+GenericEntity FarmCompound_Toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 13.5 0 35.2
+ angleY 165
+}
+GenericEntity FarmCompound_Tires : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 1.8 0 32.5
+ angleY -150
+}
+GenericEntity FarmCompound_Jerrycan : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 1.2 0 34
+ angleY -70
+}

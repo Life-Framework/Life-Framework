@@ -23,6 +23,7 @@ GenericEntity Fit_farmcompound_compound_barn_door : "{99D61E9EDBDF3CC8}Prefabs/S
   LF_HideoutDoorComponent "{205C142A05C4A6B3}" {
    m_sHideoutId "farm_compound"
    m_bOrganizationHideout 1
+   m_ePerk 2
   }
   LF_LockComponent "{5AC29970429B33BB}" {
    m_bDebugLocked 1
@@ -30,6 +31,34 @@ GenericEntity Fit_farmcompound_compound_barn_door : "{99D61E9EDBDF3CC8}Prefabs/S
  }
  coords 6633.181 115.276 5963.284
  angleY 38
+}
+GenericEntity Fit_farmcompound_compound_barn_stash : "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et" {
+ coords 6631.891 115.188 5960.739
+ angleY -142
+}
+GenericEntity Fit_farmcompound_compound_barn_lease_board : "{71561948901AB42E}Prefabs/Hideouts/FarmCompoundLeaseBoard.et" {
+ coords 6630.014 115.188 5964.997
+ angleY -142
+}
+GenericEntity Fit_farmcompound_compound_garage_shed : "{CD482A0133DA4F12}Prefabs/Hideouts/FarmCompoundShed.et" {
+ coords 6655.19 0 5978.703
+ angleY -142
+}
+GenericEntity Fit_farmcompound_compound_garage_bench : "{A9642A5F16678821}Prefabs/Hideouts/FarmCompoundGarageBench.et" {
+ coords 6660.174 117.644 5979.885
+ angleY -142
+}
+GenericEntity Fit_farmcompound_compound_garage_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 6662.109 117.599 5978.627
+ angleY -157
+}
+GenericEntity Fit_farmcompound_compound_garage_tires : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 6651.227 117.419 5983.702
+ angleY -112
+}
+GenericEntity Fit_farmcompound_compound_garage_jerrycan : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 6651.678 117.543 5985.254
+ angleY -32
 }
 GenericEntity Fit_farmcompound_compound_site_flag : "{DDE764E40C17C5DC}Prefabs/Sites/LF_SiteFlag.et" {
  components {

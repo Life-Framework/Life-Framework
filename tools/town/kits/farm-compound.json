@@ -30,7 +30,7 @@
       ],
       "max": [
         16,
-        24
+        38
       ]
     },
     "front": "+z",
@@ -80,7 +80,8 @@
           "component": "LF_HideoutDoorComponent",
           "set": {
             "m_sHideoutId": "\"farm_compound\"",
-            "m_bOrganizationHideout": "1"
+            "m_bOrganizationHideout": "1",
+            "m_ePerk": "2"
           },
           "blocks": []
         },
@@ -92,6 +93,87 @@
           "blocks": []
         }
       ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barn-stash",
+      "name": "FarmCompound_Stash",
+      "prefab": "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [0.7, 0, 2.5],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barn-lease-board",
+      "name": "FarmCompound_LeaseBoard",
+      "prefab": "{71561948901AB42E}Prefabs/Hideouts/FarmCompoundLeaseBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [-3.4, 0, 4.7],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-shed",
+      "name": "FarmCompound_GarageShed",
+      "prefab": "{CD482A0133DA4F12}Prefabs/Hideouts/FarmCompoundShed.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [8, 0, 31],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-bench",
+      "name": "FarmCompound_GarageBench",
+      "prefab": "{A9642A5F16678821}Prefabs/Hideouts/FarmCompoundGarageBench.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [11.2, 0, 35],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-toolbox",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [13.5, 0, 35.2],
+      "yaw": 165,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-tires",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [1.8, 0, 32.5],
+      "yaw": -150,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-jerrycan",
+      "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [1.2, 0, 34],
+      "yaw": -70,
       "wall": "free",
       "floor": "f0"
     },
