@@ -19883,6 +19883,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Wearing %1"
      Comment "Wanted poster description. %1 is a list of clothing names."
     }
+    CustomStringTableItem "{7E2A52890000A0D2}" {
+     Id "LF-Watcher_AreaUnknown"
+     Target_en_us "the countryside"
+     Comment "The area a watchdog farmer's lead names when no settlement lies near his clearing (#5289)."
+    }
+    CustomStringTableItem "{7E2A52890000A0D1}" {
+     Id "LF-Watcher_Lead"
+     Target_en_us "A farmer saw someone tending a forbidden crop"
+     Comment "Dispatch summary of the police lead a watchdog farmer files when he sees an illegal crop planted, watered or harvested within 30 m (#5289)."
+    }
     CustomStringTableItem "{79517D819FE7FE2B}" {
      Id "LF-Waypoint_Distance"
      Target_en_us "%1 m"
