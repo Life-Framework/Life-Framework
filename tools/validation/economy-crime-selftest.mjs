@@ -128,7 +128,7 @@ const bankRow = (r) => {
   const section = crimeSection({ cutPct: 35, inputs: { ...inBand, bank: bankInput(r) } });
   return { section, row: section.rows.find((x) => x.id === "bank") };
 };
-const gates = { bankBagCount: 1, bankVaultPolice: 0, bankVaultCooldown: 10800, bankHeistPolice: 2, bankHeistCooldown: 10800 };
+const gates = { bankBagCount: 1, bankVaultPolice: 0, bankVaultCooldown: 10800, bankHeistPolice: 2, bankHeistCooldown: 10800, bankHeistCrew: 3 };
 const oldBank = bankRow({ ...gates, bankCashPerBag: 500 });
 expect(oldBank.row?.clean < 0, `the old $500 bag loses money a head (got ${oldBank.row?.clean})`);
 expect(oldBank.section.flags.some((f) => f.id === "crime-band:bank") && oldBank.section.flags.some((f) => f.id === "crime-ladder:bank"), `the old $500 bag is flagged out of band and under the crew till (got ${oldBank.section.flags.map((f) => f.id).join(",")})`);
@@ -143,10 +143,15 @@ expect(bankGateFlags({ ...gates, bankCashPerBag: 15000 }).length === 0, "a vault
 const loose = bankGateFlags({ ...gates, bankCashPerBag: 15000, bankBagCount: 4, bankVaultCooldown: 60 }).map((f) => f.id).join(",");
 expect(loose === "crime-bank-bags,crime-bank-gates:cooldown", `four bags and a 60 s refill are each flagged (got ${loose})`);
 expect(bankInput({}) === null, "no bank row gives no input");
+const noCrew = bankGateFlags({ ...gates, bankCashPerBag: 15000, bankHeistCrew: null }).map((f) => f.id).join(",");
+expect(noCrew === "crime-bank-gates:crew", `a bank heist with no crew minimum is flagged (#5504; got ${noCrew})`);
+const pair = bankGateFlags({ ...gates, bankCashPerBag: 15000, bankHeistCrew: 2 }).map((f) => f.id).join(",");
+expect(pair === "crime-bank-gates:crew", `a crew minimum of 2 is flagged (got ${pair})`);
 
 // 8c. The real pack: one $15,000 bag that refills after the heist's 3 h; the heist's staff door needs 2 police; $1,334 a
 //     head of 4, over the crew till.
 expect(real.bankBagCount === 1 && real.bankCashPerBag === 15000, `the real pack's bank_room is one $15,000 bag (got ${real.bankBagCount} x ${real.bankCashPerBag})`);
+expect(real.bankHeistCrew === 3, `the real bank heist needs a crew of 3 (#5504; got ${real.bankHeistCrew})`);
 expect(real.bankVaultCooldown === 10800 && real.bankHeistPolice === 2 && real.bankHeistCooldown === 10800, `the real vault refills after the heist's 10800 s and the heist needs 2 police (got ${JSON.stringify(real)})`);
 const realBank = planned.rows.find((r) => r.id === "bank");
 expect(realBank?.clean === 1334 && realBank.clean > planned.rows.find((r) => r.id === "crew-till").clean, `the real bank reads $1,334, over the crew till (got ${realBank?.clean})`);

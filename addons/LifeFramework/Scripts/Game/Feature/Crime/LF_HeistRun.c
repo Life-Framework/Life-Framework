@@ -19,6 +19,7 @@ class LF_HeistRun : LF_EventSubscriber
 	static const int STAGE_VAULT = 1;
 	static const int STAGE_GETAWAY = 2;
 	static const string NEED_POLICE = "#LF-Heist_NeedPolice";
+	static const string NEED_CREW = "#LF-Heist_NeedCrew";
 
 	//! Tests set a fixed world time in ms; -1 reads the world clock.
 	static int s_iNowOverride = -1;
@@ -314,6 +315,146 @@ class LF_HeistRun : LF_EventSubscriber
 
 		LF_Debug.Info(FEATURE, string.Format("%1: the charge on %2 will not open it (%3); the big job ends", row.m_sId, targetId, reason));
 		LF_BigJobLock.Finish(row.m_sId, now);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The crew minimum for one job row (#5504): NEED_CREW when \p crewCount (the starter and the armed
+	//! members of the starter's organization near them, OrgCrewNear) is under the row's m_iMinCrew, with
+	//! the reason in words in \p why. Empty when the row sets no crew rule (0 or 1) or the crew is enough.
+	//! Pure. Asked only when the job starts, never while it runs: a member who steps away or goes down
+	//! mid-drill does not cancel a running heist.
+	static string RowCrewRefusalWhy(LF_HeistSiteRow row, int crewCount, out string why)
+	{
+		why = string.Empty;
+		if (!row || row.m_iMinCrew <= 1)
+			return string.Empty;
+
+		if (LF_CrewRobRules.CrewMeets(crewCount, row.m_iMinCrew))
+			return string.Empty;
+
+		why = string.Format("crew of %1 from one organization, %2 needs %3", crewCount, row.m_sId, row.m_iMinCrew);
+		return NEED_CREW;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! How many count toward a crew minimum: the starter, plus each other gathered member whose
+	//! organization is the starter's. A starter in no organization is a crew of one. Pure.
+	//! \param otherOrgIds the organization id of each other gathered member ("" for none).
+	static int SameOrgCount(string starterOrgId, array<string> otherOrgIds)
+	{
+		if (starterOrgId.IsEmpty() || !otherOrgIds)
+			return 1;
+
+		int count = 1;
+		foreach (string orgId : otherOrgIds)
+		{
+			if (orgId == starterOrgId)
+				count++;
+		}
+
+		return count;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the crew around \p starter for a crew minimum. The fuel crew job's rule
+	//! (LF_CrewRob.GatherCrew: the starter, then armed civilians within LF_CrewRob.JOIN_RADIUS who are up
+	//! and not cuffed), narrowed to the starter's organization (SameOrgCount). 0 without a starter.
+	static int OrgCrewNear(IEntity starter)
+	{
+		if (!starter)
+			return 0;
+
+		array<ref LF_CrewRobMember> crew = {};
+		LF_CrewRob.GatherCrew(starter, crew);
+		if (crew.IsEmpty())
+			return 0;
+
+		string starterOrg = LF_OrgWarKills.OrgIdOfUid(crew[0].m_sUid);
+		array<string> others = {};
+		for (int i = 1; i < crew.Count(); i++)
+		{
+			others.Insert(LF_OrgWarKills.OrgIdOfUid(crew[i].m_sUid));
+		}
+
+		return SameOrgCount(starterOrg, others);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, from LF_BreachArmAction (#5504): the player text when arming \p targetId, a job's door,
+	//! is refused for too small a crew around \p starter; the reason for the log in \p why. Empty for a
+	//! door that is no job's, a job with no crew rule, or a scripted arm (no starter).
+	static string ArmCrewRefusal(string targetId, IEntity starter, out string why)
+	{
+		why = string.Empty;
+		LF_HeistSiteRow row = DoorRow(targetId);
+		if (!row || row.m_iMinCrew <= 1 || !starter)
+			return string.Empty;
+
+		return CrewRefusalText(row, OrgCrewNear(starter), why);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The configured job whose vault stage is \p vaultId, or null.
+	static LF_HeistSiteRow VaultRow(string vaultId)
+	{
+		if (vaultId.IsEmpty())
+			return null;
+
+		LF_HeistConfig config = s_TestConfig;
+		if (!config)
+			config = LF_HeistConfig.Get();
+
+		if (!config || !config.m_aSites)
+			return null;
+
+		foreach (LF_HeistSiteRow row : config.m_aSites)
+		{
+			if (!row)
+				continue;
+
+			LF_HeistStageRow vault = row.FindStage(LF_HeistKinds.VAULT);
+			if (vault && vault.m_sTargetId == vaultId)
+				return row;
+		}
+
+		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True when starting on a job's vault counts the crew (#5504): the row has a crew minimum and its
+	//! run is not underway (\p runningJob, the big-job lock's holder, is not this job). A crew that armed
+	//! the door was counted there; a vault started with no run (a staff door left open after the job)
+	//! is counted here. Pure.
+	static bool VaultCrewCheckDue(LF_HeistSiteRow row, string runningJob)
+	{
+		if (!row || row.m_iMinCrew <= 1)
+			return false;
+
+		return runningJob != row.m_sId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, from LF_Bank.Rob (#5504): the player text when starting on \p vaultId is refused for too
+	//! small a crew around \p robber; empty when the vault is no job's, its run is underway, or the rob
+	//! is scripted (no robber). Asked once at the start; LF_Bank.FinishDrill never asks it.
+	static string VaultCrewRefusal(string vaultId, IEntity robber, out string why)
+	{
+		why = string.Empty;
+		LF_HeistSiteRow row = VaultRow(vaultId);
+		if (!robber || !VaultCrewCheckDue(row, LF_BigJobLock.RunningJob(LF_BigJobLock.Now())))
+			return string.Empty;
+
+		return CrewRefusalText(row, OrgCrewNear(robber), why);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static string CrewRefusalText(LF_HeistSiteRow row, int crewCount, out string why)
+	{
+		string key = RowCrewRefusalWhy(row, crewCount, why);
+		if (key.IsEmpty())
+			return string.Empty;
+
+		return LF_Terms.Text(key, row.m_iMinCrew.ToString());
 	}
 
 	//------------------------------------------------------------------------------------------------

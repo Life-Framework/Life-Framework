@@ -721,6 +721,18 @@ class LF_Bank
 			return false;
 		}
 
+		// A heist job's vault with a crew minimum (#5504), started with no run underway: the crew is
+		// counted here, once. Not in GateRefusal: FinishDrill re-reads those, and a crew member stepping
+		// away mid-drill must not cancel the job.
+		string crewWhy;
+		string crewRefusal = LF_HeistRun.VaultCrewRefusal(vaultId, robber, crewWhy);
+		if (!crewRefusal.IsEmpty())
+		{
+			LF_Debug.Info("Bank", string.Format("rob of %1 refused for %2: %3", vaultId, playerUid, crewWhy));
+			LF_Utils.NotifyEntity(robber, crewRefusal, "#EL-Bank_Rob", 4.0);
+			return false;
+		}
+
 		vault.m_sLooterUid = playerUid;
 		if (robber)
 			vault.m_vLooterAt = robber.GetOrigin();

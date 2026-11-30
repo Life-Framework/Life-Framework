@@ -87,6 +87,16 @@ class LF_BreachArmAction : ScriptedUserAction
 			return;
 		}
 
+		// A job with a crew minimum (#5504) counts the starter's organization around them, once, here at the start.
+		string crewWhy;
+		string crewRefusal = LF_HeistRun.ArmCrewRefusal(target.GetTargetId(), pUserEntity, crewWhy);
+		if (!crewRefusal.IsEmpty())
+		{
+			LF_Debug.Info(LF_HeistRun.FEATURE, string.Format("arm on %1 refused for %2: %3", target.GetTargetId(), playerUid, crewWhy));
+			LF_Utils.NotifyEntity(pUserEntity, crewRefusal, "", 4.0);
+			return;
+		}
+
 		LF_Breach.Arm(target.GetTargetId(), playerUid, pUserEntity);
 	}
 
