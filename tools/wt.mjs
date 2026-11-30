@@ -1057,6 +1057,7 @@ export function pruneCandidates(root, { idleMs = 30 * 60 * 1000, now = Date.now(
   }
   for (const [slug, e] of Object.entries(state.worktrees ?? {})) {
     if (e.status === "creating") { skip.push({ slug, why: "being created" }); continue; }
+    if (e.status === "removing" && e.pid && pidAlive(e.pid)) { skip.push({ slug, why: "being pruned" }); continue; }
     if (!existsSync(e.path)) { skip.push({ slug, why: "directory missing" }); continue; }
     const m = prMergedVerdict(root, e, list.prs);
     if (!m.merged) { skip.push({ slug, why: m.via }); continue; }
@@ -1091,6 +1092,7 @@ export function wtPrune(root, slug, { force = false, mergedHeads = mergedPrHeads
   const e = readState(root).worktrees?.[slug];
   if (!e) throw new Error(`unknown worktree '${slug}' (see: cli wt list)`);
   if (e.status === "creating" && e.pid && pidAlive(e.pid)) throw new Error(`worktree '${slug}' is still being created (pid ${e.pid})`);
+  if (e.status === "removing" && e.pid && e.pid !== process.pid && pidAlive(e.pid)) throw new Error(`worktree '${slug}' is being pruned by pid ${e.pid}`);
   const forget = () => withWtLock(root, (state) => {
     git(root, ["branch", "-D", e.branch]);
     delete state.worktrees[slug];
@@ -1111,12 +1113,34 @@ export function wtPrune(root, slug, { force = false, mergedHeads = mergedPrHeads
     const dirty = git(e.path, ["status", "--porcelain"]).stdout.trim();
     if (dirty) throw new Error(`worktree ${slug} has uncommitted changes; use --force to discard`);
   }
+  // Mark the entry before the folder goes: between the delete and forget()
+  // (which can wait minutes for the lock) the registry still lists a path
+  // that no longer exists, and validate-worktrees on the main guard read that
+  // as "registered at missing path" (5 flakes, 2026-11-24..30). It skips a
+  // "removing" entry while this pid lives; a prune that dies stays an error.
+  withWtLock(root, (state) => {
+    const cur = state.worktrees[slug];
+    if (cur) {
+      cur.status = "removing";
+      cur.pid = process.pid;
+    }
+  }, { waitMs: 600000 });
+  const unmark = () => withWtLock(root, (state) => {
+    const cur = state.worktrees[slug];
+    if (cur && cur.status === "removing") {
+      cur.status = e.status || "active";
+      delete cur.pid;
+    }
+  }, { waitMs: 600000 });
   // Never call git worktree remove directly: with --force it follows the
   // game-addons junctions and empties the Steam installs.
   const rm = removeWorktree(mainRootOf(root), e.path, { force });
   if (rm.status !== 0) {
     const known = listWorktrees(root).some((w) => normalize(w.path) === normalize(e.path));
-    if (!force || known) throw new Error(`git worktree remove failed: ${rm.stderr || rm.stdout}`);
+    if (!force || known) {
+      unmark();
+      throw new Error(`git worktree remove failed: ${rm.stderr || rm.stdout}`);
+    }
     // Git can unregister a worktree before failing to remove its ignored
     // Workbench caches. Complete the explicit --force cleanup in that case.
     safeRemoveTree(e.path);
