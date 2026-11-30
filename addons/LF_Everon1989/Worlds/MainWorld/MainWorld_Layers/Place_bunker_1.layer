@@ -24,11 +24,6 @@ GenericEntity Fit_bunker_1_source_bunker_door : "{99D61E9EDBDF3CC8}Prefabs/Struc
  angleY 134
 }
 GenericEntity Fit_bunker_1_source_bunker_stash : "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et" {
- components {
-  LF_HideoutStashStorageManagerComponent "{E7B14A09000C5EB1}" {
-   m_sHideoutId "bunker"
-  }
- }
  coords 4033.664 8.7 9118.162
  angleY -46
 }

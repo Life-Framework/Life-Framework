@@ -129,11 +129,6 @@ GenericEntity Fit_stillbarn_1_source_still_barn_hideout_press : "{86E0A6D3358E7C
  angleY -73
 }
 GenericEntity Fit_stillbarn_1_source_still_barn_hideout_stash : "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et" {
- components {
-  LF_HideoutStashStorageManagerComponent "{E7B14A09000C5EB1}" {
-   m_sHideoutId "still_barn"
-  }
- }
  coords 5365.87 20.6 9901.949
  angleY -73
 }
