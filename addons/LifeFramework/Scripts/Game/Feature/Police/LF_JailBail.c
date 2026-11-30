@@ -8,12 +8,17 @@
 //! finds nobody serving.
 //!
 //! Cash is not taken: the bank is the only purse (cash on the body may have been seized at the arrest).
+//!
+//! First booking (D13): on an account's first conviction the bail is capped at
+//! LF_JailBreakConfig.BailFirstBookingCap (0 = no cap), so a fresh account can pay at once. The
+//! count is LF_ConvictionRecord (persisted), which already holds the current booking while serving.
 class LF_JailBailRules
 {
 	//------------------------------------------------------------------------------------------------
 	//! Bail for `remainingSeconds` left: per started minute, clamped to the minimum and maximum.
-	//! 0 when nothing is left to serve.
-	static int Quote(float remainingSeconds, int perMinute, int minimum, int maximum)
+	//! 0 when nothing is left to serve. With `firstBookingCap` above 0 and no `priorBookings`, the
+	//! bail is at most that cap (it wins over the minimum).
+	static int Quote(float remainingSeconds, int perMinute, int minimum, int maximum, int firstBookingCap = 0, int priorBookings = 0)
 	{
 		if (remainingSeconds <= 0)
 			return 0;
@@ -23,6 +28,9 @@ class LF_JailBailRules
 		bail = LF_Utils.MaxInt(bail, LF_Utils.MaxInt(minimum, 0));
 		if (maximum > 0)
 			bail = LF_Utils.MinInt(bail, LF_Utils.MaxInt(maximum, minimum));
+
+		if (firstBookingCap > 0 && priorBookings <= 0)
+			bail = LF_Utils.MinInt(bail, firstBookingCap);
 
 		return bail;
 	}
@@ -52,7 +60,14 @@ class LF_JailBail
 			return 0;
 
 		LF_JailBreakConfig config = LF_JailBreakConfig.Get();
-		return LF_JailBailRules.Quote(LF_Jail.GetRemaining(playerUid), config.BailPerMinute(), config.BailMinimum(), config.BailMaximum());
+		return LF_JailBailRules.Quote(LF_Jail.GetRemaining(playerUid), config.BailPerMinute(), config.BailMinimum(), config.BailMaximum(), config.BailFirstBookingCap(), PriorBookings(playerUid));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Bookings before the one being served: the conviction count less the current one.
+	static int PriorBookings(string playerUid)
+	{
+		return LF_Utils.MaxInt(LF_ConvictionRecord.Count(playerUid) - 1, 0);
 	}
 
 	//------------------------------------------------------------------------------------------------
