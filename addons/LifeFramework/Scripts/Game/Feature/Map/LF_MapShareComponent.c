@@ -130,7 +130,7 @@ class LF_MapShareComponent : ScriptComponent
 		// channel no longer tracks. No owner keeps it read-only; a local marker (id -1) still removes.
 		marker.SetMarkerOwnerID(-1);
 		m_mMarkers.Set(key, marker);
-		LF_Debug.Info(LF_MapShares.FEATURE, string.Format("share %1 on the map at %2 %3", key, x, z));
+		LF_Debug.Info(LF_MapShares.FEATURE, string.Format("share %1 on the map at %2 %3 colour %4", key, x, z, colour));
 	}
 
 	//------------------------------------------------------------------------------------------------
