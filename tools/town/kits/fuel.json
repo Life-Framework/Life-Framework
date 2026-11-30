@@ -52,6 +52,21 @@
       "floor": "f0"
     },
     {
+      "id": "crew-till",
+      "prefab": "{B57AF09646D41AB4}Prefabs/Props/Commercial/LF_CrewTill_Everon1989.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "free": true,
+      "offset": [
+        -2.799,
+        0.123,
+        -0.65
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
       "id": "clerk",
       "prefab": "{4C624B7D84E8BAFA}Prefabs/Characters/Npcs/Outfits/LF_Npc_FuelClerk_1.et",
       "role": "npc",

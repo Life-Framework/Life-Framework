@@ -138,6 +138,24 @@ class LF_FlightWrittenSheet
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Opens the sheet and turns it to a later question (1 based; the earlier ones count as the first
+	//! choice). A session picture of a mid-sheet question; nothing is sent to the server from here.
+	//! \return The screen, or null when it failed to open.
+	static LF_UIScreen OpenAt(int question)
+	{
+		LF_UIScreen screen = Open();
+		if (!screen || !s_Sheet)
+			return screen;
+
+		int target = LF_Utils.ClampInt(question - 1, 0, QUESTIONS - 1);
+		while (s_Sheet.m_aAnswers.Count() < target)
+			s_Sheet.m_aAnswers.Insert(0);
+
+		s_Sheet.Paint();
+		return screen;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Takes the sheet down.
 	static void Hide()
 	{
@@ -227,6 +245,51 @@ class LF_FlightWrittenSheet
 	static void ResetStatics()
 	{
 		s_Sheet = null;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Harness `flightsheet open [question]|close|state` (#5373): the pilot check's written sheet on this client's
+//! screen, for the session picture. `open 4` turns it to question 4 of 5. Nothing is sent to the server and
+//! no fee moves; the real path is the desk's Book row. `state` answers `open:<question>` or `closed`.
+modded class LF_AgentHarnessVerbs
+{
+	override bool Handle(LF_AgentCommand cmd)
+	{
+		if (cmd.Verb != "flightsheet")
+			return super.Handle(cmd);
+
+		if (cmd.Arg1 == "close")
+		{
+			LF_FlightWrittenSheet.Hide();
+			LF_AgentHarness.Answer(cmd.Id, "ok", "closed");
+			return true;
+		}
+
+		if (cmd.Arg1 == "state")
+		{
+			if (!LF_FlightWrittenSheet.IsOpen())
+			{
+				LF_AgentHarness.Answer(cmd.Id, "ok", "closed");
+				return true;
+			}
+
+			LF_AgentHarness.Answer(cmd.Id, "ok", "open:" + (LF_FlightWrittenSheet.CurrentQuestion() + 1).ToString());
+			return true;
+		}
+
+		int question = 1;
+		if (cmd.Arg1 == "open" && cmd.Arg2 != "")
+			question = cmd.Arg2.ToInt();
+
+		if (!LF_FlightWrittenSheet.OpenAt(question))
+		{
+			LF_AgentHarness.Answer(cmd.Id, "error", "not_opened");
+			return true;
+		}
+
+		LF_AgentHarness.Answer(cmd.Id, "ok", "opened:" + (LF_FlightWrittenSheet.CurrentQuestion() + 1).ToString());
+		return true;
 	}
 }
 

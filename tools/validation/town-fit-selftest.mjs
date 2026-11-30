@@ -23,6 +23,7 @@
 // red-proof: with the source-name preference removed from sourceComponent() the prefab-less taxi pad took the drop pad's guid and this printed "FAIL a prefab-less row took the wrong source entity" (2026-11-18, #2318).
 // red-proof: before the sameAsMain filter, `town fit saint-philippe supermarket --refit` printed "town-fit fail ... 16 problem(s)" (REFUSE ... already claimed on worktree ...), one per sibling worktree holding main's own claim file (2026-11-19, #3516, observed on the real repo).
 // red-proof: 2026-11-23 (#4444) with kitNameOf() returning the template slot's kit only this printed "FAIL kitNameOf ignored the mapping entry's kit", "FAIL a mapping entry's kit was not used" and "FAIL a mapping kit with no file was not refused by name".
+// red-proof: 2026-11-30 (#5328) with the `{slot}` substitution removed from planFit() this printed "FAIL a {slot} set value did not become the slot id" (observed below).
 // red-proof: with the kit rows' yaw ignored (anchor yaw 0) this printed "FAIL shop row fit-display is not where kit apply puts it" (2026-11-16).
 // red-proof: 2026-11-19 (#3666) with the hostless branch of planFit()/planFitSeated() and the map check left out this printed 7 FAILs: "a hostless plot slot did not plan: mapping: slot shop: a plot needs a prefab to place on it", "the hostless claim is undefined", "a hostless plot on a lake was not refused", "a hostless terrain row did not take the probed height".
 
@@ -338,6 +339,14 @@ try {
   tk.rows[0].mount = "terrain";
   const seated = await fitMod.planFitSeated({ ...base, kits: { "fit-kit": tk }, mapping: hostless }, { ...ctx(), shell: { shell: async () => null }, terrain: { at: () => 77.5 } });
   check(seated.ok && seated.terrainPoints.length === 1 && seated.rows[0].coords[1] === 77.5, `a hostless terrain row did not take the probed height (${JSON.stringify(seated.rows?.[0]?.coords)})`);
+}
+
+// ---- `{slot}` in a kit row's set value is the slot's id (BB-13 #5328: the extraction marker's place id is the slot id)
+{
+  const tk = JSON.parse(JSON.stringify(kit));
+  tk.rows[0].config = [...(tk.rows[0].config ?? []), { component: "LF_PlaceComponent", guid: "5C17B3A1E4D8F20A", set: { m_sId: '"{slot}"' }, blocks: [] }];
+  const sp = fitMod.planFit({ ...base, kits: { "fit-kit": tk } }, ctx());
+  check(sp.ok && /m_sId "shop"/.test(sp.layerText || "") && !/\{slot\}/.test(sp.layerText || ""), `a {slot} set value did not become the slot id (${(sp.errors || []).join("; ")})`);
 }
 
 // ---- a per-host kit: the mapping entry's `kit` replaces the template's (#4444, the Levie bar's house is not Chotain's)

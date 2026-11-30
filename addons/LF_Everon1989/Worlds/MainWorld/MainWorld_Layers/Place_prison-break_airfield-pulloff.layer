@@ -1,0 +1,22 @@
+GenericEntity Fit_prison_break_airfield_pulloff_extract_marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
+ components {
+  LF_PlaceComponent "{5C17B3A1E4D8F20A}" {
+   m_sId "airfield-pulloff"
+  }
+ }
+ coords 5199.6 3.053 12169
+}
+Vehicle Fit_prison_break_airfield_pulloff_extract_car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
+ components {
+  LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
+   m_bDebugLocked 1
+  }
+ }
+ coords 5200.6 3.097 12169
+}
+GenericEntity Fit_prison_break_airfield_pulloff_extract_cone_1 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 5199.7 2.794 12165.5
+}
+GenericEntity Fit_prison_break_airfield_pulloff_extract_cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 5201.5 2.836 12165.5
+}
