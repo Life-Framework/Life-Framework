@@ -2,6 +2,9 @@ GenericEntity Fit_airfield_apron_airfield_apron_hangar_pad : "{5E8B2A9D4C71F036}
  coords 4893 28.594 11762
  angleY -90
 }
+StaticModelEntity Fit_airfield_apron_airfield_apron_hangar_mark : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
+ coords 4879 28.594 11762
+}
 StaticModelEntity Fit_airfield_apron_airfield_apron_landing_pad : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
  coords 4855 28.594 11760
 }
@@ -38,5 +41,5 @@ GenericEntity Fit_airfield_apron_airfield_apron_gate3 : "{ABD59ED9FF9F2BEC}Prefa
  coords 4855 28.594 11769
 }
 GenericEntity Fit_airfield_apron_airfield_apron_windsock : "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et" {
- coords 4906 28.594 11803
+ coords 4911.5 28.594 11803
 }

@@ -50,6 +50,23 @@
       "mount": "terrain"
     },
     {
+      "id": "airfield-apron-hangar-mark",
+      "name": "AirfieldApron_HangarMark",
+      "prefab": "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1,
+        0,
+        -13
+      ],
+      "yaw": 0,
+      "class": "StaticModelEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
       "id": "airfield-apron-landing-pad",
       "name": "AirfieldApron_LandingPad",
       "prefab": "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et",
@@ -177,7 +194,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        26,
+        31.5,
         0,
         28
       ],
