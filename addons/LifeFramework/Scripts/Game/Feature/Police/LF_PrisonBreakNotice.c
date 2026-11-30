@@ -1,0 +1,346 @@
+//------------------------------------------------------------------------------------------------
+//! Bus subscriber: the prison break changed phase.
+class LF_PrisonBreakNoticeSubscriber : LF_EventSubscriber
+{
+	override bool Handle(notnull LF_Event busEvent)
+	{
+		LF_OnPrisonBreakPhase phase = LF_OnPrisonBreakPhase.Cast(busEvent);
+		if (!phase)
+			return false;
+
+		LF_PrisonBreakNotice.OnPhase(phase);
+		return true;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! The prison break's notices (#5313, BB-4 of #5215). When the break enters prep, every on-duty
+//! officer gets one dispatch tip-off naming the break's prisoners ("Tip-off: a crew is moving on the
+//! station jail for Marc Duval, Luc Bernard") and each of those prisoners hears "Hold tight. Help is
+//! coming." Nobody else is told. When the escape phase starts, the jail siren sounds and dispatch
+//! takes a jailbreak call (the alarm kind LF_JailBreak.ALARM_KIND). Each phase of a break is told
+//! once, however many times its event arrives. The radio voice lines are BB-12; this sends the text.
+//!
+//! Server only; it listens to LF_OnPrisonBreakPhase from the world's start and keeps no save state.
+class LF_PrisonBreakNotice
+{
+	static const string FEATURE = "PrisonBreak";	// lf-fixed: the log tag, same as LF_PrisonBreakEvent.FEATURE
+	static const string TITLE_KEY = "#LF-Dispatch_Title";
+	static const string TIP_KEY = "#LF-PrisonBreakNotice_Tip";
+	static const string HELP_KEY = "#LF-PrisonBreakNotice_Help";
+	static const string UNKNOWN_NAME_KEY = "#LF-PrisonBreakNotice_Inmate";
+	static const float NOTICE_SECONDS = 10.0;	// lf-fixed: how long a toast shows, not a rule
+	//! Notices kept in memory (SentAt); older ones are dropped.
+	static const int MAX_SENT = 64;	// lf-fixed: memory bound for the sent list, not a rule
+
+	protected static ref LF_PrisonBreakNoticeSubscriber s_Subscriber;
+	//! Phases already told in the running break, `starter|phase|endsAt`.
+	protected static ref array<string> s_aTold;
+	//! Notices given, `uid|key|argument`.
+	protected static ref array<string> s_aSent;
+	//! Tests only: the connected players' keys (player id = index + 1); null uses the real players.
+	protected static ref array<string> s_aTestConnected;
+	//! Tests only: no toast is shown (a logic test has no notification manager).
+	protected static bool s_bQuiet;
+
+	//------------------------------------------------------------------------------------------------
+	static void SetConnectedForTests(array<string> uids)
+	{
+		if (!uids)
+		{
+			s_aTestConnected = null;
+			return;
+		}
+
+		s_aTestConnected = new array<string>();
+		s_aTestConnected.Copy(uids);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void SetQuiet(bool quiet)
+	{
+		s_bQuiet = quiet;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Notices given since the last reset.
+	static int SentCount()
+	{
+		if (!s_aSent)
+			return 0;
+
+		return s_aSent.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Notice `index` as `uid|key|argument`, "" when out of range.
+	static string SentAt(int index)
+	{
+		if (!s_aSent || index < 0 || index >= s_aSent.Count())
+			return "";
+
+		return s_aSent[index];
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Notices of `key` given to `uid`.
+	static int SentTo(string uid, string key)
+	{
+		if (!s_aSent)
+			return 0;
+
+		string prefix = uid + "|" + key + "|";
+		int count;
+		foreach (string entry : s_aSent)
+		{
+			if (entry.IndexOf(prefix) == 0)
+				count++;
+		}
+
+		return count;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The argument of the newest notice of `key` given to `uid`, "" when there is none.
+	static string ArgumentTo(string uid, string key)
+	{
+		if (!s_aSent)
+			return "";
+
+		string prefix = uid + "|" + key + "|";
+		string argument;
+		foreach (string entry : s_aSent)
+		{
+			if (entry.IndexOf(prefix) == 0)
+				argument = entry.Substring(prefix.Length(), entry.Length() - prefix.Length());
+		}
+
+		return argument;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void ResetStatics()
+	{
+		Uninstall();
+		s_aTold = null;
+		s_aSent = null;
+		s_aTestConnected = null;
+		s_bQuiet = false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: listens to the phase event once. Safe to call again. \return true when subscribed.
+	static bool EnsureSubscribed()
+	{
+		if (!Replication.IsServer())
+			return false;
+
+		if (s_Subscriber && LF_EventBus.IsSubscribed(LF_OnPrisonBreakPhase, s_Subscriber))
+			return true;
+
+		s_Subscriber = new LF_PrisonBreakNoticeSubscriber();
+		return LF_EventBus.Subscribe(LF_OnPrisonBreakPhase, s_Subscriber);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void Uninstall()
+	{
+		if (s_Subscriber)
+			LF_EventBus.Unsubscribe(LF_OnPrisonBreakPhase, s_Subscriber);
+
+		s_Subscriber = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the break changed phase. Prep tips off the officers and calms the prisoners; escape sounds
+	//! the siren and calls dispatch. A phase already told for this break is skipped; the end of the break
+	//! forgets them.
+	static void OnPhase(notnull LF_OnPrisonBreakPhase phase)
+	{
+		if (!Replication.IsServer())
+			return;
+
+		if (phase.m_iPhase == LF_EPrisonBreakPhase.NONE)
+		{
+			s_aTold = null;
+			return;
+		}
+
+		if (phase.m_iPhase != LF_EPrisonBreakPhase.PREP && phase.m_iPhase != LF_EPrisonBreakPhase.ESCAPE)
+			return;
+
+		if (!s_aTold)
+			s_aTold = new array<string>();
+
+		string told = string.Format("%1|%2|%3", phase.m_sStarterUid, phase.m_iPhase, phase.m_iEndsAt);
+		if (s_aTold.Contains(told))
+		{
+			LF_Debug.Info(FEATURE, string.Format("notice for %1 already given", told));
+			return;
+		}
+
+		s_aTold.Insert(told);
+		if (phase.m_iPhase == LF_EPrisonBreakPhase.PREP)
+			TellPrep();
+		else
+			SoundEscape(phase.m_sStarterUid);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The connected players: id, the account key and the character key (what the break names).
+	protected static void Connected(notnull array<int> playerIds, notnull array<string> accountUids, notnull array<string> characterUids)
+	{
+		if (s_aTestConnected)
+		{
+			for (int i = 0; i < s_aTestConnected.Count(); i++)
+			{
+				playerIds.Insert(i + 1);
+				accountUids.Insert(s_aTestConnected[i]);
+				characterUids.Insert(s_aTestConnected[i]);
+			}
+
+			return;
+		}
+
+		if (!GetGame() || !GetGame().GetPlayerManager())
+			return;
+
+		array<int> ids = {};
+		GetGame().GetPlayerManager().GetPlayers(ids);
+		foreach (int playerId : ids)
+		{
+			playerIds.Insert(playerId);
+			accountUids.Insert(LF_Utils.GetAccountUID(playerId));
+			characterUids.Insert(LF_Utils.GetPlayerUID(playerId));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The character's name for the tip-off: their account's active character, else the body they
+	//! control, else a plain "an inmate".
+	protected static string NameOf(string uid)
+	{
+		LF_PlayerAccountManager accounts = LF_PlayerAccountManager.GetInstance();
+		if (accounts)
+		{
+			LF_PlayerAccount account = accounts.GetAccount(uid);
+			if (account && account.GetActiveCharacter())
+				return account.GetActiveCharacter().GetFullName();
+		}
+
+		LF_PlayerAccount found;
+		IEntity body = LF_PoliceUtils.FindPlayerEntityByUid(uid, found);
+		string name = LF_Utils.GetCharacterName(body);
+		if (!name.IsEmpty())
+			return name;
+
+		return WidgetManager.Translate(UNKNOWN_NAME_KEY);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Prep: one tip-off to every on-duty officer, one "help is coming" to each prisoner of the break.
+	protected static void TellPrep()
+	{
+		array<string> prisoners = LF_PrisonBreakEvent.Prisoners();
+		if (prisoners.IsEmpty())
+		{
+			LF_Debug.Info(FEATURE, "prep notice skipped: no prisoner counted for the break");
+			return;
+		}
+
+		string names;
+		foreach (string prisoner : prisoners)
+		{
+			if (!names.IsEmpty())
+				names += ", ";
+
+			names += NameOf(prisoner);
+		}
+
+		array<int> playerIds = {};
+		array<string> accountUids = {};
+		array<string> characterUids = {};
+		Connected(playerIds, accountUids, characterUids);
+		LF_PlayerAccountManager accounts = LF_PlayerAccountManager.GetInstance();
+		int officers;
+		int calmed;
+		for (int i = 0; i < playerIds.Count(); i++)
+		{
+			if (prisoners.Contains(characterUids[i]))
+			{
+				Tell(playerIds[i], characterUids[i], HELP_KEY, "");
+				calmed++;
+				continue;
+			}
+
+			if (accounts && LF_PoliceUtils.IsOnDutyOfficer(accounts.GetAccount(accountUids[i])))
+			{
+				Tell(playerIds[i], characterUids[i], TIP_KEY, names);
+				officers++;
+			}
+		}
+
+		LF_Debug.Info(FEATURE, string.Format("prep notices: tip-off to %1 officer(s) naming '%2', help-is-coming to %3 prisoner(s)", officers, names, calmed));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void Tell(int playerId, string uid, string key, string argument)
+	{
+		if (!s_aSent)
+			s_aSent = new array<string>();
+
+		s_aSent.Insert(string.Format("%1|%2|%3", uid, key, argument));
+		while (s_aSent.Count() > MAX_SENT)
+			s_aSent.RemoveOrdered(0);
+
+		if (s_bQuiet)
+			return;
+
+		LF_NotificationManagerComponent.NotifyPlayer(playerId, TITLE_KEY, key, NOTICE_SECONDS, LF_ENotificationType.POLICE_ALERT, argument);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Escape: the jail siren (alarm kind `jail`, at the cell) and a dispatch call for the jailbreak.
+	protected static void SoundEscape(string starterUid)
+	{
+		vector site = vector.Zero;
+		if (LF_Jail.HasCell())
+			site = LF_Jail.GetCellOrigin();
+
+		LF_DispatchRecord record = LF_Dispatch.Report(starterUid, null, LF_WantedReports.OFFENCE_JAILBREAK, site, -1, false, LF_JailBreak.ALARM_KIND);
+		if (!record)
+		{
+			LF_Debug.Error(FEATURE, string.Format("escape dispatch call for %1 was not logged", starterUid));
+			return;
+		}
+
+		LF_Debug.Info(FEATURE, string.Format("escape notice: jail siren and dispatch call #%1 for the jailbreak", record.m_iSequence));
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Self-start: the notice listens from the world's start, on the server only.
+modded class LF_GameModeRoleplay
+{
+	//------------------------------------------------------------------------------------------------
+	protected override void OnGameStart()
+	{
+		super.OnGameStart();
+		LF_PrisonBreakNotice.EnsureSubscribed();
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! World-end reset of LF_PrisonBreakNotice's statics (LF_StaticReset finds it by reflection).
+class LF_PrisonBreakNotice_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_PrisonBreakNotice";
+	}
+
+	override void Apply()
+	{
+		LF_PrisonBreakNotice.ResetStatics();
+	}
+}
