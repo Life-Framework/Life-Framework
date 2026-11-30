@@ -1,3 +1,6 @@
+// red-proof (whole-load row, #5397): `RedProof()` skips LF_TraderSale.SellRow, so "the row sells the whole load into full
+// pockets" fails; the unfixed row sold 1 unit off the load (Sell(..., 1)), which the same full pockets refuse.
+// 2026-11-30 `test --no-build --red LF_Test_GoodsCrate`: RED PROOF OK (all 1 listed test(s) fail with the hook on).
 // red-proof: the crate fill is a new entry point (RedProof() skips the pack and the sale, so "the packed crate is on the
 // shoulder" and "sell all pays the crate's 10 bars" fail); the overflow half is a bug fix whose asserts fail on the
 // unfixed LF_HaulSack.Open, which deleted the sack and dropped the pieces at the feet. 2026-11-30 `test --no-build --red
@@ -62,6 +65,12 @@ class LF_Test_GoodsCrate : LF_Test
 		user.SetOrigin(spot);
 		user.Update();
 		Overflow(ctx, user);
+
+		carried = LF_ShoulderCarry.Carried(user);
+		if (carried)
+			SCR_EntityHelper.DeleteEntityAndChildren(carried);
+
+		WholeRow(ctx, user, spot);
 
 		carried = LF_ShoulderCarry.Carried(user);
 		if (carried)
@@ -195,6 +204,16 @@ class LF_Test_GoodsCrate : LF_Test
 		int startCash = LF_MoneyUtils.GetCash(user);
 		int worth = LF_TraderSale.QuoteUnits(trader, BAR, 10, System.GetUnixTime());
 		ctx.True(worth > 0, "fixture: 10 iron bars are worth something here");
+		// The bar row on a carried crate reads "Sell the whole crate" and sells it whole, priced as its 10 bars.
+		ctx.True(LF_TraderSellRows.LoadOf(user, BAR) == crate, "the iron bar row finds the crate to sell whole");
+		ctx.EqualStr("#LF-Trader_LoadCrate", LF_TraderSellRows.LoadNounKey(crate), "a goods crate reads as a crate");
+		ctx.Equal(0, LF_TraderSale.RowUnits(crate), "the row takes the whole crate");
+		array<string> goods = {};
+		array<int> onePrices = {};
+		array<int> allPrices = {};
+		array<int> loadPrices = {};
+		ctx.True(LF_TraderSale.Quote(user, traderOwner, goods, onePrices, allPrices, loadPrices), "the seller gets a quote");
+		ctx.True(loadPrices.Count() == 1 && loadPrices[0] == worth, "the whole crate is quoted at its 10 bars");
 		int paid;
 		if (!RedProof())
 			paid = LF_TraderSale.SellAll(user, traderOwner, true);
@@ -257,5 +276,60 @@ class LF_Test_GoodsCrate : LF_Test
 		}
 
 		LF_InventoryUtils.RemoveAmount(manager, NUGGET, held);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The first row a player picks on a carried load works: with the pockets full (of bars, so no loose ore is carried and
+	//! the iron ore row is the load's), the row reads and sells the whole sack at its 10 pieces' price, no second money path.
+	protected void WholeRow(LF_TestContext ctx, IEntity user, vector spot)
+	{
+		InventoryStorageManagerComponent manager = LF_InventoryUtils.GetResponsibleStorageManager(user);
+		IEntity traderOwner = GetGame().GetWorld().FindEntityByName(LF_TestAnnex.APPLE_TRADE_CONTAINER);
+		LF_TraderManagerComponent trader = LF_Component<LF_TraderManagerComponent>.Find(traderOwner);
+		ctx.True(manager != null && trader != null, "fixture: an inventory and a trader");
+		if (!manager || !trader)
+			return;
+
+		LF_InventoryUtils.AddAmount(manager, BAR, 400, false);
+		int held = LF_InventoryUtils.GetAmount(manager, BAR);
+		ctx.True(held > 0, "fixture: the pockets hold iron bars");
+		ctx.Equal(0, LF_InventoryUtils.AddAmount(manager, NUGGET, 1, false), "fixture: no room left for one more piece");
+		IEntity sack = LF_Utils.SpawnEntityPrefab(ORE_SACK, user.GetOrigin() + "0.5 0.4 0");
+		ctx.True(LF_ShoulderCarry.Hoist(user, sack), "fixture: an ore sack on the shoulder");
+
+		LF_TraderItem row = AddRow(trader, NUGGET, 3);
+		vector home = user.GetOrigin();
+		user.SetOrigin(traderOwner.GetOrigin() + "1.5 0.1 0");
+		user.Update();
+		int cash = LF_MoneyUtils.GetCash(user);
+
+		// Sell 1 off this sack would leave 9 pieces that do not fit; the row sells the whole load instead.
+		ctx.Equal(1, LF_TraderSale.RowUnits(null), "a row off a missing item takes one unit");
+		ctx.Equal(0, LF_TraderSale.RowUnits(sack), "a row off a sack takes the whole load");
+		ctx.True(LF_TraderSellRows.LoadOf(user, NUGGET) == sack, "the iron ore row finds the load to sell whole");
+		ctx.EqualStr("#LF-Trader_LoadSack", LF_TraderSellRows.LoadNounKey(sack), "an ore sack reads as a sack");
+		array<string> goods = {};
+		array<int> onePrices = {};
+		array<int> allPrices = {};
+		array<int> loadPrices = {};
+		ctx.True(LF_TraderSale.Quote(user, traderOwner, goods, onePrices, allPrices, loadPrices), "the seller gets a quote");
+		int worth = LF_TraderSale.QuoteUnits(trader, NUGGET, 10, System.GetUnixTime());
+		ctx.True(worth > 0, "fixture: the whole sack is worth something");
+		ctx.True(loadPrices.Count() == 1 && loadPrices[0] == worth, "the quote prices the whole load at its pieces' price");
+		LF_ETraderSale whole = LF_ETraderSale.NOT_SERVER;
+		if (!RedProof())
+			whole = LF_TraderSale.SellRow(user, sack, traderOwner);
+
+		ctx.True(whole == LF_ETraderSale.SOLD, "the row sells the whole load into full pockets");
+		ctx.Equal(cash + worth, LF_MoneyUtils.GetCash(user), "the cash moved by the load's price, once");
+		ctx.True(LF_ShoulderCarry.Carried(user) == null, "the sold sack left the shoulder");
+		ctx.Equal(held, LF_InventoryUtils.GetAmount(manager, BAR), "the pockets hold what they held");
+		ctx.Equal(0, LF_InventoryUtils.GetAmount(manager, NUGGET), "no loose ore was left behind");
+		ctx.Equal(0, LF_HaulSack.GroundUnits(user.GetOrigin(), 4, NUGGET), "nothing dropped at the trader");
+
+		trader.m_aTradableItems.RemoveItem(row);
+		LF_InventoryUtils.RemoveAmount(manager, BAR, held);
+		user.SetOrigin(home);
+		user.Update();
 	}
 }

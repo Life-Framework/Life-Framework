@@ -382,11 +382,13 @@ class LF_TraderSale
 	//! Server: the prices for the trader's sell rows (LF_TraderSellAction). One entry per good the seller
 	//! carries and the trader buys: the price of the one unit a "Sell 1" row takes, and of all of them.
 	//! \return false when the seller may not trade here (out of reach, down, not a trader).
-	static bool Quote(IEntity seller, IEntity traderOwner, notnull array<string> goods, notnull array<int> onePrices, notnull array<int> allPrices)
+	static bool Quote(IEntity seller, IEntity traderOwner, notnull array<string> goods, notnull array<int> onePrices, notnull array<int> allPrices, array<int> loadPrices = null)
 	{
 		goods.Clear();
 		onePrices.Clear();
 		allPrices.Clear();
+		if (loadPrices)
+			loadPrices.Clear();
 		if (!seller || !traderOwner || !LF_Utils.IsAliveState(seller) || !InReach(seller.GetOrigin(), traderOwner.GetOrigin()))
 			return false;
 
@@ -401,9 +403,45 @@ class LF_TraderSale
 			goods.Insert(row.m_sPrefab);
 			onePrices.Insert(LF_PerkPrice.AdjustFor(seller, row.m_sPrefab, QuoteUnits(trader, row.m_sPrefab, 1, nowUnix)));
 			allPrices.Insert(LF_PerkPrice.AdjustFor(seller, row.m_sPrefab, QuoteUnits(trader, row.m_sPrefab, row.m_iUnits, nowUnix)));
+			if (loadPrices)
+				loadPrices.Insert(LoadPrice(seller, trader, row.m_sPrefab, nowUnix));
 		}
 
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: what the load a good's sell row takes would pay: the whole sack or crate the seller carries of
+	//! \p prefab (its row sells the whole load, see RowUnits), the same price Sell books for it.
+	//! \return LF_TraderSellRows.UNKNOWN when the row sells loose pieces, not a load.
+	static int LoadPrice(IEntity seller, LF_TraderManagerComponent trader, ResourceName prefab, int nowUnix)
+	{
+		IEntity load = LF_TraderSellRows.LoadOf(seller, prefab);
+		if (!load)
+			return LF_TraderSellRows.UNKNOWN;
+
+		return LF_PerkPrice.AdjustFor(seller, prefab, QuoteUnits(trader, prefab, LF_HaulSack.PiecesOf(load), nowUnix));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: how many units a "Sell 1" row takes off \p item: 1 off loose pieces or a stack, the whole load (0 = all)
+	//! off a sack or crate. The rest of a load rarely fits in pockets (a crate of 10 iron bars weighs 50), and an
+	//! opened load that cannot be kept drops nothing and undoes the sale (#5397), so the row on a load says
+	//! "Sell the whole crate" and sells it.
+	static int RowUnits(IEntity item)
+	{
+		if (LF_HaulSack.IsSack(item))
+			return 0;
+
+		return 1;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a "Sell 1" row. Priced and checked like any client sale (Sell), one unit off pieces, the whole load
+	//! off a sack or crate; the load's price is its pieces' price, so there is no second price owner.
+	static LF_ETraderSale SellRow(IEntity seller, IEntity item, IEntity traderOwner)
+	{
+		return Sell(seller, item, traderOwner, true, RowUnits(item));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -570,7 +608,7 @@ modded class SCR_PlayerController
 		if (!LF_RateLimit.Allow(GetPlayerId(), LF_ERequestKind.PURCHASE, "trader sell one"))
 			return;
 
-		LF_TraderSale.Sell(GetControlledEntity(), LF_NetworkUtils.FindEntityByRplId(itemId), LF_NetworkUtils.FindEntityByRplId(traderId), true, 1);
+		LF_TraderSale.SellRow(GetControlledEntity(), LF_NetworkUtils.FindEntityByRplId(itemId), LF_NetworkUtils.FindEntityByRplId(traderId));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -605,15 +643,16 @@ modded class SCR_PlayerController
 		array<string> goods = {};
 		array<int> onePrices = {};
 		array<int> allPrices = {};
-		LF_TraderSale.Quote(GetControlledEntity(), LF_NetworkUtils.FindEntityByRplId(traderId), goods, onePrices, allPrices);
-		Rpc(RpcDo_LF_TraderQuote, traderId, goods, onePrices, allPrices);
+		array<int> loadPrices = {};
+		LF_TraderSale.Quote(GetControlledEntity(), LF_NetworkUtils.FindEntityByRplId(traderId), goods, onePrices, allPrices, loadPrices);
+		Rpc(RpcDo_LF_TraderQuote, traderId, goods, onePrices, allPrices, loadPrices);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
-	protected void RpcDo_LF_TraderQuote(RplId traderId, array<string> goods, array<int> onePrices, array<int> allPrices)
+	protected void RpcDo_LF_TraderQuote(RplId traderId, array<string> goods, array<int> onePrices, array<int> allPrices, array<int> loadPrices)
 	{
-		LF_TraderQuoteLive.OnReply(traderId, goods, onePrices, allPrices);
+		LF_TraderQuoteLive.OnReply(traderId, goods, onePrices, allPrices, loadPrices);
 	}
 
 	//------------------------------------------------------------------------------------------------

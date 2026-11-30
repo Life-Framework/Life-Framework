@@ -115,6 +115,17 @@ class LF_HaulSack
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return True when \p item is a loaded goods crate (a sack of kind `crate`), false for an ore or coal sack.
+	static bool IsCrate(IEntity item)
+	{
+		if (!IsSack(item))
+			return false;
+
+		LF_ShoulderCarryComponent profile = LF_Component<LF_ShoulderCarryComponent>.Find(item);
+		return profile && profile.GetKind() == "crate";
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The good \p item is sold and fed as: a sack's piece, else its own prefab.
 	static ResourceName GoodOf(IEntity item)
 	{

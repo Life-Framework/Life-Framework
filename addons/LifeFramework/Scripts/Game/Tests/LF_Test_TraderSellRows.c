@@ -73,6 +73,10 @@ class LF_Test_TraderSellRows : LF_Test
 		ctx.EqualStr("#LF-Trader_SellOne", LF_TraderSellRows.GoodKey(18), "a priced row: Sell 1 X: $18");
 		ctx.EqualStr("#LF-Trader_SellOneAsk", LF_TraderSellRows.GoodKey(LF_TraderSellRows.UNKNOWN), "price not here yet: no $ part");
 		ctx.EqualStr("#LF-Trader_SellOneAsk", LF_TraderSellRows.GoodKey(0), "a good the buyer pays 0 for has no $ part");
+		ctx.EqualStr("#LF-Trader_SellLoad", LF_TraderSellRows.LoadKey(60), "a whole-load row with a price: Sell the whole crate: $60");
+		ctx.EqualStr("#LF-Trader_SellLoadAsk", LF_TraderSellRows.LoadKey(LF_TraderSellRows.UNKNOWN), "a whole-load row before the price arrived");
+		ctx.EqualStr("#LF-Trader_LoadCrate", LF_TraderSellRows.LoadNounKeyFor(true), "a goods crate reads as a crate");
+		ctx.EqualStr("#LF-Trader_LoadSack", LF_TraderSellRows.LoadNounKeyFor(false), "an ore or coal sack reads as a sack");
 		ctx.EqualStr("#LF-Trader_SellAll", LF_TraderSellRows.AllKey(7, 61), "sell all with a total");
 		ctx.EqualStr("#LF-Trader_SellAllAsk", LF_TraderSellRows.AllKey(7, LF_TraderSellRows.UNKNOWN), "sell all before the total");
 		ctx.EqualStr("#LF-Trader_SellNothing", LF_TraderSellRows.AllKey(0, 0), "sell all with nothing to sell");
