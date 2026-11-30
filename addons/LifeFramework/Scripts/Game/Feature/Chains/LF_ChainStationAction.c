@@ -49,8 +49,20 @@ class LF_ChainStationAction : ScriptedUserAction
 	//! A client check for the offer. The server checks everything again.
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (!m_Station || m_eMode != LF_EChainMode.LOAD)
+		if (!m_Station)
 			return true;
+
+		// A timed batch (#5519) cures on its own: the WORK row only shows the time left, greyed.
+		if (m_eMode == LF_EChainMode.WORK && m_Station.IsTimedStep())
+		{
+			SetCannotPerformReason("#LF-Chain_Curing");
+			return false;
+		}
+
+		if (m_eMode != LF_EChainMode.LOAD)
+			return true;
+
+		SetCannotPerformReason("#LF-Chain_MissingInputs");
 
 		LF_ChainStepDef step = LF_ChainCatalog.FindStep(m_Station.GetChainId(), m_Station.GetStepId());
 		if (!step)
@@ -133,6 +145,12 @@ class LF_ChainStationAction : ScriptedUserAction
 	{
 		if (m_eMode != LF_EChainMode.WORK || !m_Station)
 			return false;
+
+		if (m_Station.IsTimedStep())
+		{
+			outName = WidgetManager.Translate("#LF-Chain_Cure_Left", m_Station.CureMinutesLeft());
+			return true;
+		}
 
 		int percent = m_Station.GetPercent();
 		if (percent < 33)
