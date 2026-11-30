@@ -59,6 +59,46 @@ StringTable {
      Target_en_us "Press apple juice"
      Comment "Apples step title."
     }
+    CustomStringTableItem "{CC19BBB00784E8C7}" {
+     Id "LF-Activity_BarnLease_Board_Note"
+     Target_en_us "Ask the barkeeper in Saint-Philippe, then read the lease board at the barn."
+     Comment "Barn lease step note, one sentence."
+    }
+    CustomStringTableItem "{E618575A8DEBB02A}" {
+     Id "LF-Activity_BarnLease_Board_Title"
+     Target_en_us "Go to the lease board"
+     Comment "Barn lease step title."
+    }
+    CustomStringTableItem "{3C026ECA7B360A1A}" {
+     Id "LF-Activity_BarnLease_Name"
+     Target_en_us "Lease the still barn"
+     Comment "Activity name."
+    }
+    CustomStringTableItem "{5F625A72A597BE23}" {
+     Id "LF-Activity_BarnLease_Pitch"
+     Target_en_us "A hideout for your crew at $300 a real day from the crew fund."
+     Comment "Activity pitch, one line."
+    }
+    CustomStringTableItem "{A28F6DDC287BA668}" {
+     Id "LF-Activity_CrewJob_Name"
+     Target_en_us "Rob the fuel station with your crew"
+     Comment "Activity name."
+    }
+    CustomStringTableItem "{CEB5CFCE295F10A4}" {
+     Id "LF-Activity_CrewJob_Pitch"
+     Target_en_us "Two of you, no police needed to start: one holds the till, one watches the road."
+     Comment "Activity pitch, one line."
+    }
+    CustomStringTableItem "{C4D825F410CD2EA0}" {
+     Id "LF-Activity_CrewJob_Till_Note"
+     Target_en_us "Ask the clerk at the Saint-Philippe fuel station for the till; a crew of two splits the take 40 m down the road."
+     Comment "Crew job step note, one sentence."
+    }
+    CustomStringTableItem "{8EFC7980BBD50EAE}" {
+     Id "LF-Activity_CrewJob_Till_Title"
+     Target_en_us "Go to the fuel station till"
+     Comment "Crew job step title."
+    }
     CustomStringTableItem "{C0AC37FB6F996DDC}" {
      Id "LF-Activity_Crew_Name"
      Target_en_us "Found a crew"
@@ -289,6 +329,26 @@ StringTable {
      Target_en_us "Once a trade reaches level 10, choose its perk at the labor office."
      Comment "Activity pitch, one line."
     }
+    CustomStringTableItem "{1CC898A1C196D1AA}" {
+     Id "LF-Activity_PilotLicense_Instructor_Note"
+     Target_en_us "Ask the flight instructor at the airfield: fill in the written sheet, then fly the check flight."
+     Comment "Pilot license step note, one sentence."
+    }
+    CustomStringTableItem "{8EB20BBE726D2601}" {
+     Id "LF-Activity_PilotLicense_Instructor_Title"
+     Target_en_us "Find the flight instructor"
+     Comment "Pilot license step title."
+    }
+    CustomStringTableItem "{55ED1E2E17403D9B}" {
+     Id "LF-Activity_PilotLicense_Name"
+     Target_en_us "Get your pilot license"
+     Comment "Activity name."
+    }
+    CustomStringTableItem "{ED4CE3D5C1223C0C}" {
+     Id "LF-Activity_PilotLicense_Pitch"
+     Target_en_us "$750: a written sheet and a check flight with the instructor at the airfield."
+     Comment "Activity pitch, one line."
+    }
     CustomStringTableItem "{35FC580FEECB6912}" {
      Id "LF-Activity_Police_Clockin_Note"
      Target_en_us "Clock in at the desk; duty pay comes while you are on shift."
@@ -378,6 +438,26 @@ StringTable {
      Id "LF-Activity_Rumor_Yard_Title"
      Target_en_us "Find the fence"
      Comment "Rumor step title."
+    }
+    CustomStringTableItem "{EF117081CCB7853D}" {
+     Id "LF-Activity_SouthOutpost_Marcel_Note"
+     Target_en_us "Walk to the south outpost and ask Marcel what the boat brought."
+     Comment "South outpost step note, one sentence."
+    }
+    CustomStringTableItem "{10DE63941845CD23}" {
+     Id "LF-Activity_SouthOutpost_Marcel_Title"
+     Target_en_us "Find Marcel"
+     Comment "South outpost step title."
+    }
+    CustomStringTableItem "{3F67E76FD2FB60AC}" {
+     Id "LF-Activity_SouthOutpost_Name"
+     Target_en_us "Trade at the south outpost"
+     Comment "Activity name."
+    }
+    CustomStringTableItem "{723FCFC32BF74647}" {
+     Id "LF-Activity_SouthOutpost_Pitch"
+     Target_en_us "Smuggled goods from the boat, nothing above a pistol; ask Marcel."
+     Comment "Activity pitch, one line."
     }
     CustomStringTableItem "{EC45C29B22F1CF73}" {
      Id "LF-Activity_TruckCheck_Name"
