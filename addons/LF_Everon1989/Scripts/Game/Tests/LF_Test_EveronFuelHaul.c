@@ -2,8 +2,8 @@
 //! #3331 in game: under the Everon 1989 header (the pack leg of `tools\cli test`), the fuel overlay is listed
 //! and picked up by the core fuel config. It turns fuel stock on, names the depot's wholesale price, the
 //! delivery pay, the tanker (a vanilla civilian Ural tanker) and each station's cap and starting stock. A
-//! full haul's margin per hour, by this test's own arithmetic, sits in the civilian band under the duty pay
-//! (1.5 to 2.5 times below police, `tools\cli economy`) and above the garbage round's hour.
+//! full haul's margin per hour, by this test's own arithmetic, sits above the garbage round's hour and at or above
+//! the police duty row read from the activity table (police is the lowest rung, `tools\cli economy`).
 [LF_TestInfo(LF_TestTier.LOGIC, pack: true)]
 class LF_Test_EveronFuelHaul : LF_Test
 {
@@ -12,8 +12,6 @@ class LF_Test_EveronFuelHaul : LF_Test
 	//! Assumed minutes for one haul: load at the depot, drive, pump into the station, drive back. The
 	//! economy command's per-run minutes are assumptions too.
 	static const int HAUL_MINUTES = 60;
-	//! Police patrol pay per hour (`tools\cli economy` duty pay); civilian jobs sit 1.5 to 2.5 times below.
-	static const int POLICE_PER_HOUR = 900;
 	//! The garbage round's hour: about an hour of parcels (card #3326, `tools\cli economy` PARCEL).
 	static const int GARBAGE_PER_HOUR = 400;
 
@@ -78,6 +76,21 @@ class LF_Test_EveronFuelHaul : LF_Test
 		ctx.True(margin * 3 >= pay - 5 && margin * 3 <= pay + 5, "the margin is about a third of the pay");
 		ctx.True(perHour > GARBAGE_PER_HOUR, string.Format("a haul's margin per hour ($%1) beats the garbage round ($%2)", perHour, GARBAGE_PER_HOUR));
 		ctx.True(perHour * 10 <= GARBAGE_PER_HOUR * 12, string.Format("and only a little above it ($%1)", perHour));
-		ctx.True(perHour * 250 >= POLICE_PER_HOUR * 100 && perHour * 150 <= POLICE_PER_HOUR * 100, string.Format("the hour sits 1.5 to 2.5 times below the duty pay ($%1 of $%2)", perHour, POLICE_PER_HOUR));
+
+		// Police duty is the lowest rung of the pay ladder, so a haul out-earns it. The pay is read from the
+		// activity table (the F2 police row), never a copy of the number.
+		LF_ActivityTable.ResetStatics();
+		LF_ActivityConfig activities;
+		if (!RedProof())
+			activities = LF_ActivityTable.Get();
+
+		ctx.NotNull(activities, "the activity table loads");
+		if (!activities)
+			return;
+
+		LF_ActivityDef police = activities.Find("police");
+		ctx.NotNull(police, "the police duty row is listed");
+		if (police)
+			ctx.True(perHour >= police.m_iPayPerHour, string.Format("a haul's hour ($%1) is at or above police duty, the lowest rung ($%2)", perHour, police.m_iPayPerHour));
 	}
 }

@@ -321,6 +321,39 @@ class LF_Dialogue
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: ONE player hears the line `key` has in dialogue `dialogueId`, whatever their distance: a
+	//! voice on a radio, which has no body to stand near (the prison break's police radio, LF_PrisonBreakNotice).
+	//! `source` is the entity the sound plays from, the listener's own body; a dialogue with no hear range
+	//! is a radio and poses no face. \return True when the line was sent.
+	static bool AnnounceToPlayer(int playerId, IEntity source, string dialogueId, string key)
+	{
+		if (!Replication.IsServer() || !source)
+			return false;
+
+		LF_DialogueConfig config = ConfigById(dialogueId);
+		if (!config)
+		{
+			LF_Debug.Warn(FEATURE, string.Format("'%1' not said to player %2: no playable dialogue '%3'", key, playerId, dialogueId));
+			return false;
+		}
+
+		string lineId = LF_DialogueFlow.SpokenFor(config, key);
+		if (lineId == key)
+		{
+			LF_Debug.Warn(FEATURE, string.Format("'%1' not said to player %2: '%3' has no line voiced for that key", key, playerId, dialogueId));
+			return false;
+		}
+
+		SCR_PlayerController listener = SCR_PlayerController.Cast(GetGame().GetPlayerManager().GetPlayerController(playerId));
+		if (!listener)
+			return false;
+
+		LF_Debug.Info(FEATURE, string.Format("player %1 hears '%2/%3' on the radio", playerId, dialogueId, lineId));
+		listener.LF_DialogueHear(LF_NetworkUtils.GetRplId(source), LF_DialogueFlow.EntryFrom(dialogueId, lineId));
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: players standing near the NPC hear what it says to the talker.
 	protected static void Overhear(int talkerId, IEntity npc, LF_DialogueConfig config, string list)
 	{

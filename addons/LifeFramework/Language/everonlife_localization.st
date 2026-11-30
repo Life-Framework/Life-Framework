@@ -7273,6 +7273,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Tune to gang channel"
      Comment "Action on a carried gang radio: puts it on the gang band (#4221)."
     }
+    CustomStringTableItem "{BFD6A10F41ADB81F}" {
+     Id "LF-Garage_Aircraft"
+     Target_en_us "Garages do not keep helicopters. Fly it back to the hangar pad."
+     Comment "Town garage store refused: the vehicle is a hangar helicopter (#5384)."
+    }
     CustomStringTableItem "{3CEA2232FA244C93}" {
      Id "LF-Garage_Blue"
      Target_en_us "Blue"
@@ -8807,6 +8812,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-IdCard_VoidLabel"
      Target_en_us "STATUS"
      Comment "Identity card sheet, label of the line shown on a replaced card (#902)."
+    }
+    CustomStringTableItem "{E63D0346F75E0C48}" {
+     Id "LF-Impound_Aircraft"
+     Target_en_us "The impound does not take helicopters. Collect yours at the hangar."
+     Comment "Impound collect refused: the vehicle is a hangar helicopter (#5384)."
     }
     CustomStringTableItem "{1736103CC4077F8B}" {
      Id "LF-Impound_CannotAfford"
@@ -12151,6 +12161,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-NewspaperEdition_RewardsHeadline"
      Target_en_us "Rewards paid"
      Comment "Courier section headline."
+    }
+    CustomStringTableItem "{A5C3E91D7B4F2068}" {
+     Id "LF-NewspaperEdition_ShopsHeadline"
+     Target_en_us "Shops open to newcomers"
+     Comment "Courier first-edition section: shops a fresh player can use."
+    }
+    CustomStringTableItem "{E81B46A2D09C735F}" {
+     Id "LF-NewspaperEdition_ShopsLine"
+     Target_en_us "%2 in %1: no license needed."
+     Comment "Courier first-edition shop line. %1 town, %2 shop name."
+    }
+    CustomStringTableItem "{3F7D20B9C6E1A584}" {
+     Id "LF-NewspaperEdition_ShopsLineNoTown"
+     Target_en_us "%2: no license needed."
+     Comment "Courier first-edition shop line outside any town. %2 shop name."
     }
     CustomStringTableItem "{4DD4F07F0C812A8E}" {
      Id "LF-NewspaperEdition_Someone"

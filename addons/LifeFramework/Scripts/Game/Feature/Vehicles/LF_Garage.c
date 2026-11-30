@@ -551,6 +551,18 @@ class LF_Garage
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Why a town garage's Store refuses this vehicle as an aircraft, as a string key; empty when it does
+	//! not. A hangar helicopter (#5286) is kept at the hangar pad only (#5384). The hangar's own put-away
+	//! goes through LF_VehicleOwnership.Store and never asks this.
+	static string TownStoreAircraftKey(string vehicleId)
+	{
+		if (LF_VehicleOwnership.IsHangarVehicle(vehicleId))
+			return "#LF-Garage_Aircraft";
+
+		return "";
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static void StopAndEject(IEntity vehicle)
 	{
 		if (!vehicle)

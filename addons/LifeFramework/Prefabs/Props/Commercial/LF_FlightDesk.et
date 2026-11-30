@@ -1,0 +1,26 @@
+GenericEntity : "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et" {
+ ID "AE50950449244FAE"
+ components {
+  RplComponent "{C661A2A3E1697FBB}" {
+   Enabled 1
+  }
+  ActionsManagerComponent "{7FEBA4339DF878C2}" {
+   ActionContexts {
+    UserActionContext "{E4102AB7AA7F6924}" {
+     ContextName "LF_FlightDesk"
+     Position PointInfo "{66C90E6E6729D4B6}" {
+      Offset 0 1.05 0
+     }
+     Radius 1.8
+    }
+   }
+   additionalActions {
+    LF_FlightCheckDeskAction "{097870D0097FADAA}" {
+     ParentContextList {
+      "LF_FlightDesk"
+     }
+    }
+   }
+  }
+ }
+}

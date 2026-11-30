@@ -80,5 +80,8 @@ class LF_PrisonBreakContactAction : ScriptedUserAction
 		}
 
 		LF_Utils.NotifyEntity(pUserEntity, line, "#LF-PrisonBreak_Contact", 8.0, arg);
+
+		// The contact says it aloud too, in his recorded voice, when the pack names his dialogue (LF_PrisonBreakConfig.m_sContactDialogue).
+		LF_PrisonBreakContact.Say(pOwnerEntity, line);
 	}
 }

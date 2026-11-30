@@ -118,7 +118,7 @@ GenericEntity Fit_saint_philippe_carlot_garage {
   LF_VehicleSpawnPointComponent "{C3E2E6F2E56F3E66}" {
    m_sShopId "roadmap-garage"
    m_vOffset 3 0 14.5
-   m_iSlots 2
+   m_iSlots 1
    m_vSlotStep 5 0 0
    m_vAngles 0 0 0
   }
@@ -198,7 +198,7 @@ GenericEntity Fit_saint_philippe_carlot_impound_desk {
   LF_VehicleSpawnPointComponent "{853E602F9A3F24EC}" {
    m_sShopId "roadmap-impound"
    m_vOffset 9 0 14.5
-   m_iSlots 2
+   m_iSlots 1
    m_vSlotStep 5 0 0
    m_vAngles 0 0 0
   }

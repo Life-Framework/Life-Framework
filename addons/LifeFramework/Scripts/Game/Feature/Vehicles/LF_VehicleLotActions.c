@@ -224,6 +224,15 @@ class LF_VehicleStoreAction : ScriptedUserAction
 			return;
 		}
 
+		// A hangar helicopter is kept at the hangar pad only (#5384): say so, in words.
+		string aircraftKey = LF_Garage.TownStoreAircraftKey(vehicleId);
+		if (!aircraftKey.IsEmpty())
+		{
+			LF_Debug.Warn("Vehicle", string.Format("store refused: %1 is a hangar helicopter, a town garage does not keep it", vehicleId));
+			LF_NotificationManagerComponent.NotifyPlayer(PlayerId(pUserEntity), "#EL-Vehicle_Store", aircraftKey, 4.0, LF_ENotificationType.WARNING);
+			return;
+		}
+
 		IEntity vehicle = LF_VehicleOwnership.GetVehicle(vehicleId);
 		if (!vehicle || !LF_VehicleGarageComponent.SharesGarage(garage.GetOwner().GetOrigin(), pUserEntity.GetOrigin(), vehicle.GetOrigin()))
 		{
@@ -263,7 +272,12 @@ class LF_VehicleStoreAction : ScriptedUserAction
 	//! The garage counter stores the owner's car parked at the garage.
 	protected string PickVehicleId(string uid, LF_VehicleGarageComponent garage, IEntity actionOwner, IEntity user)
 	{
-		return LF_VehicleOwnership.OwnedVehicleNear(uid, garage.GetOwner().GetOrigin(), LF_GarageConfig.GarageRadius());
+		// The owner's car first: a helicopter landed beside the counter must not shadow it (#5384).
+		string carId = LF_VehicleOwnership.OwnedVehicleNear(uid, garage.GetOwner().GetOrigin(), LF_GarageConfig.GarageRadius());
+		if (!carId.IsEmpty())
+			return carId;
+
+		return LF_VehicleOwnership.OwnedVehicleNear(uid, garage.GetOwner().GetOrigin(), LF_GarageConfig.GarageRadius(), true);
 	}
 
 	//------------------------------------------------------------------------------------------------

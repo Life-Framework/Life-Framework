@@ -543,13 +543,32 @@ class LF_VehicleOwnership
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static string LatestImpounded(string ownerUid)
+	//! A helicopter owned through the hangar (#5286): its shop id is the hangar's lot id. It is kept, taken
+	//! out and recovered at the hangar pad only; no town garage or car impound handles it (#5384).
+	static bool IsHangarRecord(LF_VehicleRecord record)
+	{
+		return record && record.m_sShopId == LF_HangarPad.DEFAULT_LOT_ID;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool IsHangarVehicle(string vehicleId)
+	{
+		return IsHangarRecord(Records().Get(vehicleId));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The owner's latest impounded car. A hangar helicopter is never one: the car impound does not hand
+	//! it out (the hangar does, with includeHangar) (#5384).
+	static string LatestImpounded(string ownerUid, bool includeHangar = false)
 	{
 		for (int i = Order().Count() - 1; i >= 0; i--)
 		{
 			string vehicleId = Order().Get(i);
 			LF_VehicleRecord record = Records().Get(vehicleId);
 			if (!record || record.m_sOwnerUid != ownerUid)
+				continue;
+
+			if (!includeHangar && IsHangarRecord(record))
 				continue;
 
 			if (IsImpounded(vehicleId))
@@ -578,13 +597,16 @@ class LF_VehicleOwnership
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static array<ref LF_VehicleRecord> ImpoundedFor(string ownerUid)
+	static array<ref LF_VehicleRecord> ImpoundedFor(string ownerUid, bool includeHangar = false)
 	{
 		array<ref LF_VehicleRecord> found = new array<ref LF_VehicleRecord>();
 		foreach (string vehicleId : Order())
 		{
 			LF_VehicleRecord record = Records().Get(vehicleId);
 			if (!record || record.m_sOwnerUid != ownerUid)
+				continue;
+
+			if (!includeHangar && IsHangarRecord(record))
 				continue;
 
 			if (IsImpounded(vehicleId))
@@ -597,13 +619,16 @@ class LF_VehicleOwnership
 	//------------------------------------------------------------------------------------------------
 	//! The owner's live, unstored vehicle within radius of a point (the garage the owner stands at).
 	//! \return The vehicle id, or empty when none of the owner's vehicles is there.
-	static string OwnedVehicleNear(string ownerUid, vector point, float radius)
+	static string OwnedVehicleNear(string ownerUid, vector point, float radius, bool includeHangar = false)
 	{
 		for (int i = Order().Count() - 1; i >= 0; i--)
 		{
 			string vehicleId = Order().Get(i);
 			LF_VehicleRecord record = Records().Get(vehicleId);
 			if (!record || record.m_bStored || record.m_sOwnerUid != ownerUid)
+				continue;
+
+			if (!includeHangar && IsHangarRecord(record))
 				continue;
 
 			IEntity vehicle = GetVehicle(vehicleId);
@@ -641,6 +666,13 @@ class LF_VehicleOwnership
 		if (!IsImpounded(vehicleId))
 		{
 			LF_Debug.Info("Vehicle", string.Format("impound collect refused: %1 is not at the impound lot", vehicleId));
+			return false;
+		}
+
+		if (IsHangarRecord(record))
+		{
+			reasonKey = "#LF-Impound_Aircraft";
+			LF_Debug.Info("Vehicle", string.Format("impound collect refused: %1 is a hangar helicopter, the hangar hands it out", vehicleId));
 			return false;
 		}
 
@@ -1295,7 +1327,10 @@ class LF_VehicleOwnership
 			return false;
 		}
 
-		if (!record.m_bStored)
+		// A hangar helicopter left out at a restart has no entity and is not stored: its own hangar
+		// (pad id = its lot id) puts it back on the pad, free (#5384). No other pad does.
+		bool fromHangarYard = !record.m_bStored && padId == record.m_sShopId && IsHangarRecord(record) && IsImpounded(vehicleId);
+		if (!record.m_bStored && !fromHangarYard)
 		{
 			LF_Debug.Log("Vehicle", "retrieve rejected: vehicle is not stored");
 			return false;
@@ -1467,7 +1502,7 @@ class LF_VehicleOwnership
 				continue;
 
 			// #5286: a helicopter kept at the hangar is the hangar's to hand out, never a town garage's.
-			if (stored && record.m_sShopId == LF_HangarPad.DEFAULT_LOT_ID)
+			if (stored && IsHangarRecord(record))
 				continue;
 
 			return vehicleId;
