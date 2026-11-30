@@ -96,7 +96,8 @@ modded class SCR_ChimeraCharacter
 		if (waitedMs >= LF_HARNESS_STREAM_WAIT_MS)
 		{
 			LF_Debug.Warn("AgentHarness", string.Format("stand: %1 did not stream in to this client within %2 ms", entityName, LF_HARNESS_STREAM_WAIT_MS));
-			LF_AgentHarness.Reply(commandId, "error", "target_not_streamed");
+			// The body was teleported before the wait: the reply must not read as "did not move" (#5578).
+			LF_AgentHarness.Reply(commandId, "error", "target_not_streamed (the body already moved to the spot; wait and ask again)");
 			return;
 		}
 
