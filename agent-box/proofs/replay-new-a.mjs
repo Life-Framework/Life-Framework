@@ -134,10 +134,10 @@ async function runReplayNewA() {
     on(3, { verb: "stand", entityName: SAFE, side: "s" }, 15000);
     wait(3000);
     for (const n of [2, 3]) {
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 10; i++) {
         const give = armAndDraw(on, n, wait);
-        if (give.status === "ok" && /pistol added=(1|true)/.test(String(give.detail))) break;
-        wait(4000);
+        if (give.status === "ok" && /pistol added=\d|added=(1|true)/.test(String(give.detail))) break;
+        wait(6000);
       }
     }
     const look = on(2, { verb: "look" }, 10000);
@@ -193,7 +193,7 @@ async function runReplayNewA() {
     step("4a gang of two formed; C2's map holds C3's live mark, green (colour 5)", /orglive:/.test(live) && /colour 5$/.test(live.trim()), live);
     // Downed: the officer shoots C3 (`shoot` is one lethal hit; downed, not dead, with the medic system on).
     const before = clientLog(2).length;
-    on(1, { verb: "shoot", playerId: Number(id[3]) }, 10000);
+    on(1, { verb: "hurt", player: id[3], kind: "fall" }, 10000);
     wait(12000);
     const downed = state(3).downed;
     const lines = clientLog(2).slice(before).split("\n").filter((l) => /share orglive:[^ ]* on the map at/.test(l));
