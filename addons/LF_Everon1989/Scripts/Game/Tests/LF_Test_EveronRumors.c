@@ -14,8 +14,8 @@ class LF_Test_EveronRumors : LF_Test
 	static const string CHARACTER = "ev-rumor-char";
 	//! The bar Old Pascal drinks at (the barkeeper of Levie); the rumor only points there, Pascal himself is BB-3.
 	static const string BAR_PLACE = "levie.pub";
-	//! The informant's line about the two hidden leaf clearings; its row waits for a town-draft card to register the places.
-	static const string PARKED_CLEARINGS = "#LF-Dialogue_RumorsInformant_InfClearings";
+	//! The informant's row about the hidden leaf clearings points at the first one (#5244; the line says two, a row holds one place).
+	static const string CLEARING_PLACE = "leaf-clearing-1.plot";
 	//! The south outpost registers as kind outpost, id south; the airfield school's desk is airfield.desk.
 	static const string OUTPOST_PLACE = "south";
 	static const string AIRFIELD_PLACE = "airfield.desk";
@@ -33,7 +33,7 @@ class LF_Test_EveronRumors : LF_Test
 		ids.InsertAll({
 			"stillbarn.1", "chopyard.yard", "saint-philippe.fence", "ne-compound.truckyard",
 			"farmcompound.compound", "hilltopmast.a", "scrapyard.recycler", "saint-philippe-dock.warehouse",
-				BAR_PLACE
+				BAR_PLACE, CLEARING_PLACE
 		});
 	}
 
@@ -85,6 +85,35 @@ class LF_Test_EveronRumors : LF_Test
 		ctx.EqualStr(place, row.m_sPlaceId, id + ": points at its place");
 		ctx.True(row.m_bCrime, id + ": is a crime row");
 		ctx.True(row.m_aGivers && row.m_aGivers.Count() == 1 && row.m_aGivers[0] == "bar", id + ": is told by bar staff only");
+		LF_DialogueLine line;
+		ctx.True(lineByKey.Find(row.m_sLineKey, line) && line, id + ": its line is recorded");
+		ctx.True(HasText(row.m_sLineKey), id + ": its line key translates");
+		string caption = Plain(WidgetManager.Translate(row.m_sLineKey));
+		foreach (string word : french)
+			ctx.False(caption.Contains(" " + word + " "), id + ": no French word (" + word + ")");
+
+		foreach (string fact : hidden)
+			ctx.False(caption.Contains(" " + fact + " "), id + ": prints no hidden fact (" + fact + ")");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One live informant row: a crime row told by the informant only, its line recorded, US English and free of hidden facts.
+	protected static void CheckInformant(LF_TestContext ctx, LF_RumorsConfig config, string id, string place, map<string, ref LF_DialogueLine> lineByKey, array<string> french, array<string> hidden)
+	{
+		LF_RumorDef row;
+		foreach (LF_RumorDef def : config.m_aRumors)
+		{
+			if (def && def.m_sId == id)
+				row = def;
+		}
+
+		ctx.NotNull(row, id + ": the pack has the row");
+		if (!row)
+			return;
+
+		ctx.EqualStr(place, row.m_sPlaceId, id + ": points at its place");
+		ctx.True(row.m_bCrime, id + ": is a crime row");
+		ctx.True(row.m_aGivers && row.m_aGivers.Count() == 1 && row.m_aGivers[0] == "informant", id + ": is told by the informant only");
 		LF_DialogueLine line;
 		ctx.True(lineByKey.Find(row.m_sLineKey, line) && line, id + ": its line is recorded");
 		ctx.True(HasText(row.m_sLineKey), id + ": its line key translates");
@@ -310,18 +339,12 @@ class LF_Test_EveronRumors : LF_Test
 		CheckLead(ctx, config, "bar_backroom", "stillbarn.1", lineByKey, french, hidden);
 		CheckLead(ctx, config, "bar_pascal", BAR_PLACE, lineByKey, french, hidden);
 
-		// #5244 (IN-3b): the south outpost (the bar) and the airfield school (Colin).
+		// #5244 (IN-3b): the south outpost (the bar), the airfield school (Colin) and the leaf clearings (the informant).
 		CheckRow(ctx, config, "bar_south", OUTPOST_PLACE, "bar", lineByKey, french);
 		CheckRow(ctx, config, "colin_airfield", AIRFIELD_PLACE, "gossip", lineByKey, french);
 
-		// The leaf clearings register no place yet (an island layer change is a town-draft card); the informant's line
-		// is voiced and keyed, so it still has to translate in US English until its row lands.
-		LF_DialogueLine parkedLine;
-		ctx.True(lineByKey.Find(PARKED_CLEARINGS, parkedLine) && parkedLine, PARKED_CLEARINGS + ": the parked line is recorded");
-		ctx.True(HasText(PARKED_CLEARINGS), PARKED_CLEARINGS + ": the parked line has its caption");
-		string parkedCaption = Plain(WidgetManager.Translate(PARKED_CLEARINGS));
-		foreach (string word : french)
-			ctx.False(parkedCaption.Contains(" " + word + " "), PARKED_CLEARINGS + ": no French word (" + word + ")");
+		// The leaf clearings register hidden places (kind LeafClearing); the informant tells of them.
+		CheckInformant(ctx, config, "inf_clearings", CLEARING_PLACE, lineByKey, french, hidden);
 
 		// The pool applies the crime rule to the pack's rows (N32).
 		LF_MapKnown.ResetStatics();
@@ -348,6 +371,7 @@ class LF_Test_EveronRumors : LF_Test
 
 		offers = LF_RumorPool.Offers(CHARACTER, "informant", LF_ResidentMemory.TIER_FRIENDLY, state);
 		ctx.True(Offered(offers, "inf_trucks"), "the informant tells a friendly player the truck yard");
+		ctx.True(Offered(offers, "inf_clearings"), "the informant tells a friendly player of the clearings");
 		offers = LF_RumorPool.Offers(CHARACTER, "informant", LF_ResidentMemory.TIER_WARY, state);
 		ctx.True(offers.Count() == 0, "the informant tells a wary player nothing");
 

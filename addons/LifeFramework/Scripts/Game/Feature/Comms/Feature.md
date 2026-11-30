@@ -96,3 +96,7 @@ the lines are powered off with new idle keys, or the handsets are deleted wherev
 
 Settings: `LF_PhoneConfig` (`Configs/Comms/LF_Phone.conf`). Never call
 `RadioManagerEntity.GetTransceiversInRange`: it crashed the dedicated server in the spike.
+
+## Gang radio relay (#5322)
+
+`LF_GangRadioRelay` doubles the range of a gang radio on the band while the gang holds a hideout whose perk is `RADIO_RELAY`; see `docs/features/gang-radio.md`.
