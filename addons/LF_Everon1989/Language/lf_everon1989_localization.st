@@ -524,6 +524,21 @@ StringTable {
      Target_en_us "Harbor crates"
      Comment "Contract tracker title (#2709): the harbour master's early crates run (LF-ContractTracker_Title_<contractId>)."
     }
+    CustomStringTableItem "{5221C0DE00000003}" {
+     Id "LF-CrewRob_ClerkGone"
+     Target_en_us "They're gone, call the gendarmes!"
+     Comment "Everon pack crew job (#5221): the attendant once the crew has left. Voiced in the crew_fuel_attendant dialogue."
+    }
+    CustomStringTableItem "{5221C0DE00000001}" {
+     Id "LF-CrewRob_ClerkOkay"
+     Target_en_us "Okay, okay, take it!"
+     Comment "Everon pack crew job (#5221): the fuel station attendant gives in at the till. Voiced in the crew_fuel_attendant dialogue."
+    }
+    CustomStringTableItem "{5221C0DE00000002}" {
+     Id "LF-CrewRob_ClerkRegister"
+     Target_en_us "The register's open, don't shoot!"
+     Comment "Everon pack crew job (#5221): the attendant opens the register. Voiced in the crew_fuel_attendant dialogue."
+    }
     CustomStringTableItem "{1412E8B443AD45C9}" {
      Id "LF-CrewRob_HandsUp"
      Target_en_us "Hands where I can see them!"
@@ -1008,6 +1023,31 @@ StringTable {
      Id "LF-Dialogue_CoalYardClerk_SayHow"
      Target_en_us "How much will you take?"
      Comment "Dialogue reply the player can pick when talking to the coal_yard_clerk NPC."
+    }
+    CustomStringTableItem "{86D6BB1D7545C9AD}" {
+     Id "LF-Dialogue_CrewFuelAttendant_Gone"
+     Target_en_us "They're gone, call the gendarmes!"
+     Comment "Dialogue caption, spoken by the crew_fuel_attendant NPC (voiced; tools/assets/dialogue/crew_fuel_attendant). Changing it needs: tools\\cli asset dialogue crew_fuel_attendant"
+    }
+    CustomStringTableItem "{62C420C69B006E4A}" {
+     Id "LF-Dialogue_CrewFuelAttendant_HandsUp"
+     Target_en_us "Hands where I can see them!"
+     Comment "Dialogue caption, spoken by the crew_fuel_attendant NPC (voiced; tools/assets/dialogue/crew_fuel_attendant). Changing it needs: tools\\cli asset dialogue crew_fuel_attendant"
+    }
+    CustomStringTableItem "{5221C0DE00000004}" {
+     Id "LF-Dialogue_CrewFuelAttendant_Name"
+     Target_en_us "The attendant"
+     Comment "Speaker name of the fuel station attendant's crew job lines (#5221)."
+    }
+    CustomStringTableItem "{D1CD6493AD8BDB26}" {
+     Id "LF-Dialogue_CrewFuelAttendant_Okay"
+     Target_en_us "Okay, okay, take it!"
+     Comment "Dialogue caption, spoken by the crew_fuel_attendant NPC (voiced; tools/assets/dialogue/crew_fuel_attendant). Changing it needs: tools\\cli asset dialogue crew_fuel_attendant"
+    }
+    CustomStringTableItem "{2204F7F1C657D133}" {
+     Id "LF-Dialogue_CrewFuelAttendant_Register"
+     Target_en_us "The register's open, don't shoot!"
+     Comment "Dialogue caption, spoken by the crew_fuel_attendant NPC (voiced; tools/assets/dialogue/crew_fuel_attendant). Changing it needs: tools\\cli asset dialogue crew_fuel_attendant"
     }
     CustomStringTableItem "{7D9807E24C9AA3E9}" {
      Id "LF-Dialogue_DeskSergeant_Booking"
