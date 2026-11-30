@@ -8,7 +8,9 @@ import { perksReport } from "../lib/economy-perks.mjs";
 import { buildExport, renderExport } from "../lib/economy-export.mjs";
 import { airReport } from "../lib/economy-air.mjs";
 import { supplyReport } from "../lib/economy-supply.mjs";
-import { crimeReport } from "../lib/economy-crime.mjs";
+import { crimeReport, readCrimeReadings } from "../lib/economy-crime.mjs";
+import { CARTON_PREFAB, TOBACCO_CARTONS_PER_HOUR, TOBACCO_SESSION_HOURS } from "../lib/economy-crime-tobacco.mjs";
+import { limitsReport } from "../lib/economy-limits.mjs";
 
 export const help = "economy [--mission LF_Everon1989] [--run-minutes parcel=6,fuel=8,taxi=10] [--taxi-metres 2000] [--wholesale-carry] [--hours 1,2,4,6] [--root <dir>] [--json]   what a newcomer earns and can buy by hour 1, 2, 4 and 6 (core + pack overlays + server/flagship/config.json): rank duty pay with each rank's shift, bonus cap and rung (the 0.3.0 pay ladder, #4178), taxi fares, contracts, licence fees, and flags for loops, empty fish and zero pay; the lumber loops (#3270) and the mining chains (#3240) with steady and first-hour $/h and a flag for a loop under the Cadet shift, then each chain with full perks (WK-W11_2: double yield and good word) beside the novice line, flagged under its rung or past crime (--wholesale-carry keeps the wholesale curve between hours); the smelting ladder (#4861, #4869): iron by pickup at each smelter step level, flagged past its rung";
 
@@ -77,12 +79,22 @@ export async function main(args = []) {
   // The crime table (#4715, CN-6 #5224): its band and rung flags join the flags.
   report.crime = crimeReport(opt.root);
   report.flags.push(...report.crime.flags);
+  // The limits section (#5211): the store safe, boat crate, goods crates, and the daily caps of the supply run, the
+  // carton market and the hideout rent that bound the $/h lines above.
+  report.limits = limitsReport(opt.root, report, {
+    cutPct: readCrimeReadings(opt.root).cutPct,
+    cartonGuid: CARTON_PREFAB,
+    tobaccoRunCartons: TOBACCO_CARTONS_PER_HOUR * TOBACCO_SESSION_HOURS,
+  });
+  report.flags.push(...report.limits.flags);
   if (opt.json) console.log(JSON.stringify(report, null, 2));
   else {
     // The duty rungs print right after the duty pay lines, before the purchases; the full-perks lines follow the chains.
     const lines = renderReport(report);
     const at = lines.findIndex((l) => l.startsWith("cheapest purchase:"));
-    lines.splice(at < 0 ? lines.length : at, 0, ...dutyReport(report, opt.root).lines);
+    // The duty rungs block below already prints every rank's shift, cap and most; drop the section's copy (#5211).
+    const dutyLines = dutyReport(report, opt.root).lines.filter((l) => !/^ {2}(police|medic) \S+ .*\/h shift, bonus cap/.test(l));
+    lines.splice(at < 0 ? lines.length : at, 0, ...dutyLines);
     lines.splice(at < 0 ? lines.length : at, 0, ...ladder.lines);
     const flagsAt = lines.findIndex((l) => /^flags?\b/i.test(l));
     lines.splice(flagsAt < 0 ? lines.length : flagsAt, 0, ...perks.lines);
@@ -98,6 +110,9 @@ export async function main(args = []) {
     // The crime table follows the supply run, before the flags.
     const crimeAt = lines.findIndex((l) => /^flags?\b/i.test(l));
     lines.splice(crimeAt < 0 ? lines.length : crimeAt, 0, ...report.crime.lines);
+    // The limits section follows the crime table, before the flags.
+    const limitsAt = lines.findIndex((l) => /^flags?\b/i.test(l));
+    lines.splice(limitsAt < 0 ? lines.length : limitsAt, 0, ...report.limits.lines);
     for (const line of lines) console.log(line);
   }
   return 0;

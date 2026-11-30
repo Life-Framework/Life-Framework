@@ -15,9 +15,9 @@ import { LADDER } from "./economy-lumber.mjs";
 export const FINE_RATE_PER_HOUR = LADDER.entry.max;
 
 /** Which duty role each outcome bonus belongs to (the enum in LF_DutyBonus.c). Unknown kinds print as "?". */
-const BONUS_ROLE = { CALL_RESOLVED: "police", BOOKING: "police", STOLEN_CAR: "police", REVIVE: "medic", PATIENT_DELIVERED: "medic" };
+const BONUS_ROLE = { CALL_RESOLVED: "police", BOOKING: "police", STOLEN_CAR: "police", PRISON_RECAPTURE: "police", REVIVE: "medic", PATIENT_DELIVERED: "medic" };
 const BONUS_LABEL = {
-  CALL_RESOLVED: "call resolved", BOOKING: "suspect booked", STOLEN_CAR: "stolen car recovered",
+  CALL_RESOLVED: "call resolved", BOOKING: "suspect booked", STOLEN_CAR: "stolen car recovered", PRISON_RECAPTURE: "escapee recaptured (D3)",
   REVIVE: "player revived", PATIENT_DELIVERED: "patient delivered",
 };
 
