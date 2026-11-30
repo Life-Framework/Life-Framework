@@ -1,0 +1,46 @@
+GenericEntity {
+ ID "18DC2926DF4656C8"
+ components {
+  MeshObject "{D6DAFC4CD448F549}" {
+   Object "{4CD9B977F230E7DF}Assets/Props/Furniture/Safe_01/Safe_01.xob"
+  }
+  RigidBody "{D740FB66ECFBB5DD}" {
+   Mass 10
+   ModelGeometry 1
+   Static 1
+  }
+  ActionsManagerComponent "{B2DC4749D4BD1D1B}" {
+   ActionContexts {
+    UserActionContext "{16A69AF249D9E827}" {
+     ContextName "default"
+     Position PointInfo "{884B1D37E0A39BB3}" {
+      Offset 0 0.5 0
+     }
+     Radius 2
+    }
+   }
+   additionalActions {
+    LF_CrewRobSafeStartAction "{01BD410C9FEFFAB5}" {
+     ParentContextList {
+      "default"
+     }
+     m_iMinPoliceOnDuty 1
+     m_fCooldownSeconds 2700
+    }
+    LF_CrewRobSafeHoldAction "{5C2E7A90B13D4F68}" {
+     ParentContextList {
+      "default"
+     }
+    }
+    LF_CrewRobSafeTakeAction "{A47F1D3E8C625B09}" {
+     ParentContextList {
+      "default"
+     }
+    }
+   }
+  }
+  RplComponent "{3E91C5A7D20B8F46}" {
+   Enabled 1
+  }
+ }
+}
