@@ -2,17 +2,26 @@
 // crime). Each crime line's expected clean $/h (gross after the pack's wash cut, less fail share and inputs) must sit in
 // its band from the plan, and a line under the civilian rung it sits above is flagged. Fixtures are fed by hand; the
 // pack's wash cut (35) and moonshine buyer price (80) are read from the real configs.
-// inputs: tools/lib/economy-crime.mjs, tools/lib/economy-perks.mjs (RUNGS),
+// inputs: tools/lib/economy-crime.mjs, tools/lib/economy-crime-bank.mjs, tools/lib/economy-perks.mjs (RUNGS),
+//         addons/LifeFramework/Configs/Crime/LF_SafeTypes.conf, addons/LF_Everon1989/Configs/Crime/LF_SafeTypes_Everon1989.conf,
+//         addons/LF_Everon1989/Configs/Crime/LF_HeistBank_Everon1989.conf,
 //         addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf
 // red-proof: written first, before tools/lib/economy-crime.mjs existed; the run failed at the import with
 // "Cannot find module .../economy-crime.mjs", so no expectation below could pass. Section 9 (the command prints the table)
 // was added on the unwired command: it failed "tools\cli economy prints the crime header", "...the Fuel crew till (rung 1b)
 // line", "...every crime line" and "--json carries the crime rows"; with the wiring it prints "economy-crime-selftest: OK".
+// Sections 8b and 8c (the bank vault, #5336) ran against the pack before its bank_room row: FAIL "the planned run puts every
+// line in band (got bank=-197)", "the planned run flags nothing (got crime-band:bank,crime-rung:bank,crime-ladder:bank)", "the real pack's bank_room
+// is one $15,000 bag (got 1 x 500)", "the real vault row holds the heist's 2 police and 10800 s", "the real bank reads
+// $1,334, over the crew till (got -197)", "the real pack raises no bank gate flag (got crime-bank-gates:police,
+// crime-bank-gates:cooldown)" and "...prints the bank vault line at $1,334"; green with the row. (The police gate was
+// later dropped from the vault after review: the staff door holds it.)
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CRIME_LINES, cleanPerHour, crimeSection, plannedInputs, readCrimeReadings } from "../lib/economy-crime.mjs";
 import { CREW_ROB_CONF, CREW_TILL_PREFAB, crewTillGross, crewTillInput } from "../lib/economy-crime-till.mjs";
+import { bankFailShare, bankGateFlags, bankGross, bankInput, layeredBankRow } from "../lib/economy-crime-bank.mjs";
 import { main as economyMain } from "../commands/economy.mjs";
 import { scratchDir } from "../lib/scratch.mjs";
 
@@ -26,7 +35,7 @@ expect(cleanPerHour({ gross: 1000, failShare: 0.1, cost: 100 }, 35) === 485, `a 
 
 // 2. Every plan line is in the table with its band, and the civilian rung it sits above.
 const ids = CRIME_LINES.map((l) => l.id).join(",");
-expect(ids === "moonshine,chop-shop,run,till,crew-till,crew,gang", `seven crime lines in plan order (got ${ids})`);
+expect(ids === "moonshine,chop-shop,run,till,crew-till,bank,crew,gang", `eight crime lines in plan order (got ${ids})`);
 expect(CRIME_LINES.find((l) => l.id === "moonshine")?.band.join("-") === "500-650", "moonshine band is $500 to $650");
 expect(CRIME_LINES.find((l) => l.id === "crew")?.rung === "master", "the crew evening sits on the master rung");
 
@@ -37,11 +46,12 @@ const inBand = {
   run: { gross: 1900, failShare: 0.15, cost: 250 }, // 800
   till: { gross: 1900, failShare: 0.2, cost: 200 }, // 788
   "crew-till": { gross: 2400, failShare: 0.3, cost: 150 }, // 942
+  bank: { gross: 3750, failShare: 0.35, cost: 250 }, // 3750 x 0.65 x 0.65 - 250 = 1334
   crew: { gross: 3000, failShare: 0.25, cost: 400 }, // 1062
   gang: { gross: 2800, failShare: 0.3, cost: 300 }, // 974
 };
 const ok = crimeSection({ cutPct: 35, inputs: inBand });
-expect(ok.rows.length === 7, `seven rows (got ${ok.rows.length})`);
+expect(ok.rows.length === 8, `eight rows (got ${ok.rows.length})`);
 expect(ok.rows.every((r) => r.inBand), `every fixture line is inside its band (got ${ok.rows.filter((r) => !r.inBand).map((r) => r.id).join(",")})`);
 expect(ok.rows.find((r) => r.id === "moonshine")?.clean === 533, `moonshine reads $533 (got ${ok.rows.find((r) => r.id === "moonshine")?.clean})`);
 expect(ok.flags.length === 0, `no flag when every line clears its rung (got ${ok.flags.map((f) => f.id).join(",")})`);
@@ -102,6 +112,46 @@ expect(crimeSection({ cutPct: 35, inputs: plannedInputs({ cutPct: 35 }) }).rows.
 expect(real.takeCap === 1800 && real.minCrew === 2 && real.cooldownSeconds === 2700, `the real pack reads cap 1800, crew 2, cooldown 2700 (got ${real.takeCap}, ${real.minCrew}, ${real.cooldownSeconds})`);
 expect(planned.rows.find((r) => r.id === "crew-till")?.clean === 942, `the real pack's crew till reads $942 (got ${planned.rows.find((r) => r.id === "crew-till")?.clean})`);
 
+// 8b. The bank vault (#5336): one placed bag's haul split by a crew of 4 over the job hour, a lost-run share that grows
+//     with the police the job needs, and the vault row's gates held to the heist's. Fixtures: the layered row reader, the
+//     band, the ladder over the crew till and the gate flags.
+const core = `LF_SafeTypeConfig {\n m_aTypes {\n  LF_SafeTypeRow "{A}" {\n   m_sId "bank_room"\n   m_sAlarmKind "bank"\n  }\n }\n}\n`;
+const packRow = (fields) => `LF_SafeTypeConfig {\n m_aTypes {\n  LF_SafeTypeRow "{B}" {\n   m_sId "store_box"\n   m_iCashPerBag 120\n  }\n  LF_SafeTypeRow "{C}" {\n   m_sId "bank_room"\n${fields}  }\n }\n}\n`;
+const coreOnly = layeredBankRow(core, "");
+expect(coreOnly?.bagCount === 1 && coreOnly.cashPerBag === 500 && coreOnly.cooldownSeconds === 60 && coreOnly.minPolice === 0, `a core bank_room row with no pack row loads the row defaults: 1 bag, $500, 60 s, 0 police (got ${JSON.stringify(coreOnly)})`);
+const patched = layeredBankRow(core, packRow("   m_iCashPerBag 9000\n"));
+expect(patched?.cashPerBag === 9000 && patched.bagCount === 1 && patched.cooldownSeconds === 60, `a pack row patches only the fields it sets (got ${JSON.stringify(patched)})`);
+expect(layeredBankRow(core, packRow(""))?.cashPerBag === 500, "the store_box row's cash is never read as the bank's");
+expect(bankFailShare(2) === 0.35 && bankFailShare(0) === 0.25, `two officers on duty lose 35% of bank jobs, none 25% (got ${bankFailShare(2)}, ${bankFailShare(0)})`);
+expect(bankGross({ cashPerBag: 15000 }) === 3750 && bankGross({ cashPerBag: 15000, crew: 3 }) === 5000, "a $15,000 bag is $3,750 a head for 4, $5,000 for 3");
+const bankRow = (r) => {
+  const section = crimeSection({ cutPct: 35, inputs: { ...inBand, bank: bankInput(r) } });
+  return { section, row: section.rows.find((x) => x.id === "bank") };
+};
+const gates = { bankBagCount: 1, bankVaultPolice: 0, bankVaultCooldown: 10800, bankHeistPolice: 2, bankHeistCooldown: 10800 };
+const oldBank = bankRow({ ...gates, bankCashPerBag: 500 });
+expect(oldBank.row?.clean < 0, `the old $500 bag loses money a head (got ${oldBank.row?.clean})`);
+expect(oldBank.section.flags.some((f) => f.id === "crime-band:bank") && oldBank.section.flags.some((f) => f.id === "crime-ladder:bank"), `the old $500 bag is flagged out of band and under the crew till (got ${oldBank.section.flags.map((f) => f.id).join(",")})`);
+const newBank = bankRow({ ...gates, bankCashPerBag: 15000 });
+expect(newBank.row?.clean === 1334 && newBank.row.inBand, `a $15,000 bag clears $1,334 a head of 4, in band (got ${newBank.row?.clean})`);
+expect(newBank.section.flags.length === 0, `a $15,000 bag flags nothing (got ${newBank.section.flags.map((f) => f.id).join(",")})`);
+const nearTill = bankRow({ ...gates, bankCashPerBag: 11000 }); // 2750 x 0.4225 - 250 = 912, under the crew till's 942
+expect(nearTill.section.flags.some((f) => f.id === "crime-ladder:bank") && nearTill.section.flags.some((f) => f.id === "crime-band:bank"), `a bag that drifts back under the crew till is flagged (got ${nearTill.section.flags.map((f) => f.id).join(",")})`);
+const tooRich = bankRow({ ...gates, bankCashPerBag: 30000 }); // 7500 x 0.4225 - 250 = 2919
+expect(tooRich.section.flags.some((f) => f.id === "crime-band:bank"), `a bag over the band top is flagged (got ${tooRich.row?.clean})`);
+expect(bankGateFlags({ ...gates, bankCashPerBag: 15000 }).length === 0, "a vault that refills with the heist's cooldown flags nothing (police stay on the staff door)");
+const loose = bankGateFlags({ ...gates, bankCashPerBag: 15000, bankBagCount: 4, bankVaultCooldown: 60 }).map((f) => f.id).join(",");
+expect(loose === "crime-bank-bags,crime-bank-gates:cooldown", `four bags and a 60 s refill are each flagged (got ${loose})`);
+expect(bankInput({}) === null, "no bank row gives no input");
+
+// 8c. The real pack: one $15,000 bag that refills after the heist's 3 h; the heist's staff door needs 2 police; $1,334 a
+//     head of 4, over the crew till.
+expect(real.bankBagCount === 1 && real.bankCashPerBag === 15000, `the real pack's bank_room is one $15,000 bag (got ${real.bankBagCount} x ${real.bankCashPerBag})`);
+expect(real.bankVaultCooldown === 10800 && real.bankHeistPolice === 2 && real.bankHeistCooldown === 10800, `the real vault refills after the heist's 10800 s and the heist needs 2 police (got ${JSON.stringify(real)})`);
+const realBank = planned.rows.find((r) => r.id === "bank");
+expect(realBank?.clean === 1334 && realBank.clean > planned.rows.find((r) => r.id === "crew-till").clean, `the real bank reads $1,334, over the crew till (got ${realBank?.clean})`);
+expect(bankGateFlags(real).length === 0, `the real pack raises no bank gate flag (got ${bankGateFlags(real).map((f) => f.id).join(",")})`);
+
 // 9. The command prints the crime table (it did not until now) and carries it in --json with its flags.
 const runEconomy = async (args) => {
   const out = [], log = console.log;
@@ -112,6 +162,7 @@ const runEconomy = async (args) => {
 const text = await runEconomy([]);
 expect(/^crime \(expected clean/m.test(text), "tools\\cli economy prints the crime header");
 expect(/CRIME Fuel crew till \(rung 1b\):\s+\$942\/h/.test(text), "tools\\cli economy prints the Fuel crew till (rung 1b) line");
+expect(/CRIME Bank vault \(rung 5, a head of 4\):\s+\$1334\/h, band \$1150 to \$2400, in band/.test(text), "tools\\cli economy prints the bank vault line at $1,334, in band");
 expect(CRIME_LINES.every((l) => text.includes(`CRIME ${l.label}:`)), "tools\\cli economy prints every crime line");
 const json = JSON.parse(await runEconomy(["--json"]));
 expect(json.crime?.rows?.length === CRIME_LINES.length && json.crime.rows.find((r) => r.id === "crew-till")?.clean === 942, "--json carries the crime rows");
