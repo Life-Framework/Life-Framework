@@ -1,0 +1,28 @@
+FrameWidgetClass "{91B3D7F25C0E4A68}" {
+ Name "EventTimerRoot"
+ Slot FrameWidgetSlot "{2C8E5A1D7B4F9036}" {
+  Anchor 0 0 1 1
+ }
+ {
+  TextWidgetClass "{D40A6E3C8F1B7592}" {
+   Name "Line"
+   Slot FrameWidgetSlot "{6B9F2D4A0E8C1753}" {
+    Anchor 0.5 0 0.5 0
+    PositionY 76
+    OffsetTop 76
+    SizeToContent 1
+   }
+   "Is Visible" 1
+   Pivot 0.5 0
+   Color 0.92 0.88 0.78 0.85
+   Text ""
+   "Font Size" 16
+   "Min Font Size" 16
+   "Horizontal Alignment" Center
+   "Vertical Alignment" Center
+   FontProperties FontProperties "{A7E1C5B90D3F4826}" {
+    Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+   }
+  }
+ }
+}

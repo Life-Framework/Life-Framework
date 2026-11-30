@@ -6440,6 +6440,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Event"
      Comment "Map mark and area label: where a story event is running, shown to everyone until it ends. A pack may override the Id with a place or event name."
     }
+    CustomStringTableItem "{F1A4B8E26C3D7095}" {
+     Id "LF-EventTimer_BreakEscape"
+     Target_en_us "Escape"
+     Comment "HUD event timer label: the prison break escape phase."
+    }
+    CustomStringTableItem "{5D90C3E7A1B2486F}" {
+     Id "LF-EventTimer_BreakExtraction"
+     Target_en_us "Extraction"
+     Comment "HUD event timer label: the prison break extraction phase."
+    }
+    CustomStringTableItem "{A6E3F1D9B8C52047}" {
+     Id "LF-EventTimer_BreakOutcome"
+     Target_en_us "Wrap-up"
+     Comment "HUD event timer label: the prison break outcome phase."
+    }
+    CustomStringTableItem "{8C2F6D0A4E1B9573}" {
+     Id "LF-EventTimer_BreakPrep"
+     Target_en_us "Prep"
+     Comment "HUD event timer label: the prison break prep phase."
+    }
+    CustomStringTableItem "{3B7E1A9C5D204F68}" {
+     Id "LF-EventTimer_Line"
+     Target_en_us "%1: %2"
+     Comment "HUD event timer line (#5325); %1 is the phase label, %2 is m:ss left."
+    }
     CustomStringTableItem "{7D3E91A4C26B58F1}" {
      Id "LF-EvidenceConvoy_Title"
      Target_en_us "Evidence transfer"
