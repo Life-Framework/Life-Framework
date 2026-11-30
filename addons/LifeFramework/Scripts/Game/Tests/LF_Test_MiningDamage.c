@@ -1,4 +1,4 @@
-// red-proof: 2026-11-08, removed the hit zone heal (SetHealthScaled(1)) in LF_DestructibleResourceHitZone.OnDamage; `--only LF_Test_MiningDamage` failed "the rock's hit zone heals back" and "fifteen hits drop the iron row's five nuggets (expected 5, got 1)": the rock was destroyed by health after the first piece. Restored, green.
+// red-proof: (#5397 follow-up: main failed "the rock has no gather action" once the rock got LF_SackFillAction; the assertion now names LF_GatherAction.) Original: 2026-11-08, removed the hit zone heal (SetHealthScaled(1)) in LF_DestructibleResourceHitZone.OnDamage; `--only LF_Test_MiningDamage` failed "the rock's hit zone heals back" and "fifteen hits drop the iron row's five nuggets (expected 5, got 1)": the rock was destroyed by health after the first piece. Restored, green.
 
 //! Mining by hitting the rock. A melee context built the way SCR_MeleeComponent
 //! builds it (damageSource = the swung tool) goes through the iron rock's damage
@@ -100,8 +100,9 @@ class LF_Test_MiningDamage : LF_Test
 			return;
 
 		ctx.EqualStr("iron", ore.GetNodeId(), "the rock reads the iron row");
-		ActionsManagerComponent actions = LF_Component<ActionsManagerComponent>.Find(rock);
-		ctx.True(actions == null, "the rock has no gather action: you mine it by hitting it");
+		// #5397: the rock carries the "fill a sack" action; the point is that nothing on it gathers ore by interaction.
+		ctx.True(LF_TestActionFinder.Find(rock, LF_GatherAction) == null, "the rock has no gather action: you mine it by hitting it");
+		ctx.NotNull(LF_TestActionFinder.Find(rock, LF_SackFillAction), "the rock offers the sack fill action");
 
 		HitZone zone = damage.GetDefaultHitZone();
 		ctx.NotNull(zone, "the rock has a default hit zone");
