@@ -90,7 +90,7 @@ class LF_Test_NewspaperPersist : LF_Test
 		ctx.NotNull(LF_NewspaperBackIssues.Issue(week), "the edition is filed with the back issues");
 		ctx.Equal(4, LF_NewspaperEdition.Facts().Count(), "the four printable facts are back, the open case is not");
 		ExpectNameRule(ctx, ARRESTED, CROOK);
-		ctx.EqualStr(printedWire, LF_NewspaperEdition.Encode(LF_NewspaperEdition.Build(LF_NewspaperEdition.Facts(), week, LF_NewspaperSectionsConfig.Get())), "the next rebuild from the loaded facts prints the same page");
+		ctx.EqualStr(printedWire, LF_NewspaperEdition.Encode(LF_NewspaperEdition.BuildPage(LF_NewspaperEdition.Facts(), week, LF_NewspaperSectionsConfig.Get())), "the next rebuild from the loaded facts prints the same page");
 
 		JsonLoadContext again = new JsonLoadContext(false);
 		again.LoadFromString(saved);
