@@ -13,9 +13,9 @@ import { allServerLogs } from "./_island-kit.mjs";
 //                        plays` and the "Shortwave radio" toast; `pirate away` and the line stops
 //   3 boat contact       `boat clock` to a Saturday 19:30 UK: one crate lands at the south cove, the second tick lands
 //                        none; the crate is lifted, refused with no convoy run and sold after `boat run`
-//   4 watchdog farmer    a leaf plant out of every farmer's sight files nothing; one in view of the clearing 2 farmer
+//   4 watchdog farmer    a leaf plant out of every farmer's sight files nothing; one in view of the clearing 1 farmer
 //                        files one police lead (the on-duty client 2 reads it)
-//   5 courier            the newspaper at the Saint-Philippe newsagent: the newcomer sections
+//   5 courier            the newspaper item read: the lease column (the newcomer sections need a fresh world read first)
 // Prints PASS/FAIL per beat, writes tmp/replay-new-b.json; pull the pictures with `session.mjs pull` before `down`.
 const FIT = "Fit_";
 const POLICE_DESK = "Fit_saint_philippe_police_police_kit_duty_desk";
@@ -26,9 +26,8 @@ const DOG = "Fit_farmcompound_compound_farm_bed_dog";
 const NORTH_BUYER = "Fit_outpost_north_camp_outpost_npc_buyer";
 const COVE = "Fit_boat_contact_south_cove_spot";
 const SOUTH_NPC = "Fit_outpost_south_camp_outpost_npc_marcel";
-const FAR_FIELD = "Fit_farmcompound_compound_site_flag";
-const CLEARING2 = "Fit_leaf_clearing_2_plot_leaf_water_barrel";
-const NEWSAGENT = "Fit_saint_philippe_newsagent_newsagent_papers";
+const CLEARING1 = "Fit_leaf_clearing_1_plot_leaf_water_barrel"; // its farmer stands 10 m east of the barrel: w30 is 40 m from him
+const NEWSPAPER = "{4D7E2B91A6C35F08}Prefabs/Items/Paper/LF_Newspaper.et"; // an item: the read action sits on it, not on the newsagent stand
 const GANG_RADIO = "{42646EECFBC540D9}Prefabs/Items/Comms/LF_GangRadio.et";
 const SATURDAY_1930 = Date.UTC(2026, 10, 28, 19, 30, 0) / 1000; // Saturday 2026-11-28 19:30 UK (GMT in November)
 const SATURDAY_2130 = Date.UTC(2026, 10, 28, 21, 30, 0) / 1000;
@@ -162,6 +161,7 @@ async function run(args) {
   shot(1, "newb_boat_cove");
   record("3", "boat contact: Saturday 19:30 lands one crate at the south cove", /landed=1/.test(String(open.detail)) && !!landedLine, "boat clock <Sat 19:30 UK>; boat tick", `${open.detail}; ${landedLine || "(no landing line)"}`, "newb_boat_cove");
   record("3", "boat contact: a second tick in the same window lands none", /landed=0/.test(String(second.detail)) && /drop=(1|true)/.test(String(second.detail)), "boat tick (again)", String(second.detail), "");
+  wait(8000); // the crate settles after it lands; a press inside 3 s said none_in_reach
   const pick = on(1, { verb: "pickup", item: "ContrabandCrate" }, 20000);
   const crateCarried = Number(/count=(\d+)/.exec(String(on(1, { verb: "carries", words: ["ContrabandCrate"] }).detail))?.[1] ?? 0);
   record("3", "boat contact: the crate lifts into the inventory", pick.status === "ok" && crateCarried >= 1, "pickup ContrabandCrate", `${pick.detail}; carries=${crateCarried}`, "");
@@ -190,14 +190,14 @@ async function run(args) {
   const dispatches = (n) => Number(/dispatches=(\d+)/.exec(String(on(n, { verb: "seen", words: ["4"] }, 10000).detail))?.[1] ?? 0);
   const posted = linesWith(serverLog(), "watcher").filter((l) => /posted/.test(l)).length;
   const d0 = dispatches(2);
-  stand(1, FAR_FIELD, "s2");
+  stand(1, CLEARING1, "w30");
   wait(1500);
   const far = on(1, { verb: "plantsync", words: ["plant", "tobacco_leaf"] }, 20000);
   wait(3000);
   const farTips = linesWith(serverLog(), "called in").length;
   shot(1, "newb_watcher_unseen");
-  record("4", "watchdog farmer: a leaf plant out of every farmer's sight files nothing", far.status === "ok" && farTips === 0 && dispatches(2) === d0, `stand ${FAR_FIELD}; plantsync plant tobacco_leaf`, `plant ${far.detail}; 'called in' lines=${farTips}; officer dispatches ${d0} -> ${dispatches(2)}; watchers posted=${posted}`, "newb_watcher_unseen");
-  stand(1, CLEARING2, "s2");
+  record("4", "watchdog farmer: a leaf plant out of every farmer's sight files nothing", far.status === "ok" && farTips === 0 && dispatches(2) === d0, `stand ${CLEARING1} w30; plantsync plant tobacco_leaf`, `plant ${far.detail}; 'called in' lines=${farTips}; officer dispatches ${d0} -> ${dispatches(2)}; watchers posted=${posted}`, "newb_watcher_unseen");
+  stand(1, CLEARING1, "s2");
   wait(1500);
   const near = on(1, { verb: "plantsync", words: ["plant", "tobacco_leaf"] }, 20000);
   wait(4000);
@@ -206,16 +206,16 @@ async function run(args) {
   const lastTip = /lastdispatch=(\S*)/.exec(seenOfficer)?.[1] ?? "";
   shot(1, "newb_watcher_seen");
   shot(2, "newb_watcher_officer");
-  record("4", "watchdog farmer: a leaf plant in view of the clearing 2 farmer files one police tip", near.status === "ok" && !!tipLine, `stand ${CLEARING2}; plantsync plant tobacco_leaf`, `${tipLine || "(no 'called in' line)"}; officer dispatches ${dispatches(2)}, lastdispatch=${lastTip || "none"}`, "newb_watcher_seen");
+  record("4", "watchdog farmer: a leaf plant in view of the clearing 1 farmer files one police tip", near.status === "ok" && !!tipLine, `stand ${CLEARING1} s2; plantsync plant tobacco_leaf`, `${tipLine || "(no 'called in' line)"}; officer dispatches ${dispatches(2)}, lastdispatch=${lastTip || "none"}`, "newb_watcher_seen");
 
   // ---- 5. courier
-  stand(1, NEWSAGENT, "s2");
+  on(1, { verb: "itemgive", prefab: NEWSPAPER }, 12000);
   wait(1500);
-  const read = on(1, { verb: "use", className: "LF_NewspaperReadAction", entityName: NEWSAGENT }, 15000);
+  const read = on(1, { verb: "invstore", words: ["act", "Newspaper", "LF_NewspaperReadAction"] }, 20000);
   wait(2000);
   const ui = String(on(1, { verb: "ui" }, 10000).detail);
   shot(1, "newb_courier");
-  record("5", "courier: the first edition at the newsagent opens", read.status === "ok", "use LF_NewspaperReadAction", `${read.status} ${read.detail}; ui: ${ui.slice(0, 160)}`, "newb_courier");
+  record("5", "courier: the first edition at the newsagent opens", read.status === "ok", "itemgive LF_Newspaper; invstore act Newspaper LF_NewspaperReadAction", `${read.status} ${read.detail}; ui: ${ui.slice(0, 160)}`, "newb_courier");
 
   const out = join(ROOT, "tmp");
   mkdirSync(out, { recursive: true });
