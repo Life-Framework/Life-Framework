@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{E689DE34BB40B25D}Sounds/Ambience/Hideouts/Atmosphere_HideoutKettle.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

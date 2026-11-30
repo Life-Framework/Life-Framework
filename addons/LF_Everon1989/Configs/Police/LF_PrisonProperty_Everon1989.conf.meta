@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{C2EB3BA741D347D9}Configs/Police/LF_PrisonProperty_Everon1989.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
