@@ -4,7 +4,7 @@
 GenericEntity Depot_Pallet : "{FAECFB5101428A56}Prefabs/Jobs/LF_SupplyDepot.et" {
  coords 0 0 0
 }
-GenericEntity Depot_Board : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+GenericEntity Depot_Board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
  coords 2.4 0 0.6
  angleY 180
 }
