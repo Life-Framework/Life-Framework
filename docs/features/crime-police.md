@@ -396,6 +396,29 @@
   Test `jail/booking` (WORLD: refusals, reduced length, held in the cell, HUD seconds, release); session proof
   `session.mjs arrest-flow-proof` (clock in, wanted, cuff, waypoint, escort, car, booking at the cell, HUD clock; `--wait <s>` the release).
 
+### `LF_PrisonProperty` — `Feature/Police/LF_PrisonProperty.c` (#5331)
+- 🧪 Prison clothes and the property bag. `LF_Jail.Imprison` (a sentence with time) and `LF_Jail.OnPlayerSpawned`
+  (a player jailed while logged out, in custody) call `Book`: every worn clothing piece comes off, the pack's outfit
+  goes on, and what was in the clothes' pockets moves into the outfit (or other storage) as the same entities, so
+  car keys and other session-bound items stay live. The clothes, and anything that did not fit, go into the bag:
+  an `LF_StorageSnapshot` record in slot `prison_property`, keyed by the active character id (the uid for a body
+  with no character). It is saved with the carried store (ammo, serials, stolen, house keys, tool condition ride
+  along) and a load replaces the store, so a double load adds nothing. A bag already held is never booked twice; a
+  prisoner who respawns in custody without the outfit only gets the outfit (starter clothes' contents move over).
+  `LF_Jail.Release` calls `Restore` for a normal release (served, bail, zero length) when the body is the
+  connected player's and alive: the outfit and any piece in a bagged slot come off, the bag goes back on through
+  `LF_StorageSnapshot.Apply`, the outfit's pocket items (the sentence slip) move over as the same entities, and the
+  emptied outfit is deleted (one still holding anything is left at the feet). A piece the player wore on the run is
+  dropped at the feet, never deleted; a bag record whose prefab no longer loads stays in the bag (#965). An escapee
+  (`LF_PrisonBreak.IsEscaped` at release) keeps the outfit; the bag comes back at the next spawn when not serving,
+  as for a release with no body. A gear wipe (`keepCarriedGear` off) clears the slot and a cash wipe strips cash and
+  marked notes from it (`LF_PersistenceKeep`). The core ships no outfit (prisoners keep their clothes, logged Info);
+  the pack overlay `LF_PrisonProperty_Everon1989.conf` names the vanilla one-piece coverall
+  `{1D99585CF8E34D91}Prefabs/Characters/Uniforms/Suit_Tanker_US_01/Suit_Tanker_US_01.et` (the rally suits are in an
+  addon the server does not load). A named outfit that does not load logs `LF_Debug.Error` and books without the
+  swap. Test `police/prison-property` (WORLD: booking, release, same-entity pockets, second release, save round
+  trip, missing outfit, the jail's own arrest and served release).
+
 ### `Feature/Police/LF_PoliceMenu.c` (arrest RPC and `LF_PoliceUtils`)
 - ✅ The duty NPC has no menu (#2535). The `LF_PoliceMenu` menu class, its layout,
   the `PoliceMenu` preset and `LF_OpenPoliceMenuAction` are gone: duty is the duty
@@ -1121,3 +1144,4 @@ The arrival marker and the pinned objective line ("New in town" is the objective
 
 - 🧪 (2026-11-30, #5284, SO-14 of #5217, in-dev) **`tools\cli economy` prints a tobacco line on the crime rung.** `tools/lib/economy-crime-tobacco.mjs` reads the pack (crop yield and seed price from `LF_Crops_Everon1989.conf` and the south stock table, rack and press ratios from `LF_Chain_Tobacco_Everon1989.conf`, every carton buyer from the outpost and bar demand files) and `economy-crime.mjs` prices it like the other crime lines: cartons a plant = yield x rack ratio / press ratio (4 leaves, rack 8:8, press 4:1 = 1 carton), an assumed 8 cartons an hour for a 2 h run (16 cartons, sold best price first into every purse: south 6 x $190, north 6 x $175, then 4 at the best bar) less 15% lost to a stop search, the 35% wash and the seed bill ($120/h) = $656/h clean at the plan's numbers, band $550 to $850, above the mid civilian rung (floor $480). It flags `crime-rung:tobacco` under the floor and `crime-band:tobacco` outside the band; a missing pack row prints no figure. Cut every carton price to $40 and the line falls to $57/h and both flags fire. Selftest `tools/lib/economy-crime-selftest.mjs` (fixture pack, red before the line existed), plus the line in `tools/validation/economy-crime-selftest.mjs`. Merged, in-dev.
 - 🔧 (2026-11-30, #5226, in-dev) **Crew safe at the Saint-Philippe general store.** The kit `tools/town/kits/general-store.json` carries a `general-store-crew-safe` row (`LF_CrewSafe.et`, offset 3.15 0.194 -2.2, yaw 0, free, 0.9 m beside the olive box safe), so `town fit saint-philippe general-store --refit` keeps it; the layer gains `Fit_saint_philippe_general_store_general_store_crew_safe` (claim rows 60 to 61 of the 150 a cell holds). The box safe stays and still opens the old instant way. Strict audit on `Place_saint-philippe_general-store.layer`: 0 findings, cell budget 59 of 150. The crew safe is mostly hidden behind the olive safe in the wide shot; the model is the grey `Safe_01` (the grid picture showed it white under flat light, the interior shows grey). Pictures: `website/public/docs-images/5226-general-store/`. Player manual crime section (in the supermarket PR) lists both crew safes.
+- 🔧 (2026-11-30, #5282, in-dev) **Playtest town fuel station has the crew till.** `Roadmap_Fuel_CrewTill` (core `LF_CrewTill.et`, the pack-free counter till with the three crew actions) stands on the kiosk floor beside the attendant counter in `Street_Fuel.layer`, placed with `place ground --y-hint 0.5` (standing on `FuelStation_E_01_V1`, audit clean), so the crew job (#3404) plays in DebugWorld as on the island stations (#5222). Core till values apply (a crew of 2, no pack overlay); `audit placement --area fuel-counter --strict` passes. Pictures: `website/public/docs-images/5282/`.

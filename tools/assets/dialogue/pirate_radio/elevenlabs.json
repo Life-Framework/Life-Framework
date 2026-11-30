@@ -1,0 +1,63 @@
+{
+  "id": "pirate_radio",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "hint1": {
+      "hash": "848e71be9872a486",
+      "date": "2026-11-30",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah - Mature, Reassuring, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "And that was Eddie Rabbitt. A word for the night shift: the gull comes in low at the south cove on Saturday. Mind the tide.",
+      "chars": 123,
+      "chars_total": 49,
+      "request_id": "KGQItF4kALxaB5U0HE9X",
+      "seconds": 11.55,
+      "mouth": "111111111111111111111111988798828948897879888698411222111169799835999988668897123122211279499983389988999899999818548884234999879754498795987631222112889987864863698887824111111111111111111111111111111111111111111111111111111111111"
+    },
+    "hint2": {
+      "hash": "1bd9e4a408148775",
+      "date": "2026-11-30",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah - Mature, Reassuring, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "Next up, Fleetwood Mac. First, a message for Marcel: your fish are coming Saturday night, past the old rocks. Bring a dry crate.",
+      "chars": 128,
+      "chars_total": 51,
+      "request_id": "PytQ2Vzcrb51mNr80N7d",
+      "seconds": 11.62,
+      "mouth": "11111111111111111111111179982439961121299529958988653121222111299743699985497488997449987522221138922989974989984897989978888315883389998489887624451222128979669996489852312221111111111111111111111111111111111111111111111111111111111"
+    },
+    "hint3": {
+      "hash": "37fd3f3dfe94a9eb",
+      "date": "2026-11-30",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah - Mature, Reassuring, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "Fog on the south shore this week, friends. The lamp stays dark and the boat stays close: Saturday, after the church bells.",
+      "chars": 122,
+      "chars_total": 49,
+      "request_id": "S3ANiKgwCNf6eTdWoJss",
+      "seconds": 11.43,
+      "mouth": "1111111111111111111111111799984988953888625799996983489521988766442222111279999952439884299988525999379952439964459997444121111234999796998754218871677745993528888884341222111111111111111111111111111111111111111111111111111111111"
+    },
+    "hint4": {
+      "hash": "b0fb06611f3a0698",
+      "date": "2026-11-30",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah - Mature, Reassuring, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "That one goes out to the lads at the cove. The tide tables say Saturday evening. Be quiet, be quick, and leave the lights off.",
+      "chars": 126,
+      "chars_total": 50,
+      "request_id": "ZvKM7UNNR3xyeSZ6xkRY",
+      "seconds": 11.01,
+      "mouth": "11111111111111111111111159878898978985379899889368172499999842122211293799637985995339996379879798569945875421211129724998899941296249982297899629998824988731211111111111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "voice": {
+    "id": "EXAVITQu4vr4xnSDxMaL",
+    "name": "Sarah - Mature, Reassuring, Confident",
+    "source": "premade"
+  }
+}

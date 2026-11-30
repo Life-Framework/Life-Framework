@@ -1,7 +1,7 @@
 // red-proof: 2026-11-30 `test --no-build --red LF_Test_EveronTobaccoChain` RED-OK everon/tobacco-chain (fails with the hook on, 4 assertions): with an empty header as the pack source the overlay is not read, so `the tobacco chain loads through the overlay and validates` fails; with the pack it is green.
 //! #5269 (0.4.0 SO-9): the pack's untaxed-tobacco chain, read through its overlay under the Everon 1989 header
 //! (the pack leg). The chain validates in LF_ChainCatalog; step 1 dries 8 green leaves into 8 dried leaves at the
-//! drying rack; step 2 rolls 4 dried leaves into 1 cigarette carton at the hideout press (HO-6); the chain is
+//! drying rack in 30 minutes with no work (#5519, a timed step); step 2 rolls 4 dried leaves into 1 cigarette carton at the hideout press (HO-6); the chain is
 //! contraband. Then one load runs through a rack and a press-step station and counts one carton per 4 dried
 //! leaves. The press-step station is a second rack set to the press step, so the HO-6 holder gate (its own
 //! test) does not refuse the test character. Deletes what it spawns.
@@ -149,8 +149,17 @@ class LF_Test_EveronTobaccoChain : LF_Test
 			LF_InventoryUtils.AddAmount(bag, LEAF, 8);
 			ctx.Equal(8, LF_InventoryUtils.GetAmount(bag, LEAF), "the worker carries 8 green leaves");
 
+			// #5519: the leaves dry 30 minutes on the rack with no work; the clock is read at the cure.
+			ctx.Equal(1800, dry.m_iCureSeconds, "the rack dries a load in 1800 s");
 			worker.SetOrigin(rackProp.GetOrigin() + "0.8 0 0");
-			float now = RunBatch(ctx, rack, worker, dry.m_iWork, 5000, "rack");
+			float now = 5000;
+			ctx.Equal(LF_EChainStation.OK, rack.ServerLoad(worker, now), "rack: the worker loads");
+			ctx.Equal(LF_EChainStation.WRONG_STATE, rack.ServerWork(worker, now + 2), "rack: drying takes no work");
+			int from = rack.GetCureFromUnix();
+			ctx.False(rack.ServerSettleCure(from + dry.m_iCureSeconds - 1), "rack: not dry one second short");
+			ctx.True(rack.ServerSettleCure(from + dry.m_iCureSeconds), "rack: dry after 30 minutes");
+			ctx.Equal(LF_EChainStation.OK, rack.ServerCollect(worker, now + 4), "rack: the worker collects");
+			now += 6;
 			ctx.Equal(0, LF_InventoryUtils.GetAmount(bag, LEAF), "the rack took the 8 green leaves");
 			ctx.Equal(8, LF_InventoryUtils.GetAmount(bag, DRIED), "8 dried leaves come off the rack");
 

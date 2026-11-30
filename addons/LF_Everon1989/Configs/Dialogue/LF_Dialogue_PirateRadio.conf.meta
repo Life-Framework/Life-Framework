@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{07CBC79633A54A82}Configs/Dialogue/LF_Dialogue_PirateRadio.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

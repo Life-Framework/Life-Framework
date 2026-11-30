@@ -128,6 +128,39 @@ class LF_ChainStationComponent : ScriptComponent
 	protected ref LF_StationProgress m_Progress = new LF_StationProgress();
 	protected ref map<string, float> m_mLastTick = new map<string, float>();
 
+	//! A timed step's clock (#5519): the server unix time its seconds count from. The progress holds the
+	//! seconds passed, so the "chainstations" save keeps the time left; downtime does not count.
+	protected int m_iCureFromUnix;
+	protected string m_sCureUid;
+	protected bool m_bCureTicking;
+	//! How often a curing station reads the clock: the ready flip and the percent the time-left text reads.
+	protected static const int CURE_TICK_MS = 10000;	// lf-fixed: a poll rate, not a tunable; the cure itself is config (m_iCureSeconds)
+
+	//! Dev harness only (`chainclock skip`): seconds added to the server clock, so a proof need not wait.
+	protected static int s_iClockSkewSeconds;
+
+	//------------------------------------------------------------------------------------------------
+	//! The clock a timed step reads: server unix seconds, plus the harness skip.
+	static int NowUnix()
+	{
+		return System.GetUnixTime() + s_iClockSkewSeconds;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Dev harness seam: moves every timed station's clock on and settles them at once. \return How many finished.
+	static int SkipClock(int seconds)
+	{
+		s_iClockSkewSeconds += LF_Utils.MaxInt(seconds, 0);
+		int finished = 0;
+		foreach (string key, LF_ChainStationComponent station : Live())
+		{
+			if (station && station.ServerSettleCure(NowUnix()))
+				finished++;
+		}
+
+		return finished;
+	}
+
 	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
 	{
@@ -184,6 +217,9 @@ class LF_ChainStationComponent : ScriptComponent
 		if (m_bRuinPending && GetGame() && GetGame().GetCallqueue())
 			GetGame().GetCallqueue().Remove(ServerBlow);
 
+		if (m_bCureTicking && GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(CureTick);
+
 		if (s_mLive && s_mLive.Get(m_sStationKey) == this)
 			s_mLive.Remove(m_sStationKey);
 
@@ -203,6 +239,7 @@ class LF_ChainStationComponent : ScriptComponent
 	static void ResetLive()
 	{
 		s_mLive = null;
+		s_iClockSkewSeconds = 0;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -463,6 +500,7 @@ class LF_ChainStationComponent : ScriptComponent
 
 		m_Progress.Clear();
 		Sync();
+		StopCure();
 		LF_ChainMistakes.Reset(m_Strikes);
 		SetCue(0);
 
@@ -682,14 +720,105 @@ class LF_ChainStationComponent : ScriptComponent
 		if (!inventory || !LF_ProcessAction.TryConsumeInputs(inventory, step.m_aInputs))
 			return LF_EChainStation.MISSING_INPUTS;
 
-		m_Progress.Load(step.m_iWork);
+		m_Progress.Load(step.Needed());
 		Sync();
 		ClearMistakes();
 
 		string uid = LF_Utils.GetPlayerUID(user);
-		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 loaded by %2: %3/%4 needs %5 work", m_sStationKey, uid, m_sChainId, m_sStepId, step.m_iWork));
+		if (step.IsTimed())
+		{
+			StartCure(NowUnix(), uid);
+			LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 loaded by %2: %3/%4 cures for %5 s", m_sStationKey, uid, m_sChainId, m_sStepId, step.m_iCureSeconds));
+		}
+		else
+		{
+			LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 loaded by %2: %3/%4 needs %5 work", m_sStationKey, uid, m_sChainId, m_sStepId, step.m_iWork));
+		}
+
 		Publish("load", uid, chain, nowSeconds);
 		return LF_EChainStation.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the clock of a timed batch runs from `fromUnix`; a tick reads it until the batch is ready.
+	protected void StartCure(int fromUnix, string uid)
+	{
+		m_iCureFromUnix = fromUnix;
+		m_sCureUid = uid;
+		if (m_bCureTicking || !GetGame() || !GetGame().GetCallqueue())
+			return;
+
+		m_bCureTicking = true;
+		GetGame().GetCallqueue().CallLater(CureTick, CURE_TICK_MS, true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the timed batch's clock stops (collected, emptied, blown or replaced by a load).
+	protected void StopCure()
+	{
+		m_iCureFromUnix = 0;
+		m_sCureUid = "";
+		if (!m_bCureTicking)
+			return;
+
+		m_bCureTicking = false;
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(CureTick);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void CureTick()
+	{
+		ServerSettleCure(NowUnix());
+		if (!IsCuring())
+			StopCure();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the unix second a timed batch's clock counts from; 0 when none cures.
+	int GetCureFromUnix()
+	{
+		return m_iCureFromUnix;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: true while a timed batch is loaded and its time has not passed.
+	bool IsCuring()
+	{
+		return m_iCureFromUnix > 0 && m_Progress.IsLoaded() && !m_Progress.IsDone();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: seconds a curing batch still needs; 0 when none cures. Same clock as the tick.
+	int CureSecondsLeft(int nowUnix)
+	{
+		if (!IsCuring())
+			return 0;
+
+		int passed = LF_Utils.MaxInt(m_Progress.GetWork(), nowUnix - m_iCureFromUnix);
+		return LF_Utils.MaxInt(m_Progress.GetNeeded() - passed, 0);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: reads a timed batch's clock at `nowUnix` (the tick, a collect, a save and tests call it).
+	//! The batch is ready once its seconds have passed; the bus hears "ready" once. \return True when
+	//! this call made it ready.
+	bool ServerSettleCure(int nowUnix)
+	{
+		if (!IsCuring())
+			return false;
+
+		bool finished = m_Progress.SetElapsed(nowUnix - m_iCureFromUnix);
+		Sync();
+		if (!finished)
+			return false;
+
+		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 ready", m_sStationKey));
+		LF_ChainDef chain = LF_ChainCatalog.FindChain(m_sChainId);
+		if (chain && GetGame() && GetGame().GetWorld())
+			Publish("ready", m_sCureUid, chain, GetGame().GetWorld().GetWorldTime() / 1000);
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -704,7 +833,8 @@ class LF_ChainStationComponent : ScriptComponent
 		if (!Resolve(chain, step))
 			return LF_EChainStation.NO_CHAIN;
 
-		if (!m_Progress.IsLoaded() || m_Progress.IsDone() || m_bRuinPending)
+		// A timed batch (#5519) cures on its own: no hands-on work counts toward it.
+		if (!m_Progress.IsLoaded() || m_Progress.IsDone() || m_bRuinPending || step.IsTimed())
 			return LF_EChainStation.WRONG_STATE;
 
 		LF_EChainStation access = CheckWorker(user, chain, step);
@@ -766,6 +896,8 @@ class LF_ChainStationComponent : ScriptComponent
 		if (!Resolve(chain, step))
 			return LF_EChainStation.NO_CHAIN;
 
+		// A batch whose time passed between two ticks is ready now, not at the next tick.
+		ServerSettleCure(NowUnix());
 		if (!m_Progress.IsDone())
 			return LF_EChainStation.WRONG_STATE;
 
@@ -789,6 +921,7 @@ class LF_ChainStationComponent : ScriptComponent
 		m_Progress.Clear();
 		Sync();
 		ClearMistakes();
+		StopCure();
 
 		string uid = LF_Utils.GetPlayerUID(user);
 		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 collected by %2", m_sStationKey, uid));
@@ -803,6 +936,8 @@ class LF_ChainStationComponent : ScriptComponent
 		if (!m_Progress.IsLoaded() || m_sStationKey.IsEmpty())
 			return null;
 
+		// A timed batch saves the seconds passed until now, so a restart keeps the time left.
+		ServerSettleCure(NowUnix());
 		LF_ChainStationRow row = new LF_ChainStationRow();
 		row.m_sStationKey = m_sStationKey;
 		row.m_sChainId = m_sChainId;
@@ -819,6 +954,7 @@ class LF_ChainStationComponent : ScriptComponent
 	{
 		// Strikes are session-only: a restored or emptied station starts with none.
 		ClearMistakes();
+		StopCure();
 		if (!row)
 		{
 			m_Progress.Clear();
@@ -834,9 +970,59 @@ class LF_ChainStationComponent : ScriptComponent
 			return;
 		}
 
-		m_Progress.Restore(true, row.m_iWork, row.m_iNeeded);
+		LF_ChainStepDef step = LF_ChainCatalog.FindStep(m_sChainId, m_sStepId);
+		if (step && step.IsTimed())
+		{
+			// A timed batch (#5519): work is the seconds that had passed. The clock goes on from there, so
+			// the time left is what it was at the save. A row saved under another need (the rack was 6
+			// Work presses before #5519) keeps its share of the batch.
+			int needed = step.m_iCureSeconds;
+			int passed = row.m_iWork;
+			if (row.m_iNeeded != needed)
+				passed = LF_StationProgress.Rescale(row.m_iWork, row.m_iNeeded, needed);
+
+			m_Progress.Restore(true, passed, needed);
+			if (!m_Progress.IsDone())
+				StartCure(NowUnix() - m_Progress.GetWork(), "");
+		}
+		else
+		{
+			m_Progress.Restore(true, row.m_iWork, row.m_iNeeded);
+		}
+
 		Sync();
 		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 restored at %2/%3", m_sStationKey, m_Progress.GetWork(), m_Progress.GetNeeded()));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client and server: the whole minutes a curing batch still needs, read from the replicated percent
+	//! and the step's cure (#5519); 0 for a hands-on step or a station not curing. Rounded up, at least 1.
+	int CureMinutesLeft()
+	{
+		LF_ChainStepDef step = LF_ChainCatalog.FindStep(m_sChainId, m_sStepId);
+		int percent = GetPercent();
+		if (!step || !step.IsTimed() || percent < 0 || percent >= LF_StationProgress.READY)
+			return 0;
+
+		// The server (a listen host's row too) knows the seconds; a client reads them from the percent.
+		// 100 * an 1800 s cure is far below 2^31.
+		int secondsLeft;
+		if (Replication.IsServer())
+			secondsLeft = CureSecondsLeft(NowUnix());
+		else
+			secondsLeft = (LF_StationProgress.READY - percent) * step.m_iCureSeconds / LF_StationProgress.READY;
+		return LF_Utils.MaxInt((secondsLeft + 59) / 60, 1);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client and server: whether this station's step cures on its own.
+	bool IsTimedStep()
+	{
+		LF_ChainStepDef step = LF_ChainCatalog.FindStep(m_sChainId, m_sStepId);
+		if (!step)
+			return false;
+
+		return step.IsTimed();
 	}
 
 	//------------------------------------------------------------------------------------------------

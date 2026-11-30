@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kit": "boat-contact",
+  "system": "boat-contact",
+  "source": {
+    "file": "tools/town/kits/sources/boat-contact.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -14.5,
+        -0.5
+      ],
+      "max": [
+        -13.5,
+        0.5
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The cove spot of the weekly smuggler's boat (#5287, SO-15), hostless on a free plot of shore a vehicle can reach: no building, so the kit never turns past the dossier yaw, and the marker rests on the probed ground (`--terrain`). One row: the invisible LF_BoatContactSpot (place kind boat_contact) 14 m west of the plot centre, where the beach meets the open grass a vehicle crosses from the cove road (the stand of trees east of it hides the strand from the road). Its id is the pack schedule's `south_cove` (LF_BoatContact_Everon1989.conf), written here on the row because the slot id uses a hyphen. No sign and no map marker."
+  },
+  "rows": [
+    {
+      "id": "spot",
+      "name": "Boat_Contact_Spot",
+      "prefab": "{1B527B5CA1EDF18F}Prefabs/Systems/Crime/LF_BoatContactSpot.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -14,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_BoatContactComponent",
+          "guid": "F21AEF492832B984",
+          "set": {
+            "m_sPlaceId": "\"south_cove\""
+          },
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}
