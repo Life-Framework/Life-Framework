@@ -155,7 +155,12 @@ class LF_DialogueVoice
 			s_aPlaying = {};
 
 		s_aPlaying.Insert(utterance);
-		FaceOf(npc.GetID(), true);
+		// A dialogue nobody stands near (hear range 0) is a radio: the listener's own face stays still.
+		if (config.m_fHearRange > 0)
+			FaceOf(npc.GetID(), true);
+		else
+			utterance.m_sMouth = "";
+
 		EnsureTicking();
 
 		return hold;

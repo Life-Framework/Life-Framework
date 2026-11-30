@@ -74,6 +74,15 @@ class LF_PrisonBreakConfig
 	[Attribute("", UIWidgets.Auto, "Place ids of the extraction points (kind prison-break-extract) this server names; the pack writes them with a name string each (key PrisonBreakPoint_<id>). Core names none")]
 	ref array<string> m_aExtractPointIds;
 
+	[Attribute("", UIWidgets.EditBox, "Dialogue id (the registry's) whose recorded lines the getaway driver says at the extraction point: the line voiced for #LF-PrisonBreakExtract_Done when an escapee gets in and for #LF-PrisonBreakExtract_NotEscapee when someone else asks. Empty (core): the point is silent")]
+	string m_sDriverDialogue;
+
+	[Attribute("", UIWidgets.EditBox, "Dialogue id (the registry's) whose recorded lines the break contact says aloud when he answers a row: the line voiced for each answer the contact gives. Empty (core): the contact only toasts")]
+	string m_sContactDialogue;
+
+	[Attribute("", UIWidgets.EditBox, "Dialogue id (the registry's) whose recorded lines the police radio says over the break: #LF-PrisonBreakCast_RadioStart when the escape begins and #LF-PrisonBreakCast_RadioOver when the break ends, to on-duty officers and the break's crew. Empty (core): the radio is silent")]
+	string m_sRadioDialogue;
+
 	protected static ref LF_PrisonBreakConfig s_Config;
 	protected static bool s_bLoadAttempted;
 
@@ -165,6 +174,24 @@ class LF_PrisonBreakConfig
 		if (root.IsVariableSetDirectly("m_iBarSeconds") && root.Get("m_iBarSeconds", value))
 		{
 			m_iBarSeconds = value;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_sDriverDialogue") && root.Get("m_sDriverDialogue", text))
+		{
+			m_sDriverDialogue = text;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_sContactDialogue") && root.Get("m_sContactDialogue", text))
+		{
+			m_sContactDialogue = text;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_sRadioDialogue") && root.Get("m_sRadioDialogue", text))
+		{
+			m_sRadioDialogue = text;
 			changed++;
 		}
 
