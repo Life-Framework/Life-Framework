@@ -2,7 +2,7 @@
   "schema": 1,
   "place": "prison-break",
   "slot": "stillbarn-track",
-  "plot": "stillbarn-track-p7",
+  "plot": "stillbarn-track-p4",
   "hostless": true,
   "kit": "extract-point",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison-break_stillbarn-track.layer",
