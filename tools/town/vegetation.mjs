@@ -14,6 +14,7 @@
 //   --height <m>   box height above the ground under the carrier (default 12)
 //   --below <m>    how far each box reaches below the ground under its carrier (default 4: the ground falls away from the box centre)
 //   --repeat <s>   seconds between the carrier's passes (default 5): the forest streams in and out with the player, so a tree that arrives later is hidden by the next pass
+//   --ground <m>   ground height for the scan sphere (centred at y 0); default the mean of the slot's terrain probe, so a hill site scans its trees
 //   --scan-file f  read a saved `scan` answer (tmp/veg-scan-<place>-<slot>.txt) instead of booting the island
 //
 // The clearing is two boxes in the kit's frame: the footprint plus the margin, and a strip as wide as the gate rows reaching outward
@@ -29,7 +30,7 @@ export const help = "vegetation <place> <slot> [--write] [--verify] [--margin m]
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SLUG_RX = /^[a-z0-9][a-z0-9-]*$/;
 const r3 = (n) => Math.round(n * 1000) / 1000;
-const VALUED = new Set(["margin", "reach", "gate", "height", "below", "repeat", "scan-file"]);
+const VALUED = new Set(["margin", "reach", "gate", "height", "below", "repeat", "scan-file", "ground"]);
 const DEFAULTS = { margin: 3, reach: 8, gate: "gate", height: 12, below: 4, repeat: 5 };
 
 // ------------------------------------------------------------------ pure parts
@@ -44,6 +45,15 @@ export function parseScanLine(line) {
   const p = String(kv.p ?? "").split(",").map(Number);
   if (!kv.prefab || p.length !== 3 || p.some((n) => !Number.isFinite(n))) return null;
   return { prefab: kv.prefab, name: kv.name ?? "", x: p[0], y: p[1], z: p[2], top: kv.top === "1", cls: kv.class ?? "", mesh: kv.mesh ?? "", vis: kv.vis === undefined ? 1 : Number(kv.vis) };
+}
+
+// Mean ground y of the slot's terrain probe file, or the --ground flag; 0 when neither is there.
+export function groundHeight(root, place, slot, flag) {
+  if (flag !== undefined && Number.isFinite(Number(flag))) return Number(flag);
+  const file = join(root, "tools", "town", "terrain", `${place}-${slot}.json`);
+  if (!existsSync(file)) return 0;
+  const ys = Object.values(JSON.parse(readFileSync(file, "utf8")).points ?? {}).map(Number).filter(Number.isFinite);
+  return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 0;
 }
 
 export const parseScan = (text) => String(text).split(/\r?\n/).map(parseScanLine).filter(Boolean);
@@ -216,7 +226,11 @@ export async function main(args, { root = ROOT } = {}) {
   const world = corners.map(([lx, lz]) => toWorld(lx, lz, anchor.yaw)).map(([dx, dz]) => [anchor.x + dx, anchor.z + dz]);
   const cx = r3(world.reduce((s, p) => s + p[0], 0) / world.length);
   const cz = r3(world.reduce((s, p) => s + p[1], 0) / world.length);
-  const radius = Math.ceil(Math.max(...world.map((p) => Math.hypot(p[0] - cx, p[1] - cz)))) + 4;
+  let radius = Math.ceil(Math.max(...world.map((p) => Math.hypot(p[0] - cx, p[1] - cz)))) + 4;
+  // The scan sphere is centred at y 0, so on high ground its flat radius shrinks to sqrt(r^2 - y^2): at 46 m a radius of 18 finds nothing.
+  // The ground height is the mean of the slot's terrain probe (`town fit --terrain`), or --ground <m>; the radius grows to reach it.
+  const ground = groundHeight(root, place, slot, flags.ground);
+  if (ground > 0) radius = Math.ceil(Math.hypot(radius, ground + 12)) + 2;
 
   const scanFile = join(root, "tmp", `veg-scan-${place}-${slot}.txt`);
   let text;
