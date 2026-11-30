@@ -24,6 +24,10 @@ For the **0.3.0 alpha** on the real Everon island. Written for players, not deve
 | [7. Crime](07-crime.md) | Robbery, chop shop, moonshine, heists, wanted level |
 | [8. Medic and clinic](08-medic.md) | Being downed, the clinic, working as a medic |
 | [9. Controls](09-controls.md) | Keyboard and gamepad |
+| [10. Your crew's hideout](10-hideout.md) | The $300 a day lease, two per crew, the members' stash, the three perks |
+| [11. Behind bars](11-behind-bars.md) | Breaking a crew member out of the station jail: the rules, the four phases, getting caught |
+| [12. Hauling](12-hauling.md) | Sacks, packs, and what a car, pickup, van and truck carry |
+| [13. Flying](13-flying.md) | The $750 pilot check, the $14,000 UH-1H, landing only on marked pads |
 | [Maps](maps.md) | Every map in one place |
 
 ## What is live, and what is not (read this first)
