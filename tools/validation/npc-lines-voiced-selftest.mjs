@@ -9,7 +9,7 @@
 //   - an announce site with a computed key and no comment, and one with a literal key nobody records;
 //   - a string that changed after its line was recorded (the market errand of #4931), and a line with no pin.
 //
-// red-proof: 2026-11-27, with the `pin !== pinOf(text)` comparison in check() removed the "string changed" case printed FAIL.
+// red-proof: 2026-11-27, with the `pin !== pinOf(text)` comparison in check() removed the "string changed" case printed FAIL. 2026-11-30 (#5221): with the `(As)?` group out of the announce regex the AnnounceAs literal cases printed FAIL.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { scratchDir } from "../lib/scratch.mjs";
@@ -93,6 +93,13 @@ ok(f.some((x) => /announces #LF-Shop_Nobody and no recorded line/.test(x)), "an 
 
 f = run({ announce: '\tstatic void A(IEntity npc)\n\t{\n\t\t// lf-spoken: #LF-Shop_Reply\n\t\tLF_Dialogue.Announce(npc, key);\n\t}\n' });
 ok(f.length === 0, "an announce with a computed key and a lf-spoken comment of recorded keys passes");
+
+// AnnounceAs(npc, dialogueId, key) says a line of another dialogue (the crew job's attendant, #5221): judged by its key.
+f = run({ announce: '\tstatic void A(IEntity npc)\n\t{\n\t\tLF_Dialogue.AnnounceAs(npc, "crew", "#LF-Shop_Nobody");\n\t}\n', strings: { "LF-Shop_Nobody": "Nobody." } });
+ok(f.some((x) => /announces #LF-Shop_Nobody and no recorded line/.test(x)), "an AnnounceAs literal key nobody records fails");
+
+f = run({ announce: '\tstatic void A(IEntity npc)\n\t{\n\t\tLF_Dialogue.AnnounceAs(npc, "crew", "#LF-Shop_Reply");\n\t}\n' });
+ok(f.length === 0, "an AnnounceAs literal key with a recorded line passes");
 
 // The market errand of #4931: the string moved on after the clerk's line was recorded.
 const stale = repo();
