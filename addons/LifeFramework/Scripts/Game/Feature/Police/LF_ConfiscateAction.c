@@ -78,6 +78,9 @@ class LF_ConfiscateAction : ScriptedUserAction
 		// runs, so an offence the search files still lands on a suspect who just met an officer.
 		StampContact(LF_Utils.GetPlayerUID(LF_PlayerInteraction.PlayerIdOf(pOwnerEntity)));
 
+		// Leaf and cartons classed on the charge sheet before any seizure runs: A up to 2 units, B up to 10, C above (#5275).
+		LF_BurnPlotAction.ClassTheLoad(pUserEntity, pOwnerEntity);
+
 		// Any player can be searched at a stop for chain goods (#419); the weapon and scanner
 		// confiscation below stays for a wanted suspect.
 		// A repeat inside the cooldown rolls nothing and reads clean (#472).

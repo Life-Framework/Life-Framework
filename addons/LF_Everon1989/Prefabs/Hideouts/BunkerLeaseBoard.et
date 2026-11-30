@@ -1,0 +1,39 @@
+GenericEntity : "{9ABAFFCBC76D824B}Prefabs/Props/Civilian/NoticeBoardCork_01.et" {
+ ID "E346D4F3C9CFFA6E"
+ components {
+  RplComponent "{3C90AC71AF6FB2D3}" {
+   Enabled 1
+  }
+  LF_HideoutLeaseBoardComponent "{697EFE6E96310FFE}" {
+   m_sHideoutId "bunker"
+  }
+  ActionsManagerComponent "{7B3E5B7ACBC51186}" {
+   ActionContexts {
+    UserActionContext "{E76E854C85B18399}" {
+     ContextName "default"
+     Position PointInfo "{1D5A9C7E33B04F62}" {
+      Offset 0 0.77 -0.1
+     }
+     Radius 1.5
+    }
+   }
+   additionalActions {
+    LF_HideoutLeaseBoardLeaseAction "{A3C81E5D7B2F4096}" {
+     ParentContextList {
+      "default"
+     }
+    }
+    LF_HideoutLeaseBoardGiveUpAction "{5E92D4B8C16A3F07}" {
+     ParentContextList {
+      "default"
+     }
+    }
+    LF_HideoutLeaseBoardReadAction "{C70B6A31F8D5E294}" {
+     ParentContextList {
+      "default"
+     }
+    }
+   }
+  }
+ }
+}

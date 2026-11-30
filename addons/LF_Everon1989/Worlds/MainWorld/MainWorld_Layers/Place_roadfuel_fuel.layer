@@ -17,6 +17,10 @@ GenericEntity Fit_roadfuel_fuel_fuel_drop : "{3E8B5A27C94D61F0}Prefabs/Props/Rol
  coords 5295.9 21.313 9829
  angleY -33
 }
+GenericEntity Fit_roadfuel_fuel_crew_till : "{B57AF09646D41AB4}Prefabs/Props/Commercial/LF_CrewTill_Everon1989.et" {
+ coords 5297.77 21.632 9830.196
+ angleY 107
+}
 GenericEntity Fit_roadfuel_fuel_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {

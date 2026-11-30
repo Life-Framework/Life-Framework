@@ -10,15 +10,17 @@ import { arrive, clientBox, parseState, sessionDir } from "../session.mjs";
 //   node agent-box/session.mjs down
 // For each rung the player gets one chain sack on the shoulder (`shouldergive <ore|crate>`), stands at the vehicle and
 // presses "Load into the trunk" (LF_VehicleLoadAction) until the rung's sacks are in (car 4, van 8, truck 16, the counts
-// the capacity ladder promises, LF_Capacity.conf); one more is refused with `#LF-VehicleLoad_Full` and the server's
-// `[LFDebug:VehicleLoad] load refused: the trunk is full: N of N`. The truck then takes its bed units: twelve ore
+// the capacity ladder promises, LF_Capacity.conf); one more is refused with `#LF-VehicleLoad_Full` and
+// `[LFDebug:VehicleLoad] offer refused on the client: the trunk is full: N of N`. The truck then takes its bed units: twelve ore
 // sacks (1 unit each) through the cargo bed action reach `12/12 units`. Last, one sack goes to a buyer and the cash and the
 // market sale line are read. Each step prints PASS or FAIL with the server line it read.
 //
-// Needs from the build (the card that owns each is named on the FAIL line):
-//   - `shouldergive <kind>`: a harness verb that puts a chain good on the shoulder (nothing in a chain hands out a sack
-//     yet and `itemgive` is refused by LF_CargoHaulingGate); until it exists step 0 FAILs and the rest is skipped.
-//   - a buyer that pays for a chain sack (`--buyer`): no market row names an ore sack, coal sack or goods crate yet.
+// Needs from the build:
+//   - `shouldergive <kind>`: the harness verb (Feature/Carry/LF_ShoulderGiveHarness.c) that hoists one chain good through
+//     the real carry rule; `itemgive` is refused by LF_CargoHaulingGate and no mine hands a sack out yet.
+//   - step 4 has no end point to sell to: no recipe, market row, trader or station in the game names an ore sack, coal
+//     sack or goods crate (only the trunk, the bed and feed-from-the-truck by recipe, which takes loose pieces). Run with
+//     `--no-sell`; `--buyer <EntityName>` is for the day a chain sack has an end point.
 const RUNGS = [
   { id: "car", entity: "HaulLadder_1", sacks: 4, kind: "ore" },
   { id: "van", entity: "HaulLadder_2", sacks: 8, kind: "ore" },
@@ -43,9 +45,11 @@ export function loadLines(text) {
   return [...String(text).matchAll(/\[LFDebug:VehicleLoad\] loaded \S+ into \S+ \((\d+) of (\d+)\)/g)].map((m) => ({ used: Number(m[1]), capacity: Number(m[2]) }));
 }
 
-// The server's refusal line for a full trunk: { used, capacity } or null.
+// The refusal line for a full trunk: { used, capacity } or null. A player's press is refused on their own machine first
+// (`offer refused on the client`; the action greys out with `#LF-VehicleLoad_Full`), and the server's `load refused` line
+// is what a request that skipped the client check logs, so both count.
 export function fullRefusal(text) {
-  const all = [...String(text).matchAll(/\[LFDebug:VehicleLoad\] load refused: the trunk is full: (\d+) of (\d+)/g)];
+  const all = [...String(text).matchAll(/\[LFDebug:VehicleLoad\] (?:load|offer) refused(?: on the client)?: the trunk is full: (\d+) of (\d+)/g)];
   return all.length ? { used: Number(all[all.length - 1][1]), capacity: Number(all[all.length - 1][2]) } : null;
 }
 
@@ -76,6 +80,7 @@ function selftest() {
   ok(loadLines("[LFDebug:Cargo] loaded crate (2/12 units)").length === 0, "a cargo-bed line is not a trunk load");
   ok(fullRefusal("a\n[LFDebug:VehicleLoad] load refused: the trunk is full: 4 of 4\n")?.capacity === 4, "the full refusal is read");
   ok(fullRefusal("[LFDebug:VehicleLoad] load refused: the vehicle is locked") === null, "a locked refusal is not a full one");
+  ok(fullRefusal("[LFDebug:VehicleLoad] offer refused on the client: the trunk is full: 8 of 8")?.used === 8, "the client-side full refusal is read");
   ok(bedUnits("[LFDebug:Cargo] loaded crate (10/12 units)\n[LFDebug:Cargo] loaded crate (12/12 units)\n")?.units === 12, "the last bed units are read");
   ok(bedUnits("nothing") === null, "no bed line, no units");
   ok(lastReason("x cannot_perform reason=#LF-VehicleLoad_Full y") === "#LF-VehicleLoad_Full", "the reason key is read");
@@ -114,7 +119,7 @@ async function run(args) {
   // 0. A sack on the shoulder, the way a player hoists one: the harness verb, then the carry reads back.
   const give = on({ verb: "shouldergive", words: ["ore"] }, 15000);
   const supply = step("0 a chain sack can be put on the shoulder (harness verb `shouldergive`)", give.status === "ok", `${give.status} ${String(give.detail).slice(0, 120)}`);
-  if (!supply) return finish(results, "no sack supply: a card must add the `shouldergive` harness verb (the proof's step 0)");
+  if (!supply) return finish(results, "no sack supply: the `shouldergive` harness verb answered an error (is this build older than the verb?)");
 
   for (const rung of RUNGS) {
     const mark = serverLog().length;
@@ -149,7 +154,7 @@ async function run(args) {
   // still on the shoulder is the first.
   const truck = RUNGS[2];
   const bedMark = serverLog().length;
-  on({ verb: "stand", entityName: truck.entity });
+  on({ verb: "stand", entityName: truck.entity, side: "e6" }); // the truck faces west: its tailgate (4.7 m behind the origin) is on the east, the 6 m spot is beside it
   wait(1800);
   for (let n = 0; n < BED_UNITS; n++) {
     on({ verb: "shouldergive", words: ["ore"] }, 15000);
@@ -162,7 +167,7 @@ async function run(args) {
 
   // 4. One load sold at a buyer: cash moves and the market says so.
   if (args.includes("--no-sell")) console.log("SKIP  4 a load is sold (--no-sell)");
-  else if (!buyer) step("4 a load is sold at a buyer", false, "no buyer named (`--buyer <EntityName>`): no market row pays for a chain sack yet, a card must add one");
+  else if (!buyer) step("4 a load is sold at a buyer", false, "no buyer named (`--buyer <EntityName>`): no end point in the game takes a chain sack yet; run with --no-sell");
   else {
     on({ verb: "shouldergive", words: ["ore"] }, 15000);
     wait(600);

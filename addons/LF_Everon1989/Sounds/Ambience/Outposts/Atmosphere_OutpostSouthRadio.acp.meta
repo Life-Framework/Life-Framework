@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{9D7D379717E8BBC0}Sounds/Ambience/Outposts/Atmosphere_OutpostSouthRadio.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}
