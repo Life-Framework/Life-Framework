@@ -416,6 +416,11 @@
       "match": "^Fit_leaf_clearing_[12]_plot_leaf_water_(barrel|bucket) ",
       "kind": "contact",
       "why": "The water barrel and bucket of the two hidden leaf clearings (#5278) stand on open forest or meadow ground at the height the server probed under them (town fit --terrain); the grass-covered terrain varies 4 to 10 cm under the 3x3 footprint, so the base reads 1 to 7 cm into it. They rest on the ground; the walk-up shots (c02) show the bucket in the grass."
+    },
+    {
+      "match": "^Fit_prison_break_stillbarn_track_extract_marker ",
+      "kind": "action-off-mesh",
+      "why": "The marker stands 0.15 m beside the locked S105 (the kit puts it at the car's west doors); the audit counted no mesh near it only because kindText reads the entity name, which carries the slot id 'stillbarn', and the building kind matches 'Barn', so the car is dropped from the mesh list. The prefab is a vehicle: see the contact sheet's marker shot, the car's doors beside it (#5328)."
     }
   ]
 }
