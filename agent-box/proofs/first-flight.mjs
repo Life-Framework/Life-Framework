@@ -15,7 +15,7 @@ import { openKit, selftestKit } from "./_island-kit.mjs";
 //            tick off the seated pilot's helicopter, the pilot license those gates grant, the trainer sent back.
 //   stand-in a session cannot fly: `heli hover` holds the helicopter at a point (re-set every 100 ms) and `heli fly`
 //            sets it at a height or on the ground, like `truckcheck` sets the lent truck: a teleport, not a flight.
-// The town pad leg needs the two Saint-Philippe landing pads (WW-16); with none placed it prints SKIP, not PASS.
+// The town pad legs need the two Saint-Philippe landing pads (WW-16); with none placed they print SKIP, not PASS.
 const DESK = process.env.FLIGHT_DESK ?? "Fit_airfield_desk_airfield_school_flight_desk";
 const HANGAR = process.env.HANGAR_PAD ?? "Fit_airfield_apron_airfield_apron_hangar_pad";
 const FEE = 750;
@@ -233,8 +233,12 @@ async function run(args) {
     heli("fly", String(offPad[0]), String(offPad[1]), "0");
     wait(2500);
     step("5 an off-pad town landing is refused", countLog(logSince(mark), "LandingRule", "refused: touchdown") >= 1, `${offPad}`);
-    const stuck = on({ verb: "vehicle", words: ["exit"] }, 15000);
-    step("5b nobody gets out after the refused landing", stuck.status !== "ok", `${stuck.status} ${stuck.detail}`);
+    // The hold lives in the get-out ROWS (modded SCR_GetOutAction and SCR_JumpOutAction), so the proof asks the rows
+    // (`heli exitrow`). The harness's `vehicle exit` is a script teleport out of the seat that never asks a row, and
+    // `use SCR_GetOutAction` answers cannot_show to a seated pilot: neither says anything about the hold.
+    wait(1000);
+    const stuck = kv(heli("exitrow").detail);
+    step("5b nobody gets out after the refused landing (every get-out row refuses)", Number(stuck.exitrows) >= 1 && stuck.refused === stuck.exitrows && stuck.mayexit === "0", JSON.stringify(stuck));
     mark = serverLog().length;
     heli("fly", String(offPad[0]), String(offPad[1]), "40");
     wait(1800);
@@ -242,7 +246,9 @@ async function run(args) {
     wait(1800);
     heli("fly", String(townPad[0]), String(townPad[1]), "0");
     wait(2500);
-    step("6 the pad landing is allowed and frees the helicopter", countLog(logSince(mark), "LandingRule", "released") >= 1 && countLog(logSince(mark), "LandingRule", "refused: touchdown") === 0, `pad ${townPad}`);
+    step("6 the pad landing is allowed and frees the helicopter", countLog(logSince(mark), "LandingRule", "released: helicopter landed at") >= 1 && countLog(logSince(mark), "LandingRule", "refused: touchdown") === 0, `pad ${townPad}`);
+    const freed = kv(heli("exitrow").detail);
+    step("6b on the pad the pilot's get-out rows let them out again (other seats' rows stay out of reach)", Number(freed.exitrows) >= 1 && Number(freed.refused) < Number(freed.exitrows) && freed.mayexit === "1", JSON.stringify(freed));
     shot("first_flight_town_pad");
     heli("fly", String(townPad[0]), String(townPad[1]), "40");
     wait(1800);
