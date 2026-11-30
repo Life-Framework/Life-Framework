@@ -66,6 +66,8 @@ The quartermaster does not know you at first. What he sells grows with your **st
 a gang radio ($60) for anyone, a pistol ($450) once you are Known, a rifle (AK-74, $2,000) once you are Trusted. A better piece is refused in words until then.
 Crime, gang work and trading at the outpost raise the same standing. Bar staff at the Chotain and Levie bars may pass on a tip once the town knows you; the place is marked on your map for that shift only.
 
+**The Saturday boat.** Every Saturday from 19:00 to 21:00 UK time a smuggler's boat leaves one contraband crate at a cove south of the south outpost; nothing marks the spot. Whoever lifts it first can sell it to the south outpost's contraband buyer: no convoy run and no gang needed, one crate, one sale. A crate still lying there at 21:00 goes back on the boat.
+
 ## Chop shop
 
 No car on the island is free. Every car you do not own is locked: the cars parked around town, the display cars at the car
