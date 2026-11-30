@@ -5,7 +5,8 @@
 // economy-perks.mjs). A line under that floor is flagged `crime-rung:<id>`. A line with no input prints as missing.
 //
 // Pack-read: the wash cut (LF_Launder_Everon1989.conf, m_iCutPct) and the moonshine buyer price (LF_BuyerPrices_Everon1989.conf);
-// the crew till (economy-crime-till.mjs) and the bank vault (economy-crime-bank.mjs) read their own pack rows.
+// the crew till (economy-crime-till.mjs), the bank vault (economy-crime-bank.mjs) and the till and store safe line
+// (economy-crime-store.mjs, #5211) read their own pack rows.
 // Assumed, not yet in the pack: every other line's gross, cost and fail share (PLANNED_INPUTS). They print tagged "(assumed)"
 // until a pack config carries them.
 import { existsSync, readFileSync } from "node:fs";
@@ -14,6 +15,7 @@ import { RUNGS } from "./economy-perks.mjs";
 import { crewTillInput, readCrewTillReadings } from "./economy-crime-till.mjs";
 import { bankGateFlags, bankInput, readBankReadings } from "./economy-crime-bank.mjs";
 import { readTobaccoReadings, tobaccoInput } from "./economy-crime-tobacco.mjs";
+import { readStoreTillReadings, storeTillInput } from "./economy-crime-store.mjs";
 
 export const LAUNDER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf";
 export const BUYER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf";
@@ -42,7 +44,6 @@ export const CRIME_LINES = [
 export const PLANNED_INPUTS = {
   "chop-shop": { gross: 1300, failShare: 0.1, cost: 150 },
   run: { gross: 1900, failShare: 0.15, cost: 250 },
-  till: { gross: 1900, failShare: 0.2, cost: 200 },
   crew: { gross: 3000, failShare: 0.25, cost: 400 },
   gang: { gross: 2800, failShare: 0.3, cost: 300 },
 };
@@ -69,6 +70,7 @@ export function readCrimeReadings(root) {
     ...readCrewTillReadings(root),
     ...readBankReadings(root),
     ...readTobaccoReadings(root),
+    ...readStoreTillReadings(root),
   };
 }
 
@@ -80,7 +82,8 @@ export function plannedInputs(readings) {
   const crewTill = crewTillInput(readings);
   const bank = bankInput(readings);
   const tobacco = tobaccoInput(readings);
-  return { ...PLANNED_INPUTS, ...(moonshine ? { moonshine } : {}), ...(crewTill ? { "crew-till": crewTill } : {}), ...(bank ? { bank } : {}), ...(tobacco ? { tobacco } : {}) };
+  const till = readings.tills ? storeTillInput(readings) : null;
+  return { ...PLANNED_INPUTS, ...(till ? { till } : {}), ...(moonshine ? { moonshine } : {}), ...(crewTill ? { "crew-till": crewTill } : {}), ...(bank ? { bank } : {}), ...(tobacco ? { tobacco } : {}) };
 }
 
 /**

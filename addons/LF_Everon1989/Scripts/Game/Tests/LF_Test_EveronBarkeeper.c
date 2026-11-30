@@ -3,7 +3,7 @@
 //! under the Everon 1989 header (the pack leg of `tools\cli test`) the barkeeper prefab carries the under-the-counter
 //! outlet (`LF_CounterOutletComponent` and its sell action) with a buyer id whose demand rows buy cigarette cartons and
 //! vodka bottles at village bar prices, and the pack's other bar has its own rows. Since #5272 (SO-10) cartons are
-//! capped at 4 a day at $150 to $155, below the south outpost's $240 carton; vodka keeps its weekly cap. His dialogue loads, is playable and fully voiced, and every node's line id resolves.
+//! capped at 6 a day (#5211; 4 before) at $150 to $155, below the south outpost's $240 carton; vodka keeps its weekly cap. His dialogue loads, is playable and fully voiced, and every node's line id resolves.
 [LF_TestInfo(LF_TestTier.WORLD, pack: true)]
 class LF_Test_EveronBarkeeper : LF_Test
 {
@@ -105,12 +105,12 @@ class LF_Test_EveronBarkeeper : LF_Test
 		if (!carton || !vodka)
 			return;
 
-		// Cartons (#5272, SO-10): 4 a day, so a press run can be sold; vodka keeps its weekly cap.
+		// Cartons (#5272, SO-10; 6 since #5211): 6 a day, so a press run can be sold; vodka keeps its weekly cap.
 		ctx.Equal(DAY_HOURS, carton.m_iPeriodHours, buyer + " cartons: the cap is daily");
 		ctx.Equal(WEEK_HOURS, vodka.m_iPeriodHours, buyer + " vodka: the cap is weekly");
 		ctx.Equal(0, carton.m_iRefillPerHour, buyer + " cartons: a period row has no hourly refill");
 		ctx.Equal(0, vodka.m_iRefillPerHour, buyer + " vodka: a period row has no hourly refill");
-		ctx.Equal(4, carton.m_iCap, buyer + " takes four cartons a day");
+		ctx.Equal(6, carton.m_iCap, buyer + " takes six cartons a day");
 		ctx.True(vodka.m_iCap >= 3 && vodka.m_iCap <= 8, buyer + " takes three to eight bottles a week");
 		ctx.True(carton.m_iPrice >= 150 && carton.m_iPrice <= 155, buyer + " pays $150 to $155 a carton");
 		ctx.True(carton.m_iPrice < SOUTH_STOCK_CARTON, buyer + " pays less for a carton than the south outpost sells one for");

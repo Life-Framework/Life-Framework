@@ -37,6 +37,7 @@ class LF_OutpostBuyer
 	static const string FEATURE = "Outposts";
 	static const string REASON_SELL = "outpost-sell";
 	static const string BUYER_PREFIX = "outpost:";
+	static const string BOAT_SUFFIX = ":boat";
 	static const string TITLE_KEY = "#LF-OutpostBuyer_Title";
 
 	//! The premium over the fence, percent: the plan's band is 10 to 20.
@@ -93,6 +94,46 @@ class LF_OutpostBuyer
 	static string BuyerId(string outpostId)
 	{
 		return BUYER_PREFIX + outpostId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The buyer id of an outpost's boat-crate purse, "outpost:<id>:boat". The boat crate is the same
+	//! prefab as the convoy crate, so its own price needs its own key: a row on the plain buyer id would
+	//! reprice every convoy crate at that outpost too (#5211, the lead's boat-crate decision).
+	static string BoatBuyerId(string outpostId)
+	{
+		return BuyerId(outpostId) + BOAT_SUFFIX;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The pack's usable boat-crate row at the outpost, or null when the pack gives it none.
+	static LF_BuyerDemandRow BoatRowOnly(string outpostId)
+	{
+		if (outpostId.IsEmpty())
+			return null;
+
+		LF_BuyerDemandRow row = LF_BuyerDemandBook.FindRow(BoatBuyerId(outpostId), LF_Contraband.ITEM);
+		if (!row)
+			return null;
+
+		if (!row.Problem().IsEmpty() || row.Lot() != 1)
+		{
+			LF_Debug.Error(FEATURE, string.Format("outpost boat-crate row %1 is unusable (%2, lot %3); the crate row applies", row.Label(), row.Problem(), row.Lot()));
+			return null;
+		}
+
+		return row;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The row a boat crate sells at: the outpost's boat row, else its crate row (RowFor).
+	static LF_BuyerDemandRow BoatRowFor(string outpostId)
+	{
+		LF_BuyerDemandRow row = BoatRowOnly(outpostId);
+		if (row)
+			return row;
+
+		return RowFor(outpostId);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -219,7 +260,13 @@ class LF_OutpostBuyer
 			return LF_EOutpostSell.NO_RUN;
 		}
 
-		LF_BuyerDemandRow row = RowFor(outpostId);
+		// A boat crate sells at the outpost's boat row when the pack gives one (its own purse), else at the crate row.
+		LF_BuyerDemandRow row;
+		if (boatCrate)
+			row = BoatRowFor(outpostId);
+		else
+			row = RowFor(outpostId);
+
 		LF_BuyerPurse before = LF_BuyerDemandBook.Snapshot(row.m_sBuyer, row.m_sGood);
 		LF_BuyerPurse purse = LF_BuyerDemandBook.Snapshot(row.m_sBuyer, row.m_sGood);
 		if (!purse)
@@ -473,6 +520,14 @@ class LF_OutpostBuyerSellAction : ScriptedUserAction
 		{
 			string goodName = WidgetManager.Translate(LF_ShopManagerComponent.ResolveDisplayName(goodsRow.m_sGood));
 			outName = WidgetManager.Translate("#LF-OutpostBuyer_SellGood", goodName, LF_MoneyFormat.FormatMoney(goodsRow.m_iPrice));
+			return true;
+		}
+
+		// The boat mark lives on the server: where a boat row prices a crate differently, the client cannot
+		// say which price applies, so the label names no price (the sale tells the paid sum).
+		if (LF_OutpostBuyer.BoatRowOnly(outpostId))
+		{
+			outName = WidgetManager.Translate("#LF-OutpostBuyer_SellAny");
 			return true;
 		}
 

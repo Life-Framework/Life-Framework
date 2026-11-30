@@ -67,3 +67,10 @@ At a vehicle's trunk, with a sack on your shoulder, choose **Load into the trunk
 
 A good run needs a vehicle one rung above what the smaller class holds. The helicopter is for speed: it holds fewer sacks than
 the truck, so owning one does not open a bigger haul.
+
+## Lighthouse supply run
+
+At **Hauling 15**, take a **supply crate** at the depot on the lawn by the airfield and carry it to one of the four lighthouses
+by truck or helicopter. **Hand in the supply crate** at the keeper's pallet: each keeper pays **$390 to $480** a crate.
+Every keeper takes **one crate a day from you**, so you can run all four lighthouses every day, and so can every other hauler.
+A second crate of yours at the same lighthouse that day is refused and stays with you.

@@ -149,7 +149,7 @@ class LF_Test_SupplyRun : LF_Test
 		ctx.Equal(PAY, paid, "the first crate pays $370");
 		ctx.Equal(cash + PAY, LF_MoneyUtils.GetCash(hauler), "the cash lands once");
 		ctx.True(LF_ShoulderCarry.Carried(hauler) == null, "the crate leaves the shoulder");
-		ctx.True(LF_SupplyRun.IsServed(LIGHT_A, DAY), "lighthouse A is served for the day");
+		ctx.True(LF_SupplyRun.IsServed(HAULER, LIGHT_A, DAY), "lighthouse A has the hauler's crate for the day");
 
 		// A second crate at the same lighthouse the same day: refused in words, kept, unpaid.
 		ctx.EqualStr("", LF_SupplyRun.Take(hauler, depot), "a second crate is taken");
