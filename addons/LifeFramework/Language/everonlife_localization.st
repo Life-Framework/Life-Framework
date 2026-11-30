@@ -18705,6 +18705,56 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "You still carry goods you have not paid for. Go back to the store and pay within %1 minute(s), or it counts as shoplifting."
      Comment "Toast at spawn: unpaid store goods came back after a restart or a logout (#479). %1 = minutes left."
     }
+    CustomStringTableItem "{5299A0C000000002}" {
+     Id "LF-SupplyRun_Deliver"
+     Target_en_us "Hand in the supply crate"
+     Comment "Action row at a lighthouse drop spot: hand in the supply crate you carry."
+    }
+    CustomStringTableItem "{5299A0C000000004}" {
+     Id "LF-SupplyRun_Paid"
+     Target_en_us "The keeper takes the crate and pays you {currency:sym}%1."
+     Comment "Toast after a supply crate is handed in at a lighthouse. %1 = the cash paid."
+    }
+    CustomStringTableItem "{5299A0C000000007}" {
+     Id "LF-SupplyRun_RefuseCarrying"
+     Target_en_us "Your hands are full. Set down what you carry first."
+     Comment "Supply run refusal at the depot: the hauler already carries a load or the hoist was refused."
+    }
+    CustomStringTableItem "{5299A0C000000006}" {
+     Id "LF-SupplyRun_RefuseClosed"
+     Target_en_us "The lighthouse supply run is not open right now."
+     Comment "Supply run refusal: no lighthouses configured, the jobs system is off or the spot is not set up."
+    }
+    CustomStringTableItem "{5299A0C00000000A}" {
+     Id "LF-SupplyRun_RefuseFar"
+     Target_en_us "You are too far from the spot."
+     Comment "Supply run refusal: the hauler stands more than a few metres from the depot or drop spot."
+    }
+    CustomStringTableItem "{5299A0C000000005}" {
+     Id "LF-SupplyRun_RefuseLevel"
+     Target_en_us "The depot only hands crates to experienced haulers. Keep hauling."
+     Comment "Supply run refusal: the hauler's Hauling level is under the gate."
+    }
+    CustomStringTableItem "{5299A0C000000008}" {
+     Id "LF-SupplyRun_RefuseNoCrate"
+     Target_en_us "You have no supply crate to hand in. Carry one from the depot."
+     Comment "Supply run refusal at a drop spot: no crate on the shoulder or in a trunk at the spot."
+    }
+    CustomStringTableItem "{5299A0C000000009}" {
+     Id "LF-SupplyRun_RefuseServed"
+     Target_en_us "The keeper already has today's crate. Come back tomorrow, or try another lighthouse."
+     Comment "Supply run refusal at a drop spot: the lighthouse was served on this real day. The crate stays with the hauler."
+    }
+    CustomStringTableItem "{5299A0C000000001}" {
+     Id "LF-SupplyRun_Take"
+     Target_en_us "Take a supply crate"
+     Comment "Action row at the supply depot: take the day's lighthouse supply crate onto your shoulder."
+    }
+    CustomStringTableItem "{5299A0C000000003}" {
+     Id "LF-SupplyRun_Took"
+     Target_en_us "You hoist a supply crate. Take it to a lighthouse by truck or helicopter."
+     Comment "Toast after taking a supply crate at the depot."
+    }
     CustomStringTableItem "{64BA75A2F63B70CD}" {
      Id "LF-Systems_Off"
      Target_en_us "That is turned off on this server."
