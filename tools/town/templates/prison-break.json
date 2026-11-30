@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "prison-break",
+  "about": "The six extraction points of the Saint-Philippe prison break (#5215, BB-11/BB-13): each is a roadside pull-off, lay-by or track end where the getaway car waits, one hostless slot on open ground, no sign and no map marker. A slot id is the place id the pack's LF_PrisonBreak_Everon1989.conf lists in m_aExtractPointIds. The kit `extract-point` (the invisible marker prefab, a parked S105 and two cones) is cut by BB-13 split 4, one town-draft branch per slot. Tooling data: no coordinates and no place names.",
+  "slots": [
+    { "id": "meaux-farm-track", "required": true, "kit": "extract-point", "host": "plot", "poi": "none", "needs": { "interior": "optional", "prefer": "far" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] },
+    { "id": "airfield-pulloff", "required": true, "kit": "extract-point", "host": "plot", "poi": "none", "needs": { "interior": "optional", "prefer": "far" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] },
+    { "id": "stillbarn-track", "required": true, "kit": "extract-point", "host": "plot", "poi": "none", "needs": { "interior": "optional", "prefer": "far" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] },
+    { "id": "powerplant-pulloff", "required": true, "kit": "extract-point", "host": "plot", "poi": "none", "needs": { "interior": "optional", "prefer": "far" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] },
+    { "id": "crabapple-ramp", "required": true, "kit": "extract-point", "host": "plot", "poi": "none", "needs": { "interior": "optional", "prefer": "far" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] },
+    { "id": "highstone-pulloff", "required": true, "kit": "extract-point", "host": "plot", "poi": "none", "needs": { "interior": "optional", "prefer": "far" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] }
+  ]
+}

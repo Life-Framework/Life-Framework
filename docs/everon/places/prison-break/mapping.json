@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "template": "prison-break",
+  "place": "prison-break",
+  "status": "approved",
+  "note": "Hand-written for BB-13 split 3 (#5328, #5215): the six getaway points of the Saint-Philippe prison break, the ids of the pack's LF_PrisonBreak_Everon1989.conf. Each is 1 to 3 km from the jail by car, in a different part of the north-east to south-west arc (the sea is west of the jail), on a track or road clear of any town, building or other place: found by a road-network scan around the jail (roads reachable from the jail within the island's road splines, 110 m or more from any building, outside every dossiered place), then scouted at radius 100 and judged on the overhead pictures. Nothing is placed here: BB-13 split 4 places one point per branch (`town-draft-prison-break-<slot>`) with the extract-point kit. Hostless slots: the kit anchors on the plot centre and every row rests on the probed ground. Hidden: poi is none, no sign and no map marker. Approved with the card by the lead's standing rule (no maintainer approval since 2026-11-18).",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-11-30",
+    "buildings": 0,
+    "freePlots": 44
+  },
+  "slots": {
+    "airfield-pulloff": {
+      "plot": "airfield-pulloff-p3",
+      "kit": "extract-point",
+      "hostless": true,
+      "why": [
+        "a coastal track along a dry-stone wall on the north-east shore, 460 m beyond the airfield's east edge (clear of every airfield building); scout centre 5216, 12120, 1520 m NNE (bearing 26) of the Saint-Philippe jail",
+        "free plot p3 (20 x 94 m, ground 0.7 to 3.9 m, 14.5 m from N-S road r02) is the open ground nearest the road that a car can pull on to; no building near it"
+      ]
+    },
+    "powerplant-pulloff": {
+      "plot": "powerplant-pulloff-p5",
+      "kit": "extract-point",
+      "hostless": true,
+      "why": [
+        "a shore track north-east of the power plant, a bay of rough grass beside the road with the sea 25 m to the north; scout centre 6083, 9970, 1715 m ESE (bearing 117) of the Saint-Philippe jail",
+        "free plot p5 (40 x 16 m, ground 0.8 to 3.8 m, 21.5 m from E-W road r01) is the open ground nearest the road that a car can pull on to; no building near it"
+      ]
+    },
+    "stillbarn-track": {
+      "plot": "stillbarn-track-p7",
+      "kit": "extract-point",
+      "hostless": true,
+      "why": [
+        "open meadow beside two grass tracks south-east of the still barn, a wood to the south-west; scout centre 5475, 9321, 1700 m SSE (bearing 147) of the Saint-Philippe jail",
+        "free plot p7 (42 x 18 m, ground 31.9 to 35.3 m, 16.1 m from NW-SE road r04) is the open ground nearest the road that a car can pull on to; no building near it"
+      ]
+    },
+    "highstone-pulloff": {
+      "plot": "highstone-pulloff-p1",
+      "kit": "extract-point",
+      "hostless": true,
+      "why": [
+        "a forest track at the foot of Highstone's east side, a meadow on the west and pines on the east; scout centre 5316, 8509, 2367 m SSE (bearing 161) of the Saint-Philippe jail",
+        "free plot p1 (24 x 66 m, ground 27 to 31.9 m, 22.8 m from NW-SE road r02) is the open ground nearest the road that a car can pull on to; no building near it"
+      ]
+    },
+    "meaux-farm-track": {
+      "plot": "meaux-farm-track-p4",
+      "kit": "extract-point",
+      "hostless": true,
+      "why": [
+        "a grass farm track between two woods south of Meaux, a verge of rough grass on the track's west side; scout centre 4463, 9040, 1714 m S (bearing 183) of the Saint-Philippe jail",
+        "free plot p4 (42 x 30 m, ground 25 to 29.1 m, 26.3 m from N-S road r02) is the open ground nearest the road that a car can pull on to; no building near it"
+      ]
+    },
+    "crabapple-ramp": {
+      "plot": "crabapple-ramp-p2",
+      "kit": "extract-point",
+      "hostless": true,
+      "why": [
+        "a flat shingle shore at the head of Crabapple Bay, a track along the top of the beach; scout centre 4186, 9791, 1029 m SSW (bearing 201) of the Saint-Philippe jail",
+        "free plot p2 (96 x 26 m, ground 0.2 to 1.8 m, 24.4 m from E-W road r03) is the open ground nearest the road that a car can pull on to; no building near it"
+      ]
+    }
+  }
+}
