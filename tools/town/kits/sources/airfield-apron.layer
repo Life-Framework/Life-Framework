@@ -8,6 +8,9 @@ GenericEntity AirfieldApron_HangarPad : "{5E8B2A9D4C71F036}Prefabs/Props/LF_Hang
  coords 13 0 -13
  angleY -90
 }
+StaticModelEntity AirfieldApron_HangarMark : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
+ coords -1 0 -13
+}
 StaticModelEntity AirfieldApron_LandingPad : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
  coords -25 0 -15
 }
@@ -44,5 +47,5 @@ GenericEntity AirfieldApron_Gate3 : "{ABD59ED9FF9F2BEC}Prefabs/Props/License/LF_
  coords -25 0 -6
 }
 GenericEntity AirfieldApron_Windsock : "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et" {
- coords 26 0 28
+ coords 31.5 0 28
 }
