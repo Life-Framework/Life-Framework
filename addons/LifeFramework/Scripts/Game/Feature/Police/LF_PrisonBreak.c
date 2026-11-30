@@ -137,8 +137,8 @@ class LF_PrisonBreak
 		if (a == b)
 			return true;
 
-		LF_Organization orgA = LF_OrganizationManager.GetByCharacter(a);
-		LF_Organization orgB = LF_OrganizationManager.GetByCharacter(b);
+		LF_Organization orgA = LF_PrisonBreakEvent.OrgOf(a);
+		LF_Organization orgB = LF_PrisonBreakEvent.OrgOf(b);
 		if (!orgA || !orgB)
 			return false;
 

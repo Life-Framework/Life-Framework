@@ -11,7 +11,7 @@ import { ROOT, arrive, clientBox, newestLog, parseState, sessionDir, sessionPath
 //   2. client 2 asks Pascal to "Start the job" with the configured police count (2, nobody on duty): refused (too-few-officers).
 //   3. the session lowers the count (`prisonbreak tune officers=0`, logged); the same row starts the prep.
 //   4. the prep notices (tip-off and help-is-coming); the escape phase starts, the escape notice (siren and dispatch call) follows.
-//   5. client 1 blows the outer door, then the cells; the cells open and client 1 walks out.
+//   5. client 2 (free) blows the outer door, then the cells (a prisoner cannot arm from inside); client 1 is freed and walks out.
 //   6. the extraction point is picked; client 1 stands at it; the driver comes after the shortened lead time (`tune lead=`);
 //      the "Escape" hold gives the outcome `escaped`.
 //   7. the extraction and outcome phases run out: the summary notice, the finish and the island cooldown.
@@ -122,22 +122,27 @@ async function runPrisonBreakProof() {
   const picked = lines(PBK("extraction point (\\S+) of \\d+ picked"));
   step("one extraction point is picked", picked.length > 0, "no pick line");
 
-  // 5. The two charges: the outer door first, then the cells.
+  // 5. The two charges, armed by client 2 from outside (the jail refuses a prisoner, #LF-JailBreak_FromInside): the outer
+  //    door first, then the cells. The helper is island-jail-breach-proof's arm, run by the free client.
   const arm = (door, side) => {
-    on(1, { verb: "charge" }, 10000);
-    on(1, { verb: "hold", item: "LF_Charge" }, 10000);
+    on(2, { verb: "charge" }, 10000);
+    on(2, { verb: "hold", item: "LF_Charge" }, 10000);
     wait(1500);
-    on(1, { verb: "stand", entityName: door, side });
+    on(2, { verb: "stand", entityName: door, side });
     wait(2500);
-    on(1, { verb: "look" });
-    return on(1, { verb: "use", className: "LF_BreachArmAction", entityName: door }, 10000);
+    on(2, { verb: "look" });
+    return on(2, { verb: "use", className: "LF_BreachArmAction", entityName: door }, 10000);
   };
   const outer = arm(OUTER_DOOR, "s");
   wait(24000);
   const cells = arm(CELL_DOOR, "e");
-  step("both charges are armed", outer.status === "ok" && cells.status === "ok", `${outer.detail} / ${cells.detail}`);
-  step("the cells open and client 1 walks out (status escaped)", waitLog(/cells saint_philippe_jail_cell blown by/, 40) && waitLog(/LFDebug:PrisonBreak\] [^\n]*walked out in the break window[^\n]*status escaped/, 20), "no cells blown or walked-out line");
-  on(1, { verb: "hold", item: "none" }, 10000);
+  step("both charges are armed", outer.status === "ok" && cells.status === "ok" && waitLog(/LFDebug:JailBreak\] outer door saint_philippe_jail_outer blown by/, 5), `${outer.detail} / ${cells.detail}`);
+  // The two-layer cells put whoever stands inside on the escaped list ("N prisoner(s) escaped"); a one-door jail logs the walk-out.
+  const freed = waitLog(/cells saint_philippe_jail_cell blown by [^\n]*: [1-9]\d* prisoner\(s\) escaped/, 40) || waitLog(/LFDebug:PrisonBreak\] [^\n]*walked out in the break window[^\n]*status escaped/, 20);
+  on(2, { verb: "hold", item: "none" }, 10000);
+  const out = on(1, { verb: "stand", entityName: OUTER_DOOR, side: "s" });
+  wait(3000);
+  step("the cells open and client 1 walks out (status escaped)", freed && out.status === "ok", `freed=${freed} stand=${out.status} ${out.detail}`);
 
   // 6. Client 1 goes to the picked point; the driver is there after the shortened lead; the Escape hold.
   const label = (/extraction point (\S+) of \d+ picked/.exec(picked.at(-1) ?? "") ?? [0, ""])[1];
@@ -152,6 +157,9 @@ async function runPrisonBreakProof() {
   // 7. The extraction and outcome phases run out: the summary notice, the finish, the cooldown.
   step("the summary notice goes to everyone", waitLog(PBK("summary notice to everyone: 1 got away / 0 back inside"), 330), "no summary notice line");
   step("the break finishes and the island cooldown starts", waitLog(PBK("break by [^\\n]* finished \\(over\\); the island cooldown starts"), 60), "no finish line");
+  // The rules ask for a member inside before the cooldown: client 1 got away (sentence cleared), so it serves again first.
+  on(1, { verb: "prisonbreak", words: ["jail", "600"] }, 10000);
+  wait(2000);
   startRow();
   step("Pascal now answers with the cooldown", lines(PBK("break for \\S+ refused: cooldown")).length > 0, "no cooldown refusal");
 

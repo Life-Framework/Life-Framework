@@ -96,7 +96,8 @@ class LF_PrisonBreakHarness
 	//! `jail <seconds>`: the caller serves a sentence of that length in the island cell, with no arrest.
 	protected static string Jail(string arg, IEntity who)
 	{
-		string uid = LF_Hideout.CharacterIdOf(who);
+		// The jail's key (the record key booking uses), not the org desk's character id (#5512).
+		string uid = LF_PrisonBreakEvent.KeyOf(who);
 		int seconds = arg.ToInt();
 		if (uid.IsEmpty() || seconds <= 0)
 		{
@@ -117,6 +118,7 @@ class LF_PrisonBreakHarness
 	//------------------------------------------------------------------------------------------------
 	//! `crew <name>`: the caller founds the organisation `name`, or joins it as a plain member when it
 	//! exists (no registry desk, no invitation: the proof is about the break, not the founding).
+	//! Keyed by character id as the org desk keys it (LF_OrganizationPlayer), so the break must translate.
 	protected static string Crew(string arg, IEntity who)
 	{
 		string uid = LF_Hideout.CharacterIdOf(who);
