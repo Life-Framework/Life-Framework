@@ -51,6 +51,8 @@ if (rep) {
   }
   for (const f of rep.flags ?? []) {
     if (f.kind === "mining-duty" && f.id === "mining:stone-foot") continue;
+    // #5211: the limits section's flags are open numbers for the maintainer (economy-limits-selftest owns them).
+    if (String(f.kind).startsWith("limit-")) continue;
     fails.push(`FAIL unexpected flag ${f.kind}: ${f.text}`);
   }
   if (!(rep.flags ?? []).some((f) => f.id === "mining:stone-foot")) fails.push("FAIL the intended stone-on-foot flag is gone");
