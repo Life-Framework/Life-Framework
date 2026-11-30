@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{D34AE1E6B360C56E}Sounds/Ambience/Hideouts/Atmosphere_HideoutStillRadio.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

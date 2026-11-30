@@ -35,10 +35,13 @@ export const MAX_CREDITS = 12000;
 export const CREDITS_PER_SECOND = { music: 12.5, loop: 10 };
 export const RATES = [16000, 24000, 32000, 44100, 48000];
 
-export const specFile = (root) => join(root, "tools", "assets", "atmosphere", "ambience.json");
+let specName = "ambience.json";
+export const useSpec = (name) => { specName = name; };
+export const specFile = (root) => join(root, "tools", "assets", "atmosphere", specName);
 export const cacheDir = (root) => join(root, "tmp", "assets", "atmosphere");
-export const projectPath = (s) => `${PROJECT_DIR}/Atmosphere_${s.name}.acp`;
-export const samplePath = (s) => `${PROJECT_DIR}/Samples/Atmosphere_${s.name}_LP.wav`;
+// A sound may name its own folder (`dir`, e.g. Sounds/Ambience/Hideouts); the default is Sounds/Atmosphere.
+export const projectPath = (s) => `${s.dir || PROJECT_DIR}/Atmosphere_${s.name}.acp`;
+export const samplePath = (s) => `${s.dir || PROJECT_DIR}/Samples/Atmosphere_${s.name}_LP.wav`;
 export const estimate = (s) => Math.round(s.seconds * CREDITS_PER_SECOND[s.kind]);
 export const slopeOf = (s) => s.slope ?? Math.max(2, Math.round((s.outer_m / 13) * 10) / 10);
 
@@ -495,6 +498,7 @@ function cmdStatus(root) {
 export async function main(root, flags) {
   const value = (name) => { const i = flags.indexOf(name); return i >= 0 ? flags[i + 1] : undefined; };
   const only = value("--only");
+  if (value("--spec")) useSpec(value("--spec"));
   if (flags.includes("--help") || (only && !["generate", "process", "wire"].includes(only))) {
     console.log("usage: tools\\cli asset ambience [--status | --only generate|process|wire] [--again <sound id>] [--addon <name>]\nspec: tools/assets/atmosphere/ambience.json   doc: docs/architecture/atmosphere.md");
     return 2;
