@@ -1,0 +1,58 @@
+# The apples, juice and market legs of playtest-030-first-two-hours (steps 1b to 2b), for a client that already did the
+# arrival and the clerk and lost its pack mid-flow (dryrun h0, 2026-11-30). Run on a character past the clerk:
+#   node agent-box/harness.mjs --client 2 flow dryrun-h0-apples-to-market
+ui
+
+step 1b Hour 1: the orchard, six apples
+stand Fit_saint_philippe_orchard_Place_OrchardTrees
+wait 2000
+shot ui p_1b_orchard
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_1
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_2
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_3
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_4
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_1
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_2
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_3
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_4
+wait 1500
+shot ui p_1b_apples_picked
+expect item Apple
+
+step 1c Hour 1: the juicer presses two bottles
+stand Fit_saint_philippe_orchard_orchard_juicer
+wait 2000
+shot ui p_1c_juicer
+use LF_ProcessAction Fit_saint_philippe_orchard_orchard_juicer
+wait 6000
+use LF_ProcessAction Fit_saint_philippe_orchard_orchard_juicer
+wait 6000
+shot ui p_1c_juice_done
+expect item AppleJuice
+
+step 2a Hour 2: the market trader buys the apples and the juice
+stand Fit_saint_philippe_market_market_trader
+wait 2000
+shot ui p_2a_market
+use LF_TraderSellAction Fit_saint_philippe_market_market_trader
+wait 2000
+use LF_TraderSellAction Fit_saint_philippe_market_market_trader
+wait 2000
+use LF_TraderSellAction Fit_saint_philippe_market_market_trader
+wait 2500
+shot ui p_2a_market_sold
+expect cash up
+
+step 2b Hour 2: the F2 file reads Errands done 5 / 5
+send playermenu open progress
+wait-text 5 / 5
+shot ui p_2b_f2_progress
+send playermenu close
+wait 1000
