@@ -55,3 +55,7 @@ GenericEntity Grid_slice_5292_Spawn {
  coords 394.3 0 97.5
  angleY 90
 }
+GenericEntity Grid_slice_5292_FlightDesk : "{3272FEA02F3562EE}Prefabs/Props/Commercial/LF_FlightDesk.et" {
+ coords 400.551 0.001 96.227
+ angleY 0
+}

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "kit": "extract-point",
+  "system": "prison-break",
+  "source": {
+    "file": "tools/town/kits/sources/extract-point.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        0,
+        -3.5
+      ],
+      "max": [
+        4.7,
+        2.1
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "A getaway point of the prison break (#5215, BB-13), hostless on a free plot beside a road or track: no building, so the kit never turns past the dossier yaw, and every row rests on the probed ground (`--terrain`). The marker row is the invisible LF_PrisonBreakExtractPoint (place kind prison-break-extract); its place id is `{slot}`, the slot id the pack's LF_PrisonBreak_Everon1989.conf lists (`town fit` writes the slot's id into `{slot}`). The locked S105 stands 2.6 m east of the plot centre with its nose to +z and the marker beside its west doors (the hold row's reach point must lie within 0.5 m of a mesh, the audit's action-reach rule), two traffic cones behind it. No sign and no map marker. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "extract-marker",
+      "name": "Extract_Marker",
+      "prefab": "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        1.6,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "guid": "5C17B3A1E4D8F20A",
+          "set": {
+            "m_sId": "\"{slot}\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "extract-car",
+      "name": "Extract_Car",
+      "prefab": "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2.6,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "class": "Vehicle",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_VehicleLockComponent",
+          "guid": "54D6FBC0EA806FE5",
+          "set": {
+            "m_bDebugLocked": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "extract-cone-1",
+      "name": "Extract_Cone_1",
+      "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.7,
+        0,
+        -3.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "extract-cone-2",
+      "name": "Extract_Cone_2",
+      "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.5,
+        0,
+        -3.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}

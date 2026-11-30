@@ -1,0 +1,15 @@
+// Source of the `extract-point` kit (tools/town/kits/extract-point.json, BB-13 #5328 of #5215): one getaway point of the Saint-Philippe prison break, dressed as grid cell slice-bb-11 shows it. `town fit` reads each row's prefab GUIDs from here.
+// Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned). The marker is the invisible LF_PrisonBreakExtractPoint (place kind prison-break-extract, the hold row "Escape");
+// the parked S105 is the car the escapee walks up to, locked (it is dressing; the driver and the car of the break are BB-12); the two cones stand behind it.
+GenericEntity Extract_Marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
+ coords 1.6 0 0
+}
+Vehicle Extract_Car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
+ coords 2.6 0 0
+}
+GenericEntity Extract_Cone_1 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 1.7 0 -3.5
+}
+GenericEntity Extract_Cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 3.5 0 -3.5
+}

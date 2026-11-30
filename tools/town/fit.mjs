@@ -547,7 +547,10 @@ export function planFit(opts, ctx = {}) {
         if (fromSrc?.kids) blocks = fromSrc.kids;
         else warnings.push(`row ${r.id}: ${c.component} names the blocks ${c.blocks.join(", ")} but the kit's source holds no matching component; they were not written (re-extract the kit)`);
       }
-      comps.push({ cls: c.component, guid, set: c.set ?? {}, blocks });
+      // `{slot}` in a set value is this slot's id: a kit shared by slots that each need their own value (the prison-break
+      // extraction marker's place id is the slot id, the one the pack's conf lists).
+      const set = Object.fromEntries(Object.entries(c.set ?? {}).map(([k, v]) => [k, typeof v === "string" ? v.split("{slot}").join(slotId) : v]));
+      comps.push({ cls: c.component, guid, set, blocks });
     }
     return { id: r.id, cls: src.class && /^\w+$/.test(src.class) ? src.class : "GenericEntity", name: `Fit_${ident(place)}_${ident(slotId)}_${ident(r.id)}`, ref: r.prefab, comps, coords: r.coords, yaw: r.yaw, pitch: Number(src.pitch) || 0, roll: Number(src.roll) || 0, scale: Number(src.scale) > 0 ? Number(src.scale) : 1 };
   });
