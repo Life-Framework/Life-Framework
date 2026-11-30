@@ -13,12 +13,12 @@
     },
     {
       "match": "^Grid_slice_5248_SO2_Truck ",
-      "kind": "sunk",
+      "kind": "contact",
       "why": "The parked Ural in the south barn camp kit (SO-2, #5248) stands on its wheels: place settle measured the mesh bottom on GridTerrain; the audit's terrain check reads the vehicle pivot, which sits 0.43 m below the wheel tops (same as the car-pool police cars, #4352)."
     },
     {
       "match": "^Grid_police_car_pool_R0_[23] ",
-      "kind": "sunk",
+      "kind": "contact",
       "why": "The two police cars in the car-pool grid cell (#4352) stand on their wheels: place settle measured each mesh bottom 1 mm over GridTerrain; the audit's terrain check reads the vehicle pivot, which sits below the wheel tops."
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "match": "^(Annex|Roadmap)_Bank_Bag_Cash",
-      "kind": "sunk",
+      "kind": "contact",
       "why": "The cash stack is the bag prefab's child, drawn inside the 0.4-scale bag the way the town bag is (#323 batch 0)."
     },
     {
@@ -117,7 +117,7 @@
     },
     {
       "match": "^Sign_FuelStation ",
-      "kind": "sunk",
+      "kind": "contact",
       "why": "maintainer hand placement (world ship): Sign_FuelStation in Signs.layer (sunk 0.2 m into terrain)"
     },
     {
@@ -402,7 +402,7 @@
     },
     {
       "match": "^Fit_leaf_clearing_[12]_plot_leaf_water_(barrel|bucket) ",
-      "kind": "sunk",
+      "kind": "contact",
       "why": "The water barrel and bucket of the two hidden leaf clearings (#5278) stand on open forest or meadow ground at the height the server probed under them (town fit --terrain); the grass-covered terrain varies 4 to 10 cm under the 3x3 footprint, so the base reads 1 to 7 cm into it. They rest on the ground; the walk-up shots (c02) show the bucket in the grass."
     }
   ]
