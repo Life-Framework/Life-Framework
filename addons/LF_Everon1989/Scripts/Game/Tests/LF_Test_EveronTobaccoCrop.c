@@ -1,7 +1,7 @@
-// red-proof: observed 2026-11-29 (#5266): `--only LF_Test_EveronTobaccoCrop` before the data failed `the merged catalogue has tobacco_leaf` (the pack had no leaf row); `--red LF_Test_EveronTobaccoCrop` printed `RED-OK everon/tobacco-crop (fails with the hook on, 2 assertions)`, the hook looking up an id the catalogue lacks and skipping the planting.
+// red-proof: observed 2026-11-29 (#5266): `--only LF_Test_EveronTobaccoCrop` before the data failed `the merged catalogue has tobacco_leaf` (the pack had no leaf row); `--red LF_Test_EveronTobaccoCrop` printed `RED-OK everon/tobacco-crop (fails with the hook on, 2 assertions)`, the hook looking up an id the catalogue lacks and skipping the planting. #5611 (2026-11-30): `--only` with 1500 s pinned on the 2400 s data failed `it ripens in 25 minutes (#5611) (expected 1500, got 2400)`; green on the new data.
 //! SO-7 (#5266, D6): the pack's illicit crop. Under the Everon 1989 header (the pack leg of `tools\cli test`) the
 //! crop catalogue has a `tobacco_leaf` row that is not legal, grows from the leaf seed, harvests four green leaves
-//! and draws the three SO-8 stage prefabs; ripe in 40 minutes, a watering every 5 to 15 minutes, ripe for an hour
+//! and draws the three SO-8 stage prefabs; ripe in 25 minutes (#5611; it was 40), a watering every 5 to 15 minutes, ripe for an hour
 //! before it rots. The leaf seed is a row in the south outpost's stock table. The green leaf is a real item that
 //! carries the tobacco contraband marker without any registration. A seed planted through `LF_Plants` and left to
 //! grow past ripe harvests four leaves. Deletes what it spawns.
@@ -48,7 +48,8 @@ class LF_Test_EveronTobaccoCrop : LF_Test
 		ctx.True(LF_Utils.SamePrefab(row.m_SeedPrefab, SEED), "it grows from the leaf seed");
 		ctx.True(LF_Utils.SamePrefab(row.m_HarvestPrefab, LEAF), "it harvests the green leaf");
 		ctx.Equal(4, row.m_iYield, "a harvest gives four leaves");
-		ctx.Equal(2400, row.m_iGrowthSeconds, "it ripens in 40 minutes");
+		ctx.Equal(1500, row.m_iGrowthSeconds, "it ripens in 25 minutes (#5611)");
+		ctx.True(row.m_iWaterMaxSeconds < row.m_iGrowthSeconds, "the grower must water at least once before it is ripe");
 		ctx.Equal(300, row.m_iWaterMinSeconds, "a watering counts from 5 minutes");
 		ctx.Equal(900, row.m_iWaterMaxSeconds, "a plant left dry for 15 minutes dies");
 		ctx.Equal(3600, row.m_iLifetimeAfterRipe, "a ripe plant keeps an hour before it rots");
@@ -149,7 +150,7 @@ class LF_Test_EveronTobaccoCrop : LF_Test
 
 		ctx.EqualStr("tobacco_leaf", plant.m_sCropId, "the row is tobacco leaf");
 
-		// Water at the earliest second of each window until the plant is ripe: 300 s steps, 8 x 300 = 2400 s.
+		// Water at the earliest second of each window until the plant is ripe: 300 s steps, 5 x 300 = 1500 s.
 		int steps = row.m_iGrowthSeconds / row.m_iWaterMinSeconds;
 		for (int i = 0; i < steps; i++)
 		{
@@ -161,7 +162,7 @@ class LF_Test_EveronTobaccoCrop : LF_Test
 		string stageKey;
 		string waterKey;
 		ctx.True(LF_Plants.Describe(plantId, stageKey, waterKey), "the plant can be described");
-		ctx.EqualStr("#LF-Plant_Stage_Ripe", stageKey, "inspect says ripe after 40 minutes");
+		ctx.EqualStr("#LF-Plant_Stage_Ripe", stageKey, "inspect says ripe after 25 minutes");
 
 		ctx.Equal(LF_EPlantResult.OK, LF_Plants.Harvest(gardener, plantId), "the ripe plant is harvested");
 		int carried = LF_InventoryUtils.GetAmount(gardener, LEAF);
