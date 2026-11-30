@@ -4880,6 +4880,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "ArchBuilder by Arribas, a Blender add-on, generates the buildings. Each user runs their own licensed copy; none of its source, keys or buyer details are in the repo."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
+    CustomStringTableItem "{8433D456155DA746}" {
+     Id "LF-Credits_230"
+     Target_en_us "The north outpost's pirate radio station: four coded lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
     CustomStringTableItem "{43162672CA02A922}" {
      Id "LF-Credits_24"
      Target_en_us "Piper makes the trailer voice-over (see Voice-over below)."
@@ -14326,6 +14331,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Phone_WalkedAway"
      Target_en_us "You walked away from the telephone. The call is over."
      Comment "Toast to a talker who went further than the receiver cord."
+    }
+    CustomStringTableItem "{7149C6F4899E6F26}" {
+     Id "LF-PirateRadio_ToastTitle"
+     Target_en_us "Shortwave radio"
+     Comment "Title of the caption toast while a radio tuned to the pirate station plays its line (#5288); the line itself is the pack's."
     }
     CustomStringTableItem "{42A73AE4842C1045}" {
      Id "LF-Placement_Aim"

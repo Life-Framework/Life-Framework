@@ -43,6 +43,12 @@ class LF_PirateRadioConfig
 	[Attribute("", UIWidgets.EditBox, "Place id of the outpost (LF_Places kind `outpost`) that runs the station")]
 	string m_sOutpostId;
 
+	[Attribute("", UIWidgets.EditBox, "Id of the voiced dialogue (the dialogue index) whose lines are the recordings of the rows: a line answers each row's line key")]
+	string m_sDialogueId;
+
+	[Attribute("0", UIWidgets.Auto, "How far from the outpost the station is heard, in metres; 0 is nowhere", params: "0 20000")]
+	float m_fRangeM;
+
 	[Attribute("7", UIWidgets.Auto, "UTC weekday a boat week starts: 1 Monday to 7 Sunday. The hint changes on that day.", params: "1 7")]
 	int m_iWeekStartWeekday;
 
@@ -68,6 +74,16 @@ class LF_PirateRadioRules
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return True when a listener is within `rangeM` metres of the station (a range of 0 or less reaches nobody).
+	static bool InRange(vector listener, vector origin, float rangeM)
+	{
+		if (rangeM <= 0)
+			return false;
+
+		return vector.DistanceSq(listener, origin) <= rangeM * rangeM;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return The row that speaks in a boat week (the rows take turns), or null for an empty list.
 	static LF_PirateRadioRow RowForWeek(notnull array<ref LF_PirateRadioRow> rows, int weekIndex)
 	{
@@ -90,7 +106,14 @@ class LF_PirateRadio
 	protected static int s_iFrequency;
 	protected static string s_sOutpostId;
 	protected static int s_iWeekStart = 7;
+	protected static string s_sDialogueId;
+	protected static float s_fRangeM;
 	protected static bool s_bLoaded;
+	protected static bool s_bTestOrigin;
+	protected static vector s_vTestOrigin;
+	protected static int s_iLoggedWeek = -1;
+	protected static bool s_bWarnedSilent;
+	protected static bool s_bWarnedNoOutpost;
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
@@ -99,7 +122,14 @@ class LF_PirateRadio
 		s_iFrequency = 0;
 		s_sOutpostId = "";
 		s_iWeekStart = 7;
+		s_sDialogueId = "";
+		s_fRangeM = 0;
 		s_bLoaded = false;
+		s_bTestOrigin = false;
+		s_vTestOrigin = vector.Zero;
+		s_iLoggedWeek = -1;
+		s_bWarnedSilent = false;
+		s_bWarnedNoOutpost = false;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -113,7 +143,18 @@ class LF_PirateRadio
 		s_iFrequency = frequencyKHz;
 		s_sOutpostId = "";
 		s_iWeekStart = weekStartWeekday;
+		s_sDialogueId = "";
+		s_fRangeM = 0;
 		s_bLoaded = true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Tests: where the station transmits from and how far, instead of the world's outpost and the pack's range.
+	static void UseOriginForTest(vector origin, float rangeM)
+	{
+		s_bTestOrigin = true;
+		s_vTestOrigin = origin;
+		s_fRangeM = rangeM;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -130,6 +171,12 @@ class LF_PirateRadio
 	static bool StationOrigin(out vector origin)
 	{
 		Load();
+		if (s_bTestOrigin)
+		{
+			origin = s_vTestOrigin;
+			return true;
+		}
+
 		if (s_sOutpostId.IsEmpty())
 			return false;
 
@@ -144,7 +191,11 @@ class LF_PirateRadio
 		Load();
 		if (s_aRows.IsEmpty())
 		{
-			LF_Debug.Warn(FEATURE, "pirate radio is silent: the pack gave no hint rows");
+			// A client asks twice a second: say it once.
+			if (!s_bWarnedSilent)
+				LF_Debug.Warn(FEATURE, "pirate radio is silent: the pack gave no hint rows");
+
+			s_bWarnedSilent = true;
 			return "";
 		}
 
@@ -153,8 +204,46 @@ class LF_PirateRadio
 
 		int week = LF_PirateRadioRules.WeekIndex(unixNow, s_iWeekStart);
 		LF_PirateRadioRow row = LF_PirateRadioRules.RowForWeek(s_aRows, week);
-		LF_Debug.Info(FEATURE, string.Format("pirate radio: week %1 plays row '%2'", week, row.m_sId));
+		if (week != s_iLoggedWeek)
+			LF_Debug.Info(FEATURE, string.Format("pirate radio: week %1 plays row '%2'", week, row.m_sId));
+
+		s_iLoggedWeek = week;
 		return row.m_sLineKey;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The id of the voiced dialogue that holds the recordings of the lines, empty when the pack gives none.
+	static string DialogueId()
+	{
+		Load();
+		return s_sDialogueId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return How far from the outpost the station is heard, in metres (0: nowhere).
+	static float RangeM()
+	{
+		Load();
+		return s_fRangeM;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether a listener standing here is in reach of the station: inside the pack's range of the outpost
+	//! that runs it. A world without that outpost (the DebugWorld) has no station to hear; that logs once.
+	static bool Reaches(vector listener)
+	{
+		Load();
+		vector origin;
+		if (!StationOrigin(origin))
+		{
+			if (!s_bWarnedNoOutpost)
+				LF_Debug.Warn(FEATURE, string.Format("pirate radio is silent here: this world has no outpost '%1' to transmit from", s_sOutpostId));
+
+			s_bWarnedNoOutpost = true;
+			return false;
+		}
+
+		return LF_PirateRadioRules.InRange(listener, origin, s_fRangeM);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -179,6 +268,12 @@ class LF_PirateRadio
 
 			if (!overlay.m_sOutpostId.IsEmpty())
 				s_sOutpostId = overlay.m_sOutpostId;
+
+			if (!overlay.m_sDialogueId.IsEmpty())
+				s_sDialogueId = overlay.m_sDialogueId;
+
+			if (overlay.m_fRangeM > 0)
+				s_fRangeM = overlay.m_fRangeM;
 
 			s_iWeekStart = overlay.m_iWeekStartWeekday;
 			if (!overlay.m_aRows)
