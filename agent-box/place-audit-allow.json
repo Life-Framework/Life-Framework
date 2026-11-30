@@ -372,6 +372,18 @@
       "why": "The gate line of the north outpost is the vanilla Sandbag_01_long_high_burlap and _end_high_burlap, a stacked sandbag wall run (3.4 m and 2.1 m long, shoulder high); the audit sizes a name with 'bag' as one 25 kg bag (#4675)."
     },
     {
+      "match": "^Fit_outpost_south_camp_so2_post_[ns]_(wall|end) ",
+      "kind": "size",
+      "layer": "Place_outpost-south_camp.layer",
+      "why": "The two guard posts of the south outpost are the vanilla Sandbag_01_long_high_burlap and _end_high_burlap, a stacked sandbag wall run (3.4 m and 2.1 m long, shoulder high); the audit sizes a name with 'bag' as one 25 kg bag (#5260)."
+    },
+    {
+      "match": "^Fit_outpost_south_camp_so2_post_[ns]_end ",
+      "kind": "clips",
+      "layer": "Place_outpost-south_camp.layer",
+      "why": "The end piece of a south guard post butts into its long sandbag wall by design: the two vanilla pieces make one L-shaped post (#5260)."
+    },
+    {
       "match": "^Fit_powerplant_buyer_coal_heap_[lmr] ",
       "kind": "size",
       "layer": "Place_powerplant_buyer.layer",

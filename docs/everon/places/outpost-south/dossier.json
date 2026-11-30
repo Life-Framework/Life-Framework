@@ -925,6 +925,29 @@
      "distance": 42.7
     },
     "distance": 130.2
+   },
+   {
+    "id": "yard",
+    "x": 6335.3,
+    "z": 4776.1,
+    "width": 36,
+    "depth": 24,
+    "area": 864,
+    "ground": {
+     "min": 78.5,
+     "max": 82.7
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r04",
+     "distance": 15
+    },
+    "nearestBuilding": {
+     "id": "b01",
+     "type": "farm",
+     "stem": "Barn_E_02",
+     "distance": 4.3
+    },
+    "distance": 4.3
    }
   ],
   "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"
