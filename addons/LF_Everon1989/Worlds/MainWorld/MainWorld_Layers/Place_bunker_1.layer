@@ -48,3 +48,17 @@ GenericEntity Fit_bunker_1_source_bunker_board : "{E006370F901A09E2}Prefabs/Hide
  coords 4032.69 8.7 9116.878
  angleY -46
 }
+GenericEntity Fit_bunker_1_bunker_bed_generator : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
+ components {
+  LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
+   m_sSoundProject "{63E9B1930C3C606A}Sounds/Ambience/Hideouts/Atmosphere_HideoutBunkerGenerator.acp"
+   m_fRadius 26
+   m_fHourFrom 5
+   m_fHourTo 23
+   m_sGroup "hideout_bunker_generator"
+   m_iPriority 1
+  }
+ }
+ coords 4032.502 8.7 9118.31
+ angleY -46
+}

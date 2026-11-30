@@ -33,6 +33,8 @@ class LF_PersistenceKeep
 		{
 			int dropped = LF_StorageSnapshot.ClearSlot(LF_StorageSnapshot.SLOT_CARRIED);
 			int stashes = LF_StorageSnapshot.ClearSlot(LF_DutyLocker.SLOT_CIVILIAN);
+			// Prison property (#5331) is carried gear held at booking: it goes with the rest.
+			stashes += LF_StorageSnapshot.ClearSlot(LF_PrisonProperty.SLOT);
 			LF_Debug.Info(FEATURE, string.Format("keepCarriedGear off: %1 carried snapshot(s) reset to the starting loadout, %2 civilian stash(es) dropped", dropped, stashes));
 			// The wiped gear included issued kits: the armory book hands their serials back (#2621).
 			// A kit in a kept slot (the police duty locker) still exists, so its serials stay out.
@@ -133,6 +135,7 @@ class LF_PersistenceKeep
 		{
 			cash += LF_StorageSnapshot.StripPrefab(LF_StorageSnapshot.SLOT_CARRIED, cashPrefab);
 			cash += LF_StorageSnapshot.StripPrefab(LF_DutyLocker.SLOT_CIVILIAN, cashPrefab);
+			cash += LF_StorageSnapshot.StripPrefab(LF_PrisonProperty.SLOT, cashPrefab);
 		}
 
 		cash += LF_StorageSnapshot.StripPrefab(LF_DutyLocker.SLOT_POLICE, cashPrefab);
@@ -161,6 +164,7 @@ class LF_PersistenceKeep
 		{
 			removed += LF_StorageSnapshot.StripPrefab(LF_StorageSnapshot.SLOT_CARRIED, marked);
 			removed += LF_StorageSnapshot.StripPrefab(LF_DutyLocker.SLOT_CIVILIAN, marked);
+			removed += LF_StorageSnapshot.StripPrefab(LF_PrisonProperty.SLOT, marked);
 		}
 
 		removed += LF_StorageSnapshot.StripPrefab(LF_DutyLocker.SLOT_POLICE, marked);

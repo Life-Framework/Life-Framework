@@ -1,0 +1,5 @@
+// Source of the `boat-contact` kit (tools/town/kits/boat-contact.json, SO-15 #5287): the cove spot of the weekly smuggler's boat. `town fit` reads the row's prefab GUID from here.
+// Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned). The marker is the invisible LF_BoatContactSpot (place kind boat_contact); its id `south_cove` is the one the pack's LF_BoatContact_Everon1989.conf names.
+GenericEntity Boat_Contact_Spot : "{1B527B5CA1EDF18F}Prefabs/Systems/Crime/LF_BoatContactSpot.et" {
+ coords -14 0 0
+}
