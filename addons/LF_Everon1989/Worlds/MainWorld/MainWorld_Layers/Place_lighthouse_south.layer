@@ -6,9 +6,9 @@ GenericEntity Fit_lighthouse_south_drop_pallet : "{4642351EEB538BFE}Prefabs/Jobs
  }
  coords 6095 4.469 3381
 }
-GenericEntity Fit_lighthouse_south_drop_board : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+GenericEntity Fit_lighthouse_south_drop_board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
  components {
-  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+  LF_SignComponent "{C8DC6C24E38F2C19}" {
    m_sSignId "supply_drop"
   }
  }
