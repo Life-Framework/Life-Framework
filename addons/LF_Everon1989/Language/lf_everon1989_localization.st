@@ -1309,6 +1309,61 @@ StringTable {
      Target_en_us "Any work on the docks?"
      Comment "Dialogue reply the player can pick when talking to the dockworker NPC."
     }
+    CustomStringTableItem "{608FA677819D7212}" {
+     Id "LF-Dialogue_FlightInstructor_Brief"
+     Target_en_us "Sheet first. Get every answer right and I lend you a helicopter. Then four gates, in order. Lift off. Hover at the first marker. Cross the second. Land on the pad."
+     Comment "Dialogue caption, spoken by the flight_instructor NPC (voiced; tools/assets/dialogue/flight_instructor). Changing it needs: tools\\cli asset dialogue flight_instructor"
+    }
+    CustomStringTableItem "{0B3D73D6F5529D0C}" {
+     Id "LF-Dialogue_FlightInstructor_Bye"
+     Target_en_us "Eyes outside, nose level. Fly safe."
+     Comment "Dialogue caption, spoken by the flight_instructor NPC (voiced; tools/assets/dialogue/flight_instructor). Changing it needs: tools\\cli asset dialogue flight_instructor"
+    }
+    CustomStringTableItem "{36E37495087B500F}" {
+     Id "LF-Dialogue_FlightInstructor_Fail"
+     Target_en_us "Miss a question and I name it. Miss a gate, or put her in the grass, and I name the gate you should have flown. The fee does not come back."
+     Comment "Dialogue caption, spoken by the flight_instructor NPC (voiced; tools/assets/dialogue/flight_instructor). Changing it needs: tools\\cli asset dialogue flight_instructor"
+    }
+    CustomStringTableItem "{6F7615CB8B17399D}" {
+     Id "LF-Dialogue_FlightInstructor_Greet"
+     Target_en_us "Pete Harlan, flight school. Seven hundred fifty dollars at the desk buys the written sheet and one check flight. Pass both and you are a pilot."
+     Comment "Dialogue caption, spoken by the flight_instructor NPC (voiced; tools/assets/dialogue/flight_instructor). Changing it needs: tools\\cli asset dialogue flight_instructor"
+    }
+    CustomStringTableItem "{9C9B5873EA9C1041}" {
+     Id "LF-Dialogue_FlightInstructor_Pass"
+     Target_en_us "Clear all four gates and the license is yours, on the spot. Then the dealer in the hangar office will sell you a machine of your own."
+     Comment "Dialogue caption, spoken by the flight_instructor NPC (voiced; tools/assets/dialogue/flight_instructor). Changing it needs: tools\\cli asset dialogue flight_instructor"
+    }
+    CustomStringTableItem "{6C7D9765CFCFE5B2}" {
+     Id "LF-Dialogue_FlightInstructor_Retake"
+     Target_en_us "Everybody wobbles the first time. Pay the desk again and we go round once more. It is the hover that catches most people."
+     Comment "Dialogue caption, spoken by the flight_instructor NPC (voiced; tools/assets/dialogue/flight_instructor). Changing it needs: tools\\cli asset dialogue flight_instructor"
+    }
+    CustomStringTableItem "{E42531DEAA63586A}" {
+     Id "LF-Dialogue_FlightInstructor_SayBrief"
+     Target_en_us "How does the check flight work?"
+     Comment "Dialogue reply the player can pick when talking to the flight_instructor NPC."
+    }
+    CustomStringTableItem "{DC90152A7F2096BD}" {
+     Id "LF-Dialogue_FlightInstructor_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the flight_instructor NPC."
+    }
+    CustomStringTableItem "{A1AC292C60D9FA48}" {
+     Id "LF-Dialogue_FlightInstructor_SayFail"
+     Target_en_us "What happens if I fail?"
+     Comment "Dialogue reply the player can pick when talking to the flight_instructor NPC."
+    }
+    CustomStringTableItem "{F53761981086A109}" {
+     Id "LF-Dialogue_FlightInstructor_SayPass"
+     Target_en_us "What do I get if I pass?"
+     Comment "Dialogue reply the player can pick when talking to the flight_instructor NPC."
+    }
+    CustomStringTableItem "{956410FF45D629B1}" {
+     Id "LF-Dialogue_FlightInstructor_SayRetake"
+     Target_en_us "Can I take it again?"
+     Comment "Dialogue reply the player can pick when talking to the flight_instructor NPC."
+    }
     CustomStringTableItem "{7A79A57C7CDDE4FA}" {
      Id "LF-Dialogue_ForemanCoalmansBrow_Bye"
      Target_en_us "Mind the roof."
@@ -2188,6 +2243,51 @@ StringTable {
      Id "LF-Dialogue_HarbourMaster_ShipmentThanksSell"
      Target_en_us "I did not ask where it went. I will not ask. Keep your head down on the quay for a few days."
      Comment "Dialogue caption, spoken by the harbour_master NPC (voiced; tools/assets/dialogue/harbour_master). Changing it needs: tools\\cli asset dialogue harbour_master"
+    }
+    CustomStringTableItem "{89D960E2D11A6355}" {
+     Id "LF-Dialogue_HeliDealer_Bye"
+     Target_en_us "Fly safe, and bring her back in one piece."
+     Comment "Dialogue caption, spoken by the heli_dealer NPC (voiced; tools/assets/dialogue/heli_dealer). Changing it needs: tools\\cli asset dialogue heli_dealer"
+    }
+    CustomStringTableItem "{09F7656DB892FC1B}" {
+     Id "LF-Dialogue_HeliDealer_Greet"
+     Target_en_us "Walter Vance, hangar office. One helicopter, one price, no haggling. Come and look."
+     Comment "Dialogue caption, spoken by the heli_dealer NPC (voiced; tools/assets/dialogue/heli_dealer). Changing it needs: tools\\cli asset dialogue heli_dealer"
+    }
+    CustomStringTableItem "{8EED09FB25AFB711}" {
+     Id "LF-Dialogue_HeliDealer_License"
+     Target_en_us "No pilot license, no sale. Go to the flight school first, pass the check, then come back and we will talk."
+     Comment "Dialogue caption, spoken by the heli_dealer NPC (voiced; tools/assets/dialogue/heli_dealer). Changing it needs: tools\\cli asset dialogue heli_dealer"
+    }
+    CustomStringTableItem "{A4663FF402A01DEA}" {
+     Id "LF-Dialogue_HeliDealer_Pitch"
+     Target_en_us "A surplus Huey, repainted for civilian work. Fourteen thousand dollars. She waits in the hangar until you want her, and the hangar keeps her safe."
+     Comment "Dialogue caption, spoken by the heli_dealer NPC (voiced; tools/assets/dialogue/heli_dealer). Changing it needs: tools\\cli asset dialogue heli_dealer"
+    }
+    CustomStringTableItem "{8D8AD5A94B88F8FB}" {
+     Id "LF-Dialogue_HeliDealer_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the heli_dealer NPC."
+    }
+    CustomStringTableItem "{C10014237D326A91}" {
+     Id "LF-Dialogue_HeliDealer_SayLicense"
+     Target_en_us "Do I need a license?"
+     Comment "Dialogue reply the player can pick when talking to the heli_dealer NPC."
+    }
+    CustomStringTableItem "{9A1EE00C685F2380}" {
+     Id "LF-Dialogue_HeliDealer_SayPitch"
+     Target_en_us "What are you selling?"
+     Comment "Dialogue reply the player can pick when talking to the heli_dealer NPC."
+    }
+    CustomStringTableItem "{88AD6D308E5F5791}" {
+     Id "LF-Dialogue_HeliDealer_SaySold"
+     Target_en_us "How does buying work?"
+     Comment "Dialogue reply the player can pick when talking to the heli_dealer NPC."
+    }
+    CustomStringTableItem "{A4723887CF24B5AC}" {
+     Id "LF-Dialogue_HeliDealer_Sold"
+     Target_en_us "Pay at the hangar and she is yours. In town you land on a marked pad only. The gendarmes do not forgive a rooftop."
+     Comment "Dialogue caption, spoken by the heli_dealer NPC (voiced; tools/assets/dialogue/heli_dealer). Changing it needs: tools\\cli asset dialogue heli_dealer"
     }
     CustomStringTableItem "{29B583DBF009AF66}" {
      Id "LF-Dialogue_NightShift_AboutMove"
@@ -9179,10 +9279,20 @@ StringTable {
      Target_en_us "Gaston Roux"
      Comment "Townsfolk (power plant coal yard, #4491): the yard clerk's name, the speaker line of his dialogue."
     }
+    CustomStringTableItem "{4E0A7C21B93D5F68}" {
+     Id "LF-Townsfolk_FlightInstructor_Name"
+     Target_en_us "Pete Harlan"
+     Comment "Flight instructor (#5292): the speaker line of his dialogue."
+    }
     CustomStringTableItem "{D20E34A328504890}" {
      Id "LF-Townsfolk_HarbourMaster_Name"
      Target_en_us "Marcel Roux"
      Comment "Townsfolk (M6, #2692): the harbour master's name, the speaker line of his dialogue."
+    }
+    CustomStringTableItem "{A1D5390E7C62F4B7}" {
+     Id "LF-Townsfolk_HeliDealer_Name"
+     Target_en_us "Walter Vance"
+     Comment "Helicopter dealer (#5292): the speaker line of his dialogue."
     }
     CustomStringTableItem "{3794F00000000001}" {
      Id "LF-Townsfolk_Mayor_Name"
