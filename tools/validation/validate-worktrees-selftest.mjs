@@ -7,6 +7,8 @@
 // inputs: tools/validation/validate-worktrees.ps1, tools/validation/validate-worktrees-selftest.mjs
 // red-proof: 2026-11-15, with the retry removed from Invoke-Git "a transient packed-refs error is retried once" failed (1 call);
 // with Test-StillRegistered always true "a worktree pruned mid-scan is not an error" failed; both restored.
+// red-proof: 2026-11-30 (prune in flight), without the "removing" skip "a folder deleted by a live prune is not
+// a finding" failed (ERROR worktree 'gone' registered at missing path); restored.
 // red-proof: 2026-11-27 (git budget), without the budget check an exhausted budget ran the status call:
 // "an exhausted git budget runs no status" failed.
 
@@ -99,6 +101,18 @@ process.exit(r.status ?? 1);
   check(!/ERROR .*gone/.test(s.out), "a worktree pruned mid-scan is not an error");
   check(s.code === 0 && /validate-worktrees: OK/.test(s.out), `the check passes (exit ${s.code}: ${s.out.slice(0, 300)})`);
   check(!/packed-refs/.test(s.out), "the transient error is not printed");
+
+  // A `wt prune` in flight marks its entry "removing" with its pid, deletes the folder, then waits for the lock
+  // to drop the entry: the folder is gone while the entry stays (the main guard's flake, 2026-11-24..30).
+  // A live pid is skipped; a dead pid (the prune crashed) is still a finding.
+  const deadPid = spawnSync(process.execPath, ["-e", "0"], { windowsHide: true }).pid;
+  delete state.worktrees.ghost;
+  state.worktrees.gone.status = "removing";
+  state.worktrees.gone.pid = process.pid;
+  state.worktrees.crashed = { path: join(base, "crashed"), branch: "ws/crashed", ports: { gamePort: 5, a2sPort: 6 }, status: "removing", pid: deadPid };
+  const p = run(false, "pruning");
+  check(!/'gone'/.test(p.out), `a folder deleted by a live prune is not a finding (${p.out.slice(0, 300)})`);
+  check(p.code === 1 && /ERROR worktree 'crashed' registered at missing path/.test(p.out), `a prune that died is still a finding (exit ${p.code}: ${p.out.slice(0, 300)})`);
 } finally {
   safeRemoveTree(base);
 }
