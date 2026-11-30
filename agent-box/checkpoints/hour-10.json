@@ -15,6 +15,7 @@
     "UNDERWORLD": 260
   },
   "licences": "DRIVING_LICENCE,MINER_COAL,MINER_IRON",
+  "quests": "arrival_register,arrival_garage,arrival_apples,arrival_juice,arrival_done",
   "gang": "Everon Crew",
   "fund": 600,
   "vehicle": "S105"

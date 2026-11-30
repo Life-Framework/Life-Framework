@@ -6,7 +6,7 @@
 // One JSON per hour, 0 to 10, in agent-box/checkpoints/hour-<N>.json. The server reads it from its profile:
 // `session up --seed agent-box/checkpoints/hour-7.json` copies it to $profile:LifeFramework/hour-7.json (the
 // test runner mirrors the folder to $profile:LifeFramework/checkpoints/). Keys: cash, bank (exact amounts),
-// policeRank, medicRank (rank indexes), levels {JOB: level}, standing {FACTION: points}, licences ("A,B"), gang, fund, hideout (a base door place id), vehicle.
+// policeRank, medicRank (rank indexes), levels {JOB: level}, standing {FACTION: points}, licences ("A,B"), gang, fund, hideout (a base door place id), vehicle, quests (comma list of quest ids turned in, #5612).
 // A key that is absent leaves that part alone.
 //
 // A harness build only: the verb and its RPC are compiled out without -scrDefine LF_HARNESS, so a real server
@@ -116,6 +116,7 @@ class LF_Checkpoint
 		failed += ApplyRanks(ctx, uid);
 		failed += ApplyLicences(ctx, uid, character);
 		failed += ApplyGang(ctx, uid, character);
+		failed += ApplyQuests(ctx, uid, character);
 		failed += ApplyHideout(ctx, uid);
 		failed += ApplyVehicle(ctx, uid);
 
@@ -381,6 +382,21 @@ class LF_Checkpoint
 		LF_Organization org = LF_OrganizationManager.GetByCharacter(characterId);
 		if (!org)
 		{
+			// A second checkpoint character (client 2) joins the crew the first one founded (#5612). It is a member,
+			// not the leader, so the fund stays the leader's figure.
+			LF_Organization existing = LF_OrganizationManager.FindByName(name);
+			if (existing)
+			{
+				if (!LF_OrganizationManager.JoinDirect(existing.GetId(), characterId, LF_OrganizationManager.RANK_MEMBER))
+				{
+					LF_Debug.Error(FEATURE, string.Format("checkpoint gang: '%1' exists but the character could not join it", name));
+					return 1;
+				}
+
+				LF_Debug.Info(FEATURE, string.Format("checkpoint gang: joined the existing '%1' as a member; its fund is left to its leader", existing.GetName()));
+				return 0;
+			}
+
 			org = LF_OrganizationManager.Create(characterId, name);
 			if (!org)
 			{
@@ -408,6 +424,81 @@ class LF_Checkpoint
 
 		org.SetFund(fund);
 		return 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The quests a player at that hour has turned in (#5612): `quests` is a comma list of quest ids (the pack's
+	//! arrival chain). Each is marked turned in the way a real turn-in saves it (LF_Progression) and on the
+	//! character's log; a quest that hands over the ID card also puts the card in the pockets, so the clerk's papers
+	//! are done and F2 "What to do next" lists its rows. No reward is paid twice: cash and levels are the file's own.
+	//! A quest id no giver in this world defines is logged and kept (not a failed part).
+	protected static int ApplyQuests(notnull JsonLoadContext ctx, string uid, IEntity character)
+	{
+		string list;
+		if (LF_ConfigReader.KindOf(ctx, "quests") != LF_EConfigJsonKind.STRING || !ctx.ReadValue("quests", list))
+			return 0;
+
+		LF_QuestManager manager = LF_QuestManager.GetInstance();
+		if (!manager)
+		{
+			LF_Debug.Error(FEATURE, "checkpoint quests: no quest manager in this world");
+			return 1;
+		}
+
+		array<string> names = {};
+		list.Split(",", names, true);
+		array<string> turnedIn = {};
+		bool wantsCard;
+		int failed;
+		foreach (string name : names)
+		{
+			string questId = name.Trim();
+			if (questId.IsEmpty())
+				continue;
+
+			// A world whose givers lack one of the ids (the core clerk has no apples step) keeps the turn-in, as a
+			// loaded save does for a giver that may come back (LF_QuestTrackerComponent.RestoreTurnedIn).
+			LF_QuestDefinition def = manager.GetDefinition(questId);
+			if (!def)
+				LF_Debug.Warn(FEATURE, string.Format("checkpoint quests: no giver in this world defines '%1'; the turn-in is kept anyway", questId));
+
+			LF_Progression.NoteTurnedIn(uid, questId);
+			turnedIn.Insert(questId);
+			if (def && def.m_bRewardIdCard)
+				wantsCard = true;
+		}
+
+		LF_QuestTrackerComponent tracker = LF_Component<LF_QuestTrackerComponent>.Find(character);
+		if (tracker)
+			tracker.RestoreTurnedIn(turnedIn);
+		else
+			LF_Debug.Warn(FEATURE, "checkpoint quests: the character has no quest tracker; the turn-ins are saved but not on its log");
+
+		if (wantsCard)
+		{
+			LF_PlayerAccountManager accounts = LF_PlayerAccountManager.GetInstance();
+			LF_PlayerAccount account;
+			if (accounts)
+				account = accounts.GetAccount(uid);
+
+			if (!account || !account.GetActiveCharacter())
+			{
+				LF_Debug.Error(FEATURE, string.Format("checkpoint quests: %1 has no registered character to print an ID card for", uid));
+				failed++;
+			}
+			else
+			{
+				// False when the card is already carried: the same card, no second one.
+				LF_QuestRewards.HandIdCard(character, account);
+			}
+		}
+
+		string cardNote;
+		if (wantsCard)
+			cardNote = ", ID card issued";
+
+		LF_Debug.Info(FEATURE, string.Format("checkpoint quests: %1 turned in %2 quest(s)%3", uid, turnedIn.Count(), cardNote));
+		return failed;
 	}
 
 	//------------------------------------------------------------------------------------------------
