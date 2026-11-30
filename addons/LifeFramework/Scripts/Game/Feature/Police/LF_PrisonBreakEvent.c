@@ -122,18 +122,56 @@ class LF_PrisonBreakEvent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Members of the organisation of `uid` (not `uid`) who count as inside at `now`.
+	//! The key the break works in for a body: the jail's record key (LF_Utils.GetPlayerUID), which
+	//! LF_Jail keys sentences by. Not LF_Hideout.CharacterIdOf: an account's first character has a
+	//! record key (the account uid) that differs from its character id (#5512).
+	static string KeyOf(IEntity body)
+	{
+		return LF_Utils.GetPlayerUID(body);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The organisation of a jail key. Organisations list members by character id; the key is
+	//! translated first, then tried as it is (a test, or a key that is its own character id).
+	static LF_Organization OrgOf(string jailKey)
+	{
+		if (jailKey.IsEmpty())
+			return null;
+
+		LF_Organization org = LF_OrganizationManager.GetByCharacter(LF_PlayerAccountManager.CharacterIdOfKey(jailKey));
+		if (!org)
+			org = LF_OrganizationManager.GetByCharacter(jailKey);
+
+		return org;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The jail keys of `org`'s members (each character id translated to its record key).
+	static void MemberKeys(notnull LF_Organization org, notnull array<string> outKeys)
+	{
+		outKeys.Clear();
+		array<string> ids = {};
+		org.GetMemberIds(ids);
+		foreach (string id : ids)
+		{
+			outKeys.Insert(LF_PlayerAccountManager.RecordKeyOfCharacterId(id));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Members of the organisation of `uid` (not `uid`) who count as inside at `now`. Every key is a
+	//! jail key (KeyOf).
 	//! \param[out] isMember Whether `uid` belongs to an organisation.
 	static int MembersInside(LF_PrisonBreakConfig config, string uid, int now, out bool isMember, array<string> outUids = null)
 	{
 		isMember = false;
-		LF_Organization org = LF_OrganizationManager.GetByCharacter(uid);
+		LF_Organization org = OrgOf(uid);
 		if (!org)
 			return 0;
 
 		isMember = true;
 		array<string> ids = {};
-		org.GetMemberIds(ids);
+		MemberKeys(org, ids);
 		int inside = 0;
 		foreach (string id : ids)
 		{

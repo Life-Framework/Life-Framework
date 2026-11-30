@@ -113,12 +113,12 @@ class LF_JailCallCrew
 	{
 		outUids.Clear();
 		outPlayerIds.Clear();
-		LF_Organization org = LF_OrganizationManager.GetByCharacter(callerUid);
+		LF_Organization org = LF_PrisonBreakEvent.OrgOf(callerUid);
 		if (!org)
 			return;
 
 		array<string> members = {};
-		org.GetMemberIds(members);
+		LF_PrisonBreakEvent.MemberKeys(org, members);
 		foreach (string uid : members)
 		{
 			if (uid == callerUid || LF_Jail.IsServing(uid))
@@ -198,7 +198,7 @@ class LF_JailCallCrew
 		}
 
 		Last().Set(callerUid, now);
-		if (!LF_OrganizationManager.GetByCharacter(callerUid))
+		if (!LF_PrisonBreakEvent.OrgOf(callerUid))
 		{
 			LF_Debug.Info(FEATURE, string.Format("call my crew from %1: no organisation, nobody picks up", callerUid));
 			return RESULT_NO_ANSWER;
@@ -271,7 +271,7 @@ class LF_JailCallCrewAction : ScriptedUserAction
 		if (!Replication.IsServer() || !pOwnerEntity || !pUserEntity)
 			return;
 
-		string uid = LF_Hideout.CharacterIdOf(pUserEntity);
+		string uid = LF_PrisonBreakEvent.KeyOf(pUserEntity);
 		bool inCell = LF_Jail.HasCell() && LF_JailCallCrew.InCell(pUserEntity.GetOrigin(), LF_Jail.GetCellOrigin(), pOwnerEntity.GetOrigin());
 		int now = LF_PrisonBreakEvent.Now();
 		int pages;
