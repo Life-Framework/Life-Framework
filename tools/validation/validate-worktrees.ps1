@@ -108,6 +108,18 @@ function Test-StillRegistered {
   }
 }
 
+# Whether a process id is running (a `wt prune` that marked its entry "removing").
+function Test-PidAlive {
+  param([int]$ProcessId)
+  if ($ProcessId -le 0) { return $false }
+  try {
+    [void][System.Diagnostics.Process]::GetProcessById($ProcessId)
+    return $true
+  } catch {
+    return $false
+  }
+}
+
 # The worktree's private git dir: a linked worktree's .git file reads "gitdir: <path>". $null when there is none.
 function Get-PrivateGitDir {
   param([string]$Path)
@@ -162,6 +174,10 @@ foreach ($p in $state.worktrees.PSObject.Properties) {
   # A `wt new` in flight (its checkout runs outside the lock); warm-pool trees
   # live in $state.warm and are never checked here.
   if ($w.status -eq 'creating') { continue }
+  # A `wt prune` in flight: it marks the entry before it deletes the folder and drops it after, a window
+  # that can last minutes while the prune waits for the lock. Skipped while that pid lives; a prune that
+  # died leaves "removing" behind, and that is still a finding below.
+  if ($w.status -eq 'removing' -and $w.pid -and (Test-PidAlive ([int]$w.pid))) { continue }
 
   # .NET file tests, not Test-Path: on PS 5.1 Test-Path costs milliseconds per call, and this loop makes several per worktree.
   if (-not [IO.Directory]::Exists([string]$w.path)) {

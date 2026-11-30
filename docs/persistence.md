@@ -404,6 +404,17 @@ tunes it per server.
   arrives false and nothing is written). The manager marks the session as
   ending, reports the engine's outcome through `OnAfterSave`, and logs an
   `LF_Debug.Error` if the session ends without a shutdown save.
+- **Same-second saves (#5211)**: the engine stamps a save point in whole seconds and
+  `-loadSessionSave` continues the newest by that stamp, so two saves of one playthrough in the
+  same second (a manual or autosave, then the SHUTDOWN save) tied and a reload sometimes took the
+  older one. On `SaveGameManager.OnSaveCreated` (every new save point, the engine's SHUTDOWN save
+  and admin saves too) the manager deletes the other saves of that playthrough with the same
+  stamp and a lower save point number (`LF_SaveSelection.FindTiedOlderSaves`), logging
+  `deleting save point N ... shares second`. That covers mid-session ties only: after the
+  SHUTDOWN save the engine runs no more async save callbacks before exit. So the closes we own
+  (`LF_HostStop` for `host stop`, `LF_RestartClose` for scheduled restarts) wait until the second
+  after the last save (`LF_SaveTie.StopMustWait`, log `stop waits one poll`). A close we do not
+  own (a panel kill, Ctrl+C) can still tie. The engine still picks the save. No save format change.
 - **Save cache**: `HasSaveGame()` / `IsSaveCacheSeeded()`, kept current by
   `OnAfterSave` (fires for engine-initiated saves too).
 - **Load / continue**: `LoadLatestSave()` (engine transition into the save),

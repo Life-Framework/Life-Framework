@@ -124,6 +124,13 @@ class LF_PersistenceManagerComponent : ScriptComponent
 	//! True when OnGameEnd found the load damaged: the missing SHUTDOWN save is on purpose.
 	protected bool m_bShutdownSaveRefused;
 
+	//! The save point the engine created last, whose same-second elders are being removed (#5211).
+	//! Only the newest save's second matters to -loadSessionSave, so a later save replaces it.
+	protected SaveGame m_NewestSave;
+
+	//! True once this component listens to SaveGameManager.OnSaveCreated.
+	protected bool m_bSaveCreatedConnected;
+
 	//------------------------------------------------------------------------------------------------
 	//! \return Invoker fired with (bool success) when a save requested through this
 	//!         component ends. The honest save signal.
@@ -286,6 +293,13 @@ class LF_PersistenceManagerComponent : ScriptComponent
 		// game mode starts. This fast path covers worlds where it is already up.
 		TryResolvePersistenceSystem();
 
+		SaveGameManager saveManager = GetGame().GetSaveGameManager();
+		if (saveManager)
+		{
+			EventProvider.ConnectEvent(saveManager.OnSaveCreated, OnSaveCreated);
+			m_bSaveCreatedConnected = true;
+		}
+
 		RefreshSaveCache();
 	}
 
@@ -318,6 +332,12 @@ class LF_PersistenceManagerComponent : ScriptComponent
 
 		if (m_bAutosaveScheduled)
 			GetGame().GetCallqueue().Remove(OnAutosaveTimer);
+
+		SaveGameManager saveManager = GetGame().GetSaveGameManager();
+		if (m_bSaveCreatedConnected && saveManager)
+			EventProvider.DisconnectEvent(saveManager.OnSaveCreated, OnSaveCreated);
+
+		m_bSaveCreatedConnected = false;
 
 		if (m_PersistenceSystem)
 		{
@@ -956,13 +976,107 @@ class LF_PersistenceManagerComponent : ScriptComponent
 
 		if (success)
 		{
+			LF_SaveTie.NoteSave(System.GetUnixTime());
 			m_bHasSaveGame = true;
 			m_bSaveCacheSeeded = true;
-			LF_Debug.Info("Persistence", string.Format("save completed (%1)", typename.EnumToString(ESaveGameType, saveType)));
+			LF_Debug.Info("Persistence", string.Format("save completed (%1)",typename.EnumToString(ESaveGameType, saveType)));
 		}
 		else
 		{
 			LF_Debug.Error("Persistence", string.Format("save failed (%1)", typename.EnumToString(ESaveGameType, saveType)));
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! SaveGameManager.OnSaveCreated: any new save point (ours, an admin's, the engine's SHUTDOWN save).
+	//! The engine stamps it in whole seconds, and -loadSessionSave continues the newest by that stamp;
+	//! an older save of the same second ties with it and the reload sometimes took the older one
+	//! (#5211). The save just created holds the newest data, so its same-second elders are deleted.
+	//! \param save The save point just created.
+	[ReceiverAttribute()]
+	protected void OnSaveCreated(SaveGame save)
+	{
+		if (!save)
+			return;
+
+		SaveGameManager manager = GetGame().GetSaveGameManager();
+		if (!manager)
+			return;
+
+		// The stop watcher reads this so the SHUTDOWN save lands in a later second (LF_HostStop.Poll).
+		LF_SaveTie.NoteSave(LF_Utils.MaxInt(save.GetSavePointCreatedUnix(), System.GetUnixTime()));
+
+		// Mid-session only: after the SHUTDOWN save the engine runs no more async save callbacks, so
+		// the list below never arrives then; the stop watcher keeps that save out of a tied second.
+		m_NewestSave = save;
+		LF_Debug.Info("Persistence", string.Format("save point %1 (%2) created at second %3, checking for older saves in that second",
+			save.GetSavePointNumber(), typename.EnumToString(ESaveGameType, save.GetType()), save.GetSavePointCreatedUnix()));
+		manager.GetSaves(save.GetMissionResource(), new SaveGameObtainCallback(OnTieCheckSavesObtained));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! SaveGameObtainCallback delegate for OnSaveCreated(): deletes the saves tied with the newest.
+	//! \param success Whether the save-list query itself succeeded.
+	//! \param saves Save points of the newest save's mission.
+	protected void OnTieCheckSavesObtained(bool success, array<SaveGame> saves)
+	{
+		SaveGame newest = m_NewestSave;
+		if (!newest)
+			return;
+
+		if (!success || !saves)
+		{
+			LF_Debug.Warn("Persistence", "same-second save check skipped: the save list could not be read");
+			return;
+		}
+
+		SaveGameManager manager = GetGame().GetSaveGameManager();
+		if (!manager)
+			return;
+
+		array<ref LF_SaveInfo> infos = {};
+		int newestIndex = -1;
+		foreach (int i, SaveGame save : saves)
+		{
+			if (!save)
+			{
+				infos.Insert(null);
+				continue;
+			}
+
+			if (save == newest)
+				newestIndex = i;
+
+			infos.Insert(LF_SaveInfo.CreateStamped(save.GetType(), save.GetPlaythroughNumber(), save.GetSavePointCreatedUnix(), save.GetSavePointNumber()));
+		}
+
+		if (newestIndex < 0)
+		{
+			LF_Debug.Warn("Persistence", "same-second save check skipped: the new save point is not in the save list");
+			return;
+		}
+
+		array<int> tied = LF_SaveSelection.FindTiedOlderSaves(infos, newestIndex);
+		LF_Debug.Info("Persistence", string.Format("same-second save check: %1 save point(s) listed, %2 tied with save point %3",
+			saves.Count(), tied.Count(), newest.GetSavePointNumber()));
+		foreach (int index : tied)
+		{
+			SaveGame older = saves[index];
+			LF_Debug.Info("Persistence", string.Format("deleting save point %1 (%2): it shares second %3 with the newer save point %4 (%5), so a reload could load it instead (#5211)",
+				older.GetSavePointNumber(), typename.EnumToString(ESaveGameType, older.GetType()), older.GetSavePointCreatedUnix(),
+				newest.GetSavePointNumber(), typename.EnumToString(ESaveGameType, newest.GetType())));
+			manager.Delete(older, new SaveGameOperationCallback(OnTiedSaveDeleted));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! SaveGameOperationCallback delegate for the same-second delete.
+	//! \param success Whether the save point was deleted.
+	protected void OnTiedSaveDeleted(bool success)
+	{
+		if (success)
+			LF_Debug.Info("Persistence", "deleted a save point tied with a newer one: the reload continues the newest save");
+		else
+			LF_Debug.Error("Persistence", "could not delete a save point tied with a newer one: a reload may continue the older save (#5211)");
 	}
 }

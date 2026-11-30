@@ -126,7 +126,11 @@ class LF_HostStop
 	static const string RELOAD_ROSTER_FILE = "$profile:lf-reload-roster";
 	static const int POLL_MS = 2000;
 
+	//! A save that never leaves busy must not hold the stop forever: at most this many polls wait.
+	static const int MAX_STOP_WAITS = 5;
+
 	protected static bool s_bRunning;
+	protected static int s_iStopWaits;
 
 	//------------------------------------------------------------------------------------------------
 	static void StartIfRequested()
@@ -146,6 +150,7 @@ class LF_HostStop
 		}
 
 		s_bRunning = true;
+		s_iStopWaits = 0;
 		GetGame().GetCallqueue().CallLater(Poll, POLL_MS, true);
 		LF_Debug.Info("Host", string.Format("watching %1 for tools\\cli host stop", STOP_FILE));
 	}
@@ -163,6 +168,18 @@ class LF_HostStop
 
 		if (!FileIO.FileExists(STOP_FILE))
 			return;
+
+		// #5211: save points are stamped in whole seconds and -loadSessionSave continues the newest by
+		// that stamp, so a SHUTDOWN save in the second of the last save ties and a restart can load
+		// the older save. The stop file stays; the next poll (2 s on) closes in a later second.
+		SaveGameManager saves = GetGame().GetSaveGameManager();
+		bool busy = saves && saves.IsBusy();
+		if (s_iStopWaits < MAX_STOP_WAITS && (busy || LF_SaveTie.StopMustWait(System.GetUnixTime(), LF_SaveTie.LastSaveUnix())))
+		{
+			s_iStopWaits++;
+			LF_Debug.Info("Host", "stop waits one poll: a save point is being written or was written this second");
+			return;
+		}
 
 		FileIO.DeleteFile(STOP_FILE);
 		GetGame().GetCallqueue().Remove(Poll);

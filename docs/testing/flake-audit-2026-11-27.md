@@ -35,6 +35,7 @@ within hours. That is fixed here (see "Pipeline").
 | `merge-drivers`, `world-sync`, `main-ff-heal`, `main-guard-validate`, `pool-selftest` (timeouts, 14 hits) | Hundreds of git processes (world-sync alone 300+, 60 s of pure git) take 3 to 9 times longer when validate runs beside many agents; the 600 s per-check budget killed healthy checks. The first two got 1200 s on 11-22, the other three never did and were red on 11-22. | `SLOW_CHECK_S` now lists `main-ff-heal`, `main-guard-validate` and `pool` at 1200 s (`tools/cli.mjs`). |
 | `validate-worktrees.ps1` (3 timeouts at 601 s, 1 missing-path error) | With 600+ registered worktrees and a cold status cache the scan ran one `git status` per merged worktree (one run took 213 s, three passed 600 s). The missing-path error is a worktree pruned mid-scan by another agent, and stays an error (selftest pins it). | A 240 s budget (`LF_VALIDATE_WORKTREES_GIT_BUDGET_S`) for the per-worktree `git status`; past it the rest are counted in one INFO line and read on a later run. The warning they would give is advice only. Selftest red then green. |
 | `main-ff-heal`, `main-guard-validate`, `world-sync` (resource errors) | Windows could not start git under memory pressure: `error launching git: The paging file is too small`, `Insufficient system resources`, exit 0xC0000142. `git-retry` retried only silent exit-1 failures. | `git-retry.mjs` re-runs a launch failure too (longer backoff); `world-sync` goes through it. `git-retry-selftest` case 7: red (`ran 1 times and ended exit 1`) then green. |
+| `validate-worktrees.ps1` "registered at missing path" (11-30 follow-up: 3 more hits, 11-26 `stash-prospect-4546`, 11-27 `slice-4695`, 11-30 `guard-bisect-infra`) | Not a mid-scan race the registry re-read could catch: `wtPrune` deletes the folder, then `forget()` waits up to 600 s for the wt lock before it drops the entry. For that whole window the registry lists a path that is gone, and `Test-StillRegistered` says yes. | `wtPrune` marks the entry `status: "removing"` with its pid under the lock before the delete (and restores it when the remove fails); validate-worktrees skips a `removing` entry while that pid lives, so a prune that died is still an error. `pruneCandidates` and a second `wt prune` leave a live prune alone. Selftest red (`ERROR worktree 'gone' registered at missing path`) without the skip, green with it. The two 601 s timeouts (11-24) predate the git budget above; none since. |
 | `main-write-guard-selftest`, `help-guard-selftest`, `town-map-selftest` | Wall-clock caps: hook max 20 s (a frozen box took 41 s), `--help` under 15 s, `town map --force` with a 60 s timeout. | The median is the claim for the hook; real hangs end at a 180 s spawn timeout; `--help` is judged by its output, not its time; `town map` gets a 300 s timeout. |
 
 Not touched, one hit each: `asset-materials-selftest` (Blender run, 3.5 s; outside the repo's control), `git-retry`,
@@ -113,6 +114,19 @@ Fix: `LF_TestPrisonBreakFixture` (`Point` places one extraction point and regist
 cell). The three tests take it at the start and release it at the end; `LF_Test_PrisonBreakEvent` is `WORLD` now, since
 it spawns. The D3 rules and `LF_StaticReset.ResetAll` are untouched. After the fix each of the six prison-break classes
 passes with `--only` (`--no-cache`).
+
+### pre-move e2e `e2e/shutdown-save-loaded` (11-30 follow-up, 6 hits 11-24..30)
+
+Pass 2 reported "the shutdown-only marker account came back" as false, although pass 1 logged `save completed
+(SHUTDOWN)` after the marker. A save point's `meta-info.json` stamps `m_iSavedAtUnix` in whole seconds, and
+`-loadSessionSave` picks the latest save by that stamp. `LF_HostStop` polls the stop file every 2 s, so the SHUTDOWN
+save lands about 1 s or about 3 s after SUMMARY. Across the 96 e2e runs the guard kept (11-27..30), the ~3 s group
+passed 82 of 82. Of the ~1 s group, the 11 runs whose SHUTDOWN save fell in the manual save's second failed 3 times;
+the 3 a second apart never failed. On a tie the reload sometimes took the MANUAL save, which has no marker. **Fix:**
+`test-e2e.ps1` waits `$HostStopAfterGapMs` (1100 ms) after the `-HostStopAfter` marker line before it writes the stop
+file. The marker prints after the manual save, so the SHUTDOWN save's second is always later.
+`e2e-shutdown-selftest` pins the gap (red at 0 ms). A `wt e2e` after the fix: marker leg stop "after 2 s", saves
+stamped 1796077067 (MANUAL) and 1796077070 (SHUTDOWN), marker loaded, green.
 
 ## Pipeline
 

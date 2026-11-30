@@ -1,4 +1,5 @@
 // red-proof: observed 2026-11-24 `tools/cli test --no-build --red LF_Test_HarnessCheckpoint`: RED PROOF OK (the apply skipped, so cash, bank, levels, licence and underworld tier read back unchanged). Green with `--only`.
+// red-proof (#5612): observed 2026-11-30 `tools/cli test --no-build --red LF_Test_HarnessCheckpoint`: RED PROOF OK (the apply skipped, so no arrival quest, no ID card and no second-character gang join read back). Green with `--only`.
 // red-proof (#5237): observed 2026-11-29 `tools/cli test --no-build --red LF_Test_HarnessCheckpoint`: RED PROOF OK (hour 15 not applied, so no gang, fund, vehicle or tier 2 reads back). Green with `--only`.
 //! The harness checkpoint (#4825): `checkpoint 7` puts a fresh character at hour 7 of the 10-hour arc. This test
 //! applies agent-box/checkpoints/hour-7.json (the runner mirrors it to $profile:LifeFramework/checkpoints/) to a
@@ -28,6 +29,56 @@ class LF_Test_HarnessCheckpoint : LF_Test
 		config.m_aXpAwards = {};
 		config.m_aLicenceGates = {};
 		return config;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! #5612: the hour-15 apply (just run) also left the character a registered player: the five arrival quests
+	//! turned in, the ID card issued once (so F2 "What to do next" has its rows), and a second character naming the
+	//! same gang joins it as a member instead of failing to found it. Read back through public accessors.
+	protected void RunArrivalHour(LF_TestContext ctx, IEntity character, LF_PlayerCharacter persona)
+	{
+		array<string> arrival = {"arrival_register", "arrival_garage", "arrival_apples", "arrival_juice", "arrival_done"};
+		LF_QuestManager manager = LF_QuestManager.GetInstance();
+		ctx.NotNull(manager, "the quest manager runs");
+		if (manager)
+			ctx.True(manager.HasEarnedIdCard(UID), "the checkpoint earned the ID card (the papers are in order)");
+
+		foreach (string questId : arrival)
+		{
+			ctx.True(LF_Progression.HasTurnedIn(UID, questId), "the checkpoint saved " + questId + " as turned in");
+		}
+
+		LF_QuestTrackerComponent tracker = LF_Component<LF_QuestTrackerComponent>.Find(character);
+		ctx.NotNull(tracker, "the character carries a quest tracker");
+		if (tracker)
+			ctx.True(tracker.HasTurnedIn("arrival_done"), "the quest log shows the chain done");
+
+		array<LF_IdCardComponent> cards = {};
+		LF_IdCard.FindCarried(character, cards);
+		ctx.Equal(1, cards.Count(), "the character carries exactly one ID card");
+		LF_IdCardComponent shown = LF_IdCard.FindShown(character, persona.GetId());
+		ctx.True(shown != null && shown.GetFirstName() == "Check", "the card carries the registered name");
+
+		// Client 2: another character with the same file joins the crew the first one founded.
+		string uidTwo = UID + "-b";
+		LF_PlayerAccount accountTwo = LF_PlayerAccountManager.GetOrCreate(uidTwo);
+		LF_PlayerCharacter personaTwo = LF_PlayerCharacter.Create("Prefabs/Characters/Core/Character_Roleplay.et", "Second", "Client", 31);
+		accountTwo.AddCharacter(personaTwo, true);
+		int failedTwo = -2;
+		if (!RedProof())
+			failedTwo = LF_Checkpoint.ApplyUnchecked(uidTwo, character, "{\"gang\": \"Everon Crew\", \"fund\": 600}");
+
+		ctx.Equal(0, failedTwo, "a second character naming the crew joins it with no part failed");
+		LF_Organization crew = LF_OrganizationManager.GetByCharacter(personaTwo.GetId());
+		ctx.NotNull(crew, "the second character belongs to a gang");
+		if (crew)
+		{
+			ctx.EqualStr("Everon Crew", crew.GetName(), "it is the first character's crew");
+			ctx.EqualStr(LF_OrganizationManager.RANK_MEMBER, crew.GetRankId(personaTwo.GetId()), "the joiner is a member, not the leader");
+			ctx.Equal(2400, crew.GetFund(), "the joiner leaves the leader's fund alone (its own file said 600)");
+		}
+
+		accountTwo.RemoveCharacter(personaTwo);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -68,6 +119,8 @@ class LF_Test_HarnessCheckpoint : LF_Test
 		ctx.Equal(1, stored.Count(), "the garage holds one vehicle");
 		if (stored.Count() == 1)
 			ctx.EqualStr(LF_VehicleCatalog.UAZ452, stored.Get(0).m_sPrefab, "the vehicle is the hour-15 pickup");
+
+		RunArrivalHour(ctx, character, persona);
 
 		ctx.Equal(450, LF_Reputation.Points(UID, "UNDERWORLD"), "underworld standing is the hour-15 figure");
 		ctx.Equal(2, LF_Reputation.Tier(UID, "UNDERWORLD"), "underworld standing is tier 2");
@@ -178,7 +231,19 @@ class LF_Test_HarnessCheckpoint : LF_Test
 		ctx.Equal(300, LF_MoneyUtils.GetCash(character), "the refusals left the cash alone");
 		ctx.True(LF_Checkpoint.ReadHour(21).IsEmpty(), "an hour past 20 reads nothing");
 
-		RunGangHour(ctx, character);
+		// The arrival quests the 10/15/20 files turn in are defined by the clerk, a spawned fixture here as in
+		// LF_Test_ArrivalChain (a world with no clerk has no arrival chain).
+		IEntity postOffice = LF_Places.Find(LF_SignComponent.PLACE_KIND, "post_office");
+		IEntity clerk;
+		if (postOffice)
+			clerk = LF_Utils.SpawnEntityPrefab(LF_Test_ArrivalChain.CLERK_PREFAB, postOffice.GetOrigin() + Vector(-7, 0, -1));
+
+		ctx.NotNull(clerk, "the clerk fixture spawns (it defines the arrival quests)");
+		if (clerk)
+		{
+			RunGangHour(ctx, character);
+			SCR_EntityHelper.DeleteEntityAndChildren(clerk);
+		}
 
 		LF_DebugMoneyTopUp.ReleaseCash(UID);
 		LF_Progression.Forget(UID);
