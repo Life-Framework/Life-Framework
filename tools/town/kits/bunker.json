@@ -81,7 +81,17 @@
       ],
       "yaw": 0,
       "wall": "-z",
-      "floor": "f0"
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_HideoutStashStorageManagerComponent",
+          "guid": "E7B14A09000C5EB1",
+          "set": {
+            "m_sHideoutId": "\"bunker\""
+          },
+          "blocks": []
+        }
+      ]
     },
     {
       "id": "source-bunker-lamp",
@@ -142,6 +152,37 @@
       "yaw": 0,
       "wall": "-z",
       "floor": "f0"
+    },
+    {
+      "id": "bunker-bed-generator",
+      "name": "Hideout_Bed_generator",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0.2,
+        0,
+        -1.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{63E9B1930C3C606A}Sounds/Ambience/Hideouts/Atmosphere_HideoutBunkerGenerator.acp\"",
+            "m_fRadius": "26",
+            "m_fHourFrom": "5",
+            "m_fHourTo": "23",
+            "m_sGroup": "\"hideout_bunker_generator\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
     }
   ]
 }
