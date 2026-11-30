@@ -2750,6 +2750,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Staff only"
      Comment "Door prompt on a building a lock marker shuts: staff only"
     }
+    CustomStringTableItem "{5B2E7A1C94D03F68}" {
+     Id "LF-BurnPlot_Action"
+     Target_en_us "Burn the plot"
+     Comment "Action on an illegal plant for an on-duty officer: a 5 s held action that burns every illegal plant within 4 m (#5275)."
+    }
+    CustomStringTableItem "{5B2E7A1C94D03F69}" {
+     Id "LF-BurnPlot_Done"
+     Target_en_us "You burn the plot: %1 illegal plant(s) destroyed."
+     Comment "Toast to the officer after Burn the plot. %1 = how many plants burned (#5275)."
+    }
+    CustomStringTableItem "{5B2E7A1C94D03F6A}" {
+     Id "LF-BurnPlot_LoadClass"
+     Target_en_us "Contraband load: class %1."
+     Comment "Toast to the officer: the search classed the leaf and cartons found as class A (up to 2 units), B (up to 10) or C (above). %1 = the letter (#5275)."
+    }
     CustomStringTableItem "{950C69C056C83985}" {
      Id "LF-BusStop_Action"
      Target_en_us "Take the bus"
@@ -17949,6 +17964,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-SiteStrongbox_Title"
      Target_en_us "Strongbox"
      Comment "Toast title for the site strongbox (#2684)."
+    }
+    CustomStringTableItem "{C61A08F4E39B275D}" {
+     Id "LF-SpareKey_ChangeLocks"
+     Target_en_us "Change the locks"
+     Comment "House sign action for the owner: re-key the house so every earlier key stops working"
+    }
+    CustomStringTableItem "{5B0E93C7A2F14D68}" {
+     Id "LF-SpareKey_Cut"
+     Target_en_us "Cut a spare key ({currency:sym}%1, %2 of %3 out)"
+     Comment "House sign action for the owner: pay %1 dollars for a spare key; %2 spares are out of at most %3"
+    }
+    CustomStringTableItem "{2E7D45B1F0C8A396}" {
+     Id "LF-SpareKey_Full"
+     Target_en_us "%1 of %2 spare keys out"
+     Comment "Why the spare key action is greyed: the owner already has the most spares out"
+    }
+    CustomStringTableItem "{0D48B6F2E7A1C953}" {
+     Id "LF-SpareKey_RefuseHouse"
+     Target_en_us "No house behind this sign"
+     Comment "Spare key refusal: the sign has no house"
+    }
+    CustomStringTableItem "{B8D6E4239A07F15C}" {
+     Id "LF-SpareKey_RefuseKey"
+     Target_en_us "The key could not be made"
+     Comment "Spare key or lock change refusal: the key item failed to spawn"
+    }
+    CustomStringTableItem "{4AC7105E9B3DF862}" {
+     Id "LF-SpareKey_RefuseMoney"
+     Target_en_us "Not enough money for a spare key"
+     Comment "Spare key refusal: the owner cannot pay the fee from bank or cash"
+    }
+    CustomStringTableItem "{E3B92C057F416AD8}" {
+     Id "LF-SpareKey_RefuseOwner"
+     Target_en_us "Only the owner can do that"
+     Comment "Spare key or lock change refusal: the user does not own the house"
+    }
+    CustomStringTableItem "{97F3A1E6045DBC28}" {
+     Id "LF-SpareKey_RefuseServer"
+     Target_en_us "Only the server cuts keys"
+     Comment "Internal refusal: a spare key request ran off the server"
     }
     CustomStringTableItem "{134044FE4B970260}" {
      Id "LF-SpawnHub_Close"

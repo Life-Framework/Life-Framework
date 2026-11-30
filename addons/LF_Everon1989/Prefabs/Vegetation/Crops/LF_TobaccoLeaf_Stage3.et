@@ -33,6 +33,15 @@ GenericEntity {
      }
      m_eMode INSPECT
     }
+    LF_BurnPlotAction "{C730D5A1E48B3F62}" {
+     ParentContextList {
+      "LF_Plant"
+     }
+     UIInfo UIInfo "{C730D5A1E48B3F63}" {
+      Name "#LF-BurnPlot_Action"
+     }
+     Duration 5
+    }
    }
   }
  }

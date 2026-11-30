@@ -27,6 +27,16 @@ GenericEntity : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
       "LF_Sign"
      }
     }
+    LF_HouseSignSpareKeyAction "{8E41C7A93D05B2F6}" {
+     ParentContextList {
+      "LF_Sign"
+     }
+    }
+    LF_HouseSignChangeLocksAction "{D7302F5EA1C94B8E}" {
+     ParentContextList {
+      "LF_Sign"
+     }
+    }
    }
   }
  }
