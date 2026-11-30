@@ -14,7 +14,7 @@ import { GROUPS } from "./build/places.mjs";
 
 const DIR = join(ROOT, "docs/player-manual");
 const IMG_REL = "../../website/public/docs-images/player-manual";
-const PAGES = ["README.md", "01-getting-started.md", "02-money.md", "03-jobs.md", "04-homes.md", "05-shops.md", "06-police.md", "07-crime.md", "08-medic.md", "09-controls.md"];
+const PAGES = ["README.md", "01-getting-started.md", "02-money.md", "03-jobs.md", "04-homes.md", "05-shops.md", "06-police.md", "07-crime.md", "08-medic.md", "09-controls.md", "10-hideout.md", "11-behind-bars.md", "12-hauling.md", "13-flying.md"];
 const render = process.argv.includes("--maps");
 
 const data = await buildMaps({ render, log: (m) => console.log(m) });

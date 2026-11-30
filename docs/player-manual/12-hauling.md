@@ -1,0 +1,53 @@
+# 12. Hauling
+
+How much you can carry, and which vehicle a job needs. The in-game handbook has the short version under **Hauling**.
+Mining, coal and lumber pay by the load, so a bigger vehicle is the way up (see [Jobs](03-jobs.md)).
+
+## The unit is the sack
+
+A **sack** is the shoulder load of the chain jobs: an **ore sack** holds 10 iron ore, a **coal sack** holds 10 coal, and a
+**crate** is the third kind. At a rock, the **Fill a sack** row takes 10 of your loose pieces and puts a filled sack on your
+shoulder. Nine pieces are not enough, and the game says so.
+
+## On foot
+
+| What you wear | Loose goods you can carry |
+|---|---|
+| A fresh outfit | **2 sacks** (pockets 1, the hand slot 1) |
+| A **small pack** | **+10** |
+| A **large pack** | **+20** |
+
+Packs on sale: canvas sack $28, Swiss M70 $30, Kolobok $60, ALICE $80, field pack $110.
+
+**Ore, coal and crate sacks never go in a pocket, the hand slot or a pack.** On foot they ride your shoulder, **one at a time**,
+and you cannot sprint with one (ore and coal sacks cap your speed at 0.75 of walking, crates at 0.6). So the real way to move a
+load is a vehicle.
+
+## Vehicles
+
+At a vehicle's trunk, with a sack on your shoulder, choose **Load into the trunk**.
+
+| Vehicle | Trunk (sacks) | Cargo bed (units, logs only) |
+|---|---|---|
+| **Car** | **4** | none |
+| **Pickup** | **6** | **2** |
+| **Van** | **8** | **6** |
+| **Truck** | **16** | **12** |
+| Helicopter (see [Flying](13-flying.md)) | 4 | none |
+
+* The **trunk** takes ore, coal and crate sacks. The **cargo bed** takes logs, loaded at the tailgate: a softwood log is 1
+  unit, a hardwood log is 2.
+* You must stand within **3 meters** of the vehicle's trunk and the vehicle must be **unlocked**.
+* A full trunk refuses the next sack in words ("the trunk is full") and the sack stays on your shoulder.
+* The load is kept in the vehicle, and a parked truck keeps its bed load across a restart.
+
+## Which vehicle for which job
+
+| Job | A good run | Vehicle it needs |
+|---|---|---|
+| Coal | 5 sacks | **Pickup** (a car holds 4) |
+| Iron | 12 sacks | **Van** |
+| Lumber | 24 units | **Truck** |
+
+A good run needs a vehicle one rung above what the smaller class holds. The helicopter is for speed: it holds fewer sacks than
+the truck, so owning one does not open a bigger haul.
