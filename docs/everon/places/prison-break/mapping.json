@@ -30,7 +30,7 @@
       ]
     },
     "stillbarn-track": {
-      "plot": "stillbarn-track-p7",
+      "plot": "stillbarn-track-p4",
       "kit": "extract-point",
       "hostless": true,
       "why": [
