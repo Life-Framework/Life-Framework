@@ -252,15 +252,13 @@ class LF_PrisonProperty
 		for (int i = 0; i < removed.Count(); i++)
 		{
 			IEntity shell = removed[i];
-			// A respawn's starter clothes are not bagged: what fits moves over, the rest stays in them at the feet.
-			left += MoveContents(manager, body, shell, held, moved, dropped);
+			left += MoveContents(manager, body, shell, false, moved, dropped);
+			// With a bag already held these clothes are not bagged (its slots are taken), and they are never deleted:
+			// an escapee re-arrested in what they changed into, or a rejoin in custody, wears their own property. They
+			// lie at the feet with what did not fit in them, as Restore leaves a piece worn on the run.
 			if (held)
 			{
-				if (StillHolds(shell))
-					shell.SetOrigin(body.GetOrigin());
-				else
-					SCR_EntityHelper.DeleteEntityAndChildren(shell);
-
+				shell.SetOrigin(body.GetOrigin());
 				continue;
 			}
 
