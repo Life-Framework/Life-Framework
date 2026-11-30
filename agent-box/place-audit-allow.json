@@ -2,6 +2,11 @@
   "_note": "Placements that are meant to look this way. tools\\cli audit placement skips a problem whose kind matches and whose name or prefab matches the regex (docs/placement-audit.md). Give the reason a reviewer can check in a shot.",
   "allow": [
     {
+      "match": "^Fit_prison_break_crabapple_ramp_extract_marker ",
+      "kind": "action-off-mesh",
+      "why": "The marker stands 0.15 m beside the locked S105 (the kit puts it at the car's west doors); the audit counted no mesh near it only because kindText reads the entity name, which carries the slot id 'crabapple_ramp', and the building kind matches 'Ramp', so the car is dropped from the mesh list. The prefab is a vehicle: see the contact sheet's marker shot, the car's doors beside it (#5328)."
+    },
+    {
       "match": "^Fit_eastrise_mine_mine_coal_heap ",
       "kind": "contact",
       "why": "The coal heap in the East Rise coal yard (#3243) is the vanilla GravelPile_01_base at scale 0.8: a mound on a meadow slope, so its rounded base sits about 10 cm into the uphill side under a 3x3 footprint; the walk-up contact sheet (c02) shows the heap grounded."
