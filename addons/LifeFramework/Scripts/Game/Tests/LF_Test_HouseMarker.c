@@ -2,6 +2,7 @@
 //! houses/house-marker (#3584): a house marker (LF_HouseMarker.et: a lock marker plus LF_HouseManagerComponent) inside a
 //! vanilla house shuts every door for strangers. Its owner passes without a key, a key holder passes, and buying the
 //! house at its sign makes the buyer the owner and gives them the key while a stranger stays out with the owned-house reason.
+//! The buyer's key lets a non-owner in until the house changes owner, which changes its locks (#5316 follow-up).
 [LF_TestInfo(LF_TestTier.WORLD)]
 class LF_Test_HouseMarker : LF_Test
 {
@@ -50,6 +51,8 @@ class LF_Test_HouseMarker : LF_Test
 			SCR_EntityHelper.DeleteEntityAndChildren(house);
 
 		// The house book keeps a row for the example house id; drop it (the Houses feature's own statics, never ResetAll).
+		// Its changes of owner re-keyed the shared example house: drop that lock row too.
+		LF_HouseSpareKeyTestRows.Forget(HOUSE_ID);
 		LF_Houses.ResetStatics();
 		LF_Properties.ResetStatics();
 	}
@@ -123,10 +126,35 @@ class LF_Test_HouseMarker : LF_Test
 		ctx.False(action.CanBePerformedScript(stranger), "a stranger is refused at the door of the sold house");
 		ctx.EqualStr(LF_BuildingLocks.KEY_PRIVATE, LF_BuildingLocks.ReasonFor(door, stranger), "with the owned-house reason");
 
-		// The key opens it for someone who is not the owner: the owner leaves, the key stays in the buyer's pocket.
+		// The key opens it for someone who is not the owner: the buyer's key in the stranger's pocket.
+		IEntity key;
+		SCR_InventoryStorageManagerComponent buyerStorage = LF_Component<SCR_InventoryStorageManagerComponent>.Find(buyer);
+		array<IEntity> items = {};
+		if (buyerStorage)
+			buyerStorage.GetItems(items);
+
+		foreach (IEntity item : items)
+		{
+			if (LF_Component<LF_KeyComponent>.Find(item))
+				key = item;
+		}
+
+		InventoryItemComponent keyItem;
+		if (key)
+			keyItem = LF_Component<InventoryItemComponent>.Find(key);
+
+		if (keyItem && keyItem.GetParentSlot())
+			buyerStorage.TryRemoveItemFromStorage(key, keyItem.GetParentSlot().GetStorage());
+
+		InventoryStorageManagerComponent strangerStorage = LF_InventoryUtils.GetResponsibleStorageManager(stranger);
+		ctx.True(key && strangerStorage && strangerStorage.TryInsertItem(key, EStoragePurpose.PURPOSE_DEPOSIT), "the stranger takes the buyer's key");
+		ctx.True(action.CanBePerformedScript(stranger), "a key bound to the house opens its door for someone who is not the owner");
+
+		// A change of owner changes the locks (#5316 follow-up): the old owner's key stops opening the door.
 		manager.SetOwner(OWNER_UID);
-		ctx.True(action.CanBePerformedScript(buyer), "a key bound to the house opens its door");
-		ctx.False(action.CanBePerformedScript(stranger), "and a stranger without a key does not");
+		ctx.False(action.CanBePerformedScript(stranger), "after a change of owner the old key no longer opens the door");
+		if (key)
+			SCR_EntityHelper.DeleteEntityAndChildren(key);
 
 		// Leave the shared example house unowned: later tests sell it too.
 		manager.SetOwner("");

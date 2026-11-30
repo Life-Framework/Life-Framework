@@ -155,6 +155,7 @@ class LF_Test_SoldSignFace : LF_Test
 			LF_Properties.SetOwner(HOUSE, "");
 
 		ctx.EqualStr("house_for_sale", FaceId(house), "a cleared owner prints For sale again");
+		LF_HouseSpareKeyTestRows.Forget(HOUSE); // clearing the owner re-keyed the shared example house
 	}
 
 	//------------------------------------------------------------------------------------------------

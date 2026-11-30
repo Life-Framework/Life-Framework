@@ -28,6 +28,7 @@ There is **no sell-back**.
 * Your key opens your door. A stranger needs a key or a lockpick (see [Crime](07-crime.md)).
 * At your house's sign, **Cut a spare key ($50)** gives you another key to hand to a friend. It is paid from your bank account first, then cash. At most **three spares** can be out at once.
 * **Change the locks** at the sign stops every key cut before from working, gives you one fresh key and resets the spare count. It is free. The new lock holds after a restart.
+* When a house changes hands, its locks change by themselves: the old owner's keys and spares stop working, and the buyer's key opens it.
 * Your home stays yours after a **server restart**.
 
 ## Spawning at home
