@@ -58,7 +58,13 @@ class LF_BuildingLocks
 	//! Open marker id (a fitted place's position) -> the building it keeps open.
 	protected static ref map<string, EntityID> s_mOpen = new map<string, EntityID>();
 	//! Buildings whose house-beats-open-marker line was logged (once each).
-	protected static ref set<EntityID> s_mHouseBeatsOpen = new set<EntityID>();
+	protected static ref set<EntityID> s_mHouseBeatsOpen;
+	protected static set<EntityID> LzHouseBeatsOpen()
+	{
+		if (!s_mHouseBeatsOpen)
+			s_mHouseBeatsOpen = new set<EntityID>();
+		return s_mHouseBeatsOpen;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Finds the building around the marker and locks it with `signKey`.
@@ -186,6 +192,49 @@ class LF_BuildingLocks
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! True when an open marker keeps the locked building above `door` open (a fitted place inside it). A house never
+	//! counts: its lock wins over an open marker (#5318).
+	static bool KeptOpenAbove(IEntity door)
+	{
+		LzBuildingKey();
+		IEntity node = door;
+		while (node)
+		{
+			if (s_mBuildingKey.Contains(node.GetID()) && !IsHouse(node.GetID()) && IsKeptOpen(node.GetID()))
+				return true;
+
+			node = node.GetParent();
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True when `marker`'s own building holds `door`: the door, or a parent of it, is the building the marker locked.
+	//! A door of the house next door answers false. Whether the lock is on right now is ReasonFor's question.
+	static bool MarkerHoldsDoor(IEntity marker, IEntity door)
+	{
+		if (!marker || !door)
+			return false;
+
+		EntityID building;
+		LzMarkerBuilding();
+		if (!s_mMarkerBuilding.Find(marker.GetID(), building))
+			return false;
+
+		IEntity node = door;
+		while (node)
+		{
+			if (node.GetID() == building)
+				return true;
+
+			node = node.GetParent();
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return The reason a lock holds `user` out of `building`: `key` for a plain lock or an unowned house, the owned
 	//! key for an owned house, "" when the user owns the house or holds its key. Reads the marker's replicated owner
 	//! key and house id, so the client's prompt and the server's refusal agree.
@@ -250,7 +299,7 @@ class LF_BuildingLocks
 		LzBuildingOwnedKey();
 		s_mBuildingOwnedKey.Clear();
 		s_mOpen.Clear();
-		s_mHouseBeatsOpen.Clear();
+		LzHouseBeatsOpen().Clear();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -266,10 +315,10 @@ class LF_BuildingLocks
 	//! marker registers second, so a map maker finds the overlap in the log.
 	protected static void NoteHouseBeatsOpen(EntityID building)
 	{
-		if (!IsHouse(building) || !IsKeptOpen(building) || s_mHouseBeatsOpen.Contains(building))
+		if (!IsHouse(building) || !IsKeptOpen(building) || LzHouseBeatsOpen().Contains(building))
 			return;
 
-		s_mHouseBeatsOpen.Insert(building);
+		LzHouseBeatsOpen().Insert(building);
 		string where = "?";
 		BaseWorld world = GetGame().GetWorld();
 		IEntity entity;

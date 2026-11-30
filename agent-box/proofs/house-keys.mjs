@@ -91,8 +91,10 @@ async function runHouseKeys(args) {
     }
     return v;
   };
+  // Beside the house's lockable exterior door, found by its lock component (`LockDoor_<name>`), not the interior door that
+  // stands nearest the marker and that the house lock does not gate.
   const atMarker = (n) => {
-    on(n, { verb: "stand", entityName: MARKER, side: SIDES[n] });
+    on(n, { verb: "stand", entityName: `LockDoor_${MARKER}`, side: SIDES[n] });
     wait(2500);
   };
   // Client n walks up to the house's nearest door and uses it. Returns { before, after, opened }; an opened door is shut
@@ -203,9 +205,13 @@ async function runHouseKeys(args) {
   wait(3000);
   const gaveLine = /gave \S*HouseKeyItem\S* to player/;
   step("A gave the key to B", isOk(give) && serverLogHas(gaveLine), `use ${give.status}; server log 'gave ... HouseKeyItem ... to player': ${serverLogHas(gaveLine)}`);
-  // The server moves the key at once; B's client sees it in its own inventory once the move replicates, so poll.
+  // B's client learns of the new key a moment after the server moved it: poll the hold until it finds the key.
   const giveAt = Date.now();
-  const heldB = until(2, (n) => on(n, { verb: "hold", item: "HouseKey" }, 10000), isOk, 25000);
+  let heldB = on(2, { verb: "hold", item: "HouseKey" }, 10000);
+  for (let i = 0; i < 6 && !isOk(heldB); i++) {
+    wait(2000);
+    heldB = on(2, { verb: "hold", item: "HouseKey" }, 10000);
+  }
   step("B carries the house key", isOk(heldB), `hold ${heldB.status} ${heldB.detail} after ${((Date.now() - giveAt) / 1000).toFixed(1)} s`);
 
   // 6. B (key holder) opens the door; A (owner) still does.
