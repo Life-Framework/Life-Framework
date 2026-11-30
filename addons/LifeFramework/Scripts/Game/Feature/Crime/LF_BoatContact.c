@@ -158,8 +158,11 @@ class LF_BoatContact
 	protected static bool s_bLoaded;
 	protected static ref map<string, ref LF_BoatContactDrop> s_mDrops;
 	//! Every crate the boat landed that has not been sold or taken back (#5577): the boat crate is the
-	//! run, so the outpost buyer takes a marked crate without a convoy run. Server only, never saved: a
-	//! restart drops the mark and the crate is a plain one again.
+	//! run, so the outpost buyer takes a marked crate without a convoy run. Server only. The live mark is
+	//! the entity ID; a crate in an inventory snapshot (carried, a car's trunk, a stash) keeps it through a
+	//! relog and a restart because the snapshot records it (LF_StorageItemRecord.m_bBoatCrate, the
+	//! "boatcrate" section, #5581) and MarkBoatCrate puts it back on the restored entity. A crate left on
+	//! the ground is not saved at all.
 	protected static ref array<EntityID> s_aBoatCrates;
 	//! Dev clock (the `boat clock` harness verb): the unix second the spots read instead of the real one; 0 is off.
 	protected static int s_iClockOverride;
@@ -179,6 +182,21 @@ class LF_BoatContact
 	static bool IsBoatCrate(IEntity crate)
 	{
 		return crate && s_aBoatCrates && s_aBoatCrates.Find(crate.GetID()) >= 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: mark `crate` as a boat crate (the boat landed it, or a snapshot restore put a saved boat
+	//! crate back as a new entity, #5581). Marking twice is a no-op.
+	static void MarkBoatCrate(IEntity crate)
+	{
+		if (!crate || !Replication.IsServer() || IsBoatCrate(crate))
+			return;
+
+		if (!s_aBoatCrates)
+			s_aBoatCrates = {};
+
+		s_aBoatCrates.Insert(crate.GetID());
+		LF_Debug.Info(FEATURE, "boat contact: a crate carries the boat mark");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -316,9 +334,7 @@ class LF_BoatContact
 		drop.m_iWindow = window;
 		drop.m_CrateId = crate.GetID();
 		s_mDrops.Set(placeId, drop);
-		if (!s_aBoatCrates)
-			s_aBoatCrates = {};
-		s_aBoatCrates.Insert(crate.GetID());
+		MarkBoatCrate(crate);
 		LF_Debug.Info(FEATURE, string.Format("boat contact: a crate landed at '%1' for %2 min", placeId, row.m_iWindowMinutes));
 		return true;
 	}
