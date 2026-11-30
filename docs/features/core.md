@@ -252,7 +252,14 @@
   take goes back (no cash created or lost). Gesture `Point` + `SOUND_PICK_UP`.
 - ✅ Give item: the giver's machine names the item in hand (gadget, right-hand
   item, or current weapon); the server moves it only when its storage root is
-  the giver and the receiver has room.
+  the giver and the receiver has room. The move is two steps, each manager on its
+  own inventory (`LF_PlayerInteraction.MoveItemToCharacter`, #5318): the giver's
+  manager takes the item out, the receiver's puts it in, and a receiver that cannot
+  take it gives it back. One `TryMoveItemToStorage` from the giver's manager into
+  the receiver's storage was refused for every item (the base game's
+  `HandleAccessValidation` denies a non-consumable going into a living character's
+  hierarchy) - WORLD `houses/key-give-held`; the real refusal shows only between
+  two players (`session.mjs house-keys`).
 - ✅ Introduce: the target learns the user's character name (`LF_Introductions`,
   keyed by player uid, one way). Persisted as the `introductions` payload (save
   version 8); names re-sync to clients on every spawn. Gesture `Halt`.

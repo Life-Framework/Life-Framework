@@ -502,6 +502,58 @@ class LF_PlayerInteraction
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: the inventory move behind "Give item": the item leaves user's inventory for target's deposit storage.
+	//! No reach or life check (GiveItem made them). Each manager moves only what is its own: the base game refuses
+	//! to put an item that lives in another character's hierarchy into a living character's inventory (SCR
+	//! HandleAccessValidation: only a consumable, or an item that comes from outside the holder's hierarchy, may go
+	//! in), so one TryMoveItemToStorage from the giver's manager into the receiver's storage was refused for every
+	//! handed item (#5318). The giver's manager takes the item out, then the receiver's manager takes it in; a
+	//! receiver that cannot take it gives it back. \return false, after logging why, when nothing was handed over.
+	static bool MoveItemToCharacter(IEntity user, IEntity target, IEntity item)
+	{
+		int userId = PlayerIdOf(user);
+		int targetId = PlayerIdOf(target);
+		InventoryStorageManagerComponent giverInventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
+		InventoryStorageManagerComponent receiverInventory = LF_Component<InventoryStorageManagerComponent>.Find(target);
+		InventoryItemComponent itemComponent = LF_Component<InventoryItemComponent>.Find(item);
+		if (!giverInventory || !receiverInventory || !itemComponent)
+		{
+			LF_Debug.Error("Interaction", "give item refused: a character has no inventory manager, or the item is no inventory item");
+			return false;
+		}
+
+		BaseInventoryStorageComponent storage = receiverInventory.FindStorageForItem(item, EStoragePurpose.PURPOSE_DEPOSIT);
+		if (!storage)
+			storage = receiverInventory.FindStorageForItem(item, EStoragePurpose.PURPOSE_ANY);
+
+		if (!storage)
+		{
+			LF_Debug.Info("Interaction", string.Format("give item refused: player %1 has no room", targetId));
+			return false;
+		}
+
+		InventoryStorageSlot parentSlot = itemComponent.GetParentSlot();
+		BaseInventoryStorageComponent from;
+		if (parentSlot)
+			from = parentSlot.GetStorage();
+
+		if (!from || !giverInventory.TryRemoveItemFromStorage(item, from))
+		{
+			LF_Debug.Warn("Interaction", string.Format("give item failed: player %1 could not take the item out of the inventory", userId));
+			return false;
+		}
+
+		if (receiverInventory.TryInsertItemInStorage(item, storage))
+			return true;
+
+		LF_Debug.Warn("Interaction", string.Format("give item failed: player %1 refused the item; it goes back to player %2", targetId, userId));
+		if (!giverInventory.TryInsertItemInStorage(item, from) && !giverInventory.TryInsertItem(item))
+			LF_Debug.Error("Interaction", string.Format("give item failed: player %1 could not take the item back; it lies at the feet", userId));
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: moves item from user to target. The item must sit in user's own inventory.
 	static bool GiveItem(IEntity user, IEntity target, IEntity item, int gestureId)
 	{
@@ -517,28 +569,8 @@ class LF_PlayerInteraction
 			return false;
 		}
 
-		InventoryStorageManagerComponent giverInventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
-		InventoryStorageManagerComponent receiverInventory = LF_Component<InventoryStorageManagerComponent>.Find(target);
-		if (!giverInventory || !receiverInventory)
+		if (!MoveItemToCharacter(user, target, item))
 		{
-			LF_Debug.Error("Interaction", "give item refused: a character has no inventory manager");
-			return false;
-		}
-
-		BaseInventoryStorageComponent storage = receiverInventory.FindStorageForItem(item, EStoragePurpose.PURPOSE_DEPOSIT);
-		if (!storage)
-			storage = receiverInventory.FindStorageForItem(item, EStoragePurpose.PURPOSE_ANY);
-
-		if (!storage)
-		{
-			LF_Debug.Info("Interaction", string.Format("give item refused: player %1 has no room", targetId));
-			LF_NotificationManagerComponent.NotifyPlayer(userId, "#LF-Interact_Title", "#LF-Interact_NoRoom", 3.0, LF_ENotificationType.WARNING);
-			return false;
-		}
-
-		if (!giverInventory.TryMoveItemToStorage(item, storage))
-		{
-			LF_Debug.Warn("Interaction", string.Format("give item failed: move from player %1 to player %2 refused by the inventory", userId, targetId));
 			LF_NotificationManagerComponent.NotifyPlayer(userId, "#LF-Interact_Title", "#LF-Interact_NoRoom", 3.0, LF_ENotificationType.WARNING);
 			return false;
 		}
