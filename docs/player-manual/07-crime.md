@@ -112,12 +112,14 @@ The drug cabinet in the clinic is a **big job**, like the bank. It opens only wh
 
 ## Bank heist
 
-Needs **at least 2 police on duty**. You have **12 minutes**.
+Needs **at least 2 police on duty** and **a crew of 3 from your organization**. You have **12 minutes**.
+
+**Bring your crew.** When you arm the staff door, at least **three members of the same organization** (you included) must stand there with you, the others with a **weapon in hand** (a slung rifle or holstered pistol does not count), up and not cuffed, within about 15 m, as at a crew till. Short of that, the door refuses the charge and tells you how many you need, and nothing is spent. The crew is counted once, when the job starts: someone who walks off to keep watch or goes down mid-drill does not stop the job. Starting on the vault with no bank job underway (the staff door left open from an earlier job) counts the crew the same way.
 
 The bank is a **big job**: only one big job (the bank or the hospital pharmacy) runs on the island at a time. The job starts the moment your charge is armed on the staff door, so a second crew cannot arm another big job while your fuse burns. While another one is underway, the staff door tells you so and cannot be armed. If the police defuse your charge before it goes off, the job still counts. After a bank job ends, paid out or not, the bank stays shut to robbers for **3 hours** (the door says how many minutes are left).
 
-1. **Staff door.** Breach the bank's staff door (lockpick or charge). The alarm rings, dispatch hears, and the clerk may put their hands up.
-2. **Vault.** Open the vault with a **drill** or a **breaching charge**. The vault's money bag holds **$15,000**, the biggest take in crime: about $3,750 each for a crew of four, $5,000 each for three. **Carry** it: dropping the bag leaves the cash in the world. The vault stays empty for 3 hours after it is opened.
+1. **Staff door.** Breach the bank's staff door with a charge, with your crew beside you. The alarm rings, dispatch hears, and the clerk may put their hands up.
+2. **Vault.** Open the vault with a **drill** or a **breaching charge**. The vault's money bag holds **$15,000**, the biggest take in crime: $5,000 each for a crew of three, about $3,750 each for four. **Carry** it: dropping the bag leaves the cash in the world. The vault stays empty for 3 hours after it is opened.
 3. **Getaway.** Every crew member must get **more than 120 m** from the bank before the clock runs out.
 
 The **cash van** is easier and smaller. It parks at three stops in town for 5 minutes at a time (it moves if nobody is within 40 m). Open its **cash box** with a drill or a charge; money bags spill beside it. It counts as +1 wanted and sets off the van alarm.

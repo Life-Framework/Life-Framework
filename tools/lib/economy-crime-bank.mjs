@@ -17,6 +17,10 @@
 // when the drill starts and when it finishes (LF_Bank), so a vault minimum would let an officer cancel a running heist
 // by clocking off.
 //
+// The crew size is enforced (#5504): the heist row's m_iMinCrew counts the starter's organization at the start of the
+// job (LF_HeistRun.ArmCrewRefusal at the staff door, VaultCrewRefusal at a vault started with no run). A row under
+// BANK_CREW_MIN is flagged `crime-bank-gates:crew`: a pair or a lone robber would take the whole bag the line splits by 4.
+//
 // Read: the bank_room row as the game layers it (core LF_SafeTypes.conf, then LF_SafeTypes_Everon1989.conf, over the row
 // defaults) and the bank heist row (LF_HeistBank_Everon1989.conf).
 // Assumed: the crew size (plan rung 5), the job hour, the base lost-run share and the inputs below.
@@ -84,6 +88,7 @@ export function readBankReadings(root) {
   const heist = readText(HEIST_BANK_CONF);
   const heistPolice = heist.match(/m_iMinPoliceOnDuty\s+(\d+)/);
   const heistCooldown = heist.match(/m_iCooldownSeconds\s+(\d+)/);
+  const heistCrew = heist.match(/m_iMinCrew\s+(\d+)/);
   return {
     bankBagCount: row.bagCount ?? null,
     bankCashPerBag: row.cashPerBag ?? null,
@@ -91,6 +96,7 @@ export function readBankReadings(root) {
     bankVaultPolice: row.minPolice ?? null,
     bankHeistPolice: heistPolice ? Number(heistPolice[1]) : null,
     bankHeistCooldown: heistCooldown ? Number(heistCooldown[1]) : null,
+    bankHeistCrew: heistCrew ? Number(heistCrew[1]) : null,
   };
 }
 
@@ -124,6 +130,9 @@ export function bankGateFlags(readings) {
   const vaultCooldown = r.bankVaultCooldown ?? 60;
   if (r.bankHeistCooldown != null && vaultCooldown < r.bankHeistCooldown) {
     flags.push({ kind: "crime-bank-gates", id: "crime-bank-gates:cooldown", text: `bank_room refills after ${vaultCooldown} s, before the bank heist's ${r.bankHeistCooldown} s cooldown ends` });
+  }
+  if ((r.bankHeistCrew ?? 0) < BANK_CREW_MIN) {
+    flags.push({ kind: "crime-bank-gates", id: "crime-bank-gates:crew", text: `the bank heist needs a crew of ${r.bankHeistCrew ?? 0} (m_iMinCrew) but the line prices a crew of ${BANK_CREW_MIN} to ${BANK_CREW_MAX}; a smaller crew takes ${Math.round(r.bankCashPerBag / Math.max(1, r.bankHeistCrew ?? 1))} a head` });
   }
   return flags;
 }

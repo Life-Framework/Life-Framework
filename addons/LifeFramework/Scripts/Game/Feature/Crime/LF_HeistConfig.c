@@ -78,6 +78,9 @@ class LF_HeistSiteRow : LF_ConfigRecord
 	[Attribute("10800", UIWidgets.Auto, "Big-job cooldown in seconds after the job ends (LF_BigJobLock). Zero: the bank's plan default, 3 h", params: "0 86400")]
 	int m_iCooldownSeconds;
 
+	[Attribute("0", UIWidgets.Auto, "Minimum crew from one organization present when the job starts (#5504): the starter plus armed members of the starter's organization within LF_CrewRob.JOIN_RADIUS, counted as LF_CrewRob.GatherCrew does. 0 or 1: no crew rule", params: "0 16")]
+	int m_iMinCrew;
+
 	[Attribute("", UIWidgets.Object, "The stages in order")]
 	ref array<ref LF_HeistStageRow> m_aStages;
 
@@ -299,6 +302,10 @@ class LF_HeistSiteList : LF_ConfigList
 		if (container.IsVariableSetDirectly("m_iClockSeconds") && container.Get("m_iClockSeconds", row.m_iClockSeconds))
 			changed++;
 		if (container.IsVariableSetDirectly("m_iMinPoliceOnDuty") && container.Get("m_iMinPoliceOnDuty", row.m_iMinPoliceOnDuty))
+			changed++;
+		if (container.IsVariableSetDirectly("m_iCooldownSeconds") && container.Get("m_iCooldownSeconds", row.m_iCooldownSeconds))
+			changed++;
+		if (container.IsVariableSetDirectly("m_iMinCrew") && container.Get("m_iMinCrew", row.m_iMinCrew))
 			changed++;
 
 		if (container.IsVariableSetDirectly("m_aStages"))

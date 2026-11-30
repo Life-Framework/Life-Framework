@@ -8113,6 +8113,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Nothing left in there"
      Comment "Offer: the heist target is out of stock until it refills (#275)."
     }
+    CustomStringTableItem "{74FC6692B4E31FCD}" {
+     Id "LF-Heist_NeedCrew"
+     Target_en_us "This job needs a crew of %1 from your {org}, here with you, weapons drawn."
+     Comment "Breach charge or vault drill refused at the start of a heist job (Feature/Crime/LF_HeistRun.c, #5504): fewer members of the starter's organization stand armed nearby than the job's crew minimum. %1 is that minimum."
+    }
     CustomStringTableItem "{C3E7A15B90D24F68}" {
      Id "LF-Heist_NeedPolice"
      Target_en_us "Not enough {police} on duty for this job"
