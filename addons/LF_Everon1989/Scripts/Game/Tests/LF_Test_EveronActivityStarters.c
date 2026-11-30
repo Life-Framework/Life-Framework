@@ -1,4 +1,4 @@
-// red-proof: 2026-11-30 (#5241) `tools/cli.mjs test --no-build --only LF_Test_EveronActivityStarters` with the new assertions and no crewjob, barnlease, southoutpost or pilotlicense rows failed (RED, 2 failures: the id list and the late-row lookups); with the rows it passes. Earlier: 2026-11-24 `tools/cli.mjs test --no-build --only LF_Test_EveronActivityStarters` ran on the table before the four rows existed: every row lookup came back null and the test failed (RED); with the rows in it passes.
+// red-proof: 2026-11-30 (#5241 follow-up) `tools/cli.mjs test --no-build --red LF_Test_EveronActivityStarters` printed RED PROOF OK with the south outpost lookup skipped; the old conf (Townsfolk id marcel) fails the kind and id asserts and `tools/validation/validate-activity-places.mjs` fails it on the island layers; with outpost/south it passes (2 assertions in 2 tests, pack leg). Earlier: 2026-11-30 (#5241) `tools/cli.mjs test --no-build --only LF_Test_EveronActivityStarters` with the new assertions and no crewjob, barnlease, southoutpost or pilotlicense rows failed (RED, 2 failures: the id list and the late-row lookups); with the rows it passes. Earlier: 2026-11-24 `tools/cli.mjs test --no-build --only LF_Test_EveronActivityStarters` ran on the table before the four rows existed: every row lookup came back null and the test failed (RED); with the rows in it passes.
 //! everon/activity-starters (#4709): under the Everon 1989 header (the pack leg) the F2 "What to do next" table also
 //! offers the four island starters after the seven earning ones: found a crew at the gang registry (`OrgDesk`), the
 //! truck check at the north-east truck yard (`TruckCheckStart`), the perk pick at the labor office (`LabourOffice`)
@@ -102,7 +102,7 @@ class LF_Test_EveronActivityStarters : LF_Test
 	protected void CheckLateRows(LF_TestContext ctx, LF_ActivityConfig config)
 	{
 		array<string> ids = {"crewjob", "barnlease", "southoutpost", "pilotlicense"};
-		array<string> kinds = {"FuelTill", "StillBarn", "Townsfolk", "Townsfolk"};
+		array<string> kinds = {"FuelTill", "StillBarn", LF_Outpost.PLACE_KIND, "Townsfolk"};
 		LF_TestGateFacts fresh = new LF_TestGateFacts();
 		LF_TestGateFacts miner = new LF_TestGateFacts();
 		miner.m_mLevels.Set("MINER", 10);
@@ -145,11 +145,42 @@ class LF_Test_EveronActivityStarters : LF_Test
 		LF_ActivityDef crewjob;
 		LF_ActivityDef barn;
 		LF_ActivityDef pilot;
+		LF_ActivityDef south;
 		if (!RedProof())
 		{
 			crewjob = config.Find("crewjob");
 			barn = config.Find("barnlease");
 			pilot = config.Find("pilotlicense");
+			south = config.Find("southoutpost");
+		}
+
+		// The south outpost row points at the outpost's own place: the LF_OutpostComponent on the camp registers
+		// kind "outpost" id "south" (Place_outpost-south_camp.layer). A trader id nobody registers ("marcel") left the F2
+		// distance blank on the island; validate-activity-places reads the layers for the same thing.
+		ctx.NotNull(south, "south outpost row for the place check");
+		if (south)
+		{
+			ctx.EqualStr(LF_Outpost.PLACE_KIND, south.m_sPlaceKind, "the south outpost row's distance is to the outpost place");
+			ctx.EqualStr("south", south.m_sPlaceId, "on the outpost id the south camp registers");
+			ctx.EqualStr("south", south.m_aSteps[0].m_sTargetId, "Guide me points at the same outpost id");
+
+			// Resolve it as F2 does: a stand-in registered under the row's own kind and id (what LF_Outpost.Register does for
+			// the camp's component), found through the row. A row naming a place nobody registers shows no distance.
+			EntitySpawnParams params = new EntitySpawnParams();
+			params.TransformMode = ETransformMode.WORLD;
+			params.Transform[3] = vector.Zero;
+			IEntity camp = GetGame().SpawnEntity(GenericEntity, GetGame().GetWorld(), params);
+			ctx.NotNull(camp, "the stand-in outpost spawns");
+			if (camp)
+			{
+				float before = LF_ActivityTargets.DistanceTo(south.m_sPlaceKind, south.m_sPlaceId, "0 0 30");
+				LF_Places.Register(south.m_sPlaceKind, south.m_sPlaceId, camp);
+				float after = LF_ActivityTargets.DistanceTo(south.m_sPlaceKind, south.m_sPlaceId, "0 0 30");
+				LF_Places.Unregister(south.m_sPlaceKind, south.m_sPlaceId);
+				SCR_EntityHelper.DeleteEntityAndChildren(camp);
+				ctx.True(before < 0, "no outpost placed: the row shows no distance");
+				ctx.True(after > 29 && after < 31, "the placed outpost answers the row: its distance shows (30 m)");
+			}
 		}
 
 		// The crew job sits on its crime rung (tools\cli economy "Fuel crew till (rung 1b)", band $800 to $1100): above
