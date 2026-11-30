@@ -4,16 +4,17 @@ A hideout is a base your crew leases: a room with a members' stash and one perk.
 crew first at the registry cabin (see [Crime](07-crime.md)). The in-game handbook has the short version under
 **Your crew's hideout**.
 
-> **Live on the island today:** the **bunker** (stash room, the big-stash perk). The still barn and the farm compound are
-> being placed on the map for 0.4.0, so their lease boards are not on the island yet.
+> **Live on the island:** the **bunker** (big stash), the **still barn** (the press), the **farm compound** (hidden garage)
+> and the **hilltop mast** (radio relay). Each has its lease board on a wall.
 
-## The three hideouts
+## The four hideouts
 
 | Hideout | Perk | What the perk does |
 |---|---|---|
 | **Still barn** | The press | A work station in the back room. Any member of the crew that holds the hideout can use it, with no upgrade bought. Everyone else is told that only holders can use it |
 | **Farm compound** | Hidden garage | One of your own cars is parked out of sight in the shed. A stop search cannot reach it |
 | **Bunker** | Big stash | The stash holds three times as much |
+| **Hilltop mast** | Radio relay | Your crew's gang radios reach **twice as far** while you hold it. The hut stands beside the radio mast on Pick Mountain in the north-east uplands |
 
 A crew holds **two hideouts at most**. A third lease is refused. Each hideout has exactly one perk.
 
@@ -53,6 +54,14 @@ with their own car. **Take out** brings it back, and only its owner can do that.
 * The car leaves the world with its cargo, plate and key on the record, so a **stop search cannot find it**.
 * If the lease ends, the car is back in its owner's town garage, still stored.
 
+## The radio relay
+
+At the hilltop mast, the lease is the whole perk: there is nothing to press. While your crew holds the hut, every member's
+**gang radio** reaches twice as far as its own range. Give up the lease, lose it to unpaid rent or have it captured away,
+and the radios fall back to their normal range.
+
+The hut is also a contested site, so another crew can fight you for it (see [Crime](07-crime.md)).
+
 ## Quick facts
 
 | Thing | Value |
@@ -62,4 +71,4 @@ with their own car. **Take out** brings it back, and only its owner can do that.
 | Days owed before the lease ends | **2** |
 | Stash size | **40 items**, **120** with the bunker's big stash |
 | Prospects | **No stash rights** |
-| Perks | Press, hidden garage, big stash |
+| Perks | Press, hidden garage, big stash, radio relay |

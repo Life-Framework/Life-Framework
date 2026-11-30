@@ -8,11 +8,11 @@
   "kinds": [
     "HilltopMast"
   ],
-  "rows": 9,
+  "rows": 12,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_hilltopmast_a_Place"
   },
-  "date": "2026-11-26"
+  "date": "2026-11-30"
 }

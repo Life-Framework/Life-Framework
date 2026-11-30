@@ -4541,7 +4541,7 @@ StringTable {
     }
     CustomStringTableItem "{ACD3C80DE77851FA}" {
      Id "LF-Handbook_Everon_HideoutBody2"
-     Target_en_us "A crew holds two hideouts at most, and each has one perk: the still barn has the press, the farm compound has a hidden garage and the bunker has a big stash."
+     Target_en_us "A crew holds two hideouts at most, and each has one perk: the still barn has the press, the farm compound has a hidden garage, the bunker has a big stash and the hilltop mast has a radio relay."
      Comment "Everon handbook page Your crew's hideout, paragraph 2 (#5246)."
     }
     CustomStringTableItem "{E6B214F145867F27}" {
@@ -4556,7 +4556,7 @@ StringTable {
     }
     CustomStringTableItem "{CD97766BAD4F9450}" {
      Id "LF-Handbook_Everon_HideoutBody5"
-     Target_en_us "The press works for any member of the crew that holds the hideout, with no upgrade bought; everyone else is told that only holders can use it. The hidden garage parks one of your own cars out of sight of a stop search, and it goes back to your town garage if the lease ends."
+     Target_en_us "The press works for any member of the crew that holds the hideout, with no upgrade bought; everyone else is told that only holders can use it. The hidden garage parks one of your own cars out of sight of a stop search, and it goes back to your town garage if the lease ends. The radio relay in the hilltop mast hut doubles the range of your crew's gang radios while you hold it."
      Comment "Everon handbook page Your crew's hideout, paragraph 5 (#5246)."
     }
     CustomStringTableItem "{A190878F0FE70222}" {

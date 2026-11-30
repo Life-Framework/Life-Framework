@@ -16,6 +16,8 @@ GenericEntity Fit_hilltopmast_a_door : "{99D61E9EDBDF3CC8}Prefabs/Structures/Bui
   }
   LF_HideoutDoorComponent "{205C142A05C4A6B3}" {
    m_sHideoutId "hilltop_mast"
+   m_bOrganizationHideout 1
+   m_ePerk 4
   }
  }
  coords 9948.94 314.9 2282.8
@@ -58,6 +60,23 @@ GenericEntity Fit_hilltopmast_a_crate_2 : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crate
 }
 GenericEntity Fit_hilltopmast_a_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
  coords 9950.3 315.183 2285.6
+ angleY 90
+}
+GenericEntity Fit_hilltopmast_a_hideout_stash : "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et" {
+ components {
+  LF_HideoutStashStorageManagerComponent "{E7B14A09000C5EB1}" {
+   m_sHideoutId "hilltop_mast"
+  }
+ }
+ coords 9946.7 315.4 2284.827
+ angleY 180
+}
+GenericEntity Fit_hilltopmast_a_hideout_board : "{BF976A813678EC74}Prefabs/Hideouts/HilltopMastLeaseBoard.et" {
+ coords 9945.2 315.4 2285.02
+ angleY 180
+}
+GenericEntity Fit_hilltopmast_a_hideout_fill : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 9946.1 317.5 2283.4
  angleY 90
 }
 GameEntity Fit_hilltopmast_a_mast_lamp_barrel : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {

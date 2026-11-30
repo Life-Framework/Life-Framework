@@ -24,7 +24,7 @@
       "source": "rows",
       "min": [
         -3.4,
-        3.2
+        -3.2
       ],
       "max": [
         3.4,
@@ -33,7 +33,7 @@
     },
     "front": "+z",
     "counters": [],
-    "adapt": "A lone relay hut on a hilltop: the hut is the host and its door is the hideout door. Rows stand on the open ground in front of the door (z 3 to 9 m): the site marker 8 m out, the flag and the strongbox beside the path, a few crates and a barrel by the wall. Rows are rigid: shift, never stretch."
+    "adapt": "A lone relay hut on a hilltop: the hut is the host and its door is the hideout door. Rows stand on the open ground in front of the door (z 3 to 9 m): the site marker 8 m out, the flag and the strongbox beside the path, a few crates and a barrel by the wall. The door is also the radio relay hideout's base door (RADIO_RELAY perk, #5322): inside the hut the members' stash and the lease board stand side by side on the far wall (-z), 6 m from the door. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -51,6 +51,7 @@
       "config": [
         {
           "component": "LF_LockComponent",
+          "guid": "5AC29970429B33BB",
           "set": {
             "m_bDebugLocked": "1"
           },
@@ -58,8 +59,11 @@
         },
         {
           "component": "LF_HideoutDoorComponent",
+          "guid": "205C142A05C4A6B3",
           "set": {
-            "m_sHideoutId": "\"hilltop_mast\""
+            "m_sHideoutId": "\"hilltop_mast\"",
+            "m_bOrganizationHideout": "1",
+            "m_ePerk": "4"
           },
           "blocks": []
         }
@@ -187,6 +191,62 @@
         4.4
       ],
       "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hideout-stash",
+      "name": "HilltopMast_HideoutStash",
+      "prefab": "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        -1.4,
+        0.5,
+        0.8
+      ],
+      "yaw": 90,
+      "wall": "-x",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_HideoutStashStorageManagerComponent",
+          "guid": "E7B14A09000C5EB1",
+          "set": {
+            "m_sHideoutId": "\"hilltop_mast\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hideout-board",
+      "name": "HilltopMast_HideoutBoard",
+      "prefab": "{BF976A813678EC74}Prefabs/Hideouts/HilltopMastLeaseBoard.et",
+      "role": "board",
+      "verb": "against wall",
+      "offset": [
+        -1.5,
+        0.5,
+        -0.7
+      ],
+      "yaw": 90,
+      "wall": "-x",
+      "floor": "f0"
+    },
+    {
+      "id": "hideout-fill",
+      "name": "HilltopMast_Hideout_Fill",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.6,
+        0.2
+      ],
+      "yaw": 0,
+      "free": true,
       "wall": "free",
       "floor": "f0"
     },

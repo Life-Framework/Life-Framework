@@ -10,6 +10,8 @@ GenericEntity Source_HilltopMast_Door : "{99D61E9EDBDF3CC8}Prefabs/Structures/Bu
   }
   LF_HideoutDoorComponent "{205C142A05C4A6B3}" {
    m_sHideoutId "hilltop_mast"
+   m_bOrganizationHideout 1
+   m_ePerk 4
   }
  }
  coords 0.6 0 3.2
@@ -50,4 +52,19 @@ GenericEntity Source_HilltopMast_Crate_2 : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crat
 }
 GenericEntity Source_HilltopMast_Barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
  coords -2.2 0 4.4
+}
+// The radio relay hideout (#5322, HO-18): the door above is a base site with the RADIO_RELAY perk (m_ePerk 4); inside the hut the
+// members' stash (bound to the id) and the lease board stand on the north wall (-x), 0.5 m up on the hut's real floor. Rows are in the hut's frame like the rest.
+GenericEntity Source_HilltopMast_Stash : "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et" {
+ components {
+  LF_HideoutStashStorageManagerComponent "{E7B14A09000C5EB1}" {
+   m_sHideoutId "hilltop_mast"
+  }
+ }
+ coords -1.4 0.5 0.8
+ angleY 90
+}
+GenericEntity Source_HilltopMast_Board : "{BF976A813678EC74}Prefabs/Hideouts/HilltopMastLeaseBoard.et" {
+ coords -1.5 0.5 -0.7
+ angleY 90
 }
