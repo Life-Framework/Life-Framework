@@ -7015,6 +7015,71 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Pilot license: written sheet"
      Comment "Written sheet heading (#5341)."
     }
+    CustomStringTableItem "{2367D8CA65C83F4C}" {
+     Id "LF-FlightTrainer_Action"
+     Target_en_us "Take the trainer out"
+     Comment "Flight desk scroll row: put the school helicopter on the hangar pad for the check flight (#5295)."
+    }
+    CustomStringTableItem "{6C6D40EA34239F34}" {
+     Id "LF-FlightTrainer_AlreadyOut"
+     Target_en_us "Your trainer is already out on the hangar pad."
+     Comment "Flight desk refusal: the student has a trainer out (#5295)."
+    }
+    CustomStringTableItem "{B6983EF6676012D2}" {
+     Id "LF-FlightTrainer_EndAway"
+     Target_en_us "You flew the trainer off the course. The check flight failed."
+     Comment "The trainer flew too far from the airfield; the check fails (#5295)."
+    }
+    CustomStringTableItem "{5F9CC8A5C20E71F7}" {
+     Id "LF-FlightTrainer_EndFailed"
+     Target_en_us "Check flight failed at gate %1. The trainer goes back to the school."
+     Comment "The check flight failed; %1 = the gate number that was due (#5295)."
+    }
+    CustomStringTableItem "{A5E97429D16868DB}" {
+     Id "LF-FlightTrainer_EndGone"
+     Target_en_us "The trainer went back to the school. Take it out again at the desk."
+     Comment "The student disconnected or died; the trainer is taken back, the check stays open (#5295)."
+    }
+    CustomStringTableItem "{BC704B2362741515}" {
+     Id "LF-FlightTrainer_EndLeft"
+     Target_en_us "You left the trainer for %1 minutes. It went back; take it out again at the desk."
+     Comment "The trainer stood empty too long; the check stays open. %1 = minutes (#5295)."
+    }
+    CustomStringTableItem "{60415B982F2476C7}" {
+     Id "LF-FlightTrainer_EndPassed"
+     Target_en_us "Check flight passed. The trainer goes back to the school."
+     Comment "The check flight passed; the trainer is taken back (#5295)."
+    }
+    CustomStringTableItem "{976323880DD71A68}" {
+     Id "LF-FlightTrainer_EndTimeout"
+     Target_en_us "The check flight ran past %1 minutes and failed. The trainer goes back to the school."
+     Comment "The trainer was out longer than the lend allows; the check fails. %1 = minutes (#5295)."
+    }
+    CustomStringTableItem "{66BF8FA8EEEFC996}" {
+     Id "LF-FlightTrainer_EndWrecked"
+     Target_en_us "The trainer was wrecked. The check flight failed."
+     Comment "The trainer was destroyed; the check fails (#5295)."
+    }
+    CustomStringTableItem "{3AC3ED3879C88BDA}" {
+     Id "LF-FlightTrainer_NoFlight"
+     Target_en_us "Book the pilot check and pass the written sheet first."
+     Comment "Flight desk refusal: no check flight is open (#5295)."
+    }
+    CustomStringTableItem "{4E3EB3C6E5B88826}" {
+     Id "LF-FlightTrainer_Out"
+     Target_en_us "The trainer is on the hangar pad. Only you can fly it. Fly the four gates in order."
+     Comment "Flight desk: the school trainer is out for this student (#5295)."
+    }
+    CustomStringTableItem "{B9195850690C7E07}" {
+     Id "LF-FlightTrainer_PadBusy"
+     Target_en_us "The hangar pad is taken. Wait for it to clear."
+     Comment "Flight desk refusal: something stands on the hangar pad (#5295)."
+    }
+    CustomStringTableItem "{633FFA39A1FC71DB}" {
+     Id "LF-FlightTrainer_Unavailable"
+     Target_en_us "No trainer can fly from here right now."
+     Comment "Flight desk refusal: no hangar, no hangar helicopter, or it did not spawn (#5295)."
+    }
     CustomStringTableItem "{FA4E9EE301A756F1}" {
      Id "LF-Fruit_Apples"
      Target_en_us "apples"
