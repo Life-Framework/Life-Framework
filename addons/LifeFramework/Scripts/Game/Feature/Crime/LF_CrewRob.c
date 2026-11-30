@@ -82,6 +82,22 @@ class LF_CrewRobJob : Managed
 }
 
 //------------------------------------------------------------------------------------------------
+//! The entities in a sphere that can talk: a town NPC is a GenericEntity, known by its dialogue
+//! component and not by its class.
+class LF_CrewRobAttendantQuery
+{
+	ref array<IEntity> m_aFound = {};
+
+	bool Collect(IEntity entity)
+	{
+		if (entity && LF_Component<LF_DialogueComponent>.Find(entity))
+			m_aFound.Insert(entity);
+
+		return true;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
 //! The server's crew robberies.
 class LF_CrewRob
 {
@@ -93,7 +109,13 @@ class LF_CrewRob
 	static const float PAY_RADIUS = 40.0; // lf-fixed: the block around a shop, not a balance value
 	//! The spot radius when the till's action sets none.
 	static const float DEFAULT_RADIUS = 6.0; // lf-fixed: a counter's reach, not a balance value
-	static const string REFUSED_BUSY = "crew robbery refused: a job is already running at this till";
+	//! How far from the job's spot an attendant may stand to be the one who speaks (a counter's depth).
+	static const float ATTENDANT_REACH = 8.0; // lf-fixed: a counter's depth, not a balance value
+	//! What the attendant says at each step of the job (voiced by LF_CrewRobConfig.m_sAttendantDialogue).
+	static const string SAY_START = "#LF-CrewRob_ClerkOkay";
+	static const string SAY_HOLD = "#LF-CrewRob_ClerkRegister";
+	static const string SAY_GONE = "#LF-CrewRob_ClerkGone";
+	static const string REFUSED_BUSY ="crew robbery refused: a job is already running at this till";
 	static const string REFUSED_CREW = "crew robbery refused: not enough armed crew";
 	static const string REFUSED_NOT_CREW_TILL = "crew robbery refused: this till is not marked for crew jobs";
 	static const string REFUSED_NO_JOB = "crew robbery refused: no job is running here";
@@ -106,6 +128,8 @@ class LF_CrewRob
 	protected static string s_sLastRefusal;
 	//! Cash the last finished take paid out, all shares together (test seam).
 	protected static int s_iLastPaid;
+	//! The key the attendant last said (test seam); empty when nothing was said.
+	protected static string s_sLastSpoken;
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
@@ -113,6 +137,7 @@ class LF_CrewRob
 		s_aJobs = null;
 		s_sLastRefusal = "";
 		s_iLastPaid = 0;
+		s_sLastSpoken = "";
 		if (s_bTicking && GetGame())
 			GetGame().GetCallqueue().Remove(Tick);
 
@@ -138,6 +163,60 @@ class LF_CrewRob
 	static string LastRefusal()
 	{
 		return s_sLastRefusal;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The key the attendant said last, or empty (test seam).
+	static string LastSpoken()
+	{
+		return s_sLastSpoken;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The attendant behind the job's counter: the nearest NPC with a dialogue within ATTENDANT_REACH of
+	//! `spot` who is up. Null when nobody stands there.
+	protected static IEntity AttendantNear(vector spot)
+	{
+		LF_CrewRobAttendantQuery query = new LF_CrewRobAttendantQuery();
+		GetGame().GetWorld().QueryEntitiesBySphere(spot, ATTENDANT_REACH, query.Collect, null, EQueryEntitiesFlags.ALL);
+		IEntity best;
+		float bestDistance = ATTENDANT_REACH + 1;
+		foreach (IEntity npc : query.m_aFound)
+		{
+			if (LF_Downed.IsDowned(npc) || IsDead(npc))
+				continue;
+
+			float distance = vector.Distance(npc.GetOrigin(), spot);
+			if (distance < bestDistance)
+			{
+				bestDistance = distance;
+				best = npc;
+			}
+		}
+
+		return best;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the attendant at `spot` says the line voiced for `key` in the pack's attendant dialogue
+	//! (LF_CrewRobConfig.m_sAttendantDialogue). The core names none: the attendant stays silent, as does
+	//! a counter nobody stands behind (logged).
+	protected static void AttendantSays(vector spot, string key)
+	{
+		string dialogue = LF_CrewRobConfig.Get().m_sAttendantDialogue;
+		if (dialogue.IsEmpty())
+			return;
+
+		IEntity attendant = AttendantNear(spot);
+		if (!attendant)
+		{
+			LF_Debug.Info(FEATURE, string.Format("no attendant within %1 m of %2 to say %3", ATTENDANT_REACH, spot, key));
+			return;
+		}
+
+		// lf-spoken: #LF-CrewRob_ClerkOkay #LF-CrewRob_ClerkRegister #LF-CrewRob_ClerkGone
+		if (LF_Dialogue.AnnounceAs(attendant, dialogue, key))
+			s_sLastSpoken = key;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -268,6 +347,7 @@ class LF_CrewRob
 		}
 
 		LF_Debug.Info(FEATURE, string.Format("crew job begins at %1: %2 in the crew, holder uid %3", spot, crew.Count(), crew[0].m_sUid));
+		AttendantSays(spot, SAY_START);
 		return "";
 	}
 
@@ -318,6 +398,7 @@ class LF_CrewRob
 		job.m_bHolding = true;
 		s_sLastRefusal = "";
 		LF_Debug.Info(FEATURE, string.Format("crew job: the holder %1 holds the till", who.m_sUid));
+		AttendantSays(job.m_vSpot, SAY_HOLD);
 		return "";
 	}
 
@@ -466,6 +547,7 @@ class LF_CrewRob
 		s_sLastRefusal = "";
 		Close(job);
 		LF_Debug.Info(FEATURE, string.Format("crew job ends: take %1, paid %2 among %3 present of %4", total, paid, present.Count(), job.m_aCrew.Count()));
+		AttendantSays(job.m_vSpot, SAY_GONE);
 		return "";
 	}
 

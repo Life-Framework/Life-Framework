@@ -121,6 +121,7 @@ export function checkDialogueRefs(files) {
   const THIN_CORE_EXAMPLES = new Map([
     ["resident", "neutral core Resident sheet: a greeting and Goodbye; the pack's residents carry their own sheets"],
     ["dispatcher", "neutral core Dispatcher sheet: a greeting with no menu behind it; no pack NPC talks through it"],
+    ["crew_fuel_attendant", "spoken lines only: the crew job's attendant (LF_Dialogue.AnnounceAs, #5221); no NPC opens it as a conversation"],
   ]);
   for (const [id, replies] of thin) {
     const packUsers = [...files].filter(([p, t]) => /\.(et|layer)$/.test(p) && !isTest(p) && !p.startsWith("addons/LifeFramework/") && t.includes(`m_sDialogueId "${id}"`)).map(([p]) => p);
