@@ -87,6 +87,7 @@
     "LF_MedicFleetConfig",
     "LF_TaxiFareConfig",
     "LF_ExportOrderConfig",
+    "LF_SupplyRunConfig",
     "LF_TradeUnlocksConfig",
     "LF_TermsConfig",
     "LF_TownBoardConfig",
