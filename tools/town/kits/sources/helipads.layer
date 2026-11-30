@@ -7,6 +7,6 @@ GenericEntity HeliPadA : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
  angleY 0
 }
 GenericEntity HeliPadB : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
- coords -22.554 0 -29.346
+ coords -20.469 0 -28.882
  angleY 0
 }
