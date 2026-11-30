@@ -1,0 +1,8 @@
+GenericEntity Fit_boat_contact_south_cove_spot : "{1B527B5CA1EDF18F}Prefabs/Systems/Crime/LF_BoatContactSpot.et" {
+ components {
+  LF_BoatContactComponent "{F21AEF492832B984}" {
+   m_sPlaceId "south_cove"
+  }
+ }
+ coords 6399 0.594 4476
+}

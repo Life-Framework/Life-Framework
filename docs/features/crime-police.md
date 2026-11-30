@@ -397,6 +397,29 @@
   Test `jail/booking` (WORLD: refusals, reduced length, held in the cell, HUD seconds, release); session proof
   `session.mjs arrest-flow-proof` (clock in, wanted, cuff, waypoint, escort, car, booking at the cell, HUD clock; `--wait <s>` the release).
 
+### `LF_PrisonProperty` — `Feature/Police/LF_PrisonProperty.c` (#5331)
+- 🧪 Prison clothes and the property bag. `LF_Jail.Imprison` (a sentence with time) and `LF_Jail.OnPlayerSpawned`
+  (a player jailed while logged out, in custody) call `Book`: every worn clothing piece comes off, the pack's outfit
+  goes on, and what was in the clothes' pockets moves into the outfit (or other storage) as the same entities, so
+  car keys and other session-bound items stay live. The clothes, and anything that did not fit, go into the bag:
+  an `LF_StorageSnapshot` record in slot `prison_property`, keyed by the active character id (the uid for a body
+  with no character). It is saved with the carried store (ammo, serials, stolen, house keys, tool condition ride
+  along) and a load replaces the store, so a double load adds nothing. A bag already held is never booked twice; a
+  prisoner who respawns in custody without the outfit only gets the outfit (starter clothes' contents move over).
+  `LF_Jail.Release` calls `Restore` for a normal release (served, bail, zero length) when the body is the
+  connected player's and alive: the outfit and any piece in a bagged slot come off, the bag goes back on through
+  `LF_StorageSnapshot.Apply`, the outfit's pocket items (the sentence slip) move over as the same entities, and the
+  emptied outfit is deleted (one still holding anything is left at the feet). A piece the player wore on the run is
+  dropped at the feet, never deleted; a bag record whose prefab no longer loads stays in the bag (#965). An escapee
+  (`LF_PrisonBreak.IsEscaped` at release) keeps the outfit; the bag comes back at the next spawn when not serving,
+  as for a release with no body. A gear wipe (`keepCarriedGear` off) clears the slot and a cash wipe strips cash and
+  marked notes from it (`LF_PersistenceKeep`). The core ships no outfit (prisoners keep their clothes, logged Info);
+  the pack overlay `LF_PrisonProperty_Everon1989.conf` names the vanilla one-piece coverall
+  `{1D99585CF8E34D91}Prefabs/Characters/Uniforms/Suit_Tanker_US_01/Suit_Tanker_US_01.et` (the rally suits are in an
+  addon the server does not load). A named outfit that does not load logs `LF_Debug.Error` and books without the
+  swap. Test `police/prison-property` (WORLD: booking, release, same-entity pockets, second release, save round
+  trip, missing outfit, the jail's own arrest and served release).
+
 ### `Feature/Police/LF_PoliceMenu.c` (arrest RPC and `LF_PoliceUtils`)
 - ✅ The duty NPC has no menu (#2535). The `LF_PoliceMenu` menu class, its layout,
   the `PoliceMenu` preset and `LF_OpenPoliceMenuAction` are gone: duty is the duty

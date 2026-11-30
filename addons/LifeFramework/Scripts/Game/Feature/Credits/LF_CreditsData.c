@@ -152,6 +152,7 @@ class LF_CreditsData
 		rows.Insert("R|#LF-Credits_229|");
 		rows.Insert("R|#LF-Credits_230|");
 		rows.Insert("R|#LF-Credits_231|");
+		rows.Insert("R|#LF-Credits_232|");
 		return rows;
 	}
 }
