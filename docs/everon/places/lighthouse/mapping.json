@@ -3,12 +3,12 @@
   "template": "lighthouse",
   "place": "lighthouse",
   "status": "approved",
-  "note": "Hand-written for WW-20 (#5301, #5216): the depot and the four drop pallets of the lighthouse supply run (#5299). The drop slots are the suffixes of the lighthouse ids in the pack's LF_SupplyRun_Everon1989.conf (lighthouse_west, _north, _south, _east): west is the North_East_Lighthouse_02 label (3921, 10769), north North_East_Lighthouse_01 (6483, 9656), south Morton_Lighthouse_01 (6054, 3382), east Erquy_Lighthouse_01 (11380, 11197); each is scouted at radius 100 into docs/everon/places/lighthouse-<slot>. The depot is a hand-added plot on the lawn south-east of the airfield apron. All slots are hostless: the kit anchors on the plot centre and every row rests on the probed ground. Approved with the card by the lead's standing rule (no maintainer approval since 2026-11-18).",
+  "note": "Hand-written for WW-20 (#5301, #5216): the depot and the four drop pallets of the lighthouse supply run (#5299). The drop slots are the suffixes of the lighthouse ids in the pack's LF_SupplyRun_Everon1989.conf (lighthouse_west, _north, _south, _east): west is the North_East_Lighthouse_02 label (3921, 10769), north North_East_Lighthouse_01 (label 6483, 9656; the lighthouse itself stands at 6733, 9606), south Morton_Lighthouse_01 (6054, 3382), east Erquy_Lighthouse_01 (11380, 11197); each is scouted at radius 100 into docs/everon/places/lighthouse-<slot>. The depot is a hand-added plot on the lawn south-east of the airfield apron. All slots are hostless: the kit anchors on the plot centre and every row rests on the probed ground. Approved with the card by the lead's standing rule (no maintainer approval since 2026-11-18).",
   "dossier": {
     "schema": 1,
     "generated": "2026-11-30",
     "buildings": 0,
-    "freePlots": 23
+    "freePlots": 22
   },
   "slots": {
     "depot": {
@@ -28,11 +28,11 @@
       ]
     },
     "north": {
-      "plot": "north-p7",
+      "plot": "north-p2",
       "kit": "lighthouse-drop",
       "hostless": true,
       "why": [
-        "free plot p7 (24 x 24 m, ground 9.1 to 11.3 m) 17 m from the scout centre, 17 m from the track r04; the nearest open ground to the lighthouse label that is clear of the ruins"
+        "free plot p2 (16 x 24 m, ground 3.5 to 5.4 m) on the grass at the foot of the north lighthouse, 10 m from the scout centre: the label (6483, 9656) is 255 m west of the real lighthouse, a LightBeacon_01 on the breakwater at 6733, 9606, so the scout was redone there (radius 100); helicopter lands on the grass, a car follows the track r02 onto the spit"
       ]
     },
     "south": {
