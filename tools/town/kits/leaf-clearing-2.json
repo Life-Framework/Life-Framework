@@ -80,6 +80,23 @@
         3.2
       ],
       "yaw": 90
+    },
+    {
+      "id": "leaf-watcher-farmer",
+      "name": "Leaf_WatcherFarmer",
+      "prefab": "{3C91D5E0B47A8F26}Prefabs/Characters/Residents/LF_Watcher_Farmer.et",
+      "role": "npc",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -10,
+        0,
+        14
+      ],
+      "yaw": 90,
+      "class": "LF_NpcBaseEntity",
+      "wall": "free",
+      "floor": "f0"
     }
   ],
   "clear": [
