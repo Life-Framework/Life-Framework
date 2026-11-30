@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "template": "airfield",
+  "place": "airfield",
+  "status": "approved",
+  "note": "Written for #5294 (WW-16, 0.4.0 Wings and wheels): the airfield flight school stands in the control tower b01 (ControlTower_01, enterable, 13 doors, 9 floors), the flight desk, the instructor Pete Harlan and the price board on its ground floor. The hangar slot and the apron slot (hangar pad, landing pad, check-flight markers, windsock) follow in their own cards. Approved with the card by the lead's standing rule (no maintainer approval since 2026-11-18).",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-11-29",
+    "buildings": 42,
+    "freePlots": 8
+  },
+  "slots": {
+    "desk": {
+      "building": "b01",
+      "why": [
+        "b01 is the control tower of the vanilla airport (ControlTower_01, type airport, 319.6 m2, enterable): the flight school is the one civic use of the field, so the tower is the school",
+        "the tower stands on the apron's east edge 20 m from the survey centre, 39 m from the hangar, with its doors facing east"
+      ]
+    }
+  }
+}
