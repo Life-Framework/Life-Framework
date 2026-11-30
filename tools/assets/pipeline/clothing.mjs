@@ -93,6 +93,10 @@ export function clothingSpecProblems(spec) {
       if (!["BCRMap", "NMOMap"].includes(k)) out.push(`mesh.maps.${k}: a route ${spec.route} material takes BCRMap and NMOMap`);
       if (!/^(samples:\w+|build:[\w-]+\.tif|[\w-]+\.tif)$/.test(v)) out.push(`mesh.maps.${k} names a .tif beside the spec, a build: file or a samples: file`);
     }
+    for (const [k, v] of Object.entries(m.params || {})) {
+      if (!MATERIAL_PARAMS.includes(k)) out.push(`mesh.params.${k}: a route ${spec.route} material takes ${MATERIAL_PARAMS.join(", ")}`);
+      else if (!(typeof v === "number" && v >= 0 && v <= 1)) out.push(`mesh.params.${k} must be a number 0..1`);
+    }
     const r = b.lod_ratios;
     if (!(Array.isArray(r) && r.length >= 2 && r.every((x, k) => x > 0 && x < 1 && (k === 0 || x < r[k - 1])))) out.push("budget.lod_ratios must be at least two falling ratios of LOD0 under 1, for LOD1 and on (vanilla clothing ships 4 or 5 LODs)");
     if (!(b.lod0_tris >= 500 && b.lod0_tris <= 25000)) out.push("budget.lod0_tris must be 500 to 25000 (vanilla jackets are 8,000 to 17,000)");
@@ -308,10 +312,17 @@ async function rebuildAll(ctx, sources, logFile) {
 }
 
 // The emat text of one route (a) material: the vanilla emat as parent, our maps over it. Pure.
-export function ematOver(cls, parentRef, maps) {
+// `params` are scalar MatPBRBasic overrides from spec mesh.params (e.g. MetalnessScale 0, DielectricReflectance 0.02,
+// as Bohemia's own leather gloves and knitted hat set them), written bare before the maps.
+export function ematOver(cls, parentRef, maps, params = {}) {
+  const scalars = Object.entries(params).map(([k, v]) => ` ${k} ${v}\n`).join("");
   const lines = Object.entries(maps).map(([k, v]) => ` ${k} "${v}"\n`).join("");
-  return `${cls} : "${parentRef}" {\n${lines}}\n`;
+  return `${cls} : "${parentRef}" {\n${scalars}${lines}}\n`;
 }
+
+// Scalar MatPBRBasic parameters a route (b)/(c) spec may set in mesh.params; each one is used by a vanilla
+// character emat (read from the paks: gloves_leather_01, hat_knitted_01, goggles_pasgt_01, hat_m88_01).
+export const MATERIAL_PARAMS = ["MetalnessScale", "DielectricReflectance", "RoughnessScale", "CavityFromAO"];
 
 async function stageImport(ctx) {
   const { spec, dir, root } = ctx;
@@ -383,7 +394,7 @@ async function stageImport(ctx) {
       for (const t of own_tifs) if (!existsSync(t.replace(/\.tif$/, ".edds"))) problems.push(`Workbench produced no ${t.replace(/\.tif$/, ".edds")}`);
       const res = `${spec.asset_dir}/Data/${spec.name}.emat`;
       const guid = guidFor(res);
-      writeFileSync(join(addon, res), ematOver("MatPBRBasic", CHARACTER_MATERIAL, maps));
+      writeFileSync(join(addon, res), ematOver("MatPBRBasic", CHARACTER_MATERIAL, maps, spec.mesh.params || {}));
       if (!existsSync(join(addon, res + ".meta"))) writeFileSync(join(addon, res + ".meta"), ematMeta(res, guid));
       own = `{${guid}}${res}`;
     }

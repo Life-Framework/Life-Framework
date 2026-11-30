@@ -201,6 +201,7 @@ export async function main() {
     try { textureJobs({ ...spec, materials: [{ use: "item", maps: { DirtBCRMap: {} } }] }, rec, "D", "S"); } catch (e) { threw = e.message; }
     ok(/has no DirtBCRMap/.test(threw), "textures: a map the vanilla material does not have is refused");
     ok(ematOver("MatPBRMulti", "{99EBF808CF181832}Assets/X/Grey.emat", { BCR_1: "{1}a.edds" }) === 'MatPBRMulti : "{99EBF808CF181832}Assets/X/Grey.emat" {\n BCR_1 "{1}a.edds"\n}\n', "emat: our material inherits the vanilla one and names only our maps");
+    ok(ematOver("MatPBRBasic", "{5CDDE2709BA9A5EE}B.emat", { BCRMap: "{1}a.edds" }, { MetalnessScale: 0, DielectricReflectance: 0.02 }) === 'MatPBRBasic : "{5CDDE2709BA9A5EE}B.emat" {\n MetalnessScale 0\n DielectricReflectance 0.02\n BCRMap "{1}a.edds"\n}\n', "emat: spec mesh.params are written bare before the maps");
     const text = clothingPrefab(spec, rec, { emats: { worn: { 0: "{AAAAAAAAAAAAAAAA}Assets/O/Tint_Worn.emat" }, item: {} } });
     ok(text.startsWith(`GameEntity : "${BASE}" {\n ID "5104869D194C6243"`), "prefab: inherits the vanilla garment with its entity ID");
     ok(text.includes('BaseLoadoutClothComponent "{5104869D194C627A}"'), "prefab: the cloth component overrides vanilla's by its GUID");
