@@ -8,8 +8,9 @@
 //!
 //! The registry is static data filled by the markers on EVERY machine (the prompt is right on a client,
 //! a late joiner loads the same markers, and a restart loads them again): nothing replicates and
-//! nothing is saved. A building that also holds an open marker (a fitted place, later a house marker)
-//! ignores the private lock, so cards that make a building a home or a shop never edit the lock layer.
+//! nothing is saved. A building that also holds an open marker (a fitted place) ignores a plain private
+//! lock, so cards that make a building a shop never edit the lock layer. A house marker's lock (a home for
+//! sale or owned) always wins over an open marker (#5318): the house's owner and key decide its doors.
 //! Only EntityIDs are stored, never entities, and nothing leaves this machine.
 //------------------------------------------------------------------------------------------------
 class LF_BuildingLocks
@@ -56,6 +57,14 @@ class LF_BuildingLocks
 	}
 	//! Open marker id (a fitted place's position) -> the building it keeps open.
 	protected static ref map<string, EntityID> s_mOpen = new map<string, EntityID>();
+	//! Buildings whose house-beats-open-marker line was logged (once each).
+	protected static ref set<EntityID> s_mHouseBeatsOpen;
+	protected static set<EntityID> LzHouseBeatsOpen()
+	{
+		if (!s_mHouseBeatsOpen)
+			s_mHouseBeatsOpen = new set<EntityID>();
+		return s_mHouseBeatsOpen;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Finds the building around the marker and locks it with `signKey`.
@@ -88,6 +97,7 @@ class LF_BuildingLocks
 			s_mBuildingHouse.Set(building.GetID(), marker.GetID());
 			LzBuildingOwnedKey();
 			s_mBuildingOwnedKey.Set(building.GetID(), ownedSignKey);
+			NoteHouseBeatsOpen(building.GetID());
 		}
 
 		LF_Debug.Info(FEATURE, string.Format("building %1 at %2 is locked: %3", building.GetPrefabData().GetPrefabName(), building.GetOrigin(), signKey));
@@ -137,6 +147,7 @@ class LF_BuildingLocks
 			return false;
 
 		s_mOpen.Set(id, building.GetID());
+		NoteHouseBeatsOpen(building.GetID());
 		return true;
 	}
 
@@ -167,7 +178,8 @@ class LF_BuildingLocks
 			LzBuildingKey();
 			if (s_mBuildingKey.Find(node.GetID(), key))
 			{
-				if (IsKeptOpen(node.GetID()))
+				// A home for sale or owned always wins: an open marker never opens a house (#5318).
+				if (!IsHouse(node.GetID()) && IsKeptOpen(node.GetID()))
 					return "";
 
 				return HouseReason(node.GetID(), key, user);
@@ -180,14 +192,15 @@ class LF_BuildingLocks
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! True when an open marker keeps the locked building above `door` open (a fitted place inside it).
+	//! True when an open marker keeps the locked building above `door` open (a fitted place inside it). A house never
+	//! counts: its lock wins over an open marker (#5318).
 	static bool KeptOpenAbove(IEntity door)
 	{
 		LzBuildingKey();
 		IEntity node = door;
 		while (node)
 		{
-			if (s_mBuildingKey.Contains(node.GetID()) && IsKeptOpen(node.GetID()))
+			if (s_mBuildingKey.Contains(node.GetID()) && !IsHouse(node.GetID()) && IsKeptOpen(node.GetID()))
 				return true;
 
 			node = node.GetParent();
@@ -286,6 +299,36 @@ class LF_BuildingLocks
 		LzBuildingOwnedKey();
 		s_mBuildingOwnedKey.Clear();
 		s_mOpen.Clear();
+		LzHouseBeatsOpen().Clear();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return true when `building` holds a house marker (a home for sale or owned, #3584).
+	static bool IsHouse(EntityID building)
+	{
+		LzBuildingHouse();
+		return s_mBuildingHouse.Contains(building);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A house and an open marker in one building: the house wins (#5318). Logs it once per building, whichever
+	//! marker registers second, so a map maker finds the overlap in the log.
+	protected static void NoteHouseBeatsOpen(EntityID building)
+	{
+		if (!IsHouse(building) || !IsKeptOpen(building) || LzHouseBeatsOpen().Contains(building))
+			return;
+
+		LzHouseBeatsOpen().Insert(building);
+		string where = "?";
+		BaseWorld world = GetGame().GetWorld();
+		IEntity entity;
+		if (world)
+			entity = world.FindEntityByID(building);
+
+		if (entity)
+			where = entity.GetOrigin().ToString();
+
+		LF_Debug.Warn(FEATURE, string.Format("building at %1 holds a house and an open marker: the house lock wins, the open marker is ignored", where));
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -152,9 +152,13 @@
 - 🟡 Sign keys: `#LF-BuildingLock_Private`, `_StaffOnly`, `_ForSaleSoon`, `_OpeningSoon`, `_Closed` (neutral core text;
   a pack rewords them by overriding the same Ids). An unmarked or unfound building stays open; no building within the
   radius logs `LF_Debug.Error("BuildingLock", ...)`.
-- 🟡 Precedence: a building that also holds an open marker (a fitted place's `LF_FittedBuildingComponent`; a house
-  marker will call `LF_BuildingLocks.RegisterOpenAt`) ignores the private lock, so later cards never edit the lock
-  layer. Proof: `houses/building-lock-private`.
+- 🟡 Precedence: a building that also holds an open marker (a fitted place's `LF_FittedBuildingComponent`) ignores a
+  plain private lock, so later shop cards never edit the lock layer. Proof: `houses/building-lock-private`.
+- 🟡 (2026-11-30, #5318) A home for sale or owned always wins: a building with a house marker (`LF_HouseMarker.et`)
+  keeps its house lock even when a fitted place's open marker stands in it, so its owner and key decide its doors.
+  The overlap logs one `[LFDebug:BuildingLock]` warning per building ("holds a house and an open marker"). On the
+  island only `saint-philippe.home.sp-b01` overlaps (the market's fitted marker). Proof:
+  `houses/house-lock-beats-open-marker`.
 - 🟡 Saint-Philippe lock layer (#3204): `node tools/town/locks.mjs saint-philippe` writes
   `LF_Everon1989/.../MainWorld_Layers/Locks_saint-philippe.layer` from `purpose.json` (never hand-edited): one marker per
   enterable building no fitted slot carries, at the footprint centre, with a pack sign key (`LF-Everon-Lock_*`, US English since 2026-11-22: Private
