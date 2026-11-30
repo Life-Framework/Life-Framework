@@ -49,7 +49,9 @@ class LF_Test_DirtyPayout : LF_Test
 		ctx.Equal(PAYOUT, LF_MoneyUtils.GetCash(robber), "switch on: no new cash");
 
 		// Switch on: a filled vault bag holds marked notes.
-		IEntity bag = LF_Utils.SpawnEntityPrefab(LF_Bank.BagPrefab(), robber.GetOrigin() + "0 -20 0", "0 0 0", false);
+		// The robber stands in for the vault: the haul fills only a bag in the vault room (#5505).
+		ctx.True(LF_Places.Register(LF_Bank.PLACE_KIND, VAULT_ID, robber), "the robber stands in for the test vault");
+		IEntity bag = LF_Utils.SpawnEntityPrefab(LF_Bank.BagPrefab(), robber.GetOrigin() + "0 -2 0", "0 0 0", false);
 		ctx.NotNull(bag, "a vault bag spawns");
 		if (bag && LF_Places.Register(LF_Bank.BAG_PLACE_KIND, VAULT_ID, bag))
 		{
@@ -66,6 +68,8 @@ class LF_Test_DirtyPayout : LF_Test
 		LF_MarkedCash.ResetStatics();
 		if (bag)
 			SCR_EntityHelper.DeleteEntityAndChildren(bag);
+		LF_Places.Unregister(LF_Bank.BAG_PLACE_KIND, VAULT_ID);
+		LF_Places.Unregister(LF_Bank.PLACE_KIND, VAULT_ID);
 		LF_TestCharacterFixture.Delete(robber);
 	}
 }

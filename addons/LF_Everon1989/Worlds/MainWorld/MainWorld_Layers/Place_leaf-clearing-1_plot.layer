@@ -35,3 +35,7 @@ GenericEntity Fit_leaf_clearing_1_plot_leaf_drying_rack : "{58C1E9A07D3B4F26}Pre
  coords 4993.8 46.178 9505.2
  angleY 90
 }
+LF_NpcBaseEntity Fit_leaf_clearing_1_plot_leaf_watcher_farmer : "{3C91D5E0B47A8F26}Prefabs/Characters/Residents/LF_Watcher_Farmer.et" {
+ coords 5014 46.969 9501
+ angleY -90
+}
