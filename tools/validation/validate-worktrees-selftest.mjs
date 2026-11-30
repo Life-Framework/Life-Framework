@@ -111,7 +111,18 @@ process.exit(r.status ?? 1);
   // A `wt prune` in flight marks its entry "removing" with its pid, deletes the folder, then waits for the lock
   // to drop the entry: the folder is gone while the entry stays (the main guard's flake, 2026-11-24..30).
   // A live pid is skipped; a dead pid (the prune crashed) is still a finding.
-  const deadPid = spawnSync(process.execPath, ["-e", "0"], { windowsHide: true }).pid;
+  // A pid that no process holds. Not the pid of a child that just exited: Windows recycles pids within seconds, and
+  // a scan process started after it can take the same number, so "dead" read as alive on the GitHub runner (#5620).
+  let deadPid = 2000000000;
+  const pidAlive = (n) => {
+    try {
+      process.kill(n, 0);
+      return true;
+    } catch (e) {
+      return e.code === "EPERM";
+    }
+  };
+  while (pidAlive(deadPid)) deadPid += 4;
   delete state.worktrees.ghost;
   state.worktrees.gone.status = "removing";
   state.worktrees.gone.pid = process.pid;
