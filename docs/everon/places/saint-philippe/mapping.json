@@ -745,8 +745,8 @@
       "shared": true,
       "why": [
         "Card #5294 (WW-16, 0.4.0 Wings and wheels): the two marked landing pads (WW-13, #5290: a pad is the only legal touchdown in a town zone), so a pilot can fly into town at all. The survey's free plots are walled gardens and yards east of the town, so the pads stand on the open cobbles instead and the slot rides in the pub b03, the building the cafe, bar and square-life slots already share: the rows are building-local offsets and nothing the maintainer placed moves",
-        "pad A: the cobbled crossing beside the church and the cafe kiosk (the survey's widest open circle inside the safe zone, 13 m clear of any building or prop), 26 m from the pub and 36 m from the safe zone's centre",
-        "pad B: the market square beside the butcher and the clothing shop, 27 m from the clinic (b39), 6.6 m outside the hostel's safe zone (r 25 m), so a landing within 20 m of this pad is judged against that zone"
+        "pad A: the town square's cobbles beside the cafe kiosk (the strict placement audit's one clean spot of a probe grid over the town's open ground; the survey's widest open circles were road crossings, where the audit finds the decal hanging off the road mesh), inside the main safe zone (16 m from its centre) and 23 m from the pub",
+        "pad B: the market square beside the butcher and the clothing shop, 27 m from the clinic (b39) and 28 m from the hostel's safe zone centre (r 25 m), so a landing within 20 m of this pad is judged against that zone"
       ],
       "kit": "helipads"
     }
