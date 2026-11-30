@@ -19,7 +19,7 @@ GenericEntity Fit_outpost_south_camp_so2_crate_c : "{88A1A9164B53E2E5}Prefabs/Pr
  angleY -36
 }
 GenericEntity Fit_outpost_south_camp_so2_jeans : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
- coords 6338.838 80.719 4776.685
+ coords 6339.25 80.719 4776.118
  angleY -16
 }
 GenericEntity Fit_outpost_south_camp_so2_radio : "{2F2BBFDA3A2C73D4}Prefabs/Props/Civilian/RadioSmall_01_black.et" {

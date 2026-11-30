@@ -123,9 +123,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        3.538,
+        3.95,
         0.032,
-        0.585
+        0.018
       ],
       "yaw": -16,
       "wall": "free",
