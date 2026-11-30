@@ -38,6 +38,7 @@
     "LF_LootConfig",
     "LF_MapAreaConfig",
     "LF_CrewRobConfig",
+    "LF_PirateRadioConfig",
     "LF_MapPoiConfig",
     "LF_MapRunConfig",
     "LF_MarketConfig",
