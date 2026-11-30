@@ -5,9 +5,25 @@ Mining, coal and lumber pay by the load, so a bigger vehicle is the way up (see 
 
 ## The unit is the sack
 
-A **sack** is the shoulder load of the chain jobs: an **ore sack** holds 10 iron ore, a **coal sack** holds 10 coal, and a
-**crate** is the third kind. At a rock, the **Fill a sack** row takes 10 of your loose pieces and puts a filled sack on your
-shoulder. Nine pieces are not enough, and the game says so.
+A **sack** is the shoulder load of the chain jobs: an **ore sack** holds 10 iron ore and a **coal sack** holds 10 coal. At a
+rock, the **Fill a sack** row takes 10 of your loose pieces and puts a filled sack on your shoulder. Nine pieces are not
+enough, and the game says so.
+
+A **crate** carries what a workshop makes:
+
+| Crate | Holds | Packed at |
+|---|---|---|
+| Crate of iron bars | 10 iron bars | the furnace and the smelter |
+| Crate of planks | 8 planks | the sawmill |
+| Crate of apple juice | 10 bottles | the juice press |
+
+**Pack a crate** counts the pieces you carry and the ones the workshop dropped at its feet (within a few meters), so the bars
+a furnace drops beside it go straight in. You must stand at the workshop.
+
+**Selling and processing.** A buyer pays for a sack or crate exactly what its pieces are worth at that counter, and a
+workshop takes it as its pieces. If you sell only part of one, or a workshop needs only some of the pieces, it opens and
+the rest go in your pockets. When your pockets have no room for the rest, it stays closed, nothing falls on the ground,
+and the game tells you to make room first.
 
 ## On foot
 
@@ -35,7 +51,7 @@ At a vehicle's trunk, with a sack on your shoulder, choose **Load into the trunk
 | **Truck** | **16** | **12** |
 | Helicopter (see [Flying](13-flying.md)) | 4 | none |
 
-* The **trunk** takes ore, coal and crate sacks. The **cargo bed** takes logs, loaded at the tailgate: a softwood log is 1
+* The **trunk** takes ore, coal and crate sacks. A filled crate goes only in the trunk, never on the cargo bed. The **cargo bed** takes logs, loaded at the tailgate: a softwood log is 1
   unit, a hardwood log is 2.
 * You must stand within **3 meters** of the vehicle's trunk and the vehicle must be **unlocked**.
 * A full trunk refuses the next sack in words ("the trunk is full") and the sack stays on your shoulder.

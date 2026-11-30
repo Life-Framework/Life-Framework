@@ -123,7 +123,7 @@ class LF_CargoBedComponent : ScriptComponent
 			return Refuse(LF_ECargoRefusal.NO_LOAD);
 
 		LF_ShoulderCarryComponent profile = LF_Component<LF_ShoulderCarryComponent>.Find(item);
-		int kindIndex = LF_CargoBed.KindIndex(profile.GetKind());
+		int kindIndex = LF_CargoBed.KindIndexOf(item);
 		LF_ECargoRefusal refusal = DecideFor(user, kindIndex);
 		if (refusal != LF_ECargoRefusal.NONE)
 			return Refuse(refusal);
