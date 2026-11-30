@@ -59,6 +59,46 @@ StringTable {
      Target_en_us "Press apple juice"
      Comment "Apples step title."
     }
+    CustomStringTableItem "{CC19BBB00784E8C7}" {
+     Id "LF-Activity_BarnLease_Board_Note"
+     Target_en_us "Ask the barkeeper in Saint-Philippe, then read the lease board at the barn."
+     Comment "Barn lease step note, one sentence."
+    }
+    CustomStringTableItem "{E618575A8DEBB02A}" {
+     Id "LF-Activity_BarnLease_Board_Title"
+     Target_en_us "Go to the lease board"
+     Comment "Barn lease step title."
+    }
+    CustomStringTableItem "{3C026ECA7B360A1A}" {
+     Id "LF-Activity_BarnLease_Name"
+     Target_en_us "Lease the still barn"
+     Comment "Activity name."
+    }
+    CustomStringTableItem "{5F625A72A597BE23}" {
+     Id "LF-Activity_BarnLease_Pitch"
+     Target_en_us "A hideout for your crew at $300 a real day from the crew fund."
+     Comment "Activity pitch, one line."
+    }
+    CustomStringTableItem "{A28F6DDC287BA668}" {
+     Id "LF-Activity_CrewJob_Name"
+     Target_en_us "Rob the fuel station with your crew"
+     Comment "Activity name."
+    }
+    CustomStringTableItem "{CEB5CFCE295F10A4}" {
+     Id "LF-Activity_CrewJob_Pitch"
+     Target_en_us "Two of you, no police needed to start: one holds the till, one watches the road."
+     Comment "Activity pitch, one line."
+    }
+    CustomStringTableItem "{C4D825F410CD2EA0}" {
+     Id "LF-Activity_CrewJob_Till_Note"
+     Target_en_us "Ask the clerk at the Saint-Philippe fuel station for the till; a crew of two splits the take 40 m down the road."
+     Comment "Crew job step note, one sentence."
+    }
+    CustomStringTableItem "{8EFC7980BBD50EAE}" {
+     Id "LF-Activity_CrewJob_Till_Title"
+     Target_en_us "Go to the fuel station till"
+     Comment "Crew job step title."
+    }
     CustomStringTableItem "{C0AC37FB6F996DDC}" {
      Id "LF-Activity_Crew_Name"
      Target_en_us "Found a crew"
@@ -289,6 +329,26 @@ StringTable {
      Target_en_us "Once a trade reaches level 10, choose its perk at the labor office."
      Comment "Activity pitch, one line."
     }
+    CustomStringTableItem "{1CC898A1C196D1AA}" {
+     Id "LF-Activity_PilotLicense_Instructor_Note"
+     Target_en_us "Ask the flight instructor at the airfield: fill in the written sheet, then fly the check flight."
+     Comment "Pilot license step note, one sentence."
+    }
+    CustomStringTableItem "{8EB20BBE726D2601}" {
+     Id "LF-Activity_PilotLicense_Instructor_Title"
+     Target_en_us "Find the flight instructor"
+     Comment "Pilot license step title."
+    }
+    CustomStringTableItem "{55ED1E2E17403D9B}" {
+     Id "LF-Activity_PilotLicense_Name"
+     Target_en_us "Get your pilot license"
+     Comment "Activity name."
+    }
+    CustomStringTableItem "{ED4CE3D5C1223C0C}" {
+     Id "LF-Activity_PilotLicense_Pitch"
+     Target_en_us "$750: a written sheet and a check flight with the instructor at the airfield."
+     Comment "Activity pitch, one line."
+    }
     CustomStringTableItem "{35FC580FEECB6912}" {
      Id "LF-Activity_Police_Clockin_Note"
      Target_en_us "Clock in at the desk; duty pay comes while you are on shift."
@@ -378,6 +438,26 @@ StringTable {
      Id "LF-Activity_Rumor_Yard_Title"
      Target_en_us "Find the fence"
      Comment "Rumor step title."
+    }
+    CustomStringTableItem "{EF117081CCB7853D}" {
+     Id "LF-Activity_SouthOutpost_Marcel_Note"
+     Target_en_us "Walk to the south outpost and ask Marcel what the boat brought."
+     Comment "South outpost step note, one sentence."
+    }
+    CustomStringTableItem "{10DE63941845CD23}" {
+     Id "LF-Activity_SouthOutpost_Marcel_Title"
+     Target_en_us "Find Marcel"
+     Comment "South outpost step title."
+    }
+    CustomStringTableItem "{3F67E76FD2FB60AC}" {
+     Id "LF-Activity_SouthOutpost_Name"
+     Target_en_us "Trade at the south outpost"
+     Comment "Activity name."
+    }
+    CustomStringTableItem "{723FCFC32BF74647}" {
+     Id "LF-Activity_SouthOutpost_Pitch"
+     Target_en_us "Smuggled goods from the boat, nothing above a pistol; ask Marcel."
+     Comment "Activity pitch, one line."
     }
     CustomStringTableItem "{EC45C29B22F1CF73}" {
      Id "LF-Activity_TruckCheck_Name"
@@ -4294,6 +4374,36 @@ StringTable {
      Target_en_us "No room left in your garage: %1 cars and that is the lot. Take one out before you put another in."
      Comment "Garage store refused (#3458, 1989 pack voice): the owner's stored cars fill every slot. %1 is the cap. Overrides the core row."
     }
+    CustomStringTableItem "{50EBC084B9BEDF8E}" {
+     Id "LF-Handbook_Everon_BehindBarsBody1"
+     Target_en_us "A crew can break a member out of the station jail. Ask Old Pascal at the Saint-Philippe bar about the cell: he says what is missing. When nothing is, choose Start the job. At least one crew member must be serving with five minutes or more left and not barred from breaks."
+     Comment "Everon handbook page Behind bars, paragraph 1 (#5246)."
+    }
+    CustomStringTableItem "{B66809FF3D48F0EC}" {
+     Id "LF-Handbook_Everon_BehindBarsBody2"
+     Target_en_us "The police must be on duty too: a weight of 2, where a Sergeant or higher counts double, so one Sergeant is enough. Only one break runs on the island at a time, and the next one waits 90 minutes after the last. A bank job running blocks it."
+     Comment "Everon handbook page Behind bars, paragraph 2 (#5246)."
+    }
+    CustomStringTableItem "{22892CD7E9095D66}" {
+     Id "LF-Handbook_Everon_BehindBarsBody3"
+     Target_en_us "Prep lasts 10 minutes. The police get a tip-off and the prisoners hear that help is coming. From the cell phone, a prisoner can choose Call my crew to page every free member, once every five minutes."
+     Comment "Everon handbook page Behind bars, paragraph 3 (#5246)."
+    }
+    CustomStringTableItem "{44F94F1546D8EC7F}" {
+     Id "LF-Handbook_Everon_BehindBarsBody4"
+     Target_en_us "Then the escape phase, a 90-second window to blow both jail doors, the outer one first. The siren sounds and the police see every escapee on their map, updated about every 30 seconds. Next the game picks one of six extraction points. The driver arrives five minutes later; hold Escape at the car. The extraction lasts 15 minutes."
+     Comment "Everon handbook page Behind bars, paragraph 4 (#5246)."
+    }
+    CustomStringTableItem "{2A32521E38F62931}" {
+     Id "LF-Handbook_Everon_BehindBarsBody5"
+     Target_en_us "An escapee the police take back to the cell serves the rest of the sentence plus 10 minutes, and cannot join a break for 24 hours. Each officer on duty earns a $50 bonus per escapee retaken, inside the rank's hourly cap."
+     Comment "Everon handbook page Behind bars, paragraph 5 (#5246)."
+    }
+    CustomStringTableItem "{C7214AF1689C7723}" {
+     Id "LF-Handbook_Everon_BehindBarsTitle"
+     Target_en_us "Behind bars"
+     Comment "Everon handbook page Behind bars, title (#5246)."
+    }
     CustomStringTableItem "{3AAD37EC21729213}" {
      Id "LF-Handbook_Everon_CrewsBody1"
      Target_en_us "A crew starts at the registry cabin in Saint-Philippe. Talk to the registrar to found one for $250, to join one, or to file a notice. A crew has a leader and a fund, and new members start as prospects who cannot touch the fund or the stash yet."
@@ -4343,6 +4453,91 @@ StringTable {
      Id "LF-Handbook_Everon_CrimeTitle"
      Target_en_us "If you turn to crime"
      Comment "Everon handbook page title: crime (#1776)."
+    }
+    CustomStringTableItem "{2F9F793C91110F08}" {
+     Id "LF-Handbook_Everon_FlyingBody1"
+     Target_en_us "You need a pilot license to buy or fly the helicopter. Book the pilot check at the flight school desk for $750, paid once. You cannot book with a wanted level, with a seized license or while another check is open."
+     Comment "Everon handbook page Flying, paragraph 1 (#5246)."
+    }
+    CustomStringTableItem "{3D0C3CDF5386488C}" {
+     Id "LF-Handbook_Everon_FlyingBody2"
+     Target_en_us "First comes the written sheet: five questions with three printed choices each. The first wrong answer fails the sheet, and the toast tells you which question it was."
+     Comment "Everon handbook page Flying, paragraph 2 (#5246)."
+    }
+    CustomStringTableItem "{02B60D317B5B7E6D}" {
+     Id "LF-Handbook_Everon_FlyingBody3"
+     Target_en_us "Then the check flight, four gates in order: lift off, hover at the first marker for three seconds, fly through the second marker and land on the pad with the engine off. A marker flown out of order fails the run and names the gate that was due."
+     Comment "Everon handbook page Flying, paragraph 3 (#5246)."
+    }
+    CustomStringTableItem "{CBFDEA60A451335B}" {
+     Id "LF-Handbook_Everon_FlyingBody4"
+     Target_en_us "With the license, buy the civil UH-1H at the hangar for $14,000. Take it out and put it away at the hangar pad. It is kept across restarts. Town garages and the impound do not take helicopters."
+     Comment "Everon handbook page Flying, paragraph 4 (#5246)."
+    }
+    CustomStringTableItem "{2C4AAFA72A1FCDAB}" {
+     Id "LF-Handbook_Everon_FlyingBody5"
+     Target_en_us "Inside a town you may land only on a marked pad. Touch down anywhere else in a town and the helicopter is held with 'Land only on a marked pad.' Lift off and land on a pad to free it."
+     Comment "Everon handbook page Flying, paragraph 5 (#5246)."
+    }
+    CustomStringTableItem "{2A30F5D274A710DA}" {
+     Id "LF-Handbook_Everon_FlyingTitle"
+     Target_en_us "Flying"
+     Comment "Everon handbook page Flying, title (#5246)."
+    }
+    CustomStringTableItem "{44C0F3920C2C6566}" {
+     Id "LF-Handbook_Everon_HaulingBody1"
+     Target_en_us "Loads are counted in sacks, and a sack of ore or coal holds 10 pieces. Your pockets take 2 sacks of loose goods, a small pack adds 10 and a large pack adds 20. Ore, coal and crate sacks never go in a pocket or a pack: on foot you carry one at a time on your shoulder."
+     Comment "Everon handbook page Hauling, paragraph 1 (#5246)."
+    }
+    CustomStringTableItem "{17EC5B104B4852C8}" {
+     Id "LF-Handbook_Everon_HaulingBody2"
+     Target_en_us "Stand at a vehicle with a sack on your shoulder and choose Load into the trunk. A car takes 4 sacks. A pickup takes 6 and has a 2-unit bed. A van takes 8 and has a 6-unit bed. A truck takes 16 and has a 12-unit bed. The beds are for logs."
+     Comment "Everon handbook page Hauling, paragraph 2 (#5246)."
+    }
+    CustomStringTableItem "{3A12D038D1762A82}" {
+     Id "LF-Handbook_Everon_HaulingBody3"
+     Target_en_us "You must be within 3 meters of the vehicle and it must be unlocked. When the trunk is full, the game tells you in words and keeps the sack on your shoulder."
+     Comment "Everon handbook page Hauling, paragraph 3 (#5246)."
+    }
+    CustomStringTableItem "{0B013BD6AD8DE558}" {
+     Id "LF-Handbook_Everon_HaulingBody4"
+     Target_en_us "Pick the vehicle for the load. A coal run of 5 sacks needs a pickup, an iron run of 12 needs a van and a lumber run of 24 needs a truck. The helicopter carries 4 sacks, fewer than the truck, because it is for speed."
+     Comment "Everon handbook page Hauling, paragraph 4 (#5246)."
+    }
+    CustomStringTableItem "{160847BF3E189EE0}" {
+     Id "LF-Handbook_Everon_HaulingTitle"
+     Target_en_us "Hauling"
+     Comment "Everon handbook page Hauling, title (#5246)."
+    }
+    CustomStringTableItem "{2BEAA0ACE2B140DB}" {
+     Id "LF-Handbook_Everon_HideoutBody1"
+     Target_en_us "A hideout is a base your crew leases. The lease board on its wall takes $300 for the first day from the crew fund at once, and another $300 each day after that. A member whose rank can buy upgrades signs it. Read the lease shows the holder, the hours paid and any rent owed. Give up the lease asks first: press it twice within 10 seconds."
+     Comment "Everon handbook page Your crew's hideout, paragraph 1 (#5246)."
+    }
+    CustomStringTableItem "{ACD3C80DE77851FA}" {
+     Id "LF-Handbook_Everon_HideoutBody2"
+     Target_en_us "A crew holds two hideouts at most, and each has one perk: the still barn has the press, the farm compound has a hidden garage and the bunker has a big stash."
+     Comment "Everon handbook page Your crew's hideout, paragraph 2 (#5246)."
+    }
+    CustomStringTableItem "{E6B214F145867F27}" {
+     Id "LF-Handbook_Everon_HideoutBody3"
+     Target_en_us "Every member whose rank has stash rights can open the stash in each hideout your crew holds. Prospects have no stash rights and are refused. A stash holds 40 items. The bunker's big stash holds three times that, 120."
+     Comment "Everon handbook page Your crew's hideout, paragraph 3 (#5246)."
+    }
+    CustomStringTableItem "{407492395E99BFCE}" {
+     Id "LF-Handbook_Everon_HideoutBody4"
+     Target_en_us "If the fund cannot cover a day, the day is owed. Two days owed and the lease ends: the stash is emptied and the crew pays the days owed on top of the first day to lease again."
+     Comment "Everon handbook page Your crew's hideout, paragraph 4 (#5246)."
+    }
+    CustomStringTableItem "{CD97766BAD4F9450}" {
+     Id "LF-Handbook_Everon_HideoutBody5"
+     Target_en_us "The press works for any member of the crew that holds the hideout, with no upgrade bought; everyone else is told that only holders can use it. The hidden garage parks one of your own cars out of sight of a stop search, and it goes back to your town garage if the lease ends."
+     Comment "Everon handbook page Your crew's hideout, paragraph 5 (#5246)."
+    }
+    CustomStringTableItem "{A190878F0FE70222}" {
+     Id "LF-Handbook_Everon_HideoutTitle"
+     Target_en_us "Your crew's hideout"
+     Comment "Everon handbook page Your crew's hideout, title (#5246)."
     }
     CustomStringTableItem "{F3C602EA0D64403A}" {
      Id "LF-Handbook_Everon_JobsBody1"

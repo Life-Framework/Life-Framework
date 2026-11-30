@@ -6,7 +6,7 @@
 // One JSON per hour, 0 to 10, in agent-box/checkpoints/hour-<N>.json. The server reads it from its profile:
 // `session up --seed agent-box/checkpoints/hour-7.json` copies it to $profile:LifeFramework/hour-7.json (the
 // test runner mirrors the folder to $profile:LifeFramework/checkpoints/). Keys: cash, bank (exact amounts),
-// policeRank, medicRank (rank indexes), levels {JOB: level}, standing {FACTION: points}, licences ("A,B").
+// policeRank, medicRank (rank indexes), levels {JOB: level}, standing {FACTION: points}, licences ("A,B"), gang, fund, hideout (a base door place id), vehicle.
 // A key that is absent leaves that part alone.
 //
 // A harness build only: the verb and its RPC are compiled out without -scrDefine LF_HARNESS, so a real server
@@ -116,6 +116,7 @@ class LF_Checkpoint
 		failed += ApplyRanks(ctx, uid);
 		failed += ApplyLicences(ctx, uid, character);
 		failed += ApplyGang(ctx, uid, character);
+		failed += ApplyHideout(ctx, uid);
 		failed += ApplyVehicle(ctx, uid);
 
 		LF_Debug.Info(FEATURE, string.Format("checkpoint applied to %1: cash %2, bank %3, %4 part(s) failed", uid, LF_MoneyUtils.GetCash(character), BankOf(uid), failed));
@@ -406,6 +407,66 @@ class LF_Checkpoint
 		}
 
 		org.SetFund(fund);
+		return 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The base site the file's `hideout` names (a place id, #5239) leased to the character's gang through the
+	//! public lease call, rent paid for today, the fund left at the figure the file set. A site the gang already
+	//! holds has its rent paid up to today again; a site another gang holds is a failure. A world that places no
+	//! base door with that id (the still barn before its town pass) is logged and skipped, not failed.
+	protected static int ApplyHideout(notnull JsonLoadContext ctx, string uid)
+	{
+		string hideoutId;
+		if (LF_ConfigReader.KindOf(ctx, "hideout") != LF_EConfigJsonKind.STRING || !ctx.ReadValue("hideout", hideoutId) || hideoutId.Trim().IsEmpty())
+			return 0;
+
+		hideoutId = hideoutId.Trim();
+		if (!LF_Places.Find(LF_Hideout.PLACE_KIND_BASE_DOOR, hideoutId))
+		{
+			LF_Debug.Warn(FEATURE, string.Format("checkpoint hideout: this world places no base door '%1'; the lease is skipped", hideoutId));
+			return 0;
+		}
+
+		string characterId = GangCharacterId(uid);
+		LF_Organization org = LF_OrganizationManager.GetByCharacter(characterId);
+		if (!org)
+		{
+			LF_Debug.Error(FEATURE, string.Format("checkpoint hideout: %1 is in no gang, so '%2' cannot be leased (the file needs a gang)", uid, hideoutId));
+			return 1;
+		}
+
+		int now = System.GetUnixTime();
+		string holder = LF_HideoutRegistry.HolderOf(hideoutId);
+		if (holder == org.GetId())
+		{
+			// Already ours: the rent is paid for today again, no charge and no unpaid days.
+			LF_HideoutRent.Start(hideoutId, org.GetId(), now);
+			LF_Debug.Info(FEATURE, string.Format("checkpoint hideout: %1 already holds %2; rent paid for today", org.GetName(), hideoutId));
+			return 0;
+		}
+
+		if (!holder.IsEmpty())
+		{
+			LF_Debug.Error(FEATURE, string.Format("checkpoint hideout: %1 is held by %2, not %3", hideoutId, holder, org.GetName()));
+			return 1;
+		}
+
+		// The lease takes the first day from the fund; the checkpoint's fund is the figure after it.
+		int fund = org.GetFund();
+		int cost = LF_HideoutRent.LeaseCost(org.GetId());
+		if (fund < cost)
+			org.SetFund(cost);
+
+		if (!LF_OrgHideoutLease.Lease(characterId, hideoutId, now))
+		{
+			org.SetFund(fund);
+			LF_Debug.Error(FEATURE, string.Format("checkpoint hideout: the lease of %1 was refused (%2)", hideoutId, LF_HideoutRegistry.GetLastRefusal()));
+			return 1;
+		}
+
+		org.SetFund(fund);
+		LF_Debug.Info(FEATURE, string.Format("checkpoint hideout: %1 leases %2, rent paid for today, fund %3", org.GetName(), hideoutId, fund));
 		return 0;
 	}
 

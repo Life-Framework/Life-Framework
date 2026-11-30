@@ -1,6 +1,6 @@
 {
   "hour": 20,
-  "note": "saving for the UH-1H, a van in the garage, the truck licence held",
+  "note": "saving for the UH-1H, the still barn still leased, a van in the garage, the truck licence held",
   "cash": 900,
   "bank": 21000,
   "policeRank": 0,
@@ -17,5 +17,6 @@
   "licences": "DRIVING_LICENCE,MINER_COAL,MINER_IRON,TRUCK_LICENCE",
   "gang": "Everon Crew",
   "fund": 4800,
+  "hideout": "still_barn",
   "vehicle": "S1203"
 }
