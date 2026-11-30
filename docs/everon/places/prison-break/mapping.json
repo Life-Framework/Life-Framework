@@ -48,7 +48,7 @@
       ]
     },
     "meaux-farm-track": {
-      "plot": "meaux-farm-track-p4",
+      "plot": "meaux-farm-track-p3",
       "kit": "extract-point",
       "hostless": true,
       "why": [
