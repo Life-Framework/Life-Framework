@@ -85,15 +85,8 @@ class LF_Test_VehicleKeyGive : LF_Test
 		ctx.True(carLock.UserHasValidKey(giver), "the giver is a key holder of the car");
 		ctx.False(carLock.UserHasValidKey(receiver), "the receiver is not a key holder before the give");
 
-		// The move LF_PlayerInteraction.GiveItem makes: the receiver's deposit storage, else any.
-		BaseInventoryStorageComponent storage = receiverInventory.FindStorageForItem(key, EStoragePurpose.PURPOSE_DEPOSIT);
-		if (!storage)
-			storage = receiverInventory.FindStorageForItem(key, EStoragePurpose.PURPOSE_ANY);
-		ctx.NotNull(storage, "the receiver has room for the key");
-		if (!storage)
-			return;
-
-		ctx.True(giverInventory.TryMoveItemToStorage(key, storage), "the inventory moves the key to the receiver");
+		// The move LF_PlayerInteraction.GiveItem makes (#5318).
+		ctx.True(LF_PlayerInteraction.MoveItemToCharacter(giver, receiver, key), "the inventory moves the key to the receiver");
 		ctx.True(LF_InventoryUtils.GetStorageHierachyRoot(key) == receiver, "the key now sits in the receiver's inventory");
 		ctx.EqualStr(CAR, keyComponent.GetVehicleIdentifier(), "the binding travels with the key");
 		ctx.True(carLock.UserHasValidKey(receiver), "the receiver is a key holder of the car at once");

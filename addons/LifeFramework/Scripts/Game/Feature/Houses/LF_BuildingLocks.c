@@ -180,6 +180,48 @@ class LF_BuildingLocks
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! True when an open marker keeps the locked building above `door` open (a fitted place inside it).
+	static bool KeptOpenAbove(IEntity door)
+	{
+		LzBuildingKey();
+		IEntity node = door;
+		while (node)
+		{
+			if (s_mBuildingKey.Contains(node.GetID()) && IsKeptOpen(node.GetID()))
+				return true;
+
+			node = node.GetParent();
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True when `marker`'s own building holds `door`: the door, or a parent of it, is the building the marker locked.
+	//! A door of the house next door answers false. Whether the lock is on right now is ReasonFor's question.
+	static bool MarkerHoldsDoor(IEntity marker, IEntity door)
+	{
+		if (!marker || !door)
+			return false;
+
+		EntityID building;
+		LzMarkerBuilding();
+		if (!s_mMarkerBuilding.Find(marker.GetID(), building))
+			return false;
+
+		IEntity node = door;
+		while (node)
+		{
+			if (node.GetID() == building)
+				return true;
+
+			node = node.GetParent();
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return The reason a lock holds `user` out of `building`: `key` for a plain lock or an unowned house, the owned
 	//! key for an owned house, "" when the user owns the house or holds its key. Reads the marker's replicated owner
 	//! key and house id, so the client's prompt and the server's refusal agree.

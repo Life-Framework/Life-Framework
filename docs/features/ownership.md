@@ -172,7 +172,10 @@
   pose, so the take-in-hand never finished and "Give item" never saw a key. The receiver is a key holder of the
   house at once and the giver is not (the identifier is an `RplProp` on the key). The key's name still reads
   "House Key [id]": a house display name needs a catalogue field (follow-up). The hand-to-hand give between two
-  players is a manual step.
+  players is proven by `node agent-box/session.mjs house-keys` (#5318): the give itself was refused by the inventory until
+  `MoveItemToCharacter` split the move (see core.md "Give item"). Open: the proof's stranger-refused steps stay red on
+  `sp-b01`, whose building an open place's marker keeps open (`LF_BuildingLocks` kept-open), so no door of it is held
+  shut (harness `LockDoor_<marker>` finds the marker's building doors and logs `kept open`).
 - 🟡 **A car key can be held and passed with "Give item"** (#5337, WORLD `vehicles/key-give`): `VehicleKey.et` (and
   `LF_PoliceCarKey.et` through it) had the same gauze graph with `m_eAnimVariable LF_ITEM` and now holds the key in the
   MX991 fist pose like the lockpick and the house key. The receiver is a car key holder at once and the giver is not

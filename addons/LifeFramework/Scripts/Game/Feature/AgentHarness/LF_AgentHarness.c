@@ -4409,6 +4409,11 @@ class LF_AgentHarness
 		if (player)
 			return player;
 
+		// The door a house lock gates beside a named marker: LockDoor_<EntityName> (#5318).
+		IEntity lockDoor = LF_LockDoorHarness.Named(entityName);
+		if (lockDoor)
+			return lockDoor;
+
 		IEntity patient = PatientNamed(entityName);
 		if (patient)
 			return patient;
