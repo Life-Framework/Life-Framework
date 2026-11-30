@@ -179,6 +179,11 @@
       "places": ["JailCell"]
     },
     {
+      "id": "bar", "required": false, "kit": "bar", "host": "street", "with": "cafe", "poi": "none",
+      "needs": { "interior": "optional", "prefer": "near", "maxDistance": 90 },
+      "places": []
+    },
+    {
       "id": "taxi", "required": false, "kit": "taxi", "host": "street", "poi": "none",
       "needs": { "interior": "optional", "prefer": "near", "maxDistance": 70 },
       "places": ["TaxiRank"]

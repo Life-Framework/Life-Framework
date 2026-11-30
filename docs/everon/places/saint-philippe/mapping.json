@@ -143,6 +143,14 @@
         "D10 pick (#3078): street furniture on the pub's frontage, a chess table and two seats where the cafe's regulars sit out; the kit sets it against the kerb"
       ]
     },
+    "bar": {
+      "building": "b03",
+      "shared": true,
+      "why": [
+        "PubVillage_E_2L01_V8_ProgresBar (pub), 304.3 m2, 28.7 m from the scout centre, interior yes",
+        "#5328 (BB-13 of #5215): the prison break contact, Old Pascal, sits in the town's bar; the pub b03 is the building the cafe, chess and square-life slots already share, so his row is a building-local offset and nothing the maintainer placed moves"
+      ]
+    },
     "range": {
       "building": "b95",
       "alternatives": [

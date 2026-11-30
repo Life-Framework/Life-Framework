@@ -76,7 +76,8 @@ class LF_HangarPad
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The player's helicopter kept in this hangar, newest first, or empty.
+	//! The player's helicopter kept in this hangar, newest first, or empty. One left out at a restart
+	//! (owned, not stored, no entity) counts too: the hangar hands it back, the car impound never does (#5384).
 	static string StoredHere(string uid, string lotId)
 	{
 		array<ref LF_VehicleRecord> stored = LF_VehicleOwnership.StoredFor(uid, true);
@@ -84,6 +85,13 @@ class LF_HangarPad
 		{
 			if (stored[i].m_sShopId == lotId)
 				return stored[i].m_sVehicleId;
+		}
+
+		array<ref LF_VehicleRecord> left = LF_VehicleOwnership.ImpoundedFor(uid, true);
+		for (int j = left.Count() - 1; j >= 0; j--)
+		{
+			if (left[j].m_sShopId == lotId)
+				return left[j].m_sVehicleId;
 		}
 
 		return string.Empty;
@@ -190,6 +198,11 @@ class LF_HangarPad
 			LF_Debug.Info(FEATURE, string.Format("take out refused for %1: the pad at %2 is not clear", uid, hangar.GetLotId()));
 			return LF_EHangarResult.REFUSED;
 		}
+
+		// A helicopter the tow system took off the street leaves the hangar free of its tow state, like a collected car.
+		LF_VehicleStateRow state = LF_VehicleOwnership.StateOf(vehicleId);
+		if (state && state.m_iTowState == LF_EVehicleTowState.TOWED)
+			LF_VehicleOwnership.SetState(vehicleId, LF_EVehicleTowState.NONE, 0, state.m_iInspectedAt, state.m_iCompartment);
 
 		reasonKey = KEY_TOOK_OUT;
 		LF_Debug.Info(FEATURE, string.Format("%1 took %2 out at %3", uid, vehicleId, hangar.GetLotId()));
