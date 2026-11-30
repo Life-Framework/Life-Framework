@@ -30,8 +30,8 @@ The level is capped at 5. An arrest sentence ends with one level **removed**.
 * **Fuel station till.** Draw a weapon and talk to the attendant; a robbery reply appears only while a weapon is out. A hold timer with a bar starts and
   warns you if you leave its radius. If it pays you get **$150** in cash. A downed attendant ends the hold unpaid.
 * **Supermarket till.** Pays **$120 to $180**, same rules. Both tills have a **cooldown** after a robbery and refuse if you have no room to carry the cash.
-* **General store box safe.** A small olive steel safe stands behind the counter of the general store in Saint-Philippe. It needs **at least 1 police officer on duty**. It opens after a short fuse, sounds the store alarm and pays a little cash (**$120**). After a haul it stays shut for **45 minutes**; a second try in that time is refused.
-* **Supermarket box safe.** The Saint-Philippe supermarket has the same olive steel safe behind its till, with the same rules: **at least 1 police officer on duty**, a short fuse, the store alarm, **$120**, and a **45 minute** wait after a haul.
+* **General store box safe.** A small olive steel safe stands behind the counter of the general store in Saint-Philippe. It needs **at least 1 police officer on duty**. It opens after a short fuse, sounds the store alarm and pays **$500**. After a haul it stays shut for **45 minutes**; a second try in that time is refused.
+* **Supermarket box safe.** The Saint-Philippe supermarket has the same olive steel safe behind its till, with the same rules: **at least 1 police officer on duty**, a short fuse, the store alarm, **$500**, and a **45 minute** wait after a haul.
 * **Crew safes.** The **Saint-Philippe supermarket** and the **general store** each have a second, pale grey steel safe behind the counter (supermarket: on the other side of the clerk from the olive box safe; general store: right beside the olive box safe). It has no instant robbery: **Start the job** needs a crew (the starter plus every armed civilian within 15 m), **at least 1 police officer on duty**, and each safe can be worked once every **45 minutes**. The holder picks **Hold the safe** and stands within 4 m while the take grows each second, with a lookout watching for police; **Take the money** ends the job and splits the cash equally among the crew still standing within 40 m. The store alarm rings and the police are called when the job starts. The olive box safe beside it still opens the old way.
 * **Bakery, butcher and cafe tills.** Each pays **$120**, same rules as the other tills.
 * **Weapons and cars.** Stealing a weapon adds +2; taking a car by force adds +3. Only civilians can do either; the police see it at once.
@@ -66,7 +66,7 @@ The quartermaster does not know you at first. What he sells grows with your **st
 a gang radio ($60) for anyone, a pistol ($450) once you are Known, a rifle (AK-74, $2,000) once you are Trusted. A better piece is refused in words until then.
 Crime, gang work and trading at the outpost raise the same standing. Bar staff at the Chotain and Levie bars may pass on a tip once the town knows you; the place is marked on your map for that shift only.
 
-**The Saturday boat.** Every Saturday from 19:00 to 21:00 UK time a smuggler's boat leaves one contraband crate at a cove south of the south outpost; nothing marks the spot. Whoever lifts it first can sell it to the south outpost's contraband buyer: no convoy run and no gang needed, one crate, one sale. A crate still lying there at 21:00 goes back on the boat.
+**The Saturday boat.** Every Saturday from 19:00 to 21:00 UK time a smuggler's boat leaves one contraband crate at a cove south of the south outpost; nothing marks the spot. Whoever lifts it first can sell it to the south outpost's contraband buyer for **$1,500**: no convoy run and no gang needed, one crate, one sale. (The north outpost pays only its usual crate price for it.) A crate still lying there at 21:00 goes back on the boat.
 
 ## Chop shop
 
@@ -110,8 +110,8 @@ The barn also gives off **smoke and heat** that police can follow. Some chains n
 2. **Dry:** at a **drying rack** in a hidden clearing, **Load the batch** with 8 green leaves and leave it: the leaves dry on their own in **30 minutes**. The rack shows **Ready in about N min** while they dry; then **Collect** 8 **dried leaves**. A server restart keeps the time left.
 3. **Roll:** at the **press** in a hideout whose perk is the press, members of the gang that holds the lease load 4 dried leaves, **hold Work** (8 units) and collect one **carton of cigarettes**. Anyone else is turned away.
 4. **Sell** the cartons. Leaf, green or dried, and cartons are contraband: a police search finds and seizes them.
-   * **Bars** (Chotain, Levie, Saint-Philippe; on the map): pick **Sell under the counter** at the barkeeper. $150 to $155 a carton, up to 4 cartons per bar a day.
-   * **Outposts:** pick **Sell Cigarette carton** at the buyer: the south pays $190, the north $175, up to 6 cartons per outpost a day, and no convoy run is needed. The outpost only buys cartons from people it trusts: you need underworld standing tier 2. Until then the buyer turns you away in words.
+   * **Bars** (Chotain, Levie, Saint-Philippe; on the map): pick **Sell under the counter** at the barkeeper. $150 to $155 a carton, up to 6 cartons per bar a day.
+   * **Outposts:** pick **Sell Cigarette carton** at the buyer: the south pays $190, the north $175, up to 10 cartons per outpost a day, and no convoy run is needed. The outpost only buys cartons from people it trusts: you need underworld standing tier 2. Until then the buyer turns you away in words.
    * A full buyer says so and tells you when to come back. On-duty police are turned away.
 
 ## Laundering

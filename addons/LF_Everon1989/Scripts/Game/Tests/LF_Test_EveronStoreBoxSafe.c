@@ -2,7 +2,7 @@
 //! crime/store-box (#2331, #4435): a shop till has a `store_box` safe beside it, rung 2 of the robbery
 //! ladder (docs/roadmap/next-release-0.3.0.md "Robbery police minimums"). Under the Everon 1989 header (the
 //! pack leg) the pack's `store_box` row says one officer on duty, a 45 minute cooldown, one bag of
-//! 120 cash, no tool and a 10 s fuse, and the store alarm. The grid cell `store-box` places a till and a
+//! 500 cash (#5211; 120 before), no tool and a 10 s fuse, and the store alarm. The grid cell `store-box` places a till and a
 //! LF_StoreBox next to it: a robbery with nobody on duty is refused, then (the officer's count met) the
 //! fuse runs out and exactly one haul spills, and a second try inside the cooldown is refused. The
 //! island box (kit `general-store`) holds one haul and refills it each 45 minutes (STOCK, REFILL_SECONDS),
@@ -16,7 +16,7 @@ class LF_Test_EveronStoreBoxSafe : LF_Test
 	static const string TILL_NAME = "Grid_store_box_R0_1";
 	static const string BOX_NAME = "Grid_store_box_R0_2";
 	static const float BESIDE_METRES = 2;
-	static const int PACK_HAUL = 120;
+	static const int PACK_HAUL = 500;	// #5211: the lead raised the bag from 120 so a store safe clears the entry rung
 	static const float STORE_FUSE = 10;
 	static const int POLICE_NEEDED = 1;
 	static const float COOLDOWN_SECONDS = 2700;	// lf-fixed: the plan's 45 min rung-2 cooldown
@@ -42,7 +42,7 @@ class LF_Test_EveronStoreBoxSafe : LF_Test
 		ctx.Equal(POLICE_NEEDED, row.m_iMinPoliceOnDuty, "rung 2: one officer on duty");
 		ctx.EqualFloat(COOLDOWN_SECONDS, row.m_fCooldownSeconds, 0.001, "rung 2: a 45 minute cooldown");
 		ctx.Equal(1, row.m_iBagCount, "one bag");
-		ctx.Equal(PACK_HAUL, row.m_iCashPerBag, "the pack's 1989 takings: 120 a bag");
+		ctx.Equal(PACK_HAUL, row.m_iCashPerBag, "the pack's store takings: 500 a bag");
 		ctx.EqualFloat(STORE_FUSE, row.m_fFuseSeconds, 0.001, "the box cracks on a 10 s fuse");
 		ctx.True(row.m_sAlarmKind == "store", "the store alarm calls the police");
 		ctx.True(row.m_sRequiredTools.IsEmpty(), "no fence tool is needed");
@@ -97,7 +97,7 @@ class LF_Test_EveronStoreBoxSafe : LF_Test
 
 		// What the type says it holds and how it cracks.
 		ctx.Equal(1, LF_Bank.GetConfiguredBagCount(vaultId), "it holds one bag");
-		ctx.Equal(PACK_HAUL, LF_Bank.GetCashPerBag(vaultId), "the pack's 1989 takings: 120 a bag");
+		ctx.Equal(PACK_HAUL, LF_Bank.GetCashPerBag(vaultId), "the pack's store takings: 500 a bag");
 		ctx.EqualFloat(10, LF_Bank.GetDrillSeconds(vaultId), 0.001, "the drill time is the type's");
 
 		// No officer on duty in this run (no player is an officer): the box refuses, whatever the tool.

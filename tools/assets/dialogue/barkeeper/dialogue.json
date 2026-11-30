@@ -41,7 +41,7 @@
     "rumor_nothing_new": { "for_key": "#LF-RumorTalk_NothingNew", "key_pin": "84f9176b", "text": "Nothing new. Ask me tomorrow." },
     "rumor_asked_today": { "for_key": "#LF-RumorTalk_AskedToday", "key_pin": "f51510e9", "text": "I have told you what I know today. Ask again tomorrow." },
     "greet": { "text": "Evening. Beer is on the board. If you carry cartons or bottles that never saw a tax stamp, you see me, not the bar. Keep your voice down." },
-    "buy": { "text": "Cartons and vodka, yes. Use the counter, not your mouth. Four cartons a day, a few bottles. More than that and the owner notices." },
+    "buy": { "text": "Cartons and vodka, yes. Use the counter, not your mouth. Six cartons a day, a few bottles. More than that and the owner notices." },
     "limit": { "text": "A bar that sells ten cartons a day is a shop, and a shop gets a visit. When my shelf is full, it is full. Come back tomorrow." },
     "law": { "text": "If you wear a badge, I sell beer. Nothing else, and I never saw you. Anyone else, the money is on the counter and nobody was here." },
     "bye": { "text": "Mind the step on your way out." }
@@ -49,7 +49,7 @@
   "replies": {
     "ask": "Do you buy cartons and vodka?",
     "heard": "Heard anything?",
-    "why": "Why only two cartons?",
+    "why": "Why only six cartons?",
     "law": "What about the law?",
     "bye": "Goodbye."
   }
