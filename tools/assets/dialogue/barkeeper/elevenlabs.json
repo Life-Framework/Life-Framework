@@ -16,30 +16,30 @@
       "mouth": "47956663220000000000699999658675699999953200000015368427997523997334347559787665325524645314655423754211145442820010002672358767644210000025996127496655432000000001195597399952177654332110000"
     },
     "buy": {
-      "hash": "8682ca6d00e16414",
-      "date": "2026-11-23",
+      "hash": "4f1b257049265600",
+      "date": "2026-11-30",
       "voice_id": "KvaCHcJoMXfOzwtsULOZ",
       "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
       "model": "eleven_multilingual_v2",
-      "text": "Cartons and vodka, yes. Use the counter, not your mouth. Two cartons a week, a few bottles. More than that and the owner notices.",
+      "text": "Cartons and vodka, yes. Use the counter, not your mouth. Four cartons a day, a few bottles. More than that and the owner notices.",
       "chars": 129,
-      "chars_total": 52,
-      "request_id": "8ckoLMYBIVO9rRK9G1bD",
-      "seconds": 7.19,
-      "mouth": "199935465499993169866999722211135774252396532653466224547666411101571797342546530131265497755431110000000002599976557665644565544367552133211000"
+      "chars_total": 104,
+      "request_id": "rA2FRwxWvpYLQqYDWsP8",
+      "seconds": 7.52,
+      "mouth": "1994547659997217955799722213686346139753243564235576543110000000000119999993169723336369996545512663887665313579654454454534454444785511332211000000000"
     },
     "limit": {
-      "hash": "86e2ecde4973be96",
-      "date": "2026-11-23",
+      "hash": "a2e49c351b9b8dcc",
+      "date": "2026-11-30",
       "voice_id": "KvaCHcJoMXfOzwtsULOZ",
       "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
       "model": "eleven_multilingual_v2",
-      "text": "A bar that sells ten cartons a week is a shop, and a shop gets a visit. When my shelf is full, it is full. Come back next week.",
-      "chars": 127,
-      "chars_total": 51,
-      "request_id": "NoCNcAsYm114flt5OiWP",
-      "seconds": 7.75,
-      "mouth": "43999792299932697533995452756641635522986731076353249722152154264232121000000003879973399922742358876533201758457798431000000000397998136411653111000000000"
+      "text": "A bar that sells ten cartons a day is a shop, and a shop gets a visit. When my shelf is full, it is full. Come back tomorrow.",
+      "chars": 125,
+      "chars_total": 101,
+      "request_id": "4DSJwLmjmeEUo7YuldWf",
+      "seconds": 9,
+      "mouth": "4799999967623996325965349954537469777735422864539931000035743698761921000015126377333112110000000000045576328981653228875444200277843266333211000000000000000199798314775445433210000"
     },
     "law": {
       "hash": "99d00241210d0bae",

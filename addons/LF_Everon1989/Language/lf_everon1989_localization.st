@@ -681,7 +681,7 @@ StringTable {
     }
     CustomStringTableItem "{650D1E6518498F3C}" {
      Id "LF-Dialogue_Barkeeper_Buy"
-     Target_en_us "Cartons and vodka, yes. Use the counter, not your mouth. Two cartons a week, a few bottles. More than that and the owner notices."
+     Target_en_us "Cartons and vodka, yes. Use the counter, not your mouth. Four cartons a day, a few bottles. More than that and the owner notices."
      Comment "Dialogue caption, spoken by the barkeeper NPC (voiced; tools/assets/dialogue/barkeeper). Changing it needs: tools\\cli asset dialogue barkeeper"
     }
     CustomStringTableItem "{8B26882A22293458}" {
@@ -701,7 +701,7 @@ StringTable {
     }
     CustomStringTableItem "{555A4099D123C72B}" {
      Id "LF-Dialogue_Barkeeper_Limit"
-     Target_en_us "A bar that sells ten cartons a week is a shop, and a shop gets a visit. When my shelf is full, it is full. Come back next week."
+     Target_en_us "A bar that sells ten cartons a day is a shop, and a shop gets a visit. When my shelf is full, it is full. Come back tomorrow."
      Comment "Dialogue caption, spoken by the barkeeper NPC (voiced; tools/assets/dialogue/barkeeper). Changing it needs: tools\\cli asset dialogue barkeeper"
     }
     CustomStringTableItem "{64152917786E1327}" {
