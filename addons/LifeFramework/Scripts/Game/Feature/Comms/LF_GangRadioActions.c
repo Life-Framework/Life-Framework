@@ -94,6 +94,7 @@ class LF_GangRadioTune
 		if (!radio.IsPowered())
 			radio.SetPower(true);
 
+		LF_GangRadioRelay.Apply(radio, band.m_sOrgId);	// HO-18: the relay hideout doubles the range
 		return true;
 	}
 
@@ -105,6 +106,7 @@ class LF_GangRadioTune
 			return;
 
 		radio.SetEncryptionKey("");
+		LF_GangRadioRelay.Restore(radio);
 		BaseTransceiver transceiver = radio.GetTransceiver(0);
 		if (transceiver)
 			transceiver.SetFrequency(transceiver.GetMinFrequency());
