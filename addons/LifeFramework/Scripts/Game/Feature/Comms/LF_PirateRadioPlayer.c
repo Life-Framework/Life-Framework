@@ -242,7 +242,7 @@ class LF_PirateRadioPlayer
 			s_Sink.Play(want);
 			s_sPlaying = want;
 			s_iStarts++;
-			LF_Debug.Info(LF_PirateRadio.FEATURE, string.Format("pirate radio plays %1 on %2 kHz", want, tunedKHz));
+			LF_Debug.Info(LF_PirateRadio.FEATURE, string.Format("pirate radio plays %1 on %2 kHz: %3", want, tunedKHz, LF_PirateRadio.ReachNote(listener)));
 			result = 1;
 		}
 
