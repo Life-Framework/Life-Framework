@@ -3,27 +3,27 @@ GenericEntity Fit_outpost_south_camp_so2_tarp : "{C2789448B0BD05F8}Prefabs/Struc
  angleY -36
 }
 GenericEntity Fit_outpost_south_camp_so2_trader_table : "{1A1020205E2B1710}Prefabs/Props/Military/Furniture/TableMilitary_USSR_01.et" {
- coords 6333.312 80.702 4770.33
+ coords 6333.312 80.716 4770.33
  angleY 144
 }
 GenericEntity Fit_outpost_south_camp_so2_crate_a : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
- coords 6333.745 80.719 4773.986
+ coords 6333.745 80.741 4773.986
  angleY -36
 }
 GenericEntity Fit_outpost_south_camp_so2_crate_b : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
- coords 6335.363 80.719 4775.162
+ coords 6335.363 80.741 4775.162
  angleY -31
 }
 GenericEntity Fit_outpost_south_camp_so2_crate_c : "{88A1A9164B53E2E5}Prefabs/Props/Industrial/Pallets/MarsBox_01_green.et" {
- coords 6336.984 80.719 4776.334
+ coords 6337.454 80.719 4775.687
  angleY -36
 }
 GenericEntity Fit_outpost_south_camp_so2_jeans : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
- coords 6338.368 80.719 4777.332
+ coords 6338.838 80.719 4776.685
  angleY -16
 }
 GenericEntity Fit_outpost_south_camp_so2_radio : "{2F2BBFDA3A2C73D4}Prefabs/Props/Civilian/RadioSmall_01_black.et" {
- coords 6337.81 80.719 4775.196
+ coords 6338.574 80.719 4774.144
  angleY -6
 }
 GameEntity Fit_outpost_south_camp_so2_fire : "{0FB935C50541B694}Prefabs/Crafting/Fireplace.et" {
@@ -72,11 +72,11 @@ Vehicle Fit_outpost_south_camp_so2_truck : "{1449105FD658EDFB}Prefabs/Vehicles/W
  angleY -36
 }
 GenericEntity Fit_outpost_south_camp_so2_rack_corner : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
- coords 6325.5 81.448 4786.04
+ coords 6325.5 81.486 4786.04
  angleY 144
 }
 GameEntity Fit_outpost_south_camp_so2_table_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
- coords 6333.312 81.4 4770.33
+ coords 6333.312 81.62 4770.33
 }
 GenericEntity Fit_outpost_south_camp_outpost_site {
  components {
@@ -99,7 +99,7 @@ SCR_ChimeraCharacter Fit_outpost_south_camp_outpost_npc_guard_s : "{BF695EB58FB0
  angleY 99
 }
 GenericEntity Fit_outpost_south_camp_outpost_glow_table : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 6333.312 81.62 4770.33
+ coords 6333.312 81.84 4770.33
 }
 GenericEntity Fit_outpost_south_camp_outpost_glow_post_n : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
  coords 6328.879 80.88 4772.176
@@ -134,7 +134,7 @@ GenericEntity Fit_outpost_south_camp_outpost_bed_radio : "{A8568D2A6C46B864}Pref
    m_iPriority 1
   }
  }
- coords 6337.81 80.719 4775.196
+ coords 6338.574 80.719 4774.144
 }
 GenericEntity Fit_outpost_south_camp_outpost_bed_fire : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
  components {

@@ -63,7 +63,8 @@
       "yaw": 144,
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": 0.014
     },
     {
       "id": "so2-crate-a",
@@ -79,7 +80,8 @@
       "yaw": -36,
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": 0.022
     },
     {
       "id": "so2-crate-b",
@@ -95,7 +97,8 @@
       "yaw": -31,
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": 0.022
     },
     {
       "id": "so2-crate-c",
@@ -104,9 +107,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.684,
+        2.154,
         0,
-        0.234
+        -0.413
       ],
       "yaw": -36,
       "wall": "free",
@@ -120,9 +123,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        3.068,
+        3.538,
         0.032,
-        1.232
+        0.585
       ],
       "yaw": -16,
       "wall": "free",
@@ -136,9 +139,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.51,
+        3.274,
         0.001,
-        -0.904
+        -1.956
       ],
       "yaw": -6,
       "wall": "free",
@@ -333,7 +336,8 @@
       "yaw": 144,
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": 0.038
     },
     {
       "id": "so2-table-lamp",
@@ -343,7 +347,7 @@
       "verb": "on so2-trader-table",
       "offset": [
         -1.988,
-        0.8,
+        1.02,
         -5.77
       ],
       "yaw": 0,
@@ -436,7 +440,7 @@
       "verb": "on so2-table-lamp",
       "offset": [
         -1.988,
-        1.02,
+        1.24,
         -5.77
       ],
       "yaw": 0,
@@ -530,9 +534,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.51,
+        3.274,
         0,
-        -0.904
+        -1.956
       ],
       "yaw": 0,
       "wall": "free",
