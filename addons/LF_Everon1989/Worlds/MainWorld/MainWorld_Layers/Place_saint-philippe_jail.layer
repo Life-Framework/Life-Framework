@@ -138,3 +138,7 @@ GenericEntity Fit_saint_philippe_jail_jail_bail_phone : "{0BC3EE6F94D8C8A6}Prefa
  coords 4556.131 18.237 10749.661
  angleY -9
 }
+GenericEntity Fit_saint_philippe_jail_jail_cell_phone : "{038E7937241E43ED}Prefabs/Comms/LF_JailCellPhone.et" {
+ coords 4554.756 0.955 10750.666
+ angleY 81
+}

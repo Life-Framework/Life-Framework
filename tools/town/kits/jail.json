@@ -255,6 +255,22 @@
       "wall": "+z",
       "floor": "f0",
       "lift": 0.036
+    },
+    {
+      "id": "jail-cell-phone",
+      "name": "JailKit_CellPhone",
+      "prefab": "{038E7937241E43ED}Prefabs/Comms/LF_JailCellPhone.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        -2.5,
+        0.036,
+        -2
+      ],
+      "yaw": 270,
+      "wall": "+x",
+      "floor": "f0",
+      "lift": 0.036
     }
   ],
   "clear": [
