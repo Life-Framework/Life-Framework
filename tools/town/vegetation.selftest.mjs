@@ -42,6 +42,9 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   check(e && e.cls === "Tree" && e.x === 1000 && e.z === 2010 && e.vis === 1, `parse: a scan line gives class, position and vis, got ${JSON.stringify(e)}`);
   check(veg.parseScanLine("scan prefab=Prefabs/Props/A.et name=A p=1,2,3 top=1")?.vis === 1, "parse: an older line without class and vis counts as drawn");
   check(veg.parseScanLine("door c=1,2,3") === null, "parse: another line is skipped");
+  const bounded = veg.parseScanLine(`${pine} bmin=995,4.5,2005 bmax=1005,18,2015`);
+  check(bounded && bounded.bmin?.join() === "995,4.5,2005" && bounded.bmax?.join() === "1005,18,2015", `parse: bmin and bmax give the world bounds, got ${JSON.stringify(bounded)}`);
+  check(e.bmin === undefined, "parse: a line without bounds has none");
   check(veg.isVegetation(e), "a pine is vegetation");
   const rock = veg.parseScanLine("scan prefab={AA}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et name=r p=1000,5,2010 top=1 class=GenericEntity mesh=- vis=1");
   check(!veg.isVegetation(rock), "a rock is not vegetation");

@@ -904,7 +904,8 @@ class LF_PlacementAudit
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! One line per entity within `radius` of `center`: scan prefab=<resource path> name=<label> p=<x,y,z> top=<1 when it has no parent>.
+	//! One line per entity within `radius` of `center`: scan prefab=<resource path> name=<label> p=<x,y,z> top=<1 when it has no parent>
+	//! and the world bounds bmin=<x,y,z> bmax=<x,y,z>.
 	//! Finds the base map's own clutter (crates, pallets, furniture) for a `stamp.clear` list.
 	static void ScanLines(vector center, float radius, notnull array<string> lines)
 	{
@@ -938,7 +939,10 @@ class LF_PlacementAudit
 			if ((e.GetFlags() & EntityFlags.VISIBLE) != 0)
 				shown = 1;
 
-			lines.Insert(string.Format("scan prefab=%1 name=%2 p=%3 top=%4 class=%5 mesh=%6 vis=%7", prefab, Label(e), V(e.GetOrigin()), top, e.ClassName(), mesh, shown));
+			// World bounds (axis-aligned) so a clearance study can measure a rotor disc against what stands near it.
+			vector bmin, bmax;
+			e.GetWorldBounds(bmin, bmax);
+			lines.Insert(string.Format("scan prefab=%1 name=%2 p=%3 top=%4 class=%5 mesh=%6 vis=%7 bmin=%8 bmax=%9", prefab, Label(e), V(e.GetOrigin()), top, e.ClassName(), mesh, shown, V(bmin), V(bmax)));
 		}
 
 		s_aScanIds = null;

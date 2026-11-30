@@ -20,17 +20,17 @@
     "footprint": {
       "source": "rows",
       "min": [
-        1.24,
-        -61.22
+        -20.469,
+        -28.882
       ],
       "max": [
-        23.7,
-        12.37
+        65.378,
+        16.108
       ]
     },
     "front": null,
     "counters": [],
-    "adapt": "Two marked landing pads (WW-13, #5290) on the town's open cobbles, no building: pad A on the town square inside the main safe zone, pad B on the market square beside the clinic, where a marked pad is the only legal touchdown. The rows are offsets in the frame of the pub b03 (the slot rides in the cafe's building), because the open cobbles are not a free plot of the survey. The kit never turns past the dossier yaw. Every row rests on the probed ground (`--terrain`). Rows are rigid: shift, never stretch."
+    "adapt": "Two marked landing pads (WW-13, #5290) on the town's open cobbles, no building: pad A on the fuel station apron inside the main safe zone, pad B on the church forecourt by the hostel, where a marked pad is the only legal touchdown. Each is the flattest open ground with the most rotor clearance found by scanning the island round it. The rows are offsets in the frame of the pub b03 (the slot rides in the cafe's building), because the open cobbles are not a free plot of the survey. The kit never turns past the dossier yaw. Every row rests on the probed ground (`--terrain`). Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -43,11 +43,12 @@
       "floor": "f0",
       "mount": "terrain",
       "offset": [
-        23.7,
+        65.378,
         0,
-        12.37
+        16.108
       ],
-      "yaw": 0
+      "yaw": 0,
+      "lift": -0.09
     },
     {
       "id": "heli-pad-b",
@@ -59,11 +60,12 @@
       "floor": "f0",
       "mount": "terrain",
       "offset": [
-        1.24,
+        -20.469,
         0,
-        -61.22
+        -28.882
       ],
-      "yaw": 0
+      "yaw": 0,
+      "lift": -0.116
     }
   ]
 }
