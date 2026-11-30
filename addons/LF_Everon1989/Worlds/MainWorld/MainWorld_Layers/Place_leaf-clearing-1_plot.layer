@@ -1,0 +1,28 @@
+GenericEntity Fit_leaf_clearing_1_plot_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{D7FED0E90CE3F59A}" {
+   m_vBoxHalfM 10 0 9
+   m_fBoxHeightM 12
+   m_fBoxBelowM 4
+   m_fRepeatS 5
+   m_aPrefabs {
+    "{3760B4AB5F6464C8}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_stump_01.et"
+    "{77C3AA0150C50FE6}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_3f.et"
+    "{79BC4FC331405E37}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_0.et"
+   }
+  }
+ }
+ coords 4999 45.5 9502
+}
+GenericEntity Fit_leaf_clearing_1_plot_leaf_water_barrel : "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et" {
+ coords 5004.2 46.403 9499.6
+ angleY 20
+}
+GenericEntity Fit_leaf_clearing_1_plot_leaf_water_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 5003.3 46.345 9499.1
+ angleY 110
+}
+GenericEntity Fit_leaf_clearing_1_plot_leaf_drying_rack : "{58C1E9A07D3B4F26}Prefabs/Chains/LF_DryingRack.et" {
+ coords 4993.8 46.178 9505.2
+ angleY 90
+}
