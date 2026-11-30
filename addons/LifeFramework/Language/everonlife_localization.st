@@ -15413,6 +15413,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Get closer to the car."
      Comment "Toast: the hold was refused because the escapee stood too far from the car."
     }
+    CustomStringTableItem "{C4A82E1F7D305B96}" {
+     Id "LF-PrisonBreakNotice_Help"
+     Target_en_us "Hold tight. Help is coming."
+     Comment "Toast to each prisoner a prison break is for, when it enters prep (#5313)."
+    }
+    CustomStringTableItem "{19F6D3B08E5A4C72}" {
+     Id "LF-PrisonBreakNotice_Inmate"
+     Target_en_us "an inmate"
+     Comment "Stand-in for a prisoner's name in the tip-off when the name is not known (#5313)."
+    }
+    CustomStringTableItem "{7B3E0C51A94D6F28}" {
+     Id "LF-PrisonBreakNotice_Tip"
+     Target_en_us "Tip-off: a crew is moving on the station jail for %1."
+     Comment "Dispatch toast to every on-duty officer when a prison break enters prep (#5313). %1 = the prisoners' names."
+    }
     CustomStringTableItem "{C0729E7D38B661E0}" {
      Id "LF-PrisonBreakOutcome_Summary"
      Target_en_us "Break over. Out / back inside: %1"
