@@ -13,7 +13,7 @@ one-sentence note. Maintainer ask, 2026-11-22.
 Rung 1 screen (the F2 sheet, UI kit parts only). Rows: name; "about $470 an hour · 350 m away" (or
 "· started", or "Done"). Picking a row prints its pitch, its step count or the running step, and one
 button: **Start** (available), **Guide me** (running: the waypoint goes back to its step), nothing
-(done). Locked activities (level, licence, faction) are not listed.
+(done). Locked activities (level, licence, faction) are not listed. Order: the run in progress, then what can start by unlock level, highest first (the newest unlock on top), then done rows; a row with one step says "1 short step".
 
 ## Data
 

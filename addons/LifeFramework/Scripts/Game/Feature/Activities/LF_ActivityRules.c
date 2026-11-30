@@ -149,6 +149,18 @@ class LF_ActivityRules
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The level the activity's gate asks for (the job level or the trade level, the higher one); 0 for a
+	//! row with no level gate. The list shows the highest first.
+	static int UnlockLevel(notnull LF_ActivityDef def)
+	{
+		int level = def.m_iMinLevel;
+		if (!def.m_sTrade.IsEmpty() && def.m_iMinTradeLevel > level)
+			level = def.m_iMinTradeLevel;
+
+		return level;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Why the player may not see the activity yet ("papers", "level", "licence", "faction", "trade",
 	//! "record"), or empty.
 	static string Gate(notnull LF_ActivityDef def, notnull LF_ActivityFacts facts)

@@ -13,6 +13,9 @@ class LF_ActivityRow
 	int m_iStep;
 	int m_iSteps;
 	string m_sStepTitleKey;
+	//! Server only, never on the wire: the level the row's gate asks for (0 = no level gate). It orders
+	//! the available rows, newest unlock first.
+	int m_iUnlockLevel;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -100,18 +103,40 @@ class LF_ActivityData
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The run in progress first, then what can start, then what is done; table order inside each
-	//! (review B1: the step the player is on was hidden below the fold).
+	//! The run in progress first, then what can start, then what is done. Table order inside each, except
+	//! the rows that can start: the highest unlock level first (so what a player just earned, the "past
+	//! hour 10" rows, sits at the top and not below the fold), table order among equal levels. Stable:
+	//! the same facts give the same list. (Review B1: the step the player is on was hidden below the fold.)
 	static void SortRows(notnull array<ref LF_ActivityRow> rows)
 	{
 		array<ref LF_ActivityRow> sorted = {};
 		array<LF_EActivityState> order = {LF_EActivityState.ACTIVE, LF_EActivityState.AVAILABLE, LF_EActivityState.DONE, LF_EActivityState.LOCKED};
 		foreach (LF_EActivityState state : order)
 		{
+			array<LF_ActivityRow> group = {};
 			foreach (LF_ActivityRow row : rows)
 			{
 				if (row.m_eState == state)
-					sorted.Insert(row);
+					group.Insert(row);
+			}
+
+			// Pick the highest unlock level left, the first in table order on a tie.
+			while (state == LF_EActivityState.AVAILABLE && !group.IsEmpty())
+			{
+				int best = 0;
+				for (int i = 1; i < group.Count(); i++)
+				{
+					if (group[i].m_iUnlockLevel > group[best].m_iUnlockLevel)
+						best = i;
+				}
+
+				sorted.Insert(group[best]);
+				group.RemoveOrdered(best);	// Remove() swaps the last element in and would break the table order
+			}
+
+			foreach (LF_ActivityRow inOrder : group)
+			{
+				sorted.Insert(inOrder);
 			}
 		}
 
@@ -139,6 +164,7 @@ class LF_ActivityData
 			row.m_iPayPerHour = def.m_iPayPerHour;
 			row.m_eState = LF_ActivityRules.StateOf(def, facts);
 			row.m_iSteps = def.StepCount();
+			row.m_iUnlockLevel = LF_ActivityRules.UnlockLevel(def);
 			if (hasPosition && !def.m_sPlaceKind.IsEmpty())
 			{
 				float distance = LF_ActivityTargets.DistanceTo(def.m_sPlaceKind, def.m_sPlaceId, from);
