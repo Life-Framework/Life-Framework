@@ -4,8 +4,9 @@
 // (LF_NewspaperEdition.IsPrintable, NameAllowed); a section row can only narrow it, never widen it.
 
 //------------------------------------------------------------------------------------------------
-//! The kinds of fact the edition log holds. Only ARREST, REWARD, OPENING, MARKET and CRIME are ever
-//! printed. OPEN_CASE and HIDDEN exist so a fact that reaches the log by mistake is refused by kind.
+//! The kinds of fact the edition log holds. Only ARREST, REWARD, OPENING, MARKET, CRIME and the four
+//! count-only kinds after HIDDEN (#5245) are ever printed. OPEN_CASE and HIDDEN exist so a fact that
+//! reaches the log by mistake is refused by kind. New kinds go after HIDDEN: saved rows keep their number.
 enum LF_ENewspaperFact
 {
 	ARREST,
@@ -14,7 +15,11 @@ enum LF_ENewspaperFact
 	MARKET,
 	CRIME,
 	OPEN_CASE,
-	HIDDEN
+	HIDDEN,
+	PRISON_BREAK,
+	CREW_ROBBERY,
+	LEASE,
+	CONTRABAND
 }
 
 //------------------------------------------------------------------------------------------------

@@ -51,7 +51,12 @@ class LF_NewspaperEdition
 	protected static int s_iWeek = -1;
 	protected static bool s_bPublishQueued;
 	protected static bool s_bSeeded;
-	static const string KEY_HIRING_HEADLINE = "#LF-NewspaperEdition_HiringHeadline";
+	static const string KEY_LEASE_GROUP = "lease";	// lf-fixed: the one group every lease line sums into
+	static const string KEY_ROB_PLACE_FUEL = "#LF-NewspaperEdition_RobPlace_Fuel";
+	static const string KEY_ROB_PLACE_SHOP = "#LF-NewspaperEdition_RobPlace_Shop";
+	static const string KEY_ROB_PLACE_BANK = "#LF-NewspaperEdition_RobPlace_Bank";
+	static const string KEY_ROB_PLACE_TILL = "#LF-NewspaperEdition_RobPlace_Till";
+	static const string KEY_HIRING_HEADLINE ="#LF-NewspaperEdition_HiringHeadline";
 	static const string KEY_HIRING_LINE = "#LF-NewspaperEdition_HiringLine";
 	static const string KEY_MARKET_FLAT = "#LF-NewspaperEdition_MarketLineFlat";
 	static const string KEY_MARKET_HEADLINE = "#LF-NewspaperEdition_MarketHeadline";
@@ -99,15 +104,29 @@ class LF_NewspaperEdition
 		if (!Replication.IsServer())
 			return false;
 
-		if (s_Subscriber && LF_EventBus.SubscriberCount(LF_OnArrested) > 0)
+		if (!s_Subscriber)
+			s_Subscriber = new LF_NewspaperEditionSubscriber();
+
+		// Each source on its own: a bus reset drops our subscriptions while another feature may already
+		// listen to the same event, so a count of subscribers proves nothing about ours.
+		bool ok = SubscribeTo(LF_OnArrested);
+		ok = SubscribeTo(LF_OnMoneyMoved) && ok;
+		ok = SubscribeTo(LF_OnMarketPriceMoved) && ok;
+		ok = SubscribeTo(LF_OnCrimeCommitted) && ok;
+		ok = SubscribeTo(LF_OnPrisonBreakSettled) && ok;
+		ok = SubscribeTo(LF_OnCrewRobStarted) && ok;
+		ok = SubscribeTo(LF_OnHideoutLeased) && ok;
+		ok = SubscribeTo(LF_OnContrabandFound) && ok;
+		return ok;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool SubscribeTo(typename eventType)
+	{
+		if (LF_EventBus.IsSubscribed(eventType, s_Subscriber))
 			return true;
 
-		s_Subscriber = new LF_NewspaperEditionSubscriber();
-		bool ok = LF_EventBus.Subscribe(LF_OnArrested, s_Subscriber);
-		ok = LF_EventBus.Subscribe(LF_OnMoneyMoved, s_Subscriber) && ok;
-		ok = LF_EventBus.Subscribe(LF_OnMarketPriceMoved, s_Subscriber) && ok;
-		ok = LF_EventBus.Subscribe(LF_OnCrimeCommitted, s_Subscriber) && ok;
-		return ok;
+		return LF_EventBus.Subscribe(eventType, s_Subscriber);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -115,7 +134,9 @@ class LF_NewspaperEdition
 	static bool IsPrintable(LF_ENewspaperFact kind)
 	{
 		return kind == LF_ENewspaperFact.ARREST || kind == LF_ENewspaperFact.REWARD || kind == LF_ENewspaperFact.OPENING
-			|| kind == LF_ENewspaperFact.MARKET || kind == LF_ENewspaperFact.CRIME;
+			|| kind == LF_ENewspaperFact.MARKET || kind == LF_ENewspaperFact.CRIME
+			|| kind == LF_ENewspaperFact.PRISON_BREAK || kind == LF_ENewspaperFact.CREW_ROBBERY
+			|| kind == LF_ENewspaperFact.LEASE || kind == LF_ENewspaperFact.CONTRABAND;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -187,6 +208,42 @@ class LF_NewspaperEdition
 			return Make(LF_ENewspaperFact.CRIME, crime.m_sOffence, "", crime.m_sOffence, 1, 0);
 		}
 
+		// Count-only columns (#5245): never a character, a hideout id or a hidden place.
+		LF_OnPrisonBreakSettled prisonBreak = LF_OnPrisonBreakSettled.Cast(busEvent);
+		if (prisonBreak)
+		{
+			if (prisonBreak.m_iAway + prisonBreak.m_iBack <= 0)
+				return null;
+
+			// Each break is its own line: the key is the time, never a prisoner.
+			return Make(LF_ENewspaperFact.PRISON_BREAK, Now().ToString(), "", "", prisonBreak.m_iAway, prisonBreak.m_iBack);
+		}
+
+		LF_OnCrewRobStarted crewRob = LF_OnCrewRobStarted.Cast(busEvent);
+		if (crewRob)
+		{
+			if (crewRob.m_iCrewSize <= 0)
+				return null;
+
+			return Make(LF_ENewspaperFact.CREW_ROBBERY, Now().ToString(), "", RobPlaceKey(crewRob.m_sAlarmKind), crewRob.m_iCrewSize, 0);
+		}
+
+		LF_OnHideoutLeased leased = LF_OnHideoutLeased.Cast(busEvent);
+		if (leased)
+		{
+			// One counted line: the site and the organisation are never kept.
+			return Make(LF_ENewspaperFact.LEASE, KEY_LEASE_GROUP, "", "", 1, 0);
+		}
+
+		LF_OnContrabandFound contraband = LF_OnContrabandFound.Cast(busEvent);
+		if (contraband)
+		{
+			if (contraband.m_iUnits <= 0 || contraband.m_sListing.IsEmpty())
+				return null;
+
+			return Make(LF_ENewspaperFact.CONTRABAND, contraband.m_sListing, "", contraband.m_sListing, contraband.m_iUnits, 0);
+		}
+
 		LF_OnMarketPriceMoved market = LF_OnMarketPriceMoved.Cast(busEvent);
 		if (market)
 		{
@@ -222,6 +279,23 @@ class LF_NewspaperEdition
 		}
 
 		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The string key of the kind of place a crew robbery hit, from the till's alarm kind. An unknown kind
+	//! reads as a till, so a pack alarm never prints its own id.
+	static string RobPlaceKey(string alarmKind)
+	{
+		if (alarmKind == "fuel")
+			return KEY_ROB_PLACE_FUEL;
+
+		if (alarmKind == "shopbell")
+			return KEY_ROB_PLACE_SHOP;
+
+		if (alarmKind == "bank")
+			return KEY_ROB_PLACE_BANK;
+
+		return KEY_ROB_PLACE_TILL;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -334,7 +408,7 @@ class LF_NewspaperEdition
 			// Walking back in time: a market row keeps its newest price and takes the oldest start price.
 			if (fact.m_eKind == LF_ENewspaperFact.MARKET)
 				rows[at].m_iAmount = fact.m_iAmount;
-			else
+			else if (fact.m_eKind != LF_ENewspaperFact.PRISON_BREAK && fact.m_eKind != LF_ENewspaperFact.CREW_ROBBERY)
 				rows[at].m_iAmount = rows[at].m_iAmount + fact.m_iAmount;
 		}
 

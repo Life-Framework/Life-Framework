@@ -5784,6 +5784,11 @@ StringTable {
      Target_en_us "Everon, 1989. Pick this scenario and host a local game to play alone, or host it for friends. Your first spawn opens form R-89 at the registry; sign it to start. Then take a job, bank your pay, buy at a shop and see how the police answer a crime. Police duty needs an approved application. A local game is a preview: how saving behaves on a dedicated server is not promised there. Report problems on the Life Framework Discord or GitHub."
      Comment "Detailed scenario text shown with the Everon 1989 scenario: first-run guide and the local-game preview note (#374)."
     }
+    CustomStringTableItem "{3FF8919943AE6CD9}" {
+     Id "LF-NewspaperEdition_BreakLine"
+     Target_en_us "%3 walked out of the Saint-Philippe cells; %4 taken back inside."
+     Comment "Courier prison break line (#5245), the pack row names the town. %3 got away, %4 taken back. Never names a prisoner."
+    }
     CustomStringTableItem "{9C4F4D0E49E4F4DB}" {
      Id "LF-Newspaper_ItemName"
      Target_en_us "Everon Courier"

@@ -174,3 +174,37 @@ class LF_OnPrisonBreakExtractPicked : LF_Event
 		return e;
 	}
 }
+
+//! A prison break was settled (#5245, the Courier's break column): how many walked out and how many
+//! were taken back inside. Counts only, never who. Published once per break by LF_PrisonBreakOutcome.Settle.
+class LF_OnPrisonBreakSettled : LF_Event
+{
+	//! Escapees who got away, including any still out when the break ended.
+	int m_iAway;
+	//! Escapees taken back inside.
+	int m_iBack;
+
+	static LF_OnPrisonBreakSettled Create(int away, int back)
+	{
+		LF_OnPrisonBreakSettled e = new LF_OnPrisonBreakSettled();
+		e.m_iAway = away;
+		e.m_iBack = back;
+		return e;
+	}
+}
+
+//! A vehicle stop search found contraband (#5245): units found and the class listing the officer's toast
+//! reads ("2 tobacco, 1 alcohol"). No car, driver or place: the Courier prints the goods only.
+class LF_OnContrabandFound : LF_Event
+{
+	int m_iUnits;
+	string m_sListing;
+
+	static LF_OnContrabandFound Create(int units, string listing)
+	{
+		LF_OnContrabandFound e = new LF_OnContrabandFound();
+		e.m_iUnits = units;
+		e.m_sListing = listing;
+		return e;
+	}
+}
