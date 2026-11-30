@@ -6094,6 +6094,26 @@ StringTable {
      Target_en_us "Quartermaster"
      Comment "Outpost people (gangs O11b, #4459): the speaker line of the quartermaster's dialogue."
     }
+    CustomStringTableItem "{984722B1ACE2BBE9}" {
+     Id "LF-PirateRadio_Hint1"
+     Target_en_us "...and that was Eddie Rabbitt. A word for the night shift: the gull comes in low at the south cove on Saturday. Mind the tide."
+     Comment "Pirate radio coded line, boat week 1 (#5288): the next boat at the south cove."
+    }
+    CustomStringTableItem "{B795C04796D63EED}" {
+     Id "LF-PirateRadio_Hint2"
+     Target_en_us "Next up, Fleetwood Mac. First, a message for Marcel: your fish are coming Saturday night, past the old rocks. Bring a dry crate."
+     Comment "Pirate radio coded line, boat week 2 (#5288): the next boat at the south cove."
+    }
+    CustomStringTableItem "{3A80B4191978D230}" {
+     Id "LF-PirateRadio_Hint3"
+     Target_en_us "Fog on the south shore this week, friends. The lamp stays dark and the boat stays close: Saturday, after the church bells."
+     Comment "Pirate radio coded line, boat week 3 (#5288): the next boat at the south cove."
+    }
+    CustomStringTableItem "{79BFE8882046A98D}" {
+     Id "LF-PirateRadio_Hint4"
+     Target_en_us "That one goes out to the lads at the cove. The tide tables say Saturday evening. Be quiet, be quick, and leave the lights off."
+     Comment "Pirate radio coded line, boat week 4 (#5288): the next boat at the south cove."
+    }
     CustomStringTableItem "{4B7A1E93C2D05F68}" {
      Id "LF-Place_SaintPhilippe"
      Target_en_us "Saint-Philippe"

@@ -1,0 +1,138 @@
+{
+  "_note": "Spec and credit record of the hideout ambience beds (#5324, HO-19): a kettle in the still barn and a dog at the farm compound. The bunker generator and the barn radio reuse the outpost samples (Sounds/Ambience/Outposts/Samples) through their own sound projects. Same pipeline as ambience.json (tools/assets/pipeline/ambience.mjs); run with `tools\\cli asset ambience --spec ambience-hideouts.json --addon LF_Everon1989`. Prompts never name an artist, a song or a label.",
+  "addon": "LF_Everon1989",
+  "budget": {
+    "credits": 1200
+  },
+  "sounds": [
+    {
+      "id": "hideout_kettle",
+      "name": "HideoutKettle",
+      "dir": "Sounds/Ambience/Hideouts",
+      "kind": "loop",
+      "seconds": 20,
+      "rate": 48000,
+      "volume_db": -14,
+      "inner_m": 3,
+      "outer_m": 20,
+      "seam_ms": 500,
+      "takes": 2,
+      "prompt_influence": 0.6,
+      "even": true,
+      "prompt": "An old iron kettle simmering on a woodstove in a quiet barn: a soft steady bubbling and low hiss of steam, a faint tick of the hot metal, now and then a small lid rattle. No voices, no music, no whistle.",
+      "pick": 2,
+      "reason": "Take 2 is louder (rms -26 dB against -28 dB) with a 0.01x loop step, so the simmer carries across the barn."
+    },
+    {
+      "id": "hideout_dog",
+      "name": "HideoutDog",
+      "dir": "Sounds/Ambience/Hideouts",
+      "kind": "loop",
+      "seconds": 20,
+      "rate": 48000,
+      "volume_db": -12,
+      "inner_m": 8,
+      "outer_m": 55,
+      "seam_ms": 500,
+      "takes": 2,
+      "prompt_influence": 0.5,
+      "even": false,
+      "prompt": "A farm dog in a yard at dusk: mostly quiet country air with a faint breeze, and two or three spaced-out barks from a medium dog, a short pause between them, a low chain clink. No voices, no music, no cars.",
+      "pick": 2,
+      "reason": "Take 2 has three bark groups spread over the loop (take 1 has one bark in the last second) with a 0.01x loop step."
+    }
+  ],
+  "generations": [
+    {
+      "id": "hideout_kettle",
+      "take": 1,
+      "date": "2026-11-30",
+      "tool": "ElevenLabs text-to-sound-effects",
+      "model": "default",
+      "prompt": "An old iron kettle simmering on a woodstove in a quiet barn: a soft steady bubbling and low hiss of steam, a faint tick of the hot metal, now and then a small lid rattle. No voices, no music, no whistle.",
+      "seconds": 20,
+      "bytes": 321035,
+      "credits": 200,
+      "processed": {
+        "seconds": 19.48,
+        "peak_db": -3,
+        "rms_db": -28.3,
+        "wrap": 0.01
+      }
+    },
+    {
+      "id": "hideout_kettle",
+      "take": 2,
+      "date": "2026-11-30",
+      "tool": "ElevenLabs text-to-sound-effects",
+      "model": "default",
+      "prompt": "An old iron kettle simmering on a woodstove in a quiet barn: a soft steady bubbling and low hiss of steam, a faint tick of the hot metal, now and then a small lid rattle. No voices, no music, no whistle.",
+      "seconds": 20,
+      "bytes": 321035,
+      "credits": 200,
+      "processed": {
+        "seconds": 19.09,
+        "peak_db": -3,
+        "rms_db": -26.4,
+        "wrap": 0.01
+      }
+    },
+    {
+      "id": "hideout_dog",
+      "take": 1,
+      "date": "2026-11-30",
+      "tool": "ElevenLabs text-to-sound-effects",
+      "model": "default",
+      "prompt": "A farm dog in a yard at dusk: mostly quiet country air with a faint breeze, and two or three spaced-out barks from a medium dog, a short pause between them, a low chain clink. No voices, no music, no cars.",
+      "seconds": 20,
+      "bytes": 321035,
+      "credits": 200,
+      "processed": {
+        "seconds": 17.84,
+        "peak_db": -3,
+        "rms_db": -33.3,
+        "wrap": 0
+      }
+    },
+    {
+      "id": "hideout_dog",
+      "take": 2,
+      "date": "2026-11-30",
+      "tool": "ElevenLabs text-to-sound-effects",
+      "model": "default",
+      "prompt": "A farm dog in a yard at dusk: mostly quiet country air with a faint breeze, and two or three spaced-out barks from a medium dog, a short pause between them, a low chain clink. No voices, no music, no cars.",
+      "seconds": 20,
+      "bytes": 321035,
+      "credits": 200,
+      "processed": {
+        "seconds": 19.39,
+        "peak_db": -3,
+        "rms_db": -31.1,
+        "wrap": 0.01
+      }
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-11-30",
+      "generations": 4,
+      "plan": "starter",
+      "credits_before": 34841,
+      "credits_after": 35641,
+      "credits": 800,
+      "by_rate": 800
+    }
+  ],
+  "wired": {
+    "hideout_kettle": {
+      "project": "{E689DE34BB40B25D}Sounds/Ambience/Hideouts/Atmosphere_HideoutKettle.acp",
+      "sample": "{BAF07709993B71F3}Sounds/Ambience/Hideouts/Samples/Atmosphere_HideoutKettle_LP.wav",
+      "event": "SOUND_LF_AMBIENT_LP"
+    },
+    "hideout_dog": {
+      "project": "{4F065EB2DEE30ADD}Sounds/Ambience/Hideouts/Atmosphere_HideoutDog.acp",
+      "sample": "{DC184EEFB16E9E33}Sounds/Ambience/Hideouts/Samples/Atmosphere_HideoutDog_LP.wav",
+      "event": "SOUND_LF_AMBIENT_LP"
+    }
+  }
+}
