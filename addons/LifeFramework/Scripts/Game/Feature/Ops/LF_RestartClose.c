@@ -183,6 +183,24 @@ class LF_RestartClose
 			return;
 		}
 
+		if (!GetGame())
+			return;
+
+		// #5211: a SHUTDOWN save in the last save's whole second ties with it, and the restart can
+		// continue the older save. Close a little over a second later instead.
+		if (LF_SaveTie.StopMustWait(System.GetUnixTime(), LF_SaveTie.LastSaveUnix()) && GetGame().GetCallqueue())
+		{
+			LF_Debug.Info(FEATURE, "close waits 1.1 s: a save point was written this second");
+			GetGame().GetCallqueue().CallLater(CloseNow, 1100);
+			return;
+		}
+
+		GetGame().RequestClose();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void CloseNow()
+	{
 		if (GetGame())
 			GetGame().RequestClose();
 	}

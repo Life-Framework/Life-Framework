@@ -7,6 +7,10 @@ class LF_SaveInfo
 	//! ESaveGameType as int. It is a bitmask, so a combined type carries more than one flag.
 	int m_iType;
 	int m_iPlaythrough;
+	//! SaveGame.GetSavePointCreatedUnix(): whole seconds, the stamp -loadSessionSave orders by.
+	int m_iCreatedUnix;
+	//! SaveGame.GetSavePointNumber(): a new save point gets a higher one; an overwrite keeps its own.
+	int m_iSavePointNumber;
 
 	//------------------------------------------------------------------------------------------------
 	static LF_SaveInfo Create(int type, int playthrough)
@@ -14,6 +18,15 @@ class LF_SaveInfo
 		LF_SaveInfo info();
 		info.m_iType = type;
 		info.m_iPlaythrough = playthrough;
+		return info;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static LF_SaveInfo CreateStamped(int type, int playthrough, int createdUnix, int savePointNumber)
+	{
+		LF_SaveInfo info = Create(type, playthrough);
+		info.m_iCreatedUnix = createdUnix;
+		info.m_iSavePointNumber = savePointNumber;
 		return info;
 	}
 }
@@ -55,5 +68,91 @@ if ((save.m_iType & ESaveGameType.AUTO) == 0)
 		}
 
 		return -1;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The saves an engine reload could pick instead of the save just written (#5211).
+	//! The engine stamps a save point in whole seconds and `-loadSessionSave` (bare or `latest`)
+	//! continues the newest by that stamp; two save points of one playthrough in the same second
+	//! tie, and the reload sometimes took the older one (a manual or autosave instead of the
+	//! shutdown save after it), losing that second's progress. The save just written holds the
+	//! newest data, so every other save of its playthrough with the same stamp is stale and goes.
+	//! \param saves Save points of the mission, any order.
+	//! \param newestIndex Index of the save point just written.
+	//! \return Indices of the tied older saves, empty when the newest is alone in its second.
+	static array<int> FindTiedOlderSaves(array<ref LF_SaveInfo> saves, int newestIndex)
+	{
+		array<int> tied = {};
+		if (!saves || newestIndex < 0 || newestIndex >= saves.Count())
+			return tied;
+
+		LF_SaveInfo newest = saves[newestIndex];
+		if (!newest || newest.m_iCreatedUnix <= 0)
+			return tied;
+
+		for (int i = 0; i < saves.Count(); i++)
+		{
+			if (i == newestIndex)
+				continue;
+
+			LF_SaveInfo save = saves[i];
+			if (!save || save.m_iPlaythrough != newest.m_iPlaythrough)
+				continue;
+
+			// A higher save point number was created after the newest: never delete a newer save.
+			if (save.m_iCreatedUnix == newest.m_iCreatedUnix && save.m_iSavePointNumber < newest.m_iSavePointNumber)
+				tied.Insert(i);
+		}
+
+		return tied;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! When the last save point was written, so a graceful stop never puts the engine's SHUTDOWN save
+//! in the same whole second (#5211). Deleting the older tied save does not help there: after the
+//! SHUTDOWN save the engine's async save callbacks never run again before the process exits.
+class LF_SaveTie
+{
+	protected static int s_iLastSaveUnix;
+
+	//------------------------------------------------------------------------------------------------
+	//! \param[in] unix Second a save point was written in (the later of its stamp and the clock).
+	static void NoteSave(int unix)
+	{
+		s_iLastSaveUnix = LF_Utils.MaxInt(s_iLastSaveUnix, unix);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static int LastSaveUnix()
+	{
+		return s_iLastSaveUnix;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True when a close now would write the SHUTDOWN save in a second a save point already has.
+	static bool StopMustWait(int nowUnix, int lastSaveUnix)
+	{
+		return lastSaveUnix > 0 && nowUnix <= lastSaveUnix;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void ResetStatics()
+	{
+		s_iLastSaveUnix = 0;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+class LF_SaveTie_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_SaveTie";
+	}
+
+	override void Apply()
+	{
+		LF_SaveTie.ResetStatics();
 	}
 }
