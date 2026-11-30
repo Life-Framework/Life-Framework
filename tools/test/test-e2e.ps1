@@ -63,6 +63,9 @@ param(
   [string]$Mission,
   [switch]$HostStop,
   [string]$HostStopAfter,
+  # Pause between the -HostStopAfter line and the stop file: over a second, so the SHUTDOWN save never
+  # shares a whole-second timestamp with the save before the marker (see the host-stop block below).
+  [int]$HostStopAfterGapMs = 1100,
   [int]$GracefulCloseSeconds = 30,
   [string]$ExtraDefine,
   [string]$Only,
@@ -568,6 +571,12 @@ if ($alive -and $HostStop -and $lastSummary) {
     while (-not $p.HasExited -and $hsSw.Elapsed.TotalSeconds -lt $GracefulCloseSeconds -and -not ((Read-Console $lastSummary.LogDir) -match $HostStopAfter)) {
       Start-Sleep -Milliseconds 500
     }
+    # A save point's meta-info stamps m_iSavedAtUnix in whole seconds, and -loadSessionSave picks the latest
+    # by it: a SHUTDOWN save in the same second as the manual save before the marker ties, and the reload
+    # sometimes loaded the manual one (no marker; 3 of 11 same-second runs failed e2e/shutdown-save-loaded,
+    # 0 of 85 a second or more apart, 2026-11-24..30). The marker prints after the manual save, so a stop
+    # written more than a second after it puts the shutdown save in a later second.
+    Start-Sleep -Milliseconds $HostStopAfterGapMs
   }
   if (-not $p.HasExited) {
     # The file tools\cli host stop writes; LF_HostStop polls it every 2 s.

@@ -115,6 +115,19 @@ cell). The three tests take it at the start and release it at the end; `LF_Test_
 it spawns. The D3 rules and `LF_StaticReset.ResetAll` are untouched. After the fix each of the six prison-break classes
 passes with `--only` (`--no-cache`).
 
+### pre-move e2e `e2e/shutdown-save-loaded` (11-30 follow-up, 6 hits 11-24..30)
+
+Pass 2 reported "the shutdown-only marker account came back" as false, although pass 1 logged `save completed
+(SHUTDOWN)` after the marker. A save point's `meta-info.json` stamps `m_iSavedAtUnix` in whole seconds, and
+`-loadSessionSave` picks the latest save by that stamp. `LF_HostStop` polls the stop file every 2 s, so the SHUTDOWN
+save lands about 1 s or about 3 s after SUMMARY. Across the 96 e2e runs the guard kept (11-27..30), the ~3 s group
+passed 82 of 82. Of the ~1 s group, the 11 runs whose SHUTDOWN save fell in the manual save's second failed 3 times;
+the 3 a second apart never failed. On a tie the reload sometimes took the MANUAL save, which has no marker. **Fix:**
+`test-e2e.ps1` waits `$HostStopAfterGapMs` (1100 ms) after the `-HostStopAfter` marker line before it writes the stop
+file. The marker prints after the manual save, so the SHUTDOWN save's second is always later.
+`e2e-shutdown-selftest` pins the gap (red at 0 ms). A `wt e2e` after the fix: marker leg stop "after 2 s", saves
+stamped 1796077067 (MANUAL) and 1796077070 (SHUTDOWN), marker loaded, green.
+
 ## Pipeline
 
 - `tools/main-guard.mjs` copies the raw transcripts a failing run names (`log=...`) to `tmp/logs/flakes/` (newest 80 kept)
