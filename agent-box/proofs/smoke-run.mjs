@@ -37,8 +37,8 @@ const DRIED = "{9A2D7F4E1B65C380}Prefabs/Items/Contraband/LF_TobaccoLeafDried.et
 const CROP = "tobacco_leaf";
 const DRY_WORK = 6; // LF_Chain_Tobacco_Everon1989.conf step dry m_iWork
 const PRESS_WORK = 8; // step press m_iWork
-const RACK_SAVED = false; // #5529: true once racks and the press carry a station key (a batch is saved under it)
-const STASH_BOUND = false; // #5528: true once the still barn stash is bound to still_barn
+const RACK_SAVED = true; // #5529: racks and the press save under name: + their entity name (PR #5537)
+const STASH_BOUND = true; // #5528: the still barn stash binds to still_barn (PR #5537, #5534)
 const SPOTS = ["s4", "e4", "n4", "w4", "s7", "e7"]; // sides of the water barrel the planter tries until one is open soil
 
 // Pure: the ids a server log shows bought at the outpost.
