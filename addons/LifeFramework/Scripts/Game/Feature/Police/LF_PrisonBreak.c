@@ -178,9 +178,30 @@ class LF_PrisonBreak
 
 		s_sWindowDoor = LF_Jail.DoorTargetId();
 		LF_PrisonEscape.OnOpened(starterUid);
-		LF_Dispatch.Report(starterUid, body, LF_WantedReports.OFFENCE_JAILBREAK, vector.Zero, LF_AccountReplication.CountPoliceOnDuty());
+		ReportOpened(starterUid, body);
 		LF_Debug.Info(FEATURE, string.Format("break window open: door %1, %2 s left", s_sWindowDoor, LF_PrisonBreakRules.WindowSecondsLeft(LF_PrisonBreakEvent.Now())));
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One jailbreak dispatch call per break. The escape phase's call (LF_PrisonBreakNotice: the jail siren
+	//! and the call, filed when the phase starts, inside Advance above) is the break's call, so the breach
+	//! files none of its own; a second crew member who opens the door only has the jailbreak put on their
+	//! own record. When no escape call was filed (the notice is not listening, or dispatch refused it) the
+	//! breach reports the jailbreak itself, so a breach is never silent.
+	protected static void ReportOpened(string starterUid, IEntity body)
+	{
+		string caller = LF_PrisonBreakNotice.EscapeCaller();
+		if (caller.IsEmpty())
+		{
+			LF_Dispatch.Report(starterUid, body, LF_WantedReports.OFFENCE_JAILBREAK, vector.Zero, LF_AccountReplication.CountPoliceOnDuty());
+			return;
+		}
+
+		if (caller != starterUid)
+			LF_EventBus.Publish(LF_OnCrimeCommitted.Create(starterUid, LF_WantedReports.OFFENCE_JAILBREAK));
+
+		LF_Debug.Info(FEATURE, string.Format("jailbreak call already filed for %1: the breach by %2 files no second one", caller, starterUid));
 	}
 
 	//------------------------------------------------------------------------------------------------
