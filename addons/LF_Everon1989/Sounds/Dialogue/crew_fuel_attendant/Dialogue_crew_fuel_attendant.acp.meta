@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{9CDDA8C50ECF9B65}Sounds/Dialogue/crew_fuel_attendant/Dialogue_crew_fuel_attendant.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}
