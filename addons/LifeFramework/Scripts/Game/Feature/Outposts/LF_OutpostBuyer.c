@@ -11,6 +11,10 @@
 //! Order on the server (Sell): the officer refusal (LF_Outpost.RefusesService, told by NotifyRefusal),
 //! the crate carried, the seller's convoy run, the purse, cash first, then the crate, then the run is
 //! closed (one crate per run); a failure puts the cash, the crate and the purse back. A completed sale books the outpost standing (LF_OutpostStanding.OnSale).
+//!
+//! Goods (0.4.0 SO-10, #5272): any other good with a pack row for "outpost:<id>" (the cigarette carton)
+//! sells without a convoy run, one unit a sale, to a seller at underworld tier GOODS_MIN_TIER or above
+//! (SellGood). The pack row sets the price and the cap; with no row the outpost does not buy the good.
 //------------------------------------------------------------------------------------------------
 enum LF_EOutpostSell
 {
@@ -21,7 +25,8 @@ enum LF_EOutpostSell
 	NO_RUN,
 	BUYER_FULL,
 	UNPAYABLE,
-	NOT_REMOVED
+	NOT_REMOVED,
+	BELOW_TIER
 }
 
 //------------------------------------------------------------------------------------------------
@@ -40,6 +45,24 @@ class LF_OutpostBuyer
 	//! The built-in demand: six crates when the purse is full, one more each real hour.
 	static const int DEFAULT_CAP = 6;	// lf-fixed: fallback; a pack row in LF_BuyerDemand.conf sets its own cap
 	static const int DEFAULT_REFILL_PER_HOUR = 1;	// lf-fixed: fallback; a pack row in LF_BuyerDemand.conf sets its own refill
+
+	//! The lowest underworld tier the outpost buys goods (not crates) from.
+	static const int GOODS_MIN_TIER = 2;	// lf-fixed: the plan rule (0.4.0 SO-10), not a tunable
+
+	//! Tests only: goods sales "fail" to take the good, to prove the rollback.
+	protected static bool s_bFailRemovalForTests;
+
+	//------------------------------------------------------------------------------------------------
+	static void FailRemovalForTests(bool fail)
+	{
+		s_bFailRemovalForTests = fail;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void ResetStatics()
+	{
+		s_bFailRemovalForTests = false;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! \return The fence's price for one crate: what the convoy drop pays.
@@ -91,6 +114,47 @@ class LF_OutpostBuyer
 			LF_Debug.Error(FEATURE, string.Format("outpost buyer row %1 is unusable (%2, lot %3); using the built-in row", row.Label(), row.Problem(), row.Lot()));
 
 		return DefaultRow(outpostId);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The outpost's usable row for a good other than the crate, or null when it does not buy it.
+	static LF_BuyerDemandRow GoodsRowFor(string outpostId, ResourceName good)
+	{
+		if (outpostId.IsEmpty() || good.IsEmpty() || good == LF_Contraband.ITEM)
+			return null;
+
+		LF_BuyerDemandRow row = LF_BuyerDemandBook.FindRow(BuyerId(outpostId), good);
+		if (!row)
+			return null;
+
+		if (!row.Problem().IsEmpty() || row.Lot() != 1)
+		{
+			LF_Debug.Error(FEATURE, string.Format("outpost goods row %1 is unusable (%2, lot %3); the outpost does not buy it", row.Label(), row.Problem(), row.Lot()));
+			return null;
+		}
+
+		return row;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The first good (not the crate) the outpost buys that `user` carries, or "" for none.
+	static ResourceName CarriedGood(IEntity user, string outpostId)
+	{
+		LF_BuyerDemandConfig config = LF_BuyerDemandConfig.Get();
+		if (!user || outpostId.IsEmpty() || !config || !config.m_aRows)
+			return "";
+
+		string buyer = BuyerId(outpostId);
+		foreach (LF_BuyerDemandRow row : config.m_aRows)
+		{
+			if (!row || row.m_sBuyer != buyer || row.m_sGood == LF_Contraband.ITEM)
+				continue;
+
+			if (LF_InventoryUtils.GetAmount(user, row.m_sGood) > 0)
+				return row.m_sGood;
+		}
+
+		return "";
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -209,6 +273,108 @@ class LF_OutpostBuyer
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: `seller` sells one unit of `good` (not the crate: a carton) to the outpost `outpostId`,
+	//! whose table stands at `traderPos`. No convoy run: the pack row's purse and the seller's tier decide.
+	//! Order: the officer refusal, the row and the good carried, the tier gate, the purse, cash first,
+	//! then the good; a failure puts the cash, the good and the purse back. A sale books the standing.
+	//! \param[in] tier The seller's underworld tier (LF_OutpostStock.TierOf in play).
+	//! \param[out] sold Units taken.
+	//! \param[out] paid Dollars paid.
+	static LF_EOutpostSell SellGood(IEntity seller, string outpostId, ResourceName good, vector traderPos, int tier, int nowUnix, out int sold, out int paid)
+	{
+		sold = 0;
+		paid = 0;
+		if (Replication.IsRunning() && !Replication.IsServer())
+			return LF_EOutpostSell.BAD_INPUT;
+
+		if (!seller || outpostId.IsEmpty() || good.IsEmpty())
+		{
+			LF_Debug.Error(FEATURE, string.Format("outpost goods sale refused: seller %1 outpost '%2' good '%3'", seller != null, outpostId, good));
+			Tell(seller, "#LF-OutpostBuyer_Unavailable");
+			return LF_EOutpostSell.BAD_INPUT;
+		}
+
+		if (LF_Outpost.RefusesService(seller, traderPos))
+		{
+			LF_Outpost.NotifyRefusal(seller, traderPos);
+			return LF_EOutpostSell.REFUSED_OFFICER;
+		}
+
+		LF_BuyerDemandRow row = GoodsRowFor(outpostId, good);
+		if (!row || LF_InventoryUtils.GetAmount(seller, good) <= 0)
+		{
+			LF_Debug.Info(FEATURE, string.Format("outpost %1 goods sale refused: %2 not wanted (row %3) or not carried", outpostId, good, row != null));
+			Tell(seller, "#LF-OutpostBuyer_NoCrate");
+			return LF_EOutpostSell.NOTHING_CARRIED;
+		}
+
+		if (tier < GOODS_MIN_TIER)
+		{
+			LF_Debug.Info(FEATURE, string.Format("outpost %1 goods sale refused (BELOW_TIER): tier %2 under %3", outpostId, tier, GOODS_MIN_TIER));
+			Tell(seller, "#LF-OutpostBuyer_NotTrusted");
+			return LF_EOutpostSell.BELOW_TIER;
+		}
+
+		LF_BuyerPurse before = LF_BuyerDemandBook.Snapshot(row.m_sBuyer, row.m_sGood);
+		LF_BuyerPurse purse = LF_BuyerDemandBook.Snapshot(row.m_sBuyer, row.m_sGood);
+		if (!purse)
+			purse = LF_BuyerPurse.Full(row, nowUnix);
+
+		LF_BuyerDemandSale sale = LF_BuyerDemand.Sell(row, purse, 1, nowUnix, LF_BuyerDemandConfig.CurveFor(row));
+		if (sale.m_iAccepted <= 0 || sale.m_iPayout <= 0)
+		{
+			// Keep the refill the sale applied, so the clock moves on; nothing was taken.
+			LF_BuyerDemandBook.Restore(row.m_sBuyer, row.m_sGood, purse);
+			NotifyFull(seller, sale.m_iSecondsToNext);
+			LF_Debug.Info(FEATURE, string.Format("outpost %1 goods sale of %2 refused (BUYER_FULL): back in %3 s", outpostId, row.Label(), sale.m_iSecondsToNext));
+			return LF_EOutpostSell.BUYER_FULL;
+		}
+
+		LF_BuyerDemandBook.Restore(row.m_sBuyer, row.m_sGood, purse);
+		// The good first, then the cash (the bars' order): a failed removal has paid nothing yet.
+		int removed = 0;
+		if (!s_bFailRemovalForTests)
+			removed = LF_InventoryUtils.RemoveAmount(seller, good, sale.m_iAccepted);
+
+		if (removed != sale.m_iAccepted)
+		{
+			RollBack(seller, 0, removed, row, before);
+			LF_Debug.Error(FEATURE, string.Format("outpost %1 goods sale: took %2 of %3 of %4, rolled back", outpostId, removed, sale.m_iAccepted, good));
+			Tell(seller, "#LF-OutpostBuyer_Unavailable");
+			return LF_EOutpostSell.NOT_REMOVED;
+		}
+
+		// Crime pays in marked notes where the pack says so, as at the bars' counter (LF_CounterOutlet).
+		// Cash is an item: what does not fit lands at the seller's feet rather than failing the sale.
+		bool marked = LF_LaunderConfig.CrimePaysMarked();
+		int added;
+		if (marked)
+			added = LF_MarkedCash.Add(seller, sale.m_iPayout, REASON_SELL, true);
+		else
+			added = LF_MoneyUtils.AddCash(seller, sale.m_iPayout, REASON_SELL, outpostId, true);
+
+		if (added != sale.m_iPayout)
+		{
+			if (added > 0 && marked)
+				LF_MarkedCash.Take(seller, added, REASON_SELL + "-rollback");
+			else if (added > 0)
+				LF_MoneyUtils.RemoveCash(seller, added, REASON_SELL + "-rollback");
+
+			RollBack(seller, 0, removed, row, before);
+			LF_Debug.Error(FEATURE, string.Format("outpost %1 goods payout failed (%2 of %3, marked %4), good and purse restored", outpostId, added, sale.m_iPayout, marked));
+			Tell(seller, "#LF-OutpostBuyer_Unavailable");
+			return LF_EOutpostSell.UNPAYABLE;
+		}
+
+		sold = sale.m_iAccepted;
+		paid = sale.m_iPayout;
+		LF_Debug.Info(FEATURE, string.Format("outpost %1 bought %2 x %3 for %4 (purse %5/%6)", outpostId, sold, good, paid, purse.m_iRemaining, row.m_iCap));
+		LF_OutpostStanding.OnSale(seller, traderPos);
+		Tell(seller, "#LF-OutpostBuyer_Sold", LF_MoneyFormat.FormatMoney(paid));
+		return LF_EOutpostSell.SOLD;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Puts back a sale that failed after the payout: the cash, the crates taken and the purse.
 	protected static void RollBack(IEntity seller, int cash, int crates, notnull LF_BuyerDemandRow row, LF_BuyerPurse before)
 	{
@@ -216,7 +382,7 @@ class LF_OutpostBuyer
 			LF_MoneyUtils.RemoveCash(seller, cash, REASON_SELL + "-rollback");
 
 		if (crates > 0)
-			LF_InventoryUtils.AddAmount(seller, LF_Contraband.ITEM, crates, true);
+			LF_InventoryUtils.AddAmount(seller, row.m_sGood, crates, true);
 
 		LF_BuyerDemandBook.Restore(row.m_sBuyer, row.m_sGood, before);
 	}
@@ -252,7 +418,14 @@ class LF_OutpostBuyerSellAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return LF_Contraband.CountCarried(user) > 0;
+		if (LF_Contraband.CountCarried(user) > 0)
+			return true;
+
+		IEntity owner = GetOwner();
+		if (!owner)
+			return false;
+
+		return !LF_OutpostBuyer.CarriedGood(user, LF_OutpostStanding.OutpostAt(owner.GetOrigin())).IsEmpty();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -264,6 +437,21 @@ class LF_OutpostBuyerSellAction : ScriptedUserAction
 			return false;
 
 		string outpostId = LF_OutpostStanding.OutpostAt(owner.GetOrigin());
+		LF_BuyerDemandRow goodsRow = LF_OutpostBuyer.GoodsRowFor(outpostId, LF_OutpostBuyer.CarriedGood(user, outpostId));
+		// A crate and a good together: the server picks (the crate on a run, else the good), so the row is neutral.
+		if (goodsRow && LF_Contraband.CountCarried(user) > 0)
+		{
+			outName = WidgetManager.Translate("#LF-OutpostBuyer_SellAny");
+			return true;
+		}
+
+		if (goodsRow)
+		{
+			string goodName = WidgetManager.Translate(LF_ShopManagerComponent.ResolveDisplayName(goodsRow.m_sGood));
+			outName = WidgetManager.Translate("#LF-OutpostBuyer_SellGood", goodName, LF_MoneyFormat.FormatMoney(goodsRow.m_iPrice));
+			return true;
+		}
+
 		int price = LF_OutpostBuyer.PriceAboveFence(LF_OutpostBuyer.FencePrice(), LF_OutpostBuyer.DEFAULT_PREMIUM_PCT);
 		if (!outpostId.IsEmpty())
 			price = LF_OutpostBuyer.RowFor(outpostId).m_iPrice;
@@ -288,6 +476,30 @@ class LF_OutpostBuyerSellAction : ScriptedUserAction
 
 		int sold;
 		int paid;
+		// The crate sells when its hauler is on a run; otherwise a carried good (a carton, no run needed).
+		ResourceName good = LF_OutpostBuyer.CarriedGood(pUserEntity, outpostId);
+		bool crateOnRun = LF_Contraband.CountCarried(pUserEntity) > 0 && LF_Contraband.HasRun(LF_Hideout.CharacterIdOf(pUserEntity));
+		if (!good.IsEmpty() && !crateOnRun)
+		{
+			LF_OutpostBuyer.SellGood(pUserEntity, outpostId, good, pOwnerEntity.GetOrigin(), LF_OutpostStock.TierOf(pUserEntity), System.GetUnixTime(), sold, paid);
+			return;
+		}
+
 		LF_OutpostBuyer.Sell(pUserEntity, outpostId, pOwnerEntity.GetOrigin(), System.GetUnixTime(), sold, paid);
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! World-end reset of LF_OutpostBuyer's statics (LF_StaticReset finds it by reflection).
+class LF_OutpostBuyer_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_OutpostBuyer";
+	}
+
+	override void Apply()
+	{
+		LF_OutpostBuyer.ResetStatics();
 	}
 }

@@ -106,7 +106,10 @@ The barn also gives off **smoke and heat** that police can follow. Some chains n
 1. **Grow:** plant **leaf seeds** (south outpost) on open ground and harvest four **green leaves** per plant.
 2. **Dry:** at a **drying rack** in a hidden clearing, **Load the batch** with 8 green leaves, **hold Work** (6 units) and **Collect** 8 **dried leaves**.
 3. **Roll:** at the **press** in a hideout whose perk is the press, members of the gang that holds the lease load 4 dried leaves, **hold Work** (8 units) and collect one **carton of cigarettes**. Anyone else is turned away.
-4. **Sell** the cartons to the bar buyers. Leaf, green or dried, and cartons are contraband: a police search finds and seizes them.
+4. **Sell** the cartons. Leaf, green or dried, and cartons are contraband: a police search finds and seizes them.
+   * **Bars** (Chotain, Levie, Saint-Philippe; on the map): pick **Sell under the counter** at the barkeeper. $150 to $155 a carton, up to 4 cartons per bar a day.
+   * **Outposts:** pick **Sell Cigarette carton** at the buyer: the south pays $190, the north $175, up to 6 cartons per outpost a day, and no convoy run is needed. The outpost only buys cartons from people it trusts: you need underworld standing tier 2. Until then the buyer turns you away in words.
+   * A full buyer says so and tells you when to come back. On-duty police are turned away.
 
 ## Laundering
 
