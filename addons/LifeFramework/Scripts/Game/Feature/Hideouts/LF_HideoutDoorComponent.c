@@ -98,7 +98,7 @@ class LF_HideoutDoorComponent : ScriptComponent
 	[Attribute("0", UIWidgets.CheckBox, desc: "A hideout an organization can lease at the desk as its base. Any number per map; the first is where contraband starts from.")]
 	protected bool m_bOrganizationHideout;
 
-	[Attribute("0", UIWidgets.ComboBox, desc: "The one perk this base site offers its lessee (#5291). Read only on a door marked as an organization hideout; never saved.", enums: ParamEnumArray.FromEnum(LF_EHideoutPerk))]
+	[Attribute("0", UIWidgets.ComboBox, desc: "The one perk this site offers its holder (#5291). On an organization hideout the lessee has it; on any other door (a contested site, #5322) whoever holds the site by capture has it. Never saved.", enums: ParamEnumArray.FromEnum(LF_EHideoutPerk))]
 	protected LF_EHideoutPerk m_ePerk;
 
 	//! Name of the owning organization: written by the server (LF_Hideout.PushLock), read by clients.
@@ -113,7 +113,7 @@ class LF_HideoutDoorComponent : ScriptComponent
 		if (m_bOrganizationHideout)
 			LF_Hideout.MarkBaseDoor(GetHideoutId(), owner, m_ePerk);
 		else if (m_ePerk != LF_EHideoutPerk.NONE)
-			LF_Debug.Warn("Hideout", string.Format("perk %1 on hideout %2 ignored: the door is not an organization hideout", typename.EnumToString(LF_EHideoutPerk, m_ePerk), GetHideoutId()));
+			LF_Hideout.MarkPerkDoor(GetHideoutId(), owner, m_ePerk);	// #5322: a contested site's perk, held by capture
 	}
 
 	//------------------------------------------------------------------------------------------------

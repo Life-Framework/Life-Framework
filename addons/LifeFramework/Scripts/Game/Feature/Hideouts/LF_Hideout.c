@@ -182,6 +182,11 @@ class LF_Hideout
 	//! world can place any number of base sites. The first of them is still "primary" above.
 	static const string PLACE_KIND_BASE_DOOR = "HideoutBaseDoor";
 
+	//! LF_Places kind of a door that offers a perk but is no base site (#5322): a contested site the
+	//! map maker gives a perk to. Nobody leases it at the desk or a board; whoever holds it by capture
+	//! (LF_Hideout.HandOver) has the perk.
+	static const string PLACE_KIND_PERK_DOOR = "HideoutPerkDoor";
+
 	//! Base leases one organization may hold at once (#5291, decision D4: two hideouts per gang). A third
 	//! is refused. Captured sites (#2816) never count against it.
 	static const int MAX_BASE_LEASES = 2;	// lf-fixed: D4 design rule, not a balance knob
@@ -331,15 +336,53 @@ class LF_Hideout
 		LF_Places.Claim(PLACE_KIND_ORG_HIDEOUT, PLACE_ID_ORG_HIDEOUT, door);
 		LF_HideoutState state = Ensure(hideoutId);
 		state.m_ePerk = perk;
+		WatchRelay(perk);
 		LF_Debug.Log("Hideout", string.Format("base site hideout=%1 perk=%2", hideoutId, typename.EnumToString(LF_EHideoutPerk, perk)));
 		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The perk a base site offers (#5291): NONE when no door marks the site as a base in LF_Places.
+	//! Marks a door that is no base site as offering a perk (#5322): a contested site won only by
+	//! capture. It never joins BaseSiteIds, so the desk and the lease boards never offer it; the
+	//! organization that captures it (HandOver) holds the perk until the site is lost.
+	//! \return true when the door now carries the site's perk.
+	static bool MarkPerkDoor(string hideoutId, IEntity door, LF_EHideoutPerk perk)
+	{
+		if (hideoutId.IsEmpty() || !door || perk == LF_EHideoutPerk.NONE)
+		{
+			LF_Debug.Error("Hideout", "perk door refused: missing hideout, entity or perk");
+			return false;
+		}
+
+		if (!LF_Places.Register(PLACE_KIND_PERK_DOOR, hideoutId, door))
+			return false;
+
+		LF_HideoutState state = Ensure(hideoutId);
+		state.m_ePerk = perk;
+		WatchRelay(perk);
+		LF_Debug.Log("Hideout", string.Format("perk site hideout=%1 perk=%2 (held by capture only)", hideoutId, typename.EnumToString(LF_EHideoutPerk, perk)));
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A relay door is on the map (#5322): the relay listens to lease and capture events from world
+	//! start, not from the first radio tuned this boot, so a capture before any tune still refreshes
+	//! the members' radios already on the band.
+	protected static void WatchRelay(LF_EHideoutPerk perk)
+	{
+		if (perk == LF_EHideoutPerk.RADIO_RELAY && Replication.IsServer())
+			LF_GangRadioRelay.Watch();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The perk a site offers (#5291): NONE when no door marks the site as a base or as a perk site
+	//! (MarkPerkDoor) in LF_Places.
 	static LF_EHideoutPerk PerkOf(string hideoutId)
 	{
-		if (hideoutId.IsEmpty() || !LF_Places.Find(PLACE_KIND_BASE_DOOR, hideoutId))
+		if (hideoutId.IsEmpty())
+			return LF_EHideoutPerk.NONE;
+
+		if (!LF_Places.Find(PLACE_KIND_BASE_DOOR, hideoutId) && !LF_Places.Find(PLACE_KIND_PERK_DOOR, hideoutId))
 			return LF_EHideoutPerk.NONE;
 
 		LF_HideoutState state = Find(hideoutId);
