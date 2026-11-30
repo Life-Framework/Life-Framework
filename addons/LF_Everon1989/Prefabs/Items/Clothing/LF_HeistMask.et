@@ -1,0 +1,20 @@
+GameEntity : "{BCCB7D5AB38BB3A7}Prefabs/Characters/HeadGear/Hat_Knitted_01/Hat_Knitted_01_base.et" {
+ ID "5112706CD4157AC7"
+ components {
+  MeshObject "{5112706CD4157AE0}" {
+   Object "{1AF326B395B701C3}Assets/Characters/HeadGear/HeistMask/HeistMask_item.xob"
+  }
+  SCR_HeadgearInventoryItemComponent "{5244E4431E28A759}" {
+   Attributes SCR_ItemAttributeCollection "{5244E4431DA56D64}" {
+    ItemDisplayName UIInfo "{5244E443130B31B9}" {
+     Name "#LF-HeistMask_Name"
+     Description "#LF-HeistMask_Description"
+    }
+   }
+  }
+  BaseLoadoutClothComponent "{5112706CD4157AF8}" {
+   WornModel "{EE80C1FDA01E3480}Assets/Characters/HeadGear/HeistMask/HeistMask.xob"
+   ItemModel "{1AF326B395B701C3}Assets/Characters/HeadGear/HeistMask/HeistMask_item.xob"
+  }
+ }
+}
