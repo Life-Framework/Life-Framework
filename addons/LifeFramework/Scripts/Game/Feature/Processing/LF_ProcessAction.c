@@ -114,7 +114,8 @@ class LF_ProcessAction : ScriptedUserAction
 		array<ref LF_ProcessingInput> inputs = ScaleInputs(m_aProcessingInputs, batches);
 		array<ref LF_ProcessingOutput> outputs = ScaleOutputs(m_aProcessingOutputs, batches);
 
-		// Every input is verified and removed together, or none is.
+		// Every input is verified and removed together, or none is. A chain sack of an input opens first (#5397).
+		OpenSacksFor(inventoryManager, inputs);
 		if (!TryConsumeInputs(inventoryManager, inputs))
 			return;
 
@@ -345,10 +346,26 @@ class LF_ProcessAction : ScriptedUserAction
 				continue;
 			}
 
-			held.Insert(LF_InventoryUtils.GetAmount(inventoryManager, input.m_InputPrefab));
+			// A chain sack of the input (#5397) counts as its pieces; OpenSacksFor opens it before the inputs go.
+			held.Insert(LF_InventoryUtils.GetAmount(inventoryManager, input.m_InputPrefab) + LF_HaulSack.SackUnits(inventoryManager, input.m_InputPrefab));
 		}
 
 		return held;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: opens the chain sacks in p inventoryManager that the (scaled) p inputs need into loose pieces, so
+	//! TryConsumeInputs takes them as it takes any piece (#5397). Opens no more sacks than the batch needs.
+	static void OpenSacksFor(InventoryStorageManagerComponent inventoryManager, array<ref LF_ProcessingInput> inputs)
+	{
+		if (!inputs)
+			return;
+
+		foreach (LF_ProcessingInput input : inputs)
+		{
+			if (input)
+				LF_HaulSack.OpenFor(inventoryManager, input.m_InputPrefab, input.m_iInputAmount);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------

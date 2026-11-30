@@ -89,11 +89,12 @@ class LF_TraderSale
 			if (!InReach(seller.GetOrigin(), traderOwner.GetOrigin()))
 				return Refuse(seller, LF_ETraderSale.OUT_OF_REACH, "seller is out of reach of the trader");
 
-			if (!inventory.Contains(item))
+			if (!inventory.Contains(item) && LF_ShoulderCarry.Carried(seller) != item)
 				return Refuse(seller, LF_ETraderSale.NOT_CARRIED, "item is not in the seller inventory");
 		}
 
-		ResourceName itemPrefab = LF_Utils.GetPrefabName(item);
+		// A chain sack (#5397) sells as its pieces at the piece's own price: one price owner, a sack is its pieces' worth.
+		ResourceName itemPrefab = LF_HaulSack.GoodOf(item);
 		int unitValue = LF_TraderManagerComponent.GetUnitValue(trader.m_aTradableItems, itemPrefab);
 		if (unitValue <= 0)
 			return Refuse(seller, LF_ETraderSale.NOT_BOUGHT, "the trader does not buy " + itemPrefab);
@@ -105,7 +106,7 @@ class LF_TraderSale
 		// output. Ported from rekterakathom/EveronLife (MIT), commit
 		// 482b74a5a7e39e999d129b0657253696b9b8be15. This trader pays cash rather
 		// than spawning a barter prefab; the count is the same rule.
-		int stackUnits = LF_ShopRules.StackTradeOutputCount(GetItemQuantity(item));
+		int stackUnits = LF_ShopRules.StackTradeOutputCount(LF_HaulSack.UnitsOf(item));
 		int outputUnits = stackUnits;
 		if (maxUnits > 0)
 			outputUnits = LF_Utils.MinInt(stackUnits, maxUnits);
@@ -277,6 +278,19 @@ class LF_TraderSale
 	//! shrinks by `accepted`. \return false when the item could not be reduced.
 	protected static bool TakeUnits(SCR_InventoryStorageManagerComponent inventory, IEntity item, int accepted, int total)
 	{
+		// A sack sold in part (a "Sell 1" row, a premium purse that takes 6 of 10) opens: the rest stays with the
+		// seller as loose pieces (#5397).
+		if (LF_HaulSack.IsSack(item))
+		{
+			ResourceName content = LF_HaulSack.ContentOf(item);
+			if (!inventory.TryDeleteItem(item))
+				return false;
+
+			if (accepted < total)
+				LF_InventoryUtils.AddAmount(inventory, content, total - accepted, true);
+			return true;
+		}
+
 		if (accepted >= total)
 			return inventory.TryDeleteItem(item);
 
@@ -350,6 +364,11 @@ class LF_TraderSale
 		if (inventory)
 			inventory.GetItems(found);
 
+		// The shoulder load (a chain sack, #5397) rides the hand-carry storage; count it whether or not GetItems lists it.
+		IEntity shoulder = LF_ShoulderCarry.Carried(seller);
+		if (shoulder)
+			found.Insert(shoulder);
+
 		// GetItems can list one entity twice (seen on the island: a juice stack counted double), which
 		// doubled the "Sell all" quote; each entity counts once.
 		array<IEntity> items = {};
@@ -409,7 +428,7 @@ class LF_TraderSale
 		array<IEntity> wanted = {};
 		foreach (IEntity item : CarriedItems(seller))
 		{
-			if (item && LF_TraderManagerComponent.GetUnitValue(trader.m_aTradableItems, LF_Utils.GetPrefabName(item)) > 0)
+			if (item && LF_TraderManagerComponent.GetUnitValue(trader.m_aTradableItems, LF_HaulSack.GoodOf(item)) > 0)
 				wanted.Insert(item);
 		}
 

@@ -1,6 +1,17 @@
 GenericEntity : "{F36375B16DB07ABD}Prefabs/Resources/Mining/MinableOre.et" {
  ID "43C69E556F8579D3"
  components {
+  ActionsManagerComponent "{8E616E7A8F35E3F6}" {
+   additionalActions + {
+    LF_SackFillAction "{399C9FD191E7B0A4}" {
+     ParentContextList {
+      "LF_SackFill"
+     }
+     "Sort Priority" 10
+     m_SackPrefab "{19A40E357E849E1E}Prefabs/Items/Haul/LF_CoalSack.et"
+    }
+   }
+  }
   LF_OreNodeComponent "{A8F5AC7296FF2BF9}" {
    m_sNodeId "coal"
   }

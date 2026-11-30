@@ -42,6 +42,13 @@ Vehicle : "{A2E23CB8DDCFE82E}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transpor
      }
      "Sort Priority" 15
     }
+    LF_VehicleUnloadAction "{5A2653686AE3A45F}" {
+     ParentContextList {
+      "door_l01"
+      "door_r01"
+     }
+     "Sort Priority" 16
+    }
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
       "default"

@@ -41,6 +41,12 @@ Vehicle : "{988A61BA68420AFE}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_base.et" {
      }
      "Sort Priority" 15
     }
+    LF_VehicleUnloadAction "{9B96449A9F2B85DF}" {
+     ParentContextList {
+      "door_rear_hole"
+     }
+     "Sort Priority" 16
+    }
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
       "default"
