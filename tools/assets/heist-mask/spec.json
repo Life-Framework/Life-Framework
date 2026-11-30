@@ -4,7 +4,7 @@
   "kind": "clothing",
   "route": "c",
   "roadmap": "#5225",
-  "concept": "A 1989 gray-skinned rubber face mask with eye holes and a mouth slit: the plain, forgettable face a crew buys from the south outpost for a job. Not a costume piece and nothing from a film: a flat novelty-shop latex face with painted brows, forehead creases and nose folds. It is cut from the base body head by model.py (the same method as the doll mask, which fits Bohemia's head to the millimetre where a generated mesh would not) and worn through the vanilla knitted hat prefab, so it takes the Hat slot, the pickup and equip actions and the sounds of a hat.",
+  "concept": "A 1989 charcoal-black rubber face mask with eye holes and a mouth slit: the plain, forgettable face a crew buys from the south outpost for a job. Not a costume piece and nothing from a film: a flat novelty-shop latex face with painted brows, forehead creases and nose folds. It is cut from the base body head by model.py (the same method as the doll mask, which fits Bohemia's head to the millimetre where a generated mesh would not) and worn through the vanilla knitted hat prefab, so it takes the Hat slot, the pickup and equip actions and the sounds of a hat.",
   "base": "{BCCB7D5AB38BB3A7}Prefabs/Characters/HeadGear/Hat_Knitted_01/Hat_Knitted_01_base.et",
   "slot": "Hat",
   "hide": null,
