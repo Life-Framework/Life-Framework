@@ -8,7 +8,7 @@
   "kinds": [
     "StillBarn"
   ],
-  "rows": 20,
+  "rows": 22,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
