@@ -23,6 +23,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { scratchDir } from "../tools/lib/scratch.mjs";
 import { fileURLToPath } from "node:url";
 import { loadWorld } from "./layers.mjs";
 import { boundsGapVerdict, layerEntityPrefabs } from "../tools/lib/layer-prefabs.mjs";
@@ -673,17 +674,45 @@ export function islandCircle(records) {
 
 // One `clutter <x> <z> <r>` input line per place dossier (docs/everon/places/<slug>/dossier.json): the road-clutter sweep
 // (LF_PlacementAudit.ClutterLines, place-runtime.mjs) covers every town and site the pack furnishes, not the whole island.
+// An umbrella dossier (`sites` array, as docs/everon/places/prison-break/ has: a 5000 m overview of six pull-offs, each with
+// its own dossier in a sub-folder) is not a place: its radius reaches across the island, and #5486 made the sweep flag a
+// vanilla bin 4.5 km from the jail. The umbrella is skipped and each of its site dossiers is swept on its own.
 export function placeClutterLines(root = ROOT) {
   const dir = join(root, "docs", "everon", "places");
   if (!existsSync(dir)) return [];
   const lines = [];
+  const add = (d) => {
+    const at = d?.place;
+    if (!at || !Number.isFinite(at.x) || !Number.isFinite(at.z) || !Number.isFinite(d.radius)) return;
+    lines.push(`clutter ${Math.round(at.x)} ${Math.round(at.z)} ${Math.round(d.radius)}`);
+  };
   for (const slug of readdirSync(dir).sort()) {
     const d = readJson(join(dir, slug, "dossier.json"), null);
-    const at = d?.place;
-    if (!at || !Number.isFinite(at.x) || !Number.isFinite(at.z) || !Number.isFinite(d.radius)) continue;
-    lines.push(`clutter ${Math.round(at.x)} ${Math.round(at.z)} ${Math.round(d.radius)}`);
+    if (!Array.isArray(d?.sites)) {
+      add(d);
+      continue;
+    }
+    for (const s of d.sites) {
+      if (typeof s?.id === "string" && /^[\w-]+$/.test(s.id)) add(readJson(join(dir, slug, s.id, "dossier.json"), null));
+    }
   }
   return lines;
+}
+
+// red-proof: 2026-11-30 with the `sites` branch removed the selftest printed "FAILED placeClutterLines swept an umbrella dossier's 5000 m circle"; restored, OK.
+function clutterSweepSelftest(fail) {
+  const root = scratchDir("lf-clutter-sweep-");
+  const put = (rel, obj) => {
+    mkdirSync(dirname(join(root, rel)), { recursive: true });
+    writeFileSync(join(root, rel), JSON.stringify(obj));
+  };
+  const place = (slug, x, z) => ({ slug, x, z });
+  put("docs/everon/places/town/dossier.json", { place: place("town", 100, 200), radius: 150 });
+  put("docs/everon/places/umbrella/dossier.json", { place: place("umbrella", 4556, 10751), radius: 5000, sites: [{ id: "site-a" }, { id: "../escape" }] });
+  put("docs/everon/places/umbrella/site-a/dossier.json", { place: place("site-a", 5216, 12120), radius: 100 });
+  const got = placeClutterLines(root);
+  const want = ["clutter 5216 12120 100", "clutter 100 200 150"].sort().join("|");
+  if (got.slice().sort().join("|") !== want) fail(`placeClutterLines swept an umbrella dossier's 5000 m circle or lost a site: ${JSON.stringify(got)}`);
 }
 
 export function auditTestArgs({ local = false, grid = false, island = false, preferLocal = false } = {}) {
@@ -1102,6 +1131,7 @@ shelf shop/Water@0 ${row({ c: [70.1, 1.15, 0], h: [0.15, 0.15, 0.15], on: "Count
   gridSelftest(fail);
   islandSelftest(fail);
   noOutputSelftest(fail);
+  clutterSweepSelftest(fail);
   if (!process.exitCode) console.log("place-audit selftest: OK");
   return process.exitCode ?? 0;
 }
