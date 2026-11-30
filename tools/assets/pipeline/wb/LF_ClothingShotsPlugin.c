@@ -426,6 +426,21 @@ class LF_ClothingShotsPlugin : WorldEditorPlugin
 		if (worn && loadout && loadout.GetAreaType())
 			on = worn.GetClothFromArea(loadout.GetAreaType().Type()) == cloth;
 
+		// A one-piece coverall (hides the legs) will not go on over trousers: take the trousers off and equip again,
+		// as the prison booking strips the body before it dresses it.
+		if (!on && worn && loadout && loadout.GetAreaType())
+		{
+			IEntity trousers = worn.GetClothFromArea(LoadoutPantsArea);
+			if (trousers && trousers != cloth)
+			{
+				SCR_EntityHelper.DeleteEntityAndChildren(trousers);
+				Hold(500);
+				inv.EquipCloth(cloth);
+				Hold(2000);
+				on = worn.GetClothFromArea(loadout.GetAreaType().Type()) == cloth;
+			}
+		}
+
 		if (!on)
 		{
 			Fail(string.Format("not_worn %1 slot=%2", prefab, area));

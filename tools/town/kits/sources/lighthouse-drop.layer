@@ -4,7 +4,7 @@
 GenericEntity Drop_Pallet : "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et" {
  coords 0 0 0
 }
-GenericEntity Drop_Board : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+GenericEntity Drop_Board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
  coords 2.2 0 0.4
  angleY 180
 }
