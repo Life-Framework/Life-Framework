@@ -19,7 +19,7 @@ import { ROOT, arrive, clientBox, newestLog, parseState, sessionDir, sessionPath
 //                into the hideout stash (the stash's content).
 //   5. restart   `session restart` (SHUTDOWN save, a fresh boot, the clients rejoin). After it: the third plant is still on the
 //                client's mirror, the rack logs `restored`, the stash still holds the apple.
-//   6. dry       six work presses at the rack and a collect: eight dried leaves.
+//   6. dry       the rack dries on its own (#5519, 30 min): the harness skips the chain clock, then a collect: eight dried leaves.
 //   7. press     client 2 is not in the gang: the press refuses it. Client 1 invites it, it joins, and rolls a carton at the
 //                press (dried leaf from `itemgive`). Client 1 rolls one from the rack's dried leaf.
 //   8. sell      client 1 sells the carton to Marguerite (the south outpost, standing tier 2): the server logs the sale, cash rises.
@@ -35,7 +35,7 @@ const STATION = "LF_ChainStationAction";
 const ROLE = "LF_PlayerRoleAction";
 const DRIED = "{9A2D7F4E1B65C380}Prefabs/Items/Contraband/LF_TobaccoLeafDried.et";
 const CROP = "tobacco_leaf";
-const DRY_WORK = 6; // LF_Chain_Tobacco_Everon1989.conf step dry m_iWork
+const DRY_SECONDS = 1800; // LF_Chain_Tobacco_Everon1989.conf step dry m_iCureSeconds (#5519)
 const PRESS_WORK = 8; // step press m_iWork
 const RACK_SAVED = true; // #5529: racks and the press save under name: + their entity name (PR #5537)
 const STASH_BOUND = true; // #5528: the still barn stash binds to still_barn (PR #5537, #5534)
@@ -249,14 +249,16 @@ async function main(args) {
   else console.log(`  GAP  #5528: stash ${stashBefore} -> ${stashAfter} across the restart (${stashHeld ? "held" : "not held or never filled"}); not counted`);
 
   // ----- 6. dry the leaf at the rack
-  console.log("6. dry: six work presses at the rack, then collect the dried leaf");
+  console.log("6. dry: the chain clock skips the 30 minute cure, then collect the dried leaf");
   if (rackBack) {
     stand(1, RACK, "s2");
     const dryFrom = serverLog().length;
-    for (let i = 0; i < DRY_WORK; i++) use(1, STATION, RACK, 1700);
+    const skipped = on(1, { verb: "chainclock", words: ["skip", String(DRY_SECONDS)] }, 10000);
+    beat(skipped.status === "ok", `the chain clock skipped the cure (${skipped.detail})`);
+    wait(1500);
     const dried = use(1, STATION, RACK, 2500);
     const dryLog = serverLog().slice(dryFrom);
-    beat(/station +\S* ?ready/.test(dryLog) && /collected by/.test(dryLog) && dried.status === "ok", "six work presses made the rack ready and the dried leaf was collected");
+    beat(/station +\S* ?ready/.test(dryLog) && /collected by/.test(dryLog) && dried.status === "ok", "the cure made the rack ready with no work and the dried leaf was collected");
   } else {
     console.log("  the rack's load was lost in the restart (#5529): eight dried leaves are handed over with itemgive so the press and sale beats still run");
     give(1, DRIED, 8);
