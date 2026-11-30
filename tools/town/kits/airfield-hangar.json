@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kit": "airfield-hangar",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/sources/airfield-hangar.layer",
+    "group": "AirfieldHangar_*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -0.9,
+        7.8
+      ],
+      "max": [
+        0.4,
+        9
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "airfield-hangar-sales-table",
+      "name": "AirfieldHangar_SalesTable",
+      "prefab": "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-dealer-chair",
+      "name": "AirfieldHangar_DealerChair",
+      "prefab": "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -0.9,
+        0,
+        7.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-dealer",
+      "name": "AirfieldHangar_Dealer",
+      "prefab": "{6C15AD6764DB04FB}Prefabs/Characters/Airfield/LF_Npc_HeliDealer.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        0.4,
+        0,
+        7.8
+      ],
+      "yaw": 0,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

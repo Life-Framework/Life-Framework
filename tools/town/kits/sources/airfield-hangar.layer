@@ -1,0 +1,13 @@
+// Kit source for the airfield hangar dealer (#5294): Walter Vance behind a plain sales table with his chair, lifted from the
+// airfield-kit and slice-5292 grid cells. The frame is the hangar's own (extract with `--origin 0,0,0`). The fit anchors on the
+// hangar's centre, deep inside, so the rows sit 9 m toward the doors (+z) to stand in the open mouth: the dealer's side toward the
+// back wall, the customer's side toward the doors. No world coordinates.
+GenericEntity AirfieldHangar_SalesTable : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 0 0 9.0
+}
+GenericEntity AirfieldHangar_DealerChair : "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et" {
+ coords -0.9 0 7.8
+}
+SCR_ChimeraCharacter AirfieldHangar_Dealer : "{6C15AD6764DB04FB}Prefabs/Characters/Airfield/LF_Npc_HeliDealer.et" {
+ coords 0.4 0 7.8
+}

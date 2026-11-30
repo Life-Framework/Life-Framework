@@ -17,6 +17,13 @@
         "b01 is the control tower of the vanilla airport (ControlTower_01, type airport, 319.6 m2, enterable): the flight school is the one civic use of the field, so the tower is the school",
         "the tower stands on the apron's east edge 20 m from the survey centre, 39 m from the hangar, with its doors facing east"
       ]
+    },
+    "hangar": {
+      "building": "b02",
+      "why": [
+        "b02 is the vanilla airport hangar (Hangar_01, type airport, 1700 m2, open-fronted to the west): the helicopter dealer sells from inside its mouth, so the hangar is the dealership",
+        "the hangar stands 39 m south-east of the control tower; the hangar pad on the apron in front of it is the next card (slot apron)"
+      ]
     }
   }
 }
