@@ -7,8 +7,8 @@
 [LF_TestInfo(LF_TestTier.WORLD, pack: true)]
 class LF_Test_EveronActivities : LF_Test
 {
-	//! The one row that is a first step, not a job: founding a crew pays nothing (#5119).
-	static const string NO_WAGE_ID = "crew";
+	//! The rows that are a first step or a cost, not a job: founding a crew pays nothing (#5119); the barn lease and the pilot license cost money (#5241).
+	static const string NO_WAGE_IDS = "crew,barnlease,pilotlicense";
 
 	override string GetName()
 	{
@@ -36,7 +36,7 @@ class LF_Test_EveronActivities : LF_Test
 			ids += def.m_sId;
 			ctx.EqualStr(string.Empty, LF_ActivityConfig.Problem(def), "the activity stands: " + def.m_sId);
 			// Every row that earns says what it pays; the one first step that is no job (crew) pays 0 and says so (#5119).
-			if (def.m_sId == NO_WAGE_ID)
+			if (NO_WAGE_IDS.IndexOf(def.m_sId) != -1)
 				ctx.Equal(0, def.m_iPayPerHour, "the first step that is no job pays nothing: " + def.m_sId);
 			else
 				ctx.True(def.m_iPayPerHour > 0, "the activity says what it pays: " + def.m_sId);
@@ -58,7 +58,7 @@ class LF_Test_EveronActivities : LF_Test
 			}
 		}
 
-		ctx.EqualStr("mining,postal,lumber,fishing,apples,police,medic,crew,truckcheck,perkpick,rumor", ids, "the pack lists its seven activities in order, then the four island starters (#4709)");
+		ctx.EqualStr("mining,postal,lumber,fishing,apples,police,medic,crew,truckcheck,perkpick,rumor,crewjob,barnlease,southoutpost,pilotlicense", ids, "the pack lists its seven activities in order, the four island starters (#4709), then the four rows past hour 10 (#5241)");
 
 		LF_ActivityDef mining = config.Find("mining");
 		ctx.NotNull(mining, "mining is listed");
