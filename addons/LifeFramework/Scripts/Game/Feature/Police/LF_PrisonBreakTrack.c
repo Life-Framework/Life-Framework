@@ -248,14 +248,15 @@ class LF_PrisonBreakTrack
 			return REFUSE_TOO_FAR;
 		}
 
-		return TakeBack(officerUid, onDuty, prisonerUid, LF_Restraint.IsRestrained(prisoner), prisoner);
+		return TakeBack(officerUid, onDuty, prisonerUid, LF_Restraint.IsRestrained(prisoner), prisoner, officer);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: an on-duty officer takes a restrained escapee back to the cell (LF_Jail.Recapture adds
-	//! the escape term). Records `retaken` by the officer and removes the mark.
+	//! the escape term). Records `retaken` by the officer and removes the mark. The cuffs come off in the
+	//! cell and go back to the officer's inventory (0.4.0: they were lost, and the escapee stayed cuffed).
 	//! \return "" on success, else the refusal code (logged).
-	static string TakeBack(string officerUid, bool officerOnDuty, string prisonerUid, bool restrained, IEntity body = null)
+	static string TakeBack(string officerUid, bool officerOnDuty, string prisonerUid, bool restrained, IEntity body = null, IEntity officer = null)
 	{
 		string refusal;
 		if (!officerOnDuty || officerUid.IsEmpty())
@@ -273,6 +274,7 @@ class LF_PrisonBreakTrack
 			return refusal;
 		}
 
+		LF_Restraint.OnJailed(prisonerUid, officerUid, body, officer);
 		RecordOutcome(prisonerUid, OUTCOME_RETAKEN, officerUid);
 		DropMark(prisonerUid);
 		RefreshBodies();
