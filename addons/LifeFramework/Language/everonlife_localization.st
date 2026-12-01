@@ -18185,6 +18185,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "The week's top five workers at this site by the trade XP they earned here. Read the board to see where you stand."
      Comment "Sign card for the posted shift board, What section (polish of #4713)."
     }
+    CustomStringTableItem "{EED828C81352FFEA}" {
+     Id "LF-Sign_SupplyBoard_How"
+     Target_en_us "Hauling level 15. Take a crate at the depot and hand it in at a posted drop. A run you finished today is grayed out."
+     Comment "How line of the supply board card."
+    }
+    CustomStringTableItem "{86364FDCED788D0E}" {
+     Id "LF-Sign_SupplyBoard_Title"
+     Target_en_us "Supply Board"
+     Comment "Title of the supply board."
+    }
+    CustomStringTableItem "{999C5BD3DDA5F2D1}" {
+     Id "LF-Sign_SupplyBoard_What"
+     Target_en_us "Three supply runs are posted each day, the same for every hauler."
+     Comment "What line of the supply board card."
+    }
     CustomStringTableItem "{B71E5C09A4D23F68}" {
      Id "LF-Sign_TaxiStand_Next"
      Target_en_us "Take taxi work here, then drive each fare where it wants to go."
@@ -18840,6 +18855,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "You still carry goods you have not paid for. Go back to the store and pay within %1 minute(s), or it counts as shoplifting."
      Comment "Toast at spawn: unpaid store goods came back after a restart or a logout (#479). %1 = minutes left."
     }
+    CustomStringTableItem "{F3787FDE5D3C6CE4}" {
+     Id "LF-SupplyBoard_DoneToday"
+     Target_en_us "Done today. Back tomorrow."
+     Comment "Supply board row: this run was already handed in today; shown in place of the pay."
+    }
+    CustomStringTableItem "{8864A214952C969F}" {
+     Id "LF-SupplyBoard_None"
+     Target_en_us "No runs posted today"
+     Comment "Supply board row when no drop spot stands, so no run is on offer."
+    }
+    CustomStringTableItem "{5CB6692D3A947CB0}" {
+     Id "LF-SupplyBoard_Read"
+     Target_en_us "Read the supply board"
+     Comment "Action row on the supply board: refresh today's three runs on its face."
+    }
     CustomStringTableItem "{5299A0C000000002}" {
      Id "LF-SupplyRun_Deliver"
      Target_en_us "Hand in the supply crate"
@@ -18874,6 +18904,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-SupplyRun_RefuseNoCrate"
      Target_en_us "You have no supply crate to hand in. Carry one from the depot."
      Comment "Supply run refusal at a drop spot: no crate on the shoulder or in a trunk at the spot."
+    }
+    CustomStringTableItem "{7D43A492BB38317B}" {
+     Id "LF-SupplyRun_RefuseNotToday"
+     Target_en_us "That drop is not on today's supply board. Read the board for today's three runs."
+     Comment "Supply run refusal at a drop spot: the site is not one of the day's three runs. The crate stays with the hauler."
     }
     CustomStringTableItem "{5299A0C000000009}" {
      Id "LF-SupplyRun_RefuseServed"
