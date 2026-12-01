@@ -345,6 +345,22 @@ class LF_JailBreak
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Harness `prisonbreak reset`: the cooldown after the last blown cells is forgotten, a pending
+	//! reseal is cancelled and any door still open is locked now. The placed cell's offer ids stay.
+	static void ClearForSession()
+	{
+		s_iLastBreakAt = 0;
+		if (GetGame() && GetGame().GetCallqueue())
+		{
+			GetGame().GetCallqueue().Remove(ResealOuter);
+			GetGame().GetCallqueue().Remove(ResealCell);
+		}
+
+		ResealOuter();
+		ResealCell();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
 		s_iLastBreakAt = 0;

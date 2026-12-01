@@ -186,7 +186,9 @@ class LF_PlacementAudit
 			// A surface above this entity's own top is a shelf board over it (goods on a gondola), not
 			// what it stands on (#1143): the trace goes on below it.
 			bool overhead = hit && hitY > top + 0.02;
-			if (hit && (IsOwnPart(self, hit) || ChimeraCharacter.Cast(hit) || above || overhead))
+			// A reserve cash box is laid at run time by a slot marker on a rack (LF_ReserveCashBoxSlot): goods on
+			// the rack, never what the rack stands on.
+			if (hit && (IsOwnPart(self, hit) || ChimeraCharacter.Cast(hit) || above || overhead || LF_ReserveCashBox.IsBox(hit)))
 			{
 				fromY = hitY - 0.02;
 				continue;
@@ -215,7 +217,7 @@ class LF_PlacementAudit
 
 	protected static bool CollectColumn(IEntity other)
 	{
-		if (!other || IsOwnPart(s_ColumnSelf, other) || ChimeraCharacter.Cast(other))
+		if (!other || IsOwnPart(s_ColumnSelf, other) || ChimeraCharacter.Cast(other) || LF_ReserveCashBox.IsBox(other))
 			return true;
 
 		typename type = other.Type();
