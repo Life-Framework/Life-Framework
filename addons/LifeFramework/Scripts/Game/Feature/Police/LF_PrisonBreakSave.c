@@ -513,6 +513,16 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 		s_aE2ESeedPrisoners = prisoners;
 	}
 
+	protected static ref array<ref LF_PrisonBreakBarRow> s_aE2EBarSeeds;
+
+	//------------------------------------------------------------------------------------------------
+	//! wt e2e pass 1 only: bars the shutdown save writes beside the session's own, so a later test of
+	//! pass 1 that resets the break statics cannot drop them before the save (#5651).
+	static void SeedBarsForE2E(array<ref LF_PrisonBreakBarRow> bars)
+	{
+		s_aE2EBarSeeds = bars;
+	}
+
 	//------------------------------------------------------------------------------------------------
 	protected static bool IsShutdownSave()
 	{
@@ -563,6 +573,16 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 		}
 #endif
 		array<ref LF_PrisonBreakBarRow> bars = LF_PrisonBreakEvent.ExportBars(now);
+#ifdef LF_E2E_HOST_STOP
+		if (s_aE2EBarSeeds && IsShutdownSave())
+		{
+			foreach (LF_PrisonBreakBarRow seed : s_aE2EBarSeeds)
+			{
+				if (seed && seed.m_iUntil > now)
+					bars.Insert(seed);
+			}
+		}
+#endif
 		context.WriteValue("rows", rows);
 		context.WriteValue("prisoners", prisoners);
 		context.WriteValue("bars", bars);
