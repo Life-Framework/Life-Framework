@@ -95,6 +95,7 @@ class LF_GangRadio
 
 		s_Bands = new LF_GangRadioBands(config.m_iMinKHz, config.m_iMaxKHz, config.m_iStepKHz, reserved);
 		WatchEmptiedOrganizations();
+		LF_GangRadioTurf.Watch();
 		return s_Bands;
 	}
 
