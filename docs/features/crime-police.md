@@ -139,6 +139,18 @@
   after a restart has no home and opens anywhere. The vault spawning the four boxes is RV-5. Logs
   `[LFDebug:Reserve]`. Test `LF_Test_ReserveCashBoxCarry`.
 
+### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
+- 🔧 The rota papers. The quartermaster's "Ask about the depot rota ($1,500)" row (`LF_ReserveRotaBuyAction`) shows
+  only at the outpost the pack's `LF_ReserveRotaConfig` names (`north` in `LF_ReserveRota_Everon1989.conf`). The
+  server decides: the outpost's officer refusal, civilians only, a gang, underworld tier 3 (`#LF-OutpostStock_NotKnown`
+  below it), then $1,500 cash (refunded on a short purse). The gang then holds papers for 7 real days (expired from the
+  start of day 8); asking again while they are valid shows them again for nothing (`HELD`). The first papers install
+  the rota check on `LF_ReserveJob`, which then passes its rota gate for that gang only.
+- 🔧 The papers are a paper sheet of UI kit parts (`LF_ReserveRotaSheet`): the guard shifts and the days left, sent by
+  the server over the reader's player controller (`RpcDo_LF_ReserveRota`); the client never reads the shifts from
+  its own config. `GetAll`/`Apply` are RV-12's save seam; papers do not survive a restart yet. RV-9's guards read
+  `LF_ReserveRota.Config().m_aShifts`. Test `LF_Test_ReserveRotaPapers`.
+
 ### `LF_ReserveGuards` — `Feature/Crime/LF_ReserveGuards*.c` (#5705, 0.5.0 RV-9, D14)
 - 🔧 The depot's guards stand their posts on the shift table the rota shows. A post is a placed marker
   (`LF_ReserveGuardPost.et`, `LF_ReserveGuardPostComponent`, a slot number 1..N); every 2 s on the server each post

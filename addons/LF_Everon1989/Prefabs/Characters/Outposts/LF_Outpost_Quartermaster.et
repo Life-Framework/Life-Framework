@@ -103,6 +103,14 @@ SCR_ChimeraCharacter : "{9B443DD4C1F6DCAD}Prefabs/Characters/Factions/CIV/Charac
      }
      m_iIndex 7
     }
+    LF_ReserveRotaBuyAction "{6E2A9D41C7B3F815}" {
+     ParentContextList {
+      "Crate"
+     }
+     UIInfo UIInfo "{D2B7F4E9A1C36058}" {
+      Name "#LF-ReserveRota_Buy"
+     }
+    }
    }
   }
   BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {

@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{9C3F5A71E2B84D06}Configs/Crime/LF_ReserveRota_Everon1989.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -86,6 +86,7 @@
     "LF_RankFleetConfig",
     "LF_OutpostStockTableConfig",
     "LF_BoatContactConfig",
+    "LF_ReserveRotaConfig",
     "LF_LiveryShopConfig",
     "LF_MedicFleetConfig",
     "LF_TaxiFareConfig",
