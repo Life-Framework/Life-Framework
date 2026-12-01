@@ -12542,6 +12542,71 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "A resident"
      Comment "Courier: stands in for a name that is not known."
     }
+    CustomStringTableItem "{A85489A0EF288609}" {
+     Id "LF-NewspaperReserve_Count_1"
+     Target_en_us "one"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{5FA6381D73E96FE4}" {
+     Id "LF-NewspaperReserve_Count_2"
+     Target_en_us "two"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{5CE24A60CD6D6B8E}" {
+     Id "LF-NewspaperReserve_Count_3"
+     Target_en_us "three"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{1B56BE331BC072E6}" {
+     Id "LF-NewspaperReserve_Count_4"
+     Target_en_us "four"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{A46625E62625314A}" {
+     Id "LF-NewspaperReserve_Count_5"
+     Target_en_us "five"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{784ABB1D30E6F90E}" {
+     Id "LF-NewspaperReserve_Count_6"
+     Target_en_us "six"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{2B281EE86D112A38}" {
+     Id "LF-NewspaperReserve_Count_7"
+     Target_en_us "seven"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{0505F473D4FBBF00}" {
+     Id "LF-NewspaperReserve_Count_8"
+     Target_en_us "eight"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{7DDF71DBD63A1407}" {
+     Id "LF-NewspaperReserve_Count_9"
+     Target_en_us "nine"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{0BA6D7B87D60D1EB}" {
+     Id "LF-NewspaperReserve_HitHeadline"
+     Target_en_us "Reserve depot hit; {police} seek %1"
+     Comment "Courier headline (RV-13): the reserve run escaped. %1 the crew size as a word (Count keys). Never names a robber."
+    }
+    CustomStringTableItem "{305BBD4AC8A0C32B}" {
+     Id "LF-NewspaperReserve_HitLine"
+     Target_en_us "The reserve depot was robbed in the night. {Police} are looking for a crew of %1."
+     Comment "Courier line (RV-13) under the hit headline. %1 the crew size as a word."
+    }
+    CustomStringTableItem "{B926ACE2335C8819}" {
+     Id "LF-NewspaperReserve_TakenHeadline"
+     Target_en_us "Robbers taken at the reserve depot"
+     Comment "Courier headline (RV-13): the reserve crew was stopped."
+    }
+    CustomStringTableItem "{E73248C69C3AFE86}" {
+     Id "LF-NewspaperReserve_TakenLine"
+     Target_en_us "{Police} stopped a crew of %1 at the reserve depot."
+     Comment "Courier line (RV-13) under the taken headline. %1 the crew size as a word."
+    }
     CustomStringTableItem "{60ED2D502AEE4A5F}" {
      Id "LF-Newspaper_BoardsBody"
      Target_en_us "The notice boards carry the latest notices, job offers and prices. Read them before you head out."
@@ -13086,6 +13151,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-OrgFlag_Name_20"
      Target_en_us "Flag 20"
      Comment "Neutral name of preset gang flag 20; a pack gives the real name."
+    }
+    CustomStringTableItem "{0D9E9A7B4DE3D796}" {
+     Id "LF-OrgInactivity_Lapsed"
+     Target_en_us "No member came by in %1 days: the gang lost %2 turf pole(s) and %3 hideout lease(s)."
+     Comment "Toast to the first gang members back online (#5683): %1 the days, %2 poles lost, %3 hideout leases lost."
+    }
+    CustomStringTableItem "{6284D4D83295BBAD}" {
+     Id "LF-OrgInactivity_Title"
+     Target_en_us "Gang"
+     Comment "Toast title of the gang inactivity lapse (#5683)."
     }
     CustomStringTableItem "{D1325EB69512F8BF}" {
      Id "LF-OrgProspect_Rank"
@@ -14901,6 +14976,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-PlayerMenuFile_TicketsNone"
      Target_en_us "No open tickets."
      Comment "Personal file My file tab: you owe nothing on a ticket."
+    }
+    CustomStringTableItem "{7C1CE1BF9B26CB5A}" {
+     Id "LF-PlayerMenuFile_TimeServed"
+     Target_en_us "Time served at the Correctional Center"
+     Comment "Personal file My file tab: label of the total cell time across your booking records."
+    }
+    CustomStringTableItem "{07917679DCD5AE5D}" {
+     Id "LF-PlayerMenuFile_TimeServedMinutes"
+     Target_en_us "%1 min"
+     Comment "Personal file My file tab: total time served. %1 = whole minutes."
+    }
+    CustomStringTableItem "{57AE57E8110690FF}" {
+     Id "LF-PlayerMenuFile_TimeServedNone"
+     Target_en_us "none"
+     Comment "Personal file My file tab: no time served at the Correctional Center."
     }
     CustomStringTableItem "{450FC8E2C44F3CBF}" {
      Id "LF-PlayerMenuFile_Waiting"
@@ -17391,6 +17481,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "The reserve depot was already hit today. Come back tomorrow."
      Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): one run per real day server-wide."
     }
+    CustomStringTableItem "{1962A84843183EB3}" {
+     Id "LF-Reserve_RestartFailed"
+     Target_en_us "The server restarted during a reserve depot run. The run failed and the cash boxes are back in the vault."
+     Comment "Notification to everyone after a restart (Feature/Crime/LF_ReserveSavePayload.c): the run in progress ended as failed."
+    }
+    CustomStringTableItem "{79684273817BD86C}" {
+     Id "LF-Reserve_RestartTitle"
+     Target_en_us "Reserve depot"
+     Comment "Notification title (Feature/Crime/LF_ReserveSavePayload.c): a reserve run was cut off by a server restart."
+    }
     CustomStringTableItem "{51C3BFFF112B62A7}" {
      Id "LF-ResidentNeed_Chain_Desc"
      Target_en_us "Stock is low. Bring me three apples from the orchards."
@@ -18469,6 +18569,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Sign_Read"
      Target_en_us "Read: %1"
      Comment "Interaction prompt on a sign, board, or notice. %1 is the sign title, e.g. Read: Mining area."
+    }
+    CustomStringTableItem "{BC36A9497ECDBF29}" {
+     Id "LF-Sign_ReserveDepot_Title"
+     Target_en_us "Reserve Depot"
+     Comment "Plate over the reserve depot's outer door (the depot kit, #5710)."
+    }
+    CustomStringTableItem "{E84875CB84E042BD}" {
+     Id "LF-Sign_ReserveDepot_What"
+     Target_en_us "State cash depot. Guarded around the clock. Staff only."
+     Comment "Reserve depot plate: what the building is."
     }
     CustomStringTableItem "{B4AC01A970C24DB6}" {
      Id "LF-Sign_Rules"

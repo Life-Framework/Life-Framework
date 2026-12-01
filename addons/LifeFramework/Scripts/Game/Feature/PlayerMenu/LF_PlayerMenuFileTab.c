@@ -8,7 +8,8 @@
 //
 // The count and the latest in-game day come from LF_ConvictionRecord; each past booking at the desk,
 // with its charges, fine, settlement, seized licences and booking officer, from LF_BookingRecords
-// (newest first, at most LF_BookingRecords.KEEP).
+// (newest first, at most LF_BookingRecords.KEEP). The Bookings card also carries one line, time served at
+// the Correctional Center: the cell time of those records added up, or "none" (#5739).
 //
 // Wire (version 1): records split by ';', fields by '|', names cleaned like LF_PlayerMenuData.
 //   V|1
@@ -128,6 +129,7 @@ class LF_PlayerMenuFileTab
 	static const string ROW_TICKET = "PlayerMenuFileTicket_";
 	static const string ROW_BOOKING = "PlayerMenuFileBooking_";
 	static const string ROW_LICENCE = "PlayerMenuFileLicence_";
+	static const string ROW_SERVED = "PlayerMenuFileTimeServed";
 	static const string ROW_RECORD = "PlayerMenuFileRecord_";
 	static const string ROW_RECORD_NOTE = "PlayerMenuFileRecordNote_";
 
@@ -256,6 +258,34 @@ class LF_PlayerMenuFileTab
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Seconds spent in the Correctional Center across the booking records on the file (the newest
+	//! LF_BookingRecords.KEEP): the cell time of every booking settled in the cell, never a paid fine.
+	static int TimeServedSeconds(LF_PlayerMenuFileData data)
+	{
+		int total;
+		if (!data)
+			return total;
+
+		foreach (LF_BookingRecordRow record : data.m_aRecords)
+		{
+			if (record.m_iSettled == LF_EBookingSettled.TIME_SERVED)
+				total += LF_Utils.MaxInt(record.m_iServedSeconds, 0);
+		}
+
+		return total;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The time-served line's value: "N min", or "none" with no cell time.
+	static string TimeServedText(int seconds)
+	{
+		if (seconds <= 0)
+			return LF_Terms.Text("#LF-PlayerMenuFile_TimeServedNone");
+
+		return LF_Terms.Text("#LF-PlayerMenuFile_TimeServedMinutes", LF_BookingDesk.Minutes(seconds).ToString());
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! How a past booking was settled: "$X paid" or "N min served".
 	static string SettledText(notnull LF_BookingRecordRow record)
 	{
@@ -342,6 +372,8 @@ class LF_PlayerMenuFileTab
 			parts.Insert(Card(CARD_BOOKINGS, LF_UIPart.CreatePair(ROW_BOOKING + "count", "#LF-PlayerMenuFile_BookingsOnRecord", data.m_iBookings.ToString())));
 			parts.Insert(Card(CARD_BOOKINGS, LF_UIPart.CreatePair(ROW_BOOKING + "last", "#LF-PlayerMenuFile_BookingLatest", LastBookingText(data.m_iLastBookingDaysAgo))));
 		}
+
+		parts.Insert(Card(CARD_BOOKINGS, LF_UIPart.CreatePair(ROW_SERVED, "#LF-PlayerMenuFile_TimeServed", TimeServedText(TimeServedSeconds(data)))));
 
 		foreach (int r, LF_BookingRecordRow record : data.m_aRecords)
 		{
