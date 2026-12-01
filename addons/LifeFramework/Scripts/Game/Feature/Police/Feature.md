@@ -138,3 +138,7 @@ weapons from the nearest wanted player within 5 m.
 ## Prison work (#5663)
 
 `LF_PrisonWork.c`: the laundry, kitchen and workshop stations at the Correctional Center (`LF_PrisonWorkAction`) take one minute off the term per shift through `LF_Custody.WorkOff`, so at most 40% of the term comes off. Only the `PRISON` custody tier may work them; the cell's chores stay `LF_JailWork`. Pure rules in `LF_PrisonWorkRules`; test `jail/prison-work-stations`. No persistence change.
+
+## Commissary (#5664)
+
+`LF_Commissary.c`: each finished prison work shift pays tokens (`LF_Commissary.PayShift`), the hatch (`LF_CommissaryHatchAction`) sells a coffee or cigarettes for them, and `LF_Jail.Complete` clears the balance at release. Only the `PRISON` tier earns or spends. Rates come from the `LF_CommissaryConfig` pack overlay. Saved as the `commissary` section (`LF_CommissarySavePayload.c`); test `jail/commissary-tokens`.

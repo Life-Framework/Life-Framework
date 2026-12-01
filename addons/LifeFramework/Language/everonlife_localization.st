@@ -3990,6 +3990,41 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Commendations"
      Comment "Title of the commendations plaque in the station hall (#4206)."
     }
+    CustomStringTableItem "{9F787BB9B41D45AC}" {
+     Id "LF-Commissary_BadOffer"
+     Target_en_us "The hatch doesn't sell that."
+     Comment "Commissary refusal: the action names an offer the hatch does not sell."
+    }
+    CustomStringTableItem "{A90215BF85AD8AD0}" {
+     Id "LF-Commissary_Buy"
+     Target_en_us "Buy %1 (%2 tokens)"
+     Comment "Action at the prison commissary hatch. %1 is the item (a coffee, cigarettes), %2 the price in tokens."
+    }
+    CustomStringTableItem "{26B47C441ED90E16}" {
+     Id "LF-Commissary_Cigarettes"
+     Target_en_us "cigarettes"
+     Comment "Commissary hatch item, inserted into LF-Commissary_Buy."
+    }
+    CustomStringTableItem "{74A0BF9424E93DC2}" {
+     Id "LF-Commissary_Coffee"
+     Target_en_us "a coffee"
+     Comment "Commissary hatch item, inserted into LF-Commissary_Buy."
+    }
+    CustomStringTableItem "{5A3E4B762C5F4B18}" {
+     Id "LF-Commissary_NoTokens"
+     Target_en_us "Not enough tokens. You have %1. Prison work pays tokens."
+     Comment "Commissary refusal: the balance does not cover the price. %1 is the token balance."
+    }
+    CustomStringTableItem "{37C19B69374C5059}" {
+     Id "LF-Commissary_NotPrisoner"
+     Target_en_us "The hatch only serves prisoners serving their term here."
+     Comment "Commissary refusal: the player is not a prisoner at the prison."
+    }
+    CustomStringTableItem "{67E273DE4903D16D}" {
+     Id "LF-Commissary_Served"
+     Target_en_us "Served at the hatch. Tokens left: %1"
+     Comment "Toast after a commissary buy. %1 is the token balance left."
+    }
     CustomStringTableItem "{4E1D7A30B6C2F907}" {
      Id "LF-Consume_Keybind_Throw"
      Target_en_us "Throw the food or drink in your hands"

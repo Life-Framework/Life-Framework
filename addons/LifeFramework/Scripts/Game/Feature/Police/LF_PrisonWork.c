@@ -164,6 +164,7 @@ class LF_PrisonWork
 			return LF_EPrisonWorkCheck.CAP_REACHED;
 
 		LastDone().Set(Key(playerUid, station), now);
+		LF_Commissary.PayShift(playerUid); // #5664: the shift pays commissary tokens, never money
 		LF_Debug.Info(FEATURE, string.Format("prison work %1 done by %2: -%3 s, %4 s left", station, playerUid, granted, LF_Jail.GetRemaining(playerUid)));
 		return LF_EPrisonWorkCheck.OK;
 	}
