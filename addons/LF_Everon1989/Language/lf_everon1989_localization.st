@@ -6986,7 +6986,7 @@ StringTable {
     }
     CustomStringTableItem "{88A40BFFEF7CB897}" {
      Id "LF-Shop_Desc_PharmacyCounter"
-     Target_en_us "Morphine and saline, for licensed medics only."
+     Target_en_us "Morphine and saline, for medics on duty only."
      Comment "Shop description of the drug store pharmacy counter (outlet pharmacy_counter)."
     }
     CustomStringTableItem "{B0B34427BAC15241}" {
@@ -7077,7 +7077,7 @@ StringTable {
     CustomStringTableItem "{B1BC977506FDDA48}" {
      Id "LF-Shop_Name_PharmacyCounter"
      Target_en_us "Dispensary"
-     Comment "Shop name of the drug store pharmacy counter: the item catalogue outlet pharmacy_counter, morphine and saline behind the medic licence."
+     Comment "Shop name of the drug store pharmacy counter: the item catalogue outlet pharmacy_counter, morphine and saline for an on-duty medic."
     }
     CustomStringTableItem "{787591774EE783D6}" {
      Id "LF-Shop_Name_PoliceStores"

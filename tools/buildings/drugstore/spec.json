@@ -60,7 +60,7 @@
           -0.323
         ],
         "outlet": "pharmacy_counter",
-        "why": "the dispensary beside the till: morphine and saline behind MEDIC_ACCESS; the order slip names the missing licence"
+        "why": "the dispensary beside the till: morphine and saline for a medic on duty (the MEDIC job gate); the order slip names the job"
       }
     ],
     "alarm": {

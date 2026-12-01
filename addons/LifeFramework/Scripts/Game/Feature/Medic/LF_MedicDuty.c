@@ -13,6 +13,19 @@ class LF_MedicDuty
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: the medic rank that qualifies this account at a counter gated on the medic job (the
+	//! pharmacy's morphine and saline, the clinic stores): the medic rank (0 or more) while clocked in at
+	//! the clinic duty desk, -1 otherwise. Being on duty is the qualification: nothing issues an
+	//! ambulance service ID, so a licence gate would never open (#5065).
+	static int QualifyingRank(LF_PlayerAccount account)
+	{
+		if (!IsOnDuty(account))
+			return -1;
+
+		return LF_Utils.MaxInt(0, account.GetMedicRank());
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Client or server: the same from the packed account state.
 	static bool IsOnDutyState(int state)
 	{

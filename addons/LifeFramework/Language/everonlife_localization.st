@@ -10303,9 +10303,9 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{A6F0C19B47735D9E}" {
      Id "LF-Job_NeedMedicCard"
-     Target_en_us "You need your ambulance service ID to go on duty. It is issued at the hospital."
-     Target_es_es "Necesitas la credencial del servicio de ambulancias para entrar de servicio. Se expide en el hospital."
-     Comment "Ambulance job refused: the player lacks the ambulance credential licence"
+     Target_en_us "You need the ambulance service ID to take this job. Ambulance crew clock in at the duty desk in the clinic instead."
+     Target_es_es "Necesitas la credencial del servicio de ambulancias para este trabajo. El personal de ambulancias ficha en el mostrador de servicio de la clínica."
+     Comment "Ambulance job refused: the player lacks the ambulance credential licence. Nothing issues that card; the crew goes on duty at the clinic desk (#5065)"
     }
     CustomStringTableItem "{0F3FC6994B2A56D8}" {
      Id "LF-Job_NeedPoliceBadge"
@@ -11166,8 +11166,8 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{3D7CB03E481166E3}" {
      Id "LF-License_MedicAccess_Desc"
-     Target_en_us "Official ambulance service credential. Required to go on duty."
-     Target_es_es "Acreditación oficial del servicio de ambulancias. Necesaria para entrar de servicio."
+     Target_en_us "Official ambulance service credential. Ambulance crew on duty at the clinic count as holding it."
+     Target_es_es "Acreditación oficial del servicio de ambulancias. El personal de ambulancias de servicio en la clínica cuenta como titular."
      Comment "Licence description"
     }
     CustomStringTableItem "{8E937DCF7ED8F47C}" {

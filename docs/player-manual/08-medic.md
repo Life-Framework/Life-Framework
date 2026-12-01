@@ -18,7 +18,7 @@ A revive by a medic costs **$100** (half of it goes to the medic).
 
 The **clinic** (map name *Clinic*, sign *Everon Village Hospital*) is the converted town house next to the taxi rank, just north of the main street.
 It has a waiting room, a **reception counter**, two **hospital beds**, the **medic duty desk** and a **medicine cabinet**.
-The **pharmacy** north of the clinic sells aspirin ($10), gauze ($8) and tourniquets ($25) over the counter; saline bags ($60) and morphine ($80, medics only) come from the pharmacy counter.
+The **pharmacy** north of the clinic sells aspirin ($10), gauze ($8) and tourniquets ($25) over the counter; saline bags ($60) and morphine ($80) come from the pharmacy counter, and the counter sells them only to a medic who is on duty (clocked in at the duty desk). Off duty, the slip reads "Sold to Ambulance crew only."
 
 ## Working as a medic
 
