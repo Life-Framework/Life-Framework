@@ -6,6 +6,9 @@ class LF_PrisonPropertyConfig
 {
 	[Attribute("", UIWidgets.ResourcePickerThumbnail, "Outfit a booked prisoner wears; empty = prisoners keep their own clothes", "et")]
 	ResourceName m_sOutfitPrefab;
+
+	[Attribute("", UIWidgets.Object, "Child prefabs of the outfit, each printed with its own booking number (#5662); a booking wears the one its character id picks. Empty = every prisoner wears the outfit itself")]
+	ref array<ResourceName> m_aOutfitVariants;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -27,6 +30,8 @@ class LF_PrisonProperty
 	static const string OVERLAY_NAME = "prisonproperty";
 
 	protected static ResourceName s_sOutfit;
+	//! The numbered variants of the outfit (#5662); built on the first load, empty when the pack names none.
+	protected static ref array<ResourceName> s_aVariants;
 	protected static bool s_bLoaded;
 	protected static bool s_bTestOverride;
 	protected static bool s_bStandIns;
@@ -43,10 +48,19 @@ class LF_PrisonProperty
 	//! The outfit the pack names, empty when no pack overlay sets one.
 	static ResourceName GetOutfit()
 	{
+		Load();
+		return s_sOutfit;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Reads the pack overlays once: the outfit and its numbered variants (a later overlay wins).
+	protected static void Load()
+	{
 		if (s_bTestOverride || s_bLoaded)
-			return s_sOutfit;
+			return;
 
 		s_bLoaded = true;
+		s_aVariants = new array<ResourceName>();
 		array<ref Resource> resources = {};
 		array<ResourceName> names = {};
 		LF_ConfigOverlay.LoadPackOverlays(ResourceName.Empty, LF_PrisonPropertyConfig, OVERLAY_NAME, resources, names);
@@ -59,19 +73,71 @@ class LF_PrisonProperty
 				s_sOutfit = outfit;
 				LF_Debug.Info(FEATURE, string.Format("pack overlay %1 sets the prison outfit %2", names[i], outfit));
 			}
-		}
 
-		return s_sOutfit;
+			if (!root)
+				continue;
+
+			LF_PrisonPropertyConfig config = LF_PrisonPropertyConfig.Cast(BaseContainerTools.CreateInstanceFromContainer(root));
+			if (!config || !config.m_aOutfitVariants || config.m_aOutfitVariants.IsEmpty())
+				continue;
+
+			s_aVariants.Clear();
+			foreach (ResourceName variant : config.m_aOutfitVariants)
+			{
+				if (!variant.IsEmpty())
+					s_aVariants.Insert(variant);
+			}
+
+			LF_Debug.Info(FEATURE, string.Format("pack overlay %1 sets %2 numbered outfit variants", names[i], s_aVariants.Count()));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The numbered variants of the outfit, copied into `into` (none when the pack names none).
+	static void GetOutfitVariants(notnull array<ResourceName> into)
+	{
+		Load();
+		into.Clear();
+		if (!s_aVariants)
+			return;
+
+		into.Copy(s_aVariants);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The outfit a booking dresses this character key in: the numbered variant the key picks (the same
+	//! one every time), the plain outfit when the pack names no variants, empty when it names no outfit.
+	static ResourceName ChooseOutfit(string key)
+	{
+		ResourceName outfit = GetOutfit();
+		if (outfit.IsEmpty() || !s_aVariants)
+			return outfit;
+
+		int index = LF_PrisonNumber.PickIndex(key, s_aVariants.Count());
+		if (index < 0)
+			return outfit;
+
+		return s_aVariants[index];
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Tests name the outfit (or none) without the pack, and let the jail hand a bag back to a stand-in
-	//! body no player controls. ClearOutfitOverride goes back to the pack.
+	//! body no player controls. ClearOutfitOverride goes back to the pack. The pack's variants are
+	//! dropped with it; SetOutfitVariantsForTests names them again.
 	static void SetOutfitForTests(ResourceName outfit)
 	{
 		s_bTestOverride = true;
 		s_bStandIns = true;
 		s_sOutfit = outfit;
+		s_aVariants = new array<ResourceName>();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Tests: the numbered variants of the outfit SetOutfitForTests named.
+	static void SetOutfitVariantsForTests(notnull array<ResourceName> variants)
+	{
+		s_aVariants = new array<ResourceName>();
+		s_aVariants.Copy(variants);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -81,6 +147,7 @@ class LF_PrisonProperty
 		s_bStandIns = false;
 		s_bLoaded = false;
 		s_sOutfit = ResourceName.Empty;
+		s_aVariants = null;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -150,7 +217,21 @@ class LF_PrisonProperty
 		if (!item || outfit.IsEmpty())
 			return false;
 
-		return LF_Utils.SamePrefab(LF_Utils.GetPrefabName(item), outfit);
+		string prefab = LF_Utils.GetPrefabName(item);
+		if (LF_Utils.SamePrefab(prefab, outfit))
+			return true;
+
+		// A numbered variant of the outfit is the outfit too (#5662).
+		if (!s_aVariants)
+			return false;
+
+		foreach (ResourceName variant : s_aVariants)
+		{
+			if (LF_Utils.SamePrefab(prefab, variant))
+				return true;
+		}
+
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -192,7 +273,8 @@ class LF_PrisonProperty
 			return false;
 		}
 
-		ResourceName outfit = GetOutfit();
+		// The plain outfit, or the numbered variant this prisoner's id picks (#5662).
+		ResourceName outfit = ChooseOutfit(key);
 		if (outfit.IsEmpty())
 		{
 			// The core default: no pack names an outfit, prisoners keep their clothes.

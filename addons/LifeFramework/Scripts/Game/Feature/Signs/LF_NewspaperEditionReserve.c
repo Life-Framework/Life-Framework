@@ -8,7 +8,7 @@
 //
 // PUBLIC FACTS ONLY (decision N31). The event carries no gang id and no player, so this file cannot print
 // a robber: the headline and line hold the crew count and nothing else. The log is this week's runs, at
-// most MAX_FACTS; a restart forgets it (the edition's save section does not keep it yet).
+// most MAX_FACTS; the save section "courier_columns" keeps it over a restart.
 
 //------------------------------------------------------------------------------------------------
 //! One finished reserve run. Plain values only.

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kit": "turf-pole",
+  "system": "turf-pole",
+  "source": {
+    "file": "addons/LF_Everon1989/Worlds/Everon1989Grid/Everon1989Grid_Layers/Grid_slice_tu_8.layer",
+    "group": "Grid_slice_tu_8_R0_1",
+    "origin": "Grid_slice_tu_8_R0_1",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        0,
+        0
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "A village's turf pole (#5688, TU-11 to TU-16): hostless on the free plot nearest the square, no building, so the kit never turns. The pole stands on the plot's centre and rests on the probed ground (`--terrain`). Its id is the place slug (`{place}`), the row the pack's LF_TurfPoles_Everon1989.conf names; the pole's own radius attribute and the pack table decide the 30 m circle, so the kit holds no distance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "turf-pole",
+      "name": "Turf_Pole",
+      "prefab": "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_TurfPoleComponent",
+          "set": {
+            "m_sPoleId": "\"{place}\""
+          },
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ sentence behaves as the cell rule at the end of this page says, and a transfer v
 
 | Live (the rules) | Not yet |
 |---|---|
-| The cell or compound rule, the transfer log and van run, the property bag and coverall, the work stations, the Restricted zone, restart safety | The compound buildings, the commissary hatch and tokens, the visitor phone call, a booking number of your own on the coverall, the transport bonus for officers |
+| The cell or compound rule, the transfer log and van run, the property bag and coverall, the work stations, the Restricted zone, restart safety | The compound buildings, the commissary hatch and tokens, the visitor phone call, the transport bonus for officers |
 
 ## Cell or compound
 
@@ -47,8 +47,10 @@ The jail does not pull your prisoner back, or call them an escapee, while a run 
 
 ## Your things
 
-* At booking, everything you wear comes off and a **washed orange prison coverall** goes on. It reads **NO. 4471** on the
-  right chest and **EVERON CORRECTIONS** across the back. Right now every prisoner's coverall carries the same number.
+* At booking, everything you wear comes off and a **washed orange prison coverall** goes on. It reads **NO.** and your
+  own four-digit booking number on the right chest, and **EVERON CORRECTIONS** across the back. The number is yours:
+  you get the same one at every booking, and the inventory hover shows it too. There are a dozen numbers, so two
+  prisoners can end up wearing the same one.
 * What was in your pockets moves into the coverall's pockets, so car keys stay yours. Your own clothes, and anything that
   did not fit, go into a **property bag** kept for your character.
 * If you reach the gate in your own clothes (you were jailed while logged out, say), the bag is made at the gate.

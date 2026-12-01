@@ -16,8 +16,8 @@ class LF_Test_NightLightLate : LF_Test
 	//------------------------------------------------------------------------------------------------
 	override void Run(LF_TestContext ctx)
 	{
-		float groundY = GetGame().GetWorld().GetSurfaceY(450, 100);
-		IEntity entity = LF_Utils.SpawnEntityPrefab(GLOW, Vector(450, groundY + 2, 100));
+		float groundY = GetGame().GetWorld().GetSurfaceY(450, 140);
+		IEntity entity = LF_Utils.SpawnEntityPrefab(GLOW, Vector(450, groundY + 2, 140));
 		ctx.NotNull(entity, "window glow spawned");
 		if (!entity)
 			return;
@@ -65,7 +65,7 @@ class LF_Test_NightLightLate : LF_Test
 		SCR_EntityHelper.DeleteEntityAndChildren(entity);
 
 		// A child that never comes: after the retries the component builds the light and switches it on.
-		IEntity bare = LF_Utils.SpawnEntityPrefab(GLOW, Vector(452, groundY + 2, 100));
+		IEntity bare = LF_Utils.SpawnEntityPrefab(GLOW, Vector(452, groundY + 2, 140));
 		ctx.NotNull(bare, "second window glow spawned");
 		if (!bare)
 			return;

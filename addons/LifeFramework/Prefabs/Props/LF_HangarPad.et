@@ -42,6 +42,11 @@ GenericEntity : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
      }
      m_eRow 2
     }
+    LF_PoliceHeliDrawAction "{A3AB28215FB685FD}" {
+     ParentContextList {
+      "LF_HangarPad"
+     }
+    }
    }
   }
  }

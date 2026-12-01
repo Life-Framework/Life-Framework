@@ -49,6 +49,10 @@ class LF_Test_NewspaperPersist : LF_Test
 		LF_NewspaperEdition.ForgetFacts();
 		LF_NewspaperBackIssues.ResetStatics();
 		LF_Newspaper.ResetStatics();
+		// The week logs too: a reserve run left by an earlier test moves EditionWeek off this week.
+		LF_NewspaperEditionReserve.ForgetFacts();
+		LF_NewspaperEditionTurf.ForgetFacts();
+		LF_NewspaperEditionPrison.ForgetFacts();
 		LF_NewspaperEdition.SetClock(NOW);
 		int week = LF_NewspaperEdition.WeekOf(NOW);
 		LF_NewspaperEdition.Note(LF_NewspaperEdition.Make(LF_ENewspaperFact.ARREST, "uid-persist-a", ARRESTED, "", 12, 0));
