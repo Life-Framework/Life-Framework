@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { ROOT, arrive, clientBox, newestLog, parseState, resetJailState, sessionDir, sessionPaths } from "../session.mjs";
+import { ROOT, arrive, clientBox, newestLog, parseState, sessionDir, sessionPaths } from "../session.mjs";
 
 // BB-14 (#5329): the whole prison break on the island with two clients, start to cooldown.
 //   tools\cli session up --mission island --clients 2 --profile lowspec --wait
@@ -27,15 +27,10 @@ async function runPrisonBreakProof() {
     return r;
   };
   const wait = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-  // The server log of THIS proof: a proof run earlier in the session (island-jail-breach-proof blows the same two doors) left
-  // lines such as "cells ... blown by ...: 1 prisoner(s) escaped" that would satisfy a wait here at once. `logFrom` is set once
-  // the proof's own reset is done; every read after it starts there.
-  let logFrom = 0;
-  const wholeLog = () => {
+  const serverLog = () => {
     const f = newestLog(join(sessionPaths(dir).server, "logs"));
     return f ? readFileSync(f, "utf8") : "";
   };
-  const serverLog = () => wholeLog().slice(logFrom);
   const lines = (re) => serverLog().split(/\r?\n/).filter((l) => re.test(l));
   // Poll the server log for a line, up to `seconds`; the phases run on real clocks.
   const waitLog = (re, seconds) => {
@@ -68,9 +63,7 @@ async function runPrisonBreakProof() {
   wait(3500);
   const tune = (key) => on(2, { verb: "prisonbreak", words: ["tune", key] }, 10000);
   // Real timings stay except the ones a proof cannot wait for: the prep, the escape window, the extraction phase and the driver's lead.
-  // Whatever an earlier proof left (island-jail-breach-proof's recaptured prisoner, the break and jail cooldowns, an open door).
-  resetJailState(on, wait);
-  logFrom = wholeLog().length;
+  on(2, { verb: "prisonbreak", words: ["end"] }, 10000);
 
   // Setup: the organisation, the sentence.
   const founded = on(1, { verb: "prisonbreak", words: ["crew", CREW] }, 10000);
@@ -172,8 +165,7 @@ async function runPrisonBreakProof() {
 
   const log = serverLog();
   step("the server log holds no SCRIPT (E) and no VME:", !/SCRIPT \(E\)/.test(log) && !/VME:/.test(log), "the log has a script error or a VME");
-  // Client 1 is serving again for the cooldown check: end it and the break so the next proof starts clean.
-  resetJailState(on, wait);
+  on(2, { verb: "prisonbreak", words: ["end"] }, 10000);
   const kept = log.split(/\r?\n/).filter((l) => /LFDebug:(PrisonBreak|PrisonEscape|Jail|JailBreak|AgentHarness)\]|SCRIPT \(E\)|VME:/.test(l));
   mkdirSync(join(ROOT, "tmp"), { recursive: true });
   writeFileSync(join(ROOT, "tmp", "prison-break-server.txt"), kept.join("\n"));
