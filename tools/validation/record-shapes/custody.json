@@ -1,0 +1,17 @@
+{
+  "section": "custody",
+  "class": "LF_CustodySavePayload",
+  "version": 1,
+  "roots": "LF_CustodyRow",
+  "records": {
+    "LF_CustodyRow": {
+      "fields": [
+        "string m_sPlayerUid",
+        "int m_iTier",
+        "float m_fWaited",
+        "int m_iPrisonSeconds",
+        "int m_iWorkedSeconds"
+      ]
+    }
+  }
+}

@@ -287,6 +287,16 @@
 - ⚠️ Near-duplicated guard logic across all three.
   Police alerts go through `LF_Dispatch.Report` (M1-20).
 
+### `LF_Custody` — `Feature/Police/LF_Custody*.c`
+- 🔧 (2026-12-01, #5656, merged, in-dev) **The custody tier: cell up to 10 minutes, the Correctional Center above
+  (D10).** `LF_Custody` books every sentence from `LF_OnArrested`: 10 minutes or less is `CELL`; above that
+  `TRANSFER_PENDING` while more than 10 minutes remain. `StartTransfer` (an officer, later cards) moves the prisoner to
+  `PRISON` and caps the sentence at 30 online minutes; `WorkOff` takes at most 40% of that term off. When no officer
+  starts the transfer within 5 minutes (`LF_Custody.Tick`, on the jail cell's clock) the cell takes them with the
+  0.4.0 cap of 15 minutes; a prisoner served down to 10 minutes stays in the cell. Pure rules in `LF_CustodyRules`
+  (`LF_Test_CustodyTier`). Saved as the `custody` section (`LF_CustodySavePayload`, `LF_Test_CustodySaveSection`);
+  a save without it reads every prisoner as the cell. The sentence's time left stays in the jail payload.
+
 ### `LF_Jail` — `Feature/Police/LF_Jail.c`
 - ✅ Placed cell and timed sentence (verified 2026-10-11). `GetJailPosition()`
   reads the cell origin. Sentence length is wanted level times the config
