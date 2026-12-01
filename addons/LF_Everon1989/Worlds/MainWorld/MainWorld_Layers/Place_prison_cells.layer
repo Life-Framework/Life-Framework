@@ -1,0 +1,32 @@
+GenericEntity Fit_prison_cells_cell_w1 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7484.147 7 6736.731
+ angleY -52
+}
+GenericEntity Fit_prison_cells_cell_w2 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7485.631 7 6738.63
+ angleY -52
+}
+GenericEntity Fit_prison_cells_cell_w3 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7490.045 7 6744.28
+ angleY -52
+}
+GenericEntity Fit_prison_cells_cell_w4 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7494.496 7 6749.978
+ angleY -52
+}
+GenericEntity Fit_prison_cells_cell_w5 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7498.966 7 6755.698
+ angleY -52
+}
+GenericEntity Fit_prison_cells_cell_e1 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7478.108 7 6751.932
+ angleY 128
+}
+GenericEntity Fit_prison_cells_cell_e2 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7482.559 7 6757.629
+ angleY 128
+}
+GenericEntity Fit_prison_cells_cell_e3 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7487.031 7 6763.349
+ angleY 128
+}
