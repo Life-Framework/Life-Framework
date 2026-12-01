@@ -8,9 +8,9 @@ import { graceOff } from "./_grace.mjs";
 //   node agent-box/session.mjs reserve-run [--strict]
 //   tools\cli session down
 // Client 1 is the crew leader: founds the gang, buys the rota, and at the depot starts the run with the outer door's
-// "Start the reserve job" row. Client 2 is a real officer on duty (the alarm's dispatch call reaches a player). The
-// rest of the run's people are harness actors (`addactors`, dev gate only): three stand-in robbers of client 1's gang
-// beside the door and two stand-in officers, so the crew is four and the police weight three. The getaway Ural is a
+// "Start the reserve job" row. Client 2 tries the police duty desk (a fresh account is no officer, so it does not count).
+// The run's other people are harness actors (`addactors`, LF_HARNESS builds only): three stand-in robbers of client 1's gang
+// beside the door and three stand-in officers, so the crew is four and the police weight three. The getaway truck is a
 // stand-in too (`addactors truck` brings it beside the robber carrying a box; `addactors truckaway 400` stands in for
 // the drive out of the depot radius). Beats:
 //   REACHED   the gates with no run: the rota bought once and held, the switch, door and vault refuse, the start
@@ -245,9 +245,14 @@ async function runReserveRun() {
   // 6. The vault: the drill (a jam stops it; the row is used again until it opens).
   holdDrill();
   at(1, VAULT);
-  for (let i = 0; i < 6 && !/VAULT_OPEN, phase CARRY/.test(serverLog()); i++) {
+  // Pressing the row again while the drill runs stops it: press once, then wait until the vault opens or the drill
+  // stops on its own (a jam), and only then press again.
+  const drillStops = () => (serverLog().match(/drilling reserve_vault by \S+ (?:stopped|jammed)|drill jammed/gi) || []).length;
+  for (let i = 0; i < 3 && !/VAULT_OPEN, phase CARRY/.test(serverLog()); i++) {
+    const stopsBefore = drillStops();
     on(1, { verb: "use", className: "LF_BankRobAction", entityName: VAULT }, 10000);
-    waitLog(/VAULT_OPEN, phase CARRY/, 45000);
+    const t0 = Date.now();
+    while (Date.now() - t0 < 150000 && !/VAULT_OPEN, phase CARRY/.test(serverLog()) && drillStops() === stopsBefore) wait(3000);
   }
 
   // 7. The boxes: each hoisted two-handed from its spot and loaded into the truck brought beside the carrier. The drill

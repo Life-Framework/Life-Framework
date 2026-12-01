@@ -140,7 +140,7 @@
   `LF_Test_ReserveRunLifecycle`, `LF_Test_ReserveRunEnds`; proof `agent-box/proofs/reserve-run.mjs`.
 - 🔧 Harness actors (`Feature/Crime/LF_ReserveStandIns.c`, #5900): `addactors crew <n>` / `police <n> [rank]` /
   `truck` / `truckaway <m>` / `clear` spawn stand-in robbers of the asker's gang, stand-in officers on duty and the
-  getaway Ural, in a `LF_HARNESS` build only behind the dev gate. `LF_ReserveJob` counts them in the crew and the
+  getaway truck (the core M923A1 transport), in a `LF_HARNESS` build only behind the dev gate. `LF_ReserveJob` counts them in the crew and the
   police weight; nothing else sees them.
 - 🔧 Save section `reserve` (`LF_ReserveSavePayload.c`, #5708, RV-12): every gang's rota papers (unix-second
   expiry, so 7 days stay 7 real days), the UTC day of the last run (the day stays used across a restart) and the run

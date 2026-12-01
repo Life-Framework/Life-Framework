@@ -2,7 +2,7 @@
 // weight 3 online at once; a two-client proof session cannot be seven people. The harness verb
 //   addactors crew <n>            n stand-in robbers beside the asker, in the asker's gang
 //   addactors police <n> [rank]   n stand-in officers on duty (rank index, default 0) beside the asker
-//   addactors truck               the getaway Ural beside the asker (spawned once, unowned, on the capacity ladder;
+//   addactors truck               the getaway truck beside the asker (spawned once, unowned, on the capacity ladder;
 //                                 asked again it is brought beside the asker, the stand-in for backing it up)
 //   addactors truckaway <m>       sets that truck m meters east: the stand-in for the drive out of the depot
 //   addactors clear               deletes every stand-in and the truck
@@ -19,10 +19,11 @@ class LF_ReserveStandIns
 	static const string VERB = "addactors";
 	static const ResourceName CHARACTER_PREFAB = "{9B5BB216CC7FF18E}Prefabs/Characters/Core/Character_Roleplay.et";
 	static const int MAX_PER_ASK = 8; // lf-fixed: harness guard, not a gameplay number
-	static const float RING_M = 3; // lf-fixed: how far from the asker the stand-ins stand
-	//! The getaway truck `addactors truck` sets beside the asker: the civilian Ural with the "Load into the trunk" row.
-	static const ResourceName TRUCK_PREFAB = "{2B402516452EC797}Prefabs/Vehicles/Wheeled/Ural4320/LF_Ural4320_transport_CIV.et";
-	static const float TRUCK_BESIDE_M = 4; // lf-fixed: the truck's side inside the 3 m load reach
+	static const float RING_M = 8; // lf-fixed: how far from the asker the stand-ins stand: inside the 15 m crew radius, clear of the truck
+	//! The getaway truck `addactors truck` sets beside the asker: the core M923A1 transport, the truck rung of the capacity
+	//! ladder with the "Load into the trunk" row (the pack's ladder Ural is pack data the core cannot name).
+	static const ResourceName TRUCK_PREFAB = "{E1A923BE1A000001}Prefabs/Vehicles/Wheeled/M923A1/EL_M923A1_transport.et";
+	static const float TRUCK_BESIDE_M = 3; // lf-fixed: the truck's side well inside the 3 m load reach
 
 	protected static ref array<EntityID> s_aCrew;
 	protected static ref array<string> s_aCrewGang;
