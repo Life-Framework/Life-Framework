@@ -884,6 +884,19 @@ export function arrive(on, n, wait) {
   wait(1500);
 }
 
+// The jail proofs (prison-break-proof, island-jail-breach-proof) share one island jail and leave their state behind: a
+// sentence (the prisoner's pockets are the prison outfit's), the island and jail-door cooldowns, a door left open, a
+// charge in hand. Each starts, and ends, with this so they pass in either order in one session. `prisonbreak reset`
+// runs on the caller's body (LF_PrisonBreakHarness.Reset), so every client sends it; `hold none` puts the hands away.
+export function resetJailState(on, wait, clients = [1, 2]) {
+  for (const n of clients) {
+    on(n, { verb: "hold", item: "none" }, 10000);
+    on(n, { verb: "prisonbreak", words: ["reset"] }, 10000);
+  }
+  // The release opens the cell door for a few seconds and the clothes swap back through the call queue.
+  wait(6000);
+}
+
 // The session identity of a player id (LF_Utils.BuildSessionIdentity).
 export function sessionUid(playerId) {
   return `00bbbddd-5e55-0000-0000-${String(playerId).padStart(12, "0")}`;
