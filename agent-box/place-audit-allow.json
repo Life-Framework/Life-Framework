@@ -462,6 +462,11 @@
       "why": "The marker stands 0.15 m beside the locked S105 (the kit puts it at the car's west doors); the audit counted no mesh near it only because kindText reads the entity name, which carries the slot id 'stillbarn', and the building kind matches 'Barn', so the car is dropped from the mesh list. The prefab is a vehicle: see the contact sheet's marker shot, the car's doors beside it (#5328)."
     },
     {
+      "match": "^Fit_prison_gate_prison_gate_getaway_(west|south)_marker ",
+      "kind": "action-off-mesh",
+      "why": "The marker stands 0.15 m beside the locked S105 (the kit puts it at the car's west doors, as in extract-point); the audit counted no mesh near it only because kindText reads the entity name, which carries the slot id 'gate', and the building kind matches 'Gate', so the car is dropped from the mesh list. The prefab is a vehicle: see the getaway contact sheets, the car's doors beside the marker (#5677)."
+    },
+    {
       "match": "^Fit_farmcompound_compound_garage_bench ",
       "kind": "size",
       "why": "The garage bench is the vanilla Workbench_01 (2.6 m long), not a street bench: the audit reads 'bench' from the entity name. It stands against the shed's back wall in the farm compound contact sheet (garage_bench shot, #5307)."
