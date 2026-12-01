@@ -342,6 +342,7 @@
   cell door is locked). The rows now stand within the zone, clear of the villa's own bunk bed, benches and wash basin
   (`town fit --refit`, no terrain row any more; `audit placement --strict` clean, seated on the tile floor). Checked by the
   interior `look place:saint-philippe/jail`; not walked as a booked prisoner (manual step in the PR). No script or save change.
+- 🔧 **Correctional Center cell kit (#5669, 0.5 DT-16, merged, in-dev).** `tools/town/kits/prison-cells.json`: eight `DoorSet_PrisonCell_L_EXT_B` rows in the frame of the barracks `Barracks_01_military_camo` (b32 is cell block A, b35 block B), each on the frame of a vanilla room door read from the engine dump. The barracks' bunks, lockers and stove are part of the shell, so the kit adds only the doors. Not yet fitted to b32 (DT-20), and not yet proven inside the whole shell: the debug grid has no free block for a 16 x 30 m building, so the proof grid cell `slice-dt-16` shows four of the doors on flat ground.
 - ⚠️ Moving a connected prisoner to the cell, or pulling them back into it,
   goes through `SCR_Global.TeleportPlayer` (the vanilla server-side player
   teleport) instead of a server-only `SetOrigin` that the owning client can
