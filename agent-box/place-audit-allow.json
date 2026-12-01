@@ -2,6 +2,16 @@
   "_note": "Placements that are meant to look this way. tools\\cli audit placement skips a problem whose kind matches and whose name or prefab matches the regex (docs/placement-audit.md). Give the reason a reviewer can check in a shot.",
   "allow": [
     {
+      "match": "^Fit_prison_gate_prison_gate_lamp_\\d ",
+      "kind": "overhang",
+      "why": "The three ceiling chandeliers (LF_LightCeiling_Interior) of the Correctional Center gate hang from the slab inside Office_E_01 (#5672); the audit measures them against the host's roof outline and reads the room below as a drop of 2.37 m. Same ceiling-fixture case as the saint_philippe lamp rows (#4718)."
+    },
+    {
+      "match": "^Fit_prison_gate_prison_gate_(hall_bench|warden_visitor_chair|rules_board) ",
+      "kind": "blocks-door",
+      "why": "The hall bench, the visitor chair and the rules board of the Correctional Center gate (#5672) stand 0.4 to 0.6 m into the swing arc of Office_E_01's own interior doors, against the wall in a corridor. The doors are the shell's own and stay shut inside the compound; the pieces sit flush to the wall and leave the walking path clear (contact sheet). Follow-up: nudge them if play shows a blocked door."
+    },
+    {
       "match": "^Fit_fishermansbay_supply_drop_drop_pallet ",
       "kind": "contact",
       "why": "The supply-drop pallet (#5722) rests on the probed ground of a grass slope above the fishing camp: the contact gap reads 5.9 cm under a 3x3 footprint because the ground varies 11 cm under it, so the downhill side stands clear and the uphill side sits in the turf; the contact sheet's pallet shot shows it standing in the grass."
@@ -437,6 +447,11 @@
       "why": "The garage bench is the vanilla Workbench_01 (2.6 m long), not a street bench: the audit reads 'bench' from the entity name. It stands against the shed's back wall in the farm compound contact sheet (garage_bench shot, #5307)."
     },
     {
+      "match": "^Fit_outpost_north_supply_drop_drop_pallet ",
+      "kind": "contact",
+      "why": "The supply-drop pallet (#5723) rests on the probed ground of a pine-wood floor: the contact gap reads 1.8 cm under a 3x3 footprint because the ground varies 4 cm under it; the contact sheet's pallet shot shows it standing on the needles."
+    },
+    {
       "match": "^Grid_slice_rv_14_RackA ",
       "kind": "floating",
       "why": "The depot's cash-box rack (RV-14, #5710) stands on the vault room's own floor, 0.478 m over the terrain; the floor is part of the LF_BankVault_Room mesh, so the trace down for a prop over 1.5 m reads terrain (same as the bank vault bag above). Its contact gap against that floor measures 0.05 mm (cgap) and the four boxes each rest on a board of the rack (cgap 0)."
@@ -445,6 +460,21 @@
       "match": "^(Fit|Kit)_prison_gate_prison_gate_property_(typewriter|inkwell) ",
       "kind": "floating",
       "why": "The typewriter and the inkwell rest on the property counter (measured contact gap under 1.5 cm, 9 of 9 footprint hits on the counter); the audit calls them floating only because kindText reads the entity name, which carries the slot id 'prison_gate', and the building kind matches 'Gate', so a prop that contact-judging would pass is taken for a building and its bounds trace runs through the counter. The prison-gate contact sheet's counter shots show both standing on the counter top (#5668)."
+    },
+    {
+      "match": "^Fit_reserve_depot_substation_slice_rv_15_r0 ",
+      "kind": "floating",
+      "why": "The substation breaker cabinet stands on the concrete pad inside the west gate, which is a prop slab on top of the terrain: the fit's ground probe hit the slab surface (4.563 m), while the audit's trace down reads the bare terrain 0.88 m lower. The close-up shot of the contact sheet (bottom right) shows the cabinet resting on the pad (#5713)."
+    },
+    {
+      "match": "^Fit_reserve_depot_vault_slice_rv_14_vault ",
+      "kind": "clips",
+      "why": "The vault door is the prefab's own child (VaultDoor) on its hinge pivot, seated in the frame ring by design (same as the bank vault entry above); on the island the vault stands inside the warehouse, the contact sheet shows the room and door whole (#5712)."
+    },
+    {
+      "match": "^Fit_reserve_depot_vault_slice_rv_14_rack_a ",
+      "kind": "sunk",
+      "why": "The four armored cash boxes lie on the rack's boards (one per board, laid at the boot by the slot markers, #5712); the audit reads their bounds against the rack's solid shelf volume. Each box rests on a board (cgap 0, #5710 contact sheet) and the box3 close-up shows it standing on the second board."
     }
   ]
 }

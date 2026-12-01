@@ -26,7 +26,7 @@ class LF_ReserveCashBox
 	static const string REASON = "reserve_box";
 	static const string LOOT_KIND = "reserve_box";
 	//! Opening is refused this close to where the box first lay (the vault): a box is opened at a safe place.
-	static const float SAFE_DISTANCE_M = 300; // lf-fixed: D14 until RV-11's pack config
+	static const float SAFE_DISTANCE_M = 300; // lf-fixed: D14 design rule (the safe place), not a pack number
 	//! How far from the box the opener may stand (the action's own reach is about 2 m).
 	static const float REACH_M = 4; // lf-fixed: anti-cheat reach slack, not a gameplay tunable
 

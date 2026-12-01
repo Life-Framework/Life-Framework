@@ -11,6 +11,9 @@
 // (gh stubbed, the reader injected).
 // Sibling worktree claims (2026-11-16): grid place and list skip or show a cell an uncommitted claim in another local
 // worktree holds, naming the worktree (real `git worktree add` fixture; no network).
+// red-proof: with CELL.cols back at 32 (tools/grid/lattice.mjs) this printed 5 FAILs, from "the lattice is 38 x 7 cells" to "the six new
+// columns hold one free 6 x 7 block" and "with c0..c31 taken a 28 x 19 m shell (a 3 x 2 block) still finds room east (got null)" (2026-12-01, #5670);
+// at 38 it passes. The `grid list` largest-block line fails the same way with the summary text reverted.
 // red-proof: with tools/commands/grid.mjs reverted to its text before the sibling-worktree reader (`git show HEAD:...`) this printed
 // 5 FAILs, from "grid place --span 2x2 avoids a cell a sibling worktree claims" (it took the sibling's c6r3) to "a failing worktree
 // reader is a warning" (2026-11-16); fixed, it passes.
@@ -169,6 +172,7 @@ try {
   ok(g.code === 1 && g.out.some((l) => /origin\/main already/.test(l)), `grid place refuses a slug origin/main already claims (${g.out.join(" | ")})`);
   g = await run("list", "--no-fetch");
   ok(g.out.some((l) => /origin\/main/.test(l) && l.includes(natural.id)), "grid list shows the claims only origin/main has");
+  ok(/\d+ free, largest free block \d+x\d+ cells \(\d+ x \d+ m\) at c\d+r\d+/.test(g.out[0]), `grid list prints the largest free block beside the free count (#5670; got ${g.out[0]})`);
 } finally {
   rmSync(root2, { recursive: true, force: true });
 }
@@ -191,14 +195,14 @@ try {
 // ---- capacity (2026-11-16): the lattice grew east, and a claim may span several cells
 {
   const L = await import("../grid/lattice.mjs");
-  ok(L.CELL.cols === 32 && L.CELL.rows === 7 && allCells().length === 224, "the lattice is 32 x 7 cells (25, four east columns of authoring bays, three more ordinary columns)");
+  ok(L.CELL.cols === 38 && L.CELL.rows === 7 && allCells().length === 266, "the lattice is 38 x 7 cells (25, four east columns of authoring bays, three more ordinary columns, six more for the 3 x 2 blocks, #5670)");
   ok(cellBounds(0, 0).x0 === 22 && cellBounds(6, 6).x1 === 106, "the old cells keep their coordinates (c0r0 at 22,22; c6r6 ends at 106)");
-  ok(L.GRID_FENCE.x1 === 412 && L.GRID_FENCE.z1 === 112 && L.GRID_FENCE.x0 === 20, "the outer fence is x 20..412, z 20..112");
+  ok(L.GRID_FENCE.x1 === 484 && L.GRID_FENCE.z1 === 112 && L.GRID_FENCE.x0 === 20, "the outer fence is x 20..484, z 20..112");
   ok(L.GRID_FENCE.x1 < L.TERRAIN_SIZE && L.GRID_FENCE.z1 < L.TERRAIN_SIZE, "the grid fits inside GridTerrain (512 m)");
-  ok(inGrid(150, 30) && inGrid(406, 30) && !inGrid(413, 30), "inGrid follows the wider fence");
+  ok(inGrid(150, 30) && inGrid(478, 30) && !inGrid(485, 30), "inGrid follows the wider fence");
   ok(allCells().find((c) => c.id === "c3r4") && cellBounds(7, 0).x0 === 106 && gapSide({ ...cellBounds(10, 3) }).side === "west", "the new east cells face the centre, so an old cell's gap never flips");
   ok(L.claimCellIds({ cell: "c2r1", span: [3, 2] }).join() === "c2r1,c3r1,c4r1,c2r2,c3r2,c4r2", "a 3 x 2 claim covers six cells");
-  ok(L.claimCellIds({ cell: "c30r6", span: [3, 1] }).length === 0 && L.claimCellIds({ cell: "c0r0", span: [0, 1] }).length === 0, "a span that leaves the lattice or is empty covers nothing");
+  ok(L.claimCellIds({ cell: "c36r6", span: [3, 1] }).length === 0 && L.claimCellIds({ cell: "c0r0", span: [0, 1] }).length === 0, "a span that leaves the lattice or is empty covers nothing");
   ok(L.claimCellIds({ cell: "c3r3" }).join() === "c3r3", "no span is one cell");
   const r = L.claimRect({ cell: "c7r0", span: [3, 2] });
   ok(r.x0 === 106 && r.x1 === 142 && r.z0 === 22 && r.z1 === 46, "a 3 x 2 claim from c7r0 is the 36 x 24 m rectangle (a 33 x 19 m hotel fits)");
@@ -208,6 +212,13 @@ try {
   for (const id of L.claimCellIds({ cell: "c8r2", span: [3, 2] })) taken.delete(id);
   ok(allocate("hotel", { span: [3, 2], ents: [], taken })?.id === "c8r2", "allocate takes the one free block, never a block with a claimed cell in it");
   ok(allocate("hotel", { span: [3, 2], ents: [], taken: new Set([...taken, "c9r3"]) }) === null, "a block with one claimed cell is not free");
+  // #5670: every cell of the first 32 columns taken (the grid as it stood full on 2026-12-01), the six east columns still give a free 3 x 2 block and a whole 6 x 7 one.
+  const full32 = new Set(allCells().filter((c) => c.col < 32).map((c) => c.id));
+  const east = allocate("shell-28x19", { span: [3, 2], ents: [], taken: full32 });
+  ok(east && east.col >= 32 && east.w === 3 && east.h === 2, `with c0..c31 taken a 28 x 19 m shell (a 3 x 2 block) still finds room east (got ${east && east.id})`);
+  const whole = allocate("shell-big", { span: [6, 7], ents: [], taken: full32 });
+  ok(whole && whole.id === "c32r0" && whole.w === 6 && whole.h === 7, `the six new columns hold one free 6 x 7 block (got ${whole && whole.id})`);
+  ok(allocate("shell-wide", { span: [7, 1], ents: [], taken: full32 }) === null, "a 7-wide block does not fit in the six new columns");
   const wide = yardPlan(r);
   ok(wide.runs.length === 22 && wide.signAt, `a 3 x 2 yard (34 x 22 m) has 7+7+5+5 runs less the 2 left out for the gap (got ${wide.runs.length})`);
   const big = rowLine(r, 0);

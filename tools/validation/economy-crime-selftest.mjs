@@ -2,12 +2,14 @@
 // crime). Each crime line's expected clean $/h (gross after the pack's wash cut, less fail share and inputs) must sit in
 // its band from the plan, and a line under the civilian rung it sits above is flagged. Fixtures are fed by hand; the
 // pack's wash cut (35) and moonshine buyer price (80) are read from the real configs.
-// inputs: tools/lib/economy-crime.mjs, tools/lib/economy-crime-bank.mjs, tools/lib/economy-crime-store.mjs, tools/lib/economy-perks.mjs (RUNGS),
+// inputs: tools/lib/economy-crime.mjs, tools/lib/economy-crime-reserve.mjs, tools/lib/economy-crime-bank.mjs, tools/lib/economy-crime-store.mjs, tools/lib/economy-perks.mjs (RUNGS),
 //         addons/LF_Everon1989/Prefabs/Props/Commercial/*.et, addons/LF_Everon1989/Prefabs/Buildings/Supermarket/*.et,
 //         addons/LifeFramework/Prefabs/Props/Commercial/*.et, addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/*.layer,
 //         addons/LifeFramework/Configs/Crime/LF_SafeTypes.conf, addons/LF_Everon1989/Configs/Crime/LF_SafeTypes_Everon1989.conf,
 //         addons/LF_Everon1989/Configs/Crime/LF_HeistBank_Everon1989.conf,
 //         addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf
+// red-proof (SC-12, section 10): on the unchanged lib the run failed at the import ("does not provide an export named
+// 'northBoatSection'"); with the section, the 60% north row fixture is the red case and the real pack flags nothing.
 // red-proof: written first, before tools/lib/economy-crime.mjs existed; the run failed at the import with
 // "Cannot find module .../economy-crime.mjs", so no expectation below could pass. Section 9 (the command prints the table)
 // was added on the unwired command: it failed "tools\cli economy prints the crime header", "...the Fuel crew till (rung 1b)
@@ -21,7 +23,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CRIME_LINES, cleanPerHour, crimeSection, plannedInputs, readCrimeReadings } from "../lib/economy-crime.mjs";
+import { CRIME_LINES, cleanPerHour, crimeSection, northBoatSection, plannedInputs, readCrimeReadings } from "../lib/economy-crime.mjs";
 import { CREW_ROB_CONF, CREW_TILL_PREFAB, crewTillGross, crewTillInput } from "../lib/economy-crime-till.mjs";
 import { bankFailShare, bankGateFlags, bankGross, bankInput, layeredBankRow } from "../lib/economy-crime-bank.mjs";
 import { parseTill, storeLine, storeTillInput } from "../lib/economy-crime-store.mjs";
@@ -38,7 +40,7 @@ expect(cleanPerHour({ gross: 1000, failShare: 0.1, cost: 100 }, 35) === 485, `a 
 
 // 2. Every plan line is in the table with its band, and the civilian rung it sits above.
 const ids = CRIME_LINES.map((l) => l.id).join(",");
-expect(ids === "moonshine,chop-shop,run,till,crew-till,bank,tobacco,crew,gang", `nine crime lines in plan order (got ${ids})`);
+expect(ids === "moonshine,chop-shop,run,till,crew-till,bank,tobacco,reserve,crew,gang", `ten crime lines in plan order (got ${ids})`);
 expect(CRIME_LINES.find((l) => l.id === "moonshine")?.band.join("-") === "500-650", "moonshine band is $500 to $650");
 expect(CRIME_LINES.find((l) => l.id === "crew")?.rung === "master", "the crew evening sits on the master rung");
 
@@ -51,11 +53,12 @@ const inBand = {
   "crew-till": { gross: 2400, failShare: 0.3, cost: 150 }, // 942
   bank: { gross: 3750, failShare: 0.35, cost: 250 }, // 3750 x 0.65 x 0.65 - 250 = 1334
   tobacco: { gross: 1405, failShare: 0.15, cost: 120 }, // 1405 x 0.85 x 0.65 - 120 = 656
+  reserve: { gross: 10000, failShare: 0.45, cost: 625 }, // 10000 x 0.55 x 0.65 - 625 = 2950 (RV-11, #5707)
   crew: { gross: 3000, failShare: 0.25, cost: 400 }, // 1062
   gang: { gross: 2800, failShare: 0.3, cost: 300 }, // 974
 };
 const ok = crimeSection({ cutPct: 35, inputs: inBand });
-expect(ok.rows.length === 9, `nine rows (got ${ok.rows.length})`);
+expect(ok.rows.length === 10, `ten rows (got ${ok.rows.length})`);
 expect(ok.rows.every((r) => r.inBand), `every fixture line is inside its band (got ${ok.rows.filter((r) => !r.inBand).map((r) => r.id).join(",")})`);
 expect(ok.rows.find((r) => r.id === "moonshine")?.clean === 533, `moonshine reads $533 (got ${ok.rows.find((r) => r.id === "moonshine")?.clean})`);
 expect(ok.flags.length === 0, `no flag when every line clears its rung (got ${ok.flags.map((f) => f.id).join(",")})`);
@@ -190,6 +193,17 @@ expect(CRIME_LINES.every((l) => text.includes(`CRIME ${l.label}:`)), "tools\\cli
 const json = JSON.parse(await runEconomy(["--json"]));
 expect(json.crime?.rows?.length === CRIME_LINES.length && json.crime.rows.find((r) => r.id === "crew-till")?.clean === 942, "--json carries the crime rows");
 expect(Array.isArray(json.crime?.flags) && json.crime.flags.every((f) => json.flags.some((g) => g.id === f.id)), "the crime flags join the report flags");
+
+// 10. The north boat row (SC-12, #5726; D19): 85% of the south's price, each cargo over the crime rung's entry floor. Red: a
+//     north row at 60% of the south's, under $400/h, is flagged on both counts; the real pack flags nothing.
+const northCargo = (price, clean) => [
+  { id: "radios", buyer: "outpost:south:boat", price: 2000, cleanPerWindowHour: 650 },
+  { id: "radios", buyer: "outpost:north:boat", price, cleanPerWindowHour: clean },
+];
+expect(northBoatSection(northCargo(1700, 553)).flags.length === 0, "a north row at 85% of the south's and $553/h flags nothing");
+const lowNorth = northBoatSection(northCargo(1200, 380)).flags.map((f) => f.id).join(",");
+expect(lowNorth === "crime-boat-north:radios,crime-rung:boat-north:radios", `a north row at 60% and $380/h is flagged twice (got ${lowNorth})`);
+expect(json.boatNorth?.rows?.length === 5 && !json.flags.some((f) => /boat-north/.test(f.id)), "the real pack's five north boat rows are on the crime rung");
 
 if (fails.length) {
   for (const f of fails) console.error(f);

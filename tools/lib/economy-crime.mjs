@@ -7,7 +7,9 @@
 // Pack-read: the wash cut (LF_Launder_Everon1989.conf, m_iCutPct) and the moonshine buyer price (LF_BuyerPrices_Everon1989.conf);
 // the crew till (economy-crime-till.mjs), the bank vault (economy-crime-bank.mjs) and the till and store safe line
 // (economy-crime-store.mjs, #5211) read their own pack rows; the street tax line (economy-crime-turf.mjs, #5694) reads
-// LF_StreetTax.c and prints the cap per held pole per day under the chains and the reserve.
+// LF_StreetTax.c and prints the cap per held pole per day under the chains and the reserve; the reserve depot line
+// (economy-crime-reserve.mjs, #5707) reads LF_ReserveJob_Everon1989.conf and the rota and prints the per head after the
+// wash over the bank bag's.
 // Assumed, not yet in the pack: every other line's gross, cost and fail share (PLANNED_INPUTS). They print tagged "(assumed)"
 // until a pack config carries them.
 import { existsSync, readFileSync } from "node:fs";
@@ -18,12 +20,16 @@ import { bankGateFlags, bankInput, readBankReadings } from "./economy-crime-bank
 import { readTobaccoReadings, tobaccoInput } from "./economy-crime-tobacco.mjs";
 import { readStoreTillReadings, storeTillInput } from "./economy-crime-store.mjs";
 import { readTurfReadings, turfSection } from "./economy-crime-turf.mjs";
+import { readReserveReadings, reserveInput, reserveSection } from "./economy-crime-reserve.mjs";
 
 export const LAUNDER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf";
 export const BUYER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf";
 export const MOONSHINE_PREFAB = "{5280F09CEB005042}";
 /** Moonshine units a crew hour makes (assumed until the still's output is a config value). */
 export const MOONSHINE_UNITS_PER_HOUR = 12;
+/** The moonshine line's lost-run share and input cost an hour; the aged moonshine line (SC-12) reuses both. */
+export const MOONSHINE_FAIL_SHARE = 0.05;
+export const MOONSHINE_COST = 60;
 
 /** The plan's crime table, one row each: its band ($/h, clean) and the civilian rung it sits above. */
 export const CRIME_LINES = [
@@ -38,6 +44,9 @@ export const CRIME_LINES = [
   { id: "bank", label: "Bank vault (rung 5, a head of 4)", tier: "rung 5", band: [1150, 2400], rung: "master", bandFlag: true, above: "crew-till" },
   // SO-14 (#5284): the untaxed-tobacco chain (seed, leaf, rack, press, carton), tier 2, above the mid civilian rung at hour 12 to 14.
   { id: "tobacco", label: "Untaxed tobacco (seed to carton)", tier: 2, band: [550, 850], rung: "mid", bandFlag: true },
+  // RV-11 (#5707): the reserve depot, the top of the crime rung: one run per head over its hour, once a real day
+  // server-wide. Its floor sits at the bank's band top; flagged when it leaves its band or sits at or under the bank line.
+  { id: "reserve", label: "Reserve depot (a head of 4, one run a real day)", tier: "rung 6", band: [2400, 4000], rung: "master", bandFlag: true, above: "bank" },
   { id: "crew", label: "Cash van, pharmacy, bank, as a crew evening", tier: "rungs 3 to 5", band: [1000, 1500], rung: "master" },
   { id: "gang", label: "Gang member across a night", tier: "all", band: [900, 1500], rung: "high" },
 ];
@@ -74,6 +83,7 @@ export function readCrimeReadings(root) {
     ...readTobaccoReadings(root),
     ...readStoreTillReadings(root),
     ...readTurfReadings(root),
+    ...readReserveReadings(root),
   };
 }
 
@@ -81,12 +91,13 @@ export function readCrimeReadings(root) {
 export function plannedInputs(readings) {
   const moonshine = readings.moonshinePrice == null
     ? undefined
-    : { gross: readings.moonshinePrice * MOONSHINE_UNITS_PER_HOUR, failShare: 0.05, cost: 60 };
+    : { gross: readings.moonshinePrice * MOONSHINE_UNITS_PER_HOUR, failShare: MOONSHINE_FAIL_SHARE, cost: MOONSHINE_COST };
   const crewTill = crewTillInput(readings);
   const bank = bankInput(readings);
   const tobacco = tobaccoInput(readings);
   const till = readings.tills ? storeTillInput(readings) : null;
-  return { ...PLANNED_INPUTS, ...(till ? { till } : {}), ...(moonshine ? { moonshine } : {}), ...(crewTill ? { "crew-till": crewTill } : {}), ...(bank ? { bank } : {}), ...(tobacco ? { tobacco } : {}) };
+  const reserve = reserveInput(readings);
+  return { ...PLANNED_INPUTS, ...(till ? { till } : {}), ...(reserve ? { reserve } : {}), ...(moonshine ? { moonshine } : {}), ...(crewTill ? { "crew-till": crewTill } : {}), ...(bank ? { bank } : {}), ...(tobacco ? { tobacco } : {}) };
 }
 
 /**
@@ -143,9 +154,43 @@ export function crimeReport(root) {
   }
   const section = crimeSection({ cutPct: readings.cutPct, inputs: plannedInputs(readings) });
   section.flags.push(...bankGateFlags(readings));
+  const reserve = reserveSection(readings);
+  section.reserve = reserve.row;
+  section.lines.push(...reserve.lines);
+  section.flags.push(...reserve.flags);
   const turf = turfSection(readings, section.rows);
   section.turf = turf.row;
   section.lines.push(...turf.lines);
   section.flags.push(...turf.flags);
   return section;
+}
+
+/** D19: the north outpost's boat row pays this share of the south's for the same cargo. */
+export const NORTH_BOAT_SHARE = 0.85;
+
+/**
+ * The north boat row (SC-12, #5726; D19, #5724) on the crime rung. `cargo` is the limits section's BOAT CARGO rows
+ * ({ id, buyer, price, cleanPerWindowHour }), so the per cargo lines stay in economy-limits.mjs and are not repeated here.
+ * Flagged `crime-boat-north:<id>` when a north price is not 85% of its south price (1% slack for whole dollars), and
+ * `crime-rung:boat-north:<id>` when a north cargo's clean $/h is under the entry rung's floor, the foot of the crime rung.
+ */
+export function northBoatSection(cargo = []) {
+  const north = cargo.filter((c) => c.buyer === "outpost:north:boat");
+  const flags = [], rows = [];
+  const floor = RUNGS.find((r) => r.id === "entry").floor;
+  for (const n of north) {
+    const south = cargo.find((c) => c.id === n.id && c.buyer === "outpost:south:boat");
+    const share = south ? n.price / south.price : null;
+    const off = share != null && Math.abs(share - NORTH_BOAT_SHARE) > 0.01;
+    const under = n.cleanPerWindowHour < floor;
+    rows.push({ id: n.id, price: n.price, clean: n.cleanPerWindowHour, share, off, under });
+    if (off) flags.push({ kind: "crime-boat-north", id: `crime-boat-north:${n.id}`, text: `north boat row ${n.id}: ${money(n.price)} is ${Math.round(share * 100)}% of the south's ${money(south.price)}, not D19's ${NORTH_BOAT_SHARE * 100}%` });
+    if (under) flags.push({ kind: "crime-rung", id: `crime-rung:boat-north:${n.id}`, text: `north boat row ${n.id} clears ${money(n.cleanPerWindowHour)}/h clean, under the crime rung's ${money(floor)} floor` });
+  }
+  const lines = [];
+  if (!rows.length) return { rows, lines, flags };
+  const cleans = rows.map((r) => r.clean), prices = rows.map((r) => r.price);
+  const bad = rows.some((r) => r.off || r.under);
+  lines.push(`  CRIME North boat row (D19, ${NORTH_BOAT_SHARE * 100}% of the south's; each cargo is a BOAT CARGO line in the limits section): ${rows.length} cargos ${money(Math.min(...prices))} to ${money(Math.max(...prices))}, ${money(Math.min(...cleans))}/h to ${money(Math.max(...cleans))}/h clean over the boat window, above entry rung${bad ? "  OFF ITS RUNG" : ""}`);
+  return { rows, lines, flags };
 }

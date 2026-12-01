@@ -1,0 +1,17 @@
+GenericEntity Fit_outpost_north_supply_drop_drop_pallet : "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et" {
+ components {
+  LF_SupplyDropComponent "{42364424FD0B56A1}" {
+   m_sPlaceId "outpost-north_supply-drop"
+  }
+ }
+ coords 7732 16.875 8238
+}
+GenericEntity Fit_outpost_north_supply_drop_drop_board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
+ components {
+  LF_SignComponent "{C8DC6C24E38F2C19}" {
+   m_sSignId "supply_drop"
+  }
+ }
+ coords 7734.2 16.931 8238.4
+ angleY 180
+}

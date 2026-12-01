@@ -72,8 +72,8 @@ class LF_ReserveJobRotaFixed : LF_ReserveJobRotaCheck
 //------------------------------------------------------------------------------------------------
 //! The reserve depot job shell (RV-3, D14). Server only.
 //!
-//! A run starts only with: a crew of MIN_CREW from one gang (the starter and the armed members of
-//! the starter's gang near them), police weight MIN_POLICE_WEIGHT on duty (an officer counts 1, a
+//! A run starts only with: a crew of MinCrew() from one gang (the starter and the armed members of
+//! the starter's gang near them), police weight MinPoliceWeight() on duty (an officer counts 1, a
 //! sergeant or above 2), a valid rota for that gang, and no reserve run yet this real (UTC) day
 //! server-wide. It then takes the big-job lock (LF_BigJobLock, key JOB_KEY) and walks
 //! PREP -> BREACH -> CARRY -> ESCAPE, one step per server event (Advance). Every outcome (End)
@@ -87,9 +87,7 @@ class LF_ReserveJob
 	static const string FEATURE = "Reserve";
 	//! The big-job lock key; stable across boots.
 	static const string JOB_KEY = "reserve";
-	//! D14 defaults; RV-11 moves the numbers into the pack config.
-	static const int MIN_CREW = 4; // lf-fixed: D14 default until RV-11's pack config
-	static const int MIN_POLICE_WEIGHT = 3; // lf-fixed: D14 default until RV-11's pack config
+	//! D14's crew and police weight live in the pack config (LF_ReserveJobConfig, RV-11): MinCrew, MinPoliceWeight.
 	static const string DOUBLE_RANK_ID = "sergeant"; // lf-fixed: D14, a sergeant or above counts double
 
 	// Refusal codes: machine-readable, not player text. "" means the run may start.
@@ -120,6 +118,20 @@ class LF_ReserveJob
 	protected static int s_iAuthorityOverride = -1;
 	//! Tests only: the on-duty police ranks instead of the connected officers.
 	protected static ref array<int> s_aTestRanks;
+
+	//------------------------------------------------------------------------------------------------
+	//! The crew a run needs (pack config, D14: 4).
+	static int MinCrew()
+	{
+		return LF_ReserveJobSettings.Get().m_iMinCrew;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The police weight on duty a run needs (pack config, D14: 3).
+	static int MinPoliceWeight()
+	{
+		return LF_ReserveJobSettings.Get().m_iMinPoliceWeight;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
@@ -277,14 +289,14 @@ class LF_ReserveJob
 		if (gangId.IsEmpty())
 			return REFUSE_NO_GANG;
 
-		if (crewCount < MIN_CREW)
+		if (crewCount < MinCrew())
 			return REFUSE_CREW;
 
 		LF_ReserveJobRotaCheck rota = s_RotaCheck;
 		if (!rota || !rota.IsValid(gangId, now))
 			return REFUSE_ROTA;
 
-		if (policeWeight < MIN_POLICE_WEIGHT)
+		if (policeWeight < MinPoliceWeight())
 			return REFUSE_POLICE;
 
 		if (s_iLastRunDay != 0 && s_iLastRunDay == Today())
@@ -568,7 +580,7 @@ class LF_ReserveJob
 			return string.Empty;
 
 		if (code == REFUSE_CREW)
-			return LF_Terms.Text(key, MIN_CREW.ToString());
+			return LF_Terms.Text(key, MinCrew().ToString());
 
 		if (code == REFUSE_LOCK_COOLDOWN)
 			return LF_BigJobLock.RefusalText(LF_EBigJobLock.COOLDOWN, JOB_KEY, now);
