@@ -1,0 +1,1486 @@
+[
+ {
+  "id": 55,
+  "prefab": "NetFence_04_2m",
+  "from": [
+   7504.6,
+   6769.5
+  ],
+  "to": [
+   7502.7,
+   6770.6
+  ],
+  "lengthM": 2.3,
+  "heightM": 4.4
+ },
+ {
+  "id": 56,
+  "prefab": "NetFence_04_8m",
+  "from": [
+   7502.9,
+   6770.5
+  ],
+  "to": [
+   7507,
+   6777.7
+  ],
+  "lengthM": 8.3,
+  "heightM": 4.9
+ },
+ {
+  "id": 84,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7532.6,
+   6732.9
+  ],
+  "to": [
+   7536.6,
+   6737.8
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 85,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7536.4,
+   6737.5
+  ],
+  "to": [
+   7540.4,
+   6742.4
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 86,
+  "prefab": "ConcreteWall_01_6m_D_B",
+  "from": [
+   7528.9,
+   6728.4
+  ],
+  "to": [
+   7532.9,
+   6733.3
+  ],
+  "lengthM": 6.4,
+  "heightM": 3.8
+ },
+ {
+  "id": 96,
+  "prefab": "DoorSet_MetalGate_01_Small",
+  "from": [
+   7513.1,
+   6764.4
+  ],
+  "to": [
+   7511.4,
+   6765.4
+  ],
+  "lengthM": 2,
+  "heightM": 4.9
+ },
+ {
+  "id": 97,
+  "prefab": "NetFence_04_4m",
+  "from": [
+   7516.7,
+   6763.1
+  ],
+  "to": [
+   7512.8,
+   6764.6
+  ],
+  "lengthM": 4.2,
+  "heightM": 4.4
+ },
+ {
+  "id": 99,
+  "prefab": "NetFence_04_8m",
+  "from": [
+   7511.5,
+   6765.4
+  ],
+  "to": [
+   7504.4,
+   6769.6
+  ],
+  "lengthM": 8.3,
+  "heightM": 4.6
+ },
+ {
+  "id": 108,
+  "prefab": "NetFence_04_8m",
+  "from": [
+   7521.2,
+   6769.8
+  ],
+  "to": [
+   7516.6,
+   6762.9
+  ],
+  "lengthM": 8.3,
+  "heightM": 4.6
+ },
+ {
+  "id": 110,
+  "prefab": "NetFence_04_D",
+  "from": [
+   7506.9,
+   6777.4
+  ],
+  "to": [
+   7507.3,
+   6778.3
+  ],
+  "lengthM": 0.9,
+  "heightM": 4.4
+ },
+ {
+  "id": 154,
+  "prefab": "NetFence_04_4m",
+  "from": [
+   7509.3,
+   6781.8
+  ],
+  "to": [
+   7511.4,
+   6785.5
+  ],
+  "lengthM": 4.2,
+  "heightM": 4.4
+ },
+ {
+  "id": 165,
+  "prefab": "NetFence_04_2m",
+  "from": [
+   7464.1,
+   6631.4
+  ],
+  "to": [
+   7462,
+   6630.5
+  ],
+  "lengthM": 2.2,
+  "heightM": 4.3
+ },
+ {
+  "id": 166,
+  "prefab": "NetFence_04_4m",
+  "from": [
+   7467.7,
+   6632.9
+  ],
+  "to": [
+   7463.9,
+   6631.3
+  ],
+  "lengthM": 4.2,
+  "heightM": 4.4
+ },
+ {
+  "id": 167,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7463.5,
+   6676.2
+  ],
+  "to": [
+   7469.2,
+   6678.7
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 168,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7458.1,
+   6673.8
+  ],
+  "to": [
+   7463.7,
+   6676.3
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 169,
+  "prefab": "NetFence_04_8m",
+  "from": [
+   7482.5,
+   6639
+  ],
+  "to": [
+   7474.9,
+   6635.9
+  ],
+  "lengthM": 8.2,
+  "heightM": 5.1
+ },
+ {
+  "id": 170,
+  "prefab": "NetFence_04_8m",
+  "from": [
+   7462.2,
+   6630.6
+  ],
+  "to": [
+   7455.6,
+   6635.6
+  ],
+  "lengthM": 8.3,
+  "heightM": 5.5
+ },
+ {
+  "id": 171,
+  "prefab": "NetFence_04_8m",
+  "from": [
+   7475.1,
+   6636
+  ],
+  "to": [
+   7467.5,
+   6632.8
+  ],
+  "lengthM": 8.2,
+  "heightM": 4.8
+ },
+ {
+  "id": 176,
+  "prefab": "NetFence_04_8m",
+  "from": [
+   7489.9,
+   6642.1
+  ],
+  "to": [
+   7482.3,
+   6638.9
+  ],
+  "lengthM": 8.2,
+  "heightM": 4.5
+ },
+ {
+  "id": 177,
+  "prefab": "NetFence_04_8m",
+  "from": [
+   7497.3,
+   6645.2
+  ],
+  "to": [
+   7489.7,
+   6642
+  ],
+  "lengthM": 8.2,
+  "heightM": 4.9
+ },
+ {
+  "id": 219,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7460,
+   6724.6
+  ],
+  "to": [
+   7456,
+   6722.8
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 220,
+  "prefab": "ConcreteWall_01_6m_D_A",
+  "from": [
+   7474.4,
+   6681
+  ],
+  "to": [
+   7480,
+   6683.5
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 221,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7479.8,
+   6683.4
+  ],
+  "to": [
+   7485.4,
+   6685.9
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 222,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7468.9,
+   6678.6
+  ],
+  "to": [
+   7474.6,
+   6681.1
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 223,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7490.6,
+   6688.1
+  ],
+  "to": [
+   7496.3,
+   6690.6
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 224,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7485.2,
+   6685.8
+  ],
+  "to": [
+   7490.9,
+   6688.3
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 227,
+  "prefab": "ConcreteWall_01_3m",
+  "from": [
+   7496.1,
+   6690.5
+  ],
+  "to": [
+   7499,
+   6691.8
+  ],
+  "lengthM": 3.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 228,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7502.5,
+   6696.2
+  ],
+  "to": [
+   7506.5,
+   6701.1
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 229,
+  "prefab": "ConcreteWall_01_6m_D_B",
+  "from": [
+   7498.8,
+   6691.7
+  ],
+  "to": [
+   7502.8,
+   6696.6
+  ],
+  "lengthM": 6.4,
+  "heightM": 3.8
+ },
+ {
+  "id": 267,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7506.3,
+   6700.8
+  ],
+  "to": [
+   7510.3,
+   6705.7
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 274,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7510.1,
+   6705.4
+  ],
+  "to": [
+   7514,
+   6710.3
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 275,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7513.8,
+   6710
+  ],
+  "to": [
+   7517.8,
+   6714.9
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 276,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7521.3,
+   6719.2
+  ],
+  "to": [
+   7525.3,
+   6724
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 277,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7517.6,
+   6714.6
+  ],
+  "to": [
+   7521.5,
+   6719.4
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 289,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7525.1,
+   6723.8
+  ],
+  "to": [
+   7529.1,
+   6728.6
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 294,
+  "prefab": "ConcreteWall_01_6m_D_B",
+  "from": [
+   7388,
+   6761.5
+  ],
+  "to": [
+   7384.3,
+   6756.3
+  ],
+  "lengthM": 6.4,
+  "heightM": 3.8
+ },
+ {
+  "id": 306,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7395,
+   6771.1
+  ],
+  "to": [
+   7391.3,
+   6766
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 307,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7391.5,
+   6766.3
+  ],
+  "to": [
+   7387.8,
+   6761.2
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 322,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7401.9,
+   6780.7
+  ],
+  "to": [
+   7398.3,
+   6775.6
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 323,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7398.5,
+   6775.9
+  ],
+  "to": [
+   7394.8,
+   6770.8
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 335,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7427.7,
+   6768.8
+  ],
+  "to": [
+   7423.6,
+   6771.9
+  ],
+  "lengthM": 5.1,
+  "heightM": 4.5
+ },
+ {
+  "id": 355,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7422.1,
+   6773
+  ],
+  "to": [
+   7425.5,
+   6770.5
+  ],
+  "lengthM": 4.2,
+  "heightM": 3.5
+ },
+ {
+  "id": 356,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7423.9,
+   6775.5
+  ],
+  "to": [
+   7420.5,
+   6778
+  ],
+  "lengthM": 4.2,
+  "heightM": 3.5
+ },
+ {
+  "id": 357,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7419,
+   6775.3
+  ],
+  "to": [
+   7415.6,
+   6777.8
+  ],
+  "lengthM": 4.2,
+  "heightM": 3.5
+ },
+ {
+  "id": 358,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7429.6,
+   6771.3
+  ],
+  "to": [
+   7433.7,
+   6768.3
+  ],
+  "lengthM": 5.1,
+  "heightM": 4.5
+ },
+ {
+  "id": 359,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7420.8,
+   6777.8
+  ],
+  "to": [
+   7424.2,
+   6775.3
+  ],
+  "lengthM": 4.2,
+  "heightM": 3.5
+ },
+ {
+  "id": 360,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7425.2,
+   6770.7
+  ],
+  "to": [
+   7421.8,
+   6773.2
+  ],
+  "lengthM": 4.2,
+  "heightM": 3.5
+ },
+ {
+  "id": 361,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7427,
+   6773.2
+  ],
+  "to": [
+   7430.4,
+   6770.7
+  ],
+  "lengthM": 4.2,
+  "heightM": 3.5
+ },
+ {
+  "id": 396,
+  "prefab": "ConcreteWall_01_6m_D_A",
+  "from": [
+   7412.4,
+   6795.1
+  ],
+  "to": [
+   7408.7,
+   6790
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 397,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7408.9,
+   6790.3
+  ],
+  "to": [
+   7405.2,
+   6785.3
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 398,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7405.4,
+   6785.5
+  ],
+  "to": [
+   7401.8,
+   6780.4
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 426,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7415.9,
+   6799.9
+  ],
+  "to": [
+   7412.2,
+   6794.9
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 460,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7360.2,
+   6723.1
+  ],
+  "to": [
+   7356.5,
+   6718
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 461,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7363.7,
+   6727.9
+  ],
+  "to": [
+   7360,
+   6722.8
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 462,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7367.1,
+   6732.7
+  ],
+  "to": [
+   7363.5,
+   6727.6
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 463,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7356.7,
+   6718.3
+  ],
+  "to": [
+   7353,
+   6713.2
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 490,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7456.4,
+   6722.9
+  ],
+  "to": [
+   7460.4,
+   6724.8
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 491,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7452.8,
+   6721.3
+  ],
+  "to": [
+   7448.8,
+   6719.5
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 492,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7449.2,
+   6719.6
+  ],
+  "to": [
+   7445.2,
+   6717.8
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 493,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7441.9,
+   6716.3
+  ],
+  "to": [
+   7445.9,
+   6718.2
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 494,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7445.5,
+   6718
+  ],
+  "to": [
+   7441.5,
+   6716.2
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 507,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7370.6,
+   6737.5
+  ],
+  "to": [
+   7367,
+   6732.4
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 508,
+  "prefab": "ConcreteWall_01_6m_D_B",
+  "from": [
+   7374.1,
+   6742.3
+  ],
+  "to": [
+   7370.3,
+   6737.1
+  ],
+  "lengthM": 6.4,
+  "heightM": 3.8
+ },
+ {
+  "id": 538,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7377.6,
+   6747.1
+  ],
+  "to": [
+   7373.9,
+   6742
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 540,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7381.1,
+   6751.9
+  ],
+  "to": [
+   7377.4,
+   6746.8
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 567,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7384.6,
+   6756.7
+  ],
+  "to": [
+   7380.9,
+   6751.6
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 602,
+  "prefab": "NetFence_04_2m",
+  "from": [
+   7446.4,
+   6642.6
+  ],
+  "to": [
+   7444.6,
+   6643.9
+  ],
+  "lengthM": 2.3,
+  "heightM": 4.5
+ },
+ {
+  "id": 604,
+  "prefab": "NetFence_04_4m",
+  "from": [
+   7430.9,
+   6655.3
+  ],
+  "to": [
+   7427.6,
+   6658
+  ],
+  "lengthM": 4.3,
+  "heightM": 4.7
+ },
+ {
+  "id": 605,
+  "prefab": "NetFence_04_4m",
+  "from": [
+   7449.6,
+   6640.2
+  ],
+  "to": [
+   7446.1,
+   6642.7
+  ],
+  "lengthM": 4.3,
+  "heightM": 4.6
+ },
+ {
+  "id": 606,
+  "prefab": "BarGate_01",
+  "from": [
+   7444.9,
+   6649.5
+  ],
+  "to": [
+   7448.5,
+   6641.2
+  ],
+  "lengthM": 9.1,
+  "heightM": 4.6
+ },
+ {
+  "id": 607,
+  "prefab": "NetFence_04_8m",
+  "from": [
+   7437.1,
+   6650.4
+  ],
+  "to": [
+   7430.6,
+   6655.5
+  ],
+  "lengthM": 8.3,
+  "heightM": 5.4
+ },
+ {
+  "id": 608,
+  "prefab": "NetFence_04_8m",
+  "from": [
+   7455.9,
+   6635.4
+  ],
+  "to": [
+   7449.3,
+   6640.4
+  ],
+  "lengthM": 8.3,
+  "heightM": 4.9
+ },
+ {
+  "id": 610,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7416.3,
+   6666.6
+  ],
+  "to": [
+   7411.3,
+   6670.3
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 611,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7411.6,
+   6670.1
+  ],
+  "to": [
+   7406.6,
+   6673.9
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 612,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7406.9,
+   6673.7
+  ],
+  "to": [
+   7401.9,
+   6677.5
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 614,
+  "prefab": "NetFence_04_2m",
+  "from": [
+   7427.8,
+   6657.8
+  ],
+  "to": [
+   7426.1,
+   6659.2
+  ],
+  "lengthM": 2.3,
+  "heightM": 4.6
+ },
+ {
+  "id": 615,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7431.1,
+   6661.9
+  ],
+  "to": [
+   7425.5,
+   6659.4
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 616,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7430.9,
+   6661.9
+  ],
+  "to": [
+   7436.6,
+   6664.3
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 617,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7421,
+   6663
+  ],
+  "to": [
+   7416,
+   6666.8
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 618,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7425.8,
+   6659.4
+  ],
+  "to": [
+   7420.8,
+   6663.2
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 619,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7436.4,
+   6664.2
+  ],
+  "to": [
+   7442,
+   6666.7
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 620,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7441.8,
+   6666.6
+  ],
+  "to": [
+   7447.4,
+   6669.1
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 629,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7435.6,
+   6673.8
+  ],
+  "to": [
+   7431.6,
+   6672
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 630,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7429.1,
+   6672.8
+  ],
+  "to": [
+   7427.1,
+   6676.7
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 631,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7431.9,
+   6672.1
+  ],
+  "to": [
+   7427.9,
+   6670.3
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 632,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7427.3,
+   6676.3
+  ],
+  "to": [
+   7429.3,
+   6672.4
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 636,
+  "prefab": "PipeRailing_02_End",
+  "from": [
+   7444.9,
+   6676.4
+  ],
+  "to": [
+   7447.7,
+   6677.7
+  ],
+  "lengthM": 3.1,
+  "heightM": 1.6
+ },
+ {
+  "id": 637,
+  "prefab": "PipeRailing_02_End",
+  "from": [
+   7444.8,
+   6676.4
+  ],
+  "to": [
+   7441.9,
+   6675.2
+  ],
+  "lengthM": 3.1,
+  "heightM": 1.6
+ },
+ {
+  "id": 638,
+  "prefab": "ConcreteRetainingWall_02_8m",
+  "from": [
+   7444.3,
+   6678.4
+  ],
+  "to": [
+   7455.4,
+   6683.1
+  ],
+  "lengthM": 12.1,
+  "heightM": 6.5
+ },
+ {
+  "id": 639,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7452.6,
+   6671.4
+  ],
+  "to": [
+   7458.3,
+   6673.9
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 640,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7447.2,
+   6669
+  ],
+  "to": [
+   7452.9,
+   6671.5
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 654,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7362.6,
+   6706.4
+  ],
+  "to": [
+   7367.6,
+   6702.7
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 655,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7357.8,
+   6709.9
+  ],
+  "to": [
+   7362.9,
+   6706.2
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 656,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7353.1,
+   6713.5
+  ],
+  "to": [
+   7358.1,
+   6709.7
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 663,
+  "prefab": "ConcreteWall_01_6m_A",
+  "from": [
+   7397.4,
+   6680.8
+  ],
+  "to": [
+   7392.5,
+   6684.6
+  ],
+  "lengthM": 6.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 664,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7392.7,
+   6684.4
+  ],
+  "to": [
+   7387.7,
+   6688.2
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 665,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7402.2,
+   6677.3
+  ],
+  "to": [
+   7397.2,
+   6681
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 674,
+  "prefab": "ConcreteWall_01_Pole",
+  "from": [
+   7387.8,
+   6688.1
+  ],
+  "to": [
+   7388.1,
+   6687.8
+  ],
+  "lengthM": 0.4,
+  "heightM": 3.8
+ },
+ {
+  "id": 675,
+  "prefab": "DoorSet_MetalGate_01_Short_S",
+  "from": [
+   7380.7,
+   6692.4
+  ],
+  "to": [
+   7378.7,
+   6693.9
+  ],
+  "lengthM": 2.5,
+  "heightM": 5
+ },
+ {
+  "id": 677,
+  "prefab": "DoorSet_MetalGate_01_Long",
+  "from": [
+   7380.8,
+   6692.6
+  ],
+  "to": [
+   7387.9,
+   6688
+  ],
+  "lengthM": 8.5,
+  "heightM": 4.9
+ },
+ {
+  "id": 706,
+  "prefab": "ConcreteRetainingWall_02_End",
+  "from": [
+   7451.6,
+   6681.5
+  ],
+  "to": [
+   7462.6,
+   6686.3
+  ],
+  "lengthM": 12,
+  "heightM": 6.5
+ },
+ {
+  "id": 747,
+  "prefab": "ConcreteWall_01_Pole",
+  "from": [
+   7374.5,
+   6697.6
+  ],
+  "to": [
+   7374.8,
+   6697.3
+  ],
+  "lengthM": 0.5,
+  "heightM": 3.8
+ },
+ {
+  "id": 748,
+  "prefab": "ConcreteWall_01_3m",
+  "from": [
+   7371.9,
+   6699.1
+  ],
+  "to": [
+   7374.4,
+   6697
+  ],
+  "lengthM": 3.2,
+  "heightM": 3.8
+ },
+ {
+  "id": 749,
+  "prefab": "ConcreteWall_01_6m_B",
+  "from": [
+   7367.4,
+   6702.9
+  ],
+  "to": [
+   7372.2,
+   6698.9
+  ],
+  "lengthM": 6.3,
+  "heightM": 3.8
+ },
+ {
+  "id": 812,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7442.9,
+   6710
+  ],
+  "to": [
+   7441.1,
+   6714
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ },
+ {
+  "id": 813,
+  "prefab": "ConcreteWall_02_4m",
+  "from": [
+   7441.3,
+   6713.6
+  ],
+  "to": [
+   7443.1,
+   6709.6
+  ],
+  "lengthM": 4.4,
+  "heightM": 3.7
+ }
+]
