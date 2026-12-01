@@ -373,10 +373,11 @@ modded class LF_PrisonBreakRules
 modded class LF_PrisonBreak
 {
 	//------------------------------------------------------------------------------------------------
-	//! Whether a breach holds the jail door open for the running window (the save writes it).
+	//! Whether a breach holds the jail door open for the running window (the save writes it). A window
+	//! held on the compound gate (#5677) is not the jail door: a resume must never open the station cell.
 	static bool HoldsDoor()
 	{
-		return !s_sWindowDoor.IsEmpty();
+		return !s_sWindowDoor.IsEmpty() && s_sWindowDoor == LF_Jail.DoorTargetId();
 	}
 
 	//------------------------------------------------------------------------------------------------

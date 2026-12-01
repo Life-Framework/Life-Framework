@@ -426,11 +426,13 @@ class LF_PrisonBreakNotice
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Escape: the jail siren (alarm kind `jail`, at the cell) and a dispatch call for the jailbreak.
+	//! Escape: the jail siren (alarm kind `jail`, at the cell or the compound) and a dispatch call for the jailbreak.
 	protected static void SoundEscape(string starterUid)
 	{
 		vector site = vector.Zero;
-		if (LF_Jail.HasCell())
+		if (LF_PrisonBreakCompound.IsCompoundBreak())
+			LF_PrisonZone.ArrivalPoint(site);	// a compound break sounds at the compound (#5677)
+		else if (LF_Jail.HasCell())
 			site = LF_Jail.GetCellOrigin();
 
 		// The starter's body, when they are in the world, so the call describes what they wear.
