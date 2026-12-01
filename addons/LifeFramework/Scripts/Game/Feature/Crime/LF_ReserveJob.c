@@ -407,6 +407,13 @@ class LF_ReserveJob
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The identity key of the run's starter, "" for none (the alarm's call is filed under it).
+	static string Holder()
+	{
+		return s_sHolder;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The gang running the reserve now, "" for none.
 	static string RunningGang(int now)
 	{
@@ -503,6 +510,8 @@ class LF_ReserveJob
 	//------------------------------------------------------------------------------------------------
 	protected static void Clear()
 	{
+		// The depot alarm and its timer end with the run (RV-10).
+		LF_ReserveAlarm.OnRunEnded();
 		s_ePhase = LF_EReservePhase.NONE;
 		s_sHolder = string.Empty;
 		s_sGangId = string.Empty;

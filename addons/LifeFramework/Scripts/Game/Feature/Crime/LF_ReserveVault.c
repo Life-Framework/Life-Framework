@@ -122,6 +122,16 @@ class LF_ReserveVault
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Where the depot's alarm sounds: the first registered outer door, the zero vector with none.
+	static vector DoorSite()
+	{
+		if (s_aDoors.IsEmpty())
+			return vector.Zero;
+
+		return LF_Breach.TargetOrigin(s_aDoors[0]);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Pure: why a breach of \p role may not start now, as a REFUSE_* code; "" when it may.
 	static string Refusal(LF_EReserveRole role, LF_EReservePhase phase, bool doorOpen)
 	{
@@ -234,6 +244,8 @@ class LF_ReserveVault
 		if (role == LF_EReserveRole.DOOR)
 		{
 			LF_Debug.Info(FEATURE, string.Format("outer door %1 is open; the vault is next", targetId));
+			// The door going raises the alarm: every officer on duty is called, the timer runs (RV-10).
+			LF_ReserveAlarm.Raise(LF_ReserveAlarm.SOURCE_DOOR, LF_Breach.TargetOrigin(targetId), now);
 			return;
 		}
 
