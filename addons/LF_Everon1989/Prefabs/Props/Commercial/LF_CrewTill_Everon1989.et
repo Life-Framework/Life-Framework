@@ -4,6 +4,7 @@ GenericEntity : "{95FAE941AD7E2D3C}Prefabs/Props/Commercial/LF_CrewTill.et" {
   ActionsManagerComponent "{C8DC7A0E9734D885}" {
    additionalActions {
     LF_RobAction "{077BE117A4E6B3F2}" {
+     m_sAlarmKind "fuel"
      m_fCooldown 2700
      m_iMinPoliceOnDuty 0
     }

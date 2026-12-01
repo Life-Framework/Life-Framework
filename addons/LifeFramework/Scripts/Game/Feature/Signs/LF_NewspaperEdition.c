@@ -289,7 +289,8 @@ class LF_NewspaperEdition
 		if (alarmKind == "fuel")
 			return KEY_ROB_PLACE_FUEL;
 
-		if (alarmKind == "shopbell")
+		// `store` is the default kind of a plain till (LF_RobAction) and of a store safe.
+		if (alarmKind == "shopbell" || alarmKind == "store")
 			return KEY_ROB_PLACE_SHOP;
 
 		if (alarmKind == "bank")
