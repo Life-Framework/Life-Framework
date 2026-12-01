@@ -38,3 +38,37 @@ class LF_OnSiteContested : LF_Event
 		return e;
 	}
 }
+
+//! A turf pole changed holder (#5678): a gang raised it. `m_sFromOrgId` is "" when nobody held it.
+class LF_OnTurfPoleRaised : LF_Event
+{
+	string m_sPoleId;
+	string m_sFromOrgId;
+	string m_sToOrgId;
+
+	static LF_OnTurfPoleRaised Create(string poleId, string fromOrgId, string toOrgId)
+	{
+		LF_OnTurfPoleRaised e = new LF_OnTurfPoleRaised();
+		e.m_sPoleId = poleId;
+		e.m_sFromOrgId = fromOrgId;
+		e.m_sToOrgId = toOrgId;
+		return e;
+	}
+}
+
+//! A turf pole became contested (#5678): two or more gangs stand at it. Once per contest.
+class LF_OnTurfPoleContested : LF_Event
+{
+	string m_sPoleId;
+	string m_sHolderOrgId;
+	int m_iOrganisations;
+
+	static LF_OnTurfPoleContested Create(string poleId, string holderOrgId, int organisations)
+	{
+		LF_OnTurfPoleContested e = new LF_OnTurfPoleContested();
+		e.m_sPoleId = poleId;
+		e.m_sHolderOrgId = holderOrgId;
+		e.m_iOrganisations = organisations;
+		return e;
+	}
+}

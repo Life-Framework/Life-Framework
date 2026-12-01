@@ -26,6 +26,7 @@ class LF_SupplyRun
 	static const string REFUSE_NO_CRATE = "#LF-SupplyRun_RefuseNoCrate";
 	static const string REFUSE_SERVED = "#LF-SupplyRun_RefuseServed";
 	static const string REFUSE_FAR = "#LF-SupplyRun_RefuseFar";
+	static const string REFUSE_NOT_TODAY = "#LF-SupplyRun_RefuseNotToday";
 
 	//! "<hauler uid>|<lighthouse id>" -> the real day (unix days) that hauler last served that lighthouse.
 	protected static ref map<string, int> s_mServed;
@@ -204,6 +205,12 @@ class LF_SupplyRun
 		}
 
 		int today = Today();
+		if (!LF_SupplyBoard.IsOffered(config, site.m_sId, today))
+		{
+			LF_Debug.Info(FEATURE, string.Format("delivery refused: %1 is not on the supply board for day %2", site.m_sId, today));
+			return REFUSE_NOT_TODAY;
+		}
+
 		if (IsServed(uid, site.m_sId, today))
 		{
 			LF_Debug.Info(FEATURE, string.Format("delivery refused: %1 already has %2's crate for day %3", site.m_sId, uid, today));

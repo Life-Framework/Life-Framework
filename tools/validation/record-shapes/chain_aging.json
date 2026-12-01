@@ -1,0 +1,14 @@
+{
+  "section": "chain_aging",
+  "class": "LF_ChainAgingSavePayload",
+  "version": 1,
+  "roots": "LF_ChainAgingRow",
+  "records": {
+    "LF_ChainAgingRow": {
+      "fields": [
+        "string m_sStationKey",
+        "int m_iSavedUnix"
+      ]
+    }
+  }
+}
