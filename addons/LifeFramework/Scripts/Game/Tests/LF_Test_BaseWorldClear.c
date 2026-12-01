@@ -51,9 +51,9 @@ class LF_Test_BaseWorldClear : LF_Test
 	//------------------------------------------------------------------------------------------------
 	override void Run(LF_TestContext ctx)
 	{
-		float y = GetGame().GetWorld().GetSurfaceY(420, 60);
-		IEntity shop = LF_Utils.SpawnEntityPrefab(SHOP, Vector(420, y, 60));
-		IEntity other = LF_Utils.SpawnEntityPrefab(SHOP, Vector(460, y, 60));
+		float y = GetGame().GetWorld().GetSurfaceY(420, 130);
+		IEntity shop = LF_Utils.SpawnEntityPrefab(SHOP, Vector(420, y, 130));
+		IEntity other = LF_Utils.SpawnEntityPrefab(SHOP, Vector(460, y, 130));
 		ctx.NotNull(shop, "the clothing store spawned");
 		ctx.NotNull(other, "a second clothing store spawned");
 		if (!shop || !other)

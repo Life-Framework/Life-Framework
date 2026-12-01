@@ -56,7 +56,7 @@ class LF_Test_ReserveRestart : LF_Test
 		LF_ReserveRota.Apply(GANG, expiry);
 		LF_ReserveRota.Install();
 		string code;
-		ctx.True(LF_ReserveJob.TryStart("reserve-restart-holder", GANG, LF_ReserveJob.MIN_CREW, LF_ReserveJob.MIN_POLICE_WEIGHT, now, code), "the run starts: " + code);
+		ctx.True(LF_ReserveJob.TryStart("reserve-restart-holder", GANG, LF_ReserveJob.MinCrew(), LF_ReserveJob.MinPoliceWeight(), now, code), "the run starts: " + code);
 		ctx.True(LF_ReserveJob.Advance(LF_EReserveEvent.AT_DOOR, now), "the crew reaches the door (BREACH)");
 
 		// A box of this run, a plain item and a box an earlier run took, in a carried snapshot.
@@ -204,7 +204,7 @@ class LF_Test_ReserveRestart : LF_Test
 		int now = LF_BigJobLock.Now();
 		ctx.Equal(expiry, LF_ReserveRota.ExpiresAt(GANG), label + ": the rota papers keep their expiry");
 		ctx.Equal(DAY, LF_ReserveJob.LastRunDay(), label + ": the day stays used");
-		string refusal = LF_ReserveJob.Refuse(GANG, LF_ReserveJob.MIN_CREW, LF_ReserveJob.MIN_POLICE_WEIGHT, now);
+		string refusal = LF_ReserveJob.Refuse(GANG, LF_ReserveJob.MinCrew(), LF_ReserveJob.MinPoliceWeight(), now);
 		ctx.True(refusal == LF_ReserveJob.REFUSE_DAY, label + ": a second run today is refused for the day, got '" + refusal + "'");
 		ctx.True(LF_ReserveJob.Phase(now) == LF_EReservePhase.NONE, label + ": no run survives the restart");
 		ctx.True(LF_BigJobLock.RunningJob(now).IsEmpty(), label + ": the big-job lock is free");

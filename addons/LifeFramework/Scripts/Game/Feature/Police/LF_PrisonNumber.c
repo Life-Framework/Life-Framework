@@ -1,15 +1,16 @@
 //------------------------------------------------------------------------------------------------
 //! A prisoner's booking number (#5662, DT-9). The coverall used to print one fixed "NO. 4471" on its
-//! texture for everyone. The texture is shared by every coverall, so it cannot carry a per-prisoner
-//! number; the number rides on the item instead: the server stamps it into the coverall's
-//! LF_PrisonNumberComponent when the outfit goes on (LF_PrisonProperty.Book), it replicates as a plain
-//! int RplProp (so a late joiner reads it too), and the inventory hover reads it back
-//! (LF_PrisonNumberUIInfo).
+//! texture for everyone. A texture is shared by every entity that uses it, so the pack ships a small set
+//! of coverall variants (child prefabs, each with its own texture printed with its own number, the
+//! pack's m_aOutfitVariants). The booking picks a variant from the character's id (the same key the
+//! property bag uses): the same prisoner gets the same variant at every booking, restart and client,
+//! with nothing to persist. The number is whatever that variant prints (LF_PrisonNumberComponent
+//! m_iPrintedNumber, prefab data), so the chest and the inventory hover (LF_PrisonNumberUIInfo) can
+//! never disagree. Two prisoners can wear the same variant (the set is small); the number is a label,
+//! not a key, and nothing looks a prisoner up by it.
 //!
-//! The number is derived from the character's id (the same key the property bag uses), never stored:
-//! the same prisoner is the same number at every booking, restart and client, with nothing to
-//! persist. Two prisoners can in theory land on one number (about 1 in 9000 per pair); it is a
-//! label, not a key, and nothing looks a prisoner up by it.
+//! A pack with no variants dresses the plain coverall instead; then the server stamps a number derived
+//! from the character id (ForKey, 1000 to 9999) into the component, for the hover only.
 class LF_PrisonNumber
 {
 	static const string FEATURE = "PrisonNumber";
@@ -20,19 +21,37 @@ class LF_PrisonNumber
 	protected static const int MODULUS = 1000003;	// lf-fixed: hash arithmetic bound
 
 	//------------------------------------------------------------------------------------------------
-	//! The booking number for a character key (BagKey of the player), 0 for an empty key.
-	static int ForKey(string key)
+	protected static int HashOf(string key)
 	{
-		if (key.IsEmpty())
-			return 0;
-
 		int hash = 7;
 		for (int i = 0; i < key.Length(); i++)
 		{
 			hash = (hash * 31 + key.ToAscii(i)) % MODULUS;
 		}
 
-		return MIN_NUMBER + (hash % SPAN);
+		return hash;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The stamped booking number for a character key (BagKey of the player), 0 for an empty key. Only a
+	//! coverall with no printed number gets it.
+	static int ForKey(string key)
+	{
+		if (key.IsEmpty())
+			return 0;
+
+		return MIN_NUMBER + (HashOf(key) % SPAN);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Which of `count` coverall variants the character key is booked into, -1 for an empty key or no
+	//! variants. The same key always picks the same index.
+	static int PickIndex(string key, int count)
+	{
+		if (key.IsEmpty() || count <= 0)
+			return -1;
+
+		return HashOf(key) % count;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -46,8 +65,10 @@ class LF_PrisonNumber
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: stamps `outfit` with the number for this character key. Returns the number, 0 when the
-	//! outfit has no number component (an older prefab: logged, the booking goes on without it).
+	//! Server: the number this prisoner's coverall carries. A variant prints its own number (it wins, the
+	//! booking never overwrites the print); a plain coverall is stamped with the number for this
+	//! character key. Returns the number, 0 when the outfit has no number component (an older prefab:
+	//! logged, the booking goes on without it).
 	static int Stamp(IEntity outfit, string key)
 	{
 		if (!outfit || key.IsEmpty())
@@ -60,7 +81,14 @@ class LF_PrisonNumber
 			return 0;
 		}
 
-		int number = ForKey(key);
+		int number = tag.GetPrintedNumber();
+		if (number > 0)
+		{
+			LF_Debug.Info(FEATURE, string.Format("%1 wears the coverall printed %2", key, Label(number)));
+			return number;
+		}
+
+		number = ForKey(key);
 		if (!tag.SetNumber(number))
 			return 0;
 

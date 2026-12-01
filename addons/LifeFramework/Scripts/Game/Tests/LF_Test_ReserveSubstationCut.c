@@ -98,7 +98,7 @@ class LF_Test_ReserveSubstationCut : LF_Test
 		LF_BigJobLock.SetClockForTests(now + 40 + 60);
 		ctx.True(LF_ReserveAlarm.DeliverDue(), "the call goes out after the minute");
 		ctx.Equal(before + 1, LF_Dispatch.CallCount(), "one call is filed");
-		ctx.Equal(now + 40 + 60 + LF_ReserveAlarm.WINDOW_SECONDS, LF_ReserveAlarm.EndsAt(), "the timer runs its window from the call");
+		ctx.Equal(now + 40 + 60 + LF_ReserveAlarm.WindowSeconds(), LF_ReserveAlarm.EndsAt(), "the timer runs its window from the call");
 		ctx.Equal(1, LF_ReserveAlarm.OfficersCalled(), "the officer on duty is called");
 
 		// The cut ends with the run.

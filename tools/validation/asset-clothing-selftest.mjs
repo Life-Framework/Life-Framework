@@ -197,6 +197,15 @@ export async function main() {
     const spec = { ...newClothingSpec({ slug: "t", name: "Tint", base: BASE, slot: "Jacket" }), materials: [{ use: "worn", maps: { BCR_1: { tint: { rgb: [0.1, 0.1, 0.2] } } } }] };
     const jobs = textureJobs(spec, rec, "D", "S");
     ok(jobs.length === 1 && /Tint_Worn_BCR\.tif$/.test(jobs[0].tif) && jobs[0].vanilla.endsWith("Grey_BCR.edds"), `textures: one job per repainted map, named after the use (${jobs.map((j) => j.tif).join()})`);
+    // Variants (#5662): one more worn BCR_1 job each, with its own paint layer and file names.
+    const varied = { ...spec, materials: [{ use: "worn", maps: { BCR_1: { tint: { rgb: [0.1, 0.1, 0.2] }, paint: "base.png" } } }], variants: [{ id: "1138", paint: "a.png" }, { id: "4471", paint: "b.png" }] };
+    const vjobs = textureJobs(varied, rec, "D", "S");
+    ok(vjobs.length === 3 && vjobs.filter((j) => j.variant).length === 2, `variants: one extra texture job per variant (${vjobs.length} jobs)`);
+    ok(new Set(vjobs.map((j) => j.tif)).size === 3 && vjobs[1].tif.endsWith("Tint_Worn_1138_BCR.tif") && vjobs[2].tif.endsWith("Tint_Worn_4471_BCR.tif"), "variants: each job writes its own tif");
+    ok(/b\.png$/.test(vjobs[2].paint) && /base\.png$/.test(vjobs[0].paint) && vjobs[2].tint.rgb[2] === 0.2, "variants: the paint layer is the variant's, the tint is the base map's");
+    ok(clothingSpecProblems(varied).length === 0, "variants: a spec with distinct ids passes");
+    ok(clothingSpecProblems({ ...varied, variants: [{ id: "1", paint: "a.png" }, { id: "1", paint: "b.png" }] }).some((p) => /appears twice/.test(p)), "variants: a repeated id is refused");
+    ok(clothingSpecProblems({ ...varied, materials: [{ use: "item", maps: {} }] }).some((p) => /worn material with a BCR_1/.test(p)), "variants: a spec with no worn BCR_1 paint is refused");
     let threw = "";
     try { textureJobs({ ...spec, materials: [{ use: "item", maps: { DirtBCRMap: {} } }] }, rec, "D", "S"); } catch (e) { threw = e.message; }
     ok(/has no DirtBCRMap/.test(threw), "textures: a map the vanilla material does not have is refused");

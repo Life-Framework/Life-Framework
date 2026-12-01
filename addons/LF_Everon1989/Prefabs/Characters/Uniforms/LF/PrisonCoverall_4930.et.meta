@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{BC55088E75B08CE2}Prefabs/Characters/Uniforms/LF/PrisonCoverall_4930.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}
