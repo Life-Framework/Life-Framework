@@ -1,0 +1,8 @@
+GenericEntity {
+ ID "3E8B14D7A0C65F29"
+ components {
+  LF_ReserveGuardPostComponent "{6B2F90D41AE37C58}" {
+   m_GuardPrefab "{0D3CC5C2D90F2A1B}Prefabs/Characters/Reserve/LF_Reserve_Guard.et"
+  }
+ }
+}
