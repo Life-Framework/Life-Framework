@@ -158,6 +158,208 @@
             "yaw": 0,
             "wall": "free",
             "floor": "f0"
+        },
+        {
+            "id": "prison-work-laundry-basket-a",
+            "prefab": "{5444982FED78FECE}Prefabs/Props/Furniture/BasketLaundry_01.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                -11.5,
+                0.06,
+                -6.9
+            ],
+            "yaw": 0,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-laundry-basket-b",
+            "prefab": "{5444982FED78FECE}Prefabs/Props/Furniture/BasketLaundry_01.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                -9.3,
+                0.06,
+                -6.9
+            ],
+            "yaw": 0,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-laundry-bucket",
+            "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                -12.4,
+                0.06,
+                -8.2
+            ],
+            "yaw": 0,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-kitchen-counter",
+            "prefab": "{8FB2845D48F4E02A}Prefabs/Props/Furniture/TableOld_01/TableOld_01_white.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                -0.6,
+                0.06,
+                -6.5
+            ],
+            "yaw": 0,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-kitchen-prep-table",
+            "prefab": "{D349CAB0A6544C59}Prefabs/Props/Furniture/TableWorkshop_01_short.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                -2.9,
+                0.06,
+                -6.5
+            ],
+            "yaw": 0,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-kitchen-bucket",
+            "prefab": "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                -1.3,
+                0.06,
+                -7.3
+            ],
+            "yaw": 0,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-hatch-back-cabinet-a",
+            "prefab": "{530C3C02C09C6B68}Prefabs/Props/Furniture/CabinetMetal_01_Base.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                -0.5,
+                0.06,
+                6.3
+            ],
+            "yaw": 180,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-hatch-back-cabinet-b",
+            "prefab": "{530C3C02C09C6B68}Prefabs/Props/Furniture/CabinetMetal_01_Base.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                0.5,
+                0.06,
+                6.3
+            ],
+            "yaw": 180,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-hatch-sign",
+            "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+            "role": "sign",
+            "verb": "on floor",
+            "offset": [
+                -1.9,
+                0.06,
+                5
+            ],
+            "yaw": 0,
+            "config": [
+                {
+                    "component": "LF_SignComponent",
+                    "set": {
+                        "m_sSignId": "\"commissary\"",
+                        "m_vRimColor": "0.1 0.1 0.12",
+                        "m_vPaintColor": "0.93 0.9 0.78",
+                        "m_vTextColor": "0.1 0.1 0.12"
+                    },
+                    "blocks": []
+                }
+            ],
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-lamp-laundry",
+            "name": "Prison_Work_Lamp_laundry",
+            "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+            "role": "light",
+            "verb": "on floor",
+            "offset": [
+                -10.3,
+                4,
+                -5.5
+            ],
+            "yaw": 0,
+            "free": true,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-lamp-kitchen",
+            "name": "Prison_Work_Lamp_kitchen",
+            "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+            "role": "light",
+            "verb": "on floor",
+            "offset": [
+                -2.8,
+                4,
+                -5.5
+            ],
+            "yaw": 0,
+            "free": true,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-lamp-workshop",
+            "name": "Prison_Work_Lamp_workshop",
+            "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+            "role": "light",
+            "verb": "on floor",
+            "offset": [
+                7.6,
+                4,
+                -5.5
+            ],
+            "yaw": 0,
+            "free": true,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-lamp-hatch",
+            "name": "Prison_Work_Lamp_hatch",
+            "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+            "role": "light",
+            "verb": "on floor",
+            "offset": [
+                0,
+                4,
+                3.2
+            ],
+            "yaw": 0,
+            "free": true,
+            "wall": "free",
+            "floor": "f0"
         }
     ]
 }
