@@ -1,4 +1,4 @@
-// red-proof: observed 2026-12-01 with `toolsi test --no-build --red LF_Test_PoliceTowToLot` (the arrival check skipped): RED-OK, `the truck drops one car at the lot (expected 1, got 0)`, `the record reads TOWED on arrival`, `the owner pays the tow fee at the desk (expected 150, got 250)`. Green with the hook off.
+// red-proof: observed 2026-12-01 with `tools/cli test --no-build --red LF_Test_PoliceTowToLot` (the arrival check skipped): RED-OK, `the truck drops one car at the lot (expected 1, got 0)`, `the record reads TOWED on arrival`, `the owner pays the tow fee at the desk (expected 150, got 250)`. Green with the hook off.
 
 //! The police tow truck (#5730, D15): an on-duty officer hooks an owned civilian car beside the
 //! truck; when the truck reaches the impound yard the car reads TOWED and the desk asks the tow
@@ -27,13 +27,18 @@ class LF_Test_PoliceTowToLot : LF_Test
 	override void Run(LF_TestContext ctx)
 	{
 		// The rule.
-		ctx.EqualStr("", LF_PoliceTowRules.Refusal(true, 5, true, false, false, false), "an on-duty officer hooks an owned car beside the truck");
-		ctx.EqualStr("#LF-PoliceTow_OnDutyOnly", LF_PoliceTowRules.Refusal(false, 5, true, false, false, false), "an officer off duty cannot hook");
-		ctx.EqualStr("#LF-PoliceTow_NoCar", LF_PoliceTowRules.Refusal(true, LF_PoliceTow.HOOK_METRES + 1, true, false, false, false), "a car away from the truck cannot be hooked");
-		ctx.EqualStr("#LF-PoliceTow_NoCar", LF_PoliceTowRules.Refusal(true, 5, false, false, false, false), "a car that is no owned record cannot be hooked");
-		ctx.EqualStr("#LF-PoliceTow_PoliceCar", LF_PoliceTowRules.Refusal(true, 5, true, true, false, false), "a police car refuses");
-		ctx.EqualStr("#LF-PoliceTow_Occupied", LF_PoliceTowRules.Refusal(true, 5, true, false, true, false), "an occupied car refuses");
-		ctx.EqualStr("#LF-PoliceTow_Loaded", LF_PoliceTowRules.Refusal(true, 5, true, false, false, true), "a loaded truck takes no second car");
+		ctx.EqualStr("", LF_PoliceTowRules.Refusal(true, 5, true, false, false, false, false, false), "an on-duty officer hooks an owned car beside the truck");
+		ctx.EqualStr("#LF-PoliceTow_OnDutyOnly", LF_PoliceTowRules.Refusal(false, 5, true, false, false, false, false, false), "an officer off duty cannot hook");
+		ctx.EqualStr("#LF-PoliceTow_NoCar", LF_PoliceTowRules.Refusal(true, LF_PoliceTow.HOOK_METRES + 1, true, false, false, false, false, false), "a car away from the truck cannot be hooked");
+		ctx.EqualStr("#LF-PoliceTow_NoCar", LF_PoliceTowRules.Refusal(true, 5, false, false, false, false, false, false), "a car that is no owned record cannot be hooked");
+		ctx.EqualStr("#LF-PoliceTow_PoliceCar", LF_PoliceTowRules.Refusal(true, 5, true, true, false, false, false, false), "a police car refuses");
+		ctx.EqualStr("#LF-PoliceTow_Occupied", LF_PoliceTowRules.Refusal(true, 5, true, false, true, false, false, false), "an occupied car refuses");
+		ctx.EqualStr("#LF-PoliceTow_Loaded", LF_PoliceTowRules.Refusal(true, 5, true, false, false, true, false, false), "a loaded truck takes no second car");
+
+		ctx.EqualStr("#LF-PoliceTow_InYard", LF_PoliceTowRules.Refusal(true, 5, true, false, false, false, true, false), "a truck in the impound yard hooks nothing");
+		ctx.EqualStr("#LF-PoliceTow_Stolen", LF_PoliceTowRules.Refusal(true, 5, true, false, false, false, false, true), "a stolen car is not towed");
+		ctx.False(LF_PoliceTowRules.Eligible(true, true, false, false), "the hook looks past a police car");
+		ctx.True(LF_PoliceTowRules.Eligible(true, false, false, false), "the hook takes an owned civilian car");
 
 		IEntity desk = GetGame().GetWorld().FindEntityByName(LF_TestAnnex.IMPOUND_DESK);
 		ctx.True(desk != null, "Annex_Impound_Desk is placed");
@@ -54,7 +59,7 @@ class LF_Test_PoliceTowToLot : LF_Test
 		vector spot = StreetSpot(ctx, desk.GetOrigin(), 120);
 		IEntity hooked = Place(ctx, HOOKED, owner, spot);
 		IEntity loose = Place(ctx, LOOSE, owner, spot + "0 0 40");
-		IEntity cop = Place(ctx, COP, owner, spot + "0 0 -9");
+		IEntity cop = Place(ctx, COP, owner, spot + "7 0 -5");
 		IEntity truck = LF_Utils.SpawnEntityPrefab(LF_VehicleCatalog.S105, Ground(spot + "7 0 0"));
 		ctx.True(truck != null, "a stand-in tow truck stands beside the car");
 		if (hooked && loose && cop && truck)
@@ -65,7 +70,11 @@ class LF_Test_PoliceTowToLot : LF_Test
 			ctx.EqualStr("#LF-PoliceTow_NoCar", LF_PoliceTow.Hook(true, truck, null), "no car: no hook");
 			ctx.EqualStr("#LF-PoliceTow_PoliceCar", LF_PoliceTow.Hook(true, truck, cop), "the police car beside the truck refuses");
 			ctx.EqualStr("", LF_PoliceTow.HookedOn(truck), "nothing is hooked after the refusals");
+			ctx.True(LF_PoliceTow.NearestCar(truck) == hooked, "the hook looks past the closer police car to the civilian car");
 			ctx.EqualStr("", LF_PoliceTow.Hook(true, truck, hooked), "an on-duty officer hooks the car beside the truck");
+			ctx.EqualStr(HOOKED, LF_PoliceTow.Unhook(truck), "unhook lets go of the hooked car");
+			ctx.EqualStr("", LF_PoliceTow.HookedOn(truck), "the truck is empty after the unhook");
+			ctx.EqualStr("", LF_PoliceTow.Hook(true, truck, hooked), "the car is hooked again");
 			ctx.EqualStr(HOOKED, LF_PoliceTow.HookedOn(truck), "the truck carries the hooked car");
 			ctx.EqualStr("#LF-PoliceTow_Loaded", LF_PoliceTow.Hook(true, truck, hooked), "a loaded truck takes no second car");
 
@@ -92,6 +101,7 @@ class LF_Test_PoliceTowToLot : LF_Test
 
 			ctx.Equal(LF_GarageConfig.TowFee(), LF_VehicleTow.FeeOf(HOOKED), "the owner pays the tow fee at the desk");
 			ctx.EqualStr("", LF_PoliceTow.HookedOn(truck), "the truck is empty after the drop");
+			ctx.EqualStr("#LF-PoliceTow_InYard", LF_PoliceTow.Hook(true, truck, loose), "a truck in the yard hooks nothing (no second tow of a released car)");
 
 			ctx.True(LF_VehicleOwnership.GetVehicle(LOOSE) != null, "the unhooked car is still on the street");
 			LF_VehicleStateRow looseState = LF_VehicleOwnership.StateOf(LOOSE);

@@ -15637,6 +15637,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Your {Police} trial ran out and you are off the roster."
      Comment "Toast at the first spawn after a trial ended unpromoted (#1447)."
     }
+    CustomStringTableItem "{021E19421F9DBEAF}" {
+     Id "LF-PoliceTow_Empty"
+     Target_en_us "The truck carries no car."
+     Comment "Toast: unhook with nothing hooked (#5730)."
+    }
     CustomStringTableItem "{FBC9444A6CCCF466}" {
      Id "LF-PoliceTow_Hook"
      Target_en_us "Hook car"
@@ -15646,6 +15651,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-PoliceTow_Hooked"
      Target_en_us "Car %1 hooked. Drive to the impound lot to drop it."
      Comment "Toast to the officer: the car is hooked to the tow truck (#5730). %1 is the plate"
+    }
+    CustomStringTableItem "{5880EE749B92C394}" {
+     Id "LF-PoliceTow_InYard"
+     Target_en_us "Drive out of the impound lot before you hook a car."
+     Comment "Toast: tow hook refused, the truck stands in the impound yard (#5730)."
     }
     CustomStringTableItem "{8C2F4E6A1D3B5097}" {
      Id "LF-PoliceTow_Loaded"
@@ -15669,13 +15679,28 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{3FB22DAA3FF08307}" {
      Id "LF-PoliceTow_PoliceCar"
-     Target_en_us "Police cars are not towed."
+     Target_en_us "No towing {police} cars."
      Comment "Toast: tow hook refused, the nearest car is a police car (#5730)."
+    }
+    CustomStringTableItem "{724E9620B2CE47B4}" {
+     Id "LF-PoliceTow_Stolen"
+     Target_en_us "That car is reported stolen. Return it to its owner."
+     Comment "Toast: tow hook refused, the car is flagged stolen (#5730)."
     }
     CustomStringTableItem "{9BF00D5A06796C06}" {
      Id "LF-PoliceTow_Title"
      Target_en_us "Tow truck"
      Comment "Toast title for the police tow truck (#5730)."
+    }
+    CustomStringTableItem "{5997415E4C282F03}" {
+     Id "LF-PoliceTow_Unhook"
+     Target_en_us "Unhook car"
+     Comment "Action row on the police tow truck (#5730): let go of the hooked car."
+    }
+    CustomStringTableItem "{6DF2714AA58FE4D4}" {
+     Id "LF-PoliceTow_Unhooked"
+     Target_en_us "Car %1 unhooked."
+     Comment "Toast to the officer: the tow truck let go of the car (#5730). %1 is the plate"
     }
     CustomStringTableItem "{4781500A4B2C8282}" {
      Id "LF-Police_Alert_Murder"

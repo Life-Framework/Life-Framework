@@ -4,22 +4,27 @@
 //! the truck comes within ARRIVE_METRES of an impound desk, the hooked car leaves the street on
 //! LF_VehicleTow's path: its record reads TOWED and the desk asks the tow fee.
 //!
-//! Refused: an officer off duty, a car too far from the truck, a car that is no owned record (job
-//! cars), a police car (it carries a siren knob), a car someone sits in, and a second car on a
-//! truck that already carries one. A hooked car that is driven off (or sat in) before the drop
-//! is let go. Hooks are session state on the server: a restart impounds every street car anyway.
+//! Refused: an officer off duty, a truck standing in the impound yard, a car too far from the
+//! truck, a car that is no owned record (job cars), a police car (it carries a siren knob), a car
+//! someone sits in, a stolen car, and a second car on a truck that already carries one ("Unhook
+//! car" lets go first). A hooked car that is driven off (or sat in) before the drop is let go. Hooks are session state on the server: a restart impounds every street car anyway.
 //------------------------------------------------------------------------------------------------
 class LF_PoliceTowRules
 {
 	//------------------------------------------------------------------------------------------------
 	//! The pure hook rule. \return "" when the car may be hooked, else the refusal string key.
-	static string Refusal(bool onDuty, float metresToTruck, bool ownedCar, bool policeCar, bool occupied, bool truckLoaded)
+	//! \param truckInYard The truck stands in an impound yard: a hook there would drop at once, so a
+	//! car just released onto the yard pad could be towed again (and billed again).
+	static string Refusal(bool onDuty, float metresToTruck, bool ownedCar, bool policeCar, bool occupied, bool truckLoaded, bool truckInYard, bool stolen)
 	{
 		if (!onDuty)
 			return "#LF-PoliceTow_OnDutyOnly";
 
 		if (truckLoaded)
 			return "#LF-PoliceTow_Loaded";
+
+		if (truckInYard)
+			return "#LF-PoliceTow_InYard";
 
 		if (!ownedCar || metresToTruck > LF_PoliceTow.HOOK_METRES)
 			return "#LF-PoliceTow_NoCar";
@@ -30,7 +35,18 @@ class LF_PoliceTowRules
 		if (occupied)
 			return "#LF-PoliceTow_Occupied";
 
+		// The theft victim never pays a tow fee (the sweep exempts a stolen car too).
+		if (stolen)
+			return "#LF-PoliceTow_Stolen";
+
 		return "";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether the hook looks at this car first: owned, civilian, empty, not stolen.
+	static bool Eligible(bool ownedCar, bool policeCar, bool occupied, bool stolen)
+	{
+		return ownedCar && !policeCar && !occupied && !stolen;
 	}
 }
 
@@ -118,14 +134,18 @@ class LF_PoliceTow
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: the nearest vehicle within HOOK_METRES of the truck that is not the truck. Null when none.
+	//! Server: the nearest car within HOOK_METRES of the truck that may be hooked, so a patrol car or
+	//! job van parked closer never blocks the hook. When none may be, the nearest vehicle (Hook then
+	//! says why). Null when none.
 	static IEntity NearestCar(IEntity truck)
 	{
 		if (!truck)
 			return null;
 
 		IEntity nearest;
+		IEntity nearestEligible;
 		float best = HOOK_METRES + 1;
+		float bestEligible = HOOK_METRES + 1;
 		foreach (IEntity vehicle : LF_Utils.GetNearbyVehicles(truck.GetOrigin(), HOOK_METRES))
 		{
 			if (!vehicle || vehicle == truck)
@@ -137,9 +157,40 @@ class LF_PoliceTow
 				best = metres;
 				nearest = vehicle;
 			}
+
+			if (metres < bestEligible && LF_PoliceTowRules.Eligible(!OwnedIdOf(vehicle).IsEmpty(), IsPoliceCar(vehicle), LF_Garage.HasOccupants(vehicle), IsStolen(vehicle)))
+			{
+				bestEligible = metres;
+				nearestEligible = vehicle;
+			}
 		}
 
+		if (nearestEligible)
+			return nearestEligible;
+
 		return nearest;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool IsStolen(IEntity car)
+	{
+		LF_VehicleLockComponent vehicleLock = LF_Component<LF_VehicleLockComponent>.Find(car);
+		return vehicleLock && vehicleLock.IsStolen();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the truck lets go of its car (the officer hooked the wrong one).
+	//! \return The vehicle id let go, "" when the truck carried none.
+	static string Unhook(IEntity truck)
+	{
+		LF_PoliceTowHook hook = HookOf(truck);
+		if (!hook)
+			return "";
+
+		string vehicleId = hook.m_sVehicleId;
+		Release(vehicleId);
+		LF_Debug.Info(FEATURE, string.Format("unhooked %1 from truck %2", vehicleId, truck));
+		return vehicleId;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -154,15 +205,17 @@ class LF_PoliceTow
 		string vehicleId;
 		bool policeCar;
 		bool occupied;
+		bool stolen;
 		if (car && car != truck)
 		{
 			metres = vector.Distance(car.GetOrigin(), truck.GetOrigin());
 			vehicleId = OwnedIdOf(car);
 			policeCar = IsPoliceCar(car);
 			occupied = LF_Garage.HasOccupants(car);
+			stolen = IsStolen(car);
 		}
 
-		string refusal = LF_PoliceTowRules.Refusal(onDuty, metres, !vehicleId.IsEmpty(), policeCar, occupied, HookOf(truck) != null);
+		string refusal = LF_PoliceTowRules.Refusal(onDuty, metres, !vehicleId.IsEmpty(), policeCar, occupied, HookOf(truck) != null, AtImpound(truck.GetOrigin()), stolen);
 		if (!refusal.IsEmpty())
 		{
 			LF_Debug.Warn(FEATURE, string.Format("hook refused: %1 car=%2 truck=%3", refusal, vehicleId, truck));
