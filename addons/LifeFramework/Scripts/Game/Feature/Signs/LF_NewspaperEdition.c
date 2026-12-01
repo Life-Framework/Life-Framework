@@ -632,6 +632,7 @@ class LF_NewspaperEdition
 	static LF_NewspaperIssue BuildPage(array<ref LF_NewspaperFact> facts, int week, LF_NewspaperSectionsConfig config)
 	{
 		LF_NewspaperIssue issue = Build(facts, week, config);
+		LF_NewspaperEditionReserve.AddStory(issue, week); // RV-13: the reserve story leads the page
 		if (issue.m_aStories.IsEmpty())
 			return issue;
 
