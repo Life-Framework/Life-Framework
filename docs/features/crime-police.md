@@ -137,6 +137,14 @@
   no second call; the alarm and its line end with the run (`LF_ReserveJob.Clear`). Logs `[LFDebug:Reserve]`.
   Test `LF_Test_ReserveAlarmDispatch`.
 
+### `LF_ReserveSubstation` — `Feature/Crime/LF_ReserveSubstation.c` (#5704, 0.5.0 RV-8, D14)
+- 🔧 `LF_ReserveSubstation.Cut` (server) is the substation cut. It works only in the PREP phase, once per run: not with
+  no run, not off the server, not once the crew is at the door. It sets the dark flag on the game mode
+  (`LF_IsReserveDark`, replicated, JIP included, read by the depot floodlights) and a 60 s alarm delay: the door or a
+  stunned guard still raises the alarm (`LF_ReserveAlarm.Raise`), but the officers' call and the HUD timer start 60 s
+  later (`LF_ReserveAlarm.DeliverDue`). The cut and any waiting call end with the run (`LF_ReserveJob.Clear`). The
+  world switch that calls `Cut` is the kit RV-15 (#5711). Logs `[LFDebug:Reserve]`. Test `LF_Test_ReserveSubstationCut`.
+
 ### `LF_ReserveCashBox` — `Feature/Crime/LF_ReserveCashBox*.c` (#5703, 0.5.0 RV-7, D14)
 - 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the pack's RV-6 model
   goes on a pack child) is a two-handed shoulder load, kind `cashbox`, speed cap 0.5: it rides in the hand-carry
