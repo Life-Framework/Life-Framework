@@ -16,6 +16,9 @@ class LF_TurfPoleComponent : ScriptComponent
 	[Attribute("30", UIWidgets.Slider, desc: "Metres around the pole in which a gang's members raise or hold it.", params: "5 150 1")]
 	protected float m_fRadius;
 
+	[Attribute("200", UIWidgets.Slider, desc: "Metres around the pole that are its village: an illicit sale inside pays the holder street tax (LF_StreetTax).", params: "10 600 5")]
+	protected float m_fTaxRadius;
+
 	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
 	{
@@ -42,5 +45,12 @@ class LF_TurfPoleComponent : ScriptComponent
 	float GetRadius()
 	{
 		return m_fRadius;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Metres of the pole's village for the street tax (LF_StreetTax).
+	float GetTaxRadius()
+	{
+		return m_fTaxRadius;
 	}
 }
