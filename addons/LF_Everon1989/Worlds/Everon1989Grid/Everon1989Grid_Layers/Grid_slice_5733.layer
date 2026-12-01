@@ -1,0 +1,94 @@
+// Grid cell c25r4 for slice-5733: written by tools\cli grid place (docs/architecture/world-zones.md). Debug zone: low look bar.
+SCR_DestructibleEntity Grid_slice_5733_Fence_1 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 323 0 71
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_2 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 327.4 0 71
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_3 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 331.8 0 71
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_4 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 336.2 0 71
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_5 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 340.6 0 71
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_6 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 345 0 71
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_7 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 345 0 75.4
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_8 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 345 0 79.8
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_9 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 345 0 84.2
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_10 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 345 0 88.6
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_11 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 345 0 93
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_12 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 340.6 0 93
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_13 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 336.2 0 93
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_14 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 331.8 0 93
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_15 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 327.4 0 93
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_16 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 323 0 93
+ angleY 90
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_17 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 323 0 88.6
+ angleY 90
+}
+SCR_DestructibleEntity Grid_slice_5733_Fence_18 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 323 0 84.2
+ angleY 90
+}
+GenericEntity Grid_slice_5733_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5733"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 322.2 0.505 71.6
+ angleY -90
+}
+GenericEntity Grid_slice_5733_Spawn {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "GridCell"
+   m_sId "slice-5733"
+  }
+ }
+ coords 322.3 0 75.4
+ angleY 90
+}
+Vehicle Grid_slice_5733_Main : "{869BF35FCBCA692B}Prefabs/Vehicles/Air/LF_UH1H_Police.et" {
+ coords 331.462 0.083 82
+ angleY -90
+}

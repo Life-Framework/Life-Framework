@@ -137,6 +137,8 @@ class LF_GameModeRoleplay: SCR_BaseGameMode
 		LF_OrgInactivity.Start();
 		// Abandoned owned cars are towed to the impound lot (server only, #2657).
 		LF_VehicleTow.Start();
+		// A car the sweep will tow, or one left on a road, becomes a tow call on the police board (server only, #5731).
+		LF_TowCalls.Start();
 		// Residents appear on their anchors near players and leave when nobody is (server only, #2858).
 		LF_ResidentSpawner.Start();
 		// The illicit buyer stands at the open chain_buyer spot when a player is near (server only, #2919).
