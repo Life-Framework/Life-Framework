@@ -24,7 +24,7 @@ class LF_VehicleLoad
 	static const string FEATURE = "VehicleLoad";
 
 	//! The shoulder-carry kinds that load into a trunk. Logs (log, hardwood) ride the cargo bed only (D9).
-	static const ref array<string> CHAIN_KINDS = {"ore", "coal", "crate"};
+	static const ref array<string> CHAIN_KINDS = {"ore", "coal", "crate", "cashbox"};
 
 	protected static int s_iLoads;
 

@@ -17101,6 +17101,41 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "People in {town} have started to trust you"
      Comment "Standing toast: the town tier went up. Words only, never a number."
     }
+    CustomStringTableItem "{87D1E0A20463FB10}" {
+     Id "LF-ReserveCashBox_AtVault"
+     Target_en_us "Too close to the depot. Get it somewhere safe first."
+     Comment "Action refusal: the box is opened within 300 m of the vault it came from (#5703)."
+    }
+    CustomStringTableItem "{399B24A024120491}" {
+     Id "LF-ReserveCashBox_Cannot"
+     Target_en_us "You cannot open this box now"
+     Comment "Action refusal: any other reason the cash box will not open (#5703)."
+    }
+    CustomStringTableItem "{993921ECC028174E}" {
+     Id "LF-ReserveCashBox_Description"
+     Target_en_us "A heavy steel box of banknotes from the reserve depot. Carry it on the shoulder; open it somewhere safe."
+     Comment "Item description of the reserve cash box (#5703)."
+    }
+    CustomStringTableItem "{447CC1E0EC4F8423}" {
+     Id "LF-ReserveCashBox_Name"
+     Target_en_us "Armored cash box"
+     Comment "Item name: a reserve depot cash box carried two-handed (#5703)."
+    }
+    CustomStringTableItem "{7D0DCFC5480A7CAC}" {
+     Id "LF-ReserveCashBox_Open"
+     Target_en_us "Open the cash box"
+     Comment "Action on a reserve cash box set down on the ground: pays its marked notes (#5703)."
+    }
+    CustomStringTableItem "{ADDA849E8DB1E6EE}" {
+     Id "LF-ReserveCashBox_Opened"
+     Target_en_us "This box is already empty"
+     Comment "Action refusal: the cash box was already opened (#5703)."
+    }
+    CustomStringTableItem "{A608EEAA5779FD7E}" {
+     Id "LF-ReserveCashBox_SetDown"
+     Target_en_us "Set the box down first"
+     Comment "Action refusal: the cash box is carried or in a trunk (#5703)."
+    }
     CustomStringTableItem "{34AA0904B6008C29}" {
      Id "LF-Reserve_CiviliansOnly"
      Target_en_us "Only civilians can hit the reserve depot."
