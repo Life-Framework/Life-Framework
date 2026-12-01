@@ -35,6 +35,13 @@ export const GUIDS = {
 export const AGED_FLOOR = RUNGS.find((r) => r.id === "high").floor;
 /** D18: "about 25% above unaged"; a price ratio outside this window is flagged. */
 export const UPLIFT_WINDOW = { min: 1.15, max: 1.4 };
+/**
+ * What one placed station must add over selling plain, $/h of its cure (the island has one barrel or stack of each, so the
+ * station alone must be worth a player's trip; the lead's 2026-12-01 decision, #5726 follow-up). A station loads from the
+ * player's own inventory, so the batch is what one player carries (juice 40 about 24 kg, moonshine 24 about 22 kg, planks 80
+ * as ten 8-plank crates); the premium of D18's ~25% then sets the figure. The old 6-unit batches added $15, $9 and $3 an hour.
+ */
+export const STATION_FLOOR = 35;
 
 const money = (n) => `$${Number(n).toLocaleString("en-US")}`;
 const blocks = (text, marker) => text.split(new RegExp(`${marker}\\b`)).slice(1);
@@ -98,12 +105,18 @@ export function agedSection({ readings, base, floor = AGED_FLOOR }) {
     row.cureHours = hours;
     row.barrels = Math.max(1, Math.ceil((row.unitsPerHour * hours) / row.batch));
     row.oneBarrel = Math.round((row.batch * row.agedUnit) / hours);
+    // What one station adds over selling the same units plain: the line's own premium per unit (clean for moonshine) times
+    // the batch, over the cure. Never above the steady premium of the whole good, because one station is one barrel's share.
+    row.extraUnit = (row.aged - row.plain) / row.unitsPerHour;
+    row.extra = Math.round((row.batch * row.extraUnit) / hours);
     row.ratio = Math.round((row.agedUnit / row.plainUnit) * 100) / 100;
     row.underRung = row.aged < floor;
     row.badUplift = row.ratio < UPLIFT_WINDOW.min || row.ratio > UPLIFT_WINDOW.max;
+    row.underStation = row.extra < STATION_FLOOR;
     rows.push(row);
     if (row.underRung) flags.push({ kind: "aged-rung", id: `aged-rung:${row.id}`, text: `${row.label} clears ${money(row.aged)}/h aged, under the ${money(floor)}/h line above the medic cap` });
     if (row.badUplift) flags.push({ kind: "aged-uplift", id: `aged-uplift:${row.id}`, text: `${row.label}: the aged price is ${row.ratio}x the plain one, outside D18's ${UPLIFT_WINDOW.min}x to ${UPLIFT_WINDOW.max}x` });
+    if (row.underStation) flags.push({ kind: "aged-station", id: `aged-station:${row.id}`, text: `${row.label}: one station of ${row.batch} adds ${money(row.extra)}/h over plain, under the ${money(STATION_FLOOR)}/h a trip to it is worth` });
   };
   const missing = (id, label) => rows.push({ id, label, aged: null });
   const step = (k) => readings.chains?.[k];
@@ -146,8 +159,9 @@ export function agedSection({ readings, base, floor = AGED_FLOOR }) {
       if (r.aged == null) { lines.push(`  AGED ${r.label}: NO INPUT`); continue; }
       const under = r.underRung ? "  UNDER THE MEDIC CAP" : "";
       const off = r.badUplift ? "  OFF D18'S UPLIFT" : "";
+      const small = r.underStation ? `  UNDER ${money(STATION_FLOOR)}/h A STATION` : "";
       const clean = r.clean ? " clean" : "";
-      lines.push(`  AGED ${r.label}: ${money(r.aged)}/h${clean} against ${money(r.plain)}/h plain (${r.ratio}x price), ${r.barrels} barrels or stacks hide the ${r.cureHours} h cure; one station of ${r.batch} is ${money(r.oneBarrel)}/h gross${under}${off}`);
+      lines.push(`  AGED ${r.label}: ${money(r.aged)}/h${clean} against ${money(r.plain)}/h plain (${r.ratio}x price), ${r.barrels} barrels or stacks hide the ${r.cureHours} h cure; one station of ${r.batch} holds ${money(r.oneBarrel)}/h gross and adds ${money(r.extra)}/h${clean} over plain${under}${off}${small}`);
     }
   }
   return { rows, lines, flags };
