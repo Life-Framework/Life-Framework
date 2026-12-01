@@ -783,10 +783,10 @@ GenericEntity GridMarker_c32r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c32r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-dt-18"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 406.5 0.505 25.5
@@ -801,19 +801,19 @@ GenericEntity GridMarker_c33r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 418.5 0.505 23.5
+ coords 429.5 0.505 23.5
  angleY 180
 }
 GenericEntity GridPlate_c33r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-dt-18"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 418.5 0.505 25.5
+ coords 429.5 0.505 25.5
  angleY 180
 }
 GenericEntity GridMarker_c34r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -1695,10 +1695,10 @@ GenericEntity GridMarker_c32r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c32r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-dt-18"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 406.5 0.505 37.5
@@ -1713,19 +1713,19 @@ GenericEntity GridMarker_c33r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 418.5 0.505 35.5
+ coords 429.5 0.505 35.5
  angleY 180
 }
 GenericEntity GridPlate_c33r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-dt-18"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 418.5 0.505 37.5
+ coords 429.5 0.505 37.5
  angleY 180
 }
 GenericEntity GridMarker_c34r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -3231,10 +3231,10 @@ GenericEntity GridMarker_c20r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c20r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-rv-15"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 262.5 0.505 61.5
@@ -3519,10 +3519,10 @@ GenericEntity GridMarker_c32r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c32r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-is-21"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 406.5 0.505 61.5
@@ -6644,46 +6644,6 @@ StaticModelEntity GridPath_r0_160 : "{D93A7286584E122C}Prefabs/Props/Constructio
  coords 404.67 0.025 22
  scale 0.3
 }
-StaticModelEntity GridPath_r0_161 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 407.07 0.025 22
- scale 0.3
-}
-StaticModelEntity GridPath_r0_162 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 409.47 0.025 22
- scale 0.3
-}
-StaticModelEntity GridPath_r0_163 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 411.87 0.025 22
- scale 0.3
-}
-StaticModelEntity GridPath_r0_164 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 414.27 0.025 22
- scale 0.3
-}
-StaticModelEntity GridPath_r0_165 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 416.67 0.025 22
- scale 0.3
-}
-StaticModelEntity GridPath_r0_166 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 419.07 0.025 22
- scale 0.3
-}
-StaticModelEntity GridPath_r0_167 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 421.47 0.025 22
- scale 0.3
-}
-StaticModelEntity GridPath_r0_168 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 423.87 0.025 22
- scale 0.3
-}
-StaticModelEntity GridPath_r0_169 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 426.27 0.025 22
- scale 0.3
-}
-StaticModelEntity GridPath_r0_170 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 428.67 0.025 22
- scale 0.3
-}
 StaticModelEntity GridPath_r0_171 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 431.07 0.025 22
  scale 0.3
@@ -6904,46 +6864,6 @@ StaticModelEntity GridPath_r1_160 : "{D93A7286584E122C}Prefabs/Props/Constructio
  coords 404.67 0.025 34
  scale 0.3
 }
-StaticModelEntity GridPath_r1_161 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 407.07 0.025 34
- scale 0.3
-}
-StaticModelEntity GridPath_r1_162 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 409.47 0.025 34
- scale 0.3
-}
-StaticModelEntity GridPath_r1_163 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 411.87 0.025 34
- scale 0.3
-}
-StaticModelEntity GridPath_r1_164 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 414.27 0.025 34
- scale 0.3
-}
-StaticModelEntity GridPath_r1_165 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 416.67 0.025 34
- scale 0.3
-}
-StaticModelEntity GridPath_r1_166 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 419.07 0.025 34
- scale 0.3
-}
-StaticModelEntity GridPath_r1_167 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 421.47 0.025 34
- scale 0.3
-}
-StaticModelEntity GridPath_r1_168 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 423.87 0.025 34
- scale 0.3
-}
-StaticModelEntity GridPath_r1_169 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 426.27 0.025 34
- scale 0.3
-}
-StaticModelEntity GridPath_r1_170 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 428.67 0.025 34
- scale 0.3
-}
 StaticModelEntity GridPath_r1_171 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 431.07 0.025 34
  scale 0.3
@@ -7142,46 +7062,6 @@ StaticModelEntity GridPath_r2_159 : "{D93A7286584E122C}Prefabs/Props/Constructio
 }
 StaticModelEntity GridPath_r2_160 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 404.67 0.025 46
- scale 0.3
-}
-StaticModelEntity GridPath_r2_161 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 407.07 0.025 46
- scale 0.3
-}
-StaticModelEntity GridPath_r2_162 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 409.47 0.025 46
- scale 0.3
-}
-StaticModelEntity GridPath_r2_163 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 411.87 0.025 46
- scale 0.3
-}
-StaticModelEntity GridPath_r2_164 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 414.27 0.025 46
- scale 0.3
-}
-StaticModelEntity GridPath_r2_165 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 416.67 0.025 46
- scale 0.3
-}
-StaticModelEntity GridPath_r2_166 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 419.07 0.025 46
- scale 0.3
-}
-StaticModelEntity GridPath_r2_167 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 421.47 0.025 46
- scale 0.3
-}
-StaticModelEntity GridPath_r2_168 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 423.87 0.025 46
- scale 0.3
-}
-StaticModelEntity GridPath_r2_169 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 426.27 0.025 46
- scale 0.3
-}
-StaticModelEntity GridPath_r2_170 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 428.67 0.025 46
  scale 0.3
 }
 StaticModelEntity GridPath_r2_171 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
@@ -8797,7 +8677,7 @@ GenericEntity Grid_frame_Spawn {
 GenericEntity GridMapBoard : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:map c0r0 chess-table, c1r0 pr-features, c2r0 whitelist-chat, c3r0 shops-till, c4r0 crimes, c5r0 zones-spawn, c6r0 first-night, c7r0 bank-heist, c8r0 bank-heist, c9r0 hideout, c10r0 jail, c11r0 bank, c12r0 bank, c13r0 taxi-stand, c14r0 hostel, c15r0 hostel, c16r0 resident-work, c17r0 pub, c18r0 pub, c19r0 flag-wall, c20r0 fuel-station, c21r0 fuel-station, c22r0 fuel-station, c23r0 clinic, c24r0 clinic, c25r0 slice-wo-l9, c26r0 slice-wo-l9, c29r0 speedtrap, c30r0 speedtrap, c31r0 slice-ho-10, c0r1 roadblock, c1r1 retheme-proof, c2r1 slice-2677, c3r1 police-station-kit, c4r1 police-station-kit, c5r1 hospital, c6r1 chain-barrels, c7r1 chopshop, c8r1 lockpick-cars, c9r1 cash-van, c10r1 cash-van, c11r1 bank, c12r1 bank, c13r1 mapper-junkyard-small, c14r1 hostel, c15r1 hostel, c16r1 crew-safe, c17r1 pub, c18r1 pub, c19r1 furniture-vanilla, c20r1 furniture-vanilla, c21r1 furniture-storage, c22r1 furniture-storage, c23r1 clinic, c24r1 clinic, c25r1 slice-wo-l9, c26r1 slice-wo-l9, c29r1 slice-5248, c30r1 slice-5248, c31r1 slice-ho-8, c0r2 jobs, c1r2 event-scene, c2r2 community-hall, c3r2 police-station-kit, c4r2 police-station-kit, c5r2 hospital, c6r2 impound, c7r2 police-desk, c8r2 police-desk, c9r2 dispatch, c10r2 convoy, c11r2 town-hall, c12r2 town-hall, c13r2 town-hall, c14r2 slice-2441, c15r2 plot-sign, c16r2 slice-2685, c17r2 slice-r1, c18r2 slice-3369, c19r2 slice-3352, c20r2 scene-drive, c21r2 scene-drive, c22r2 scene-drive, c23r2 slice-5259, c24r2 slice-5259, c29r2 slice-dt-13, c30r2 slice-dt-16, c31r2 slice-5705, c0r3 houses-keys, c1r3 test-fixtures, c6r3 vehicle-lot, c7r3 job-depot, c8r3 job-depot, c9r3 zone-signs, c10r3 zone-signs, c11r3 town-hall, c12r3 town-hall, c13r3 town-hall, c14r3 slice-rv-14, c15r3 slice-rv-14, c16r3 garbage-round, c17r3 fuel-haul, c18r3 pack-fixture, c19r3 slice-4233, c21r3 heist-run, c22r3 slice-4462, c23r3 airfield-kit, c24r3 airfield-kit, c29r3 outpost-board, c30r3 slice-5408, c31r3 slice-tu-8, c0r4 shooting-range, c1r4 fence-shop-2, c2r4 orgs-vehicles, c6r4 vehicle-lot, c7r4 apple-chain, c8r4 apple-chain, c9r4 org-desk, c10r4 atm, c11r4 outpost-npcs, c12r4 slice-2925, c13r4 recycler, c14r4 fence-yard, c15r4 fence-yard, c16r4 slice-2847, c17r4 parcel-kiosk, c18r4 slice-5274, c19r4 store-box, c20r4 slice-b1, c21r4 slice-4411, c22r4 slice-3263, c23r4 lawbook, c24r4 booking, c25r4 slice-5733, c26r4 slice-5733, c29r4 slice-5702, c30r4 slice-ho-9, c31r4 slice-ho-9, c0r5 licence-desk, c1r5 everon-outlets, c2r5 signs-board-quests, c6r5 slice-3305, c7r5 first-night-room, c8r5 first-night-room, c9r5 first-night-room, c10r5 furnace, c11r5 slice-fi4, c12r5 crew-till, c13r5 beehive, c14r5 fence-yard, c15r5 fence-yard, c16r5 slice-bb-2, c17r5 slice-3287, c18r5 slice-3287, c19r5 slice-3287, c20r5 slice-3287, c21r5 slice-2948, c22r5 slice-3290, c23r5 slice-3290, c24r5 bus-stops, c25r5 slice-5733, c26r5 slice-5733, c29r5 slice-4698, c30r5 slice-ho-9, c31r5 slice-ho-9, c0r6 race-track, c1r6 police, c2r6 npcs, c5r6 wanted-posters, c6r6 training-desk, c7r6 first-night-room, c8r6 first-night-room, c9r6 first-night-room, c10r6 gun-counter, c11r6 slice-3065, c12r6 slice-2675, c13r6 slice-3265, c14r6 slice-3265, c15r6 slice-4187, c16r6 sign-overhaul, c17r6 slice-3287, c18r6 slice-3287, c19r6 slice-3287, c20r6 slice-3287, c21r6 loot, c22r6 slice-3290, c23r6 slice-3290, c24r6 police-car-pool, c25r6 slice-4389, c26r6 slice-4389, c27r6 slice-4389, c28r6 slice-4389, c29r6 slice-5263, c30r6 slice-bb-11, c31r6 slice-5292"
+   m_sSignId "grid:map c0r0 chess-table, c1r0 pr-features, c2r0 whitelist-chat, c3r0 shops-till, c4r0 crimes, c5r0 zones-spawn, c6r0 first-night, c7r0 bank-heist, c8r0 bank-heist, c9r0 hideout, c10r0 jail, c11r0 bank, c12r0 bank, c13r0 taxi-stand, c14r0 hostel, c15r0 hostel, c16r0 resident-work, c17r0 pub, c18r0 pub, c19r0 flag-wall, c20r0 fuel-station, c21r0 fuel-station, c22r0 fuel-station, c23r0 clinic, c24r0 clinic, c25r0 slice-wo-l9, c26r0 slice-wo-l9, c29r0 speedtrap, c30r0 speedtrap, c31r0 slice-ho-10, c32r0 slice-dt-18, c33r0 slice-dt-18, c0r1 roadblock, c1r1 retheme-proof, c2r1 slice-2677, c3r1 police-station-kit, c4r1 police-station-kit, c5r1 hospital, c6r1 chain-barrels, c7r1 chopshop, c8r1 lockpick-cars, c9r1 cash-van, c10r1 cash-van, c11r1 bank, c12r1 bank, c13r1 mapper-junkyard-small, c14r1 hostel, c15r1 hostel, c16r1 crew-safe, c17r1 pub, c18r1 pub, c19r1 furniture-vanilla, c20r1 furniture-vanilla, c21r1 furniture-storage, c22r1 furniture-storage, c23r1 clinic, c24r1 clinic, c25r1 slice-wo-l9, c26r1 slice-wo-l9, c29r1 slice-5248, c30r1 slice-5248, c31r1 slice-ho-8, c32r1 slice-dt-18, c33r1 slice-dt-18, c0r2 jobs, c1r2 event-scene, c2r2 community-hall, c3r2 police-station-kit, c4r2 police-station-kit, c5r2 hospital, c6r2 impound, c7r2 police-desk, c8r2 police-desk, c9r2 dispatch, c10r2 convoy, c11r2 town-hall, c12r2 town-hall, c13r2 town-hall, c14r2 slice-2441, c15r2 plot-sign, c16r2 slice-2685, c17r2 slice-r1, c18r2 slice-3369, c19r2 slice-3352, c20r2 scene-drive, c21r2 scene-drive, c22r2 scene-drive, c23r2 slice-5259, c24r2 slice-5259, c29r2 slice-dt-13, c30r2 slice-dt-16, c31r2 slice-5705, c0r3 houses-keys, c1r3 test-fixtures, c6r3 vehicle-lot, c7r3 job-depot, c8r3 job-depot, c9r3 zone-signs, c10r3 zone-signs, c11r3 town-hall, c12r3 town-hall, c13r3 town-hall, c14r3 slice-rv-14, c15r3 slice-rv-14, c16r3 garbage-round, c17r3 fuel-haul, c18r3 pack-fixture, c19r3 slice-4233, c20r3 slice-rv-15, c21r3 heist-run, c22r3 slice-4462, c23r3 airfield-kit, c24r3 airfield-kit, c29r3 outpost-board, c30r3 slice-5408, c31r3 slice-tu-8, c32r3 slice-is-21, c0r4 shooting-range, c1r4 fence-shop-2, c2r4 orgs-vehicles, c6r4 vehicle-lot, c7r4 apple-chain, c8r4 apple-chain, c9r4 org-desk, c10r4 atm, c11r4 outpost-npcs, c12r4 slice-2925, c13r4 recycler, c14r4 fence-yard, c15r4 fence-yard, c16r4 slice-2847, c17r4 parcel-kiosk, c18r4 slice-5274, c19r4 store-box, c20r4 slice-b1, c21r4 slice-4411, c22r4 slice-3263, c23r4 lawbook, c24r4 booking, c25r4 slice-5733, c26r4 slice-5733, c29r4 slice-5702, c30r4 slice-ho-9, c31r4 slice-ho-9, c0r5 licence-desk, c1r5 everon-outlets, c2r5 signs-board-quests, c6r5 slice-3305, c7r5 first-night-room, c8r5 first-night-room, c9r5 first-night-room, c10r5 furnace, c11r5 slice-fi4, c12r5 crew-till, c13r5 beehive, c14r5 fence-yard, c15r5 fence-yard, c16r5 slice-bb-2, c17r5 slice-3287, c18r5 slice-3287, c19r5 slice-3287, c20r5 slice-3287, c21r5 slice-2948, c22r5 slice-3290, c23r5 slice-3290, c24r5 bus-stops, c25r5 slice-5733, c26r5 slice-5733, c29r5 slice-4698, c30r5 slice-ho-9, c31r5 slice-ho-9, c0r6 race-track, c1r6 police, c2r6 npcs, c5r6 wanted-posters, c6r6 training-desk, c7r6 first-night-room, c8r6 first-night-room, c9r6 first-night-room, c10r6 gun-counter, c11r6 slice-3065, c12r6 slice-2675, c13r6 slice-3265, c14r6 slice-3265, c15r6 slice-4187, c16r6 sign-overhaul, c17r6 slice-3287, c18r6 slice-3287, c19r6 slice-3287, c20r6 slice-3287, c21r6 loot, c22r6 slice-3290, c23r6 slice-3290, c24r6 police-car-pool, c25r6 slice-4389, c26r6 slice-4389, c27r6 slice-4389, c28r6 slice-4389, c29r6 slice-5263, c30r6 slice-bb-11, c31r6 slice-5292"
    m_vRimColor 0.1 0.1 0.1
    m_vPaintColor 0.95 0.95 0.9
    m_vTextColor 0.05 0.05 0.05
