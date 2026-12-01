@@ -1,0 +1,20 @@
+GenericEntity Fit_prison_bay_prison_bay_cone_a : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 7369.611 9.783 6707.325
+ angleY 36
+}
+GenericEntity Fit_prison_bay_prison_bay_cone_b : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 7372.315 9.743 6711.046
+ angleY 36
+}
+GenericEntity Fit_prison_bay_prison_bay_cone_c : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 7373.818 9.783 6704.268
+ angleY 36
+}
+GenericEntity Fit_prison_bay_prison_bay_cone_d : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 7376.522 9.781 6707.99
+ angleY 36
+}
+GenericEntity Fit_prison_bay_prison_bay_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7374.961 0 6711.967
+ angleY 36
+}

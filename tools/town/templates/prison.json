@@ -22,6 +22,11 @@
       "id": "visit", "required": true, "kit": "prison-visit", "host": "building", "poi": "none",
       "needs": { "interior": "required", "minArea": 25, "types": ["garage", "industrial"] },
       "places": []
+    },
+    {
+      "id": "bay", "required": true, "kit": "prison-bay", "host": "building", "poi": "none", "margin": 14,
+      "needs": { "interior": "none", "minArea": 25, "types": ["garage"] },
+      "places": []
     }
   ]
 }
