@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseMoney } from "./_money.mjs";
 import { allServerLogs } from "./_island-kit.mjs";
 import { arrive, clientBox, parseState, sessionDir } from "../session.mjs";
 
@@ -48,7 +49,7 @@ export function readTurfLog(log) {
     tax: all(/\[LFDebug:Turf\][^\n]*street tax pole=(\S+) org=(\S+) amount=(\d+)/g).map((m) => ({ pole: m[1], org: m[2], amount: Number(m[3]) })),
     restored: first(/restored (\d+) of (\d+) saved turf pole holder\(s\)/),
     dropped: all(/saved turf pole dropped:[^\n]*/g).map((m) => m[0]),
-    takedown: all(/\[LFDebug:TurfTakeDown\][^\n]*flag taken down pole=(\S+) holder=(\S+) officer=(\S+) paid=\$(\d+)/g).map((m) => ({ pole: m[1], holder: m[2], officer: m[3], paid: Number(m[4]) })),
+    takedown: all(/\[LFDebug:TurfTakeDown\][^\n]*flag taken down pole=(\S+) holder=(\S+) officer=(\S+) paid=\$(\d+)/g).map((m) => ({ pole: m[1], holder: m[2], officer: m[3], paid: parseMoney(m[4]) })),
     refused: all(/\[LFDebug:TurfTakeDown\][^\n]*take-down refused[^\n]*/g).map((m) => m[0]),
   };
 }
