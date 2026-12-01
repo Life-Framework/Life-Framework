@@ -4922,7 +4922,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{C15A4BAEABCFB734}" {
      Id "LF-Credits_229"
-     Target_en_us "Ural4320 police tow livery"
+     Target_en_us "UH1H police livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{53B28D555A161361}" {
@@ -4932,52 +4932,52 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{8433D456155DA746}" {
      Id "LF-Credits_230"
-     Target_en_us "CONTRABAND LABELS"
+     Target_en_us "Ural4320 police tow livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3FAAF58D5D370D68}" {
      Id "LF-Credits_231"
-     Target_en_us "Cigarette carton label"
+     Target_en_us "CONTRABAND LABELS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C72109F10DF737D4}" {
      Id "LF-Credits_232"
-     Target_en_us "Vodka bottle label"
+     Target_en_us "Cigarette carton label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C8F7DDA143DBCA92}" {
      Id "LF-Credits_233"
-     Target_en_us "WORK-SITE SOUNDS"
+     Target_en_us "Vodka bottle label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{E1F48877138DC670}" {
      Id "LF-Credits_234"
-     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
+     Target_en_us "WORK-SITE SOUNDS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{5FB1CC85406030FB}" {
      Id "LF-Credits_235"
-     Target_en_us "Desk sergeant's five lines"
+     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C66B3150AFCCB6D3}" {
      Id "LF-Credits_236"
-     Target_en_us "Booking typewriter and ink pad stamp sounds"
+     Target_en_us "Desk sergeant's five lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0E83194BB84E7F16}" {
      Id "LF-Credits_237"
-     Target_en_us "The south outpost trader's spoken lines: Marcel"
+     Target_en_us "Booking typewriter and ink pad stamp sounds"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{878813714D1CA6C3}" {
      Id "LF-Credits_238"
-     Target_en_us "The north outpost's spoken lines: quartermaster"
+     Target_en_us "The south outpost trader's spoken lines: Marcel"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{EEDFBCEDAC8A8A55}" {
      Id "LF-Credits_239"
-     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
+     Target_en_us "The north outpost's spoken lines: quartermaster"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{43162672CA02A922}" {
@@ -4987,11 +4987,16 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{E37F34D4B9B47766}" {
      Id "LF-Credits_240"
-     Target_en_us "The flight instructor's"
+     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{9DCD9BE64C9F964B}" {
      Id "LF-Credits_241"
+     Target_en_us "The flight instructor's"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{AD9A8F52DB9AD0F9}" {
+     Id "LF-Credits_242"
      Target_en_us "The north outpost's pirate radio station: four coded lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
@@ -5127,7 +5132,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{D3F401496BAE82D2}" {
      Id "LF-Credits_49"
-     Target_en_us "A route (a) retexture of the base game tanker coverall Suit_Tanker_US_01 through tools\\cli asset: the vanilla maps scaled to 2048, tinted washed prison orange, with stenciled lettering (NO."
+     Target_en_us "A route (a) retexture of the base game tanker coverall Suit_Tanker_US_01 through tools\\cli asset."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{024DCF01977FDC8E}" {
@@ -16247,6 +16252,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-PrisonBreak_Unavailable"
      Target_en_us "Not now."
      Comment "Contact line for a broken request (bad-input, not-server, an unknown code)."
+    }
+    CustomStringTableItem "{B1C7A5E2D4F60931}" {
+     Id "LF-PrisonPhone_Call"
+     Target_en_us "Call %1's pager (one call per stay)"
+     Comment "Action at the prison visitor phone, one row per free player. %1 is the player's name (#5665)."
+    }
+    CustomStringTableItem "{C2D8B6F3E5A71A42}" {
+     Id "LF-PrisonPhone_NoFriend"
+     Target_en_us "Nobody is free to take your call. Try again later."
+     Comment "Prison phone refusal: no free player online to call. The call is not spent (#5665)."
+    }
+    CustomStringTableItem "{D3E9C7A4F6B82B53}" {
+     Id "LF-PrisonPhone_NotPrisoner"
+     Target_en_us "The visitor phone is for prisoners serving their term here."
+     Comment "Prison phone refusal: the caller is not a prisoner at the Correctional Center (#5665)."
+    }
+    CustomStringTableItem "{E4FAD8B5A7C93C64}" {
+     Id "LF-PrisonPhone_Page"
+     Target_en_us "%1 is calling you from the Correctional Center."
+     Comment "Page to the friend. %1 is the prisoner's name (#5665)."
+    }
+    CustomStringTableItem "{F50BE9C6B8DA4D75}" {
+     Id "LF-PrisonPhone_PagerLine"
+     Target_en_us "Call from the Correctional Center"
+     Comment "Pager entry summary for the same page; the place field carries the prisoner's name (#5665)."
+    }
+    CustomStringTableItem "{06C1FAD7C9EB5E86}" {
+     Id "LF-PrisonPhone_Sent"
+     Target_en_us "Your call went through to %1's pager. That was your call for this stay."
+     Comment "Toast to the prisoner after the one call. %1 is the friend's name (#5665)."
+    }
+    CustomStringTableItem "{17D20BE8DAFC6F97}" {
+     Id "LF-PrisonPhone_Title"
+     Target_en_us "Visitor phone"
+     Comment "Toast title for the prison visitor phone and the page it sends (#5665)."
+    }
+    CustomStringTableItem "{28E31CF9EB0D70A8}" {
+     Id "LF-PrisonPhone_Used"
+     Target_en_us "You have already made your call for this stay."
+     Comment "Prison phone refusal: one call per stay, already spent (#5665)."
     }
     CustomStringTableItem "{5A1C0E3B7D2F4A05}" {
      Id "LF-PrisonWork_BadStation"
