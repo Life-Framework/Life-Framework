@@ -8918,6 +8918,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "You have your card with you. I cannot issue a second one."
      Comment "Clerk's answer: the player still carries their valid card (#902)."
     }
+    CustomStringTableItem "{7B574AA29FC77936}" {
+     Id "LF-IdCard_DroppedToast"
+     Target_en_us "Your pockets are full. Your identity card is on the ground at your feet."
+     Comment "Toast when a new identity card is handed over and there is no room to carry it."
+    }
     CustomStringTableItem "{5D9A5929885AD937}" {
      Id "LF-IdCard_FeeToast"
      Target_en_us "A replacement card costs %1 in cash."
