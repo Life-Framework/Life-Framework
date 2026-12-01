@@ -10,35 +10,35 @@ GenericEntity Fit_prison_cells_Place {
  coords 7485.4 7.1 6749.8
 }
 GenericEntity Fit_prison_cells_cell_w1 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
- coords 7479.987 7.12 6739.981
+ coords 7479.987 7.094 6739.981
  angleY -52
 }
 GenericEntity Fit_prison_cells_cell_w2 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
- coords 7481.471 7.12 6741.88
+ coords 7481.471 7.094 6741.88
  angleY -52
 }
 GenericEntity Fit_prison_cells_cell_w3 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
- coords 7485.885 7.12 6747.53
+ coords 7485.885 7.094 6747.53
  angleY -52
 }
 GenericEntity Fit_prison_cells_cell_w4 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
- coords 7490.337 7.12 6753.227
+ coords 7490.337 7.094 6753.227
  angleY -52
 }
 GenericEntity Fit_prison_cells_cell_w5 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
- coords 7494.806 7.12 6758.948
+ coords 7494.806 7.094 6758.948
  angleY -52
 }
 GenericEntity Fit_prison_cells_cell_e1 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
- coords 7482.315 7.12 6748.645
+ coords 7482.315 7.094 6748.645
  angleY 128
 }
 GenericEntity Fit_prison_cells_cell_e2 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
- coords 7486.766 7.12 6754.342
+ coords 7486.766 7.094 6754.342
  angleY 128
 }
 GenericEntity Fit_prison_cells_cell_e3 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
- coords 7491.236 7.12 6760.063
+ coords 7491.236 7.094 6760.063
  angleY 128
 }
 SCR_ChimeraCharacter Fit_prison_cells_inmate_w1 : "{75EA0194066BE2B4}Prefabs/Characters/Prison/LF_Npc_PrisonInmateYard.et" {

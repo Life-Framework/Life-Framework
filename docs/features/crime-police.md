@@ -469,7 +469,8 @@
   system's `m_aPlaces` in `LF_SystemCatalog.conf`, so `town check` knows the kind. The marker does not touch the zone, which has its
   own id. (4) Fix to the first pass: the door rows read as wall-hung (`Door` in the prefab name), so the seat walked every leaf 5.3 m
   back onto the outer wall in front of the window; the rows are now `free` (the leaf stands on the vanilla interior door's frame,
-  as the kit says) at the floor height 0.12 m. `look place:prison/cells --interior auto` pictures day and 22:00 in
+  as the kit says) at the measured floor height (`look contact`: door gap 0 cm; an inmate's contact gap reads +3 cm at any
+  height, a character settles on the floor itself). `look place:prison/cells --interior auto` pictures day and 22:00 in
   `website/public/docs-images/5673/`.
 
 ### `LF_Jail` — `Feature/Police/LF_Jail.c`

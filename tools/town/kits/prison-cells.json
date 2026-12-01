@@ -33,7 +33,7 @@
     },
     "front": "+z",
     "counters": [],
-    "adapt": "Cell block A, mapped to b32 (docs/everon/places/prison/mapping.json); b35 is the same prefab, so the kit fits it unchanged (cell block B). Frame: the barracks' own origin, yaw 0 = the building's front, +z = toward the two front entrances (SW on b32), x to the building's left. The 8 room doors are read from the engine dump of b32 (door entities, 2026-12-01) and rotated into that frame; the same numbers hold on b35 because the prefab is the same. The vanilla rooms stay: bunks, lockers, stove and chair are part of the shell, so the kit adds only the cell doors. Each row stands where a vanilla interior door entity stands: the fit lays DoorSet_PrisonCell_L_EXT_B on that frame and swaps the vanilla leaf out (hide the vanilla door or place the kit's pack barracks prefab whose socket_doorframe_int mapping already names the cell doorset). Rows are rigid: shift, never stretch. West-side cells open to the corridor on +x (yaw 90 in this frame, leaf into the room), east-side cells on -x (yaw 270). The two leaves at z 5.65 across the corridor and the two leaf pairs at both ends are the building's own entrances and are not in the kit. Dress pass (#5673 follow-up): the door rows are free-mounted (a Door prefab reads as wall-hung and the seat walked each leaf onto the outer wall) at floor height 0.12 m; five `inmate-*` rows (SCR_ChimeraCharacter, orange coverall, own LF_PlaceComponent id, LF_ResidentActivityComponent idle or loiter) stand on each cell room centre line (x +-4.4, z the window bay centre); eight `lamp-*` LF_LightInteriorFill rows hang 0.4 m under the ceiling, one per cell room."
+    "adapt": "Cell block A, mapped to b32 (docs/everon/places/prison/mapping.json); b35 is the same prefab, so the kit fits it unchanged (cell block B). Frame: the barracks' own origin, yaw 0 = the building's front, +z = toward the two front entrances (SW on b32), x to the building's left. The 8 room doors are read from the engine dump of b32 (door entities, 2026-12-01) and rotated into that frame; the same numbers hold on b35 because the prefab is the same. The vanilla rooms stay: bunks, lockers, stove and chair are part of the shell, so the kit adds only the cell doors. Each row stands where a vanilla interior door entity stands: the fit lays DoorSet_PrisonCell_L_EXT_B on that frame and swaps the vanilla leaf out (hide the vanilla door or place the kit's pack barracks prefab whose socket_doorframe_int mapping already names the cell doorset). Rows are rigid: shift, never stretch. West-side cells open to the corridor on +x (yaw 90 in this frame, leaf into the room), east-side cells on -x (yaw 270). The two leaves at z 5.65 across the corridor and the two leaf pairs at both ends are the building's own entrances and are not in the kit. Dress pass (#5673 follow-up): the door rows are free-mounted (a Door prefab reads as wall-hung and the seat walked each leaf onto the outer wall) at the measured floor height (0.094 m doors, 0.12 m bodies: a character settles on the floor itself, its contact gap reads +3 cm at any height); five `inmate-*` rows (SCR_ChimeraCharacter, orange coverall, own LF_PlaceComponent id, LF_ResidentActivityComponent idle or loiter) stand on each cell room centre line (x +-4.4, z the window bay centre); eight `lamp-*` LF_LightInteriorFill rows hang 0.4 m under the ceiling, one per cell room."
   },
   "rows": [
     {
@@ -43,7 +43,7 @@
       "verb": "on floor",
       "offset": [
         -1.78,
-        0.12,
+        0.094,
         11.07
       ],
       "yaw": 90,
@@ -58,7 +58,7 @@
       "verb": "on floor",
       "offset": [
         -1.78,
-        0.12,
+        0.094,
         8.66
       ],
       "yaw": 90,
@@ -73,7 +73,7 @@
       "verb": "on floor",
       "offset": [
         -1.78,
-        0.12,
+        0.094,
         1.49
       ],
       "yaw": 90,
@@ -88,7 +88,7 @@
       "verb": "on floor",
       "offset": [
         -1.78,
-        0.12,
+        0.094,
         -5.74
       ],
       "yaw": 90,
@@ -103,7 +103,7 @@
       "verb": "on floor",
       "offset": [
         -1.78,
-        0.12,
+        0.094,
         -13
       ],
       "yaw": 90,
@@ -118,7 +118,7 @@
       "verb": "on floor",
       "offset": [
         1.72,
-        0.12,
+        0.094,
         2.81
       ],
       "yaw": 270,
@@ -133,7 +133,7 @@
       "verb": "on floor",
       "offset": [
         1.72,
-        0.12,
+        0.094,
         -4.42
       ],
       "yaw": 270,
@@ -148,7 +148,7 @@
       "verb": "on floor",
       "offset": [
         1.72,
-        0.12,
+        0.094,
         -11.68
       ],
       "yaw": 270,
