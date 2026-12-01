@@ -1,0 +1,39 @@
+{
+  "id": "prison_inmate_yard",
+  "name": "PrisonInmateYard",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Dialogue_PrisonInmateYard_Name",
+  "voice": {
+    "id": "OjbpSzYRxIC0qMQF7c0E",
+    "public_owner_id": "9781b60025531c829346e481df2c9b3079e182041eea84942bd392d2bb3676f6",
+    "sex": "male",
+    "name": "Sean - Warm & Friendly",
+    "why": "A younger inmate in the yard (#5666): a calm, laid-back young American voice, a man who has stopped counting days. No other NPC uses this voice.",
+    "model": "eleven_multilingual_v2",
+    "settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "speed": 0.95 }
+  },
+  "budget_chars": 350,
+  "hear_range_m": 6,
+  "start": "greet",
+  "nodes": [
+    {
+      "id": "greet",
+      "line": "greet",
+      "options": [
+        { "text": "laundry", "next": "laundry" },
+        { "text": "bye", "next": "bye" }
+      ]
+    },
+    { "id": "laundry", "line": "laundry", "options_from": "greet" },
+    { "id": "bye", "line": "bye" }
+  ],
+  "lines": {
+    "greet": { "text": "Quiet out here. Laundry's loud, the yard's slow." },
+    "laundry": { "text": "The laundry pays in tokens and takes time off. The tokens are slow, but it beats sitting." },
+    "bye": { "text": "Take it easy." }
+  },
+  "replies": {
+    "laundry": "Is the laundry worth it?",
+    "bye": "You too."
+  }
+}

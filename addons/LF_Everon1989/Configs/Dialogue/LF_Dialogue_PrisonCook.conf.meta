@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{AB577A2C3E2380E0}Configs/Dialogue/LF_Dialogue_PrisonCook.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

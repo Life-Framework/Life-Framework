@@ -63,6 +63,9 @@ class LF_ChainStepDef
 	[Attribute("0", UIWidgets.Auto, "Seconds a loaded batch takes on its own (#5519: tobacco dries 1800 s on the rack). Above 0 the step is timed: no Work, m_iWork is unused, the batch is ready when the time has passed. 0 means a hands-on step")]
 	int m_iCureSeconds;
 
+	[Attribute("0", UIWidgets.CheckBox, "A timed step that ages (#5715, D18: a moonshine barrel, a juice cask, a timber stack): its seconds are real unix time and keep counting while the server is down, so a batch set at night is ready in the morning. Off (tobacco drying) the time left at a save is the time left after the restart")]
+	bool m_bAging;
+
 	[Attribute(defvalue: "0", UIWidgets.ComboBox, "Licence the worker must hold. UNEMPLOYED (everyone has it) means no licence gate", "", ParamEnumArray.FromEnum(LF_ELicenseType))]
 	LF_ELicenseType m_eLicense;
 
@@ -98,6 +101,13 @@ class LF_ChainStepDef
 	bool IsTimed()
 	{
 		return m_iCureSeconds > 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A timed step whose clock counts server downtime too (#5715). A hands-on step never ages.
+	bool IsAging()
+	{
+		return IsTimed() && m_bAging;
 	}
 
 	//------------------------------------------------------------------------------------------------
