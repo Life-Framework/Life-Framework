@@ -674,6 +674,11 @@ StringTable {
      Target_en_us "Logger down at the woodlot, saw cut to the leg"
      Comment "Casualty call summary on the medic board and pager (#4829): a hurt logger at the woodlot."
     }
+    CustomStringTableItem "{4B2E81C07D395A16}" {
+     Id "LF-Chain_Seasoning_Name"
+     Target_en_us "Seasoned timber"
+     Comment "Name of the pack chain timber_seasoned (#5718): planks stacked four hours at the timber yard."
+    }
     CustomStringTableItem "{B62E9D0A47C3F158}" {
      Id "LF-Chain_Tobacco_Name"
      Target_en_us "Untaxed tobacco"
