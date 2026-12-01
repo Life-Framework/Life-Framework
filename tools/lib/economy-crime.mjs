@@ -6,7 +6,8 @@
 //
 // Pack-read: the wash cut (LF_Launder_Everon1989.conf, m_iCutPct) and the moonshine buyer price (LF_BuyerPrices_Everon1989.conf);
 // the crew till (economy-crime-till.mjs), the bank vault (economy-crime-bank.mjs) and the till and store safe line
-// (economy-crime-store.mjs, #5211) read their own pack rows.
+// (economy-crime-store.mjs, #5211) read their own pack rows; the street tax line (economy-crime-turf.mjs, #5694) reads
+// LF_StreetTax.c and prints the cap per held pole per day under the chains and the reserve.
 // Assumed, not yet in the pack: every other line's gross, cost and fail share (PLANNED_INPUTS). They print tagged "(assumed)"
 // until a pack config carries them.
 import { existsSync, readFileSync } from "node:fs";
@@ -16,6 +17,7 @@ import { crewTillInput, readCrewTillReadings } from "./economy-crime-till.mjs";
 import { bankGateFlags, bankInput, readBankReadings } from "./economy-crime-bank.mjs";
 import { readTobaccoReadings, tobaccoInput } from "./economy-crime-tobacco.mjs";
 import { readStoreTillReadings, storeTillInput } from "./economy-crime-store.mjs";
+import { readTurfReadings, turfSection } from "./economy-crime-turf.mjs";
 
 export const LAUNDER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf";
 export const BUYER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf";
@@ -71,6 +73,7 @@ export function readCrimeReadings(root) {
     ...readBankReadings(root),
     ...readTobaccoReadings(root),
     ...readStoreTillReadings(root),
+    ...readTurfReadings(root),
   };
 }
 
@@ -140,5 +143,9 @@ export function crimeReport(root) {
   }
   const section = crimeSection({ cutPct: readings.cutPct, inputs: plannedInputs(readings) });
   section.flags.push(...bankGateFlags(readings));
+  const turf = turfSection(readings, section.rows);
+  section.turf = turf.row;
+  section.lines.push(...turf.lines);
+  section.flags.push(...turf.flags);
   return section;
 }
