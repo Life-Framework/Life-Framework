@@ -27,7 +27,7 @@ class LF_Test_WelcomeGuideWorld : LF_Test
 		ctx.True(LF_WelcomeGuide.IsPending(ID), "a first spawn with no controller still marks the guide pending");
 		LF_WelcomeGuide.ApplyAll(saved);
 
-		ctx.Equal(5, LF_WelcomeGuideSheet.PageCount(), "the guide has five pages");
+		ctx.Equal(9, LF_WelcomeGuideSheet.PageCount(), "the guide has nine pages");
 		for (int page = 0; page < LF_WelcomeGuideSheet.PageCount(); page++)
 		{
 			array<ref LF_UIPart> parts = LF_WelcomeGuideSheet.BuildParts(page);

@@ -40,7 +40,8 @@ async function runWelcomeGuideProof() {
   }
   if (!opened) fails.push(`the guide did not open by itself within ${AUTO_OPEN_BUDGET_MS / 1000} s of the first spawn`);
 
-  for (let page = 1; page <= 5; page++) {
+  const pages = Number((state().detail.match(/pages=(\d+)/) || [])[1] || 9);
+  for (let page = 1; page <= pages; page++) {
     must(on(1, { verb: "guide", words: ["open", String(page)] }), `open page ${page}`);
     wait(800);
     on(1, { verb: "capture", mode: "ui", name: `welcome_guide_page${page}` }, 25000);
@@ -59,7 +60,7 @@ async function runWelcomeGuideProof() {
   if (!state().detail.includes("open=0")) fails.push("Set waypoint did not close the guide");
   on(1, { verb: "capture", mode: "ui", name: "welcome_guide_waypoint" }, 25000);
 
-  must(on(1, { verb: "guide", words: ["open", "5"] }), "open the last page");
+  must(on(1, { verb: "guide", words: ["open", String(pages)] }), "open the last page");
   wait(500);
   must(on(1, { verb: "click", widget: "WelcomeGuideDismissButton" }), "press Don't show again");
   wait(1500);

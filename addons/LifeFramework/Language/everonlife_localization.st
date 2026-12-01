@@ -21008,10 +21008,70 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "PREVIOUS"
      Comment "Welcome guide: button to the page before."
     }
+    CustomStringTableItem "{62B951C2BBCA8232}" {
+     Id "LF-WelcomeGuide_PrisonBody1"
+     Target_en_us "A sentence over 10 minutes is served at the Correctional Center, and an officer has to drive you there; until then you wait in the cell. If nobody comes within 5 minutes, the cell keeps you on a 15 minute cap. At the compound the term is at most 30 minutes online, and a shift in the laundry, kitchen or workshop takes 1 minute off it, up to 40 percent. Walk out of the Restricted fence and you are an escapee."
+     Comment "Welcome guide prison page, first paragraph: cell or compound, the term, work shifts, the fence. Numbers are pinned to LF_CustodyRules and LF_PrisonWork by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{BDECC02BFF5F9FFB}" {
+     Id "LF-WelcomeGuide_PrisonBody2"
+     Target_en_us "Officers: pick Transfer log at the station duty desk, sign for a prisoner and drive them to the gate in your vehicle. A finished run pays a {currency:sym}25 bonus, inside your hourly cap. Shifts also pay tokens for coffee and cigarettes at the hatch, and the visitor phone gives a prisoner one call to a friend's pager per stay."
+     Comment "Welcome guide prison page, second paragraph: the officer's transfer run, the tokens and the one call. Numbers pinned by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{01AFCFDBC5743AB4}" {
+     Id "LF-WelcomeGuide_PrisonHead"
+     Target_en_us "PRISON"
+     Comment "Welcome guide page 5 heading (0.5.0, #5742): the Correctional Center."
+    }
+    CustomStringTableItem "{BA83F646997FA164}" {
+     Id "LF-WelcomeGuide_ReserveBody1"
+     Target_en_us "The biggest job on the island: a crew of 4 from one gang robs the reserve depot. Only civilians can start it, once a real day for the whole server, and only while the officers on duty add up to a weight of 3 (a Sergeant or higher counts double). Buy your gang's rota papers from the quartermaster at the outpost: {currency:sym}1,500, good for 7 days, and only for a member with the top underworld standing."
+     Comment "Welcome guide reserve page, first paragraph: who can start a run and the rota papers. Numbers pinned to LF_ReserveJobSettings and LF_ReserveRota by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{7E0BB622C04353BD}" {
+     Id "LF-WelcomeGuide_ReserveBody2"
+     Target_en_us "Pull the breakers at the substation to delay the alarm by 60 seconds, blow the outer door, drill the vault and carry out 4 armored cash boxes. Set a box down away from the depot and open it for {currency:sym}10,000 in marked notes. When the door opens, every officer on duty gets the call and a 10 minute alarm timer starts. A server restart ends a run as failed."
+     Comment "Welcome guide reserve page, second paragraph: the run, the cash boxes and the alarm. Numbers pinned by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{0BC0D31199AB07F4}" {
+     Id "LF-WelcomeGuide_ReserveHead"
+     Target_en_us "THE RESERVE"
+     Comment "Welcome guide page 7 heading (0.5.0, #5742): the reserve depot."
+    }
     CustomStringTableItem "{F15FD8A39C7470A1}" {
      Id "LF-WelcomeGuide_Title"
      Target_en_us "WELCOME"
      Comment "Welcome guide (new players): printed title of the sheet and the title of its toasts."
+    }
+    CustomStringTableItem "{59E7194240C4DB66}" {
+     Id "LF-WelcomeGuide_TowBody1"
+     Target_en_us "{Police} officers on duty can draw the tow truck from the motor pool board. Pick Hook car beside a player's car (within 15 m; never a {police} car, a stolen car or one with somebody in it), then drive to the impound lot. Within 40 m of the impound desk the car is towed, and its owner owes the tow fee there. Unhook car lets it go."
+     Comment "Welcome guide towing page, first paragraph: hook, drive, drop at the lot. Numbers pinned to LF_PoliceTow by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{C28BBAAB2331EC7F}" {
+     Id "LF-WelcomeGuide_TowBody2"
+     Target_en_us "A tow call on the {police} dispatch board points to a car left standing with nobody near it, and each completed tow pays the officer a {currency:sym}50 bonus, inside the hourly cap. If your car was towed, pick it up at the impound desk by the car lot and pay the release fee. A car abandoned for long enough is also towed, with no officer needed."
+     Comment "Welcome guide towing page, second paragraph: tow calls, the bonus, getting your car back. Numbers pinned by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{54BC65A033D666E8}" {
+     Id "LF-WelcomeGuide_TowHead"
+     Target_en_us "TOWING"
+     Comment "Welcome guide page 8 heading (0.5.0, #5742): the police tow truck."
+    }
+    CustomStringTableItem "{3A9EA229C0ABE213}" {
+     Id "LF-WelcomeGuide_TurfBody1"
+     Target_en_us "A gang raises the flag pole in a village square by standing within 30 m of it for 30 minutes; one member is enough. Two gangs at one pole freeze it, and the holder standing alone wipes a rival's progress. A held village taxes illicit sales made within 200 m of its pole: 10 percent into the gang fund, up to {currency:sym}1,500 per pole per real day. The seller keeps 90 percent."
+     Comment "Welcome guide turf page, first paragraph: raising a pole and the street tax. Numbers pinned to LF_TurfPoles and LF_StreetTax by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{96EB1E0AF6A32885}" {
+     Id "LF-WelcomeGuide_TurfBody2"
+     Target_en_us "You lose a pole to a rival who raises it, to a war declaration the target leaves unanswered (the target's newest pole goes to the declarer), or when no member logs in for 7 days, which also ends your hideout leases. {Police} officers on duty can take the flag down at a held pole for a {currency:sym}100 bonus, inside the hourly cap. A gang radio tuned to your band tells you when a rival starts to raise."
+     Comment "Welcome guide turf page, second paragraph: how a pole is lost, the police take-down, the radio notice. Numbers pinned by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{B3963DB812640E73}" {
+     Id "LF-WelcomeGuide_TurfHead"
+     Target_en_us "TURF"
+     Comment "Welcome guide page 6 heading (0.5.0, #5742): poles and street tax."
     }
     CustomStringTableItem "{5729CB5D596F7564}" {
      Id "LF-WelcomeGuide_Waypoint"

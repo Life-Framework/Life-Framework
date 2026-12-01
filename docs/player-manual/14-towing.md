@@ -6,9 +6,8 @@ gone. For the rest of the shift see [Police](06-police.md).
 
 ## What is on the island today
 
-| Live | Not yet |
-|---|---|
-| The tow truck on the motor pool board, **Hook car**, **Unhook car**, the tow to the impound lot | A tow call on dispatch, the **$50** tow bonus inside the duty cap, lettering and a light bar on the truck |
+Everything on this page is live: the tow truck on the motor pool board, **Hook car**, **Unhook car**, the tow to the impound
+lot, the tow call on dispatch and the **$50** tow bonus. Lettering and a light bar on the truck are still to come.
 
 ## The truck
 
@@ -41,13 +40,19 @@ The game refuses a hook on:
 
 A car that is towed shows up at the **impound desk beside the car lot**. The tow fee is **$150**, and getting a car out of
 the impound costs **$250** ($400 for a Ural truck); see [Money](02-money.md). A car that stands abandoned with nobody near it
-is also towed by the town after an hour, whether or not a police truck came.
+is also towed by the town after 90 minutes, whether or not a police truck came.
 
 ## Pay
 
-The tow is paid as an officer's **duty bonus**. It is **not** yet on the island: today an officer earns nothing extra for a
-tow. The decided bonus is **$50 a tow**, paid at clock-out and
-stopped by your rank's hourly cap like every other bonus, so police stay the lowest paid job.
+A completed tow pays the hooking officer a **$50 duty bonus**, paid at clock-out and cut by your rank's hourly cap like every
+other police bonus (a Lieutenant's tow pays $25), so police stay the lowest paid job. There is no bonus for towing a car your own
+account owns, or when you are off duty at the drop. The tow fee the owner pays goes to the town, never to the officer.
+
+## Tow calls
+
+Dispatch posts a **Tow** call on the police board for a car that nobody sits in and whose owner is not within 50 m, once it has
+stood unattended for a while (sooner on a road). The call closes with no pay when the car leaves the street, is sat in, its
+owner comes back, or it is moved 20 m.
 
 ## Quick facts
 
