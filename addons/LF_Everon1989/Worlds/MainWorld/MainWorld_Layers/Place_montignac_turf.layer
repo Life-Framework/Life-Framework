@@ -1,0 +1,17 @@
+GenericEntity Fit_montignac_turf_Place {
+ components {
+  LF_PlaceComponent "{DCB06A7725BCB44D}" {
+   m_sKind "turf-pole"
+   m_sId "montignac.turf"
+  }
+ }
+ coords 4741.5 161.95 7267.6
+}
+GenericEntity Fit_montignac_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "montignac"
+  }
+ }
+ coords 4741.5 163.286 7267.6
+}
