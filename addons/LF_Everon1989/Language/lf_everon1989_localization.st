@@ -2929,6 +2929,156 @@ StringTable {
      Target_en_us "Pirate station"
      Comment "Speaker name of the north outpost's pirate radio lines (#5288); the station is not a person you can talk to."
     }
+    CustomStringTableItem "{281F4371763DF97B}" {
+     Id "LF-Dialogue_PrisonCook_Bye"
+     Target_en_us "Out of my way, then."
+     Comment "Dialogue caption, spoken by the prison_cook NPC (voiced; tools/assets/dialogue/prison_cook). Changing it needs: tools\\cli asset dialogue prison_cook"
+    }
+    CustomStringTableItem "{35BD54CD1E55A7D9}" {
+     Id "LF-Dialogue_PrisonCook_Greet"
+     Target_en_us "Kitchen is mine. Plates at noon, no seconds."
+     Comment "Dialogue caption, spoken by the prison_cook NPC (voiced; tools/assets/dialogue/prison_cook). Changing it needs: tools\\cli asset dialogue prison_cook"
+    }
+    CustomStringTableItem "{A5B1C9E047D2F361}" {
+     Id "LF-Dialogue_PrisonCook_Name"
+     Target_en_us "Bastien Roux"
+     Comment "Speaker name shown over the Correctional Center cook's dialogue (#5666)."
+    }
+    CustomStringTableItem "{EF74D5F23CC31EFB}" {
+     Id "LF-Dialogue_PrisonCook_SayBye"
+     Target_en_us "Thanks."
+     Comment "Dialogue reply the player can pick when talking to the prison_cook NPC."
+    }
+    CustomStringTableItem "{84DF5ADF62756222}" {
+     Id "LF-Dialogue_PrisonCook_SayShift"
+     Target_en_us "Can I work in the kitchen?"
+     Comment "Dialogue reply the player can pick when talking to the prison_cook NPC."
+    }
+    CustomStringTableItem "{61F50561EDD31AAB}" {
+     Id "LF-Dialogue_PrisonCook_Shift"
+     Target_en_us "A shift peeling for me takes a minute off your term. Peel fast, and wash your hands."
+     Comment "Dialogue caption, spoken by the prison_cook NPC (voiced; tools/assets/dialogue/prison_cook). Changing it needs: tools\\cli asset dialogue prison_cook"
+    }
+    CustomStringTableItem "{A6D1C6EB4CED319B}" {
+     Id "LF-Dialogue_PrisonInmateLaundry_Bye"
+     Target_en_us "Keep your head down."
+     Comment "Dialogue caption, spoken by the prison_inmate_laundry NPC (voiced; tools/assets/dialogue/prison_inmate_laundry). Changing it needs: tools\\cli asset dialogue prison_inmate_laundry"
+    }
+    CustomStringTableItem "{9A989393EA5BAEFE}" {
+     Id "LF-Dialogue_PrisonInmateLaundry_Greet"
+     Target_en_us "New? Take the laundry. It's hot, but it pays in tokens."
+     Comment "Dialogue caption, spoken by the prison_inmate_laundry NPC (voiced; tools/assets/dialogue/prison_inmate_laundry). Changing it needs: tools\\cli asset dialogue prison_inmate_laundry"
+    }
+    CustomStringTableItem "{A5B1C9E047D2F363}" {
+     Id "LF-Dialogue_PrisonInmateLaundry_Name"
+     Target_en_us "Yves Garnier"
+     Comment "Speaker name shown over the laundry inmate's dialogue (#5666)."
+    }
+    CustomStringTableItem "{9D9B2E8D992C01EF}" {
+     Id "LF-Dialogue_PrisonInmateLaundry_SayBye"
+     Target_en_us "See you around."
+     Comment "Dialogue reply the player can pick when talking to the prison_inmate_laundry NPC."
+    }
+    CustomStringTableItem "{E5C3E031E94866C9}" {
+     Id "LF-Dialogue_PrisonInmateLaundry_SayTokens"
+     Target_en_us "What are tokens for?"
+     Comment "Dialogue reply the player can pick when talking to the prison_inmate_laundry NPC."
+    }
+    CustomStringTableItem "{C9D83B9623B6BBC2}" {
+     Id "LF-Dialogue_PrisonInmateLaundry_Tokens"
+     Target_en_us "Tokens buy coffee and cigarettes at the hatch. Spend them before you leave."
+     Comment "Dialogue caption, spoken by the prison_inmate_laundry NPC (voiced; tools/assets/dialogue/prison_inmate_laundry). Changing it needs: tools\\cli asset dialogue prison_inmate_laundry"
+    }
+    CustomStringTableItem "{E0F04801F2F2A4DB}" {
+     Id "LF-Dialogue_PrisonInmateYard_Bye"
+     Target_en_us "Take it easy."
+     Comment "Dialogue caption, spoken by the prison_inmate_yard NPC (voiced; tools/assets/dialogue/prison_inmate_yard). Changing it needs: tools\\cli asset dialogue prison_inmate_yard"
+    }
+    CustomStringTableItem "{69682538EED1C8D4}" {
+     Id "LF-Dialogue_PrisonInmateYard_Greet"
+     Target_en_us "Quiet out here. Laundry's loud, the yard's slow."
+     Comment "Dialogue caption, spoken by the prison_inmate_yard NPC (voiced; tools/assets/dialogue/prison_inmate_yard). Changing it needs: tools\\cli asset dialogue prison_inmate_yard"
+    }
+    CustomStringTableItem "{ACD83BCE1EE697F5}" {
+     Id "LF-Dialogue_PrisonInmateYard_Laundry"
+     Target_en_us "The laundry pays in tokens and takes time off. The tokens are slow, but it beats sitting."
+     Comment "Dialogue caption, spoken by the prison_inmate_yard NPC (voiced; tools/assets/dialogue/prison_inmate_yard). Changing it needs: tools\\cli asset dialogue prison_inmate_yard"
+    }
+    CustomStringTableItem "{A5B1C9E047D2F364}" {
+     Id "LF-Dialogue_PrisonInmateYard_Name"
+     Target_en_us "Denis Colbert"
+     Comment "Speaker name shown over the yard inmate's dialogue (#5666)."
+    }
+    CustomStringTableItem "{8E95DF751C579545}" {
+     Id "LF-Dialogue_PrisonInmateYard_SayBye"
+     Target_en_us "You too."
+     Comment "Dialogue reply the player can pick when talking to the prison_inmate_yard NPC."
+    }
+    CustomStringTableItem "{96F9223D398FF9C2}" {
+     Id "LF-Dialogue_PrisonInmateYard_SayLaundry"
+     Target_en_us "Is the laundry worth it?"
+     Comment "Dialogue reply the player can pick when talking to the prison_inmate_yard NPC."
+    }
+    CustomStringTableItem "{8F0F6499C80DD7AF}" {
+     Id "LF-Dialogue_PrisonPropertyClerk_Bag"
+     Target_en_us "Number on the tag, nothing lost. When your term is done, walk out the gate and it's waiting."
+     Comment "Dialogue caption, spoken by the prison_property_clerk NPC (voiced; tools/assets/dialogue/prison_property_clerk). Changing it needs: tools\\cli asset dialogue prison_property_clerk"
+    }
+    CustomStringTableItem "{F45A2FEE02408D72}" {
+     Id "LF-Dialogue_PrisonPropertyClerk_Bye"
+     Target_en_us "Next, please."
+     Comment "Dialogue caption, spoken by the prison_property_clerk NPC (voiced; tools/assets/dialogue/prison_property_clerk). Changing it needs: tools\\cli asset dialogue prison_property_clerk"
+    }
+    CustomStringTableItem "{C87FEAFB33EB7AF1}" {
+     Id "LF-Dialogue_PrisonPropertyClerk_Greet"
+     Target_en_us "Property counter. Your clothes go in the bag, the bag goes on the shelf."
+     Comment "Dialogue caption, spoken by the prison_property_clerk NPC (voiced; tools/assets/dialogue/prison_property_clerk). Changing it needs: tools\\cli asset dialogue prison_property_clerk"
+    }
+    CustomStringTableItem "{A5B1C9E047D2F362}" {
+     Id "LF-Dialogue_PrisonPropertyClerk_Name"
+     Target_en_us "Lucien Faure"
+     Comment "Speaker name shown over the Correctional Center property clerk's dialogue (#5666)."
+    }
+    CustomStringTableItem "{B8F9F48A6EA607C1}" {
+     Id "LF-Dialogue_PrisonPropertyClerk_SayBag"
+     Target_en_us "Will I get my things back?"
+     Comment "Dialogue reply the player can pick when talking to the prison_property_clerk NPC."
+    }
+    CustomStringTableItem "{DD8BAB43FC5BC1A1}" {
+     Id "LF-Dialogue_PrisonPropertyClerk_SayBye"
+     Target_en_us "Thank you."
+     Comment "Dialogue reply the player can pick when talking to the prison_property_clerk NPC."
+    }
+    CustomStringTableItem "{67D46F15E16EACA7}" {
+     Id "LF-Dialogue_PrisonWarden_Bye"
+     Target_en_us "Move along."
+     Comment "Dialogue caption, spoken by the prison_warden NPC (voiced; tools/assets/dialogue/prison_warden). Changing it needs: tools\\cli asset dialogue prison_warden"
+    }
+    CustomStringTableItem "{CF74BD1A9875A409}" {
+     Id "LF-Dialogue_PrisonWarden_Greet"
+     Target_en_us "Warden Thibault. Keep your number showing and your hands to yourself."
+     Comment "Dialogue caption, spoken by the prison_warden NPC (voiced; tools/assets/dialogue/prison_warden). Changing it needs: tools\\cli asset dialogue prison_warden"
+    }
+    CustomStringTableItem "{A5B1C9E047D2F360}" {
+     Id "LF-Dialogue_PrisonWarden_Name"
+     Target_en_us "Warden Thibault"
+     Comment "Speaker name shown over the Correctional Center warden's dialogue (#5666)."
+    }
+    CustomStringTableItem "{4A8C1EFE4B20F15A}" {
+     Id "LF-Dialogue_PrisonWarden_Out"
+     Target_en_us "Behave and you're out by supper. Work the laundry, work the kitchen, and don't make me look for you."
+     Comment "Dialogue caption, spoken by the prison_warden NPC (voiced; tools/assets/dialogue/prison_warden). Changing it needs: tools\\cli asset dialogue prison_warden"
+    }
+    CustomStringTableItem "{A0CC2758921618D8}" {
+     Id "LF-Dialogue_PrisonWarden_SayBye"
+     Target_en_us "Yes, Warden."
+     Comment "Dialogue reply the player can pick when talking to the prison_warden NPC."
+    }
+    CustomStringTableItem "{FE8B16FD0DD5032C}" {
+     Id "LF-Dialogue_PrisonWarden_SayOut"
+     Target_en_us "How do I get out of here?"
+     Comment "Dialogue reply the player can pick when talking to the prison_warden NPC."
+    }
     CustomStringTableItem "{B59194FE8B41BBA8}" {
      Id "LF-Dialogue_Registrar_Bye"
      Target_en_us "Next."

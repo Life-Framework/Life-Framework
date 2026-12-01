@@ -1,0 +1,55 @@
+SCR_ChimeraCharacter : "{9B443DD4C1F6DCAD}Prefabs/Characters/Factions/CIV/Character_CIV_baseLoadout.et" {
+ ID "CBAA92DD75E2C894"
+ components {
+  SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+   Identity Identity "{5584CBC6363C648B}" {
+    Name "Lucien"
+    Surname "Faure"
+   }
+  }
+  LF_NpcRoleComponent "{ABCA17737E42DE03}" {
+   m_sRole "townsfolk"
+  }
+  LF_DialogueComponent "{5706EED2A1CEEDEB}" {
+   m_sDialogueId "prison_property_clerk"
+  }
+  LF_PlaceComponent "{2F648A8C02574A07}" {
+   m_sKind "Townsfolk"
+   m_sId "prison_property_clerk"
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Jacket {
+     Prefab "{52AB6EC3FE535303}Prefabs/Characters/Uniforms/Jacket_Suit_01/Jacket_Suit_01_Brown_V1.et"
+    }
+    LoadoutSlotInfo Pants {
+     Prefab "{6925E6C63EBCF623}Prefabs/Characters/Uniforms/Pants_Trousers_01/Pants_Trousers_01_DarkBrown.et"
+    }
+    SCR_FeetLoadoutSlotInfo Boots {
+     Prefab "{DAAFD15478BDE1C3}Prefabs/Characters/Footwear/CombatBoots_US_01.et"
+    }
+   }
+  }
+  ActionsManagerComponent "{520EA1D2F659CE02}" {
+   ActionContexts + {
+    UserActionContext "{5CA4AC656A7B8B46}" {
+     ContextName "Talk"
+     Position PointInfo "{7D08078AC86EE7E2}" {
+      PivotID "Spine5"
+     }
+     Radius 0.6
+    }
+   }
+   additionalActions + {
+    LF_DialogueTalkAction "{AA1D747BAC95C532}" {
+     ParentContextList {
+      "Talk"
+     }
+     UIInfo UIInfo "{0AF09E644DF849EB}" {
+      Name "#LF-NpcTalk_Action"
+     }
+    }
+   }
+  }
+ }
+}
