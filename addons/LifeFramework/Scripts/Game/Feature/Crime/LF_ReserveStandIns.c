@@ -2,7 +2,10 @@
 // weight 3 online at once; a two-client proof session cannot be seven people. The harness verb
 //   addactors crew <n>            n stand-in robbers beside the asker, in the asker's gang
 //   addactors police <n> [rank]   n stand-in officers on duty (rank index, default 0) beside the asker
-//   addactors clear               deletes every stand-in
+//   addactors truck               the getaway Ural beside the asker (spawned once, unowned, on the capacity ladder;
+//                                 asked again it is brought beside the asker, the stand-in for backing it up)
+//   addactors truckaway <m>       sets that truck m meters east: the stand-in for the drive out of the depot
+//   addactors clear               deletes every stand-in and the truck
 // spawns plain characters on the server behind the dev gate (LF_DevGate.CheckHarnessRequest). LF_ReserveJob counts a
 // stand-in robber near the starter as a crew member (as armed) and a stand-in officer in the police weight; the run
 // watches the stand-in robbers like the players. Nothing else sees them. A live server never fills this registry:
@@ -16,15 +19,20 @@ class LF_ReserveStandIns
 	static const ResourceName CHARACTER_PREFAB = "{9B5BB216CC7FF18E}Prefabs/Characters/Core/Character_Roleplay.et";
 	static const int MAX_PER_ASK = 8; // lf-fixed: harness guard, not a gameplay number
 	static const float RING_M = 3; // lf-fixed: how far from the asker the stand-ins stand
+	//! The getaway truck `addactors truck` sets beside the asker: the vanilla Ural transport (on the capacity ladder).
+	static const ResourceName TRUCK_PREFAB = "{A2E23CB8DDCFE82E}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_base.et";
+	static const float TRUCK_BESIDE_M = 4; // lf-fixed: the truck's side inside the 3 m load reach
 
 	protected static ref array<EntityID> s_aCrew;
 	protected static ref array<string> s_aCrewGang;
 	protected static ref array<EntityID> s_aPolice;
 	protected static ref array<int> s_aPoliceRank;
+	protected static EntityID s_TruckId;
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
+		s_TruckId = EntityID.INVALID;
 		s_aCrew = null;
 		s_aCrewGang = null;
 		s_aPolice = null;
@@ -168,6 +176,12 @@ class LF_ReserveStandIns
 			return "ok cleared " + removed;
 		}
 
+		if (kind == "truck")
+			return SpawnTruck(asker);
+
+		if (kind == "truckaway")
+			return MoveTruck(count);
+
 		if (count < 1 || count > MAX_PER_ASK)
 			return "error bad_count";
 
@@ -206,6 +220,63 @@ class LF_ReserveStandIns
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: a getaway truck (the Ural, on the capacity ladder) beside \p asker, unlocked and unowned.
+	protected static string SpawnTruck(IEntity asker)
+	{
+		IEntity existing = Find(s_TruckId);
+		if (existing)
+		{
+			vector beside[4];
+			LF_ParkAtHarness.BesideTransform(asker, TRUCK_BESIDE_M, beside);
+			LF_ParkAtHarness.SetCar(existing, beside);
+			LF_Debug.Info(FEATURE, string.Format("stand-in truck brought to %1", beside[3]));
+			return "ok truck at " + beside[3].ToString();
+		}
+
+		Resource res = Resource.Load(TRUCK_PREFAB);
+		if (!res || !res.IsValid())
+		{
+			LF_Debug.Error(FEATURE, "stand-in truck prefab does not load: " + TRUCK_PREFAB);
+			return "error no_prefab";
+		}
+
+		EntitySpawnParams params();
+		params.TransformMode = ETransformMode.WORLD;
+		LF_ParkAtHarness.BesideTransform(asker, TRUCK_BESIDE_M, params.Transform);
+		IEntity truck = GetGame().SpawnEntityPrefab(res, GetGame().GetWorld(), params);
+		if (!truck)
+		{
+			LF_Debug.Error(FEATURE, "stand-in truck did not spawn");
+			return "error not_spawned";
+		}
+
+		s_TruckId = truck.GetID();
+		LF_Debug.Info(FEATURE, string.Format("stand-in truck at %1", truck.GetOrigin()));
+		return "ok truck at " + truck.GetOrigin().ToString();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the stand-in for the drive away: the truck is set \p metres east of where it stands.
+	protected static string MoveTruck(int metres)
+	{
+		IEntity truck = Find(s_TruckId);
+		if (!truck)
+			return "error no_truck";
+
+		if (metres < 1 || metres > 5000)
+			return "error bad_metres";
+
+		vector transform[4];
+		truck.GetWorldTransform(transform);
+		vector to = transform[3] + Vector(metres, 0, 0);
+		to[1] = GetGame().GetWorld().GetSurfaceY(to[0], to[2]) + 0.5;
+		transform[3] = to;
+		LF_ParkAtHarness.SetCar(truck, transform);
+		LF_Debug.Info(FEATURE, string.Format("stand-in truck driven %1 m to %2", metres, to));
+		return "ok truck at " + to.ToString();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: deletes every stand-in. \return How many were deleted.
 	static int Clear()
 	{
@@ -214,6 +285,7 @@ class LF_ReserveStandIns
 		array<EntityID> all = {};
 		all.InsertAll(s_aCrew);
 		all.InsertAll(s_aPolice);
+		all.Insert(s_TruckId);
 		foreach (EntityID id : all)
 		{
 			IEntity body = Find(id);
