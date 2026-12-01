@@ -6,7 +6,7 @@
   "kit": "prison-work",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison_work.layer",
   "kinds": [],
-  "rows": 21,
+  "rows": 20,
   "destruction": {
     "mode": "needs-hook",
     "reason": "a vanilla building stands in the terrain and the slot has no place marker to carry LF_FittedBuildingComponent (D15)"

@@ -165,11 +165,11 @@
             "role": "furniture",
             "verb": "on floor",
             "offset": [
-                -11.6,
+                -11.5,
                 0.06,
-                -7.5
+                -6.9
             ],
-            "yaw": 20,
+            "yaw": 0,
             "wall": "free",
             "floor": "f0"
         },
@@ -179,11 +179,11 @@
             "role": "furniture",
             "verb": "on floor",
             "offset": [
-                -9.2,
+                -9.3,
                 0.06,
-                -7.6
+                -6.9
             ],
-            "yaw": -35,
+            "yaw": 0,
             "wall": "free",
             "floor": "f0"
         },
@@ -210,20 +210,6 @@
                 -0.6,
                 0.06,
                 -6.5
-            ],
-            "yaw": 0,
-            "wall": "free",
-            "floor": "f0"
-        },
-        {
-            "id": "prison-work-kitchen-sink",
-            "prefab": "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et",
-            "role": "furniture",
-            "verb": "on floor",
-            "offset": [
-                -5.6,
-                0.06,
-                -8.2
             ],
             "yaw": 0,
             "wall": "free",

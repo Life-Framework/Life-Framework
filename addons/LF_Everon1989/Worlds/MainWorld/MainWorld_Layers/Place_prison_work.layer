@@ -40,12 +40,12 @@ GenericEntity Fit_prison_work_prison_work_hatch : "{1F5BECD330CE0736}Prefabs/Pro
  angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_laundry_basket_a : "{5444982FED78FECE}Prefabs/Props/Furniture/BasketLaundry_01.et" {
- coords 7408.491 9.76 6773.678
- angleY 147
+ coords 7408.91 9.76 6773.237
+ angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_laundry_basket_b : "{5444982FED78FECE}Prefabs/Props/Furniture/BasketLaundry_01.et" {
- coords 7406.967 9.76 6771.821
- angleY 92
+ coords 7407.586 9.76 6771.48
+ angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_laundry_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
  coords 7408.414 9.76 6774.738
@@ -53,10 +53,6 @@ GenericEntity Fit_prison_work_prison_work_laundry_bucket : "{BCE07A58672955B9}Pr
 }
 GenericEntity Fit_prison_work_prison_work_kitchen_counter : "{8FB2845D48F4E02A}Prefabs/Props/Furniture/TableOld_01/TableOld_01_white.et" {
  coords 7402.67 9.76 6764.291
- angleY 127
-}
-GenericEntity Fit_prison_work_prison_work_kitchen_sink : "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et" {
- coords 7404.24 9.76 6769.368
  angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_kitchen_prep_table : "{D349CAB0A6544C59}Prefabs/Props/Furniture/TableWorkshop_01_short.et" {
