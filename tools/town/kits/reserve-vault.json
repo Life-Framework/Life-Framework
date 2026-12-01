@@ -111,7 +111,7 @@
     {
       "id": "slice-rv-14-box1",
       "name": "Grid_slice_rv_14_Box1",
-      "prefab": "{E167A850FF8D4843}Prefabs/Props/Crime/LF_ArmoredCashBox.et",
+      "prefab": "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et",
       "role": "dressing",
       "verb": "on slice-rv-14-rack-a",
       "offset": [
@@ -120,12 +120,22 @@
         -1.68
       ],
       "yaw": 90,
-      "floor": "f0"
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_ReserveCashBoxSlotComponent",
+          "guid": "25372911CC81DFEB",
+          "set": {
+            "m_iSlot": "1"
+          },
+          "blocks": []
+        }
+      ]
     },
     {
       "id": "slice-rv-14-box2",
       "name": "Grid_slice_rv_14_Box2",
-      "prefab": "{E167A850FF8D4843}Prefabs/Props/Crime/LF_ArmoredCashBox.et",
+      "prefab": "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et",
       "role": "dressing",
       "verb": "on slice-rv-14-rack-a",
       "offset": [
@@ -134,12 +144,22 @@
         -1.68
       ],
       "yaw": 90,
-      "floor": "f0"
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_ReserveCashBoxSlotComponent",
+          "guid": "25372911CC81DFEB",
+          "set": {
+            "m_iSlot": "2"
+          },
+          "blocks": []
+        }
+      ]
     },
     {
       "id": "slice-rv-14-box3",
       "name": "Grid_slice_rv_14_Box3",
-      "prefab": "{E167A850FF8D4843}Prefabs/Props/Crime/LF_ArmoredCashBox.et",
+      "prefab": "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et",
       "role": "dressing",
       "verb": "on slice-rv-14-rack-a",
       "offset": [
@@ -148,12 +168,22 @@
         -1.68
       ],
       "yaw": 90,
-      "floor": "f0"
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_ReserveCashBoxSlotComponent",
+          "guid": "25372911CC81DFEB",
+          "set": {
+            "m_iSlot": "3"
+          },
+          "blocks": []
+        }
+      ]
     },
     {
       "id": "slice-rv-14-box4",
       "name": "Grid_slice_rv_14_Box4",
-      "prefab": "{E167A850FF8D4843}Prefabs/Props/Crime/LF_ArmoredCashBox.et",
+      "prefab": "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et",
       "role": "dressing",
       "verb": "on slice-rv-14-rack-a",
       "offset": [
@@ -162,7 +192,17 @@
         -1.68
       ],
       "yaw": 90,
-      "floor": "f0"
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_ReserveCashBoxSlotComponent",
+          "guid": "25372911CC81DFEB",
+          "set": {
+            "m_iSlot": "4"
+          },
+          "blocks": []
+        }
+      ]
     },
     {
       "id": "slice-rv-14-guard-post1",
