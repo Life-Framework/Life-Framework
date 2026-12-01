@@ -42,8 +42,30 @@ export function isOpen(state) {
   return state !== null && Math.abs(state) > 0.1;
 }
 
+// A new character wakes in a first-spawn bed (LF_HospitalWake: a loiter of up to 20 s that starts about a second
+// after the body spawns). While it loiters the vanilla door action is hidden from it (SCR_DoorUserAction
+// CanBeShownScript), so a late joiner that knocks mid-wake reads `cannot_show`, not the lock (#5819).
+// From the client's own log: "none" (no wake started), "waking", or "awake" (the last wake ended).
+const WAKE_START = /\[LFDebug:Respawn\] waking in hospital/g;
+const WAKE_END = /\[LFDebug:Respawn\] (got up on the floor|stepped from|the waking body was moved|the get-out-of-bed animation did not start)/g;
+export function wakeState(text) {
+  const last = (re) => {
+    let at = -1;
+    for (const m of String(text ?? "").matchAll(re)) at = m.index;
+    return at;
+  };
+  const start = last(WAKE_START);
+  if (start < 0) return "none";
+  return last(WAKE_END) > start ? "awake" : "waking";
+}
+
 export function selftestHouseKeys() {
   const f = [];
+  const woke = "[LFDebug:Respawn] waking in hospital: bill 0 (#0), animation 7\n[LFDebug:Respawn] lying in the hospital bed\n";
+  if (wakeState("") !== "none") f.push("wakeState none");
+  if (wakeState(woke) !== "waking") f.push("wakeState waking");
+  if (wakeState(`${woke}[LFDebug:Respawn] got up on the floor beside the bed at <1,2,3> (floor 2)\n`) !== "awake") f.push("wakeState awake");
+  if (wakeState(`${woke}[LFDebug:Respawn] the waking body was moved away from its bed; the wake ends there\n${woke}`) !== "waking") f.push("wakeState second wake");
   const line = "me=CIVILIAN/0/0 cash=9000 doors=Door_Village_E_A_LEFT_INT_ST_M1:d=0.6:state=0.98|Door_B:d=3:state=0 housesign=x:sold=1 house=saint-philippe.home.sp-b01:owned=1:locked=1";
   if (nearestDoorState(line) !== 0.98) f.push("nearestDoorState");
   if (nearestDoorState("doors=none") !== null) f.push("no door");
@@ -138,7 +160,7 @@ async function runHouseKeys(args) {
       on(n, { verb: "use", className: "SCR_DoorUserAction" }, 10000);
       doorIs(n, false);
     }
-    return { before, after, opened, refused };
+    return { before, after, opened, refused, use: `${use.status} ${use.detail}` };
   };
 
   // 0. Both arrive; A carries the price of the house.
@@ -223,12 +245,25 @@ async function runHouseKeys(args) {
   // 7. A third character joins and is refused.
   const joined = spawnSync(process.execPath, [join(ROOT, "tools", "cli.mjs"), "session", "join", "3"], { windowsHide: true, stdio: "inherit" });
   let strangerC = null;
+  let wakeC = "";
   if (joined.status === 0) {
+    // `session join` returns once the server logs the join; the new client's harness can still be loading and answer
+    // `no_session`, which made `arrive` skip the quiz and the sign-up (#5819). Wait for the arrival screen first.
+    until(3, (n) => on(n, { verb: "ui" }, 10000), (r) => r.status === "ok" && /QuizOption0Button|SignButton/.test(r.detail), 60000);
     arrive(on, 3, wait);
-    wait(8000);
+    // Knock once the new body is out of its first-spawn bed: a wake that has not started 8 s after signing never
+    // will; one that has runs to its end (at most 20 s).
+    const signedAt = Date.now();
+    let woke = wakeState(clientLog(3));
+    while ((woke === "waking" || (woke === "none" && Date.now() - signedAt < 8000)) && Date.now() - signedAt < 30000) {
+      wait(1000);
+      woke = wakeState(clientLog(3));
+    }
+    wakeC = `bed wake ${woke} after ${((Date.now() - signedAt) / 1000).toFixed(1)} s`;
+    console.log(`client 3: ${wakeC}`);
     strangerC = knock(3);
   }
-  step("a third character (no key) is refused", joined.status === 0 && strangerC && !strangerC.opened && strangerC.refused >= 1, joined.status === 0 ? `door state ${strangerC.before} -> ${strangerC.after}` : `session join 3 exited ${joined.status}`);
+  step("a third character (no key) is refused", joined.status === 0 && strangerC && !strangerC.opened && strangerC.refused >= 1, joined.status === 0 ? `door state ${strangerC.before} -> ${strangerC.after}, ${strangerC.refused} refusal(s), use ${strangerC.use}; ${wakeC}` : `session join 3 exited ${joined.status}`);
 
   // 8. The real restart: the lock and B's key must hold.
   const boot = spawnSync(process.execPath, [join(ROOT, "tools", "cli.mjs"), "session", "restart"], { encoding: "utf8", windowsHide: true, env: { ...process.env, LF_SESSION_ROUTED: "1" }, timeout: 420000 });
