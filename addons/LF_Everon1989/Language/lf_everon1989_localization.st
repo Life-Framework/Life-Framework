@@ -6469,6 +6469,11 @@ StringTable {
      Target_en_us "Prison Coverall"
      Comment "Everon pack prison outfit item name: the orange coverall booked prisoners wear (tools/assets/prison-coverall)."
     }
+    CustomStringTableItem "{6C1D42E8A07B59F3}" {
+     Id "LF-Prison_Coverall_Number"
+     Target_en_us "Booking number %1. Property of Everon Corrections."
+     Comment "Everon pack prison coverall hover text: this prisoner's own booking number (#5662, LF_PrisonNumberUIInfo)."
+    }
     CustomStringTableItem "{349723BC9C46DF3D}" {
      Id "LF-Process_SmeltIronBar"
      Target_en_us "Smelt iron (2 nuggets and 1 coal make a bar)"

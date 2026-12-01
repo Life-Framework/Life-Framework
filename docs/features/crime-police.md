@@ -536,8 +536,8 @@
   the pack overlay `LF_PrisonProperty_Everon1989.conf` names the pack's orange prison coverall
   `{7A480CA08C3CE1BC}Prefabs/Characters/Uniforms/LF/PrisonCoverall.et` (#5331, merged in-dev): the vanilla tanker
   coverall `Suit_Tanker_US_01` (same mesh, so it fits every body, slot, pockets and sounds inherited) reskinned washed
-  prison orange with stenciled black lettering, `NO. 4471` on the wearer's right chest and `EVERON CORRECTIONS`
-  across the back; one fixed number, the texture is shared by every prisoner. It is a `tools\cli asset` kind
+  prison orange with stenciled black lettering, `EVERON CORRECTIONS` across the back (the fixed chest print
+  `NO. 4471` is gone since #5662: the texture is shared by every prisoner, so the number is per item, below). It is a `tools\cli asset` kind
   `clothing` route (a) retexture (`tools/assets/prison-coverall/`: `spec.json`, `paint.mjs` writes `lettering.png`,
   the 4096 vanilla maps scaled to 2048 by the spec's per-map `size`); the vanilla olive coverall is untouched (the
   rally suits are in an addon the server does not load). A named outfit that does not load logs `LF_Debug.Error`
@@ -545,6 +545,7 @@
   release, save round trip, missing outfit, the jail's own arrest and served release, all with the vanilla suit named
   by the test); pack leg test `everon/prison-coverall` (the overlay names the orange coverall, which spawns with a
   mesh in the jacket slot).
+- 🔧 (2026-12-01, #5662, in-dev) **Each prisoner's own booking number.** `LF_PrisonProperty.Book` stamps the coverall it just dressed (`LF_PrisonNumber.Stamp`, `Police/LF_PrisonNumber.c`) with a four-digit booking number (1000-9999) derived from the character id (`BagKey`), so the same prisoner is the same number at every booking and restart with nothing persisted; two prisoners can share one only by a 1-in-9000 hash collision, and nothing looks a prisoner up by it. The number is a plain int `RplProp` on `LF_PrisonNumberComponent` (on the pack coverall prefab), so every client and a late joiner read the same value; `LF_PrisonNumberUIInfo` shows it on the inventory hover (`LF-Prison_Coverall_Number`, pack string table). A per-entity print on the shared texture is not possible, so the stencil lost its chest number and the number lives on the item; `ArriveAtGate` stamps a coverall worn from before the numbers. Tests `police/prison-number` (LOGIC: two keys, two numbers, stable, in range) and the pack leg `everon/prison-coverall` (two coveralls stamped, each reads its own number). The F2 file line is not wired yet (follow-up).
 - 🔧 (2026-12-01, #5660, merged, in-dev) **Property at the compound gate.** When the transfer van completes its run at
   the Correctional Center gate, `LF_PrisonTransfer.Step` calls `LF_PrisonProperty.ArriveAtGate`: a prisoner booked
   at the station cell keeps the coverall and the clerk keeps that bag unchanged (no second booking); one who reached
