@@ -1,4 +1,4 @@
-// red-proof: observed 2026-11-19 (#3464) with `tools\cli test --no-build --only LF_Test_EveronAnniversaryMemorial` before the data files existed: `[LFTEST] FAIL everon/anniversary-memorial` (the event had one phase, no windows, scenes or award row). Green after the files (pack leg, worlds=LF_Everon1989_Test). RedProof() skips the event and award lookups.
+// red-proof: observed 2026-12-01 (#3464) with `toolscli test --no-build --red LF_Test_EveronAnniversaryMemorial`: RED-OK (`RedProof()` skips spawning the church bell carriers, so the rite finds none); the bell fallback is new code, so the unfixed tree fails to compile it (`FindTollCarrier` absent). Earlier: observed 2026-11-19 (#3464) with `tools\cli test --no-build --only LF_Test_EveronAnniversaryMemorial` before the data files existed: `[LFTEST] FAIL everon/anniversary-memorial` (the event had one phase, no windows, scenes or award row). Green after the files (pack leg, worlds=LF_Everon1989_Test). RedProof() skips the event and award lookups.
 //! #3464 under the Everon 1989 header (the pack leg of `tools\cli test`): beats 2 and 4 of the anniversary arc.
 //! At noon the residents walk from the church to the memorial (event phase `memorial`), then the town gathers
 //! at the cafe (phase `gather`). Both are data patched onto the `anniversary` event beat 1 (#3463) added, from
@@ -13,6 +13,7 @@ class LF_Test_EveronAnniversaryMemorial : LF_Test
 	static const ResourceName GATHER_HOURS_CONF = "{EF11EE5E405393FD}Configs/Events/LF_Condition_AnniversaryGather.conf";
 	static const ResourceName GATHER_SCENE_CONF = "{5B6448D007777542}Configs/Events/LF_Scene_AnniversaryGather.conf";
 	static const ResourceName RITE_CONF = "{0198079B059A452B}Configs/Events/LF_Rite_AnniversaryMemorial.conf";
+	static const ResourceName BELL_HOUR = "{CA01343AF14EA0BA}Prefabs/Atmosphere/LF_BellHour.et";
 	static const string EVENT_ID = "anniversary";
 	static const string AWARD_ACTION = "anniversary_memorial";
 	static const float GAME_DAY_SECONDS = 7200;
@@ -166,7 +167,47 @@ class LF_Test_EveronAnniversaryMemorial : LF_Test
 		}
 
 		CheckRite(ctx);
+		CheckChurchBell(ctx);
 		LF_ReputationConfig.Reload();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The island church's bell is the calendar's LF_BellHour carrier, not a vanilla bell (#3464): with a
+	//! carrier placed 20 m from the memorial the rite finds it by component inside its search radius, and
+	//! not outside it, and it is the nearest of two.
+	protected void CheckChurchBell(LF_TestContext ctx)
+	{
+		LF_EventMemorial rite = LF_EventMemorial.Cast(Load(RITE_CONF));
+		if (!rite)
+			return;
+
+		vector site = "0 0 0";
+		IEntity bell;
+		IEntity farther;
+		if (!RedProof())
+		{
+			bell = LF_Utils.SpawnEntityPrefab(BELL_HOUR, site + Vector(20, 0, 0));
+			farther = LF_Utils.SpawnEntityPrefab(BELL_HOUR, site + Vector(60, 0, 0));
+		}
+
+		ctx.NotNull(bell, "the church bell carrier spawns");
+		ctx.NotNull(farther, "a second carrier spawns");
+		if (bell && farther)
+		{
+			LF_CalendarCarrierComponent found = LF_MemorialBells.FindTollCarrier(site, rite.m_fBellSearchRadius);
+			ctx.NotNull(found, "the rite finds the calendar bell within its search radius");
+			if (found)
+				ctx.True(found.GetOwner() == bell, "the nearest carrier is the one tolled");
+
+			ctx.True(LF_MemorialBells.FindTollCarrier(site, 10) == null, "a carrier past the search radius is not found");
+			ctx.True(LF_MemorialBells.TollsFor(rite.m_iBellStrokes) > 0, "the rite's strokes make at least one toll");
+		}
+
+		if (bell)
+			delete bell;
+
+		if (farther)
+			delete farther;
 	}
 
 	//------------------------------------------------------------------------------------------------
