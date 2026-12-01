@@ -108,6 +108,12 @@ class LF_CalendarSoundOperation : LF_EventOperation
 		if (!Replication.IsServer())
 			return false;
 
+		if (m_sOperationId == LF_CalendarSound.OP_BELL && LF_CalendarSound.BellYieldsToPeal(LF_CalendarSound.IslandWeekdayNow(), ctx.m_fHour))
+		{
+			LF_Debug.Info(LF_CalendarSound.FEATURE, string.Format("calendar %1 yields to the Sunday peal (row %2)", m_sOperationId, phaseName));
+			return true;
+		}
+
 		int carriers = LF_CalendarCarrierComponent.CountFor(m_sOperationId);
 		if (carriers == 0)
 		{
@@ -145,6 +151,31 @@ class LF_CalendarSound
 
 	protected static ref set<string> s_aWarned;
 	protected static int s_iPlayed;
+
+	//------------------------------------------------------------------------------------------------
+	//! Sunday 09:00 is both an hour (the hour bell row) and the service (the peal row): the peal wins (#4565),
+	//! so the church does not ring two bells over each other.
+	static bool BellYieldsToPeal(int weekday, float hour)
+	{
+		int whole = hour;
+		return weekday == 7 && whole == 9;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The island weekday now, 1 Monday to 7 Sunday (the calendar's own day: the solar hour decides the date).
+	static int IslandWeekdayNow()
+	{
+		ChimeraWorld world = ChimeraWorld.CastFrom(GetGame().GetWorld());
+		if (!world)
+			return 0;
+
+		TimeAndWeatherManagerEntity clock = world.GetTimeAndWeatherManager();
+		if (!clock)
+			return 0;
+
+		int clockDay = LF_IslandCalendarRules.DayNumber(clock.GetYear(), clock.GetMonth(), clock.GetDay());
+		return LF_IslandCalendarRules.Weekday(LF_IslandCalendarRules.LocalDayNumber(clockDay, clock.GetTimeOfTheDay(), LF_Atmosphere.HourNow()));
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Server, game start: puts the four sound operations on the event shell. Safe to call twice.
