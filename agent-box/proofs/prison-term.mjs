@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { kv, openShutGate } from "./drive-proof.mjs";
 import { ROOT, arrive, clientBox, newestLog, parseState, readSession, resetJailState, sessionDir, sessionPaths } from "../session.mjs";
 
 // The Correctional Center term on the real island, one hour of a prisoner's life (#5676, chapter #5644):
@@ -84,7 +85,7 @@ async function runPrisonTerm(ctx) {
   }
   const DESK = "Fit_saint_philippe_police_police_kit_duty_desk"; // town-layout-ok: a session walk target
   const POOL = "Fit_saint_philippe_police_cars_board"; // town-layout-ok: the car pool board
-  const VAN = "S105_Police"; // part of the pool car's path Prefabs/Vehicles/Liveries/LF_S105_Police.et
+  const VAN = "veh_S105_Police"; // the harness filter: part of the pool car's path Prefabs/Vehicles/Liveries/LF_S105_Police.et
   const P = (id) => `Fit_prison_${id}`;
   const CLERK = P("gate_prison_gate_property_clerk");
   const STATIONS = [
@@ -92,7 +93,7 @@ async function runPrisonTerm(ctx) {
     ["kitchen", P("work_prison_work_kitchen_station")],
     ["workshop", P("work_prison_work_workshop_station")],
   ];
-  const HATCH = P("work_prison_work_prison_work_hatch");
+  const HATCH = P("work_prison_work_hatch");
   const PHONE = "Fit_prison_visit_visit_phone";
   const gate = layerCoords("Place_prison_gate.layer", "Fit_prison_gate_prison_gate_zone");
   const deskAt = layerCoords("Place_saint-philippe_police.layer", DESK);
@@ -166,14 +167,35 @@ async function runPrisonTerm(ctx) {
   wait(6000);
   step("the prisoner is in the vehicle, the run reads it", driver.status === "ok" && passenger.status === "ok" && lines(/LFDebug:PrisonTransfer\][^\n]*is in the vehicle, officer/).length > 0, `driver=${driver.status} ${driver.detail}; passenger=${passenger.status} ${passenger.detail}; ${lines(/LFDebug:PrisonTransfer\]/).slice(-2).join(" / ")}`);
 
-  const drive = on(1, { verb: "drive", words: ["road", `${Math.round(gate[0])},${Math.round(gate[2])}`, "speed=70", "mode=sim", "timeout=420", "tol=60", "wait"] }, 480000);
-  // `drive road` answers once it is under way: read the car until the transfer completes or the drive ends.
+  // `drive road` answers once it is under way: read the car until the transfer completes or the leg ends. The
+  // harness driver leaves the road on the stony stretch near 6270,8100 at 70 km/h (rocks in the lane, then a spruce),
+  // so the 7.5 km run is three legs: full speed to the stretch, 30 km/h through it, full speed to the gate.
   const arrivedNow = () => lines(/LFDebug:PrisonTransfer\][^\n]*arrived at the compound gate: transfer complete/).length > 0;
   let driveState = "";
-  for (let i = 0; i < 60 && !arrivedNow(); i++) {
-    wait(10000);
-    driveState = String(on(1, { verb: "vehicle", words: ["state"] }, 10000).detail);
-    if (/drive=(arrived|close|distance|stopped|timeout|stuck|lost_vehicle)/.test(driveState)) break;
+  let drive = { status: "" };
+  const LEGS = [
+    [6273, 8160, 70, 360, 25],
+    [6300, 7900, 30, 200, 25],
+    [Math.round(gate[0]), Math.round(gate[2]), 70, 360, 60],
+  ];
+  // A boom barrier across the road (one stands shut at 6723,7118): the officer gets out and lifts it, as a player does.
+  const officerOn = (spec, timeout) => on(1, spec, timeout);
+  for (const [x, z, speed, timeout, tol] of LEGS) {
+    for (let attempt = 0; attempt < 3 && !arrivedNow(); attempt++) {
+      drive = on(1, { verb: "drive", words: ["road", `${x},${z}`, `speed=${speed}`, `timeout=${timeout}`, `tol=${tol}`, "wait"] }, (timeout + 60) * 1000);
+      for (let i = 0; i < timeout / 10 + 6 && !arrivedNow(); i++) {
+        wait(10000);
+        driveState = String(on(1, { verb: "vehicle", words: ["state"] }, 10000).detail);
+        if (/drive=(arrived|close|distance|stopped|timeout|stuck|lost_vehicle|exited)/.test(driveState)) break;
+      }
+      if (arrivedNow() || !/drive=stuck/.test(driveState)) break;
+      const end = String(on(1, { verb: "drive", words: ["wait"] }, 30000).detail);
+      if (!/shut_door/.test(end)) break;
+      const gateOpen = openShutGate(officerOn, wait, String(kv(driveState).pos ?? "").split(",").map(Number));
+      console.log(`GATE ${x},${z}: ${gateOpen.doors} door(s), opened ${gateOpen.opened || "none"}, back at the wheel ${gateOpen.entered}`);
+      if (!gateOpen.opened || !gateOpen.entered) break;
+    }
+    if (arrivedNow() || /drive=(stuck|lost_vehicle|exited)/.test(driveState)) break;
   }
   wait(4000);
   const arrived = arrivedNow();
@@ -193,10 +215,17 @@ async function runPrisonTerm(ctx) {
   // 3. Work, tokens, the hatch, the visitor phone.
   let shifts = 0;
   for (const [id, entity] of STATIONS) {
-    on(2, { verb: "stand", entityName: entity });
-    wait(2500);
-    const r = on(2, { verb: "use", className: "LF_PrisonWorkAction", entityName: entity }, 10000);
-    wait(14000);
+    // The first stand after the long jump from the van can reach the server late ("out of reach of the station"):
+    // stand and use again once when the shift did not start.
+    let r;
+    for (let t = 0; t < 2; t++) {
+      on(2, { verb: "stand", entityName: entity });
+      wait(t === 0 ? 2500 : 5000);
+      r = on(2, { verb: "use", className: "LF_PrisonWorkAction", entityName: entity }, 10000);
+      wait(1500);
+      if (lines(new RegExp(`LFDebug:Jail\\][^\\n]*prison work ${id} started by`)).length > 0) break;
+    }
+    wait(12500);
     if (r.status === "ok" && lines(new RegExp(`LFDebug:Jail\\][^\\n]*prison work ${id} done by`)).length > 0) shifts++;
   }
   const afterWork = Number(state(2).jail) || 0;
