@@ -42,7 +42,8 @@ class LF_Test_EveronDirtyMoney : LF_Test
 
 		array<ResourceName> raw = {};
 		array<int> amounts = {};
-		if (LF_Utils.SamePrefab(good, MOONSHINE))
+		// An aged bottle (#5716) is a plain bottle that spent 8 hours in a barrel: the same ingredients.
+		if (LF_Utils.SamePrefab(good, MOONSHINE) || LF_Utils.SamePrefab(good, LF_Test_EveronMoonshineAging.AGED))
 		{
 			// The moonshine chain: mash 4 plums and 2 cabbages into water, distill the water.
 			raw.Insert(PLUM);

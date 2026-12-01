@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{5763DECA375F1922}Sounds/Ambience/Prison/Atmosphere_PrisonLaundry.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}
