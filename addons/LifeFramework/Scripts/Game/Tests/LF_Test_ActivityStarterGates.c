@@ -9,6 +9,7 @@ class LF_TestGateFacts : LF_ActivityFacts
 	bool m_bRecord;
 	bool m_bCrew;
 	bool m_bPerk;
+	ref array<string> m_aHideouts = {};
 
 	override int Level(string job)
 	{
@@ -55,6 +56,11 @@ class LF_TestGateFacts : LF_ActivityFacts
 	override bool HasFlag(string flag)
 	{
 		return m_aFlags.Find(flag) != -1;
+	}
+
+	override bool HoldsHideout(string hideoutId)
+	{
+		return m_aHideouts.Find(hideoutId) != -1;
 	}
 }
 
