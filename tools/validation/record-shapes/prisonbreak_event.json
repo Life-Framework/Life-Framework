@@ -1,7 +1,7 @@
 {
   "section": "prisonbreak_event",
   "class": "LF_PrisonBreakEventSavePayload",
-  "version": 1,
+  "version": 2,
   "roots": "LF_PrisonBreakEventRow,LF_PrisonBreakPrisonerRow,LF_PrisonBreakBarRow",
   "records": {
     "LF_PrisonBreakEventRow": {
