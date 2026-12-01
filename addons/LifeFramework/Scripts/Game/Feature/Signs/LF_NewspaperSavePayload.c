@@ -129,11 +129,50 @@ class LF_NewspaperSavePayload : LF_SavePayload
 	//! The unix week of the edition on sale: the newest fact's week, 0 with no fact (the placeholder).
 	static int EditionWeek()
 	{
+		return EditionWeekOf(LF_NewspaperEdition.Facts(), LF_NewspaperEditionReserve.Facts(), LF_NewspaperEditionTurf.Facts(), LF_NewspaperEditionPrison.Facts());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: the newest week among the printable facts and the week logs. A reserve run, a pole raise or a
+	//! transfer alone prints an edition (BuildPage leads with the run, Build adds both columns), so a week
+	//! with only those is filed too, not lost on a restart.
+	static int EditionWeekOf(array<ref LF_NewspaperFact> facts, array<ref LF_NewspaperReserveFact> runs, array<ref LF_NewspaperTurfFact> raises, array<ref LF_NewspaperPrisonFact> transfers)
+	{
 		int week;
-		foreach (LF_NewspaperFact fact : LF_NewspaperEdition.Facts())
+		if (raises)
 		{
-			if (fact && LF_NewspaperEdition.IsPrintable(fact.m_eKind))
-				week = LF_Utils.MaxInt(week, LF_NewspaperEdition.WeekOf(fact.m_iUnixTime));
+			foreach (LF_NewspaperTurfFact raise : raises)
+			{
+				if (raise && !raise.m_sGang.IsEmpty())
+					week = LF_Utils.MaxInt(week, LF_NewspaperEdition.WeekOf(raise.m_iUnixTime));
+			}
+		}
+
+		if (transfers)
+		{
+			foreach (LF_NewspaperPrisonFact transfer : transfers)
+			{
+				if (transfer)
+					week = LF_Utils.MaxInt(week, LF_NewspaperEdition.WeekOf(transfer.m_iUnixTime));
+			}
+		}
+
+		if (facts)
+		{
+			foreach (LF_NewspaperFact fact : facts)
+			{
+				if (fact && LF_NewspaperEdition.IsPrintable(fact.m_eKind))
+					week = LF_Utils.MaxInt(week, LF_NewspaperEdition.WeekOf(fact.m_iUnixTime));
+			}
+		}
+
+		if (runs)
+		{
+			foreach (LF_NewspaperReserveFact run : runs)
+			{
+				if (run && LF_NewspaperEditionReserve.IsPrintable(run.m_eOutcome))
+					week = LF_Utils.MaxInt(week, LF_NewspaperEdition.WeekOf(run.m_iUnixTime));
+			}
 		}
 
 		return week;
