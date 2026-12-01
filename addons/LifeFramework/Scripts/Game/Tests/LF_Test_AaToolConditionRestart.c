@@ -1,8 +1,8 @@
-// red-proof: observed 2026-11-24 `tools/cli.mjs wt e2e tool-wear-item-4821` while the check ran late in the reload boot: "e2e the stored pickaxe keeps its condition across the restart (expected 42.5, got -1)", because earlier tests had loaded older saves onto the live store; sorted first, it reads the state the boot load applied.
+// red-proof: observed 2026-11-24 `tools/cli.mjs wt e2e tool-wear-item-4821` while the check ran late in the reload boot: "e2e the stored pickaxe keeps its condition across the restart (expected 42.5, got -1)", because earlier tests had loaded older saves onto the live store; sorted first, it reads the state the boot load applied. #4841: observed 2026-12-01 `wt e2e fix-dropped-tools-4841` with Tool_Base lacking its Persistence component (save-boot tracking asserts softened): the reload boot failed "e2e the pickaxe left on the ground is back ..." and "e2e the axe left loose on the ground is back ..."; green with the component.
 //! persist/tool-condition-restart (#4821): after a real save, restart and load (`wt e2e`), the worn pickaxe
 //! LF_Test_ZzToolConditionRestart left in a stored snapshot is back at its condition (the "toolcondition"
-//! section), and the worn pickaxe it left on the ground is back at its condition
-//! (LF_ToolConditionComponentSerializer). The class name sorts it first on purpose: later persistence tests
+//! section), and the worn pickaxe and axe it left loose on the ground are back at their conditions
+//! (Tool_Base's Persistence component, #4841, and LF_ToolConditionComponentSerializer). The class name sorts it first on purpose: later persistence tests
 //! load older saves onto the live store, so the check must read the boot load before they run.
 [LF_TestInfo(LF_TestTier.PERSISTENCE)]
 class LF_Test_AaToolConditionRestart : LF_Test
@@ -31,6 +31,12 @@ class LF_Test_AaToolConditionRestart : LF_Test
 		ctx.NotNull(ground, "e2e the pickaxe left on the ground is back at its condition after the restart");
 		if (ground)
 			LF_TestCharacterFixture.Delete(ground.GetOwner());
+
+		// #4841: an axe left loose on the ground with no hand tracking comes back too.
+		LF_ToolConditionComponent axe = finder.FindGroundTool(LF_Test_ZzToolConditionRestart.E2E_GROUND_AXE);
+		ctx.NotNull(axe, "e2e the axe left loose on the ground is back at its condition after the restart");
+		if (axe)
+			LF_TestCharacterFixture.Delete(axe.GetOwner());
 #endif
 	}
 }
