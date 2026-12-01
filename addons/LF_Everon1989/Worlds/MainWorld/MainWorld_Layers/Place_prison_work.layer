@@ -12,30 +12,30 @@ GenericEntity Fit_prison_work_clear_box1 {
  angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_laundry_machine_a : "{CB6D914A907F4378}Prefabs/Props/Furniture/WashingMachine_01.et" {
- coords 7407.579 9.77 6773.864
+ coords 7407.579 9.76 6773.864
  angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_laundry_station : "{6CE592586BFABC89}Prefabs/Props/Jail/LF_PrisonLaundryMachine.et" {
- coords 7407.068 9.77 6773.185
+ coords 7407.068 9.76 6773.185
  angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_laundry_machine_b : "{CB6D914A907F4378}Prefabs/Props/Furniture/WashingMachine_01.et" {
- coords 7406.556 9.77 6772.507
+ coords 7406.556 9.76 6772.507
  angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_kitchen_unit : "{E66C895D628B01A2}Prefabs/Props/Furniture/Kitchen_01_base.et" {
- coords 7402.771 9.77 6767.595
+ coords 7402.771 9.76 6767.595
  angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_kitchen_station : "{8023045535F51045}Prefabs/Props/Jail/LF_PrisonKitchenStove.et" {
- coords 7402.194 9.77 6766.778
+ coords 7402.194 9.76 6766.778
  angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_workshop_station : "{9AFBAD0217A28809}Prefabs/Props/Jail/LF_PrisonWorkbench.et" {
- coords 7396.586 9.77 6758.544
+ coords 7396.586 9.76 6758.544
  angleY 127
 }
 GenericEntity Fit_prison_work_prison_work_hatch : "{1F5BECD330CE0736}Prefabs/Props/Jail/LF_PrisonCommissaryHatch.et" {
- coords 7411.493 9.77 6756.891
+ coords 7411.493 9.76 6756.891
  angleY 127
 }

@@ -32,11 +32,11 @@
         ]
     },
     "anchoring": {
-        "floorY": 0.07,
+        "floorY": 0.06,
         "floors": [
             {
                 "id": "f0",
-                "y": 0.07
+                "y": 0.06
             }
         ],
         "footprint": {
@@ -58,7 +58,7 @@
                 "edgeGap": 1.2
             }
         ],
-        "adapt": "The work slot is b40 of the Correctional Center (docs/everon/places/prison/mapping.json): Garage_E_02, the 28 x 19 m hall inside the west wall. Frame: the prefab's own origin, yaw 0 = the building's front (+z), x to its right; the ground hall is one open floor 0.07 m over the origin spanning x -14..14, z -8.9..9.3 (`tools\\cli measure Garage_E_02 --surfaces`). The upper floors (mezzanine at x 9.5..13.6, the floor at y 6.57) are not used: every station stands on the ground hall so each action row is reachable on foot from the yard. Three bays along the back (-z) wall: the laundry (three washing machines, the middle one is the station) at the west end, the kitchen (a kitchen unit and the stove, the stove is the station) in the middle, the workshop (two workbenches, the east one is the station) at the east end. The commissary hatch is a counter across the hall near the front, one action row per offer (coffee, cigarettes). The three work stations carry `LF_PrisonWorkAction` (station id laundry, kitchen or workshop) and the hatch `LF_CommissaryHatchAction`; each prop has an RplComponent. Rows are rigid: shift, never stretch."
+        "adapt": "The work slot is b40 of the Correctional Center (docs/everon/places/prison/mapping.json): Garage_E_02, the 28 x 19 m hall inside the west wall. Frame: the prefab's own origin, yaw 0 = the building's front (+z), x to its right; the ground hall is one open floor 0.06 m over the origin spanning x -14..14, z -8.9..9.3 (`tools\\cli measure Garage_E_02 --surfaces`). The upper floors (mezzanine at x 9.5..13.6, the floor at y 6.57) are not used: every station stands on the ground hall so each action row is reachable on foot from the yard. Three bays along the back (-z) wall: the laundry (three washing machines, the middle one is the station) at the west end, the kitchen (a kitchen unit and the stove, the stove is the station) in the middle, the workshop (two workbenches, the east one is the station) at the east end. The commissary hatch is a counter across the hall near the front, one action row per offer (coffee, cigarettes). The three work stations carry `LF_PrisonWorkAction` (station id laundry, kitchen or workshop) and the hatch `LF_CommissaryHatchAction`; each prop has an RplComponent. Rows are rigid: shift, never stretch."
     },
     "rows": [
         {
@@ -68,7 +68,7 @@
             "verb": "against wall",
             "offset": [
                 -11.2,
-                0.07,
+                0.06,
                 -8.6
             ],
             "yaw": 0,
@@ -82,7 +82,7 @@
             "verb": "against wall",
             "offset": [
                 -10.35,
-                0.07,
+                0.06,
                 -8.6
             ],
             "yaw": 0,
@@ -96,7 +96,7 @@
             "verb": "against wall",
             "offset": [
                 -9.5,
-                0.07,
+                0.06,
                 -8.6
             ],
             "yaw": 0,
@@ -110,7 +110,7 @@
             "verb": "against wall",
             "offset": [
                 -3.3,
-                0.07,
+                0.06,
                 -8.7
             ],
             "yaw": 0,
@@ -124,7 +124,7 @@
             "verb": "against wall",
             "offset": [
                 -2.3,
-                0.07,
+                0.06,
                 -8.5
             ],
             "yaw": 0,
@@ -138,7 +138,7 @@
             "verb": "against wall",
             "offset": [
                 7.6,
-                0.07,
+                0.06,
                 -7.9
             ],
             "yaw": 0,
@@ -152,7 +152,7 @@
             "verb": "on floor",
             "offset": [
                 0,
-                0.07,
+                0.06,
                 5
             ],
             "yaw": 0,
