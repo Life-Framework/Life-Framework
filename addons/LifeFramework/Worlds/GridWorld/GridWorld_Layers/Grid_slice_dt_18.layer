@@ -96,14 +96,3 @@ GenericEntity Kit_prison_visit_visit_phone : "{4F1C7A2D9B3E8056}Prefabs/Comms/LF
  coords 414.575 1.4 34.117
  angleY 90
 }
-GenericEntity Kit_prison_visit_visit_table : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
- coords 416.925 0.2 34.117
- angleY -90
-}
-GenericEntity Kit_prison_visit_visit_chair_a : "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et" {
- coords 416.925 0.2 33.217
-}
-GenericEntity Kit_prison_visit_visit_chair_b : "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et" {
- coords 416.925 0.2 35.017
- angleY 180
-}
