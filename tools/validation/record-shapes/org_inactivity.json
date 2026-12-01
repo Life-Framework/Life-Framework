@@ -1,0 +1,17 @@
+{
+  "section": "org_inactivity",
+  "class": "LF_OrgInactivitySavePayload",
+  "version": 1,
+  "roots": "LF_OrgInactivityRow",
+  "records": {
+    "LF_OrgInactivityRow": {
+      "fields": [
+        "int m_iVersion",
+        "string m_sOrgId",
+        "int m_iLastSeen",
+        "int m_iLapsedPoles",
+        "int m_iLapsedLeases"
+      ]
+    }
+  }
+}

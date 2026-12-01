@@ -13052,6 +13052,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Flag 20"
      Comment "Neutral name of preset gang flag 20; a pack gives the real name."
     }
+    CustomStringTableItem "{0D9E9A7B4DE3D796}" {
+     Id "LF-OrgInactivity_Lapsed"
+     Target_en_us "No member came by in %1 days: the gang lost %2 turf pole(s) and %3 hideout lease(s)."
+     Comment "Toast to the first gang members back online (#5683): %1 the days, %2 poles lost, %3 hideout leases lost."
+    }
+    CustomStringTableItem "{6284D4D83295BBAD}" {
+     Id "LF-OrgInactivity_Title"
+     Target_en_us "Gang"
+     Comment "Toast title of the gang inactivity lapse (#5683)."
+    }
     CustomStringTableItem "{D1325EB69512F8BF}" {
      Id "LF-OrgProspect_Rank"
      Target_en_us "Prospect"
