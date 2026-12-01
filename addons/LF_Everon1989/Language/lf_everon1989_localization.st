@@ -3899,9 +3899,24 @@ StringTable {
      Target_en_us "The hardware store has tools. A man with a pick works faster than a man without one."
      Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
     }
+    CustomStringTableItem "{7A7B9327B124CF2E}" {
+     Id "LF-Dialogue_RumorsBar_BarLaundry"
+     Target_en_us "The laundry at the Correctional Center pays in tokens, not money. Tokens buy coffee and cigarettes at the hatch, nothing more."
+     Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
+    }
     CustomStringTableItem "{752B3203E8FF58B0}" {
      Id "LF-Dialogue_RumorsBar_BarPascal"
      Target_en_us "Old Pascal at the end of my bar knows the cells down at the station better than the sergeant does. Buy him a drink and ask nicely."
+     Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
+    }
+    CustomStringTableItem "{440BA91E4BF1BEA2}" {
+     Id "LF-Dialogue_RumorsBar_BarPole"
+     Target_en_us "A crew has its eye on the pole outside Meaux. Stand there long enough and the pole goes up, then the street tax is theirs."
+     Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
+    }
+    CustomStringTableItem "{ACCD1F241BE5E6DC}" {
+     Id "LF-Dialogue_RumorsBar_BarRota"
+     Target_en_us "The reserve depot's rota changes Sundays. The papers are sold at the north outpost, and it is not cheap."
      Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
     }
     CustomStringTableItem "{D55245CADA1EE1A7}" {
@@ -3912,6 +3927,11 @@ StringTable {
     CustomStringTableItem "{8278EA4BD20127C0}" {
      Id "LF-Dialogue_RumorsBar_BarStill"
      Target_en_us "The old barn off the road is not empty at night. Lights, a truck with no plates, a smell like sour mash. I pour what I pour and keep quiet."
+     Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
+    }
+    CustomStringTableItem "{8579C4C22544A1FC}" {
+     Id "LF-Dialogue_RumorsBar_BarSupply"
+     Target_en_us "The supply board posts three hauling runs a day. Read it each morning, because tomorrow it is three different ones."
      Comment "Dialogue caption, spoken by the rumors_bar NPC (voiced; tools/assets/dialogue/rumors_bar). Changing it needs: tools\\cli asset dialogue rumors_bar"
     }
     CustomStringTableItem "{CBA77E4CAD994EFE}" {
