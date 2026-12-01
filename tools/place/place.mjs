@@ -7,7 +7,7 @@
 //   place arrange on <surface> <prefab>... --layer L.layer [--count n] [--spacing 0.05] [--at north]
 //   place arrange row <x1,z1> <x2,z2> <prefab>... --layer L.layer [--yaw deg]
 //   place bounds <prefab|entity>      size, base, scale, rigid body
-//   place measure                    write tools/place/prefab-bounds.json: mesh bounds of every vanilla prefab the layers use
+//   place measure [<prefab>...]      merge into tools/place/prefab-bounds.json: mesh bounds of every vanilla prefab the layers use (or only the named ones); other rows stay
 //   place probe <surface>             trace a surface's real top into tools/place/surface-cache.json
 //   place verify <entity>...          the placement audit, on those entities only
 //
@@ -1571,23 +1571,61 @@ export function vanillaPrefabs(root = ROOT) {
   return [...set].sort();
 }
 
-function cmdMeasure() {
-  const prefabs = {};
-  const unmeasured = [];
-  for (const path of vanillaPrefabs()) {
-    const info = prefabInfo(ROOT, path, { fresh: true });
+// `place measure` MERGES into prefab-bounds.json (#4506): it replaces only the rows of the prefabs it measured. Rows other
+// branches added for prefabs no layer places (a payphone, medicine, a backpack a script spawns) used to vanish on a full
+// re-measure and agents hand-inserted them again. `doc` is the file as read, `measured` the new rows by prefab path,
+// `noMesh` the measured paths with no mesh. A path measured now is first removed from both lists, then goes where it belongs.
+const BOUNDS_NOTE = "Mesh bounds of the vanilla prefabs the layers use, written by `tools/cli place measure` and read by prefabInfo so place does not re-measure. Re-run after a layer starts using a new vanilla prefab. unmeasured: no mesh (managers, road generators).";
+
+export function readBoundsDoc(file = BOUNDS_FILE) {
+  if (!existsSync(file)) return { unmeasured: [], prefabs: {} };
+  let doc;
+  try {
+    doc = JSON.parse(readFileSync(file, "utf8"));
+  } catch (e) {
+    throw new PlaceError(`${file} is not valid JSON (${e.message}); fix or restore it before measuring: place measure never overwrites rows it cannot read`);
+  }
+  return { unmeasured: Array.isArray(doc.unmeasured) ? doc.unmeasured : [], prefabs: doc.prefabs && typeof doc.prefabs === "object" ? doc.prefabs : {} };
+}
+
+export function mergeBoundsDoc(doc, measured, noMesh) {
+  const prefabs = { ...doc.prefabs };
+  const gone = new Set([...Object.keys(measured), ...noMesh]);
+  for (const p of gone) delete prefabs[p];
+  Object.assign(prefabs, measured);
+  const unmeasured = new Set((doc.unmeasured ?? []).filter((p) => !gone.has(p)));
+  for (const p of noMesh) unmeasured.add(p);
+  const sorted = Object.fromEntries(Object.entries(prefabs).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+  return { unmeasured: [...unmeasured].sort(), prefabs: sorted };
+}
+
+export function renderBoundsDoc(doc) {
+  const rows = Object.entries(doc.prefabs).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
+  return ["{", ` "_note": ${JSON.stringify(BOUNDS_NOTE)},`, ` "unmeasured": ${JSON.stringify(doc.unmeasured)},`, ' "prefabs": {', rows.join(",\n"), " }", "}", ""].join("\n");
+}
+
+// `file` and `measure` are replaceable so the selftest runs the whole command on a scratch file with fixed answers.
+export function cmdMeasure(args = [], { file = BOUNDS_FILE, measure = (p) => prefabInfo(ROOT, p, { fresh: true }), vanilla = vanillaPrefabs } = {}) {
+  const doc = readBoundsDoc(file);
+  const paths = args.length ? args : vanilla();
+  const measured = {};
+  const noMesh = [];
+  const missing = [];
+  for (const path of paths) {
+    const info = measure(path);
+    if (args.length && !info.found) missing.push(path);
     if (!info.bounds) {
-      unmeasured.push(path);
+      noMesh.push(path);
       continue;
     }
-    prefabs[path] = { cls: info.cls, mesh: info.mesh, bounds: { min: info.bounds.min.map(r3), max: info.bounds.max.map(r3) }, scale: info.scale, dynamic: info.dynamic };
+    measured[path] = { cls: info.cls, mesh: info.mesh, bounds: { min: info.bounds.min.map(r3), max: info.bounds.max.map(r3) }, scale: info.scale, dynamic: info.dynamic };
   }
-  const note = "Mesh bounds of the vanilla prefabs the layers use, written by `tools/cli place measure` and read by prefabInfo so place does not re-measure. Re-run after a layer starts using a new vanilla prefab. unmeasured: no mesh (managers, road generators).";
-  const rows = Object.entries(prefabs).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
-  const body = ["{", ` "_note": ${JSON.stringify(note)},`, ` "unmeasured": ${JSON.stringify(unmeasured)},`, ' "prefabs": {', rows.join(",\n"), " }", "}", ""].join("\n");
-  writeFileSync(BOUNDS_FILE, body);
-  console.log(`place measure: ${Object.keys(prefabs).length} vanilla prefabs measured -> ${BOUNDS_FILE}`);
-  if (unmeasured.length) console.log(`  no mesh bounds (kept out, measured on demand): ${unmeasured.join(", ")}`);
+  if (missing.length) throw new PlaceError(`no such prefab: ${missing.join(", ")} (a path like Prefabs/Props/X.et with the real folder casing); nothing written`);
+  const next = mergeBoundsDoc(doc, measured, noMesh);
+  const kept = Object.keys(next.prefabs).filter((p) => !(p in measured)).length;
+  writeFileSync(file, renderBoundsDoc(next));
+  console.log(`place measure: ${Object.keys(measured).length} vanilla prefabs measured, ${kept} other rows kept -> ${file}`);
+  if (noMesh.length) console.log(`  no mesh bounds (kept out, measured on demand): ${noMesh.join(", ")}`);
   return 0;
 }
 
@@ -1663,6 +1701,7 @@ const USAGE = `usage: tools\\cli place <command>   (docs/placement-tool.md)
   arrange on <surface> <prefab>... --layer L.layer [--count n] [--spacing m] [--at north]
   arrange row <x1,z1> <x2,z2> <prefab>... --layer L.layer [--yaw deg]
   bounds <prefab|entity> | probe <surface> | verify <entity>...
+  measure [<prefab>...]   merge mesh bounds into tools/place/prefab-bounds.json: every vanilla prefab the layers use, or only the named ones; rows it did not measure stay
   settle <entity>... [--layer L.layer] [--dry] [--force]   rest props by their measured mesh bottom; only the coords height changes
   --settle snap|off|physics (on|ground|arrange|against: height from the contact settle, the default; the probed height; or a rigid body simulated to rest in Workbench play, GridWorld only)
   --move <Entity>[,...] re-places existing entities; --in <Prefabs/X.et> works on a prefab's children (surface: root)
@@ -1678,7 +1717,7 @@ export async function main(argv) {
     if (cmd === "ground-many") return cmdGroundMany(args, flags);
     if (cmd === "arrange") return cmdArrange(args, flags);
     if (cmd === "bounds") return cmdBounds(args, flags);
-    if (cmd === "measure") return cmdMeasure();
+    if (cmd === "measure") return cmdMeasure(args);
     if (cmd === "probe") return cmdProbe(args, flags);
     if (cmd === "verify") return cmdVerify(args, flags);
     if (cmd === "settle") return cmdSettle(args, flags);
