@@ -117,8 +117,8 @@ class LF_ChainLoad
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Client and server: true when the worker, with a backed-up vehicle when p useVehicle, covers p inputs. A locked
-	//! vehicle counts only when p countLocked (the offer asks so to say "locked" rather than "missing").
+	//! Client and server: true when the worker, with a backed-up vehicle when \p useVehicle, covers \p inputs. A locked
+	//! vehicle counts only when \p countLocked (the offer asks so to say "locked" rather than "missing").
 	static bool Covers(IEntity station, IEntity user, array<ref LF_ProcessingInput> inputs, bool useVehicle, bool countLocked = false)
 	{
 		array<int> own = LF_ProcessAction.HeldAmounts(OwnStorage(user), inputs);
@@ -136,7 +136,7 @@ class LF_ChainLoad
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! eturn The loose pieces of each input in p manager (crates not counted), in the order of p inputs.
+	//! \return The loose pieces of each input in \p manager (crates not counted), in the order of \p inputs.
 	protected static array<int> LooseAmounts(InventoryStorageManagerComponent manager, array<ref LF_ProcessingInput> inputs)
 	{
 		array<int> loose = {};
@@ -152,11 +152,11 @@ class LF_ChainLoad
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: takes p inputs for a batch at p station, from the worker first and, when p useVehicle, a backed-up
+	//! Server: takes \p inputs for a batch at \p station, from the worker first and, when \p useVehicle, a backed-up
 	//! vehicle for the rest. All or none. The worker's crates open first and the split is made again on what actually
 	//! opened, so a crate with no room in the pockets leaves its share to the vehicle; the vehicle's crates open only
-	//! after the worker's share is taken. eturn OK, MISSING_INPUTS, or VEHICLE_LOCKED when the batch needs a locked
-	//! vehicle. p fromVehicle is the pieces the vehicle gave.
+	//! after the worker's share is taken. \return OK, MISSING_INPUTS, or VEHICLE_LOCKED when the batch needs a locked
+	//! vehicle. \p fromVehicle is the pieces the vehicle gave.
 	static LF_EChainStation ServerTake(IEntity station, IEntity user, array<ref LF_ProcessingInput> inputs, bool useVehicle, out string source, out int fromVehicle)
 	{
 		source = "inventory";
@@ -234,9 +234,9 @@ class LF_ChainLoad
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: hands a finished aging batch out. A batch is a vehicle load, so it goes into the unlocked vehicle backed up
-	//! to p station first, then the worker, and what still does not fit is dropped as carried bundles at the station
-	//! (LF_FeedFromVehicle.DeliverOutputs: on a short delivery every piece given is taken back). eturn True when every
-	//! output was delivered; p intoVehicle is true when a vehicle took part.
+	//! to \p station first, then the worker, and what still does not fit is dropped as carried bundles at the station
+	//! (LF_FeedFromVehicle.DeliverOutputs: on a short delivery every piece given is taken back). \return True when every
+	//! output was delivered; \p intoVehicle is true when a vehicle took part.
 	static bool ServerDeliver(IEntity station, IEntity user, array<ref LF_ProcessingOutput> outputs, out bool intoVehicle)
 	{
 		intoVehicle = false;
