@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "place": "highstone",
+  "slot": "supply-drop",
+  "probed": "2026-12-01",
+  "points": {
+    "4991,8356": 97.516,
+    "4993.2,8356.4": 97.338
+  }
+}

@@ -21,6 +21,7 @@ class LF_EventTimerLine
 	static const string KEY_ESCAPE = "#LF-EventTimer_BreakEscape";
 	static const string KEY_EXTRACTION = "#LF-EventTimer_BreakExtraction";
 	static const string KEY_OUTCOME = "#LF-EventTimer_BreakOutcome";
+	static const string KEY_RESERVE = "#LF-EventTimer_ReserveAlarm";
 
 	protected static Widget s_wRoot;
 	protected static TextWidget s_wLine;
@@ -95,6 +96,24 @@ class LF_EventTimerLine
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Client: the reserve depot alarm's end from the game mode, "" key when none runs (RV-10).
+	static void ReadReserve(out string labelKey, out int endsAt)
+	{
+		labelKey = "";
+		endsAt = 0;
+		if (!GetGame())
+			return;
+
+		LF_GameModeRoleplay gameMode = LF_GameModeRoleplay.Cast(GetGame().GetGameMode());
+		if (!gameMode)
+			return;
+
+		endsAt = gameMode.LF_GetReserveAlarmEndsAtServerClock();
+		if (endsAt > 0)
+			labelKey = KEY_RESERVE;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Client: is the local character a prisoner, a crew member (in an organisation) or an officer on duty?
 	static bool LocalInvolved(IEntity me)
 	{
@@ -126,6 +145,9 @@ class LF_EventTimerLine
 		string labelKey;
 		int endsAt;
 		ReadBreak(labelKey, endsAt);
+		if (labelKey.IsEmpty())
+			ReadReserve(labelKey, endsAt);
+
 		string text = "";
 		if (LocalInvolved(LF_Utils.GetLocalCharacter()))
 			text = Compose(labelKey, endsAt, LF_ProcessRunFxComponent.ServerNow());

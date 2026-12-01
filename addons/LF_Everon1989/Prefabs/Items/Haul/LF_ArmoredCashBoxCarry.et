@@ -1,0 +1,23 @@
+GenericEntity : "{C4172EBF2648F707}Prefabs/Items/Haul/LF_ReserveCashBox.et" {
+ ID "3A9D0C6E7B51F284"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    CustomAttributes {
+     PreviewRenderAttributes "{59E4897D1350DC3B}" {
+      CameraOrbitAngles -35 30 0
+      CameraDistanceToItem 1.4
+     }
+    }
+   }
+  }
+  MeshObject "{5A4ACD10B8DA304F}" {
+   Object "{93F7D9224D6A1A51}Assets/Props/Crime/ArmoredCashBox/ArmoredCashBox.xob"
+  }
+  RigidBody "{5A4ACBB1A0084DA1}" {
+   Mass 30
+   CenterOfMass 0 0.13 0
+   ModelGeometry 1
+  }
+ }
+}

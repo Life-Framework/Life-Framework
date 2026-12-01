@@ -734,7 +734,7 @@ class LF_Breach
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static vector TargetOrigin(string targetId)
+	static vector TargetOrigin(string targetId)
 	{
 		// World position: the cash van door is a child of the van and moves with it.
 		vector origin = "0 0 0";
