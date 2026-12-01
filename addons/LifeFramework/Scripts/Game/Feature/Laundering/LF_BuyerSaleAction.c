@@ -149,14 +149,17 @@ class LF_BuyerSale
 			return LF_EBuyerSale.FAILED;
 		}
 
+		// A held village's street tax is held back from the payout, once (#5680).
+		int tax = LF_StreetTax.Quote(user, total, unixNow);
+		int net = total - tax;
 		bool marked = LF_LaunderConfig.CrimePaysMarked();
 		int got;
 		if (marked)
-			got = LF_MarkedCash.Add(user, total, REASON_SALE, true);
+			got = LF_MarkedCash.Add(user, net, REASON_SALE, true);
 		else
-			got = LF_MoneyUtils.AddCash(user, total, REASON_SALE, "", true);
+			got = LF_MoneyUtils.AddCash(user, net, REASON_SALE, "", true);
 
-		if (got != total)
+		if (got != net)
 		{
 			// A payout that did not land: take back what did, return every unit.
 			if (got > 0)
@@ -168,15 +171,15 @@ class LF_BuyerSale
 			}
 
 			GiveBack(user, prefabs, taken);
-			LF_Debug.Error(FEATURE, string.Format("buyer sale by %1 failed: paid %2 of %3 (%4); goods returned", key, got, total, marked));
+			LF_Debug.Error(FEATURE, string.Format("buyer sale by %1 failed: paid %2 of %3 (%4); goods returned", key, got, net, marked));
 			return LF_EBuyerSale.FAILED;
 		}
 
 		// Cash is on the ledger already (AddCash); marked notes get their own trail line, like the station's.
 		if (marked)
-			LF_EventBus.Publish(LF_OnMoneyMoved.CreateFull(key, LF_Ledger.ACCOUNT_MARKED, total, true, REASON_SALE, LF_MarkedCash.Count(user), ""));
+			LF_EventBus.Publish(LF_OnMoneyMoved.CreateFull(key, LF_Ledger.ACCOUNT_MARKED, net, true, REASON_SALE, LF_MarkedCash.Count(user), ""));
 
-		paid = total;
+		paid = total - LF_StreetTax.Collect(user, tax, marked, unixNow);
 		LF_Debug.Info(FEATURE, string.Format("buyer sale by %1: %2 line(s) for %3 (%4)", key, prefabs.Count(), total, LF_BuyerSale.Currency(marked)));
 
 		// A sale can close a quest ("sell the sample"): the quests hear which goods were paid for (#3768).

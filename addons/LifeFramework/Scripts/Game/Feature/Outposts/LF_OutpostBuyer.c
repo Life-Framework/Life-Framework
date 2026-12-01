@@ -285,14 +285,17 @@ class LF_OutpostBuyer
 
 		LF_BuyerDemandBook.Restore(row.m_sBuyer, row.m_sGood, purse);
 		// Cash is an item: what does not fit lands at the seller's feet rather than failing the sale.
-		int added = LF_MoneyUtils.AddCash(seller, sale.m_iPayout, REASON_SELL, outpostId, true);
-		if (added != sale.m_iPayout)
+		// A held village's street tax is held back from the payout, once (#5680); crates pay clean.
+		int tax = LF_StreetTax.Quote(seller, sale.m_iPayout, nowUnix);
+		int net = sale.m_iPayout - tax;
+		int added = LF_MoneyUtils.AddCash(seller, net, REASON_SELL, outpostId, true);
+		if (added != net)
 		{
 			if (added > 0)
 				LF_MoneyUtils.RemoveCash(seller, added, REASON_SELL + "-rollback");
 
 			LF_BuyerDemandBook.Restore(row.m_sBuyer, row.m_sGood, before);
-			LF_Debug.Error(FEATURE, string.Format("outpost %1 crate payout failed (%2 of %3), purse restored", outpostId, added, sale.m_iPayout));
+			LF_Debug.Error(FEATURE, string.Format("outpost %1 crate payout failed (%2 of %3), purse restored", outpostId, added, net));
 			Tell(seller, "#LF-OutpostBuyer_Unavailable");
 			return LF_EOutpostSell.UNPAYABLE;
 		}
@@ -309,7 +312,7 @@ class LF_OutpostBuyer
 			}
 
 			sold = 1;
-			paid = sale.m_iPayout;
+			paid = sale.m_iPayout - LF_StreetTax.Collect(seller, tax, false, nowUnix);
 			LF_Debug.Info(FEATURE, string.Format("outpost %1 bought a boat crate from '%2' for %3 without a run (purse %4/%5)", outpostId, characterId, paid, purse.m_iRemaining, row.m_iCap));
 			LF_OutpostStanding.OnSale(seller, traderPos);
 			Tell(seller, "#LF-OutpostBuyer_Sold", LF_MoneyFormat.FormatMoney(paid));
@@ -336,7 +339,7 @@ class LF_OutpostBuyer
 		}
 
 		sold = sale.m_iAccepted;
-		paid = sale.m_iPayout;
+		paid = sale.m_iPayout - LF_StreetTax.Collect(seller, tax, false, nowUnix);
 		LF_Debug.Info(FEATURE, string.Format("outpost %1 bought %2 crate(s) from %3 for %4 (purse %5/%6)", outpostId, sold, characterId, paid, purse.m_iRemaining, row.m_iCap));
 		LF_OutpostStanding.OnSale(seller, traderPos);
 		Tell(seller, "#LF-OutpostBuyer_Sold", LF_MoneyFormat.FormatMoney(paid));
@@ -417,14 +420,17 @@ class LF_OutpostBuyer
 
 		// Crime pays in marked notes where the pack says so, as at the bars' counter (LF_CounterOutlet).
 		// Cash is an item: what does not fit lands at the seller's feet rather than failing the sale.
+		// A held village's street tax is held back from the payout, once (#5680).
+		int tax = LF_StreetTax.Quote(seller, sale.m_iPayout, nowUnix);
+		int net = sale.m_iPayout - tax;
 		bool marked = LF_LaunderConfig.CrimePaysMarked();
 		int added;
 		if (marked)
-			added = LF_MarkedCash.Add(seller, sale.m_iPayout, REASON_SELL, true);
+			added = LF_MarkedCash.Add(seller, net, REASON_SELL, true);
 		else
-			added = LF_MoneyUtils.AddCash(seller, sale.m_iPayout, REASON_SELL, outpostId, true);
+			added = LF_MoneyUtils.AddCash(seller, net, REASON_SELL, outpostId, true);
 
-		if (added != sale.m_iPayout)
+		if (added != net)
 		{
 			if (added > 0 && marked)
 				LF_MarkedCash.Take(seller, added, REASON_SELL + "-rollback");
@@ -432,13 +438,13 @@ class LF_OutpostBuyer
 				LF_MoneyUtils.RemoveCash(seller, added, REASON_SELL + "-rollback");
 
 			RollBack(seller, 0, removed, row, before);
-			LF_Debug.Error(FEATURE, string.Format("outpost %1 goods payout failed (%2 of %3, marked %4), good and purse restored", outpostId, added, sale.m_iPayout, marked));
+			LF_Debug.Error(FEATURE, string.Format("outpost %1 goods payout failed (%2 of %3, marked %4), good and purse restored", outpostId, added, net, marked));
 			Tell(seller, "#LF-OutpostBuyer_Unavailable");
 			return LF_EOutpostSell.UNPAYABLE;
 		}
 
 		sold = sale.m_iAccepted;
-		paid = sale.m_iPayout;
+		paid = sale.m_iPayout - LF_StreetTax.Collect(seller, tax, marked, nowUnix);
 		LF_Debug.Info(FEATURE, string.Format("outpost %1 bought %2 x %3 for %4 (purse %5/%6)", outpostId, sold, good, paid, purse.m_iRemaining, row.m_iCap));
 		LF_OutpostStanding.OnSale(seller, traderPos);
 		Tell(seller, "#LF-OutpostBuyer_Sold", LF_MoneyFormat.FormatMoney(paid));
