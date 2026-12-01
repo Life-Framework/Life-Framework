@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kit": "prison-visit",
+  "system": "jail",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/GridWorld/GridWorld_Layers/Grid_slice_dt_18.layer",
+    "origin": "Workshop_01_Main",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{CFF7F6F7042AFFEF}Prefabs/Structures/Industrial/Houses/Workshop_01/Workshop_01_Main.et"
+  },
+  "anchoring": {
+    "floorY": 0.2,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.2
+      }
+    ],
+    "footprint": {
+      "source": "catalog",
+      "min": [
+        -6.2,
+        -3.7
+      ],
+      "max": [
+        5.95,
+        3.87
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The visitor phone room (D6): b14 Workshop_01_Main on the Correctional Center yard (docs/everon/places/prison/mapping.json, slot visit); b13 Workshop_01_Side is the fallback and takes the same rows with the table pulled in. Frame: the workshop's own origin, yaw 0 = the building's front. The kit adds one wall phone (LF_PrisonPhoneWall: one 'Call <name>'s pager' row per other connected player, #5665), a table and two chairs facing each other across it, so a prisoner sits at the phone with the visit side opposite. The phone hangs on the +z wall 1.4 m up; the table stands clear of it so the chairs do not block the action radius. Rows are rigid: shift, never stretch. The entrances of b14 were not read by the survey: the fit verifies them before it places the rows."
+  },
+  "rows": [
+    {
+      "id": "visit-phone",
+      "prefab": "{4F1C7A2D9B3E8056}Prefabs/Comms/LF_PrisonPhoneWall.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        0,
+        1.4,
+        3.55
+      ],
+      "yaw": 180,
+      "floor": "f0",
+      "wall": "+z"
+    },
+    {
+      "id": "visit-table",
+      "prefab": "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0.2,
+        1.2
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "visit-chair-a",
+      "prefab": "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -0.9,
+        0.2,
+        1.2
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "visit-chair-b",
+      "prefab": "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0.9,
+        0.2,
+        1.2
+      ],
+      "yaw": 270,
+      "floor": "f0"
+    }
+  ]
+}
