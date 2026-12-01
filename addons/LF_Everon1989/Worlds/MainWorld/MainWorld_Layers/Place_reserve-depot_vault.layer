@@ -15,7 +15,7 @@ GenericEntity Fit_reserve_depot_vault_slice_rv_14_vault : "{4D81B7E20C5A9F36}Pre
  angleY -115
 }
 GenericEntity Fit_reserve_depot_vault_slice_rv_14_rack_a : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
- coords 5873.949 4.621 9721.836
+ coords 5873.949 5.082 9721.836
  angleY -25
 }
 GenericEntity Fit_reserve_depot_vault_slice_rv_14_box1 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
@@ -24,7 +24,7 @@ GenericEntity Fit_reserve_depot_vault_slice_rv_14_box1 : "{E3D8028B177ED392}Pref
    m_iSlot 1
   }
  }
- coords 5873.216 4.733 9721.704
+ coords 5873.216 5.194 9721.704
  angleY -25
 }
 GenericEntity Fit_reserve_depot_vault_slice_rv_14_box2 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
@@ -33,7 +33,7 @@ GenericEntity Fit_reserve_depot_vault_slice_rv_14_box2 : "{E3D8028B177ED392}Pref
    m_iSlot 2
   }
  }
- coords 5873.216 5.209 9721.704
+ coords 5873.216 5.67 9721.704
  angleY -25
 }
 GenericEntity Fit_reserve_depot_vault_slice_rv_14_box3 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
@@ -42,7 +42,7 @@ GenericEntity Fit_reserve_depot_vault_slice_rv_14_box3 : "{E3D8028B177ED392}Pref
    m_iSlot 3
   }
  }
- coords 5873.216 5.702 9721.704
+ coords 5873.216 6.163 9721.704
  angleY -25
 }
 GenericEntity Fit_reserve_depot_vault_slice_rv_14_box4 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
@@ -51,7 +51,7 @@ GenericEntity Fit_reserve_depot_vault_slice_rv_14_box4 : "{E3D8028B177ED392}Pref
    m_iSlot 4
   }
  }
- coords 5873.216 6.195 9721.704
+ coords 5873.216 6.656 9721.704
  angleY -25
 }
 GenericEntity Fit_reserve_depot_vault_slice_rv_14_guard_post1 : "{4F7A2C9E81B3D065}Prefabs/Characters/Reserve/LF_ReserveGuardPost.et" {

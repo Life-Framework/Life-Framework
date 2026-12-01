@@ -106,7 +106,8 @@
       ],
       "yaw": 90,
       "wall": "-z",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "free"
     },
     {
       "id": "slice-rv-14-box1",
