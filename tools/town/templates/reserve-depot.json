@@ -6,7 +6,7 @@
     {
       "id": "vault", "required": true, "kit": "reserve-vault", "host": "building", "poi": "none",
       "needs": { "interior": "required", "minArea": 100, "types": ["industrial", "garage", "military"] },
-      "places": []
+      "places": ["ReserveVault"]
     },
     {
       "id": "substation", "required": true, "kit": "reserve-substation", "host": "plot", "poi": "none",

@@ -76,6 +76,14 @@ class LF_ReserveVault
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Tests only: forgets a door or vault id a test registered.
+	static void ForgetForTests(string targetId)
+	{
+		s_aDoors.RemoveItem(targetId);
+		s_aVaults.RemoveItem(targetId);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The inner vault's id (LF_BankVaultComponent registers a vault of the reserve_vault type). Idempotent.
 	static void RegisterVault(string vaultId)
 	{
@@ -103,6 +111,36 @@ class LF_ReserveVault
 			return LF_EReserveRole.VAULT;
 
 		return LF_EReserveRole.NONE;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: locks the depot again, the outer doors and the inner vault (the vault through LF_Bank.Restock, as
+	//! the bank relocks its own), so a rack stocked afresh is not lying behind a door a past run blew. Never while
+	//! a run is live (the caller checks). \return How many targets were open.
+	static int LockAll()
+	{
+		int opened;
+		foreach (string doorId : s_aDoors)
+		{
+			if (LF_Breach.IsOpen(doorId))
+				opened++;
+
+			LF_Breach.Reset(doorId);
+		}
+
+		foreach (string vaultId : s_aVaults)
+		{
+			if (LF_Breach.IsOpen(vaultId))
+				opened++;
+
+			LF_Bank.Restock(vaultId);
+			LF_Breach.Reset(vaultId);
+		}
+
+		if (opened > 0)
+			LF_Debug.Info(FEATURE, string.Format("reserve depot locked again: %1 open door(s) or vault(s) closed", opened));
+
+		return opened;
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -1,3 +1,14 @@
+GenericEntity Fit_reserve_depot_vault_Place {
+ components {
+  LF_PlaceComponent "{D95F0EECCFD9B6A9}" {
+   m_sKind "ReserveVault"
+   m_sId "reserve-depot.vault"
+  }
+  LF_FittedBuildingComponent "{85533D44FC86FC63}" {
+  }
+ }
+ coords 5871.36 4.6 9721.71
+}
 GenericEntity Fit_reserve_depot_vault_slice_rv_14_r0 : "{6E4CCBAF687DEC66}Prefabs/Props/Crime/Reserve/LF_ReserveOuterDoor.et" {
  coords 5867.644 4.6 9719.977
  angleY -115

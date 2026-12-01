@@ -97,9 +97,10 @@ function selftest() {
 async function run(args) {
   if (args.includes("--selftest")) return selftest();
   const onlyArg = args.includes("--only") ? args[args.indexOf("--only") + 1] : "";
-  // truck and boat are opt-in until their two red steps are fixed (tmp/handoff-slice-5727.md): the trunk load of a shoulder crate
-  // logged no `loaded ... into` line, and the boat crate's `pickup` found none in reach at the cove (SPLIT cards).
-  const only = onlyArg ? onlyArg.split(",") : ["board", "barrel"];
+  // The four beats in order. The boat beat sells to the north outpost buyer, whose purse holds one boat crate a day: a second run on the
+  // same session reads BUYER_FULL, so each run of `boat` needs a fresh `session up`; likewise the stale cars of an earlier run stand
+  // beside the drop spot and `truck` would read the wrong trunk.
+  const only = onlyArg ? onlyArg.split(",") : ["board", "truck", "barrel", "boat"];
   const noRestart = args.includes("--no-restart");
   const k = await openKit("supply-week");
   const { on, wait, step, state, cash, carried, serverLog } = k;
@@ -177,16 +178,30 @@ async function run(args) {
       step(`truck: the car is set down beside the depot`, park.status === "ok", String(park.detail).slice(0, 120));
       on({ verb: "stand", entityName: DEPOT });
       wait(2500);
+      // The bought car has no layer name (`vehicle state` gives only its prefab), and a `use` with no entity name searches 5 m round
+      // the character: the car is set 3 m ahead of the depot so the one standing at the depot has it in reach.
+      const beside = on({ verb: "parkat", words: [DEPOT, "3"] }, 15000);
+      wait(2500);
       const takeMark = serverLog().length;
       on({ verb: "use", className: "LF_SupplyRunTakeAction", entityName: DEPOT }, 15000);
       wait(1800);
       const took = lines(since(takeMark), "took a supply crate")[0];
+      // A car set down stands locked: the player unlocks it (the lock row) before the trunk takes a crate.
+      if (/lock=1/.test(String(on({ verb: "seen", words: ["14"] }).detail).split("|")[0] ?? "")) {
+        on({ verb: "use", className: "LF_VehicleLockAction" }, 10000);
+        wait(1300);
+      }
       const loadMark = serverLog().length;
-      on({ verb: "use", className: "LF_VehicleLoadAction", entityName: "" }, 15000);
+      const load = on({ verb: "use", className: "LF_VehicleLoadAction" }, 15000);
       wait(2000);
       const loadedLine = lines(since(loadMark), "loaded ")[0];
+      if (!loadedLine) console.log(`NOTE  truck: parkat ${beside.status} ${String(beside.detail).slice(0, 80)}; load ${load.status} ${String(load.detail).slice(0, 100)}`);
       step("truck: the crate taken at the depot goes into the car's trunk (Load into the trunk), the shoulder is empty", !!took && !!loadedLine && carried("GoodsCrate") === 0, `${took ?? "no 'took a supply crate' line"}; ${loadedLine ?? "no 'loaded ... into' line"}; shoulder crates=${carried("GoodsCrate")}`);
-      const move = on({ verb: "parkat", words: [pallet, "8"] }, 15000);
+      // "Backed up to the spot" is 3 m from the car's box to the drop spot (LF_FeedFromVehicle.REACH). `parkat` counts its metres in
+      // the spot's own axis, which the drop pallet scales by about 1.7 (3 m put the car 5.2 m off): 1.5 puts it beside the pallet.
+      // The car was unlocked for the load and stays so; `seen` reads a lock state the client has not replicated after a `parkat`,
+      // so no second look at it here (it toggled an unlocked car back to locked).
+      const move = on({ verb: "parkat", words: [pallet, "1.5"] }, 15000);
       wait(2500);
       step(`truck: the loaded car is set down beside ${site}'s drop spot`, move.status === "ok", String(move.detail).slice(0, 120));
       on({ verb: "stand", entityName: pallet });
@@ -326,7 +341,8 @@ async function run(args) {
     const tick = on({ verb: "boat", words: ["tick"] }, 15000);
     wait(8000); // the crate settles after it lands; a press inside 3 s said none_in_reach
     step("boat: the Saturday window lands a crate at the south cove", /landed=1|drop=(1|true)/.test(String(tick.detail)), String(tick.detail));
-    const pick = on({ verb: "pickup", item: "ContrabandCrate" }, 20000);
+    // Since #5858 the landed crate is a cargo prefab, one of the `LF_BoatCrate_*` set (the conf's m_sCratePrefab rows).
+    const pick = on({ verb: "pickup", item: "LF_BoatCrate" }, 20000);
     step("boat: the crate lifts into the inventory", pick.status === "ok", `${pick.status} ${String(pick.detail).slice(0, 100)}`);
     on({ verb: "stand", entityName: NORTH_BUYER, side: "s2" }, 25000);
     wait(1500);

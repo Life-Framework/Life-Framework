@@ -44,8 +44,38 @@ class LF_PrisonBreakHarness
 		if (action == "crew")
 			return Crew(arg, who);
 
+		if (action == "reset")
+			return Reset(who);
+
 		LF_Debug.Error(FEATURE, string.Format("prisonbreak refused: unknown action '%1'", action));
-		return "error usage_prisonbreak_escape_end_tune_jail_crew";
+		return "error usage_prisonbreak_escape_end_tune_jail_crew_reset";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! `reset`: the state one break proof leaves behind, cleared so the next proof in the same session starts
+	//! clean (prison-break-proof and island-jail-breach-proof ran in either order failed on it). The break
+	//! ends and its marker goes, the island cooldown and the jail doors' cooldown are forgotten, an open
+	//! door is locked, and the caller is no longer barred, escaped or serving: the sentence ends as a bail
+	//! does, so the prison outfit goes and the property bag comes back (a prisoner has no pockets, so a
+	//! charge the next proof adds is not carried).
+	protected static string Reset(IEntity who)
+	{
+		bool wasRunning = LF_PrisonBreakEvent.Phase() != LF_EPrisonBreakPhase.NONE;
+		End();
+		LF_PrisonBreakRules.ResetStatics();
+		LF_JailBreak.ClearForSession();
+		bool freed;
+		string uid = LF_PrisonBreakEvent.KeyOf(who);
+		if (!uid.IsEmpty())
+		{
+			LF_PrisonBreakEvent.Bar(uid, 0);
+			LF_PrisonBreak.ClearEscaped(uid);
+			if (LF_Jail.IsServing(uid))
+				freed = LF_Jail.EndOnBail(uid);
+		}
+
+		LF_Debug.Info(FEATURE, string.Format("prisonbreak reset for %1: break was running %2, sentence ended %3, cooldowns cleared", uid, wasRunning, freed));
+		return string.Format("ok prisonbreak reset running=%1 freed=%2", wasRunning, freed);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -142,6 +172,13 @@ class LF_PrisonBreakHarness
 
 			LF_Debug.Info(FEATURE, string.Format("prisonbreak crew: %1 founded '%2'", uid, name));
 			return "ok prisonbreak crew founded";
+		}
+
+		// A second run of the proof in one session: the crew is already theirs.
+		if (org.IsMember(uid))
+		{
+			LF_Debug.Info(FEATURE, string.Format("prisonbreak crew: %1 is already in '%2'", uid, name));
+			return "ok prisonbreak crew joined";
 		}
 
 		if (!LF_OrganizationManager.JoinDirect(org.GetId(), uid, LF_OrganizationConfig.RANK_MEMBER))

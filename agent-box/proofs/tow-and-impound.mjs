@@ -143,8 +143,9 @@ async function run(args) {
   wait(1000);
   owner({ verb: "vehicle", words: ["exit", "force"] }, 10000);
   step("1c the car stands where the owner left it", !!carAt, `at=${carAt}`);
-  // The owner walks off, more than the 50 m the call rule reads as "owner near".
-  owner({ verb: "stand", entityName: LOT });
+  // The owner walks off, more than the 50 m the call rule reads as "owner near". The lot's own entity stands 28 m
+  // from the parked car (round 2026-12-12-a: no call in 14 minutes), so the owner goes to the police kit's board.
+  owner({ verb: "stand", entityName: BOARD });
   const callsBefore = lines(log(), "TowCalls", "tow call #").length;
   const mark = log().length;
 

@@ -9,7 +9,8 @@
 //! event, so a light poll reads the pole's scoring state (LF_TurfPoles.StateOf). A member who carries a gang
 //! radio tuned to the band hears the squelch and the line; a member with no radio on the band hears nothing
 //! (watching the channel is the radio's job). Server only. Nothing here is saved: a notice is spoken once.
-//! Started lazily with the gang bands (LF_GangRadio.Bands), the same way the disband listener is.
+//! Started by the game mode at boot (#5907: a fresh server has no band save to start it) and again,
+//! idempotently, with the gang bands (LF_GangRadio.Bands).
 //------------------------------------------------------------------------------------------------
 class LF_GangRadioTurf
 {

@@ -2,6 +2,11 @@
   "_note": "Placements that are meant to look this way. tools\\cli audit placement skips a problem whose kind matches and whose name or prefab matches the regex (docs/placement-audit.md). Give the reason a reviewer can check in a shot.",
   "allow": [
     {
+      "match": "^Fit_prison_visit_visit_phone ",
+      "kind": "floating",
+      "why": "The visitor wall phone of the Correctional Center (#5675) hangs on the inside of b14's +x end wall 1.4 m up; the audit reads the floor clutter (barrels, cement mixer) under it as its support, 0.45 m below. The phone close-up in the PR shows it on the plaster, with the seat tool's wall plane contact."
+    },
+    {
       "match": "^Fit_prison_cells_cell_(w[1-5]|e[1-3]) ",
       "kind": "blocks-door",
       "why": "The eight cell doors of the Correctional Center cell block (#5673) are laid on the frames of Barracks_01's own interior doors, so each stands in the swing of the vanilla leaf it replaces (0.73 to 0.79 m in). The vanilla leaf stays in the shell; the cell door is the one a player uses (contact sheet, corridor shots in the PR)."
@@ -485,6 +490,11 @@
       "match": "^Fit_reserve_depot_vault_slice_rv_14_vault ",
       "kind": "clips",
       "why": "The vault door is the prefab's own child (VaultDoor) on its hinge pivot, seated in the frame ring by design (same as the bank vault entry above); on the island the vault stands inside the warehouse, the contact sheet shows the room and door whole (#5712)."
+    },
+    {
+      "match": "^Fit_reserve_depot_vault_slice_rv_14_rack_a ",
+      "kind": "floating",
+      "why": "The cash-box rack stands on the vault room's own floor (RV-16, #5710): the floor is part of the LF_BankVault_Room mesh, so the audit's trace down reads the terrain 0.52 m under it, the same case as the grid row Grid_slice_rv_14_RackA above. Added by the prison bay card (#5672) because the finding blocked its ship preflight on main; the rack's owner may reword it."
     },
     {
       "match": "^Fit_reserve_depot_vault_slice_rv_14_rack_a ",

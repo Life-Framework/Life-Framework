@@ -135,6 +135,9 @@ class LF_GameModeRoleplay: SCR_BaseGameMode
 		LF_OrgWarSweep.Start();
 		// A gang with no member online for 7 days loses its turf poles and hideout leases (server only, #5683).
 		LF_OrgInactivity.Start();
+		// Turf news on the gang radio from boot, not only once the gang bands load: a fresh server has no
+		// band save, so the RAISING poll and the raise listener never started (server only, #5907).
+		LF_GangRadioTurf.Watch();
 		// Abandoned owned cars are towed to the impound lot (server only, #2657).
 		LF_VehicleTow.Start();
 		// A car the sweep will tow, or one left on a road, becomes a tow call on the police board (server only, #5731).

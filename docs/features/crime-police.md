@@ -220,15 +220,38 @@
   `LF_ReserveCashBoxSlotComponent`, `m_iSlot` 1..N; the pack's `Props/Crime/Reserve/LF_ReserveCashBoxSlot.et` names the
   armored `LF_ArmoredCashBoxCarry.et`). One frame after the world starts, the server lays that slot's box on the marker
   while `m_iSlot` is within `LF_ReserveJobSettings.Get().m_iBoxCount` (the pack's 4, read from the config, never
-  written in code); a slot above it logs `stays empty`. A slot lays its box once per boot: a box carried off or opened is not
-  laid again until the next boot, and a second `Fill` returns the same box. Each box is held out of the engine's world
-  save (`LF_WorldSaveHold.Hold`), or `LF_ReserveCashBoxComponentSerializer` would keep a copy on the ground and every
-  restart would add the vault's four boxes again. A box a crew carried off lives on in the inventory snapshots
-  (the `reserve` section), which this does not change. Logs `[LFDebug:Reserve]` (`cash box ... laid on slot`).
-  The kit `reserve-vault` rows Box1..4 are four markers on the rack's boards. Tests `LF_Test_ReserveCashBoxSlot`
-  (`crime/reserve-cash-box-slot`) and, pack leg, `LF_Test_EveronReserveBoxSlot` (`everon/reserve-box-slot`). Not covered yet: an
-  e2e across a real restart (the held box is proven by `IsSaved`, not by a reload); the box is not laid again after a run
-  until a restart.
+  written in code); a slot above it logs `stays empty`. A second `Fill` returns the same box. Each box on the rack is
+  held out of the engine's world save (`LF_WorldSaveHold.Hold`), or `LF_ReserveCashBoxComponentSerializer` would keep a
+  copy on the ground and every restart would add the vault's four boxes again. Logs `[LFDebug:Reserve]`
+  (`cash box ... laid on slot`). The kit `reserve-vault` rows Box1..4 are four markers on the rack's boards.
+- 🔧 **Taken in a run, a box is the crew's money** (#5712 follow-up): when `StampRun` ties it to the live run it goes
+  back into the world save (`LF_WorldSaveHold.Release`; logged `back in the world save: 1`). A box an earlier run took
+  then survives a restart on the ground or in a map vehicle, and a box of a run the restart cuts comes back with its run
+  and goes back (`VanishIfCut`, the `reserve` section). Before this a held box stayed held wherever it went, so a restart
+  lost an escaped crew's box that was not in a player's or owned car's stored inventory. The cash box persistence rule
+  (`LifeFramework.conf`, priority 36000, with the quantity and serial serializers) now outranks the `LF_QuantityComponent`
+  rule. At 35000 the box saved under the quantity rule with no run day, so the #5845 world save path never took a cut
+  run's box back after a real restart. A box that already has a run when the server first sees it gets no home spot,
+  so the crew opens it where the restart left it.
+- 🔧 **Daily restock** (#5712 follow-up; `LF_ReserveCashBoxStock`): one run a real UTC day, so the rack is stocked
+  for each run day. The boot's lay stocks it for today; each slot ticks once a minute, and the first tick on a new
+  `LF_ReserveJob.Today()` with no reserve run live lays a box again on every slot whose box was opened, deleted or taken
+  in a run (`cash box ... restocked on slot`, then `reserve vault restocked for day D: N cash box(es) laid`). Each
+  restock first locks the depot again (`LF_ReserveVault.LockAll`: the outer doors and the inner vault; logged
+  `reserve depot locked again`), and so does the first tick after a boot, so a fresh rack never lies behind a door a
+  past run blew. A box that
+  is still the vault's (on the rack, or knocked aside but untaken) is never laid twice; a run live at midnight keeps
+  its vault until it ends; a day restocks once. Tests `LF_Test_ReserveCashBoxSlot` (`crime/reserve-cash-box-slot`),
+  `LF_Test_ReserveBoxRestock` (`crime/reserve-box-restock`), the `wt e2e` pair `LF_Test_ZzReserveBoxSlotRestart` /
+  `LF_Test_AaReserveBoxSlotRestart` (`persist/reserve-box-slot-restart`: after a real restart no rack box came back as a
+  copy, the earlier run's box came back once, the cut run's box went back, the markers lay exactly the box count) and,
+  pack leg, `LF_Test_EveronReserveBoxSlot` (`everon/reserve-box-slot`). The depot warehouse is now indestructible: see the next
+  bullet.
+- 🔧 (2026-12-01, #5712 follow-up, merged, in-dev) **The depot warehouse carries the place marker, so players cannot blow the building instead
+  of the vault.** The `reserve-depot` template's `vault` slot now promises a `ReserveVault` place kind (marker id `reserve-depot.vault`), the
+  refit writes `Fit_reserve_depot_vault_Place` with `LF_FittedBuildingComponent`, and the claim reads `hooked`, not `needs-hook`
+  (`town check reserve-depot`: 0 warnings). `ReserveVault` is added to the `BankHeist` system's `m_aPlaces` in `LF_SystemCatalog.conf`, so
+  `town check` knows the kind. No kit row moved; the layer gains only the marker. Same method as the prison cells (#5892).
 
 ### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
 - 🔧 The rota papers. The quartermaster's "Ask about the depot rota ($1,500)" row (`LF_ReserveRotaBuyAction`) shows
@@ -1093,7 +1116,7 @@
   `#LF-Contraband_NotHideoutOwner` (your organization does not hold the
   hideout). `LF_Contraband.StartRefusalKey` picks it. Before this the server
   logged `convoy refused: not a member` and the player saw nothing.
-- ⚠️ The crate still offers "Start convoy" to everyone: a client cannot see
+- ⚠️ The crate still offers "Start convoy" to everyone: a client cannot see the next
   organization membership, so the reason arrives after the press, not on the
   offer.
 
@@ -1419,5 +1442,6 @@ The arrival marker and the pinned objective line ("New in town" is the objective
 - 🔧 **Prison work building (#5674, DT-21; merged, in-dev).** `town fit prison work` fits kit `prison-work` into b40, the Garage_E_02 hall inside the west wall (`Place_prison_work.layer`, claim `prison-work.json`): three washing machines (the middle one is the `LF_PrisonLaundryMachine` station), the kitchen unit and stove (the stove is the `LF_PrisonKitchenStove` station), the workshop bench station (`LF_PrisonWorkbench`) and the `LF_PrisonCommissaryHatch` counter across the hall. Every station stands on the ground hall (-z back wall for the three work stations, the hatch on the floor near the front), so each action row is reachable on foot from the yard; the audit flags none of them as off-mesh. Kit edits to clear the shell: stove and bench moved off the wall faces, the second bench row dropped (it stood in a door swing), a boxed `clear` entry hides the host wheelbarrow at the bench. The warden, cook and clerk NPCs are not in this slot; the slot has no place marker yet, so the building stays destructible until the `needs-hook` fit (D15) lands.
 - 🧪 (2026-12-01, #5672, DT-19 of #5644, in-dev) **Town fit: the Correctional Center gate (`Place_prison_gate.layer`).** `town fit prison gate` puts the `prison-gate` kit on b10 (`Office_E_01`): property counter and clerk in the ground-floor hall, the warden's desk and warden in the east wing, the drop-off props outside the front door, and the building's own furniture hidden where the rows stand. The gate's place marker is kind `prison` (`prison.gate`) and carries `LF_FittedBuildingComponent`, so the building is indestructible. The kit gains a `prison-gate-zone` row: an `LF_PrisonZoneComponent` (`m_sPlaceId compound`, radius 100 m, the dossier radius) stood on the ground in the open yard 21 m north of the building, so a PRISON-tier prisoner spawns on open ground inside the compound (#5818, #5830). One property shelf was dropped (it cut the hall wall at every seat). Open items moved to the follow-up row below. Manual: see the PR.
 - 🧪 (2026-12-01, #5672, DT-19 of #5644, in-dev) **Gate follow-up: ambience, 22:00 and the yard rubble (`Place_prison_gate.layer`).** The `prison-gate` kit gains two `LF_AmbientEmitter` rows for the #5667 beds: `prison-gate-bed-pa` (the yard PA, `Atmosphere_PrisonPa.acp`, 60 m, 07:00 to 22:00, on the terrain in the yard 3 m from the zone marker) and `prison-gate-bed-buzzer` (the door buzzer, 40 m, 06:00 to 23:00, in the hall by the front door). The laundry bed belongs to the work slot's kit and layer (its own follow-up) and the cells kit has no bed: #5667 made three. Night: lamps 1 and 2 hung at y 4.2, inside the slab of the room above, so the hall and the typewriter read black at 22:00; they hang at 3.65 now and the counter and the typewriter read lit (before and after in the PR). The kit clears the vanilla `HouseRuin_01_BrickPile_Small` heaps in the yard (8 piles about 36 m north of the building, inside the wall) with a boxed carrier (D8); the gate slot margin in `tools/town/templates/prison.json` is 32 m so the yard clear belongs to the slot. The 25 heaps in the ruined corner beside the laundry (b40) stay for a work-slot pass. The audit allows the two hall lamps as hung fittings. ⚠️ No agent has heard the beds; a `--sound` session at the compound is the proof. The van bay (b75) is the new slot `bay`, its own card and branch.
+- 🧪 (2026-12-01, #5672, DT-19 of #5644, in-dev) **Town fit: the transfer van bay (new slot `prison/bay`, `Place_prison_bay.layer`).** The van bay is b75, `Workshop_01_Garage`, 82 m west-south-west of the zone marker on the compound's west side, inside the wall (D6). A `LF_PrisonTransfer` run ends when the seated prisoner is inside the `prison` place circle (100 m around the zone entity), and a van stopped on the asphalt apron in front of b75's doors stands 74 m from that centre, so the run completes there. The slot is a fifth entry in `tools/town/templates/prison.json` (`bay`, kit `prison-bay`, margin 14, no place marker) and `docs/everon/places/prison/mapping.json`, because the island-zone check keeps a slot's rows within its margin of its building and the bay is 83 m from the gate. The kit `tools/town/kits/prison-bay.json` is four traffic cones marking a van-wide stop 7 to 12 m off the doors (on the +x end, read from the dossier's door list) and one `LampStreet_E_01_4m` that lights itself at dusk. The garage stays vanilla and is still destructible (`needs-hook`, no place marker). Open: no sign or board; the road to the bay is the compound's own asphalt.
 - 🧪 (2026-12-01, #5671, DT-18 of #5644, in-dev) **Kit: the visitor phone room.** `tools/town/kits/prison-visit.json` is the visit slot kit for b14 (Workshop_01_Main, b13 the fallback): one wall phone, proven in grid cell `slice-dt-18`. The phone is the new core prefab `Prefabs/Comms/LF_PrisonPhoneWall.et` (a vanilla `PhoneWall_01`, which carries the destructible base's `RplComponent`, with eight `LF_PrisonPhoneAction` rows, slots 0 to 7, one per other connected player). The vanilla workshop shell already has its own table and two chairs, so the kit carries none (its first table and chair rows sank 4 cm into the grid floor and were dropped); DT-22 (town fit) verifies the b14 entrances. Not done: the kit phone row uses the wall verb without a measured wall offset.
 - 🧪 (2026-12-01, #5747 follow-up, in-dev) **"Take back to cell" gives the cuffs back.** `LF_PrisonBreakTrack.TakeBack` now ends the hold through `LF_Restraint.OnJailed` (new optional `officer` argument, so the pair goes into that officer's inventory): the escapee is no longer left cuffed in the cell and the officer no longer loses the pair (a clock-out and clock-in then restored a duty kit with no handcuffs, found by the second run of `island-jail-breach-proof`). `LF_Restraint.RecordHold` is the one place a hold is written. Test `police/take-back-returns-cuffs`.

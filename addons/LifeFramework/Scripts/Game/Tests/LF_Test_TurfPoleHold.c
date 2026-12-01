@@ -86,10 +86,7 @@ class LF_Test_TurfPoleHold : LF_Test
 		if (state)
 			ctx.Equal(0, state.HoldSeconds(), "the new holder starts its hold at zero");
 
-		// Under the minimum: a single member of a new gang raises nothing.
-		if (rules.m_iMinMembersPresent > 1)
-			ctx.Equal(LF_ESiteHoldOutcome.NONE, LF_TurfPoles.SweepPole("turfhold-test-other", Seen(ORG_A, 1), raise), "one member alone raises nothing");
-
+		// One member is enough (#5907): sites/turf-pole-lone-raiser covers it.
 		ctx.True(LF_TurfPoles.HolderOf("turfhold-test-other").IsEmpty(), "an unraised pole stays unheld");
 		LF_TurfPoles.ClearState();
 	}
