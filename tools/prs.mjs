@@ -449,18 +449,26 @@ export function prsStatus(root) {
   return 0;
 }
 
+export const GATE_BUDGET_MS = { validate: 20 * 60000, test: 60 * 60000 };
+
 function gateIn(wtPath, log, base = "origin/main", validateOnly = false) {
   const tier = touchesScripts(wtPath, base) ? "all" : "fast";
   const cli = join(wtPath, "tools", "cli.mjs");
-  const step = (args) => {
+  // A gate step has an overall budget (#4291): a validate that hangs fails this heal instead of holding the heal lock
+  // for the rest of the day (a hung `git ls-files` held it 24 min on 2026-11-22). Normal runs: validate ~3-10 min.
+  const step = (args, budgetMs = GATE_BUDGET_MS.validate) => {
     log(`    gate: tools\\cli ${args.join(" ")}`);
-    const r = spawnSync(process.execPath, [cli, ...args], { cwd: wtPath, windowsHide: true, stdio: "inherit" });
+    const r = spawnSync(process.execPath, [cli, ...args], { cwd: wtPath, windowsHide: true, stdio: "inherit", timeout: budgetMs, killSignal: "SIGKILL" });
+    if (r.error?.code === "ETIMEDOUT") {
+      log(`    gate: tools\\cli ${args.join(" ")} did not finish within ${Math.round(budgetMs / 60000)} min and was killed; this heal fails (the PR keeps its conflict state)`);
+      return 124;
+    }
     return r.status ?? 1;
   };
   if (step(["validate"]) !== 0) return { ok: false, what: "validate" };
   // Watch mode: the PR's own `validate` check and the auto-merge queue run the rest.
   if (validateOnly) return { ok: true, tier: "validate" };
-  if (step(["test", "--no-build", "--tier", tier, "--wait"]) !== 0) return { ok: false, what: `test --tier ${tier}` };
+  if (step(["test", "--no-build", "--tier", tier, "--wait"], GATE_BUDGET_MS.test) !== 0) return { ok: false, what: `test --tier ${tier}` };
   return { ok: true, tier };
 }
 
