@@ -255,20 +255,21 @@ async function runReserveRun() {
     while (Date.now() - t0 < 150000 && !/VAULT_OPEN, phase CARRY/.test(serverLog()) && drillStops() === stopsBefore) wait(3000);
   }
 
-  // 7. The boxes: each hoisted two-handed from its spot and loaded into the truck brought beside the carrier. The drill
-  // goes back in its slot first (a box wants both hands).
+  // 7. The boxes: the truck is set once beside the outer door (moving a truck among people knocks them down), then each box
+  // is hoisted two-handed from its spot and carried back to the door to load. The drill goes back in its slot first.
   if (/held=1/.test(String(on(1, { verb: "quickslot", words: ["drill"] }, 10000).detail))) {
     on(1, { verb: "quickslot", words: ["drill", "press"] }, 10000);
     wait(3000);
   }
+  at(1, DOOR);
+  on(1, { verb: "addactors", words: ["truck"] }, 15000);
+  wait(4000);
   for (const slot of BOX_SLOTS) {
     at(1, slot);
     on(1, { verb: "look" }, 10000);
     on(1, { verb: "use", className: "LF_ShoulderHoistAction" }, 10000);
     wait(2500);
-    at(1, DOOR); // out of the vault room: the truck is brought beside the robber at the door, clear of the walls
-    on(1, { verb: "addactors", words: ["truck"] }, 15000);
-    wait(2500);
+    at(1, DOOR); // back to the same spot by the door: the truck stands beside it
     on(1, { verb: "use", className: "LF_VehicleLoadAction" }, 10000);
     wait(2500);
   }

@@ -3,7 +3,7 @@
 //   addactors crew <n>            n stand-in robbers beside the asker, in the asker's gang
 //   addactors police <n> [rank]   n stand-in officers on duty (rank index, default 0) beside the asker
 //   addactors truck               the getaway truck beside the asker (spawned once, unowned, on the capacity ladder;
-//                                 asked again it is brought beside the asker, the stand-in for backing it up)
+//                                 asked again it stays where it is: a truck set down among people knocks them down)
 //   addactors truckaway <m>       sets that truck m meters east: the stand-in for the drive out of the depot
 //   addactors clear               deletes every stand-in and the truck
 // spawns plain characters on the server in a LF_HARNESS build only, behind the dev gate (LF_DevGate.CheckHarnessRequest).
@@ -232,15 +232,10 @@ class LF_ReserveStandIns
 	//! Server: a getaway truck (the Ural, on the capacity ladder) beside \p asker, unlocked and unowned.
 	protected static string SpawnTruck(IEntity asker)
 	{
+		// One truck, never moved among people: a truck set down on top of a crowd knocks them down.
 		IEntity existing = Find(s_TruckId);
 		if (existing)
-		{
-			vector beside[4];
-			LF_ParkAtHarness.BesideTransform(asker, TRUCK_BESIDE_M, beside);
-			LF_ParkAtHarness.SetCar(existing, beside);
-			LF_Debug.Info(FEATURE, string.Format("stand-in truck brought to %1", beside[3]));
-			return "ok truck at " + beside[3].ToString();
-		}
+			return "ok truck at " + existing.GetOrigin().ToString();
 
 		Resource res = Resource.Load(TRUCK_PREFAB);
 		if (!res || !res.IsValid())
