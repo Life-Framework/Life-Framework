@@ -9,6 +9,7 @@ enum LF_DutyBonusKind
 	PATIENT_DELIVERED,	//!< Medic: a patient delivered to a hospital bed ($15)
 	PRISON_RECAPTURE,	//!< Police: one prison-break escapee taken back to the cell, per officer on duty ($50, #5321)
 	TURF_TAKEDOWN,		//!< Police: a gang's flag taken down from a held turf pole ($100, #5682, D17)
+	PRISON_TRANSFER,	//!< Police: one prisoner driven to the compound gate by the signing officer ($25, #5659)
 	POLICE_TOW			//!< Police: a car the tow truck dropped at the impound lot ($50, #5732, D15)
 }
 
@@ -47,6 +48,7 @@ class LF_DutyBonus
 	static const int PATIENT_DELIVERED_AMOUNT = 15;	// lf-fixed: plan "The economy table" bonus row
 	static const int PRISON_RECAPTURE_AMOUNT = 50;	// lf-fixed: card BB-8 (#5321), still inside PoliceCap
 	static const int TURF_TAKEDOWN_AMOUNT = 100;	// lf-fixed: D17 police take-down, still inside PoliceCap
+	static const int PRISON_TRANSFER_AMOUNT = 25;	// lf-fixed: card DT-7 (#5659), still inside PoliceCap
 	static const int POLICE_TOW_AMOUNT = 50;		// lf-fixed: D15 tow bonus, still inside PoliceCap
 
 	protected static ref map<string, ref LF_DutyBonusLedger> s_mLedgers;
@@ -95,6 +97,8 @@ class LF_DutyBonus
 				return PRISON_RECAPTURE_AMOUNT;
 			case LF_DutyBonusKind.TURF_TAKEDOWN:
 				return TURF_TAKEDOWN_AMOUNT;
+			case LF_DutyBonusKind.PRISON_TRANSFER:
+				return PRISON_TRANSFER_AMOUNT;
 			case LF_DutyBonusKind.POLICE_TOW:
 				return POLICE_TOW_AMOUNT;
 		}
