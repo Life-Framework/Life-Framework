@@ -242,7 +242,8 @@
   newest reserve story first, pushing the last story off a full sheet. Escaped: "Reserve depot hit; police seek
   four" (crew as a word, one to nine, else digits). Failed: "Robbers taken at the reserve depot". Strings
   `LF-NewspaperReserve_*`. Public facts only: nothing in the event or the page can name a robber. The log is the
-  week's runs in memory; a restart forgets it (the edition's save section does not keep it). Test
+  week's runs, kept over a restart by the save section `courier_columns` (`ui-layouts-localization.md`); a week
+  with only a reserve run is the edition's week, so its page is filed in section `newspaper`. Test
   `LF_Test_NewspaperReserveStory`.
 
 ### `LF_Hospital` — `Feature/Crime/LF_Hospital.c`

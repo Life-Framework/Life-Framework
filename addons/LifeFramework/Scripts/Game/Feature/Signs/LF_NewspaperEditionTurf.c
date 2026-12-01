@@ -8,7 +8,7 @@
 // PUBLIC FACTS ONLY (decision N31). A turf pole is a flag on a square, so the holder is public; the gang
 // is named, never a member, and the event carries no player. The village name is the pole's id (the
 // place slug) written as a name, so core holds no place name. The log is this week's raises, at most
-// MAX_FACTS; a restart forgets it (the edition's save section does not keep it yet).
+// MAX_FACTS; the save section "courier_columns" keeps it over a restart.
 
 //------------------------------------------------------------------------------------------------
 //! One raise of a turf pole. Plain values only.
