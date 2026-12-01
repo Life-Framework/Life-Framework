@@ -1,0 +1,14 @@
+{
+  "section": "prisontransfer",
+  "class": "LF_PrisonTransferSavePayload",
+  "version": 1,
+  "roots": "LF_PrisonTransferRow",
+  "records": {
+    "LF_PrisonTransferRow": {
+      "fields": [
+        "string m_sPrisonerUid",
+        "string m_sOfficerUid"
+      ]
+    }
+  }
+}

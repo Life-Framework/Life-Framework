@@ -7478,6 +7478,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Workbench"
      Comment "Inventory name of the carried workbench a player places in their own house."
     }
+    CustomStringTableItem "{A169C7AC3174CE3D}" {
+     Id "LF-GangRadioTurf_Lost"
+     Target_en_us "We lost our pole to a rival crew."
+     Comment "Gang radio line to the old holder when a rival raised its turf pole. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{39074DC0CEA9BC8B}" {
+     Id "LF-GangRadioTurf_Raised"
+     Target_en_us "Pole raised. The village is ours."
+     Comment "Gang radio line to the gang that raised a turf pole. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{E2C626C8F60999C4}" {
+     Id "LF-GangRadioTurf_Raising"
+     Target_en_us "A rival crew is raising our pole. We have %1 minutes to answer."
+     Comment "Gang radio line to the holder when a rival starts raising at its turf pole. %1 = minutes. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{2CEE0ECA1C3967FD}" {
+     Id "LF-GangRadioTurf_Tax"
+     Target_en_us "Street tax: {currency:sym}%1 in the fund today."
+     Comment "Gang radio line to the holder when the day's street tax lands in its fund. %1 = dollars. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{7B1D0C44A95E3F28}" {
+     Id "LF-GangRadioTurf_Title"
+     Target_en_us "Gang radio"
+     Comment "Toast title of the gang radio turf lines. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
     CustomStringTableItem "{D4DD0BA4533222B8}" {
      Id "LF-GangRadio_NotMember"
      Target_en_us "Gang members only"

@@ -99,6 +99,8 @@ weapons from the nearest wanted player within 5 m.
   Correctional Center above; the `custody` save section keeps it. The sentence's time left stays in `LF_Jail`.
 - The transfer is a van run (`LF_PrisonTransfer*.c`, #5657): the officer signs the transfer log at the duty desk,
   seats the prisoner in a vehicle and drives into the `prison` place; an abandoned run returns them to the cell rule.
+  A restart with the prisoner in the van completes the transfer (`prisontransfer` section, #5658); a `PRISON`
+  prisoner spawns at the prison place's origin (`LF_Jail.SpawnTarget`).
 - Sentencing hands a real paper, the sentence slip (`LF_JailSlip.c`,
   `Prefabs/Items/Roleplay/SentenceSlip.et`); the inventory tooltip reads it.
 - Release is in the world: cell door opens (vanilla door sound), the prisoner
