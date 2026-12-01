@@ -15,16 +15,146 @@
     "stamp":  {
                   "prefab":  "{51F233A0BA73532A}Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01.et",
                   "clear":  [
-                                {"prefab": "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et", "box": {"offset": [-0.4, -0.1], "half": [2, 2.2], "height": 3.5}},
-                                {"prefab": "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et", "box": {"offset": [-0.4, -0.1], "half": [2, 2.2], "height": 3.5}},
-                                {"prefab": "{913D8EF8E32E2367}Prefabs/Props/Garbage/Bins/BinInterior_01_base.et", "box": {"offset": [-0.4, -0.1], "half": [2, 2.2], "height": 3.5}},
-                                {"prefab": "{FA2806411E2B8AE7}Prefabs/Props/Furniture/Desk_01_Base.et", "box": {"offset": [-5.6, 3], "half": [1.3, 1.5], "height": 3.5}},
-                                {"prefab": "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et", "box": {"offset": [-5.6, 3], "half": [1.3, 1.5], "height": 3.5}},
-                                {"prefab": "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
-                                {"prefab": "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
-                                {"prefab": "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
-                                {"prefab": "{913D8EF8E32E2367}Prefabs/Props/Garbage/Bins/BinInterior_01_base.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
-                                {"prefab": "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}}
+                                {
+                                    "prefab":  "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et",
+                                    "box":  {
+                                                "offset":  [
+                                                               -0.4,
+                                                               -0.1
+                                                           ],
+                                                "half":  [
+                                                             2,
+                                                             2.2
+                                                         ],
+                                                "height":  3.5
+                                            }
+                                },
+                                {
+                                    "prefab":  "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et",
+                                    "box":  {
+                                                "offset":  [
+                                                               -0.4,
+                                                               -0.1
+                                                           ],
+                                                "half":  [
+                                                             2,
+                                                             2.2
+                                                         ],
+                                                "height":  3.5
+                                            }
+                                },
+                                {
+                                    "prefab":  "{913D8EF8E32E2367}Prefabs/Props/Garbage/Bins/BinInterior_01_base.et",
+                                    "box":  {
+                                                "offset":  [
+                                                               -0.4,
+                                                               -0.1
+                                                           ],
+                                                "half":  [
+                                                             2,
+                                                             2.2
+                                                         ],
+                                                "height":  3.5
+                                            }
+                                },
+                                {
+                                    "prefab":  "{FA2806411E2B8AE7}Prefabs/Props/Furniture/Desk_01_Base.et",
+                                    "box":  {
+                                                "offset":  [
+                                                               -5.6,
+                                                               3
+                                                           ],
+                                                "half":  [
+                                                             1.3,
+                                                             1.5
+                                                         ],
+                                                "height":  3.5
+                                            }
+                                },
+                                {
+                                    "prefab":  "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et",
+                                    "box":  {
+                                                "offset":  [
+                                                               -5.6,
+                                                               3
+                                                           ],
+                                                "half":  [
+                                                             1.3,
+                                                             1.5
+                                                         ],
+                                                "height":  3.5
+                                            }
+                                },
+                                {
+                                    "prefab":  "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et",
+                                    "box":  {
+                                                "offset":  [
+                                                               5.4,
+                                                               -3.1
+                                                           ],
+                                                "half":  [
+                                                             2.6,
+                                                             1.6
+                                                         ],
+                                                "height":  3.5
+                                            }
+                                },
+                                {
+                                    "prefab":  "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et",
+                                    "box":  {
+                                                "offset":  [
+                                                               5.4,
+                                                               -3.1
+                                                           ],
+                                                "half":  [
+                                                             2.6,
+                                                             1.6
+                                                         ],
+                                                "height":  3.5
+                                            }
+                                },
+                                {
+                                    "prefab":  "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et",
+                                    "box":  {
+                                                "offset":  [
+                                                               5.4,
+                                                               -3.1
+                                                           ],
+                                                "half":  [
+                                                             2.6,
+                                                             1.6
+                                                         ],
+                                                "height":  3.5
+                                            }
+                                },
+                                {
+                                    "prefab":  "{913D8EF8E32E2367}Prefabs/Props/Garbage/Bins/BinInterior_01_base.et",
+                                    "box":  {
+                                                "offset":  [
+                                                               5.4,
+                                                               -3.1
+                                                           ],
+                                                "half":  [
+                                                             2.6,
+                                                             1.6
+                                                         ],
+                                                "height":  3.5
+                                            }
+                                },
+                                {
+                                    "prefab":  "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et",
+                                    "box":  {
+                                                "offset":  [
+                                                               5.4,
+                                                               -3.1
+                                                           ],
+                                                "half":  [
+                                                             2.6,
+                                                             1.6
+                                                         ],
+                                                "height":  3.5
+                                            }
+                                }
                             ]
               },
     "anchoring":  {
@@ -124,20 +254,6 @@
                                     -0.2
                                 ],
                      "yaw":  180,
-                     "floor":  "f0"
-                 },
-                 {
-                     "id":  "prison-gate-property-shelf-a",
-                     "prefab":  "{0A4218ED97A10411}Prefabs/Props/Furniture/ShelfBarracks_01.et",
-                     "role":  "furniture",
-                     "verb":  "on floor",
-                     "offset":  [
-                                    -1.1,
-                                    1.054,
-                                    -2.2
-                                ],
-                     "yaw":  0,
-                     "wall":  "free",
                      "floor":  "f0"
                  },
                  {
@@ -325,6 +441,35 @@
                      "wall":  "free",
                      "floor":  "f0",
                      "mount":  "terrain"
+                 },
+                 {
+                     "id":  "prison-gate-zone",
+                     "name":  "Prison_Zone",
+                     "prefab":  null,
+                     "role":  "dressing",
+                     "verb":  "on floor",
+                     "wall":  "free",
+                     "floor":  "f0",
+                     "mount":  "terrain",
+                     "offset":  [
+                                    12.5,
+                                    0,
+                                    17.75
+                                ],
+                     "yaw":  0,
+                     "config":  [
+                                    {
+                                        "component":  "LF_PrisonZoneComponent",
+                                        "guid":  "7C41A9E05B3D82F6",
+                                        "set":  {
+                                                    "m_sPlaceId":  "\"compound\"",
+                                                    "m_fRadius":  "100"
+                                                },
+                                        "blocks":  [
+
+                                                   ]
+                                    }
+                                ]
                  },
                  {
                      "id":  "prison-gate-lamp-1",
