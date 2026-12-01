@@ -14902,6 +14902,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "No open tickets."
      Comment "Personal file My file tab: you owe nothing on a ticket."
     }
+    CustomStringTableItem "{7C1CE1BF9B26CB5A}" {
+     Id "LF-PlayerMenuFile_TimeServed"
+     Target_en_us "Time served at the Correctional Center"
+     Comment "Personal file My file tab: label of the total cell time across your booking records."
+    }
+    CustomStringTableItem "{07917679DCD5AE5D}" {
+     Id "LF-PlayerMenuFile_TimeServedMinutes"
+     Target_en_us "%1 min"
+     Comment "Personal file My file tab: total time served. %1 = whole minutes."
+    }
+    CustomStringTableItem "{57AE57E8110690FF}" {
+     Id "LF-PlayerMenuFile_TimeServedNone"
+     Target_en_us "none"
+     Comment "Personal file My file tab: no time served at the Correctional Center."
+    }
     CustomStringTableItem "{450FC8E2C44F3CBF}" {
      Id "LF-PlayerMenuFile_Waiting"
      Target_en_us "Pulling your file..."
