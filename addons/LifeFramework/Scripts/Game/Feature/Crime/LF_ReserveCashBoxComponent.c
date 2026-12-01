@@ -11,7 +11,7 @@ class LF_ReserveCashBoxComponentClass : ScriptComponentClass
 //! moves it and never makes a second one.
 class LF_ReserveCashBoxComponent : ScriptComponent
 {
-	[Attribute("10000", UIWidgets.Auto, "Marked notes the box pays when opened (D14: $10,000)", params: "0 100000")]
+	[Attribute("0", UIWidgets.Auto, "Marked notes the box pays when opened. 0: the pack's box cash (LF_ReserveJobConfig.m_iBoxCash, D14: $10,000)", params: "0 100000")]
 	protected int m_iCash;
 
 	protected vector m_vHome;
@@ -21,7 +21,10 @@ class LF_ReserveCashBoxComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	int GetCash()
 	{
-		return m_iCash;
+		if (m_iCash > 0)
+			return m_iCash;
+
+		return LF_ReserveJobSettings.Get().m_iBoxCash;
 	}
 
 	//------------------------------------------------------------------------------------------------

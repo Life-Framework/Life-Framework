@@ -12,8 +12,8 @@
 class LF_ReserveSubstation
 {
 	static const string FEATURE = "Reserve";
-	//! How long the cut holds the alarm back; RV-11 moves the number into the pack config.
-	static const int DELAY_SECONDS = 60; // lf-fixed: D14 default until RV-11's pack config
+	//! How long the cut holds the alarm back (not a D14 number; RV-11 left it in script).
+	static const int DELAY_SECONDS = 60; // lf-fixed: not in D14's pack numbers (RV-11)
 
 	// Refusal codes: machine-readable, not player text.
 	static const string REFUSE_NOT_SERVER = "not_server";
