@@ -37,11 +37,12 @@ export const AGED_FLOOR = RUNGS.find((r) => r.id === "high").floor;
 export const UPLIFT_WINDOW = { min: 1.15, max: 1.4 };
 /**
  * What one placed station must add over selling plain, $/h of its cure (the island has one barrel or stack of each, so the
- * station alone must be worth a player's trip; the lead's 2026-12-01 decision, #5726 follow-up). A station loads from the
- * player's own inventory, so the batch is what one player carries (juice 40 about 24 kg, moonshine 24 about 22 kg, planks 80
- * as ten 8-plank crates); the premium of D18's ~25% then sets the figure. The old 6-unit batches added $15, $9 and $3 an hour.
+ * station alone must be worth a player's trip; the lead's 2026-12-01 decision, #5726 follow-up: about $100 an hour). An aging
+ * station loads from the worker's inventory, the crates they carry and a vehicle backed up to it (LF_ChainLoad), so the batch is a
+ * vehicle load: juice 40, moonshine 64 (a car trunk of bottles), planks 200 (25 eight-plank crates, a truck); D18's ~25% premium
+ * then sets the figure. The one-player batches of #5891 (moonshine 24, planks 80) added $37 and $40 an hour.
  */
-export const STATION_FLOOR = 35;
+export const STATION_FLOOR = 90;
 
 const money = (n) => `$${Number(n).toLocaleString("en-US")}`;
 const blocks = (text, marker) => text.split(new RegExp(`${marker}\\b`)).slice(1);
