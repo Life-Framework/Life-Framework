@@ -143,11 +143,11 @@ class LF_CreditsData
 		rows.Insert("R|#LF-Credits_222|");
 		rows.Insert("R|#LF-Credits_223|");
 		rows.Insert("R|#LF-Credits_224|");
-		rows.Insert("H|#LF-Credits_225|");
-		rows.Insert("R|#LF-Credits_226|");
+		rows.Insert("R|#LF-Credits_225|");
+		rows.Insert("H|#LF-Credits_226|");
 		rows.Insert("R|#LF-Credits_227|");
-		rows.Insert("H|#LF-Credits_228|");
-		rows.Insert("R|#LF-Credits_229|");
+		rows.Insert("R|#LF-Credits_228|");
+		rows.Insert("H|#LF-Credits_229|");
 		rows.Insert("R|#LF-Credits_230|");
 		rows.Insert("R|#LF-Credits_231|");
 		rows.Insert("R|#LF-Credits_232|");
@@ -155,6 +155,7 @@ class LF_CreditsData
 		rows.Insert("R|#LF-Credits_234|");
 		rows.Insert("R|#LF-Credits_235|");
 		rows.Insert("R|#LF-Credits_236|");
+		rows.Insert("R|#LF-Credits_237|");
 		return rows;
 	}
 }
