@@ -8,6 +8,12 @@
       "needs": { "interior": "optional", "prefer": "near" },
       "plot": { "minWidth": 16, "minDepth": 16, "prefabs": [] },
       "places": ["Workplace", "mine"]
+    },
+    {
+      "id": "supply-drop", "required": false, "kit": "lighthouse-drop", "host": "plot", "poi": "none",
+      "needs": { "interior": "optional" },
+      "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] },
+      "places": []
     }
   ]
 }

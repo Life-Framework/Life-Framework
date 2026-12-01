@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{1C57810573B30220}Sounds/Dialogue/prison_property_clerk/Dialogue_prison_property_clerk.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

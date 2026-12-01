@@ -1,0 +1,50 @@
+{
+  "id": "prison_property_clerk",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet": {
+      "hash": "2c85b84334c318a7",
+      "date": "2026-12-01",
+      "voice_id": "tUo6cBFZYtczNKnxX3Ru",
+      "voice_name": "Jace - Thoughtful & Contemplative",
+      "model": "eleven_multilingual_v2",
+      "text": "Property counter. Your clothes go in the bag, the bag goes on the shelf.",
+      "chars": 72,
+      "chars_total": 29,
+      "request_id": "eGw3tKhCJSLGGVlUV0KD",
+      "seconds": 3.97,
+      "mouth": "79667616764431000000000000004217997369999499988753210000327862563555421433100000"
+    },
+    "bag": {
+      "hash": "9dbcc7c5fe32e904",
+      "date": "2026-12-01",
+      "voice_id": "tUo6cBFZYtczNKnxX3Ru",
+      "voice_name": "Jace - Thoughtful & Contemplative",
+      "model": "eleven_multilingual_v2",
+      "text": "Number on the tag, nothing lost. When your term is done, walk out the gate and it's waiting.",
+      "chars": 92,
+      "chars_total": 37,
+      "request_id": "PfMvWOSzZeg39VyznEmm",
+      "seconds": 5.25,
+      "mouth": "8999989249996310000004616555431111000000000000000004795399995299987410001793484152655300000002432154221000"
+    },
+    "bye": {
+      "hash": "16db6f0d5a976781",
+      "date": "2026-12-01",
+      "voice_id": "tUo6cBFZYtczNKnxX3Ru",
+      "voice_name": "Jace - Thoughtful & Contemplative",
+      "model": "eleven_multilingual_v2",
+      "text": "Next, please.",
+      "chars": 13,
+      "chars_total": 5,
+      "request_id": "bvEXqsa95usZf9freVrD",
+      "seconds": 0.73,
+      "mouth": "992311543222100"
+    }
+  },
+  "voice": {
+    "id": "tUo6cBFZYtczNKnxX3Ru",
+    "name": "Jace - Thoughtful & Contemplative",
+    "source": "voice library"
+  }
+}
