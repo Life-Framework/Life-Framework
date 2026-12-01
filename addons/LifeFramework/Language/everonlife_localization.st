@@ -16058,6 +16058,51 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Not now."
      Comment "Contact line for a broken request (bad-input, not-server, an unknown code)."
     }
+    CustomStringTableItem "{5A1C0E3B7D2F4A05}" {
+     Id "LF-PrisonWork_BadStation"
+     Target_en_us "This station is not set up."
+     Comment "Prison work refused: unknown station id."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A02}" {
+     Id "LF-PrisonWork_Busy"
+     Target_en_us "You are already on a shift."
+     Comment "Prison work refused: a shift is already running."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A04}" {
+     Id "LF-PrisonWork_CapReached"
+     Target_en_us "You have worked off all the time you can. No more comes off."
+     Comment "Prison work refused: the 40% work-off cap is reached."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A03}" {
+     Id "LF-PrisonWork_Cooldown"
+     Target_en_us "You need a break. This station is free again in %1."
+     Comment "Prison work refused: station cooldown. %1 is m:ss."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A06}" {
+     Id "LF-PrisonWork_Done"
+     Target_en_us "Shift done. One minute off. Time left: %1"
+     Comment "Toast after a prison shift. %1 is the remaining term as m:ss."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A08}" {
+     Id "LF-PrisonWork_Kitchen"
+     Target_en_us "Work the kitchen"
+     Comment "Action at the prison kitchen: a shift takes one minute off the term."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A07}" {
+     Id "LF-PrisonWork_Laundry"
+     Target_en_us "Work the laundry"
+     Comment "Action at the prison laundry: a shift takes one minute off the term."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A01}" {
+     Id "LF-PrisonWork_NotPrisoner"
+     Target_en_us "Only a prisoner at the Correctional Center can work here."
+     Comment "Prison work refused: the player is not at the Correctional Center."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A09}" {
+     Id "LF-PrisonWork_Workshop"
+     Target_en_us "Work the workshop"
+     Comment "Action at the prison workshop bench: a shift takes one minute off the term."
+    }
     CustomStringTableItem "{3A7C91E05B2D4F68}" {
      Id "LF-Process_Busy"
      Target_en_us "Still running. Wait for it to finish."
