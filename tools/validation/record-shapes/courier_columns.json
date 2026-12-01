@@ -1,0 +1,28 @@
+{
+  "section": "courier_columns",
+  "class": "LF_NewspaperColumnsSavePayload",
+  "version": 1,
+  "roots": "LF_NewspaperReserveRow,LF_NewspaperTurfRow,LF_NewspaperPrisonRow",
+  "records": {
+    "LF_NewspaperReserveRow": {
+      "fields": [
+        "int m_iOutcome",
+        "int m_iCrewSize",
+        "int m_iUnixTime"
+      ]
+    },
+    "LF_NewspaperTurfRow": {
+      "fields": [
+        "string m_sPoleId",
+        "string m_sVillage",
+        "string m_sGang",
+        "int m_iUnixTime"
+      ]
+    },
+    "LF_NewspaperPrisonRow": {
+      "fields": [
+        "int m_iUnixTime"
+      ]
+    }
+  }
+}
