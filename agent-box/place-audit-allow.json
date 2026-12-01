@@ -437,6 +437,11 @@
       "why": "The garage bench is the vanilla Workbench_01 (2.6 m long), not a street bench: the audit reads 'bench' from the entity name. It stands against the shed's back wall in the farm compound contact sheet (garage_bench shot, #5307)."
     },
     {
+      "match": "^Fit_outpost_north_supply_drop_drop_pallet ",
+      "kind": "contact",
+      "why": "The supply-drop pallet (#5723) rests on the probed ground of a pine-wood floor: the contact gap reads 1.8 cm under a 3x3 footprint because the ground varies 4 cm under it; the contact sheet's pallet shot shows it standing on the needles."
+    },
+    {
       "match": "^Grid_slice_rv_14_RackA ",
       "kind": "floating",
       "why": "The depot's cash-box rack (RV-14, #5710) stands on the vault room's own floor, 0.478 m over the terrain; the floor is part of the LF_BankVault_Room mesh, so the trace down for a prop over 1.5 m reads terrain (same as the bank vault bag above). Its contact gap against that floor measures 0.05 mm (cgap) and the four boxes each rest on a board of the rack (cgap 0)."
