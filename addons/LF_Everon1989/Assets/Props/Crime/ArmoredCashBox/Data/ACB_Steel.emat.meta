@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B62045277765C22A}Assets/Props/Crime/ArmoredCashBox/Data/ACB_Steel.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+ }
+}

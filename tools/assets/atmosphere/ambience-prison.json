@@ -1,0 +1,195 @@
+{
+  "_note": "Spec and credit record of the Correctional Center ambience bed (#5667, DT-14): a distant PA in the yard, a gate buzzer and the laundry machines. Same pipeline as ambience.json (tools/assets/pipeline/ambience.mjs); run with `tools\\cli asset ambience --spec ambience-prison.json --addon LF_Everon1989`. Prompts never name an artist, a song or a label. The prison kits (DT-15 to DT-18) carry one LF_AmbientEmitter row per bed; the radius in the kit row is the stop distance, the curve here is the audible range.",
+  "addon": "LF_Everon1989",
+  "budget": {
+    "credits": 1400
+  },
+  "sounds": [
+    {
+      "id": "prison_pa",
+      "name": "PrisonPa",
+      "dir": "Sounds/Ambience/Prison",
+      "kind": "loop",
+      "seconds": 20,
+      "rate": 24000,
+      "volume_db": -13,
+      "inner_m": 8,
+      "outer_m": 60,
+      "seam_ms": 500,
+      "takes": 2,
+      "prompt_influence": 0.5,
+      "even": false,
+      "prompt": "A prison yard seen from far away: a distant loudspeaker on a pole crackling and murmuring a muffled, unintelligible announcement through hiss and echo, a long quiet stretch of empty yard air with a faint wind, then a short electronic tone before the next muffled announcement. No clear words, no music, no crowd.",
+      "pick": 2,
+      "reason": "Take 2 keeps a quiet yard bed (rms -23.5 dB against -19.1 dB) with one clear announcement tone mid-loop and a 0.00x loop step; take 1 is a constant hiss that would wear at 60 m."
+    },
+    {
+      "id": "prison_buzzer",
+      "name": "PrisonBuzzer",
+      "dir": "Sounds/Ambience/Prison",
+      "kind": "loop",
+      "seconds": 20,
+      "rate": 48000,
+      "volume_db": -10,
+      "inner_m": 5,
+      "outer_m": 40,
+      "seam_ms": 500,
+      "takes": 2,
+      "prompt_influence": 0.6,
+      "even": false,
+      "prompt": "A prison gate: mostly quiet concrete room tone, and twice in twenty seconds a loud harsh electric door buzzer for about two seconds followed by a heavy steel bolt clunk of the lock releasing and a gate sliding on its rail. No voices, no music.",
+      "pick": 2,
+      "reason": "Take 2 has two buzzer events with a dark, quiet gap between them (take 1 is busier) and a 0.00x loop step."
+    },
+    {
+      "id": "prison_laundry",
+      "name": "PrisonLaundry",
+      "dir": "Sounds/Ambience/Prison",
+      "kind": "loop",
+      "seconds": 20,
+      "rate": 48000,
+      "volume_db": -13,
+      "inner_m": 4,
+      "outer_m": 30,
+      "seam_ms": 500,
+      "takes": 2,
+      "prompt_influence": 0.6,
+      "even": true,
+      "prompt": "A big industrial prison laundry: several heavy washing machines running with a steady rumbling drum tumble, water sloshing and draining, a dryer humming and a low motor drone, a metal cart wheel squeak now and then. No voices, no music.",
+      "pick": 2,
+      "reason": "Take 2 is the steadier drum drone (rms -16.5 dB) with a smaller loop step (0.05x against 0.08x)."
+    }
+  ],
+  "generations": [
+    {
+      "id": "prison_pa",
+      "take": 1,
+      "date": "2026-12-01",
+      "tool": "ElevenLabs text-to-sound-effects",
+      "model": "default",
+      "prompt": "A prison yard seen from far away: a distant loudspeaker on a pole crackling and murmuring a muffled, unintelligible announcement through hiss and echo, a long quiet stretch of empty yard air with a faint wind, then a short electronic tone before the next muffled announcement. No clear words, no music, no crowd.",
+      "seconds": 20,
+      "bytes": 321035,
+      "credits": 200,
+      "processed": {
+        "seconds": 19.5,
+        "peak_db": -3,
+        "rms_db": -19.1,
+        "wrap": 0.01
+      }
+    },
+    {
+      "id": "prison_pa",
+      "take": 2,
+      "date": "2026-12-01",
+      "tool": "ElevenLabs text-to-sound-effects",
+      "model": "default",
+      "prompt": "A prison yard seen from far away: a distant loudspeaker on a pole crackling and murmuring a muffled, unintelligible announcement through hiss and echo, a long quiet stretch of empty yard air with a faint wind, then a short electronic tone before the next muffled announcement. No clear words, no music, no crowd.",
+      "seconds": 20,
+      "bytes": 321035,
+      "credits": 200,
+      "processed": {
+        "seconds": 19.36,
+        "peak_db": -3,
+        "rms_db": -23.5,
+        "wrap": 0
+      }
+    },
+    {
+      "id": "prison_buzzer",
+      "take": 1,
+      "date": "2026-12-01",
+      "tool": "ElevenLabs text-to-sound-effects",
+      "model": "default",
+      "prompt": "A prison gate: mostly quiet concrete room tone, and twice in twenty seconds a loud harsh electric door buzzer for about two seconds followed by a heavy steel bolt clunk of the lock releasing and a gate sliding on its rail. No voices, no music.",
+      "seconds": 20,
+      "bytes": 321035,
+      "credits": 200,
+      "processed": {
+        "seconds": 18.18,
+        "peak_db": -3,
+        "rms_db": -18.6,
+        "wrap": 0
+      }
+    },
+    {
+      "id": "prison_buzzer",
+      "take": 2,
+      "date": "2026-12-01",
+      "tool": "ElevenLabs text-to-sound-effects",
+      "model": "default",
+      "prompt": "A prison gate: mostly quiet concrete room tone, and twice in twenty seconds a loud harsh electric door buzzer for about two seconds followed by a heavy steel bolt clunk of the lock releasing and a gate sliding on its rail. No voices, no music.",
+      "seconds": 20,
+      "bytes": 321035,
+      "credits": 200,
+      "processed": {
+        "seconds": 18.49,
+        "peak_db": -3,
+        "rms_db": -19.7,
+        "wrap": 0
+      }
+    },
+    {
+      "id": "prison_laundry",
+      "take": 1,
+      "date": "2026-12-01",
+      "tool": "ElevenLabs text-to-sound-effects",
+      "model": "default",
+      "prompt": "A big industrial prison laundry: several heavy washing machines running with a steady rumbling drum tumble, water sloshing and draining, a dryer humming and a low motor drone, a metal cart wheel squeak now and then. No voices, no music.",
+      "seconds": 20,
+      "bytes": 321035,
+      "credits": 200,
+      "processed": {
+        "seconds": 19.5,
+        "peak_db": -3,
+        "rms_db": -16.7,
+        "wrap": 0.08
+      }
+    },
+    {
+      "id": "prison_laundry",
+      "take": 2,
+      "date": "2026-12-01",
+      "tool": "ElevenLabs text-to-sound-effects",
+      "model": "default",
+      "prompt": "A big industrial prison laundry: several heavy washing machines running with a steady rumbling drum tumble, water sloshing and draining, a dryer humming and a low motor drone, a metal cart wheel squeak now and then. No voices, no music.",
+      "seconds": 20,
+      "bytes": 321035,
+      "credits": 200,
+      "processed": {
+        "seconds": 19.5,
+        "peak_db": -3,
+        "rms_db": -16.5,
+        "wrap": 0.05
+      }
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-12-01",
+      "generations": 6,
+      "plan": "starter",
+      "credits_before": 36361,
+      "credits_after": 37561,
+      "credits": 1200,
+      "by_rate": 1200
+    }
+  ],
+  "wired": {
+    "prison_pa": {
+      "project": "{16D9ACE2DF153A82}Sounds/Ambience/Prison/Atmosphere_PrisonPa.acp",
+      "sample": "{208ECC43ECE0E553}Sounds/Ambience/Prison/Samples/Atmosphere_PrisonPa_LP.wav",
+      "event": "SOUND_LF_AMBIENT_LP"
+    },
+    "prison_buzzer": {
+      "project": "{3418FDD0AA3A1729}Sounds/Ambience/Prison/Atmosphere_PrisonBuzzer.acp",
+      "sample": "{1F9C425C4718214C}Sounds/Ambience/Prison/Samples/Atmosphere_PrisonBuzzer_LP.wav",
+      "event": "SOUND_LF_AMBIENT_LP"
+    },
+    "prison_laundry": {
+      "project": "{5763DECA375F1922}Sounds/Ambience/Prison/Atmosphere_PrisonLaundry.acp",
+      "sample": "{ED778FB7F8AF09CC}Sounds/Ambience/Prison/Samples/Atmosphere_PrisonLaundry_LP.wav",
+      "event": "SOUND_LF_AMBIENT_LP"
+    }
+  }
+}

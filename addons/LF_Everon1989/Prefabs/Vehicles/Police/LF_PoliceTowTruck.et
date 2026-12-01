@@ -36,6 +36,24 @@ Vehicle : "{A5647958579A4149}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_repair.e
       "default"
      }
     }
+    LF_PoliceTowHookAction "{57301C0E4F2D8A01}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{57301C0E4F2D8A02}" {
+      Name "#LF-PoliceTow_Hook"
+     }
+     "Sort Priority" 4
+    }
+    LF_PoliceTowUnhookAction "{57301C0E4F2D8A03}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{57301C0E4F2D8A04}" {
+      Name "#LF-PoliceTow_Unhook"
+     }
+     "Sort Priority" 4
+    }
     LF_VehicleLockAction "{A4320BE1A0000006}" {
      ParentContextList {
       "door_l01"

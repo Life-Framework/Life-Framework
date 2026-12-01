@@ -30,7 +30,7 @@
     },
     "front": null,
     "counters": [],
-    "adapt": "A lighthouse's drop spot (#5301, #5299): hostless on a free plot by the keeper's cottage, no building, so the kit never turns past the dossier yaw, and every row rests on the probed ground (`--terrain`). The pallet carries the crate stack and the Hand-in row and registers as place kind lighthouse_drop under `lighthouse_{slot}`, the site id the pack's LF_SupplyRun_Everon1989.conf lists (`town fit` writes the slot's id into `{slot}`). The board stands 2.2 m east of the pallet facing it. Rows are rigid: shift, never stretch."
+    "adapt": "A lighthouse's drop spot (#5301, #5299): hostless on a free plot by the keeper's cottage, no building, so the kit never turns past the dossier yaw, and every row rests on the probed ground (`--terrain`). The pallet carries the crate stack and the Hand-in row and registers as place kind lighthouse_drop under `{place}_{slot}` (`lighthouse_east`, `highstone_supply-drop`), the site id the pack's LF_SupplyRun_Everon1989.conf lists (`town fit` writes the place id into `{place}` and the slot id into `{slot}`). The board stands 2.2 m east of the pallet facing it. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -52,7 +52,7 @@
         {
           "component": "LF_SupplyDropComponent",
           "set": {
-            "m_sPlaceId": "\"lighthouse_{slot}\""
+            "m_sPlaceId": "\"{place}_{slot}\""
           },
           "blocks": []
         }

@@ -733,6 +733,15 @@ class LF_Bank
 			return false;
 		}
 
+		// The reserve depot's vault (RV-5): breach phase only, and only behind the open outer door. Asked
+		// here so a drill never starts out of phase; FinishDrill's Arm asks it again.
+		string reserveRefusal = LF_ReserveVault.ArmRefusal(vaultId);
+		if (!reserveRefusal.IsEmpty())
+		{
+			LF_Utils.NotifyEntity(robber, reserveRefusal, "#EL-Bank_Rob", 4.0);
+			return false;
+		}
+
 		// A heist job's vault with a crew minimum (#5504), started with no run underway: the crew is
 		// counted here, once. Not in GateRefusal: FinishDrill re-reads those, and a crew member stepping
 		// away mid-drill must not cancel the job.
