@@ -85,19 +85,19 @@ GenericEntity Grid_slice_rv_14_Vault : "{4D81B7E20C5A9F36}Prefabs/Props/Crime/Re
  angleY -90
 }
 GenericEntity Grid_slice_rv_14_RackA : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
- coords 210.9 0 62.52
+ coords 210 0.478 62.52
 }
 GenericEntity Grid_slice_rv_14_Box1 : "{E167A850FF8D4843}Prefabs/Props/Crime/LF_ArmoredCashBox.et" {
- coords 210.18 0.12 62.77
+ coords 209.28 0.59 62.71
 }
 GenericEntity Grid_slice_rv_14_Box2 : "{E167A850FF8D4843}Prefabs/Props/Crime/LF_ArmoredCashBox.et" {
- coords 210.18 0.8 62.77
+ coords 209.28 1.066 62.71
 }
 GenericEntity Grid_slice_rv_14_Box3 : "{E167A850FF8D4843}Prefabs/Props/Crime/LF_ArmoredCashBox.et" {
- coords 210.18 1.45 62.77
+ coords 209.28 1.559 62.71
 }
 GenericEntity Grid_slice_rv_14_Box4 : "{E167A850FF8D4843}Prefabs/Props/Crime/LF_ArmoredCashBox.et" {
- coords 210.18 2.1 62.77
+ coords 209.28 2.052 62.71
 }
 GenericEntity Grid_slice_rv_14_GuardPost1 : "{4F7A2C9E81B3D065}Prefabs/Characters/Reserve/LF_ReserveGuardPost.et" {
  coords 200 0 62

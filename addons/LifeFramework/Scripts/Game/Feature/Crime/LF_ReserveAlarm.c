@@ -14,7 +14,11 @@ class LF_ReserveAlarm
 {
 	static const string FEATURE = "Reserve";
 	//! Seconds the alarm line runs; RV-11 moves the number into the pack config.
-	static const int WINDOW_SECONDS = 600; // lf-fixed: D14 default until RV-11's pack config
+	//! The event timer's length in seconds (pack config LF_ReserveJobConfig.m_iAlarmWindowSeconds, D14: 600).
+	static int WindowSeconds()
+	{
+		return LF_ReserveJobSettings.Get().m_iAlarmWindowSeconds;
+	}
 	//! The call officers read on the radio and the board (a string-table key).
 	static const string CALL_KEY = "#LF-Reserve_AlarmCall";
 	//! What raised the alarm (logs and tests).
@@ -180,7 +184,7 @@ class LF_ReserveAlarm
 	protected static void Deliver(vector site, int now)
 	{
 		string source = s_sSource;
-		s_iEndsAt = now + WINDOW_SECONDS;
+		s_iEndsAt = now + WindowSeconds();
 		s_iEndsAtServerClock = LF_EventTimerLine.ServerClockEnd(s_iEndsAt, now, LF_ProcessRunFxComponent.ServerNow());
 
 		array<string> uids = {};
@@ -195,7 +199,7 @@ class LF_ReserveAlarm
 			LF_Debug.Error(FEATURE, string.Format("reserve alarm (%1): the dispatch call was not logged", source));
 
 		PublishTimer();
-		LF_Debug.Info(FEATURE, string.Format("reserve alarm raised by %1: %2 officers on duty called, timer runs %3 s", source, s_iOfficersCalled, WINDOW_SECONDS));
+		LF_Debug.Info(FEATURE, string.Format("reserve alarm raised by %1: %2 officers on duty called, timer runs %3 s", source, s_iOfficersCalled, WindowSeconds()));
 	}
 
 	//------------------------------------------------------------------------------------------------

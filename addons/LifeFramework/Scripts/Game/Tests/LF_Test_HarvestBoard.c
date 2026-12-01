@@ -10,9 +10,9 @@ class LF_Test_HarvestBoard : LF_Test
 
 	protected static const ResourceName FIELD = "{5FF806585DB556B3}Prefabs/Harvest/LF_WheatField.et";
 	protected static const ResourceName BOARD_PREFAB = "{194CC74891AEC339}Prefabs/Harvest/LF_HarvestBoard.et";
-	protected static const vector FIELD_AT = "460 0 140";
-	protected static const vector BOARD_AT = "460 0 100";
-	protected static const vector SECOND_FIELD_AT = "460 0 125";
+	protected static const vector FIELD_AT = "460 0 200";
+	protected static const vector BOARD_AT = "460 0 160";
+	protected static const vector SECOND_FIELD_AT = "460 0 185";
 	protected static const vector LONELY_AT = "900 0 900";
 	protected static const string TAKER = "test-board-taker";
 	protected static const string STRANGER = "test-board-stranger";

@@ -1,0 +1,13 @@
+GameEntity : "{7A480CA08C3CE1BC}Prefabs/Characters/Uniforms/LF/PrisonCoverall.et" {
+ ID "5104869D194C6243"
+ components {
+  LF_PrisonNumberComponent "{A9B73320F2A5D6CB}" {
+   m_iPrintedNumber 5512
+  }
+  BaseLoadoutClothComponent "{5104869D194C627A}" {
+   WornMaterialsOverride {
+    "{C9C03F6C0519993F}Assets/Characters/Uniforms/LF/PrisonCoverall/Data/PrisonCoverall_Worn_5512.emat"
+   }
+  }
+ }
+}

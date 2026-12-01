@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B08B7635FA942DD2}Assets/Characters/Uniforms/LF/PrisonCoverall/Data/PrisonCoverall_Worn_2917.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+ }
+}

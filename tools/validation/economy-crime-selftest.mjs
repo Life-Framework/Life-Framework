@@ -2,7 +2,7 @@
 // crime). Each crime line's expected clean $/h (gross after the pack's wash cut, less fail share and inputs) must sit in
 // its band from the plan, and a line under the civilian rung it sits above is flagged. Fixtures are fed by hand; the
 // pack's wash cut (35) and moonshine buyer price (80) are read from the real configs.
-// inputs: tools/lib/economy-crime.mjs, tools/lib/economy-crime-bank.mjs, tools/lib/economy-crime-store.mjs, tools/lib/economy-perks.mjs (RUNGS),
+// inputs: tools/lib/economy-crime.mjs, tools/lib/economy-crime-reserve.mjs, tools/lib/economy-crime-bank.mjs, tools/lib/economy-crime-store.mjs, tools/lib/economy-perks.mjs (RUNGS),
 //         addons/LF_Everon1989/Prefabs/Props/Commercial/*.et, addons/LF_Everon1989/Prefabs/Buildings/Supermarket/*.et,
 //         addons/LifeFramework/Prefabs/Props/Commercial/*.et, addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/*.layer,
 //         addons/LifeFramework/Configs/Crime/LF_SafeTypes.conf, addons/LF_Everon1989/Configs/Crime/LF_SafeTypes_Everon1989.conf,
@@ -38,7 +38,7 @@ expect(cleanPerHour({ gross: 1000, failShare: 0.1, cost: 100 }, 35) === 485, `a 
 
 // 2. Every plan line is in the table with its band, and the civilian rung it sits above.
 const ids = CRIME_LINES.map((l) => l.id).join(",");
-expect(ids === "moonshine,chop-shop,run,till,crew-till,bank,tobacco,crew,gang", `nine crime lines in plan order (got ${ids})`);
+expect(ids === "moonshine,chop-shop,run,till,crew-till,bank,tobacco,reserve,crew,gang", `ten crime lines in plan order (got ${ids})`);
 expect(CRIME_LINES.find((l) => l.id === "moonshine")?.band.join("-") === "500-650", "moonshine band is $500 to $650");
 expect(CRIME_LINES.find((l) => l.id === "crew")?.rung === "master", "the crew evening sits on the master rung");
 
@@ -51,11 +51,12 @@ const inBand = {
   "crew-till": { gross: 2400, failShare: 0.3, cost: 150 }, // 942
   bank: { gross: 3750, failShare: 0.35, cost: 250 }, // 3750 x 0.65 x 0.65 - 250 = 1334
   tobacco: { gross: 1405, failShare: 0.15, cost: 120 }, // 1405 x 0.85 x 0.65 - 120 = 656
+  reserve: { gross: 10000, failShare: 0.45, cost: 625 }, // 10000 x 0.55 x 0.65 - 625 = 2950 (RV-11, #5707)
   crew: { gross: 3000, failShare: 0.25, cost: 400 }, // 1062
   gang: { gross: 2800, failShare: 0.3, cost: 300 }, // 974
 };
 const ok = crimeSection({ cutPct: 35, inputs: inBand });
-expect(ok.rows.length === 9, `nine rows (got ${ok.rows.length})`);
+expect(ok.rows.length === 10, `ten rows (got ${ok.rows.length})`);
 expect(ok.rows.every((r) => r.inBand), `every fixture line is inside its band (got ${ok.rows.filter((r) => !r.inBand).map((r) => r.id).join(",")})`);
 expect(ok.rows.find((r) => r.id === "moonshine")?.clean === 533, `moonshine reads $533 (got ${ok.rows.find((r) => r.id === "moonshine")?.clean})`);
 expect(ok.flags.length === 0, `no flag when every line clears its rung (got ${ok.flags.map((f) => f.id).join(",")})`);

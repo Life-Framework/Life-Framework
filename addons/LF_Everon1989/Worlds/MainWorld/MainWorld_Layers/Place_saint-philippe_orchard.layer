@@ -92,6 +92,18 @@ GenericEntity Fit_saint_philippe_orchard_orchard_cart : "{A208248B503EF831}Prefa
  coords 4614.741 19.076 10775.958
  angleY 86
 }
+GenericEntity Fit_saint_philippe_orchard_orchard_ferment_barrel : "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et" {
+ components {
+  LF_ChainStationComponent "{4C1A9E07B35D8303}" {
+   m_sStationKey "Orchard_Ferment"
+   m_sSiteId "orchard_site"
+   m_sChainId "juice_aged"
+   m_sStepId "ferment"
+  }
+ }
+ coords 4610.616 18.953 10770.04
+ angleY 11
+}
 GenericEntity Fit_saint_philippe_orchard_orchard_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
  coords 4611.919 18.966 10772.676
  angleY 21
