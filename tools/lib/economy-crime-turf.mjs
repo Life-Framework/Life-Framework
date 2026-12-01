@@ -3,8 +3,8 @@
 // pole a real day (LF_StreetTax.c, #5680). The line prints that cap per held pole per day and flags it when it passes:
 //   - the chains: one evening (CHAIN_EVENING_HOURS) of the lowest production chain on the crime table (moonshine,
 //     tobacco). Sitting on a pole must never pay more than working a chain for an evening.
-//   - the reserve: one run of the reserve line, once RV-11 adds a `reserve` row to CRIME_LINES (until then it prints
-//     "no reserve line yet" and raises nothing).
+//   - the reserve: one run (RESERVE_RUN_HOURS) of the `reserve` row of CRIME_LINES (RV-11, economy-crime-reserve.mjs); with
+//     no reserve figure it prints "no reserve line yet" and raises nothing.
 // Script-read: STREET_TAX_PCT and DAILY_CAP are lf-fixed constants of LF_StreetTax.c, not pack rows; a missing file or
 // constant prints no figure and raises `crime-turf:missing`.
 import { existsSync, readFileSync } from "node:fs";

@@ -189,7 +189,10 @@ function list(root, flags, ctx = {}) {
   const open = allCells().filter((c) => !taken.has(c.id) && !blockers(c, ents).length);
   const free = open.filter((c) => !isAuthoringCell(c.id)).length;
   const baysFree = authoringBays().filter((b) => b.cells.every((id) => !taken.has(id))).length;
-  console.log(`grid: ${claims.length} cell(s) claimed (${extra.length} only on origin/main, ${inFlight.length} in open PRs, ${inTrees.length} in other worktrees), ${free} free, ${baysFree} of ${authoringBays().length} authoring bays free (${CELLS_DIR}/)`);
+  // The largest block a normal claim can take (never an authoring bay cell): what a building shell needs, not just a count of cells (#5670).
+  const biggest = largestFree({ taken, ents, blocked: (id, e) => blockers(allCells().find((c) => c.id === id), e).length > 0 || isAuthoringCell(id) });
+  const biggestText = biggest ? `largest free block ${blockText(biggest.w, biggest.h)} at ${biggest.id}` : "no free block";
+  console.log(`grid: ${claims.length} cell(s) claimed (${extra.length} only on origin/main, ${inFlight.length} in open PRs, ${inTrees.length} in other worktrees), ${free} free, ${biggestText}, ${baysFree} of ${authoringBays().length} authoring bays free (${CELLS_DIR}/)`);
   claims.forEach((c, i) => {
     const b = claimRect(c);
     const layer = join(root, gridLayersOfClaim(c), layerOfSlug(c.slug));

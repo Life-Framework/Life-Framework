@@ -313,6 +313,34 @@
       "lift": -0.014
     },
     {
+      "id": "orchard-ferment-barrel",
+      "name": "Orchard_FermentBarrel",
+      "prefab": "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        1.4,
+        0,
+        -9.8
+      ],
+      "yaw": 20,
+      "config": [
+        {
+          "component": "LF_ChainStationComponent",
+          "set": {
+            "m_sStationKey": "\"Orchard_Ferment\"",
+            "m_sSiteId": "\"orchard_site\"",
+            "m_sChainId": "\"juice_aged\"",
+            "m_sStepId": "\"ferment\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
       "id": "orchard-bucket",
       "name": "Orchard_Bucket",
       "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
