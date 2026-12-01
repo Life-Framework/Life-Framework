@@ -1,0 +1,17 @@
+GenericEntity Fit_fishermansbay_supply_drop_drop_pallet : "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et" {
+ components {
+  LF_SupplyDropComponent "{42364424FD0B56A1}" {
+   m_sPlaceId "fishermansbay_supply-drop"
+  }
+ }
+ coords 4108 3.672 10673
+}
+GenericEntity Fit_fishermansbay_supply_drop_drop_board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
+ components {
+  LF_SignComponent "{C8DC6C24E38F2C19}" {
+   m_sSignId "supply_drop"
+  }
+ }
+ coords 4110.2 3.778 10673.4
+ angleY 180
+}

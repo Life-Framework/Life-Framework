@@ -1,4 +1,5 @@
 // red-proof: 2026-12-01 `tools/cli.mjs test --no-build --only LF_Test_ActivityRowOrder` on the unfixed code (no unlock ordering, one plural key): the level-10 rows came out last and a one-step row read "1 short steps, each with a waypoint."; `--red` skips both fixes.
+// red-proof (round 3, 2026-12-02): observed `tools/cli.mjs test --no-build --red LF_Test_ActivityRowOrder,LF_Test_HarnessCheckpoint`: RED PROOF OK (the barn step stays an arrival check, the old row, so a held lease leaves it open).
 //! The F2 "What to do next" list after the playtest of 2026-12-01 (PR #5623): a one-step row reads "1 short
 //! step", and the rows a player has just unlocked (the "past hour 10" four) sit above the older starters
 //! instead of below the fold. No world: the rules read hand-filled facts.
@@ -105,5 +106,70 @@ class LF_Test_ActivityRowOrder : LF_Test
 		hour10.m_mStatus.Set(LF_ActivityTable.QuestIdOf("crew", "go"), LF_EQuestStatus.TURNED_IN);
 		LF_ActivityData running = LF_ActivityData.Build(all, hour10, vector.Zero, false);
 		ctx.EqualStr("parcel,perk,crewjob,barnlease,truck,copper,mining,crew", Ids(running), "the running row leads, the new unlocks follow, the finished row is last");
+
+		CheckLeaseRow(ctx);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Playtest round 3 (2026-12-02): the "Lease the still barn" row stayed on "What to do next" after the gang held
+	//! the lease. The row finishes on the lease itself, so it moves to the done group (behind the open rows, ahead
+	//! of nothing) while the gang holds it, whether or not the player pressed Start, and back when it is released.
+	protected void CheckLeaseRow(LF_TestContext ctx)
+	{
+		LF_ActivityDef barn = LF_ActivityDef.Make("barnlease");
+		barn.m_sNameKey = "#barnlease";
+		barn.m_sPitchKey = "#barnleasePitch";
+		barn.m_sTrade = LF_ActivityRules.ANY_TRADE;
+		barn.m_iMinTradeLevel = 10;
+		LF_ActivityStep board = LF_Test_NextActivities.Step("board", LF_EActivityCheck.ARRIVE);
+		if (!RedProof())
+		{
+			board.m_eCheck = LF_EActivityCheck.HIDEOUT;
+			board.m_sCheckParam = "still_barn";
+		}
+
+		barn.m_aSteps.Insert(board);
+		array<ref LF_ActivityDef> all = {};
+		all.Insert(Def("perk", LF_ActivityRules.ANY_TRADE, 10));
+		all.Insert(barn);
+		all.Insert(Def("truck", "DELIVERY", 5));
+
+		LF_TestRowOrderFacts miner = new LF_TestRowOrderFacts();
+		miner.m_mLevels.Set("MINER", 10);
+		miner.m_mLevels.Set("DELIVERY", 5);
+		LF_ActivityData open = LF_ActivityData.Build(all, miner, vector.Zero, false);
+		ctx.EqualStr("perk,barnlease,truck", Ids(open), "no lease yet: the barn row is on the list in table order");
+		ctx.True(LF_ActivityRules.StateOf(barn, miner) == LF_EActivityState.AVAILABLE, "no lease yet: the barn row is available");
+
+		miner.m_aHideouts.Insert("still_barn");
+		ctx.True(LF_ActivityRules.StateOf(barn, miner) == LF_EActivityState.DONE, "the gang holds the still barn: the row is done");
+		LF_ActivityData held = LF_ActivityData.Build(all, miner, vector.Zero, false);
+		ctx.EqualStr("perk,truck,barnlease", Ids(held), "the held lease moves the row to the done group, last");
+		ctx.EqualStr("done", RowState(held, "barnlease"), "the row reads done, with nothing to start");
+		ctx.EqualStr("done", LF_ActivityRules.StartRefusal(barn, miner), "a held lease refuses a second start");
+
+		miner.m_aHideouts.Clear();
+		ctx.True(LF_ActivityRules.StateOf(barn, miner) == LF_EActivityState.AVAILABLE, "the lease ended: the row is back on the list");
+
+		// Another site's lease is not this one.
+		miner.m_aHideouts.Insert("quarry");
+		ctx.True(LF_ActivityRules.StateOf(barn, miner) == LF_EActivityState.AVAILABLE, "a lease on another site leaves the barn row open");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected string RowState(notnull LF_ActivityData data, string id)
+	{
+		foreach (LF_ActivityRow row : data.m_aRows)
+		{
+			if (row.m_sId != id)
+				continue;
+
+			if (row.m_eState == LF_EActivityState.DONE)
+				return "done";
+
+			return "open";
+		}
+
+		return "missing";
 	}
 }
