@@ -1,0 +1,40 @@
+GenericEntity {
+ ID "193802722D1E742B"
+ components {
+  MeshObject "{E8A174ABCCB49184}" {
+   Object "{B980FA65D413AD50}Assets/Props/Furniture/WashingMachine_01/WashingMachine_01.xob"
+  }
+  RigidBody "{36E45119A8881342}" {
+   ModelGeometry 1
+   Static 1
+  }
+  ActionsManagerComponent "{7198E80A643711D9}" {
+   ActionContexts {
+    UserActionContext "{A25676C26429AEF2}" {
+     ContextName "default"
+     Position PointInfo "{9838D2A2DDD3AB67}" {
+      Offset -0.37 1.09 0.36
+     }
+     Radius 1.6
+    }
+   }
+   additionalActions {
+    LF_PrisonWorkAction "{9BB3EF39C0C8C4DA}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{41959041A182AD11}" {
+      Name "#LF-PrisonWork_Laundry"
+     }
+     m_sStation "laundry"
+     m_fCooldownSeconds 30
+     m_fWorkSeconds 8
+     m_eKind PICK
+    }
+   }
+  }
+  RplComponent "{18080535296C4C8C}" {
+   Enabled 1
+  }
+ }
+}

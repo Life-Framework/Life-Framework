@@ -1,0 +1,40 @@
+GenericEntity {
+ ID "FAF583C9EDA233C8"
+ components {
+  MeshObject "{DEEA8612E8BF51DB}" {
+   Object "{583D24495FE15DD2}Assets/Props/Industrial/Workbench_01/Workbench_01.xob"
+  }
+  RigidBody "{AD9A9262281AAAA8}" {
+   ModelGeometry 1
+   Static 1
+  }
+  ActionsManagerComponent "{608CA0F1D924B3E2}" {
+   ActionContexts {
+    UserActionContext "{3E1B3494943DFBCF}" {
+     ContextName "default"
+     Position PointInfo "{643686AC7B62810F}" {
+      Offset -0.32 1.13 0.03
+     }
+     Radius 1.8
+    }
+   }
+   additionalActions {
+    LF_PrisonWorkAction "{1688E6E24F730B70}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{52EBDF3778F8480D}" {
+      Name "#LF-PrisonWork_Workshop"
+     }
+     m_sStation "workshop"
+     m_fCooldownSeconds 30
+     m_fWorkSeconds 8
+     m_eKind PICK
+    }
+   }
+  }
+  RplComponent "{C7FBE6771D4B7025}" {
+   Enabled 1
+  }
+ }
+}

@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{A54EF7BCF96BA8E6}Prefabs/Props/Crime/Reserve/LF_ReserveSubstationSwitch.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

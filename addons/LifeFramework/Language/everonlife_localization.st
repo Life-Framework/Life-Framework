@@ -15817,6 +15817,56 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Call for {police}"
      Comment "Toast title for a police call event"
     }
+    CustomStringTableItem "{D38CA06B7DEA2E7D}" {
+     Id "LF-PoliceHeli_Drawn"
+     Target_en_us "The {police} helicopter is on the pad."
+     Comment "Toast (#5734): the officer drew the {police} helicopter."
+    }
+    CustomStringTableItem "{43181251BB8AE013}" {
+     Id "LF-PoliceHeli_NeedsPilot"
+     Target_en_us "You need a pilot license to fly the {police} helicopter. Take the check at the flight school."
+     Comment "Toast (#5734): the officer has the rank but not the pilot license."
+    }
+    CustomStringTableItem "{9C08328D49E2F2C0}" {
+     Id "LF-PoliceHeli_NeedsRank"
+     Target_en_us "The {police} helicopter is for the rank of %1 and up."
+     Comment "Toast and greyed-row reason (#5734): the officer's rank is below the helicopter's. %1 = the title of the lowest rank that draws it."
+    }
+    CustomStringTableItem "{2672C44B9EA86EA1}" {
+     Id "LF-PoliceHeli_NotIssued"
+     Target_en_us "The force has no helicopter to draw here."
+     Comment "Toast (#5734): the pack names no police helicopter, or its rank is not on the ladder."
+    }
+    CustomStringTableItem "{344AA6C98D010EB2}" {
+     Id "LF-PoliceHeli_OffDuty"
+     Target_en_us "Clock in before you draw the {police} helicopter."
+     Comment "Toast (#5734): the officer is not on duty."
+    }
+    CustomStringTableItem "{D48E0B5122DACB81}" {
+     Id "LF-PoliceHeli_Out"
+     Target_en_us "The {police} helicopter is already out."
+     Comment "Toast (#5734): the force has one helicopter and an officer has it."
+    }
+    CustomStringTableItem "{E2DC99463B215DBD}" {
+     Id "LF-PoliceHeli_PadBusy"
+     Target_en_us "The hangar pad is not clear. Move the helicopter standing on it."
+     Comment "Toast (#5734): another helicopter holds the hangar pad."
+    }
+    CustomStringTableItem "{0BDD10DAD67C7B1A}" {
+     Id "LF-PoliceHeli_Returned"
+     Target_en_us "The {police} helicopter went back to the hangar."
+     Comment "Spare toast text (#5734): the helicopter returned at the end of a shift."
+    }
+    CustomStringTableItem "{F02ACF1DD7A1AB8E}" {
+     Id "LF-PoliceHeli_RowDraw"
+     Target_en_us "Draw the {police} helicopter"
+     Comment "Action on the hangar pad (#5734): an officer on duty draws the {police} helicopter."
+    }
+    CustomStringTableItem "{662566C75017F80E}" {
+     Id "LF-PoliceHeli_TooFar"
+     Target_en_us "Stand at the hangar to draw the {police} helicopter."
+     Comment "Toast (#5734): the officer is too far from the hangar."
+    }
     CustomStringTableItem "{622F0801A7A7F9E1}" {
      Id "LF-PoliceRankSet_BadRank"
      Target_en_us "There is no {police} rank %1."
@@ -17545,6 +17595,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-ReserveRota_Title"
      Target_en_us "Depot rota"
      Comment "Toast title for the reserve depot rota papers (Feature/Crime/LF_ReserveRota.c)."
+    }
+    CustomStringTableItem "{3C5A9E1B7D204F68}" {
+     Id "LF-ReserveSubstation_Action"
+     Target_en_us "Pull the breakers"
+     Comment "Action row on the substation switch cabinet (Feature/Crime/LF_ReserveSubstationAction.c)."
+    }
+    CustomStringTableItem "{8B1E47C2A93D5F06}" {
+     Id "LF-ReserveSubstation_AlreadyCut"
+     Target_en_us "The breakers are already off."
+     Comment "Toast: the substation was already cut in this run."
+    }
+    CustomStringTableItem "{D6F03A58B1C92E74}" {
+     Id "LF-ReserveSubstation_Cut"
+     Target_en_us "The breakers go. The depot is dark and its alarm will be slow."
+     Comment "Toast: the crew cut the substation in prep."
+    }
+    CustomStringTableItem "{47A8D2E1930B6C5F}" {
+     Id "LF-ReserveSubstation_NotPrep"
+     Target_en_us "Nothing to cut the power for right now."
+     Comment "Toast: the switch was pressed outside the prep of a reserve run."
+    }
+    CustomStringTableItem "{E2B95C07A4D1836F}" {
+     Id "LF-ReserveSubstation_Title"
+     Target_en_us "Substation"
+     Comment "Toast title for the substation switch."
     }
     CustomStringTableItem "{5C1E7A3D90B4F286}" {
      Id "LF-Reserve_AlarmCall"
@@ -20337,6 +20412,61 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-TruckCheck_Unavailable"
      Target_en_us "The examiner cannot lend a truck right now."
      Comment "Examiner: the truck could not be lent (no truck prefab or the gates refused)."
+    }
+    CustomStringTableItem "{22F5AD5C74B69681}" {
+     Id "LF-TurfPole_HowTo"
+     Target_en_us "Stay at the pole with your gang for 30 minutes to raise your flag. A rival gang at the pole stops the raise; on-duty {police} can take a flag down."
+     Comment "Toast when a player presses the turf pole status row."
+    }
+    CustomStringTableItem "{5892583AA9D42F53}" {
+     Id "LF-TurfPole_StatusHeld"
+     Target_en_us "Turf: held by %1"
+     Comment "Status row on a turf pole; %1 is the holding gang's name."
+    }
+    CustomStringTableItem "{42541A9CF13DE6B6}" {
+     Id "LF-TurfPole_StatusRaising"
+     Target_en_us "Turf: raising, %1"
+     Comment "Status row on a turf pole while a gang raises it; %1 is the progress, such as 40%."
+    }
+    CustomStringTableItem "{67AF21A1090C6929}" {
+     Id "LF-TurfPole_StatusUnclaimed"
+     Target_en_us "Turf: unclaimed"
+     Comment "Status row on a turf pole that nobody holds."
+    }
+    CustomStringTableItem "{B83E4C71D2A95F06}" {
+     Id "LF-TurfPole_Title"
+     Target_en_us "Turf"
+     Comment "Toast title for the turf pole."
+    }
+    CustomStringTableItem "{6B1D0ACB5C366368}" {
+     Id "LF-TurfTakeDown_Action"
+     Target_en_us "Take the flag down"
+     Comment "Held action on a turf pole for an on-duty officer when a gang holds the pole (#5682)."
+    }
+    CustomStringTableItem "{1F9450F5BF2CB2BB}" {
+     Id "LF-TurfTakeDown_Done"
+     Target_en_us "You took the gang's flag down. {currency:sym}%1 added to your duty pay."
+     Comment "Toast to the officer: the turf pole is neutral again; %1 is the bonus added (0 when the hourly cap is full)."
+    }
+    CustomStringTableItem "{D0B542E27945F2EE}" {
+     Id "LF-TurfTakeDown_NotHeld"
+     Target_en_us "No gang flies a flag on this pole."
+     Comment "Toast to the officer: the pole is neutral, nothing to take down."
+    }
+    CustomStringTableItem "{9192E3FB8A9F1FD0}" {
+     Id "LF-TurfTakeDown_NotOfficer"
+     Target_en_us "Only an officer on duty can take the flag down."
+     Comment "Toast: the player is not an on-duty officer."
+    }
+    CustomStringTableItem "{D1C79E5B47E8E8F5}" {
+     Id "LF-TurfTakeDown_OutOfRange"
+     Target_en_us "Get closer to the pole."
+     Comment "Toast to the officer: they are outside the pole's radius."
+    }
+    CustomStringTableItem "{E1BF74A0A87971C1}" {
+     Id "LF-TurfTakeDown_OwnGang"
+     Target_en_us "That's your own gang's flag."
+     Comment "Toast to the officer: their own organisation holds the pole, so the take-down is refused."
     }
     CustomStringTableItem "{D820B2BCD7FC410A}" {
      Id "LF-UIKit_Keep"
