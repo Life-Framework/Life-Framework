@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "place": "reserve-depot",
+  "slot": "substation",
+  "probed": "2026-12-01",
+  "points": {
+    "5801,9774": 4.563
+  }
+}
