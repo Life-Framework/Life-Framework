@@ -8,6 +8,8 @@
 //         addons/LifeFramework/Configs/Crime/LF_SafeTypes.conf, addons/LF_Everon1989/Configs/Crime/LF_SafeTypes_Everon1989.conf,
 //         addons/LF_Everon1989/Configs/Crime/LF_HeistBank_Everon1989.conf,
 //         addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf
+// red-proof (SC-12, section 10): on the unchanged lib the run failed at the import ("does not provide an export named
+// 'northBoatSection'"); with the section, the 60% north row fixture is the red case and the real pack flags nothing.
 // red-proof: written first, before tools/lib/economy-crime.mjs existed; the run failed at the import with
 // "Cannot find module .../economy-crime.mjs", so no expectation below could pass. Section 9 (the command prints the table)
 // was added on the unwired command: it failed "tools\cli economy prints the crime header", "...the Fuel crew till (rung 1b)
@@ -21,7 +23,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CRIME_LINES, cleanPerHour, crimeSection, plannedInputs, readCrimeReadings } from "../lib/economy-crime.mjs";
+import { CRIME_LINES, cleanPerHour, crimeSection, northBoatSection, plannedInputs, readCrimeReadings } from "../lib/economy-crime.mjs";
 import { CREW_ROB_CONF, CREW_TILL_PREFAB, crewTillGross, crewTillInput } from "../lib/economy-crime-till.mjs";
 import { bankFailShare, bankGateFlags, bankGross, bankInput, layeredBankRow } from "../lib/economy-crime-bank.mjs";
 import { parseTill, storeLine, storeTillInput } from "../lib/economy-crime-store.mjs";
@@ -191,6 +193,17 @@ expect(CRIME_LINES.every((l) => text.includes(`CRIME ${l.label}:`)), "tools\\cli
 const json = JSON.parse(await runEconomy(["--json"]));
 expect(json.crime?.rows?.length === CRIME_LINES.length && json.crime.rows.find((r) => r.id === "crew-till")?.clean === 942, "--json carries the crime rows");
 expect(Array.isArray(json.crime?.flags) && json.crime.flags.every((f) => json.flags.some((g) => g.id === f.id)), "the crime flags join the report flags");
+
+// 10. The north boat row (SC-12, #5726; D19): 85% of the south's price, each cargo over the crime rung's entry floor. Red: a
+//     north row at 60% of the south's, under $400/h, is flagged on both counts; the real pack flags nothing.
+const northCargo = (price, clean) => [
+  { id: "radios", buyer: "outpost:south:boat", price: 2000, cleanPerWindowHour: 650 },
+  { id: "radios", buyer: "outpost:north:boat", price, cleanPerWindowHour: clean },
+];
+expect(northBoatSection(northCargo(1700, 553)).flags.length === 0, "a north row at 85% of the south's and $553/h flags nothing");
+const lowNorth = northBoatSection(northCargo(1200, 380)).flags.map((f) => f.id).join(",");
+expect(lowNorth === "crime-boat-north:radios,crime-rung:boat-north:radios", `a north row at 60% and $380/h is flagged twice (got ${lowNorth})`);
+expect(json.boatNorth?.rows?.length === 5 && !json.flags.some((f) => /boat-north/.test(f.id)), "the real pack's five north boat rows are on the crime rung");
 
 if (fails.length) {
   for (const f of fails) console.error(f);

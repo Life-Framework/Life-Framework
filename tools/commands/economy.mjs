@@ -8,7 +8,8 @@ import { perksReport } from "../lib/economy-perks.mjs";
 import { buildExport, renderExport } from "../lib/economy-export.mjs";
 import { airReport } from "../lib/economy-air.mjs";
 import { supplyReport } from "../lib/economy-supply.mjs";
-import { crimeReport, readCrimeReadings } from "../lib/economy-crime.mjs";
+import { crimeReport, northBoatSection, readCrimeReadings } from "../lib/economy-crime.mjs";
+import { agedReport } from "../lib/economy-aged.mjs";
 import { CARTON_PREFAB, TOBACCO_CARTONS_PER_HOUR, TOBACCO_SESSION_HOURS } from "../lib/economy-crime-tobacco.mjs";
 import { limitsReport } from "../lib/economy-limits.mjs";
 
@@ -87,6 +88,12 @@ export async function main(args = []) {
     tobaccoRunCartons: TOBACCO_CARTONS_PER_HOUR * TOBACCO_SESSION_HOURS,
   });
   report.flags.push(...report.limits.flags);
+  // The aged goods (SC-12, #5726; D18): juice, timber and moonshine with the wait counted, on the line above the medics.
+  report.aged = agedReport(opt.root, report, readCrimeReadings(opt.root).cutPct);
+  report.flags.push(...report.aged.flags);
+  // The north boat row (SC-12; D19) on the crime rung, from the limits section's BOAT CARGO rows (not repeated here).
+  report.boatNorth = northBoatSection(report.limits.rows?.boatCargo);
+  report.flags.push(...report.boatNorth.flags);
   if (opt.json) console.log(JSON.stringify(report, null, 2));
   else {
     // The duty rungs print right after the duty pay lines, before the purchases; the full-perks lines follow the chains.
@@ -113,6 +120,9 @@ export async function main(args = []) {
     // The limits section follows the crime table, before the flags.
     const limitsAt = lines.findIndex((l) => /^flags?\b/i.test(l));
     lines.splice(limitsAt < 0 ? lines.length : limitsAt, 0, ...report.limits.lines);
+    // The aged goods and the north boat row follow the limits section, before the flags.
+    const agedAt = lines.findIndex((l) => /^flags?\b/i.test(l));
+    lines.splice(agedAt < 0 ? lines.length : agedAt, 0, ...report.aged.lines, ...report.boatNorth.lines);
     for (const line of lines) console.log(line);
   }
   return 0;
