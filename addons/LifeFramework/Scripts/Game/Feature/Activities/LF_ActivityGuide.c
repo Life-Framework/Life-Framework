@@ -305,6 +305,16 @@ class LF_ActivityLiveFacts : LF_ActivityFacts
 	{
 		return !m_sUid.IsEmpty() && LF_Progression.HasFlag(m_sUid, flag);
 	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool HoldsHideout(string hideoutId)
+	{
+		if (hideoutId.IsEmpty() || !m_Body)
+			return false;
+
+		LF_Organization org = LF_OrganizationManager.GetByCharacter(LF_Hideout.CharacterIdOf(m_Body));
+		return org != null && LF_HideoutRegistry.HolderOf(hideoutId) == org.GetId();
+	}
 }
 
 //------------------------------------------------------------------------------------------------

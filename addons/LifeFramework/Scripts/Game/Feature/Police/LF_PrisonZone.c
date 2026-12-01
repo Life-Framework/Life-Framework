@@ -5,7 +5,7 @@
 //! with LF_Places (kind PLACE_KIND), keeps its circle here, and draws it on the map as a gated area,
 //! which the map labels `Restricted` (LF-Map_AreaGated).
 //!
-//! The rule: a serving prisoner who stands outside every placed zone, with no break window open, has
+//! The rule: a serving prisoner on the PRISON custody tier who stands outside every placed zone, with no break window open, has
 //! escaped. They get the escaped status of the break (LF_PrisonBreak) and the "Escaped custody" report
 //! (LF_PrisonEscape.OnEscaped), so the sampler of LF_PrisonBreakTrack marks them for on-duty officers and
 //! "Take back to cell" returns them, exactly as for a break escapee. A prisoner inside the zone is fine, a
@@ -17,7 +17,7 @@
 //------------------------------------------------------------------------------------------------
 enum LF_EPrisonZoneVerdict
 {
-	NOT_APPLICABLE,	//!< No zone placed, a break window is open, or not a serving prisoner: the old rule decides.
+	NOT_APPLICABLE,	//!< No zone, a break window open, not serving, or not on the PRISON tier: the old rule decides.
 	INSIDE,	//!< Inside a zone: fine, nothing reported.
 	ESCAPED_NEW,	//!< Outside every zone just now: the escaped status was set and the escape reported.
 	ESCAPED_ALREADY	//!< Outside and already flagged: nothing more to report.
@@ -77,6 +77,28 @@ class LF_PrisonZone
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Where a prisoner on the Correctional Center term spawns (#5658): the origin of the zone the
+	//! pack placed, which stands inside its own circle. With several zones, the first id in order.
+	//! \return False when no zone is placed.
+	static bool ArrivalPoint(out vector point)
+	{
+		if (!IsPlaced())
+			return false;
+
+		string first;
+		foreach (string id, vector centre : s_mCentres)
+		{
+			if (first.IsEmpty() || id.Compare(first) < 0)
+			{
+				first = id;
+				point = centre;
+			}
+		}
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Flat (XZ) test against every placed zone. False when none is placed.
 	static bool Contains(vector position)
 	{
@@ -96,12 +118,17 @@ class LF_PrisonZone
 
 	//------------------------------------------------------------------------------------------------
 	//! Server, from LF_Jail.NoteEscape: where does this serving prisoner stand against the zone?
-	//! A break window open at `now` keeps its own rule (NOT_APPLICABLE). Outside every zone the prisoner is
-	//! flagged escaped once (ESCAPED_NEW) and reported as "Escaped custody"; asked again they read
-	//! ESCAPED_ALREADY.
+	//! A break window open at `now`, or a prisoner not on the PRISON custody tier, keeps the old rule
+	//! (NOT_APPLICABLE). Outside every zone the prisoner is flagged escaped once (ESCAPED_NEW) and reported
+	//! as "Escaped custody"; asked again they read ESCAPED_ALREADY.
 	static LF_EPrisonZoneVerdict Judge(string playerUid, vector position, IEntity body, float remaining, int now)
 	{
 		if (playerUid.IsEmpty() || !IsPlaced() || !LF_Jail.IsServing(playerUid) || LF_PrisonBreak.IsWindowOpen(now))
+			return LF_EPrisonZoneVerdict.NOT_APPLICABLE;
+
+		// Only the PRISON tier serves inside the zone. A CELL or TRANSFER_PENDING prisoner stands in the
+		// station cell, outside every zone; the cell volume stays their line (#5814).
+		if (LF_Custody.GetTier(playerUid) != LF_ECustodyTier.PRISON)
 			return LF_EPrisonZoneVerdict.NOT_APPLICABLE;
 
 		if (Contains(position))
