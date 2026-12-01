@@ -1409,6 +1409,7 @@ class LF_Jail
 			sentence.m_fRemaining = 0;
 		}
 
+		LF_Commissary.OnReleased(playerUid); // #5664: commissary tokens are only good inside
 		Release(playerUid, servedToast);
 
 		LF_PlayerAccountManager accounts = LF_PlayerAccountManager.GetInstance();
