@@ -101,7 +101,7 @@ Everything is at the **still barn** in the barn compound. Three **mash barrels**
 3. **Pack:** at the bench hold Work (10 units) to make a **contraband crate**.
 4. **Sell** at a **buyer spot** (three in town, off the public map). A bottle is worth about **$60**.
 
-**Age it:** the still barn also has an **aging barrel** on the back wall. Load **24 bottles of moonshine** (about 22 kg) and come back **8 hours later** (offline counts) for **24 aged bottles**. A buyer pays **$100** for an aged bottle against $80 for a plain one, about **$37 an hour of waiting** on top of selling it plain, after the laundering cut. It is on your record like the rest of the still.
+**Age it:** the still barn also has an **aging barrel** on the back wall. A batch is **64 bottles of moonshine**, more than you can carry: back a car up to the barrel and **Load** takes what you carry first and the rest from the trunk (a locked car gives nothing). Come back **8 hours later** (offline counts) for **64 aged bottles**; with the car backed up, **Collect** puts them straight in the trunk. A buyer pays **$100** for an aged bottle against $80 for a plain one, about **$100 an hour of waiting** on top of selling it plain, after the laundering cut. It is on your record like the rest of the still.
 
 The work can **go wrong**: a 6 percent chance on each work tick. Three strikes **ruin the batch** and the barrel **explodes**, hurting anyone close.
 The barn also gives off **smoke and heat** that police can follow. Some chains need a license or equipment; the refusal says which.

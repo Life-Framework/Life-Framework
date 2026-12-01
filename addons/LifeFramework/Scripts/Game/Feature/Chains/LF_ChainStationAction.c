@@ -68,6 +68,19 @@ class LF_ChainStationAction : ScriptedUserAction
 		if (!step)
 			return false;
 
+		// An aging step counts crates and a vehicle backed up to the station (#5726 follow-up, LF_ChainLoad).
+		if (step.IsAging())
+		{
+			if (LF_ChainLoad.Covers(GetOwner(), user, step.m_aInputs, true))
+				return true;
+
+			// Only when the locked vehicle would have covered it, as the server says (VEHICLE_LOCKED).
+			if (LF_ChainLoad.Covers(GetOwner(), user, step.m_aInputs, true, true))
+				SetCannotPerformReason("#LF-Process_TruckLocked");
+
+			return false;
+		}
+
 		InventoryStorageManagerComponent inventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
 		foreach (LF_ProcessingInput input : step.m_aInputs)
 		{

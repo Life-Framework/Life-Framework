@@ -14,7 +14,8 @@ enum LF_EChainStation
 	TOO_FAST,
 	FAILED,
 	SYSTEM_OFF,	//!< The Chains system is off on this server (#1075).
-	NOT_HOLDER	//!< A hideout perk station (the press, #5302) refuses anyone outside the holding organization.
+	NOT_HOLDER,	//!< A hideout perk station (the press, #5302) refuses anyone outside the holding organization.
+	VEHICLE_LOCKED	//!< Only a locked vehicle at an aging station could top the batch up (#5726 follow-up).
 }
 
 //------------------------------------------------------------------------------------------------
@@ -726,9 +727,26 @@ class LF_ChainStationComponent : ScriptComponent
 		if (access != LF_EChainStation.OK)
 			return access;
 
-		InventoryStorageManagerComponent inventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
-		if (!inventory || !LF_ProcessAction.TryConsumeInputs(inventory, step.m_aInputs))
-			return LF_EChainStation.MISSING_INPUTS;
+		// An aging batch (#5726 follow-up) is more than one player carries: crates count, and a vehicle backed up to the
+		// station tops it up (LF_ChainLoad). Every other step loads from the worker's own inventory only.
+		string source = "inventory";
+		if (step.IsAging())
+		{
+			int fromVehicle;
+			LF_EChainStation taken = LF_ChainLoad.ServerTake(GetOwner(), user, step.m_aInputs, true, source, fromVehicle);
+			if (taken != LF_EChainStation.OK)
+				return taken;
+
+			// The vehicle is found by where it stands, not whose it is: the worker hears it was used.
+			if (fromVehicle > 0)
+				LF_Utils.NotifyEntity(user, LF_Terms.Text("#LF-Chain_LoadedFromVehicle", fromVehicle.ToString()), "#LF-Chain_Title", 4.0);
+		}
+		else
+		{
+			InventoryStorageManagerComponent inventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
+			if (!inventory || !LF_ProcessAction.TryConsumeInputs(inventory, step.m_aInputs))
+				return LF_EChainStation.MISSING_INPUTS;
+		}
 
 		m_Progress.Load(step.Needed());
 		Sync();
@@ -738,7 +756,7 @@ class LF_ChainStationComponent : ScriptComponent
 		if (step.IsTimed())
 		{
 			StartCure(NowUnix(), uid);
-			LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 loaded by %2: %3/%4 cures for %5 s", m_sStationKey, uid, m_sChainId, m_sStepId, step.m_iCureSeconds));
+			LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 loaded by %2 from the %6: %3/%4 cures for %5 s", m_sStationKey, uid, m_sChainId, m_sStepId, step.m_iCureSeconds, source));
 		}
 		else
 		{
@@ -944,18 +962,23 @@ class LF_ChainStationComponent : ScriptComponent
 		if (!user || vector.Distance(user.GetOrigin(), GetOwner().GetOrigin()) > m_fReach)
 			return LF_EChainStation.TOO_FAR;
 
-		InventoryStorageManagerComponent inventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
-		if (!inventory)
-			return LF_EChainStation.FAILED;
-
-		foreach (LF_ProcessingOutput output : step.m_aOutputs)
+		// An aging batch is a vehicle load (#5726 follow-up): the backed-up vehicle, then the worker, then bundles at the
+		// station, instead of 200 planks spilling loose at the worker's feet.
+		bool intoVehicle;
+		if (step.IsAging())
 		{
-			int added = LF_InventoryUtils.AddAmount(inventory, output.m_OutputPrefab, output.m_iOutputAmount, true);
-			if (added != output.m_iOutputAmount)
+			if (!LF_ChainLoad.ServerDeliver(GetOwner(), user, step.m_aOutputs, intoVehicle))
 			{
-				LF_Debug.Error(LF_ChainSites.FEATURE, string.Format("station %1 collect failed: %2 of %3 x%4 delivered, the batch stays", m_sStationKey, added, output.m_OutputPrefab, output.m_iOutputAmount));
+				LF_Debug.Error(LF_ChainSites.FEATURE, string.Format("station %1 collect failed: the batch of %2/%3 did not deliver, it stays", m_sStationKey, m_sChainId, m_sStepId));
 				return LF_EChainStation.FAILED;
 			}
+
+			if (intoVehicle)
+				LF_Utils.NotifyEntity(user, "#LF-Chain_CollectedToVehicle", "#LF-Chain_Title", 4.0);
+		}
+		else if (!CollectIntoInventory(user))
+		{
+			return LF_EChainStation.FAILED;
 		}
 
 		m_Progress.Clear();
@@ -964,9 +987,36 @@ class LF_ChainStationComponent : ScriptComponent
 		StopCure();
 
 		string uid = LF_Utils.GetPlayerUID(user);
-		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 collected by %2", m_sStationKey, uid));
+		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 collected by %2 (into a vehicle: %3)", m_sStationKey, uid, intoVehicle));
 		Publish("collect", uid, chain, nowSeconds);
 		return LF_EChainStation.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the step's outputs into the worker's inventory, what does not fit dropped at their feet. \return False
+	//! (logged) when an output came up short; the batch then stays.
+	protected bool CollectIntoInventory(IEntity user)
+	{
+		LF_ChainDef chain;
+		LF_ChainStepDef step;
+		if (!Resolve(chain, step))
+			return false;
+
+		InventoryStorageManagerComponent inventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
+		if (!inventory)
+			return false;
+
+		foreach (LF_ProcessingOutput output : step.m_aOutputs)
+		{
+			int added = LF_InventoryUtils.AddAmount(inventory, output.m_OutputPrefab, output.m_iOutputAmount, true);
+			if (added != output.m_iOutputAmount)
+			{
+				LF_Debug.Error(LF_ChainSites.FEATURE, string.Format("station %1 collect failed: %2 of %3 x%4 delivered, the batch stays", m_sStationKey, added, output.m_OutputPrefab, output.m_iOutputAmount));
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1100,6 +1150,7 @@ class LF_ChainStationComponent : ScriptComponent
 			case LF_EChainStation.TOO_FAR: return "#LF-Chain_TooFar";
 			case LF_EChainStation.FAILED: return "#LF-Chain_Failed";
 			case LF_EChainStation.SYSTEM_OFF: return "#LF-Systems_Off";
+			case LF_EChainStation.VEHICLE_LOCKED: return "#LF-Process_TruckLocked";
 		}
 
 		return "";

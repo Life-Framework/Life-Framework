@@ -18,7 +18,7 @@ const fails = [];
 const expect = (ok, msg) => { if (!ok) fails.push(`FAIL ${msg}`); };
 
 // 1. Aged goods fixtures. The plain orchard line is $480/h at $18 a bottle; $23 aged is 1.28x, $613/h.
-const chains = { moonshine: { cureSeconds: 28800, batch: 24 }, juice: { cureSeconds: 7200, batch: 40 }, timber: { cureSeconds: 14400, batch: 80 } };
+const chains = { moonshine: { cureSeconds: 28800, batch: 64 }, juice: { cureSeconds: 7200, batch: 40 }, timber: { cureSeconds: 14400, batch: 200 } };
 const readings = (over = {}) => ({
   chains,
   moonshine: { plain: 80, aged: 100 },
@@ -35,10 +35,14 @@ expect(row(good, "timber")?.aged === 611, `seasoned timber is $611/h: 20 premium
 expect(row(good, "moonshine")?.aged === 681 && row(good, "moonshine").plain === 533, `aged moonshine is $681/h clean against $533 plain (got ${row(good, "moonshine")?.aged} / ${row(good, "moonshine")?.plain})`);
 expect(good.flags.length === 0, `the plan's prices flag nothing (got ${good.flags.map((f) => f.id).join(",")})`);
 expect(row(good, "juice").barrels === 2 && row(good, "juice").oneBarrel === 460 && row(good, "juice").extra === 100, `juice: 2 barrels hide the 2 h cure, one barrel of 40 holds $460/h and adds $100/h (got ${row(good, "juice").barrels}, ${row(good, "juice").oneBarrel}, ${row(good, "juice").extra})`);
-expect(row(good, "timber").extra === 40 && row(good, "timber").oneBarrel === 170, `timber: one stack of 80 adds $40/h (got ${row(good, "timber").extra}, ${row(good, "timber").oneBarrel})`);
-expect(row(good, "moonshine").barrels === 4 && row(good, "moonshine").oneBarrel === 300 && row(good, "moonshine").extra === 37, `moonshine: 4 barrels hide the 8 h cure, one barrel of 24 holds $300/h and adds $37/h clean (got ${row(good, "moonshine").barrels}, ${row(good, "moonshine").oneBarrel}, ${row(good, "moonshine").extra})`);
+expect(row(good, "timber").extra === 100 && row(good, "timber").oneBarrel === 424, `timber: one stack of 200 adds $100/h (got ${row(good, "timber").extra}, ${row(good, "timber").oneBarrel})`);
+expect(row(good, "moonshine").barrels === 2 && row(good, "moonshine").oneBarrel === 800 && row(good, "moonshine").extra === 99, `moonshine: 2 barrels hide the 8 h cure, one barrel of 64 holds $800/h and adds $99/h clean (got ${row(good, "moonshine").barrels}, ${row(good, "moonshine").oneBarrel}, ${row(good, "moonshine").extra})`);
 expect(good.lines.some((l) => l.includes("AGED Aged juice") && l.includes("$613/h") && l.includes("2 barrels or stacks hide the 2 h cure") && l.includes("adds $100/h over plain")), "the juice line prints the rung figure, the wait and what one station adds");
 // Red: the first slice's batches of 6 add $15, $9 and $3 an hour a station, and the flag names each.
+// Red (#5726 follow-up): the one-player batches of #5891 (moonshine 24, timber 80) add $37 and $40 an hour, under the
+// station floor now that a crate or a backed-up vehicle loads the batch; juice (40, $100) stays clear.
+const carried = agedSection({ readings: readings({ chains: { ...chains, moonshine: { cureSeconds: 28800, batch: 24 }, timber: { cureSeconds: 14400, batch: 80 } } }), base });
+expect(["timber", "moonshine"].every((id) => carried.flags.some((f) => f.id === `aged-station:${id}`)) && !carried.flags.some((f) => f.id === "aged-station:juice"), `the carried batches of 24 and 80 are under the station floor, juice is not (got ${carried.flags.map((f) => f.id).join(",") || "none"})`);
 const tiny = agedSection({ readings: readings({ chains: { moonshine: { cureSeconds: 28800, batch: 6 }, juice: { cureSeconds: 7200, batch: 6 }, timber: { cureSeconds: 14400, batch: 6 } } }), base });
 expect(["juice", "timber", "moonshine"].every((id) => tiny.flags.some((f) => f.id === `aged-station:${id}`)), `a batch of 6 is under the station floor for every good (got ${tiny.flags.map((f) => f.id).join(",") || "none"})`);
 expect(row(tiny, "juice").extra === 15 && row(tiny, "moonshine").extra === 9 && row(tiny, "timber").extra === 3, `a batch of 6 adds $15, $9 and $3 an hour (got ${row(tiny, "juice").extra}, ${row(tiny, "moonshine").extra}, ${row(tiny, "timber").extra})`);
@@ -63,7 +67,7 @@ expect(readChainStep("m_sChainId \"x\"\n m_iCureSeconds 100\n LF_ProcessingOutpu
 
 // 2. The real pack.
 const real = readAgedReadings(root);
-expect(real.chains.juice?.batch === 40 && real.chains.timber?.batch === 80 && real.chains.moonshine?.batch === 24, `the real batches are 40 juice, 80 planks, 24 moonshine (got ${JSON.stringify(real.chains)})`);
+expect(real.chains.juice?.batch === 40 && real.chains.timber?.batch === 200 && real.chains.moonshine?.batch === 64, `the real batches are 40 juice, 200 planks, 64 moonshine (got ${JSON.stringify(real.chains)})`);
 expect(real.chains.moonshine?.cureSeconds === 28800 && real.chains.juice?.cureSeconds === 7200 && real.chains.timber?.cureSeconds === 14400, `the real chains cure 8 h, 2 h and 4 h (got ${JSON.stringify(real.chains)})`);
 expect(real.moonshine.plain === 80 && real.moonshine.aged === 100, `the real buyer pays $80 and $100 for moonshine (got ${JSON.stringify(real.moonshine)})`);
 expect(real.juice.plain === 18 && real.juice.aged === 23, `the stall trader pays $18 and $23 for juice (got ${JSON.stringify(real.juice)})`);

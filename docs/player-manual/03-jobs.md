@@ -209,7 +209,7 @@ The drops are on the east side (a house near the district road) and four along t
 * **Needs:** the reaper and a vehicle to tow it. Buying a car needs the driving license.
 * **Smaller jobs:** a **vegetable plot** at the farm (plant cabbage seeds, water, harvest; sell cabbage at the market stall for about $4), the **beehives** (honey sells at the market stall from about $8 falling to $4; a hive kit is $120),
   and the **orchard** (take the farmer job at the desk and gather apples and plums; wholesale pays about $5 and $4 and falls as you sell). These are pocket money next to the wheat.
-* **Aged juice:** the orchard has a **barrel** by the juicer. Carry **40 bottles of apple juice** (about 24 kg, so bring a pack), load the barrel, and come back **2 hours later** (the clock keeps running while you are away, even if the server restarts) for **40 aged bottles**. The market stall pays **$23** for an aged bottle against $18 for a fresh one, about **$100 an hour of waiting** on top of selling it fresh.
+* **Aged juice:** the orchard has a **barrel** by the juicer. Bring **40 bottles of apple juice** (about 24 kg: carry them, bring juice crates, or back your car up to the barrel and it takes what you are short from the trunk), load the barrel, and come back **2 hours later** (the clock keeps running while you are away, even if the server restarts) for **40 aged bottles**. The market stall pays **$23** for an aged bottle against $18 for a fresh one, about **$100 an hour of waiting** on top of selling it fresh.
 
 <!-- map:inset:farm-timber -->
 ![Fields, timber yard and the range](../../website/public/docs-images/player-manual/farm-timber.png)
@@ -247,7 +247,7 @@ The drops are on the east side (a house near the district road) and four along t
      "try the wholesale warehouse at the dock". The dock pays a lower, falling price for planks, boards, posts and firewood.
 * **Pay:** about **$400 an hour** carrying softwood by hand. With a truck and hardwood boards, about **$700 to $800 an hour**:
   the timber counter takes about 28 boards an hour at $15, and the rest sell at the wholesale counter beside it for less.
-* **Seasoned planks:** the yard has a **seasoning stack** on the apron. Load **80 planks** (ten 8-plank crates), come back **4 hours later** (it counts real time, offline too) for **80 seasoned planks**. The timber counter pays **$10** for a seasoned plank against $8 and the dock **$8** against $6: about **$40 an hour of waiting** on top of selling them plain.
+* **Seasoned planks:** the yard has a **seasoning stack** on the apron. A batch is **200 planks** (25 eight-plank crates, a truck load): back the truck up to the stack and **Load** takes what you carry first and the rest from the truck, crates and loose planks alike (a locked truck gives nothing). Come back **4 hours later** (it counts real time, offline too) for **200 seasoned planks**; with the truck still backed up, **Collect** puts them straight in it. The timber counter pays **$10** for a seasoned plank against $8 and the dock **$8** against $6: about **$100 an hour of waiting** on top of selling them plain.
 * **Needs:** an axe. Job levels unlock sawing and faster felling (a refusal says what is missing).
 * **Shift board:** at the **island sawmill** a cork **shift board** stands under the roof at the front of the hall, a few steps from the lumberjack desk. **Read the shift board** lists the week's top five workers at the sawmill by the trade XP they earned there, with their trade level. The list empties every Monday at 06:00 UTC.
 

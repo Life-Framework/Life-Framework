@@ -1,8 +1,8 @@
-// red-proof: 2026-12-01 `tools\cli test --no-build --red LF_Test_EveronMoonshineAging`: with the empty-header pack source the overlays never load, so `the moonshine_aged chain loads through the overlay and validates` and the 100 price fail. Restart leg: `wt e2e slice-5716`, the batch set in pass 1 is further along in pass 2. Batch (#5726 follow-up): the run on the old batch of 6 failed the batch assert (RED), with the tuned confs it passes.
+// red-proof: 2026-12-01 `tools\cli test --no-build --red LF_Test_EveronMoonshineAging`: with the empty-header pack source the overlays never load, so `the moonshine_aged chain loads through the overlay and validates` and the 100 price fail. Restart leg: `wt e2e slice-5716`, the batch set in pass 1 is further along in pass 2. Batch (#5726 follow-up): 64 since the barrel loads from a backed-up vehicle; the run on the old batch of 6 failed the batch assert (RED), with the tuned confs it passes.
 //! #5716 (0.5.0 SC-2, D18): moonshine ages 8 real hours in a barrel, and aged moonshine sells about 25% above
 //! unaged at its buyers (the pack leg). The pack chain `moonshine_aged` has one step, `age` at a barrel: it takes
-//! 24 moonshine bottles (about 22 kg, what one player carries; one barrel adds about $37 an hour clean over
-//! selling them plain, #5726) and, 28800 s later with no work, hands back 24 aged bottles. The step is an aging step
+//! 64 moonshine bottles (a car trunk: the barrel loads from a vehicle backed up to it, LF_ChainLoad; one barrel adds
+//! about $100 an hour clean over selling them plain, #5726) and, 28800 s later with no work, hands back 64 aged bottles. The step is an aging step
 //! (#5715): its clock counts server downtime too. The buyer pays $100 for an aged bottle against $80 for a
 //! plain one (+25%). Restart leg (`wt e2e`): pass 1 leaves a batch in the aging barrel of the debug annex; after
 //! the reload the batch is further along than the seconds it had at the save, because the downtime counts.
@@ -16,7 +16,7 @@ class LF_Test_EveronMoonshineAging : LF_Test
 	static const string STEP = "age";
 	static const string E2E_BARREL = "Annex_Chains_Aging_Barrel";
 	static const int EIGHT_HOURS = 28800;
-	static const int BATCH = 24;
+	static const int BATCH = 64;
 	static const int E2E_WORK = 600;
 
 	//------------------------------------------------------------------------------------------------
@@ -88,7 +88,7 @@ class LF_Test_EveronMoonshineAging : LF_Test
 					ctx.True(LF_Utils.SamePrefab(step.m_aInputs[0].m_InputPrefab, MOONSHINE), "the barrel takes plain moonshine");
 					ctx.True(LF_Utils.SamePrefab(step.m_aOutputs[0].m_OutputPrefab, AGED), "the barrel gives aged moonshine");
 					ctx.Equal(step.m_aInputs[0].m_iInputAmount, step.m_aOutputs[0].m_iOutputAmount, "every bottle that goes in comes out aged");
-					ctx.Equal(BATCH, step.m_aInputs[0].m_iInputAmount, "a barrel takes a batch of 24 bottles, worth a trip to the still barn (#5726)");
+					ctx.Equal(BATCH, step.m_aInputs[0].m_iInputAmount, "a barrel takes a batch of 64 bottles, a trunk load worth a trip to the still barn (#5726)");
 				}
 			}
 		}

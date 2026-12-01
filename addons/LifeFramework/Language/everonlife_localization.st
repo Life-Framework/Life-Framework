@@ -3295,6 +3295,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Take the product"
      Comment "Chain station action: take a finished batch out (#417)."
     }
+    CustomStringTableItem "{A0EC364644AC026C}" {
+     Id "LF-Chain_CollectedToVehicle"
+     Target_en_us "Collected. The batch went into the vehicle at the station."
+     Comment "Toast (#5726 follow-up): a finished aging batch was put in the vehicle backed up to the station (what did not fit went to the worker, then the ground)."
+    }
     CustomStringTableItem "{F74726ED732FE939}" {
      Id "LF-Chain_Cure_Left"
      Target_en_us "Ready in about %1 min"
@@ -3314,6 +3319,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Chain_Load"
      Target_en_us "Load the batch"
      Comment "Chain station action: put a batch in (#417)."
+    }
+    CustomStringTableItem "{EC4D2331B740778F}" {
+     Id "LF-Chain_LoadedFromVehicle"
+     Target_en_us "Loaded. %1 of the batch came from the vehicle."
+     Comment "Toast (#5726 follow-up): an aging station topped its batch up from the vehicle backed up to it. %1 = pieces taken from the vehicle."
     }
     CustomStringTableItem "{C4A100000000A017}" {
      Id "LF-Chain_MissingInputs"
