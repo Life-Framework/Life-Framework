@@ -15657,6 +15657,71 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Your {Police} trial ran out and you are off the roster."
      Comment "Toast at the first spawn after a trial ended unpromoted (#1447)."
     }
+    CustomStringTableItem "{021E19421F9DBEAF}" {
+     Id "LF-PoliceTow_Empty"
+     Target_en_us "The truck carries no car."
+     Comment "Toast: unhook with nothing hooked (#5730)."
+    }
+    CustomStringTableItem "{FBC9444A6CCCF466}" {
+     Id "LF-PoliceTow_Hook"
+     Target_en_us "Hook car"
+     Comment "Action row on the police tow truck (#5730): hook the nearest civilian car beside it."
+    }
+    CustomStringTableItem "{C2C38A5FF76AEC65}" {
+     Id "LF-PoliceTow_Hooked"
+     Target_en_us "Car %1 hooked. Drive to the impound lot to drop it."
+     Comment "Toast to the officer: the car is hooked to the tow truck (#5730). %1 is the plate"
+    }
+    CustomStringTableItem "{5880EE749B92C394}" {
+     Id "LF-PoliceTow_InYard"
+     Target_en_us "Drive out of the impound lot before you hook a car."
+     Comment "Toast: tow hook refused, the truck stands in the impound yard (#5730)."
+    }
+    CustomStringTableItem "{8C2F4E6A1D3B5097}" {
+     Id "LF-PoliceTow_Loaded"
+     Target_en_us "The truck already carries a car."
+     Comment "Toast: tow hook refused, the truck already has a hooked car (#5730)."
+    }
+    CustomStringTableItem "{4F63260F88564CD9}" {
+     Id "LF-PoliceTow_NoCar"
+     Target_en_us "No civilian car beside the truck."
+     Comment "Toast: tow hook refused, no owned civilian car within reach of the truck (#5730)."
+    }
+    CustomStringTableItem "{5E1D7A2C9B4F6038}" {
+     Id "LF-PoliceTow_Occupied"
+     Target_en_us "Someone is in that car."
+     Comment "Toast: tow hook refused, somebody sits in the car (#5730)."
+    }
+    CustomStringTableItem "{A144A8C799AA70B5}" {
+     Id "LF-PoliceTow_OnDutyOnly"
+     Target_en_us "Only an on-duty officer can hook a car."
+     Comment "Toast: tow hook refused, the player is not on duty police (#5730)."
+    }
+    CustomStringTableItem "{3FB22DAA3FF08307}" {
+     Id "LF-PoliceTow_PoliceCar"
+     Target_en_us "No towing {police} cars."
+     Comment "Toast: tow hook refused, the nearest car is a police car (#5730)."
+    }
+    CustomStringTableItem "{724E9620B2CE47B4}" {
+     Id "LF-PoliceTow_Stolen"
+     Target_en_us "That car is reported stolen. Return it to its owner."
+     Comment "Toast: tow hook refused, the car is flagged stolen (#5730)."
+    }
+    CustomStringTableItem "{9BF00D5A06796C06}" {
+     Id "LF-PoliceTow_Title"
+     Target_en_us "Tow truck"
+     Comment "Toast title for the police tow truck (#5730)."
+    }
+    CustomStringTableItem "{5997415E4C282F03}" {
+     Id "LF-PoliceTow_Unhook"
+     Target_en_us "Unhook car"
+     Comment "Action row on the police tow truck (#5730): let go of the hooked car."
+    }
+    CustomStringTableItem "{6DF2714AA58FE4D4}" {
+     Id "LF-PoliceTow_Unhooked"
+     Target_en_us "Car %1 unhooked."
+     Comment "Toast to the officer: the tow truck let go of the car (#5730). %1 is the plate"
+    }
     CustomStringTableItem "{4781500A4B2C8282}" {
      Id "LF-Police_Alert_Murder"
      Target_en_us "Crime Alert: a person was killed"
@@ -17116,6 +17181,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Only civilians can hit the reserve depot."
      Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is an officer or a medic."
     }
+    CustomStringTableItem "{B2096E7C15D4A83F}" {
+     Id "LF-Reserve_DoorFirst"
+     Target_en_us "The vault is behind the outer door. Blow the door first."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveVault.c): the inner vault is asked for while the outer door is shut."
+    }
     CustomStringTableItem "{FB673AA46903B7EF}" {
      Id "LF-Reserve_NeedCrew"
      Target_en_us "You need a crew of %1 from your gang here with you."
@@ -17135,6 +17205,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Reserve_NeedRota"
      Target_en_us "Your gang has no valid rota for the depot. Buy the rota papers first."
      Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the gang holds no valid guard rota."
+    }
+    CustomStringTableItem "{7D41A9C03E5B8F26}" {
+     Id "LF-Reserve_NotYet"
+     Target_en_us "The depot's door and vault are not ready to be breached yet."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveVault.c): the run is not in its breach phase, or no run is under way."
     }
     CustomStringTableItem "{6086C41D7800DDC4}" {
      Id "LF-Reserve_RanToday"

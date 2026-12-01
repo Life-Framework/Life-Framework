@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{5A604FCFBA844EA7}Assets/Props/Crime/ArmoredCashBox/Data/ACB_Dark_BCR.edds"
+ NMOMap "{FA19C6912158ACDF}Assets/Props/Crime/ArmoredCashBox/Data/ACB_Dark_NMO.edds"
+}
