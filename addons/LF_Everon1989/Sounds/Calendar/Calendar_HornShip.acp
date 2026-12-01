@@ -173,13 +173,13 @@ AudioClass {
  amplitudes {
   AmplitudeClass {
    id 4115
-   name "Amplitude 15 to 120 m"
+   name "Amplitude 15 to 1100 m"
    version 5
    tl -256 -256
    curve "1/r"
    innerRange 15
-   outerRange 120
-   slopeFactor 9.2
+   outerRange 1100
+   slopeFactor 40
   }
  }
  frequency {

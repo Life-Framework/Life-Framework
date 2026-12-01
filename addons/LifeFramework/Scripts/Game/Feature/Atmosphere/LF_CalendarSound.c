@@ -25,6 +25,9 @@ class LF_CalendarCarrierComponent : ScriptComponent
 	[Attribute("8", UIWidgets.Auto, "Seconds the sample runs; the voice is stopped after this, so a looped event cannot run on")]
 	protected float m_fSeconds;
 
+	[Attribute("120", UIWidgets.Auto, "Metres from the listener within which this carrier is started: the outerRange of its sound project (AudioSystem.PlayEvent returns an invalid handle past it)")]
+	protected float m_fHearMeters;
+
 	//! Carriers alive on this machine (the server has them too, to count them).
 	protected static ref array<LF_CalendarCarrierComponent> s_aAll = {};
 
@@ -64,6 +67,12 @@ class LF_CalendarCarrierComponent : ScriptComponent
 	float Seconds()
 	{
 		return m_fSeconds;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	float HearMeters()
+	{
+		return m_fHearMeters;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -144,9 +153,9 @@ class LF_CalendarSound
 	static const string OP_SERVICE = "calendar_service";
 	static const string OP_SIREN = "calendar_siren";
 	static const string OP_HORN = "calendar_horn";
-	//! Carriers farther than this from the listener are not started: the pack's sound projects end at outerRange 120, and
+	//! A carrier farther than its own HearMeters() from the listener is not started: its sound project ends at outerRange, and
 	//! AudioSystem.PlayEvent returns an invalid handle past it (the 2026-11-24 round 7 warning at 122 m with a 200 m limit).
-	static const float HEAR_M = 120;	// lf-fixed: the Calendar_*.acp outerRange
+	//! The pack sets each carrier's reach to its project's outerRange (bells 700 m, quay horn 1100 m, mine siren 1500 m).
 	static const int STOP_PAD_MS = 500;	// lf-fixed: a little after the sample, so its tail is not cut
 
 	protected static ref set<string> s_aWarned;
@@ -229,7 +238,7 @@ class LF_CalendarSound
 			if (haveListener)
 			{
 				distance = vector.Distance(at, listener);
-				if (distance > HEAR_M)
+				if (distance > carrier.HearMeters())
 					continue;
 			}
 

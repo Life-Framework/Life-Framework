@@ -5,7 +5,8 @@ import { ROOT, arrive, clientBox, newestLog, sessionDir, sessionPaths } from "..
 // Calendar sound carriers (#4565, #4477): the church bell, the Sunday peal, the mine siren and the quay horn each start at
 // their scheduled hour, read from the server's and the client's own logs in a session WITH a sound manager:
 //   node agent-box/session.mjs up --mission island --profile full --sound --clients 1 --wait
-//   node agent-box/session.mjs calendar-sound-proof
+//   node agent-box/session.mjs calendar-sound-proof          (at the carriers, 15 beats)
+//   node agent-box/session.mjs calendar-sound-proof --far     (~500 m from the bells and horn, ~1 km from the siren)
 //   node agent-box/session.mjs down
 // The calendar fires a row once per island day and hour, so each beat moves the clock's date first (`weekday <1-7>`,
 // LF_CalendarHarness) and then the hour (`time`). A beat passes when the server logs
@@ -21,10 +22,15 @@ export function linesWith(text, tag) {
   return String(text).split("\n").filter((l) => l.includes(tag)).map((l) => l.replace(/^.*?(\[LFDebug)/, "$1").trim());
 }
 
+export function playMeters(line) {
+  return Number((String(line).match(/ at ([\d.]+) m:/) || [])[1] ?? NaN);
+}
+
 // A beat's verdict from the lines since its mark: the server ring, the client play, and nothing wrong.
-export function judge({ op, row, project, serverLines, clientLines, expectSilent, expectYield }) {
+// `minM`: the listener stands at least this far from the carrier (the far beats of #4565), so a play line closer than it fails.
+export function judge({ op, row, project, serverLines, clientLines, expectSilent, expectYield, minM }) {
   const ring = serverLines.find((l) => new RegExp(`calendar ${op} rings \\(row ${row}\\): [1-9]\\d* carrier`).test(l)) ?? "";
-  const play = clientLines.find((l) => new RegExp(`play ${op} at [\\d.]+ m: ${project}`).test(l)) ?? "";
+  const play = clientLines.find((l) => new RegExp(`play ${op} at [\\d.]+ m: ${project}`).test(l) && !(minM && playMeters(l) < minM)) ?? "";
   const bad = [...serverLines, ...clientLines].find((l) => /did not start|has no sound project|no carrier answers/.test(l)) ?? "";
   const yields = serverLines.find((l) => new RegExp(`calendar ${op} yields to the Sunday peal`).test(l)) ?? "";
   if (expectSilent) return { ok: !ring && !play && !bad, line: `${ring || "(no ring)"} | ${play || "(no play)"}${bad ? ` | BAD: ${bad}` : ""}` };
@@ -44,8 +50,22 @@ export function selftest() {
   if (loud.ok) f.push("a ring in a silent beat fails");
   const yielded = judge({ op: "calendar_bell", row: "calendar_hour_bell", project: "Calendar_BellHour.acp", serverLines: ["[LFDebug:Calendar] calendar calendar_bell yields to the Sunday peal (row calendar_hour_bell)"], clientLines: [], expectYield: true });
   if (!yielded.ok) f.push("a yield line passes the yield beat");
+  const near = judge({ op: "calendar_bell", row: "calendar_hour_bell", project: "Calendar_BellHour.acp", serverLines: ["[LFDebug:Calendar] calendar calendar_bell rings (row calendar_hour_bell): 1 carrier(s)"], clientLines: ["[LFDebug:Calendar] play calendar_bell at 2.5 m: Calendar_BellHour.acp"], minM: 400 });
+  if (near.ok) f.push("a play at 2.5 m does not pass a 400 m far beat");
+  const far = judge({ op: "calendar_bell", row: "calendar_hour_bell", project: "Calendar_BellHour.acp", serverLines: ["[LFDebug:Calendar] calendar calendar_bell rings (row calendar_hour_bell): 1 carrier(s)"], clientLines: ["[LFDebug:Calendar] play calendar_bell at 496.1 m: Calendar_BellHour.acp"], minM: 400 });
+  if (!far.ok) f.push("a play at 496 m passes a 400 m far beat");
   return f;
 }
+
+// The far beats (#4565): the listener stands a named entity's distance away from each carrier, and the voice must still
+// start (a valid handle), which it could not when the projects ended at outerRange 120. Distances are from the layers:
+// church 4434.5 10735.2, mine 4339.5 10403, quay 4400.5 11100 (tmp scripts measure them; the play line prints the real one).
+const FAR = {
+  bell: { stand: "Fit_saint_philippe_dock_parcel_drops_drop_b35", minM: 450 },
+  peal: { stand: "Fit_saint_philippe_dock_parcel_drops_drop_b35", minM: 450 },
+  horn: { stand: "Fit_saint_philippe_farm_farm_sign", minM: 450 },
+  siren: { stand: "Fit_meaux_speedtrap_speedtrap_barrier", minM: 950 },
+};
 
 async function run(args) {
   if (args.includes("--selftest")) {
@@ -92,6 +112,33 @@ async function run(args) {
   on({ verb: "guide", words: ["close"] });
   const noMgr = linesWith(read(paths.clients[0].logs), "no sound manager").length;
   console.log(`sound manager: ${noMgr ? "MISSING (a 'no sound manager' line already)" : "no 'no sound manager' line so far"}`);
+
+  if (args.includes("--far")) {
+    // Far beats (#4565): the same hours, the listener ~500 m from the church and quay, ~1 km from the mine.
+    const sirenFar = { op: "calendar_siren", row: "calendar_shift_siren", project: "Calendar_SirenShift.acp", minM: FAR.siren.minM };
+    on({ verb: "time", hour: 5.5 }, 15000);
+    on({ verb: "weekday", words: ["1"] }, 15000);
+    on({ verb: "stand", entityName: FAR.siren.stand }, 25000);
+    beat("F1", "mine siren rings at 06:00 ~1 km away", 6.01, sirenFar);
+    on({ verb: "time", hour: 6.5 }, 15000);
+    on({ verb: "weekday", words: ["2"] }, 15000);
+    on({ verb: "stand", entityName: FAR.horn.stand }, 25000);
+    beat("F2", "ship's horn sounds at 07:00 ~500 m away", 7.01, { op: "calendar_horn", row: "calendar_ship_horn", project: "Calendar_HornShip.acp", minM: FAR.horn.minM });
+    on({ verb: "time", hour: 6.5 }, 15000);
+    on({ verb: "weekday", words: ["3"] }, 15000);
+    on({ verb: "stand", entityName: FAR.bell.stand }, 25000);
+    beat("F3", "church bell rings at 07:00 ~500 m away", 7.01, { op: "calendar_bell", row: "calendar_hour_bell", project: "Calendar_BellHour.acp", minM: FAR.bell.minM });
+    on({ verb: "time", hour: 8.5 }, 15000);
+    on({ verb: "weekday", words: ["7"] }, 15000);
+    on({ verb: "stand", entityName: FAR.peal.stand }, 25000);
+    beat("F4", "Sunday 09:00 peal rings ~500 m away", 9.01, { op: "calendar_service", row: "calendar_service", project: "Calendar_BellService.acp", minM: FAR.peal.minM });
+    const farOut = join(ROOT, "tmp");
+    mkdirSync(farOut, { recursive: true });
+    writeFileSync(join(farOut, "calendar-sound-far.json"), JSON.stringify(beats, null, 2));
+    const farFailed = beats.filter((b) => !b.ok);
+    console.log(`SUMMARY calendar-sound-far ${farFailed.length ? "fail" : "ok"} ${beats.length - farFailed.length}/${beats.length} -> tmp/calendar-sound-far.json`);
+    return farFailed.length ? 1 : 0;
+  }
 
   // ---- siren at the mine: 06, 14, 22 (Monday)
   on({ verb: "time", hour: 5.5 }, 15000);

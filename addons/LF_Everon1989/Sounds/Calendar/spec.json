@@ -16,12 +16,13 @@
       "rate": 48000,
       "volume_db": -3,
       "inner_m": 15,
-      "outer_m": 120,
+      "outer_m": 700,
       "seam_ms": 150,
       "takes": 1,
       "prompt_influence": 0.6,
       "prompt": "A large old stone church bell struck three times slowly, deep bronze tone with a long ringing tail fading outdoors. No voices, no music, no birds.",
-      "licence": "ElevenLabs text-to-sound-effects, generated on the project paid plan; commercial use allowed"
+      "licence": "ElevenLabs text-to-sound-effects, generated on the project paid plan; commercial use allowed",
+      "slope": 32
     },
     {
       "id": "bell_service",
@@ -33,12 +34,13 @@
       "rate": 48000,
       "volume_db": -3,
       "inner_m": 15,
-      "outer_m": 120,
+      "outer_m": 700,
       "seam_ms": 150,
       "takes": 1,
       "prompt_influence": 0.6,
       "prompt": "A village church bell peal calling people to Sunday service: a steady swinging rhythm of a heavy bronze bell, then a slow fade of the ringing tail outdoors. No voices, no music.",
-      "licence": "ElevenLabs text-to-sound-effects, generated on the project paid plan; commercial use allowed"
+      "licence": "ElevenLabs text-to-sound-effects, generated on the project paid plan; commercial use allowed",
+      "slope": 32
     },
     {
       "id": "siren_shift",
@@ -50,12 +52,13 @@
       "rate": 48000,
       "volume_db": -3,
       "inner_m": 20,
-      "outer_m": 120,
+      "outer_m": 1500,
       "seam_ms": 150,
       "takes": 1,
       "prompt_influence": 0.6,
       "prompt": "An old factory shift siren, one slow rise and fall of a rotary air-raid style siren heard from far across a town, no voices, no music.",
-      "licence": "ElevenLabs text-to-sound-effects, generated on the project paid plan; commercial use allowed"
+      "licence": "ElevenLabs text-to-sound-effects, generated on the project paid plan; commercial use allowed",
+      "slope": 46
     },
     {
       "id": "horn_ship",
@@ -67,12 +70,13 @@
       "rate": 48000,
       "volume_db": -3,
       "inner_m": 15,
-      "outer_m": 120,
+      "outer_m": 1100,
       "seam_ms": 150,
       "takes": 1,
       "prompt_influence": 0.6,
       "prompt": "A large ship horn at a harbour dock sounding two deep long blasts with a short pause between, heard across the water. No voices, no music.",
-      "licence": "ElevenLabs text-to-sound-effects, generated on the project paid plan; commercial use allowed"
+      "licence": "ElevenLabs text-to-sound-effects, generated on the project paid plan; commercial use allowed",
+      "slope": 40
     }
   ],
   "generations": [

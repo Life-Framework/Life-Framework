@@ -5,6 +5,7 @@ GenericEntity {
    m_sOperationId "calendar_service"
    m_sSoundProject "{87649C882DF328FD}Sounds/Calendar/Calendar_BellService.acp"
    m_fSeconds 15
+   m_fHearMeters 700
   }
  }
 }

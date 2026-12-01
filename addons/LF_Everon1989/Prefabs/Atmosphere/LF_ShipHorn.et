@@ -5,6 +5,7 @@ GenericEntity {
    m_sOperationId "calendar_horn"
    m_sSoundProject "{3E2D165BC907546F}Sounds/Calendar/Calendar_HornShip.acp"
    m_fSeconds 6
+   m_fHearMeters 1100
   }
  }
 }
