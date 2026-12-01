@@ -200,11 +200,15 @@ class LF_ReserveVault
 
 	//------------------------------------------------------------------------------------------------
 	//! Server, from LF_Breach.Arm and LF_Bank.Rob: the player text when breaching \p targetId is
-	//! refused; empty for a target that is not the depot's, or when the phase and the door allow it.
-	static string ArmRefusal(string targetId)
+	//! refused; empty for a target that is not the depot's, or when the phase and the door allow it. The running
+	//! gang (\p gangId) may arm the outer door in PREP too: that charge brings the run to the door (#5900).
+	static string ArmRefusal(string targetId, string gangId = "")
 	{
 		LF_EReserveRole role = RoleOf(targetId);
 		if (role == LF_EReserveRole.NONE || !LF_ReserveJob.IsAuthority())
+			return string.Empty;
+
+		if (LF_ReserveRun.CrewAtDoorInPrep(targetId, gangId, LF_BigJobLock.Now()))
 			return string.Empty;
 
 		string code = Refusal(role, LF_ReserveJob.Phase(LF_BigJobLock.Now()), DoorsOpen());

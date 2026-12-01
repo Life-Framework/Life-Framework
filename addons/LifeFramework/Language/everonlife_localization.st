@@ -17686,6 +17686,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Reserve depot"
      Comment "Notification title (Feature/Crime/LF_ReserveSavePayload.c): a reserve run was cut off by a server restart."
     }
+    CustomStringTableItem "{57C9949C469C5F9D}" {
+     Id "LF-Reserve_StartAction"
+     Target_en_us "Start the reserve job"
+     Comment "Action row on the reserve depot's outer door (Feature/Crime/LF_ReserveRun.c): the gang's crew starts the run."
+    }
+    CustomStringTableItem "{6BF37FBF7E79EF21}" {
+     Id "LF-Reserve_Started"
+     Target_en_us "The job is on. Cut the power if you want the dark, then blow the outer door."
+     Comment "Toast (Feature/Crime/LF_ReserveRun.c): the reserve run started."
+    }
+    CustomStringTableItem "{BEE930184B75AF9A}" {
+     Id "LF-Reserve_Title"
+     Target_en_us "Reserve depot"
+     Comment "Toast title for the reserve run's start and refusals (Feature/Crime/LF_ReserveRun.c)."
+    }
     CustomStringTableItem "{51C3BFFF112B62A7}" {
      Id "LF-ResidentNeed_Chain_Desc"
      Target_en_us "Stock is low. Bring me three apples from the orchards."
