@@ -126,6 +126,18 @@
   its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED. Not yet persisted: a restart frees the day and the run (RV-12).
   The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
 
+### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
+- 🔧 The rota papers. The quartermaster's "Ask about the depot rota ($1,500)" row (`LF_ReserveRotaBuyAction`) shows
+  only at the outpost the pack's `LF_ReserveRotaConfig` names (`north` in `LF_ReserveRota_Everon1989.conf`). The
+  server decides: the outpost's officer refusal, civilians only, a gang, underworld tier 3 (`#LF-OutpostStock_NotKnown`
+  below it), then $1,500 cash (refunded on a short purse). The gang then holds papers for 7 real days (expired from the
+  start of day 8); asking again while they are valid shows them again for nothing (`HELD`). The first papers install
+  the rota check on `LF_ReserveJob`, which then passes its rota gate for that gang only.
+- 🔧 The papers are a paper sheet of UI kit parts (`LF_ReserveRotaSheet`): the guard shifts and the days left, sent by
+  the server over the reader's player controller (`RpcDo_LF_ReserveRota`); the client never reads the shifts from
+  its own config. `GetAll`/`Apply` are RV-12's save seam; papers do not survive a restart yet. RV-9's guards read
+  `LF_ReserveRota.Config().m_aShifts`. Test `LF_Test_ReserveRotaPapers`.
+
 ### `LF_Hospital` — `Feature/Crime/LF_Hospital.c`
 - ✅ The hospital till is not scripted here: the placed action is `LF_RobAction` on the
   till's single `ActionsManagerComponent` (civilian, cooldown and minimum-police gates, cash

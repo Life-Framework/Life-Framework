@@ -17086,6 +17086,61 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "People in {town} have started to trust you"
      Comment "Standing toast: the town tier went up. Words only, never a number."
     }
+    CustomStringTableItem "{140B98C2A5F10B9C}" {
+     Id "LF-ReserveRota_Bought"
+     Target_en_us "You paid %1 for the depot rota. It is good for a week."
+     Comment "Toast after buying the reserve rota papers. %1 = price paid."
+    }
+    CustomStringTableItem "{7CFB5AAE9189A9D8}" {
+     Id "LF-ReserveRota_Buy"
+     Target_en_us "Ask about the depot rota (%1)"
+     Comment "Quartermaster action row: buy (or reread) the reserve depot guard rota. %1 = price."
+    }
+    CustomStringTableItem "{2B507B9D7D90B32B}" {
+     Id "LF-ReserveRota_Held"
+     Target_en_us "Your gang already has this week's rota. Here it is again."
+     Comment "Toast when a gang with valid rota papers asks again; nothing is charged."
+    }
+    CustomStringTableItem "{E1CF61F18FEBDF2A}" {
+     Id "LF-ReserveRota_PaperClose"
+     Target_en_us "Put it away"
+     Comment "Close button on the rota papers sheet."
+    }
+    CustomStringTableItem "{01212C30FD5A93B2}" {
+     Id "LF-ReserveRota_PaperIntro"
+     Target_en_us "A copy of the depot's duty sheet. Don't ask where it came from."
+     Comment "Intro line on the rota papers sheet."
+    }
+    CustomStringTableItem "{D99577B3C7B03FA7}" {
+     Id "LF-ReserveRota_PaperNoShifts"
+     Target_en_us "No shifts are posted this week."
+     Comment "Rota papers line when the server has no shifts configured."
+    }
+    CustomStringTableItem "{13656E9E11A4597C}" {
+     Id "LF-ReserveRota_PaperShifts"
+     Target_en_us "Guard shifts"
+     Comment "Heading above the shift lines on the rota papers."
+    }
+    CustomStringTableItem "{BB59DCFE0FFE77DC}" {
+     Id "LF-ReserveRota_PaperTitle"
+     Target_en_us "Reserve depot: guard rota"
+     Comment "Title of the rota papers sheet."
+    }
+    CustomStringTableItem "{141355582F7E5CE0}" {
+     Id "LF-ReserveRota_PaperValid"
+     Target_en_us "Good for %1 more day(s)."
+     Comment "Rota papers line: whole days the papers stay valid. %1 = days."
+    }
+    CustomStringTableItem "{E468329B6966514B}" {
+     Id "LF-ReserveRota_Shift"
+     Target_en_us "%1 to %2, %3 guards"
+     Comment "One shift line on the rota papers. %1 start time, %2 end time, %3 guard count."
+    }
+    CustomStringTableItem "{F585D358DD3A8909}" {
+     Id "LF-ReserveRota_Title"
+     Target_en_us "Depot rota"
+     Comment "Toast title for the reserve depot rota papers (Feature/Crime/LF_ReserveRota.c)."
+    }
     CustomStringTableItem "{34AA0904B6008C29}" {
      Id "LF-Reserve_CiviliansOnly"
      Target_en_us "Only civilians can hit the reserve depot."
