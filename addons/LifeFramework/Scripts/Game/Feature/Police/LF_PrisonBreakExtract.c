@@ -117,6 +117,7 @@ class LF_PrisonBreakExtract
 		ResetBreak();
 		array<IEntity> places = {};
 		LF_Places.FindAll(PLACE_KIND, places);
+		LF_PrisonBreakCompound.FilterPoints(places);	// the site keeps its own points (#5677)
 		if (places.IsEmpty())
 		{
 			LF_Debug.Error(FEATURE, string.Format("no extraction point is placed (kind %1): the break ends, everyone back in the cell", PLACE_KIND));

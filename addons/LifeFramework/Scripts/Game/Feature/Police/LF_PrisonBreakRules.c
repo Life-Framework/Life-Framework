@@ -74,6 +74,12 @@ class LF_PrisonBreakConfig
 	[Attribute("", UIWidgets.Auto, "Place ids of the extraction points (kind prison-break-extract) this server names; the pack writes them with a name string each (key PrisonBreakPoint_<id>). Core names none")]
 	ref array<string> m_aExtractPointIds;
 
+	[Attribute("", UIWidgets.EditBox, "Breach target id of the prison compound gate the escape phase opens at a compound break (#5677, LF_PrisonBreakCompound). Empty: the zone line is the wall")]
+	string m_sCompoundGateTargetId;
+
+	[Attribute("", UIWidgets.Auto, "Place ids (kind prison-break-extract) that are the compound's own extraction points: a compound break picks only these, a cell break never does (#5677). Empty: every break picks from all points")]
+	ref array<string> m_aCompoundExtractPointIds;
+
 	[Attribute("", UIWidgets.EditBox, "Dialogue id (the registry's) whose recorded lines the getaway driver says at the extraction point: the line voiced for #LF-PrisonBreakExtract_Done when an escapee gets in and for #LF-PrisonBreakExtract_NotEscapee when someone else asks. Empty (core): the point is silent")]
 	string m_sDriverDialogue;
 
@@ -202,6 +208,23 @@ class LF_PrisonBreakConfig
 			{
 				m_aExtractPointIds = new array<string>();
 				m_aExtractPointIds.Copy(ids);
+				changed++;
+			}
+		}
+
+		if (root.IsVariableSetDirectly("m_sCompoundGateTargetId") && root.Get("m_sCompoundGateTargetId", text))
+		{
+			m_sCompoundGateTargetId = text;
+			changed++;
+		}
+
+		if (root.IsVariableSetDirectly("m_aCompoundExtractPointIds"))
+		{
+			array<string> compoundIds = {};
+			if (root.Get("m_aCompoundExtractPointIds", compoundIds))
+			{
+				m_aCompoundExtractPointIds = new array<string>();
+				m_aCompoundExtractPointIds.Copy(compoundIds);
 				changed++;
 			}
 		}
