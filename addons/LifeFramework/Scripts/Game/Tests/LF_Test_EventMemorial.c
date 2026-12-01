@@ -1,4 +1,4 @@
-// red-proof: observed 2026-11-19 with `tools\cli test --no-build --red LF_Test_EventMemorial`: RED-OK (`RedProof()` skips the opening run, so no radio goes quiet and nobody is served or paid). Green with `--only`. The voice step (#3827) is inside the same hook: observed 2026-11-19 with a batched `--red` run (this test and the pack test): RED-OK; the skipped opening asks for no clip.
+// red-proof: the bell fallback (#3464, 2026-12-01) is covered by the pack leg (the anniversary memorial test: its church bell check, RedProof skips the carrier spawns: RED-OK) and the pure `TollsFor` checks here fail to compile on the unfixed code. Earlier: observed 2026-11-19 with `tools\cli test --no-build --red LF_Test_EventMemorial`: RED-OK (`RedProof()` skips the opening run, so no radio goes quiet and nobody is served or paid). Green with `--only`. The voice step (#3827) is inside the same hook: observed 2026-11-19 with a batched `--red` run (this test and the pack test): RED-OK; the skipped opening asks for no clip.
 //! events/memorial (#3806): the memorial rite operation of an event phase. The first run of a phase
 //! run switches off the radios of the configured slots within the ring (and puts back the ones it
 //! switched off), serves each player within the radius once (a standing award per character), and a
@@ -167,6 +167,19 @@ class LF_Test_EventMemorial : LF_Test
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The church bell the rite tolls when no vanilla bell is near (#3464): how many samples make the
+	//! strokes asked, and no calendar bell carrier in reach means none is found (the rite then warns).
+	protected void CheckToll(LF_TestContext ctx, vector site)
+	{
+		ctx.Equal(0, LF_MemorialBells.TollsFor(0), "no strokes, no toll");
+		ctx.Equal(1, LF_MemorialBells.TollsFor(1), "one stroke still plays one sample");
+		ctx.Equal(1, LF_MemorialBells.TollsFor(3), "three strokes are one sample of the calendar bell");
+		ctx.Equal(4, LF_MemorialBells.TollsFor(12), "twelve strokes are four samples");
+		ctx.Equal(5, LF_MemorialBells.TollsFor(13), "a partial sample rounds up");
+		ctx.True(LF_MemorialBells.FindTollCarrier(site, 5) == null, "no calendar bell carrier near the test site: nothing to toll");
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void Run(LF_TestContext ctx)
 	{
 		if (!Replication.IsServer())
@@ -267,6 +280,9 @@ class LF_Test_EventMemorial : LF_Test
 
 		// 6. The speaker's recorded line (#3827): asked for once, with the caption, and the rite is busy for its length.
 		CheckVoice(ctx, site);
+
+		// 7. The church bell (#3464): the strokes asked become samples of the calendar bell.
+		CheckToll(ctx, site);
 
 		operation.RestoreRadios();
 		LF_ExploitGuardsWorldFixture.Despawn(near);

@@ -242,11 +242,59 @@ class LF_CalendarSound
 					continue;
 			}
 
-			if (PlayAt(carrier, at, distance))
+			if (PlayAt(carrier, at, distance, operationId))
 				started++;
 		}
 
 		return started;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The nearest carrier of `operationId` within `radius` of `at`, found by component, or null (#3464:
+	//! the memorial rite rings the church's calendar bell when no vanilla bell component is near).
+	static LF_CalendarCarrierComponent NearestCarrier(string operationId, vector at, float radius)
+	{
+		LF_CalendarCarrierComponent best;
+		float bestDistance = radius + 1;
+		foreach (LF_CalendarCarrierComponent carrier : LF_CalendarCarrierComponent.GetAll())
+		{
+			if (!carrier || carrier.OperationId() != operationId || !carrier.GetOwner())
+				continue;
+
+			float distance = vector.Distance(carrier.GetOwner().GetOrigin(), at);
+			if (distance < bestDistance)
+			{
+				bestDistance = distance;
+				best = carrier;
+			}
+		}
+
+		return best;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! This machine: plays one sample of `carrier` for a rite (the memorial toll), outside the calendar's
+	//! own hour. Logged as `play <label>` so a proof tells a toll from the hour bell.
+	//! \return true when a voice started (false on a dedicated server or out of earshot).
+	static bool PlayToll(LF_CalendarCarrierComponent carrier, string label)
+	{
+		if (!carrier || !carrier.GetOwner() || RplSession.Mode() == RplMode.Dedicated || System.IsConsoleApp())
+			return false;
+
+		vector at = carrier.GetOwner().GetOrigin();
+		float distance;
+		vector listener;
+		if (ListenerPosition(listener))
+		{
+			distance = vector.Distance(at, listener);
+			if (distance > carrier.HearMeters())
+			{
+				LF_Debug.Info(FEATURE, string.Format("%1: carrier is %2 m away, past its %3 m reach; not played here", label, distance.ToString(-1, 1), carrier.HearMeters().ToString(-1, 0)));
+				return false;
+			}
+		}
+
+		return PlayAt(carrier, at, distance, label);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -268,7 +316,7 @@ class LF_CalendarSound
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static bool PlayAt(LF_CalendarCarrierComponent carrier, vector at, float distance)
+	protected static bool PlayAt(LF_CalendarCarrierComponent carrier, vector at, float distance, string label)
 	{
 		if (carrier.SoundProject().IsEmpty() || carrier.SoundEvent().IsEmpty())
 		{
@@ -288,7 +336,7 @@ class LF_CalendarSound
 
 		s_iPlayed++;
 		GetGame().GetCallqueue().CallLater(Stop, carrier.Seconds() * 1000 + STOP_PAD_MS, false, handle);
-		LF_Debug.Info(FEATURE, string.Format("play %1 at %2 m: %3", carrier.OperationId(), distance.ToString(-1, 1), FilePath.StripPath(carrier.SoundProject())));
+		LF_Debug.Info(FEATURE, string.Format("play %1 at %2 m: %3", label, distance.ToString(-1, 1), FilePath.StripPath(carrier.SoundProject())));
 		return true;
 	}
 

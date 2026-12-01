@@ -461,16 +461,24 @@ class LF_EventMemorialOperation : LF_EventOperation
 //! The church bells of the memorial on the clients (#3806). The server announces a position, a search
 //! radius and a number of strokes; each machine that renders takes the nearest vanilla bell
 //! (SCR_BellSoundComponent) inside the radius and rings it by hand, alternating the two vanilla strokes
-//! and ending on the vanilla last stroke, one every 850 ms as the vanilla hour bell does. No bell in
-//! reach: one warning, no sound. Nothing is decided here; a dedicated server never plays.
+//! and ending on the vanilla last stroke, one every 850 ms as the vanilla hour bell does. No vanilla
+//! bell in reach (the island church's bell is a calendar carrier): the nearest calendar bell carrier
+//! (LF_CalendarCarrierComponent answering to calendar_bell, found by component) tolls instead, its own
+//! sample (three strokes) played again for the strokes asked (#3464). Neither in reach: one warning, no
+//! sound. Nothing is decided here; a dedicated server never plays.
 class LF_MemorialBells
 {
 	static const string FEATURE = "Events";
 	static const int STROKE_MS = 850; // lf-fixed: the vanilla hour bell's own stroke interval (SCR_BellSoundComponent.TRIGGER_INTERVAL)
 
 	protected static ref LF_MemorialBells s_Ringing;
+	protected static int s_iTolls;
+
+	//! The calendar bell's sample is three strokes (the pack bell sample is "struck three times slowly").
+	static const int SAMPLE_STROKES = 3; // lf-fixed: strokes in one play of the calendar bell's own sample
 
 	protected EntityID m_BellId = EntityID.INVALID;
+	protected EntityID m_CarrierId = EntityID.INVALID;
 	protected int m_iLeft;
 	protected vector m_vCenter;
 	protected float m_fRadius;
@@ -507,17 +515,105 @@ class LF_MemorialBells
 		IEntity bell = ringer.FindBell();
 		if (!bell)
 		{
-			LF_Debug.Warn(FEATURE, string.Format("memorial bells: no church bell within %1 m of the memorial; silent", searchRadius));
+			RingCarrier(ringer, at, searchRadius, strokes);
 			return;
 		}
 
 		ringer.m_BellId = bell.GetID();
-		if (s_Ringing)
-			GetGame().GetCallqueue().Remove(s_Ringing.Stroke);
-
+		StopRinging();
 		s_Ringing = ringer;
 		GetGame().GetCallqueue().CallLater(s_Ringing.Stroke, STROKE_MS, true);
-		LF_Debug.Info(FEATURE, string.Format("memorial bells: ringing %1 strokes", strokes));
+		LF_Debug.Info(FEATURE, string.Format("memorial bells: ringing %1 strokes of the vanilla bell %2 (%3 m away)", strokes, LF_Utils.GetPrefabName(bell), vector.Distance(bell.GetOrigin(), at).ToString(-1, 1)));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! No vanilla bell: the nearest calendar bell carrier tolls (#3464), or one warning and silence.
+	protected static void RingCarrier(LF_MemorialBells ringer, vector at, float searchRadius, int strokes)
+	{
+		LF_CalendarCarrierComponent carrier = FindTollCarrier(at, searchRadius);
+		if (!carrier)
+		{
+			LF_Debug.Warn(FEATURE, string.Format("memorial bells: no church bell (vanilla or calendar carrier) within %1 m of the memorial; silent", searchRadius));
+			return;
+		}
+
+		ringer.m_CarrierId = carrier.GetOwner().GetID();
+		ringer.m_iLeft = TollsFor(strokes);
+		StopRinging();
+		s_Ringing = ringer;
+		LF_Debug.Info(FEATURE, string.Format("memorial bells: no vanilla bell, tolling the calendar bell %1 m away: %2 samples for %3 strokes", vector.Distance(carrier.GetOwner().GetOrigin(), at).ToString(-1, 1), ringer.m_iLeft, strokes));
+		ringer.Toll();
+		if (s_Ringing == ringer)
+			GetGame().GetCallqueue().CallLater(s_Ringing.Toll, Math.Round(carrier.Seconds() * 1000), true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void StopRinging()
+	{
+		if (!s_Ringing || !GetGame() || !GetGame().GetCallqueue())
+			return;
+
+		GetGame().GetCallqueue().Remove(s_Ringing.Stroke);
+		GetGame().GetCallqueue().Remove(s_Ringing.Toll);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The calendar bell carrier the rite tolls: the nearest calendar_bell carrier inside the radius, or null.
+	static LF_CalendarCarrierComponent FindTollCarrier(vector at, float searchRadius)
+	{
+		return LF_CalendarSound.NearestCarrier(LF_CalendarSound.OP_BELL, at, searchRadius);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! How many plays of the calendar bell's sample make `strokes` strokes (rounded up); 0 for none.
+	static int TollsFor(int strokes)
+	{
+		if (strokes <= 0)
+			return 0;
+
+		return (strokes + SAMPLE_STROKES - 1) / SAMPLE_STROKES;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One toll: the carrier's own sample, once. Ends the ringing after the last.
+	void Toll()
+	{
+		IEntity owner;
+		if (GetGame() && GetGame().GetWorld())
+			owner = GetGame().GetWorld().FindEntityByID(m_CarrierId);
+
+		LF_CalendarCarrierComponent carrier;
+		if (owner)
+			carrier = LF_CalendarCarrierComponent.Cast(owner.FindComponent(LF_CalendarCarrierComponent));
+
+		if (carrier)
+		{
+			if (LF_CalendarSound.PlayToll(carrier, "memorial_toll"))
+			{
+				s_iTolls++;
+				LF_Debug.Info(FEATURE, string.Format("memorial bells: toll %1 rung, %2 to go", s_iTolls, m_iLeft - 1));
+			}
+		}
+		else
+		{
+			LF_Debug.Warn(FEATURE, "memorial bells: the calendar bell is gone; the toll stops");
+			m_iLeft = 1;
+		}
+
+		m_iLeft--;
+		if (m_iLeft <= 0)
+		{
+			GetGame().GetCallqueue().Remove(Toll);
+			if (s_Ringing == this)
+				s_Ringing = null;
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Tolls sounded on this machine this world (a proof reads it).
+	static int TollCount()
+	{
+		return s_iTolls;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -589,10 +685,9 @@ class LF_MemorialBells
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
-		if (s_Ringing && GetGame() && GetGame().GetCallqueue())
-			GetGame().GetCallqueue().Remove(s_Ringing.Stroke);
-
+		StopRinging();
 		s_Ringing = null;
+		s_iTolls = 0;
 	}
 }
 
@@ -652,7 +747,12 @@ class LF_MemorialVoice
 		AudioHandle handle = AudioSystem.PlayEvent(project, soundEvent, mat);
 		if (handle == AudioHandle.Invalid)
 		{
-			LF_Debug.Warn(FEATURE, string.Format("memorial voice %1 did not start (out of earshot here, or %2 failed to load)", soundEvent, project));
+			// A machine started without sound (a session with no --sound) refuses every clip: say that, not "out of earshot" (#3464 replay).
+			if (!SCR_SoundManagerModule.GetInstance(GetGame().GetWorld()))
+				LF_Debug.Warn(FEATURE, string.Format("memorial voice %1 did not start: this machine has no sound manager (a client started without sound)", soundEvent));
+			else
+				LF_Debug.Warn(FEATURE, string.Format("memorial voice %1 did not start (out of earshot here, or %2 failed to load)", soundEvent, project));
+
 			return;
 		}
 
