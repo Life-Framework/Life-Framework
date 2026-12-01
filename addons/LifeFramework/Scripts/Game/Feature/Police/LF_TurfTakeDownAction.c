@@ -87,6 +87,9 @@ class LF_TurfTakeDownAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
+		if (LF_Systems.Refuses("Police", "LF_TurfTakeDownAction"))
+			return;
+
 		if (!Replication.IsServer() || !pOwnerEntity || !pUserEntity)
 			return;
 
