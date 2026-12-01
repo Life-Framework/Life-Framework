@@ -10,6 +10,9 @@ class LF_RankFleetRow
 	[Attribute("", UIWidgets.ResourcePickerThumbnail, "The vehicle prefab the rank draws from the car pool", params: "et")]
 	ResourceName m_sPrefab;
 
+	[Attribute("0", UIWidgets.CheckBox, "An extra car at this rank: it joins the board beside the rank's own car and is open from this rank up (the tow truck, #5729). An extra row never replaces the rank's own row")]
+	bool m_bExtra;
+
 	//------------------------------------------------------------------------------------------------
 	static LF_RankFleetRow Create(string rankId, ResourceName prefab)
 	{
@@ -80,11 +83,27 @@ class LF_RankFleet
 
 		foreach (LF_RankFleetRow row : Rows())
 		{
-			if (row.m_sRankId == rankId)
+			if (row.m_sRankId == rankId && !row.m_bExtra)
 				return row.m_sPrefab;
 		}
 
 		return ResourceName.Empty;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The extra cars (rows marked `m_bExtra`) the rank at ladder index `rank` adds to the board, in table order.
+	static void ExtraCarsFor(int rank, notnull array<ResourceName> cars)
+	{
+		cars.Clear();
+		string rankId = RankId(rank);
+		if (rankId.IsEmpty())
+			return;
+
+		foreach (LF_RankFleetRow row : Rows())
+		{
+			if (row.m_sRankId == rankId && row.m_bExtra)
+				cars.Insert(row.m_sPrefab);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -203,7 +222,8 @@ class LF_RankFleet
 	{
 		foreach (int i, LF_RankFleetRow existing : rows)
 		{
-			if (existing.m_sRankId == row.m_sRankId)
+			// An extra row replaces only the same extra car at the rank; an own row only the rank's own row.
+			if (existing.m_sRankId == row.m_sRankId && existing.m_bExtra == row.m_bExtra && (!row.m_bExtra || LF_Utils.SamePrefab(existing.m_sPrefab, row.m_sPrefab)))
 			{
 				rows[i] = row;
 				return;
