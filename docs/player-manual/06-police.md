@@ -17,12 +17,12 @@ of pay and rank time, and time away from the game or standing idle does not coun
 | Rank | Pay per hour | Bonus cap per hour | Fine limit | On duty to rise |
 |---|---|---|---|---|
 | Cadet | $350 | $100 | $500 | 1 hour |
-| Patrol | $375 | $100 | $1,000 | 2 hours |
-| Senior Patrol | $400 | $100 | $2,500 | 4 hours |
-| Sergeant | $425 | $95 | $4,000 | 8 hours |
-| Lieutenant | $450 | $70 | $5,000 | top |
+| Patrol | $375 | $75 | $1,000 | 2 hours |
+| Senior Patrol | $400 | $50 | $2,500 | 4 hours |
+| Sergeant | $410 | $40 | $4,000 | 8 hours |
+| Lieutenant | $425 | $25 | $5,000 | top |
 
-**Bonus:** a call closed as resolved (fine the suspect at the scene, or radio it from the car) earns **$15**, a suspect booked at the desk **$10**, a stolen car recovered to its owner **$20** (not your own car), and a prisoner driven to the Correctional Center gate after you signed the transfer log **$25**. The bonus stops at your rank's cap each hour and is paid with your shift when you clock out. It survives a server restart. Fines go to the town, never to you.
+**Bonus:** a call closed as resolved (fine the suspect at the scene, or radio it from the car) earns **$15**, a suspect booked at the desk **$10**, a stolen car recovered to its owner **$20** (not your own car), and a prisoner driven to the Correctional Center gate after you signed the transfer log **$25**. The bonus stops at your rank's cap each hour (so shift plus bonus is at most $450 an hour at every rank) and is paid with your shift when you clock out. It survives a server restart. Fines go to the town, never to you.
 
 A higher rank also promotes: at the **armory**, an officer above the new rank can promote you. Higher ranks draw bigger weapons (the M16A2, then the AKS-74U).
 

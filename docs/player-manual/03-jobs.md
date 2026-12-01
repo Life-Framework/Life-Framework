@@ -18,7 +18,7 @@ hours vary with how far you walk, drive and wait.
 | [Fuel haul](#fuel-haul) | ❌ no depot on the island | about $450 planned | |
 | [Mining](#mining) | ✅ iron at Coalman's Brow and Highstone, coal at East Rise | about **$450** on the brow, **$460 to $520** with the east smelter or the coal | a pickaxe ($150) |
 | [Export orders](#export-orders) | ✅ yes, at the dock | about **$700** | Delivery level 10 |
-| [Police](06-police.md) | ✅ yes | **$350 to $450**, at most **$520** with the bonus | sign up at the station |
+| [Police](06-police.md) | ✅ yes | **$350 to $425**, at most **$450** with the bonus | sign up at the station |
 | [Medic](08-medic.md) | ✅ yes | **$480 to $560**, at most **$600** with the bonus | none |
 
 ## Where the job sites are

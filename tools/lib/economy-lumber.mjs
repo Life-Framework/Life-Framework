@@ -33,7 +33,7 @@ export const LADDER = {
   policeCeiling: 520,
   medicCeiling: 600,
   bonusCaps: {
-    police: { patrol: 100, senior: 100, senior_patrol: 100, sergeant: 95, lieutenant: 70 },
+    police: { patrol: 100, senior: 75, senior_patrol: 50, sergeant: 40, lieutenant: 25 },
     medic: { orderly: 40, emt: 50, paramedic: 50, doctor: 40 },
   },
 };
