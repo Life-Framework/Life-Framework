@@ -268,6 +268,9 @@ class LF_ReserveJob
 						ranks.Insert(account.GetPoliceRank());
 				}
 			}
+
+			// Harness stand-in officers (LF_HARNESS builds only; none on a live server).
+			LF_ReserveStandIns.PoliceRanks(ranks);
 		}
 
 		return PoliceWeight(ranks, DoubleRankIndex());
@@ -351,6 +354,8 @@ class LF_ReserveJob
 		s_iCrewSize = crewCount;
 		s_iLastRunDay = Today();
 		LF_Debug.Info(FEATURE, string.Format("reserve run started by %1 for gang %2 (crew %3, police weight %4); day %5 is used; phase PREP", holderKey, gangId, crewCount, policeWeight, s_iLastRunDay));
+		// The world watches the run from here: the crew, the boxes, the clock (#5900).
+		LF_ReserveRun.OnStarted(now);
 		return true;
 	}
 
@@ -402,7 +407,24 @@ class LF_ReserveJob
 			crewCount = LF_HeistRun.SameOrgCount(gangId, others);
 		}
 
-		return TryStart(holder, gangId, crewCount, PoliceWeightNow(), now, code);
+		// The crew the run watches (#5900): the starter and the members of their gang beside them.
+		array<string> crewUids = {};
+		foreach (LF_CrewRobMember member : crew)
+		{
+			if (member && !gangId.IsEmpty() && LF_OrgWarKills.OrgIdOfUid(member.m_sUid) == gangId)
+				crewUids.Insert(member.m_sUid);
+		}
+
+		// Harness stand-ins (LF_HARNESS builds only; none on a live server) count as members of the gang they joined.
+		array<EntityID> standIns = {};
+		if (!gangId.IsEmpty())
+			crewCount += LF_ReserveStandIns.CrewNear(gangId, starter.GetOrigin(), LF_CrewRob.JOIN_RADIUS, standIns);
+
+		if (!TryStart(holder, gangId, crewCount, PoliceWeightNow(), now, code))
+			return false;
+
+		LF_ReserveRun.SetCrew(crewUids, standIns);
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -530,6 +552,7 @@ class LF_ReserveJob
 	{
 		// The depot alarm and its timer end with the run (RV-10).
 		LF_ReserveAlarm.OnRunEnded();
+		LF_ReserveRun.OnCleared();
 		s_ePhase = LF_EReservePhase.NONE;
 		s_sHolder = string.Empty;
 		s_sGangId = string.Empty;

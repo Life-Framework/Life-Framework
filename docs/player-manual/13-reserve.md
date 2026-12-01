@@ -6,17 +6,13 @@ for the crew, and for the officers who answer the alarm. For the smaller jobs se
 
 ## What is on the island today
 
-The rules, the rota papers, the alarm, the substation cut, the cash boxes and the *Courier* story are live. **The depot
-itself is not on the island yet**: no door, vault or guard post stands in the world, and no switch cuts the substation.
-The pack's depot is still being fitted. A crew cannot finish a run today.
-
-| Live (the rules) | Not yet |
-|---|---|
-| The start rules, the rota papers, the alarm and its timer, the substation cut, the cash boxes, the guard shifts, the *Courier*, restart safety | The depot's walls and vault in the world, the substation switch, the money pack numbers for the run |
+The rules, the rota papers, the alarm, the substation cut, the cash boxes and the *Courier* story are live, and the depot's
+vault and substation switch stand on the island. The vault is restocked with four cash boxes each real day.
 
 ## Who can start a run
 
-All of this must be true. The game tells you which one is missing.
+At the depot's **outer door**, the crew leader uses **Start the reserve job**. All of this must be true; the game tells
+you which one is missing.
 
 | Rule | Value |
 |---|---|
@@ -61,15 +57,21 @@ A run walks four phases, in order: **prep**, **breach**, **carry**, **escape**.
 1. **Prep.** Cut the **substation**. This works only in prep, once per run. The depot floodlights go dark and the alarm is
    delayed by **60 seconds**: the door or a stunned guard still raises it, but the officers' call and the timer start a
    minute later.
-2. **Breach.** Arm the charge on the **outer door** (25 seconds to blow). Only then can the **inner vault** be drilled
+2. **Breach.** Arm the charge on the **outer door** (25 seconds to blow): your crew's charge ends prep and starts the
+   breach. Only then can the **inner vault** be drilled
    (90 seconds). Both refuse outside the breach phase: "The depot's door and vault are not ready to be breached yet", and
    "The vault is behind the outer door. Blow the door first."
 3. **Carry.** The vault holds **four armored cash boxes**. A box is a **two-handed shoulder load**, so you cannot hold a
-   weapon with it: drawing one drops the box. Load the box into the trunk of your getaway truck.
-4. **Escape.** Drive the boxes away from the depot. Set a box down on the ground and **Open the cash box**: it pays
+   weapon with it: drawing one drops the box. Load the box into the trunk of your getaway truck. With all four loaded
+   the run moves on to the escape.
+4. **Escape.** Drive the boxes away from the depot: once no box is left within **300 m** of the outer door, the crew
+   got away. Set a box down on the ground and **Open the cash box**: it pays
    **$10,000 in marked notes**, once, and the box is gone. It will not open while you carry it or while it is in a trunk
    ("Set the box down first"), nor within **300 m** of the vault ("Too close to the depot. Get it somewhere safe first."). Marked
    notes are washed at the laundering station at the usual rate.
+
+A run that does not get away ends **failed**: the whole crew is down, cuffed, jailed or gone, or **40 minutes** pass
+before the boxes leave. A failed run's boxes go back to the vault, wherever they are, logging off included.
 
 ## The alarm
 

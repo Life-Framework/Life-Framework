@@ -147,6 +147,8 @@ class LF_ReserveCashBox
 		s_iPaid = s_iPaid + paid;
 		LF_Debug.Info(LF_ReserveJob.FEATURE, string.Format("cash box opened by %1: %2 marked notes of %3", uid, paid, cash));
 		LF_EventBus.Publish(LF_OnHeistLoot.Create(uid, LF_ReserveJob.JOB_KEY, LOOT_KIND, paid, ""));
+		// A box opened away from the depot during its run counts as got away (#5900).
+		LF_ReserveRun.OnBoxOpened(component.GetRunDay());
 		SCR_EntityHelper.DeleteEntityAndChildren(box);
 		return LF_EReserveBoxRefusal.NONE;
 	}
@@ -246,6 +248,22 @@ class LF_ReserveCashBox
 		}
 
 		return boxes.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: every live box of the run of \p day (on the ground, carried, in a vehicle).
+	static void LiveBoxesOfRun(int day, notnull array<IEntity> outBoxes)
+	{
+		if (day == 0 || !s_aLive || !GetGame() || !GetGame().GetWorld())
+			return;
+
+		foreach (EntityID id : s_aLive)
+		{
+			IEntity item = GetGame().GetWorld().FindEntityByID(id);
+			LF_ReserveCashBoxComponent box = BoxOf(item);
+			if (box && box.GetRunDay() == day)
+				outBoxes.Insert(item);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------

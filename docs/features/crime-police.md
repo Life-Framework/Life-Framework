@@ -122,9 +122,36 @@
 - 🔧 A started run holds the big-job lock (key `reserve`) and walks PREP, BREACH, CARRY, ESCAPE, one phase per server
   event (`Advance`: AT_DOOR, VAULT_OPEN, BOXES_LOADED, ESCAPED); an event off the server or out of order changes
   nothing and logs why. Every outcome (`End` ESCAPED, FAILED, ABANDONED) releases the lock and starts the cooldown;
-  a lock that expires under the run drops the run. No phase timeout yet: a crew that walks away holds the lock until
-  its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED.
-  The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
+  a lock that expires under the run drops the run. Test `LF_Test_ReserveJobGate`.
+- 🔧 **The run is played from the world** (`Feature/Crime/LF_ReserveRun.c`, #5900). The depot's outer door carries
+  "Start the reserve job" (`LF_ReserveStartAction`, `#LF-Reserve_StartAction`): the server counts the crew and the
+  police itself (`RequestStart`) and either starts the run (`#LF-Reserve_Started`) or says the refusal. The running
+  gang's charge on the outer door in PREP is allowed and, once set, is the crew at the door (`AT_DOOR`, PREP to
+  BREACH; `LF_Breach.Arm` after the charge is taken); another gang's charge is refused as before. The vault opening
+  moves on to CARRY. Each box the running gang loads into a vehicle (`LF_VehicleLoad.ServerLoad`) is counted; the
+  pack's box count in the run's vehicles is `BOXES_LOADED` (ESCAPE). A server tick every 2 s then ends the run:
+  ESCAPED when no taken box of the run is inside the escape radius of the outer door (`m_fEscapeRadius`, 300 m;
+  boxes carried, in a car or opened away count) — the end pays nothing, the boxes carry the money; FAILED at the
+  timeout (`m_iRunTimeoutSeconds`, 2400 s, under the lock's 45 min net) or when the whole crew is out (dead or
+  downed, restrained, in custody, logged off) with one of them caught; ABANDONED when the whole crew logged off. A
+  run that does not escape gives its boxes back like a restart-cut run (`LF_ReserveSavePayload.TakeBackRun`: stored
+  inventories stripped, live boxes deleted). The reserve vault's bank police minimum is 0 in the pack
+  (`LF_SafeTypes_Everon1989.conf`): the run's own police weight (3 at the start) is its police gate. Tests
+  `LF_Test_ReserveRunLifecycle`, `LF_Test_ReserveRunEnds`; proof `agent-box/proofs/reserve-run.mjs`.
+- 🔧 Harness actors (`Feature/Crime/LF_ReserveStandIns.c`, #5900): `addactors crew <n>` / `police <n> [rank]` /
+  `truck` / `truckaway <m>` / `clear` spawn stand-in robbers of the asker's gang, stand-in officers on duty and the
+  getaway truck (the core M923A1 transport), in a `LF_HARNESS` build only behind the dev gate. `LF_ReserveJob` counts them in the crew and the
+  police weight; nothing else sees them. `truckhere` sets the truck beside the asker (the drive to the safe place) and
+  `unbox` takes one cash box out of its trunk, the asker in reach, and sets it down at their feet (the inventory screen),
+  so `reserve-run --strict` also proves the money: the box opens at the still barn for $10,000 marked and the notes
+  wash there (beats `box-opened`, `box-laundered`; #5900 follow-up).
+- 🔧 Restart with the boxes in hands and a trunk (#5900 follow-up): the `wt e2e` pair
+  `LF_Test_ZzzReserveBoxCarriedRestart` / `LF_Test_AaReserveBoxCarriedRestart` (`persist/reserve-box-carried-restart`).
+  Two people hold a box each and an owned truck on the street holds two at the shutdown save, one of an earlier run and
+  one of the run live then in each place. After the restart the kept box is back in the hands and in the collected
+  truck exactly once, with its run; the cut run's boxes are nowhere, and no box came back as a world-save copy. The
+  truck goes through the shutdown save's own cargo capture; the hands' snapshots are taken by the test (the shutdown
+  save captures connected players only), so a real player holding a box through a restart stays a manual check.
 - 🔧 Save section `reserve` (`LF_ReserveSavePayload.c`, #5708, RV-12): every gang's rota papers (unix-second
   expiry, so 7 days stay 7 real days), the UTC day of the last run (the day stays used across a restart) and the run
   in progress. A run never survives a restart: one saved in progress ends FAILED on load. A cash box (the core
