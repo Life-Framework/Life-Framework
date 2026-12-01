@@ -109,6 +109,8 @@ class LF_ReserveJob
 	protected static string s_sHolder;
 	protected static string s_sGangId;
 	protected static int s_iPhaseSince;
+	//! How many robbers the run started with: the public count the Courier prints, never who.
+	protected static int s_iCrewSize;
 	//! The UTC day (yyyymmdd) of the last run started, 0 for none.
 	protected static int s_iLastRunDay;
 	protected static ref LF_ReserveJobRotaCheck s_RotaCheck;
@@ -126,6 +128,7 @@ class LF_ReserveJob
 		s_sHolder = string.Empty;
 		s_sGangId = string.Empty;
 		s_iPhaseSince = 0;
+		s_iCrewSize = 0;
 		s_iLastRunDay = 0;
 		s_RotaCheck = null;
 		s_iDayOverride = -1;
@@ -333,6 +336,7 @@ class LF_ReserveJob
 		s_sHolder = holderKey;
 		s_sGangId = gangId;
 		s_iPhaseSince = now;
+		s_iCrewSize = crewCount;
 		s_iLastRunDay = Today();
 		LF_Debug.Info(FEATURE, string.Format("reserve run started by %1 for gang %2 (crew %3, police weight %4); day %5 is used; phase PREP", holderKey, gangId, crewCount, policeWeight, s_iLastRunDay));
 		return true;
@@ -503,6 +507,8 @@ class LF_ReserveJob
 
 		LF_Debug.Info(FEATURE, string.Format("reserve run of %1 (gang %2) ended %3 in phase %4", s_sHolder, s_sGangId, outName, typename.EnumToString(LF_EReservePhase, s_ePhase)));
 		LF_BigJobLock.Finish(JOB_KEY, now);
+		// The public fact of the run (RV-13): its outcome and crew count, no gang and no player.
+		LF_EventBus.Publish(LF_OnReserveRunEnded.Create(outcome, s_iCrewSize));
 		Clear();
 		return true;
 	}
@@ -516,6 +522,7 @@ class LF_ReserveJob
 		s_sHolder = string.Empty;
 		s_sGangId = string.Empty;
 		s_iPhaseSince = 0;
+		s_iCrewSize = 0;
 	}
 
 	//------------------------------------------------------------------------------------------------

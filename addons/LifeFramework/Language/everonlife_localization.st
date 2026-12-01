@@ -12517,6 +12517,71 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "A resident"
      Comment "Courier: stands in for a name that is not known."
     }
+    CustomStringTableItem "{A85489A0EF288609}" {
+     Id "LF-NewspaperReserve_Count_1"
+     Target_en_us "one"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{5FA6381D73E96FE4}" {
+     Id "LF-NewspaperReserve_Count_2"
+     Target_en_us "two"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{5CE24A60CD6D6B8E}" {
+     Id "LF-NewspaperReserve_Count_3"
+     Target_en_us "three"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{1B56BE331BC072E6}" {
+     Id "LF-NewspaperReserve_Count_4"
+     Target_en_us "four"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{A46625E62625314A}" {
+     Id "LF-NewspaperReserve_Count_5"
+     Target_en_us "five"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{784ABB1D30E6F90E}" {
+     Id "LF-NewspaperReserve_Count_6"
+     Target_en_us "six"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{2B281EE86D112A38}" {
+     Id "LF-NewspaperReserve_Count_7"
+     Target_en_us "seven"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{0505F473D4FBBF00}" {
+     Id "LF-NewspaperReserve_Count_8"
+     Target_en_us "eight"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{7DDF71DBD63A1407}" {
+     Id "LF-NewspaperReserve_Count_9"
+     Target_en_us "nine"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{0BA6D7B87D60D1EB}" {
+     Id "LF-NewspaperReserve_HitHeadline"
+     Target_en_us "Reserve depot hit; {police} seek %1"
+     Comment "Courier headline (RV-13): the reserve run escaped. %1 the crew size as a word (Count keys). Never names a robber."
+    }
+    CustomStringTableItem "{305BBD4AC8A0C32B}" {
+     Id "LF-NewspaperReserve_HitLine"
+     Target_en_us "The reserve depot was robbed in the night. {Police} are looking for a crew of %1."
+     Comment "Courier line (RV-13) under the hit headline. %1 the crew size as a word."
+    }
+    CustomStringTableItem "{B926ACE2335C8819}" {
+     Id "LF-NewspaperReserve_TakenHeadline"
+     Target_en_us "Robbers taken at the reserve depot"
+     Comment "Courier headline (RV-13): the reserve crew was stopped."
+    }
+    CustomStringTableItem "{E73248C69C3AFE86}" {
+     Id "LF-NewspaperReserve_TakenLine"
+     Target_en_us "{Police} stopped a crew of %1 at the reserve depot."
+     Comment "Courier line (RV-13) under the taken headline. %1 the crew size as a word."
+    }
     CustomStringTableItem "{60ED2D502AEE4A5F}" {
      Id "LF-Newspaper_BoardsBody"
      Target_en_us "The notice boards carry the latest notices, job offers and prices. Read them before you head out."

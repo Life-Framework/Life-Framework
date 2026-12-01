@@ -188,6 +188,16 @@
   charge burns the `reserve_door` row's `m_fFuseSeconds` (pack 25 s; core falls back to 20 s with no row). The pack row
   also limits the door to a charge. Server only; nothing to replicate or save. Test `LF_Test_ReserveVaultBreach`.
 
+### `LF_NewspaperEditionReserve` — `Feature/Signs/LF_NewspaperEditionReserve.c` (#5709, 0.5.0 RV-13, D14)
+- 🔧 The Courier prints the reserve story. `LF_ReserveJob.End` publishes `LF_OnReserveRunEnded` (outcome and the
+  crew count the run started with; no gang, no player). `LF_NewspaperEditionReserve` logs an escaped or failed run
+  (a called-off or expired run is no news) and queues a fresh page; `LF_NewspaperEdition.BuildPage` puts the week's
+  newest reserve story first, pushing the last story off a full sheet. Escaped: "Reserve depot hit; police seek
+  four" (crew as a word, one to nine, else digits). Failed: "Robbers taken at the reserve depot". Strings
+  `LF-NewspaperReserve_*`. Public facts only: nothing in the event or the page can name a robber. The log is the
+  week's runs in memory; a restart forgets it (the edition's save section does not keep it). Test
+  `LF_Test_NewspaperReserveStory`.
+
 ### `LF_Hospital` — `Feature/Crime/LF_Hospital.c`
 - ✅ The hospital till is not scripted here: the placed action is `LF_RobAction` on the
   till's single `ActionsManagerComponent` (civilian, cooldown and minimum-police gates, cash
