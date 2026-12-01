@@ -3,6 +3,6 @@ GenericEntity Fit_prison_visit_visit_phone : "{4F1C7A2D9B3E8056}Prefabs/Comms/LF
  angleY -52
 }
 GenericEntity Fit_prison_visit_visit_lamp_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7450.305 10.4 6737.975
+ coords 7451.25 10.4 6737.236
  angleY 38
 }
