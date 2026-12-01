@@ -297,6 +297,19 @@
   (`LF_Test_CustodyTier`). Saved as the `custody` section (`LF_CustodySavePayload`, `LF_Test_CustodySaveSection`);
   a save without it reads every prisoner as the cell. The sentence's time left stays in the jail payload.
 
+### `LF_PrisonTransfer` — `Feature/Police/LF_PrisonTransfer*.c`
+- 🔧 (2026-12-01, #5657, merged, in-dev) **The transfer log and the van run to the compound gate (D10).** An on-duty
+  officer picks "Transfer log" at the station duty desk (`LF_PrisonTransferLogAction`) and signs for a prisoner
+  awaiting a transfer (the one paperwork screen, UI kit parts; `RpcAsk_LF_TransferLog` / `RpcAsk_LF_TransferSign`, the
+  server re-checks the desk, the duty and the prisoner). The run is `SIGNED`, then `IN_VEHICLE` once the prisoner sits
+  in a vehicle seat (they climb in; the escort grab is for suspects), and completes when the seated prisoner is inside the `prison` place
+  (`LF_PrisonZone`): `LF_Custody.StartTransfer` moves the clock to the prison term. During a run the jail does not
+  pull the prisoner back or call them an escapee, and the 5-minute window is held. At the compound a `PRISON` prisoner is held by
+  the zone, not pulled back to the station cell. The run is abandoned when the officer is off duty, offline or more
+  than 30 m away for 15 s, the prisoner leaves custody, is out of a vehicle for 5 minutes, or the run passes
+  20 minutes: the prisoner is back under the cell rule. Runs are session state, not saved. Test:
+  `LF_Test_PrisonTransferRun`.
+
 ### `LF_Jail` — `Feature/Police/LF_Jail.c`
 - ✅ Placed cell and timed sentence (verified 2026-10-11). `GetJailPosition()`
   reads the cell origin. Sentence length is wanted level times the config
