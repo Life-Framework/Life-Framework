@@ -4,6 +4,11 @@ The biggest job on the island: a crew of four buys a week's guard rota at the no
 outer door and the vault, and carries four armored cash boxes out to a truck, against every officer on duty. This page is
 for the crew, and for the officers who answer the alarm. For the smaller jobs see [Crime](07-crime.md).
 
+## What is on the island today
+
+The rules, the rota papers, the alarm, the substation cut, the cash boxes and the *Courier* story are live, and the depot's
+vault and substation switch stand on the island. The vault is restocked with four cash boxes each real day.
+
 ## Who can start a run
 
 At the depot's **outer door**, the crew leader uses **Start the reserve job**. All of this must be true; the game tells

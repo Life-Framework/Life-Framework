@@ -7,13 +7,9 @@ For arrests, fines and bail see [Police](06-police.md); for breaking a crew memb
 
 ## What is on the island today
 
-The rules below are live. **The compound itself is not on the island yet**: the gate, the cells, the work buildings and the
-visitor phone room are still being built, and the Correctional Center has no place on the map. Until it is placed, a long
-sentence behaves as the cell rule at the end of this page says, and a transfer van has no gate to drive to.
-
-| Live (the rules) | Not yet |
-|---|---|
-| The cell or compound rule, the transfer log and van run, the property bag and coverall, the work stations, the Restricted zone, restart safety | The compound buildings, the commissary hatch and tokens, the visitor phone call, the transport bonus for officers |
+The rules and the compound are live: the gate with the property counter, the cell block, the work hall with the commissary
+hatch, the visitor phone room and the transfer van bay all stand on the island, and the compound is a **Restricted** area on
+the map.
 
 ## Cell or compound
 
@@ -34,7 +30,8 @@ At the compound the sentence is capped at **30 minutes of online time**.
 2. The log lists the prisoners waiting for a transfer. **Sign** for one.
 3. The prisoner climbs into a seat of your vehicle. They get in on their own; the escort grab is for suspects.
 4. Drive to the Correctional Center gate. When the seated prisoner is inside the compound the run is complete
-   and their compound term starts.
+   and their compound term starts. A finished run pays you a **$25** duty bonus, paid at clock-out and held down by your
+   rank's hourly bonus cap like every police bonus.
 
 A run is dropped, and the prisoner is back under the cell rule above, when:
 
@@ -72,6 +69,15 @@ station and hold still for **8 seconds**.
 
 The warden says "Behave and you're out by supper". The cook says a kitchen shift takes a minute off the term.
 
+## Tokens and the visitor phone
+
+A finished work shift pays **commissary tokens**, never money. Spend them at the **commissary hatch** in the work hall on a
+coffee or cigarettes. The balance is kept through a restart and is cleared when your sentence ends, so tokens never leave the
+prison.
+
+The **visitor phone** gives a prisoner at the Correctional Center **one call per stay** to a friend's pager. Pick a connected
+player from the rows on the phone; a second call is refused until your next stay.
+
 ## The fence
 
 The compound is a **Restricted** area on your map. A prisoner on the compound term who walks out of it is an
@@ -95,3 +101,4 @@ still in the station cell or waiting for the van is never judged by the fence.
 | Compound term | at most **30 online minutes** |
 | Work off | **1 minute** a shift, up to **40 percent** |
 | Dropped run | 30 m for 15 s, 5 minutes out of the vehicle, 20 minutes in all |
+| Officer pay for a finished run | **$25** duty bonus, inside the hourly cap |

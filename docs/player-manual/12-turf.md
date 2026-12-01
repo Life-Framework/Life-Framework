@@ -7,13 +7,8 @@ hideout lease and the two-per-crew rule see [Your crew's hideout](10-hideout.md)
 
 ## What is on the island today
 
-The rules are live and saved. **No pole stands on the island yet**: the six village squares are named in the game's data,
-and the town work that puts a flag pole in each one is still to come. The pole in the debug test area is the only one. The
-cloth is plain white for now; it does not yet change to the holder's gang flag.
-
-| Live (the rules) | Not yet |
-|---|---|
-| Raising and holding, the street tax, gang radio notices, forfeit by a lapsed war declaration, the 7-day lapse, the paid lease that cannot be captured | A pole standing in a village, the gang flag on the cloth, police taking a flag down for $100 |
+The rules are live and saved, and **a pole stands in each of the six villages**. The cloth is plain white for now; it does not
+yet change to the holder's gang flag. Police on duty can take a held pole's flag down (see below).
 
 ## The six villages
 
@@ -60,6 +55,12 @@ books each day is read out on the holder's radio.
   member logging in starts the count again. The first members back get a note: "No member came by in 7 days: the gang lost N
   turf pole(s) and N hideout lease(s)." After a server outage nobody is penalized: every gang gets a grace day.
 
+## Police take the flag down
+
+An officer on duty at a held pole has a **Take the flag down** row on the pole (hold 5 seconds). The village goes neutral and
+the officer earns a **$100** duty bonus, held down by the rank's hourly cap like every police bonus. A neutral pole has no
+flag to take, and an officer cannot take down their own gang's pole.
+
 ## A paid lease cannot be captured
 
 A hideout whose lease is paid cannot be taken from you, however many rivals stand at it. When a day of rent is owed, it can.
@@ -79,3 +80,4 @@ tally, are not: a restart reopens that day's $1,500.
 | Lapsed war declaration | The target's newest pole goes to the declarer |
 | No member online | **7 days** loses every pole and lease |
 | Paid lease | Cannot be captured |
+| Police take-down | **$100** duty bonus inside the hourly cap |
