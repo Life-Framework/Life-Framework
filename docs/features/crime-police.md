@@ -549,6 +549,15 @@
   release, save round trip, missing outfit, the jail's own arrest and served release, all with the vanilla suit named
   by the test); pack leg test `everon/prison-coverall` (the overlay names the orange coverall, which spawns with a
   mesh in the jacket slot).
+- 🔧 (2026-12-01, #5660, merged, in-dev) **Property at the compound gate.** When the transfer van completes its run at
+  the Correctional Center gate, `LF_PrisonTransfer.Step` calls `LF_PrisonProperty.ArriveAtGate`: a prisoner booked
+  at the station cell keeps the coverall and the clerk keeps that bag unchanged (no second booking); one who reached
+  the gate in their own clothes (booked while logged out, or a cell swap that failed) is booked there, the bag held
+  against the character id (`BagKey`), so a restart, relog or character switch keeps it. Release hands it back
+  through `Restore` as before. No body or a dead body logs a Warn and nothing is booked; a held bag is never
+  re-booked at the gate (clothes taken off in a vehicle seat would drop inside the hull). Test
+  `police/prison-property-at-gate` (WORLD: gate booking under the character id not the uid, a second arrival bags
+  nothing, export/wipe/load twice keeps one bag, release returns every piece and the same pocket entity).
 
 ### `Feature/Police/LF_PoliceMenu.c` (arrest RPC and `LF_PoliceUtils`)
 - ✅ The duty NPC has no menu (#2535). The `LF_PoliceMenu` menu class, its layout,

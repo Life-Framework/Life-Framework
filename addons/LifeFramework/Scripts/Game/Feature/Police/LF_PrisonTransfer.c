@@ -211,6 +211,10 @@ class LF_PrisonTransfer
 		if (officer)
 			LF_Utils.NotifyEntity(officer, "#LF-TransferLog_Complete", "#LF-TransferLog_Title", 4.0);
 
+		// The property counter at the gate (#5660): the coverall on, the bag with the clerk.
+		LF_PlayerAccount prisonerAccount;
+		LF_PrisonProperty.ArriveAtGate(prisonerUid, LF_PoliceUtils.FindPlayerEntityByUid(prisonerUid, prisonerAccount));
+
 		Drop(prisonerUid);
 		return LF_EPrisonTransferState.COMPLETE;
 	}
