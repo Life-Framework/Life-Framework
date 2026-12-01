@@ -261,6 +261,14 @@ class LF_QuestTrackerComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Pure rule: the first-hours greeting toast is for a free character; a prisoner who is serving
+	//! time (cell or Correctional Center) hears nothing about the clerk.
+	static bool GreetAllowed(string uid)
+	{
+		return !LF_Jail.IsServing(uid);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void OnDelete(IEntity owner)
 	{
 		if (GetGame() && GetGame().GetCallqueue())
@@ -274,6 +282,13 @@ class LF_QuestTrackerComponent : ScriptComponent
 	{
 		// First, so a character mid-quest is guided to their step again (rejoin, respawn).
 		RefreshGuide();
+
+		// A serving prisoner cannot walk to the clerk: no "New in town" toast until the term is done (#5938).
+		if (!GreetAllowed(OwnerUid()))
+		{
+			LF_Debug.Log("Quests", string.Format("newcomer greeting held back for %1 (serving a sentence)", OwnerUid()));
+			return;
+		}
 
 		foreach (string questId, LF_QuestDefinition def : LF_QuestManager.GetInstance().GetDefinitions())
 		{
