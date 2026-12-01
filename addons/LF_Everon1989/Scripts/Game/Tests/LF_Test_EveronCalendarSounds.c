@@ -1,4 +1,4 @@
-// red-proof: 2026-11-23 (#4477), `tools cli test --no-build --red LF_Test_EveronCalendarSounds`: RedProof() skips spawning each carrier prefab, so the component, no-mesh, sound and operation checks all fail (the operations are registered at game start, so skipping that call proves nothing); green with `--only` once the carrier prefabs, sounds and LF_CalendarSound were in.
+// red-proof: 2026-12-01 (#4565), the reach check: with `LF_BellHour.et` back at m_fHearMeters 120 the test failed (`everon/calendar-sounds` FAIL), at 700 it passes. Earlier: 2026-11-23 (#4477), `tools cli test --no-build --red LF_Test_EveronCalendarSounds`: RedProof() skips spawning each carrier prefab, so the component, no-mesh, sound and operation checks all fail (the operations are registered at game start, so skipping that call proves nothing); green with `--only` once the carrier prefabs, sounds and LF_CalendarSound were in.
 //! #4477 (WO-W6.2): the island calendar's bell, Sunday peal, shift siren and ship's horn each name a
 //! carrier prefab with a sound. The test reads the shipped calendar rows (core conf) and checks the
 //! hours the plan asks for, then for each sound row: the carrier prefab loads, answers to the row's
@@ -69,6 +69,8 @@ class LF_Test_EveronCalendarSounds : LF_Test
 			Resource sound = Resource.Load(component.SoundProject());
 			ctx.True(!component.SoundProject().IsEmpty() && sound && sound.IsValid(), operationId + ": the sound project resolves");
 			ctx.True(component.Seconds() > 0, operationId + ": the sample length is set");
+			// A bell is heard across its village, a horn or siren farther (#4565): the carrier's reach is its project's outerRange.
+			ctx.True(component.HearMeters() >= 600, operationId + ": the carrier reaches across the village (" + component.HearMeters().ToString(-1, 0) + " m)");
 		}
 
 		ctx.True(LF_CalendarCarrierComponent.CountFor(operationId) >= 1, operationId + ": the carrier is counted");
@@ -76,7 +78,12 @@ class LF_Test_EveronCalendarSounds : LF_Test
 		LF_EventOperation operation = LF_EventShell.FindOperation(operationId);
 		ctx.NotNull(operation, operationId + ": the operation is registered on the event shell");
 		if (operation)
-			ctx.True(operation.Run(LF_IslandCalendar.EVENT_ID, "test_row", null), operationId + ": the operation rings for a placed carrier");
+		{
+			// The bell row reads the hour (the Sunday peal rule, #4565), so the context is real; noon is no Sunday 09:00.
+			LF_EventContext eventContext = new LF_EventContext();
+			eventContext.m_fHour = 12;
+			ctx.True(operation.Run(LF_IslandCalendar.EVENT_ID, "test_row", eventContext), operationId + ": the operation rings for a placed carrier");
+		}
 
 		SCR_EntityHelper.DeleteEntityAndChildren(carrier);
 	}
@@ -105,7 +112,11 @@ class LF_Test_EveronCalendarSounds : LF_Test
 		LF_EventOperation bell = LF_EventShell.FindOperation(LF_CalendarSound.OP_BELL);
 		ctx.True(LF_CalendarCarrierComponent.CountFor(LF_CalendarSound.OP_BELL) == 0, "the test's carriers are gone");
 		if (bell)
-			ctx.True(bell.Run(LF_IslandCalendar.EVENT_ID, "test_row", null), "a due row with no carrier is handled, not retried");
+		{
+			LF_EventContext noonContext = new LF_EventContext();
+			noonContext.m_fHour = 12;
+			ctx.True(bell.Run(LF_IslandCalendar.EVENT_ID, "test_row", noonContext), "a due row with no carrier is handled, not retried");
+		}
 		else
 			ctx.Fail("the bell operation is registered");
 	}
