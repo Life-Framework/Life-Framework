@@ -11,7 +11,7 @@
     {
       "id": "cells", "required": true, "kit": "prison-cells", "host": "building", "poi": "none",
       "needs": { "interior": "required", "minArea": 300, "types": ["military"] },
-      "places": []
+      "places": ["prison"]
     },
     {
       "id": "work", "required": true, "kit": "prison-work", "host": "building", "poi": "none",

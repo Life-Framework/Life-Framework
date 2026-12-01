@@ -5,11 +5,14 @@
   "building": "b32",
   "kit": "prison-cells",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison_cells.layer",
-  "kinds": [],
-  "rows": 8,
+  "kinds": [
+    "prison"
+  ],
+  "rows": 21,
   "destruction": {
-    "mode": "needs-hook",
-    "reason": "a vanilla building stands in the terrain and the slot has no place marker to carry LF_FittedBuildingComponent (D15)"
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_prison_cells_Place"
   },
   "date": "2026-12-01"
 }

@@ -455,10 +455,22 @@
   kit `prison-cells`, #5785) fits the first barracks (cell block A, b32) in the Correctional Center compound: 8 cell doors
   (`DoorSet_PrisonCell_L_EXT_B`, 5 west and 3 east) on the vanilla dormitory rooms, whose bunks, lockers and stove stay as
   the shell has them. Layer `LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison_cells.layer`, claim
-  `tools/town/claims/prison-cells.json`. The slot carries no place marker (the gate slot owns the `prison` place), so the
-  barracks stays destructible (`needs-hook`, a `town check` warning) until the indestructible hook covers it. Not in this
-  slot: the inmate NPCs in the bunks (#5666 dressed them, no kit row places them yet) and night lighting inside the cells.
-  Pictures `website/public/docs-images/5673/`.
+  `tools/town/claims/prison-cells.json`. This first pass carried no place marker, so the barracks stayed destructible
+  (`needs-hook`) and had no inmates or light; the dress pass below fixes all three. Pictures `website/public/docs-images/5673/`.
+- 🔧 (2026-12-01, #5673 follow-up, merged, in-dev) **The cells are dressed: inmates, lamps, an indestructible block.**
+  `tools/town/kits/prison-cells.json` gains 13 rows and `Place_prison_cells.layer` is refitted (`town fit prison cells --refit`).
+  (1) Five inmates (`LF_Npc_PrisonInmateYard` and `...Laundry`, orange coverall) stand in cells w1, w3, w4, e1 and e3 on the
+  room's centre line, facing the window; each row sets its own `LF_PlaceComponent` id (`prison_cell_<cell>`, so two bodies of one
+  prefab never share a place id) and an `LF_ResidentActivityComponent` (`idle`, or `loiter` for the leaning two). There is no
+  sleeping pose in the game, so they stand rather than lie in the bunks. (2) Eight `LF_LightInteriorFill` rows (`lamp-w1`..`lamp-e3`,
+  0.4 m under the ceiling, one per cell room) light the rooms; the vanilla ceiling fixtures stay as the visible sources, as in
+  the hostel. (3) The prison template's `cells` slot now promises a `prison` place kind (marker id `prison.cells`), so the fit
+  writes the marker with `LF_FittedBuildingComponent` and the claim reads `hooked`, not `needs-hook`; `prison` is added to the Jail
+  system's `m_aPlaces` in `LF_SystemCatalog.conf`, so `town check` knows the kind. The marker does not touch the zone, which has its
+  own id. (4) Fix to the first pass: the door rows read as wall-hung (`Door` in the prefab name), so the seat walked every leaf 5.3 m
+  back onto the outer wall in front of the window; the rows are now `free` (the leaf stands on the vanilla interior door's frame,
+  as the kit says) at the floor height 0.12 m. `look place:prison/cells --interior auto` pictures day and 22:00 in
+  `website/public/docs-images/5673/`.
 
 ### `LF_Jail` — `Feature/Police/LF_Jail.c`
 - ✅ Placed cell and timed sentence (verified 2026-10-11). `GetJailPosition()`
