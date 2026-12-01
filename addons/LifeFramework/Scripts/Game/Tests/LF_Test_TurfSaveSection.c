@@ -1,4 +1,4 @@
-// red-proof: observed 2026-12-01 `tools/cli test --no-build --red LF_Test_TurfPoleHold,LF_Test_TurfSaveSection`: RED PROOF OK with the section load skipped (first: "gang A holds pole A after the load (expected 'turfsave-test-a', got '')"). Green with `--only`: PASS sites/turf-save-section (35 assertions).
+// red-proof: observed 2026-12-01 `tools/cli test --no-build --red LF_Test_TurfPoleHold,LF_Test_TurfSaveSection`: RED PROOF OK with the section load skipped (first: "gang A holds pole A after the load (expected 'turfsave-test-a', got '')"). Green with `--only`: PASS sites/turf-save-section (35 assertions). Restart red-proof 2026-12-01: `wt e2e` failed pass 2 `the e2e crew holds its pole after the restart` while later persistence tests' legacy loads and register swaps dropped the holder; green once the holders ride LF_TestLegacySnapshot (below).
 //! sites/turf-save-section (#5678): the holder of every turf pole rides the real save path in the "turf_poles"
 //! section. Two gangs' poles come back with their holders and hold seconds; loading twice gives the same holders;
 //! a row with an empty id or holder, a pole claimed twice and an unknown gang are dropped; a save without the
@@ -48,7 +48,6 @@ class LF_Test_TurfSaveSection : LF_Test
 		ctx.Equal(0, LF_PersistenceComponentSerializer.PayloadSinceVersion(LF_TurfSavePayload.NAME), "turf_poles is not a legacy positional payload");
 
 		LF_TestLegacySnapshot kept = LF_TestLegacySnapshot.Take();
-		array<ref LF_TurfPoleRow> keptPoles = LF_TurfSavePayload.ExportRows();
 
 		CheckRoundTrip(ctx, persistence);
 		CheckBadRows(ctx);
@@ -56,8 +55,6 @@ class LF_Test_TurfSaveSection : LF_Test
 
 		LF_OrganizationManager.Reset();
 		kept.Restore();
-		LF_TurfPoles.ClearState();
-		LF_TurfSavePayload.ApplyAll(keptPoles, false);
 
 #ifdef LF_E2E_HOST_STOP
 		// The save boot: this test's own crew holds a pole in the shutdown save.
@@ -177,8 +174,17 @@ class LF_Test_TurfSaveSection : LF_Test
 		string oldSave = oldContext.SaveToString();
 		ctx.False(oldSave.Contains(LF_SaveSections.OBJECT_PREFIX + LF_TurfSavePayload.NAME), "the older save has no turf_poles section");
 
+		// Re-applied to the live session, the old save keeps the live holder (a later test's legacy load
+		// once unheld the e2e crew's restored pole before the restart check).
+		JsonLoadContext liveLoad = new JsonLoadContext(false);
+		ctx.True(liveLoad.LoadFromString(oldSave), "the old save parses");
+		LF_PersistenceComponentSerializer.DeserializeStore(persistence, liveLoad);
+		ctx.EqualStr(ORG_A, LF_TurfPoles.HolderOf(POLE_A), "a pre-section save re-applied live keeps the live holder");
+
+		// A restart: the boot holds nothing and the old save adds nothing.
+		LF_TurfPoles.ClearState();
 		JsonLoadContext oldLoad = new JsonLoadContext(false);
-		ctx.True(oldLoad.LoadFromString(oldSave), "the old save parses");
+		ctx.True(oldLoad.LoadFromString(oldSave), "the old save parses after the restart");
 		LF_PersistenceComponentSerializer.DeserializeStore(persistence, oldLoad);
 		ctx.True(LF_TurfPoles.HolderOf(POLE_A).IsEmpty(), "a pre-section save loads every pole unheld");
 	}
@@ -199,5 +205,34 @@ class LF_Test_TurfSaveSection : LF_Test
 		ctx.Equal(section.Version(), savedVersion, "the section carries its own version");
 		ctx.True(section.ReadSection(context, savedVersion), "the turf_poles section reads");
 		context.EndObject();
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! The turf pole holders ride the legacy snapshot: a persistence test that loads a pre-section save
+//! (OnAbsent unholds every pole) or swaps in its own organisation register before a whole-store load
+//! (the section drops a holder that is not on it) must give the e2e crew's pole back, in pass 1
+//! before the shutdown save and in pass 2 before this test's restart check.
+modded class LF_TestLegacySnapshot
+{
+	protected ref array<ref LF_TurfPoleRow> m_aTurfPoles;
+
+	//------------------------------------------------------------------------------------------------
+	override static LF_TestLegacySnapshot Take()
+	{
+		LF_TestLegacySnapshot snapshot = super.Take();
+		if (snapshot)
+			snapshot.m_aTurfPoles = LF_TurfSavePayload.ExportRows();
+
+		return snapshot;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void Restore()
+	{
+		super.Restore();
+		// After the organizations: the holders are the ones the session had, so no register check.
+		if (m_aTurfPoles)
+			LF_TurfSavePayload.ApplyAll(m_aTurfPoles, false);
 	}
 }
