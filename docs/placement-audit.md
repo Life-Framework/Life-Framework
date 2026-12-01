@@ -116,7 +116,9 @@ the air and five cups in a cell limited to five; each must be named.
 `tools/place/prefab-bounds.json` holds the mesh bounds, scale and rigid-body flag of every vanilla prefab the layers use.
 `tools\cli place measure` writes it (offline, from the .xob headers) and `prefabInfo` reads it before measuring, so
 `place` does not re-open the pak. Re-run it after a layer starts using a new vanilla prefab; `audit selftest` fails when one is
-missing. Addon prefabs are never listed and are measured live.
+missing. It merges (#4506): only the rows of the prefabs it measured change, so a row another branch added for a prefab no
+layer places (a payphone, medicine, a backpack a script spawns) survives a full re-measure; `place measure <prefab>...`
+measures just the named ones and refuses a path that does not exist. Addon prefabs are never listed and are measured live.
 
 ## Expected sizes
 
