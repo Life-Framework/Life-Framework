@@ -127,15 +127,25 @@
   The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
 - 🔧 Save section `reserve` (`LF_ReserveSavePayload.c`, #5708, RV-12): every gang's rota papers (unix-second
   expiry, so 7 days stay 7 real days), the UTC day of the last run (the day stays used across a restart) and the run
-  in progress. A run never survives a restart: one saved in progress ends FAILED on load. Every reserve cash box
-  (the core prefab or any prefab with `LF_ReserveCashBoxComponent`) is stripped from the stored inventories (carried,
-  owned-car cargo, lockers, stashes), so the boxes come back only in the vault. The big-job lock is free (the
+  in progress. A run never survives a restart: one saved in progress ends FAILED on load. A cash box (the core
+  prefab or any prefab with `LF_ReserveCashBoxComponent`) is tied to a run the first time it moves into a slot (a
+  carrier's hands, a trunk) within 300 m of its home while that run is live, by the run's UTC day key; a tied box
+  keeps its run, and a box with no home (restored after a restart) is never tied. A list an earlier load step changed
+  (a job refund) fails closed: its boxes take the latest run its row lists. The tie travels in snapshot records
+  (`LF_StorageItemRecord.m_iReserveRun`, saved in the `reserve` section version 2 as `reserveBoxes` rows by
+  inventory, hidden compartments included) and with a box the engine world save keeps
+  (`LF_ReserveCashBoxComponentSerializer`, bound in `Configs/Systems/Persistence/LifeFramework.conf`). On a cut run
+  the boxes of that run go back: they are stripped from the stored inventories (carried, owned-car cargo, hidden
+  compartments, lockers, stashes), and one on the ground or in an unowned map vehicle is deleted, whether the world
+  save loads it before or after the section (`LF_ReserveCashBox.VanishRun`/`VanishIfCut`). A box an earlier run took
+  stays. A version 1 save recorded no runs, so a cut run there strips every stored box. The big-job lock is free (the
   `bigjob` section restores the running job as its full cooldown), the end logs `[LFDebug:Reserve]`, and 90 s after
   the boot everyone online gets `#LF-Reserve_RestartFailed`. `LF_ReserveSavePayload.RestartFailedGang()` names the
   gang for the Courier (RV-13). A save from before the section loads with no papers and a free day. The section loads
-  after the order-0 sections (`Order()` 1). Not covered yet: a box in an unowned vehicle the engine world save keeps,
-  or in a hidden compartment (`vehiclecache`); and the strip takes any unopened box, an earlier run's included (a box
-  carries no run identity). Test `LF_Test_ReserveRestart`.
+  after the order-0 sections (`Order()` 1), so the `vehiclecache` compartments are loaded. Test
+  `LF_Test_ReserveRestart` (cut-run box stripped from a snapshot and a compartment and deleted from the world, an
+  earlier run's box kept everywhere, a late-loading box deleted, a version 1 save strips all). Not covered yet: an e2e
+  writer/reader pair across a real restart.
 
 ### `LF_ReserveAlarm` — `Feature/Crime/LF_ReserveAlarm.c` (#5706, 0.5.0 RV-10, D14)
 - 🔧 When the outer door opens in the BREACH phase (`LF_ReserveVault.OnOpened`), the depot alarm is raised once for the
@@ -155,6 +165,12 @@
   stunned guard still raises the alarm (`LF_ReserveAlarm.Raise`), but the officers' call and the HUD timer start 60 s
   later (`LF_ReserveAlarm.DeliverDue`). The cut and any waiting call end with the run (`LF_ReserveJob.Clear`). The
   world switch that calls `Cut` is the kit RV-15 (#5711). Logs `[LFDebug:Reserve]`. Test `LF_Test_ReserveSubstationCut`.
+- 🔧 The switch (#5711, 0.5.0 RV-15): `LF_ReserveSubstationSwitch.et` (pack, `Prefabs/Props/Crime/Reserve/`) is the vanilla
+  `ElectricCabinet_01` (its `Building_Base` already carries the `RplComponent`) with one action row,
+  `LF_ReserveSubstationCutAction` ("Pull the breakers", `Feature/Crime/LF_ReserveSubstationAction.c`). The press runs on
+  the server (`Press(LF_BigJobLock.Now())`): it calls `LF_ReserveSubstation.Cut` and toasts "the depot is dark" or why not
+  (`LF-ReserveSubstation_NotPrep`, `_AlreadyCut`). The kit is `tools/town/kits/reserve-substation.json`, proven in the grid
+  cell `slice-rv-15` (c20r3); RV-17 fits it inside the depot gate. Test `LF_Test_ReserveSubstationSwitch`.
 
 ### `LF_ReserveCashBox` — `Feature/Crime/LF_ReserveCashBox*.c` (#5703, 0.5.0 RV-7, D14)
 - 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the Everon pack's
@@ -167,8 +183,9 @@
   (`LF_MarkedCash`, overflow at the feet; never cash or the ledger) once, publishes `LF_OnHeistLoot` (kind
   `reserve_box`) and deletes the box. Refused: carried or in a trunk (`#LF-ReserveCashBox_SetDown`), within 300 m of
   where the server first saw the box (its home, the vault floor; `#LF-ReserveCashBox_AtVault`), already opened. The
-  box is the money, so dropping and hoisting it moves one box and never makes a second. A restart strips every
-  box from the stored inventories (the `reserve` section above), so no box comes back in a trunk. The vault spawning the four boxes is RV-5. Logs
+  box is the money, so dropping and hoisting it moves one box and never makes a second. A restart that cuts a run takes
+  that run's boxes back from the stored inventories and the world (the `reserve` section above), so none comes back in
+  a trunk, a compartment or a map vehicle. The vault spawning the four boxes is RV-5. Logs
   `[LFDebug:Reserve]`. Test `LF_Test_ReserveCashBoxCarry`.
 
 ### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
@@ -570,8 +587,8 @@
   the pack overlay `LF_PrisonProperty_Everon1989.conf` names the pack's orange prison coverall
   `{7A480CA08C3CE1BC}Prefabs/Characters/Uniforms/LF/PrisonCoverall.et` (#5331, merged in-dev): the vanilla tanker
   coverall `Suit_Tanker_US_01` (same mesh, so it fits every body, slot, pockets and sounds inherited) reskinned washed
-  prison orange with stenciled black lettering, `NO. 4471` on the wearer's right chest and `EVERON CORRECTIONS`
-  across the back; one fixed number, the texture is shared by every prisoner. It is a `tools\cli asset` kind
+  prison orange with stenciled black lettering, `EVERON CORRECTIONS` across the back (the fixed chest print
+  `NO. 4471` is gone since #5662: the texture is shared by every prisoner, so the number is per item, below). It is a `tools\cli asset` kind
   `clothing` route (a) retexture (`tools/assets/prison-coverall/`: `spec.json`, `paint.mjs` writes `lettering.png`,
   the 4096 vanilla maps scaled to 2048 by the spec's per-map `size`); the vanilla olive coverall is untouched (the
   rally suits are in an addon the server does not load). A named outfit that does not load logs `LF_Debug.Error`
@@ -579,6 +596,7 @@
   release, save round trip, missing outfit, the jail's own arrest and served release, all with the vanilla suit named
   by the test); pack leg test `everon/prison-coverall` (the overlay names the orange coverall, which spawns with a
   mesh in the jacket slot).
+- 🔧 (2026-12-01, #5662, in-dev) **Each prisoner's own booking number.** `LF_PrisonProperty.Book` stamps the coverall it just dressed (`LF_PrisonNumber.Stamp`, `Police/LF_PrisonNumber.c`) with a four-digit booking number (1000-9999) derived from the character id (`BagKey`), so the same prisoner is the same number at every booking and restart with nothing persisted; two prisoners can share one only by a 1-in-9000 hash collision, and nothing looks a prisoner up by it. The number is a plain int `RplProp` on `LF_PrisonNumberComponent` (on the pack coverall prefab), so every client and a late joiner read the same value; `LF_PrisonNumberUIInfo` shows it on the inventory hover (`LF-Prison_Coverall_Number`, pack string table). A per-entity print on the shared texture is not possible, so the stencil lost its chest number and the number lives on the item; `ArriveAtGate` stamps a coverall worn from before the numbers. Tests `police/prison-number` (LOGIC: two keys, two numbers, stable, in range) and the pack leg `everon/prison-coverall` (two coveralls stamped, each reads its own number). The F2 file line is not wired yet (follow-up).
 - 🔧 (2026-12-01, #5660, merged, in-dev) **Property at the compound gate.** When the transfer van completes its run at
   the Correctional Center gate, `LF_PrisonTransfer.Step` calls `LF_PrisonProperty.ArriveAtGate`: a prisoner booked
   at the station cell keeps the coverall and the clerk keeps that bag unchanged (no second booking); one who reached
@@ -1327,3 +1345,5 @@ The arrival marker and the pinned objective line ("New in town" is the objective
 - 🔧 (2026-12-01, #5731, RF-3, in-dev) **A tow call on dispatch.** `LF_TowCalls` (`Feature/Police/LF_TowCalls.c`, started from the game mode, server only) scans the owned street cars every 30 s and posts one `TOW` call on the police board (`LF_PoliceCalls.Post`, key `tow:<vehicle id>`, rank Patrol) with the car's place (`LF_WantedReports.DescribePlace`) and position, so the officer's take sends the waypoint. A car qualifies when nobody sits in it, its owner is not within 50 m and the sweep would not spare it (a police car, a stolen car, a car within the garage exemption are never reported); it is reported once it has stood unattended for half the sweep's delay (`LF_GarageConfig.TowAfterMinutes`, so the call comes before the sweep tows it), or after 5 minutes (never under 1 minute) when it stands on a road (`LF_PlacementZones.IsOnRoad`; a world with no road network has none). One open call per car. The call closes with no pay when the car leaves the street (a tow truck drop, the sweep, a garage), is sat in, its owner returns, or it is moved 20 m from where it was reported (its clock starts again there). Session state only, like the call list. Logs `[LFDebug:TowCalls]`. Test `police/tow-call-dispatch` (`LF_Test_TowCallDispatch`).
 - 🧪 (2026-12-01, #5664, DT-11 of #5644, in-dev) **Commissary tokens and the hatch (P5).** `Feature/Police/LF_Commissary.c`: a finished prison work shift (`LF_PrisonWork.Complete`) pays commissary tokens, never money; the hatch (`LF_CommissaryHatchAction`, one action row per offer, coffee or cigarettes, shown as "Buy a coffee (2 tokens)") takes the price on the server and serves it at the hatch, with a toast naming the tokens left. Only a serving prisoner at the Correctional Center (the `PRISON` custody tier) earns or spends; the sentence's end (`LF_Jail.Complete`) clears the balance, so tokens never leave the prison. Rates are a pack overlay (`LF_CommissaryConfig`, `LF_Commissary_Everon1989.conf`: 2 tokens a shift, coffee 2, cigarettes 3; core defaults 1, 1, 2). Saved as the `commissary` section (`LF_CommissarySavePayload`, one row per prisoner holding tokens), so a restart keeps them mid-term; a save from before the section holds none. Strings `LF-Commissary_*`. The hatch prop comes with DT-17. Test `jail/commissary-tokens`. Merged, in-dev.
 - 🧪 (2026-12-01, #5670, DT-17 of #5644, in-dev) **Kit: the prison work stations and the commissary hatch (P4, P5).** `tools/town/kits/prison-work.json` fits the work slot (b40, `Garage_E_02`): three bays on the ground hall's back wall, each with a vanilla prop beside the pack prop that carries the action (laundry: `LF_PrisonLaundryMachine`, station `laundry`; kitchen: `LF_PrisonKitchenStove`, `kitchen`; workshop: `LF_PrisonWorkbench`, `workshop`) and the hatch counter `LF_PrisonCommissaryHatch` (one `LF_CommissaryHatchAction` row each for coffee and cigarettes). The prefabs are pack props in `LF_Everon1989/Prefabs/Props/Jail/`, built from vanilla meshes (washing machine, stove, workbench, shop counter), each with an `RplComponent` so the rows work for a client. The upper floors are not used. Proved in a scratch authoring bay (no free grid cell was left): `look` showed every row on the ground and the placement audit was clean; the bay was freed afterwards. Merged, in-dev.
+- 🧪 (2026-12-01, #5668, DT-15 of #5644, in-dev) **Kit: the Correctional Center gate (`tools/town/kits/prison-gate.json`, #5841 and follow-up).** The kit for slot `prison/gate` (b10, `Office_E_01`): a two-piece property counter on the ground-floor corridor with the property clerk behind it, a typewriter and inkwell on the counter, two shelves, the warden's desk with chair, visitor chair and handcuffs in the east wing room, a clock and rules board on its east wall, a hall bench, and the transfer drop-off outside the front door (two cones, a street bench, a bin). The follow-up adds the kit's `stamp.clear`: ten boxed entries (the corridor counter zone, the hall bench corner, the east wing room) that hide the building's own dresser, coat rack, interior bin, hall desk and chair, rack, wardrobe, crates and chairs only inside those boxes, so the upper floors keep their furniture; `town fit` writes them as `Fit_prison_gate_clear_box<N>` carriers (`docs/architecture/base-world-clear.md`). Typewriter and inkwell now rest on the counter top (y 2.009 and 2.011). Allow entry in `agent-box/place-audit-allow.json`: the slot name's 'gate' makes the audit read the two counter props as buildings. A boxed entry is not carried by `town author extract`, so a re-extract needs the `clear` block put back. Pictures: `website/public/docs-images/5668/`. Merged, in-dev.
+- 🧪 (2026-12-01, #5665, DT-12 of #5644, in-dev) **One call to a friend's pager (P6).** `Feature/Police/LF_PrisonPhone.c`: a prisoner at the Correctional Center (`PRISON` custody tier) makes ONE call per stay from the visitor phone. The phone has one action row per other connected player (the list comes from the replicated player manager, so the name on a row is the player the server calls; `LF_PrisonPhoneAction`, slot 0 to 7 in player id order, shown as "Call Anna's pager (one call per stay)"); the server pages the chosen friend with a toast and a pager entry (the `LF_JailCallCrew` page path) and spends the call. A second call is refused with "You have already made your call for this stay."; no free friend refuses without spending it; a cell prisoner or a free player gets the not-a-prisoner line. Release (`LF_Jail.Complete`, jailbreak) hands the call back for the next stay. Saved as the `prisonphone` section (`LF_PrisonPhoneSavePayload`, one row per prisoner who has called), so a restart does not give a second call. Strings `LF-PrisonPhone_*`. The phone prop and its rows come with DT-18 (kit) and DT-22 (town fit). Test `jail/prison-phone-one-call`. Merged, in-dev.

@@ -1,0 +1,16 @@
+GenericEntity : "{968892A9535FE6A4}Prefabs/Items/Contraband/LF_ContrabandCrate.et" {
+ ID "3D8F2A6C1B7E4950"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "#LF-BoatCrate_Spirits_Name"
+     Description "#LF-BoatCrate_Spirits_Desc"
+    }
+   }
+  }
+  MeshObject "{5A4ACD10B8DA304F}" {
+   Object "{CD1CAAD3EFC0BE21}Assets/Props/Crates/CrateWooden_01/CrateWooden_01.xob"
+  }
+ }
+}

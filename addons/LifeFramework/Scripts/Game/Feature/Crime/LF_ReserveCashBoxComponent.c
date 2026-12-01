@@ -17,6 +17,9 @@ class LF_ReserveCashBoxComponent : ScriptComponent
 	protected vector m_vHome;
 	protected bool m_bHasHome;
 	protected bool m_bOpened;
+	//! The UTC day key of the reserve run the box was taken in (first moved into a hand, pack or trunk while a
+	//! run was live), 0 when it never was. A restart that cuts that run takes the box back (LF_ReserveSavePayload).
+	protected int m_iRunDay;
 
 	//------------------------------------------------------------------------------------------------
 	int GetCash()
@@ -49,6 +52,60 @@ class LF_ReserveCashBoxComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The day key of the run the box was taken in, 0 for none.
+	int GetRunDay()
+	{
+		return m_iRunDay;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the box's run as a save or a snapshot recorded it. A record with no run (0) leaves a run the
+	//! box has. A box of the run a restart cut is deleted on the next frame (LF_ReserveCashBox.VanishIfCut).
+	void RestoreRunDay(int day)
+	{
+		if (day <= 0)
+			return;
+
+		m_iRunDay = day;
+		if (Replication.IsServer() && GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().CallLater(VanishIfCut, 0, false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the box moved into a slot (a carrier's hands, a trunk). Taken from where it first lay (the
+	//! vault) while a run is live, it is tied to that run; a box already tied keeps its run, and one with no
+	//! home (restored into a snapshot after a restart) is never tied.
+	void StampRun()
+	{
+		if (m_iRunDay != 0 || !Replication.IsServer() || !m_bHasHome)
+			return;
+
+		IEntity owner = GetOwner();
+		if (!owner || vector.Distance(owner.GetOrigin(), m_vHome) >= LF_ReserveCashBox.SAFE_DISTANCE_M)
+			return;
+
+		int day = LF_ReserveCashBox.LiveRunDay();
+		if (day == 0)
+			return;
+
+		m_iRunDay = day;
+		LF_Debug.Info(LF_ReserveJob.FEATURE, string.Format("cash box taken in the reserve run of day %1", day));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void VanishIfCut()
+	{
+		LF_ReserveCashBox.VanishIfCut(GetOwner());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void OnSlotChanged(InventoryStorageSlot oldSlot, InventoryStorageSlot newSlot)
+	{
+		if (newSlot)
+			StampRun();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Where the box first lay (the vault), and whether it has one yet.
 	bool GetHome(out vector home)
 	{
@@ -74,6 +131,11 @@ class LF_ReserveCashBoxComponent : ScriptComponent
 		if (!Replication.IsServer() || !GetGame() || !GetGame().GetCallqueue())
 			return;
 
+		LF_ReserveCashBox.Register(owner);
+		InventoryItemComponent inventoryItem = LF_Component<InventoryItemComponent>.Find(owner);
+		if (inventoryItem)
+			inventoryItem.m_OnParentSlotChangedInvoker.Insert(OnSlotChanged);
+
 		// The spawn transform is set after the components init; read the spot on the next frame.
 		GetGame().GetCallqueue().CallLater(RememberHome, 0, false);
 	}
@@ -82,7 +144,12 @@ class LF_ReserveCashBoxComponent : ScriptComponent
 	override void OnDelete(IEntity owner)
 	{
 		if (GetGame() && GetGame().GetCallqueue())
+		{
 			GetGame().GetCallqueue().Remove(RememberHome);
+			GetGame().GetCallqueue().Remove(VanishIfCut);
+		}
+
+		LF_ReserveCashBox.Unregister(owner);
 
 		super.OnDelete(owner);
 	}
@@ -100,5 +167,54 @@ class LF_ReserveCashBoxComponent : ScriptComponent
 			return;
 
 		SetHome(owner.GetOrigin());
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Saves a cash box's run with the box when the engine world save keeps it (on the ground, in a map
+//! vehicle's storage), so a restart that cuts that run can take it back. Bound in
+//! Configs/Systems/Persistence/LifeFramework.conf. Version first, then the run day only when it has one.
+class LF_ReserveCashBoxComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return LF_ReserveCashBoxComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		LF_ReserveCashBoxComponent box = LF_ReserveCashBoxComponent.Cast(component);
+		if (!box)
+			return ESerializeResult.ERROR;
+
+		context.WriteValue("version", 1);
+		int day = box.GetRunDay();
+		if (day == 0)
+			return ESerializeResult.OK;
+
+		context.Write(day);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		LF_ReserveCashBoxComponent box = LF_ReserveCashBoxComponent.Cast(component);
+		if (!box)
+			return false;
+
+		int version;
+		context.ReadValue("version", version);
+		if (version < 1)
+			return true;
+
+		int day;
+		if (!context.Read(day) || day == 0)
+			return true;
+
+		box.RestoreRunDay(day);
+		return true;
 	}
 }

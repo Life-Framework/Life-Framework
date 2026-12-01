@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{4B7E19C2D5A83F60}Prefabs/Items/Contraband/LF_BoatCrate_Cigarettes.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}
