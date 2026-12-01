@@ -29,9 +29,14 @@ class LF_PoliceTowHookAction : ScriptedUserAction
 		if (!Replication.IsServer())
 			return;
 
-		bool onDuty = LF_PoliceUtils.IsOnDutyOfficer(LF_PoliceUtils.GetAccountForEntity(pUserEntity));
+		LF_PlayerAccount officer = LF_PoliceUtils.GetAccountForEntity(pUserEntity);
+		bool onDuty = LF_PoliceUtils.IsOnDutyOfficer(officer);
+		string officerUid;
+		if (officer)
+			officerUid = officer.GetPersistentId();
+
 		IEntity car = LF_PoliceTow.NearestCar(pOwnerEntity);
-		string refusal = LF_PoliceTow.Hook(onDuty, pOwnerEntity, car);
+		string refusal = LF_PoliceTow.Hook(onDuty, pOwnerEntity, car, officerUid);
 		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(pUserEntity);
 		if (playerId <= 0)
 			return;

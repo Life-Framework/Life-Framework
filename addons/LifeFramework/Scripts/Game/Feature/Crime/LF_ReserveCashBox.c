@@ -32,6 +32,8 @@ class LF_ReserveCashBox
 
 	protected static int s_iOpens;
 	protected static int s_iPaid;
+	//! Every live box on the server, so a restart that cuts a run can find that run's boxes.
+	protected static ref array<EntityID> s_aLive;
 
 	//------------------------------------------------------------------------------------------------
 	//! Pure: the one open rule. First refusal wins.
@@ -175,10 +177,103 @@ class LF_ReserveCashBox
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The day key of the run live now, 0 with none.
+	static int LiveRunDay()
+	{
+		if (LF_ReserveJob.Phase(LF_BigJobLock.Now()) == LF_EReservePhase.NONE)
+			return 0;
+
+		return LF_ReserveJob.LastRunDay();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the run a box was taken in, for a snapshot record (0 for anything that is not a box).
+	static int RunOf(IEntity item)
+	{
+		LF_ReserveCashBoxComponent box = BoxOf(item);
+		if (!box)
+			return 0;
+
+		return box.GetRunDay();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a box restored from a snapshot takes the run its record kept. Anything else is left alone.
+	static void RestoreRun(IEntity item, int day)
+	{
+		LF_ReserveCashBoxComponent box = BoxOf(item);
+		if (box)
+			box.RestoreRunDay(day);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: deletes \p item when it is a box of the run the last load ended as FAILED. Called a frame
+	//! after a box takes its saved run, so a box the engine world save brings back (on the ground, in a
+	//! map vehicle) goes back like the stored ones.
+	//! \return True when the box was deleted.
+	static bool VanishIfCut(IEntity item)
+	{
+		LF_ReserveCashBoxComponent box = BoxOf(item);
+		if (!box || !Replication.IsServer() || !LF_ReserveSavePayload.IsCutRun(box.GetRunDay()))
+			return false;
+
+		LF_Debug.Info(LF_ReserveJob.FEATURE, string.Format("cash box of the cut reserve run of day %1 taken back at %2", box.GetRunDay(), item.GetOrigin()));
+		SCR_EntityHelper.DeleteEntityAndChildren(item);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: deletes every live box of the run of \p day.
+	//! \return How many were deleted.
+	static int VanishRun(int day)
+	{
+		if (day == 0 || !s_aLive || !GetGame() || !GetGame().GetWorld())
+			return 0;
+
+		array<IEntity> boxes = {};
+		foreach (EntityID id : s_aLive)
+		{
+			IEntity item = GetGame().GetWorld().FindEntityByID(id);
+			LF_ReserveCashBoxComponent box = BoxOf(item);
+			if (box && box.GetRunDay() == day)
+				boxes.Insert(item);
+		}
+
+		foreach (IEntity item : boxes)
+		{
+			LF_Debug.Info(LF_ReserveJob.FEATURE, string.Format("cash box of the cut reserve run of day %1 taken back at %2", day, item.GetOrigin()));
+			SCR_EntityHelper.DeleteEntityAndChildren(item);
+		}
+
+		return boxes.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void Register(IEntity item)
+	{
+		if (!item)
+			return;
+
+		if (!s_aLive)
+			s_aLive = {};
+
+		if (s_aLive.Find(item.GetID()) < 0)
+			s_aLive.Insert(item.GetID());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void Unregister(IEntity item)
+	{
+		if (item && s_aLive)
+			s_aLive.RemoveItem(item.GetID());
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
 		s_iOpens = 0;
 		s_iPaid = 0;
+		s_aLive = null;
 	}
 }
 

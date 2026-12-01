@@ -5,7 +5,8 @@ enum LF_ETurfTakeDown
 	TAKEN,		//!< The flag came down; the pole is neutral
 	NOT_OFFICER,	//!< The player is not an officer on duty
 	NOT_HELD,	//!< Nobody holds the pole: no flag to take down
-	OWN_GANG	//!< The officer's own organisation holds the pole
+	OWN_GANG,	//!< The officer's own organisation holds the pole
+	OUT_OF_RANGE	//!< The officer is not inside the pole's radius (LF_TurfTakeDownAction)
 }
 
 //------------------------------------------------------------------------------------------------
