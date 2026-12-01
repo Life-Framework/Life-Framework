@@ -6,7 +6,7 @@
     {
       "id": "gate", "required": true, "kit": "prison-gate", "host": "building", "poi": "none",
       "needs": { "interior": "required", "minArea": 150, "types": ["industrial", "military"] },
-      "places": []
+      "places": ["prison"]
     },
     {
       "id": "cells", "required": true, "kit": "prison-cells", "host": "building", "poi": "none",
