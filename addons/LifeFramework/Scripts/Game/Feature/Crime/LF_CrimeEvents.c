@@ -198,3 +198,19 @@ class LF_OnReserveGuardAlarm : LF_Event
 		return e;
 	}
 }
+
+//! A reserve depot run ended (LF_ReserveJob.End, RV-13). m_iOutcome is an LF_EReserveOutcome; m_iCrewSize is
+//! how many robbers it started with. Public facts only: no gang id and no player.
+class LF_OnReserveRunEnded : LF_Event
+{
+	int m_iOutcome;
+	int m_iCrewSize;
+
+	static LF_OnReserveRunEnded Create(int outcome, int crewSize)
+	{
+		LF_OnReserveRunEnded e = new LF_OnReserveRunEnded();
+		e.m_iOutcome = outcome;
+		e.m_iCrewSize = crewSize;
+		return e;
+	}
+}
