@@ -20,7 +20,9 @@
 //!
 //! A cell door forced in a compound break's prep makes it a cell break: the door the crew opened wins.
 //!
-//! Server only. Session state: the site is not saved, so a break resumed from a save is a cell break.
+//! Server only. The site is saved with the break (section "prisonbreak_event" v2): a resume puts it back
+//! before the phase replays (RestoreSaved), so a compound break resumed in its escape phase opens the
+//! gate and holds the window again. A save from before v2 resumes as a cell break.
 class LF_PrisonBreakCompound
 {
 	static const string FEATURE = "PrisonBreak";	// lf-fixed: the log tag, same as LF_PrisonBreakRules.FEATURE
@@ -31,6 +33,8 @@ class LF_PrisonBreakCompound
 
 	//! The running break's site; "" when no break runs.
 	protected static string s_sSite;
+	//! A resume restored the site: the resumed prep phase keeps it instead of picking again.
+	protected static bool s_bRestored;
 
 	//------------------------------------------------------------------------------------------------
 	//! The site of the running break: SITE_COMPOUND or SITE_CELL ("" when no break runs).
@@ -91,6 +95,8 @@ class LF_PrisonBreakCompound
 		if (!Replication.IsServer())
 			return;
 
+		bool restored = s_bRestored;
+		s_bRestored = false;
 		if (phase == LF_EPrisonBreakPhase.NONE)
 		{
 			s_sSite = "";
@@ -99,7 +105,9 @@ class LF_PrisonBreakCompound
 
 		if (phase == LF_EPrisonBreakPhase.PREP)
 		{
-			s_sSite = SiteFor(LF_PrisonBreakEvent.Prisoners());
+			if (!restored)
+				s_sSite = SiteFor(LF_PrisonBreakEvent.Prisoners());
+
 			LF_Debug.Info(FEATURE, string.Format("break by %1 runs at the %2", LF_PrisonBreakEvent.StarterUid(), s_sSite));
 			return;
 		}
@@ -205,9 +213,27 @@ class LF_PrisonBreakCompound
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//------------------------------------------------------------------------------------------------
+	//! Server, from LF_PrisonBreakEvent.ResumeSaved just before the resumed phase is announced: the
+	//! saved site comes back, so that phase change opens the compound gate (escape) and a resumed prep
+	//! keeps it. Anything but SITE_COMPOUND ("" from an older save, an unknown value) is the cell.
+	static void RestoreSaved(string site)
+	{
+		s_sSite = SITE_CELL;
+		if (site == SITE_COMPOUND)
+			s_sSite = SITE_COMPOUND;
+		else if (!site.IsEmpty() && site != SITE_CELL)
+			LF_Debug.Error(FEATURE, string.Format("saved break site '%1' is unknown: the break resumes at the cell", site));
+
+		s_bRestored = true;
+		LF_Debug.Info(FEATURE, string.Format("saved break site restored: the %1", s_sSite));
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
 		s_sSite = "";
+		s_bRestored = false;
 	}
 }
 

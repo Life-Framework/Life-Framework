@@ -72,6 +72,11 @@ async function runPrisonTerm(ctx) {
   };
   const serverLog = () => (earlier + currentLog()).slice(logFrom);
   const lines = (re) => serverLog().split(/\r?\n/).filter((l) => re.test(l));
+  // `--shots`: a player-view picture at each beat (needs a `--profile full` session; `session.mjs pull` before `down`).
+  const shots = args.includes("--shots");
+  const shot = (n, name) => {
+    if (shots) on(n, { verb: "capture", mode: "ui", name: `prison_${name}` }, 30000);
+  };
   const steps = [];
   const step = (name, ok, why) => {
     steps.push({ name, ok, why });
@@ -160,6 +165,7 @@ async function runPrisonTerm(ctx) {
   on(1, { verb: "ui", mode: "text" }, 10000);
   const sign = on(1, { verb: "click", widget: "TransferSign0" }, 10000);
   wait(2500);
+  shot(1, "transfer_log_signed");
   step("the officer signs the transfer log at the duty desk", open.status === "ok" && sign.status === "ok" && lines(/LFDebug:PrisonTransfer\] log signed: officer/).length > 0, `open=${open.status} ${open.detail}; sign=${sign.status} ${sign.detail}; ${lines(/LFDebug:PrisonTransfer\]/).slice(-2).join(" / ")}`);
 
   const arrivedNow = () => lines(/LFDebug:PrisonTransfer\][^\n]*arrived at the compound gate: transfer complete/).length > 0;
@@ -178,18 +184,25 @@ async function runPrisonTerm(ctx) {
   const drawn = on(1, { verb: "use", className: "LF_PoliceCarPoolDrawAction__0", entityName: POOL }, 10000);
   wait(3000);
   step("the officer draws a police car at the pool board", drawn.status === "ok" && lines(/LFDebug:CarPool\]/).length > 0, `use=${drawn.status} ${drawn.detail}; ${lines(/LFDebug:CarPool\]/).slice(-2).join(" / ")}`);
-  // The drawn car can stand in its bay a few seconds after the draw answers (one run found none within 40 m at 3 s).
+  // The new car can reach the officer's client a few seconds after the draw (a full-profile session: `no_vehicle_within_40m`
+  // at 3 s, in at 9 s): ask again before calling it missing.
   let driver = on(1, { verb: "vehicle", words: ["enter", "driver", VAN, "r=40"] }, 20000);
-  for (let i = 0; i < 3 && /no_vehicle_within/.test(String(driver.detail)); i++) {
-    wait(4000);
+  for (let t = 0; t < 4 && driver.status !== "ok"; t++) {
+    wait(3000);
     driver = on(1, { verb: "vehicle", words: ["enter", "driver", VAN, "r=40"] }, 20000);
   }
   wait(1500);
   // The prisoner's body is in the cell: put it at the vehicle first, then in the passenger seat.
   on(2, { verb: "stand", entityName: POOL });
   wait(3000);
-  const passenger = on(2, { verb: "vehicle", words: ["enter", "passenger", VAN, "r=40"] }, 20000);
+  let passenger = on(2, { verb: "vehicle", words: ["enter", "passenger", VAN, "r=40"] }, 20000);
+  for (let t = 0; t < 4 && passenger.status !== "ok"; t++) {
+    wait(3000);
+    passenger = on(2, { verb: "vehicle", words: ["enter", "passenger", VAN, "r=40"] }, 20000);
+  }
   wait(6000);
+  shot(1, "van_officer");
+  shot(2, "van_prisoner");
   step("the prisoner is in the vehicle, the run reads it", driver.status === "ok" && passenger.status === "ok" && lines(/LFDebug:PrisonTransfer\][^\n]*is in the vehicle, officer/).length > 0, `driver=${driver.status} ${driver.detail}; passenger=${passenger.status} ${passenger.detail}; ${lines(/LFDebug:PrisonTransfer\]/).slice(-2).join(" / ")}`);
 
   // `drive road` answers once it is under way: read the car until the transfer completes or the leg ends. The
@@ -208,7 +221,7 @@ async function runPrisonTerm(ctx) {
       for (let i = 0; i < timeout / 10 + 6 && !arrivedNow(); i++) {
         wait(10000);
         driveState = String(on(1, { verb: "vehicle", words: ["state"] }, 10000).detail);
-        if (/drive=(arrived|close|distance|stopped|timeout|stuck|lost_vehicle|exited)/.test(driveState)) break;
+        if (/drive=(arrived|close|distance|stopped|timeout|stuck|lost_vehicle|exited)|seat=none/.test(driveState)) break;
       }
       if (arrivedNow() || !/drive=stuck/.test(driveState)) break;
       const end = String(on(1, { verb: "drive", words: ["wait"] }, 30000).detail);
@@ -221,6 +234,8 @@ async function runPrisonTerm(ctx) {
   }
   }
   wait(4000);
+  shot(1, "van_end_officer");
+  shot(2, "van_end_prisoner");
   const arrived = arrivedNow();
   step(harnessTransfer ? "the signed run arrives at the gate (harness transfer, no drive)" : "the officer drives the van to the gate and the transfer completes", arrived, `drive=${drive.status}; car ${driveState.slice(0, 160)}; ${lines(/LFDebug:(PrisonTransfer|Custody)\]/).slice(-3).join(" / ")}`);
   step("the transport run is paid inside the duty cap", lines(/transport bonus, paid at clock-out/).length > 0, `${lines(/transport bonus/).slice(-2).join(" / ")}`);
@@ -231,6 +246,7 @@ async function runPrisonTerm(ctx) {
 
   // The gate: the coverall with its own number, the bag with the property clerk.
   wait(3000);
+  shot(2, "gate_coverall");
   step("the prisoner wears the coverall with its own number and the clerk keeps the bag", lines(/LFDebug:PrisonProperty\][^\n]*(changed into the outfit at the gate|at the gate: the property clerk keeps the bag)/).length > 0 && lines(/LFDebug:PrisonNumber\][^\n]*wears (the coverall printed|number|No)/i).length > 0, `${lines(/LFDebug:Prison(Property|Number)\]/).slice(-3).join(" / ")}`);
   const term = Number(state(2).jail) || 0;
   step("the term at the Correctional Center is capped and still running", term > 0 && term <= 1800, `jail=${term}`);
@@ -248,6 +264,7 @@ async function runPrisonTerm(ctx) {
       wait(1500);
       if (lines(new RegExp(`LFDebug:Jail\\][^\\n]*prison work ${id} started by`)).length > 0) break;
     }
+    shot(2, `station_${id}`);
     wait(12500);
     if (r.status === "ok" && lines(new RegExp(`LFDebug:Jail\\][^\\n]*prison work ${id} done by`)).length > 0) shifts++;
   }
@@ -256,13 +273,18 @@ async function runPrisonTerm(ctx) {
   step("each shift earns commissary tokens", lines(/LFDebug:Commissary\][^\n]*earned \d+ token/).length >= 1, `${lines(/LFDebug:Commissary\]/).slice(-3).join(" / ")}`);
   on(2, { verb: "stand", entityName: HATCH });
   wait(2500);
+  shot(2, "hatch_rows");
   const hatch = on(2, { verb: "use", className: "LF_CommissaryHatchAction", entityName: HATCH }, 10000);
   wait(2500);
+  shot(2, "hatch_bought");
   step("the hatch sells coffee for tokens", hatch.status === "ok" && lines(/LFDebug:Commissary\][^\n]*hatch sold/).length > 0, `use=${hatch.status} ${hatch.detail}; ${lines(/LFDebug:Commissary\]/).slice(-2).join(" / ")}`);
   on(2, { verb: "stand", entityName: PHONE });
   wait(2500);
+  shot(2, "phone_rows");
   const call = on(2, { verb: "use", className: "LF_PrisonPhoneAction", entityName: PHONE }, 10000);
   wait(2500);
+  shot(2, "phone_called");
+  shot(1, "pager_officer");
   step("one call from the visitor phone pages the officer", call.status === "ok" && lines(/LFDebug:PrisonPhone\][^\n]*called the pager of/).length > 0, `use=${call.status} ${call.detail}; ${lines(/LFDebug:PrisonPhone\]/).slice(-2).join(" / ")}`);
   const second = on(2, { verb: "use", className: "LF_PrisonPhoneAction", entityName: PHONE }, 10000);
   wait(1500);
@@ -283,6 +305,7 @@ async function runPrisonTerm(ctx) {
     wait(5000);
     after = state(2);
   }
+  shot(2, "after_restart");
   const left = Number(after.jail) || 0;
   step("after the restart the prisoner is still serving the same term", left > 0 && left <= before + 5 && lines(/save loaded:/).length > 0, `jail before=${before} after=${left}; ${lines(/save loaded:/).slice(-1).join("")}`);
   // #5938: the body comes back inside the compound (the gate zone's circle), and the zone never calls it an escape.
@@ -296,6 +319,7 @@ async function runPrisonTerm(ctx) {
   // 5. Release: the sentence ends like a paid bail; the clothes come back from the property clerk, the tokens and the call clear.
   const mark = serverLog().length;
   resetJailState(on, wait);
+  shot(2, "released_clothes");
   const tail = serverLog().slice(mark);
   const sawTail = (re) => tail.split(/\r?\n/).some((l) => re.test(l));
   step("release hands the bag of clothes back", sawTail(/LFDebug:PrisonProperty\][^\n]*property bag of [^\n]* handed back/), `${tail.split(/\r?\n/).filter((l) => /PrisonProperty/.test(l)).slice(-2).join(" / ")}`);
@@ -306,6 +330,6 @@ async function runPrisonTerm(ctx) {
 
 export default {
   name: "prison-term",
-  usage: "prison-term [--sentence <s, 601-1800, default 1200>] [--transfer drive|harness]   (up --mission island --clients 2 --profile lowspec --hold 20 --wait)",
+  usage: "prison-term [--sentence <s, 601-1800, default 1200>] [--transfer drive|harness] [--shots]   (up --mission island --clients 2 --profile lowspec --hold 20 --wait)",
   run: (ctx) => runPrisonTerm(ctx),
 };
