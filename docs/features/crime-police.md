@@ -155,6 +155,12 @@
   stunned guard still raises the alarm (`LF_ReserveAlarm.Raise`), but the officers' call and the HUD timer start 60 s
   later (`LF_ReserveAlarm.DeliverDue`). The cut and any waiting call end with the run (`LF_ReserveJob.Clear`). The
   world switch that calls `Cut` is the kit RV-15 (#5711). Logs `[LFDebug:Reserve]`. Test `LF_Test_ReserveSubstationCut`.
+- 🔧 The switch (#5711, 0.5.0 RV-15): `LF_ReserveSubstationSwitch.et` (pack, `Prefabs/Props/Crime/Reserve/`) is the vanilla
+  `ElectricCabinet_01` (its `Building_Base` already carries the `RplComponent`) with one action row,
+  `LF_ReserveSubstationCutAction` ("Pull the breakers", `Feature/Crime/LF_ReserveSubstationAction.c`). The press runs on
+  the server (`Press(LF_BigJobLock.Now())`): it calls `LF_ReserveSubstation.Cut` and toasts "the depot is dark" or why not
+  (`LF-ReserveSubstation_NotPrep`, `_AlreadyCut`). The kit is `tools/town/kits/reserve-substation.json`, proven in the grid
+  cell `slice-rv-15` (c20r3); RV-17 fits it inside the depot gate. Test `LF_Test_ReserveSubstationSwitch`.
 
 ### `LF_ReserveCashBox` — `Feature/Crime/LF_ReserveCashBox*.c` (#5703, 0.5.0 RV-7, D14)
 - 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the Everon pack's
