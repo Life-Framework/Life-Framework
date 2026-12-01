@@ -1,7 +1,8 @@
-// red-proof: 2026-12-01 `tools\cli test --no-build --red LF_Test_EveronTimberSeasoning`: with the empty-header pack source the chain overlay and the buyer rows never load, so `the timber_seasoned chain loads through the overlay and validates` and the demand and curve checks fail (the trader rows are read from the prefabs and stay).
+// red-proof: 2026-12-01 `tools\cli test --no-build --red LF_Test_EveronTimberSeasoning`: with the empty-header pack source the chain overlay and the buyer rows never load, so `the timber_seasoned chain loads through the overlay and validates` and the demand and curve checks fail (the trader rows are read from the prefabs and stay). Batch (#5726 follow-up): the run on the old batch of 6 failed the batch assert (RED), with the tuned confs it passes.
 //! #5718 (0.5.0 SC-4, D18): planks season 4 real hours in a stack at the timber yard, and the seasoned plank sells
 //! about 25% above a plain one (the pack leg). The pack chain `timber_seasoned` has one step, `season` at a
-//! `seasoning_stack`: it takes 6 planks and, 14400 s later with no work, hands back 6 seasoned planks. The step is an
+//! `seasoning_stack`: it takes a batch of 80 planks (ten 8-plank crates; one station adds about $40 an
+//! hour over selling them plain, #5726) and, 14400 s later with no work, hands back 80 seasoned planks. The step is an
 //! aging step (#5715): its clock counts server downtime too. The timber yard buyer pays $10 for a seasoned plank and
 //! $8 for a plain one (+25 percent); the wholesale warehouse pays $8 against $6 (+33 percent, D18's 7.5 rounded up
 //! to whole dollars).
@@ -16,6 +17,7 @@ class LF_Test_EveronTimberSeasoning : LF_Test
 	static const string CHAIN = "timber_seasoned";
 	static const string STEP = "season";
 	static const int FOUR_HOURS = 14400;
+	static const int BATCH = 80;
 
 	//------------------------------------------------------------------------------------------------
 	override string GetName()
@@ -96,6 +98,7 @@ class LF_Test_EveronTimberSeasoning : LF_Test
 					ctx.True(LF_Utils.SamePrefab(step.m_aInputs[0].m_InputPrefab, PLANK), "the stack takes plain planks");
 					ctx.True(LF_Utils.SamePrefab(step.m_aOutputs[0].m_OutputPrefab, SEASONED), "the stack gives seasoned planks");
 					ctx.Equal(step.m_aInputs[0].m_iInputAmount, step.m_aOutputs[0].m_iOutputAmount, "every plank that goes in comes out seasoned");
+					ctx.Equal(BATCH, step.m_aInputs[0].m_iInputAmount, "a stack takes a batch of 80 planks, worth a trip to the yard (#5726)");
 				}
 			}
 		}

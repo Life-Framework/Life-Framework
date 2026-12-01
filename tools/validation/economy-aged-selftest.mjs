@@ -9,7 +9,7 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { agedSection, readAgedReadings, readChainStep } from "../lib/economy-aged.mjs";
-import { boardSection, supplySites } from "../lib/economy-supply.mjs";
+import { boardSection, readBoardF2Pay, supplySites } from "../lib/economy-supply.mjs";
 import { northBoatSection, readCrimeReadings } from "../lib/economy-crime.mjs";
 import { main as economyMain } from "../commands/economy.mjs";
 
@@ -18,7 +18,7 @@ const fails = [];
 const expect = (ok, msg) => { if (!ok) fails.push(`FAIL ${msg}`); };
 
 // 1. Aged goods fixtures. The plain orchard line is $480/h at $18 a bottle; $23 aged is 1.28x, $613/h.
-const chains = { moonshine: { cureSeconds: 28800, batch: 6 }, juice: { cureSeconds: 7200, batch: 6 }, timber: { cureSeconds: 14400, batch: 6 } };
+const chains = { moonshine: { cureSeconds: 28800, batch: 24 }, juice: { cureSeconds: 7200, batch: 40 }, timber: { cureSeconds: 14400, batch: 80 } };
 const readings = (over = {}) => ({
   chains,
   moonshine: { plain: 80, aged: 100 },
@@ -34,9 +34,14 @@ expect(row(good, "juice")?.aged === 613, `aged juice is $613/h (got ${row(good, 
 expect(row(good, "timber")?.aged === 611, `seasoned timber is $611/h: 20 premium planks +$2, 62.7 wholesale +$2 (got ${row(good, "timber")?.aged})`);
 expect(row(good, "moonshine")?.aged === 681 && row(good, "moonshine").plain === 533, `aged moonshine is $681/h clean against $533 plain (got ${row(good, "moonshine")?.aged} / ${row(good, "moonshine")?.plain})`);
 expect(good.flags.length === 0, `the plan's prices flag nothing (got ${good.flags.map((f) => f.id).join(",")})`);
-expect(row(good, "juice").barrels === 9 && row(good, "juice").oneBarrel === 69, `juice: 9 barrels hide the 2 h cure, one barrel is $69/h (got ${row(good, "juice").barrels}, ${row(good, "juice").oneBarrel})`);
-expect(row(good, "moonshine").barrels === 16 && row(good, "moonshine").oneBarrel === 75, `moonshine: 16 barrels hide the 8 h cure, one barrel is $75/h (got ${row(good, "moonshine").barrels}, ${row(good, "moonshine").oneBarrel})`);
-expect(good.lines.some((l) => l.includes("AGED Aged juice") && l.includes("$613/h") && l.includes("9 barrels or stacks hide the 2 h cure")), "the juice line prints the rung figure and the wait");
+expect(row(good, "juice").barrels === 2 && row(good, "juice").oneBarrel === 460 && row(good, "juice").extra === 100, `juice: 2 barrels hide the 2 h cure, one barrel of 40 holds $460/h and adds $100/h (got ${row(good, "juice").barrels}, ${row(good, "juice").oneBarrel}, ${row(good, "juice").extra})`);
+expect(row(good, "timber").extra === 40 && row(good, "timber").oneBarrel === 170, `timber: one stack of 80 adds $40/h (got ${row(good, "timber").extra}, ${row(good, "timber").oneBarrel})`);
+expect(row(good, "moonshine").barrels === 4 && row(good, "moonshine").oneBarrel === 300 && row(good, "moonshine").extra === 37, `moonshine: 4 barrels hide the 8 h cure, one barrel of 24 holds $300/h and adds $37/h clean (got ${row(good, "moonshine").barrels}, ${row(good, "moonshine").oneBarrel}, ${row(good, "moonshine").extra})`);
+expect(good.lines.some((l) => l.includes("AGED Aged juice") && l.includes("$613/h") && l.includes("2 barrels or stacks hide the 2 h cure") && l.includes("adds $100/h over plain")), "the juice line prints the rung figure, the wait and what one station adds");
+// Red: the first slice's batches of 6 add $15, $9 and $3 an hour a station, and the flag names each.
+const tiny = agedSection({ readings: readings({ chains: { moonshine: { cureSeconds: 28800, batch: 6 }, juice: { cureSeconds: 7200, batch: 6 }, timber: { cureSeconds: 14400, batch: 6 } } }), base });
+expect(["juice", "timber", "moonshine"].every((id) => tiny.flags.some((f) => f.id === `aged-station:${id}`)), `a batch of 6 is under the station floor for every good (got ${tiny.flags.map((f) => f.id).join(",") || "none"})`);
+expect(row(tiny, "juice").extra === 15 && row(tiny, "moonshine").extra === 9 && row(tiny, "timber").extra === 3, `a batch of 6 adds $15, $9 and $3 an hour (got ${row(tiny, "juice").extra}, ${row(tiny, "moonshine").extra}, ${row(tiny, "timber").extra})`);
 
 // Red: a row below its rung is flagged, for each good.
 const cheapJuice = agedSection({ readings: readings({ juice: { plain: 18, aged: 21 } }), base: { ...base, orchard: { steady: 400 } } }); // 400 x 21/18 = 467
@@ -58,6 +63,7 @@ expect(readChainStep("m_sChainId \"x\"\n m_iCureSeconds 100\n LF_ProcessingOutpu
 
 // 2. The real pack.
 const real = readAgedReadings(root);
+expect(real.chains.juice?.batch === 40 && real.chains.timber?.batch === 80 && real.chains.moonshine?.batch === 24, `the real batches are 40 juice, 80 planks, 24 moonshine (got ${JSON.stringify(real.chains)})`);
 expect(real.chains.moonshine?.cureSeconds === 28800 && real.chains.juice?.cureSeconds === 7200 && real.chains.timber?.cureSeconds === 14400, `the real chains cure 8 h, 2 h and 4 h (got ${JSON.stringify(real.chains)})`);
 expect(real.moonshine.plain === 80 && real.moonshine.aged === 100, `the real buyer pays $80 and $100 for moonshine (got ${JSON.stringify(real.moonshine)})`);
 expect(real.juice.plain === 18 && real.juice.aged === 23, `the stall trader pays $18 and $23 for juice (got ${JSON.stringify(real.juice)})`);
@@ -77,6 +83,9 @@ expect(slow.flags.some((f) => f.id === "supply-board:day0"), `a day of three $40
 const promise = boardSection({ sites, f2Pay: 900 });
 expect(promise.flags.some((f) => f.id === "supply-board:f2"), "an F2 row promising $900/h over the board's lowest day is flagged");
 expect(boardSection({ sites: [] }).lines.length === 0, "no sites, no board");
+// The F2 row promises the lowest day, not less and not more (the follow-up of #5726: it said $500 while the boards pay $705 to $740).
+const f2 = readBoardF2Pay(join(root, "addons"));
+expect(f2 === board.lo, `the F2 supply board row promises the lowest day, ${board.lo}/h (got ${f2})`);
 expect(boardSection({ sites: sites.slice(0, 3) }).days.length === 1, "three sites post one board");
 
 // 4. The north boat row on the crime rung: 85% of the south, each cargo over the entry floor.
