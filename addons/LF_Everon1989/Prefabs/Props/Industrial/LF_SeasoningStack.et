@@ -1,0 +1,42 @@
+GenericEntity : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
+ ID "7C6914526EEAE0E8"
+ components {
+  LF_ChainStationComponent "{9026206E2C8EB777}" {
+   m_sChainId "timber_seasoned"
+   m_sStepId "season"
+  }
+  ActionsManagerComponent "{1041A6C50351EE95}" {
+   ActionContexts {
+    UserActionContext "{BD92B7BEF8C4F760}" {
+     ContextName "LF_ChainStation"
+     Position PointInfo "{CD4432FBD85FA3EE}" {
+      Offset 0 1 0
+     }
+     Radius 2
+    }
+   }
+   additionalActions {
+    LF_ChainStationAction "{A1AAB842DDF0B9A0}" {
+     ParentContextList {
+      "LF_ChainStation"
+     }
+     UIInfo UIInfo "{1BE2AB4D5BFA9C6A}" {
+      Name "#LF-Chain_Load"
+     }
+     Duration 1
+     m_eMode LOAD
+    }
+    LF_ChainStationAction "{630617E53B5F141D}" {
+     ParentContextList {
+      "LF_ChainStation"
+     }
+     UIInfo UIInfo "{0CBD07D4592A57E2}" {
+      Name "#LF-Chain_Collect"
+     }
+     Duration 1
+     m_eMode COLLECT
+    }
+   }
+  }
+ }
+}
