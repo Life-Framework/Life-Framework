@@ -5,6 +5,9 @@
 //   addactors truck               the getaway truck beside the asker (spawned once, unowned, on the capacity ladder;
 //                                 asked again it stays where it is: a truck set down among people knocks them down)
 //   addactors truckaway <m>       sets that truck m meters east: the stand-in for the drive out of the depot
+//   addactors truckhere           sets that truck beside the asker: the stand-in for the drive to the safe place
+//   addactors unbox               takes one cash box out of that truck's trunk (the asker in reach) and sets it down
+//                                 at the asker's feet: the stand-in for the inventory screen (#5900 follow-up)
 //   addactors clear               deletes every stand-in and the truck
 // spawns plain characters on the server in a LF_HARNESS build only, behind the dev gate (LF_DevGate.CheckHarnessRequest).
 // LF_ReserveJob counts a
@@ -191,6 +194,12 @@ class LF_ReserveStandIns
 		if (kind == "truckaway")
 			return MoveTruck(count);
 
+		if (kind == "truckhere")
+			return TruckHere(asker);
+
+		if (kind == "unbox")
+			return Unbox(asker);
+
 		if (count < 1 || count > MAX_PER_ASK)
 			return "error bad_count";
 
@@ -278,6 +287,80 @@ class LF_ReserveStandIns
 		LF_ParkAtHarness.SetCar(truck, transform);
 		LF_Debug.Info(FEATURE, string.Format("stand-in truck driven %1 m to %2", metres, to));
 		return "ok truck at " + to.ToString();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the stand-in for driving the truck to where \p asker stands (the safe place): the truck is set beside
+	//! them, as `addactors truck` first set it.
+	protected static string TruckHere(IEntity asker)
+	{
+		IEntity truck = Find(s_TruckId);
+		if (!truck)
+			return "error no_truck";
+
+		vector transform[4];
+		LF_ParkAtHarness.BesideTransform(asker, TRUCK_BESIDE_M, transform);
+		LF_ParkAtHarness.SetCar(truck, transform);
+		LF_Debug.Info(FEATURE, string.Format("stand-in truck driven to %1", transform[3]));
+		return "ok truck at " + transform[3].ToString();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the stand-in for a player taking a cash box out of the truck's trunk in the inventory screen: one box
+	//! leaves the trunk and is set down at \p asker's feet. The asker must stand within the trunk's reach.
+	protected static string Unbox(IEntity asker)
+	{
+		IEntity truck = Find(s_TruckId);
+		if (!truck)
+			return "error no_truck";
+
+		if (!LF_VehicleLoad.InReach(asker, truck))
+			return "error out_of_reach";
+
+		InventoryStorageManagerComponent trunk = LF_FeedFromVehicle.StorageOf(truck);
+		if (!trunk)
+			return "error no_trunk";
+
+		array<IEntity> items = {};
+		trunk.GetItems(items);
+		IEntity box;
+		foreach (IEntity item : items)
+		{
+			if (LF_ReserveCashBox.IsBox(item))
+			{
+				box = item;
+				break;
+			}
+		}
+
+		if (!box)
+			return "error no_box";
+
+		InventoryItemComponent inventoryItem = LF_Component<InventoryItemComponent>.Find(box);
+		InventoryStorageSlot slot;
+		if (inventoryItem)
+			slot = inventoryItem.GetParentSlot();
+
+		if (!slot || !trunk.TryRemoveItemFromStorage(box, slot.GetStorage()))
+		{
+			LF_Debug.Warn(FEATURE, "stand-in unbox refused: the trunk did not let the box go");
+			return "error not_removed";
+		}
+
+		// At the asker's own height (a barn floor is above the terrain), and the move told to the clients, whose
+		// "Open the cash box" row looks for the box where they see it.
+		vector previous = box.GetOrigin();
+		vector transform[4];
+		LF_ParkAtHarness.BesideTransform(asker, 1, transform);
+		vector at = transform[3];
+		at[1] = asker.GetOrigin()[1] + 0.3;
+		box.SetOrigin(at);
+		box.Update();
+		RplComponent rpl = RplComponent.Cast(box.FindComponent(RplComponent));
+		if (rpl)
+			rpl.ForceNodeMovement(previous);
+		LF_Debug.Info(FEATURE, string.Format("stand-in unbox: a cash box of the run of day %1 taken out of the truck, set down at %2", LF_ReserveCashBox.RunOf(box), at));
+		return "ok box at " + at.ToString();
 	}
 
 	//------------------------------------------------------------------------------------------------
