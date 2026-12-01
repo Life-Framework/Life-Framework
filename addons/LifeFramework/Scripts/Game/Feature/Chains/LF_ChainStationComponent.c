@@ -129,10 +129,13 @@ class LF_ChainStationComponent : ScriptComponent
 	protected ref map<string, float> m_mLastTick = new map<string, float>();
 
 	//! A timed step's clock (#5519): the server unix time its seconds count from. The progress holds the
-	//! seconds passed, so the "chainstations" save keeps the time left; downtime does not count.
+	//! seconds passed, so the "chainstations" save keeps the time left; downtime does not count, except for
+	//! an aging step (#5715), whose save time rides the "chain_aging" section and moves the clock back.
 	protected int m_iCureFromUnix;
 	protected string m_sCureUid;
 	protected bool m_bCureTicking;
+	//! Seconds a batch restored from a save held at that save; -1 when the clock was not started by a load.
+	protected int m_iRestoredWork = -1;
 	//! How often a curing station reads the clock: the ready flip and the percent the time-left text reads.
 	protected static const int CURE_TICK_MS = 10000;	// lf-fixed: a poll rate, not a tunable; the cure itself is config (m_iCureSeconds)
 
@@ -159,6 +162,13 @@ class LF_ChainStationComponent : ScriptComponent
 		}
 
 		return finished;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Test seam: puts the clock back to the real server time after a SkipClock.
+	static void ResetClockSkew()
+	{
+		s_iClockSkewSeconds = 0;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -743,6 +753,7 @@ class LF_ChainStationComponent : ScriptComponent
 	//! Server: the clock of a timed batch runs from `fromUnix`; a tick reads it until the batch is ready.
 	protected void StartCure(int fromUnix, string uid)
 	{
+		m_iRestoredWork = -1;
 		m_iCureFromUnix = fromUnix;
 		m_sCureUid = uid;
 		if (m_bCureTicking || !GetGame() || !GetGame().GetCallqueue())
@@ -756,6 +767,7 @@ class LF_ChainStationComponent : ScriptComponent
 	//! Server: the timed batch's clock stops (collected, emptied, blown or replaced by a load).
 	protected void StopCure()
 	{
+		m_iRestoredWork = -1;
 		m_iCureFromUnix = 0;
 		m_sCureUid = "";
 		if (!m_bCureTicking)
@@ -818,6 +830,34 @@ class LF_ChainStationComponent : ScriptComponent
 		if (chain && GetGame() && GetGame().GetWorld())
 			Publish("ready", m_sCureUid, chain, GetGame().GetWorld().GetWorldTime() / 1000);
 
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: true while an aging batch (#5715) cures; its save time goes in the "chain_aging" section.
+	bool IsAging()
+	{
+		if (!IsCuring())
+			return false;
+
+		LF_ChainStepDef step = LF_ChainCatalog.FindStep(m_sChainId, m_sStepId);
+		return step && step.IsAging();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, persistence seam (#5715): the batch restored by the last load was saved at `savedUnix`; an
+	//! aging step counts the downtime since, so its clock moves back by it and the batch settles now (ready
+	//! if the time passed while the server was down). Idempotent: the clock is set, not shifted. A station
+	//! not restored by a load, or whose step does not age, is left alone. \return True when it applied.
+	bool ServerApplyAging(int savedUnix)
+	{
+		if (savedUnix <= 0 || m_iRestoredWork < 0 || !IsAging())
+			return false;
+
+		int now = NowUnix();
+		m_iCureFromUnix = LF_StationProgress.AgedFromUnix(savedUnix, m_iRestoredWork, now);
+		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 aged %2 s while the server was down", m_sStationKey, LF_Utils.MaxInt(now - savedUnix, 0)));
+		ServerSettleCure(now);
 		return true;
 	}
 
@@ -955,6 +995,9 @@ class LF_ChainStationComponent : ScriptComponent
 		// Strikes are session-only: a restored or emptied station starts with none.
 		ClearMistakes();
 		StopCure();
+		// A station that registers after the load picks up its aging save time here (#5715); taken on
+		// every import so a row the batch no longer uses never lingers into a later save or load.
+		int savedUnix = LF_ChainAgingSavePayload.TakePending(m_sStationKey);
 		if (!row)
 		{
 			m_Progress.Clear();
@@ -983,7 +1026,12 @@ class LF_ChainStationComponent : ScriptComponent
 
 			m_Progress.Restore(true, passed, needed);
 			if (!m_Progress.IsDone())
+			{
 				StartCure(NowUnix() - m_Progress.GetWork(), "");
+				m_iRestoredWork = m_Progress.GetWork();
+				if (savedUnix > 0)
+					ServerApplyAging(savedUnix);
+			}
 		}
 		else
 		{
@@ -1148,6 +1196,8 @@ class LF_ChainStations
 	//! emptied; a row with no live station waits for it. Idempotent: a second load converges.
 	static void ApplyAll(array<ref LF_ChainStationRow> records)
 	{
+		// The "chain_aging" section reads after this payload and sets its own rows (#5715); older ones go now.
+		LF_ChainAgingSavePayload.ResetStatics();
 		s_mPending = new map<string, ref LF_ChainStationRow>();
 		if (records)
 		{
