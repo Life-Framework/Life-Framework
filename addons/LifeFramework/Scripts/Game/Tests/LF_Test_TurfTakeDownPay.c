@@ -1,3 +1,4 @@
+// red-proof (2026-12-01, police cap trim): with PoliceCap still {100, 100, 100, 95, 70} this test failed on the lieutenant $25 cap rows; green with {100, 75, 50, 40, 25}.
 // red-proof: 2026-12-01 `tools\cli test --no-build --red LF_Test_TurfTakeDownPay` (skipping the first take-down) printed
 // RED PROOF OK: "the same raise never pays twice (expected 0, got 100)"; green with the hook off.
 
@@ -59,11 +60,11 @@ class LF_Test_TurfTakeDownPay : LF_Test
 		ctx.Equal(100, LF_DutyBonus.Pending(cadet), "the cadet stays at the $100 cap");
 		ctx.EqualStr("", LF_TurfPoles.HolderOf(POLE_B), "pole B goes neutral");
 
-		// A lieutenant's $70 cap cuts the $100 down.
+		// A lieutenant's $25 cap cuts the $100 down.
 		Hold(POLE_A, POLE_B);
 		LF_PlayerAccount lieutenant = Officer("takedown-test-lieutenant", 4);
 		LF_TurfTakeDown.TakeDownAt(lieutenant, POLE_A, 50300, paid);
-		ctx.Equal(70, paid, "a lieutenant's take-down stops at the $70 cap");
+		ctx.Equal(25, paid, "a lieutenant's take-down stops at the $25 cap");
 
 		// A new raise in a new hour pays again.
 		LF_TurfTakeDown.TakeDownAt(cadet, POLE_B, 50000 + LF_DutyBonus.WINDOW_SECONDS, paid);

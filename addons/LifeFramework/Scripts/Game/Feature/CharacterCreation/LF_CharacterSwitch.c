@@ -217,7 +217,7 @@ class LF_CharacterSwitch
 		{
 			state.m_bDowned = LF_Downed.IsDowned(body);
 			state.m_bCuffed = LF_Restraint.IsRestrained(body);
-			state.m_bContraband = LF_Contraband.CountCarried(body) > 0;
+			state.m_bContraband = LF_Contraband.CountCarried(body) > 0 || LF_BoatContact.CountCargoCrates(body) > 0;
 			ChimeraCharacter character = ChimeraCharacter.Cast(body);
 			state.m_bInVehicle = character && character.IsInVehicle();
 		}

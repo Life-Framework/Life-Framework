@@ -8,7 +8,9 @@ enum LF_DutyBonusKind
 	REVIVE,				//!< Medic: a player revived ($10)
 	PATIENT_DELIVERED,	//!< Medic: a patient delivered to a hospital bed ($15)
 	PRISON_RECAPTURE,	//!< Police: one prison-break escapee taken back to the cell, per officer on duty ($50, #5321)
-	TURF_TAKEDOWN		//!< Police: a gang's flag taken down from a held turf pole ($100, #5682, D17)
+	TURF_TAKEDOWN,		//!< Police: a gang's flag taken down from a held turf pole ($100, #5682, D17)
+	PRISON_TRANSFER,	//!< Police: one prisoner driven to the compound gate by the signing officer ($25, #5659)
+	POLICE_TOW			//!< Police: a car the tow truck dropped at the impound lot ($50, #5732, D15)
 }
 
 //------------------------------------------------------------------------------------------------
@@ -27,7 +29,7 @@ class LF_DutyBonusLedger : Managed
 //! Outcome bonuses for officers and medics (#4210). An outcome adds its fixed amount to the account's
 //! pending bonus, up to the rank's hourly cap; the bonus is paid with the shift pay at clock-out
 //! (LF_DutyPay.PayAtClockOut), never on the spot. The caps keep shift plus bonus under the next civilian
-//! rung (plan "The economy table"): police $100/$100/$100/$95/$70 by rank, medic $40/$50/$50/$40.
+//! rung (plan "The economy table"): police $100/$75/$50/$40/$25 by rank (every full-cap hour is at most $450, D17), medic $40/$50/$50/$40.
 //! Fines and bail are not bonuses: they go to the town treasury and never reach this ledger.
 //! The ledger is saved in the "dutybonus" section (LF_DutyBonusSavePayload, #4319), so a restart mid-shift
 //! keeps both the unpaid bonus and the hour's count.
@@ -46,6 +48,8 @@ class LF_DutyBonus
 	static const int PATIENT_DELIVERED_AMOUNT = 15;	// lf-fixed: plan "The economy table" bonus row
 	static const int PRISON_RECAPTURE_AMOUNT = 50;	// lf-fixed: card BB-8 (#5321), still inside PoliceCap
 	static const int TURF_TAKEDOWN_AMOUNT = 100;	// lf-fixed: D17 police take-down, still inside PoliceCap
+	static const int PRISON_TRANSFER_AMOUNT = 25;	// lf-fixed: card DT-7 (#5659), still inside PoliceCap
+	static const int POLICE_TOW_AMOUNT = 50;		// lf-fixed: D15 tow bonus, still inside PoliceCap
 
 	protected static ref map<string, ref LF_DutyBonusLedger> s_mLedgers;
 	protected static int s_iRefusals;
@@ -93,6 +97,10 @@ class LF_DutyBonus
 				return PRISON_RECAPTURE_AMOUNT;
 			case LF_DutyBonusKind.TURF_TAKEDOWN:
 				return TURF_TAKEDOWN_AMOUNT;
+			case LF_DutyBonusKind.PRISON_TRANSFER:
+				return PRISON_TRANSFER_AMOUNT;
+			case LF_DutyBonusKind.POLICE_TOW:
+				return POLICE_TOW_AMOUNT;
 		}
 
 		return 0;
@@ -112,7 +120,7 @@ class LF_DutyBonus
 	//! Pure: a police rank's hourly bonus cap. Ranks past the table keep the last row.
 	static int PoliceCap(int rank)
 	{
-		array<int> caps = {100, 100, 100, 95, 70};	// lf-fixed: plan "The economy table", mirrored by tools/lib/economy-lumber.mjs bonusCaps
+		array<int> caps = {100, 75, 50, 40, 25};	// lf-fixed: plan "The economy table", mirrored by tools/lib/economy-lumber.mjs bonusCaps
 		if (rank < 0)
 			return 0;
 

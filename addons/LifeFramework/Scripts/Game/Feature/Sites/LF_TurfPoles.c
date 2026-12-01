@@ -96,6 +96,7 @@ class LF_TurfPoles
 			array<ref LF_SiteSighting> sightings = {};
 			LF_ContestedSites.Gather(pole.GetOrigin(), component.GetRadius(), sightings);
 			SweepPole(poleId, sightings, elapsedSeconds);
+			component.PublishState(StateOf(poleId));
 		}
 	}
 

@@ -1,0 +1,372 @@
+{
+    "schema":  1,
+    "kit":  "prison-gate",
+    "system":  "jail",
+    "source":  {
+                   "file":  "tools/town/kits/prison-gate.json",
+                   "origin":  "Office_E_01",
+                   "frame":  "building-local"
+               },
+    "scope":  "room",
+    "building":  {
+                     "mode":  "inside",
+                     "vanilla":  "{51F233A0BA73532A}Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01.et"
+                 },
+    "stamp":  {
+                  "prefab":  "{51F233A0BA73532A}Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01.et",
+                  "clear":  [
+                                {"prefab": "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et", "box": {"offset": [-0.4, -0.1], "half": [2, 2.2], "height": 3.5}},
+                                {"prefab": "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et", "box": {"offset": [-0.4, -0.1], "half": [2, 2.2], "height": 3.5}},
+                                {"prefab": "{913D8EF8E32E2367}Prefabs/Props/Garbage/Bins/BinInterior_01_base.et", "box": {"offset": [-0.4, -0.1], "half": [2, 2.2], "height": 3.5}},
+                                {"prefab": "{FA2806411E2B8AE7}Prefabs/Props/Furniture/Desk_01_Base.et", "box": {"offset": [-5.6, 3], "half": [1.3, 1.5], "height": 3.5}},
+                                {"prefab": "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et", "box": {"offset": [-5.6, 3], "half": [1.3, 1.5], "height": 3.5}},
+                                {"prefab": "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
+                                {"prefab": "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
+                                {"prefab": "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
+                                {"prefab": "{913D8EF8E32E2367}Prefabs/Props/Garbage/Bins/BinInterior_01_base.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
+                                {"prefab": "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}}
+                            ]
+              },
+    "anchoring":  {
+                      "floorY":  1.054,
+                      "floors":  [
+                                     {
+                                         "id":  "f0",
+                                         "y":  1.054
+                                     }
+                                 ],
+                      "footprint":  {
+                                        "source":  "rows",
+                                        "min":  [
+                                                    -6.2,
+                                                    -6
+                                                ],
+                                        "max":  [
+                                                    7.6,
+                                                    9.6
+                                                ]
+                                    },
+                      "front":  "+z",
+                      "counters":  [
+                                       {
+                                           "id":  "prison-gate-property-counter-a",
+                                           "wall":  "free",
+                                           "edgeGap":  1.2
+                                       }
+                                   ],
+                      "adapt":  "The gate slot is b10 of the Correctional Center (docs/everon/places/prison/mapping.json): Office_E_01, the three-storey admin building 40 m inside the barrier on road r02. Frame: the prefab\u0027s own origin, yaw 0 = the building\u0027s front (+z, the NW face on b10), x to the building\u0027s right; the ground floor is 1.054 m over the origin and spans x -8.4..7.9, z -7.2..6.3 (`tools\\cli measure`), with the basement stair at x -4.9..-2.7, z 3.2..4.1 kept clear. The property counter (two post-office counters side by side) crosses the hall with the clerk behind it facing +z, so a prisoner arriving at the front door walks up to it; the warden\u0027s desk stands in the east wing; the transfer drop-off is the cone pair, the bench and the board outside and just inside the front door where the officer hands the prisoner over (the van stops on the road; `LF_PrisonTransfer` completes inside the `prison` place). Booking, the coverall and the bag are `LF_PrisonProperty` and need no prop. Rows are rigid: shift, never stretch."
+                  },
+    "rows":  [
+                 {
+                     "id":  "prison-gate-property-counter-a",
+                     "prefab":  "{28F9F4DC40089B51}Prefabs/Props/Services/Post/CounterPostOffice_01.et",
+                     "role":  "counter",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    -1.5,
+                                    1.054,
+                                    0
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-property-counter-b",
+                     "prefab":  "{28F9F4DC40089B51}Prefabs/Props/Services/Post/CounterPostOffice_01.et",
+                     "role":  "counter",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    0,
+                                    1.054,
+                                    0
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-property-clerk",
+                     "prefab":  "{3183F6BC9C8B380C}Prefabs/Characters/Prison/LF_Npc_PrisonPropertyClerk.et",
+                     "role":  "npc",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    -0.4,
+                                    1.054,
+                                    -0.95
+                                ],
+                     "yaw":  0,
+                     "class":  "LF_NpcBaseEntity",
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-property-typewriter",
+                     "prefab":  "{4DBA189750F6F017}Prefabs/Props/Civilian/Typewriter_01/Typewriter_01_grey.et",
+                     "role":  "dressing",
+                     "verb":  "on prison-gate-property-counter-b",
+                     "offset":  [
+                                    0.75,
+                                    2.009,
+                                    -0.2
+                                ],
+                     "yaw":  180,
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-property-inkwell",
+                     "prefab":  "{E73C26C2B63B5A06}Prefabs/Props/Civilian/InkwellDecorative_01/InkwellDecorative_01_base.et",
+                     "role":  "dressing",
+                     "verb":  "on prison-gate-property-counter-a",
+                     "offset":  [
+                                    -0.6,
+                                    2.011,
+                                    -0.2
+                                ],
+                     "yaw":  180,
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-property-shelf-a",
+                     "prefab":  "{0A4218ED97A10411}Prefabs/Props/Furniture/ShelfBarracks_01.et",
+                     "role":  "furniture",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    -1.1,
+                                    1.054,
+                                    -2.2
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-property-shelf-b",
+                     "prefab":  "{0A4218ED97A10411}Prefabs/Props/Furniture/ShelfBarracks_01.et",
+                     "role":  "furniture",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    0.2,
+                                    1.054,
+                                    -2.2
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-warden-desk",
+                     "prefab":  "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et",
+                     "role":  "counter",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    5.2,
+                                    1.054,
+                                    -3.2
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-warden",
+                     "prefab":  "{E116B83B924EBAAB}Prefabs/Characters/Prison/LF_Npc_PrisonWarden.et",
+                     "role":  "npc",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    4.2,
+                                    1.054,
+                                    -4.3
+                                ],
+                     "yaw":  0,
+                     "class":  "LF_NpcBaseEntity",
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-warden-chair",
+                     "prefab":  "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et",
+                     "role":  "dressing",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    4.2,
+                                    1.054,
+                                    -3.9
+                                ],
+                     "yaw":  180,
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-warden-handcuffs",
+                     "prefab":  "{DE0B6FEBDCECC6FF}Prefabs/Items/Roleplay/Handcuffs.et",
+                     "role":  "dressing",
+                     "verb":  "on prison-gate-warden-desk",
+                     "offset":  [
+                                    4.6,
+                                    1.96,
+                                    -3.0
+                                ],
+                     "yaw":  20,
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-warden-visitor-chair",
+                     "prefab":  "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
+                     "role":  "dressing",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    4.2,
+                                    1.054,
+                                    -2.2
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-clock",
+                     "prefab":  "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et",
+                     "role":  "dressing",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    7.9,
+                                    3.3,
+                                    -3.2
+                                ],
+                     "yaw":  -90,
+                     "wall":  "+x",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-rules-board",
+                     "prefab":  "{E7AD7B406C39CD56}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V2.et",
+                     "role":  "board",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    7.83,
+                                    2.6,
+                                    -1.2
+                                ],
+                     "yaw":  -90,
+                     "wall":  "+x",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-hall-bench",
+                     "prefab":  "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et",
+                     "role":  "furniture",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    -6,
+                                    1.054,
+                                    2.4
+                                ],
+                     "yaw":  90,
+                     "wall":  "-x",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-dropoff-cone-a",
+                     "prefab":  "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+                     "role":  "dressing",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    -3.2,
+                                    0,
+                                    9
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0",
+                     "mount":  "terrain"
+                 },
+                 {
+                     "id":  "prison-gate-dropoff-cone-b",
+                     "prefab":  "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+                     "role":  "dressing",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    1.4,
+                                    0,
+                                    9
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0",
+                     "mount":  "terrain"
+                 },
+                 {
+                     "id":  "prison-gate-dropoff-bench",
+                     "prefab":  "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et",
+                     "role":  "furniture",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    3.4,
+                                    0,
+                                    8.2
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0",
+                     "mount":  "terrain"
+                 },
+                 {
+                     "id":  "prison-gate-dropoff-bin",
+                     "prefab":  "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et",
+                     "role":  "furniture",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    5.2,
+                                    0,
+                                    8.2
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0",
+                     "mount":  "terrain"
+                 },
+                 {
+                     "id":  "prison-gate-lamp-1",
+                     "prefab":  "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+                     "role":  "light",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    -0.7,
+                                    4.2,
+                                    1.5
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-lamp-2",
+                     "prefab":  "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+                     "role":  "light",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    -0.7,
+                                    4.2,
+                                    -2
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-gate-lamp-3",
+                     "prefab":  "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+                     "role":  "light",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    5,
+                                    4.2,
+                                    -3
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0"
+                 }
+             ]
+}

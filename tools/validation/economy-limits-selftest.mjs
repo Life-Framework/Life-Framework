@@ -69,6 +69,14 @@ const hauler = limitsSection({ ...fixture, supplyPerHauler: true }, ctx);
 expect(hauler.rows.supplyDay?.perHauler === true && hauler.rows.supplyDay?.heliDays === 14 && !hauler.flags.some((f) => f.id === "limit:supply-day"), `a per-hauler supply day is not a server cap and is not flagged (got ${JSON.stringify(hauler.rows.supplyDay)})`);
 expect(hauler.lines.some((l) => l.includes("for each hauler")), "the per-hauler supply day says so");
 
+// 1c. Cargo rows (#5725): each cargo is its own row, flagged on its own, the summary is the mean.
+const CARGO_A = "{4B7E19C2D5A83F60}Prefabs/Items/Contraband/LF_BoatCrate_Cigarettes.et";
+const CARGO_B = "{69C2E1B5A4D07F38}Prefabs/Items/Contraband/LF_BoatCrate_Watches.et";
+const cargoFixture = { ...fixture, boatCargo: [{ id: "cigarettes", guid: "{4B7E19C2D5A83F60}" }, { id: "watches", guid: "{69C2E1B5A4D07F38}" }], buyers: [...fixture.buyers, { buyer: "outpost:south:boat", good: CARGO_A, price: 900, cap: 1, periodHours: 24 }, { buyer: "outpost:south:boat", good: CARGO_B, price: 2400, cap: 1, periodHours: 24 }] };
+const cargo = limitsSection(cargoFixture, ctx);
+expect(cargo.rows.boatCargo?.length === 2 && cargo.rows.boatCrate?.price === 1650 && cargo.rows.boatCrate?.min === 900 && cargo.rows.boatCrate?.max === 2400, `two cargos of $900 and $2,400 mean $1,650 (got ${JSON.stringify(cargo.rows.boatCrate)})`);
+expect(cargo.flags.some((f) => f.id === "limit:boat-crate:outpost:south:boat:cigarettes") && !cargo.flags.some((f) => f.id.endsWith(":watches")), "a $900 cargo is flagged under the entry rung on its own, the $2,400 one is not");
+
 // 2. The real pack.
 const real = readLimitReadings(root);
 expect(real.storeBox?.cashPerBag === 500 && real.storeBox?.cooldownSeconds === 2700, `the pack store_box row is $500 a bag (#5211), 45 min (got ${JSON.stringify(real.storeBox)})`);
@@ -80,7 +88,9 @@ expect(real.crates.some((c) => c.id === "IronBarCrate" && c.amount === 10), "the
 expect(real.supplyPerHauler === true, "LF_SupplyRun keys its day book by hauler (#5211)");
 const realSection = limitsSection(real, { ...ctx, supplySites: [] });
 expect(realSection.rows.storeSafe?.perJob === 500 && !realSection.flags.some((f) => f.id === "limit:store-safe"), `the real store safe ($500 a bag) clears the entry rung (got ${JSON.stringify(realSection.rows.storeSafe)})`);
-expect(realSection.rows.boatCrate?.price === 1500 && realSection.rows.boatCrate?.buyer === "outpost:south:boat" && !realSection.flags.some((f) => f.id === "limit:boat-crate"), `the real boat crate sells at the south boat row for $1,500 (got ${JSON.stringify(realSection.rows.boatCrate)})`);
+expect(real.boatCargo?.length === 5, `the pack boat table names five cargo crates (got ${real.boatCargo?.length})`);
+expect(realSection.rows.boatCargo?.length === 10 && realSection.rows.boatCargo.filter((c) => c.buyer === "outpost:south:boat").map((c) => c.price).join() === "1500,1600,1800,2000,2400", `the real boat cargos have their own south price, ${JSON.stringify(realSection.rows.boatCargo?.filter((c) => c.buyer === "outpost:south:boat"))}`);
+expect(realSection.rows.boatCrate?.min === 1500 && realSection.rows.boatCrate?.max === 2400 && realSection.rows.boatCrate?.buyer === "outpost:south:boat" && !realSection.flags.some((f) => f.id.startsWith("limit:boat-crate")), `the real boat crate is a cargo of $1,500 to $2,400 at the south and no cargo is under the entry rung (got ${JSON.stringify(realSection.rows.boatCrate)})`);
 expect(realSection.rows.cartonMarket?.cartonsPerDay === 38 && !realSection.flags.some((f) => f.id === "limit:cartons"), `the real carton buyers take 38 a day, more than two 16-carton runs (got ${realSection.rows.cartonMarket?.cartonsPerDay})`);
 
 // 3. The D3 recapture bonus is labelled police, and the command wires the section in.
