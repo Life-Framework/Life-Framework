@@ -127,15 +127,25 @@
   The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
 - 🔧 Save section `reserve` (`LF_ReserveSavePayload.c`, #5708, RV-12): every gang's rota papers (unix-second
   expiry, so 7 days stay 7 real days), the UTC day of the last run (the day stays used across a restart) and the run
-  in progress. A run never survives a restart: one saved in progress ends FAILED on load. Every reserve cash box
-  (the core prefab or any prefab with `LF_ReserveCashBoxComponent`) is stripped from the stored inventories (carried,
-  owned-car cargo, lockers, stashes), so the boxes come back only in the vault. The big-job lock is free (the
+  in progress. A run never survives a restart: one saved in progress ends FAILED on load. A cash box (the core
+  prefab or any prefab with `LF_ReserveCashBoxComponent`) is tied to a run the first time it moves into a slot (a
+  carrier's hands, a trunk) within 300 m of its home while that run is live, by the run's UTC day key; a tied box
+  keeps its run, and a box with no home (restored after a restart) is never tied. A list an earlier load step changed
+  (a job refund) fails closed: its boxes take the latest run its row lists. The tie travels in snapshot records
+  (`LF_StorageItemRecord.m_iReserveRun`, saved in the `reserve` section version 2 as `reserveBoxes` rows by
+  inventory, hidden compartments included) and with a box the engine world save keeps
+  (`LF_ReserveCashBoxComponentSerializer`, bound in `Configs/Systems/Persistence/LifeFramework.conf`). On a cut run
+  the boxes of that run go back: they are stripped from the stored inventories (carried, owned-car cargo, hidden
+  compartments, lockers, stashes), and one on the ground or in an unowned map vehicle is deleted, whether the world
+  save loads it before or after the section (`LF_ReserveCashBox.VanishRun`/`VanishIfCut`). A box an earlier run took
+  stays. A version 1 save recorded no runs, so a cut run there strips every stored box. The big-job lock is free (the
   `bigjob` section restores the running job as its full cooldown), the end logs `[LFDebug:Reserve]`, and 90 s after
   the boot everyone online gets `#LF-Reserve_RestartFailed`. `LF_ReserveSavePayload.RestartFailedGang()` names the
   gang for the Courier (RV-13). A save from before the section loads with no papers and a free day. The section loads
-  after the order-0 sections (`Order()` 1). Not covered yet: a box in an unowned vehicle the engine world save keeps,
-  or in a hidden compartment (`vehiclecache`); and the strip takes any unopened box, an earlier run's included (a box
-  carries no run identity). Test `LF_Test_ReserveRestart`.
+  after the order-0 sections (`Order()` 1), so the `vehiclecache` compartments are loaded. Test
+  `LF_Test_ReserveRestart` (cut-run box stripped from a snapshot and a compartment and deleted from the world, an
+  earlier run's box kept everywhere, a late-loading box deleted, a version 1 save strips all). Not covered yet: an e2e
+  writer/reader pair across a real restart.
 
 ### `LF_ReserveAlarm` — `Feature/Crime/LF_ReserveAlarm.c` (#5706, 0.5.0 RV-10, D14)
 - 🔧 When the outer door opens in the BREACH phase (`LF_ReserveVault.OnOpened`), the depot alarm is raised once for the
@@ -167,8 +177,9 @@
   (`LF_MarkedCash`, overflow at the feet; never cash or the ledger) once, publishes `LF_OnHeistLoot` (kind
   `reserve_box`) and deletes the box. Refused: carried or in a trunk (`#LF-ReserveCashBox_SetDown`), within 300 m of
   where the server first saw the box (its home, the vault floor; `#LF-ReserveCashBox_AtVault`), already opened. The
-  box is the money, so dropping and hoisting it moves one box and never makes a second. A restart strips every
-  box from the stored inventories (the `reserve` section above), so no box comes back in a trunk. The vault spawning the four boxes is RV-5. Logs
+  box is the money, so dropping and hoisting it moves one box and never makes a second. A restart that cuts a run takes
+  that run's boxes back from the stored inventories and the world (the `reserve` section above), so none comes back in
+  a trunk, a compartment or a map vehicle. The vault spawning the four boxes is RV-5. Logs
   `[LFDebug:Reserve]`. Test `LF_Test_ReserveCashBoxCarry`.
 
 ### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
