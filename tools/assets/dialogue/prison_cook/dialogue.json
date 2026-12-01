@@ -1,0 +1,39 @@
+{
+  "id": "prison_cook",
+  "name": "PrisonCook",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Dialogue_PrisonCook_Name",
+  "voice": {
+    "id": "kSSJYNGo5Kev6qgwVloV",
+    "public_owner_id": "4e120f88d43f125a4c1f56885db63990e17568c80c5cca2f9f3a6459230fbeb1",
+    "sex": "male",
+    "name": "Mike - Multi Trade Expert",
+    "why": "The compound cook (#5666): a blue-collar, brisk American voice, a man who feeds two hundred people and has no time for talk. No other NPC uses this voice.",
+    "model": "eleven_multilingual_v2",
+    "settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "speed": 1.0 }
+  },
+  "budget_chars": 350,
+  "hear_range_m": 6,
+  "start": "greet",
+  "nodes": [
+    {
+      "id": "greet",
+      "line": "greet",
+      "options": [
+        { "text": "shift", "next": "shift" },
+        { "text": "bye", "next": "bye" }
+      ]
+    },
+    { "id": "shift", "line": "shift", "options_from": "greet" },
+    { "id": "bye", "line": "bye" }
+  ],
+  "lines": {
+    "greet": { "text": "Kitchen is mine. Plates at noon, no seconds." },
+    "shift": { "text": "A shift peeling for me takes a minute off your term. Peel fast, and wash your hands." },
+    "bye": { "text": "Out of my way, then." }
+  },
+  "replies": {
+    "shift": "Can I work in the kitchen?",
+    "bye": "Thanks."
+  }
+}

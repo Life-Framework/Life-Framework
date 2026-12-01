@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kit": "prison-cells",
+  "system": "jail",
+  "source": {
+    "file": "docs/everon/props/office-police.json",
+    "origin": "Barracks_01_military_camo",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{4D62E2F38A755750}Prefabs/Structures/Military/Houses/Barracks_01/Barracks_01_military_camo.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "dump",
+      "min": [
+        -8,
+        -16.1
+      ],
+      "max": [
+        8,
+        14
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "Cell block A, mapped to b32 (docs/everon/places/prison/mapping.json); b35 is the same prefab, so the kit fits it unchanged (cell block B). Frame: the barracks' own origin, yaw 0 = the building's front, +z = toward the two front entrances (SW on b32), x to the building's left. The 8 room doors are read from the engine dump of b32 (door entities, 2026-12-01) and rotated into that frame; the same numbers hold on b35 because the prefab is the same. The vanilla rooms stay: bunks, lockers, stove and chair are part of the shell, so the kit adds only the cell doors. Each row stands where a vanilla interior door entity stands: the fit lays DoorSet_PrisonCell_L_EXT_B on that frame and swaps the vanilla leaf out (hide the vanilla door or place the kit's pack barracks prefab whose socket_doorframe_int mapping already names the cell doorset). Rows are rigid: shift, never stretch. West-side cells open to the corridor on +x (yaw 90 in this frame, leaf into the room), east-side cells on -x (yaw 270). The two leaves at z 5.65 across the corridor and the two leaf pairs at both ends are the building's own entrances and are not in the kit."
+  },
+  "rows": [
+    {
+      "id": "cell-w1",
+      "prefab": "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -1.78,
+        0,
+        11.07
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "cell-w2",
+      "prefab": "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -1.78,
+        0,
+        8.66
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "cell-w3",
+      "prefab": "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -1.78,
+        0,
+        1.49
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "cell-w4",
+      "prefab": "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -1.78,
+        0,
+        -5.74
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "cell-w5",
+      "prefab": "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -1.78,
+        0,
+        -13
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "cell-e1",
+      "prefab": "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        1.72,
+        0,
+        2.81
+      ],
+      "yaw": 270,
+      "floor": "f0"
+    },
+    {
+      "id": "cell-e2",
+      "prefab": "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        1.72,
+        0,
+        -4.42
+      ],
+      "yaw": 270,
+      "floor": "f0"
+    },
+    {
+      "id": "cell-e3",
+      "prefab": "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        1.72,
+        0,
+        -11.68
+      ],
+      "yaw": 270,
+      "floor": "f0"
+    }
+  ]
+}

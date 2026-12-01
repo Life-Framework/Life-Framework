@@ -1,0 +1,50 @@
+{
+  "id": "prison_cook",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet": {
+      "hash": "594619ffb24a475d",
+      "date": "2026-12-01",
+      "voice_id": "kSSJYNGo5Kev6qgwVloV",
+      "voice_name": "Mike - Multi Trade Expert",
+      "model": "eleven_multilingual_v2",
+      "text": "Kitchen is mine. Plates at noon, no seconds.",
+      "chars": 44,
+      "chars_total": 18,
+      "request_id": "9DAFJWz6YYpkMGwTdNZc",
+      "seconds": 3.23,
+      "mouth": "79269898679999987300000029836858889888740000048896689727888664100"
+    },
+    "shift": {
+      "hash": "00f339b5aac7c327",
+      "date": "2026-12-01",
+      "voice_id": "kSSJYNGo5Kev6qgwVloV",
+      "voice_name": "Mike - Multi Trade Expert",
+      "model": "eleven_multilingual_v2",
+      "text": "A shift peeling for me takes a minute off your term. Peel fast, and wash your hands.",
+      "chars": 84,
+      "chars_total": 34,
+      "request_id": "5MxCp6BRfOh6vE83pnhj",
+      "seconds": 5.67,
+      "mouth": "777799721107997877429897777620000288368778797999527743687766510000059983299999855523100078799976787987765545531000"
+    },
+    "bye": {
+      "hash": "d6569caf83136fd0",
+      "date": "2026-12-01",
+      "voice_id": "kSSJYNGo5Kev6qgwVloV",
+      "voice_name": "Mike - Multi Trade Expert",
+      "model": "eleven_multilingual_v2",
+      "text": "Out of my way, then.",
+      "chars": 20,
+      "chars_total": 8,
+      "request_id": "1aeN3N8q7zSv2fxl3ugF",
+      "seconds": 1.32,
+      "mouth": "998757877698875675545311000"
+    }
+  },
+  "voice": {
+    "id": "kSSJYNGo5Kev6qgwVloV",
+    "name": "Mike - Multi Trade Expert",
+    "source": "voice library"
+  }
+}

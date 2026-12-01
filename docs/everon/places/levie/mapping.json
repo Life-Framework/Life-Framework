@@ -134,6 +134,15 @@
       "none": true,
       "reason": "plot p3 (92 x 20 m) is the free plot that fits, but the village template lists no farm-plot prefab, so there is nothing to place on it; not needed in 0.3.0"
     },
+    "turf": {
+      "plot": "p7",
+      "hostless": true,
+      "kit": "turf-pole",
+      "why": [
+        "free plot p7 (32 x 28 m, ground 133.9 to 136.3 m) is 44 m from the survey centre and 35 m off the E-W road r03, open grass between the sheds; the tool's proposal, kept",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
+      ]
+    },
     "board": {
       "building": "b01",
       "shared": true,

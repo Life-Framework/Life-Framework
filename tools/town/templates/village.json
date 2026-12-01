@@ -58,6 +58,12 @@
       "places": []
     },
     {
+      "id": "turf", "required": false, "kit": "turf-pole", "host": "plot", "poi": "none",
+      "needs": { "interior": "optional", "prefer": "near", "maxDistance": 80 },
+      "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] },
+      "places": ["turf-pole"]
+    },
+    {
       "id": "board", "required": true, "kit": "board", "host": "street", "poi": "none",
       "needs": { "interior": "optional", "prefer": "near", "maxDistance": 80 },
       "places": ["TownBoard"]

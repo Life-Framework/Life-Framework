@@ -1,0 +1,26 @@
+{
+  "slug": "armored-cash-box",
+  "about": "The 1989 armored cash box (#5702): a squat steel transit box in dull olive enamel with four steel corner angles, stamped ribs, a hasp and brass padlock on the front and a folding steel carry handle at each end (two people, one at each end). Built by build.py in headless Blender with kitlib and procedural textures; the lid and end stencils are one small atlas, all printed text US English, no brand, no place name. Vanilla has no cash box (checked 2026-12-01), so this is the release's one own model.",
+  "addon": "LF_Everon1989",
+  "asset_dir": "Assets/Props/Crime/ArmoredCashBox",
+  "prefab_dir": "Prefabs/Props/Crime",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, x right, y up, z forward. Origin at the middle of the underside; the carry handles are on the two ends (+x, -x), the padlock on the front (+z).",
+    "half_length": 0.30,
+    "half_depth": 0.19,
+    "foot": 0.03,
+    "body_top": 0.24,
+    "lid_top": 0.31
+  },
+  "texture_px": {
+    "tile": 512,
+    "face": [512, 256]
+  },
+  "colliders": {
+    "ArmoredCashBox": {
+      "layerPreset": "PropFireView",
+      "gamemat": "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "laruns",
+  "status": "proposed",
+  "note": "Card #5687 (TU-10, turf chapter #5645): a proposal holding the village template's required slots (hall, board) and the `turf` slot the 0.5.0 pole needs; the other slots are not mapped because nothing fits them in 0.5.0. Approval is a reviewed PR holding only this file (label town-mapping). `tools\\cli town map laruns --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-01",
+    "buildings": 12,
+    "freePlots": 3
+  },
+  "slots": {
+    "hall": {
+      "building": "b04",
+      "score": 0.813,
+      "why": [
+        "type house",
+        "large: 527.4 m2, 50.4 m out",
+        "interior yes"
+      ],
+      "alternatives": [
+        {
+          "building": "b11",
+          "score": 0.756
+        },
+        {
+          "building": "b06",
+          "score": 0.698
+        },
+        {
+          "building": "b05",
+          "score": 0.693
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p1",
+      "hostless": true,
+      "kit": "turf-pole",
+      "why": [
+        "free plot p1 (16 x 32 m, ground 80.5 to 82.7 m): the village lawn below the chapel terrace, about (7582, 5530), 28 m from the centre, 16 m off the E-W road r01, chapel b01 28 m up on its terrace and the pub b02 in sight (docs/everon/places/laruns/README.md, the lead's pick, PR #5769)",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
+      ]
+    },
+    "board": {
+      "building": "b01",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01 (chapel), 16.6 m from the centre; the kit sets it against the kerb"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{A17CAF3EFEF2B375}Configs/Dialogue/LF_Dialogue_PrisonInmateLaundry.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

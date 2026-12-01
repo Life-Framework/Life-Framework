@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{E29AC7702EC7BBAA}Sounds/Dialogue/prison_warden/Dialogue_prison_warden.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

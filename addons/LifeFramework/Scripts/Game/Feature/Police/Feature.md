@@ -95,6 +95,8 @@ weapons from the nearest wanted player within 5 m.
 ## Jail (M1-21)
 
 - The sentence is online time: `LF_Jail.Tick` advances connected prisoners only.
+- Where it is served is the custody tier (`LF_Custody*.c`, #5656, D10): cell up to 10 minutes, a transfer to the
+  Correctional Center above; the `custody` save section keeps it. The sentence's time left stays in `LF_Jail`.
 - Sentencing hands a real paper, the sentence slip (`LF_JailSlip.c`,
   `Prefabs/Items/Roleplay/SentenceSlip.et`); the inventory tooltip reads it.
 - Release is in the world: cell door opens (vanilla door sound), the prisoner
