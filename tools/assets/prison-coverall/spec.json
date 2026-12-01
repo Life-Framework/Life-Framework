@@ -4,7 +4,7 @@
   "kind": "clothing",
   "route": "a",
   "roadmap": "",
-  "concept": "1989 Everon prison coverall: the vanilla tanker coverall (same mesh, so it fits every body) in washed prison orange, with stenciled black lettering: NO. 4471 on the chest, EVERON CORRECTIONS across the back (route a).",
+  "concept": "1989 Everon prison coverall: the vanilla tanker coverall (same mesh, so it fits every body) in washed prison orange, with stenciled black lettering: EVERON CORRECTIONS across the back (route a); the booking number is per prisoner, on the item (LF_PrisonNumberComponent), not on the texture.",
   "base": "{1D99585CF8E34D91}Prefabs/Characters/Uniforms/Suit_Tanker_US_01/Suit_Tanker_US_01.et",
   "slot": "Jacket",
   "hide": null,

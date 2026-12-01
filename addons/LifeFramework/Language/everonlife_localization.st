@@ -5127,7 +5127,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{D3F401496BAE82D2}" {
      Id "LF-Credits_49"
-     Target_en_us "A route (a) retexture of the base game tanker coverall Suit_Tanker_US_01 through tools\\cli asset: the vanilla maps scaled to 2048, tinted washed prison orange, with stenciled lettering (NO."
+     Target_en_us "A route (a) retexture of the base game tanker coverall Suit_Tanker_US_01 through tools\\cli asset."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{024DCF01977FDC8E}" {
