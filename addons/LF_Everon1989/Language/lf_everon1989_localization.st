@@ -8714,6 +8714,11 @@ StringTable {
      Target_en_us "AERO EVERON"
      Comment "Tail-boom marking on the civil UH-1H, white with red trim (#5259)."
     }
+    CustomStringTableItem "{81DBED45FE1FE863}" {
+     Id "LF-Sign_Livery_UH1H_Police_Title"
+     Target_en_us "POLICE"
+     Comment "Tail-boom marking on the police UH-1H, white with navy trim (#5733)."
+    }
     CustomStringTableItem "{156BE656616C6972}" {
      Id "LF-Sign_LotPrice_Title"
      Target_en_us "%1 %2"
