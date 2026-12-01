@@ -6534,6 +6534,16 @@ StringTable {
      Target_en_us "Airfield pull-off"
      Comment "Prison break extraction point name (#5326, BB-11): the gravel pull-off outside the airfield fence, north of Saint-Philippe."
     }
+    CustomStringTableItem "{5A1189690EF6EEA8}" {
+     Id "LF-PrisonBreakPoint_compound-south"
+     Target_en_us "Correctional Center shore track"
+     Comment "Compound break getaway point name (#5677): the dirt shore track south of the Correctional Center main gate."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA7}" {
+     Id "LF-PrisonBreakPoint_compound-west"
+     Target_en_us "Correctional Center west road"
+     Comment "Compound break getaway point name (#5677): the lay-by on the road west of the Correctional Center wall, past the west gate."
+    }
     CustomStringTableItem "{5A1189690EF6EEA2}" {
      Id "LF-PrisonBreakPoint_crabapple-ramp"
      Target_en_us "Crabapple Bay boat ramp"
