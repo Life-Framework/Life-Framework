@@ -1,4 +1,4 @@
-// red-proof: the hook skips the escape and the tune (tools\cli test --no-build --red LF_Test_HarnessPrisonBreakVerb, 2026-11-30: RED-OK, the escape and tune expectations fail with the hook on).
+// red-proof: the hook skips the escape, the reset and the tune (tools\cli test --no-build --red LF_Test_HarnessPrisonBreakVerb, 2026-11-30: RED-OK, the escape and tune expectations fail with the hook on).
 //! The harness verb `prisonbreak escape|end` (#5315 follow-up): `escape` puts the break event in its
 //! escape phase with no starter preconditions (so the two jail charges are offered) and places a marker
 //! of its own when no extraction point exists (the break would end at once without one); `end` finishes
@@ -23,7 +23,7 @@ class LF_Test_HarnessPrisonBreakVerb : LF_Test
 		LF_Places.FindAll(LF_PrisonBreakExtract.PLACE_KIND, places);
 		ctx.Equal(0, places.Count(), "no extraction point is placed before the verb");
 
-		ctx.EqualStr("error usage_prisonbreak_escape_end_tune_jail_crew", LF_PrisonBreakHarness.Apply("fly"), "an unknown action is refused");
+		ctx.EqualStr("error usage_prisonbreak_escape_end_tune_jail_crew_reset", LF_PrisonBreakHarness.Apply("fly"), "an unknown action is refused");
 		ctx.Equal(LF_EPrisonBreakPhase.NONE, LF_PrisonBreakEvent.Phase(), "the refusal started no break");
 		ctx.EqualStr("ok prisonbreak idle", LF_PrisonBreakHarness.Apply("end"), "ending with no break running says so");
 
@@ -43,6 +43,19 @@ class LF_Test_HarnessPrisonBreakVerb : LF_Test
 		places.Clear();
 		LF_Places.FindAll(LF_PrisonBreakExtract.PLACE_KIND, places);
 		ctx.Equal(0, places.Count(), "the marker is gone with the break");
+
+		// `reset` (#5747): the break ends and the island cooldown the finish started is forgotten, so the next proof starts clean.
+		LF_PrisonBreakHarness.Apply("escape", "10 0 10");
+		string resetResult = "";
+		if (!RedProof())
+			resetResult = LF_PrisonBreakHarness.Apply("reset");
+
+		ctx.EqualStr("ok prisonbreak reset running=1 freed=0", resetResult, "reset ends the running break and frees nobody (no character)");
+		ctx.Equal(LF_EPrisonBreakPhase.NONE, LF_PrisonBreakEvent.Phase(), "reset left no break running");
+		ctx.Equal(0, LF_PrisonBreakRules.CooldownSecondsLeft(LF_PrisonBreakConfig.Get(), LF_PrisonBreakEvent.Now()), "reset forgot the island cooldown");
+		places.Clear();
+		LF_Places.FindAll(LF_PrisonBreakExtract.PLACE_KIND, places);
+		ctx.Equal(0, places.Count(), "reset took the marker away");
 
 		// `tune`: the police count and the driver's lead time shorten for the session; `end` puts the real ones back.
 		LF_PrisonBreakConfig config = LF_PrisonBreakConfig.Get();
