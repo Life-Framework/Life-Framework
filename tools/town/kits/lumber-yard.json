@@ -142,6 +142,34 @@
       "floor": "f0"
     },
     {
+      "id": "seasoning-stack",
+      "name": "TimberYard_Seasoning_Stack",
+      "prefab": "{00D086690FFF543F}Prefabs/Props/Industrial/LF_SeasoningStack.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        7.5,
+        0,
+        11.5
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.05,
+      "config": [
+        {
+          "component": "LF_ChainStationComponent",
+          "set": {
+            "m_sStationKey": "\"Woodlot_Seasoning\"",
+            "m_sChainId": "\"timber_seasoned\"",
+            "m_sStepId": "\"season\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
       "id": "saw-bench",
       "name": "TimberYard_Saw_Bench",
       "prefab": "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et",
