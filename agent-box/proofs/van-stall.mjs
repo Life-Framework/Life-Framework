@@ -52,7 +52,7 @@ async function run(args) {
     console.log("usage: van-stall arrive | run <mode,...> [reps] | check [reps]");
     return 2;
   }
-  const modes = phase === "check" ? ["step", "cleanup"] : String(args[1] ?? "none,step").split(",");
+  const modes = phase === "check" ? ["step", "cleanupsliced"] : String(args[1] ?? "none,step").split(",");
   const reps = Number(phase === "check" ? args[1] ?? 3 : args[2] ?? 3);
   const rows = [];
   for (const mode of modes) {

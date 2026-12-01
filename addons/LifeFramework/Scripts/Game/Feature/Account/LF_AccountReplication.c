@@ -279,6 +279,15 @@ class LF_AccountReplication
 	//! Accounts whose owner lookup missed on a walk made earlier in the same frame: retried once.
 	protected static ref array<ref LF_PlayerAccount> s_aRetry = {};
 
+	static const string FEATURE = "Account";
+	//! Script time one frame of the periodic pass may take before it resumes next frame.
+	static const int REFRESH_SLICE_BUDGET_MS = 2;	// lf-fixed: frame budget share, not gameplay
+	protected static bool s_bRefreshing;
+	protected static ref array<int> s_aRefreshQueue;
+	protected static ref array<int> s_aRefreshVisited;
+	protected static int s_iRefreshNext;
+	protected static int s_iRefreshSlices;
+
 	//------------------------------------------------------------------------------------------------
 	//! Server: an account field changed. Pushes the packed state to the character of the player
 	//! playing that account, at once, and queues one police-count refresh for the end of the frame.
@@ -415,6 +424,139 @@ class LF_AccountReplication
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server, every REFRESH_INTERVAL_MS: the same pass as RefreshAll, one slice a frame of at most
+	//! REFRESH_SLICE_BUDGET_MS. One pass over 128 players in a frame was projected at 14-32 ms. A pass
+	//! still running when the next beat comes is left to finish and the beat is skipped.
+	static void StartRefreshPass()
+	{
+		if (!Replication.IsServer() || !GetGame())
+			return;
+
+		PlayerManager playerManager = GetGame().GetPlayerManager();
+		if (!playerManager)
+			return;
+
+		array<int> playerIds = {};
+		playerManager.GetPlayers(playerIds);
+		if (!BeginRefreshPass(playerIds))
+		{
+			LF_Debug.Warn(FEATURE, string.Format("refresh pass still running (%1 of %2), this beat skipped", s_iRefreshNext, s_aRefreshQueue.Count()));
+			return;
+		}
+
+		GetGame().GetCallqueue().CallLater(RefreshSlice, 0, true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Starts a refresh pass over these player ids (kept as ids: each is resolved again when its turn
+	//! comes, so a player who left mid-pass is a no-op). Not scheduled: StartRefreshPass does that.
+	//! \return False when a pass is already running.
+	static bool BeginRefreshPass(notnull array<int> playerIds)
+	{
+		if (s_bRefreshing)
+			return false;
+
+		s_bRefreshing = true;
+		s_aRefreshQueue = {};
+		s_aRefreshQueue.Copy(playerIds);
+		s_aRefreshVisited = {};
+		s_iRefreshNext = 0;
+		s_iRefreshSlices = 0;
+		s_OwnerIndex.EndFrame();
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One slice: at most maxPlayers (0: no cap), stopping once budgetMs of script time have passed
+	//! (0: no budget); one player at least. The police count is refreshed when the pass ends.
+	//! \return True when no pass is running any more.
+	static bool StepRefreshPass(int maxPlayers, int budgetMs)
+	{
+		if (!s_bRefreshing)
+			return true;
+
+		PlayerManager playerManager;
+		if (GetGame())
+			playerManager = GetGame().GetPlayerManager();
+
+		s_iRefreshSlices++;
+		int start = System.GetTickCount();
+		int done;
+		while (s_iRefreshNext < s_aRefreshQueue.Count())
+		{
+			if (maxPlayers > 0 && done >= maxPlayers)
+				break;
+
+			if (budgetMs > 0 && done > 0 && System.GetTickCount(start) >= budgetMs)
+				break;
+
+			int playerId = s_aRefreshQueue[s_iRefreshNext];
+			s_iRefreshNext++;
+			done++;
+			s_aRefreshVisited.Insert(playerId);
+			if (playerManager)
+				PublishForPlayer(playerId, playerManager.GetPlayerControlledEntity(playerId));
+		}
+
+		if (s_iRefreshNext < s_aRefreshQueue.Count())
+			return false;
+
+		RefreshPoliceOnDuty();
+		s_bRefreshing = false;
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, each frame while a refresh pass runs.
+	protected static void RefreshSlice()
+	{
+		int perfToken = LF_Perf.Begin();
+		bool done = StepRefreshPass(0, REFRESH_SLICE_BUDGET_MS);
+		LF_Perf.End("Account.refreshSlice", perfToken);
+		if (!done)
+			return;
+
+		LF_Perf.Gauge("Account.refreshSlicesPerPass", s_iRefreshSlices);
+		GetGame().GetCallqueue().Remove(RefreshSlice);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool IsRefreshing()
+	{
+		return s_bRefreshing;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Player ids the current or last pass has visited, in order.
+	static array<int> RefreshVisited()
+	{
+		if (!s_aRefreshVisited)
+			s_aRefreshVisited = {};
+
+		return s_aRefreshVisited;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Slices the current or last pass took.
+	static int RefreshSlices()
+	{
+		return s_iRefreshSlices;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void ResetStatics()
+	{
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(RefreshSlice);
+
+		s_bRefreshing = false;
+		s_aRefreshQueue = null;
+		s_aRefreshVisited = null;
+		s_iRefreshNext = 0;
+		s_iRefreshSlices = 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static void RefreshPoliceOnDuty()
 	{
 		if (!Replication.IsServer() || !GetGame())
@@ -543,5 +685,20 @@ modded class SCR_ChimeraCharacter
 	string LF_GetCharacterKey()
 	{
 		return m_sLF_CharacterKey;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! World-end reset of LF_AccountReplication's refresh pass (LF_StaticReset finds it by reflection).
+class LF_AccountReplication_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_AccountReplication";
+	}
+
+	override void Apply()
+	{
+		LF_AccountReplication.ResetStatics();
 	}
 }

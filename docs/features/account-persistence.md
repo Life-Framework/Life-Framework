@@ -241,7 +241,10 @@ Every place that carries an id from one keyspace into the other, audited 2026-11
   an `[RplProp]` on the player's `SCR_ChimeraCharacter`; the on-duty police
   count is an `[RplProp]` on `LF_GameModeRoleplay`. The server writes both
   from the account setters (`SetFaction`/`SetOnDuty`/`SetWantedLevel`/
-  `SetPoliceRank`), on `OnPlayerSpawned`, and on a 10 s self-healing pass;
+  `SetPoliceRank`), on `OnPlayerSpawned`, and on a 10 s self-healing pass
+  (since 2026-12-01 run in slices of at most 2 ms a frame, `StartRefreshPass`/`StepRefreshPass`: player ids
+  resolved one at a time, one pass at a time; timer `Account.refreshSlice` under `-lfPerf`; test
+  `account/refresh-slices`);
   `BumpMe` only on change. Late joiners get the values with the snapshot.
   `GetState(entity)` answers from the account on the server and from the
   replica on a client. Consumers: `LF_RobAction`, `LF_DutyAction`,
