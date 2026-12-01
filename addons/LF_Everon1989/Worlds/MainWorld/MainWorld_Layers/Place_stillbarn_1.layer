@@ -55,6 +55,18 @@ GenericEntity Fit_stillbarn_1_source_still_barn_still : "{4C1A9E07B35D8210}Prefa
  coords 5357.857 20.6 9901.053
  angleY 107
 }
+GenericEntity Fit_stillbarn_1_source_still_barn_aging : "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et" {
+ components {
+  LF_ChainStationComponent "{4C1A9E07B35D8303}" {
+   m_sStationKey "StillBarn_Aging"
+   m_sSiteId "stillbarn_site"
+   m_sChainId "moonshine_aged"
+   m_sStepId "age"
+  }
+ }
+ coords 5357.913 20.6 9902.604
+ angleY 107
+}
 GenericEntity Fit_stillbarn_1_source_still_barn_pack : "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et" {
  components {
   LF_ChainStationComponent "{4C1A9E07B35D8303}" {

@@ -4357,37 +4357,37 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{16186E0A5EB3A7AA}" {
      Id "LF-Credits_133"
-     Target_en_us "GENERATED VOICES"
+     Target_en_us "Prison ambience beds: a distant yard PA, a gate buzzer and the laundry machines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{FE189EB428AF142A}" {
      Id "LF-Credits_134"
-     Target_en_us "Town clerk's spoken lines: all thirteen, the old arrival lines and the newcomer's welcome"
+     Target_en_us "ElevenLabs text-to-sound-effects, loop on, generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4D04FB45B8DBCE90}" {
      Id "LF-Credits_135"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Julien - Serious' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "GENERATED VOICES"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{282E8AC7953417F3}" {
      Id "LF-Credits_136"
-     Target_en_us "Cafe owner's seven lines"
+     Target_en_us "Town clerk's spoken lines: all thirteen, the old arrival lines and the newcomer's welcome"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A096E2717EAFA002}" {
      Id "LF-Credits_137"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Mariva Viva Muse - Warm and Energetic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Julien - Serious' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A8B2E6676A5FC762}" {
      Id "LF-Credits_138"
-     Target_en_us "Gendarme's three lines"
+     Target_en_us "Cafe owner's seven lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4165A33B0CDDFEFA}" {
      Id "LF-Credits_139"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Cedric - Calm' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Mariva Viva Muse - Warm and Energetic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{CA6300164F63F92D}" {
@@ -4397,52 +4397,52 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{ADFB88278344FB5B}" {
      Id "LF-Credits_140"
-     Target_en_us "Dispatcher's 27 radio lines"
+     Target_en_us "Gendarme's three lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{856667E0087DE2BB}" {
      Id "LF-Credits_141"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Eric - Smooth, Trustworthy' from the ElevenLabs premade voices. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Cedric - Calm' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A8A3DCF36786BA71}" {
      Id "LF-Credits_142"
-     Target_en_us "Dockworkers' four lines"
+     Target_en_us "Dispatcher's 27 radio lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{740D77BACEA78D9C}" {
      Id "LF-Credits_143"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Delgado Stephane' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Eric - Smooth, Trustworthy' from the ElevenLabs premade voices. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3CA96CAAEC9AB85D}" {
      Id "LF-Credits_144"
-     Target_en_us "Fishmonger's four lines"
+     Target_en_us "Dockworkers' four lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{66D2E150BBB2BBDF}" {
      Id "LF-Credits_145"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Chris - Charming, Down-to-Earth' from the ElevenLabs premade voices. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Delgado Stephane' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{92C2B4F451409735}" {
      Id "LF-Credits_146"
-     Target_en_us "Chandler's four lines"
+     Target_en_us "Fishmonger's four lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{E884C0110C5B632F}" {
      Id "LF-Credits_147"
-     Target_en_us "ElevenLabs text-to-speech, voice 'George - Warm, Captivating Storyteller' from the ElevenLabs premade voices. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Chris - Charming, Down-to-Earth' from the ElevenLabs premade voices. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{427FC7360D73D3A9}" {
      Id "LF-Credits_148"
-     Target_en_us "Passers-by's four lines"
+     Target_en_us "Chandler's four lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{CBA36637CDF4AE7F}" {
      Id "LF-Credits_149"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Sylvain - International english' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'George - Warm, Captivating Storyteller' from the ElevenLabs premade voices. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{1E61840F28B6ADBC}" {
@@ -4452,52 +4452,52 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{D71B88C351B4EA69}" {
      Id "LF-Credits_150"
-     Target_en_us "Relocated walkers' four lines"
+     Target_en_us "Passers-by's four lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{CDA2F516388DB3A1}" {
      Id "LF-Credits_151"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Real Jeremy - Conversational' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Sylvain - International english' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A4F5C98AFC7B32E9}" {
      Id "LF-Credits_152"
-     Target_en_us "Anselme's nine lines"
+     Target_en_us "Relocated walkers' four lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{6D1FD16D6C772E09}" {
      Id "LF-Credits_153"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Bacbuc - Audiobooks' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Real Jeremy - Conversational' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{1519D7ABE5844759}" {
      Id "LF-Credits_154"
-     Target_en_us "Marius Caron's nine lines"
+     Target_en_us "Anselme's nine lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{312C6E9E98AFEA2C}" {
      Id "LF-Credits_155"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Alex - Warm, Empathetic, Confident' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Bacbuc - Audiobooks' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B4E1994EB6122A72}" {
      Id "LF-Credits_156"
-     Target_en_us "Pierre Vasseur's"
+     Target_en_us "Marius Caron's nine lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{E9299E95D9B8F174}" {
      Id "LF-Credits_157"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Kevin Nitcheu' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Alex - Warm, Empathetic, Confident' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4444E26E9DCF449C}" {
      Id "LF-Credits_158"
-     Target_en_us "Lucien Roux's"
+     Target_en_us "Pierre Vasseur's"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AC305FCEA4FFD18B}" {
      Id "LF-Credits_159"
-     Target_en_us "ElevenLabs text-to-speech, voice 'JP - Social media' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Kevin Nitcheu' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{59CAD5C15A66EDA7}" {
@@ -4507,52 +4507,52 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{0625D39270A113DC}" {
      Id "LF-Credits_160"
-     Target_en_us "Shopkeepers' five lines"
+     Target_en_us "Lucien Roux's"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{6A3DD60E0145C890}" {
      Id "LF-Credits_161"
-     Target_en_us "ElevenLabs text-to-speech, voice 'James - French Podcast' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'JP - Social media' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{09BDBEC3C3443456}" {
      Id "LF-Credits_162"
-     Target_en_us "Store clerks' five role lines"
+     Target_en_us "Shopkeepers' five lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0AB81D75DD0A7FCC}" {
      Id "LF-Credits_163"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Jamie - French Accent & Charismatic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'James - French Podcast' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C489B5F7558670CF}" {
      Id "LF-Credits_164"
-     Target_en_us "Bank teller's five role lines"
+     Target_en_us "Store clerks' five role lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{2FA0C88C63E929C7}" {
      Id "LF-Credits_165"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Nicolas - French English Male' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Jamie - French Accent & Charismatic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{D24D05840A3D9820}" {
      Id "LF-Credits_166"
-     Target_en_us "Desk officer's five role lines"
+     Target_en_us "Bank teller's five role lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{473EC6052D855BB0}" {
      Id "LF-Credits_167"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Benjamin - Deep and Calm' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Nicolas - French English Male' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4ED77DE7DEE2573C}" {
      Id "LF-Credits_168"
-     Target_en_us "Clinic doctor's five role lines"
+     Target_en_us "Desk officer's five role lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0774CCE82D802254}" {
      Id "LF-Credits_169"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Antoine - Articulate, Calm and Bright' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Benjamin - Deep and Calm' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AD56C627EA2AD519}" {
@@ -4562,52 +4562,52 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{6FDBFD431F29A691}" {
      Id "LF-Credits_170"
-     Target_en_us "Mechanics' five role lines"
+     Target_en_us "Clinic doctor's five role lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{24B6F60FC64E50FE}" {
      Id "LF-Credits_171"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Loic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Antoine - Articulate, Calm and Bright' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{8B3125F791403A21}" {
      Id "LF-Credits_172"
-     Target_en_us "The fence's five role lines"
+     Target_en_us "Mechanics' five role lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{6DEF465ED9803D1A}" {
      Id "LF-Credits_173"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Lucas - Deep, Raspy and Natural' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Loic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{331934ECDCED4E47}" {
      Id "LF-Credits_174"
-     Target_en_us "Town civilians' five role lines"
+     Target_en_us "The fence's five role lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B9BF5DC2926087D1}" {
      Id "LF-Credits_175"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Eliot - Relaxed & Casual' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Lucas - Deep, Raspy and Natural' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{CC2101DE9FC8F7B8}" {
      Id "LF-Credits_176"
-     Target_en_us "The market trader's five role lines"
+     Target_en_us "Town civilians' five role lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C9C86A5A1ED40DCE}" {
      Id "LF-Credits_177"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Nicolas Estrem - Mature' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Eliot - Relaxed & Casual' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{8A4563FF1C5E590F}" {
      Id "LF-Credits_178"
-     Target_en_us "Farmers' five role lines plus 'Take a look. Cash only.'"
+     Target_en_us "The market trader's five role lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{1FC189AF5F7BE2CC}" {
      Id "LF-Credits_179"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Joseph Ortman - Deep & Raspy' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Nicolas Estrem - Mature' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3A24A564BBC40F8F}" {
@@ -4617,52 +4617,52 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{BDA999D625B19F3D}" {
      Id "LF-Credits_180"
-     Target_en_us "Night-shift worker's spoken lines"
+     Target_en_us "Farmers' five role lines plus 'Take a look. Cash only.'"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A0A7AF015F2F74D4}" {
      Id "LF-Credits_181"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Raspy - Convincing and Weary Narrator' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Joseph Ortman - Deep & Raspy' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0D1A861CFC75EB60}" {
      Id "LF-Credits_182"
-     Target_en_us "Old man Gaspard Lenoir's six lines"
+     Target_en_us "Night-shift worker's spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{861D6EE9C532FE97}" {
      Id "LF-Credits_183"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Alder - Warm, Raspy and Comforting' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Raspy - Convincing and Weary Narrator' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{FD0F462ADB68D02E}" {
      Id "LF-Credits_184"
-     Target_en_us "Go-between Hugo Valmy's five spoken lines"
+     Target_en_us "Old man Gaspard Lenoir's six lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{00BFA04619043DFC}" {
      Id "LF-Credits_185"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Cyril - French-Accented Narrator' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Alder - Warm, Raspy and Comforting' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{90696CB2BFCA919F}" {
      Id "LF-Credits_186"
-     Target_en_us "Tally clerk Marcel Brun's five spoken lines"
+     Target_en_us "Go-between Hugo Valmy's five spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{13C921E553E1333A}" {
      Id "LF-Credits_187"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Antonin - Warm, Unsettling, Elegant' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Cyril - French-Accented Narrator' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{1FD2D69733781B26}" {
      Id "LF-Credits_188"
-     Target_en_us "Coal yard clerk Gaston Roux's three spoken lines"
+     Target_en_us "Tally clerk Marcel Brun's five spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{413CD254F961C2CC}" {
      Id "LF-Credits_189"
-     Target_en_us "ElevenLabs text-to-speech, voice 'James - Relaxed American Voice' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Antonin - Warm, Unsettling, Elegant' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{9B225E9F684B34BE}" {
@@ -4672,52 +4672,52 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{FB7F01DA30ED5462}" {
      Id "LF-Credits_190"
-     Target_en_us "Barkeeper Josselin Vidal's five spoken lines"
+     Target_en_us "Coal yard clerk Gaston Roux's three spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{20D09EC5580FB73B}" {
      Id "LF-Credits_191"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Hank Harvey - Gruff, Rugged and Wise' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'James - Relaxed American Voice' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{EB138655CB017E1B}" {
      Id "LF-Credits_192"
-     Target_en_us "Registrar Gaspard Perrin's six spoken lines"
+     Target_en_us "Barkeeper Josselin Vidal's five spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{ADAAD0ACB3D62D04}" {
      Id "LF-Credits_193"
-     Target_en_us "ElevenLabs text-to-speech, voice 'Liam - Energetic, Social Media Creator' (premade). Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Hank Harvey - Gruff, Rugged and Wise' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4BC652FE250FB8F9}" {
      Id "LF-Credits_194"
-     Target_en_us "Harbor master Marcel Roux's fourteen spoken lines"
+     Target_en_us "Registrar Gaspard Perrin's six spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B19D39615671DC17}" {
      Id "LF-Credits_195"
-     Target_en_us "ElevenLabs text-to-speech, voice 'LaRauque - Hoarse, Deep, and Dramatic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Liam - Energetic, Social Media Creator' (premade). Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{031A67A6561231CB}" {
      Id "LF-Credits_196"
-     Target_en_us "Correctional Center staff and inmates: the warden, cook, property clerk and two inmates, three lines each"
+     Target_en_us "Harbor master Marcel Roux's fourteen spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{41B72E8D01F8E68E}" {
      Id "LF-Credits_197"
-     Target_en_us "ElevenLabs text-to-speech, five voices from the ElevenLabs voice library: 'Jerry B."
+     Target_en_us "ElevenLabs text-to-speech, voice 'LaRauque - Hoarse, Deep, and Dramatic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{899288C00EFEEAC6}" {
      Id "LF-Credits_198"
-     Target_en_us "Fuel station crew job lines: the robber's 'Hands where I can see them!' and the attendant's three answers"
+     Target_en_us "Correctional Center staff and inmates: the warden, cook, property clerk and two inmates, three lines each"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AB6DB02C0E62EDEF}" {
      Id "LF-Credits_199"
-     Target_en_us "Piper text-to-speech, voice en_US-ljspeech-high (trained on public-domain LJ Speech; see Voice-over below). Voice: Piper en_US-ljspeech (LJ Speech, public domain)"
+     Target_en_us "ElevenLabs text-to-speech, five voices from the ElevenLabs voice library: 'Jerry B."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{CFC4ECAEFB5E7DFF}" {
@@ -4732,22 +4732,22 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{98645FC8B2D9330E}" {
      Id "LF-Credits_200"
-     Target_en_us "MUSIC"
+     Target_en_us "Fuel station crew job lines: the robber's 'Hands where I can see them!' and the attendant's three answers"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{31D05720B5CD5B48}" {
      Id "LF-Credits_201"
-     Target_en_us "'Carefree'"
+     Target_en_us "Piper text-to-speech, voice en_US-ljspeech-high (trained on public-domain LJ Speech; see Voice-over below). Voice: Piper en_US-ljspeech (LJ Speech, public domain)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4D22C5E97B2689AA}" {
      Id "LF-Credits_202"
-     Target_en_us "Kevin MacLeod (incompetech.com)"
+     Target_en_us "MUSIC"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{D12E84B0D1EB5D48}" {
      Id "LF-Credits_203"
-     Target_en_us "'Hitman'"
+     Target_en_us "'Carefree'"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{E5F5B4D1BBEFC2E5}" {
@@ -4757,27 +4757,27 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{8DF88C3D0E2242BE}" {
      Id "LF-Credits_205"
-     Target_en_us "VOICE-OVER"
+     Target_en_us "'Hitman'"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BE5E5996E3159D99}" {
      Id "LF-Credits_206"
-     Target_en_us "Piper"
+     Target_en_us "Kevin MacLeod (incompetech.com)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3357BDF3A3C49CCF}" {
      Id "LF-Credits_207"
-     Target_en_us "Michael Hansen / Rhasspy"
+     Target_en_us "VOICE-OVER"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C1690BAB498831CF}" {
      Id "LF-Credits_208"
-     Target_en_us "Voice en_US-ljspeech-high"
+     Target_en_us "Piper"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{92B8B9DD3342AC1A}" {
      Id "LF-Credits_209"
-     Target_en_us "Trained from scratch on LJ Speech (Keith Ito)"
+     Target_en_us "Michael Hansen / Rhasspy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{09A1E735EF193A11}" {
@@ -4787,52 +4787,52 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{BCC6DE3AE86E2A44}" {
      Id "LF-Credits_210"
-     Target_en_us "FONTS AND LOGO"
+     Target_en_us "Voice en_US-ljspeech-high"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B77F496979C34298}" {
      Id "LF-Credits_211"
-     Target_en_us "Anniversary priest Father Étienne Morel's memorial speech"
+     Target_en_us "Trained from scratch on LJ Speech (Keith Ito)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{7E19D38663FDACAA}" {
      Id "LF-Credits_212"
-     Target_en_us "Gaspard Lenoir's two anniversary letter lines"
+     Target_en_us "FONTS AND LOGO"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{D8C2792E870AA9C3}" {
      Id "LF-Credits_213"
-     Target_en_us "LIVERIES"
+     Target_en_us "Anniversary priest Father Étienne Morel's memorial speech"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{F36B1E4FCF515481}" {
      Id "LF-Credits_214"
-     Target_en_us "UAZ469 police livery"
+     Target_en_us "Gaspard Lenoir's two anniversary letter lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{1A410F6815AF10B2}" {
      Id "LF-Credits_215"
-     Target_en_us "S105 police livery"
+     Target_en_us "LIVERIES"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BD8D70A1D99DD608}" {
      Id "LF-Credits_216"
-     Target_en_us "UAZ469 rebel livery"
+     Target_en_us "UAZ469 police livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0AC90225C1A0D9FD}" {
      Id "LF-Credits_217"
-     Target_en_us "Ural4320 rebel livery"
+     Target_en_us "S105 police livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C2A33E2596D13DB2}" {
      Id "LF-Credits_218"
-     Target_en_us "S1203 police livery"
+     Target_en_us "UAZ469 rebel livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C6A1555A111852AA}" {
      Id "LF-Credits_219"
-     Target_en_us "UAZ452 ambulance livery"
+     Target_en_us "Ural4320 rebel livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B8555A0EF2D6690B}" {
@@ -4842,52 +4842,52 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{D2E4EF8E85E93FA3}" {
      Id "LF-Credits_220"
-     Target_en_us "S1203 ambulance livery"
+     Target_en_us "S1203 police livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{2BF516A298D246D4}" {
      Id "LF-Credits_221"
-     Target_en_us "S105 taxi livery"
+     Target_en_us "UAZ452 ambulance livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A1FF308AABDDB73E}" {
      Id "LF-Credits_222"
-     Target_en_us "S1203 company bakery livery"
+     Target_en_us "S1203 ambulance livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{FBC5BB6E3FE8C6DE}" {
      Id "LF-Credits_223"
-     Target_en_us "S1203 company factory livery"
+     Target_en_us "S105 taxi livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{2EF3422A1AF6784E}" {
      Id "LF-Credits_224"
-     Target_en_us "UAZ452 company hardware livery"
+     Target_en_us "S1203 company bakery livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A20CDFAC301566F7}" {
      Id "LF-Credits_225"
-     Target_en_us "Ural4320 company timber livery"
+     Target_en_us "S1203 company factory livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{92283BAD2D77546F}" {
      Id "LF-Credits_226"
-     Target_en_us "UH1H civil livery"
+     Target_en_us "UAZ452 company hardware livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A25F24BBFE87A569}" {
      Id "LF-Credits_227"
-     Target_en_us "Ural4320 police tow livery"
+     Target_en_us "Ural4320 company timber livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{E16BE80BEA717388}" {
      Id "LF-Credits_228"
-     Target_en_us "CONTRABAND LABELS"
+     Target_en_us "UH1H civil livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C15A4BAEABCFB734}" {
      Id "LF-Credits_229"
-     Target_en_us "Cigarette carton label"
+     Target_en_us "Ural4320 police tow livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{53B28D555A161361}" {
@@ -4897,57 +4897,67 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{8433D456155DA746}" {
      Id "LF-Credits_230"
-     Target_en_us "Vodka bottle label"
+     Target_en_us "CONTRABAND LABELS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3FAAF58D5D370D68}" {
      Id "LF-Credits_231"
-     Target_en_us "WORK-SITE SOUNDS"
+     Target_en_us "Cigarette carton label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C72109F10DF737D4}" {
      Id "LF-Credits_232"
-     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
+     Target_en_us "Vodka bottle label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C8F7DDA143DBCA92}" {
      Id "LF-Credits_233"
-     Target_en_us "Desk sergeant's five lines"
+     Target_en_us "WORK-SITE SOUNDS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{E1F48877138DC670}" {
      Id "LF-Credits_234"
-     Target_en_us "Booking typewriter and ink pad stamp sounds"
+     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{5FB1CC85406030FB}" {
      Id "LF-Credits_235"
-     Target_en_us "The south outpost trader's spoken lines: Marcel"
+     Target_en_us "Desk sergeant's five lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C66B3150AFCCB6D3}" {
      Id "LF-Credits_236"
-     Target_en_us "The north outpost's spoken lines: quartermaster"
+     Target_en_us "Booking typewriter and ink pad stamp sounds"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0E83194BB84E7F16}" {
      Id "LF-Credits_237"
-     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
+     Target_en_us "The south outpost trader's spoken lines: Marcel"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{878813714D1CA6C3}" {
      Id "LF-Credits_238"
-     Target_en_us "The flight instructor's"
+     Target_en_us "The north outpost's spoken lines: quartermaster"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{EEDFBCEDAC8A8A55}" {
      Id "LF-Credits_239"
-     Target_en_us "The north outpost's pirate radio station: four coded lines"
+     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{43162672CA02A922}" {
      Id "LF-Credits_24"
      Target_en_us "Piper makes the trailer voice-over (see Voice-over below)."
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{E37F34D4B9B47766}" {
+     Id "LF-Credits_240"
+     Target_en_us "The flight instructor's"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{9DCD9BE64C9F964B}" {
+     Id "LF-Credits_241"
+     Target_en_us "The north outpost's pirate radio station: four coded lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3F64A1C030B6AE18}" {
@@ -6655,6 +6665,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "%1: %2"
      Comment "HUD event timer line (#5325); %1 is the phase label, %2 is m:ss left."
     }
+    CustomStringTableItem "{A83D4F1B6E20C795}" {
+     Id "LF-EventTimer_ReserveAlarm"
+     Target_en_us "Reserve alarm"
+     Comment "HUD event timer label: the reserve depot alarm is running (Feature/Crime/LF_ReserveAlarm.c)."
+    }
     CustomStringTableItem "{7D3E91A4C26B58F1}" {
      Id "LF-EvidenceConvoy_Title"
      Target_en_us "Evidence transfer"
@@ -7462,6 +7477,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Furniture_Workbench_Name"
      Target_en_us "Workbench"
      Comment "Inventory name of the carried workbench a player places in their own house."
+    }
+    CustomStringTableItem "{A169C7AC3174CE3D}" {
+     Id "LF-GangRadioTurf_Lost"
+     Target_en_us "We lost our pole to a rival crew."
+     Comment "Gang radio line to the old holder when a rival raised its turf pole. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{39074DC0CEA9BC8B}" {
+     Id "LF-GangRadioTurf_Raised"
+     Target_en_us "Pole raised. The village is ours."
+     Comment "Gang radio line to the gang that raised a turf pole. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{E2C626C8F60999C4}" {
+     Id "LF-GangRadioTurf_Raising"
+     Target_en_us "A rival crew is raising our pole. We have %1 minutes to answer."
+     Comment "Gang radio line to the holder when a rival starts raising at its turf pole. %1 = minutes. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{2CEE0ECA1C3967FD}" {
+     Id "LF-GangRadioTurf_Tax"
+     Target_en_us "Street tax: {currency:sym}%1 in the fund today."
+     Comment "Gang radio line to the holder when the day's street tax lands in its fund. %1 = dollars. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{7B1D0C44A95E3F28}" {
+     Id "LF-GangRadioTurf_Title"
+     Target_en_us "Gang radio"
+     Comment "Toast title of the gang radio turf lines. (Feature/Comms/LF_GangRadioTurf.c)"
     }
     CustomStringTableItem "{D4DD0BA4533222B8}" {
      Id "LF-GangRadio_NotMember"
@@ -8932,6 +8972,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-IdCard_ClerkStillCarried"
      Target_en_us "You have your card with you. I cannot issue a second one."
      Comment "Clerk's answer: the player still carries their valid card (#902)."
+    }
+    CustomStringTableItem "{7B574AA29FC77936}" {
+     Id "LF-IdCard_DroppedToast"
+     Target_en_us "Your pockets are full. Your identity card is on the ground at your feet."
+     Comment "Toast when a new identity card is handed over and there is no room to carry it."
     }
     CustomStringTableItem "{5D9A5929885AD937}" {
      Id "LF-IdCard_FeeToast"
@@ -16048,6 +16093,51 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Not now."
      Comment "Contact line for a broken request (bad-input, not-server, an unknown code)."
     }
+    CustomStringTableItem "{5A1C0E3B7D2F4A05}" {
+     Id "LF-PrisonWork_BadStation"
+     Target_en_us "This station is not set up."
+     Comment "Prison work refused: unknown station id."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A02}" {
+     Id "LF-PrisonWork_Busy"
+     Target_en_us "You are already on a shift."
+     Comment "Prison work refused: a shift is already running."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A04}" {
+     Id "LF-PrisonWork_CapReached"
+     Target_en_us "You have worked off all the time you can. No more comes off."
+     Comment "Prison work refused: the 40% work-off cap is reached."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A03}" {
+     Id "LF-PrisonWork_Cooldown"
+     Target_en_us "You need a break. This station is free again in %1."
+     Comment "Prison work refused: station cooldown. %1 is m:ss."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A06}" {
+     Id "LF-PrisonWork_Done"
+     Target_en_us "Shift done. One minute off. Time left: %1"
+     Comment "Toast after a prison shift. %1 is the remaining term as m:ss."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A08}" {
+     Id "LF-PrisonWork_Kitchen"
+     Target_en_us "Work the kitchen"
+     Comment "Action at the prison kitchen: a shift takes one minute off the term."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A07}" {
+     Id "LF-PrisonWork_Laundry"
+     Target_en_us "Work the laundry"
+     Comment "Action at the prison laundry: a shift takes one minute off the term."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A01}" {
+     Id "LF-PrisonWork_NotPrisoner"
+     Target_en_us "Only a prisoner at the Correctional Center can work here."
+     Comment "Prison work refused: the player is not at the Correctional Center."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A09}" {
+     Id "LF-PrisonWork_Workshop"
+     Target_en_us "Work the workshop"
+     Comment "Action at the prison workshop bench: a shift takes one minute off the term."
+    }
     CustomStringTableItem "{3A7C91E05B2D4F68}" {
      Id "LF-Process_Busy"
      Target_en_us "Still running. Wait for it to finish."
@@ -17166,10 +17256,110 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "People in {town} have started to trust you"
      Comment "Standing toast: the town tier went up. Words only, never a number."
     }
+    CustomStringTableItem "{87D1E0A20463FB10}" {
+     Id "LF-ReserveCashBox_AtVault"
+     Target_en_us "Too close to the depot. Get it somewhere safe first."
+     Comment "Action refusal: the box is opened within 300 m of the vault it came from (#5703)."
+    }
+    CustomStringTableItem "{399B24A024120491}" {
+     Id "LF-ReserveCashBox_Cannot"
+     Target_en_us "You cannot open this box now"
+     Comment "Action refusal: any other reason the cash box will not open (#5703)."
+    }
+    CustomStringTableItem "{993921ECC028174E}" {
+     Id "LF-ReserveCashBox_Description"
+     Target_en_us "A heavy steel box of banknotes from the reserve depot. Carry it on the shoulder; open it somewhere safe."
+     Comment "Item description of the reserve cash box (#5703)."
+    }
+    CustomStringTableItem "{447CC1E0EC4F8423}" {
+     Id "LF-ReserveCashBox_Name"
+     Target_en_us "Armored cash box"
+     Comment "Item name: a reserve depot cash box carried two-handed (#5703)."
+    }
+    CustomStringTableItem "{7D0DCFC5480A7CAC}" {
+     Id "LF-ReserveCashBox_Open"
+     Target_en_us "Open the cash box"
+     Comment "Action on a reserve cash box set down on the ground: pays its marked notes (#5703)."
+    }
+    CustomStringTableItem "{ADDA849E8DB1E6EE}" {
+     Id "LF-ReserveCashBox_Opened"
+     Target_en_us "This box is already empty"
+     Comment "Action refusal: the cash box was already opened (#5703)."
+    }
+    CustomStringTableItem "{A608EEAA5779FD7E}" {
+     Id "LF-ReserveCashBox_SetDown"
+     Target_en_us "Set the box down first"
+     Comment "Action refusal: the cash box is carried or in a trunk (#5703)."
+    }
+    CustomStringTableItem "{140B98C2A5F10B9C}" {
+     Id "LF-ReserveRota_Bought"
+     Target_en_us "You paid %1 for the depot rota. It is good for a week."
+     Comment "Toast after buying the reserve rota papers. %1 = price paid."
+    }
+    CustomStringTableItem "{7CFB5AAE9189A9D8}" {
+     Id "LF-ReserveRota_Buy"
+     Target_en_us "Ask about the depot rota (%1)"
+     Comment "Quartermaster action row: buy (or reread) the reserve depot guard rota. %1 = price."
+    }
+    CustomStringTableItem "{2B507B9D7D90B32B}" {
+     Id "LF-ReserveRota_Held"
+     Target_en_us "Your gang already has this week's rota. Here it is again."
+     Comment "Toast when a gang with valid rota papers asks again; nothing is charged."
+    }
+    CustomStringTableItem "{E1CF61F18FEBDF2A}" {
+     Id "LF-ReserveRota_PaperClose"
+     Target_en_us "Put it away"
+     Comment "Close button on the rota papers sheet."
+    }
+    CustomStringTableItem "{01212C30FD5A93B2}" {
+     Id "LF-ReserveRota_PaperIntro"
+     Target_en_us "A copy of the depot's duty sheet. Don't ask where it came from."
+     Comment "Intro line on the rota papers sheet."
+    }
+    CustomStringTableItem "{D99577B3C7B03FA7}" {
+     Id "LF-ReserveRota_PaperNoShifts"
+     Target_en_us "No shifts are posted this week."
+     Comment "Rota papers line when the server has no shifts configured."
+    }
+    CustomStringTableItem "{13656E9E11A4597C}" {
+     Id "LF-ReserveRota_PaperShifts"
+     Target_en_us "Guard shifts"
+     Comment "Heading above the shift lines on the rota papers."
+    }
+    CustomStringTableItem "{BB59DCFE0FFE77DC}" {
+     Id "LF-ReserveRota_PaperTitle"
+     Target_en_us "Reserve depot: guard rota"
+     Comment "Title of the rota papers sheet."
+    }
+    CustomStringTableItem "{141355582F7E5CE0}" {
+     Id "LF-ReserveRota_PaperValid"
+     Target_en_us "Good for %1 more day(s)."
+     Comment "Rota papers line: whole days the papers stay valid. %1 = days."
+    }
+    CustomStringTableItem "{E468329B6966514B}" {
+     Id "LF-ReserveRota_Shift"
+     Target_en_us "%1 to %2, %3 guards"
+     Comment "One shift line on the rota papers. %1 start time, %2 end time, %3 guard count."
+    }
+    CustomStringTableItem "{F585D358DD3A8909}" {
+     Id "LF-ReserveRota_Title"
+     Target_en_us "Depot rota"
+     Comment "Toast title for the reserve depot rota papers (Feature/Crime/LF_ReserveRota.c)."
+    }
+    CustomStringTableItem "{5C1E7A3D90B4F286}" {
+     Id "LF-Reserve_AlarmCall"
+     Target_en_us "Alarm at the reserve depot"
+     Comment "Dispatch call summary (Feature/Crime/LF_ReserveAlarm.c): the depot alarm went. It names the depot, never a route."
+    }
     CustomStringTableItem "{34AA0904B6008C29}" {
      Id "LF-Reserve_CiviliansOnly"
      Target_en_us "Only civilians can hit the reserve depot."
      Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is an officer or a medic."
+    }
+    CustomStringTableItem "{B2096E7C15D4A83F}" {
+     Id "LF-Reserve_DoorFirst"
+     Target_en_us "The vault is behind the outer door. Blow the door first."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveVault.c): the inner vault is asked for while the outer door is shut."
     }
     CustomStringTableItem "{FB673AA46903B7EF}" {
      Id "LF-Reserve_NeedCrew"
@@ -17190,6 +17380,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Reserve_NeedRota"
      Target_en_us "Your gang has no valid rota for the depot. Buy the rota papers first."
      Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the gang holds no valid guard rota."
+    }
+    CustomStringTableItem "{7D41A9C03E5B8F26}" {
+     Id "LF-Reserve_NotYet"
+     Target_en_us "The depot's door and vault are not ready to be breached yet."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveVault.c): the run is not in its breach phase, or no run is under way."
     }
     CustomStringTableItem "{6086C41D7800DDC4}" {
      Id "LF-Reserve_RanToday"
@@ -19787,6 +19982,66 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Training_Title"
      Target_en_us "Training desk"
      Comment "Training desk: toast title."
+    }
+    CustomStringTableItem "{80238566E36DDF66}" {
+     Id "LF-TransferLog_Abandoned"
+     Target_en_us "Transfer abandoned. The prisoner goes back to the station cell."
+     Comment "Toast to the officer when the run is abandoned."
+    }
+    CustomStringTableItem "{1D4A4793C6B8A170}" {
+     Id "LF-TransferLog_Action"
+     Target_en_us "Transfer log"
+     Comment "Duty desk action: sign a prisoner over to the Correctional Center."
+    }
+    CustomStringTableItem "{4DA8DC48A7FD8CF7}" {
+     Id "LF-TransferLog_ActionDesc"
+     Target_en_us "Sign a prisoner over to the Correctional Center."
+     Comment "Duty desk action description."
+    }
+    CustomStringTableItem "{0F69A761B7D1AC0E}" {
+     Id "LF-TransferLog_AlreadySigned"
+     Target_en_us "That transfer is already signed."
+     Comment "Toast: another run is on for this prisoner."
+    }
+    CustomStringTableItem "{20EFE17E2B8FBDF5}" {
+     Id "LF-TransferLog_Close"
+     Target_en_us "Close"
+     Comment "Transfer log close button."
+    }
+    CustomStringTableItem "{A9EC937A3F37F124}" {
+     Id "LF-TransferLog_Complete"
+     Target_en_us "Prisoner handed over at the Correctional Center gate."
+     Comment "Toast to the officer when the run completes."
+    }
+    CustomStringTableItem "{0F1E2CC46D47776A}" {
+     Id "LF-TransferLog_Intro"
+     Target_en_us "Sign for the prisoner you will drive to the Correctional Center gate."
+     Comment "Transfer log instruction above the prisoner buttons."
+    }
+    CustomStringTableItem "{4868435FE97870F1}" {
+     Id "LF-TransferLog_None"
+     Target_en_us "No prisoner is waiting for a transfer."
+     Comment "Transfer log with nobody to sign for."
+    }
+    CustomStringTableItem "{F841AC576A0758AD}" {
+     Id "LF-TransferLog_NotAwaiting"
+     Target_en_us "That prisoner is not waiting for a transfer."
+     Comment "Toast: the prisoner cannot be transferred now."
+    }
+    CustomStringTableItem "{58B422FEC02ABC54}" {
+     Id "LF-TransferLog_NotOnDuty"
+     Target_en_us "Only an on-duty officer signs the transfer log."
+     Comment "Toast: the signer is not an on-duty officer."
+    }
+    CustomStringTableItem "{7F13102DF7B62CB0}" {
+     Id "LF-TransferLog_Signed"
+     Target_en_us "Transfer signed. Put the prisoner in a vehicle and drive to the Correctional Center gate."
+     Comment "Toast to the officer after signing."
+    }
+    CustomStringTableItem "{866F215C790E7A62}" {
+     Id "LF-TransferLog_Title"
+     Target_en_us "Transfer log"
+     Comment "Transfer log screen title and toast title."
     }
     CustomStringTableItem "{60A9BDB3CFCA73FA}" {
      Id "LF-TruckCheck_Action"

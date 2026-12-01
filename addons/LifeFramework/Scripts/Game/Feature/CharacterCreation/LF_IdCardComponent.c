@@ -418,11 +418,18 @@ class LF_IdCard
 		}
 
 		card.Issue(holderId, firstName, lastName, age);
-		if (!storage.TryInsertItem(item))
+		bool fitted = storage.TryInsertItem(item);
+		if (!fitted)
 		{
-			LF_Debug.Error("IdCard", "card not granted: no room in the inventory of character " + holderId);
-			SCR_EntityHelper.DeleteEntityAndChildren(item);
-			return false;
+			// Full pockets must not cost the player the card: it was spawned at their feet, so it stays there
+			// (a quest turn-in is paid once, and the clerk replaces only a card that was ever issued).
+			LF_Debug.Warn("IdCard", "no room in the inventory of character " + holderId + "; the card lies at their feet");
+			int playerId = 0;
+			if (GetGame() && GetGame().GetPlayerManager())
+				playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(character);
+
+			if (playerId > 0)
+				LF_NotificationManagerComponent.NotifyPlayer(playerId, "#LF-ID_CardTitle", "#LF-IdCard_DroppedToast", 6.0, LF_ENotificationType.WARNING);
 		}
 
 		Number(card, Record(character, holderId, firstName, lastName, age));

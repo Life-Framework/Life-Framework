@@ -290,6 +290,21 @@ class LF_Breach
 			return false;
 		}
 
+		// The reserve depot's door and vault open only in the breach phase of the run (RV-5), the vault
+		// only behind an open door. Refused before the charge is taken, so a refused arm costs nothing.
+		string reserveRefusal = LF_ReserveVault.ArmRefusal(targetId);
+		if (!reserveRefusal.IsEmpty())
+		{
+			IEntity reserveTold = suspect;
+			if (!reserveTold)
+				reserveTold = chargeCarrier;
+
+			if (reserveTold)
+				LF_Utils.NotifyEntity(reserveTold, reserveRefusal, "", 4.0);
+
+			return false;
+		}
+
 		if (!ChargePrefabLoads())
 			return false;
 
@@ -314,6 +329,7 @@ class LF_Breach
 		target.m_bLoud = LF_JailBreak.IsLoud(targetId, target.m_bLoud);
 		SetAlarmKind(targetId, LF_JailBreak.AlarmKindFor(targetId, target.m_sAlarmKind));
 		target.m_fFuseSeconds = LF_JailBreak.FuseFor(targetId, target.m_fFuseSeconds);
+		target.m_fFuseSeconds = LF_ReserveVault.FuseFor(targetId, target.m_fFuseSeconds);
 
 		LF_CrimeCatalog.ApplyWanted(account, playerUid, offence);
 		LF_PlayerAccountManager accountManager = LF_PlayerAccountManager.GetInstance();
@@ -551,6 +567,7 @@ class LF_Breach
 		LeaveEvidence(target);
 		LF_PrisonBreak.OnOpened(target.m_sTargetId);
 		LF_JailBreak.OnOpened(target.m_sTargetId, target.m_sArmedBy, System.GetUnixTime());
+		LF_ReserveVault.OnOpened(target.m_sTargetId);
 		if (Replication.IsServer())
 			LF_EventBus.Publish(LF_OnBreachOpened.Create(target.m_sTargetId, target.m_sArmedBy));
 	}
@@ -717,7 +734,7 @@ class LF_Breach
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static vector TargetOrigin(string targetId)
+	static vector TargetOrigin(string targetId)
 	{
 		// World position: the cash van door is a child of the van and moves with it.
 		vector origin = "0 0 0";

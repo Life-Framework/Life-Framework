@@ -662,6 +662,14 @@ class LF_Jail
 		if (!IsServing(playerUid))
 			return false;
 
+		// On a transfer run (#5657): the van takes them out of the cell.
+		if (LF_PrisonTransfer.IsRunning(playerUid))
+			return false;
+
+		// At the Correctional Center (#5657): the prison zone is the line, not the station cell.
+		if (LF_PrisonZone.IsPlaced() && LF_Custody.GetTier(playerUid) == LF_ECustodyTier.PRISON)
+			return false;
+
 		// Out in a break window (#3421): the status keeps them out after the door locks again.
 		if (LF_PrisonBreak.IsEscaped(playerUid))
 			return false;
@@ -810,6 +818,19 @@ class LF_Jail
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Where a serving prisoner spawns: the station cell, or inside the prison place for one on the
+	//! Correctional Center term (#5658: a restart mid-transfer completes the run, and a cell spawn
+	//! would put them outside the zone, an escapee). An escapee keeps the station cell until recaptured.
+	static vector SpawnTarget(string playerUid)
+	{
+		vector arrival;
+		if (LF_Custody.GetTier(playerUid) == LF_ECustodyTier.PRISON && !LF_PrisonBreak.IsEscaped(playerUid) && LF_PrisonZone.ArrivalPoint(arrival))
+			return arrival;
+
+		return s_vCellOrigin;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A respawned or rejoined prisoner with time left goes back to the cell with their slip.
 	//! Called on every spawn path (LF_SpawnLogic).
 	static void OnPlayerSpawned(string playerUid, IEntity body)
@@ -833,7 +854,7 @@ class LF_Jail
 			return;
 		}
 
-		MoveBody(body, s_vCellOrigin);
+		MoveBody(body, SpawnTarget(playerUid));
 		// Jailed while logged out (ImprisonOnReturn): booked at the rejoin. A held bag is never booked twice.
 		if (IsInCustody(playerUid))
 			LF_PrisonProperty.Book(playerUid, body);
@@ -973,7 +994,8 @@ class LF_Jail
 			return null;
 		}
 
-		MoveBody(target, s_vCellOrigin);
+		// A recaptured prison-term prisoner goes back inside the compound, not to the station cell (#5658).
+		MoveBody(target, SpawnTarget(prisonerUid));
 		LF_Debug.Log("Jail", string.Format("moved %1 to the cell", prisonerUid));
 		return target;
 	}
@@ -1349,6 +1371,10 @@ class LF_Jail
 	{
 		LF_JailSentence sentence = Sentences().Get(playerUid);
 		if (!sentence || !IsServing(playerUid))
+			return false;
+
+		// A transfer run (#5657) is a prisoner in an officer's van, not an escapee.
+		if (LF_PrisonTransfer.IsRunning(playerUid))
 			return false;
 
 		// A placed prison zone (#5655) is the line outside a break: inside is fine, outside is an escapee.

@@ -279,6 +279,45 @@ class LF_PrisonProperty
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: the transfer van reached the Correctional Center gate (#5660, DT-8). The property clerk
+	//! keeps the bag: a prisoner booked at the station cell already wears the outfit and the bag stays
+	//! as it is; one who reached the gate in their own clothes (booked while logged out, or a swap that
+	//! failed at the cell) is booked here. The bag is held against the character id (BagKey), so a
+	//! restart, a relog or a character switch keeps it, and release hands it back (Restore).
+	//! \return Whether the prisoner now wears the outfit with a bag held.
+	static bool ArriveAtGate(string playerUid, IEntity body)
+	{
+		if (playerUid.IsEmpty() || !body)
+		{
+			LF_Debug.Warn(FEATURE, string.Format("gate arrival of %1 skipped: no body in the world, the bag waits for the next spawn", playerUid));
+			return false;
+		}
+
+		string key = BagKey(playerUid);
+		// A body that died in the van is not stripped: its carried gear follows the death rule.
+		if (!LF_StorageSnapshot.IsAlive(body))
+		{
+			LF_Debug.Warn(FEATURE, string.Format("gate arrival of %1 skipped: the body is dead", key));
+			return false;
+		}
+
+		// A bag booked at the station stays as it is. Re-dressing someone who changed out of the
+		// outfit is the station's or the next spawn's job: here, in a vehicle seat, the clothes taken
+		// off would drop inside the hull.
+		if (LF_StorageSnapshot.Has(key, SLOT))
+		{
+			LF_Debug.Info(FEATURE, string.Format("%1 at the gate: the property clerk keeps the bag booked at the station (outfit worn=%2)", key, FindWornOutfit(body) != null));
+			return FindWornOutfit(body) != null;
+		}
+
+		if (!Book(playerUid, body))
+			return false;
+
+		LF_Debug.Info(FEATURE, string.Format("%1 changed into the outfit at the gate: the property clerk keeps the bag", key));
+		return LF_StorageSnapshot.Has(key, SLOT);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: the bag goes back on the body and the outfit comes off; what is in the outfit's pockets
 	//! moves to the body as the same entities (it lands at the feet when nothing has room). No bag,
 	//! no body or a dead body: nothing happens and the bag stays. \return Whether a bag was handed back.

@@ -77,6 +77,28 @@ class LF_PrisonZone
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Where a prisoner on the Correctional Center term spawns (#5658): the origin of the zone the
+	//! pack placed, which stands inside its own circle. With several zones, the first id in order.
+	//! \return False when no zone is placed.
+	static bool ArrivalPoint(out vector point)
+	{
+		if (!IsPlaced())
+			return false;
+
+		string first;
+		foreach (string id, vector centre : s_mCentres)
+		{
+			if (first.IsEmpty() || id.Compare(first) < 0)
+			{
+				first = id;
+				point = centre;
+			}
+		}
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Flat (XZ) test against every placed zone. False when none is placed.
 	static bool Contains(vector position)
 	{

@@ -97,6 +97,10 @@ weapons from the nearest wanted player within 5 m.
 - The sentence is online time: `LF_Jail.Tick` advances connected prisoners only.
 - Where it is served is the custody tier (`LF_Custody*.c`, #5656, D10): cell up to 10 minutes, a transfer to the
   Correctional Center above; the `custody` save section keeps it. The sentence's time left stays in `LF_Jail`.
+- The transfer is a van run (`LF_PrisonTransfer*.c`, #5657): the officer signs the transfer log at the duty desk,
+  seats the prisoner in a vehicle and drives into the `prison` place; an abandoned run returns them to the cell rule.
+  A restart with the prisoner in the van completes the transfer (`prisontransfer` section, #5658); a `PRISON`
+  prisoner spawns at the prison place's origin (`LF_Jail.SpawnTarget`).
 - Sentencing hands a real paper, the sentence slip (`LF_JailSlip.c`,
   `Prefabs/Items/Roleplay/SentenceSlip.et`); the inventory tooltip reads it.
 - Release is in the world: cell door opens (vanilla door sound), the prisoner
@@ -130,3 +134,7 @@ weapons from the nearest wanted player within 5 m.
 - **Proof:** `disconnect/rules`, `disconnect/jail`, `disconnect/cuffed`; two-client session (client 2 cuffed, leaves, rejoins in the cell).
 
 - **Shop bell (2026-11-16):** the general store till names the kind `shopbell` (a 1989 shop burglar bell, `Alarm_Robbery_ShopBell.acp`, `LF_SiteAlarm_ShopBell[Loud].et`); the core default kind for a till stays `store`. Test `police/store-alarm`.
+
+## Prison work (#5663)
+
+`LF_PrisonWork.c`: the laundry, kitchen and workshop stations at the Correctional Center (`LF_PrisonWorkAction`) take one minute off the term per shift through `LF_Custody.WorkOff`, so at most 40% of the term comes off. Only the `PRISON` custody tier may work them; the cell's chores stay `LF_JailWork`. Pure rules in `LF_PrisonWorkRules`; test `jail/prison-work-stations`. No persistence change.
