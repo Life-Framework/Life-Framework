@@ -112,6 +112,7 @@ export function checkWorldOnce(name, text, seen) {
 export const TOWN_EXCLUDED_OVERLAYS = {
   "LF_MapAreas_Everon1989.conf": "town line and safe square are island coordinates",
   "LF_Sites.conf": "quarry, farm compound and hilltop mast hideouts are island places",
+  "LF_TurfPoles_Everon1989.conf": "rows name the island's six village place slugs; the town has none",
   "LF_Coves_Everon1989.conf": "fishing: the town has no water",
   "LF_Smokehouse_Everon1989.conf": "fishing chain",
   "LF_SmokehouseCatalogue_Everon1989.conf": "fishing chain",
