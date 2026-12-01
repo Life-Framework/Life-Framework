@@ -5,13 +5,18 @@
 // Where the panels sit in the atlas (read from a column-hue and a row-hue pass worn on the mannequin):
 //   back panel        x 78..550, y 0..560, upright, hem band from y 500
 //   wearer's right chest (image left of the zipper)  x ~130..385, y ~1100..2000, upright, y grows down the body;
+//   a diagonal pocket zipper crosses x 135..295, y 1100..1260: the number sits below it (y 1274..1364);
 //   the zipper is its right edge, so the number must end before x 385
-// Words: "EVERON / CORRECTIONS" across the back. No number on the chest: the texture is shared by every
-// prisoner, so each coverall carries its own booking number in LF_PrisonNumberComponent (#5662). Wear: slits across each letter (a stencil's bridges), the ink thinned in blotches
-// and flecks, as on a coverall washed a few hundred times.
+// Words: "EVERON / CORRECTIONS" across the back. The plain lettering.png (the base coverall) has no chest number;
+// each variant in spec.json (a booking number, #5662) gets lettering-<number>.png with "NO. / <number>" on the chest,
+// and the booking dresses the prisoner in the variant whose number it assigns. Wear: slits across each letter (a
+// stencil's bridges), the ink thinned in blotches and flecks, as on a coverall washed a few hundred times.
+//   node tools/assets/prison-coverall/paint.mjs [out.png]            the base lettering
+//   node tools/assets/prison-coverall/paint.mjs --variants           lettering-<number>.png for every spec.json variant
 import { Canvas } from "../../outfits/uniform-paint/png.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
+import { readFileSync } from "node:fs";
 
 const GLYPHS = {
   E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
@@ -24,9 +29,16 @@ const GLYPHS = {
   I: ["01110", "00100", "00100", "00100", "00100", "00100", "01110"],
   S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
   ".": ["00000", "00000", "00000", "00000", "00000", "01100", "01100"],
-  4: ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
-  7: ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+  0: ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
   1: ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+  2: ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
+  3: ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+  4: ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+  5: ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+  6: ["00110", "01000", "10000", "11110", "10001", "10001", "01110"],
+  7: ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+  8: ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+  9: ["01110", "10001", "10001", "01111", "00001", "00010", "01100"],
 };
 
 const INK = [14, 12, 11];
@@ -60,15 +72,30 @@ function smooth(x, y, cell) {
   return (a + (b - a) * sx) + ((c + (d - c) * sx) - (a + (b - a) * sx)) * sy;
 }
 
-export function paint() {
+// The booking numbers the pack ships a coverall for (spec.json "variants"), in file order.
+export function variantNumbers() {
+  const spec = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "spec.json"), "utf8"));
+  return (spec.variants || []).map((v) => v.id);
+}
+
+// number: a booking number as text ("4471"), printed on the chest; omitted for the plain base coverall.
+export function paint(number) {
   const S = 2048;
   const cv = new Canvas(S);
+  const words = [[300, 100, 11, "EVERON"], [300, 232, 6, "CORRECTIONS"]];
   // back: two lines across the panel (centre x 314)
   line(cv, "EVERON", 300, 100, 11);
   line(cv, "CORRECTIONS", 300, 232, 6);
+  // wearer's right chest: "NO." small over the number, ending before the zipper (x 385)
+  if (number) {
+    if (!/^[0-9]{4}$/.test(number)) throw new Error(`a booking number is four digits, got ${number}`);
+    line(cv, "NO.", 296, 1274, 6);
+    line(cv, number, 296, 1322, 6);
+    words.push([296, 1274, 6, "NO."], [296, 1322, 6, number]);
+  }
 
   // the stencil bridges: a thin slit across each line between font rows 3 and 4, cleared by hand (put() cannot erase)
-  slits(cv, [[300, 100, 11, "EVERON"], [300, 232, 6, "CORRECTIONS"]]);
+  slits(cv, words);
 
   // wear: patchy fade and flecks, so the ink looks washed rather than printed
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
@@ -91,5 +118,8 @@ function slits(cv, lines) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  paint().save(process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), "lettering.png"));
+  const here = dirname(fileURLToPath(import.meta.url));
+  if (process.argv[2] === "--variants") {
+    for (const id of variantNumbers()) paint(id).save(join(here, `lettering-${id}.png`));
+  } else paint().save(process.argv[2] || join(here, "lettering.png"));
 }

@@ -13,6 +13,10 @@
 *.rdb.lock
 addons/LifeFramework/log
 addons/LF_Everon1989/log
+# Prison coverall booking-number variants (#5662): the .tif sources are 16 MB each and rebuild from
+# tools/assets/prison-coverall with `tools\cli asset run prison-coverall --only import --addon LF_Everon1989`;
+# the committed texture is the .edds.
+addons/LF_Everon1989/Assets/Characters/Uniforms/LF/PrisonCoverall/Data/PrisonCoverall_Worn_[0-9]*_BCR.tif
 
 # MCP server clones (managed via tools\cli.mjs - never commit)
 tools/mcp/*/

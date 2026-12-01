@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{DA0C4385700D2086}Prefabs/Characters/Uniforms/LF/PrisonCoverall_6027.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}
