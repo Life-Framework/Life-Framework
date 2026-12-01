@@ -1,0 +1,109 @@
+// Grid cell c32r0 for slice-dt-18: written by tools\cli grid place (docs/architecture/world-zones.md). Debug zone: low look bar.
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_1 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 407 0 23
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_2 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 411.4 0 23
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_3 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 415.8 0 23
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_4 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 420.2 0 23
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_5 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 424.6 0 23
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_6 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 429 0 23
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_7 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 429 0 27.4
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_8 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 429 0 31.8
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_9 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 429 0 36.2
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_10 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 429 0 40.6
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_11 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 429 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_12 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 424.6 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_13 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 420.2 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_14 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 415.8 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_15 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 411.4 0 45
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_16 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 407 0 45
+ angleY 90
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_17 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 407 0 40.6
+ angleY 90
+}
+SCR_DestructibleEntity Grid_slice_dt_18_Fence_18 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 407 0 36.2
+ angleY 90
+}
+GenericEntity Grid_slice_dt_18_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-dt-18"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 406.2 0.505 23.6
+ angleY -90
+}
+GenericEntity Grid_slice_dt_18_Spawn {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "GridCell"
+   m_sId "slice-dt-18"
+  }
+ }
+ coords 406.3 0 27.4
+ angleY 90
+}
+SCR_DestructibleBuildingEntity Grid_slice_dt_18_Main : "{CFF7F6F7042AFFEF}Prefabs/Structures/Industrial/Houses/Workshop_01/Workshop_01_Main.et" {
+ coords 418.125 0.05 34.117
+ angleY -90
+}
+GenericEntity Kit_prison_visit_visit_phone : "{4F1C7A2D9B3E8056}Prefabs/Comms/LF_PrisonPhoneWall.et" {
+ coords 414.575 1.4 34.117
+ angleY 90
+}
+GenericEntity Kit_prison_visit_visit_table : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 416.925 0.2 34.117
+ angleY -90
+}
+GenericEntity Kit_prison_visit_visit_chair_a : "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et" {
+ coords 416.925 0.2 33.217
+}
+GenericEntity Kit_prison_visit_visit_chair_b : "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et" {
+ coords 416.925 0.2 35.017
+ angleY 180
+}

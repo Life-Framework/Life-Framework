@@ -143,6 +143,58 @@
       "line": "bar_south",
       "options": [
         {
+          "text": "more",
+          "next": "bar_laundry"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_laundry",
+      "line": "bar_laundry",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_pole"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_pole",
+      "line": "bar_pole",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_rota"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_rota",
+      "line": "bar_rota",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_supply"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_supply",
+      "line": "bar_supply",
+      "options": [
+        {
           "text": "bye"
         }
       ]
@@ -178,6 +230,18 @@
     },
     "bar_south": {
       "text": "There is a camp down on the south coast. They buy what the north will not touch, and they pay on the spot."
+    },
+    "bar_laundry": {
+      "text": "The laundry at the Correctional Center pays in tokens, not money. Tokens buy coffee and cigarettes at the hatch, nothing more."
+    },
+    "bar_pole": {
+      "text": "A crew has its eye on the pole outside Meaux. Stand there long enough and the pole goes up, then the street tax is theirs."
+    },
+    "bar_rota": {
+      "text": "The reserve depot's rota changes Sundays. The papers are sold at the north outpost, and it is not cheap."
+    },
+    "bar_supply": {
+      "text": "The supply board posts three hauling runs a day. Read it each morning, because tomorrow it is three different ones."
     }
   },
   "replies": {

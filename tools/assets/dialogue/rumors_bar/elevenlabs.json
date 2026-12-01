@@ -131,6 +131,58 @@
       "request_id": "TUzTRzQ8W1APEendA8YP",
       "seconds": 6.5,
       "mouth": "7996722987425977564532655211284211101000000002984999968226567862224544553122852122210000000256772999985332344432529541001100000000"
+    },
+    "bar_laundry": {
+      "hash": "2e3d0fe8ef827249",
+      "date": "2026-12-01",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "The laundry at the Correctional Center pays in tokens, not money. Tokens buy coffee and cigarettes at the hatch, nothing more.",
+      "chars": 126,
+      "chars_total": 50,
+      "request_id": "9zjlkSBb3dCdbZkC0wZr",
+      "seconds": 7.07,
+      "mouth": "8899994799726129993225762276772999853552599333221114752476434321000000000079768556988712695446552366688651241464754412213561545665443100111000"
+    },
+    "bar_pole": {
+      "hash": "f8a43074a7e181a6",
+      "date": "2026-12-01",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "A crew has its eye on the pole outside Meaux. Stand there long enough and the pole goes up, then the street tax is theirs.",
+      "chars": 122,
+      "chars_total": 49,
+      "request_id": "t9yX4g4AMlsHd3BKqiuz",
+      "seconds": 8.32,
+      "mouth": "55139999789945513999876472679997877322877534566653222110112598764699758885465677221111101445418999997317886426541021110000005645422265212674411133215754331111000000000"
+    },
+    "bar_rota": {
+      "hash": "5d313553e67a7de6",
+      "date": "2026-12-01",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "The reserve depot's rota changes Sundays. The papers are sold at the north outpost, and it is not cheap.",
+      "chars": 104,
+      "chars_total": 42,
+      "request_id": "fOy0LZ75Iq76qrQqR9pr",
+      "seconds": 6.24,
+      "mouth": "57978999359999984489966222765535532176444332111100449993885455228998745515556751665418664411144455553145421214320372000000000"
+    },
+    "bar_supply": {
+      "hash": "a0ce76638849d5f7",
+      "date": "2026-12-01",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "The supply board posts three hauling runs a day. Read it each morning, because tomorrow it is three different ones.",
+      "chars": 115,
+      "chars_total": 46,
+      "request_id": "uYPej6DHb8o92KlhkNik",
+      "seconds": 7.05,
+      "mouth": "535989999399997419999832111115777748986546854435426643222200000000135899797886247874321111154287315689878765755311477483243243212111100000000"
     }
   },
   "voice": {
