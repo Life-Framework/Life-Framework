@@ -111,6 +111,21 @@
   save comes back as that job in its full cooldown, with the lock free. Test `LF_Test_BigJobLock`; `wt e2e`
   checks the cooldown across a real restart.
 
+### `LF_ReserveJob` — `Feature/Crime/LF_ReserveJob.c` (#5699, 0.5.0 RV-3, D14)
+- 🔧 The reserve depot job shell, server only. A run starts only with a civilian starter (`#LF-Reserve_CiviliansOnly`), a gang (`#LF-Reserve_NeedGang`), a crew of 4
+  from that gang near the starter (the bank's `OrgCrewNear` rule; `#LF-Reserve_NeedCrew`), a valid rota for the gang
+  (`#LF-Reserve_NeedRota`; the shell's own check refuses every gang until RV-4 installs the rota papers with
+  `SetRotaCheck`), police weight 3 on duty counted on the server (an officer 1, a sergeant or above 2;
+  `#LF-Reserve_NeedPolice`), no run yet this real UTC day server-wide (`#LF-Reserve_RanToday`; the day counts as soon
+  as a run starts, whatever its outcome), and the big-job lock free and out of its 6 h reserve cooldown (the
+  `#LF-BigJob_*` lines). Each refusal is a code logged `[LFDebug:Reserve]` with the crew, gang and police weight.
+- 🔧 A started run holds the big-job lock (key `reserve`) and walks PREP, BREACH, CARRY, ESCAPE, one phase per server
+  event (`Advance`: AT_DOOR, VAULT_OPEN, BOXES_LOADED, ESCAPED); an event off the server or out of order changes
+  nothing and logs why. Every outcome (`End` ESCAPED, FAILED, ABANDONED) releases the lock and starts the cooldown;
+  a lock that expires under the run drops the run. No phase timeout yet: a crew that walks away holds the lock until
+  its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED. Not yet persisted: a restart frees the day and the run (RV-12).
+  The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
+
 ### `LF_Hospital` — `Feature/Crime/LF_Hospital.c`
 - ✅ The hospital till is not scripted here: the placed action is `LF_RobAction` on the
   till's single `ActionsManagerComponent` (civilian, cooldown and minimum-police gates, cash
@@ -271,6 +286,16 @@
   `LF_Debug.Error`; the spawn goes through `LF_Utils.SpawnEntityPrefab`.
 - ⚠️ Near-duplicated guard logic across all three.
   Police alerts go through `LF_Dispatch.Report` (M1-20).
+
+### `LF_Custody` — `Feature/Police/LF_Custody*.c`
+- 🔧 (2026-12-01, #5656, merged, in-dev) **The custody tier: cell up to 10 minutes, the Correctional Center above
+  (D10).** `LF_Custody` books every sentence from `LF_OnArrested`: 10 minutes or less is `CELL`; above that
+  `TRANSFER_PENDING` while more than 10 minutes remain. `StartTransfer` (an officer, later cards) moves the prisoner to
+  `PRISON` and caps the sentence at 30 online minutes; `WorkOff` takes at most 40% of that term off. When no officer
+  starts the transfer within 5 minutes (`LF_Custody.Tick`, on the jail cell's clock) the cell takes them with the
+  0.4.0 cap of 15 minutes; a prisoner served down to 10 minutes stays in the cell. Pure rules in `LF_CustodyRules`
+  (`LF_Test_CustodyTier`). Saved as the `custody` section (`LF_CustodySavePayload`, `LF_Test_CustodySaveSection`);
+  a save without it reads every prisoner as the cell. The sentence's time left stays in the jail payload.
 
 ### `LF_Jail` — `Feature/Police/LF_Jail.c`
 - ✅ Placed cell and timed sentence (verified 2026-10-11). `GetJailPosition()`
@@ -1157,3 +1182,5 @@ The arrival marker and the pinned objective line ("New in town" is the objective
 - 🔧 (2026-11-30, #5226, in-dev) **Crew safe at the Saint-Philippe supermarket.** The kit `tools/town/kits/supermarket.json` carries a `supermarket-crew-safe` row (`LF_CrewSafe.et`, offset 9.4 0 1.3, yaw 90, free, on the clerk's far side from the olive box safe), so `town fit saint-philippe supermarket --refit` keeps it; the layer gains `Fit_saint_philippe_supermarket_supermarket_crew_safe` (claim rows 12 to 13). The box safe stays and still opens the old instant way. The offset was found by audit: at 4.4 to 5.5 along the wall the safe sat 0.1 to 0.9 m in the swing of the shop door or overlapped the box safe, so it stands on the other side of the clerk, where the strict audit is clean (0 findings). Pictures: `website/public/docs-images/5226-supermarket/` (the safe reads grey, not white, in the shop interior). Player manual crime section lists both crew safes.
 - 🔧 (2026-11-30, #5282, in-dev) **Playtest town fuel station has the crew till.** `Roadmap_Fuel_CrewTill` (core `LF_CrewTill.et`, the pack-free counter till with the three crew actions) stands on the kiosk floor beside the attendant counter in `Street_Fuel.layer`, placed with `place ground --y-hint 0.5` (standing on `FuelStation_E_01_V1`, audit clean), so the crew job (#3404) plays in DebugWorld as on the island stations (#5222). Core till values apply (a crew of 2, no pack overlay); `audit placement --area fuel-counter --strict` passes. Pictures: `website/public/docs-images/5282/`.
 - 🧪 (2026-11-30, #5211, merged in-dev) **Store safe bag $500; six cartons a bar.** The pack `store_box` row pays $500 a bag (was $120), so a solo robber's tills and safes clear $768/h in the economy table (`tools\cli economy`). Each bar takes 6 cigarette cartons a day (was 4); Josselin's `buy` line says "Six cartons a day" and was re-recorded through `tools\cli asset dialogue barkeeper` (same voice); the player reply reads "Why only six cartons?". Tests `everon/safe-types`, `everon/store-box-safe`, `everon/barkeeper` (pack leg).
+- 🔧 (2026-12-01, #5729, RF-1, merged, in-dev) **The police tow truck is in the motor pool from the first rank.** The vanilla Ural4320 repair truck in the police white and navy (`LF_Ural4320_PoliceTow`, written by `tools\cli livery build` from `tools/livery/rows/police-tow.mjs` over the pack prefab `Prefabs/Vehicles/Police/LF_PoliceTowTruck.et`, which holds the plates, lock, search and run-plate rows and turns off the vanilla Arsenal slot) is a fleet row of the Cadet with `m_bExtra 1`. An extra row (`LF_RankFleetRow.m_bExtra`) adds a car to the board beside the rank's own car instead of replacing it (`LF_RankFleet.ExtraCarsFor`, `LF_PoliceCarPool.Cars`): the Cadet still draws the S105 as its own car, and the board now offers the S105, the tow truck and the UAZ469 in that order, all open from the Cadet except the UAZ469. No lettering and no siren bar yet; the hook action is RF-2 (#5730). Test `everon/police-tow-truck` (pack, `LF_Test_EveronPoliceTowTruck`).
+- 🧪 (2026-12-01, #5655, DT-3 of #5644, in-dev) **The Prison place kind and the Restricted zone; leaving it outside a break makes an escapee (D5, D9).** `LF_PrisonZoneComponent` (`Feature/Police/LF_PrisonZoneComponent.c`) marks a placed entity as a prison: it claims place kind `prison` in `LF_Places` (attribute `m_sPlaceId`), keeps a circle of `m_fRadius` metres (default 120, flat from the entity) in `LF_PrisonZone` and registers the same circle as a gated map area, which the map labels **Restricted** (`LF-Map_AreaGated`). Core holds no coordinate and no name; "Everon Correctional Center" is a pack string. The rule (`LF_PrisonZone.Judge`, asked from `LF_Jail.NoteEscape` on the server tick): with a zone placed and no break window open, a serving prisoner inside is fine; outside every zone they get the escaped status of the break (`LF_PrisonBreak.OnLeftZone`), the "Escaped custody" wanted row (`LF_PrisonEscape.OnEscaped`) and, through `LF_PrisonBreakTrack`, a mark for on-duty officers in any phase (`IsHunting` also holds while `LF_PrisonZone.HasEscapees()`), and "Take back to cell" returns them with the escape term. A player whose sentence is over is not a prisoner and never an escapee. A break window keeps the old cell-volume rule; with no zone placed nothing changes. Logs `[LFDebug:PrisonZone]`. Session state; the status is the existing `prisonbreak` save section. No prefab yet: the town-fit cards (DT-19) add the placed entity. Test `police/prison-zone-escape` (WORLD).

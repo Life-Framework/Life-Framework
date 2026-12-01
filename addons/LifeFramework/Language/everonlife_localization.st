@@ -4877,17 +4877,17 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{A25F24BBFE87A569}" {
      Id "LF-Credits_227"
-     Target_en_us "CONTRABAND LABELS"
+     Target_en_us "Ural4320 police tow livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{E16BE80BEA717388}" {
      Id "LF-Credits_228"
-     Target_en_us "Cigarette carton label"
+     Target_en_us "CONTRABAND LABELS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C15A4BAEABCFB734}" {
      Id "LF-Credits_229"
-     Target_en_us "Vodka bottle label"
+     Target_en_us "Cigarette carton label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{53B28D555A161361}" {
@@ -4897,46 +4897,51 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{8433D456155DA746}" {
      Id "LF-Credits_230"
-     Target_en_us "WORK-SITE SOUNDS"
+     Target_en_us "Vodka bottle label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3FAAF58D5D370D68}" {
      Id "LF-Credits_231"
-     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
+     Target_en_us "WORK-SITE SOUNDS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C72109F10DF737D4}" {
      Id "LF-Credits_232"
-     Target_en_us "Desk sergeant's five lines"
+     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C8F7DDA143DBCA92}" {
      Id "LF-Credits_233"
-     Target_en_us "Booking typewriter and ink pad stamp sounds"
+     Target_en_us "Desk sergeant's five lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{E1F48877138DC670}" {
      Id "LF-Credits_234"
-     Target_en_us "The south outpost trader's spoken lines: Marcel"
+     Target_en_us "Booking typewriter and ink pad stamp sounds"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{5FB1CC85406030FB}" {
      Id "LF-Credits_235"
-     Target_en_us "The north outpost's spoken lines: quartermaster"
+     Target_en_us "The south outpost trader's spoken lines: Marcel"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C66B3150AFCCB6D3}" {
      Id "LF-Credits_236"
-     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
+     Target_en_us "The north outpost's spoken lines: quartermaster"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0E83194BB84E7F16}" {
      Id "LF-Credits_237"
-     Target_en_us "The flight instructor's"
+     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{878813714D1CA6C3}" {
      Id "LF-Credits_238"
+     Target_en_us "The flight instructor's"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{EEDFBCEDAC8A8A55}" {
+     Id "LF-Credits_239"
      Target_en_us "The north outpost's pirate radio station: four coded lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
@@ -17096,6 +17101,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "People in {town} have started to trust you"
      Comment "Standing toast: the town tier went up. Words only, never a number."
     }
+    CustomStringTableItem "{34AA0904B6008C29}" {
+     Id "LF-Reserve_CiviliansOnly"
+     Target_en_us "Only civilians can hit the reserve depot."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is an officer or a medic."
+    }
+    CustomStringTableItem "{FB673AA46903B7EF}" {
+     Id "LF-Reserve_NeedCrew"
+     Target_en_us "You need a crew of %1 from your gang here with you."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): too few armed gang members nearby. %1 is the crew size."
+    }
+    CustomStringTableItem "{3B763183E505F6D5}" {
+     Id "LF-Reserve_NeedGang"
+     Target_en_us "The reserve depot is a gang job. Join a gang first."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is in no gang."
+    }
+    CustomStringTableItem "{3042990608D7D6D3}" {
+     Id "LF-Reserve_NeedPolice"
+     Target_en_us "Not enough {police} are on duty for a job this size."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): police weight on duty under the minimum."
+    }
+    CustomStringTableItem "{26B605194C28D5D3}" {
+     Id "LF-Reserve_NeedRota"
+     Target_en_us "Your gang has no valid rota for the depot. Buy the rota papers first."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the gang holds no valid guard rota."
+    }
+    CustomStringTableItem "{6086C41D7800DDC4}" {
+     Id "LF-Reserve_RanToday"
+     Target_en_us "The reserve depot was already hit today. Come back tomorrow."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): one run per real day server-wide."
+    }
     CustomStringTableItem "{51C3BFFF112B62A7}" {
      Id "LF-ResidentNeed_Chain_Desc"
      Target_en_us "Stock is low. Bring me three apples from the orchards."
@@ -18195,6 +18230,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "The week's top five workers at this site by the trade XP they earned here. Read the board to see where you stand."
      Comment "Sign card for the posted shift board, What section (polish of #4713)."
     }
+    CustomStringTableItem "{EED828C81352FFEA}" {
+     Id "LF-Sign_SupplyBoard_How"
+     Target_en_us "Hauling level 15. Take a crate at the depot and hand it in at a posted drop. A run you finished today is grayed out."
+     Comment "How line of the supply board card."
+    }
+    CustomStringTableItem "{86364FDCED788D0E}" {
+     Id "LF-Sign_SupplyBoard_Title"
+     Target_en_us "Supply Board"
+     Comment "Title of the supply board."
+    }
+    CustomStringTableItem "{999C5BD3DDA5F2D1}" {
+     Id "LF-Sign_SupplyBoard_What"
+     Target_en_us "Three supply runs are posted each day, the same for every hauler."
+     Comment "What line of the supply board card."
+    }
     CustomStringTableItem "{B71E5C09A4D23F68}" {
      Id "LF-Sign_TaxiStand_Next"
      Target_en_us "Take taxi work here, then drive each fare where it wants to go."
@@ -18850,6 +18900,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "You still carry goods you have not paid for. Go back to the store and pay within %1 minute(s), or it counts as shoplifting."
      Comment "Toast at spawn: unpaid store goods came back after a restart or a logout (#479). %1 = minutes left."
     }
+    CustomStringTableItem "{F3787FDE5D3C6CE4}" {
+     Id "LF-SupplyBoard_DoneToday"
+     Target_en_us "Done today. Back tomorrow."
+     Comment "Supply board row: this run was already handed in today; shown in place of the pay."
+    }
+    CustomStringTableItem "{8864A214952C969F}" {
+     Id "LF-SupplyBoard_None"
+     Target_en_us "No runs posted today"
+     Comment "Supply board row when no drop spot stands, so no run is on offer."
+    }
+    CustomStringTableItem "{5CB6692D3A947CB0}" {
+     Id "LF-SupplyBoard_Read"
+     Target_en_us "Read the supply board"
+     Comment "Action row on the supply board: refresh today's three runs on its face."
+    }
     CustomStringTableItem "{5299A0C000000002}" {
      Id "LF-SupplyRun_Deliver"
      Target_en_us "Hand in the supply crate"
@@ -18884,6 +18949,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-SupplyRun_RefuseNoCrate"
      Target_en_us "You have no supply crate to hand in. Carry one from the depot."
      Comment "Supply run refusal at a drop spot: no crate on the shoulder or in a trunk at the spot."
+    }
+    CustomStringTableItem "{7D43A492BB38317B}" {
+     Id "LF-SupplyRun_RefuseNotToday"
+     Target_en_us "That drop is not on today's supply board. Read the board for today's three runs."
+     Comment "Supply run refusal at a drop spot: the site is not one of the day's three runs. The crate stays with the hauler."
     }
     CustomStringTableItem "{5299A0C000000009}" {
      Id "LF-SupplyRun_RefuseServed"

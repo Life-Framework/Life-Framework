@@ -208,6 +208,8 @@ class LF_JailCellComponent : ScriptComponent
 
 		float elapsed = m_iTickIntervalMs * 0.001;
 		LF_Jail.Tick(elapsed);
+		// The custody tier's transfer window (#5656) runs on the same clock.
+		LF_Custody.Tick(elapsed);
 	}
 }
 
