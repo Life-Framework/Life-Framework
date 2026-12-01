@@ -31,6 +31,10 @@ class LF_ReserveAlarm
 	protected static int s_iEndsAtServerClock;
 	protected static int s_iOfficersCalled;
 	protected static string s_sSource;
+	//! A raised alarm whose call waits on a cut substation (RV-8): the site and the second it goes out.
+	protected static bool s_bPending;
+	protected static vector s_vPendingSite;
+	protected static int s_iDeliverAt;
 	//! Tests only: the player uids the roster is read from instead of the connected players.
 	protected static ref array<string> s_aTestRoster;
 
@@ -42,6 +46,9 @@ class LF_ReserveAlarm
 		s_iEndsAtServerClock = 0;
 		s_iOfficersCalled = 0;
 		s_sSource = string.Empty;
+		s_bPending = false;
+		s_vPendingSite = vector.Zero;
+		s_iDeliverAt = 0;
 		s_aTestRoster = null;
 	}
 
@@ -130,6 +137,49 @@ class LF_ReserveAlarm
 
 		s_bRaised = true;
 		s_sSource = source;
+
+		// A cut substation holds the call back (RV-8): the alarm is raised, the officers hear later.
+		int delay = LF_ReserveSubstation.AlarmDelay();
+		if (delay > 0)
+		{
+			s_bPending = true;
+			s_vPendingSite = site;
+			s_iDeliverAt = now + delay;
+			if (GetGame() && GetGame().GetCallqueue())
+				GetGame().GetCallqueue().CallLater(DeliverDue, delay * 1000, false);
+
+			LF_Debug.Info(FEATURE, string.Format("reserve alarm raised by %1: the substation is cut, the call waits %2 s", source, delay));
+			return true;
+		}
+
+		Deliver(site, now);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a delayed call is due. \return True when it went out now.
+	static bool DeliverDue()
+	{
+		if (!s_bPending)
+			return false;
+
+		int now = LF_BigJobLock.Now();
+		if (now < s_iDeliverAt)
+			return false;
+
+		s_bPending = false;
+		if (LF_ReserveJob.Phase(now) == LF_EReservePhase.NONE)
+			return false;
+
+		Deliver(s_vPendingSite, now);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the call goes to the officers on duty and the timer starts.
+	protected static void Deliver(vector site, int now)
+	{
+		string source = s_sSource;
 		s_iEndsAt = now + WINDOW_SECONDS;
 		s_iEndsAtServerClock = LF_EventTimerLine.ServerClockEnd(s_iEndsAt, now, LF_ProcessRunFxComponent.ServerNow());
 
@@ -146,13 +196,16 @@ class LF_ReserveAlarm
 
 		PublishTimer();
 		LF_Debug.Info(FEATURE, string.Format("reserve alarm raised by %1: %2 officers on duty called, timer runs %3 s", source, s_iOfficersCalled, WINDOW_SECONDS));
-		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Server, from LF_ReserveJob when the run ends: the alarm and its timer end with it.
 	static void OnRunEnded()
 	{
+		// The substation cut and any delayed call end with the run (RV-8).
+		LF_ReserveSubstation.OnRunEnded();
+		s_bPending = false;
+		s_iDeliverAt = 0;
 		if (!s_bRaised && s_iEndsAt == 0)
 			return;
 

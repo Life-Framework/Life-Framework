@@ -1,4 +1,5 @@
 // red-proof: observed 2026-11-24 `tools/cli test --no-build --red LF_Test_HarnessCheckpoint`: RED PROOF OK (the apply skipped, so cash, bank, levels, licence and underworld tier read back unchanged). Green with `--only`.
+// red-proof (round 3, 2026-12-02): see the PR: `--red LF_Test_HarnessCheckpoint` skips the already-in-a-gang applies, so those reads fail; before the fix the same applies returned 1 (an (E) line, a failed part).
 // red-proof (#5612): observed 2026-11-30 `tools/cli test --no-build --red LF_Test_HarnessCheckpoint`: RED PROOF OK (the apply skipped, so no arrival quest, no ID card and no second-character gang join read back). Green with `--only`.
 // red-proof (#5237): observed 2026-11-29 `tools/cli test --no-build --red LF_Test_HarnessCheckpoint`: RED PROOF OK (hour 15 not applied, so no gang, fund, vehicle or tier 2 reads back). Green with `--only`.
 //! The harness checkpoint (#4825): `checkpoint 7` puts a fresh character at hour 7 of the 10-hour arc. This test
@@ -77,6 +78,16 @@ class LF_Test_HarnessCheckpoint : LF_Test
 			ctx.EqualStr(LF_OrganizationManager.RANK_MEMBER, crew.GetRankId(personaTwo.GetId()), "the joiner is a member, not the leader");
 			ctx.Equal(2400, crew.GetFund(), "the joiner leaves the leader's fund alone (its own file said 600)");
 		}
+
+		// Round 3 (2026-12-02): a second apply finds the character already a member. That part is skipped with a
+		// warning; it is not a failed part, so the verdict line keeps its failures for real problems.
+		int again = -2;
+		if (!RedProof())
+			again = LF_Checkpoint.ApplyUnchecked(uidTwo, character, "{\"gang\": \"Everon Crew\", \"fund\": 600}");
+
+		ctx.Equal(0, again, "a member who applies the file again is skipped, not counted as failed");
+		if (crew)
+			ctx.Equal(2400, crew.GetFund(), "the skipped part left the fund alone");
 
 		accountTwo.RemoveCharacter(personaTwo);
 	}
@@ -157,6 +168,20 @@ class LF_Test_HarnessCheckpoint : LF_Test
 		string noFund = "{\"cash\": 123, \"gang\": \"Everon Crew\"}";
 		ctx.Equal(0, LF_Checkpoint.ApplyUnchecked(UID, character, noFund), "a missing fund is skipped, not failed");
 		ctx.Equal(123, LF_MoneyUtils.GetCash(character), "the rest of the file still applied");
+
+		// Already in a gang: a file naming another one is skipped (a warning), not failed (an error line and a count).
+		string otherGang = "{\"cash\": 124, \"gang\": \"Other Crew\", \"fund\": 50}";
+		int skipped = -2;
+		if (!RedProof())
+			skipped = LF_Checkpoint.ApplyUnchecked(UID, character, otherGang);
+
+		ctx.Equal(0, skipped, "a character already in a gang skips the gang part without a failed part");
+		ctx.Equal(124, LF_MoneyUtils.GetCash(character), "the rest of the file still applied");
+		if (gang)
+		{
+			ctx.EqualStr("Everon Crew", gang.GetName(), "the character stays in its own gang");
+			ctx.Equal(4800, gang.GetFund(), "and its fund is untouched");
+		}
 
 		foreach (LF_VehicleRecord record : LF_VehicleOwnership.StoredFor(UID))
 			LF_LicensePlateRegistry.Release(record.m_sPlate);

@@ -154,6 +154,35 @@
                      "floor":  "f0"
                  },
                  {
+                     "id":  "source-still-barn-aging",
+                     "name":  "Source_StillBarn_Aging",
+                     "prefab":  "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et",
+                     "role":  "interactable",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    -1.5,
+                                    0,
+                                    -4
+                                ],
+                     "yaw":  0,
+                     "config":  [
+                                    {
+                                        "component":  "LF_ChainStationComponent",
+                                        "set":  {
+                                                    "m_sStationKey":  "\"StillBarn_Aging\"",
+                                                    "m_sSiteId":  "\"stillbarn_site\"",
+                                                    "m_sChainId":  "\"moonshine_aged\"",
+                                                    "m_sStepId":  "\"age\""
+                                                },
+                                        "blocks":  [
+
+                                                   ]
+                                    }
+                                ],
+                     "wall":  "-z",
+                     "floor":  "f0"
+                 },
+                 {
                      "id":  "source-still-barn-pack",
                      "name":  "Source_StillBarn_Pack",
                      "prefab":  "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et",

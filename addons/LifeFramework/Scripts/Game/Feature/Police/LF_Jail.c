@@ -819,6 +819,19 @@ class LF_Jail
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Where a serving prisoner spawns: the station cell, or inside the prison place for one on the
+	//! Correctional Center term (#5658: a restart mid-transfer completes the run, and a cell spawn
+	//! would put them outside the zone, an escapee). An escapee keeps the station cell until recaptured.
+	static vector SpawnTarget(string playerUid)
+	{
+		vector arrival;
+		if (LF_Custody.GetTier(playerUid) == LF_ECustodyTier.PRISON && !LF_PrisonBreak.IsEscaped(playerUid) && LF_PrisonZone.ArrivalPoint(arrival))
+			return arrival;
+
+		return s_vCellOrigin;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A respawned or rejoined prisoner with time left goes back to the cell with their slip.
 	//! Called on every spawn path (LF_SpawnLogic).
 	static void OnPlayerSpawned(string playerUid, IEntity body)
@@ -842,7 +855,7 @@ class LF_Jail
 			return;
 		}
 
-		MoveBody(body, s_vCellOrigin);
+		MoveBody(body, SpawnTarget(playerUid));
 		// Jailed while logged out (ImprisonOnReturn): booked at the rejoin. A held bag is never booked twice.
 		if (IsInCustody(playerUid))
 			LF_PrisonProperty.Book(playerUid, body);
@@ -982,7 +995,8 @@ class LF_Jail
 			return null;
 		}
 
-		MoveBody(target, s_vCellOrigin);
+		// A recaptured prison-term prisoner goes back inside the compound, not to the station cell (#5658).
+		MoveBody(target, SpawnTarget(prisonerUid));
 		LF_Debug.Log("Jail", string.Format("moved %1 to the cell", prisonerUid));
 		return target;
 	}
