@@ -48,6 +48,7 @@ class LF_OrgWarSweep
 
 		LF_EventBus.Subscribe(LF_OnOrganizationEmptied, s_Forfeit);
 		LF_OrgWarAnnounce.Install();
+		LF_OrgWarForfeitPole.Install();
 	}
 
 	//------------------------------------------------------------------------------------------------
