@@ -156,6 +156,39 @@
                      "yaw":  0,
                      "wall":  "free",
                      "floor":  "f0"
+                 },
+                 {
+                     "id":  "prison-work-bed-laundry",
+                     "name":  "Prison_Bed_laundry",
+                     "prefab":  "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+                     "role":  "dressing",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    -10.35,
+                                    1.5,
+                                    -6.5
+                                ],
+                     "yaw":  0,
+                     "wall":  "free",
+                     "floor":  "f0",
+                     "free":  true,
+                     "config":  [
+                                    {
+                                        "component":  "LF_AmbientEmitterComponent",
+                                        "guid":  "54EF977E52CFEF83",
+                                        "set":  {
+                                                    "m_sSoundProject":  "\"{5763DECA375F1922}Sounds/Ambience/Prison/Atmosphere_PrisonLaundry.acp\"",
+                                                    "m_fRadius":  "30",
+                                                    "m_fHourFrom":  "6",
+                                                    "m_fHourTo":  "22",
+                                                    "m_sGroup":  "\"prison_laundry\"",
+                                                    "m_iPriority":  "1"
+                                                },
+                                        "blocks":  [
+
+                                                   ]
+                                    }
+                                ]
                  }
              ]
 }
