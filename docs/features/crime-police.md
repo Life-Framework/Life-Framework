@@ -451,6 +451,15 @@
   only, against the rank's hourly bonus cap with every other police bonus, paid at clock-out. An abandoned run, a run
   the restart completed and a self-transfer pay nothing. Test: `LF_Test_PrisonTransferPay`.
 
+- 🔧 (2026-12-01, #5673, DT-20, merged, in-dev) **Town fit: the cells.** Slot `prison.cells` (`tools\cli town fit prison cells`,
+  kit `prison-cells`, #5785) fits the first barracks (cell block A, b32) in the Correctional Center compound: 8 cell doors
+  (`DoorSet_PrisonCell_L_EXT_B`, 5 west and 3 east) on the vanilla dormitory rooms, whose bunks, lockers and stove stay as
+  the shell has them. Layer `LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison_cells.layer`, claim
+  `tools/town/claims/prison-cells.json`. The slot carries no place marker (the gate slot owns the `prison` place), so the
+  barracks stays destructible (`needs-hook`, a `town check` warning) until the indestructible hook covers it. Not in this
+  slot: the inmate NPCs in the bunks (#5666 dressed them, no kit row places them yet) and night lighting inside the cells.
+  Pictures `website/public/docs-images/5673/`.
+
 ### `LF_Jail` — `Feature/Police/LF_Jail.c`
 - ✅ Placed cell and timed sentence (verified 2026-10-11). `GetJailPosition()`
   reads the cell origin. Sentence length is wanted level times the config
