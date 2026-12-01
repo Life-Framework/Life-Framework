@@ -7,7 +7,8 @@ enum LF_DutyBonusKind
 	STOLEN_CAR,			//!< Police: a stolen car recovered ($20)
 	REVIVE,				//!< Medic: a player revived ($10)
 	PATIENT_DELIVERED,	//!< Medic: a patient delivered to a hospital bed ($15)
-	PRISON_RECAPTURE	//!< Police: one prison-break escapee taken back to the cell, per officer on duty ($50, #5321)
+	PRISON_RECAPTURE,	//!< Police: one prison-break escapee taken back to the cell, per officer on duty ($50, #5321)
+	PRISON_TRANSFER		//!< Police: one prisoner driven to the compound gate by the signing officer ($25, #5659)
 }
 
 //------------------------------------------------------------------------------------------------
@@ -44,6 +45,7 @@ class LF_DutyBonus
 	static const int REVIVE_AMOUNT = 10;			// lf-fixed: plan "The economy table" bonus row
 	static const int PATIENT_DELIVERED_AMOUNT = 15;	// lf-fixed: plan "The economy table" bonus row
 	static const int PRISON_RECAPTURE_AMOUNT = 50;	// lf-fixed: card BB-8 (#5321), still inside PoliceCap
+	static const int PRISON_TRANSFER_AMOUNT = 25;	// lf-fixed: card DT-7 (#5659), still inside PoliceCap
 
 	protected static ref map<string, ref LF_DutyBonusLedger> s_mLedgers;
 	protected static int s_iRefusals;
@@ -89,6 +91,8 @@ class LF_DutyBonus
 				return PATIENT_DELIVERED_AMOUNT;
 			case LF_DutyBonusKind.PRISON_RECAPTURE:
 				return PRISON_RECAPTURE_AMOUNT;
+			case LF_DutyBonusKind.PRISON_TRANSFER:
+				return PRISON_TRANSFER_AMOUNT;
 		}
 
 		return 0;

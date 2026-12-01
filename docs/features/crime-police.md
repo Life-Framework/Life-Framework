@@ -388,6 +388,10 @@
   not in the station cell where the zone rule would call them an escapee). A run only signed ends with the restart;
   the prisoner is back in the cell awaiting a transfer with the window running. A save without the section resumes
   no run. Never free, never lost. Test: `LF_Test_PrisonTransferRestart`.
+- 🔧 (2026-12-01, #5659, merged, in-dev) **The transport run pays inside the duty cap.** A run that reaches the gate
+  adds one `PRISON_TRANSFER` duty bonus ($25, `LF_PrisonTransferPay`) to the signing officer's pending pay: on duty
+  only, against the rank's hourly bonus cap with every other police bonus, paid at clock-out. An abandoned run, a run
+  the restart completed and a self-transfer pay nothing. Test: `LF_Test_PrisonTransferPay`.
 
 ### `LF_Jail` — `Feature/Police/LF_Jail.c`
 - ✅ Placed cell and timed sentence (verified 2026-10-11). `GetJailPosition()`
