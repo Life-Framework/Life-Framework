@@ -1,0 +1,23 @@
+{
+  "hour": 35,
+  "note": "the eve of the reserve run: a deep fund that pays the barn's rent, underworld tier 3, the pilot license and the UH-1H, lieutenant on one character. TODO(0.5.0 cards): three held villages and the street tax (chapter 2), the reserve rota, the getaway truck and a crew of four (chapter 3), and the supply board (chapter 4) are not built yet; add their keys here when their cards land. The rank applies to whichever character loads the file; client 2 sets policeRank 0 by hand until a per-character key exists.",
+  "cash": 2000,
+  "bank": 41000,
+  "policeRank": 4,
+  "medicRank": 0,
+  "levels": {
+    "MINER": 10,
+    "SMELTING": 10,
+    "DELIVERY": 10,
+    "FARMER": 8
+  },
+  "standing": {
+    "UNDERWORLD": 1000
+  },
+  "licences": "DRIVING_LICENCE,MINER_COAL,MINER_IRON,TRUCK_LICENCE,PILOT",
+  "quests": "arrival_register,arrival_garage,arrival_apples,arrival_juice,arrival_done",
+  "gang": "Everon Crew",
+  "fund": 22000,
+  "hideout": "still_barn",
+  "vehicle": "UH1H"
+}
