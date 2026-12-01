@@ -24,7 +24,8 @@ enum LF_EActivityCheck
 	LICENCE,	//!< The player holds the licence m_sCheckParam (LF_ELicenseType name)
 	CREW,		//!< The player is a member of a crew (organization): founded or joined
 	PERK,		//!< The player has picked a trade perk (the labour office counter)
-	FLAG		//!< The player's progression holds the flag m_sCheckParam (e.g. truck_licence, set when the truck check is passed)
+	FLAG,		//!< The player's progression holds the flag m_sCheckParam (e.g. truck_licence, set when the truck check is passed)
+	HIDEOUT		//!< The player's gang holds the lease of the hideout m_sCheckParam (a base site id); the row is done while it does, started or not
 }
 
 //------------------------------------------------------------------------------------------------
@@ -208,7 +209,7 @@ class LF_ActivityConfig
 			if (step.m_eCheck == LF_EActivityCheck.NONE && (!step.m_aObjectives || step.m_aObjectives.IsEmpty()))
 				return string.Format("activity %1 step %2 has no check and no objective", def.m_sId, step.m_sStepId);
 
-			bool needsParam = step.m_eCheck == LF_EActivityCheck.JOB || step.m_eCheck == LF_EActivityCheck.ITEM || step.m_eCheck == LF_EActivityCheck.DUTY || step.m_eCheck == LF_EActivityCheck.XP || step.m_eCheck == LF_EActivityCheck.LICENCE || step.m_eCheck == LF_EActivityCheck.FLAG;
+			bool needsParam = step.m_eCheck == LF_EActivityCheck.JOB || step.m_eCheck == LF_EActivityCheck.ITEM || step.m_eCheck == LF_EActivityCheck.DUTY || step.m_eCheck == LF_EActivityCheck.XP || step.m_eCheck == LF_EActivityCheck.LICENCE || step.m_eCheck == LF_EActivityCheck.FLAG || step.m_eCheck == LF_EActivityCheck.HIDEOUT;
 			if (needsParam && step.m_sCheckParam.IsEmpty())
 				return string.Format("activity %1 step %2 checks %3 of nothing", def.m_sId, step.m_sStepId, typename.EnumToString(LF_EActivityCheck, step.m_eCheck));
 

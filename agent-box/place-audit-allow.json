@@ -2,6 +2,11 @@
   "_note": "Placements that are meant to look this way. tools\\cli audit placement skips a problem whose kind matches and whose name or prefab matches the regex (docs/placement-audit.md). Give the reason a reviewer can check in a shot.",
   "allow": [
     {
+      "match": "^Fit_fishermansbay_supply_drop_drop_pallet ",
+      "kind": "contact",
+      "why": "The supply-drop pallet (#5722) rests on the probed ground of a grass slope above the fishing camp: the contact gap reads 5.9 cm under a 3x3 footprint because the ground varies 11 cm under it, so the downhill side stands clear and the uphill side sits in the turf; the contact sheet's pallet shot shows it standing in the grass."
+    },
+    {
       "match": "^Fit_prison_break_crabapple_ramp_extract_marker ",
       "kind": "action-off-mesh",
       "why": "The marker stands 0.15 m beside the locked S105 (the kit puts it at the car's west doors); the audit counted no mesh near it only because kindText reads the entity name, which carries the slot id 'crabapple_ramp', and the building kind matches 'Ramp', so the car is dropped from the mesh list. The prefab is a vehicle: see the contact sheet's marker shot, the car's doors beside it (#5328)."

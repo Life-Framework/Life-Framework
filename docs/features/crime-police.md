@@ -123,8 +123,19 @@
   event (`Advance`: AT_DOOR, VAULT_OPEN, BOXES_LOADED, ESCAPED); an event off the server or out of order changes
   nothing and logs why. Every outcome (`End` ESCAPED, FAILED, ABANDONED) releases the lock and starts the cooldown;
   a lock that expires under the run drops the run. No phase timeout yet: a crew that walks away holds the lock until
-  its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED. Not yet persisted: a restart frees the day and the run (RV-12).
+  its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED.
   The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
+- 🔧 Save section `reserve` (`LF_ReserveSavePayload.c`, #5708, RV-12): every gang's rota papers (unix-second
+  expiry, so 7 days stay 7 real days), the UTC day of the last run (the day stays used across a restart) and the run
+  in progress. A run never survives a restart: one saved in progress ends FAILED on load. Every reserve cash box
+  (the core prefab or any prefab with `LF_ReserveCashBoxComponent`) is stripped from the stored inventories (carried,
+  owned-car cargo, lockers, stashes), so the boxes come back only in the vault. The big-job lock is free (the
+  `bigjob` section restores the running job as its full cooldown), the end logs `[LFDebug:Reserve]`, and 90 s after
+  the boot everyone online gets `#LF-Reserve_RestartFailed`. `LF_ReserveSavePayload.RestartFailedGang()` names the
+  gang for the Courier (RV-13). A save from before the section loads with no papers and a free day. The section loads
+  after the order-0 sections (`Order()` 1). Not covered yet: a box in an unowned vehicle the engine world save keeps,
+  or in a hidden compartment (`vehiclecache`); and the strip takes any unopened box, an earlier run's included (a box
+  carries no run identity). Test `LF_Test_ReserveRestart`.
 
 ### `LF_ReserveAlarm` — `Feature/Crime/LF_ReserveAlarm.c` (#5706, 0.5.0 RV-10, D14)
 - 🔧 When the outer door opens in the BREACH phase (`LF_ReserveVault.OnOpened`), the depot alarm is raised once for the
@@ -156,8 +167,8 @@
   (`LF_MarkedCash`, overflow at the feet; never cash or the ledger) once, publishes `LF_OnHeistLoot` (kind
   `reserve_box`) and deletes the box. Refused: carried or in a trunk (`#LF-ReserveCashBox_SetDown`), within 300 m of
   where the server first saw the box (its home, the vault floor; `#LF-ReserveCashBox_AtVault`), already opened. The
-  box is the money, so dropping and hoisting it moves one box and never makes a second. A box restored in a trunk
-  after a restart has no home and opens anywhere. The vault spawning the four boxes is RV-5. Logs
+  box is the money, so dropping and hoisting it moves one box and never makes a second. A restart strips every
+  box from the stored inventories (the `reserve` section above), so no box comes back in a trunk. The vault spawning the four boxes is RV-5. Logs
   `[LFDebug:Reserve]`. Test `LF_Test_ReserveCashBoxCarry`.
 
 ### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
@@ -186,6 +197,15 @@
   the rota sheet still reads its own shift list (RV-4), and the pack header has no `ReserveGuards` overlay yet
   (RV-11), so the core table is live. Test `LF_Test_ReserveGuardShift`.
 
+### Reserve depot kit — `tools/town/kits/reserve-vault.json` (#5710, 0.5.0 RV-14, D14)
+- 🔧 The vault slot's fit-out, proven in the pack grid cell `slice-rv-14` (merged, in-dev; the town fit is RV-16): the outer door
+  (`LF_ReserveOuterDoor.et`, the staff door with target id `reserve_outer_door` and `LF_ReserveVaultDoorComponent`)
+  in a brick wall, the inner vault (`LF_ReserveVault.et`, `LF_BankVault.et` with `m_sSafeType "reserve_vault"` and the
+  defaults the type row fills), one `ShelfUniversal_01_wide` rack with four `LF_ArmoredCashBox.et` inside the vault
+  room along its left wall, two guard posts (slots 1 and 2) in front of the door and a "Reserve Depot" plate (sign id
+  `reserve_depot`, pack sign table). Not yet checked by a picture: the rack and box heights inside the closed vault room
+  (`look` cannot see in); the cash boxes carry no cash until RV-7.
+
 ### `LF_ReserveVault` — `Feature/Crime/LF_ReserveVault*.c` (#5701, 0.5.0 RV-5, D14)
 - 🔧 The depot's outer door (a breach target carrying `LF_ReserveVaultDoorComponent`, which registers its id) takes a
   breach charge; the inner vault (the existing `LF_BankVault.et` with `m_sSafeType "reserve_vault"`, which registers
@@ -197,6 +217,16 @@
 - 🔧 Times come from safe type rows: the drill runs the `reserve_vault` row's `m_fDrillSeconds` (core 90 s); the door's
   charge burns the `reserve_door` row's `m_fFuseSeconds` (pack 25 s; core falls back to 20 s with no row). The pack row
   also limits the door to a charge. Server only; nothing to replicate or save. Test `LF_Test_ReserveVaultBreach`.
+
+### `LF_NewspaperEditionReserve` — `Feature/Signs/LF_NewspaperEditionReserve.c` (#5709, 0.5.0 RV-13, D14)
+- 🔧 The Courier prints the reserve story. `LF_ReserveJob.End` publishes `LF_OnReserveRunEnded` (outcome and the
+  crew count the run started with; no gang, no player). `LF_NewspaperEditionReserve` logs an escaped or failed run
+  (a called-off or expired run is no news) and queues a fresh page; `LF_NewspaperEdition.BuildPage` puts the week's
+  newest reserve story first, pushing the last story off a full sheet. Escaped: "Reserve depot hit; police seek
+  four" (crew as a word, one to nine, else digits). Failed: "Robbers taken at the reserve depot". Strings
+  `LF-NewspaperReserve_*`. Public facts only: nothing in the event or the page can name a robber. The log is the
+  week's runs in memory; a restart forgets it (the edition's save section does not keep it). Test
+  `LF_Test_NewspaperReserveStory`.
 
 ### `LF_Hospital` — `Feature/Crime/LF_Hospital.c`
 - ✅ The hospital till is not scripted here: the placed action is `LF_RobAction` on the

@@ -1,0 +1,13 @@
+GenericEntity : "{6177818988438527}Prefabs/Props/Roleplay/BankVault/LF_BankVault.et" {
+ ID "2A8FC03051E4390D"
+ components {
+  LF_BankVaultComponent "{3B1F6C0A7D2E4858}" {
+   m_sVaultId "reserve_vault"
+   m_sAlarmKind ""
+   m_fJamChance 0.15
+   m_iCashPerBag 500
+   m_fCooldownSeconds 60
+   m_sSafeType "reserve_vault"
+  }
+ }
+}
