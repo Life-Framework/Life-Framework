@@ -1390,6 +1390,16 @@ class LF_Jail
 		if (verdict == LF_EPrisonZoneVerdict.INSIDE || verdict == LF_EPrisonZoneVerdict.ESCAPED_ALREADY)
 			return false;
 
+		// A compound prisoner (#5677) never walks out of the station cell door: only a compound break window frees them.
+		if (LF_PrisonBreakCompound.Judges(playerUid))
+		{
+			if (!LF_PrisonBreakCompound.NoteWalkOut(playerUid, current, body, sentence.m_fRemaining, System.GetUnixTime()))
+				return false;
+
+			sentence.m_bEscaped = true;
+			return true;
+		}
+
 		if (!s_bCellPlaced)
 			return false;
 
