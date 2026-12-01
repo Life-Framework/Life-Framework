@@ -18480,6 +18480,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Read: %1"
      Comment "Interaction prompt on a sign, board, or notice. %1 is the sign title, e.g. Read: Mining area."
     }
+    CustomStringTableItem "{BC36A9497ECDBF29}" {
+     Id "LF-Sign_ReserveDepot_Title"
+     Target_en_us "Reserve Depot"
+     Comment "Plate over the reserve depot's outer door (the depot kit, #5710)."
+    }
+    CustomStringTableItem "{E84875CB84E042BD}" {
+     Id "LF-Sign_ReserveDepot_What"
+     Target_en_us "State cash depot. Guarded around the clock. Staff only."
+     Comment "Reserve depot plate: what the building is."
+    }
     CustomStringTableItem "{B4AC01A970C24DB6}" {
      Id "LF-Sign_Rules"
      Target_en_us "Rules"
