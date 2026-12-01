@@ -17171,6 +17171,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Only civilians can hit the reserve depot."
      Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is an officer or a medic."
     }
+    CustomStringTableItem "{B2096E7C15D4A83F}" {
+     Id "LF-Reserve_DoorFirst"
+     Target_en_us "The vault is behind the outer door. Blow the door first."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveVault.c): the inner vault is asked for while the outer door is shut."
+    }
     CustomStringTableItem "{FB673AA46903B7EF}" {
      Id "LF-Reserve_NeedCrew"
      Target_en_us "You need a crew of %1 from your gang here with you."
@@ -17190,6 +17195,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Reserve_NeedRota"
      Target_en_us "Your gang has no valid rota for the depot. Buy the rota papers first."
      Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the gang holds no valid guard rota."
+    }
+    CustomStringTableItem "{7D41A9C03E5B8F26}" {
+     Id "LF-Reserve_NotYet"
+     Target_en_us "The depot's door and vault are not ready to be breached yet."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveVault.c): the run is not in its breach phase, or no run is under way."
     }
     CustomStringTableItem "{6086C41D7800DDC4}" {
      Id "LF-Reserve_RanToday"

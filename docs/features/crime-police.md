@@ -126,6 +126,18 @@
   its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED. Not yet persisted: a restart frees the day and the run (RV-12).
   The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
 
+### `LF_ReserveVault` — `Feature/Crime/LF_ReserveVault*.c` (#5701, 0.5.0 RV-5, D14)
+- 🔧 The depot's outer door (a breach target carrying `LF_ReserveVaultDoorComponent`, which registers its id) takes a
+  breach charge; the inner vault (the existing `LF_BankVault.et` with `m_sSafeType "reserve_vault"`, which registers
+  itself) takes the drill. Both open only in the BREACH phase of the run: with no run, in PREP, CARRY or ESCAPE an arm
+  or a drill start is refused before a charge is taken or a drill turns (`#LF-Reserve_NotYet`), and the vault waits
+  for the open door (`#LF-Reserve_DoorFirst`). The vault opening in BREACH sends `VAULT_OPEN`, so the run moves to CARRY.
+  Hooks: `LF_Breach.Arm` (`ArmRefusal`, `FuseFor`), `LF_Breach.Open` (`OnOpened`), `LF_Bank.Rob` (`ArmRefusal`),
+  `LF_BankVaultComponent` (`RegisterVault`). Core holds no door or vault name; ids come from the components.
+- 🔧 Times come from safe type rows: the drill runs the `reserve_vault` row's `m_fDrillSeconds` (core 90 s); the door's
+  charge burns the `reserve_door` row's `m_fFuseSeconds` (pack 25 s; core falls back to 20 s with no row). The pack row
+  also limits the door to a charge. Server only; nothing to replicate or save. Test `LF_Test_ReserveVaultBreach`.
+
 ### `LF_Hospital` — `Feature/Crime/LF_Hospital.c`
 - ✅ The hospital till is not scripted here: the placed action is `LF_RobAction` on the
   till's single `ActionsManagerComponent` (civilian, cooldown and minimum-police gates, cash
