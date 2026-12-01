@@ -4,8 +4,8 @@
 //! of an organisation inside the pole's radius (LF_ContestedSites.Gather) and scores the pole with
 //! LF_SiteHold.Step, the contested-site maths: a gang alone on an unheld or rival pole raises it, two
 //! gangs on one pole freeze it (contested), the holder alone holds it and wipes a rival's progress.
-//! Raising takes RAISE_SECONDS of presence whatever the head count (counted members capped at one),
-//! with at least the contested-site minimum of members on the square. The holder of every pole is
+//! Raising takes RAISE_SECONDS of presence whatever the head count (counted members capped at one);
+//! one member on the square is enough (D17, #5907). The holder of every pole is
 //! the "turf_poles" save section (LF_TurfSavePayload); raise progress is runtime only.
 
 class LF_TurfPoles
@@ -42,10 +42,12 @@ class LF_TurfPoles
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The pole's scoring rules: the contested-site defaults with a fixed 30-minute raise.
+	//! The pole's scoring rules: the contested-site defaults with a fixed 30-minute raise that one
+	//! member is enough for (D17, the player manual; #5907: the site minimum of two kept a lone raiser out).
 	static LF_SiteRules Rules()
 	{
 		LF_SiteRules rules = LF_SitesConfig.For(PLACE_KIND).ToHoldRules();
+		rules.m_iMinMembersPresent = 1;
 		rules.m_iMaxCountedPerOrg = 1;
 		rules.m_fCaptureSeconds = RAISE_SECONDS;
 		return rules;
