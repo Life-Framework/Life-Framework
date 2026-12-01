@@ -24,6 +24,7 @@ class LF_WalkHarness
 	protected static string s_sTo = "idle";
 	protected static vector s_vTo;
 	protected static float s_fToTol;
+	protected static bool s_bToWalkOnly; // no sprint: a second player's walk to a counter
 	protected static float s_fToSideDeg; // the turn off the straight line while a tree or rock is rounded
 	protected static float s_fToSideUntilMs; // lf-float: world time in ms for a harness walk, not a saved value
 	protected static float s_fToCheckMs; // lf-float: world time in ms for a harness walk, not a saved value
@@ -70,7 +71,7 @@ class LF_WalkHarness
 	//! `walk to x,z [seconds] [tol]`: this client's character walks to that spot as a player does: turns to it, holds
 	//! forward (sprint while far), stops within `tol` metres (default 6) or when the seconds (default 120, at most
 	//! TO_MAX_SECONDS) run out. A drive that ended short of its goal finishes on foot with it (the tour's off-road tail).
-	static string StartTo(string spot, float seconds, float tol)
+	static string StartTo(string spot, float seconds, float tol, bool walkOnly = false)
 	{
 		SCR_ChimeraCharacter character = LF_Utils.GetLocalCharacter();
 		if (!character)
@@ -92,6 +93,7 @@ class LF_WalkHarness
 		s_fToTol = tol;
 		s_fToEndMs = GetGame().GetWorld().GetWorldTime() + seconds * 1000;
 		s_sTo = "walking";
+		s_bToWalkOnly = walkOnly;
 		s_fToSideDeg = 0;
 		s_fToSideUntilMs = 0;
 		s_fToCheckMs = 0;
@@ -172,7 +174,7 @@ class LF_WalkHarness
 		aim[1] = 0;
 		context.SetAimingAngles(aim);
 		am.SetActionValue("CharacterForward", 1);
-		if (left > 15)
+		if (left > 15 && !s_bToWalkOnly)
 			am.SetActionValue("CharacterSprint", 1);
 
 		return true;
@@ -182,9 +184,10 @@ class LF_WalkHarness
 //------------------------------------------------------------------------------------------------
 //! `walk <player> <x z>` (#5233): a player's character goes to a spot on foot at walking speed, a step every tick, never
 //! set there in one move. Server side, behind the dev gate and the LF_HARNESS build (LF_ParkAtHarness.Run forwards the
-//! `walkplayer` tool word). The step is kinematic (the origin moves a walking pace each tick, no animation), which is
-//! what a second player needs to arrive at a counter while the proof films the first; the client's own input walk is
-//! `walk to x,z`. The player is found by name (case blind, the whole name or a part of it) or by player id.
+//! `walkplayer` tool word). A player's own body is owned by that player's client, which overwrites a server move, so the
+//! server asks the owner to walk it with its input (`walk to x,z`, no sprint, #5773); any other character (a test body)
+//! is stepped kinematically (the origin moves a walking pace each tick, no animation). The player is found by name (case
+//! blind, the whole name or a part of it) or by player id (give the spot too: `walk 2 4578 10747`).
 //------------------------------------------------------------------------------------------------
 class LF_PlayerWalk : Managed
 {
@@ -238,6 +241,7 @@ class LF_PlayerWalkHarness
 	static const float RUN_MPS = 5.5; // lf-fixed: the ceiling a harness walk must stay under
 	static const float TICK_MS = 100; // lf-fixed: harness tuning
 	static const float ARRIVE_M = 1.0; // lf-fixed: harness geometry
+	static const float OWNER_TOL_M = 1.5; // lf-fixed: harness geometry, the input walk stops this near its spot
 	static const float MAX_SECONDS = 300; // lf-fixed: harness guard
 
 	protected static ref array<ref LF_PlayerWalk> s_aWalks;
@@ -273,11 +277,17 @@ class LF_PlayerWalkHarness
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Pure: whether the first word of a `walk` is a player (not "to", "state" or a number of seconds).
-	static bool IsPlayerForm(string first)
+	//! Pure: whether a `walk` is the player form: the first word is not "to", "state", and is a name, or a third word
+	//! follows (a player id then reads as the target, not as seconds).
+	static bool IsPlayerForm(string first, string third = "")
 	{
 		if (first.IsEmpty() || first == "to" || first == "state")
 			return false;
+
+		// `walk <seconds> [speed]` has at most two words; a third one means `<player> <x> <z>`, so a player
+		// id (a number) can name the target too (#5773).
+		if (!third.IsEmpty())
+			return true;
 
 		return first.ToFloat() <= 0 && first != "0";
 	}
@@ -416,6 +426,16 @@ class LF_PlayerWalkHarness
 			return "error no_such_player " + name;
 		}
 
+		// A player's character is owned by that player's client, which overwrites a server SetOrigin on its next
+		// update (the character never moved, #5773). The owner walks it with its own input, as `walk to x,z` does.
+		SCR_ChimeraCharacter body = SCR_ChimeraCharacter.Cast(entity);
+		if (body && GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(body) > 0)
+		{
+			LF_Debug.Info(FEATURE, string.Format("walkplayer %1: from %2 to %3, the owning client walks it", name, entity.GetOrigin(), target));
+			body.LF_HarnessWalkOwner(target[0], target[2]);
+			return string.Format("ok walkplayer %1 left=%2 owner", name, Math.Round(vector.DistanceXZ(entity.GetOrigin(), target)));
+		}
+
 		if (!s_aWalks)
 			s_aWalks = {};
 
@@ -455,6 +475,32 @@ class LF_PlayerWalkHarness_StaticResetHook : LF_StaticResetHook
 }
 
 //------------------------------------------------------------------------------------------------
+//! `walk <player> <x> <z>` for a player's own body (#5773): the server asks the owning client to walk it.
+modded class SCR_ChimeraCharacter
+{
+	//------------------------------------------------------------------------------------------------
+	//! Server (or the listen host's own body): this character's owner walks to the spot with its own input.
+	void LF_HarnessWalkOwner(float x, float z)
+	{
+		if (LF_Utils.GetLocalCharacter() == this)
+		{
+			LF_WalkHarness.StartTo(string.Format("%1,%2", x, z), LF_WalkHarness.TO_MAX_SECONDS, LF_PlayerWalkHarness.OWNER_TOL_M, true);
+			return;
+		}
+
+		Rpc(RpcDo_LF_HarnessWalkTo, x, z);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void RpcDo_LF_HarnessWalkTo(float x, float z)
+	{
+		LF_Debug.Info(LF_WalkHarness.FEATURE, string.Format("owner walks to %1,%2 (walkplayer)", x, z));
+		LF_WalkHarness.StartTo(string.Format("%1,%2", x, z), LF_WalkHarness.TO_MAX_SECONDS, LF_PlayerWalkHarness.OWNER_TOL_M, true);
+	}
+}
+
+//------------------------------------------------------------------------------------------------
 modded class SCR_CharacterControllerComponent
 {
 	override void OnPrepareControls(IEntity owner, ActionManager am, float dt, bool player)
@@ -479,7 +525,7 @@ modded class LF_AgentHarnessVerbs
 			return super.Handle(cmd);
 
 		string result;
-		if (LF_PlayerWalkHarness.IsPlayerForm(cmd.Arg1))
+		if (LF_PlayerWalkHarness.IsPlayerForm(cmd.Arg1, cmd.Arg3))
 		{
 			// `walk <player> <x> <z>`: the server walks that player's character (LF_ParkAtHarness.Run forwards it).
 			SCR_ChimeraCharacter sender = LF_Utils.GetLocalCharacter();

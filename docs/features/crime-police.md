@@ -126,6 +126,78 @@
   its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED. Not yet persisted: a restart frees the day and the run (RV-12).
   The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
 
+### `LF_ReserveAlarm` — `Feature/Crime/LF_ReserveAlarm.c` (#5706, 0.5.0 RV-10, D14)
+- 🔧 When the outer door opens in the BREACH phase (`LF_ReserveVault.OnOpened`), the depot alarm is raised once for the
+  run: ONE dispatch call (`LF_Dispatch.Report`, summary `#LF-Reserve_AlarmCall`, never a transport route) radios every
+  officer on duty and nobody else (an off-duty officer, a medic and a civilian are not called; counted on the server
+  from the accounts), and the HUD event timer line runs ("Reserve alarm: 9:30", `#LF-EventTimer_ReserveAlarm`, 600 s
+  until RV-11 moves it into the pack config). The line shows to the crew and the officers on duty
+  (`LF_EventTimerLine.ShouldShow`). The end is replicated in server-clock seconds on the game mode
+  (`LF_GetReserveAlarmEndsAtServerClock`, JIP included), like the prison break's. A second trigger in the same run files
+  no second call; the alarm and its line end with the run (`LF_ReserveJob.Clear`). Logs `[LFDebug:Reserve]`.
+  Test `LF_Test_ReserveAlarmDispatch`.
+
+### `LF_ReserveSubstation` — `Feature/Crime/LF_ReserveSubstation.c` (#5704, 0.5.0 RV-8, D14)
+- 🔧 `LF_ReserveSubstation.Cut` (server) is the substation cut. It works only in the PREP phase, once per run: not with
+  no run, not off the server, not once the crew is at the door. It sets the dark flag on the game mode
+  (`LF_IsReserveDark`, replicated, JIP included, read by the depot floodlights) and a 60 s alarm delay: the door or a
+  stunned guard still raises the alarm (`LF_ReserveAlarm.Raise`), but the officers' call and the HUD timer start 60 s
+  later (`LF_ReserveAlarm.DeliverDue`). The cut and any waiting call end with the run (`LF_ReserveJob.Clear`). The
+  world switch that calls `Cut` is the kit RV-15 (#5711). Logs `[LFDebug:Reserve]`. Test `LF_Test_ReserveSubstationCut`.
+
+### `LF_ReserveCashBox` — `Feature/Crime/LF_ReserveCashBox*.c` (#5703, 0.5.0 RV-7, D14)
+- 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the Everon pack's
+  `LF_Everon1989/Prefabs/Items/Haul/LF_ArmoredCashBoxCarry.et` inherits it and wears the RV-6 Blender model, 0.77 x 0.38 x 0.31 m
+  with its end handles, mass 30; RV-5's vault places that pack prefab, the core spawns none; pack test
+  `LF_Test_EveronArmoredCashBox`) is a two-handed shoulder load, kind `cashbox`, speed cap 0.5: it rides in the hand-carry
+  storage, which holsters the weapon and drops the box when a weapon is drawn, and no pack takes it.
+  "Load into the trunk" takes it like a chain good (`cashbox` is in `LF_VehicleLoad.CHAIN_KINDS`).
+- 🔧 "Open the cash box" on a box set down on the ground pays its `m_iCash` ($10,000) as marked notes
+  (`LF_MarkedCash`, overflow at the feet; never cash or the ledger) once, publishes `LF_OnHeistLoot` (kind
+  `reserve_box`) and deletes the box. Refused: carried or in a trunk (`#LF-ReserveCashBox_SetDown`), within 300 m of
+  where the server first saw the box (its home, the vault floor; `#LF-ReserveCashBox_AtVault`), already opened. The
+  box is the money, so dropping and hoisting it moves one box and never makes a second. A box restored in a trunk
+  after a restart has no home and opens anywhere. The vault spawning the four boxes is RV-5. Logs
+  `[LFDebug:Reserve]`. Test `LF_Test_ReserveCashBoxCarry`.
+
+### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
+- 🔧 The rota papers. The quartermaster's "Ask about the depot rota ($1,500)" row (`LF_ReserveRotaBuyAction`) shows
+  only at the outpost the pack's `LF_ReserveRotaConfig` names (`north` in `LF_ReserveRota_Everon1989.conf`). The
+  server decides: the outpost's officer refusal, civilians only, a gang, underworld tier 3 (`#LF-OutpostStock_NotKnown`
+  below it), then $1,500 cash (refunded on a short purse). The gang then holds papers for 7 real days (expired from the
+  start of day 8); asking again while they are valid shows them again for nothing (`HELD`). The first papers install
+  the rota check on `LF_ReserveJob`, which then passes its rota gate for that gang only.
+- 🔧 The papers are a paper sheet of UI kit parts (`LF_ReserveRotaSheet`): the guard shifts and the days left, sent by
+  the server over the reader's player controller (`RpcDo_LF_ReserveRota`); the client never reads the shifts from
+  its own config. `GetAll`/`Apply` are RV-12's save seam; papers do not survive a restart yet. RV-9's guards read
+  `LF_ReserveRota.Config().m_aShifts`. Test `LF_Test_ReserveRotaPapers`.
+
+### `LF_ReserveGuards` — `Feature/Crime/LF_ReserveGuards*.c` (#5705, 0.5.0 RV-9, D14)
+- 🔧 The depot's guards stand their posts on the shift table the rota shows. A post is a placed marker
+  (`LF_ReserveGuardPost.et`, `LF_ReserveGuardPostComponent`, a slot number 1..N); every 2 s on the server each post
+  holds its guard (`LF_Reserve_Guard.et`, a town NPC in the M70 cap, jacket and trousers) while the shift has at least
+  that many guards, and sends him off when it has fewer. The core table (`LF_ReserveGuardsConfig`): 06-14 two, 14-22
+  two, 22-06 one, in-game hours; a pack lists a whole `LF_ReserveGuardsConfig` in its overlays (section
+  `ReserveGuards`) to replace it. The change of shift is the window: for the first 15 minutes of a shift at most one
+  guard stands (`m_iHandoverMinutes`, `m_iHandoverGuards`).
+- 🔧 A guard who lies stunned (the taser, `LF_NpcStun`) for 30 s (`m_iAlarmDelaySeconds`) raises the alarm once for
+  that stun: `[LFDebug:ReserveGuards]` and the bus event `LF_OnReserveGuardAlarm` (guard key, the gang running the
+  reserve now, seconds down); RV-10's alarm answers it. A guard up before the delay raises nothing. Not yet wired:
+  the rota sheet still reads its own shift list (RV-4), and the pack header has no `ReserveGuards` overlay yet
+  (RV-11), so the core table is live. Test `LF_Test_ReserveGuardShift`.
+
+### `LF_ReserveVault` — `Feature/Crime/LF_ReserveVault*.c` (#5701, 0.5.0 RV-5, D14)
+- 🔧 The depot's outer door (a breach target carrying `LF_ReserveVaultDoorComponent`, which registers its id) takes a
+  breach charge; the inner vault (the existing `LF_BankVault.et` with `m_sSafeType "reserve_vault"`, which registers
+  itself) takes the drill. Both open only in the BREACH phase of the run: with no run, in PREP, CARRY or ESCAPE an arm
+  or a drill start is refused before a charge is taken or a drill turns (`#LF-Reserve_NotYet`), and the vault waits
+  for the open door (`#LF-Reserve_DoorFirst`). The vault opening in BREACH sends `VAULT_OPEN`, so the run moves to CARRY.
+  Hooks: `LF_Breach.Arm` (`ArmRefusal`, `FuseFor`), `LF_Breach.Open` (`OnOpened`), `LF_Bank.Rob` (`ArmRefusal`),
+  `LF_BankVaultComponent` (`RegisterVault`). Core holds no door or vault name; ids come from the components.
+- 🔧 Times come from safe type rows: the drill runs the `reserve_vault` row's `m_fDrillSeconds` (core 90 s); the door's
+  charge burns the `reserve_door` row's `m_fFuseSeconds` (pack 25 s; core falls back to 20 s with no row). The pack row
+  also limits the door to a charge. Server only; nothing to replicate or save. Test `LF_Test_ReserveVaultBreach`.
+
 ### `LF_Hospital` — `Feature/Crime/LF_Hospital.c`
 - ✅ The hospital till is not scripted here: the placed action is `LF_RobAction` on the
   till's single `ActionsManagerComponent` (civilian, cooldown and minimum-police gates, cash
@@ -296,6 +368,19 @@
   0.4.0 cap of 15 minutes; a prisoner served down to 10 minutes stays in the cell. Pure rules in `LF_CustodyRules`
   (`LF_Test_CustodyTier`). Saved as the `custody` section (`LF_CustodySavePayload`, `LF_Test_CustodySaveSection`);
   a save without it reads every prisoner as the cell. The sentence's time left stays in the jail payload.
+
+### `LF_PrisonTransfer` — `Feature/Police/LF_PrisonTransfer*.c`
+- 🔧 (2026-12-01, #5657, merged, in-dev) **The transfer log and the van run to the compound gate (D10).** An on-duty
+  officer picks "Transfer log" at the station duty desk (`LF_PrisonTransferLogAction`) and signs for a prisoner
+  awaiting a transfer (the one paperwork screen, UI kit parts; `RpcAsk_LF_TransferLog` / `RpcAsk_LF_TransferSign`, the
+  server re-checks the desk, the duty and the prisoner). The run is `SIGNED`, then `IN_VEHICLE` once the prisoner sits
+  in a vehicle seat (they climb in; the escort grab is for suspects), and completes when the seated prisoner is inside the `prison` place
+  (`LF_PrisonZone`): `LF_Custody.StartTransfer` moves the clock to the prison term. During a run the jail does not
+  pull the prisoner back or call them an escapee, and the 5-minute window is held. At the compound a `PRISON` prisoner is held by
+  the zone, not pulled back to the station cell. The run is abandoned when the officer is off duty, offline or more
+  than 30 m away for 15 s, the prisoner leaves custody, is out of a vehicle for 5 minutes, or the run passes
+  20 minutes: the prisoner is back under the cell rule. Runs are session state, not saved. Test:
+  `LF_Test_PrisonTransferRun`.
 
 ### `LF_Jail` — `Feature/Police/LF_Jail.c`
 - ✅ Placed cell and timed sentence (verified 2026-10-11). `GetJailPosition()`
@@ -1187,3 +1272,4 @@ The arrival marker and the pinned objective line ("New in town" is the objective
 - 🔧 (2026-12-01, #5729, RF-1, merged, in-dev) **The police tow truck is in the motor pool from the first rank.** The vanilla Ural4320 repair truck in the police white and navy (`LF_Ural4320_PoliceTow`, written by `tools\cli livery build` from `tools/livery/rows/police-tow.mjs` over the pack prefab `Prefabs/Vehicles/Police/LF_PoliceTowTruck.et`, which holds the plates, lock, search and run-plate rows and turns off the vanilla Arsenal slot) is a fleet row of the Cadet with `m_bExtra 1`. An extra row (`LF_RankFleetRow.m_bExtra`) adds a car to the board beside the rank's own car instead of replacing it (`LF_RankFleet.ExtraCarsFor`, `LF_PoliceCarPool.Cars`): the Cadet still draws the S105 as its own car, and the board now offers the S105, the tow truck and the UAZ469 in that order, all open from the Cadet except the UAZ469. No lettering and no siren bar yet; the hook action is RF-2 (#5730). Test `everon/police-tow-truck` (pack, `LF_Test_EveronPoliceTowTruck`).
 - 🔧 (2026-12-01, #5730, RF-2, in-dev) **An officer hooks a car to the police tow truck and drops it at the impound lot (D15: an action, no physics carry).** "Hook car" on the tow truck (`LF_PoliceTowHookAction`, a row on the pack `LF_PoliceTowTruck.et`) hooks the nearest owned civilian car within 15 m (`LF_PoliceTow.Hook`, server state only). When the truck comes within 40 m of an impound desk the car leaves the street on `LF_VehicleTow`'s path (`LF_VehicleTow.TowAt`): its record reads TOWED and the desk asks the tow fee. Refused: off duty, a truck standing in the yard (no second tow of a car just released onto the pad), a car out of reach or no owned record, a police car (siren knob on the body or a child slot), an occupied car, a stolen car, and a second car on a loaded truck. "Unhook car" (`LF_PoliceTowUnhookAction`) lets go; a hooked car driven 20 m off or sat in is let go too. Test `police/tow-to-lot` (`LF_Test_PoliceTowToLot`).
 - 🧪 (2026-12-01, #5655, DT-3 of #5644, in-dev) **The Prison place kind and the Restricted zone; leaving it outside a break makes an escapee (D5, D9).** `LF_PrisonZoneComponent` (`Feature/Police/LF_PrisonZoneComponent.c`) marks a placed entity as a prison: it claims place kind `prison` in `LF_Places` (attribute `m_sPlaceId`), keeps a circle of `m_fRadius` metres (default 120, flat from the entity) in `LF_PrisonZone` and registers the same circle as a gated map area, which the map labels **Restricted** (`LF-Map_AreaGated`). Core holds no coordinate and no name; "Everon Correctional Center" is a pack string. The rule (`LF_PrisonZone.Judge`, asked from `LF_Jail.NoteEscape` on the server tick): with a zone placed and no break window open, a serving prisoner inside is fine; outside every zone they get the escaped status of the break (`LF_PrisonBreak.OnLeftZone`), the "Escaped custody" wanted row (`LF_PrisonEscape.OnEscaped`) and, through `LF_PrisonBreakTrack`, a mark for on-duty officers in any phase (`IsHunting` also holds while `LF_PrisonZone.HasEscapees()`), and "Take back to cell" returns them with the escape term. A player whose sentence is over is not a prisoner and never an escapee. A break window keeps the old cell-volume rule; with no zone placed nothing changes. Logs `[LFDebug:PrisonZone]`. Session state; the status is the existing `prisonbreak` save section. No prefab yet: the town-fit cards (DT-19) add the placed entity. Test `police/prison-zone-escape` (WORLD).
+- 🧪 (2026-12-01, #5663, DT-10 of #5644, in-dev) **Prison work at three stations takes time off the term (P4).** `LF_PrisonWorkAction` (`Feature/Police/LF_PrisonWork.c`) is the laundry, kitchen and workshop shift, on the `LF_JailWork` pattern: the action carries only the station id, cooldown (30 s per station) and work time (8 s); the minute is a rule (`LF_PrisonWorkRules.SHIFT_SECONDS_OFF`), never config. The server refuses anyone not at the Correctional Center (the `PRISON` custody tier, so a station-cell or still-waiting prisoner cannot use them), a prisoner already on a shift, a station inside its cooldown and an unknown station; when the work time is up and the prisoner is alive and at the station, `LF_PrisonWork.Complete` takes the minute off through `LF_Custody.WorkOff`, so at most 40% of the term (720 s of 30 minutes, twelve shifts) comes off, and a shift past that is refused with a toast. No persistence change: the credit is the custody row's worked-off total and the sentence's remaining seconds, both already in saved sections; the cooldown is session-only. Strings `LF-PrisonWork_*`. The kit props that carry the action come with DT-17; the card proves the component. Test `jail/prison-work-stations`. Merged, in-dev.

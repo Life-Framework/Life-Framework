@@ -662,6 +662,14 @@ class LF_Jail
 		if (!IsServing(playerUid))
 			return false;
 
+		// On a transfer run (#5657): the van takes them out of the cell.
+		if (LF_PrisonTransfer.IsRunning(playerUid))
+			return false;
+
+		// At the Correctional Center (#5657): the prison zone is the line, not the station cell.
+		if (LF_PrisonZone.IsPlaced() && LF_Custody.GetTier(playerUid) == LF_ECustodyTier.PRISON)
+			return false;
+
 		// Out in a break window (#3421): the status keeps them out after the door locks again.
 		if (LF_PrisonBreak.IsEscaped(playerUid))
 			return false;
@@ -1349,6 +1357,10 @@ class LF_Jail
 	{
 		LF_JailSentence sentence = Sentences().Get(playerUid);
 		if (!sentence || !IsServing(playerUid))
+			return false;
+
+		// A transfer run (#5657) is a prisoner in an officer's van, not an escapee.
+		if (LF_PrisonTransfer.IsRunning(playerUid))
 			return false;
 
 		// A placed prison zone (#5655) is the line outside a break: inside is fine, outside is an escapee.

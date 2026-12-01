@@ -1,4 +1,6 @@
-// red-proof: `test --no-build --red LF_Test_HarnessWalkVerb` (the steps and the beside transform skipped by RedProof): see the PR body
+// red-proof: `test --no-build --red LF_Test_HarnessWalkVerb` (the steps and the beside transform skipped by RedProof): see the PR body.
+// #5773: `walk 2 x z` read as seconds on the old two-argument IsPlayerForm(`2`) (false: `- walk 2 x z names player id 2`);
+// the owner-side move of a client-owned body needs two clients (see the PR's Manual testing).
 //! #5233: the harness `walk <player> <x z>` moves a character toward a spot a walking step at a time, never faster than a
 //! run and never in one jump, and arrives; `parkat <player>` resolves a player by name and sets the car beside them.
 //! The step math runs on a spawned test character; the name lookup and the beside transform are pure.
@@ -36,6 +38,10 @@ class LF_Test_HarnessWalkVerb : LF_Test
 		ctx.False(LF_PlayerWalkHarness.IsPlayerForm("to"), "`walk to` is not the player form");
 		ctx.False(LF_PlayerWalkHarness.IsPlayerForm("state"), "`walk state` is not the player form");
 		ctx.False(LF_PlayerWalkHarness.IsPlayerForm("5"), "`walk 5` (seconds) is not the player form");
+		ctx.False(LF_PlayerWalkHarness.IsPlayerForm("5", ""), "`walk 5 1.5` (seconds, speed) is not the player form");
+		ctx.True(LF_PlayerWalkHarness.IsPlayerForm("2", "10747"), "`walk 2 x z` names player id 2 (#5773)");
+		ctx.True(LF_PlayerWalkHarness.IsPlayerForm("Jasper", "10747"), "`walk Jasper x z` is the player form");
+		ctx.False(LF_PlayerWalkHarness.IsPlayerForm("to", "10747"), "`walk to x,z sec tol` stays the client walk");
 	}
 
 	//------------------------------------------------------------------------------------------------
