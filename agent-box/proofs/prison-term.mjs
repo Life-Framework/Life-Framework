@@ -82,7 +82,9 @@ async function runPrisonTerm(ctx) {
     console.log(`FAIL  --sentence must be 601 to 1800 seconds (the Correctional Center tier, got ${sentence})`);
     return 1;
   }
-  const DESK = "Fit_saint_philippe_police_police_kit_duty_desk";
+  const DESK = "Fit_saint_philippe_police_police_kit_duty_desk"; // town-layout-ok: a session walk target
+  const POOL = "Fit_saint_philippe_police_cars_board"; // town-layout-ok: the car pool board
+  const VAN = "S105_Police"; // part of the pool car's path Prefabs/Vehicles/Liveries/LF_S105_Police.et
   const P = (id) => `Fit_prison_${id}`;
   const CLERK = P("gate_prison_gate_property_clerk");
   const STATIONS = [
@@ -148,13 +150,19 @@ async function runPrisonTerm(ctx) {
   wait(2500);
   step("the officer signs the transfer log at the duty desk", open.status === "ok" && sign.status === "ok" && lines(/LFDebug:PrisonTransfer\] log signed: officer/).length > 0, `open=${open.status} ${open.detail}; sign=${sign.status} ${sign.detail}; ${lines(/LFDebug:PrisonTransfer\]/).slice(-2).join(" / ")}`);
 
-  const nearDesk = [`at=${Math.round(deskAt[0])},${Math.round(deskAt[2])}`, "r=60"];
-  const driver = on(1, { verb: "vehicle", words: ["enter", "driver", ...nearDesk] }, 20000);
+  // The van is the car an officer draws at the pool board (the Cadet's slot 0, the S105 in POLICE livery): it stands
+  // in the open bay south of the villa (#5888). The parked lot UAZs are dressing, boxed in by barriers and each other.
+  on(1, { verb: "stand", entityName: POOL });
+  wait(2500);
+  const drawn = on(1, { verb: "use", className: "LF_PoliceCarPoolDrawAction__0", entityName: POOL }, 10000);
+  wait(3000);
+  step("the officer draws a police car at the pool board", drawn.status === "ok" && lines(/LFDebug:CarPool\]/).length > 0, `use=${drawn.status} ${drawn.detail}; ${lines(/LFDebug:CarPool\]/).slice(-2).join(" / ")}`);
+  const driver = on(1, { verb: "vehicle", words: ["enter", "driver", VAN, "r=40"] }, 20000);
   wait(1500);
   // The prisoner's body is in the cell: put it at the vehicle first, then in the passenger seat.
-  on(2, { verb: "stand", entityName: DESK });
+  on(2, { verb: "stand", entityName: POOL });
   wait(3000);
-  const passenger = on(2, { verb: "vehicle", words: ["enter", "passenger", ...nearDesk] }, 20000);
+  const passenger = on(2, { verb: "vehicle", words: ["enter", "passenger", VAN, "r=40"] }, 20000);
   wait(6000);
   step("the prisoner is in the vehicle, the run reads it", driver.status === "ok" && passenger.status === "ok" && lines(/LFDebug:PrisonTransfer\][^\n]*is in the vehicle, officer/).length > 0, `driver=${driver.status} ${driver.detail}; passenger=${passenger.status} ${passenger.detail}; ${lines(/LFDebug:PrisonTransfer\]/).slice(-2).join(" / ")}`);
 

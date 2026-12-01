@@ -200,7 +200,7 @@ class LF_PrisonTransfer
 
 		// The run stops being a run first, so the custody move sees the plain cell rule state.
 		run.m_iState = LF_EPrisonTransferState.COMPLETE;
-		if (!LF_Custody.StartTransfer(prisonerUid))
+		if (!LF_Custody.StartTransfer(prisonerUid, true))
 		{
 			Abandon(prisonerUid, "the custody move was refused at the gate");
 			return LF_EPrisonTransferState.NONE;

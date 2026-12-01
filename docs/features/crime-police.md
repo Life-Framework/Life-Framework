@@ -477,6 +477,12 @@
   than 30 m away for 15 s, the prisoner leaves custody, is out of a vehicle for 5 minutes, or the run passes
   20 minutes: the prisoner is back under the cell rule. Runs are session state, not saved. Test:
   `LF_Test_PrisonTransferRun`.
+- 🔧 (2026-12-01, #5676, in-dev) **A long drive no longer loses the transfer at the gate.** The Everon drive from the
+  station to the compound gate is about 7.5 km, 6.5 minutes, and the gate re-checked "more than 10 minutes left", so a
+  prisoner signed with 11 to 16 minutes left was refused at the gate after the whole drive and the run was abandoned.
+  A signed run now completes while the prisoner is still pending with any time left (`LF_CustodyRules.CanCompleteRun`,
+  `LF_Custody.StartTransfer(uid, true)` from the gate and from the restart resume); signing still needs more than
+  10 minutes. Test: `LF_Test_PrisonTransferLongDrive`.
 - 🔧 (2026-12-01, #5658, merged, in-dev) **A restart mid-transfer resumes safely.** The `prisontransfer` save section
   (`LF_PrisonTransferSavePayload`, version 1, applied after `custody`) keeps each run with the prisoner in the van.
   On load that prisoner's transfer completes (`LF_Custody.StartTransfer`): the Correctional Center term, and a spawn

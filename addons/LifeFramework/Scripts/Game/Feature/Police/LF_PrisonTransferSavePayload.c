@@ -74,7 +74,7 @@ modded class LF_PrisonTransfer
 				continue;
 			}
 
-			if (!LF_Custody.StartTransfer(uid))
+			if (!LF_Custody.StartTransfer(uid, true))
 			{
 				LF_Debug.Warn(FEATURE, string.Format("restart: transfer of %1 (officer %2) refused at load; back to the cell rule", uid, row.m_sOfficerUid));
 				continue;
