@@ -41,6 +41,19 @@ GenericEntity Fit_prison_gate_clear_box2 {
 GenericEntity Fit_prison_gate_clear_box3 {
  components {
   LF_BaseWorldClearComponent "{4E27AC2CCAD2FDC9}" {
+   m_vBoxHalfM 4.4 0 3.8
+   m_fBoxHeightM 3
+   m_aPrefabs {
+    "{F7919E01B9B17B3E}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et"
+   }
+  }
+ }
+ coords 7438.79 9 6722.088
+ angleY -24
+}
+GenericEntity Fit_prison_gate_clear_box4 {
+ components {
+  LF_BaseWorldClearComponent "{0AFDF5DF97826DD2}" {
    m_vBoxHalfM 2.6 0 1.6
    m_fBoxHeightM 3.5
    m_aPrefabs {
@@ -137,12 +150,40 @@ GenericEntity Fit_prison_gate_prison_gate_zone {
  coords 7447 7.875 6705
  angleY -24
 }
+GenericEntity Fit_prison_gate_prison_gate_bed_pa : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
+ components {
+  LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
+   m_sSoundProject "{16D9ACE2DF153A82}Sounds/Ambience/Prison/Atmosphere_PrisonPa.acp"
+   m_fRadius 60
+   m_fHourFrom 7
+   m_fHourTo 22
+   m_sGroup "prison_pa"
+   m_iPriority 1
+  }
+ }
+ coords 7444 7.875 6705
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_bed_buzzer : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
+ components {
+  LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
+   m_sSoundProject "{3418FDD0AA3A1729}Sounds/Ambience/Prison/Atmosphere_PrisonBuzzer.acp"
+   m_fRadius 40
+   m_fHourFrom 6
+   m_fHourTo 23
+   m_sGroup "prison_buzzer"
+   m_iPriority 1
+  }
+ }
+ coords 7443.05 8.954 6689.285
+ angleY -24
+}
 GenericEntity Fit_prison_gate_prison_gate_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 7441.413 12.1 6685.095
+ coords 7441.413 11.55 6685.095
  angleY -24
 }
 GenericEntity Fit_prison_gate_prison_gate_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 7442.974 12.1 6681.588
+ coords 7442.974 11.55 6681.588
  angleY -24
 }
 GenericEntity Fit_prison_gate_prison_gate_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {

@@ -12,6 +12,16 @@
       "why": "The three ceiling chandeliers (LF_LightCeiling_Interior) of the Correctional Center gate hang from the slab inside Office_E_01 (#5672); the audit measures them against the host's roof outline and reads the room below as a drop of 2.37 m. Same ceiling-fixture case as the saint_philippe lamp rows (#4718)."
     },
     {
+      "match": "^Fit_prison_gate_prison_gate_lamp_[12] ",
+      "kind": "floating",
+      "why": "Lamps 1 and 2 of the Correctional Center gate hall (#5672) hang from the hall ceiling 2.6 m over the floor (y 3.65 in the kit; at 4.2 they sat in the slab of the room above and read black at 22:00). The audit measures a hung fitting against the shell's floor under it, 1.82 m below, as it does for the saint_philippe lamp rows (#4718)."
+    },
+    {
+      "match": "^Fit_prison_gate_prison_gate_lamp_1 ",
+      "kind": "blocks-door",
+      "why": "Lamp 1 hangs 2.6 m over the hall floor; a door swing is a floor-plan test and a ceiling fitting cannot block one (#5672)."
+    },
+    {
       "match": "^Fit_prison_gate_prison_gate_(hall_bench|warden_visitor_chair|rules_board) ",
       "kind": "blocks-door",
       "why": "The hall bench, the visitor chair and the rules board of the Correctional Center gate (#5672) stand 0.4 to 0.6 m into the swing arc of Office_E_01's own interior doors, against the wall in a corridor. The doors are the shell's own and stay shut inside the compound; the pieces sit flush to the wall and leave the walking path clear (contact sheet). Follow-up: nudge them if play shows a blocked door."
