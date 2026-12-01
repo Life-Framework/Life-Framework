@@ -1,4 +1,4 @@
-// red-proof: pending, filled in from the observed `tools\cli test --no-build --red LF_Test_ReserveAlarmDispatch` run.
+// red-proof: 2026-12-01 `tools\cli test --no-build --red LF_Test_ReserveAlarmDispatch` printed `RED PROOF OK (all 1 listed test(s) fail with the hook on)`; RedProof() skips the door's Raise, so the alarm, the call and the timer never start (`red: no second call is filed (expected 0, got 1)`, `red: the HUD line counts the time left`).
 //! #5706 (RV-10, D14): the reserve depot's alarm. When the outer door goes, ONE dispatch call goes to
 //! every officer on duty and to nobody off duty (a medic, a civilian and an off-duty officer are not
 //! called), the call reads as the depot alarm and names no transport route, and the event timer starts:
@@ -129,6 +129,22 @@ class LF_Test_ReserveAlarmDispatch : LF_Test
 		ctx.False(LF_ReserveAlarm.IsRaised(), "the alarm ended with the run");
 		ctx.Equal(0, LF_ReserveAlarm.EndsAtServerClock(), "the timer is gone with the run");
 
+		// A guard stunned past the alarm delay raises the same alarm through the bus (RV-9's event).
+		LF_BigJobLock.ResetStatics();
+		LF_BigJobLock.SetClockForTests(now + 100);
+		LF_ReserveJob.SetDayForTests(DAY + 1);
+		ctx.True(LF_ReserveJob.TryStart(HOLDER, GANG, 4, 3, now + 100, code), "a second run starts the next day");
+		LF_EventBus.ResetStatics();
+		LF_ReserveAlarmGuards.EnsureSubscribed();
+		int beforeGuard = LF_Dispatch.CallCount();
+		LF_EventBus.Publish(LF_OnReserveGuardAlarm.Create("guard-1", GANG, 30));
+		ctx.True(LF_ReserveAlarm.IsRaised(), "a guard alarm raises the depot alarm");
+		ctx.EqualStr(LF_ReserveAlarm.SOURCE_GUARD, LF_ReserveAlarm.Source(), "the guard raised it");
+		ctx.Equal(beforeGuard + 1, LF_Dispatch.CallCount(), "one call goes out for the guard alarm");
+		ctx.Equal(2, LF_ReserveAlarm.OfficersCalled(), "the same two officers are called");
+
+		LF_EventBus.ResetStatics();
+		LF_ReserveAlarmGuards.ResetStatics();
 		Cleanup();
 	}
 }
