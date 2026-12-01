@@ -833,6 +833,23 @@ class LF_Jail
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server, from LF_SpawnLogic.GetCreationPosition: a serving prisoner's body is created at their
+	//! SpawnTarget, not at the spawn point and moved after (#5938). The move in OnPlayerSpawned ran on
+	//! the server before the hand-over, so the owning client took the body at the spawn point and its
+	//! movement put it back there: a Correctional Center prisoner came back in the town square after a
+	//! restart and the zone judged them an escapee.
+	//! \return False when the player is not serving, the jail is off, or no cell is placed.
+	static bool ResolveSpawn(string playerUid, out vector position)
+	{
+		if (playerUid.IsEmpty() || !IsServing(playerUid) || !s_bCellPlaced || !LF_Systems.IsEnabled(SYSTEM))
+			return false;
+
+		position = SpawnTarget(playerUid);
+		LF_Debug.Info("Jail", string.Format("serving prisoner %1 spawns at %2", playerUid, position));
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A respawned or rejoined prisoner with time left goes back to the cell with their slip.
 	//! Called on every spawn path (LF_SpawnLogic).
 	static void OnPlayerSpawned(string playerUid, IEntity body)
@@ -856,7 +873,11 @@ class LF_Jail
 			return;
 		}
 
-		MoveBody(body, SpawnTarget(playerUid));
+		// A body created by ResolveSpawn already stands there; a second, server-side move is not needed.
+		vector target = SpawnTarget(playerUid);
+		if (vector.DistanceXZ(body.GetOrigin(), target) > 2)
+			MoveBody(body, target);
+
 		// Jailed while logged out (ImprisonOnReturn): booked at the rejoin. A held bag is never booked twice.
 		if (IsInCustody(playerUid))
 			LF_PrisonProperty.Book(playerUid, body);

@@ -466,6 +466,11 @@ class LF_SpawnLogic : SCR_SpawnLogic
 			return true;
 		}
 
+		// Jail time wins (LF_SpawnPriority): the body is created in the cell or the compound, never moved
+		// there after the spawn (#5938). A dead prisoner is still billed (OnBodyCreated) but wakes in the cell.
+		if (LF_Jail.ResolveSpawn(LF_Utils.GetPlayerUID(playerId), position))
+			return true;
+
 		if (LF_HospitalRespawn.ResolveWake(playerId, LF_Utils.GetPlayerUID(playerId), position, yawPitchRoll))
 			return true;
 
@@ -474,8 +479,7 @@ class LF_SpawnLogic : SCR_SpawnLogic
 		if (LF_FirstSpawnBeds.Resolve(playerId, characterPersistenceId, position, yawPitchRoll))
 			return true;
 
-		// Order (LF_SpawnPriority): the jail return (after the spawn, LF_Jail.OnPlayerSpawned), the
-		// hospital wake, the first-spawn bed, then the saved spot (off by default, #1778), the player's
+		// Order (LF_SpawnPriority): the jail return (LF_Jail.ResolveSpawn above), the hospital wake, the first-spawn bed, then the saved spot (off by default, #1778), the player's
 		// own house (#2652), then the role's spawn point below.
 		if (LF_RejoinSpot.Resolve(playerId, LF_Utils.GetPlayerUID(playerId), characterPersistenceId, position, yawPitchRoll))
 			return true;

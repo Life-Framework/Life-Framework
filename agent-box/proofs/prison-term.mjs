@@ -30,10 +30,20 @@ const layerCoords = (layer, entity) => {
   const m = at < 0 ? null : /coords ([-\d.]+) ([-\d.]+) ([-\d.]+)/.exec(text.slice(at));
   return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
 };
+// The zone component's m_fRadius on that entity (the prison zone's circle; 100 m when not found).
+const layerRadius = (layer, entity) => {
+  const text = readFileSync(join(ROOT, "addons", "LF_Everon1989", "Worlds", "MainWorld", "MainWorld_Layers", layer), "utf8");
+  const at = text.indexOf(`GenericEntity ${entity}`);
+  const m = at < 0 ? null : /m_fRadius ([\d.]+)/.exec(text.slice(at));
+  return m ? Number(m[1]) : 100;
+};
 
 async function runPrisonTerm(ctx) {
   const args = ctx?.args ?? [];
   const sentence = Number(val(args, "--sentence", "1200"));
+  // `--transfer harness` skips the car pool and the 7.5 km drive (the run arrives through `prisonbreak transfer`),
+  // for a run whose subject is the term and the restart; the default `drive` is the whole van run.
+  const harnessTransfer = val(args, "--transfer", "drive") === "harness";
   const h = await import("../harness.mjs");
   const dir = sessionDir();
   const on = (n, spec, timeout) => {
@@ -96,6 +106,7 @@ async function runPrisonTerm(ctx) {
   const HATCH = P("work_prison_work_hatch");
   const PHONE = "Fit_prison_visit_visit_phone";
   const gate = layerCoords("Place_prison_gate.layer", "Fit_prison_gate_prison_gate_zone");
+  const gateRadius = layerRadius("Place_prison_gate.layer", "Fit_prison_gate_prison_gate_zone");
   const deskAt = layerCoords("Place_saint-philippe_police.layer", DESK);
   if (!gate || !deskAt) {
     console.log(`FAIL  the proof needs the gate zone (${gate}) and the duty desk (${deskAt}) in the pack layers`);
@@ -151,6 +162,15 @@ async function runPrisonTerm(ctx) {
   wait(2500);
   step("the officer signs the transfer log at the duty desk", open.status === "ok" && sign.status === "ok" && lines(/LFDebug:PrisonTransfer\] log signed: officer/).length > 0, `open=${open.status} ${open.detail}; sign=${sign.status} ${sign.detail}; ${lines(/LFDebug:PrisonTransfer\]/).slice(-2).join(" / ")}`);
 
+  const arrivedNow = () => lines(/LFDebug:PrisonTransfer\][^\n]*arrived at the compound gate: transfer complete/).length > 0;
+  let driveState = "";
+  let drive = { status: "" };
+  if (harnessTransfer) {
+    // `--transfer harness`: the signed run takes its real arrival step at the gate with no drive (#5938).
+    drive = on(2, { verb: "prisonbreak", words: ["transfer"] }, 10000);
+    wait(6000);
+    driveState = "harness transfer, no drive";
+  } else {
   // The van is the car an officer draws at the pool board (the Cadet's slot 0, the S105 in POLICE livery): it stands
   // in the open bay south of the villa (#5888). The parked lot UAZs are dressing, boxed in by barriers and each other.
   on(1, { verb: "stand", entityName: POOL });
@@ -158,7 +178,12 @@ async function runPrisonTerm(ctx) {
   const drawn = on(1, { verb: "use", className: "LF_PoliceCarPoolDrawAction__0", entityName: POOL }, 10000);
   wait(3000);
   step("the officer draws a police car at the pool board", drawn.status === "ok" && lines(/LFDebug:CarPool\]/).length > 0, `use=${drawn.status} ${drawn.detail}; ${lines(/LFDebug:CarPool\]/).slice(-2).join(" / ")}`);
-  const driver = on(1, { verb: "vehicle", words: ["enter", "driver", VAN, "r=40"] }, 20000);
+  // The drawn car can stand in its bay a few seconds after the draw answers (one run found none within 40 m at 3 s).
+  let driver = on(1, { verb: "vehicle", words: ["enter", "driver", VAN, "r=40"] }, 20000);
+  for (let i = 0; i < 3 && /no_vehicle_within/.test(String(driver.detail)); i++) {
+    wait(4000);
+    driver = on(1, { verb: "vehicle", words: ["enter", "driver", VAN, "r=40"] }, 20000);
+  }
   wait(1500);
   // The prisoner's body is in the cell: put it at the vehicle first, then in the passenger seat.
   on(2, { verb: "stand", entityName: POOL });
@@ -170,9 +195,6 @@ async function runPrisonTerm(ctx) {
   // `drive road` answers once it is under way: read the car until the transfer completes or the leg ends. The
   // harness driver leaves the road on the stony stretch near 6270,8100 at 70 km/h (rocks in the lane, then a spruce),
   // so the 7.5 km run is three legs: full speed to the stretch, 30 km/h through it, full speed to the gate.
-  const arrivedNow = () => lines(/LFDebug:PrisonTransfer\][^\n]*arrived at the compound gate: transfer complete/).length > 0;
-  let driveState = "";
-  let drive = { status: "" };
   const LEGS = [
     [6273, 8160, 70, 360, 25],
     [6300, 7900, 30, 200, 25],
@@ -197,9 +219,10 @@ async function runPrisonTerm(ctx) {
     }
     if (arrivedNow() || /drive=(stuck|lost_vehicle|exited)/.test(driveState)) break;
   }
+  }
   wait(4000);
   const arrived = arrivedNow();
-  step("the officer drives the van to the gate and the transfer completes", arrived, `drive=${drive.status}; car ${driveState.slice(0, 160)}; ${lines(/LFDebug:(PrisonTransfer|Custody)\]/).slice(-3).join(" / ")}`);
+  step(harnessTransfer ? "the signed run arrives at the gate (harness transfer, no drive)" : "the officer drives the van to the gate and the transfer completes", arrived, `drive=${drive.status}; car ${driveState.slice(0, 160)}; ${lines(/LFDebug:(PrisonTransfer|Custody)\]/).slice(-3).join(" / ")}`);
   step("the transport run is paid inside the duty cap", lines(/transport bonus, paid at clock-out/).length > 0, `${lines(/transport bonus/).slice(-2).join(" / ")}`);
   on(1, { verb: "vehicle", words: ["exit", "force"] }, 10000);
   on(2, { verb: "vehicle", words: ["exit", "force"] }, 10000);
@@ -262,6 +285,12 @@ async function runPrisonTerm(ctx) {
   }
   const left = Number(after.jail) || 0;
   step("after the restart the prisoner is still serving the same term", left > 0 && left <= before + 5 && lines(/save loaded:/).length > 0, `jail before=${before} after=${left}; ${lines(/save loaded:/).slice(-1).join("")}`);
+  // #5938: the body comes back inside the compound (the gate zone's circle), and the zone never calls it an escape.
+  const at = String(after.pos ?? "").split(",").map(Number);
+  const off = at.length >= 3 && at.every(Number.isFinite) ? Math.hypot(at[0] - gate[0], at[2] - gate[2]) : Infinity;
+  step("after the restart the prisoner stands inside the compound", off <= gateRadius, `pos=${after.pos} is ${Math.round(off)} m from the gate zone (radius ${gateRadius}); ${lines(/LFDebug:Jail\][^\n]*spawn/).slice(-2).join(" / ")}`);
+  const escapes = (earlier + currentLog()).slice(pre).split(/\r?\n/).filter((l) => /LFDebug:PrisonZone\][^\n]*escapee/.test(l));
+  step("after the restart the zone calls no escape", escapes.length === 0, escapes.slice(-1).join(""));
   step("the custody tier and the coverall are loaded back", lines(/LFDebug:Custody\]/).length > 0 && lines(/LFDebug:PrisonProperty\]/).length > 0, `${lines(/LFDebug:(Custody|PrisonProperty)\]/).slice(-3).join(" / ")}`);
 
   // 5. Release: the sentence ends like a paid bail; the clothes come back from the property clerk, the tokens and the call clear.
@@ -277,6 +306,6 @@ async function runPrisonTerm(ctx) {
 
 export default {
   name: "prison-term",
-  usage: "prison-term [--sentence <s, 601-1800, default 1200>]   (up --mission island --clients 2 --profile lowspec --hold 20 --wait)",
+  usage: "prison-term [--sentence <s, 601-1800, default 1200>] [--transfer drive|harness]   (up --mission island --clients 2 --profile lowspec --hold 20 --wait)",
   run: (ctx) => runPrisonTerm(ctx),
 };
