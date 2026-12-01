@@ -2,7 +2,8 @@
 // Built from UI kit parts (LF_UIScreen), so it takes the 1989 theme from LF_UITheme: no new .layout,
 // no colours or fonts here (docs/style-guide.md "Screens"). Five pages: first steps (with "Set
 // waypoint", which asks the server to put the arrival errand on the map), money, the map, police and
-// medics, more help (the manual link and the reopen key). Every text is a string key; the pack's table
+// medics, then one page each for the prison, turf, the reserve depot and towing (0.5.0, #5742), and
+// more help last (the manual link and the reopen key). Every text is a string key; the pack's table
 // overrides the core rows with place names. It opens by itself when the server says the guide is
 // pending (LF_WelcomeGuideController: at the first spawn and once at each join), only once the body is up and no other
 // sheet or menu is open; the LF_WelcomeGuide key opens and closes it at any time.
@@ -31,7 +32,7 @@ class LF_WelcomeGuideSheet
 	static const string KEY_MONEY = "#LF-WelcomeGuide_Body2a";
 
 	//! Pages; PageKeys holds each one's heading and paragraph keys.
-	static const int PAGES = 5;
+	static const int PAGES = 9;
 
 	protected static ref LF_UIScreen s_Screen;
 	protected static ref LF_WelcomeGuideSheet s_Sheet;
@@ -88,8 +89,33 @@ class LF_WelcomeGuideSheet
 			keys.Insert("#LF-WelcomeGuide_Body4a");
 			keys.Insert("#LF-WelcomeGuide_Body4b");
 		}
+		else if (page == 4)
+		{
+			keys.Insert("#LF-WelcomeGuide_PrisonHead");
+			keys.Insert("#LF-WelcomeGuide_PrisonBody1");
+			keys.Insert("#LF-WelcomeGuide_PrisonBody2");
+		}
+		else if (page == 5)
+		{
+			keys.Insert("#LF-WelcomeGuide_TurfHead");
+			keys.Insert("#LF-WelcomeGuide_TurfBody1");
+			keys.Insert("#LF-WelcomeGuide_TurfBody2");
+		}
+		else if (page == 6)
+		{
+			keys.Insert("#LF-WelcomeGuide_ReserveHead");
+			keys.Insert("#LF-WelcomeGuide_ReserveBody1");
+			keys.Insert("#LF-WelcomeGuide_ReserveBody2");
+		}
+		else if (page == 7)
+		{
+			keys.Insert("#LF-WelcomeGuide_TowHead");
+			keys.Insert("#LF-WelcomeGuide_TowBody1");
+			keys.Insert("#LF-WelcomeGuide_TowBody2");
+		}
 		else
 		{
+			// The last page: MORE HELP (its keys keep the old page-5 names so a pack override still lands).
 			keys.Insert("#LF-WelcomeGuide_Head5");
 			keys.Insert("#LF-WelcomeGuide_Body5a");
 			keys.Insert("#LF-WelcomeGuide_Body5b");

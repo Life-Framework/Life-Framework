@@ -6,13 +6,8 @@ for the crew, and for the officers who answer the alarm. For the smaller jobs se
 
 ## What is on the island today
 
-The rules, the rota papers, the alarm, the substation cut, the cash boxes and the *Courier* story are live. **The depot
-itself is not on the island yet**: no door, vault or guard post stands in the world, and no switch cuts the substation.
-The pack's depot is still being fitted. A crew cannot finish a run today.
-
-| Live (the rules) | Not yet |
-|---|---|
-| The start rules, the rota papers, the alarm and its timer, the substation cut, the cash boxes, the guard shifts, the *Courier*, restart safety | The depot's walls and vault in the world, the substation switch, the money pack numbers for the run |
+The rules, the rota papers, the alarm, the substation cut, the cash boxes and the *Courier* story are live, and the depot's
+vault and substation switch stand on the island. The vault is restocked with four cash boxes each real day.
 
 ## Who can start a run
 

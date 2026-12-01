@@ -1,6 +1,6 @@
 // Harness verb `guide open [page]|close|state|autoopen on|off` (welcome guide, client side). A session client
 // (-lfSession) never gets the sheet by itself, so shots stay clean; `autoopen on` opts in for the guide proof. `open` shows the guide on a
-// page (1 to 5, default 1) the way the key does; `close` puts it away; `state` answers `open=<0|1>
+// page (1 to 9, default 1) the way the key does; `close` puts it away; `state` answers `open=<0|1>
 // page=<n> pages=<n>` so a proof can tell an auto-open happened. Buttons are pressed with `click`.
 
 //------------------------------------------------------------------------------------------------
