@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "template": "reserve-depot",
+  "place": "reserve-depot",
+  "status": "proposed",
+  "note": "Card #5698 (RV-2, parent #5646, D13): the two slots of the reserve depot, the walled compound at the power plant on the north-east coast. A proposal: approval is a reviewed PR holding only this file and the template (label town-mapping). `tools\\cli town map reserve-depot --check` passes. Read first: README.md (scout #5697). The coal buyer (`powerplant` / `buyer`, claim powerplant-buyer) stands at x 5863 to 5891, z 9791 to 9810 in the middle-east of the compound; no slot here is within 40 m of it. The south edge has no wall pieces: a card closes or dresses it (as the prison's wall survey) before any sign says walled. The guard house b04 and the diesel hall stay vanilla dressing; the guard post is a row of the vault kit.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-01",
+    "buildings": 8,
+    "freePlots": 5
+  },
+  "slots": {
+    "vault": {
+      "building": "b06",
+      "score": 0.75,
+      "why": [
+        "Warehouse_01_V3, 41 x 19 m (793 m2), 1 floor, 4 door entities, 65 m SE of the compound centre in the south half, inside the fence line and 70 m from the coal buyer: the one building with room for the outer door, the inner vault room and a guard post under one roof",
+        "The dossier reads no entrance on its outline, so the fit verifies the doors and the kit's outer door is a new row in a wall; the vault is a room the kit adds, the diesel plant hall stays dressing (README, 'It is a plant, not a bank')",
+        "Related buildings kept as they are: b04 GuardHouse_01_beige at the gate end (5846, 9820), the natural watch post the RV-9 guards stand at"
+      ],
+      "verify": ["entrances"],
+      "alternatives": [
+        {
+          "building": "b07",
+          "score": 0.6
+        },
+        {
+          "building": "b04",
+          "score": 0.5
+        }
+      ]
+    },
+    "substation": {
+      "plot": "p3",
+      "hostless": true,
+      "kit": "reserve-substation",
+      "score": 0.7,
+      "why": [
+        "Free plot p3 (46 x 12 m, ground 4.6 to 6.6 m) is the strip along the compound's west side; its west end is 6 m from the west fence gate (5780, 9786) that leads to the vanilla 110 kV station (TransformerStation110kV_E_01_simple_v2 at 5748, 9787, 80 m from the centre, at the edge of the dossier radius and not in the building catalog, so it cannot be a building slot)",
+        "Nothing is built on the plot, so the slot is hostless like the coal yard: the kit anchors on the plot's west end and every row rests on the probed ground (--terrain); the switch (breaker cabinet and its plate) stands inside the gate where a crew cuts the power before the run",
+        "The transformer yard east of the compound (5910, 9738: Transformer110kV_E_01_scaled50_unplugged and nine TransformerTopPart110kV_E_01) is dressing. A scout of the station itself (tools\\cli scout 5748,9787 --radius 40 --quick) found 0 buildings, so the station is a prop to dress, not a host; the kit's rows may reach it by an offset from the plot's west end"
+      ]
+    }
+  }
+}

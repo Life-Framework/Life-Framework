@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "reserve-depot",
+  "about": "The reserve depot (0.5 epic #5642, chapter 3 #5646, D13): two slots. `vault` is a room in a building of the walled compound with an outer door, the inner vault and a guard post; `substation` is the switch that darkens the depot and delays the alarm, on open ground beside the plant's 110 kV station (hostless: nothing is built on the plot, the kit rests on probed ground). The core sees neither as a map mark, so `poi` is `none`. Tooling data: no coordinates and no place names.",
+  "slots": [
+    {
+      "id": "vault", "required": true, "kit": "reserve-vault", "host": "building", "poi": "none",
+      "needs": { "interior": "required", "minArea": 100, "types": ["industrial", "garage", "military"] },
+      "places": []
+    },
+    {
+      "id": "substation", "required": true, "kit": "reserve-substation", "host": "plot", "poi": "none",
+      "needs": { "interior": "optional", "prefer": "near" },
+      "plot": { "minWidth": 10, "minDepth": 10, "prefabs": [] },
+      "places": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{670A35608B6B7567}Sounds/Dialogue/prison_inmate_laundry/Dialogue_prison_inmate_laundry.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

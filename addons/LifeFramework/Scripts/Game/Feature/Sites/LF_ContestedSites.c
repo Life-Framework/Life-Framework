@@ -226,9 +226,17 @@ class LF_ContestedSites
 		// inner ring double.
 		array<ref LF_SitePresence> presence = {};
 		map<string, int> counted = new map<string, int>();
+		// #5684: a base lease whose rent is paid cannot be captured; only the lessee's own presence counts.
+		bool leasePaid = LF_HideoutCaptureGuard.IsProtected(hideoutId);
+		if (!leasePaid)
+			LF_HideoutCaptureGuard.ForgetNote(hideoutId);
+
 		foreach (LF_SiteSighting row : sightings)
 		{
 			if (!row || row.m_sOrgId.IsEmpty() || row.m_fDistance > settings.m_iRadius)
+				continue;
+
+			if (leasePaid && row.m_sOrgId != state.m_sHolderOrgId && !LF_HideoutCaptureGuard.Allows(hideoutId, row.m_sOrgId))
 				continue;
 
 			if (!IsActive(row, nowUnix, settings.m_iActiveWindowSeconds))

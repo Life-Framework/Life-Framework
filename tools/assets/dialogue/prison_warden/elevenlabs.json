@@ -1,0 +1,50 @@
+{
+  "id": "prison_warden",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet": {
+      "hash": "47096de50e1c2998",
+      "date": "2026-12-01",
+      "voice_id": "TxWZERZ5Hc6h9dGxVmXa",
+      "voice_name": "Jerry B. - Gruff and Gritty Commander",
+      "model": "eleven_multilingual_v2",
+      "text": "Warden Thibault. Keep your number showing and your hands to yourself.",
+      "chars": 69,
+      "chars_total": 28,
+      "request_id": "VA9VJUe63wLufZN6l7u0",
+      "seconds": 4.3,
+      "mouth": "799777468837542000000003983699889669943499743200003675677558666541376664455476421111000"
+    },
+    "out": {
+      "hash": "0950303d51fb6b35",
+      "date": "2026-12-01",
+      "voice_id": "TxWZERZ5Hc6h9dGxVmXa",
+      "voice_name": "Jerry B. - Gruff and Gritty Commander",
+      "model": "eleven_multilingual_v2",
+      "text": "Behave and you're out by supper. Work the laundry, work the kitchen, and don't make me look for you.",
+      "chars": 100,
+      "chars_total": 40,
+      "request_id": "OxrG4V2niQ0FN54pQSUS",
+      "seconds": 5.7,
+      "mouth": "7789875421000567999961987437961432000000002683187987743542100299429479534531000000466419985587513666685112654221000"
+    },
+    "bye": {
+      "hash": "29bc780c46b40690",
+      "date": "2026-12-01",
+      "voice_id": "TxWZERZ5Hc6h9dGxVmXa",
+      "voice_name": "Jerry B. - Gruff and Gritty Commander",
+      "model": "eleven_multilingual_v2",
+      "text": "Move along.",
+      "chars": 11,
+      "chars_total": 4,
+      "request_id": "OXPzOxXopwxCf7ZkOVHF",
+      "seconds": 0.85,
+      "mouth": "987479786655321000"
+    }
+  },
+  "voice": {
+    "id": "TxWZERZ5Hc6h9dGxVmXa",
+    "name": "Jerry B. - Gruff and Gritty Commander",
+    "source": "voice library"
+  }
+}

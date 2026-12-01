@@ -1,0 +1,39 @@
+{
+  "id": "prison_property_clerk",
+  "name": "PrisonPropertyClerk",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Dialogue_PrisonPropertyClerk_Name",
+  "voice": {
+    "id": "tUo6cBFZYtczNKnxX3Ru",
+    "public_owner_id": "27a2848e95cefcf06f65040bf3513550123383b4a836083daa7d79d66ffbc47e",
+    "sex": "male",
+    "name": "Jace - Thoughtful & Contemplative",
+    "why": "The property clerk at the compound gate (#5666): a middle-aged, careful American voice, a man who tags every bag and loses nothing. No other NPC uses this voice.",
+    "model": "eleven_multilingual_v2",
+    "settings": { "stability": 0.6, "similarity_boost": 0.75, "style": 0.1, "speed": 0.95 }
+  },
+  "budget_chars": 350,
+  "hear_range_m": 6,
+  "start": "greet",
+  "nodes": [
+    {
+      "id": "greet",
+      "line": "greet",
+      "options": [
+        { "text": "bag", "next": "bag" },
+        { "text": "bye", "next": "bye" }
+      ]
+    },
+    { "id": "bag", "line": "bag", "options_from": "greet" },
+    { "id": "bye", "line": "bye" }
+  ],
+  "lines": {
+    "greet": { "text": "Property counter. Your clothes go in the bag, the bag goes on the shelf." },
+    "bag": { "text": "Number on the tag, nothing lost. When your term is done, walk out the gate and it's waiting." },
+    "bye": { "text": "Next, please." }
+  },
+  "replies": {
+    "bag": "Will I get my things back?",
+    "bye": "Thank you."
+  }
+}

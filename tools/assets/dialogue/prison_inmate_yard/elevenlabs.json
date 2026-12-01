@@ -1,0 +1,50 @@
+{
+  "id": "prison_inmate_yard",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet": {
+      "hash": "680aa4f716081eb0",
+      "date": "2026-12-01",
+      "voice_id": "OjbpSzYRxIC0qMQF7c0E",
+      "voice_name": "Sean - Warm & Friendly",
+      "model": "eleven_multilingual_v2",
+      "text": "Quiet out here. Laundry's loud, the yard's slow.",
+      "chars": 48,
+      "chars_total": 19,
+      "request_id": "Q9UswhzcG6PlRytq4AqL",
+      "seconds": 2.87,
+      "mouth": "1999899726785210000478597369888873100013467733335445311000"
+    },
+    "laundry": {
+      "hash": "6bd1393bf22556ab",
+      "date": "2026-12-01",
+      "voice_id": "OjbpSzYRxIC0qMQF7c0E",
+      "voice_name": "Sean - Warm & Friendly",
+      "model": "eleven_multilingual_v2",
+      "text": "The laundry pays in tokens and takes time off. The tokens are slow, but it beats sitting.",
+      "chars": 89,
+      "chars_total": 36,
+      "request_id": "tjyI2dZZAa3HTTW6nyks",
+      "seconds": 4.41,
+      "mouth": "46789779459985652499367555276232666643311111000232783754633389995974153133543231100000000"
+    },
+    "bye": {
+      "hash": "d2d691d934ff03e9",
+      "date": "2026-12-01",
+      "voice_id": "OjbpSzYRxIC0qMQF7c0E",
+      "voice_name": "Sean - Warm & Friendly",
+      "model": "eleven_multilingual_v2",
+      "text": "Take it easy.",
+      "chars": 13,
+      "chars_total": 5,
+      "request_id": "lsZmsO7cISzrVyVq4wiu",
+      "seconds": 0.95,
+      "mouth": "2992965432331000000"
+    }
+  },
+  "voice": {
+    "id": "OjbpSzYRxIC0qMQF7c0E",
+    "name": "Sean - Warm & Friendly",
+    "source": "voice library"
+  }
+}

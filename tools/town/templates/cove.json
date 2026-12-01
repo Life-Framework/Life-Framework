@@ -21,6 +21,22 @@
       "places": [
         "FishingSpot"
       ]
+    },
+    {
+      "id": "supply-drop",
+      "required": false,
+      "kit": "lighthouse-drop",
+      "host": "plot",
+      "poi": "none",
+      "needs": {
+        "interior": "optional"
+      },
+      "plot": {
+        "minWidth": 8,
+        "minDepth": 8,
+        "prefabs": []
+      },
+      "places": []
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "id": "prison_warden",
+  "name": "PrisonWarden",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Dialogue_PrisonWarden_Name",
+  "voice": {
+    "id": "TxWZERZ5Hc6h9dGxVmXa",
+    "public_owner_id": "a39978ae1a3df0f45fdab1322b8c5a8723fa4e2909858fd3c6bb5ab836cc50de",
+    "sex": "male",
+    "name": "Jerry B. - Gruff and Gritty Commander",
+    "why": "The warden of the Everon Correctional Center (#5666). A gruff, authoritative American baritone: a man who has heard every excuse and still keeps his word. No other NPC uses this voice. Piper ljspeech was not an option: it is a female voice and every Reforger body is male (validate-voice-sex).",
+    "model": "eleven_multilingual_v2",
+    "settings": { "stability": 0.6, "similarity_boost": 0.75, "style": 0.15, "speed": 0.95 }
+  },
+  "budget_chars": 400,
+  "hear_range_m": 6,
+  "start": "greet",
+  "nodes": [
+    {
+      "id": "greet",
+      "line": "greet",
+      "options": [
+        { "text": "out", "next": "out" },
+        { "text": "bye", "next": "bye" }
+      ]
+    },
+    { "id": "out", "line": "out", "options_from": "greet" },
+    { "id": "bye", "line": "bye" }
+  ],
+  "lines": {
+    "greet": { "text": "Warden Thibault. Keep your number showing and your hands to yourself." },
+    "out": { "text": "Behave and you're out by supper. Work the laundry, work the kitchen, and don't make me look for you." },
+    "bye": { "text": "Move along." }
+  },
+  "replies": {
+    "out": "How do I get out of here?",
+    "bye": "Yes, Warden."
+  }
+}

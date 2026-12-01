@@ -1,0 +1,59 @@
+SCR_ChimeraCharacter : "{9B443DD4C1F6DCAD}Prefabs/Characters/Factions/CIV/Character_CIV_baseLoadout.et" {
+ ID "ED7078E0766ED2B9"
+ components {
+  SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+   Identity Identity "{5584CBC6363C648B}" {
+    Name "Denis"
+    Surname "Colbert"
+   }
+  }
+  LF_NpcRoleComponent "{7562026142DF91F5}" {
+   m_sRole "townsfolk"
+  }
+  LF_DialogueComponent "{267C8DD136E3B94C}" {
+   m_sDialogueId "prison_inmate_yard"
+  }
+  LF_PlaceComponent "{D3D9D3E1BE7D981F}" {
+   m_sKind "Townsfolk"
+   m_sId "prison_inmate_yard"
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Hat {
+     Enabled 1
+     Prefab "{BE19A15F1073E7BD}Prefabs/Characters/HeadGear/Hat_Knitted_01/Hat_Knitted_01_black.et"
+    }
+    LoadoutSlotInfo Jacket {
+     Prefab "{7A480CA08C3CE1BC}Prefabs/Characters/Uniforms/LF/PrisonCoverall.et"
+    }
+    LoadoutSlotInfo Pants {
+     Prefab "{5A8C9A020BD7ABA6}Prefabs/Characters/Uniforms/Pants_Trousers_01/Pants_Trousers_01_DarkGrey.et"
+    }
+    SCR_FeetLoadoutSlotInfo Boots {
+     Prefab "{DAAFD15478BDE1C3}Prefabs/Characters/Footwear/CombatBoots_US_01.et"
+    }
+   }
+  }
+  ActionsManagerComponent "{520EA1D2F659CE02}" {
+   ActionContexts + {
+    UserActionContext "{24BA5CAAE5BEEBDA}" {
+     ContextName "Talk"
+     Position PointInfo "{99C2B722901CBA54}" {
+      PivotID "Spine5"
+     }
+     Radius 0.6
+    }
+   }
+   additionalActions + {
+    LF_DialogueTalkAction "{617AFCBD69D9A1C6}" {
+     ParentContextList {
+      "Talk"
+     }
+     UIInfo UIInfo "{2C9ED6EEE3E1EDFB}" {
+      Name "#LF-NpcTalk_Action"
+     }
+    }
+   }
+  }
+ }
+}

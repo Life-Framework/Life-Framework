@@ -1,0 +1,39 @@
+{
+  "id": "prison_inmate_laundry",
+  "name": "PrisonInmateLaundry",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Dialogue_PrisonInmateLaundry_Name",
+  "voice": {
+    "id": "iPYqcpY8j8Ap4jUf28I3",
+    "public_owner_id": "f3f8d69cf50eeed04aa96e86a9d7d6e187fa8b060a08c4852353dba7ec3dd641",
+    "sex": "male",
+    "name": "Michael - Gruff and Serious",
+    "why": "An inmate who works the laundry (#5666): a husky, middle-aged American voice, tired and straight with you. No other NPC uses this voice.",
+    "model": "eleven_multilingual_v2",
+    "settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "speed": 0.95 }
+  },
+  "budget_chars": 350,
+  "hear_range_m": 6,
+  "start": "greet",
+  "nodes": [
+    {
+      "id": "greet",
+      "line": "greet",
+      "options": [
+        { "text": "tokens", "next": "tokens" },
+        { "text": "bye", "next": "bye" }
+      ]
+    },
+    { "id": "tokens", "line": "tokens", "options_from": "greet" },
+    { "id": "bye", "line": "bye" }
+  ],
+  "lines": {
+    "greet": { "text": "New? Take the laundry. It's hot, but it pays in tokens." },
+    "tokens": { "text": "Tokens buy coffee and cigarettes at the hatch. Spend them before you leave." },
+    "bye": { "text": "Keep your head down." }
+  },
+  "replies": {
+    "tokens": "What are tokens for?",
+    "bye": "See you around."
+  }
+}
