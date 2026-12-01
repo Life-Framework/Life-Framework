@@ -212,6 +212,9 @@ class LF_PrisonTransfer
 		if (officer)
 			LF_Utils.NotifyEntity(officer, "#LF-TransferLog_Complete", "#LF-TransferLog_Title", 4.0);
 
+		// The transport bonus (#5659): once per completed run, inside the officer's hourly duty cap.
+		LF_PrisonTransferPay.OnComplete(run.m_sOfficerUid, prisonerUid);
+
 		// The property counter at the gate (#5660): the coverall on, the bag with the clerk.
 		LF_PlayerAccount prisonerAccount;
 		LF_PrisonProperty.ArriveAtGate(prisonerUid, LF_PoliceUtils.FindPlayerEntityByUid(prisonerUid, prisonerAccount));
