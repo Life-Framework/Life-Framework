@@ -5,7 +5,8 @@
     "source":  {
                    "file":  "tools/town/kits/prison-gate.json",
                    "origin":  "Office_E_01",
-                   "frame":  "building-local"
+                   "frame":  "building-local",
+                   "also":  ["addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Jail.layer"]
                },
     "scope":  "room",
     "building":  {
@@ -592,6 +593,266 @@
                      "yaw":  0,
                      "wall":  "free",
                      "floor":  "f0"
+                 },
+                 {
+                   "id": "prison-gate-compound-door",
+                   "name": "Prison_CompoundGate",
+                   "prefab": "{787617D5B683FE41}Prefabs/Structures/BuildingParts/Doors/EL_JailDoor.et",
+                   "role": "interactable",
+                   "verb": "on floor",
+                   "offset": [
+                     -15.3,
+                     0,
+                     -31.17
+                   ],
+                   "yaw": -88,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain",
+                   "config": [
+                     {
+                       "component": "LF_BreachTargetComponent",
+                       "set": {
+                         "m_sTargetId": "\"prison_compound_gate\""
+                       },
+                       "blocks": []
+                     },
+                     {
+                       "component": "LF_LockComponent",
+                       "set": {
+                         "m_bDebugLocked": "1"
+                       },
+                       "blocks": []
+                     },
+                     {
+                       "component": "ActionsManagerComponent",
+                       "set": {},
+                       "blocks": [
+                         "ActionContexts",
+                         "additionalActions"
+                       ]
+                     }
+                   ]
+                 },
+                 {
+                   "id": "prison-gate-compound-wing-w",
+                   "name": "Prison_CompoundGateWingW",
+                   "prefab": "{787617D5B683FE41}Prefabs/Structures/BuildingParts/Doors/EL_JailDoor.et",
+                   "role": "interactable",
+                   "verb": "on floor",
+                   "offset": [
+                     -15.34,
+                     0,
+                     -32.47
+                   ],
+                   "yaw": -88,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain",
+                   "config": [
+                     {
+                       "component": "LF_LockComponent",
+                       "set": {
+                         "m_bDebugLocked": "1"
+                       },
+                       "blocks": []
+                     }
+                   ]
+                 },
+                 {
+                   "id": "prison-gate-compound-wing-e",
+                   "name": "Prison_CompoundGateWingE",
+                   "prefab": "{787617D5B683FE41}Prefabs/Structures/BuildingParts/Doors/EL_JailDoor.et",
+                   "role": "interactable",
+                   "verb": "on floor",
+                   "offset": [
+                     -15.27,
+                     0,
+                     -29.87
+                   ],
+                   "yaw": -88,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain",
+                   "config": [
+                     {
+                       "component": "LF_LockComponent",
+                       "set": {
+                         "m_bDebugLocked": "1"
+                       },
+                       "blocks": []
+                     }
+                   ]
+                 },
+                 {
+                   "id": "prison-gate-getaway-west-marker",
+                   "name": "Getaway_west_marker",
+                   "prefab": "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et",
+                   "role": "interactable",
+                   "verb": "on floor",
+                   "offset": [
+                     -85.46,
+                     0,
+                     60.37
+                   ],
+                   "yaw": -19,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain",
+                   "config": [
+                     {
+                       "component": "LF_PlaceComponent",
+                       "guid": "5C17B3A1E4D8F20A",
+                       "set": {
+                         "m_sId": "\"compound-west\""
+                       },
+                       "blocks": []
+                     }
+                   ]
+                 },
+                 {
+                   "id": "prison-gate-getaway-west-car",
+                   "name": "Getaway_west_car",
+                   "prefab": "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et",
+                   "role": "dressing",
+                   "verb": "on floor",
+                   "offset": [
+                     -84.52,
+                     0,
+                     60.7
+                   ],
+                   "yaw": -19,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain",
+                   "class": "Vehicle",
+                   "config": [
+                     {
+                       "component": "LF_VehicleLockComponent",
+                       "guid": "54D6FBC0EA806FE5",
+                       "set": {
+                         "m_bDebugLocked": "1"
+                       },
+                       "blocks": []
+                     }
+                   ]
+                 },
+                 {
+                   "id": "prison-gate-getaway-west-cone-1",
+                   "name": "Getaway_west_cone-1",
+                   "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+                   "role": "dressing",
+                   "verb": "on floor",
+                   "offset": [
+                     -84.23,
+                     0,
+                     57.09
+                   ],
+                   "yaw": -19,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain"
+                 },
+                 {
+                   "id": "prison-gate-getaway-west-cone-2",
+                   "name": "Getaway_west_cone-2",
+                   "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+                   "role": "dressing",
+                   "verb": "on floor",
+                   "offset": [
+                     -82.53,
+                     0,
+                     57.68
+                   ],
+                   "yaw": -19,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain"
+                 },
+                 {
+                   "id": "prison-gate-getaway-south-marker",
+                   "name": "Getaway_south_marker",
+                   "prefab": "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et",
+                   "role": "interactable",
+                   "verb": "on floor",
+                   "offset": [
+                     -65.68,
+                     0,
+                     -58.55
+                   ],
+                   "yaw": -134,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain",
+                   "config": [
+                     {
+                       "component": "LF_PlaceComponent",
+                       "guid": "5C17B3A1E4D8F20A",
+                       "set": {
+                         "m_sId": "\"compound-south\""
+                       },
+                       "blocks": []
+                     }
+                   ]
+                 },
+                 {
+                   "id": "prison-gate-getaway-south-car",
+                   "name": "Getaway_south_car",
+                   "prefab": "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et",
+                   "role": "dressing",
+                   "verb": "on floor",
+                   "offset": [
+                     -66.37,
+                     0,
+                     -57.83
+                   ],
+                   "yaw": -134,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain",
+                   "class": "Vehicle",
+                   "config": [
+                     {
+                       "component": "LF_VehicleLockComponent",
+                       "guid": "54D6FBC0EA806FE5",
+                       "set": {
+                         "m_bDebugLocked": "1"
+                       },
+                       "blocks": []
+                     }
+                   ]
+                 },
+                 {
+                   "id": "prison-gate-getaway-south-cone-1",
+                   "name": "Getaway_south_cone-1",
+                   "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+                   "role": "dressing",
+                   "verb": "on floor",
+                   "offset": [
+                     -63.23,
+                     0,
+                     -56.05
+                   ],
+                   "yaw": -134,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain"
+                 },
+                 {
+                   "id": "prison-gate-getaway-south-cone-2",
+                   "name": "Getaway_south_cone-2",
+                   "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+                   "role": "dressing",
+                   "verb": "on floor",
+                   "offset": [
+                     -64.48,
+                     0,
+                     -54.75
+                   ],
+                   "yaw": -134,
+                   "wall": "free",
+                   "floor": "f0",
+                   "mount": "terrain"
                  }
              ]
 }
