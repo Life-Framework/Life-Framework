@@ -130,3 +130,7 @@ weapons from the nearest wanted player within 5 m.
 - **Proof:** `disconnect/rules`, `disconnect/jail`, `disconnect/cuffed`; two-client session (client 2 cuffed, leaves, rejoins in the cell).
 
 - **Shop bell (2026-11-16):** the general store till names the kind `shopbell` (a 1989 shop burglar bell, `Alarm_Robbery_ShopBell.acp`, `LF_SiteAlarm_ShopBell[Loud].et`); the core default kind for a till stays `store`. Test `police/store-alarm`.
+
+## Prison work (#5663)
+
+`LF_PrisonWork.c`: the laundry, kitchen and workshop stations at the Correctional Center (`LF_PrisonWorkAction`) take one minute off the term per shift through `LF_Custody.WorkOff`, so at most 40% of the term comes off. Only the `PRISON` custody tier may work them; the cell's chores stay `LF_JailWork`. Pure rules in `LF_PrisonWorkRules`; test `jail/prison-work-stations`. No persistence change.

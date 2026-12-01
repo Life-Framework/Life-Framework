@@ -180,3 +180,21 @@ class LF_OnCrewRobStarted : LF_Event
 		return e;
 	}
 }
+
+//! A depot guard lay stunned past the alarm delay and raised the reserve alarm (LF_ReserveGuards,
+//! RV-9). RV-10's alarm subscribes. m_sGangId is the gang running the reserve now, "" for none.
+class LF_OnReserveGuardAlarm : LF_Event
+{
+	string m_sGuardKey;
+	string m_sGangId;
+	int m_iStunnedSeconds;
+
+	static LF_OnReserveGuardAlarm Create(string guardKey, string gangId, int stunnedSeconds)
+	{
+		LF_OnReserveGuardAlarm e = new LF_OnReserveGuardAlarm();
+		e.m_sGuardKey = guardKey;
+		e.m_sGangId = gangId;
+		e.m_iStunnedSeconds = stunnedSeconds;
+		return e;
+	}
+}

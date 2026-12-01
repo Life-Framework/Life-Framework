@@ -74,3 +74,14 @@ GenericEntity Annex_Chains_Barrel_3 : "{4C1A9E07B35D8200}Prefabs/Chains/LF_Chain
  }
  coords 104 0.017 40
 }
+GenericEntity Annex_Chains_Aging_Barrel : "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et" {
+ components {
+  LF_ChainStationComponent "{4C1A9E07B35D8303}" {
+   m_sStationKey "Annex_Chains_Aging_Barrel"
+   m_sSiteId "Annex_Chains_Site"
+   m_sChainId "moonshine_aged"
+   m_sStepId "age"
+  }
+ }
+ coords 100 0.017 43
+}
