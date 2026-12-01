@@ -174,6 +174,7 @@ class LF_Custody
 			LF_Jail.Credit(playerUid, remaining - term);
 
 		LF_Debug.Info(FEATURE, string.Format("%1 transferred to the Correctional Center term=%2 (was %3)", playerUid, term, remaining));
+		LF_EventBus.Publish(LF_OnPrisonTransferred.Create()); // the Courier's prison column (#5741): a count, no prisoner
 		return true;
 	}
 
