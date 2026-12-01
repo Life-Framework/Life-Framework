@@ -1,0 +1,14 @@
+{
+  "section": "reserve",
+  "class": "LF_ReserveSavePayload",
+  "version": 1,
+  "roots": "LF_ReserveRotaRow",
+  "records": {
+    "LF_ReserveRotaRow": {
+      "fields": [
+        "string m_sGangId",
+        "int m_iExpiresAt"
+      ]
+    }
+  }
+}

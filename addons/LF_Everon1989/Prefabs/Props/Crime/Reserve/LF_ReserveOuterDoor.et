@@ -1,0 +1,12 @@
+GenericEntity : "{D31F7A5C92B84E06}Prefabs/Props/Roleplay/BankVault/LF_BankStaffDoor.et" {
+ ID "0CA161AF868465D8"
+ components {
+  LF_BreachTargetComponent "{C4A81E5D7B2F3099}" {
+   m_sTargetId "reserve_outer_door"
+   m_fFuseSeconds 0
+  }
+  LF_ReserveVaultDoorComponent "{66246930A60E4DD7}" {
+   m_sDoorId "reserve_outer_door"
+  }
+ }
+}
