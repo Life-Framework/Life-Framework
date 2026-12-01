@@ -264,13 +264,27 @@ class LF_WorldResetScan
 	//! Every entity in the world.
 	static array<IEntity> All()
 	{
+		return Query(EQueryEntitiesFlags.ALL);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Every entity without the static flag: vehicles, characters, loose items. On Everon that is a few
+	//! thousand of the ~295,000; collecting them all took the server 1.7 s, every player frozen (#5630).
+	static array<IEntity> Dynamic()
+	{
+		return Query(EQueryEntitiesFlags.DYNAMIC);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static array<IEntity> Query(EQueryEntitiesFlags flags)
+	{
 		LF_WorldResetScan scan = new LF_WorldResetScan();
 		BaseWorld world = GetGame().GetWorld();
 		vector mins, maxs;
 		world.GetBoundBox(mins, maxs);
 		vector centre = (mins + maxs) * 0.5;
 		float radius = vector.Distance(mins, maxs) * 0.5 + 100;
-		world.QueryEntitiesBySphere(centre, radius, scan.Collect, null, EQueryEntitiesFlags.ALL);
+		world.QueryEntitiesBySphere(centre, radius, scan.Collect, null, flags);
 		return scan.m_aFound;
 	}
 

@@ -267,6 +267,24 @@ class LF_Cleanup
 		if (!LF_Systems.IsEnabled("World"))
 			return;
 
+		int perfToken = LF_Perf.Begin();
+		SweepWith(Candidates());
+		LF_Perf.End("Cleanup.sweep", perfToken);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! What the sweep looks at. Every kind it removes (vehicle, body, loose item) is a dynamic entity, so
+	//! the static world (trees, rocks, buildings: nearly all of Everon's ~295,000) is never collected;
+	//! collecting it froze the server for 1.7 s each sweep (#5630).
+	static array<IEntity> Candidates()
+	{
+		return LF_WorldResetScan.Dynamic();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: one sweep over the given entities with the players' positions now.
+	static int SweepWith(notnull array<IEntity> entities)
+	{
 		array<vector> players = {};
 		PlayerManager pm = GetGame().GetPlayerManager();
 		if (pm)
@@ -281,7 +299,7 @@ class LF_Cleanup
 			}
 		}
 
-		Sweep(LF_WorldResetScan.All(), players, System.GetTickCount());
+		return Sweep(entities, players, System.GetTickCount());
 	}
 
 	//------------------------------------------------------------------------------------------------
