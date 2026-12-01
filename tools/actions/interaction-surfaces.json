@@ -1053,6 +1053,12 @@
     [-0.138, -0.843, 0.844, -0.922, -0.351]
    ]
   },
+  "Assets/Structures/Military/Flags/FlagPole_01/FlagPole_01.xob": {
+   "surfaces": [
+    [6, -0.058, 0.058, -0.058, 0.058],
+    [0.954, -0.029, 0.029, -0.205, -0.026]
+   ]
+  },
   "Assets/Structures/Military/Fortifications/DirtMounds/DirtCover_01_short.xob": {
    "surfaces": []
   },
