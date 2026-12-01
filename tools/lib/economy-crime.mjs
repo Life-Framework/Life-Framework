@@ -27,6 +27,9 @@ export const BUYER_CONF = "addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Eve
 export const MOONSHINE_PREFAB = "{5280F09CEB005042}";
 /** Moonshine units a crew hour makes (assumed until the still's output is a config value). */
 export const MOONSHINE_UNITS_PER_HOUR = 12;
+/** The moonshine line's lost-run share and input cost an hour; the aged moonshine line (SC-12) reuses both. */
+export const MOONSHINE_FAIL_SHARE = 0.05;
+export const MOONSHINE_COST = 60;
 
 /** The plan's crime table, one row each: its band ($/h, clean) and the civilian rung it sits above. */
 export const CRIME_LINES = [
@@ -88,7 +91,7 @@ export function readCrimeReadings(root) {
 export function plannedInputs(readings) {
   const moonshine = readings.moonshinePrice == null
     ? undefined
-    : { gross: readings.moonshinePrice * MOONSHINE_UNITS_PER_HOUR, failShare: 0.05, cost: 60 };
+    : { gross: readings.moonshinePrice * MOONSHINE_UNITS_PER_HOUR, failShare: MOONSHINE_FAIL_SHARE, cost: MOONSHINE_COST };
   const crewTill = crewTillInput(readings);
   const bank = bankInput(readings);
   const tobacco = tobaccoInput(readings);
@@ -160,4 +163,34 @@ export function crimeReport(root) {
   section.lines.push(...turf.lines);
   section.flags.push(...turf.flags);
   return section;
+}
+
+/** D19: the north outpost's boat row pays this share of the south's for the same cargo. */
+export const NORTH_BOAT_SHARE = 0.85;
+
+/**
+ * The north boat row (SC-12, #5726; D19, #5724) on the crime rung. `cargo` is the limits section's BOAT CARGO rows
+ * ({ id, buyer, price, cleanPerWindowHour }), so the per cargo lines stay in economy-limits.mjs and are not repeated here.
+ * Flagged `crime-boat-north:<id>` when a north price is not 85% of its south price (1% slack for whole dollars), and
+ * `crime-rung:boat-north:<id>` when a north cargo's clean $/h is under the entry rung's floor, the foot of the crime rung.
+ */
+export function northBoatSection(cargo = []) {
+  const north = cargo.filter((c) => c.buyer === "outpost:north:boat");
+  const flags = [], rows = [];
+  const floor = RUNGS.find((r) => r.id === "entry").floor;
+  for (const n of north) {
+    const south = cargo.find((c) => c.id === n.id && c.buyer === "outpost:south:boat");
+    const share = south ? n.price / south.price : null;
+    const off = share != null && Math.abs(share - NORTH_BOAT_SHARE) > 0.01;
+    const under = n.cleanPerWindowHour < floor;
+    rows.push({ id: n.id, price: n.price, clean: n.cleanPerWindowHour, share, off, under });
+    if (off) flags.push({ kind: "crime-boat-north", id: `crime-boat-north:${n.id}`, text: `north boat row ${n.id}: ${money(n.price)} is ${Math.round(share * 100)}% of the south's ${money(south.price)}, not D19's ${NORTH_BOAT_SHARE * 100}%` });
+    if (under) flags.push({ kind: "crime-rung", id: `crime-rung:boat-north:${n.id}`, text: `north boat row ${n.id} clears ${money(n.cleanPerWindowHour)}/h clean, under the crime rung's ${money(floor)} floor` });
+  }
+  const lines = [];
+  if (!rows.length) return { rows, lines, flags };
+  const cleans = rows.map((r) => r.clean), prices = rows.map((r) => r.price);
+  const bad = rows.some((r) => r.off || r.under);
+  lines.push(`  CRIME North boat row (D19, ${NORTH_BOAT_SHARE * 100}% of the south's; each cargo is a BOAT CARGO line in the limits section): ${rows.length} cargos ${money(Math.min(...prices))} to ${money(Math.max(...prices))}, ${money(Math.min(...cleans))}/h to ${money(Math.max(...cleans))}/h clean over the boat window, above entry rung${bad ? "  OFF ITS RUNG" : ""}`);
+  return { rows, lines, flags };
 }
