@@ -146,13 +146,23 @@
   `LF_Test_ReserveRestart` (cut-run box stripped from a snapshot and a compartment and deleted from the world, an
   earlier run's box kept everywhere, a late-loading box deleted, a version 1 save strips all). Not covered yet: an e2e
   writer/reader pair across a real restart.
+- 🔧 **The numbers are pack data** (RV-11, #5707, D14): `LF_ReserveJobConfig` (`Feature/Crime/LF_ReserveJobConfig.c`, read
+  through `LF_ReserveJobSettings.Get()`; core defaults are D14's) sets the crew (`m_iMinCrew` 4), the police weight
+  (`m_iMinPoliceWeight` 3), the vault's boxes (`m_iBoxCount` 4; RV-14's placement should read it), the box cash
+  (`m_iBoxCash` $10,000) and the alarm window (`m_iAlarmWindowSeconds` 600). The pack overlay is
+  `LF_ReserveJob_Everon1989.conf`; an unusable overlay logs `[LFDebug:Reserve] reserve job overlay ... is unusable` and
+  the defaults stay. The rota keeps its own config; one run per real day is the job's rule, not a number. Pack test
+  `LF_Test_EveronReserveNumbers` (`everon/reserve-numbers`). `tools\cli economy` prints `CRIME Reserve depot` ($/h per
+  head for a one-hour run, band $2,400 to $4,000, above the bank) and `CRIME Reserve depot (per head after laundering)`,
+  flagged `crime-reserve:bank` at or under the bank bag's per head ($15,000 for three) and `crime-reserve:missing`
+  without the pack rows (`tools/lib/economy-crime-reserve.mjs`, selftest `economy-crime-reserve-selftest.mjs`).
 
 ### `LF_ReserveAlarm` — `Feature/Crime/LF_ReserveAlarm.c` (#5706, 0.5.0 RV-10, D14)
 - 🔧 When the outer door opens in the BREACH phase (`LF_ReserveVault.OnOpened`), the depot alarm is raised once for the
   run: ONE dispatch call (`LF_Dispatch.Report`, summary `#LF-Reserve_AlarmCall`, never a transport route) radios every
   officer on duty and nobody else (an off-duty officer, a medic and a civilian are not called; counted on the server
-  from the accounts), and the HUD event timer line runs ("Reserve alarm: 9:30", `#LF-EventTimer_ReserveAlarm`, 600 s
-  until RV-11 moves it into the pack config). The line shows to the crew and the officers on duty
+  from the accounts), and the HUD event timer line runs ("Reserve alarm: 9:30", `#LF-EventTimer_ReserveAlarm`, the pack's
+  `m_iAlarmWindowSeconds`, 600 s in LF_ReserveJob_Everon1989.conf, RV-11). The line shows to the crew and the officers on duty
   (`LF_EventTimerLine.ShouldShow`). The end is replicated in server-clock seconds on the game mode
   (`LF_GetReserveAlarmEndsAtServerClock`, JIP included), like the prison break's. A second trigger in the same run files
   no second call; the alarm and its line end with the run (`LF_ReserveJob.Clear`). Logs `[LFDebug:Reserve]`.
@@ -179,7 +189,7 @@
   `LF_Test_EveronArmoredCashBox`) is a two-handed shoulder load, kind `cashbox`, speed cap 0.5: it rides in the hand-carry
   storage, which holsters the weapon and drops the box when a weapon is drawn, and no pack takes it.
   "Load into the trunk" takes it like a chain good (`cashbox` is in `LF_VehicleLoad.CHAIN_KINDS`).
-- 🔧 "Open the cash box" on a box set down on the ground pays its `m_iCash` ($10,000) as marked notes
+- 🔧 "Open the cash box" on a box set down on the ground pays the pack's box cash (`LF_ReserveJobConfig.m_iBoxCash`, $10,000; a prefab `m_iCash` above 0 overrides it) as marked notes
   (`LF_MarkedCash`, overflow at the feet; never cash or the ledger) once, publishes `LF_OnHeistLoot` (kind
   `reserve_box`) and deletes the box. Refused: carried or in a trunk (`#LF-ReserveCashBox_SetDown`), within 300 m of
   where the server first saw the box (its home, the vault floor; `#LF-ReserveCashBox_AtVault`), already opened. The

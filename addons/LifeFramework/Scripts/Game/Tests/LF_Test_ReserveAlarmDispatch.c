@@ -111,7 +111,7 @@ class LF_Test_ReserveAlarmDispatch : LF_Test
 		// The timer starts: a replicated end, a line for the officer and the crew, none for a bystander.
 		int endsAt = LF_ReserveAlarm.EndsAtServerClock();
 		ctx.True(endsAt > 0, "the event timer has an end");
-		ctx.Equal(now + 20 + LF_ReserveAlarm.WINDOW_SECONDS, LF_ReserveAlarm.EndsAt(), "the alarm runs its window from the door");
+		ctx.Equal(now + 20 + LF_ReserveAlarm.WindowSeconds(), LF_ReserveAlarm.EndsAt(), "the alarm runs its window from the door");
 		string timer = LF_EventTimerLine.Compose(LF_EventTimerLine.KEY_RESERVE, endsAt, endsAt - 90);
 		ctx.True(timer.Contains("Reserve alarm"), "the HUD line names the alarm: " + timer);
 		ctx.True(timer.Contains("1:30"), "the HUD line counts the time left: " + timer);
