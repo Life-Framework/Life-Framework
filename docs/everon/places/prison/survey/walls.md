@@ -155,6 +155,7 @@ b32.
 ## What was not checked
 
 - The north-east wall (60 to 100 m outside the radius); it is clearly continuous in the top view but unmeasured.
+  **Now measured:** see "North-east stretch" below.
 - Whether the wall or the netted yard is destructible in a way that matters (`SCR_DestructibleEntity` is the class of
   both); a wall that can be shot down needs a ruling before prisoners rely on it.
 - Interior room sizes, room counts beyond the door count, and whether the vanilla bunks can be edited or only
@@ -163,6 +164,80 @@ b32.
 
 ## Next
 
-Follow-up cards if the planner wants them: (a) scout the north corner at radius 60 for the exact ring length; (b) walk
+Follow-up cards if the planner wants them: (a) scout the north corner at radius 60 for the exact ring length (done,
+see "North-east stretch" below); (b) walk
 one barracks with the harness to measure the rooms; (c) a ruling on the destructible wall. If the compound fails (D11),
 the fallback is the 5355, 10543 site.
+
+## North-east stretch (follow-up scout, 2026-12-01)
+
+The stretch the first survey did not measure: the west wall's north end, the north corner, the whole north-east wall,
+the east corner and the last pieces of the east wall. Scouted with `tools\cli scout 7482,6793 --radius 80 --slug
+prison-north --out docs/everon/places/prison/survey/north-corner --civic 0 --interiors 0`, a dossier at its own centre
+([north-corner/dossier.md](north-corner/dossier.md)), because the corner turned out to be 122 m from (7447, 6705)
+and a radius of 60 around the first guess, (7478, 6771), left it on the edge of the dump (that run is overwritten). 80 m
+is the upper end of the 60 to 80 m tight radius; the island audit sweeps road clutter inside it (PR #5491), and nothing
+is placed. Method and accuracy as above (engine entity dump, about 1 m); the raw rows, 71 wall pieces in the 80 m
+radius with a flag for the ones the first survey already held, are in
+[north-corner/walls-segments-north.json](north-corner/walls-segments-north.json); the plan is
+[north-corner/img/north-plan.svg](north-corner/img/north-plan.svg).
+
+![the north-east stretch on one plan](north-corner/img/north-plan.svg)
+
+### Verdict
+
+**The ring is closed on the north-east side, with one 2.7 m hole.** The wall is `ConcreteWall_01` the whole way, 3.8 m
+by bounds, 27 pieces joined end to end within 1.6 m between the north corner and the east corner, with one break in them. Nothing
+else opens the north or the north-east, and no gate stands on it.
+
+| Run | From | To | Pieces | Length | Notes |
+|---|---|---|---|---|---|
+| West wall, north end | (7415.9, 6799.9) | north corner (7440.3, 6833.5) | 7 new, bearing 216 | 43 m | continues the 113 m west wall of the first survey up to the corner |
+| North corner | (7442.7, 6831.8) | (7440.2, 6833.6) | 1 x `ConcreteWall_01_3m` | 3 m | the turn: 216 to 304, an inner angle of about 88 degrees |
+| North-east wall | (7447.7, 6828.6) | gap (7521.2, 6779.6) | 19, bearing 304 | 95 m | 6 m and 3 m pieces, one `_D_B` (damaged end) at (7457.5, 6822) |
+| **Gap** | **(7521.2, 6779.6)** | **(7518.9, 6781.1)** | none | **2.7 m** | see below |
+| North-east wall, east part | (7523.8, 6777.8) | east corner (7553.4, 6758.3) | 7, bearing 304 | 40 m | the transformer yard of the first survey (the netted yard) sits against its inside |
+| East corner | (7551.4, 6755.9) | (7553.4, 6758.3) | 1 x `ConcreteWall_01_3m` | 3 m | the turn: 304 to 40 |
+| East wall, last pieces | (7540.4, 6742.4) | (7551.6, 6756.0) | 3, bearing 40 | 15 m | the first survey's "East wall" run ends at its radius cut; these three finish it |
+| Corner fence stub | (7553.3, 6758.2) | (7559.9, 6753.4) | 1 x `NetFence_03_8m` | 8 m | a net fence leaves the east corner towards the sea and ends free |
+
+Total new concrete wall: 37 pieces, about 196 m (43 m west end, 138 m north-east, 15 m east end). The corner to corner
+chord of the north-east wall is 136 m. With the first survey's 346 m of `ConcreteWall_01` the wall is about 540 m.
+
+![the walled compound from above, 80 m view, centred on the north corner](north-corner/img/overview-top.jpg)
+
+### The gap
+
+One real opening, a 2.7 m hole in the north-east wall at about (7520, 6780), 40 m from the east corner and 96 m from
+the north corner. Both sides end in the damaged-end pieces of the vanilla set: `ConcreteWall_01_D` at (7523.8, 6777.8)
+on the east side and `ConcreteWall_01_6m_D_A` at (7518.9, 6781.1) on the west. The wide shot shows the opening with the
+sea beyond it; the top view shows the wall line stepping at the same spot. It is behind the netted yard of the first
+survey (gap 4), which is a transformer substation yard (`TransformerSubstation_01_Base` at 7511.1, 6773.3): the yard's
+pedestrian gate (7512, 6765) leads in from the compound, so a prisoner crosses the yard and walks out through this hole onto the grass strip (15 to 25 m of rough ground), then a beach and rocks, then the
+sea. A wall piece or a gate across it closes the ring; that is the only wall work the north-east needs.
+
+![the gap, wide: the opening and the sea](north-corner/img/gap-ne-wide.jpg)
+
+![the gap from above: the wall line stepping at centre, the transformer substation in the yard at lower left](north-corner/img/gap-ne-top.jpg)
+
+### Corners
+
+![the north corner from above: the wall turns 88 degrees, a guard tower stands inside it](north-corner/img/corner-north-top.jpg)
+
+![the north corner from inside](north-corner/img/corner-north-wide.jpg)
+
+![the east corner from above: the wall turns, the guard tower b90 and a paved pad inside it at left](north-corner/img/corner-east-top.jpg)
+
+![the east corner from inside: the wall, and the net fence stub leaving it towards the sea](north-corner/img/corner-east-wide.jpg)
+
+### What else is on this side
+
+- Outside the wall there is grass, then a shingle beach and rocks; no road, no building. The only things inside the 80 m
+  radius that are not part of the compound are the beach and a stand of pines at the north-west.
+- Inside, along the north-east wall: a guard tower (`GuardTower_01`, 10.8 m) at (7443.7, 6818.3), 15 m inside the north
+  corner, with a dump beside it (fuel barrels, pallets, three Czech hedgehogs, a UAZ wreck); the transformer yard against
+  the east part; and the east tower b90 (7536, 6750) at the east corner. So the two corners of the north-east wall each
+  have a tower.
+- Wall heights are bounds on the slope, as above; the real wall is about 3.5 m.
+- The same unanswered question stands: all of it is `SCR_DestructibleEntity`, so whether it can be shot down still
+  needs a ruling.
