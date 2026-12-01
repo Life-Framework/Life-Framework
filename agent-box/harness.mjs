@@ -100,14 +100,28 @@ export function profileBoxes() {
 }
 
 function token(value, label) {
-  if (!/^[A-Za-z0-9_]+$/.test(value)) {
+  // A missing field must fail here: RegExp.test(undefined) tests the text "undefined", which matched, so a
+  // `stand` spec built with `words` instead of `entityName` was sent as `stand undefined` and the server answered
+  // `entity_not_found` (the 2026-12-01 regressions replay read that as the harness not reaching the clinic desk).
+  if (typeof value !== "string" || !/^[A-Za-z0-9_]+$/.test(value)) {
     throw new Error(`${label} must be letters, digits, or underscore: ${value}`);
   }
   return value;
 }
 
+// `stand` and `use` take typed fields (entityName, side, className); a spec written like the generic verbs
+// (`{ verb: "stand", words: ["Fit_x", "n2"] }`, `{ verb: "use", words: ["LF_DutyAction", "Fit_x"] }`) is the same
+// command. Pure.
+export function normalizeStandUse(spec) {
+  if (!Array.isArray(spec.words)) return spec;
+  if (spec.verb === "stand") return { ...spec, entityName: spec.entityName ?? spec.words[0], side: spec.side ?? spec.words[1] };
+  if (spec.verb === "use") return { ...spec, className: spec.className ?? spec.words[0], entityName: spec.entityName ?? spec.words[1] };
+  return spec;
+}
+
 export function buildLine(id, spec) {
   if (!Number.isInteger(id) || id <= 0) throw new Error("id must be a positive integer");
+  spec = normalizeStandUse(spec);
   if (spec.session) {
     const rest = buildLine(id, { ...spec, session: "" });
     return rest.replace(/^(\d+) /, `$1 s:${token(spec.session, "session")} `);
@@ -1290,6 +1304,19 @@ function selftest() {
   if (interact !== "9 interact confirm") throw new Error(interact);
   const stand = buildLine(10, { verb: "stand", entityName: "Town_ATM_Bank" });
   if (stand !== "10 stand Town_ATM_Bank") throw new Error(stand);
+  // Regressions replay 2026-12-01: `words` for stand/use was sent as `stand undefined` / `use undefined <name>`.
+  // red-proof: with the old token() these two lines return "10 stand undefined" and no refusal is thrown.
+  if (buildLine(10, { verb: "stand", words: ["Fit_saint_philippe_clinic_lf_medic_duty_desk", "n2"] }) !== "10 stand Fit_saint_philippe_clinic_lf_medic_duty_desk n2") throw new Error("stand words line");
+  if (buildLine(10, { verb: "use", words: ["LF_DutyAction", "Fit_saint_philippe_clinic_lf_medic_duty_desk"] }) !== "10 use LF_DutyAction Fit_saint_philippe_clinic_lf_medic_duty_desk") throw new Error("use words line");
+  for (const bad of [{ verb: "stand" }, { verb: "stand", words: [] }, { verb: "use", words: [] }, { verb: "use", entityName: "X" }]) {
+    let refused = false;
+    try {
+      buildLine(10, bad);
+    } catch {
+      refused = true;
+    }
+    if (!refused) throw new Error(`${JSON.stringify(bad)} was sent with a missing name`);
+  }
   const state = buildLine(11, { verb: "state" });
   if (state !== "11 state") throw new Error(state);
   if (buildLine(12, { verb: "perf", seconds: 8, label: "boards_4" }) !== "12 perf 8 boards_4") throw new Error("perf line");

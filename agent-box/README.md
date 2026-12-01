@@ -221,6 +221,13 @@ the game profile). Hooks:
   The spot is snapped to the floor and checked clear of other characters and props;
   when the side is taken (a second player at the same target) or blocked, `stand` steps
   around the target, then out in wider rings, and logs `stand spot beside ... using ...`.
+- `stand` and `use` as a JSON spec take `entityName` (`side`, `className`) or the generic `words` array
+  (`{ verb: "stand", words: [<entity>, <side>] }`, `{ verb: "use", words: [<class>, <entity>] }`); a spec with no name is
+  refused before it is sent. Until 2026-12-01 a `words` spec went out as `stand undefined` and read as `entity_not_found`
+  / `action_not_found`, which the regressions replay took for a desk the harness could not reach. Layer entities of the
+  island (`Fit_saint_philippe_clinic_lf_medic_duty_desk`, `Fit_saint_philippe_anniversary_memorial_target`,
+  `Fit_saint_philippe_church_Place`) resolve by their layer name. `session.mjs medic-island-proof` clocks a newcomer with
+  no ID card in at the clinic desk (#5065).
 - `Resident_<id>` as the entity name of `stand` and `use` addresses a spawned resident by their `LF_ResidentDef` id (`stand Resident_night_shift`, `use LF_DialogueTalkAction Resident_night_shift`): spawned residents have no layer name, and a bare `use` reaches the nearest one. Server side (`LF_ResidentHarness`); a client-local action such as the talk takes the nearest host of the action on the client (a client knows no resident ids), so `stand` beside the resident first; `entity_not_found` / `action_not_found` while the resident is not live (not due, or no player near their spot), so a proof retries after a wait.
 - `input` sets one allowlisted menu action (`MenuUp`, `MenuDown`, `MenuLeft`,
   `MenuRight`, `MenuSelect`, `MenuBack`, `LF_OpenDebugMenu`, and the digit keys
