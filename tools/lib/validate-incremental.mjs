@@ -30,7 +30,7 @@
 // moved, slices that never touched tools/ included: 58% of all validate CPU on 2026-11-18.
 // A `ttl=` check (machine state such as the worktree registry) shares its green time across
 // worktrees, so it runs once per window on the machine, not once per worktree.
-import { execFileSync } from "node:child_process";
+import { boundedGit } from "./bounded-git.mjs";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
@@ -85,7 +85,7 @@ export function blobId(buf) {
 }
 
 const lsz = (root, args) =>
-  execFileSync("git", ["ls-files", "-z", ...args], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 }).split("\0").filter(Boolean);
+  boundedGit(["ls-files", "-z", ...args], { cwd: root }).split("\0").filter(Boolean);
 
 // Two `git ls-files` calls for the whole run (the staged ids; the modified and untracked names together, which
 // were two calls before 2026-11-27); only modified and untracked files are read.
@@ -163,7 +163,7 @@ export function sharedFile(root, env = process.env) {
   const ci = ciGreenFile(env, root);
   if (ci) return ci;
   try {
-    let dir = commonDirFromFiles(root) ?? execFileSync("git", ["rev-parse", "--git-common-dir"], { cwd: root, encoding: "utf8" }).trim();
+    let dir = commonDirFromFiles(root) ?? boundedGit(["rev-parse", "--git-common-dir"], { cwd: root }).trim();
     if (!isAbsolute(dir)) dir = join(root, dir);
     return join(dir, "lf", "validate-green.json");
   } catch {
@@ -199,13 +199,14 @@ function loadShared(file, { tool = null, useTtl = true } = {}) {
 // deleted, untracked), or null when there is no such ref (then nothing is skipped this way).
 export function baseChanges(root, ref = "origin/main") {
   try {
-    const git = (args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });
+    const git = (args) => boundedGit(args, { cwd: root });
     const mb = git(["merge-base", "HEAD", ref]).trim();
     if (!/^[0-9a-f]{40}$/.test(mb)) return null;
     const out = new Set(git(["diff", "--name-only", "--no-renames", "-z", mb]).split("\0").filter(Boolean));
     for (const rel of lsz(root, ["--others", "--exclude-standard"])) out.add(rel);
     return [...out];
-  } catch {
+  } catch (e) {
+    if (e?.code === "LF_GIT_TIMEOUT") console.error(`validate: base skip off, ${e.message}`);
     return null;
   }
 }
