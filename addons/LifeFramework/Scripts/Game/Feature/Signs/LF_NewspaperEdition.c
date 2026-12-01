@@ -364,6 +364,9 @@ class LF_NewspaperEdition
 			issue.AddStory(section.m_sHeadline, body);
 		}
 
+		// #5741: the turf and prison columns take the slots the section stories leave.
+		LF_NewspaperEditionTurf.AddStory(issue, week);
+		LF_NewspaperEditionPrison.AddStory(issue, week);
 		return issue;
 	}
 

@@ -12542,6 +12542,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "A resident"
      Comment "Courier: stands in for a name that is not known."
     }
+    CustomStringTableItem "{9C41D7A2B35E6F08}" {
+     Id "LF-NewspaperPrison_Headline"
+     Target_en_us "Sent to the Correctional Center"
+     Comment "Courier headline (#5741): the week's prison transfers. A head count, never a name."
+    }
+    CustomStringTableItem "{D3A86E1F70B24C59}" {
+     Id "LF-NewspaperPrison_LineMany"
+     Target_en_us "%1 prisoners were moved to the Correctional Center this week."
+     Comment "Courier line (#5741) under the prison headline. %1 the number of prisoners transferred this week (two or more)."
+    }
+    CustomStringTableItem "{2E7B05F8A41C93D6}" {
+     Id "LF-NewspaperPrison_LineOne"
+     Target_en_us "One prisoner was moved to the Correctional Center this week."
+     Comment "Courier line (#5741) under the prison headline, when exactly one prisoner was transferred."
+    }
+    CustomStringTableItem "{6F18C4B9E0D57A23}" {
+     Id "LF-NewspaperTurf_Headline"
+     Target_en_us "Who holds the villages"
+     Comment "Courier headline (#5741): the week's turf holders."
+    }
+    CustomStringTableItem "{B05E92D4C7A16F38}" {
+     Id "LF-NewspaperTurf_Line"
+     Target_en_us "%1 holds %2."
+     Comment "Courier line (#5741) under the turf headline, one per held village. %1 the gang's name, %2 the village. Never names a member."
+    }
+    CustomStringTableItem "{47D3A1E65B9C0F82}" {
+     Id "LF-NewspaperTurf_UnknownGang"
+     Target_en_us "A gang"
+     Comment "Courier (#5741): stands in for a gang that no longer exists."
+    }
     CustomStringTableItem "{60ED2D502AEE4A5F}" {
      Id "LF-Newspaper_BoardsBody"
      Target_en_us "The notice boards carry the latest notices, job offers and prices. Read them before you head out."
