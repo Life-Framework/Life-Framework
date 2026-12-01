@@ -1,0 +1,50 @@
+# Turf pole action rows (#5682 follow-up) in the pack grid cell slice-tu-8.
+# Session: node agent-box/session.mjs up --mission grid --profile full
+#          node agent-box/harness.mjs flow grid-turf-pole-actions
+# A civilian at the neutral pole sees "Turf: unclaimed" and no take-down row; `turfdemo` makes the caller an
+# officer on duty and a stand-in gang the holder of the other pole, which then shows "Turf: held by Lowtide"
+# and "Take the flag down". The take-down goes through the real action.
+# A fresh profile answers the rules quiz and signs form R-89 first (the arrival-chain steps).
+ui
+click QuizOption1Button
+wait 1200
+click QuizNextButton
+wait 500
+click QuizOption0Button
+wait 1200
+click QuizNextButton
+wait 500
+click QuizOption2Button
+wait 1200
+click QuizNextButton
+wait 500
+click QuizOption1Button
+wait 1200
+click QuizNextButton
+wait 500
+click QuizOption0Button
+wait 1200
+click QuizNextButton
+wait 2500
+click QuizContinueButton
+wait 2500
+type RegFirstName Ada
+type RegLastName Moreau
+type RegAge 36
+click SignButton
+wait 7000
+state
+stand Grid_slice_tu_8_R0_1 e2
+wait 1500
+look
+ui-shot turf_pole_unclaimed
+send turfdemo turf-demo-held Lowtide
+wait 6000
+stand Grid_slice_tu_8_R0_2 e2
+wait 1500
+look
+ui-shot turf_pole_takedown_row
+use LF_TurfTakeDownAction Grid_slice_tu_8_R0_2
+wait 6000
+look
+ui-shot turf_pole_taken_down

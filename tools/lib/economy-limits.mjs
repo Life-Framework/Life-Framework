@@ -76,6 +76,17 @@ export function supplyDayPerHauler(root) {
   return existsSync(path) && /ServedKey\(uid, site\.m_sId\)/.test(readFileSync(path, "utf8"));
 }
 
+/** The weekly boat cargo table (#5725): [{ id, guid }] of every contents row that names its own crate prefab. */
+export function readBoatCargo(boatConf) {
+  const cargo = [];
+  for (const block of boatConf.split(/LF_BoatContactContentsRow\b/).slice(1)) {
+    const id = /m_sId\s+"([^"]+)"/.exec(block)?.[1];
+    const guid = guidOf(/m_sCratePrefab\s+"([^"]+)"/.exec(block)?.[1]);
+    if (id && guid) cargo.push({ id, guid });
+  }
+  return cargo;
+}
+
 /** The pack and core readings this section needs; each field null where a file or row is missing. */
 export function readLimitReadings(root) {
   const read = (rel) => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), "utf8") : "");
@@ -99,6 +110,7 @@ export function readLimitReadings(root) {
     supplyPerHauler: supplyDayPerHauler(root),
     boatWindows: (boat.match(/LF_BoatContactRow\b/g) ?? []).length,
     boatWindowMinutes: num(boat, /m_iWindowMinutes\s+(\d+)/),
+    boatCargo: readBoatCargo(boat),
     fencePayout: num(read(CONTRABAND_SCRIPT), /static const int PAYOUT = (\d+);/),
     outpostPremiumPct: num(buyerScript, /DEFAULT_PREMIUM_PCT = (\d+);/),
     crates,
@@ -135,10 +147,32 @@ export function limitsSection(r, ctx = {}) {
   }
 
   // Boat crate: one a week, at the outpost's own boat row (#5211), else the outpost crate row (built-in unless a pack row prices it).
+  const cargo = r.boatCargo ?? [];
+  const cargoOf = (b) => cargo.find((c) => c.guid === guidOf(b.good));
   const crateRows = r.buyers.filter((b) => b.buyer.startsWith("outpost:") && guidOf(b.good) === CONTRABAND_CRATE_GUID);
+  const cargoRows = r.buyers.filter((b) => BOAT_BUYER.test(b.buyer) && cargoOf(b));
   const boatRow = crateRows.find((b) => BOAT_BUYER.test(b.buyer)) ?? crateRows.find((b) => !BOAT_BUYER.test(b.buyer));
   const boatPrice = boatRow ? boatRow.price : priceAboveFence(r.fencePayout, r.outpostPremiumPct ?? 15);
-  if (r.boatWindows > 0 && boatPrice > 0) {
+  if (r.boatWindows > 0 && cargoRows.length > 0) {
+    // Each week brings one cargo (#5725), each with its own row at each outpost: a band flag per cargo and outpost,
+    // the summary is the mean over the best outpost (the weeks cycle through the table).
+    const hours = (r.boatWindowMinutes ?? 120) / 60;
+    const perOutpost = new Map();
+    for (const row of cargoRows) perOutpost.set(row.buyer, [...(perOutpost.get(row.buyer) ?? []), row]);
+    const means = [...perOutpost].map(([buyer, list]) => ({ buyer, list, mean: Math.round(list.reduce((t, b) => t + b.price, 0) / list.length) }));
+    const best = means.sort((a, b) => b.mean - a.mean)[0];
+    const cleanHour = (price) => Math.round((price * (1 - cut)) / hours);
+    rows.boatCargo = [];
+    for (const row of cargoRows) {
+      const id = cargoOf(row).id, perHour = cleanHour(row.price), under = perHour < entry.floor;
+      rows.boatCargo.push({ id, buyer: row.buyer, price: row.price, cleanPerWindowHour: perHour });
+      lines.push(`  BOAT CARGO ${id} at ${row.buyer} ${money(row.price)}, ${money(perHour)}/h clean over the ${hours} h window${under ? "  UNDER THE ENTRY RUNG" : ""}`);
+      if (under) flags.push({ kind: "limit-boat-crate", id: `limit:boat-crate:${row.buyer}:${id}`, text: `boat cargo ${id} at ${row.buyer}: ${money(row.price)} (${money(perHour)}/h clean over its ${hours} h window), under the $${entry.floor} entry rung` });
+    }
+    const prices = best.list.map((b) => b.price);
+    rows.boatCrate = { price: best.mean, min: Math.min(...prices), max: Math.max(...prices), perWeek: best.mean * r.boatWindows, windowHours: hours, cleanPerWindowHour: cleanHour(best.mean), fromPack: true, buyer: best.buyer, cargos: best.list.length };
+    lines.push(`  BOAT CRATE ${r.boatWindows} crate a week, one of ${best.list.length} cargos ${money(rows.boatCrate.min)} to ${money(rows.boatCrate.max)} (mean ${money(best.mean)} at ${best.buyer}), sold once at the outpost; ${money(rows.boatCrate.cleanPerWindowHour)}/h clean on the mean over the ${hours} h window`);
+  } else if (r.boatWindows > 0 && boatPrice > 0) {
     const hours = (r.boatWindowMinutes ?? 120) / 60;
     const perHour = Math.round((boatPrice * (1 - cut)) / hours);
     rows.boatCrate = { price: boatPrice, perWeek: boatPrice * r.boatWindows, windowHours: hours, cleanPerWindowHour: perHour, fromPack: Boolean(boatRow) };

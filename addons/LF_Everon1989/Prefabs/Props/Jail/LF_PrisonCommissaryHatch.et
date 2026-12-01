@@ -1,0 +1,46 @@
+GenericEntity {
+ ID "09AF514FAECEA23B"
+ components {
+  MeshObject "{4CB6A3C233613016}" {
+   Object "{3200A3508CA2E09B}Assets/Props/Commercial/CounterShop_01/CounterShop_01.xob"
+  }
+  RigidBody "{C25453262A865755}" {
+   ModelGeometry 1
+   Static 1
+  }
+  ActionsManagerComponent "{18A7C32534F15E64}" {
+   ActionContexts {
+    UserActionContext "{B9AC36CA1083E953}" {
+     ContextName "default"
+     Position PointInfo "{C6C22655BEE5ED05}" {
+      Offset 0 1.1 0
+     }
+     Radius 1.8
+    }
+   }
+   additionalActions {
+    LF_CommissaryHatchAction "{E399FB0BE2B03E8C}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{55241FA0BC915356}" {
+      Name "#LF-Commissary_Buy"
+     }
+     m_sOffer "coffee"
+    }
+    LF_CommissaryHatchAction "{57846A88F6447084}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{35E99E5E33BC14E5}" {
+      Name "#LF-Commissary_Buy"
+     }
+     m_sOffer "cigarettes"
+    }
+   }
+  }
+  RplComponent "{D2122539EEEA07D9}" {
+   Enabled 1
+  }
+ }
+}

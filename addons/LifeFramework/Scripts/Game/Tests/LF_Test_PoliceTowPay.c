@@ -1,3 +1,4 @@
+// red-proof (2026-12-01, police cap trim): with PoliceCap still {100, 100, 100, 95, 70} this test failed on the lieutenant $25 cap rows; green with {100, 75, 50, 40, 25}.
 // red-proof: 2026-12-01 `tools\cli test --no-build --red LF_Test_PoliceTowPay` (the first tow skipped): RED PROOF OK,
 // "one tow is one $50 bonus waiting for clock-out (expected 50, got 0)"; green with the hook off.
 
@@ -37,10 +38,10 @@ class LF_Test_PoliceTowPay : LF_Test
 		ctx.Equal(100, LF_DutyBonus.Pending(cadet), "the cadet stops at the $100 duty cap");
 		ctx.Equal(50, LF_PoliceTowPay.OnTowedAt(cadet, OWNER, "tow-pay-car-4", 40000 + LF_DutyBonus.WINDOW_SECONDS), "the next hour pays again");
 
-		// A lieutenant's $70 cap cuts the second tow to $20.
+		// A lieutenant's $25 cap cuts the first tow to $25 and leaves nothing for the second.
 		LF_PlayerAccount lieutenant = OnDuty(LIEUTENANT, 4);
-		ctx.Equal(50, LF_PoliceTowPay.OnTowedAt(lieutenant, OWNER, "tow-pay-car-5", 41000), "a lieutenant's first tow pays $50");
-		ctx.Equal(20, LF_PoliceTowPay.OnTowedAt(lieutenant, OWNER, "tow-pay-car-6", 41010), "the second is cut to the $70 cap");
+		ctx.Equal(25, LF_PoliceTowPay.OnTowedAt(lieutenant, OWNER, "tow-pay-car-5", 41000), "a lieutenant's first tow is cut to the $25 cap");
+		ctx.Equal(0, LF_PoliceTowPay.OnTowedAt(lieutenant, OWNER, "tow-pay-car-6", 41010), "the second pays nothing past the $25 cap");
 
 		// An officer's own car, an officer off duty, or no officer: nothing.
 		LF_PlayerAccount own = OnDuty("police-tow-pay-own", 0);

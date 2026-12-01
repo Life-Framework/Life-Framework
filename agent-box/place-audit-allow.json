@@ -440,6 +440,11 @@
       "match": "^Grid_slice_rv_14_RackA ",
       "kind": "floating",
       "why": "The depot's cash-box rack (RV-14, #5710) stands on the vault room's own floor, 0.478 m over the terrain; the floor is part of the LF_BankVault_Room mesh, so the trace down for a prop over 1.5 m reads terrain (same as the bank vault bag above). Its contact gap against that floor measures 0.05 mm (cgap) and the four boxes each rest on a board of the rack (cgap 0)."
+    },
+    {
+      "match": "^(Fit|Kit)_prison_gate_prison_gate_property_(typewriter|inkwell) ",
+      "kind": "floating",
+      "why": "The typewriter and the inkwell rest on the property counter (measured contact gap under 1.5 cm, 9 of 9 footprint hits on the counter); the audit calls them floating only because kindText reads the entity name, which carries the slot id 'prison_gate', and the building kind matches 'Gate', so a prop that contact-judging would pass is taken for a building and its bounds trace runs through the counter. The prison-gate contact sheet's counter shots show both standing on the counter top (#5668)."
     }
   ]
 }

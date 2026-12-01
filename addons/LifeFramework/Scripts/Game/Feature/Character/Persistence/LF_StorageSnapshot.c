@@ -40,6 +40,11 @@ class LF_StorageItemRecord : Managed
 	[NonSerialized()]
 	bool m_bBoatCrate;
 
+	//! The UTC day key of the reserve run a cash box was taken in (LF_ReserveCashBoxComponent), 0 for
+	//! anything else. Travels in the "reserve" save section, like the boat crate mark.
+	[NonSerialized()]
+	int m_iReserveRun;
+
 	//------------------------------------------------------------------------------------------------
 	static LF_StorageItemRecord Create(string prefab, int quantity, int parent, int storage, int slot)
 	{
@@ -294,6 +299,7 @@ class LF_StorageSnapshot
 			copy.m_sHouseKey = source.m_sHouseKey;
 			copy.m_fToolCondition = source.m_fToolCondition;
 			copy.m_bBoatCrate = source.m_bBoatCrate;
+			copy.m_iReserveRun = source.m_iReserveRun;
 			int parent = source.m_iParent;
 			if (parent >= 0 && parent < heldIndex && held[parent])
 			{
@@ -458,6 +464,52 @@ class LF_StorageSnapshot
 			}
 
 			if (wanted)
+			{
+				removed += entry.m_iQuantity;
+				newIndex[index] = -1;
+				continue;
+			}
+
+			newIndex[index] = kept.Count();
+			kept.Insert(entry);
+		}
+
+		if (kept.Count() == count)
+			return removed;
+
+		foreach (LF_StorageItemRecord moved : kept)
+		{
+			if (moved && moved.m_iParent >= 0 && moved.m_iParent < count)
+				moved.m_iParent = newIndex[moved.m_iParent];
+		}
+
+		record.m_aItems = kept;
+		return removed;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Removes the items whose \p drop entry is true from one record, keeping each kept item's parent.
+	//! An item something sits in stays. \p drop is indexed like the record's items.
+	//! \return The quantity removed.
+	static int StripAt(notnull LF_StorageSnapshotRecord record, notnull array<bool> drop)
+	{
+		int count = record.m_aItems.Count();
+		array<bool> holds = {};
+		holds.Resize(count);
+		foreach (LF_StorageItemRecord held : record.m_aItems)
+		{
+			if (held && held.m_iParent >= 0 && held.m_iParent < count)
+				holds[held.m_iParent] = true;
+		}
+
+		int removed;
+		array<int> newIndex = {};
+		newIndex.Resize(count);
+		array<ref LF_StorageItemRecord> kept = {};
+		for (int index = 0; index < count; index++)
+		{
+			LF_StorageItemRecord entry = record.m_aItems[index];
+			if (entry && !holds[index] && index < drop.Count() && drop[index])
 			{
 				removed += entry.m_iQuantity;
 				newIndex[index] = -1;
@@ -716,6 +768,7 @@ class LF_StorageSnapshot
 
 				record.m_bStolen = LF_StolenGoods.IsStolen(item);
 				record.m_bBoatCrate = LF_BoatContact.IsBoatCrate(item);
+				record.m_iReserveRun = LF_ReserveCashBox.RunOf(item);
 
 				LF_KeyComponent houseKey = LF_KeyComponent.Cast(item.FindComponent(LF_KeyComponent));
 				if (houseKey)
@@ -814,6 +867,7 @@ class LF_StorageSnapshot
 			SetHouseKey(occupants[match], item);
 			SetToolCondition(occupants[match], item);
 			SetBoatCrate(occupants[match], item);
+			LF_ReserveCashBox.RestoreRun(occupants[match], item.m_iReserveRun);
 		}
 
 		// What the snapshot does not list is not carried: default prefab contents included.
@@ -1375,6 +1429,7 @@ class LF_StorageSnapshot
 		SetHouseKey(entity, item);
 		SetToolCondition(entity, item);
 		SetBoatCrate(entity, item);
+		LF_ReserveCashBox.RestoreRun(entity, item.m_iReserveRun);
 
 		// A restored stack keeps its own slot instead of merging into a neighbour. It goes in as one unit and takes its
 		// saved quantity after the insert: a stack weighs what it holds (#5401), and a save from before that must

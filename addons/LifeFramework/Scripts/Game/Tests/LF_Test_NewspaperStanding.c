@@ -16,6 +16,10 @@ class LF_Test_NewspaperStanding : LF_Test
 	{
 		LF_NewspaperEdition.ForgetFacts();
 		LF_Newspaper.ResetStatics();
+		// The week logs too: a reserve story or column left by an earlier test changes the story count.
+		LF_NewspaperEditionReserve.ForgetFacts();
+		LF_NewspaperEditionTurf.ForgetFacts();
+		LF_NewspaperEditionPrison.ForgetFacts();
 		LF_NewspaperEdition.SetClock(NOW);
 		LF_NewspaperEdition.EnsureSubscribed();
 

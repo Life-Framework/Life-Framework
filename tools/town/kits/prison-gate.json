@@ -13,7 +13,19 @@
                      "vanilla":  "{51F233A0BA73532A}Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01.et"
                  },
     "stamp":  {
-                  "prefab":  "{51F233A0BA73532A}Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01.et"
+                  "prefab":  "{51F233A0BA73532A}Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01.et",
+                  "clear":  [
+                                {"prefab": "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et", "box": {"offset": [-0.4, -0.1], "half": [2, 2.2], "height": 3.5}},
+                                {"prefab": "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et", "box": {"offset": [-0.4, -0.1], "half": [2, 2.2], "height": 3.5}},
+                                {"prefab": "{913D8EF8E32E2367}Prefabs/Props/Garbage/Bins/BinInterior_01_base.et", "box": {"offset": [-0.4, -0.1], "half": [2, 2.2], "height": 3.5}},
+                                {"prefab": "{FA2806411E2B8AE7}Prefabs/Props/Furniture/Desk_01_Base.et", "box": {"offset": [-5.6, 3], "half": [1.3, 1.5], "height": 3.5}},
+                                {"prefab": "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et", "box": {"offset": [-5.6, 3], "half": [1.3, 1.5], "height": 3.5}},
+                                {"prefab": "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
+                                {"prefab": "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
+                                {"prefab": "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
+                                {"prefab": "{913D8EF8E32E2367}Prefabs/Props/Garbage/Bins/BinInterior_01_base.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}},
+                                {"prefab": "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et", "box": {"offset": [5.4, -3.1], "half": [2.6, 1.6], "height": 3.5}}
+                            ]
               },
     "anchoring":  {
                       "floorY":  1.054,
@@ -95,7 +107,7 @@
                      "verb":  "on prison-gate-property-counter-b",
                      "offset":  [
                                     0.75,
-                                    2.05,
+                                    2.009,
                                     -0.2
                                 ],
                      "yaw":  180,
@@ -108,7 +120,7 @@
                      "verb":  "on prison-gate-property-counter-a",
                      "offset":  [
                                     -0.6,
-                                    2.05,
+                                    2.011,
                                     -0.2
                                 ],
                      "yaw":  180,

@@ -1,0 +1,5 @@
+MatPBRMulti : "{FFDE0DE516E4816F}Assets/Vehicles/Helicopters/UH1H/Data/UH_1H_Body01_CIV.emat" {
+ Color_1 0.62 0.62 0.6 1
+ Color_2 0.012 0.03 0.09 1
+ Color_3 0.012 0.03 0.09 1
+}

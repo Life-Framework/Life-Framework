@@ -1,0 +1,16 @@
+GenericEntity : "{968892A9535FE6A4}Prefabs/Items/Contraband/LF_ContrabandCrate.et" {
+ ID "9B4E7D1A3C5F2680"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "#LF-BoatCrate_Medicine_Name"
+     Description "#LF-BoatCrate_Medicine_Desc"
+    }
+   }
+  }
+  MeshObject "{5A4ACD10B8DA304F}" {
+   Object "{35F2A7661DCF8713}Assets/Props/Military/Camps/BoxMRE_01/BoxMRE_01.xob"
+  }
+ }
+}

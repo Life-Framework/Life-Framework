@@ -29,7 +29,7 @@ class LF_DutyBonusLedger : Managed
 //! Outcome bonuses for officers and medics (#4210). An outcome adds its fixed amount to the account's
 //! pending bonus, up to the rank's hourly cap; the bonus is paid with the shift pay at clock-out
 //! (LF_DutyPay.PayAtClockOut), never on the spot. The caps keep shift plus bonus under the next civilian
-//! rung (plan "The economy table"): police $100/$100/$100/$95/$70 by rank, medic $40/$50/$50/$40.
+//! rung (plan "The economy table"): police $100/$75/$50/$40/$25 by rank (every full-cap hour is at most $450, D17), medic $40/$50/$50/$40.
 //! Fines and bail are not bonuses: they go to the town treasury and never reach this ledger.
 //! The ledger is saved in the "dutybonus" section (LF_DutyBonusSavePayload, #4319), so a restart mid-shift
 //! keeps both the unpaid bonus and the hour's count.
@@ -120,7 +120,7 @@ class LF_DutyBonus
 	//! Pure: a police rank's hourly bonus cap. Ranks past the table keep the last row.
 	static int PoliceCap(int rank)
 	{
-		array<int> caps = {100, 100, 100, 95, 70};	// lf-fixed: plan "The economy table", mirrored by tools/lib/economy-lumber.mjs bonusCaps
+		array<int> caps = {100, 75, 50, 40, 25};	// lf-fixed: plan "The economy table", mirrored by tools/lib/economy-lumber.mjs bonusCaps
 		if (rank < 0)
 			return 0;
 

@@ -6,8 +6,8 @@
 //   back panel        x 78..550, y 0..560, upright, hem band from y 500
 //   wearer's right chest (image left of the zipper)  x ~130..385, y ~1100..2000, upright, y grows down the body;
 //   the zipper is its right edge, so the number must end before x 385
-// Words: "EVERON / CORRECTIONS" across the back, "NO. / 4471" on the chest. One fixed number: the texture
-// is shared by every prisoner. Wear: slits across each letter (a stencil's bridges), the ink thinned in blotches
+// Words: "EVERON / CORRECTIONS" across the back. No number on the chest: the texture is shared by every
+// prisoner, so each coverall carries its own booking number in LF_PrisonNumberComponent (#5662). Wear: slits across each letter (a stencil's bridges), the ink thinned in blotches
 // and flecks, as on a coverall washed a few hundred times.
 import { Canvas } from "../../outfits/uniform-paint/png.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -66,12 +66,9 @@ export function paint() {
   // back: two lines across the panel (centre x 314)
   line(cv, "EVERON", 300, 100, 11);
   line(cv, "CORRECTIONS", 300, 232, 6);
-  // wearer's right chest: "NO." small over the number
-  line(cv, "NO.", 292, 1148, 5);
-  line(cv, "4471", 292, 1190, 6);
 
   // the stencil bridges: a thin slit across each line between font rows 3 and 4, cleared by hand (put() cannot erase)
-  slits(cv, [[300, 100, 11, "EVERON"], [300, 232, 6, "CORRECTIONS"], [292, 1148, 5, "NO."], [292, 1190, 6, "4471"]]);
+  slits(cv, [[300, 100, 11, "EVERON"], [300, 232, 6, "CORRECTIONS"]]);
 
   // wear: patchy fade and flecks, so the ink looks washed rather than printed
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
