@@ -160,7 +160,7 @@ class LF_Test_EveronMarket : LF_Test
 		if (!rows || !coreRows)
 			return;
 
-		ctx.Equal(17, rows.Count(), "the pack trader lists 17 goods, each once (apple juice for the arrival route)");
+		ctx.Equal(18, rows.Count(), "the pack trader lists 18 goods, each once (apple juice for the arrival route, aged apple juice #5717)");
 		ctx.Equal(TraderPrice(rows, WOOD_PLANK), 6, "the pack trader buys planks at 6");
 		ctx.Equal(TraderPrice(rows, CABBAGE), 4, "the pack trader buys cabbages at 4");
 		ctx.Equal(-1, TraderPrice(coreRows, WOOD_PLANK), "the core trader list is untouched: no planks");
