@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { ROOT, arrive, clientBox, newestLog, parseState, sessionDir, sessionPaths } from "../session.mjs";
+import { ROOT, arrive, clientBox, newestLog, parseState, resetJailState, sessionDir, sessionPaths } from "../session.mjs";
 
 // The Saint-Philippe jail's two-layer break on the real island, as the escape step of the prison break (#5315, the jail card after #4058).
 //   tools\cli session up --mission island --clients 2 --profile lowspec --wait
@@ -33,10 +33,14 @@ async function runIslandJailBreachProof() {
     }
     return parseState(r.detail);
   };
-  const serverLog = () => {
+  // The server log of THIS proof: lines an earlier proof of the session left ("cells ... blown by", "escaped with the sentence
+  // kept", the refusals) must not satisfy a step here. `logFrom` is set once the proof's own reset is done.
+  let logFrom = 0;
+  const wholeLog = () => {
     const f = newestLog(join(sessionPaths(dir).server, "logs"));
     return f ? readFileSync(f, "utf8") : "";
   };
+  const serverLog = () => wholeLog().slice(logFrom);
   const steps = [];
   const step = (name, ok, why) => { steps.push({ name, ok, why }); console.log(`${ok ? "PASS" : "FAIL"}  ${name}${ok ? "" : `: ${why}`}`); };
   const CELL = "Fit_saint_philippe_jail_cell";
@@ -62,6 +66,9 @@ async function runIslandJailBreachProof() {
   wait(8000);
   on(1, { verb: "configreload" }, 10000);
   wait(3500);
+  // Whatever an earlier proof left (prison-break-proof's sentence, the break and jail cooldowns, an open door, a charge in hand).
+  resetJailState(on, wait);
+  logFrom = wholeLog().length;
   const bid = state(2).player;
   const suspect = `Player${bid}`;
   on(1, { verb: "stand", entityName: DESK });
@@ -178,7 +185,7 @@ async function runIslandJailBreachProof() {
 
   // 1. The cell holds: the cell door is named in the cell row, so a prisoner is confined (the island jail had no door target).
   const log0 = serverLog();
-  step("the island cell names its door and its outer door", /door target saint_philippe_jail_cell/.test(log0) && /outer door target saint_philippe_jail_outer/.test(log0), "no door target lines");
+  step("the island cell names its door and its outer door", /door target saint_philippe_jail_cell/.test(wholeLog()) && /outer door target saint_philippe_jail_outer/.test(wholeLog()),"no door target lines");
   on(2, { verb: "stand", entityName: OUTER_DOOR });
   wait(4000);
   const held = serverLog();
@@ -235,6 +242,7 @@ async function runIslandJailBreachProof() {
 
   const kept = serverLog().split(/\r?\n/).filter((l) => /LFDebug:(Jail|JailBreak|JailBail|PrisonBreak|PrisonEscape|AgentHarness|Breach|Placement\] base-world clear: hid \d+ vanilla props in the box Fit_saint_philippe_jail)/.test(l));
   writeFileSync(join(ROOT, "tmp", "island-jail-breach-server.txt"), kept.join("\n"));
+  resetJailState(on, wait);
   const failed = steps.filter((s) => !s.ok);
   console.log("");
   for (const s of steps) console.log(`${s.ok ? "PASS" : "FAIL"}  ${s.name}`);
