@@ -16218,6 +16218,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Not now."
      Comment "Contact line for a broken request (bad-input, not-server, an unknown code)."
     }
+    CustomStringTableItem "{B1C7A5E2D4F60931}" {
+     Id "LF-PrisonPhone_Call"
+     Target_en_us "Call %1's pager (one call per stay)"
+     Comment "Action at the prison visitor phone, one row per free player. %1 is the player's name (#5665)."
+    }
+    CustomStringTableItem "{C2D8B6F3E5A71A42}" {
+     Id "LF-PrisonPhone_NoFriend"
+     Target_en_us "Nobody is free to take your call. Try again later."
+     Comment "Prison phone refusal: no free player online to call. The call is not spent (#5665)."
+    }
+    CustomStringTableItem "{D3E9C7A4F6B82B53}" {
+     Id "LF-PrisonPhone_NotPrisoner"
+     Target_en_us "The visitor phone is for prisoners serving their term here."
+     Comment "Prison phone refusal: the caller is not a prisoner at the Correctional Center (#5665)."
+    }
+    CustomStringTableItem "{E4FAD8B5A7C93C64}" {
+     Id "LF-PrisonPhone_Page"
+     Target_en_us "%1 is calling you from the Correctional Center."
+     Comment "Page to the friend. %1 is the prisoner's name (#5665)."
+    }
+    CustomStringTableItem "{F50BE9C6B8DA4D75}" {
+     Id "LF-PrisonPhone_PagerLine"
+     Target_en_us "Call from the Correctional Center"
+     Comment "Pager entry summary for the same page; the place field carries the prisoner's name (#5665)."
+    }
+    CustomStringTableItem "{06C1FAD7C9EB5E86}" {
+     Id "LF-PrisonPhone_Sent"
+     Target_en_us "Your call went through to %1's pager. That was your call for this stay."
+     Comment "Toast to the prisoner after the one call. %1 is the friend's name (#5665)."
+    }
+    CustomStringTableItem "{17D20BE8DAFC6F97}" {
+     Id "LF-PrisonPhone_Title"
+     Target_en_us "Visitor phone"
+     Comment "Toast title for the prison visitor phone and the page it sends (#5665)."
+    }
+    CustomStringTableItem "{28E31CF9EB0D70A8}" {
+     Id "LF-PrisonPhone_Used"
+     Target_en_us "You have already made your call for this stay."
+     Comment "Prison phone refusal: one call per stay, already spent (#5665)."
+    }
     CustomStringTableItem "{5A1C0E3B7D2F4A05}" {
      Id "LF-PrisonWork_BadStation"
      Target_en_us "This station is not set up."
