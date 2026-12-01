@@ -228,8 +228,13 @@
   `LF_Test_ReserveBoxRestock` (`crime/reserve-box-restock`), the `wt e2e` pair `LF_Test_ZzReserveBoxSlotRestart` /
   `LF_Test_AaReserveBoxSlotRestart` (`persist/reserve-box-slot-restart`: after a real restart no rack box came back as a
   copy, the earlier run's box came back once, the cut run's box went back, the markers lay exactly the box count) and,
-  pack leg, `LF_Test_EveronReserveBoxSlot` (`everon/reserve-box-slot`). Open: the depot warehouse has no `LF_Places`
-  marker yet, so the vanilla building stays destructible (`town check` `needs-hook`; a `town-draft` refit adds it).
+  pack leg, `LF_Test_EveronReserveBoxSlot` (`everon/reserve-box-slot`). The depot warehouse is now indestructible: see the next
+  bullet.
+- 🔧 (2026-12-01, #5712 follow-up, merged, in-dev) **The depot warehouse carries the place marker, so players cannot blow the building instead
+  of the vault.** The `reserve-depot` template's `vault` slot now promises a `ReserveVault` place kind (marker id `reserve-depot.vault`), the
+  refit writes `Fit_reserve_depot_vault_Place` with `LF_FittedBuildingComponent`, and the claim reads `hooked`, not `needs-hook`
+  (`town check reserve-depot`: 0 warnings). `ReserveVault` is added to the `BankHeist` system's `m_aPlaces` in `LF_SystemCatalog.conf`, so
+  `town check` knows the kind. No kit row moved; the layer gains only the marker. Same method as the prison cells (#5892).
 
 ### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
 - 🔧 The rota papers. The quartermaster's "Ask about the depot rota ($1,500)" row (`LF_ReserveRotaBuyAction`) shows
@@ -1094,7 +1099,7 @@
   `#LF-Contraband_NotHideoutOwner` (your organization does not hold the
   hideout). `LF_Contraband.StartRefusalKey` picks it. Before this the server
   logged `convoy refused: not a member` and the player saw nothing.
-- ⚠️ The crate still offers "Start convoy" to everyone: a client cannot see
+- ⚠️ The crate still offers "Start convoy" to everyone: a client cannot see the next
   organization membership, so the reason arrives after the press, not on the
   offer.
 
