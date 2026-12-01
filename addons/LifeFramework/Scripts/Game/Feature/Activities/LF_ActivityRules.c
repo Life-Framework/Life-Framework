@@ -112,6 +112,12 @@ class LF_ActivityFacts
 	{
 		return false;
 	}
+
+	//! Whether the player's gang holds the lease of the hideout (a base site id).
+	bool HoldsHideout(string hideoutId)
+	{
+		return false;
+	}
 }
 
 //------------------------------------------------------------------------------------------------
@@ -229,6 +235,12 @@ class LF_ActivityRules
 		if (facts.Status(lastId) == LF_EQuestStatus.TURNED_IN)
 			return LF_EActivityState.DONE;
 
+		// A lease is a standing fact, not an errand: the row is done while the gang holds it, whether the player
+		// started the row or leased at the board on their own (the playtest of 2026-12-02 left it on "next").
+		LF_ActivityStep last = def.m_aSteps[count - 1];
+		if (last.m_eCheck == LF_EActivityCheck.HIDEOUT && CheckHolds(last, facts, -1, 0))
+			return LF_EActivityState.DONE;
+
 		if (RunningStep(def, facts) >= 0 || DoneSteps(def, facts) > 0)
 			return LF_EActivityState.ACTIVE;
 
@@ -307,6 +319,9 @@ class LF_ActivityRules
 
 			case LF_EActivityCheck.FLAG:
 				return facts.HasFlag(step.m_sCheckParam);
+
+			case LF_EActivityCheck.HIDEOUT:
+				return facts.HoldsHideout(step.m_sCheckParam);
 		}
 
 		return false;

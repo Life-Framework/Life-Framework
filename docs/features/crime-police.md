@@ -186,6 +186,15 @@
   the rota sheet still reads its own shift list (RV-4), and the pack header has no `ReserveGuards` overlay yet
   (RV-11), so the core table is live. Test `LF_Test_ReserveGuardShift`.
 
+### Reserve depot kit — `tools/town/kits/reserve-vault.json` (#5710, 0.5.0 RV-14, D14)
+- 🔧 The vault slot's fit-out, proven in the pack grid cell `slice-rv-14` (merged, in-dev; the town fit is RV-16): the outer door
+  (`LF_ReserveOuterDoor.et`, the staff door with target id `reserve_outer_door` and `LF_ReserveVaultDoorComponent`)
+  in a brick wall, the inner vault (`LF_ReserveVault.et`, `LF_BankVault.et` with `m_sSafeType "reserve_vault"` and the
+  defaults the type row fills), one `ShelfUniversal_01_wide` rack with four `LF_ArmoredCashBox.et` inside the vault
+  room along its left wall, two guard posts (slots 1 and 2) in front of the door and a "Reserve Depot" plate (sign id
+  `reserve_depot`, pack sign table). Not yet checked by a picture: the rack and box heights inside the closed vault room
+  (`look` cannot see in); the cash boxes carry no cash until RV-7.
+
 ### `LF_ReserveVault` — `Feature/Crime/LF_ReserveVault*.c` (#5701, 0.5.0 RV-5, D14)
 - 🔧 The depot's outer door (a breach target carrying `LF_ReserveVaultDoorComponent`, which registers its id) takes a
   breach charge; the inner vault (the existing `LF_BankVault.et` with `m_sSafeType "reserve_vault"`, which registers
