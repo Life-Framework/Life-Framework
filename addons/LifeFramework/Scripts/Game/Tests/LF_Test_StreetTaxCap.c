@@ -1,4 +1,4 @@
-// red-proof: observed 2026-12-01 `tools/cli test --no-build --red LF_Test_StreetTaxCap`: RED PROOF OK with the first Book skipped (the tally and room assertions fail). Green with `--only`: PASS sites/street-tax-cap.
+// red-proof: observed 2026-12-01 `tools/cli test --no-build --red LF_Test_StreetTaxCap`: RED PROOF OK with the first Book skipped (the tally and room assertions fail). Green with `--only`: PASS sites/street-tax-cap. Radio tax line (TU-17, #5694): failed on the unwired Book ("the first tax of the day goes out on the gang radio"), green with NoticeTax wired.
 //! Street tax cap (#5680, D17): a carton sale inside a held village pays 10% into the holder's fund, the
 //! $1,500 cap per pole holds across the real day, a sale outside every pole (or at an unheld pole) pays
 //! nothing, two overlapping poles tax a sale once, and the next real day reopens the cap. Large ints stay
@@ -23,6 +23,7 @@ class LF_Test_StreetTaxCap : LF_Test
 		LF_OrganizationManager.Reset();
 		LF_TurfPoles.ClearState();
 		LF_StreetTax.ResetStatics();
+		LF_GangRadioTurf.ResetStatics();
 
 		LF_Organization org = LF_OrganizationManager.Create("streettax-test-founder", "Street Tax Crew");
 		ctx.NotNull(org, "a gang to hold the pole");
@@ -48,6 +49,7 @@ class LF_Test_StreetTaxCap : LF_Test
 
 		ctx.Equal(fund + CARTON / 10, org.GetFund(), "the holder's fund grew by 10% of the sale");
 		ctx.Equal(CARTON / 10, LF_StreetTax.PaidOn(POLE, day), "the day's tally holds the tax");
+		ctx.Equal(1, LF_GangRadioTurf.SentTo(org.GetId(), LF_GangRadioTurf.KIND_TAX), "the first tax of the day goes out on the gang radio");
 
 		// The cap holds across the day: a big sale fills the room, the next pays nothing.
 		int room = LF_StreetTax.DAILY_CAP - CARTON / 10;
@@ -57,6 +59,7 @@ class LF_Test_StreetTaxCap : LF_Test
 		ctx.Equal(0, LF_StreetTax.Owed(POLE, CARTON, day), "a capped pole owes nothing more today");
 		ctx.Equal(0, LF_StreetTax.Book(POLE, CARTON / 10, day), "a capped pole credits nothing more today");
 		ctx.Equal(fund + LF_StreetTax.DAILY_CAP, org.GetFund(), "the fund grew by exactly the cap");
+		ctx.Equal(1, LF_GangRadioTurf.SentTo(org.GetId(), LF_GangRadioTurf.KIND_TAX), "one radio tax line per pole per day");
 
 		// The cap is per pole: the other pole still has its own room.
 		ctx.Equal(CARTON / 10, LF_StreetTax.Owed(NEAR_POLE, CARTON, day), "another pole has its own cap");
@@ -91,12 +94,14 @@ class LF_Test_StreetTaxCap : LF_Test
 		ctx.Equal(CARTON / 10, LF_StreetTax.Owed(POLE, CARTON, day + 1), "the next real day reopens the cap");
 		ctx.Equal(0, LF_StreetTax.PaidOn(POLE, day + 1), "a new day starts at zero");
 		ctx.Equal(CARTON / 10, LF_StreetTax.Book(POLE, CARTON / 10, day + 1), "the new day credits again");
+		ctx.Equal(3, LF_GangRadioTurf.SentTo(org.GetId(), LF_GangRadioTurf.KIND_TAX), "each pole's day sends its own radio tax line");
 
 		// Large ints stay exact.
 		ctx.Equal(214748364, LF_StreetTax.Cut(int.MAX), "10% of int.MAX does not overflow");
 		ctx.Equal(LF_StreetTax.DAILY_CAP, LF_StreetTax.Owed(POLE, int.MAX, day + 2), "a huge sale owes the cap");
 
 		LF_StreetTax.ResetStatics();
+		LF_GangRadioTurf.ResetStatics();
 		LF_TurfPoles.ClearState();
 		LF_OrganizationManager.Reset();
 	}
