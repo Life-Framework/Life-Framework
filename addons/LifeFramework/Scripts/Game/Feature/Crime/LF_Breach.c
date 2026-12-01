@@ -292,9 +292,9 @@ class LF_Breach
 
 		// The reserve depot's door and vault open only in the breach phase of the run (RV-5), the vault
 		// only behind an open door. Refused before the charge is taken, so a refused arm costs nothing.
-		// The running crew arming the outer door in prep is the crew at the door (#5900): PREP -> BREACH first.
-		LF_ReserveRun.OnDoorArm(targetId, LF_OrgWarKills.OrgIdOfUid(playerUid), LF_BigJobLock.Now());
-		string reserveRefusal = LF_ReserveVault.ArmRefusal(targetId);
+		// The running crew may arm the outer door in prep: that charge brings the run to the door (#5900, below).
+		string reserveGang = LF_OrgWarKills.OrgIdOfUid(playerUid);
+		string reserveRefusal = LF_ReserveVault.ArmRefusal(targetId, reserveGang);
 		if (!reserveRefusal.IsEmpty())
 		{
 			IEntity reserveTold = suspect;
@@ -319,6 +319,9 @@ class LF_Breach
 
 		if (chargeCarrier && !TakeCharge(chargeCarrier, targetId))
 			return false;
+
+		// The charge is set: the running crew at the reserve depot's outer door moves the run PREP -> BREACH.
+		LF_ReserveRun.OnDoorArm(targetId, reserveGang, LF_BigJobLock.Now());
 
 		// Same call as ArmLockState above, so nothing took the lock in between; the run adopts it.
 		LF_HeistRun.ClaimAtArm(targetId, playerUid);

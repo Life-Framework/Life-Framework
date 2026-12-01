@@ -6,10 +6,11 @@
 //                                 asked again it is brought beside the asker, the stand-in for backing it up)
 //   addactors truckaway <m>       sets that truck m meters east: the stand-in for the drive out of the depot
 //   addactors clear               deletes every stand-in and the truck
-// spawns plain characters on the server behind the dev gate (LF_DevGate.CheckHarnessRequest). LF_ReserveJob counts a
+// spawns plain characters on the server in a LF_HARNESS build only, behind the dev gate (LF_DevGate.CheckHarnessRequest).
+// LF_ReserveJob counts a
 // stand-in robber near the starter as a crew member (as armed) and a stand-in officer in the police weight; the run
-// watches the stand-in robbers like the players. Nothing else sees them. A live server never fills this registry:
-// the only writer is the gated verb.
+// watches the stand-in robbers like the players. Nothing else sees them. A live server (no LF_HARNESS define) never
+// fills this registry, administrators included: the only writer is the verb.
 
 //------------------------------------------------------------------------------------------------
 class LF_ReserveStandIns
@@ -19,8 +20,8 @@ class LF_ReserveStandIns
 	static const ResourceName CHARACTER_PREFAB = "{9B5BB216CC7FF18E}Prefabs/Characters/Core/Character_Roleplay.et";
 	static const int MAX_PER_ASK = 8; // lf-fixed: harness guard, not a gameplay number
 	static const float RING_M = 3; // lf-fixed: how far from the asker the stand-ins stand
-	//! The getaway truck `addactors truck` sets beside the asker: the vanilla Ural transport (on the capacity ladder).
-	static const ResourceName TRUCK_PREFAB = "{A2E23CB8DDCFE82E}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_base.et";
+	//! The getaway truck `addactors truck` sets beside the asker: the civilian Ural with the "Load into the trunk" row.
+	static const ResourceName TRUCK_PREFAB = "{2B402516452EC797}Prefabs/Vehicles/Wheeled/Ural4320/LF_Ural4320_transport_CIV.et";
 	static const float TRUCK_BESIDE_M = 4; // lf-fixed: the truck's side inside the 3 m load reach
 
 	protected static ref array<EntityID> s_aCrew;
@@ -169,6 +170,13 @@ class LF_ReserveStandIns
 	{
 		if (!asker)
 			return "error no_character";
+
+		// Harness builds only: an administrator on a live server cannot fake a crew, the police or a truck.
+		if (!LF_DevGate.HarnessBuild())
+		{
+			LF_Debug.Warn(FEATURE, "addactors refused: not a LF_HARNESS build");
+			return "error not_harness_build";
+		}
 
 		if (kind == "clear")
 		{

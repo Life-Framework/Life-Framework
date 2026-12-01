@@ -67,12 +67,15 @@ class LF_ReserveRun
 	protected static vector s_vSite;
 	protected static bool s_bHasSite;
 	protected static bool s_bTicking;
+	//! Boxes of this run opened away from the depot (they count as got away).
+	protected static int s_iOpened;
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
 		StopTick();
 		s_iStartedAt = 0;
+		s_iOpened = 0;
 		s_aCrewUids = {};
 		s_aCrewStandIns = {};
 		s_aVehicles = {};
@@ -85,6 +88,7 @@ class LF_ReserveRun
 	static void OnStarted(int now)
 	{
 		s_iStartedAt = now;
+		s_iOpened = 0;
 		s_aCrewUids = {};
 		s_aCrewStandIns = {};
 		s_aVehicles = {};
@@ -105,6 +109,7 @@ class LF_ReserveRun
 	{
 		StopTick();
 		s_iStartedAt = 0;
+		s_iOpened = 0;
 		s_aCrewUids = {};
 		s_aCrewStandIns = {};
 		s_aVehicles = {};
@@ -128,10 +133,9 @@ class LF_ReserveRun
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server, from LF_Breach.Arm before the phase gate: a member of the running gang arming the outer door in
-	//! PREP brings the run to the door (AT_DOOR, PREP -> BREACH), so the same charge then arms.
-	//! \return True when the run moved on.
-	static bool OnDoorArm(string targetId, string gangId, int now)
+	//! Whether \p gangId arming \p targetId now is the running crew at the outer door in PREP: the charge may arm
+	//! (LF_ReserveVault.ArmRefusal) and, once it is set, brings the run to the door (OnDoorArm).
+	static bool CrewAtDoorInPrep(string targetId, string gangId, int now)
 	{
 		if (LF_ReserveVault.RoleOf(targetId) != LF_EReserveRole.DOOR || !LF_ReserveJob.IsAuthority())
 			return false;
@@ -139,12 +143,17 @@ class LF_ReserveRun
 		if (LF_ReserveJob.Phase(now) != LF_EReservePhase.PREP)
 			return false;
 
-		string running = LF_ReserveJob.RunningGang(now);
-		if (gangId.IsEmpty() || gangId != running)
-		{
-			LF_Debug.Info(FEATURE, string.Format("outer door %1 armed in prep by gang '%2', not the running gang; the run stays in prep", targetId, gangId));
+		return !gangId.IsEmpty() && gangId == LF_ReserveJob.RunningGang(now);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, from LF_Breach.Arm once the charge is taken and set: the running crew's charge on the outer door in
+	//! PREP brings the run to the door (AT_DOOR, PREP -> BREACH). A refused arm never gets here.
+	//! \return True when the run moved on.
+	static bool OnDoorArm(string targetId, string gangId, int now)
+	{
+		if (!CrewAtDoorInPrep(targetId, gangId, now))
 			return false;
-		}
 
 		LF_Debug.Info(FEATURE, string.Format("the crew is at the outer door %1", targetId));
 		return LF_ReserveJob.Advance(LF_EReserveEvent.AT_DOOR, now);
@@ -174,9 +183,10 @@ class LF_ReserveRun
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server, from LF_VehicleLoad after a load: a box of this run went into \p vehicle. When the pack's box
-	//! count rides in the run's vehicles, the run moves on to ESCAPE (BOXES_LOADED).
-	static void OnBoxLoaded(IEntity item, IEntity vehicle)
+	//! Server, from LF_VehicleLoad after a load: \p user put a box of this run into \p vehicle. Only the running
+	//! gang's loads count (an officer loading a recovered box is not the getaway). When the pack's box count rides
+	//! in the run's vehicles, the run moves on to ESCAPE (BOXES_LOADED).
+	static void OnBoxLoaded(IEntity item, IEntity vehicle, IEntity user)
 	{
 		if (!item || !vehicle || !LF_ReserveCashBox.IsBox(item) || !LF_ReserveJob.IsAuthority())
 			return;
@@ -187,6 +197,13 @@ class LF_ReserveRun
 		if (phase == LF_EReservePhase.NONE || LF_ReserveCashBox.RunOf(item) != day)
 		{
 			LF_Debug.Info(FEATURE, "a cash box loaded outside its run; the run is not moved");
+			return;
+		}
+
+		string loaderGang = LF_OrgWarKills.OrgIdOfUid(LF_Utils.GetPlayerUid(user));
+		if (loaderGang.IsEmpty() || loaderGang != LF_ReserveJob.RunningGang(now))
+		{
+			LF_Debug.Info(FEATURE, string.Format("a cash box loaded by gang '%1', not the running crew; the run is not moved", loaderGang));
 			return;
 		}
 
@@ -247,9 +264,9 @@ class LF_ReserveRun
 
 	//------------------------------------------------------------------------------------------------
 	//! One look at the run from the world's inputs. Ends it on a timeout or a crew all out, and lets it escape
-	//! when every loaded vehicle is past the radius. Server only; pure apart from the run itself.
+	//! in ESCAPE when no taken box is left inside the radius. A run that does not get away gives its boxes back.
 	//! \param crewMembers, crewOut, crewOffline The crew as counted now (0 members: unknown, never ends it).
-	//! \param boxesInside, boxesOutside This run's boxes in the run's vehicles, inside and past the radius.
+	//! \param boxesInside, boxesOutside This run's taken boxes inside and past the radius (opened ones past it).
 	//! \return True when the run moved on or ended.
 	static bool Step(int now, int crewMembers, int crewOut, int crewOffline, int boxesInside, int boxesOutside)
 	{
@@ -260,14 +277,14 @@ class LF_ReserveRun
 		if (LF_ReserveRunRules.TimedOut(s_iStartedAt, now, RunTimeout()))
 		{
 			LF_Debug.Info(FEATURE, string.Format("reserve run timed out after %1 s; it failed", now - s_iStartedAt));
-			return LF_ReserveJob.End(LF_EReserveOutcome.FAILED, now);
+			return EndWithoutEscape(LF_EReserveOutcome.FAILED, now);
 		}
 
 		int crewEnd = LF_ReserveRunRules.CrewEnd(crewMembers, crewOut, crewOffline);
 		if (crewEnd >= 0)
 		{
 			LF_Debug.Info(FEATURE, string.Format("reserve crew all out (%1 of %2, %3 offline)", crewOut, crewMembers, crewOffline));
-			return LF_ReserveJob.End(crewEnd, now);
+			return EndWithoutEscape(crewEnd, now);
 		}
 
 		if (phase == LF_EReservePhase.ESCAPE && LF_ReserveRunRules.Escaped(boxesInside, boxesOutside))
@@ -277,6 +294,19 @@ class LF_ReserveRun
 		}
 
 		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A run that did not get away gives its boxes back: carried, stored, offline or in a car (no log-off keeps
+	//! the money, LF_ReserveSavePayload.TakeBackRun). Then the run ends with \p outcome.
+	protected static bool EndWithoutEscape(int outcome, int now)
+	{
+		int day = LF_ReserveJob.LastRunDay();
+		if (!LF_ReserveJob.End(outcome, now))
+			return false;
+
+		LF_ReserveSavePayload.TakeBackRun(day);
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -329,13 +359,14 @@ class LF_ReserveRun
 		foreach (string uid : s_aCrewUids)
 		{
 			members++;
-			IEntity body = BodyOf(uid);
-			bool online = body != null;
+			IEntity body;
+			bool online = FindPlayer(uid, body);
 			if (!online)
 				offline++;
 
-			bool alive = online && LF_Utils.IsAliveState(body);
-			bool restrained = online && LF_Restraint.IsRestrained(body);
+			// Connected with no body is dead and waiting to respawn: out, but not gone.
+			bool alive = body && LF_Utils.IsAliveState(body);
+			bool restrained = body && LF_Restraint.IsRestrained(body);
 			if (LF_ReserveRunRules.MemberOut(online, alive, restrained, LF_Jail.IsInCustody(uid)))
 				outCount++;
 		}
@@ -357,37 +388,51 @@ class LF_ReserveRun
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Every live box of the run, wherever it is (a vehicle, a shoulder, the ground), inside or past the radius
+	//! from the door; a box opened away from the depot this run counts as past it.
 	protected static void CountBoxes(int day, out int inside, out int outside)
 	{
 		inside = 0;
-		outside = 0;
-		if (!s_bHasSite || !GetGame() || !GetGame().GetWorld())
+		outside = s_iOpened;
+		if (!s_bHasSite)
 			return;
 
 		float radius = EscapeRadius();
-		if (!s_aVehicles)
-			return;
-
-		foreach (EntityID id : s_aVehicles)
+		array<IEntity> boxes = {};
+		LF_ReserveCashBox.LiveBoxesOfRun(day, boxes);
+		foreach (IEntity box : boxes)
 		{
-			IEntity vehicle = GetGame().GetWorld().FindEntityByID(id);
-			int boxes = BoxesIn(vehicle, day);
-			if (boxes <= 0)
-				continue;
+			// A box in a storage moves with its holder: measure where the holder is.
+			IEntity holder = box.GetRootParent();
+			if (!holder)
+				holder = box;
 
-			if (vector.Distance(vehicle.GetOrigin(), s_vSite) > radius)
-				outside += boxes;
+			if (vector.Distance(holder.GetOrigin(), s_vSite) > radius)
+				outside++;
 			else
-				inside += boxes;
+				inside++;
 		}
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The live body of a player uid, null when they are not online.
-	protected static IEntity BodyOf(string uid)
+	//! LF_ReserveCashBox.Open: a box of the run of \p day was opened (only ever away from the depot).
+	static void OnBoxOpened(int day)
 	{
+		if (day == 0 || day != LF_ReserveJob.LastRunDay() || LF_ReserveJob.Phase(LF_BigJobLock.Now()) == LF_EReservePhase.NONE)
+			return;
+
+		s_iOpened++;
+		LF_Debug.Info(FEATURE, string.Format("a cash box of the live run was opened away from the depot (%1 so far)", s_iOpened));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether the player of \p uid is connected; \p body is their controlled body, null while dead and waiting
+	//! to respawn.
+	protected static bool FindPlayer(string uid, out IEntity body)
+	{
+		body = null;
 		if (uid.IsEmpty() || !GetGame() || !GetGame().GetPlayerManager())
-			return null;
+			return false;
 
 		PlayerManager players = GetGame().GetPlayerManager();
 		array<int> playerIds = {};
@@ -395,10 +440,13 @@ class LF_ReserveRun
 		foreach (int playerId : playerIds)
 		{
 			if (LF_Utils.GetPlayerUID(playerId) == uid)
-				return players.GetPlayerControlledEntity(playerId);
+			{
+				body = players.GetPlayerControlledEntity(playerId);
+				return true;
+			}
 		}
 
-		return null;
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------

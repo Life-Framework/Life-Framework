@@ -38,6 +38,7 @@ class LF_Test_ReserveRunLifecycle : LF_Test
 		LF_ReserveVault.ResetStatics();
 		LF_ReserveJobSettings.ResetStatics();
 		LF_BigJobLock.ResetStatics();
+		LF_ReserveSavePayload.ResetStatics();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -58,6 +59,9 @@ class LF_Test_ReserveRunLifecycle : LF_Test
 		ctx.False(LF_ReserveRun.OnDoorArm(DOOR, OTHER_GANG, now), "another gang at the door moves nothing");
 		ctx.False(LF_ReserveRun.OnDoorArm(DOOR, "", now), "a player in no gang moves nothing");
 		ctx.Equal(LF_EReservePhase.PREP, LF_ReserveJob.Phase(now), "still PREP");
+		ctx.EqualStr("", LF_ReserveVault.ArmRefusal(DOOR, GANG), "the running crew may set a charge on the door in prep");
+		ctx.False(LF_ReserveVault.ArmRefusal(DOOR, OTHER_GANG).IsEmpty(), "another gang may not");
+		ctx.False(LF_ReserveVault.ArmRefusal(DOOR).IsEmpty(), "nor a charge with no gang");
 		if (!RedProof())
 			LF_ReserveRun.OnDoorArm(DOOR, GANG, now);
 
@@ -84,6 +88,7 @@ class LF_Test_ReserveRunLifecycle : LF_Test
 		ctx.Equal(LF_EReservePhase.NONE, LF_ReserveJob.Phase(now + 60), "the run is over");
 		ctx.EqualStr("", LF_BigJobLock.RunningJob(now + 60), "escaped: the big-job lock is released");
 		ctx.Equal(0, LF_ReserveRun.StartedAt(), "the run's watch is cleared");
+		ctx.False(LF_ReserveSavePayload.IsCutRun(DAY), "an escaped run keeps its boxes");
 		ctx.False(LF_ReserveRun.Step(now + 61, 0, 0, 0, 0, boxes), "nothing moves a finished run");
 
 		Cleanup();

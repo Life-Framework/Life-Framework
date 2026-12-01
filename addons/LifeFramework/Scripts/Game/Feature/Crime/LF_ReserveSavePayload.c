@@ -367,6 +367,23 @@ class LF_ReserveSavePayload : LF_SavePayload
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! A run that ended in this session without escaping (failed, abandoned, timed out; #5900) gives its boxes
+	//! back like a run a restart cut off: the stored inventories lose them, the live ones are deleted, and a box
+	//! a snapshot brings back later deletes itself (IsCutRun). No announcement: the run's own end was logged.
+	//! \return The cash boxes taken back.
+	static int TakeBackRun(int runDay)
+	{
+		if (runDay == 0)
+			return 0;
+
+		s_iCutRunDay = runDay;
+		int taken = StripCashBoxes(runDay);
+		taken += LF_ReserveCashBox.VanishRun(runDay);
+		LF_Debug.Info(LF_ReserveJob.FEATURE, string.Format("reserve run of day %1 ended without escaping: %2 cash box(es) went back to the vault", runDay, taken));
+		return taken;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Removes the reserve cash boxes of the run of \p runDay from every stored inventory (snapshots and
 	//! hidden compartments). A box of another run, or one no run took, stays.
 	//! \param[in] boxRunsKnown False: the save recorded no runs, so every box goes.

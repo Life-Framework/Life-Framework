@@ -228,7 +228,7 @@ async function runReserveRun() {
 
   // 4. The run: three stand-in robbers beside the door and two stand-in officers (client 2 is the third), then the start.
   on(1, { verb: "addactors", words: ["crew", "3"] }, 15000);
-  on(1, { verb: "addactors", words: ["police", "2"] }, 15000);
+  on(1, { verb: "addactors", words: ["police", "3"] }, 15000);
   wait(2000);
   on(1, { verb: "use", className: "LF_ReserveStartAction", entityName: DOOR }, 10000);
   waitLog(/reserve run started by/, 10000);
@@ -250,12 +250,18 @@ async function runReserveRun() {
     waitLog(/VAULT_OPEN, phase CARRY/, 45000);
   }
 
-  // 7. The boxes: each hoisted two-handed from its spot and loaded into the truck brought beside the carrier.
+  // 7. The boxes: each hoisted two-handed from its spot and loaded into the truck brought beside the carrier. The drill
+  // goes back in its slot first (a box wants both hands).
+  if (/held=1/.test(String(on(1, { verb: "quickslot", words: ["drill"] }, 10000).detail))) {
+    on(1, { verb: "quickslot", words: ["drill", "press"] }, 10000);
+    wait(3000);
+  }
   for (const slot of BOX_SLOTS) {
     at(1, slot);
     on(1, { verb: "look" }, 10000);
     on(1, { verb: "use", className: "LF_ShoulderHoistAction" }, 10000);
     wait(2500);
+    at(1, DOOR); // out of the vault room: the truck is brought beside the robber at the door, clear of the walls
     on(1, { verb: "addactors", words: ["truck"] }, 15000);
     wait(2500);
     on(1, { verb: "use", className: "LF_VehicleLoadAction" }, 10000);

@@ -269,7 +269,7 @@ class LF_ReserveJob
 				}
 			}
 
-			// Harness stand-in officers (dev gate only; none on a live server).
+			// Harness stand-in officers (LF_HARNESS builds only; none on a live server).
 			LF_ReserveStandIns.PoliceRanks(ranks);
 		}
 
@@ -415,7 +415,7 @@ class LF_ReserveJob
 				crewUids.Insert(member.m_sUid);
 		}
 
-		// Harness stand-ins (dev gate only; none on a live server) count as members of the gang they joined.
+		// Harness stand-ins (LF_HARNESS builds only; none on a live server) count as members of the gang they joined.
 		array<EntityID> standIns = {};
 		if (!gangId.IsEmpty())
 			crewCount += LF_ReserveStandIns.CrewNear(gangId, starter.GetOrigin(), LF_CrewRob.JOIN_RADIUS, standIns);

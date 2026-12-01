@@ -22,6 +22,7 @@ class LF_Test_ReserveRunEnds : LF_Test
 		LF_ReserveJob.ResetStatics();
 		LF_ReserveJobSettings.ResetStatics();
 		LF_BigJobLock.ResetStatics();
+		LF_ReserveSavePayload.ResetStatics();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -69,6 +70,7 @@ class LF_Test_ReserveRunEnds : LF_Test
 
 		ctx.Equal(LF_EReservePhase.NONE, LF_ReserveJob.Phase(now + timeout), "timed out: the run is over");
 		ctx.EqualStr("", LF_BigJobLock.RunningJob(now + timeout), "timed out: the lock is released");
+		ctx.True(LF_ReserveSavePayload.IsCutRun(DAY), "timed out: the run's boxes go back to the vault");
 
 		// The crew all out: FAILED.
 		ctx.True(Start(now), "a second run starts (a fresh day and lock)");
@@ -81,6 +83,7 @@ class LF_Test_ReserveRunEnds : LF_Test
 		ctx.True(Start(now), "a third run starts");
 		ctx.True(LF_ReserveRun.Step(now + 5, 4, 4, 4, 0, 0), "all four logged off");
 		ctx.Equal(LF_EReservePhase.NONE, LF_ReserveJob.Phase(now + 5), "abandoned: the run is over");
+		ctx.True(LF_ReserveSavePayload.IsCutRun(DAY), "abandoned: the boxes go back");
 
 		Cleanup();
 	}
