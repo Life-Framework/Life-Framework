@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "place": "fishermansbay",
+  "slot": "supply-drop",
+  "probed": "2026-12-01",
+  "points": {
+    "4108,10673": 3.672,
+    "4110.2,10673.4": 3.778
+  }
+}
