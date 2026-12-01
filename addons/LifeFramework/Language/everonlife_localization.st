@@ -17089,7 +17089,7 @@ CustomStringTableItem "{44869271883D0402}" {
     CustomStringTableItem "{34AA0904B6008C29}" {
      Id "LF-Reserve_CiviliansOnly"
      Target_en_us "Only civilians can hit the reserve depot."
-     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is police or a medic."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is an officer or a medic."
     }
     CustomStringTableItem "{FB673AA46903B7EF}" {
      Id "LF-Reserve_NeedCrew"
@@ -17103,7 +17103,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{3042990608D7D6D3}" {
      Id "LF-Reserve_NeedPolice"
-     Target_en_us "Not enough police are on duty for a job this size."
+     Target_en_us "Not enough {police} are on duty for a job this size."
      Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): police weight on duty under the minimum."
     }
     CustomStringTableItem "{26B605194C28D5D3}" {
