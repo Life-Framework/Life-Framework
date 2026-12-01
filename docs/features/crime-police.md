@@ -138,6 +138,20 @@
   its own config. `GetAll`/`Apply` are RV-12's save seam; papers do not survive a restart yet. RV-9's guards read
   `LF_ReserveRota.Config().m_aShifts`. Test `LF_Test_ReserveRotaPapers`.
 
+### `LF_ReserveGuards` — `Feature/Crime/LF_ReserveGuards*.c` (#5705, 0.5.0 RV-9, D14)
+- 🔧 The depot's guards stand their posts on the shift table the rota shows. A post is a placed marker
+  (`LF_ReserveGuardPost.et`, `LF_ReserveGuardPostComponent`, a slot number 1..N); every 2 s on the server each post
+  holds its guard (`LF_Reserve_Guard.et`, a town NPC in the M70 cap, jacket and trousers) while the shift has at least
+  that many guards, and sends him off when it has fewer. The core table (`LF_ReserveGuardsConfig`): 06-14 two, 14-22
+  two, 22-06 one, in-game hours; a pack lists a whole `LF_ReserveGuardsConfig` in its overlays (section
+  `ReserveGuards`) to replace it. The change of shift is the window: for the first 15 minutes of a shift at most one
+  guard stands (`m_iHandoverMinutes`, `m_iHandoverGuards`).
+- 🔧 A guard who lies stunned (the taser, `LF_NpcStun`) for 30 s (`m_iAlarmDelaySeconds`) raises the alarm once for
+  that stun: `[LFDebug:ReserveGuards]` and the bus event `LF_OnReserveGuardAlarm` (guard key, the gang running the
+  reserve now, seconds down); RV-10's alarm answers it. A guard up before the delay raises nothing. Not yet wired:
+  the rota sheet still reads its own shift list (RV-4), and the pack header has no `ReserveGuards` overlay yet
+  (RV-11), so the core table is live. Test `LF_Test_ReserveGuardShift`.
+
 ### `LF_ReserveVault` — `Feature/Crime/LF_ReserveVault*.c` (#5701, 0.5.0 RV-5, D14)
 - 🔧 The depot's outer door (a breach target carrying `LF_ReserveVaultDoorComponent`, which registers its id) takes a
   breach charge; the inner vault (the existing `LF_BankVault.et` with `m_sSafeType "reserve_vault"`, which registers
