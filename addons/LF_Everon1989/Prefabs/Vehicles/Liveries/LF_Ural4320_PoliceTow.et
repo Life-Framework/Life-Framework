@@ -1,0 +1,13 @@
+Vehicle : "{3E9A6C1D5B7F2084}Prefabs/Vehicles/Police/LF_PoliceTowTruck.et" {
+ ID "62F324023C86C150"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Materials {
+    MaterialAssignClass "{5E2088C27CE01FFC}" {
+     SourceMaterial "Ural_Body"
+     AssignedMaterial "{8AECEA78446ED9D0}Assets/Liveries/Ural4320/LF_Ural4320_PoliceTow.emat"
+    }
+   }
+  }
+ }
+}

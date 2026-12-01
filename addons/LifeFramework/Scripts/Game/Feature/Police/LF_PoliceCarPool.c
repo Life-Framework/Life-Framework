@@ -101,19 +101,26 @@ class LF_PoliceCarPool
 		int count = LF_PoliceRanks.RankCount();
 		for (int rank = 0; rank < count; rank++)
 		{
+			array<ResourceName> atRank = {};
 			ResourceName car = LF_RankFleet.CarFor(rank);
-			if (car.IsEmpty())
-				continue;
+			if (!car.IsEmpty())
+				atRank.Insert(car);
 
-			bool seen;
-			foreach (ResourceName have : cars)
+			array<ResourceName> extras = {};
+			LF_RankFleet.ExtraCarsFor(rank, extras);
+			atRank.InsertAll(extras);
+			foreach (ResourceName candidate : atRank)
 			{
-				if (LF_Utils.SamePrefab(have, car))
-					seen = true;
-			}
+				bool seen;
+				foreach (ResourceName have : cars)
+				{
+					if (LF_Utils.SamePrefab(have, candidate))
+						seen = true;
+				}
 
-			if (!seen)
-				cars.Insert(car);
+				if (!seen)
+					cars.Insert(candidate);
+			}
 		}
 	}
 
