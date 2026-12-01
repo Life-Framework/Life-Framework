@@ -1,0 +1,13 @@
+{
+  "section": "prisonphone",
+  "class": "LF_PrisonPhoneSavePayload",
+  "version": 1,
+  "roots": "LF_PrisonPhoneRow",
+  "records": {
+    "LF_PrisonPhoneRow": {
+      "fields": [
+        "string m_sPlayerUid"
+      ]
+    }
+  }
+}

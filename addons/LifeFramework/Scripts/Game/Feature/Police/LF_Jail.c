@@ -297,6 +297,7 @@ class LF_Jail
 			freed.m_fRemaining = 0;
 			freed.m_bEscaped = false;
 			LF_Commissary.OnReleased(uid); // #5664: a jailbreak ends the sentence without Complete
+			LF_PrisonPhone.OnReleased(uid); // #5665: the next stay gets its call back
 			LF_JailSlipComponent slip = LF_JailSlip.FindFor(body, uid);
 			if (slip && slip.GetHolderUid() == uid)
 				slip.Stamp();
@@ -1425,6 +1426,7 @@ class LF_Jail
 		}
 
 		LF_Commissary.OnReleased(playerUid); // #5664: commissary tokens are only good inside
+		LF_PrisonPhone.OnReleased(playerUid); // #5665: the next stay gets its call back
 		Release(playerUid, servedToast);
 
 		LF_PlayerAccountManager accounts = LF_PlayerAccountManager.GetInstance();
