@@ -244,12 +244,24 @@ class LF_SupplyRun
 		}
 
 		IEntity vehicle = LF_FeedFromVehicle.FindVehicle(drop);
-		if (!vehicle || LF_FeedFromVehicle.IsLocked(vehicle))
+		if (!vehicle)
+		{
+			LF_Debug.Info(FEATURE, "no crate on the shoulder and no vehicle within the trunk reach of the drop spot");
 			return false;
+		}
+
+		if (LF_FeedFromVehicle.IsLocked(vehicle))
+		{
+			LF_Debug.Info(FEATURE, "the vehicle at the drop spot is locked: its trunk is closed");
+			return false;
+		}
 
 		InventoryStorageManagerComponent trunk = LF_FeedFromVehicle.StorageOf(vehicle);
 		if (!trunk || LF_InventoryUtils.GetAmount(trunk, CRATE) < 1)
+		{
+			LF_Debug.Info(FEATURE, "the vehicle at the drop spot holds no supply crate");
 			return false;
+		}
 
 		return LF_InventoryUtils.RemoveAmount(trunk, CRATE, 1) >= 1;
 	}

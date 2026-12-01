@@ -2,6 +2,9 @@
 // "the fourth sack loads", "the native storage shows 4" and "a full trunk refuses" fail. Before LF_VehicleLoad existed it did not compile.
 // #5392: 2026-11-29 `tools/cli test --no-build --red LF_Test_VehicleLoad,LF_Test_VehicleLoadPersist`: RED PROOF OK; RedProof()
 // skips pressing the wired "Load into the trunk", so "the fourth sack loads: the native storage shows 4" fails.
+// #5727: the plain LF_GoodsCrate had no ItemPhysAttributes (volume 5000 from the heavy-load base), so the trunk never took the
+// supply-run crate. Red proof 2026-12-01: `tools/cli test --no-build --no-cache --only LF_Test_VehicleLoad` with the unfixed prefab
+// fails "the plain supply-run crate is a volume 100 item" (expected 100, got 5000); with the fix it passes.
 //! Chain goods into the trunk (#5268, #5392): every sold vehicle prefab offers "Load into the trunk"; the ore
 //! sack, coal sack and crate prefabs carry their shoulder kinds. Pressing the action on a car with 3 of 4 used
 //! loads an ore sack and the native storage counts 4; the next is refused as a full trunk ("4 of 4") and stays
@@ -185,5 +188,30 @@ class LF_Test_VehicleLoad : LF_Test
 		ctx.False(LF_VehicleLoad.InReach(user, far), "fixture: the far car is out of reach");
 		ctx.Equal(LF_EVehicleLoadRefusal.TOO_FAR, LF_VehicleLoad.ServerRequest(user, LF_NetworkUtils.GetRplId(far)), "a request for a car out of reach is refused on the server");
 		ctx.Equal(0, LF_VehicleLoad.Used(far), "the far car took nothing");
+
+
+		// Every chain good is a sack-sized item (volume 100): the plain supply-run crate once had none of its own and inherited
+		// the 5000 of the heavy-load base, so no trunk had room for it (0.4.0: "load refused: the native storage did not take
+		// the load"). The pack cars are not in a core test; the volume is what the trunk's storage weighs.
+		ctx.Equal(100, VolumeOf(ORE_SACK), "the ore sack is a volume 100 item");
+		ctx.Equal(100, VolumeOf(COAL_SACK), "the coal sack is a volume 100 item");
+		ctx.Equal(100, VolumeOf(CRATE), "the plain supply-run crate is a volume 100 item, so a trunk has room for it");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected int VolumeOf(ResourceName prefab)
+	{
+		IEntity item = LF_Utils.SpawnEntityPrefab(prefab, SPOT + "0 2 -20");
+		int volume = -1;
+		InventoryItemComponent inv = InventoryItemComponent.Cast(item.FindComponent(InventoryItemComponent));
+		if (inv)
+		{
+			ItemPhysicalAttributes phys = ItemPhysicalAttributes.Cast(inv.FindAttribute(ItemPhysicalAttributes));
+			if (phys)
+				volume = Math.Round(phys.GetVolume());
+		}
+
+		SCR_EntityHelper.DeleteEntityAndChildren(item);
+		return volume;
 	}
 }
