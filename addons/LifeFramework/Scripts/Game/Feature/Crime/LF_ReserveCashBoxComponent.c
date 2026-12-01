@@ -92,7 +92,13 @@ class LF_ReserveCashBoxComponent : ScriptComponent
 			return;
 
 		m_iRunDay = day;
-		LF_Debug.Info(LF_ReserveJob.FEATURE, string.Format("cash box taken in the reserve run of day %1", day));
+		// The vault's box was held out of the world save (LF_ReserveCashBoxSlotComponent); taken in a run it is
+		// the crew's money now, so the save keeps it on the ground or in a map vehicle and a cut run takes it back.
+		bool held = LF_WorldSaveHold.IsHeld(owner);
+		if (held)
+			LF_WorldSaveHold.Release(owner);
+
+		LF_Debug.Info(LF_ReserveJob.FEATURE, string.Format("cash box taken in the reserve run of day %1 (back in the world save: %2)", day, held));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -167,6 +173,11 @@ class LF_ReserveCashBoxComponent : ScriptComponent
 		// A box restored inside a trunk after a restart has no home: it was carried out before, so it opens anywhere.
 		InventoryItemComponent item = LF_Component<InventoryItemComponent>.Find(owner);
 		if (item && item.GetParentSlot())
+			return;
+
+		// A box that has a run when the server first sees it was carried off before a restart (the world save
+		// brought it back where the crew left it): that spot is not the vault, so it opens there.
+		if (m_iRunDay != 0)
 			return;
 
 		SetHome(owner.GetOrigin());

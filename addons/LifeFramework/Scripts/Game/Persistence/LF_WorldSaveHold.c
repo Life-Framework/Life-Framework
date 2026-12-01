@@ -45,6 +45,41 @@ class LF_WorldSaveHold
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! `entity` goes back into the world save: it is no longer held before each save and the engine tracks it
+	//! again. For an entity that stops being session state (a vault cash box a crew took in a run).
+	//! \return True when the engine tracks the entity afterwards (false with no persistence system).
+	static bool Release(IEntity entity)
+	{
+		if (!entity)
+			return false;
+
+		if (s_aHeld)
+			s_aHeld.RemoveItem(entity.GetID());
+
+		PersistenceSystem system = PersistenceSystem.GetInstance();
+		if (!system)
+			return false;
+
+		if (system.IsTracked(entity))
+			return true;
+
+		if (!system.StartTracking(entity, false) || !system.IsTracked(entity))
+		{
+			LF_Debug.Error(FEATURE, string.Format("%1 could not go back into the world save: a restart would lose it", LF_Utils.GetPrefabName(entity)));
+			return false;
+		}
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True when `entity` is held this session (HoldAgain takes it out before each save).
+	static bool IsHeld(IEntity entity)
+	{
+		return entity && s_aHeld && s_aHeld.Find(entity.GetID()) >= 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return True when the engine's world save writes this entity.
 	static bool IsSaved(IEntity entity)
 	{
