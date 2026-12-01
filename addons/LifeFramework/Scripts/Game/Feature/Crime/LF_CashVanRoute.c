@@ -221,15 +221,21 @@ class LF_CashVanRouteComponent : ScriptComponent
 
 		vector transform[4];
 		stop.GetWorldTransform(transform);
+		int perfToken = LF_Perf.Begin();
 		LF_CashVanRoute.MoveVan(van, transform);
+		LF_Perf.End("Bank.vanMove", perfToken);
 		// The box goes with the van: set down at its kerb-side door from the van's new pose, on the surface there.
+		perfToken = LF_Perf.Begin();
 		door.SetOrigin(LF_Dispatch.RestingSpot(van.CoordToParent(m_vBoxOffset) + "0 0.5 0", door));
 		door.SetAngles(van.GetAngles() + Vector(0, m_fBoxYaw, 0));
+		LF_Perf.End("Bank.vanBox", perfToken);
 
 		m_iStop = next;
+		perfToken = LF_Perf.Begin();
 		LF_BankVaultComponent vault = LF_Component<LF_BankVaultComponent>.Find(door);
 		if (vault)
 			LF_Bank.Restock(vault.GetVaultId());
+		LF_Perf.End("Bank.vanRestock", perfToken);
 
 		LF_Debug.Info("Bank", string.Format("cash van moved to stop %1 of %2 and restocked", next, routeId));
 	}
