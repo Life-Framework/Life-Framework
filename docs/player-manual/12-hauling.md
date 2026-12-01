@@ -21,8 +21,9 @@ A **crate** carries what a workshop makes:
 a furnace drops beside it go straight in. You must stand at the workshop.
 
 **Selling and processing.** A buyer pays for a sack or crate exactly what its pieces are worth at that counter, and a
-workshop takes it as its pieces. If you sell only part of one, or a workshop needs only some of the pieces, it opens and
-the rest go in your pockets. When your pockets have no room for the rest, it stays closed, nothing falls on the ground,
+workshop takes it as its pieces. Look at the buyer with the load on you and scroll: besides **Sell the whole crate** there
+are **Sell 1 plank from the crate** and **Sell half the crate (4 of 8)**, each with its price. If you sell only part of one,
+or a workshop needs only some of the pieces, it opens and the rest go in your pockets. When your pockets have no room for the rest, it stays closed, nothing falls on the ground,
 and the game tells you to make room first.
 
 ## On foot

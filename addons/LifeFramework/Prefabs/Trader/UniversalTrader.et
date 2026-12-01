@@ -151,6 +151,24 @@ GenericEntity {
      }
      m_iRow 4
     }
+    LF_SellPartialAction "{9868802AA4FC126F}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{0990B9C51F9CD18C}" {
+      Name "#LF-SellPartial_RowName"
+     }
+     m_iMode 0
+    }
+    LF_SellPartialAction "{03B19AE6F3390202}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{7313A3A8496C1BCC}" {
+      Name "#LF-SellPartial_RowName"
+     }
+     m_iMode 1
+    }
     LF_TraderSellAction "{00FB42C07EF83517}" {
      ParentContextList {
       "default"
