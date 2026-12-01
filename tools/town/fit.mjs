@@ -548,8 +548,9 @@ export function planFit(opts, ctx = {}) {
         else warnings.push(`row ${r.id}: ${c.component} names the blocks ${c.blocks.join(", ")} but the kit's source holds no matching component; they were not written (re-extract the kit)`);
       }
       // `{slot}` in a set value is this slot's id: a kit shared by slots that each need their own value (the prison-break
-      // extraction marker's place id is the slot id, the one the pack's conf lists).
-      const set = Object.fromEntries(Object.entries(c.set ?? {}).map(([k, v]) => [k, typeof v === "string" ? v.split("{slot}").join(slotId) : v]));
+      // extraction marker's place id is the slot id, the one the pack's conf lists). `{place}` is the place id the same way
+      // (the supply-drop pallet's id is `<place>_<slot>`: one kit for lighthouse, highstone, fishermansbay, outpost-north).
+      const set = Object.fromEntries(Object.entries(c.set ?? {}).map(([k, v]) => [k, typeof v === "string" ? v.split("{slot}").join(slotId).split("{place}").join(place) : v]));
       comps.push({ cls: c.component, guid, set, blocks });
     }
     return { id: r.id, cls: src.class && /^\w+$/.test(src.class) ? src.class : "GenericEntity", name: `Fit_${ident(place)}_${ident(slotId)}_${ident(r.id)}`, ref: r.prefab, comps, coords: r.coords, yaw: r.yaw, pitch: Number(src.pitch) || 0, roll: Number(src.roll) || 0, scale: Number(src.scale) > 0 ? Number(src.scale) : 1 };

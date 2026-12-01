@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EF8938EDEA18A1E2}Assets/Props/Crime/ArmoredCashBox/Data/ACB_Brass.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+ }
+}

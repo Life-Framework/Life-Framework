@@ -34,6 +34,8 @@ Station cars are not owned: they are back at the station after a restart.
 
 **Car pool board.** On duty, press **F** at the car pool board and pick your rank's car ("Take the Cadet car": a white S105; "Take the Patrol car": the white UAZ469 with POLICE on the doors, Patrol and up). It stands in the bay in front of the board, unlocked for officers on duty. Taking another car sends your last one back, unless someone is sitting in it. A car above your rank is grayed out with the rank it needs.
 
+**Tow truck.** The board also has the police tow truck (from Cadet). Park it beside a civilian car and use **Hook car** on the truck: it hooks the nearest player car within 15 m, and the toast shows its plate. Drive the truck into the impound lot and the car is towed there; its owner pays the tow fee at the impound desk. Police cars, a car someone sits in, a car reported stolen and a car not owned by a player cannot be hooked, and the truck hooks nothing while it stands in the impound lot. Hooked the wrong car? Use **Unhook car**. If the owner drives the hooked car away before you reach the lot, the hook lets go.
+
 ## Stop, cuff, search, arrest
 
 An arrest is five steps: **cuff**, **escort**, **put in vehicle**, drive to the station, **book into jail** at the cell.
