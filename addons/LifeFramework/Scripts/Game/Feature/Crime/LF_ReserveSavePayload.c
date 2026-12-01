@@ -56,6 +56,14 @@ class LF_ReserveSavePayload : LF_SavePayload
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! After the order-0 sections: stripping a box changes a snapshot's item count, and sections such as
+	//! "toolcondition" match their rows to the snapshot by that count.
+	override int Order()
+	{
+		return 1;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void WriteSection(notnull SaveContext context)
 	{
 		array<ref LF_ReserveRotaRow> rotas = ExportRotas();
@@ -159,6 +167,8 @@ class LF_ReserveSavePayload : LF_SavePayload
 			cutPhase = run.m_iRunPhase;
 		}
 
+		// A re-apply onto a live session never rolls back a day used since the save.
+		lastDay = LF_Utils.MaxInt(lastDay, LF_ReserveJob.LastRunDay());
 		LF_ReserveJob.ApplyLastRunDay(lastDay);
 		LF_Debug.Info("Persistence", string.Format("applied %1 reserve rota(s), last run day %2", applied, lastDay));
 		if (!cutGang.IsEmpty())
@@ -178,12 +188,14 @@ class LF_ReserveSavePayload : LF_SavePayload
 			return 0;
 		}
 
+		// Already resolved by an earlier load of this save: the boxes went then; a second strip could
+		// take boxes the session moved into storage since.
+		if (s_sRestartFailedGang == gangId)
+			return 0;
+
 		int stripped = StripCashBoxes();
 		string phaseName = typename.EnumToString(LF_EReservePhase, phase);
 		LF_Debug.Warn(LF_ReserveJob.FEATURE, string.Format("reserve run of gang %1 was cut off by a restart in phase %2; it ended FAILED, %3 cash box(es) went back to the vault, the big-job lock is free", gangId, phaseName, stripped));
-		if (s_sRestartFailedGang == gangId)
-			return stripped;
-
 		s_sRestartFailedGang = gangId;
 		ScheduleAnnounce();
 		return stripped;

@@ -151,7 +151,6 @@ class LF_Test_ReserveRestart : LF_Test
 		LF_ReserveRota.ResetStatics();
 		LF_BigJobLock.ResetStatics();
 		LF_ReserveSavePayload.ResetStatics();
-		LF_ReserveRota.Install();
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -132,8 +132,10 @@
   owned-car cargo, lockers, stashes), so the boxes come back only in the vault. The big-job lock is free (the
   `bigjob` section restores the running job as its full cooldown), the end logs `[LFDebug:Reserve]`, and 90 s after
   the boot everyone online gets `#LF-Reserve_RestartFailed`. `LF_ReserveSavePayload.RestartFailedGang()` names the
-  gang for the Courier (RV-13). A save from before the section loads with no papers and a free day. Not covered: a
-  hidden compartment (`vehiclecache`) or a truck bed (`cargobed`). Test `LF_Test_ReserveRestart`.
+  gang for the Courier (RV-13). A save from before the section loads with no papers and a free day. The section loads
+  after the order-0 sections (`Order()` 1). Not covered yet: a box in an unowned vehicle the engine world save keeps,
+  or in a hidden compartment (`vehiclecache`); and the strip takes any unopened box, an earlier run's included (a box
+  carries no run identity). Test `LF_Test_ReserveRestart`.
 
 ### `LF_ReserveAlarm` — `Feature/Crime/LF_ReserveAlarm.c` (#5706, 0.5.0 RV-10, D14)
 - 🔧 When the outer door opens in the BREACH phase (`LF_ReserveVault.OnOpened`), the depot alarm is raised once for the
