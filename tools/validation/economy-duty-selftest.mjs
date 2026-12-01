@@ -35,7 +35,7 @@ const lawBook = [
   { id: "#LF-Ticket_OffenceNoFine", fine: 0 },
 ];
 const duty = {
-  police: { ranks: [{ id: "patrol", perHour: 350 }, { id: "lieutenant", perHour: 460 }] },
+  police: { ranks: [{ id: "patrol", perHour: 350 }, { id: "lieutenant", perHour: 500 }] },
   medic: { ranks: [{ id: "orderly", perHour: 480 }] },
 };
 const s = dutySection({ duty, bonuses, lawBook });
@@ -45,12 +45,12 @@ expect(s.fines?.length === 2, `a $0 row is not a fine: two fines (got ${s.fines?
 expect(s.fines?.[0]?.minutes === 9.4 && s.fines?.[1]?.minutes === 75, `fine minutes are 9.4 and 75 (got ${s.fines?.map((f) => f.minutes).join(", ")})`);
 expect(lines.includes("SpeedingMinor $75 = 9.4 min") && lines.includes("HitAndRun $600 = 75 min"), "the duty section prints each fine as minutes");
 
-// 2. The bonus rows and the flag: lieutenant $460 + $70 = $530 passes $520; patrol $350 + $100 = $450 and orderly $480 + $40 = $520 do not.
+// 2. The bonus rows and the flag: lieutenant $500 + $25 = $525 passes $520; patrol $350 + $100 = $450 and orderly $480 + $40 = $520 do not.
 expect(s.bonuses?.length === 5 && s.bonuses.find((b) => b.kind === "CALL_RESOLVED")?.amount === 15, "five outcome bonuses, call resolved $15");
 expect(lines.includes("call resolved $15"), "the duty section prints the call-resolved bonus");
 const flagged = (s.flags ?? []).filter((f) => f.kind === "duty-bonus").map((f) => f.id);
 expect(flagged.length === 1 && flagged[0] === "duty-bonus:police:lieutenant", `only the lieutenant flag (got ${flagged.join(", ") || "none"})`);
-expect(lines.includes("police lieutenant $460/h shift, bonus cap $70, most $530/h"), "the lieutenant duty line prints with its full bonus");
+expect(lines.includes("police lieutenant $500/h shift, bonus cap $25, most $525/h"), "the lieutenant duty line prints with its full bonus");
 expect(lines.includes("OVER THE $520 MID-TIER FLOOR"), "the lieutenant line says it is over the mid-tier floor");
 expect(!lines.includes("police patrol $350/h shift, bonus cap $100, most $450/h  OVER"), "the patrol line is not flagged");
 
@@ -77,16 +77,16 @@ expect(lifted.flags.some((f) => f.id === "duty-band:police:patrol") && !lifted.f
 expect(lifted.lines.join("\n").includes("ABOVE THE $450 BAND"), "the lifted line says it is above the band");
 const under = band({ police: { ranks: [{ id: "patrol", perHour: 340 }] } }, { police: { patrol: 100 } });
 expect(under.flags.some((f) => f.id === "duty-band:police:patrol"), "a $340 shift is under the $350 band floor and flagged");
-// The shipped ladder: every shift in the band; the ranks whose full cap passes $450 are named, none passes the $520 ceiling.
-const shipped = dutySection({ duty: { police: { ranks: [{ id: "patrol", perHour: 350 }, { id: "senior", perHour: 375 }, { id: "senior_patrol", perHour: 400 }, { id: "sergeant", perHour: 425 }, { id: "lieutenant", perHour: 450 }] } }, bonuses: police5 });
+// The shipped ladder: every shift in the band and every rank's full-cap hour at most $450 (#5735 follow-up, D17), so no duty-band flag.
+const shipped = dutySection({ duty: { police: { ranks: [{ id: "patrol", perHour: 350 }, { id: "senior", perHour: 375 }, { id: "senior_patrol", perHour: 400 }, { id: "sergeant", perHour: 410 }, { id: "lieutenant", perHour: 425 }] } }, bonuses: police5 });
 expect(shipped.ranks.every((r) => r.shift >= 350 && r.shift <= 450) && shipped.ranks.every((r) => !r.over), "the shipped police shifts sit in $350 to $450 and no full-bonus hour passes $520");
-expect(shipped.flags.map((f) => f.id).join(",") === "duty-band:police:senior,duty-band:police:senior_patrol,duty-band:police:sergeant,duty-band:police:lieutenant", `senior to lieutenant are named above the band (got ${shipped.flags.map((f) => f.id).join(",")})`);
+expect(shipped.flags.length === 0 && shipped.ranks.every((r) => r.most <= 450 && r.cap >= 25), `every shipped police full-cap hour is at most $450 with a bonus of at least $25 (got ${shipped.ranks.map((r) => r.shift + "+" + r.cap).join(", ")}; flags ${shipped.flags.map((f) => f.id).join(",") || "none"})`);
 
 // 3. The real configs read: the shipped bonus amounts and the pack law book (every fine a positive minute count).
 const real = readBonusTable(root);
 expect(real.some((b) => b.kind === "CALL_RESOLVED" && b.amount === 15) && real.some((b) => b.kind === "PATIENT_DELIVERED" && b.amount === 15), `the shipped bonus table reads $15 for call resolved and patient delivered (got ${JSON.stringify(real)})`);
 expect(real.find((b) => b.kind === "PRISON_TRANSFER")?.amount === 25 && real.find((b) => b.kind === "TURF_TAKEDOWN")?.amount === 100 && real.find((b) => b.kind === "POLICE_TOW")?.amount === 50, "the shipped bonus table reads transport $25, take-down $100 and tow $50");
-expect(real.filter((b) => b.role === "police").every((b) => b.amount <= 100) && !real.some((b) => b.role === "?"), "every shipped police bonus fits the lowest cap ($100) and has a role");
+expect(real.filter((b) => b.role === "police").every((b) => b.amount <= 100) && !real.some((b) => b.role === "?"), "every shipped police bonus fits the cadet cap ($100) and has a role");
 const law = readLawBook(root);
 expect(law.length > 20 && law.every((f) => f.fine > 0 && minutesOf(f.fine, FINE_RATE_PER_HOUR) > 0), `the pack law book reads every fine as minutes (got ${law.length} rows)`);
 

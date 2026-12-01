@@ -1,3 +1,4 @@
+// red-proof (2026-12-01, police cap trim): with PoliceCap still {100, 100, 100, 95, 70} this test failed on the lieutenant $25 cap rows; green with {100, 75, 50, 40, 25}.
 // red-proof: 2026-11-23 `tools\cli test --no-build --red LF_Test_DutyBonusCap` (skipping the cadet award loop) printed
 // RED PROOF OK: "both hours wait for clock-out (expected 115, got 35)"; green with the hook off.
 
@@ -26,9 +27,11 @@ class LF_Test_DutyBonusCap : LF_Test
 		ctx.Equal(10, LF_DutyBonus.AmountFor(LF_DutyBonusKind.REVIVE), "a revive is $10");
 		ctx.Equal(15, LF_DutyBonus.AmountFor(LF_DutyBonusKind.PATIENT_DELIVERED), "a delivered patient is $15");
 		ctx.Equal(100, LF_DutyBonus.PoliceCap(0), "a cadet's cap is $100");
-		ctx.Equal(95, LF_DutyBonus.PoliceCap(3), "a sergeant's cap is $95");
-		ctx.Equal(70, LF_DutyBonus.PoliceCap(4), "a lieutenant's cap is $70");
-		ctx.Equal(70, LF_DutyBonus.PoliceCap(9), "a rank past the table keeps the last cap");
+		ctx.Equal(40, LF_DutyBonus.PoliceCap(3), "a sergeant's cap is $40");
+		ctx.Equal(75, LF_DutyBonus.PoliceCap(1), "a patrol officer's cap is $75");
+		ctx.Equal(50, LF_DutyBonus.PoliceCap(2), "a senior patrol officer's cap is $50");
+		ctx.Equal(25, LF_DutyBonus.PoliceCap(4), "a lieutenant's cap is $25");
+		ctx.Equal(25, LF_DutyBonus.PoliceCap(9), "a rank past the table keeps the last cap");
 		ctx.Equal(40, LF_MedicDutyBonus.Cap(0), "an orderly's cap is $40");
 		ctx.Equal(50, LF_MedicDutyBonus.Cap(1), "an EMT's cap is $50");
 		ctx.Equal(40, LF_MedicDutyBonus.Cap(3), "a doctor's cap is $40");
@@ -60,13 +63,13 @@ class LF_Test_DutyBonusCap : LF_Test
 		ctx.Equal(15, LF_DutyBonus.AwardAt(cadet, LF_DutyBonusKind.CALL_RESOLVED, 10000 + 3600), "the next hour earns again");
 		ctx.Equal(115, LF_DutyBonus.Pending(cadet), "both hours wait for clock-out");
 
-		// A lieutenant stops at $70.
+		// A lieutenant stops at $25.
 		LF_PlayerAccount lieutenant = OnDuty("duty-bonus-lieutenant", LF_Faction.POLICE, 4);
 		int lieutenantEarned = 0;
 		for (int j = 0; j < 4; j++)
 			lieutenantEarned += LF_DutyBonus.AwardAt(lieutenant, LF_DutyBonusKind.STOLEN_CAR, 20000 + j);
 
-		ctx.Equal(70, lieutenantEarned, "four stolen cars stop at the lieutenant's $70 cap");
+		ctx.Equal(25, lieutenantEarned, "four stolen cars stop at the lieutenant's $25 cap");
 
 		// Clock-out takes the bonus once.
 		ctx.Equal(115, LF_DutyPay.TakeBonus(cadet), "clock-out pays the whole pending bonus");
