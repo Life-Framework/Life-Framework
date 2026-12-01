@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{B5F8EF98FFFA1FAB}Configs/Sites/LF_TurfPoles_Everon1989.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

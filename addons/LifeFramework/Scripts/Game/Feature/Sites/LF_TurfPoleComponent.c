@@ -39,8 +39,14 @@ class LF_TurfPoleComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The pole's radius: the pack's pole table row for this id (LF_SitesConfig rule keyed by the
+	//! pole id) when it has one, else the prop's attribute.
 	float GetRadius()
 	{
+		LF_SiteSettings settings = LF_SitesConfig.For(m_sPoleId);
+		if (settings.m_bConfigured)
+			return settings.m_iRadius;
+
 		return m_fRadius;
 	}
 }
