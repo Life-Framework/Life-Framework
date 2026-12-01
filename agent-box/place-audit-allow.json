@@ -435,6 +435,11 @@
       "match": "^Fit_farmcompound_compound_garage_bench ",
       "kind": "size",
       "why": "The garage bench is the vanilla Workbench_01 (2.6 m long), not a street bench: the audit reads 'bench' from the entity name. It stands against the shed's back wall in the farm compound contact sheet (garage_bench shot, #5307)."
+    },
+    {
+      "match": "^Grid_slice_rv_14_RackA ",
+      "kind": "floating",
+      "why": "The depot's cash-box rack (RV-14, #5710) stands on the vault room's own floor, 0.478 m over the terrain; the floor is part of the LF_BankVault_Room mesh, so the trace down for a prop over 1.5 m reads terrain (same as the bank vault bag above). Its contact gap against that floor measures 0.05 mm (cgap) and the four boxes each rest on a board of the rack (cgap 0)."
     }
   ]
 }
