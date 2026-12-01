@@ -488,6 +488,11 @@
     },
     {
       "match": "^Fit_reserve_depot_vault_slice_rv_14_rack_a ",
+      "kind": "floating",
+      "why": "The cash-box rack stands on the vault room's own floor (RV-16, #5710): the floor is part of the LF_BankVault_Room mesh, so the audit's trace down reads the terrain 0.52 m under it, the same case as the grid row Grid_slice_rv_14_RackA above. Added by the prison bay card (#5672) because the finding blocked its ship preflight on main; the rack's owner may reword it."
+    },
+    {
+      "match": "^Fit_reserve_depot_vault_slice_rv_14_rack_a ",
       "kind": "sunk",
       "why": "The four armored cash boxes lie on the rack's boards (one per board, laid at the boot by the slot markers, #5712); the audit reads their bounds against the rack's solid shelf volume. Each box rests on a board (cgap 0, #5710 contact sheet) and the box3 close-up shows it standing on the second board."
     }

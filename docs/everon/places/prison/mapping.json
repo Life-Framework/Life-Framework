@@ -54,6 +54,14 @@
         }
       ]
     },
+    "bay": {
+      "building": "b75",
+      "score": 0.8,
+      "why": [
+        "Transport van bay (D6, #5803): Workshop_01_Garage, 8 x 6 m, 1 floor, 3 doors, on the west side of the yard inside the wall (wall survey), 82 m from the prison zone marker, so a van stopped on its apron is inside the 100 m circle where the transfer run completes",
+        "The garage stays vanilla; the kit marks the stop line with cones and adds one self-lit street lamp. Road r02 enters the compound at the west gate 25 m north-west of it"
+      ]
+    },
     "visit": {
       "building": "b14",
       "score": 0.7,

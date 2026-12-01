@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kit": "prison-bay",
+  "system": "jail",
+  "source": {
+    "file": "tools/town/kits/prison-bay.json",
+    "origin": "Workshop_01_Garage",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{5F00FD9BDAD8C1A5}Prefabs/Structures/Industrial/Houses/Workshop_01/Workshop_01_Garage.et"
+  },
+  "anchoring": {
+    "floorY": 0.2,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.2
+      }
+    ],
+    "footprint": {
+      "source": "catalog",
+      "min": [
+        -4.15,
+        -2.9
+      ],
+      "max": [
+        4.15,
+        2.9
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The transfer van bay (D6, #5803): b75 Workshop_01_Garage (8 x 6 m, three doors) on the west side of the compound yard, 82 m from the prison zone marker, so a van that stops on its apron stands inside the 100 m circle where the transfer run completes (LF_PrisonTransfer ends when the seated prisoner is inside the prison place). Frame: the garage's own origin; its doors (dossier b75) are on the +x end, so the apron is the asphalt beyond local x 4.15. The bay is four traffic cones marking a van-wide stop 7 to 12 m off the doors (the van lane runs along local x, 4.6 m between the cone lines) and one street lamp that lights itself at dusk. Nothing stands in the lane; the garage itself stays vanilla. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "prison-bay-cone-a",
+      "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        7,
+        0,
+        -2.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "prison-bay-cone-b",
+      "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        7,
+        0,
+        2.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "prison-bay-cone-c",
+      "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.2,
+        0,
+        -2.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "prison-bay-cone-d",
+      "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.2,
+        0,
+        2.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "prison-bay-lamp",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        8.6,
+        0,
+        4.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}
