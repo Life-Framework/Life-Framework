@@ -32,6 +32,9 @@ const POOL = "Fit_saint_philippe_police_cars_board"; // town-layout-ok: the car 
 const HANGAR = process.env.HANGAR_PAD ?? "Fit_airfield_apron_airfield_apron_hangar_pad";
 const TRUCK = "veh_PoliceTow"; // part of the prefab path Prefabs/Vehicles/Liveries/LF_Ural4320_PoliceTow.et
 const CALL_BUDGET_MS = 9 * 60 * 1000;
+const HOOK_REACH_M = 12; // inside LF_PoliceTow.HOOK_METRES (15), the truck's origin to the car's
+const LEG_BUDGET_MS = 6 * 60 * 1000; // real time one drive attempt gets
+const LEG_TRIES = 3;
 
 // Pure: how many lines of the log carry `[LFDebug:<feature>]` and every phrase.
 export function lines(log, feature, ...phrases) {
@@ -71,6 +74,7 @@ function selftest() {
 
 async function run(args) {
   if (args.includes("--selftest")) return selftest();
+  const skipCall = args.includes("--skip-call");
   const h = await import("../harness.mjs");
   const dir = sessionDir();
   const on = (n, spec, timeout) => {
@@ -107,6 +111,34 @@ async function run(args) {
       wait(10000);
       owner({ verb: "state" });
     }
+  };
+
+  // One drive leg of the officer's truck, driven as a player does (input mode, the default) and given the time a loaded
+  // session needs: a game second runs slower than a real one with two clients and the server on one box (2026-12-01: 60 s
+  // of drive in the 160 s the old poll gave it, then `vehicle stop` cut a truck that was still making headway, #5932).
+  // `done()` is polled between state reads. A drive that ends or stalls for the budget is asked again from where the truck
+  // stands (a fresh `drive road` re-plans the way out of a corner). Returns whether `done()` held.
+  const driveLeg = (label, goal, done) => {
+    for (let attempt = 1; attempt <= LEG_TRIES; attempt++) {
+      const started = officer({ verb: "drive", words: ["road", `${goal[0]},${goal[1]}`, "speed=30", "timeout=300", "tol=8"] });
+      if (started.status !== "ok") {
+        wait(3000);
+        continue;
+      }
+      const t0 = Date.now();
+      let ended = false;
+      while (!ended && Date.now() - t0 < LEG_BUDGET_MS) {
+        wait(3000);
+        if (done()) break;
+        const d = kv(officer({ verb: "vehicle", words: ["state"] }).detail).drive ?? "";
+        ended = !/^(driving|braking|stop|backing|routing)$/.test(d);
+      }
+      const end = ended ? officer({ verb: "drive", words: ["wait"] }, 30000) : null;
+      if (done()) return true;
+      console.log(`leg ${label}: attempt ${attempt} of ${LEG_TRIES} ended ${ended ? "early" : "over budget"}: ${String(end?.detail ?? "still driving").slice(0, 300)}`);
+      if (!ended) officer({ verb: "vehicle", words: ["stop"] });
+    }
+    return false;
   };
 
   arrive(on, OFFICER, wait);
@@ -165,17 +197,21 @@ async function run(args) {
   const duty = state(OFFICER);
   step("2 the officer is on duty", String(duty.duty) === "1", `duty=${duty.duty} faction=${duty.faction}`);
 
-  const callLine = awaitLog("TowCalls", ["tow call #"], callsBefore, CALL_BUDGET_MS);
-  step("2b dispatch posts a TOW call for the standing car", !!callLine, callLine.trim());
-  if (!callLine) return finish(results, "tow-and-impound");
-  const vehicleId = /for (\S+) at/.exec(callLine)?.[1] ?? "";
+  // --skip-call (a dev loop on the drive legs only): no 6-minute wait, the hook finds the car by distance.
+  let vehicleId = "";
+  if (!skipCall) {
+    const callLine = awaitLog("TowCalls", ["tow call #"], callsBefore, CALL_BUDGET_MS);
+    step("2b dispatch posts a TOW call for the standing car", !!callLine, callLine.trim());
+    if (!callLine) return finish(results, "tow-and-impound");
+    vehicleId = /for (\S+) at/.exec(callLine)?.[1] ?? "";
 
-  // 3. The officer takes the call at the board (the board hangs over the duty desk spot).
-  officer({ verb: "stand", entityName: DESK });
-  wait(2500);
-  officer({ verb: "use", className: "LF_PoliceCallBoardAction", entityName: BOARD }, 10000);
-  wait(2000);
-  step("3 the officer takes the tow call", lines(log().slice(mark), "PoliceCalls", "taken by").length > 0);
+    // 3. The officer takes the call at the board (the board hangs over the duty desk spot).
+    officer({ verb: "stand", entityName: DESK });
+    wait(2500);
+    officer({ verb: "use", className: "LF_PoliceCallBoardAction", entityName: BOARD }, 10000);
+    wait(2000);
+    step("3 the officer takes the tow call", lines(log().slice(mark), "PoliceCalls", "taken by").length > 0);
+  }
 
   // 4. The tow truck from the pool (slot 1 of the Cadet's board: the S105, the tow truck, the UAZ469).
   officer({ verb: "stand", entityName: POOL });
@@ -187,14 +223,12 @@ async function run(args) {
   step("4 the officer draws the police tow truck and sits in it", drawn.status === "ok" && truckSeat.status === "ok", `${drawn.status} ${drawn.detail} / ${truckSeat.status} ${truckSeat.detail}`);
 
   // 5. Drive to the car, hook it.
-  const toCar = officer({ verb: "drive", words: ["road", `${carAt[0]},${carAt[2]}`, "speed=30", "timeout=150", "tol=8"] });
-  for (let i = 0; i < 80 && toCar.status === "ok"; i++) {
-    wait(2000);
-    const d = kv(officer({ verb: "vehicle", words: ["state"] }).detail).drive ?? "";
-    if (!/^(driving|braking|stop|backing|routing)$/.test(d)) break;
-  }
-  officer({ verb: "drive", words: ["wait"] }, 30000);
+  const reachedCar = driveLeg("to the car", [carAt[0], carAt[2]], () => {
+    const here = posOf(officer({ verb: "vehicle", words: ["state"] }).detail);
+    return !!here && flat(here, carAt) <= HOOK_REACH_M;
+  });
   officer({ verb: "vehicle", words: ["stop"] });
+  step("5a the truck reaches the car", reachedCar, `within ${HOOK_REACH_M} m of ${carAt}`);
   let hook = officer({ verb: "use", className: "LF_PoliceTowHookAction" }, 10000);
   if (hook.status !== "ok") {
     officer({ verb: "vehicle", words: ["exit", "force"] }, 10000);
@@ -208,13 +242,8 @@ async function run(args) {
 
   // 6. Drive the truck to the impound lot: the car leaves the street as TOWED, the officer is booked $50.
   officer({ verb: "vehicle", words: ["enter", "driver", TRUCK, "r=30"] }, 15000);
-  const toLot = officer({ verb: "drive", words: ["road", IMPOUND_PAD.join(","), "speed=30", "timeout=150", "tol=8"] });
-  for (let i = 0; i < 80 && toLot.status === "ok"; i++) {
-    wait(2000);
-    const d = kv(officer({ verb: "vehicle", words: ["state"] }).detail).drive ?? "";
-    if (!/^(driving|braking|stop|backing|routing)$/.test(d)) break;
-  }
-  officer({ verb: "drive", words: ["wait"] }, 30000);
+  // The drop fires inside 40 m of the desk (a 2 s server tick), so the leg is done when the `dropped` line is in the log.
+  driveLeg("to the impound lot", IMPOUND_PAD, () => lines(log().slice(mark), "PoliceTow", "dropped", vehicleId).length > 0);
   wait(4000);
   const dropped = lines(log().slice(mark), "PoliceTow", "dropped", vehicleId);
   step("6 the truck drops the car at the impound lot", dropped.length > 0, dropped[0]?.trim() ?? "no 'dropped ... at the impound lot' line");
