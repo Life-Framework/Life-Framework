@@ -123,11 +123,15 @@ class LF_TurfSavePayload : LF_SavePayload
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! A save from before the section: no gang holds a pole.
+	//! A save from before the section implies no held pole, which is what a fresh boot already has.
+	//! The live holders are left alone: a pre-section save re-applied to a running session must not
+	//! unhold its poles (it wiped the `wt e2e` crew's restored pole before the restart check).
 	override void OnAbsent()
 	{
-		array<ref LF_TurfPoleRow> none = {};
-		ApplyAll(none, false);
-		LF_Debug.Info(LF_TurfPoles.FEATURE, "save has no turf poles; every pole starts unheld");
+		array<string> poleIds = {};
+		array<string> orgIds = {};
+		array<int> holdSeconds = {};
+		LF_TurfPoles.Holders(poleIds, orgIds, holdSeconds);
+		LF_Debug.Info(LF_TurfPoles.FEATURE, string.Format("save has no turf poles; %1 live holder(s) kept, a fresh boot holds none", poleIds.Count()));
 	}
 }
