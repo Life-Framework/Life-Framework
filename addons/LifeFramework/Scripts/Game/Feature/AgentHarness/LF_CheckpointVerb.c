@@ -18,7 +18,7 @@
 class LF_Checkpoint
 {
 	static const string FEATURE = "Checkpoint";
-	static const int MAX_HOUR = 25; // lf-fixed: the 0.4.0 arc runs to hour 25; a file exists for the hours the playtest rounds start from (agent-box/checkpoints)
+	static const int MAX_HOUR = 35; // lf-fixed: the 0.5.0 arc runs to hour 40 and rounds start at 25, 30 and 35; a file exists for the hours the playtest rounds start from (agent-box/checkpoints)
 	static const string REASON = "checkpoint";
 	static const string TRUCK_LICENCE = "TRUCK_LICENCE";
 
@@ -576,20 +576,15 @@ class LF_Checkpoint
 		ResourceName prefab = CatalogPrefab(wanted.Trim());
 		if (prefab.IsEmpty())
 		{
-			LF_Debug.Error(FEATURE, string.Format("checkpoint vehicle: '%1' is not a vehicle name (S105, UAZ469, UAZ452, S1203)", wanted));
+			LF_Debug.Error(FEATURE, string.Format("checkpoint vehicle: '%1' is not a vehicle name (S105, UAZ469, UAZ452, S1203, UH1H)", wanted));
 			return 1;
 		}
 
-		foreach (LF_VehicleRecord parked : LF_VehicleOwnership.StoredFor(uid))
+		// The hangar's helicopter counts as parked too (the town garage list leaves it out).
+		foreach (LF_VehicleRecord parked : LF_VehicleOwnership.StoredFor(uid, true))
 		{
 			if (parked && LF_Utils.SamePrefab(parked.m_sPrefab, prefab))
 				return 0;
-		}
-
-		if (LF_GarageSlots.UsedBy(uid) >= LF_GarageSlots.CapOf(uid))
-		{
-			LF_Debug.Error(FEATURE, string.Format("checkpoint vehicle: %1 has no free garage slot for %2", uid, wanted));
-			return 1;
 		}
 
 		string shopId;
@@ -603,7 +598,26 @@ class LF_Checkpoint
 		}
 		else
 		{
-			LF_Debug.Warn(FEATURE, string.Format("checkpoint vehicle: no lot in this world offers %1; parked by prefab alone", wanted));
+			// The hangar's helicopter has no lot in a world with no hangar pad (DebugWorld): the config row still names it.
+			LF_VehicleOffer hangarOffer = LF_HangarPad.OfferFor(LF_HangarPad.DEFAULT_LOT_ID);
+			if (hangarOffer && LF_Utils.SamePrefab(hangarOffer.GetPrefab(), prefab))
+			{
+				offer = hangarOffer;
+				shopId = LF_HangarPad.DEFAULT_LOT_ID;
+				spawnPrefab = offer.GetSpawnPrefab();
+				nameKey = offer.GetNameKey();
+			}
+			else
+			{
+				LF_Debug.Warn(FEATURE, string.Format("checkpoint vehicle: no lot in this world offers %1; parked by prefab alone", wanted));
+			}
+		}
+
+		// A hangar helicopter takes no town garage slot.
+		if (shopId != LF_HangarPad.DEFAULT_LOT_ID && LF_GarageSlots.UsedBy(uid) >= LF_GarageSlots.CapOf(uid))
+		{
+			LF_Debug.Error(FEATURE, string.Format("checkpoint vehicle: %1 has no free garage slot for %2", uid, wanted));
+			return 1;
 		}
 
 		string vehicleId = PersistenceIdUtils.Generate();
@@ -635,6 +649,9 @@ class LF_Checkpoint
 			return LF_VehicleCatalog.UAZ452;
 		if (upper == "S1203")
 			return LF_VehicleCatalog.S1203;
+		// The civil UH-1H the pack's hangar sells (LF_Hangar_Everon1989.conf m_Prefab); the offer lookup gives its lot.
+		if (upper == "UH1H")
+			return "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et";
 
 		return "";
 	}

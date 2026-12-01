@@ -115,8 +115,12 @@ class LF_HideoutStashReleaseListener : LF_EventSubscriber
 	override bool Handle(notnull LF_Event busEvent)
 	{
 		LF_OnHideoutLeaseChanged changed = LF_OnHideoutLeaseChanged.Cast(busEvent);
-		if (!changed || changed.m_bLeased)
+		if (!changed)
 			return false;
+
+		// A gained lease has nothing to empty. True: the bus logs a false return as an error (SCRIPT (E)).
+		if (changed.m_bLeased)
+			return true;
 
 		LF_HideoutStashRights.EmptyFor(changed.m_sHideoutId, changed.m_sOrgId, "lease ended");
 		return true;
