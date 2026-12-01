@@ -6549,6 +6549,11 @@ StringTable {
      Target_en_us "Prison Coverall"
      Comment "Everon pack prison outfit item name: the orange coverall booked prisoners wear (tools/assets/prison-coverall)."
     }
+    CustomStringTableItem "{6C1D42E8A07B59F3}" {
+     Id "LF-Prison_Coverall_Number"
+     Target_en_us "Booking number %1. Property of Everon Corrections."
+     Comment "Everon pack prison coverall hover text: this prisoner's own booking number (#5662, LF_PrisonNumberUIInfo)."
+    }
     CustomStringTableItem "{349723BC9C46DF3D}" {
      Id "LF-Process_SmeltIronBar"
      Target_en_us "Smelt iron (2 nuggets and 1 coal make a bar)"
@@ -8713,6 +8718,11 @@ StringTable {
      Id "LF-Sign_Livery_UH1H_Civil_Title"
      Target_en_us "AERO EVERON"
      Comment "Tail-boom marking on the civil UH-1H, white with red trim (#5259)."
+    }
+    CustomStringTableItem "{81DBED45FE1FE863}" {
+     Id "LF-Sign_Livery_UH1H_Police_Title"
+     Target_en_us "POLICE"
+     Comment "Tail-boom marking on the police UH-1H, white with navy trim (#5733)."
     }
     CustomStringTableItem "{156BE656616C6972}" {
      Id "LF-Sign_LotPrice_Title"

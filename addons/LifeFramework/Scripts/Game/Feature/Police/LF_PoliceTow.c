@@ -57,6 +57,8 @@ class LF_PoliceTowHook
 	EntityID m_Truck;
 	string m_sVehicleId;
 	vector m_vHookedAt;
+	//! Persistent id of the hooking officer, paid the tow bonus at the drop (LF_PoliceTowPay).
+	string m_sOfficerUid;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -118,7 +120,8 @@ class LF_PoliceTow
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The owned record id of a live car, "" when the car is no owned record (a job car, a police car from the pool).
+	//! The owned record id of a live car, "" when the car is no owned record (a job car, a police car from the pool)
+	//! or a hangar helicopter (the impound desk never releases one, so its tow fee is never paid, #5732).
 	static string OwnedIdOf(IEntity car)
 	{
 		if (!car)
@@ -126,7 +129,7 @@ class LF_PoliceTow
 
 		foreach (LF_VehicleRecord record : LF_VehicleOwnership.ExportAll())
 		{
-			if (!record.m_bStored && LF_VehicleOwnership.GetVehicle(record.m_sVehicleId) == car)
+			if (!record.m_bStored && !LF_VehicleOwnership.IsHangarRecord(record) && LF_VehicleOwnership.GetVehicle(record.m_sVehicleId) == car)
 				return record.m_sVehicleId;
 		}
 
@@ -195,8 +198,9 @@ class LF_PoliceTow
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: hooks `car` to `truck`. The officer's duty is read by the caller from the real account.
+	//! param officerUid The hooking officer's persistent id; the drop pays them the tow bonus.
 	//! \return "" when hooked, else the refusal string key (logged).
-	static string Hook(bool onDuty, IEntity truck, IEntity car)
+	static string Hook(bool onDuty, IEntity truck, IEntity car, string officerUid = "")
 	{
 		if (!Replication.IsServer() || !truck)
 			return "#LF-PoliceTow_NoCar";
@@ -228,6 +232,7 @@ class LF_PoliceTow
 		hook.m_Truck = truck.GetID();
 		hook.m_sVehicleId = vehicleId;
 		hook.m_vHookedAt = car.GetOrigin();
+		hook.m_sOfficerUid = officerUid;
 		Hooks().Insert(hook);
 		LF_Debug.Info(FEATURE, string.Format("hooked %1 plate=%2 to truck %3", vehicleId, LF_VehicleOwnership.GetPlate(vehicleId), truck));
 		Schedule();
@@ -328,6 +333,7 @@ class LF_PoliceTow
 			{
 				towed++;
 				LF_Debug.Info(FEATURE, string.Format("truck %1 dropped %2 at the impound lot", truck, hook.m_sVehicleId));
+				LF_PoliceTowPay.OnTowed(hook.m_sOfficerUid, hook.m_sVehicleId, now);
 			}
 		}
 
