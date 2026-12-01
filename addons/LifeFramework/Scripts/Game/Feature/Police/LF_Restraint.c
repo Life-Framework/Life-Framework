@@ -357,13 +357,7 @@ class LF_Restraint
 			return LF_ERestrain.NO_CUFFS;
 		}
 
-		LF_RestraintHold hold = new LF_RestraintHold();
-		hold.m_sOfficerUid = officerUid;
-		hold.m_sCuffsPrefab = prefab;
-		if (!s_mHolds)
-			s_mHolds = new map<string, ref LF_RestraintHold>();
-
-		s_mHolds.Set(prisonerUid, hold);
+		RecordHold(prisonerUid, officerUid, prefab);
 		SCR_ChimeraCharacter.Cast(target).LF_SetRestrained(true);
 
 		string how = "held up";
@@ -412,13 +406,30 @@ class LF_Restraint
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: an arrest at the cell takes the cuffs off; they go back to the arresting officer.
-	static void OnJailed(string prisonerUid, string officerUid, IEntity prisoner)
+	//! Server: remember who cuffed this prisoner and with which cuffs (what Release and OnJailed give back).
+	static void RecordHold(string prisonerUid, string officerUid, ResourceName cuffsPrefab)
+	{
+		LF_RestraintHold hold = new LF_RestraintHold();
+		hold.m_sOfficerUid = officerUid;
+		hold.m_sCuffsPrefab = cuffsPrefab;
+		if (!s_mHolds)
+			s_mHolds = new map<string, ref LF_RestraintHold>();
+
+		s_mHolds.Set(prisonerUid, hold);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: an arrest at the cell, or a take-back of an escapee, takes the cuffs off; they go back
+	//! to the arresting officer (`officer` when the caller holds the body, else the connected player).
+	static void OnJailed(string prisonerUid, string officerUid, IEntity prisoner, IEntity officer = null)
 	{
 		if (!s_mHolds || !s_mHolds.Contains(prisonerUid))
 			return;
 
-		Unrestrain(prisoner, prisonerUid, FindCharacter(officerUid), "jailed");
+		if (!officer)
+			officer = FindCharacter(officerUid);
+
+		Unrestrain(prisoner, prisonerUid, officer, "jailed");
 	}
 
 	//------------------------------------------------------------------------------------------------
