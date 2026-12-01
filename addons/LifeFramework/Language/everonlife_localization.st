@@ -17091,6 +17091,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "People in {town} have started to trust you"
      Comment "Standing toast: the town tier went up. Words only, never a number."
     }
+    CustomStringTableItem "{34AA0904B6008C29}" {
+     Id "LF-Reserve_CiviliansOnly"
+     Target_en_us "Only civilians can hit the reserve depot."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is an officer or a medic."
+    }
+    CustomStringTableItem "{FB673AA46903B7EF}" {
+     Id "LF-Reserve_NeedCrew"
+     Target_en_us "You need a crew of %1 from your gang here with you."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): too few armed gang members nearby. %1 is the crew size."
+    }
+    CustomStringTableItem "{3B763183E505F6D5}" {
+     Id "LF-Reserve_NeedGang"
+     Target_en_us "The reserve depot is a gang job. Join a gang first."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is in no gang."
+    }
+    CustomStringTableItem "{3042990608D7D6D3}" {
+     Id "LF-Reserve_NeedPolice"
+     Target_en_us "Not enough {police} are on duty for a job this size."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): police weight on duty under the minimum."
+    }
+    CustomStringTableItem "{26B605194C28D5D3}" {
+     Id "LF-Reserve_NeedRota"
+     Target_en_us "Your gang has no valid rota for the depot. Buy the rota papers first."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the gang holds no valid guard rota."
+    }
+    CustomStringTableItem "{6086C41D7800DDC4}" {
+     Id "LF-Reserve_RanToday"
+     Target_en_us "The reserve depot was already hit today. Come back tomorrow."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): one run per real day server-wide."
+    }
     CustomStringTableItem "{51C3BFFF112B62A7}" {
      Id "LF-ResidentNeed_Chain_Desc"
      Target_en_us "Stock is low. Bring me three apples from the orchards."
