@@ -1,6 +1,15 @@
 GenericEntity : "{D31F7A5C92B84E06}Prefabs/Props/Roleplay/BankVault/LF_BankStaffDoor.et" {
  ID "0CA161AF868465D8"
  components {
+  ActionsManagerComponent "{F32B667C3C823800}" {
+   additionalActions + {
+    LF_ReserveStartAction "{751E11C9D31E4CE8}" {
+     ParentContextList {
+      "default"
+     }
+    }
+   }
+  }
   LF_BreachTargetComponent "{C4A81E5D7B2F3099}" {
    m_sTargetId "reserve_outer_door"
    m_fFuseSeconds 0

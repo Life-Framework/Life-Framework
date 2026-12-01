@@ -192,6 +192,8 @@ class LF_VehicleLoad
 
 		s_iLoads = s_iLoads + 1;
 		LF_Debug.Info(FEATURE, string.Format("loaded %1 into %2 (%3 of %4)", LF_Utils.GetPrefabName(item), LF_Utils.GetPrefabName(vehicle), Used(vehicle), Capacity(vehicle)));
+		// A reserve cash box in the getaway vehicle may finish the carry (#5900).
+		LF_ReserveRun.OnBoxLoaded(item, vehicle);
 		return LF_EVehicleLoadRefusal.NONE;
 	}
 

@@ -292,6 +292,8 @@ class LF_Breach
 
 		// The reserve depot's door and vault open only in the breach phase of the run (RV-5), the vault
 		// only behind an open door. Refused before the charge is taken, so a refused arm costs nothing.
+		// The running crew arming the outer door in prep is the crew at the door (#5900): PREP -> BREACH first.
+		LF_ReserveRun.OnDoorArm(targetId, LF_OrgWarKills.OrgIdOfUid(playerUid), LF_BigJobLock.Now());
 		string reserveRefusal = LF_ReserveVault.ArmRefusal(targetId);
 		if (!reserveRefusal.IsEmpty())
 		{

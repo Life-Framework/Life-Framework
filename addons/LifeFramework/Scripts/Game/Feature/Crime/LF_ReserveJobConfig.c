@@ -21,6 +21,12 @@ class LF_ReserveJobConfig
 	[Attribute("600", UIWidgets.EditBox, "Seconds the alarm's event timer runs from the call", params: "30 3600")]
 	int m_iAlarmWindowSeconds;
 
+	[Attribute("300", UIWidgets.EditBox, "Meters from the outer door every loaded getaway vehicle must be for the run to count as escaped", params: "50 3000")]
+	float m_fEscapeRadius;
+
+	[Attribute("2400", UIWidgets.EditBox, "Seconds from the start before an unfinished run ends as failed (under the big-job lock's own 2700 s net)", params: "300 2600")]
+	int m_iRunTimeoutSeconds;
+
 	//------------------------------------------------------------------------------------------------
 	static LF_ReserveJobConfig Defaults()
 	{
@@ -30,6 +36,8 @@ class LF_ReserveJobConfig
 		config.m_iBoxCount = 4;
 		config.m_iBoxCash = 10000;
 		config.m_iAlarmWindowSeconds = 600;
+		config.m_fEscapeRadius = 300;
+		config.m_iRunTimeoutSeconds = 2400;
 		return config;
 	}
 
@@ -48,6 +56,12 @@ class LF_ReserveJobConfig
 
 		if (m_iAlarmWindowSeconds < 30)
 			return "alarm window under 30 s";
+
+		if (m_fEscapeRadius < 50)
+			return "escape radius under 50 m";
+
+		if (m_iRunTimeoutSeconds < 300 || m_iRunTimeoutSeconds >= LF_BigJobLock.MAX_RUN_SECONDS)
+			return "run timeout outside 300 s to the big-job lock's limit";
 
 		return string.Empty;
 	}
