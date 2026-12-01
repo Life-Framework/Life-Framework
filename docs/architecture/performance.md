@@ -325,7 +325,9 @@ numbers under "Everyday-life systems" below.
 Instrumented today: `Account.refreshAll` (the 10 s pass over every player), `Account.publish`,
 `Account.ownerScan` (walks over the players to find an account's owner: at most one a frame, #716)
 and `Replication.accountState` (bumps), `Ledger.record`, `Medic.bleedAdvance` and `Medic.downed`,
-`Persistence.savePoint` (request to commit). Add a site with `LF_Perf.Begin()` / `End("Sys.name", t)`
+`Persistence.savePoint` (request to commit), and the cash van's five-minute step in three parts
+(`Bank.vanMove`, `Bank.vanBox`, `Bank.vanRestock`; they read 0 to 1 ms while the server frame around the step
+is 1.6 to 2.1 s, so that stall is engine-side: `docs/testing/perf-2026-12-01.md` "Multi-client run"). Add a site with `LF_Perf.Begin()` / `End("Sys.name", t)`
 or `LF_Perf.Count("Replication.x")`; keys are `<System>.<name>`. Timers are whole milliseconds,
 so read `calls` and `maxMs` beside `totalMs`; the benchmark times batches and divides.
 
