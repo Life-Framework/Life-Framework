@@ -85,6 +85,19 @@ export function clothingSpecProblems(spec) {
       if (how.paint !== undefined && !/^[\w-]+\.png$/.test(how.paint)) out.push(`${at}.maps.${map}.paint names a .png beside the spec`);
     }
   }
+  if (spec.variants !== undefined) {
+    // Variants repaint the worn BCR_1 map again with their own paint layer (a coverall per booking number, #5662).
+    const wornPaint = (spec.materials || []).some((m) => m.use === "worn" && !m.index && m.maps?.BCR_1);
+    if (!Array.isArray(spec.variants) || !spec.variants.length) out.push("variants must be a non-empty list of { id, paint }");
+    else if (!wornPaint) out.push("variants repaint the first worn material's BCR_1 map: the spec needs a worn material with a BCR_1 entry");
+    const seen = new Set();
+    for (const [i, v] of (Array.isArray(spec.variants) ? spec.variants : []).entries()) {
+      if (!/^[A-Za-z0-9]+$/.test(v?.id || "")) out.push(`variants[${i}].id must be letters and digits (it names the texture, the material and the prefab)`);
+      else if (seen.has(v.id)) out.push(`variants[${i}].id ${v.id} appears twice`);
+      else seen.add(v.id);
+      if (!/^[\w-]+\.png$/.test(v?.paint || "")) out.push(`variants[${i}].paint names a .png beside the spec`);
+    }
+  }
   if (spec.route === "b" || spec.route === "c") {
     const m = spec.mesh || {};
     if (!m.source) out.push("mesh.source names the garment's .blend/.fbx/.glb beside the spec (or samples:vest, samples:jacket)");
@@ -187,6 +200,16 @@ export function textureJobs(spec, vanilla, dir, specDir) {
         tint: how.tint || null, scale_to: how.size || null, paint: how.paint ? join(specDir, how.paint) : null,
       });
     }
+  }
+  // Variants (#5662): the first worn BCR_1 job again, with the variant's own paint layer and its own file names.
+  for (const v of spec.variants || []) {
+    const base = items.find((it) => it.use === "worn" && it.index === 0 && it.map === "BCR_1");
+    if (!base) throw new Error(`variant ${v.id}: the spec repaints no worn BCR_1 map to vary`);
+    const stem = `${spec.name}_Worn_${v.id}_BCR`;
+    items.push({
+      ...base, variant: v.id, dds: join(dir, "vanilla", `${stem}.dds`), tif: join(dir, "clean", `${stem}.tif`),
+      template: join(dir, "template", `${stem}.png`), swatch: join(dir, "clean", `${stem}_swatch.png`), paint: join(specDir, v.paint),
+    });
   }
   return items;
 }
@@ -350,7 +373,7 @@ async function stageImport(ctx) {
     const res = `${spec.asset_dir}/Data/${stem}.edds`;
     const guid = guidFor(res);
     if (!existsSync(join(addon, res + ".meta"))) writeFileSync(join(addon, res + ".meta"), textureMeta(res, /NMO/.test(it.map) ? "TextureNType.conf" : "TextureColorMap.conf", guid));
-    edds[`${it.use}:${it.index}:${it.map}`] = `{${guid}}${res}`;
+    edds[it.variant ? `variant:${it.variant}` : `${it.use}:${it.index}:${it.map}`] = `{${guid}}${res}`;
     tifs.push(tif);
   }
 
@@ -365,6 +388,16 @@ async function stageImport(ctx) {
     writeFileSync(join(addon, res), ematOver(rec.cls, rec.ref, maps));
     if (!existsSync(join(addon, res + ".meta"))) writeFileSync(join(addon, res + ".meta"), ematMeta(res, guid));
     emats[m.use][m.index || 0] = `{${guid}}${res}`;
+  }
+
+  // One material per variant (#5662): the worn material above, with the variant's own BCR_1 over it.
+  const variants = {};
+  for (const v of spec.variants || []) {
+    const res = `${spec.asset_dir}/Data/${spec.name}_Worn_${v.id}.emat`;
+    const guid = guidFor(res);
+    writeFileSync(join(addon, res), ematOver(slotOf(vanilla, { use: "worn" }).cls, emats.worn[0], { BCR_1: edds[`variant:${v.id}`] }));
+    if (!existsSync(join(addon, res + ".meta"))) writeFileSync(join(addon, res + ".meta"), ematMeta(res, guid));
+    variants[v.id] = `{${guid}}${res}`;
   }
 
   let log = tifs.length ? await rebuildAll(ctx, tifs, join(dir, "import-workbench.log")) : "";
@@ -439,7 +472,7 @@ async function stageImport(ctx) {
   for (const p of problems) console.log(`FAIL  ${p}`);
   const secs = Math.round((Date.now() - started) / 1000);
   console.log(`import: ${tifs.length} texture(s), ${Object.values(emats.worn).length + Object.values(emats.item).length} material(s)${Object.keys(models).length ? `, ${Object.keys(models).join(" and ")} model` : ""} in ${secs}s`);
-  const result = { emats, edds, models: Object.fromEntries(Object.entries(models).map(([k, v]) => [k, v.ref])) };
+  const result = { emats, edds, variants, models: Object.fromEntries(Object.entries(models).map(([k, v]) => [k, v.ref])) };
   save(join(dir, "import.json"), result);
   if (problems.length) throw new Error(`${problems.length} import check(s) failed`);
   return result;
