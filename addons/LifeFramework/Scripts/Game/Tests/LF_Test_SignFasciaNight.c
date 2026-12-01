@@ -17,8 +17,8 @@ class LF_Test_SignFasciaNight : LF_Test
 	//------------------------------------------------------------------------------------------------
 	override void Run(LF_TestContext ctx)
 	{
-		float groundY = GetGame().GetWorld().GetSurfaceY(450, 100);
-		IEntity entity = LF_Utils.SpawnEntityPrefab(FASCIA_PREFAB, Vector(450, groundY + 1, 100));
+		float groundY = GetGame().GetWorld().GetSurfaceY(450, 140);
+		IEntity entity = LF_Utils.SpawnEntityPrefab(FASCIA_PREFAB, Vector(450, groundY + 1, 140));
 		ctx.NotNull(entity, "fascia spawned");
 		if (!entity)
 			return;
