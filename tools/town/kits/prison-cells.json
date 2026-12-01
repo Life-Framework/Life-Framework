@@ -7,7 +7,7 @@
     "origin": "Barracks_01_military_camo",
     "frame": "building-local"
   },
-  "scope": "building",
+  "scope": "room",
   "building": {
     "mode": "inside",
     "vanilla": "{4D62E2F38A755750}Prefabs/Structures/Military/Houses/Barracks_01/Barracks_01_military_camo.et"
