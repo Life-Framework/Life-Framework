@@ -142,3 +142,7 @@ weapons from the nearest wanted player within 5 m.
 ## Commissary (#5664)
 
 `LF_Commissary.c`: each finished prison work shift pays tokens (`LF_Commissary.PayShift`), the hatch (`LF_CommissaryHatchAction`) sells a coffee or cigarettes for them, and `LF_Jail.Complete` clears the balance at release. Only the `PRISON` tier earns or spends. Rates come from the `LF_CommissaryConfig` pack overlay. Saved as the `commissary` section (`LF_CommissarySavePayload.c`); test `jail/commissary-tokens`.
+
+## Prison phone (#5665)
+
+`LF_PrisonPhone.c`: a prisoner at the Correctional Center (the `PRISON` custody tier) makes one call per stay from the visitor phone to a friend's pager. The phone carries one `LF_PrisonPhoneAction` row per candidate ("Call <name>'s pager"); a candidate is any other connected player, the same list on client and server; the server refuses a friend who is serving or gone without spending the call. The server pages the friend (toast plus a `LF_Pager` entry, the path `LF_JailCallCrew` uses) and spends the call; a second call is refused with a reason, a call that found no friend is not spent, and release (`LF_Jail.Complete` or a jailbreak) hands the call back. Saved as the `prisonphone` section (`LF_PrisonPhoneSavePayload.c`); test `jail/prison-phone-one-call`.
