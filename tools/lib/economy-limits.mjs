@@ -145,6 +145,12 @@ export function limitsSection(r, ctx = {}) {
     rows.boatCrate.buyer = boatRow?.buyer ?? null;
     lines.push(`  BOAT CRATE ${r.boatWindows} crate a week, sold once at the outpost for ${money(boatPrice)} (${boatRow ? `pack row ${boatRow.buyer}` : `built-in: fence $${r.fencePayout} + ${r.outpostPremiumPct}%`}), ${money(perHour)}/h clean over the ${hours} h window${perHour < entry.floor ? "  UNDER THE ENTRY RUNG" : ""}`);
     if (perHour < entry.floor) flags.push({ kind: "limit-boat-crate", id: "limit:boat-crate", text: `boat crate: ${money(boatPrice)} a week (${money(perHour)}/h clean over its ${hours} h window), under the $${entry.floor} entry rung${boatRow ? "" : "; no pack row prices the boat crate at the outposts"}` });
+    // Every other outpost's boat row (#5724: the north at 85% of the south) gets its own line and band flag.
+    for (const other of crateRows.filter((b) => BOAT_BUYER.test(b.buyer) && b !== boatRow)) {
+      const otherHour = Math.round((other.price * (1 - cut)) / hours);
+      lines.push(`  BOAT CRATE alt: sold at ${other.buyer} for ${money(other.price)}, ${money(otherHour)}/h clean over the ${hours} h window${otherHour < entry.floor ? "  UNDER THE ENTRY RUNG" : ""}`);
+      if (otherHour < entry.floor) flags.push({ kind: "limit-boat-crate", id: `limit:boat-crate:${other.buyer}`, text: `boat crate at ${other.buyer}: ${money(other.price)} (${money(otherHour)}/h clean over its ${hours} h window), under the $${entry.floor} entry rung` });
+    }
   }
 
   // Goods crates: worth their pieces at the best town buyer row.

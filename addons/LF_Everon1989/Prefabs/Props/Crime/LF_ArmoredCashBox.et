@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "B705133D28661217"
+ components {
+  MeshObject "{5E69C7349822B207}" {
+   Object "{93F7D9224D6A1A51}Assets/Props/Crime/ArmoredCashBox/ArmoredCashBox.xob"
+  }
+  RigidBody "{0F32E0C05B90109C}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}
