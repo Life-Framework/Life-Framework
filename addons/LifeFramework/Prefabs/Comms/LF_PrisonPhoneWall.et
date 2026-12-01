@@ -1,0 +1,98 @@
+GenericEntity : "{5E2FB92225D25541}Prefabs/Props/Services/PhoneWall_01/PhoneWall_01_Base.et" {
+ ID "36D99200881C14F0"
+ components {
+  ActionsManagerComponent "{E8E0B7DC5D1B6A5E}" {
+   ActionContexts {
+    UserActionContext "{3E6B519D5E8C5F1D}" {
+     ContextName "LF_PrisonPhone"
+     Position PointInfo "{5370DFD1F07D2260}" {
+      Offset 0 0 0.05
+     }
+     Radius 1.2
+    }
+   }
+   additionalActions {
+    LF_PrisonPhoneAction "{DF3DCEDDC4B3C4C7}" {
+     ParentContextList {
+      "LF_PrisonPhone"
+     }
+     UIInfo UIInfo "{C4B3C4C7DF3DCEDD}" {
+      Name "#LF-PrisonPhone_Call"
+      Description "#LF-PrisonPhone_Title"
+     }
+     m_iSlot 0
+    }
+    LF_PrisonPhoneAction "{C75FB099BB16247F}" {
+     ParentContextList {
+      "LF_PrisonPhone"
+     }
+     UIInfo UIInfo "{BB16247FC75FB099}" {
+      Name "#LF-PrisonPhone_Call"
+      Description "#LF-PrisonPhone_Title"
+     }
+     m_iSlot 1
+    }
+    LF_PrisonPhoneAction "{FF03A1E153D0B0B6}" {
+     ParentContextList {
+      "LF_PrisonPhone"
+     }
+     UIInfo UIInfo "{53D0B0B6FF03A1E1}" {
+      Name "#LF-PrisonPhone_Call"
+      Description "#LF-PrisonPhone_Title"
+     }
+     m_iSlot 2
+    }
+    LF_PrisonPhoneAction "{51C8B7776696AA21}" {
+     ParentContextList {
+      "LF_PrisonPhone"
+     }
+     UIInfo UIInfo "{6696AA2151C8B777}" {
+      Name "#LF-PrisonPhone_Call"
+      Description "#LF-PrisonPhone_Title"
+     }
+     m_iSlot 3
+    }
+    LF_PrisonPhoneAction "{2000B997638F2562}" {
+     ParentContextList {
+      "LF_PrisonPhone"
+     }
+     UIInfo UIInfo "{638F25622000B997}" {
+      Name "#LF-PrisonPhone_Call"
+      Description "#LF-PrisonPhone_Title"
+     }
+     m_iSlot 4
+    }
+    LF_PrisonPhoneAction "{B4A2BC82F4675505}" {
+     ParentContextList {
+      "LF_PrisonPhone"
+     }
+     UIInfo UIInfo "{F4675505B4A2BC82}" {
+      Name "#LF-PrisonPhone_Call"
+      Description "#LF-PrisonPhone_Title"
+     }
+     m_iSlot 5
+    }
+    LF_PrisonPhoneAction "{1324612C18048C1F}" {
+     ParentContextList {
+      "LF_PrisonPhone"
+     }
+     UIInfo UIInfo "{18048C1F1324612C}" {
+      Name "#LF-PrisonPhone_Call"
+      Description "#LF-PrisonPhone_Title"
+     }
+     m_iSlot 6
+    }
+    LF_PrisonPhoneAction "{2F2C64A9C5169E70}" {
+     ParentContextList {
+      "LF_PrisonPhone"
+     }
+     UIInfo UIInfo "{C5169E702F2C64A9}" {
+      Name "#LF-PrisonPhone_Call"
+      Description "#LF-PrisonPhone_Title"
+     }
+     m_iSlot 7
+    }
+   }
+  }
+ }
+}
