@@ -126,6 +126,17 @@
   its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED. Not yet persisted: a restart frees the day and the run (RV-12).
   The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
 
+### `LF_ReserveAlarm` — `Feature/Crime/LF_ReserveAlarm.c` (#5706, 0.5.0 RV-10, D14)
+- 🔧 When the outer door opens in the BREACH phase (`LF_ReserveVault.OnOpened`), the depot alarm is raised once for the
+  run: ONE dispatch call (`LF_Dispatch.Report`, summary `#LF-Reserve_AlarmCall`, never a transport route) radios every
+  officer on duty and nobody else (an off-duty officer, a medic and a civilian are not called; counted on the server
+  from the accounts), and the HUD event timer line runs ("Reserve alarm: 9:30", `#LF-EventTimer_ReserveAlarm`, 600 s
+  until RV-11 moves it into the pack config). The line shows to the crew and the officers on duty
+  (`LF_EventTimerLine.ShouldShow`). The end is replicated in server-clock seconds on the game mode
+  (`LF_GetReserveAlarmEndsAtServerClock`, JIP included), like the prison break's. A second trigger in the same run files
+  no second call; the alarm and its line end with the run (`LF_ReserveJob.Clear`). Logs `[LFDebug:Reserve]`.
+  Test `LF_Test_ReserveAlarmDispatch`.
+
 ### `LF_ReserveVault` — `Feature/Crime/LF_ReserveVault*.c` (#5701, 0.5.0 RV-5, D14)
 - 🔧 The depot's outer door (a breach target carrying `LF_ReserveVaultDoorComponent`, which registers its id) takes a
   breach charge; the inner vault (the existing `LF_BankVault.et` with `m_sSafeType "reserve_vault"`, which registers

@@ -234,6 +234,8 @@ class LF_ReserveVault
 		if (role == LF_EReserveRole.DOOR)
 		{
 			LF_Debug.Info(FEATURE, string.Format("outer door %1 is open; the vault is next", targetId));
+			// The door going raises the alarm: every officer on duty is called, the timer runs (RV-10).
+			LF_ReserveAlarm.Raise(LF_ReserveAlarm.SOURCE_DOOR, LF_Breach.TargetOrigin(targetId), now);
 			return;
 		}
 

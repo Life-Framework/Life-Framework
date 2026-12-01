@@ -6655,6 +6655,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "%1: %2"
      Comment "HUD event timer line (#5325); %1 is the phase label, %2 is m:ss left."
     }
+    CustomStringTableItem "{A83D4F1B6E20C795}" {
+     Id "LF-EventTimer_ReserveAlarm"
+     Target_en_us "Reserve alarm"
+     Comment "HUD event timer label: the reserve depot alarm is running (Feature/Crime/LF_ReserveAlarm.c)."
+    }
     CustomStringTableItem "{7D3E91A4C26B58F1}" {
      Id "LF-EvidenceConvoy_Title"
      Target_en_us "Evidence transfer"
@@ -17165,6 +17170,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Reputation_Toast_Town_Up"
      Target_en_us "People in {town} have started to trust you"
      Comment "Standing toast: the town tier went up. Words only, never a number."
+    }
+    CustomStringTableItem "{5C1E7A3D90B4F286}" {
+     Id "LF-Reserve_AlarmCall"
+     Target_en_us "Alarm at the reserve depot"
+     Comment "Dispatch call summary (Feature/Crime/LF_ReserveAlarm.c): the depot alarm went. It names the depot, never a route."
     }
     CustomStringTableItem "{34AA0904B6008C29}" {
      Id "LF-Reserve_CiviliansOnly"
