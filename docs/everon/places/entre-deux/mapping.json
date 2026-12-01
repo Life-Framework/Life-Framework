@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "entre-deux",
+  "status": "proposed",
+  "note": "Card #5687 (TU-10, turf chapter #5645): a proposal holding the village template's required slots (hall, board) and the `turf` slot the 0.5.0 pole needs; the other slots are not mapped because nothing fits them in 0.5.0. Approval is a reviewed PR holding only this file (label town-mapping). `tools\\cli town map entre-deux --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-01",
+    "buildings": 24,
+    "freePlots": 1
+  },
+  "slots": {
+    "hall": {
+      "building": "b23",
+      "score": 0.854,
+      "why": [
+        "type house",
+        "large: 663 m2, 58.9 m out",
+        "interior yes"
+      ],
+      "alternatives": [
+        {
+          "building": "b08",
+          "score": 0.805
+        },
+        {
+          "building": "b24",
+          "score": 0.686
+        },
+        {
+          "building": "b12",
+          "score": 0.671
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p1",
+      "hostless": true,
+      "kit": "turf-pole",
+      "why": [
+        "p1 (20 x 24 m, ground 215.3 to 218.2 m, next to the house b18) is the only free plot of the survey, 48 m west of the centre and 28 m off the NW-SE road r07, flat",
+        "the scout's preferred spot is the grass triangle at the r07/r01 road fork (5760, 7024), 11 m from the centre, which the free-plot finder misses (it keeps 4.5 m off a road's centre line): the fit card measures it with `tools\\cli place` and moves the anchor there (docs/everon/places/entre-deux/README.md)",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground"
+      ]
+    },
+    "board": {
+      "building": "b01",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01 (shed), 19.8 m from the centre; the kit sets it against the kerb"
+      ]
+    }
+  }
+}
