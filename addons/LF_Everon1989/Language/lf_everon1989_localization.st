@@ -419,6 +419,26 @@ StringTable {
      Target_en_us "Go to the post stand"
      Comment "Postal step title."
     }
+    CustomStringTableItem "{6D21A8F4C3B07E95}" {
+     Id "LF-Activity_ReserveRota_Name"
+     Target_en_us "Buy the reserve depot's rota"
+     Comment "Activity name (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{0B9E47D2A5C1F386}" {
+     Id "LF-Activity_ReserveRota_Pitch"
+     Target_en_us "$1,500 at the north outpost for a week of guard shifts; Marcel hears when it changes."
+     Comment "Activity pitch, one line (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{F4C8216E9D03B7A5}" {
+     Id "LF-Activity_ReserveRota_Rota_Note"
+     Target_en_us "Walk to the north outpost and ask the quartermaster for the depot's rota papers; Marcel says it changes on Sundays."
+     Comment "Reserve rota step note, one sentence (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{29A7E5C0B8D4163F}" {
+     Id "LF-Activity_ReserveRota_Rota_Title"
+     Target_en_us "Ask for the rota papers"
+     Comment "Reserve rota step title (F2 Next, #5738)."
+    }
     CustomStringTableItem "{7F9461515D48E518}" {
      Id "LF-Activity_Rumor_Name"
      Target_en_us "A rumor of easy money"
@@ -459,6 +479,46 @@ StringTable {
      Target_en_us "Smuggled goods from the boat, nothing above a pistol; ask Marcel."
      Comment "Activity pitch, one line."
     }
+    CustomStringTableItem "{1C85F0A6D93E7B24}" {
+     Id "LF-Activity_SupplyBoard_Board_Note"
+     Target_en_us "Walk to the supply board and read today's three runs; each pays when you hand the load in."
+     Comment "Supply board step note, one sentence (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{B63A9D5E2C710F84}" {
+     Id "LF-Activity_SupplyBoard_Board_Title"
+     Target_en_us "Read today's runs"
+     Comment "Supply board step title (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{34E6C9F1A8B2D570}" {
+     Id "LF-Activity_SupplyBoard_Name"
+     Target_en_us "Read the supply board"
+     Comment "Activity name (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{D7B4128E0F65A3C9}" {
+     Id "LF-Activity_SupplyBoard_Pitch"
+     Target_en_us "Three different supply runs every day, posted on the board at the depot."
+     Comment "Activity pitch, one line (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{7F20C4B8E1A59D36}" {
+     Id "LF-Activity_TowCall_Name"
+     Target_en_us "Take the tow truck"
+     Comment "Activity name (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{E8D1573A0B6C92F4}" {
+     Id "LF-Activity_TowCall_Pitch"
+     Target_en_us "Clear a car left on the road: hook it and tow it to the impound lot for a $50 bonus."
+     Comment "Activity pitch, one line (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{4A97B2E6D5C0183F}" {
+     Id "LF-Activity_TowCall_Truck_Note"
+     Target_en_us "Clock in at the duty desk, take the tow truck from the motor pool and answer a tow call on dispatch."
+     Comment "Tow call step note, one sentence (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{92C5E0183F7AB6D4}" {
+     Id "LF-Activity_TowCall_Truck_Title"
+     Target_en_us "Take the tow truck"
+     Comment "Tow call step title (F2 Next, #5738)."
+    }
     CustomStringTableItem "{EC45C29B22F1CF73}" {
      Id "LF-Activity_TruckCheck_Name"
      Target_en_us "Truck check"
@@ -478,6 +538,26 @@ StringTable {
      Id "LF-Activity_TruckCheck_Yard_Title"
      Target_en_us "Go to the truck yard"
      Comment "Truck check step title."
+    }
+    CustomStringTableItem "{8E35D1B7F6A2C049}" {
+     Id "LF-Activity_TurfPole_Name"
+     Target_en_us "Raise your crew's pole"
+     Comment "Activity name (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{C0F62B93E7184DA5}" {
+     Id "LF-Activity_TurfPole_Pitch"
+     Target_en_us "Hold a village square with your crew and take a cut of every carton sold there."
+     Comment "Activity pitch, one line (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{51B8E4A02D7C93F6}" {
+     Id "LF-Activity_TurfPole_Pole_Note"
+     Target_en_us "Walk to a turf pole in a village square; raise your crew's flag there or answer a rival's."
+     Comment "Turf pole step note, one sentence (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{A9D3076BC5E1F482}" {
+     Id "LF-Activity_TurfPole_Pole_Title"
+     Target_en_us "Find a turf pole"
+     Comment "Turf pole step title (F2 Next, #5738)."
     }
     CustomStringTableItem "{D260354EBA36FC1E}" {
      Id "LF-Anniversary_Memorial_Title"

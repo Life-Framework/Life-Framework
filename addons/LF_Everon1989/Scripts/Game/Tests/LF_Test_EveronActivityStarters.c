@@ -88,7 +88,7 @@ class LF_Test_EveronActivityStarters : LF_Test
 			ids += def.m_sId;
 		}
 
-		ctx.EqualStr("mining,postal,lumber,fishing,apples,police,medic,crew,truckcheck,perkpick,rumor,crewjob,barnlease,southoutpost,pilotlicense", ids, "the four starters follow the seven earning activities, then the four rows past hour 10 (#5241)");
+		ctx.EqualStr("mining,postal,lumber,fishing,apples,police,medic,crew,truckcheck,perkpick,rumor,crewjob,barnlease,southoutpost,pilotlicense,reserverota,turfpole,supplyboard,towcall", ids, "the four starters follow the seven earning activities, then the four rows past hour 10 (#5241) and the four past hour 25 (#5738)");
 
 		CheckGates(ctx, config);
 		CheckLateRows(ctx, config);

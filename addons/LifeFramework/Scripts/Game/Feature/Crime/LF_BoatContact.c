@@ -52,12 +52,33 @@ class LF_BoatContactRow
 }
 
 //------------------------------------------------------------------------------------------------
-//! The pack overlay file root: one row per drop spot.
+//! One week's cargo of the boat crate (#5725, D19): what the smuggler brought. The pack lists them in
+//! order; the week number picks one, so two weeks in a row differ and no state is saved.
+[BaseContainerProps()]
+class LF_BoatContactContentsRow
+{
+	[Attribute("", UIWidgets.EditBox, "Id of this week's cargo, e.g. cigarettes. Unique in the table")]
+	string m_sId;
+
+	//------------------------------------------------------------------------------------------------
+	static LF_BoatContactContentsRow Make(string id)
+	{
+		LF_BoatContactContentsRow row = new LF_BoatContactContentsRow();
+		row.m_sId = id;
+		return row;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! The pack overlay file root: one row per drop spot, and the weekly cargo table.
 [BaseContainerProps(configRoot: true)]
 class LF_BoatContactConfig
 {
 	[Attribute("", UIWidgets.Object, "One row per drop spot")]
 	ref array<ref LF_BoatContactRow> m_aRows;
+
+	[Attribute("", UIWidgets.Object, "The cargo table: week n lands row n modulo the row count")]
+	ref array<ref LF_BoatContactContentsRow> m_aContents;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -133,6 +154,25 @@ class LF_BoatContactRules
 	{
 		return WindowStart(unix, row) >= 0;
 	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The UK week a unix second falls in, counted from the epoch with Monday the first day (1970-01-01 was
+	//! a Thursday, so day 4 is the first Monday). A pure function of the date: a restart gives the same week.
+	static int WeekNumber(int unix)
+	{
+		int local = unix + UkOffsetSeconds(unix);
+		return (local / DAY_S + 3) / 7;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The index into a cargo table of `count` rows for a week, or -1 for an empty table.
+	static int ContentsIndex(int week, int count)
+	{
+		if (count < 1)
+			return -1;
+
+		return week % count;
+	}
 }
 
 //------------------------------------------------------------------------------------------------
@@ -141,6 +181,8 @@ class LF_BoatContactDrop : Managed
 {
 	int m_iWindow;
 	EntityID m_CrateId = EntityID.INVALID;
+	//! The cargo id that week's table row gave (empty when the pack has no table).
+	string m_sContentsId;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -155,6 +197,8 @@ class LF_BoatContact
 	static const int TICK_MS = 30000;	// lf-fixed: how often a spot reads the clock; the window, not this, is the tuning knob
 
 	protected static ref array<ref LF_BoatContactRow> s_aRows;
+	//! The pack's weekly cargo table (#5725), loaded with the rows.
+	protected static ref array<ref LF_BoatContactContentsRow> s_aContents;
 	protected static bool s_bLoaded;
 	protected static ref map<string, ref LF_BoatContactDrop> s_mDrops;
 	//! Every crate the boat landed that has not been sold or taken back (#5577): the boat crate is the
@@ -171,6 +215,7 @@ class LF_BoatContact
 	static void ResetStatics()
 	{
 		s_aRows = null;
+		s_aContents = null;
 		s_bLoaded = false;
 		s_mDrops = null;
 		s_aBoatCrates = null;
@@ -280,6 +325,47 @@ class LF_BoatContact
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Tests: makes `contents` the cargo table until ResetStatics (the rows stay as they are).
+	static void UseContentsForTest(array<ref LF_BoatContactContentsRow> contents)
+	{
+		if (!s_aRows)
+			s_aRows = new array<ref LF_BoatContactRow>();
+
+		s_aContents = contents;
+		s_bLoaded = true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The id of the cargo the boat brings in the week `week` falls in, or an empty string when the
+	//! pack has no table. Derived from the week alone: nothing is saved, a restart gives the same answer.
+	static string ContentsIdForWeek(int week)
+	{
+		Rows();
+		if (!s_aContents)
+			return "";
+
+		int index = LF_BoatContactRules.ContentsIndex(week, s_aContents.Count());
+		if (index < 0 || !s_aContents[index])
+			return "";
+
+		return s_aContents[index].m_sId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The cargo id of the crate lying at a spot, or an empty string when none lies there.
+	static string DropContentsId(string placeId)
+	{
+		if (!s_mDrops)
+			return "";
+
+		LF_BoatContactDrop drop = s_mDrops.Get(placeId);
+		if (!drop)
+			return "";
+
+		return drop.m_sContentsId;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return The pack's row for a drop spot, or null when it has none (the core drops nothing).
 	static LF_BoatContactRow RowFor(string placeId)
 	{
@@ -344,9 +430,10 @@ class LF_BoatContact
 		LF_BoatContactDrop drop = new LF_BoatContactDrop();
 		drop.m_iWindow = window;
 		drop.m_CrateId = crate.GetID();
+		drop.m_sContentsId = ContentsIdForWeek(LF_BoatContactRules.WeekNumber(window));
 		s_mDrops.Set(placeId, drop);
 		MarkBoatCrate(crate);
-		LF_Debug.Info(FEATURE, string.Format("boat contact: a crate landed at '%1' for %2 min", placeId, row.m_iWindowMinutes));
+		LF_Debug.Info(FEATURE, string.Format("boat contact: a crate landed at '%1' for %2 min, cargo '%3'", placeId, row.m_iWindowMinutes, drop.m_sContentsId));
 		return true;
 	}
 
@@ -393,13 +480,31 @@ class LF_BoatContact
 
 		s_bLoaded = true;
 		s_aRows = new array<ref LF_BoatContactRow>();
+		s_aContents = new array<ref LF_BoatContactContentsRow>();
 		array<ref Resource> resources = {};
 		array<ResourceName> names = {};
 		LF_ConfigOverlay.LoadPackOverlays(ResourceName.Empty, LF_BoatContactConfig, FEATURE, resources, names);
 		foreach (int i, Resource resource : resources)
 		{
 			LF_BoatContactConfig overlay = LF_BoatContactConfig.Cast(BaseContainerTools.CreateInstanceFromContainer(resource.GetResource().ToBaseContainer()));
-			if (!overlay || !overlay.m_aRows)
+			if (!overlay)
+				continue;
+
+			if (overlay.m_aContents)
+			{
+				foreach (LF_BoatContactContentsRow cargo : overlay.m_aContents)
+				{
+					if (!cargo || cargo.m_sId.IsEmpty())
+					{
+						LF_Debug.Error(FEATURE, string.Format("boat contact cargo row in %1 has no id", names[i]));
+						continue;
+					}
+
+					s_aContents.Insert(cargo);
+				}
+			}
+
+			if (!overlay.m_aRows)
 				continue;
 
 			foreach (LF_BoatContactRow row : overlay.m_aRows)

@@ -359,7 +359,8 @@ class LF_Checkpoint
 
 	//------------------------------------------------------------------------------------------------
 	//! The gang the file names, founded by the character (rank Leader) when it is not in one yet, and its fund set to
-	//! exactly `fund`. No gang in the file, or a fund with no gang, is logged and skipped.
+	//! exactly `fund`. No gang in the file, or a fund with no gang, is logged and skipped. A character already in a
+//! gang (another one, or this one as a member) skips the part with a warning and is not counted as failed.
 	protected static int ApplyGang(notnull JsonLoadContext ctx, string uid, IEntity character)
 	{
 		string name;
@@ -406,14 +407,16 @@ class LF_Checkpoint
 		}
 		else if (LF_OrgRules.NameKey(org.GetName()) != LF_OrgRules.NameKey(name))
 		{
-			LF_Debug.Error(FEATURE, string.Format("checkpoint gang: the character already belongs to '%1', not '%2'; the gang and its fund are left alone", org.GetName(), name));
-			return 1;
+			// Skipped, not failed: the character is in a gang already, so there is nothing to found or join. A real
+			// failure (a gang that could not be founded or joined) stays an error and counts.
+			LF_Debug.Warn(FEATURE, string.Format("checkpoint gang: the character already belongs to '%1', not '%2'; the gang and its fund are left alone", org.GetName(), name));
+			return 0;
 		}
 
 		if (org.GetRankId(characterId) != LF_OrganizationConfig.RANK_FOUNDER)
 		{
-			LF_Debug.Error(FEATURE, string.Format("checkpoint gang: the character is in '%1' but does not lead it; the fund is left alone", org.GetName()));
-			return 1;
+			LF_Debug.Warn(FEATURE, string.Format("checkpoint gang: the character is in '%1' but does not lead it; the fund is left alone", org.GetName()));
+			return 0;
 		}
 
 		if (!hasFund)

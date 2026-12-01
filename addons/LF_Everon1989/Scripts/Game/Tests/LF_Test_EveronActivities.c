@@ -8,7 +8,7 @@
 class LF_Test_EveronActivities : LF_Test
 {
 	//! The rows that are a first step or a cost, not a job: founding a crew pays nothing (#5119); the barn lease and the pilot license cost money (#5241).
-	static const string NO_WAGE_IDS = "crew,barnlease,pilotlicense";
+	static const string NO_WAGE_IDS = "crew,barnlease,pilotlicense,reserverota,turfpole";
 
 	override string GetName()
 	{
@@ -58,7 +58,7 @@ class LF_Test_EveronActivities : LF_Test
 			}
 		}
 
-		ctx.EqualStr("mining,postal,lumber,fishing,apples,police,medic,crew,truckcheck,perkpick,rumor,crewjob,barnlease,southoutpost,pilotlicense", ids, "the pack lists its seven activities in order, the four island starters (#4709), then the four rows past hour 10 (#5241)");
+		ctx.EqualStr("mining,postal,lumber,fishing,apples,police,medic,crew,truckcheck,perkpick,rumor,crewjob,barnlease,southoutpost,pilotlicense,reserverota,turfpole,supplyboard,towcall", ids, "the pack lists its seven activities in order, the four island starters (#4709), the four rows past hour 10 (#5241), then the four past hour 25 (#5738)");
 
 		LF_ActivityDef mining = config.Find("mining");
 		ctx.NotNull(mining, "mining is listed");

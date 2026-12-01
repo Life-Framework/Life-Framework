@@ -208,3 +208,14 @@ class LF_OnContrabandFound : LF_Event
 		return e;
 	}
 }
+
+//! A prisoner was transferred to the Correctional Center (LF_Custody.StartTransfer, the van run or a load
+//! that completes one). The Courier's prison column counts these (#5741): no prisoner, no officer, no
+//! sentence, because the page prints a head count and nothing else.
+class LF_OnPrisonTransferred : LF_Event
+{
+	static LF_OnPrisonTransferred Create()
+	{
+		return new LF_OnPrisonTransferred();
+	}
+}
