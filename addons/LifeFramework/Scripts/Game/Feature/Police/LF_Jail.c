@@ -1348,7 +1348,21 @@ class LF_Jail
 	static bool NoteEscape(string playerUid, vector current, IEntity body)
 	{
 		LF_JailSentence sentence = Sentences().Get(playerUid);
-		if (!sentence || !IsServing(playerUid) || !s_bCellPlaced)
+		if (!sentence || !IsServing(playerUid))
+			return false;
+
+		// A placed prison zone (#5655) is the line outside a break: inside is fine, outside is an escapee.
+		LF_EPrisonZoneVerdict verdict = LF_PrisonZone.Judge(playerUid, current, body, sentence.m_fRemaining, System.GetUnixTime());
+		if (verdict == LF_EPrisonZoneVerdict.ESCAPED_NEW)
+		{
+			sentence.m_bEscaped = true;
+			return true;
+		}
+
+		if (verdict == LF_EPrisonZoneVerdict.INSIDE || verdict == LF_EPrisonZoneVerdict.ESCAPED_ALREADY)
+			return false;
+
+		if (!s_bCellPlaced)
 			return false;
 
 		if (vector.Distance(current, s_vCellOrigin) <= s_fZoneRadius)
