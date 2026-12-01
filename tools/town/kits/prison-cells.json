@@ -33,7 +33,7 @@
     },
     "front": "+z",
     "counters": [],
-    "adapt": "Cell block A, mapped to b32 (docs/everon/places/prison/mapping.json); b35 is the same prefab, so the kit fits it unchanged (cell block B). Frame: the barracks' own origin, yaw 0 = the building's front, +z = toward the two front entrances (SW on b32), x to the building's left. The 8 room doors are read from the engine dump of b32 (door entities, 2026-12-01) and rotated into that frame; the same numbers hold on b35 because the prefab is the same. The vanilla rooms stay: bunks, lockers, stove and chair are part of the shell, so the kit adds only the cell doors. Each row stands where a vanilla interior door entity stands: the fit lays DoorSet_PrisonCell_L_EXT_B on that frame and swaps the vanilla leaf out (hide the vanilla door or place the kit's pack barracks prefab whose socket_doorframe_int mapping already names the cell doorset). Rows are rigid: shift, never stretch. West-side cells open to the corridor on +x (yaw 90 in this frame, leaf into the room), east-side cells on -x (yaw 270). The two leaves at z 5.65 across the corridor and the two leaf pairs at both ends are the building's own entrances and are not in the kit."
+    "adapt": "Cell block A, mapped to b32 (docs/everon/places/prison/mapping.json); b35 is the same prefab, so the kit fits it unchanged (cell block B). Frame: the barracks' own origin, yaw 0 = the building's front, +z = toward the two front entrances (SW on b32), x to the building's left. The 8 room doors are read from the engine dump of b32 (door entities, 2026-12-01) and rotated into that frame; the same numbers hold on b35 because the prefab is the same. The vanilla rooms stay: bunks, lockers, stove and chair are part of the shell, so the kit adds only the cell doors. Each row stands where a vanilla interior door entity stands: the fit lays DoorSet_PrisonCell_L_EXT_B on that frame and swaps the vanilla leaf out (hide the vanilla door or place the kit's pack barracks prefab whose socket_doorframe_int mapping already names the cell doorset). Rows are rigid: shift, never stretch. West-side cells open to the corridor on +x (yaw 90 in this frame, leaf into the room), east-side cells on -x (yaw 270). The two leaves at z 5.65 across the corridor and the two leaf pairs at both ends are the building's own entrances and are not in the kit. Dress pass (#5673 follow-up): the door rows are free-mounted (a Door prefab reads as wall-hung and the seat walked each leaf onto the outer wall) at the measured floor height (0.094 m doors, 0.12 m bodies: a character settles on the floor itself, its contact gap reads +3 cm at any height); five `inmate-*` rows (SCR_ChimeraCharacter, orange coverall, own LF_PlaceComponent id, LF_ResidentActivityComponent idle or loiter) stand on each cell room centre line (x +-4.4, z the window bay centre); eight `lamp-*` LF_LightInteriorFill rows hang 0.4 m under the ceiling, one per cell room."
   },
   "rows": [
     {
@@ -43,11 +43,13 @@
       "verb": "on floor",
       "offset": [
         -1.78,
-        0,
+        0.094,
         11.07
       ],
       "yaw": 90,
-      "floor": "f0"
+      "floor": "f0",
+      "free": true,
+      "wall": "free"
     },
     {
       "id": "cell-w2",
@@ -56,11 +58,13 @@
       "verb": "on floor",
       "offset": [
         -1.78,
-        0,
+        0.094,
         8.66
       ],
       "yaw": 90,
-      "floor": "f0"
+      "floor": "f0",
+      "free": true,
+      "wall": "free"
     },
     {
       "id": "cell-w3",
@@ -69,11 +73,13 @@
       "verb": "on floor",
       "offset": [
         -1.78,
-        0,
+        0.094,
         1.49
       ],
       "yaw": 90,
-      "floor": "f0"
+      "floor": "f0",
+      "free": true,
+      "wall": "free"
     },
     {
       "id": "cell-w4",
@@ -82,11 +88,13 @@
       "verb": "on floor",
       "offset": [
         -1.78,
-        0,
+        0.094,
         -5.74
       ],
       "yaw": 90,
-      "floor": "f0"
+      "floor": "f0",
+      "free": true,
+      "wall": "free"
     },
     {
       "id": "cell-w5",
@@ -95,11 +103,13 @@
       "verb": "on floor",
       "offset": [
         -1.78,
-        0,
+        0.094,
         -13
       ],
       "yaw": 90,
-      "floor": "f0"
+      "floor": "f0",
+      "free": true,
+      "wall": "free"
     },
     {
       "id": "cell-e1",
@@ -108,11 +118,13 @@
       "verb": "on floor",
       "offset": [
         1.72,
-        0,
+        0.094,
         2.81
       ],
       "yaw": 270,
-      "floor": "f0"
+      "floor": "f0",
+      "free": true,
+      "wall": "free"
     },
     {
       "id": "cell-e2",
@@ -121,11 +133,13 @@
       "verb": "on floor",
       "offset": [
         1.72,
-        0,
+        0.094,
         -4.42
       ],
       "yaw": 270,
-      "floor": "f0"
+      "floor": "f0",
+      "free": true,
+      "wall": "free"
     },
     {
       "id": "cell-e3",
@@ -134,10 +148,305 @@
       "verb": "on floor",
       "offset": [
         1.72,
-        0,
+        0.094,
         -11.68
       ],
       "yaw": 270,
+      "floor": "f0",
+      "free": true,
+      "wall": "free"
+    },
+    {
+      "id": "inmate-w1",
+      "name": "Cell_Inmate_W1",
+      "prefab": "{75EA0194066BE2B4}Prefabs/Characters/Prison/LF_Npc_PrisonInmateYard.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        0.12,
+        11.53
+      ],
+      "yaw": 270,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"prison_cell_w1\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_ResidentActivityComponent",
+          "guid": "5673A10000000100",
+          "set": {
+            "m_sActivity": "\"idle\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "inmate-w3",
+      "name": "Cell_Inmate_W3",
+      "prefab": "{D853393E802E248B}Prefabs/Characters/Prison/LF_Npc_PrisonInmateLaundry.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        0.12,
+        0.44
+      ],
+      "yaw": 90,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"prison_cell_w3\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_ResidentActivityComponent",
+          "guid": "5673A10000000200",
+          "set": {
+            "m_sActivity": "\"loiter\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "inmate-w4",
+      "name": "Cell_Inmate_W4",
+      "prefab": "{75EA0194066BE2B4}Prefabs/Characters/Prison/LF_Npc_PrisonInmateYard.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        0.12,
+        -6.86
+      ],
+      "yaw": 270,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"prison_cell_w4\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_ResidentActivityComponent",
+          "guid": "5673A10000000300",
+          "set": {
+            "m_sActivity": "\"idle\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "inmate-e1",
+      "name": "Cell_Inmate_E1",
+      "prefab": "{D853393E802E248B}Prefabs/Characters/Prison/LF_Npc_PrisonInmateLaundry.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        4.4,
+        0.12,
+        3.93
+      ],
+      "yaw": 90,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"prison_cell_e1\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_ResidentActivityComponent",
+          "guid": "5673A10000000400",
+          "set": {
+            "m_sActivity": "\"idle\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "inmate-e3",
+      "name": "Cell_Inmate_E3",
+      "prefab": "{75EA0194066BE2B4}Prefabs/Characters/Prison/LF_Npc_PrisonInmateYard.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        4.4,
+        0.12,
+        -10.67
+      ],
+      "yaw": 270,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"prison_cell_e3\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_ResidentActivityComponent",
+          "guid": "5673A10000000500",
+          "set": {
+            "m_sActivity": "\"loiter\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "lamp-w1",
+      "name": "Cell_Lamp_W1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        2.7,
+        11.53
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-w2",
+      "name": "Cell_Lamp_W2",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        2.7,
+        7.86
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-w3",
+      "name": "Cell_Lamp_W3",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        2.7,
+        0.44
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-w4",
+      "name": "Cell_Lamp_W4",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        2.7,
+        -6.86
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-w5",
+      "name": "Cell_Lamp_W5",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        2.7,
+        -14.28
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-e1",
+      "name": "Cell_Lamp_E1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.4,
+        2.7,
+        3.93
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-e2",
+      "name": "Cell_Lamp_E2",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.4,
+        2.7,
+        -3.37
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-e3",
+      "name": "Cell_Lamp_E3",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.4,
+        2.7,
+        -10.67
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
       "floor": "f0"
     }
   ]

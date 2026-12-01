@@ -2,6 +2,11 @@
   "_note": "Placements that are meant to look this way. tools\\cli audit placement skips a problem whose kind matches and whose name or prefab matches the regex (docs/placement-audit.md). Give the reason a reviewer can check in a shot.",
   "allow": [
     {
+      "match": "^Fit_prison_cells_cell_(w[1-5]|e[1-3]) ",
+      "kind": "blocks-door",
+      "why": "The eight cell doors of the Correctional Center cell block (#5673) are laid on the frames of Barracks_01's own interior doors, so each stands in the swing of the vanilla leaf it replaces (0.73 to 0.79 m in). The vanilla leaf stays in the shell; the cell door is the one a player uses (contact sheet, corridor shots in the PR)."
+    },
+    {
       "match": "^Fit_prison_gate_prison_gate_lamp_\\d ",
       "kind": "overhang",
       "why": "The three ceiling chandeliers (LF_LightCeiling_Interior) of the Correctional Center gate hang from the slab inside Office_E_01 (#5672); the audit measures them against the host's roof outline and reads the room below as a drop of 2.37 m. Same ceiling-fixture case as the saint_philippe lamp rows (#4718)."
