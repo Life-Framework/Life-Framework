@@ -210,6 +210,8 @@ class LF_JailCellComponent : ScriptComponent
 		LF_Jail.Tick(elapsed);
 		// The custody tier's transfer window (#5656) runs on the same clock.
 		LF_Custody.Tick(elapsed);
+		// The van run to the compound gate (#5657).
+		LF_PrisonTransfer.Tick(elapsed);
 	}
 }
 

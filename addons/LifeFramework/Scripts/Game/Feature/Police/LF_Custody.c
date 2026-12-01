@@ -239,6 +239,10 @@ class LF_Custody
 			if (LF_PrisonBreak.IsEscaped(row.m_sPlayerUid))
 				continue;
 
+			// A signed transfer run (#5657) holds the window; an abandoned run lets it run again.
+			if (LF_PrisonTransfer.IsRunning(row.m_sPlayerUid))
+				continue;
+
 			if (!clockOffline && onlineUids.Find(row.m_sPlayerUid) < 0)
 				continue;
 
