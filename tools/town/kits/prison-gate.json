@@ -691,9 +691,9 @@
                    "role": "interactable",
                    "verb": "on floor",
                    "offset": [
-                     -81.32,
+                     -85.46,
                      0,
-                     61.81
+                     60.37
                    ],
                    "yaw": -19,
                    "wall": "free",
@@ -717,9 +717,9 @@
                    "role": "dressing",
                    "verb": "on floor",
                    "offset": [
-                     -80.37,
+                     -84.52,
                      0,
-                     62.14
+                     60.7
                    ],
                    "yaw": -19,
                    "wall": "free",
@@ -744,9 +744,9 @@
                    "role": "dressing",
                    "verb": "on floor",
                    "offset": [
-                     -80.09,
+                     -84.23,
                      0,
-                     58.53
+                     57.09
                    ],
                    "yaw": -19,
                    "wall": "free",
@@ -760,9 +760,9 @@
                    "role": "dressing",
                    "verb": "on floor",
                    "offset": [
-                     -78.38,
+                     -82.53,
                      0,
-                     59.12
+                     57.68
                    ],
                    "yaw": -19,
                    "wall": "free",

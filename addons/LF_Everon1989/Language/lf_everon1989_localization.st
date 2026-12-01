@@ -6542,7 +6542,7 @@ StringTable {
     CustomStringTableItem "{5A1189690EF6EEA7}" {
      Id "LF-PrisonBreakPoint_compound-west"
      Target_en_us "Correctional Center west road"
-     Comment "Compound break getaway point name (#5677): the lay-by on the road west of the Correctional Center wall, past the west gate."
+     Comment "Compound break getaway point name (#5677): the road edge west of the Correctional Center wall, past the west gate."
     }
     CustomStringTableItem "{5A1189690EF6EEA2}" {
      Id "LF-PrisonBreakPoint_crabapple-ramp"
