@@ -44,6 +44,9 @@ class LF_PrisonBreakHarness
 		if (action == "crew")
 			return Crew(arg, who);
 
+		if (action == "transfer")
+			return Transfer(who);
+
 		if (action == "reset")
 			return Reset(who);
 
@@ -143,6 +146,31 @@ class LF_PrisonBreakHarness
 
 		LF_Debug.Info(FEATURE, string.Format("prisonbreak jail: %1 serves %2 s", uid, seconds));
 		return string.Format("ok prisonbreak jail %1 s", seconds);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! `transfer` (#5938): the caller's signed run arrives at the gate without the 7.5 km drive (the
+	//! prison-term proof's `--transfer harness`, for proofs whose subject is the term, not the road). The
+	//! run takes its real arrival step (LF_PrisonTransfer.Step at the gate: tier, pay, coverall) and the
+	//! body is walked to the compound arrival point.
+	protected static string Transfer(IEntity who)
+	{
+		string uid = LF_PrisonBreakEvent.KeyOf(who);
+		if (uid.IsEmpty() || !LF_PrisonTransfer.IsRunning(uid))
+		{
+			LF_Debug.Error(FEATURE, string.Format("prisonbreak transfer refused for '%1': no signed run", uid));
+			return "error no_signed_run";
+		}
+
+		if (LF_PrisonTransfer.Step(uid, 1, true, true, true) != LF_EPrisonTransferState.COMPLETE)
+		{
+			LF_Debug.Error(FEATURE, string.Format("prisonbreak transfer refused for %1: the arrival step did not complete", uid));
+			return "error not_complete";
+		}
+
+		LF_Jail.MoveBody(who, LF_Jail.SpawnTarget(uid));
+		LF_Debug.Info(FEATURE, string.Format("prisonbreak transfer: %1 arrived at the compound by harness", uid));
+		return "ok prisonbreak transfer";
 	}
 
 	//------------------------------------------------------------------------------------------------

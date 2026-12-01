@@ -5,7 +5,7 @@
 //! point) lives in LF_HouseSpawnComponent.
 enum LF_SpawnRule
 {
-	//! Serving a sentence: spawn normally, LF_Jail.OnPlayerSpawned then moves the body to the cell.
+	//! Serving a sentence: the body is created at LF_Jail.SpawnTarget (the cell, or the compound on the prison term; #5938).
 	JAIL,
 	//! A death is pending: wake in a hospital bed (LF_HospitalRespawn).
 	HOSPITAL,

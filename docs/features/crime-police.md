@@ -517,6 +517,16 @@
   not in the station cell where the zone rule would call them an escapee). A run only signed ends with the restart;
   the prisoner is back in the cell awaiting a transfer with the window running. A save without the section resumes
   no run. Never free, never lost. Test: `LF_Test_PrisonTransferRestart`.
+- 🔧 (2026-12-01, #5938, merged, in-dev) **A prisoner's body is created where they serve.** After a restart mid-term
+  a Correctional Center prisoner came back in the town square and the zone flagged them an escapee: the jail moved
+  the new body on the server before the hand-over, and the owning client kept it at the spawn point.
+  `LF_SpawnLogic.GetCreationPosition` now asks `LF_Jail.ResolveSpawn` first (jail time wins, before the hospital
+  wake), so the body spawns at `LF_Jail.SpawnTarget`: inside the compound on the `PRISON` tier, the station cell
+  otherwise. `OnPlayerSpawned` moves it only when it is more than 2 m off. Test: `police/jail-spawn-in-place`
+  (`LF_Test_JailSpawnInPlace`); the `prison-term` proof asserts the position and no escapee line after the restart.
+  `prison-term --transfer harness` skips the car pool and the 7.5 km drive: the harness `prisonbreak transfer`
+  gives the signed run its real arrival step at the gate (`LF_PrisonTransfer.Step`, tier, pay, coverall) and walks
+  the prisoner to the arrival point, for runs whose subject is the term and the restart.
 - 🔧 (2026-12-01, #5659, merged, in-dev) **The transport run pays inside the duty cap.** A run that reaches the gate
   adds one `PRISON_TRANSFER` duty bonus ($25, `LF_PrisonTransferPay`) to the signing officer's pending pay: on duty
   only, against the rank's hourly bonus cap with every other police bonus, paid at clock-out. An abandoned run, a run
@@ -627,7 +637,7 @@
   sentence counts down only for connected players (`LF_Jail.Tick` reads
   `PlayerManager.GetPlayers`; `TickOnline` is the testable seam). An offline prisoner keeps
   the time they had at logoff and logs `sentence paused` / `sentence resumed`. A prisoner who
-  spawns with time left (rejoin, restart) goes back to the cell with their slip (`LF_SpawnLogic`).
+  spawns with time left (rejoin, restart) is created in the cell with their slip (`LF_SpawnLogic`, #5938).
 - ✅ **Sentence slip** (M1-21, test `jail/slip`): sentencing hands the prisoner
   `Prefabs/Items/Roleplay/SentenceSlip.et` (vanilla personal-papers mesh). `LF_JailSlipComponent`
   prints name, offence (wanted level), and online minutes left; the minutes replicate only when
