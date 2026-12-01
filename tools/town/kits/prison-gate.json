@@ -685,15 +685,15 @@
                    ]
                  },
                  {
-                   "id": "prison-gate-getaway-compound-west-marker",
-                   "name": "Getaway_compound-west_marker",
+                   "id": "prison-gate-getaway-west-marker",
+                   "name": "Getaway_west_marker",
                    "prefab": "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et",
                    "role": "interactable",
                    "verb": "on floor",
                    "offset": [
-                     -79.95,
+                     -81.32,
                      0,
-                     62.19
+                     61.81
                    ],
                    "yaw": -19,
                    "wall": "free",
@@ -711,15 +711,15 @@
                    ]
                  },
                  {
-                   "id": "prison-gate-getaway-compound-west-car",
-                   "name": "Getaway_compound-west_car",
+                   "id": "prison-gate-getaway-west-car",
+                   "name": "Getaway_west_car",
                    "prefab": "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et",
                    "role": "dressing",
                    "verb": "on floor",
                    "offset": [
-                     -79,
+                     -80.37,
                      0,
-                     62.51
+                     62.14
                    ],
                    "yaw": -19,
                    "wall": "free",
@@ -738,15 +738,15 @@
                    ]
                  },
                  {
-                   "id": "prison-gate-getaway-compound-west-cone-1",
-                   "name": "Getaway_compound-west_cone-1",
+                   "id": "prison-gate-getaway-west-cone-1",
+                   "name": "Getaway_west_cone-1",
                    "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
                    "role": "dressing",
                    "verb": "on floor",
                    "offset": [
-                     -78.71,
+                     -80.09,
                      0,
-                     58.91
+                     58.53
                    ],
                    "yaw": -19,
                    "wall": "free",
@@ -754,15 +754,15 @@
                    "mount": "terrain"
                  },
                  {
-                   "id": "prison-gate-getaway-compound-west-cone-2",
-                   "name": "Getaway_compound-west_cone-2",
+                   "id": "prison-gate-getaway-west-cone-2",
+                   "name": "Getaway_west_cone-2",
                    "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
                    "role": "dressing",
                    "verb": "on floor",
                    "offset": [
-                     -77.01,
+                     -78.38,
                      0,
-                     59.49
+                     59.12
                    ],
                    "yaw": -19,
                    "wall": "free",
@@ -770,8 +770,8 @@
                    "mount": "terrain"
                  },
                  {
-                   "id": "prison-gate-getaway-compound-south-marker",
-                   "name": "Getaway_compound-south_marker",
+                   "id": "prison-gate-getaway-south-marker",
+                   "name": "Getaway_south_marker",
                    "prefab": "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et",
                    "role": "interactable",
                    "verb": "on floor",
@@ -796,8 +796,8 @@
                    ]
                  },
                  {
-                   "id": "prison-gate-getaway-compound-south-car",
-                   "name": "Getaway_compound-south_car",
+                   "id": "prison-gate-getaway-south-car",
+                   "name": "Getaway_south_car",
                    "prefab": "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et",
                    "role": "dressing",
                    "verb": "on floor",
@@ -823,8 +823,8 @@
                    ]
                  },
                  {
-                   "id": "prison-gate-getaway-compound-south-cone-1",
-                   "name": "Getaway_compound-south_cone-1",
+                   "id": "prison-gate-getaway-south-cone-1",
+                   "name": "Getaway_south_cone-1",
                    "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
                    "role": "dressing",
                    "verb": "on floor",
@@ -839,8 +839,8 @@
                    "mount": "terrain"
                  },
                  {
-                   "id": "prison-gate-getaway-compound-south-cone-2",
-                   "name": "Getaway_compound-south_cone-2",
+                   "id": "prison-gate-getaway-south-cone-2",
+                   "name": "Getaway_south_cone-2",
                    "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
                    "role": "dressing",
                    "verb": "on floor",

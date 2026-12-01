@@ -243,33 +243,33 @@ GenericEntity Fit_prison_gate_prison_gate_compound_wing_e : "{787617D5B683FE41}P
  coords 7440.999 4.562 6650.202
  angleY -112
 }
-GenericEntity Fit_prison_gate_prison_gate_getaway_compound_west_marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
+GenericEntity Fit_prison_gate_prison_gate_getaway_west_marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
  components {
   LF_PlaceComponent "{5C17B3A1E4D8F20A}" {
    m_sId "compound-west"
   }
  }
- coords 7344.467 13.227 6707.995
+ coords 7343.37 13.56 6707.09
  angleY -43
 }
-Vehicle Fit_prison_gate_prison_gate_getaway_compound_west_car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
+Vehicle Fit_prison_gate_prison_gate_getaway_west_car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
  components {
   LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
    m_bDebugLocked 1
   }
  }
- coords 7345.205 13.318 6708.674
+ coords 7344.104 13.675 6707.778
  angleY -43
 }
-GenericEntity Fit_prison_gate_prison_gate_getaway_compound_west_cone_1 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
- coords 7346.934 12.954 6705.503
+GenericEntity Fit_prison_gate_prison_gate_getaway_west_cone_1 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 7345.828 13.209 6704.594
  angleY -43
 }
-GenericEntity Fit_prison_gate_prison_gate_getaway_compound_west_cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
- coords 7348.251 12.032 6706.724
+GenericEntity Fit_prison_gate_prison_gate_getaway_west_cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 7347.15 12.773 6705.829
  angleY -43
 }
-GenericEntity Fit_prison_gate_prison_gate_getaway_compound_south_marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
+GenericEntity Fit_prison_gate_prison_gate_getaway_south_marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
  components {
   LF_PlaceComponent "{5C17B3A1E4D8F20A}" {
    m_sId "compound-south"
@@ -278,7 +278,7 @@ GenericEntity Fit_prison_gate_prison_gate_getaway_compound_south_marker : "{5C17
  coords 7406.613 3.983 6603.497
  angleY -158
 }
-Vehicle Fit_prison_gate_prison_gate_getaway_compound_south_car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
+Vehicle Fit_prison_gate_prison_gate_getaway_south_car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
  components {
   LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
    m_bDebugLocked 1
@@ -287,11 +287,11 @@ Vehicle Fit_prison_gate_prison_gate_getaway_compound_south_car : "{54C3CC22DEBD5
  coords 7405.69 3.97 6603.875
  angleY -158
 }
-GenericEntity Fit_prison_gate_prison_gate_getaway_compound_south_cone_1 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+GenericEntity Fit_prison_gate_prison_gate_getaway_south_cone_1 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
  coords 7407.834 4.162 6606.778
  angleY -158
 }
-GenericEntity Fit_prison_gate_prison_gate_getaway_compound_south_cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+GenericEntity Fit_prison_gate_prison_gate_getaway_south_cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
  coords 7406.163 4.205 6607.457
  angleY -158
 }
