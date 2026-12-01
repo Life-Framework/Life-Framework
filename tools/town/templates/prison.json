@@ -4,7 +4,7 @@
   "about": "The Correctional Center compound (0.5 epic #5642, DT-2 #5654, D5/D6): four slots, one kit and one town-draft fit each. `gate` is the property counter and the warden's desk, `cells` the barracks shell with cell doors inside, `work` the laundry, kitchen, workshop bench and the commissary hatch, `visit` the visitor phone room. Every slot is a building with an interior inside the existing wall. The core sees only the `Prison` place kind (DT-3), so `poi` is `none` until that row exists. Tooling data: no coordinates and no place names.",
   "slots": [
     {
-      "id": "gate", "required": true, "kit": "prison-gate", "host": "building", "poi": "none",
+      "id": "gate", "required": true, "kit": "prison-gate", "host": "building", "poi": "none", "margin": 14,
       "needs": { "interior": "required", "minArea": 150, "types": ["industrial", "military"] },
       "places": ["prison"]
     },
