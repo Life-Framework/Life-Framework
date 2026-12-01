@@ -1,4 +1,4 @@
-// red-proof: 2026-12-01 `test --red LF_Test_MedicQualifyingRank,LF_Test_EveronPharmacyMedicGate` RED-OK medic/qualifying-rank (8 assertions): with the RedProof() hook skipping the clock-in, `an on-duty medic qualifies at rank 0 (expected 0, got -1)` and `... at their rank (expected 2, got -1)` fail.
+// red-proof: 2026-12-01 `test --red` RED-OK medic/qualifying-rank (8 assertions): with the RedProof() hook skipping the clock-in, `an on-duty medic qualifies at rank 0 (expected 0, got -1)` and `... at their rank (expected 2, got -1)` fail.
 //! medic/qualifying-rank (#5065): the pharmacy and the clinic stores gate on the medic job, and nothing
 //! issues the ambulance service ID, so being clocked in at the clinic duty desk is the qualification.
 //! The rank a gate reads is the medic rank while on duty as a medic, and -1 for anyone else: a civilian,
