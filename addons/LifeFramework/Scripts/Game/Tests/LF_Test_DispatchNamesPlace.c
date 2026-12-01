@@ -1,3 +1,4 @@
+// red-proof: #5640 2026-12-01 `toolscli test --no-build --only LF_Test_DispatchNamesPlace` before the fix: FAIL "a bus board nearer than the site sign never names the place (got #LF-BusStop_BoardTitle^#AR-MapLocation_Arleville)" and "a bus board alone beside the crime leaves the town to name the place"; green with m_bNotAPlace on the bus_timetable sign.
 // red-proof: (#5147) `--red LF_Test_DispatchNamesPlace` reads the site spot through LF_NamedPlaces.Nearest (the old DescribePlace), which names the sawmill label and fails "a site label beside the crime does not name it". Earlier: 2026-11-18 (#3092), with the sign scan back ahead of LF_NamedPlaces in DescribePlace `--only LF_Test_DispatchNamesPlace` failed "a sign beside the crime does not hide the town (expected '#AR-MapLocation_Arleville', got '#LF-Sign_TestOrg_Title')". Earlier, 2026-11-17, main guard red at b622741c (#2249 grew the grid): "no sign near: the report names the location (expected '#AR-MapLocation_Arleville', got 'free')" with the fixtures at z 120; at z 320 green.
 //! police/dispatch-names-place: a report's place (#1944) is the nearest map location's name
 //! (LF_NamedPlaces), else the nearest place sign's title, else the 100 m grid square. A report beside
@@ -15,6 +16,7 @@ class LF_Test_DispatchNamesPlace : LF_Test
 {
 	protected static const ResourceName LOCATION = "{A99A1ADAF98F2D48}Prefabs/World/Locations/Arland/Arleville.et";
 	protected static const ResourceName SITE_LOCATION = "{213BE463B7949C47}Prefabs/World/Locations/Common/Urban/LocationUrbanGeneric_Sawmill.et";
+	protected static const ResourceName BUS_BOARD = "{D3B1C7A4E2F05986}Prefabs/Travel/LF_BusStop.et";
 	protected static const ResourceName SIGN = "{256EE1573D428340}Prefabs/Props/Signs/LF_Sign_TestOrg.et";
 
 	//------------------------------------------------------------------------------------------------
@@ -66,6 +68,37 @@ class LF_Test_DispatchNamesPlace : LF_Test
 			string read = LF_WantedBoard.ResolvePlace(placed);
 			ctx.True(read.Contains(", "), "the board reads the site and the town as one line: " + read);
 			ctx.False(read.StartsWith("#"), "the joined place is localized on both sides: " + read);
+		}
+
+		// #5640: a bus timetable board nearer than the site sign is a transport route, never the place: the
+		// robbed place keeps the site sign and the town (on the island the board stood 6 m from the fuel till).
+		if (sign)
+		{
+			vector standing = Vector(348, groundY, 325);
+			vector boardAt = Vector(347.5, groundY, 325);
+			IEntity board = LF_Utils.SpawnEntityPrefab(BUS_BOARD, boardAt);
+			ctx.NotNull(board, "the bus timetable board spawned");
+			if (board)
+			{
+				string boardRead = LF_WantedReports.DescribePlace(standing);
+				ctx.EqualStr("#LF-Sign_TestOrg_Title" + LF_WantedReports.PLACE_JOIN + locationName, boardRead, "a bus board nearer than the site sign never names the place");
+				SCR_EntityHelper.DeleteEntityAndChildren(board);
+			}
+		}
+
+		// With the board the only sign beside the crime the report names the town, never the route.
+		if (sign)
+		{
+			SCR_EntityHelper.DeleteEntityAndChildren(sign);
+			sign = null;
+			IEntity loneBoard = LF_Utils.SpawnEntityPrefab(BUS_BOARD, beside);
+			ctx.NotNull(loneBoard, "the lone bus timetable board spawned");
+			if (loneBoard)
+			{
+				string loneRead = LF_WantedReports.DescribePlace(beside);
+				ctx.EqualStr(locationName, loneRead, "a bus board alone beside the crime leaves the town to name the place");
+				SCR_EntityHelper.DeleteEntityAndChildren(loneBoard);
+			}
 		}
 
 		// A sign far from the label (800 m, inside the 1500 m settlement radius) still names the place with its town.
