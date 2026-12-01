@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------------------------
-//! Harness verb `shouldergive <ore|coal|crate>` (#5274 WW-8): puts one chain good on the sender's shoulder
+//! Harness verb `shouldergive <ore|coal|crate|planks>` (#5274 WW-8): puts one chain good on the sender's shoulder
 //! the way a player ends up with one, so the `haul-ladder` proof can fill a trunk. The server spawns the
 //! good's prefab beside the carrier and hoists it through `LF_ShoulderCarry.Hoist`, the same rule the F-key
 //! hoist runs (the hand-carry storage, the speed cap, the refusals). It bypasses only the walk to a sack:
@@ -15,6 +15,8 @@ class LF_ShoulderGiveHarness
 	static const ResourceName ORE_PREFAB = "{AA9DB70C88287B30}Prefabs/Items/Haul/LF_OreSack.et";
 	static const ResourceName COAL_PREFAB = "{19A40E357E849E1E}Prefabs/Items/Haul/LF_CoalSack.et";
 	static const ResourceName CRATE_PREFAB = "{70C382293F129701}Prefabs/Items/Haul/LF_GoodsCrate.et";
+	//! A loaded crate of 8 planks (the part-sale rows, #5728).
+	static const ResourceName PLANKS_PREFAB = "{FD97763E5E2FA8D9}Prefabs/Items/Haul/LF_PlankCrate.et";
 
 	//! Where the good appears, in front of the carrier (metres; well inside LF_ShoulderCarry.REACH).
 	static const float SPAWN_AHEAD = 0.6; // lf-fixed: a harness stand-in; the hoist only needs it inside the reach
@@ -31,6 +33,9 @@ class LF_ShoulderGiveHarness
 
 		if (kind == "crate")
 			return CRATE_PREFAB;
+
+		if (kind == "planks")
+			return PLANKS_PREFAB;
 
 		return ResourceName.Empty;
 	}
