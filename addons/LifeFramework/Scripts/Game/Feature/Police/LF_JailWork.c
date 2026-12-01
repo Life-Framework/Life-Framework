@@ -190,7 +190,18 @@ class LF_JailWork
 
 		LastDone().Set(Key(playerUid, jobId), now);
 		float credit = LF_JailWorkRules.ScaledSecondsOff(secondsOff, s_iSentenceCap);
-		float left = LF_Jail.Credit(playerUid, credit);
+		float left;
+		// At the Correctional Center (#5656) work comes off through the custody tier's 40% cap.
+		if (LF_Custody.GetTier(playerUid) == LF_ECustodyTier.PRISON)
+		{
+			int asked = credit;
+			credit = LF_Custody.WorkOff(playerUid, asked);
+			left = LF_Jail.GetRemaining(playerUid);
+		}
+		else
+		{
+			left = LF_Jail.Credit(playerUid, credit);
+		}
 		LF_Debug.Info(FEATURE, string.Format("jail work %1 done by %2: -%3 s, %4 s left", jobId, playerUid, credit, left));
 		return LF_EJailWorkCheck.OK;
 	}
