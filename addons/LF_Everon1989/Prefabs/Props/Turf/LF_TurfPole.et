@@ -5,6 +5,36 @@ GenericEntity : "{31CE12B3D1F6789E}Prefabs/Structures/Military/Flags/FlagPole_01
    m_sPoleId "turf-demo-neutral"
    m_fRadius 30
   }
+  ActionsManagerComponent "{661EDD5D822AF5A0}" {
+   ActionContexts {
+    UserActionContext "{D74D9EBB6DABF78C}" {
+     ContextName "LF_TurfPole"
+     Position PointInfo "{39EE58FF497B0C0D}" {
+      Offset 0 1.2 0
+     }
+     Radius 1
+    }
+   }
+   additionalActions {
+    LF_TurfPoleStatusAction "{AB10961FB071ADD7}" {
+     ParentContextList {
+      "LF_TurfPole"
+     }
+     UIInfo UIInfo "{F2C4BE12CCC7FF62}" {
+      Name "#LF-TurfPole_StatusUnclaimed"
+     }
+    }
+    LF_TurfTakeDownAction "{66DA65C24796D347}" {
+     ParentContextList {
+      "LF_TurfPole"
+     }
+     UIInfo UIInfo "{B8640E0CEC5EA97B}" {
+      Name "#LF-TurfTakeDown_Action"
+     }
+     Duration 5
+    }
+   }
+  }
  }
  {
   GenericEntity Cloth : "{AE09DA7896F9DB37}Prefabs/Props/Fabric/Flags/Flag_1_2.et" {

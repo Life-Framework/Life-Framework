@@ -231,6 +231,7 @@ class LF_VehicleTow
 		{
 			LF_VehicleOwnership.SetState(vehicleId, LF_EVehicleTowState.NONE, 0, state.m_iInspectedAt, state.m_iCompartment);
 			LF_Debug.Info(FEATURE, string.Format("towed %1 released to %2 for %3", vehicleId, ownerUid, fee));
+			LF_PoliceTowPay.FeeToTreasury(vehicleId, ownerUid, fee);
 		}
 
 		return true;

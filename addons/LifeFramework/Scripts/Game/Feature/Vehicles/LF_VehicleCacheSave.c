@@ -115,6 +115,31 @@ class LF_VehicleCache
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return The saved goods of a vehicle's compartment, or null. The live record: changes stick.
+	static LF_StorageSnapshotRecord GetGoods(string vehicleId)
+	{
+		return Goods().Get(vehicleId);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Fills \p out with every saved compartment's goods (live records).
+	static void GetAllGoods(notnull array<LF_StorageSnapshotRecord> found)
+	{
+		foreach (string vehicleId, LF_StorageSnapshotRecord goods : Goods())
+		{
+			if (goods)
+				found.Insert(goods);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Test seam: puts \p goods in the ledger under its owner key, as a capture would.
+	static void SetGoodsForTests(notnull LF_StorageSnapshotRecord goods)
+	{
+		Goods().Set(goods.m_sOwnerKey, goods);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return Saved compartments.
 	static int Count()
 	{

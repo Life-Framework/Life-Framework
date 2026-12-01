@@ -1,4 +1,5 @@
 // red-proof: observed 2026-12-01 `tools\cli test --no-build --red LF_Test_ReserveRestart`: RED PROOF OK with the reserve section read skipped ("restart: the cut run is recorded as failed", "restart: only the plain item stays in the snapshot (expected 1, got 2)", "restart: the cash box went back to the vault"). Green with `--only`.
+// red-proof (box runs, #5708 follow-up): observed 2026-12-01 `--red LF_Test_ReserveRestart`: RED PROOF OK ("the plain item and the earlier run's box stay in the snapshot (expected 2, got 3)", "the cut run's box is gone from the hidden compartment", "the cut run's box the world save kept goes back").
 //! persist/reserve-restart (RV-12, #5708): the "reserve" save section. A gang buys rota papers, starts a
 //! run and carries a cash box; the store is saved mid-run, the session forgets the reserve, and
 //! the section is read back: the papers keep their expiry, the day stays used, the run is over (FAILED,
@@ -11,6 +12,13 @@ class LF_Test_ReserveRestart : LF_Test
 	static const string CAR_KEY = "reserve-restart-carrier";
 	static const int DAY = 20261201;
 	static const int CLOCK = 1800000000;
+	static const int EARLIER_DAY = 20261130;
+	static const string COMPARTMENT_CAR = "reserve-restart-compartment-car";
+	static const string LEGACY_KEY = "reserve-restart-legacy";
+	protected static const vector SPOT = "160 0 96";
+
+	protected EntityID m_LooseCut = EntityID.INVALID;
+	protected EntityID m_LooseEarlier = EntityID.INVALID;
 
 	override string GetName()
 	{
@@ -51,10 +59,48 @@ class LF_Test_ReserveRestart : LF_Test
 		ctx.True(LF_ReserveJob.TryStart("reserve-restart-holder", GANG, LF_ReserveJob.MinCrew(), LF_ReserveJob.MinPoliceWeight(), now, code), "the run starts: " + code);
 		ctx.True(LF_ReserveJob.Advance(LF_EReserveEvent.AT_DOOR, now), "the crew reaches the door (BREACH)");
 
+		// A box of this run, a plain item and a box an earlier run took, in a carried snapshot.
 		LF_StorageSnapshotRecord cargo = LF_StorageSnapshotRecord.Create(CAR_KEY, LF_StorageSnapshot.SLOT_CARRIED);
-		cargo.m_aItems.Insert(LF_StorageItemRecord.Create(LF_ReserveSavePayload.CASH_BOX_PREFAB, 1, -1, 0, -1));
+		cargo.m_aItems.Insert(BoxRecord(DAY));
 		cargo.m_aItems.Insert(LF_StorageItemRecord.Create(LF_Contraband.ITEM, 1, -1, 0, -1));
+		cargo.m_aItems.Insert(BoxRecord(EARLIER_DAY));
 		LF_StorageSnapshot.Set(cargo);
+
+		// A box of this run in an owned car's hidden compartment, beside a plain item.
+		LF_StorageSnapshotRecord compartment = LF_StorageSnapshotRecord.Create(COMPARTMENT_CAR, LF_VehicleCache.SLOT_COMPARTMENT);
+		compartment.m_aItems.Insert(LF_StorageItemRecord.Create(LF_Contraband.ITEM, 1, -1, 0, -1));
+		compartment.m_aItems.Insert(BoxRecord(DAY));
+		LF_VehicleCache.SetGoodsForTests(compartment);
+
+		// Boxes the engine world save keeps: one moved during this run (in a stolen map car, on the
+		// ground), one an earlier run took.
+		float y = GetGame().GetWorld().GetSurfaceY(SPOT[0], SPOT[2]);
+		IEntity looseCut = LF_Utils.SpawnEntityPrefab(LF_ReserveSavePayload.CASH_BOX_PREFAB, Vector(SPOT[0], y + 0.3, SPOT[2]));
+		IEntity looseEarlier = LF_Utils.SpawnEntityPrefab(LF_ReserveSavePayload.CASH_BOX_PREFAB, Vector(SPOT[0] + 2, y + 0.3, SPOT[2]));
+		LF_ReserveCashBoxComponent cutBox = LF_ReserveCashBox.BoxOf(looseCut);
+		LF_ReserveCashBoxComponent earlierBox = LF_ReserveCashBox.BoxOf(looseEarlier);
+		ctx.NotNull(cutBox, "the cash box spawns with its component");
+		ctx.NotNull(earlierBox, "the earlier cash box spawns with its component");
+		if (cutBox)
+		{
+			// The box lay at its vault spot; it is taken from there during the run.
+			cutBox.SetHome(looseCut.GetOrigin());
+			cutBox.StampRun();
+			ctx.Equal(DAY, cutBox.GetRunDay(), "a box moved during the run is tied to it");
+		}
+
+		if (earlierBox)
+		{
+			earlierBox.RestoreRunDay(EARLIER_DAY);
+			earlierBox.StampRun();
+			ctx.Equal(EARLIER_DAY, earlierBox.GetRunDay(), "a box an earlier run took keeps that run");
+		}
+
+		if (looseCut)
+			m_LooseCut = looseCut.GetID();
+
+		if (looseEarlier)
+			m_LooseEarlier = looseEarlier.GetID();
 
 		JsonSaveContext saveContext = new JsonSaveContext(false);
 		ctx.True(LF_PersistenceComponentSerializer.SerializeStore(persistence, saveContext) == ESerializeResult.OK, "the store serializes mid-run");
@@ -62,7 +108,13 @@ class LF_Test_ReserveRestart : LF_Test
 		ctx.True(saved.Contains(LF_SaveSections.OBJECT_PREFIX + LF_ReserveSavePayload.NAME), "the save carries the reserve section");
 
 		// Restart: the reserve, the rota and the lock start from the boot state; the carried payload
-		// (which holds the car's cargo) and the bigjob section come back first, as on a real load.
+		// (which holds the car's cargo) and the bigjob section come back first, as on a real load. The
+		// compartment's rows carry no run (as LF_VehicleCacheItemRow.ToItem builds them).
+		foreach (LF_StorageItemRecord loaded : compartment.m_aItems)
+		{
+			loaded.m_iReserveRun = 0;
+		}
+
 		Forget();
 		LF_BigJobLock.SetClockForTests(CLOCK);
 		JsonLoadContext loadContext = new JsonLoadContext(false);
@@ -78,8 +130,48 @@ class LF_Test_ReserveRestart : LF_Test
 		// Loading the section twice ends the same.
 		JsonLoadContext again = new JsonLoadContext(false);
 		again.LoadFromString(saved);
+		LF_PersistenceComponentSerializer.ReadPersistencePayload(persistence, again, "carried");
 		ReadSection(again, LF_ReserveSavePayload.NAME, ctx);
 		Check(ctx, expiry, "twice");
+
+		// A box the engine world save loads after the section goes back when it takes its run.
+		IEntity late = LF_Utils.SpawnEntityPrefab(LF_ReserveSavePayload.CASH_BOX_PREFAB, Vector(SPOT[0] + 4, y + 0.3, SPOT[2]));
+		LF_ReserveCashBoxComponent lateBox = LF_ReserveCashBox.BoxOf(late);
+		if (lateBox)
+			lateBox.RestoreRunDay(DAY);
+
+		ctx.True(LF_ReserveCashBox.VanishIfCut(late), "a cut-run box the world save loads late goes back too");
+		if (late && !late.IsDeleted())
+			SCR_EntityHelper.DeleteEntityAndChildren(late);
+
+		ctx.False(LF_ReserveCashBox.VanishIfCut(GetGame().GetWorld().FindEntityByID(m_LooseEarlier)), "an earlier run's box is not taken back");
+
+		// An earlier load step shortened a list (a job refund): every box there takes the latest listed
+		// run, so the cut run's box cannot slip through.
+		LF_StorageSnapshotRecord shifted = LF_StorageSnapshotRecord.Create(LEGACY_KEY, LF_StorageSnapshot.SLOT_CARRIED);
+		shifted.m_aItems.Insert(BoxRecord(0));
+		LF_StorageSnapshot.Set(shifted);
+		array<ref LF_ReserveBoxRunRow> shiftedRows = {};
+		LF_ReserveBoxRunRow shiftedRow = new LF_ReserveBoxRunRow();
+		shiftedRow.m_sOwnerKey = LEGACY_KEY;
+		shiftedRow.m_sSlot = LF_StorageSnapshot.SLOT_CARRIED;
+		shiftedRow.m_iItemCount = 2;
+		shiftedRow.m_aIndexes.Insert(1);
+		shiftedRow.m_aRunDays.Insert(DAY);
+		shiftedRows.Insert(shiftedRow);
+		LF_ReserveSavePayload.ApplyBoxRuns(shiftedRows);
+		LF_StorageSnapshotRecord shiftedAfter = LF_StorageSnapshot.Get(LEGACY_KEY, LF_StorageSnapshot.SLOT_CARRIED);
+		ctx.True(shiftedAfter && shiftedAfter.m_aItems.Count() == 1 && shiftedAfter.m_aItems[0].m_iReserveRun == DAY, "a box in a changed list takes the cut run (fail closed)");
+		LF_StorageSnapshot.Clear(LEGACY_KEY, LF_StorageSnapshot.SLOT_CARRIED);
+
+		// A version 1 save recorded no runs: every stored box goes, as before.
+		LF_StorageSnapshotRecord legacy = LF_StorageSnapshotRecord.Create(LEGACY_KEY, LF_StorageSnapshot.SLOT_CARRIED);
+		legacy.m_aItems.Insert(BoxRecord(EARLIER_DAY));
+		LF_StorageSnapshot.Set(legacy);
+		LF_ReserveSavePayload.StripCashBoxes(DAY, false);
+		LF_StorageSnapshotRecord legacyAfter = LF_StorageSnapshot.Get(LEGACY_KEY, LF_StorageSnapshot.SLOT_CARRIED);
+		ctx.True(legacyAfter && legacyAfter.m_aItems.IsEmpty(), "a version 1 save strips every stored box");
+		LF_StorageSnapshot.Clear(LEGACY_KEY, LF_StorageSnapshot.SLOT_CARRIED);
 
 		// A save from before the section: no papers, the day free.
 		JsonSaveContext oldContext = new JsonSaveContext(false);
@@ -93,6 +185,15 @@ class LF_Test_ReserveRestart : LF_Test
 		ctx.Equal(0, LF_ReserveJob.LastRunDay(), "an older save leaves the day free");
 
 		LF_StorageSnapshot.Clear(CAR_KEY, LF_StorageSnapshot.SLOT_CARRIED);
+		LF_VehicleCache.Forget(COMPARTMENT_CAR, "test done");
+		IEntity leftCut = GetGame().GetWorld().FindEntityByID(m_LooseCut);
+		if (leftCut && !leftCut.IsDeleted())
+			SCR_EntityHelper.DeleteEntityAndChildren(leftCut);
+
+		IEntity leftEarlier = GetGame().GetWorld().FindEntityByID(m_LooseEarlier);
+		if (leftEarlier)
+			SCR_EntityHelper.DeleteEntityAndChildren(leftEarlier);
+
 		Restore();
 		LF_BigJobLock.ApplyAll(liveLocks, liveNow);
 	}
@@ -113,9 +214,31 @@ class LF_Test_ReserveRestart : LF_Test
 		if (!cargo)
 			return;
 
-		ctx.Equal(1, cargo.m_aItems.Count(), label + ": only the plain item stays in the snapshot");
-		if (cargo.m_aItems.Count() > 0)
-			ctx.False(LF_ReserveSavePayload.IsCashBoxPrefab(cargo.m_aItems[0].m_sPrefab), label + ": the cash box went back to the vault");
+		ctx.Equal(2, cargo.m_aItems.Count(), label + ": the plain item and the earlier run's box stay in the snapshot");
+		if (cargo.m_aItems.Count() == 2)
+		{
+			ctx.False(LF_ReserveSavePayload.IsCashBoxPrefab(cargo.m_aItems[0].m_sPrefab), label + ": the cash box of the cut run went back to the vault");
+			ctx.True(LF_ReserveSavePayload.IsCashBoxPrefab(cargo.m_aItems[1].m_sPrefab), label + ": the earlier run's box stays");
+			ctx.Equal(EARLIER_DAY, cargo.m_aItems[1].m_iReserveRun, label + ": the earlier box keeps its run through the save");
+		}
+
+		LF_StorageSnapshotRecord compartment = LF_VehicleCache.GetGoods(COMPARTMENT_CAR);
+		ctx.True(compartment && compartment.m_aItems.Count() == 1, label + ": the cut run's box is gone from the hidden compartment");
+		if (compartment && compartment.m_aItems.Count() == 1)
+			ctx.False(LF_ReserveSavePayload.IsCashBoxPrefab(compartment.m_aItems[0].m_sPrefab), label + ": the compartment keeps its plain item");
+
+		IEntity cutLeft = GetGame().GetWorld().FindEntityByID(m_LooseCut);
+		ctx.True(!cutLeft || cutLeft.IsDeleted(), label + ": the cut run's box the world save kept goes back");
+		IEntity earlierLeft = GetGame().GetWorld().FindEntityByID(m_LooseEarlier);
+		ctx.True(earlierLeft && !earlierLeft.IsDeleted(), label + ": the earlier run's box in the world stays");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static LF_StorageItemRecord BoxRecord(int runDay)
+	{
+		LF_StorageItemRecord box = LF_StorageItemRecord.Create(LF_ReserveSavePayload.CASH_BOX_PREFAB, 1, -1, 0, -1);
+		box.m_iReserveRun = runDay;
+		return box;
 	}
 
 	//------------------------------------------------------------------------------------------------

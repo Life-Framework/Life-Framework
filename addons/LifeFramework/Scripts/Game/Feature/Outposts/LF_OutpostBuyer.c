@@ -106,13 +106,21 @@ class LF_OutpostBuyer
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! \return The pack's usable boat-crate row at the outpost, or null when the pack gives it none.
-	static LF_BuyerDemandRow BoatRowOnly(string outpostId)
+	//! \return The pack's usable boat-crate row at the outpost, or null when the pack gives it none. A cargo
+	//! crate (#5725, `cratePrefab` a table prefab) reads the row of its own prefab on the boat buyer id, so each
+	//! cargo has its own price and purse; with none it falls back to the plain crate's boat row.
+	static LF_BuyerDemandRow BoatRowOnly(string outpostId, ResourceName cratePrefab = "")
 	{
 		if (outpostId.IsEmpty())
 			return null;
 
-		LF_BuyerDemandRow row = LF_BuyerDemandBook.FindRow(BoatBuyerId(outpostId), LF_Contraband.ITEM);
+		LF_BuyerDemandRow row;
+		if (!cratePrefab.IsEmpty() && !LF_Utils.SamePrefab(cratePrefab, LF_Contraband.ITEM))
+			row = LF_BuyerDemandBook.FindRow(BoatBuyerId(outpostId), cratePrefab);
+
+		if (!row)
+			row = LF_BuyerDemandBook.FindRow(BoatBuyerId(outpostId), LF_Contraband.ITEM);
+
 		if (!row)
 			return null;
 
@@ -127,9 +135,9 @@ class LF_OutpostBuyer
 
 	//------------------------------------------------------------------------------------------------
 	//! \return The row a boat crate sells at: the outpost's boat row, else its crate row (RowFor).
-	static LF_BuyerDemandRow BoatRowFor(string outpostId)
+	static LF_BuyerDemandRow BoatRowFor(string outpostId, ResourceName cratePrefab = "")
 	{
-		LF_BuyerDemandRow row = BoatRowOnly(outpostId);
+		LF_BuyerDemandRow row = BoatRowOnly(outpostId, cratePrefab);
 		if (row)
 			return row;
 
@@ -241,8 +249,11 @@ class LF_OutpostBuyer
 			return LF_EOutpostSell.REFUSED_OFFICER;
 		}
 
+		// A cargo crate counts only when it carries the boat mark: one that lost it (a failed save read) is no
+		// plain crate and cannot be sold on a run, so it must not pass this gate (interrogate, tmp/review).
+		IEntity boatCrate = LF_BoatContact.CarriedBoatCrate(seller);
 		int carried = LF_Contraband.CountCarried(seller);
-		if (carried <= 0)
+		if (carried <= 0 && !boatCrate)
 		{
 			LF_Debug.Info(FEATURE, string.Format("outpost %1 crate sale refused: no crates carried", outpostId));
 			Tell(seller, "#LF-OutpostBuyer_NoCrate");
@@ -252,7 +263,6 @@ class LF_OutpostBuyer
 		// The boat crate is the run (#5577): a crate the weekly boat landed sells without a convoy run,
 		// once. It goes first, so a crew on a run that also carries one keeps the run for a plain crate.
 		string characterId = LF_Hideout.CharacterIdOf(seller);
-		IEntity boatCrate = LF_BoatContact.CarriedBoatCrate(seller);
 		if (!boatCrate && (characterId.IsEmpty() || !LF_Contraband.HasRun(characterId)))
 		{
 			LF_Debug.Info(FEATURE, string.Format("outpost %1 crate sale refused (NO_RUN): '%2' hauls no convoy run", outpostId, characterId));
@@ -263,7 +273,7 @@ class LF_OutpostBuyer
 		// A boat crate sells at the outpost's boat row when the pack gives one (its own purse), else at the crate row.
 		LF_BuyerDemandRow row;
 		if (boatCrate)
-			row = BoatRowFor(outpostId);
+			row = BoatRowFor(outpostId, LF_Utils.GetPrefabName(boatCrate));
 		else
 			row = RowFor(outpostId);
 
@@ -495,7 +505,7 @@ class LF_OutpostBuyerSellAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		if (LF_Contraband.CountCarried(user) > 0)
+		if (LF_Contraband.CountCarried(user) > 0 || LF_BoatContact.CountCargoCrates(user) > 0)
 			return true;
 
 		IEntity owner = GetOwner();
@@ -516,7 +526,7 @@ class LF_OutpostBuyerSellAction : ScriptedUserAction
 		string outpostId = LF_OutpostStanding.OutpostAt(owner.GetOrigin());
 		LF_BuyerDemandRow goodsRow = LF_OutpostBuyer.GoodsRowFor(outpostId, LF_OutpostBuyer.CarriedGood(user, outpostId));
 		// A crate and a good together: the server picks (the crate on a run, else the good), so the row is neutral.
-		if (goodsRow && LF_Contraband.CountCarried(user) > 0)
+		if (goodsRow && (LF_Contraband.CountCarried(user) > 0 || LF_BoatContact.CountCargoCrates(user) > 0))
 		{
 			outName = WidgetManager.Translate("#LF-OutpostBuyer_SellAny");
 			return true;

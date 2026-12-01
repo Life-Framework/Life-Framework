@@ -5,6 +5,7 @@ GenericEntity : "{5DDBFA4225659FFE}Prefabs/Trader/UniversalTrader.et" {
    m_TradablePrefabs {
     "{45D1B36F99DD2FC3}Prefabs/Resources/WoodCutting/WoodPlank.et"
     "{D2A8639FA0CA09EF}Prefabs/Resources/WoodCutting/HardwoodBoard.et"
+    "{8D93946F76010195}Prefabs/Resources/WoodCutting/LF_PlankSeasoned.et"
    }
   }
   LF_TraderManagerComponent "{59693C53B6A5EFC1}" {
@@ -18,7 +19,8 @@ GenericEntity : "{5DDBFA4225659FFE}Prefabs/Trader/UniversalTrader.et" {
      m_ValuePerItem 12
     }
     LF_TraderItem "{59693C53B6A5E003}" {
-     m_ValuePerItem 0
+     m_ItemPrefab "{8D93946F76010195}Prefabs/Resources/WoodCutting/LF_PlankSeasoned.et"
+     m_ValuePerItem 10
     }
     LF_TraderItem "{59693C53B6A5E004}" {
      m_ValuePerItem 0

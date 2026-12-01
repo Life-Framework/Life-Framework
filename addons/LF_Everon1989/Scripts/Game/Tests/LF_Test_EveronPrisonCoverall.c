@@ -56,5 +56,42 @@ class LF_Test_EveronPrisonCoverall : LF_Test
 			ctx.True(LoadoutJacketArea.Cast(cloth.GetAreaType()) != null, "it takes the jacket slot, like the vanilla coverall");
 
 		LF_TestCharacterFixture.Delete(coverall);
+		CheckNumbers(ctx);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! #5662: every coverall carries its prisoner's own booking number in a replicated component; the
+	//! texture prints no fixed "NO. 4471" any more. Two prisoners, two numbers on two coveralls.
+	protected void CheckNumbers(LF_TestContext ctx)
+	{
+		IEntity one = LF_Utils.SpawnEntityPrefab(PRISON_COVERALL, "0 0 0");
+		IEntity two = LF_Utils.SpawnEntityPrefab(PRISON_COVERALL, "0 0 0");
+		ctx.True(one != null && two != null, "two prison coveralls spawn for two prisoners");
+		if (one && two)
+		{
+			LF_PrisonNumberComponent tagOne = LF_PrisonNumberComponent.Cast(one.FindComponent(LF_PrisonNumberComponent));
+			LF_PrisonNumberComponent tagTwo = LF_PrisonNumberComponent.Cast(two.FindComponent(LF_PrisonNumberComponent));
+			ctx.True(tagOne != null && tagTwo != null, "the prison coverall carries the number component");
+			if (tagOne && tagTwo)
+			{
+				ctx.Equal(0, tagOne.GetNumber(), "a fresh coverall has no number until it is booked");
+				if (!RedProof())
+				{
+					int numberOne = LF_PrisonNumber.Stamp(one, "everon-coverall-prisoner-a");
+					int numberTwo = LF_PrisonNumber.Stamp(two, "everon-coverall-prisoner-b");
+					ctx.True(numberOne > 0 && numberTwo > 0, "booking stamps a number on each coverall");
+					ctx.True(tagOne.GetNumber() == numberOne && tagTwo.GetNumber() == numberTwo, "each coverall reads back its own number");
+					ctx.True(tagOne.GetNumber() != tagTwo.GetNumber(), "two prisoners wear two different numbers");
+					ctx.True(LF_PrisonNumber.Stamp(one, "everon-coverall-prisoner-a") == numberOne, "re-booking the same prisoner keeps the number");
+				}
+				else
+				{
+					ctx.True(tagOne.GetNumber() > 0, "booking stamps a number on each coverall");
+				}
+			}
+		}
+
+		LF_TestCharacterFixture.Delete(one);
+		LF_TestCharacterFixture.Delete(two);
 	}
 }
