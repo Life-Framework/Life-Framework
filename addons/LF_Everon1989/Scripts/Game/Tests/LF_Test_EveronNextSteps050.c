@@ -1,4 +1,4 @@
-// red-proof: 2026-12-01 (#5738) `tools/cli.mjs test --no-build --only LF_Test_EveronNextSteps050` on the table before the four rows existed: every lookup came back null and the test failed (RED); with the rows it passes. `--red` skips the lookups (RedProof) so each row assert fails.
+// red-proof: 2026-12-01 (#5738) `tools/cli.mjs test --no-build --only LF_Test_EveronNextSteps050` on the table before the four rows existed: every lookup came back null and the test failed (RED); with the rows it passes. `--red` skips the lookups (RedProof) so each row assert fails. Supply board pay (#5726 follow-up): the run on the old `m_iPayPerHour 500` failed the 705 assert (RED), with 705 it passes.
 //! everon/next-steps-050 (#5738, 0.5.0 IS-2): past hour 25 the F2 "What to do next" table offers four more rows, each
 //! with a person or place to ask: the reserve depot's rota papers at the north outpost (Marcel says it changes on
 //! Sundays), a turf pole, the supply board and the tow truck for an officer. Each stands, reads from pack strings in
@@ -99,7 +99,8 @@ class LF_Test_EveronNextSteps050 : LF_Test
 			ctx.EqualStr("trade", LF_ActivityRules.Gate(board, fresh), "a new civilian does not see the supply board row");
 			ctx.EqualStr("trade", LF_ActivityRules.Gate(board, miner14), "a level-14 trade is not past hour 25 for the board");
 			ctx.EqualStr(string.Empty, LF_ActivityRules.Gate(board, miner15), "a level-15 trade sees the supply board row");
-			ctx.True(board.m_iPayPerHour >= 450 && board.m_iPayPerHour <= 600, "the board sits on the mid civilian rung: " + board.m_iPayPerHour);
+			// The row promises what the board pays: its lowest day is 705 an hour (`tools/cli economy`, the supply board section; it said 500 while the days paid 705 to 740, #5726).
+			ctx.Equal(705, board.m_iPayPerHour, "the board row promises the lowest day of the board, 705 an hour");
 		}
 
 		// The tow call is the officer's: police faction, on the police pay row (the lowest rung, above no civilian trade).

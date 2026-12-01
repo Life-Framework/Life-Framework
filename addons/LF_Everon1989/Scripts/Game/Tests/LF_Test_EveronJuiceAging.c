@@ -1,7 +1,8 @@
-// red-proof: 2026-12-01 `tools\cli test --no-build --red LF_Test_EveronJuiceAging`: with the empty-header pack source the chain overlay never loads, so `the juice_aged chain loads through the overlay and validates` fails (the trader rows are read from the prefab and stay).
+// red-proof: 2026-12-01 `tools\cli test --no-build --red LF_Test_EveronJuiceAging`: with the empty-header pack source the chain overlay never loads, so `the juice_aged chain loads through the overlay and validates` fails (the trader rows are read from the prefab and stay). Batch (#5726 follow-up): the run on the old batch of 6 failed the batch assert (RED), with the tuned confs it passes.
 //! #5717 (0.5.0 SC-3, D18): apple juice ferments 2 real hours in a barrel, and the aged bottle sells about 25%
 //! above fresh juice at the market stall (the pack leg). The pack chain `juice_aged` has one step, `ferment` at a
-//! barrel: it takes 6 apple juice and, 7200 s later with no work, hands back 6 aged juice. The step is an aging
+//! barrel: it takes a batch of 40 apple juice (about 24 kg, a pack's load; one barrel adds about $100 an hour over
+//! selling it fresh, #5726) and, 7200 s later with no work, hands back 40 aged juice. The step is an aging
 //! step (#5715): its clock counts server downtime too. The stall trader pays $18 for a fresh bottle and $23 for an
 //! aged one (+28 percent, the nearest whole dollar to the +25 percent of D18 is 22.5).
 [LF_TestInfo(LF_TestTier.LOGIC, pack: true)]
@@ -14,6 +15,7 @@ class LF_Test_EveronJuiceAging : LF_Test
 	static const string CHAIN = "juice_aged";
 	static const string STEP = "ferment";
 	static const int TWO_HOURS = 7200;
+	static const int BATCH = 40;
 
 	//------------------------------------------------------------------------------------------------
 	override string GetName()
@@ -72,6 +74,7 @@ class LF_Test_EveronJuiceAging : LF_Test
 					ctx.True(LF_Utils.SamePrefab(step.m_aInputs[0].m_InputPrefab, JUICE), "the barrel takes fresh apple juice");
 					ctx.True(LF_Utils.SamePrefab(step.m_aOutputs[0].m_OutputPrefab, AGED), "the barrel gives aged apple juice");
 					ctx.Equal(step.m_aInputs[0].m_iInputAmount, step.m_aOutputs[0].m_iOutputAmount, "every bottle that goes in comes out aged");
+					ctx.Equal(BATCH, step.m_aInputs[0].m_iInputAmount, "a barrel takes a batch of 40 bottles, worth a trip to the orchard (#5726)");
 				}
 			}
 		}
