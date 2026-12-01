@@ -126,6 +126,25 @@
   its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED. Not yet persisted: a restart frees the day and the run (RV-12).
   The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
 
+### `LF_ReserveAlarm` — `Feature/Crime/LF_ReserveAlarm.c` (#5706, 0.5.0 RV-10, D14)
+- 🔧 When the outer door opens in the BREACH phase (`LF_ReserveVault.OnOpened`), the depot alarm is raised once for the
+  run: ONE dispatch call (`LF_Dispatch.Report`, summary `#LF-Reserve_AlarmCall`, never a transport route) radios every
+  officer on duty and nobody else (an off-duty officer, a medic and a civilian are not called; counted on the server
+  from the accounts), and the HUD event timer line runs ("Reserve alarm: 9:30", `#LF-EventTimer_ReserveAlarm`, 600 s
+  until RV-11 moves it into the pack config). The line shows to the crew and the officers on duty
+  (`LF_EventTimerLine.ShouldShow`). The end is replicated in server-clock seconds on the game mode
+  (`LF_GetReserveAlarmEndsAtServerClock`, JIP included), like the prison break's. A second trigger in the same run files
+  no second call; the alarm and its line end with the run (`LF_ReserveJob.Clear`). Logs `[LFDebug:Reserve]`.
+  Test `LF_Test_ReserveAlarmDispatch`.
+
+### `LF_ReserveSubstation` — `Feature/Crime/LF_ReserveSubstation.c` (#5704, 0.5.0 RV-8, D14)
+- 🔧 `LF_ReserveSubstation.Cut` (server) is the substation cut. It works only in the PREP phase, once per run: not with
+  no run, not off the server, not once the crew is at the door. It sets the dark flag on the game mode
+  (`LF_IsReserveDark`, replicated, JIP included, read by the depot floodlights) and a 60 s alarm delay: the door or a
+  stunned guard still raises the alarm (`LF_ReserveAlarm.Raise`), but the officers' call and the HUD timer start 60 s
+  later (`LF_ReserveAlarm.DeliverDue`). The cut and any waiting call end with the run (`LF_ReserveJob.Clear`). The
+  world switch that calls `Cut` is the kit RV-15 (#5711). Logs `[LFDebug:Reserve]`. Test `LF_Test_ReserveSubstationCut`.
+
 ### `LF_ReserveCashBox` — `Feature/Crime/LF_ReserveCashBox*.c` (#5703, 0.5.0 RV-7, D14)
 - 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the pack's RV-6 model
   goes on a pack child) is a two-handed shoulder load, kind `cashbox`, speed cap 0.5: it rides in the hand-carry

@@ -112,6 +112,7 @@ export function checkWorldOnce(name, text, seen) {
 export const TOWN_EXCLUDED_OVERLAYS = {
   "LF_MapAreas_Everon1989.conf": "town line and safe square are island coordinates",
   "LF_Sites.conf": "quarry, farm compound and hilltop mast hideouts are island places",
+  "LF_TurfPoles_Everon1989.conf": "rows name the island's six village place slugs; the town has none",
   "LF_Coves_Everon1989.conf": "fishing: the town has no water",
   "LF_Smokehouse_Everon1989.conf": "fishing chain",
   "LF_SmokehouseCatalogue_Everon1989.conf": "fishing chain",
@@ -205,7 +206,7 @@ function selftest() {
   const COVES = '  "{AAAAAAAAAAAAAAA2}Configs/Fishing/LF_Coves_Everon1989.conf"\n';
   const FIRST = '  "{AAAAAAAAAAAAAAA1}Configs/A/LF_A.conf"\n';
   const townGood = isl.replace(COVES, "");
-  if (Object.keys(TOWN_EXCLUDED_OVERLAYS).length !== 9) fails.push("the exclusion list changed: update this selftest");
+  if (Object.keys(TOWN_EXCLUDED_OVERLAYS).length !== 10) fails.push("the exclusion list changed: update this selftest");
   const tOnly = checkTownOverlays(townGood, isl).filter((e) => !/names LF_/.test(e));
   if (tOnly.length) fails.push(`a town with every non-excluded overlay was reported: ${tOnly.join("; ")}`);
   if (!checkTownOverlays(townGood.replace(FIRST, ""), isl).some((e) => /does not list the island overlay/.test(e))) fails.push("planted fault not reported: town missing an island overlay");
