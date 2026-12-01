@@ -17596,6 +17596,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Depot rota"
      Comment "Toast title for the reserve depot rota papers (Feature/Crime/LF_ReserveRota.c)."
     }
+    CustomStringTableItem "{3C5A9E1B7D204F68}" {
+     Id "LF-ReserveSubstation_Action"
+     Target_en_us "Pull the breakers"
+     Comment "Action row on the substation switch cabinet (Feature/Crime/LF_ReserveSubstationAction.c)."
+    }
+    CustomStringTableItem "{8B1E47C2A93D5F06}" {
+     Id "LF-ReserveSubstation_AlreadyCut"
+     Target_en_us "The breakers are already off."
+     Comment "Toast: the substation was already cut in this run."
+    }
+    CustomStringTableItem "{D6F03A58B1C92E74}" {
+     Id "LF-ReserveSubstation_Cut"
+     Target_en_us "The breakers go. The depot is dark and its alarm will be slow."
+     Comment "Toast: the crew cut the substation in prep."
+    }
+    CustomStringTableItem "{47A8D2E1930B6C5F}" {
+     Id "LF-ReserveSubstation_NotPrep"
+     Target_en_us "Nothing to cut the power for right now."
+     Comment "Toast: the switch was pressed outside the prep of a reserve run."
+    }
+    CustomStringTableItem "{E2B95C07A4D1836F}" {
+     Id "LF-ReserveSubstation_Title"
+     Target_en_us "Substation"
+     Comment "Toast title for the substation switch."
+    }
     CustomStringTableItem "{5C1E7A3D90B4F286}" {
      Id "LF-Reserve_AlarmCall"
      Target_en_us "Alarm at the reserve depot"
@@ -20387,6 +20412,61 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-TruckCheck_Unavailable"
      Target_en_us "The examiner cannot lend a truck right now."
      Comment "Examiner: the truck could not be lent (no truck prefab or the gates refused)."
+    }
+    CustomStringTableItem "{22F5AD5C74B69681}" {
+     Id "LF-TurfPole_HowTo"
+     Target_en_us "Stay at the pole with your gang for 30 minutes to raise your flag. A rival gang at the pole stops the raise; on-duty {police} can take a flag down."
+     Comment "Toast when a player presses the turf pole status row."
+    }
+    CustomStringTableItem "{5892583AA9D42F53}" {
+     Id "LF-TurfPole_StatusHeld"
+     Target_en_us "Turf: held by %1"
+     Comment "Status row on a turf pole; %1 is the holding gang's name."
+    }
+    CustomStringTableItem "{42541A9CF13DE6B6}" {
+     Id "LF-TurfPole_StatusRaising"
+     Target_en_us "Turf: raising, %1"
+     Comment "Status row on a turf pole while a gang raises it; %1 is the progress, such as 40%."
+    }
+    CustomStringTableItem "{67AF21A1090C6929}" {
+     Id "LF-TurfPole_StatusUnclaimed"
+     Target_en_us "Turf: unclaimed"
+     Comment "Status row on a turf pole that nobody holds."
+    }
+    CustomStringTableItem "{B83E4C71D2A95F06}" {
+     Id "LF-TurfPole_Title"
+     Target_en_us "Turf"
+     Comment "Toast title for the turf pole."
+    }
+    CustomStringTableItem "{6B1D0ACB5C366368}" {
+     Id "LF-TurfTakeDown_Action"
+     Target_en_us "Take the flag down"
+     Comment "Held action on a turf pole for an on-duty officer when a gang holds the pole (#5682)."
+    }
+    CustomStringTableItem "{1F9450F5BF2CB2BB}" {
+     Id "LF-TurfTakeDown_Done"
+     Target_en_us "You took the gang's flag down. {currency:sym}%1 added to your duty pay."
+     Comment "Toast to the officer: the turf pole is neutral again; %1 is the bonus added (0 when the hourly cap is full)."
+    }
+    CustomStringTableItem "{D0B542E27945F2EE}" {
+     Id "LF-TurfTakeDown_NotHeld"
+     Target_en_us "No gang flies a flag on this pole."
+     Comment "Toast to the officer: the pole is neutral, nothing to take down."
+    }
+    CustomStringTableItem "{9192E3FB8A9F1FD0}" {
+     Id "LF-TurfTakeDown_NotOfficer"
+     Target_en_us "Only an officer on duty can take the flag down."
+     Comment "Toast: the player is not an on-duty officer."
+    }
+    CustomStringTableItem "{D1C79E5B47E8E8F5}" {
+     Id "LF-TurfTakeDown_OutOfRange"
+     Target_en_us "Get closer to the pole."
+     Comment "Toast to the officer: they are outside the pole's radius."
+    }
+    CustomStringTableItem "{E1BF74A0A87971C1}" {
+     Id "LF-TurfTakeDown_OwnGang"
+     Target_en_us "That's your own gang's flag."
+     Comment "Toast to the officer: their own organisation holds the pole, so the take-down is refused."
     }
     CustomStringTableItem "{D820B2BCD7FC410A}" {
      Id "LF-UIKit_Keep"

@@ -584,6 +584,56 @@ StringTable {
      Target_en_us "The town clerk"
      Comment "Everon pack override: the arrival waypoint's label, one name for the clerk everywhere (first-2-hours review A9)."
     }
+    CustomStringTableItem "{8F1D4B7A0E62C395}" {
+     Id "LF-BoatCrate_Cigarettes_Desc"
+     Target_en_us "Foreign cigarettes, cartons stacked tight, no tax stamps. The rebel outposts pay fair money for them. Police take it on sight."
+     Comment "Item description of the cigarette boat crate (#5725)."
+    }
+    CustomStringTableItem "{2C6E9A41B7D53F08}" {
+     Id "LF-BoatCrate_Cigarettes_Name"
+     Target_en_us "Crate of cigarettes"
+     Comment "Item name of the weekly boat crate when its cargo is cigarettes (#5725)."
+    }
+    CustomStringTableItem "{67B5E1A04C9D3F82}" {
+     Id "LF-BoatCrate_Medicine_Desc"
+     Target_en_us "Boxed antibiotics and painkillers that never cleared customs. Scarce on the island, so the outposts pay well. Police take it on sight."
+     Comment "Item description of the medicine boat crate (#5725)."
+    }
+    CustomStringTableItem "{A93C60F5D28E1B74}" {
+     Id "LF-BoatCrate_Medicine_Name"
+     Target_en_us "Crate of medicine"
+     Comment "Item name of the weekly boat crate when its cargo is medicine (#5725)."
+    }
+    CustomStringTableItem "{0B84F6A9D31C7E52}" {
+     Id "LF-BoatCrate_Radios_Desc"
+     Target_en_us "Portable radios and spare batteries, packed in a plain wooden box. The outposts pay a premium for them. Police take it on sight."
+     Comment "Item description of the radio boat crate (#5725)."
+    }
+    CustomStringTableItem "{E2D7138C6A5F0B94}" {
+     Id "LF-BoatCrate_Radios_Name"
+     Target_en_us "Crate of radios"
+     Comment "Item name of the weekly boat crate when its cargo is radios (#5725)."
+    }
+    CustomStringTableItem "{51E8B2D6A3C70F49}" {
+     Id "LF-BoatCrate_Spirits_Desc"
+     Target_en_us "Whisky and brandy off the boat, bottles packed in straw. The outposts pay better than for cigarettes. Police take it on sight."
+     Comment "Item description of the spirits boat crate (#5725)."
+    }
+    CustomStringTableItem "{D40A7C13E95B2F86}" {
+     Id "LF-BoatCrate_Spirits_Name"
+     Target_en_us "Crate of imported spirits"
+     Comment "Item name of the weekly boat crate when its cargo is spirits (#5725)."
+    }
+    CustomStringTableItem "{3E95C0B7126DA84F}" {
+     Id "LF-BoatCrate_Watches_Desc"
+     Target_en_us "Swiss watches in a locked case, the most valuable thing the boat brings. The outposts pay the top price. Police take it on sight."
+     Comment "Item description of the watch boat crate (#5725)."
+    }
+    CustomStringTableItem "{F7A21D8E4B60C359}" {
+     Id "LF-BoatCrate_Watches_Name"
+     Target_en_us "Case of watches"
+     Comment "Item name of the weekly boat crate when its cargo is watches (#5725)."
+    }
     CustomStringTableItem "{77A005A685815162}" {
      Id "LF-BusStop_BoardTitle"
      Target_en_us "Saint-Philippe bus line"
@@ -673,6 +723,11 @@ StringTable {
      Id "LF-CasualtyCall_Woodlot"
      Target_en_us "Logger down at the woodlot, saw cut to the leg"
      Comment "Casualty call summary on the medic board and pager (#4829): a hurt logger at the woodlot."
+    }
+    CustomStringTableItem "{4B2E81C07D395A16}" {
+     Id "LF-Chain_Seasoning_Name"
+     Target_en_us "Seasoned timber"
+     Comment "Name of the pack chain timber_seasoned (#5718): planks stacked four hours at the timber yard."
     }
     CustomStringTableItem "{B62E9D0A47C3F158}" {
      Id "LF-Chain_Tobacco_Name"

@@ -1,0 +1,16 @@
+GenericEntity : "{968892A9535FE6A4}Prefabs/Items/Contraband/LF_ContrabandCrate.et" {
+ ID "C1F6B3A8E5D20974"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "#LF-BoatCrate_Watches_Name"
+     Description "#LF-BoatCrate_Watches_Desc"
+    }
+   }
+  }
+  MeshObject "{5A4ACD10B8DA304F}" {
+   Object "{8C8D2EF181A72B14}Assets/Props/Civilian/Suitcase_01/Suitcase_01.xob"
+  }
+ }
+}
