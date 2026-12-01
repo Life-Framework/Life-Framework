@@ -17546,6 +17546,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Depot rota"
      Comment "Toast title for the reserve depot rota papers (Feature/Crime/LF_ReserveRota.c)."
     }
+    CustomStringTableItem "{3C5A9E1B7D204F68}" {
+     Id "LF-ReserveSubstation_Action"
+     Target_en_us "Pull the breakers"
+     Comment "Action row on the substation switch cabinet (Feature/Crime/LF_ReserveSubstationAction.c)."
+    }
+    CustomStringTableItem "{8B1E47C2A93D5F06}" {
+     Id "LF-ReserveSubstation_AlreadyCut"
+     Target_en_us "The breakers are already off."
+     Comment "Toast: the substation was already cut in this run."
+    }
+    CustomStringTableItem "{D6F03A58B1C92E74}" {
+     Id "LF-ReserveSubstation_Cut"
+     Target_en_us "The breakers go. The depot is dark and its alarm will be slow."
+     Comment "Toast: the crew cut the substation in prep."
+    }
+    CustomStringTableItem "{47A8D2E1930B6C5F}" {
+     Id "LF-ReserveSubstation_NotPrep"
+     Target_en_us "Nothing to cut the power for right now."
+     Comment "Toast: the switch was pressed outside the prep of a reserve run."
+    }
+    CustomStringTableItem "{E2B95C07A4D1836F}" {
+     Id "LF-ReserveSubstation_Title"
+     Target_en_us "Substation"
+     Comment "Toast title for the substation switch."
+    }
     CustomStringTableItem "{5C1E7A3D90B4F286}" {
      Id "LF-Reserve_AlarmCall"
      Target_en_us "Alarm at the reserve depot"

@@ -1,0 +1,23 @@
+SCR_DestructibleBuildingEntity : "{5E37989A2615F13F}Prefabs/Structures/Infrastructure/Power/Utility/ElectricCabinet_01/ElectricCabinet_01.et" {
+ ID "FD241EDC6F0A6C5D"
+ components {
+  ActionsManagerComponent "{E0C9971CD69773CD}" {
+   ActionContexts {
+    UserActionContext "{2DC410723EE43334}" {
+     Position PointInfo "{2DC410723EE43335}" {
+      Offset 0 0.9 0.3
+     }
+     Radius 0.9
+     Height 1.6
+    }
+   }
+   additionalActions {
+    LF_ReserveSubstationCutAction "{2DC410723EE43336}" {
+     ParentContextList {
+      "default"
+     }
+    }
+   }
+  }
+ }
+}
