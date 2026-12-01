@@ -1,0 +1,16 @@
+{
+  "section": "turf_poles",
+  "class": "LF_TurfSavePayload",
+  "version": 1,
+  "roots": "LF_TurfPoleRow",
+  "records": {
+    "LF_TurfPoleRow": {
+      "fields": [
+        "int m_iVersion",
+        "string m_sPoleId",
+        "string m_sHolderOrgId",
+        "int m_iHoldSeconds"
+      ]
+    }
+  }
+}
