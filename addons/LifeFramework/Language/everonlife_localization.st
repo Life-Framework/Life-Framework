@@ -6665,6 +6665,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "%1: %2"
      Comment "HUD event timer line (#5325); %1 is the phase label, %2 is m:ss left."
     }
+    CustomStringTableItem "{A83D4F1B6E20C795}" {
+     Id "LF-EventTimer_ReserveAlarm"
+     Target_en_us "Reserve alarm"
+     Comment "HUD event timer label: the reserve depot alarm is running (Feature/Crime/LF_ReserveAlarm.c)."
+    }
     CustomStringTableItem "{7D3E91A4C26B58F1}" {
      Id "LF-EvidenceConvoy_Title"
      Target_en_us "Evidence transfer"
@@ -8942,6 +8947,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-IdCard_ClerkStillCarried"
      Target_en_us "You have your card with you. I cannot issue a second one."
      Comment "Clerk's answer: the player still carries their valid card (#902)."
+    }
+    CustomStringTableItem "{7B574AA29FC77936}" {
+     Id "LF-IdCard_DroppedToast"
+     Target_en_us "Your pockets are full. Your identity card is on the ground at your feet."
+     Comment "Toast when a new identity card is handed over and there is no room to carry it."
     }
     CustomStringTableItem "{5D9A5929885AD937}" {
      Id "LF-IdCard_FeeToast"
@@ -17221,6 +17231,41 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "People in {town} have started to trust you"
      Comment "Standing toast: the town tier went up. Words only, never a number."
     }
+    CustomStringTableItem "{87D1E0A20463FB10}" {
+     Id "LF-ReserveCashBox_AtVault"
+     Target_en_us "Too close to the depot. Get it somewhere safe first."
+     Comment "Action refusal: the box is opened within 300 m of the vault it came from (#5703)."
+    }
+    CustomStringTableItem "{399B24A024120491}" {
+     Id "LF-ReserveCashBox_Cannot"
+     Target_en_us "You cannot open this box now"
+     Comment "Action refusal: any other reason the cash box will not open (#5703)."
+    }
+    CustomStringTableItem "{993921ECC028174E}" {
+     Id "LF-ReserveCashBox_Description"
+     Target_en_us "A heavy steel box of banknotes from the reserve depot. Carry it on the shoulder; open it somewhere safe."
+     Comment "Item description of the reserve cash box (#5703)."
+    }
+    CustomStringTableItem "{447CC1E0EC4F8423}" {
+     Id "LF-ReserveCashBox_Name"
+     Target_en_us "Armored cash box"
+     Comment "Item name: a reserve depot cash box carried two-handed (#5703)."
+    }
+    CustomStringTableItem "{7D0DCFC5480A7CAC}" {
+     Id "LF-ReserveCashBox_Open"
+     Target_en_us "Open the cash box"
+     Comment "Action on a reserve cash box set down on the ground: pays its marked notes (#5703)."
+    }
+    CustomStringTableItem "{ADDA849E8DB1E6EE}" {
+     Id "LF-ReserveCashBox_Opened"
+     Target_en_us "This box is already empty"
+     Comment "Action refusal: the cash box was already opened (#5703)."
+    }
+    CustomStringTableItem "{A608EEAA5779FD7E}" {
+     Id "LF-ReserveCashBox_SetDown"
+     Target_en_us "Set the box down first"
+     Comment "Action refusal: the cash box is carried or in a trunk (#5703)."
+    }
     CustomStringTableItem "{140B98C2A5F10B9C}" {
      Id "LF-ReserveRota_Bought"
      Target_en_us "You paid %1 for the depot rota. It is good for a week."
@@ -17275,6 +17320,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-ReserveRota_Title"
      Target_en_us "Depot rota"
      Comment "Toast title for the reserve depot rota papers (Feature/Crime/LF_ReserveRota.c)."
+    }
+    CustomStringTableItem "{5C1E7A3D90B4F286}" {
+     Id "LF-Reserve_AlarmCall"
+     Target_en_us "Alarm at the reserve depot"
+     Comment "Dispatch call summary (Feature/Crime/LF_ReserveAlarm.c): the depot alarm went. It names the depot, never a route."
     }
     CustomStringTableItem "{34AA0904B6008C29}" {
      Id "LF-Reserve_CiviliansOnly"
@@ -19917,6 +19967,66 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Training_Title"
      Target_en_us "Training desk"
      Comment "Training desk: toast title."
+    }
+    CustomStringTableItem "{80238566E36DDF66}" {
+     Id "LF-TransferLog_Abandoned"
+     Target_en_us "Transfer abandoned. The prisoner goes back to the station cell."
+     Comment "Toast to the officer when the run is abandoned."
+    }
+    CustomStringTableItem "{1D4A4793C6B8A170}" {
+     Id "LF-TransferLog_Action"
+     Target_en_us "Transfer log"
+     Comment "Duty desk action: sign a prisoner over to the Correctional Center."
+    }
+    CustomStringTableItem "{4DA8DC48A7FD8CF7}" {
+     Id "LF-TransferLog_ActionDesc"
+     Target_en_us "Sign a prisoner over to the Correctional Center."
+     Comment "Duty desk action description."
+    }
+    CustomStringTableItem "{0F69A761B7D1AC0E}" {
+     Id "LF-TransferLog_AlreadySigned"
+     Target_en_us "That transfer is already signed."
+     Comment "Toast: another run is on for this prisoner."
+    }
+    CustomStringTableItem "{20EFE17E2B8FBDF5}" {
+     Id "LF-TransferLog_Close"
+     Target_en_us "Close"
+     Comment "Transfer log close button."
+    }
+    CustomStringTableItem "{A9EC937A3F37F124}" {
+     Id "LF-TransferLog_Complete"
+     Target_en_us "Prisoner handed over at the Correctional Center gate."
+     Comment "Toast to the officer when the run completes."
+    }
+    CustomStringTableItem "{0F1E2CC46D47776A}" {
+     Id "LF-TransferLog_Intro"
+     Target_en_us "Sign for the prisoner you will drive to the Correctional Center gate."
+     Comment "Transfer log instruction above the prisoner buttons."
+    }
+    CustomStringTableItem "{4868435FE97870F1}" {
+     Id "LF-TransferLog_None"
+     Target_en_us "No prisoner is waiting for a transfer."
+     Comment "Transfer log with nobody to sign for."
+    }
+    CustomStringTableItem "{F841AC576A0758AD}" {
+     Id "LF-TransferLog_NotAwaiting"
+     Target_en_us "That prisoner is not waiting for a transfer."
+     Comment "Toast: the prisoner cannot be transferred now."
+    }
+    CustomStringTableItem "{58B422FEC02ABC54}" {
+     Id "LF-TransferLog_NotOnDuty"
+     Target_en_us "Only an on-duty officer signs the transfer log."
+     Comment "Toast: the signer is not an on-duty officer."
+    }
+    CustomStringTableItem "{7F13102DF7B62CB0}" {
+     Id "LF-TransferLog_Signed"
+     Target_en_us "Transfer signed. Put the prisoner in a vehicle and drive to the Correctional Center gate."
+     Comment "Toast to the officer after signing."
+    }
+    CustomStringTableItem "{866F215C790E7A62}" {
+     Id "LF-TransferLog_Title"
+     Target_en_us "Transfer log"
+     Comment "Transfer log screen title and toast title."
     }
     CustomStringTableItem "{60A9BDB3CFCA73FA}" {
      Id "LF-TruckCheck_Action"
