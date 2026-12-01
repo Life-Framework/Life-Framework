@@ -1,0 +1,151 @@
+GenericEntity Fit_prison_gate_Place {
+ components {
+  LF_PlaceComponent "{AD5D9D3DB96AFA8D}" {
+   m_sKind "prison"
+   m_sId "prison.gate"
+  }
+  LF_FittedBuildingComponent "{64BA5A24F396A7EC}" {
+  }
+ }
+ coords 7442.8 9 6683.7
+}
+GenericEntity Fit_prison_gate_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{748ABFE15460BB59}" {
+   m_vBoxHalfM 2 0 2.2
+   m_fBoxHeightM 3.5
+   m_aPrefabs {
+    "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et"
+    "{913D8EF8E32E2367}Prefabs/Props/Garbage/Bins/BinInterior_01_base.et"
+    "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et"
+   }
+  }
+ }
+ coords 7442.475 9 6683.446
+ angleY -24
+}
+GenericEntity Fit_prison_gate_clear_box2 {
+ components {
+  LF_BaseWorldClearComponent "{F9B8516C4688DEC2}" {
+   m_vBoxHalfM 1.3 0 1.5
+   m_fBoxHeightM 3.5
+   m_aPrefabs {
+    "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et"
+    "{FA2806411E2B8AE7}Prefabs/Props/Furniture/Desk_01_Base.et"
+   }
+  }
+ }
+ coords 7436.464 9 6684.163
+ angleY -24
+}
+GenericEntity Fit_prison_gate_clear_box3 {
+ components {
+  LF_BaseWorldClearComponent "{4E27AC2CCAD2FDC9}" {
+   m_vBoxHalfM 2.6 0 1.6
+   m_fBoxHeightM 3.5
+   m_aPrefabs {
+    "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et"
+    "{913D8EF8E32E2367}Prefabs/Props/Garbage/Bins/BinInterior_01_base.et"
+    "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et"
+    "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et"
+    "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et"
+   }
+  }
+ }
+ coords 7448.994 9 6683.064
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_property_counter_a : "{28F9F4DC40089B51}Prefabs/Props/Services/Post/CounterPostOffice_01.et" {
+ coords 7441.43 8.954 6683.09
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_property_counter_b : "{28F9F4DC40089B51}Prefabs/Props/Services/Post/CounterPostOffice_01.et" {
+ coords 7442.8 8.954 6683.7
+ angleY -24
+}
+LF_NpcBaseEntity Fit_prison_gate_prison_gate_property_clerk : "{3183F6BC9C8B380C}Prefabs/Characters/Prison/LF_Npc_PrisonPropertyClerk.et" {
+ coords 7442.821 8.954 6682.669
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_property_typewriter : "{4DBA189750F6F017}Prefabs/Props/Civilian/Typewriter_01/Typewriter_01_grey.et" {
+ coords 7443.567 9.909 6683.822
+ angleY 156
+}
+GenericEntity Fit_prison_gate_prison_gate_property_inkwell : "{E73C26C2B63B5A06}Prefabs/Props/Civilian/InkwellDecorative_01/InkwellDecorative_01_base.et" {
+ coords 7442.333 9.911 6683.273
+ angleY 156
+}
+GenericEntity Fit_prison_gate_prison_gate_property_shelf_b : "{0A4218ED97A10411}Prefabs/Props/Furniture/ShelfBarracks_01.et" {
+ coords 7443.878 8.954 6681.772
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_warden_desk : "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et" {
+ coords 7448.852 8.954 6682.892
+ angleY -24
+}
+LF_NpcBaseEntity Fit_prison_gate_prison_gate_warden : "{E116B83B924EBAAB}Prefabs/Characters/Prison/LF_Npc_PrisonWarden.et" {
+ coords 7448.386 8.954 6681.48
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_warden_chair : "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et" {
+ coords 7448.223 8.954 6681.845
+ angleY 156
+}
+GenericEntity Fit_prison_gate_prison_gate_warden_handcuffs : "{DE0B6FEBDCECC6FF}Prefabs/Items/Roleplay/Handcuffs.et" {
+ coords 7448.223 9.86 6682.83
+ angleY -4
+}
+GenericEntity Fit_prison_gate_prison_gate_warden_visitor_chair : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 7447.532 8.954 6683.398
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_clock : "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et" {
+ coords 7451.319 11.2 6683.99
+ angleY -114
+}
+GenericEntity Fit_prison_gate_prison_gate_rules_board : "{E7AD7B406C39CD56}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V2.et" {
+ coords 7450.441 10.5 6685.788
+ angleY -114
+}
+GenericEntity Fit_prison_gate_prison_gate_hall_bench : "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et" {
+ coords 7436.343 8.954 6683.452
+ angleY 66
+}
+GenericEntity Fit_prison_gate_prison_gate_dropoff_cone_a : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 7436.216 7.877 6690.62
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_dropoff_cone_b : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 7440.418 7.877 6692.491
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_dropoff_bench : "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et" {
+ coords 7442.571 7.874 6692.574
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_dropoff_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7444.215 7.875 6693.306
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_zone {
+ components {
+  LF_PrisonZoneComponent "{7C41A9E05B3D82F6}" {
+   m_sPlaceId "compound"
+   m_fRadius 100
+  }
+ }
+ coords 7447 7.875 6705
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7441.413 12.1 6685.095
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7442.974 12.1 6681.588
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7449.06 12.1 6681.933
+ angleY -24
+}
