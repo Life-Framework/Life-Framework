@@ -15632,6 +15632,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Your {Police} trial ran out and you are off the roster."
      Comment "Toast at the first spawn after a trial ended unpromoted (#1447)."
     }
+    CustomStringTableItem "{FBC9444A6CCCF466}" {
+     Id "LF-PoliceTow_Hook"
+     Target_en_us "Hook car"
+     Comment "Action row on the police tow truck (#5730): hook the nearest civilian car beside it."
+    }
+    CustomStringTableItem "{C2C38A5FF76AEC65}" {
+     Id "LF-PoliceTow_Hooked"
+     Target_en_us "Car %1 hooked. Drive to the impound lot to drop it."
+     Comment "Toast to the officer: the car is hooked to the tow truck (#5730). %1 is the plate"
+    }
+    CustomStringTableItem "{8C2F4E6A1D3B5097}" {
+     Id "LF-PoliceTow_Loaded"
+     Target_en_us "The truck already carries a car."
+     Comment "Toast: tow hook refused, the truck already has a hooked car (#5730)."
+    }
+    CustomStringTableItem "{4F63260F88564CD9}" {
+     Id "LF-PoliceTow_NoCar"
+     Target_en_us "No civilian car beside the truck."
+     Comment "Toast: tow hook refused, no owned civilian car within reach of the truck (#5730)."
+    }
+    CustomStringTableItem "{5E1D7A2C9B4F6038}" {
+     Id "LF-PoliceTow_Occupied"
+     Target_en_us "Someone is in that car."
+     Comment "Toast: tow hook refused, somebody sits in the car (#5730)."
+    }
+    CustomStringTableItem "{A144A8C799AA70B5}" {
+     Id "LF-PoliceTow_OnDutyOnly"
+     Target_en_us "Only an on-duty officer can hook a car."
+     Comment "Toast: tow hook refused, the player is not on duty police (#5730)."
+    }
+    CustomStringTableItem "{3FB22DAA3FF08307}" {
+     Id "LF-PoliceTow_PoliceCar"
+     Target_en_us "Police cars are not towed."
+     Comment "Toast: tow hook refused, the nearest car is a police car (#5730)."
+    }
+    CustomStringTableItem "{9BF00D5A06796C06}" {
+     Id "LF-PoliceTow_Title"
+     Target_en_us "Tow truck"
+     Comment "Toast title for the police tow truck (#5730)."
+    }
     CustomStringTableItem "{4781500A4B2C8282}" {
      Id "LF-Police_Alert_Murder"
      Target_en_us "Crime Alert: a person was killed"

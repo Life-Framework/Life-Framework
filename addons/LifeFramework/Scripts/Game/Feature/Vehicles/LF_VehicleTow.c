@@ -197,6 +197,17 @@ class LF_VehicleTow
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The police tow truck's drop at the lot (#5730): the same TOWED path as the sweep, so the
+	//! desk asks the tow fee. The caller has checked the car may be towed.
+	static bool TowAt(string vehicleId, IEntity vehicle, int now)
+	{
+		if (!Replication.IsServer() || !vehicle)
+			return false;
+
+		return Tow(vehicleId, vehicle, now, OnlinePlayers().Get(LF_VehicleOwnership.GetOwner(vehicleId)));
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! What the impound desk charges: the tow fee for a towed car, else the impound fee.
 	static int FeeOf(string vehicleId)
 	{
