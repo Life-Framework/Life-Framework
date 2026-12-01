@@ -18171,6 +18171,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Search vehicle"
      Comment "Vehicle action: officer searches the storage for chain goods (#419)."
     }
+    CustomStringTableItem "{923D8C3962875340}" {
+     Id "LF-SellPartial_Half"
+     Target_en_us "Sell half the %1 (%2 of %3): {currency:sym}%4"
+     Comment "Buyer row: sell half the pieces of a carried crate or sack and keep the rest. %1 = crate or sack, %2 = pieces sold, %3 = pieces in the load, %4 = the price."
+    }
+    CustomStringTableItem "{20DD88452A3A5EB2}" {
+     Id "LF-SellPartial_HalfAsk"
+     Target_en_us "Sell half the %1 (%2 of %3)"
+     Comment "Half part-sale row before the price arrived. %1 = crate or sack, %2 = pieces sold, %3 = pieces in the load."
+    }
+    CustomStringTableItem "{689CCB7F44782648}" {
+     Id "LF-SellPartial_One"
+     Target_en_us "Sell 1 %1 from the %2: {currency:sym}%3"
+     Comment "Buyer row: sell one piece out of a carried crate or sack and keep the rest. %1 = the piece, %2 = crate or sack, %3 = the price."
+    }
+    CustomStringTableItem "{BB1D1C2853FC59FC}" {
+     Id "LF-SellPartial_OneAsk"
+     Target_en_us "Sell 1 %1 from the %2"
+     Comment "One-piece part-sale row before the price arrived. %1 = the piece, %2 = crate or sack."
+    }
+    CustomStringTableItem "{C6816E6C4C55017E}" {
+     Id "LF-SellPartial_RowName"
+     Target_en_us "Sell part of the load"
+     Comment "Fallback name of a buyer's part-sale row (sell some pieces of a carried crate or sack, keep the rest)."
+    }
     CustomStringTableItem "{15EDE2A4CCF09558}" {
      Id "LF-Serial_Read"
      Target_en_us "Serial: %1"
