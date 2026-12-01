@@ -617,6 +617,7 @@
   `#LF-Duty_ClockOut`) read `LF_AccountReplication`.
 
 ### `LF_WantedReports` / `LF_WantedBoard` — `Feature/Police/`
+- 🧪 **A board is never the robbed place (#5640).** The place sign scan skips a sign def with `m_bNotAPlace 1` (`LF_SignDef`, `LF_Signs.conf`: the bus timetable, taxi stand, price and lot boards, export orders, shift and dispatch boards, outpost stock, chalk sample, town map). A fuel station till robbery read "Saint-Philippe bus line, Saint Philippe" because the timetable board stood 6 m from the till, nearer than any site sign; with the board skipped the place is the site sign and the town, or the town alone when no site sign stands within `m_fPlaceRadius`. Every dispatch caller (till, crew job, handset call, payphone, chain trace) goes through `DescribePlace`, so one fix covers them. Test: `LF_Test_DispatchNamesPlace` (a board nearer than the site sign; a board alone).
 - ✅ **Crime reports** (M1-11, LOGIC `police/wanted-board`): each crime that
   raises wanted (till, vehicle and weapon robbery, breach, hospital till) calls
   `LF_Dispatch.Report` (M1-20), which calls `LF_WantedReports.Report`. It records the offence and a description of the

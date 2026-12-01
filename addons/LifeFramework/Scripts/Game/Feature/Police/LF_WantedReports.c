@@ -606,7 +606,8 @@ class LF_WantedReports
 			return true;
 
 		float distance = vector.Distance(entity.GetOrigin(), s_vPlaceOrigin);
-		if (distance > s_fPlaceBest || !sign.GetSign() || sign.GetSign().m_sTitle.IsEmpty())
+		// A timetable or price board is not the robbed place (#5640: a bus board stood nearer than the fuel station).
+		if (distance > s_fPlaceBest || !sign.GetSign() || sign.GetSign().m_sTitle.IsEmpty() || sign.GetSign().m_bNotAPlace)
 			return true;
 
 		s_fPlaceBest = distance;
