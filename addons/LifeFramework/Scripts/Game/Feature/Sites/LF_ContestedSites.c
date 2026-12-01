@@ -129,8 +129,8 @@ class LF_ContestedSites
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Living, conscious player characters within `radius` of `centre`, with their organisation.
-	protected static void Gather(vector centre, float radius, notnull array<ref LF_SiteSighting> into)
+	//! Living, conscious player characters within `radius` of `centre`, with their organisation (turf poles use it too).
+	static void Gather(vector centre, float radius, notnull array<ref LF_SiteSighting> into)
 	{
 		PlayerManager players = GetGame().GetPlayerManager();
 		if (!players)

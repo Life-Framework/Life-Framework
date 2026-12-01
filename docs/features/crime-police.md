@@ -111,6 +111,21 @@
   save comes back as that job in its full cooldown, with the lock free. Test `LF_Test_BigJobLock`; `wt e2e`
   checks the cooldown across a real restart.
 
+### `LF_ReserveJob` — `Feature/Crime/LF_ReserveJob.c` (#5699, 0.5.0 RV-3, D14)
+- 🔧 The reserve depot job shell, server only. A run starts only with a civilian starter (`#LF-Reserve_CiviliansOnly`), a gang (`#LF-Reserve_NeedGang`), a crew of 4
+  from that gang near the starter (the bank's `OrgCrewNear` rule; `#LF-Reserve_NeedCrew`), a valid rota for the gang
+  (`#LF-Reserve_NeedRota`; the shell's own check refuses every gang until RV-4 installs the rota papers with
+  `SetRotaCheck`), police weight 3 on duty counted on the server (an officer 1, a sergeant or above 2;
+  `#LF-Reserve_NeedPolice`), no run yet this real UTC day server-wide (`#LF-Reserve_RanToday`; the day counts as soon
+  as a run starts, whatever its outcome), and the big-job lock free and out of its 6 h reserve cooldown (the
+  `#LF-BigJob_*` lines). Each refusal is a code logged `[LFDebug:Reserve]` with the crew, gang and police weight.
+- 🔧 A started run holds the big-job lock (key `reserve`) and walks PREP, BREACH, CARRY, ESCAPE, one phase per server
+  event (`Advance`: AT_DOOR, VAULT_OPEN, BOXES_LOADED, ESCAPED); an event off the server or out of order changes
+  nothing and logs why. Every outcome (`End` ESCAPED, FAILED, ABANDONED) releases the lock and starts the cooldown;
+  a lock that expires under the run drops the run. No phase timeout yet: a crew that walks away holds the lock until
+  its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED. Not yet persisted: a restart frees the day and the run (RV-12).
+  The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
+
 ### `LF_Hospital` — `Feature/Crime/LF_Hospital.c`
 - ✅ The hospital till is not scripted here: the placed action is `LF_RobAction` on the
   till's single `ActionsManagerComponent` (civilian, cooldown and minimum-police gates, cash
