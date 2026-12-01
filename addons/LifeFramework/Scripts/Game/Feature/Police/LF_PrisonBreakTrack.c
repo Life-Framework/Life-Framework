@@ -68,7 +68,8 @@ class LF_PrisonBreakTrack
 	//! Escape and extraction: the escapees are out and the police look for them.
 	static bool IsHunting(LF_EPrisonBreakPhase phase)
 	{
-		return phase == LF_EPrisonBreakPhase.ESCAPE || phase == LF_EPrisonBreakPhase.EXTRACTION;
+		// An escapee who left the prison zone outside a break (#5655) is hunted in any phase.
+		return phase == LF_EPrisonBreakPhase.ESCAPE || phase == LF_EPrisonBreakPhase.EXTRACTION || LF_PrisonZone.HasEscapees();
 	}
 
 	//------------------------------------------------------------------------------------------------

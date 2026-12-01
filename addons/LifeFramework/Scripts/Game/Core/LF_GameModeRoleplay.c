@@ -101,6 +101,8 @@ class LF_GameModeRoleplay: SCR_BaseGameMode
 		LF_CrimeRecord.EnsureSubscribed();
 		// Every arrest stamps a dated conviction, read by the permit desk (server only, #1914).
 		LF_ConvictionRecord.EnsureSubscribed();
+		// Every sentence is booked into a custody tier: cell or Correctional Center (server only, #5656).
+		LF_Custody.EnsureSubscribed();
 		// An arrest for a mapped crime code seizes the licence and bans it for days (server only, #3432).
 		LF_LicenceSeizure.EnsureSubscribed();
 		// The record board keeps each character's best race time per course (server only, #1925).

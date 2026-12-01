@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "template": "prison",
+  "place": "prison",
+  "status": "proposed",
+  "note": "Card #5654 (DT-2, parent #5644): the four slots of the Everon Correctional Center (D5, D6). A proposal: approval is a reviewed PR holding only this file (label town-mapping) and the labelled overview picture. `tools\\cli town map prison --check --template prison` passes. Wall survey (#5653, survey/walls.md): the wall is a nearly closed ring that already encloses b39, b40 and b75, so D6's 'outside' for b39 and b75 means the staff garage and the van bay are working buildings on the west side of the yard; the wall is not grown. The commissary hatch is part of `work` (b40); the gate barrier on road r02 (b33, `BarGate_01`) and the west gatehouse (b42) stay vanilla dressing, they are not slots.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-01",
+    "buildings": 90,
+    "freePlots": 8
+  },
+  "slots": {
+    "gate": {
+      "building": "b10",
+      "score": 0.8,
+      "why": [
+        "Admin building (Office_E_01, 17 x 15 m, 3 floors, 13 doors): 40 m inside the main barrier b33 on road r02, so a van arrives at the barrier and walks in here",
+        "Ground floor holds the property counter, the intake desk and the warden's desk; the kit puts the counter at the front entrance",
+        "Related buildings kept as they are: b33 sentry box and BarGate_01 on r02 (the barrier), b39 Garage_E_02 as the staff garage and b75 Workshop_01_Garage as the transport van bay, both on the west side of the yard (D6)"
+      ],
+      "alternatives": [
+        {
+          "building": "b42",
+          "score": 0.6
+        }
+      ]
+    },
+    "cells": {
+      "building": "b32",
+      "score": 0.85,
+      "why": [
+        "Cell block A: Barracks_01_military_camo, 16 x 30 m, 1 floor, furnished dormitory rooms with doors between them (wall survey, D7); the kit puts DoorSet_PrisonCell_L_EXT_B on the room doors",
+        "b35, the same barracks 33 m north-west at 7464, 6765, is cell block B for the same kit if the first one is full; one slot is one building, so b35 is a second fit only if the lead asks"
+      ],
+      "alternatives": [
+        {
+          "building": "b35",
+          "score": 0.85
+        }
+      ]
+    },
+    "work": {
+      "building": "b40",
+      "score": 0.8,
+      "why": [
+        "Laundry and kitchen (D6): Garage_E_02, 28 x 19 m, 3 floors, 14 doors, with a known entrance on its yard side at 7419, 6760",
+        "The workshop bench and the commissary hatch go on the same shell, one on each floor; b39, its twin 70 m west, is the staff garage and is not part of this slot"
+      ],
+      "alternatives": [
+        {
+          "building": "b39",
+          "score": 0.8
+        }
+      ]
+    },
+    "visit": {
+      "building": "b14",
+      "score": 0.7,
+      "why": [
+        "Visitor phone room (D6): Workshop_01_Main, 12 x 8 m, 1 floor, 4 doors, in the middle of the yard; its entrances were not read by the scout, so the fit verifies them",
+        "b13, the 5 x 6 m Workshop_01_Side beside it, is the fallback if b14's interior is unusable"
+      ],
+      "verify": ["entrances"],
+      "alternatives": [
+        {
+          "building": "b13",
+          "score": 0.6
+        }
+      ]
+    }
+  }
+}
