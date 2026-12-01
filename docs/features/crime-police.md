@@ -137,6 +137,19 @@
   no second call; the alarm and its line end with the run (`LF_ReserveJob.Clear`). Logs `[LFDebug:Reserve]`.
   Test `LF_Test_ReserveAlarmDispatch`.
 
+### `LF_ReserveCashBox` — `Feature/Crime/LF_ReserveCashBox*.c` (#5703, 0.5.0 RV-7, D14)
+- 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the pack's RV-6 model
+  goes on a pack child) is a two-handed shoulder load, kind `cashbox`, speed cap 0.5: it rides in the hand-carry
+  storage, which holsters the weapon and drops the box when a weapon is drawn, and no pack takes it.
+  "Load into the trunk" takes it like a chain good (`cashbox` is in `LF_VehicleLoad.CHAIN_KINDS`).
+- 🔧 "Open the cash box" on a box set down on the ground pays its `m_iCash` ($10,000) as marked notes
+  (`LF_MarkedCash`, overflow at the feet; never cash or the ledger) once, publishes `LF_OnHeistLoot` (kind
+  `reserve_box`) and deletes the box. Refused: carried or in a trunk (`#LF-ReserveCashBox_SetDown`), within 300 m of
+  where the server first saw the box (its home, the vault floor; `#LF-ReserveCashBox_AtVault`), already opened. The
+  box is the money, so dropping and hoisting it moves one box and never makes a second. A box restored in a trunk
+  after a restart has no home and opens anywhere. The vault spawning the four boxes is RV-5. Logs
+  `[LFDebug:Reserve]`. Test `LF_Test_ReserveCashBoxCarry`.
+
 ### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
 - 🔧 The rota papers. The quartermaster's "Ask about the depot rota ($1,500)" row (`LF_ReserveRotaBuyAction`) shows
   only at the outpost the pack's `LF_ReserveRotaConfig` names (`north` in `LF_ReserveRota_Everon1989.conf`). The
