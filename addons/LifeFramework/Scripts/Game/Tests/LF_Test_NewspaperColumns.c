@@ -1,3 +1,4 @@
+// red-proof: #5639 2026-12-01 same run, unfixed: FAIL "the default till kind reads as a shop (expected #LF-NewspaperEdition_RobPlace_Shop, got ..._Till)"; green once RobPlaceKey maps store to shop.
 // red-proof: `tools\cli test --no-build --red LF_Test_NewspaperColumns` (RedProof() skips the act: the four events are
 // never turned into facts, so every column assertion fails). Before the edition listened (#5245) FactFor returned null
 // for all four events.
@@ -64,6 +65,10 @@ class LF_Test_NewspaperColumns : LF_Test
 
 		foreach (LF_NewspaperStory story : issue.m_aStories)
 			ctx.False(story.m_sBody.Contains("|"), "each column holds one line for one event: " + story.m_sBody);
+
+		// #5639: a till that never set its kind carries the default `store`; that reads "shop", never the "till" fallback.
+		ctx.EqualStr(LF_NewspaperEdition.KEY_ROB_PLACE_SHOP, LF_NewspaperEdition.RobPlaceKey("store"), "the default till kind reads as a shop");
+		ctx.EqualStr(LF_NewspaperEdition.KEY_ROB_PLACE_TILL, LF_NewspaperEdition.RobPlaceKey("some_pack_kind"), "an unknown kind still reads as a till");
 	}
 
 	//------------------------------------------------------------------------------------------------

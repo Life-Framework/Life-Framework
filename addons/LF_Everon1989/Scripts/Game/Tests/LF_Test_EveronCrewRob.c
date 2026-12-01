@@ -1,3 +1,4 @@
+// red-proof: #5639 2026-12-01 `toolscli test --no-build --only LF_Test_EveronCrewRob,LF_Test_NewspaperColumns` on the unfixed code: FAIL "the pack crew till sounds the fuel station alarm (expected fuel, got store)"; green with m_sAlarmKind fuel on the pack crew till.
 // red-proof: Observed 2026-11-29 with `tools\cli test --no-build --only LF_Test_EveronCrewRob` before the overlay, the pack till and the string existed: FAIL "the take grows $6 a second (expected 6, got 5)", "the take stops at $1,800 (expected 1800, got 1500)", "the response window is two minutes (expected 120, got 90)", "the crew till needs no police on duty (expected 0, got -1)", "one crew job per station every 45 minutes (expected 2700, got -1)", "the clerk prompt resolves in the pack table (... got '#LF-CrewRob_HandsUp')". Green after. #5336 bank leg: 2026-11-30 on the old pack conf (no bank_room row) failed "a crew share at the cap ($900) stays under a bank robber's share ($125 of $500 among 4)"; green with the $15,000 bag ($3,750 among 4).
 //! #5219 (CN-1 of #5213) in game: under the Everon 1989 header (the pack leg of `tools\cli test`), the
 //! crew job at the fuel stations loads the pack values. The crew robbery overlay is listed and layered
@@ -46,6 +47,12 @@ class LF_Test_EveronCrewRob : LF_Test
 		ctx.Equal(0, ReadInt(CREW_TILL, "LF_RobAction", "m_iMinPoliceOnDuty", -1), "the crew till needs no police on duty");
 		ctx.Equal(2700, ReadFloat(CREW_TILL, "LF_RobAction", "m_fCooldown", -1), "one crew job per station every 45 minutes");
 		ctx.Equal(1, ReadInt(CREW_TILL, "LF_RobAction", "m_bCrewJob", 0), "the pack till is a crew job");
+
+		// #5639: the pack crew tills stand in the fuel stations, so the job's alarm kind is the station's and the
+		// Courier's robbery column reads "fuel station" (the inherited core default is `store`, printed as "till").
+		string tillKind = ReadString(CREW_TILL, "LF_RobAction", "m_sAlarmKind", "store");
+		ctx.EqualStr("fuel", tillKind, "the pack crew till sounds the fuel station alarm");
+		ctx.EqualStr(LF_NewspaperEdition.KEY_ROB_PLACE_FUEL, LF_NewspaperEdition.RobPlaceKey(tillKind), "the Courier names the till's place a fuel station");
 
 		if (config)
 		{
@@ -118,6 +125,16 @@ class LF_Test_EveronCrewRob : LF_Test
 	{
 		BaseContainer action = FindAction(prefab, className);
 		int value = fallback;
+		if (action)
+			action.Get(field, value);
+		return value;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected string ReadString(ResourceName prefab, string className, string field, string fallback)
+	{
+		BaseContainer action = FindAction(prefab, className);
+		string value = fallback;
 		if (action)
 			action.Get(field, value);
 		return value;
