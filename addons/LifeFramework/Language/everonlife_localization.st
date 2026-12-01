@@ -6665,6 +6665,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "%1: %2"
      Comment "HUD event timer line (#5325); %1 is the phase label, %2 is m:ss left."
     }
+    CustomStringTableItem "{A83D4F1B6E20C795}" {
+     Id "LF-EventTimer_ReserveAlarm"
+     Target_en_us "Reserve alarm"
+     Comment "HUD event timer label: the reserve depot alarm is running (Feature/Crime/LF_ReserveAlarm.c)."
+    }
     CustomStringTableItem "{7D3E91A4C26B58F1}" {
      Id "LF-EvidenceConvoy_Title"
      Target_en_us "Evidence transfer"
@@ -8942,6 +8947,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-IdCard_ClerkStillCarried"
      Target_en_us "You have your card with you. I cannot issue a second one."
      Comment "Clerk's answer: the player still carries their valid card (#902)."
+    }
+    CustomStringTableItem "{7B574AA29FC77936}" {
+     Id "LF-IdCard_DroppedToast"
+     Target_en_us "Your pockets are full. Your identity card is on the ground at your feet."
+     Comment "Toast when a new identity card is handed over and there is no room to carry it."
     }
     CustomStringTableItem "{5D9A5929885AD937}" {
      Id "LF-IdCard_FeeToast"
@@ -17310,6 +17320,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-ReserveRota_Title"
      Target_en_us "Depot rota"
      Comment "Toast title for the reserve depot rota papers (Feature/Crime/LF_ReserveRota.c)."
+    }
+    CustomStringTableItem "{5C1E7A3D90B4F286}" {
+     Id "LF-Reserve_AlarmCall"
+     Target_en_us "Alarm at the reserve depot"
+     Comment "Dispatch call summary (Feature/Crime/LF_ReserveAlarm.c): the depot alarm went. It names the depot, never a route."
     }
     CustomStringTableItem "{34AA0904B6008C29}" {
      Id "LF-Reserve_CiviliansOnly"

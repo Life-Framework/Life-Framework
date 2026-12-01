@@ -135,9 +135,30 @@
   gang for the Courier (RV-13). A save from before the section loads with no papers and a free day. Not covered: a
   hidden compartment (`vehiclecache`) or a truck bed (`cargobed`). Test `LF_Test_ReserveRestart`.
 
+### `LF_ReserveAlarm` — `Feature/Crime/LF_ReserveAlarm.c` (#5706, 0.5.0 RV-10, D14)
+- 🔧 When the outer door opens in the BREACH phase (`LF_ReserveVault.OnOpened`), the depot alarm is raised once for the
+  run: ONE dispatch call (`LF_Dispatch.Report`, summary `#LF-Reserve_AlarmCall`, never a transport route) radios every
+  officer on duty and nobody else (an off-duty officer, a medic and a civilian are not called; counted on the server
+  from the accounts), and the HUD event timer line runs ("Reserve alarm: 9:30", `#LF-EventTimer_ReserveAlarm`, 600 s
+  until RV-11 moves it into the pack config). The line shows to the crew and the officers on duty
+  (`LF_EventTimerLine.ShouldShow`). The end is replicated in server-clock seconds on the game mode
+  (`LF_GetReserveAlarmEndsAtServerClock`, JIP included), like the prison break's. A second trigger in the same run files
+  no second call; the alarm and its line end with the run (`LF_ReserveJob.Clear`). Logs `[LFDebug:Reserve]`.
+  Test `LF_Test_ReserveAlarmDispatch`.
+
+### `LF_ReserveSubstation` — `Feature/Crime/LF_ReserveSubstation.c` (#5704, 0.5.0 RV-8, D14)
+- 🔧 `LF_ReserveSubstation.Cut` (server) is the substation cut. It works only in the PREP phase, once per run: not with
+  no run, not off the server, not once the crew is at the door. It sets the dark flag on the game mode
+  (`LF_IsReserveDark`, replicated, JIP included, read by the depot floodlights) and a 60 s alarm delay: the door or a
+  stunned guard still raises the alarm (`LF_ReserveAlarm.Raise`), but the officers' call and the HUD timer start 60 s
+  later (`LF_ReserveAlarm.DeliverDue`). The cut and any waiting call end with the run (`LF_ReserveJob.Clear`). The
+  world switch that calls `Cut` is the kit RV-15 (#5711). Logs `[LFDebug:Reserve]`. Test `LF_Test_ReserveSubstationCut`.
+
 ### `LF_ReserveCashBox` — `Feature/Crime/LF_ReserveCashBox*.c` (#5703, 0.5.0 RV-7, D14)
-- 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the pack's RV-6 model
-  goes on a pack child) is a two-handed shoulder load, kind `cashbox`, speed cap 0.5: it rides in the hand-carry
+- 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the Everon pack's
+  `LF_Everon1989/Prefabs/Items/Haul/LF_ArmoredCashBoxCarry.et` inherits it and wears the RV-6 Blender model, 0.77 x 0.38 x 0.31 m
+  with its end handles, mass 30; RV-5's vault places that pack prefab, the core spawns none; pack test
+  `LF_Test_EveronArmoredCashBox`) is a two-handed shoulder load, kind `cashbox`, speed cap 0.5: it rides in the hand-carry
   storage, which holsters the weapon and drops the box when a weapon is drawn, and no pack takes it.
   "Load into the trunk" takes it like a chain good (`cashbox` is in `LF_VehicleLoad.CHAIN_KINDS`).
 - 🔧 "Open the cash box" on a box set down on the ground pays its `m_iCash` ($10,000) as marked notes

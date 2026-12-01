@@ -191,14 +191,17 @@ class LF_CounterOutlet
 			return LF_ECounterOutletSale.FAILED;
 		}
 
+		// A held village's street tax is held back from the payout, once (#5680).
+		int tax = LF_StreetTax.Quote(user, total, nowUnix);
+		int net = total - tax;
 		bool marked = LF_LaunderConfig.CrimePaysMarked();
 		int got;
 		if (marked)
-			got = LF_MarkedCash.Add(user, total, REASON_SALE, true);
+			got = LF_MarkedCash.Add(user, net, REASON_SALE, true);
 		else
-			got = LF_MoneyUtils.AddCash(user, total, REASON_SALE, "", true);
+			got = LF_MoneyUtils.AddCash(user, net, REASON_SALE, "", true);
 
-		if (got != total)
+		if (got != net)
 		{
 			if (got > 0)
 			{
@@ -209,13 +212,13 @@ class LF_CounterOutlet
 			}
 
 			RollBack(user, buyer, soldGoods, taken, before);
-			LF_Debug.Error(FEATURE, string.Format("counter sale by %1 failed: paid %2 of %3 (marked=%4); goods returned", key, got, total, marked));
+			LF_Debug.Error(FEATURE, string.Format("counter sale by %1 failed: paid %2 of %3 (marked=%4); goods returned", key, got, net, marked));
 			return LF_ECounterOutletSale.FAILED;
 		}
 
 		// Cash is on the ledger already (AddCash); marked notes get their own trail line.
 		if (marked)
-			LF_EventBus.Publish(LF_OnMoneyMoved.CreateFull(key, LF_Ledger.ACCOUNT_MARKED, total, true, REASON_SALE, LF_MarkedCash.Count(user), ""));
+			LF_EventBus.Publish(LF_OnMoneyMoved.CreateFull(key, LF_Ledger.ACCOUNT_MARKED, net, true, REASON_SALE, LF_MarkedCash.Count(user), ""));
 
 		// A regular is a seller the bar knows: each sale counts toward the barkeeper's standing (#4595);
 		// a counter with no standing id changes nothing, and the cooldown stops a burst of sales piling up.
@@ -223,7 +226,7 @@ class LF_CounterOutlet
 		if (!standing.IsEmpty())
 			LF_ResidentMemory.Apply(standing, key, REASON_TRADED, nowUnix);
 
-		paid = total;
+		paid = total - LF_StreetTax.Collect(user, tax, marked, nowUnix);
 		LF_Debug.Info(FEATURE, string.Format("counter sale by %1 at '%2': %3 line(s) for %4 (%5)", key, buyer, soldGoods.Count(), total, LF_BuyerSale.Currency(marked)));
 		return LF_ECounterOutletSale.OK;
 	}
