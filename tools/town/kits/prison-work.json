@@ -1,194 +1,163 @@
 {
-    "schema":  1,
-    "kit":  "prison-work",
-    "system":  "jail",
-    "source":  {
-                   "file":  "tools/town/kits/prison-work.json",
-                   "origin":  "Garage_E_02",
-                   "frame":  "building-local"
-               },
-    "scope":  "room",
-    "building":  {
-                     "mode":  "inside",
-                     "vanilla":  "{80A5B37A1472B084}Prefabs/Structures/Industrial/Garages/Garage_E_02/Garage_E_02.et"
-                 },
-    "stamp":  {
-                  "prefab":  "{80A5B37A1472B084}Prefabs/Structures/Industrial/Garages/Garage_E_02/Garage_E_02.et"
-              },
-    "anchoring":  {
-                      "floorY":  0.07,
-                      "floors":  [
-                                     {
-                                         "id":  "f0",
-                                         "y":  0.07
-                                     }
-                                 ],
-                      "footprint":  {
-                                        "source":  "rows",
-                                        "min":  [
-                                                    -13,
-                                                    -8.8
-                                                ],
-                                        "max":  [
-                                                    13,
-                                                    7.2
-                                                ]
-                                    },
-                      "front":  "+z",
-                      "counters":  [
-                                       {
-                                           "id":  "prison-work-hatch",
-                                           "wall":  "free",
-                                           "edgeGap":  1.2
-                                       }
-                                   ],
-                      "adapt":  "The work slot is b40 of the Correctional Center (docs/everon/places/prison/mapping.json): Garage_E_02, the 28 x 19 m hall inside the west wall. Frame: the prefab's own origin, yaw 0 = the building's front (+z), x to its right; the ground hall is one open floor 0.07 m over the origin spanning x -14..14, z -8.9..9.3 (`tools\\cli measure Garage_E_02 --surfaces`). The upper floors (mezzanine at x 9.5..13.6, the floor at y 6.57) are not used: every station stands on the ground hall so each action row is reachable on foot from the yard. Three bays along the back (-z) wall: the laundry (three washing machines, the middle one is the station) at the west end, the kitchen (a kitchen unit and the stove, the stove is the station) in the middle, the workshop (two workbenches, the east one is the station) at the east end. The commissary hatch is a counter across the hall near the front, one action row per offer (coffee, cigarettes). The three work stations carry `LF_PrisonWorkAction` (station id laundry, kitchen or workshop) and the hatch `LF_CommissaryHatchAction`; each prop has an RplComponent. Rows are rigid: shift, never stretch."
-                  },
-    "rows":  [
-                 {
-                     "id":  "prison-work-laundry-machine-a",
-                     "prefab":  "{CB6D914A907F4378}Prefabs/Props/Furniture/WashingMachine_01.et",
-                     "role":  "furniture",
-                     "verb":  "against wall",
-                     "offset":  [
-                                    -11.2,
-                                    0.07,
-                                    -8.6
-                                ],
-                     "yaw":  0,
-                     "wall":  "-z",
-                     "floor":  "f0"
-                 },
-                 {
-                     "id":  "prison-work-laundry-station",
-                     "prefab":  "{6CE592586BFABC89}Prefabs/Props/Jail/LF_PrisonLaundryMachine.et",
-                     "role":  "interactable",
-                     "verb":  "against wall",
-                     "offset":  [
-                                    -10.35,
-                                    0.07,
-                                    -8.6
-                                ],
-                     "yaw":  0,
-                     "wall":  "-z",
-                     "floor":  "f0"
-                 },
-                 {
-                     "id":  "prison-work-laundry-machine-b",
-                     "prefab":  "{CB6D914A907F4378}Prefabs/Props/Furniture/WashingMachine_01.et",
-                     "role":  "furniture",
-                     "verb":  "against wall",
-                     "offset":  [
-                                    -9.5,
-                                    0.07,
-                                    -8.6
-                                ],
-                     "yaw":  0,
-                     "wall":  "-z",
-                     "floor":  "f0"
-                 },
-                 {
-                     "id":  "prison-work-kitchen-unit",
-                     "prefab":  "{E66C895D628B01A2}Prefabs/Props/Furniture/Kitchen_01_base.et",
-                     "role":  "furniture",
-                     "verb":  "against wall",
-                     "offset":  [
-                                    -3.3,
-                                    0.07,
-                                    -8.7
-                                ],
-                     "yaw":  0,
-                     "wall":  "-z",
-                     "floor":  "f0"
-                 },
-                 {
-                     "id":  "prison-work-kitchen-station",
-                     "prefab":  "{8023045535F51045}Prefabs/Props/Jail/LF_PrisonKitchenStove.et",
-                     "role":  "interactable",
-                     "verb":  "against wall",
-                     "offset":  [
-                                    -2.5,
-                                    0.07,
-                                    -8.7
-                                ],
-                     "yaw":  0,
-                     "wall":  "-z",
-                     "floor":  "f0"
-                 },
-                 {
-                     "id":  "prison-work-workshop-bench-a",
-                     "prefab":  "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et",
-                     "role":  "furniture",
-                     "verb":  "against wall",
-                     "offset":  [
-                                    5.2,
-                                    0.07,
-                                    -8.3
-                                ],
-                     "yaw":  0,
-                     "wall":  "-z",
-                     "floor":  "f0"
-                 },
-                 {
-                     "id":  "prison-work-workshop-station",
-                     "prefab":  "{9AFBAD0217A28809}Prefabs/Props/Jail/LF_PrisonWorkbench.et",
-                     "role":  "interactable",
-                     "verb":  "against wall",
-                     "offset":  [
-                                    8,
-                                    0.07,
-                                    -8.3
-                                ],
-                     "yaw":  0,
-                     "wall":  "-z",
-                     "floor":  "f0"
-                 },
-                 {
-                     "id":  "prison-work-hatch",
-                     "prefab":  "{1F5BECD330CE0736}Prefabs/Props/Jail/LF_PrisonCommissaryHatch.et",
-                     "role":  "interactable",
-                     "verb":  "on floor",
-                     "offset":  [
-                                    0,
-                                    0.07,
-                                    5
-                                ],
-                     "yaw":  0,
-                     "wall":  "free",
-                     "floor":  "f0"
-                 },
-                 {
-                     "id":  "prison-work-bed-laundry",
-                     "name":  "Prison_Bed_laundry",
-                     "prefab":  "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
-                     "role":  "dressing",
-                     "verb":  "on floor",
-                     "offset":  [
-                                    -10.35,
-                                    1.5,
-                                    -6.5
-                                ],
-                     "yaw":  0,
-                     "wall":  "free",
-                     "floor":  "f0",
-                     "free":  true,
-                     "config":  [
-                                    {
-                                        "component":  "LF_AmbientEmitterComponent",
-                                        "guid":  "54EF977E52CFEF83",
-                                        "set":  {
-                                                    "m_sSoundProject":  "\"{5763DECA375F1922}Sounds/Ambience/Prison/Atmosphere_PrisonLaundry.acp\"",
-                                                    "m_fRadius":  "30",
-                                                    "m_fHourFrom":  "6",
-                                                    "m_fHourTo":  "22",
-                                                    "m_sGroup":  "\"prison_laundry\"",
-                                                    "m_iPriority":  "1"
-                                                },
-                                        "blocks":  [
-
-                                                   ]
-                                    }
-                                ]
-                 }
-             ]
+    "schema": 1,
+    "kit": "prison-work",
+    "system": "jail",
+    "source": {
+        "file": "tools/town/kits/prison-work.json",
+        "origin": "Garage_E_02",
+        "frame": "building-local"
+    },
+    "scope": "room",
+    "building": {
+        "mode": "inside",
+        "vanilla": "{80A5B37A1472B084}Prefabs/Structures/Industrial/Garages/Garage_E_02/Garage_E_02.et"
+    },
+    "stamp": {
+        "prefab": "{80A5B37A1472B084}Prefabs/Structures/Industrial/Garages/Garage_E_02/Garage_E_02.et",
+        "clear": [
+            {
+                "prefab": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+                "box": {
+                    "offset": [
+                        7.6,
+                        -7.9
+                    ],
+                    "half": [
+                        1.6,
+                        1.6
+                    ],
+                    "height": 3.5
+                }
+            }
+        ]
+    },
+    "anchoring": {
+        "floorY": 0.06,
+        "floors": [
+            {
+                "id": "f0",
+                "y": 0.06
+            }
+        ],
+        "footprint": {
+            "source": "rows",
+            "min": [
+                -13,
+                -8.8
+            ],
+            "max": [
+                13,
+                7.2
+            ]
+        },
+        "front": "+z",
+        "counters": [
+            {
+                "id": "prison-work-hatch",
+                "wall": "free",
+                "edgeGap": 1.2
+            }
+        ],
+        "adapt": "The work slot is b40 of the Correctional Center (docs/everon/places/prison/mapping.json): Garage_E_02, the 28 x 19 m hall inside the west wall. Frame: the prefab's own origin, yaw 0 = the building's front (+z), x to its right; the ground hall is one open floor 0.06 m over the origin spanning x -14..14, z -8.9..9.3 (`tools\\cli measure Garage_E_02 --surfaces`). The upper floors (mezzanine at x 9.5..13.6, the floor at y 6.57) are not used: every station stands on the ground hall so each action row is reachable on foot from the yard. Three bays along the back (-z) wall: the laundry (three washing machines, the middle one is the station) at the west end, the kitchen (a kitchen unit and the stove, the stove is the station) in the middle, the workshop (two workbenches, the east one is the station) at the east end. The commissary hatch is a counter across the hall near the front, one action row per offer (coffee, cigarettes). The three work stations carry `LF_PrisonWorkAction` (station id laundry, kitchen or workshop) and the hatch `LF_CommissaryHatchAction`; each prop has an RplComponent. Rows are rigid: shift, never stretch."
+    },
+    "rows": [
+        {
+            "id": "prison-work-laundry-machine-a",
+            "prefab": "{CB6D914A907F4378}Prefabs/Props/Furniture/WashingMachine_01.et",
+            "role": "furniture",
+            "verb": "against wall",
+            "offset": [
+                -11.2,
+                0.06,
+                -8.6
+            ],
+            "yaw": 0,
+            "wall": "-z",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-laundry-station",
+            "prefab": "{6CE592586BFABC89}Prefabs/Props/Jail/LF_PrisonLaundryMachine.et",
+            "role": "interactable",
+            "verb": "against wall",
+            "offset": [
+                -10.35,
+                0.06,
+                -8.6
+            ],
+            "yaw": 0,
+            "wall": "-z",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-laundry-machine-b",
+            "prefab": "{CB6D914A907F4378}Prefabs/Props/Furniture/WashingMachine_01.et",
+            "role": "furniture",
+            "verb": "against wall",
+            "offset": [
+                -9.5,
+                0.06,
+                -8.6
+            ],
+            "yaw": 0,
+            "wall": "-z",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-kitchen-unit",
+            "prefab": "{E66C895D628B01A2}Prefabs/Props/Furniture/Kitchen_01_base.et",
+            "role": "furniture",
+            "verb": "against wall",
+            "offset": [
+                -3.3,
+                0.06,
+                -8.7
+            ],
+            "yaw": 0,
+            "wall": "-z",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-kitchen-station",
+            "prefab": "{8023045535F51045}Prefabs/Props/Jail/LF_PrisonKitchenStove.et",
+            "role": "interactable",
+            "verb": "against wall",
+            "offset": [
+                -2.3,
+                0.06,
+                -8.5
+            ],
+            "yaw": 0,
+            "wall": "-z",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-workshop-station",
+            "prefab": "{9AFBAD0217A28809}Prefabs/Props/Jail/LF_PrisonWorkbench.et",
+            "role": "interactable",
+            "verb": "against wall",
+            "offset": [
+                7.6,
+                0.06,
+                -7.9
+            ],
+            "yaw": 0,
+            "wall": "-z",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-hatch",
+            "prefab": "{1F5BECD330CE0736}Prefabs/Props/Jail/LF_PrisonCommissaryHatch.et",
+            "role": "interactable",
+            "verb": "on floor",
+            "offset": [
+                0,
+                0.06,
+                5
+            ],
+            "yaw": 0,
+            "wall": "free",
+            "floor": "f0"
+        }
+    ]
 }
