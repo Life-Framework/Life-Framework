@@ -1,0 +1,14 @@
+{
+  "section": "commissary",
+  "class": "LF_CommissarySavePayload",
+  "version": 1,
+  "roots": "LF_CommissaryRow",
+  "records": {
+    "LF_CommissaryRow": {
+      "fields": [
+        "string m_sPlayerUid",
+        "int m_iTokens"
+      ]
+    }
+  }
+}

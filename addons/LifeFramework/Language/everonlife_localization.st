@@ -3990,6 +3990,41 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Commendations"
      Comment "Title of the commendations plaque in the station hall (#4206)."
     }
+    CustomStringTableItem "{9F787BB9B41D45AC}" {
+     Id "LF-Commissary_BadOffer"
+     Target_en_us "The hatch doesn't sell that."
+     Comment "Commissary refusal: the action names an offer the hatch does not sell."
+    }
+    CustomStringTableItem "{A90215BF85AD8AD0}" {
+     Id "LF-Commissary_Buy"
+     Target_en_us "Buy %1 (%2 tokens)"
+     Comment "Action at the prison commissary hatch. %1 is the item (a coffee, cigarettes), %2 the price in tokens."
+    }
+    CustomStringTableItem "{26B47C441ED90E16}" {
+     Id "LF-Commissary_Cigarettes"
+     Target_en_us "cigarettes"
+     Comment "Commissary hatch item, inserted into LF-Commissary_Buy."
+    }
+    CustomStringTableItem "{74A0BF9424E93DC2}" {
+     Id "LF-Commissary_Coffee"
+     Target_en_us "a coffee"
+     Comment "Commissary hatch item, inserted into LF-Commissary_Buy."
+    }
+    CustomStringTableItem "{5A3E4B762C5F4B18}" {
+     Id "LF-Commissary_NoTokens"
+     Target_en_us "Not enough tokens. You have %1. Prison work pays tokens."
+     Comment "Commissary refusal: the balance does not cover the price. %1 is the token balance."
+    }
+    CustomStringTableItem "{37C19B69374C5059}" {
+     Id "LF-Commissary_NotPrisoner"
+     Target_en_us "The hatch only serves prisoners serving their term here."
+     Comment "Commissary refusal: the player is not a prisoner at the prison."
+    }
+    CustomStringTableItem "{67E273DE4903D16D}" {
+     Id "LF-Commissary_Served"
+     Target_en_us "Served at the hatch. Tokens left: %1"
+     Comment "Toast after a commissary buy. %1 is the token balance left."
+    }
     CustomStringTableItem "{4E1D7A30B6C2F907}" {
      Id "LF-Consume_Keybind_Throw"
      Target_en_us "Throw the food or drink in your hands"
@@ -12542,6 +12577,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "A resident"
      Comment "Courier: stands in for a name that is not known."
     }
+    CustomStringTableItem "{9C41D7A2B35E6F08}" {
+     Id "LF-NewspaperPrison_Headline"
+     Target_en_us "Sent to the Correctional Center"
+     Comment "Courier headline (#5741): the week's prison transfers. A head count, never a name."
+    }
+    CustomStringTableItem "{D3A86E1F70B24C59}" {
+     Id "LF-NewspaperPrison_LineMany"
+     Target_en_us "%1 prisoners were moved to the Correctional Center this week."
+     Comment "Courier line (#5741) under the prison headline. %1 the number of prisoners transferred this week (two or more)."
+    }
+    CustomStringTableItem "{2E7B05F8A41C93D6}" {
+     Id "LF-NewspaperPrison_LineOne"
+     Target_en_us "One prisoner was moved to the Correctional Center this week."
+     Comment "Courier line (#5741) under the prison headline, when exactly one prisoner was transferred."
+    }
     CustomStringTableItem "{A85489A0EF288609}" {
      Id "LF-NewspaperReserve_Count_1"
      Target_en_us "one"
@@ -12606,6 +12656,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-NewspaperReserve_TakenLine"
      Target_en_us "{Police} stopped a crew of %1 at the reserve depot."
      Comment "Courier line (RV-13) under the taken headline. %1 the crew size as a word."
+    }
+    CustomStringTableItem "{6F18C4B9E0D57A23}" {
+     Id "LF-NewspaperTurf_Headline"
+     Target_en_us "Who holds the villages"
+     Comment "Courier headline (#5741): the week's turf holders."
+    }
+    CustomStringTableItem "{B05E92D4C7A16F38}" {
+     Id "LF-NewspaperTurf_Line"
+     Target_en_us "%1 holds %2."
+     Comment "Courier line (#5741) under the turf headline, one per held village. %1 the gang's name, %2 the village. Never names a member."
+    }
+    CustomStringTableItem "{47D3A1E65B9C0F82}" {
+     Id "LF-NewspaperTurf_UnknownGang"
+     Target_en_us "A gang"
+     Comment "Courier (#5741): stands in for a gang that no longer exists."
     }
     CustomStringTableItem "{60ED2D502AEE4A5F}" {
      Id "LF-Newspaper_BoardsBody"
