@@ -146,8 +146,10 @@
   world switch that calls `Cut` is the kit RV-15 (#5711). Logs `[LFDebug:Reserve]`. Test `LF_Test_ReserveSubstationCut`.
 
 ### `LF_ReserveCashBox` — `Feature/Crime/LF_ReserveCashBox*.c` (#5703, 0.5.0 RV-7, D14)
-- 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the pack's RV-6 model
-  goes on a pack child) is a two-handed shoulder load, kind `cashbox`, speed cap 0.5: it rides in the hand-carry
+- 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the Everon pack's
+  `LF_Everon1989/Prefabs/Items/Haul/LF_ArmoredCashBoxCarry.et` inherits it and wears the RV-6 Blender model, 0.77 x 0.38 x 0.31 m
+  with its end handles, mass 30; RV-5's vault places that pack prefab, the core spawns none; pack test
+  `LF_Test_EveronArmoredCashBox`) is a two-handed shoulder load, kind `cashbox`, speed cap 0.5: it rides in the hand-carry
   storage, which holsters the weapon and drops the box when a weapon is drawn, and no pack takes it.
   "Load into the trunk" takes it like a chain good (`cashbox` is in `LF_VehicleLoad.CHAIN_KINDS`).
 - 🔧 "Open the cash box" on a box set down on the ground pays its `m_iCash` ($10,000) as marked notes
