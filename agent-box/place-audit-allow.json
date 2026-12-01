@@ -450,6 +450,11 @@
       "match": "^(Fit|Kit)_prison_gate_prison_gate_property_(typewriter|inkwell) ",
       "kind": "floating",
       "why": "The typewriter and the inkwell rest on the property counter (measured contact gap under 1.5 cm, 9 of 9 footprint hits on the counter); the audit calls them floating only because kindText reads the entity name, which carries the slot id 'prison_gate', and the building kind matches 'Gate', so a prop that contact-judging would pass is taken for a building and its bounds trace runs through the counter. The prison-gate contact sheet's counter shots show both standing on the counter top (#5668)."
+    },
+    {
+      "match": "^Fit_reserve_depot_substation_slice_rv_15_r0 ",
+      "kind": "floating",
+      "why": "The substation breaker cabinet stands on the concrete pad inside the west gate, which is a prop slab on top of the terrain: the fit's ground probe hit the slab surface (4.563 m), while the audit's trace down reads the bare terrain 0.88 m lower. The close-up shot of the contact sheet (bottom right) shows the cabinet resting on the pad (#5713)."
     }
   ]
 }
