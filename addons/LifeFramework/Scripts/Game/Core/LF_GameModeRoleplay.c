@@ -418,7 +418,7 @@ class LF_GameModeRoleplay: SCR_BaseGameMode
 	//------------------------------------------------------------------------------------------------
 	protected void LF_RefreshAccountReplication()
 	{
-		LF_AccountReplication.RefreshAll();
+		LF_AccountReplication.StartRefreshPass();
 	}
 
 	//------------------------------------------------------------------------------------------------

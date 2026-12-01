@@ -6,6 +6,9 @@
 //!   none      measure only
 //!   cleanup   one LF_Cleanup sweep as it runs now (dynamic entities only)
 //!   cleanupall the same sweep over every entity in the world, as it ran before #5630
+//!   cleanupsliced the timer's sweep, one slice of at most LF_Cleanup.SLICE_BUDGET_MS a frame
+//!   refreshall    the account refresh over 128 player entries (the online ids repeated), one frame
+//!   refreshsliced the same 128 entries through the timer's slices
 //!   step      the route's own step (van, box, restock), ignoring players near
 //!   van       LF_CashVanRoute.MoveVan only
 //!   box       the box set down beside the van where it stands
@@ -21,6 +24,7 @@ class LF_CashVanStallHarness
 	static const string VERB = "vanstall";
 	static const int PRE_MS = 1000; // lf-fixed: harness probe window, not gameplay
 	static const int POST_MS = 4000; // lf-fixed: harness probe window, not gameplay
+	static const int REFRESH_SYNTH = 128; // lf-fixed: the 128-player target, harness only
 
 	protected static int s_iCommandId;
 	protected static EntityID s_AskerId = EntityID.INVALID;
@@ -127,6 +131,65 @@ class LF_CashVanStallHarness
 		{
 			array<IEntity> candidates = LF_Cleanup.Candidates();
 			s_sNote = string.Format(" entities=%1 removed=%2", candidates.Count(), LF_Cleanup.SweepWith(candidates));
+			return string.Empty;
+		}
+
+		// The timer's sliced sweep: one slice a frame, so the post window holds the whole pass.
+		if (mode == "cleanupsliced")
+		{
+			if (!LF_Cleanup.StartTimedPass())
+				return "cleanup_busy";
+
+			s_sNote = " sliced";
+			return string.Empty;
+		}
+
+		// The sliced collection against the one-frame scan on this world: missing and extra ids.
+		if (mode == "cleanupcompare")
+		{
+			set<string> scan = new set<string>();
+			foreach (IEntity e : LF_Cleanup.Candidates())
+				scan.Insert(e.GetID().ToString());
+
+			LF_CleanupPass pass = LF_CleanupPass.World({}, 0);
+			pass.CollectStep(0);
+			set<string> tiles = new set<string>();
+			foreach (EntityID id : pass.Ids())
+				tiles.Insert(id.ToString());
+
+			int missing;
+			foreach (string key : scan)
+			{
+				if (!tiles.Contains(key))
+					missing++;
+			}
+
+			s_sNote = string.Format(" scan=%1 tiles=%2 unique=%3 missing=%4", scan.Count(), pass.Ids().Count(), tiles.Count(), missing);
+			return string.Empty;
+		}
+
+		// The account refresh at 128 players: the connected players' ids repeated up to REFRESH_SYNTH
+		// entries, in one frame (refreshall) or the timer's slices (refreshsliced).
+		if (mode == "refreshall" || mode == "refreshsliced")
+		{
+			array<int> synth = SyntheticPlayers();
+			if (synth.IsEmpty())
+				return "no_players";
+
+			if (mode == "refreshsliced")
+			{
+				if (!LF_AccountReplication.BeginRefreshPass(synth))
+					return "refresh_busy";
+
+				GetGame().GetCallqueue().CallLater(RefreshSliceStep, 0, true);
+			}
+			else
+			{
+				LF_AccountReplication.BeginRefreshPass(synth);
+				LF_AccountReplication.StepRefreshPass(0, 0);
+			}
+
+			s_sNote = string.Format(" players=%1", synth.Count());
 			return string.Empty;
 		}
 
@@ -237,8 +300,34 @@ class LF_CashVanStallHarness
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The connected players' ids, repeated to REFRESH_SYNTH entries (a 128-player pass on a small session).
+	protected static array<int> SyntheticPlayers()
+	{
+		array<int> ids = {};
+		array<int> synth = {};
+		GetGame().GetPlayerManager().GetPlayers(ids);
+		if (ids.IsEmpty())
+			return synth;
+
+		for (int i = 0; i < REFRESH_SYNTH; i++)
+			synth.Insert(ids[i % ids.Count()]);
+
+		return synth;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void RefreshSliceStep()
+	{
+		if (LF_AccountReplication.StepRefreshPass(0, LF_AccountReplication.REFRESH_SLICE_BUDGET_MS))
+			GetGame().GetCallqueue().Remove(RefreshSliceStep);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(RefreshSliceStep);
+
 		if (s_iPhase != 0 && GetGame() && GetGame().GetCallqueue())
 			GetGame().GetCallqueue().Remove(Tick);
 
