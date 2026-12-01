@@ -80,5 +80,7 @@ GenericEntity : "{69FC0AAC5FFE1288}Prefabs/Weapons/Core/Melee_Base.et" {
   }
   RplComponent "{59908095DD42CB50}" {
   }
+  Persistence "{D3B46E74A4B6633A}" {
+  }
  }
 }
