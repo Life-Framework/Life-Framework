@@ -476,7 +476,10 @@ export async function main(args, { root = ROOT } = {}) {
     rows: planned.out.length,
     date: new Date().toISOString().slice(0, 10),
   };
-  const text = planned.out.map((p) => entityText(p.name, p.spot, MARKERS[mapping.slots[slot].marker] ?? MARKER_PREFAB)).join("");
+  const layerPath = join(root, LAYER_DIR, layerName);
+  // A rerun rewrites the layer; a hand-seated board (the police car pool board, its bay override) is not a marker and is carried over (#5736).
+  const carried = existsSync(layerPath) ? readFileSync(layerPath, "utf8").split(/^(?=\S+ Fit_)/m).filter((b) => /^\S+ Fit_\S*_board /.test(b)) : [];
+  const text = planned.out.map((p) => entityText(p.name, p.spot, MARKERS[mapping.slots[slot].marker] ?? MARKER_PREFAB)).join("") + carried.join("");
   if (flags.has("--dry")) {
     console.log(text);
     console.log(`SUMMARY town-parked-cars dry ${place}: ${planned.out.length} marker(s)`);

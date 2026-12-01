@@ -1,0 +1,81 @@
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_r0 : "{6E4CCBAF687DEC66}Prefabs/Props/Crime/Reserve/LF_ReserveOuterDoor.et" {
+ coords 5867.644 4.6 9719.977
+ angleY -115
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_wall_s : "{419130031F0009C9}Prefabs/Structures/Walls/Brick/BrickWall_01/BrickWall_01_4m.et" {
+ coords 5869.341 1.474 9716.338
+ angleY -115
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_wall_n : "{419130031F0009C9}Prefabs/Structures/Walls/Brick/BrickWall_01/BrickWall_01_4m.et" {
+ coords 5867.243 1.474 9720.838
+ angleY -115
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_vault : "{4D81B7E20C5A9F36}Prefabs/Props/Crime/Reserve/LF_ReserveVault.et" {
+ coords 5871.36 4.611 9721.71
+ angleY -115
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_rack_a : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 5873.949 5.082 9721.836
+ angleY -25
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_box1 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
+ components {
+  LF_ReserveCashBoxSlotComponent "{25372911CC81DFEB}" {
+   m_iSlot 1
+  }
+ }
+ coords 5873.216 5.194 9721.704
+ angleY -25
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_box2 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
+ components {
+  LF_ReserveCashBoxSlotComponent "{25372911CC81DFEB}" {
+   m_iSlot 2
+  }
+ }
+ coords 5873.216 5.67 9721.704
+ angleY -25
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_box3 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
+ components {
+  LF_ReserveCashBoxSlotComponent "{25372911CC81DFEB}" {
+   m_iSlot 3
+  }
+ }
+ coords 5873.216 6.163 9721.704
+ angleY -25
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_box4 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
+ components {
+  LF_ReserveCashBoxSlotComponent "{25372911CC81DFEB}" {
+   m_iSlot 4
+  }
+ }
+ coords 5873.216 6.656 9721.704
+ angleY -25
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_guard_post1 : "{4F7A2C9E81B3D065}Prefabs/Characters/Reserve/LF_ReserveGuardPost.et" {
+ coords 5865.106 4.604 9717.139
+ angleY 65
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_guard_post2 : "{4F7A2C9E81B3D065}Prefabs/Characters/Reserve/LF_ReserveGuardPost.et" {
+ components {
+  LF_ReserveGuardPostComponent "{6B2F90D41AE37C58}" {
+   m_iSlot 2
+  }
+ }
+ coords 5863.838 4.604 9719.858
+ angleY 65
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_depot_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "reserve_depot"
+   m_vRimColor 0.1 0.3 0.15
+   m_vPaintColor 0.95 0.95 0.92
+   m_vTextColor 0.1 0.3 0.15
+  }
+ }
+ coords 5867.74 5.109 9718.588
+ angleY -115
+}

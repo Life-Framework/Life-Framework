@@ -1,0 +1,3 @@
+SCR_DestructibleBuildingEntity Fit_reserve_depot_substation_slice_rv_15_r0 : "{A54EF7BCF96BA8E6}Prefabs/Props/Crime/Reserve/LF_ReserveSubstationSwitch.et" {
+ coords 5801 1.037 9774
+}

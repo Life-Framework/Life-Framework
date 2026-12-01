@@ -91,7 +91,7 @@ export function runtimeRows(outText, records = []) {
       if (v.roofed === "1" || !/^RoadEntity/.test(v.on ?? "") || ROAD_FURNITURE.test(base(v.prefab))) continue;
       row(v.name === "GenericEntity" ? base(v.prefab) : v.name, RUNTIME_LAYER.clutter, [{ kind: "road-clutter", amount: 1, text: `${base(v.prefab)} stands on the road (${v.on}); move it off the carriageway or hide it with a boxed base-world clear entry` }]);
     } else if (kind === "loose") {
-      const owned = stock.some((c) => Math.hypot(c[0] - p[0], c[2] - p[2]) <= 0.5) || records.some((e) => e.name === v.name || (base(e.prefab) === v.prefab && Math.hypot(e.x - p[0], e.z - p[2]) <= RUNTIME_LIMITS.looseOwned));
+      const owned = stock.some((c) => Math.hypot(c[0] - p[0], c[2] - p[2]) <= 0.5) || records.some((e) => e.name === v.name || (base(e.prefab) === v.prefab && Math.hypot(e.x - p[0], e.z - p[2]) <= RUNTIME_LIMITS.looseOwned) || (/CashBoxSlot/.test(e.prefab) && Math.hypot(e.x - p[0], e.z - p[2]) <= RUNTIME_LIMITS.looseOwned));
       if (!owned) row(v.name, RUNTIME_LAYER.loose, [{ kind: "orphan", amount: 1, text: `${v.prefab} stands here and no layer row or kit slot owns it (left by a script, a proof or the base map)` }]);
     }
   }
