@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "place": "reserve-depot",
+  "slot": "vault",
+  "building": "b06",
+  "kit": "reserve-vault",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_reserve-depot_vault.layer",
+  "kinds": [],
+  "rows": 12,
+  "destruction": {
+    "mode": "needs-hook",
+    "reason": "a vanilla building stands in the terrain and the slot has no place marker to carry LF_FittedBuildingComponent (D15)"
+  },
+  "date": "2026-12-01"
+}

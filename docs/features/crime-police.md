@@ -148,7 +148,7 @@
   writer/reader pair across a real restart.
 - 🔧 **The numbers are pack data** (RV-11, #5707, D14): `LF_ReserveJobConfig` (`Feature/Crime/LF_ReserveJobConfig.c`, read
   through `LF_ReserveJobSettings.Get()`; core defaults are D14's) sets the crew (`m_iMinCrew` 4), the police weight
-  (`m_iMinPoliceWeight` 3), the vault's boxes (`m_iBoxCount` 4; RV-14's placement should read it), the box cash
+  (`m_iMinPoliceWeight` 3), the vault's boxes (`m_iBoxCount` 4; the cash box slots read it), the box cash
   (`m_iBoxCash` $10,000) and the alarm window (`m_iAlarmWindowSeconds` 600). The pack overlay is
   `LF_ReserveJob_Everon1989.conf`; an unusable overlay logs `[LFDebug:Reserve] reserve job overlay ... is unusable` and
   the defaults stay. The rota keeps its own config; one run per real day is the job's rule, not a number. Pack test
@@ -195,8 +195,23 @@
   where the server first saw the box (its home, the vault floor; `#LF-ReserveCashBox_AtVault`), already opened. The
   box is the money, so dropping and hoisting it moves one box and never makes a second. A restart that cuts a run takes
   that run's boxes back from the stored inventories and the world (the `reserve` section above), so none comes back in
-  a trunk, a compartment or a map vehicle. The vault spawning the four boxes is RV-5. Logs
+  a trunk, a compartment or a map vehicle. The depot lays the boxes (see "Cash box slots" below). Logs
   `[LFDebug:Reserve]`. Test `LF_Test_ReserveCashBoxCarry`.
+
+### Cash box slots — `Feature/Crime/LF_ReserveCashBoxSlot.c` (#5712, 0.5.0 RV-16, D14)
+- 🔧 Nothing laid the vault's boxes until now. A slot is a placed marker (`LF_ReserveCashBoxSlot.et`, component
+  `LF_ReserveCashBoxSlotComponent`, `m_iSlot` 1..N; the pack's `Props/Crime/Reserve/LF_ReserveCashBoxSlot.et` names the
+  armored `LF_ArmoredCashBoxCarry.et`). One frame after the world starts, the server lays that slot's box on the marker
+  while `m_iSlot` is within `LF_ReserveJobSettings.Get().m_iBoxCount` (the pack's 4, read from the config, never
+  written in code); a slot above it logs `stays empty`. A slot lays its box once per boot: a box carried off or opened is not
+  laid again until the next boot, and a second `Fill` returns the same box. Each box is held out of the engine's world
+  save (`LF_WorldSaveHold.Hold`), or `LF_ReserveCashBoxComponentSerializer` would keep a copy on the ground and every
+  restart would add the vault's four boxes again. A box a crew carried off lives on in the inventory snapshots
+  (the `reserve` section), which this does not change. Logs `[LFDebug:Reserve]` (`cash box ... laid on slot`).
+  The kit `reserve-vault` rows Box1..4 are four markers on the rack's boards. Tests `LF_Test_ReserveCashBoxSlot`
+  (`crime/reserve-cash-box-slot`) and, pack leg, `LF_Test_EveronReserveBoxSlot` (`everon/reserve-box-slot`). Not covered yet: an
+  e2e across a real restart (the held box is proven by `IsSaved`, not by a reload); the box is not laid again after a run
+  until a restart.
 
 ### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
 - 🔧 The rota papers. The quartermaster's "Ask about the depot rota ($1,500)" row (`LF_ReserveRotaBuyAction`) shows
