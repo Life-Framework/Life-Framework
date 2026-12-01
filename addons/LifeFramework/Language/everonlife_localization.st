@@ -17351,6 +17351,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "The reserve depot was already hit today. Come back tomorrow."
      Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): one run per real day server-wide."
     }
+    CustomStringTableItem "{1962A84843183EB3}" {
+     Id "LF-Reserve_RestartFailed"
+     Target_en_us "The server restarted during a reserve depot run. The run failed and the cash boxes are back in the vault."
+     Comment "Notification to everyone after a restart (Feature/Crime/LF_ReserveSavePayload.c): the run in progress ended as failed."
+    }
+    CustomStringTableItem "{79684273817BD86C}" {
+     Id "LF-Reserve_RestartTitle"
+     Target_en_us "Reserve depot"
+     Comment "Notification title (Feature/Crime/LF_ReserveSavePayload.c): a reserve run was cut off by a server restart."
+    }
     CustomStringTableItem "{51C3BFFF112B62A7}" {
      Id "LF-ResidentNeed_Chain_Desc"
      Target_en_us "Stock is low. Bring me three apples from the orchards."
