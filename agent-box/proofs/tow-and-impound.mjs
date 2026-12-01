@@ -1,6 +1,7 @@
 import { arrive, clientBox, sessionDir } from "../session.mjs";
 import { allServerLogs, toastOf } from "./_island-kit.mjs";
 import { enterWhenThere, kv } from "./drive-proof.mjs";
+import { MONEY, parseMoney } from "./_money.mjs";
 
 // proof tow-and-impound (#5736, RF-8 of the 0.5.0 police chapter): the tow loop end to end on the island with two
 // players, each beat read from the server's log line, not from a toast.
@@ -234,7 +235,8 @@ async function run(args) {
   const fee = Number(/fee=(\d+)/.exec(paid[0] ?? "")?.[1] ?? NaN);
   step("7b the owner pays the tow fee and takes the car back", collect.status === "ok" && paid.length > 0 && fee > 0 && !!st.parkedat && st.parkedat !== "none", `${collect.status}; cash ${cashBefore} -> ${st.cash} (bought with ${cashBought} left); fee=${fee}; parkedat=${st.parkedat}`);
   const treasury = lines(log().slice(mark), "PoliceTowPay", "treasury +$", vehicleId);
-  step("7c the fee goes to the treasury, not the officer", treasury.length > 0 && Number(/treasury \+\$(\d+)/.exec(treasury[0] ?? "")?.[1]) === fee, treasury[0]?.trim() ?? "no treasury line");
+  const treasuryFee = parseMoney(new RegExp(String.raw`treasury \+(${MONEY.replace("[+-]?", "")})`).exec(treasury[0] ?? "")?.[1]);
+  step("7c the fee goes to the treasury, not the officer", treasury.length > 0 && treasuryFee === fee, treasury[0]?.trim() ?? "no treasury line");
 
   // 8. The lieutenant draws the police helicopter at the hangar pad.
   officer({ verb: "checkpoint", words: ["25"] }, 20000);
