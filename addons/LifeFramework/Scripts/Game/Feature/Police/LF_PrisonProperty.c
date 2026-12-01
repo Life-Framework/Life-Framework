@@ -181,8 +181,13 @@ class LF_PrisonProperty
 
 		string key = BagKey(playerUid);
 		bool held = LF_StorageSnapshot.Has(key, SLOT);
-		if (held && FindWornOutfit(body))
+		IEntity wornOutfit = FindWornOutfit(body);
+		if (held && wornOutfit)
 		{
+			// A coverall that came back with the saved clothes (relog, restart, respawn) has lost its number: restamp it.
+			if (LF_PrisonNumber.WornBy(body) <= 0)
+				LF_PrisonNumber.Stamp(wornOutfit, key);
+
 			LF_Debug.Info(FEATURE, string.Format("%1 already has a property bag and wears the outfit: no second booking", key));
 			return false;
 		}
@@ -241,6 +246,9 @@ class LF_PrisonProperty
 			PutBack(manager, removed, removedFrom, removedSlot);
 			return false;
 		}
+
+		// The coverall carries this prisoner's own booking number (#5662).
+		LF_PrisonNumber.Stamp(FindWornOutfit(body), key);
 
 		int moved;
 		int dropped;
@@ -306,8 +314,13 @@ class LF_PrisonProperty
 		// off would drop inside the hull.
 		if (LF_StorageSnapshot.Has(key, SLOT))
 		{
-			LF_Debug.Info(FEATURE, string.Format("%1 at the gate: the property clerk keeps the bag booked at the station (outfit worn=%2)", key, FindWornOutfit(body) != null));
-			return FindWornOutfit(body) != null;
+			IEntity worn = FindWornOutfit(body);
+			LF_Debug.Info(FEATURE, string.Format("%1 at the gate: the property clerk keeps the bag booked at the station (outfit worn=%2)", key, worn != null));
+			// A coverall booked before the numbers existed gets its number at the gate.
+			if (worn && LF_PrisonNumber.WornBy(body) <= 0)
+				LF_PrisonNumber.Stamp(worn, key);
+
+			return worn != null;
 		}
 
 		if (!Book(playerUid, body))
@@ -464,6 +477,7 @@ class LF_PrisonProperty
 		copy.m_sHouseKey = item.m_sHouseKey;
 		copy.m_fToolCondition = item.m_fToolCondition;
 		copy.m_bBoatCrate = item.m_bBoatCrate;
+		copy.m_iReserveRun = item.m_iReserveRun;
 		return copy;
 	}
 

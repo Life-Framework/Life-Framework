@@ -40,6 +40,7 @@ GenericEntity : "{5DDBFA4225659FFE}Prefabs/Trader/UniversalTrader.et" {
     "{30AA2A6062E95ADF}Prefabs/Items/Fishing/LF_SmokedPerch.et"
     "{ED8FC7862B597BE2}Prefabs/Items/Fishing/LF_SmokedCarp.et"
     "{320AF694AB999DF5}Prefabs/Items/Fishing/LF_SmokedTrout.et"
+    "{8D93946F76010195}Prefabs/Resources/WoodCutting/LF_PlankSeasoned.et"
    }
   }
   LF_TraderManagerComponent "{59693C53B6A5EFC1}" {
@@ -179,6 +180,10 @@ GenericEntity : "{5DDBFA4225659FFE}Prefabs/Trader/UniversalTrader.et" {
     LF_TraderItem "{59693C53B6A5E117}" {
      m_ItemPrefab "{320AF694AB999DF5}Prefabs/Items/Fishing/LF_SmokedTrout.et"
      m_ValuePerItem 18
+    }
+    LF_TraderItem "{59693C53B6A5E118}" {
+     m_ItemPrefab "{8D93946F76010195}Prefabs/Resources/WoodCutting/LF_PlankSeasoned.et"
+     m_ValuePerItem 8
     }
    }
   }
