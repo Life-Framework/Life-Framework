@@ -17,8 +17,10 @@ import { graceOff } from "./_grace.mjs";
 //             refuses a crew of one;
 //   RUN       the run itself: start (crew 4, police 3), the cut in prep, the crew at the door (PREP -> BREACH), the
 //             door blown, the alarm, the vault open (CARRY), four boxes in the truck (ESCAPE), the escape, the Courier;
-//   FOLLOWUP  a box opened and laundered: no harness path takes a box back out of a vehicle's storage, so it is
-//             reported, never counted. `--strict` fails the proof on any failed REACHED or RUN beat.
+//   MONEY     at the still barn (536 m from the vault) the truck pulls up (`addactors truckhere`), one box comes out
+//             of its trunk (`addactors unbox`, the stand-in for the inventory screen), is opened ($10,000 marked)
+//             and the notes are washed at the barn's laundering station. Counted with the RUN beats.
+//   `--strict` fails the proof on any failed REACHED or RUN beat.
 // Prints one `SUMMARY reserve-run ok|fail ...` line; `--selftest` checks the log reader without a session.
 export const REGISTRY = "Fit_saint_philippe_org_registry_desk";
 export const QUARTERMASTER = "Fit_outpost_north_camp_outpost_npc_quartermaster";
@@ -26,6 +28,8 @@ export const DUTY_DESK = "Fit_saint_philippe_police_police_kit_duty_desk";
 export const SWITCH = "Fit_reserve_depot_substation_slice_rv_15_r0";
 export const DOOR = "Fit_reserve_depot_vault_slice_rv_14_r0";
 export const VAULT = "Fit_reserve_depot_vault_slice_rv_14_vault";
+export const STILL = "Fit_stillbarn_1_source_still_barn_launder"; // the pack's still-barn laundering station, 536 m from the vault
+export const BOX_CASH = 10000; // D14: a box pays $10,000 in marked notes
 export const BOX_SLOTS = [1, 2, 3, 4].map((i) => `Fit_reserve_depot_vault_slice_rv_14_box${i}`);
 export const GANG = "ReserveCrew";
 export const RESERVE = "Reserve";
@@ -52,11 +56,14 @@ export function readReserveLog(log) {
   const boxLoads = lines(/\[LFDebug:Reserve\] reserve boxes loaded: (\d+) of (\d+)/g).map((m) => ({ loaded: Number(m[0]), of: Number(m[1]) }));
   const stories = lines(/\[LFDebug:Newspaper\] reserve story noted: (\w+), crew (\d+)/g).map((m) => ({ outcome: m[0], crew: Number(m[1]) }));
   const boxOpens = lines(/\[LFDebug:Reserve\] cash box opened by \S+: (\d+) marked notes/g).map((m) => Number(m[0]));
-  return { rotaBuys, rotaGates, startRefusals, runsStarted, cutRefused, cuts, breachRefused, vaultRefused, alarms, ends, events, outcomes, doorsOpen, boxLoads, stories, boxOpens };
+  const unboxes = lines(/\[LFDebug:Reserve\] stand-in unbox: a cash box of the run of day (\d+)/g).map((m) => Number(m[0]));
+  const washLoads = lines(/\[LFDebug:Laundering\] station \S+ loaded by \S+: (\d+) marked for (\d+) clean/g).map((m) => ({ marked: Number(m[0]), clean: Number(m[1]) }));
+  const washTakes = lines(/\[LFDebug:Laundering\] station \S+: \S+ took (\d+) clean for (\d+) marked/g).map((m) => ({ clean: Number(m[0]), marked: Number(m[1]) }));
+  return { rotaBuys, rotaGates, startRefusals, runsStarted, cutRefused, cuts, breachRefused, vaultRefused, alarms, ends, events, outcomes, doorsOpen, boxLoads, stories, boxOpens, unboxes, washLoads, washTakes };
 }
 
-// Pure: one line per beat the proof walks, in order. Each row is { id, group, ok, what, got }; group is `reached`,
-// `run` or `followup` (reported, never counted).
+// Pure: one line per beat the proof walks, in order. Each row is { id, group, ok, what, got }; group is `reached`
+// or `run` (a `followup` row would be reported, never counted).
 export function judgeReserveLog(parsed) {
   const rows = [];
   const add = (id, group, ok, what, got) => rows.push({ id, group, ok: Boolean(ok), what, got });
@@ -77,7 +84,8 @@ export function judgeReserveLog(parsed) {
   add("boxes-loaded", "run", ev("BOXES_LOADED")?.phase === "ESCAPE", "four cash boxes in the truck: ESCAPE", `loads=${JSON.stringify(parsed.boxLoads)}`);
   add("escaped", "run", parsed.outcomes.some((o) => o.outcome === "ESCAPED"), "the truck leaves the depot radius: the run ends ESCAPED", JSON.stringify(parsed.outcomes));
   add("courier", "run", parsed.stories.some((s) => s.outcome === "ESCAPED"), "the Courier notes the reserve story", JSON.stringify(parsed.stories));
-  add("box-laundered", "followup", parsed.boxOpens.length >= 1, "a box opened away from the depot pays its marked notes (then the laundering station)", `opens=${parsed.boxOpens.join(",") || "none"}`);
+  add("box-opened", "run", parsed.unboxes.length >= 1 && parsed.boxOpens.includes(BOX_CASH), "a box taken out of the truck at the still barn opens for $10,000 in marked notes", `unboxed=${parsed.unboxes.join(",") || "none"} opens=${parsed.boxOpens.join(",") || "none"}`);
+  add("box-laundered", "run", parsed.washLoads.some((l) => l.marked > 0) && parsed.washTakes.some((t) => t.clean > 0), "the box's marked notes wash at the still barn and pay clean cash", `loads=${JSON.stringify(parsed.washLoads)} takes=${JSON.stringify(parsed.washTakes)}`);
   return rows;
 }
 
@@ -103,12 +111,18 @@ export function selftest() {
     "[LFDebug:Reserve] reserve run of u1: BOXES_LOADED, phase ESCAPE",
     "[LFDebug:Reserve] reserve run of u1 (gang g1) ended ESCAPED in phase ESCAPE",
     "[LFDebug:Newspaper] reserve story noted: ESCAPED, crew 4",
+    "[LFDebug:Reserve] stand-in unbox: a cash box of the run of day 20261201 taken out of the truck, set down at <1 2 3>",
+    "[LFDebug:Reserve] cash box opened by u1: 10000 marked notes of 10000",
+    "[LFDebug:Laundering] station stillbarn_launder loaded by u1: 2000 marked for 1400 clean, ready at 912.5",
+    "[LFDebug:Laundering] station stillbarn_launder: u1 took 1400 clean for 2000 marked",
   ];
   const good = [...reached, ...ran].join("\n");
   const rows = judgeReserveLog(readReserveLog(good));
   for (const r of rows) if (!r.ok && r.group !== "followup") f.push(`a good log fails: ${r.id} (${r.got})`);
-  if (!rows.some((r) => r.group === "followup" && !r.ok)) f.push("the follow-up beat passes with no box opened");
   const counted = (log) => judgeReserveLog(readReserveLog(log)).filter((r) => r.group !== "followup");
+  if (counted(good.replace(/\n\[LFDebug:Reserve\] cash box opened[^\n]*/, "")).every((r) => r.ok)) f.push("a run with no box opened passes");
+  if (counted(good.replace("10000 marked notes", "5000 marked notes")).every((r) => r.ok)) f.push("a box paying less than $10,000 passes");
+  if (counted(good.replace(/\n\[LFDebug:Laundering\] station \S+: u1 took[^\n]*/, "")).every((r) => r.ok)) f.push("notes loaded but never washed pass");
   if (counted(good + "\n[LFDebug:ReserveRota] u1 bought the rota for gang g1 at 1500; valid until 2").every((r) => r.ok)) f.push("a second rota charge passes");
   if (counted(good.replace("refused: phase", "refused: crew").replace("reserve_vault refused: crew", "x")).every((r) => r.ok)) f.push("a wrong refusal code passes");
   if (counted(good.replace("(crew 4, police weight 3)", "(crew 3, police weight 3)")).every((r) => r.ok)) f.push("a run of three passes");
@@ -279,6 +293,25 @@ async function runReserveRun() {
   on(1, { verb: "addactors", words: ["truckaway", "400"] }, 15000);
   waitLog(/reserve story noted|ended ESCAPED/, 20000);
   wait(3000);
+
+  // 9. The money: at the still barn, 536 m from the vault, the truck pulls up and one box comes out of its trunk
+  // (`truckhere` and `unbox` stand in for the drive and the inventory screen). Set down there, it opens for
+  // $10,000 in marked notes, and the barn's station washes them (a 90 s batch of world time).
+  at(1, STILL, 60000);
+  on(1, { verb: "addactors", words: ["truckhere"] }, 15000);
+  wait(4000);
+  on(1, { verb: "addactors", words: ["unbox"] }, 15000);
+  wait(2500);
+  on(1, { verb: "look" }, 10000);
+  on(1, { verb: "use", className: "LF_ReserveCashBoxOpenAction" }, 10000);
+  waitLog(/cash box opened by/, 10000);
+  at(1, STILL);
+  on(1, { verb: "use", className: "LF_LaunderStationAction", entityName: STILL }, 10000);
+  if (waitLog(/\[LFDebug:Laundering\] station \S+ loaded by/, 10000)) {
+    wait(100000); // the pack's batch is 90 s of world time
+    on(1, { verb: "use", className: "LF_LaunderStationAction", entityName: STILL }, 10000);
+    waitLog(/\[LFDebug:Laundering\] station \S+: \S+ took/, 10000);
+  }
   on(1, { verb: "addactors", words: ["clear"] }, 15000);
 
   const parsed = readReserveLog(serverLog());

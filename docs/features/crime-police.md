@@ -141,7 +141,17 @@
 - 🔧 Harness actors (`Feature/Crime/LF_ReserveStandIns.c`, #5900): `addactors crew <n>` / `police <n> [rank]` /
   `truck` / `truckaway <m>` / `clear` spawn stand-in robbers of the asker's gang, stand-in officers on duty and the
   getaway truck (the core M923A1 transport), in a `LF_HARNESS` build only behind the dev gate. `LF_ReserveJob` counts them in the crew and the
-  police weight; nothing else sees them.
+  police weight; nothing else sees them. `truckhere` sets the truck beside the asker (the drive to the safe place) and
+  `unbox` takes one cash box out of its trunk, the asker in reach, and sets it down at their feet (the inventory screen),
+  so `reserve-run --strict` also proves the money: the box opens at the still barn for $10,000 marked and the notes
+  wash there (beats `box-opened`, `box-laundered`; #5900 follow-up).
+- 🔧 Restart with the boxes in hands and a trunk (#5900 follow-up): the `wt e2e` pair
+  `LF_Test_ZzzReserveBoxCarriedRestart` / `LF_Test_AaReserveBoxCarriedRestart` (`persist/reserve-box-carried-restart`).
+  Two people hold a box each and an owned truck on the street holds two at the shutdown save, one of an earlier run and
+  one of the run live then in each place. After the restart the kept box is back in the hands and in the collected
+  truck exactly once, with its run; the cut run's boxes are nowhere, and no box came back as a world-save copy. The
+  truck goes through the shutdown save's own cargo capture; the hands' snapshots are taken by the test (the shutdown
+  save captures connected players only), so a real player holding a box through a restart stays a manual check.
 - 🔧 Save section `reserve` (`LF_ReserveSavePayload.c`, #5708, RV-12): every gang's rota papers (unix-second
   expiry, so 7 days stay 7 real days), the UTC day of the last run (the day stays used across a restart) and the run
   in progress. A run never survives a restart: one saved in progress ends FAILED on load. A cash box (the core
