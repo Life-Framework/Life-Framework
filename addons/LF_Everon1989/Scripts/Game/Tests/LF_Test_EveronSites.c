@@ -1,4 +1,4 @@
-// red-proof: before the two new rules and the `LF-SiteName_*` rows exist, `tools\cli test --no-build --only LF_Test_EveronSites` fails "farm_compound is a contested site" and the name checks; see the PR body for the observed run.
+// red-proof: with the turf pole table loaded and the count still 3, `--only everon/sites` failed "expected 3, got 9" (main guard, #5808); before the two new rules and the `LF-SiteName_*` rows exist, `tools\cli test --no-build --only LF_Test_EveronSites` fails "farm_compound is a contested site" and the name checks; see the PR body for the observed run.
 //! #3406 in game, under the Everon 1989 header (the pack leg of `tools\cli test`): the merged site rules
 //! list three contested sites (the quarry hideout, the farm compound, the hilltop mast), each with its
 //! own radius, rent an hour, bank cap and capture time, and each has a `LF-SiteName_<id>` row that
@@ -47,7 +47,9 @@ class LF_Test_EveronSites : LF_Test
 		if (!sites)
 			return;
 
-		ctx.Equal(3, sites.m_aRules.Count(), "the pack defines three contested sites");
+		// Three contested hideouts (LF_Sites.conf) plus the six village turf poles that
+		// LF_TurfPoles_Everon1989.conf (#5685) overlays into the same rule list.
+		ctx.Equal(9, sites.m_aRules.Count(), "the pack defines three contested sites and six village turf poles");
 		CheckSite(ctx, sites, "quarry_hideout", 60, 600, 3000, 300);
 		CheckSite(ctx, sites, "farm_compound", 80, 500, 2500, 240);
 		CheckSite(ctx, sites, "hilltop_mast", 45, 700, 3500, 420);
