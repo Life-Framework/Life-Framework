@@ -1,0 +1,40 @@
+GenericEntity {
+ ID "FA9193E93D64CE7F"
+ components {
+  MeshObject "{F96B0FE83F7A6CBD}" {
+   Object "{2D5E216856A3D748}Assets/Props/Furniture/Stove_01/Stove_01.xob"
+  }
+  RigidBody "{A2CBD8CFEDA569A6}" {
+   ModelGeometry 1
+   Static 1
+  }
+  ActionsManagerComponent "{66722FD2C21798ED}" {
+   ActionContexts {
+    UserActionContext "{24FE380BE22CDFCA}" {
+     ContextName "default"
+     Position PointInfo "{10EA3CCEF5D89FD0}" {
+      Offset -0.33 1.13 0.36
+     }
+     Radius 1.6
+    }
+   }
+   additionalActions {
+    LF_PrisonWorkAction "{36B0FE64A4CE23E0}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{FA6F007C83A429E4}" {
+      Name "#LF-PrisonWork_Kitchen"
+     }
+     m_sStation "kitchen"
+     m_fCooldownSeconds 30
+     m_fWorkSeconds 8
+     m_eKind PICK
+    }
+   }
+  }
+  RplComponent "{A31749C8F0937CC5}" {
+   Enabled 1
+  }
+ }
+}

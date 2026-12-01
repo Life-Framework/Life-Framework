@@ -1,0 +1,23 @@
+{
+  "section": "reserve",
+  "class": "LF_ReserveSavePayload",
+  "version": 2,
+  "roots": "LF_ReserveRotaRow,LF_ReserveBoxRunRow",
+  "records": {
+    "LF_ReserveRotaRow": {
+      "fields": [
+        "string m_sGangId",
+        "int m_iExpiresAt"
+      ]
+    },
+    "LF_ReserveBoxRunRow": {
+      "fields": [
+        "string m_sOwnerKey",
+        "string m_sSlot",
+        "int m_iItemCount",
+        "array<int> m_aIndexes",
+        "array<int> m_aRunDays"
+      ]
+    }
+  }
+}

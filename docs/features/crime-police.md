@@ -123,8 +123,29 @@
   event (`Advance`: AT_DOOR, VAULT_OPEN, BOXES_LOADED, ESCAPED); an event off the server or out of order changes
   nothing and logs why. Every outcome (`End` ESCAPED, FAILED, ABANDONED) releases the lock and starts the cooldown;
   a lock that expires under the run drops the run. No phase timeout yet: a crew that walks away holds the lock until
-  its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED. Not yet persisted: a restart frees the day and the run (RV-12).
+  its 45 min expiry, until the card that wires the crew leaving calls `End` ABANDONED.
   The vault, cash boxes, alarm and guards (RV-5 to RV-10) call `Advance`/`End`. Test `LF_Test_ReserveJobGate`.
+- 🔧 Save section `reserve` (`LF_ReserveSavePayload.c`, #5708, RV-12): every gang's rota papers (unix-second
+  expiry, so 7 days stay 7 real days), the UTC day of the last run (the day stays used across a restart) and the run
+  in progress. A run never survives a restart: one saved in progress ends FAILED on load. A cash box (the core
+  prefab or any prefab with `LF_ReserveCashBoxComponent`) is tied to a run the first time it moves into a slot (a
+  carrier's hands, a trunk) within 300 m of its home while that run is live, by the run's UTC day key; a tied box
+  keeps its run, and a box with no home (restored after a restart) is never tied. A list an earlier load step changed
+  (a job refund) fails closed: its boxes take the latest run its row lists. The tie travels in snapshot records
+  (`LF_StorageItemRecord.m_iReserveRun`, saved in the `reserve` section version 2 as `reserveBoxes` rows by
+  inventory, hidden compartments included) and with a box the engine world save keeps
+  (`LF_ReserveCashBoxComponentSerializer`, bound in `Configs/Systems/Persistence/LifeFramework.conf`). On a cut run
+  the boxes of that run go back: they are stripped from the stored inventories (carried, owned-car cargo, hidden
+  compartments, lockers, stashes), and one on the ground or in an unowned map vehicle is deleted, whether the world
+  save loads it before or after the section (`LF_ReserveCashBox.VanishRun`/`VanishIfCut`). A box an earlier run took
+  stays. A version 1 save recorded no runs, so a cut run there strips every stored box. The big-job lock is free (the
+  `bigjob` section restores the running job as its full cooldown), the end logs `[LFDebug:Reserve]`, and 90 s after
+  the boot everyone online gets `#LF-Reserve_RestartFailed`. `LF_ReserveSavePayload.RestartFailedGang()` names the
+  gang for the Courier (RV-13). A save from before the section loads with no papers and a free day. The section loads
+  after the order-0 sections (`Order()` 1), so the `vehiclecache` compartments are loaded. Test
+  `LF_Test_ReserveRestart` (cut-run box stripped from a snapshot and a compartment and deleted from the world, an
+  earlier run's box kept everywhere, a late-loading box deleted, a version 1 save strips all). Not covered yet: an e2e
+  writer/reader pair across a real restart.
 
 ### `LF_ReserveAlarm` — `Feature/Crime/LF_ReserveAlarm.c` (#5706, 0.5.0 RV-10, D14)
 - 🔧 When the outer door opens in the BREACH phase (`LF_ReserveVault.OnOpened`), the depot alarm is raised once for the
@@ -144,6 +165,12 @@
   stunned guard still raises the alarm (`LF_ReserveAlarm.Raise`), but the officers' call and the HUD timer start 60 s
   later (`LF_ReserveAlarm.DeliverDue`). The cut and any waiting call end with the run (`LF_ReserveJob.Clear`). The
   world switch that calls `Cut` is the kit RV-15 (#5711). Logs `[LFDebug:Reserve]`. Test `LF_Test_ReserveSubstationCut`.
+- 🔧 The switch (#5711, 0.5.0 RV-15): `LF_ReserveSubstationSwitch.et` (pack, `Prefabs/Props/Crime/Reserve/`) is the vanilla
+  `ElectricCabinet_01` (its `Building_Base` already carries the `RplComponent`) with one action row,
+  `LF_ReserveSubstationCutAction` ("Pull the breakers", `Feature/Crime/LF_ReserveSubstationAction.c`). The press runs on
+  the server (`Press(LF_BigJobLock.Now())`): it calls `LF_ReserveSubstation.Cut` and toasts "the depot is dark" or why not
+  (`LF-ReserveSubstation_NotPrep`, `_AlreadyCut`). The kit is `tools/town/kits/reserve-substation.json`, proven in the grid
+  cell `slice-rv-15` (c20r3); RV-17 fits it inside the depot gate. Test `LF_Test_ReserveSubstationSwitch`.
 
 ### `LF_ReserveCashBox` — `Feature/Crime/LF_ReserveCashBox*.c` (#5703, 0.5.0 RV-7, D14)
 - 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the Everon pack's
@@ -156,8 +183,9 @@
   (`LF_MarkedCash`, overflow at the feet; never cash or the ledger) once, publishes `LF_OnHeistLoot` (kind
   `reserve_box`) and deletes the box. Refused: carried or in a trunk (`#LF-ReserveCashBox_SetDown`), within 300 m of
   where the server first saw the box (its home, the vault floor; `#LF-ReserveCashBox_AtVault`), already opened. The
-  box is the money, so dropping and hoisting it moves one box and never makes a second. A box restored in a trunk
-  after a restart has no home and opens anywhere. The vault spawning the four boxes is RV-5. Logs
+  box is the money, so dropping and hoisting it moves one box and never makes a second. A restart that cuts a run takes
+  that run's boxes back from the stored inventories and the world (the `reserve` section above), so none comes back in
+  a trunk, a compartment or a map vehicle. The vault spawning the four boxes is RV-5. Logs
   `[LFDebug:Reserve]`. Test `LF_Test_ReserveCashBoxCarry`.
 
 ### `LF_ReserveRota` — `Feature/Crime/LF_ReserveRota.c`, `LF_ReserveRotaSheet.c` (#5700, 0.5.0 RV-4, D14)
@@ -186,6 +214,15 @@
   the rota sheet still reads its own shift list (RV-4), and the pack header has no `ReserveGuards` overlay yet
   (RV-11), so the core table is live. Test `LF_Test_ReserveGuardShift`.
 
+### Reserve depot kit — `tools/town/kits/reserve-vault.json` (#5710, 0.5.0 RV-14, D14)
+- 🔧 The vault slot's fit-out, proven in the pack grid cell `slice-rv-14` (merged, in-dev; the town fit is RV-16): the outer door
+  (`LF_ReserveOuterDoor.et`, the staff door with target id `reserve_outer_door` and `LF_ReserveVaultDoorComponent`)
+  in a brick wall, the inner vault (`LF_ReserveVault.et`, `LF_BankVault.et` with `m_sSafeType "reserve_vault"` and the
+  defaults the type row fills), one `ShelfUniversal_01_wide` rack with four `LF_ArmoredCashBox.et` inside the vault
+  room along its left wall, two guard posts (slots 1 and 2) in front of the door and a "Reserve Depot" plate (sign id
+  `reserve_depot`, pack sign table). Not yet checked by a picture: the rack and box heights inside the closed vault room
+  (`look` cannot see in); the cash boxes carry no cash until RV-7.
+
 ### `LF_ReserveVault` — `Feature/Crime/LF_ReserveVault*.c` (#5701, 0.5.0 RV-5, D14)
 - 🔧 The depot's outer door (a breach target carrying `LF_ReserveVaultDoorComponent`, which registers its id) takes a
   breach charge; the inner vault (the existing `LF_BankVault.et` with `m_sSafeType "reserve_vault"`, which registers
@@ -197,6 +234,17 @@
 - 🔧 Times come from safe type rows: the drill runs the `reserve_vault` row's `m_fDrillSeconds` (core 90 s); the door's
   charge burns the `reserve_door` row's `m_fFuseSeconds` (pack 25 s; core falls back to 20 s with no row). The pack row
   also limits the door to a charge. Server only; nothing to replicate or save. Test `LF_Test_ReserveVaultBreach`.
+
+### `LF_NewspaperEditionReserve` — `Feature/Signs/LF_NewspaperEditionReserve.c` (#5709, 0.5.0 RV-13, D14)
+- 🔧 The Courier prints the reserve story. `LF_ReserveJob.End` publishes `LF_OnReserveRunEnded` (outcome and the
+  crew count the run started with; no gang, no player). `LF_NewspaperEditionReserve` logs an escaped or failed run
+  (a called-off or expired run is no news) and queues a fresh page; `LF_NewspaperEdition.BuildPage` puts the week's
+  newest reserve story first, pushing the last story off a full sheet. Escaped: "Reserve depot hit; police seek
+  four" (crew as a word, one to nine, else digits). Failed: "Robbers taken at the reserve depot". Strings
+  `LF-NewspaperReserve_*`. Public facts only: nothing in the event or the page can name a robber. The log is the
+  week's runs, kept over a restart by the save section `courier_columns` (`ui-layouts-localization.md`); a week
+  with only a reserve run is the edition's week, so its page is filed in section `newspaper`. Test
+  `LF_Test_NewspaperReserveStory`.
 
 ### `LF_Hospital` — `Feature/Crime/LF_Hospital.c`
 - ✅ The hospital till is not scripted here: the placed action is `LF_RobAction` on the
@@ -388,6 +436,10 @@
   not in the station cell where the zone rule would call them an escapee). A run only signed ends with the restart;
   the prisoner is back in the cell awaiting a transfer with the window running. A save without the section resumes
   no run. Never free, never lost. Test: `LF_Test_PrisonTransferRestart`.
+- 🔧 (2026-12-01, #5659, merged, in-dev) **The transport run pays inside the duty cap.** A run that reaches the gate
+  adds one `PRISON_TRANSFER` duty bonus ($25, `LF_PrisonTransferPay`) to the signing officer's pending pay: on duty
+  only, against the rank's hourly bonus cap with every other police bonus, paid at clock-out. An abandoned run, a run
+  the restart completed and a self-transfer pay nothing. Test: `LF_Test_PrisonTransferPay`.
 
 ### `LF_Jail` — `Feature/Police/LF_Jail.c`
 - ✅ Placed cell and timed sentence (verified 2026-10-11). `GetJailPosition()`
@@ -536,8 +588,8 @@
   the pack overlay `LF_PrisonProperty_Everon1989.conf` names the pack's orange prison coverall
   `{7A480CA08C3CE1BC}Prefabs/Characters/Uniforms/LF/PrisonCoverall.et` (#5331, merged in-dev): the vanilla tanker
   coverall `Suit_Tanker_US_01` (same mesh, so it fits every body, slot, pockets and sounds inherited) reskinned washed
-  prison orange with stenciled black lettering, `NO. 4471` on the wearer's right chest and `EVERON CORRECTIONS`
-  across the back; one fixed number, the texture is shared by every prisoner. It is a `tools\cli asset` kind
+  prison orange with stenciled black lettering, `EVERON CORRECTIONS` across the back (the fixed chest print
+  `NO. 4471` is gone since #5662: the texture is shared by every prisoner, so the number is per item, below). It is a `tools\cli asset` kind
   `clothing` route (a) retexture (`tools/assets/prison-coverall/`: `spec.json`, `paint.mjs` writes `lettering.png`,
   the 4096 vanilla maps scaled to 2048 by the spec's per-map `size`); the vanilla olive coverall is untouched (the
   rally suits are in an addon the server does not load). A named outfit that does not load logs `LF_Debug.Error`
@@ -545,6 +597,7 @@
   release, save round trip, missing outfit, the jail's own arrest and served release, all with the vanilla suit named
   by the test); pack leg test `everon/prison-coverall` (the overlay names the orange coverall, which spawns with a
   mesh in the jacket slot).
+- 🔧 (2026-12-01, #5662, in-dev) **Each prisoner's own booking number.** `LF_PrisonProperty.Book` stamps the coverall it just dressed (`LF_PrisonNumber.Stamp`, `Police/LF_PrisonNumber.c`) with a four-digit booking number (1000-9999) derived from the character id (`BagKey`), so the same prisoner is the same number at every booking and restart with nothing persisted; two prisoners can share one only by a 1-in-9000 hash collision, and nothing looks a prisoner up by it. The number is a plain int `RplProp` on `LF_PrisonNumberComponent` (on the pack coverall prefab), so every client and a late joiner read the same value; `LF_PrisonNumberUIInfo` shows it on the inventory hover (`LF-Prison_Coverall_Number`, pack string table). A per-entity print on the shared texture is not possible, so the stencil lost its chest number and the number lives on the item; `ArriveAtGate` stamps a coverall worn from before the numbers. Tests `police/prison-number` (LOGIC: two keys, two numbers, stable, in range) and the pack leg `everon/prison-coverall` (two coveralls stamped, each reads its own number). The F2 file line is not wired yet (follow-up).
 - 🔧 (2026-12-01, #5660, merged, in-dev) **Property at the compound gate.** When the transfer van completes its run at
   the Correctional Center gate, `LF_PrisonTransfer.Step` calls `LF_PrisonProperty.ArriveAtGate`: a prisoner booked
   at the station cell keeps the coverall and the clerk keeps that bag unchanged (no second booking); one who reached
@@ -648,7 +701,7 @@
   a swap (dev only).
 - ✅ **Duty pay at the desk** (verified 2026-11-08: LOGIC test `jobs/duty-pay`;
   the 2-client cash check is manual). Going off duty pays the shift's on-duty
-  seconds times the rank's `m_fPayPerSecond` (a negative rank rate defers to `m_fPoliceDutyPayPerSecond`, `Configs/Jobs/LF_Jobs.conf`, core 0.5; the flagship's ladder pays 0.0972 for a cadet up to 0.125 since 2026-11-22, see money-economy.md) as cash through `LF_DutyPay.PayAtClockOut`, with the pick-up sound and a
+  seconds times the rank's `m_fPayPerSecond` (a negative rank rate defers to `m_fPoliceDutyPayPerSecond`, `Configs/Jobs/LF_Jobs.conf`, core 0.5; the flagship's ladder pays 0.0972 for a cadet up to 0.1181 (a lieutenant, $425 an hour; 0.125 and $450 from 2026-11-22 to 2026-12-01), see money-economy.md) as cash through `LF_DutyPay.PayAtClockOut`, with the pick-up sound and a
   `#EL-Duty_Paid` toast. Seconds settled by an armory draw mid-shift are kept
   for the clock-out. A second clock-out, a clock-out with no clock-in, and a
   non-police account pay nothing. Unpaid seconds are session state: a restart
@@ -710,7 +763,7 @@
 - 🔨 **Outcome bonuses, capped per hour by rank, paid with the shift** (#4210, in-dev, LOGIC `jobs/duty-bonus-cap`).
   `LF_DutyBonus.Award(account, kind)` adds a fixed amount to an on-duty account's pending bonus: a call resolved
   $15, a booking $10, a stolen car $20 (police), a revive $10, a delivered patient $15 (medic). The hour window opens
-  at the first bonus; inside it the total stops at the rank's cap (police $100/$100/$100/$95/$70, medic
+  at the first bonus; inside it the total stops at the rank's cap (police $100/$75/$50/$40/$25 since 2026-12-01, so every police full-cap hour is at most $450; medic
   $40/$50/$50/$40; the plan's economy table), logged `bonus +$<n> (<kind>) ...` or `bonus capped for <id>`. Clock-out
   (`LF_DutyPay.PayAtClockOut`) pays the pending bonus as cash beside the shift pay (ledger reason `duty-bonus`); a
   bonus that does not fit is kept for the next clock-out, and clocking out does not reopen the hour's cap. Fines and
@@ -876,8 +929,8 @@
   wanted list. DebugWorld places `Roadmap_Police_Armory` at `241.2 0 244.2`
   (police station forecourt) on `Street_Police.layer`.
 - 🔨 The flagship ladder (#1769, merged, in-dev; `LF_Police_Everon1989.conf`): five ranks, Cadet, Patrol,
-  Senior Patrol, Sergeant, Lieutenant. Fine caps 500, 1000, 2500, 4000, 5000; pay 0.0972, 0.1042, 0.1111, 0.1181, 0.125
-  per on-duty second ($350 to $450 an hour since 2026-11-22, #4178: the 0.3.0 pay ladder makes police the lowest steady pay; 0.25 to 0.35 from 2026-11-18, 0.3 to 1 before); duty to next 1h, 2h, 4h, 8h. A saved rank is the rung's index and a shipped rung cannot move, so
+  Senior Patrol, Sergeant, Lieutenant. Fine caps 500, 1000, 2500, 4000, 5000; pay 0.0972, 0.1042, 0.1111, 0.1139, 0.1181
+  per on-duty second ($350, $375, $400, $410, $425 an hour since 2026-12-01; $350 to $450 since 2026-11-22, #4178: the 0.3.0 pay ladder makes police the lowest steady pay; 0.25 to 0.35 from 2026-11-18, 0.3 to 1 before); duty to next 1h, 2h, 4h, 8h. A saved rank is the rung's index and a shipped rung cannot move, so
   the pack patches the core's `patrol` (index 0) into Cadet and `senior` (index 1) into Patrol and appends the other three.
   Titles are the pack's `LF-Rank_*` rows. A saved rank above the ladder clamps to the top on load.
 - 🔨 Only an officer above the new rank promotes (#2095, in-dev). `LF_PoliceRanks.Promote` (server) refuses
@@ -1287,5 +1340,12 @@ The arrival marker and the pinned objective line ("New in town" is the objective
 - 🧪 (2026-12-01, #5702, merged in-dev) **The armored cash box: a 1989 steel box, the release's one own model.** `Prefabs/Props/Crime/LF_ArmoredCashBox.et` (pack) is a static prop on `Assets/Props/Crime/ArmoredCashBox/ArmoredCashBox.xob` (0.6 x 0.31 x 0.38 m, 462 / 262 / 48 triangles, one `PropFireView` collider, five `.emat` baked into the `.xob`): dull olive enamel with a CASH / NO. 4 / TWO PERSON LIFT stencil on the lid, four steel corner angles, stamped ribs, a hasp, brass padlock and data plate on the front, and a folding steel carry handle with a LIFT TWO stencil on each end. Vanilla has no cash box (checked), so it is a Blender kit (`tools/assets/armored-cash-box/`: `kit.json`, `build.py`; rebuild with `tools\cli asset kit armored-cash-box`), procedural textures, no outside source, so no credits row. The model only: the carry, the $10,000 marked per box and the vault placement are RV-7 (#5703) and RV-14 (#5710). Picture: `website/public/docs-images/5702/`.
 - 🔧 (2026-12-01, #5729, RF-1, merged, in-dev) **The police tow truck is in the motor pool from the first rank.** The vanilla Ural4320 repair truck in the police white and navy (`LF_Ural4320_PoliceTow`, written by `tools\cli livery build` from `tools/livery/rows/police-tow.mjs` over the pack prefab `Prefabs/Vehicles/Police/LF_PoliceTowTruck.et`, which holds the plates, lock, search and run-plate rows and turns off the vanilla Arsenal slot) is a fleet row of the Cadet with `m_bExtra 1`. An extra row (`LF_RankFleetRow.m_bExtra`) adds a car to the board beside the rank's own car instead of replacing it (`LF_RankFleet.ExtraCarsFor`, `LF_PoliceCarPool.Cars`): the Cadet still draws the S105 as its own car, and the board now offers the S105, the tow truck and the UAZ469 in that order, all open from the Cadet except the UAZ469. No lettering and no siren bar yet; the hook action is RF-2 (#5730). Test `everon/police-tow-truck` (pack, `LF_Test_EveronPoliceTowTruck`).
 - 🔧 (2026-12-01, #5730, RF-2, in-dev) **An officer hooks a car to the police tow truck and drops it at the impound lot (D15: an action, no physics carry).** "Hook car" on the tow truck (`LF_PoliceTowHookAction`, a row on the pack `LF_PoliceTowTruck.et`) hooks the nearest owned civilian car within 15 m (`LF_PoliceTow.Hook`, server state only). When the truck comes within 40 m of an impound desk the car leaves the street on `LF_VehicleTow`'s path (`LF_VehicleTow.TowAt`): its record reads TOWED and the desk asks the tow fee. Refused: off duty, a truck standing in the yard (no second tow of a car just released onto the pad), a car out of reach or no owned record, a police car (siren knob on the body or a child slot), an occupied car, a stolen car, and a second car on a loaded truck. "Unhook car" (`LF_PoliceTowUnhookAction`) lets go; a hooked car driven 20 m off or sat in is let go too. Test `police/tow-to-lot` (`LF_Test_PoliceTowToLot`).
-- 🧪 (2026-12-01, #5655, DT-3 of #5644, in-dev) **The Prison place kind and the Restricted zone; leaving it outside a break makes an escapee (D5, D9).** `LF_PrisonZoneComponent` (`Feature/Police/LF_PrisonZoneComponent.c`) marks a placed entity as a prison: it claims place kind `prison` in `LF_Places` (attribute `m_sPlaceId`), keeps a circle of `m_fRadius` metres (default 120, flat from the entity) in `LF_PrisonZone` and registers the same circle as a gated map area, which the map labels **Restricted** (`LF-Map_AreaGated`). Core holds no coordinate and no name; "Everon Correctional Center" is a pack string. The rule (`LF_PrisonZone.Judge`, asked from `LF_Jail.NoteEscape` on the server tick): with a zone placed and no break window open, a serving prisoner inside is fine; outside every zone they get the escaped status of the break (`LF_PrisonBreak.OnLeftZone`), the "Escaped custody" wanted row (`LF_PrisonEscape.OnEscaped`) and, through `LF_PrisonBreakTrack`, a mark for on-duty officers in any phase (`IsHunting` also holds while `LF_PrisonZone.HasEscapees()`), and "Take back to cell" returns them with the escape term. A player whose sentence is over is not a prisoner and never an escapee. A break window keeps the old cell-volume rule; with no zone placed nothing changes. Logs `[LFDebug:PrisonZone]`. Session state; the status is the existing `prisonbreak` save section. No prefab yet: the town-fit cards (DT-19) add the placed entity. Test `police/prison-zone-escape` (WORLD).
+- 🔧 (2026-12-01, #5732, RF-4, in-dev) **A completed tow pays the hooking officer $50 inside the duty cap; the tow fee goes to the town treasury (D15).** The hook records the officer's persistent id (`LF_PoliceTow.Hook(..., officerUid)`); when the truck drops the car at the lot, `LF_PoliceTowPay.OnTowed` awards the duty-bonus kind `POLICE_TOW` ($50, `LF_DutyBonus.POLICE_TOW_AMOUNT`) through `LF_DutyBonus.AwardAt`, cut by the rank's hourly cap (`PoliceCap`: a cadet earns two tows an hour, a lieutenant one tow cut to $25) and paid at clock-out. No bonus for a tow of the officer's own account's car (`SameAccount`), an officer off duty at the drop, or a hangar helicopter (the hangar hands it back free, so `OwnedIdOf` skips hangar records and Hook refuses one). The tow fee the owner pays at the impound desk (`LF_VehicleTow.Collect`) goes to `LF_PoliceTowPay.FeeToTreasury`, logged `[LFDebug:PoliceTowPay] treasury +$X` (no treasury store yet, a sink like fines); it never reaches the officer. Test `police/tow-pay` (`LF_Test_PoliceTowPay`, LOGIC).
+- 🧪 (2026-12-01, #5655, DT-3 of #5644, in-dev) **The Prison place kind and the Restricted zone; leaving it outside a break makes an escapee (D5, D9).** `LF_PrisonZoneComponent` (`Feature/Police/LF_PrisonZoneComponent.c`) marks a placed entity as a prison: it claims place kind `prison` in `LF_Places` (attribute `m_sPlaceId`), keeps a circle of `m_fRadius` metres (default 120, flat from the entity) in `LF_PrisonZone` and registers the same circle as a gated map area, which the map labels **Restricted** (`LF-Map_AreaGated`). Core holds no coordinate and no name; "Everon Correctional Center" is a pack string. The rule (`LF_PrisonZone.Judge`, asked from `LF_Jail.NoteEscape` on the server tick): with a zone placed and no break window open, a serving prisoner on the PRISON custody tier inside is fine; outside every zone they get the escaped status of the break (`LF_PrisonBreak.OnLeftZone`), the "Escaped custody" wanted row (`LF_PrisonEscape.OnEscaped`) and, through `LF_PrisonBreakTrack`, a mark for on-duty officers in any phase (`IsHunting` also holds while `LF_PrisonZone.HasEscapees()`), and "Take back to cell" returns them with the escape term. A player whose sentence is over is not a prisoner and never an escapee. A CELL or TRANSFER_PENDING prisoner (the station cell, outside every zone) is never judged by the zone (#5814); a break window keeps the old cell-volume rule; with no zone placed nothing changes. Logs `[LFDebug:PrisonZone]`. Session state; the status is the existing `prisonbreak` save section. No prefab yet: the town-fit cards (DT-19) add the placed entity. Test `police/prison-zone-escape` (WORLD).
 - 🧪 (2026-12-01, #5663, DT-10 of #5644, in-dev) **Prison work at three stations takes time off the term (P4).** `LF_PrisonWorkAction` (`Feature/Police/LF_PrisonWork.c`) is the laundry, kitchen and workshop shift, on the `LF_JailWork` pattern: the action carries only the station id, cooldown (30 s per station) and work time (8 s); the minute is a rule (`LF_PrisonWorkRules.SHIFT_SECONDS_OFF`), never config. The server refuses anyone not at the Correctional Center (the `PRISON` custody tier, so a station-cell or still-waiting prisoner cannot use them), a prisoner already on a shift, a station inside its cooldown and an unknown station; when the work time is up and the prisoner is alive and at the station, `LF_PrisonWork.Complete` takes the minute off through `LF_Custody.WorkOff`, so at most 40% of the term (720 s of 30 minutes, twelve shifts) comes off, and a shift past that is refused with a toast. No persistence change: the credit is the custody row's worked-off total and the sentence's remaining seconds, both already in saved sections; the cooldown is session-only. Strings `LF-PrisonWork_*`. The kit props that carry the action come with DT-17; the card proves the component. Test `jail/prison-work-stations`. Merged, in-dev.
+- 🔧 (2026-12-01, #5731, RF-3, in-dev) **A tow call on dispatch.** `LF_TowCalls` (`Feature/Police/LF_TowCalls.c`, started from the game mode, server only) scans the owned street cars every 30 s and posts one `TOW` call on the police board (`LF_PoliceCalls.Post`, key `tow:<vehicle id>`, rank Patrol) with the car's place (`LF_WantedReports.DescribePlace`) and position, so the officer's take sends the waypoint. A car qualifies when nobody sits in it, its owner is not within 50 m and the sweep would not spare it (a police car, a stolen car, a car within the garage exemption are never reported); it is reported once it has stood unattended for half the sweep's delay (`LF_GarageConfig.TowAfterMinutes`, so the call comes before the sweep tows it), or after 5 minutes (never under 1 minute) when it stands on a road (`LF_PlacementZones.IsOnRoad`; a world with no road network has none). One open call per car. The call closes with no pay when the car leaves the street (a tow truck drop, the sweep, a garage), is sat in, its owner returns, or it is moved 20 m from where it was reported (its clock starts again there). Session state only, like the call list. Logs `[LFDebug:TowCalls]`. Test `police/tow-call-dispatch` (`LF_Test_TowCallDispatch`).
+- 🧪 (2026-12-01, #5664, DT-11 of #5644, in-dev) **Commissary tokens and the hatch (P5).** `Feature/Police/LF_Commissary.c`: a finished prison work shift (`LF_PrisonWork.Complete`) pays commissary tokens, never money; the hatch (`LF_CommissaryHatchAction`, one action row per offer, coffee or cigarettes, shown as "Buy a coffee (2 tokens)") takes the price on the server and serves it at the hatch, with a toast naming the tokens left. Only a serving prisoner at the Correctional Center (the `PRISON` custody tier) earns or spends; the sentence's end (`LF_Jail.Complete`) clears the balance, so tokens never leave the prison. Rates are a pack overlay (`LF_CommissaryConfig`, `LF_Commissary_Everon1989.conf`: 2 tokens a shift, coffee 2, cigarettes 3; core defaults 1, 1, 2). Saved as the `commissary` section (`LF_CommissarySavePayload`, one row per prisoner holding tokens), so a restart keeps them mid-term; a save from before the section holds none. Strings `LF-Commissary_*`. The hatch prop comes with DT-17. Test `jail/commissary-tokens`. Merged, in-dev.
+- 🧪 (2026-12-01, #5670, DT-17 of #5644, in-dev) **Kit: the prison work stations and the commissary hatch (P4, P5).** `tools/town/kits/prison-work.json` fits the work slot (b40, `Garage_E_02`): three bays on the ground hall's back wall, each with a vanilla prop beside the pack prop that carries the action (laundry: `LF_PrisonLaundryMachine`, station `laundry`; kitchen: `LF_PrisonKitchenStove`, `kitchen`; workshop: `LF_PrisonWorkbench`, `workshop`) and the hatch counter `LF_PrisonCommissaryHatch` (one `LF_CommissaryHatchAction` row each for coffee and cigarettes). The prefabs are pack props in `LF_Everon1989/Prefabs/Props/Jail/`, built from vanilla meshes (washing machine, stove, workbench, shop counter), each with an `RplComponent` so the rows work for a client. The upper floors are not used. Proved in a scratch authoring bay (no free grid cell was left): `look` showed every row on the ground and the placement audit was clean; the bay was freed afterwards. Merged, in-dev.
+- 🧪 (2026-12-01, #5668, DT-15 of #5644, in-dev) **Kit: the Correctional Center gate (`tools/town/kits/prison-gate.json`, #5841 and follow-up).** The kit for slot `prison/gate` (b10, `Office_E_01`): a two-piece property counter on the ground-floor corridor with the property clerk behind it, a typewriter and inkwell on the counter, two shelves, the warden's desk with chair, visitor chair and handcuffs in the east wing room, a clock and rules board on its east wall, a hall bench, and the transfer drop-off outside the front door (two cones, a street bench, a bin). The follow-up adds the kit's `stamp.clear`: ten boxed entries (the corridor counter zone, the hall bench corner, the east wing room) that hide the building's own dresser, coat rack, interior bin, hall desk and chair, rack, wardrobe, crates and chairs only inside those boxes, so the upper floors keep their furniture; `town fit` writes them as `Fit_prison_gate_clear_box<N>` carriers (`docs/architecture/base-world-clear.md`). Typewriter and inkwell now rest on the counter top (y 2.009 and 2.011). Allow entry in `agent-box/place-audit-allow.json`: the slot name's 'gate' makes the audit read the two counter props as buildings. A boxed entry is not carried by `town author extract`, so a re-extract needs the `clear` block put back. Pictures: `website/public/docs-images/5668/`. Merged, in-dev.
+- 🧪 (2026-12-01, #5665, DT-12 of #5644, in-dev) **One call to a friend's pager (P6).** `Feature/Police/LF_PrisonPhone.c`: a prisoner at the Correctional Center (`PRISON` custody tier) makes ONE call per stay from the visitor phone. The phone has one action row per other connected player (the list comes from the replicated player manager, so the name on a row is the player the server calls; `LF_PrisonPhoneAction`, slot 0 to 7 in player id order, shown as "Call Anna's pager (one call per stay)"); the server pages the chosen friend with a toast and a pager entry (the `LF_JailCallCrew` page path) and spends the call. A second call is refused with "You have already made your call for this stay."; no free friend refuses without spending it; a cell prisoner or a free player gets the not-a-prisoner line. Release (`LF_Jail.Complete`, jailbreak) hands the call back for the next stay. Saved as the `prisonphone` section (`LF_PrisonPhoneSavePayload`, one row per prisoner who has called), so a restart does not give a second call. Strings `LF-PrisonPhone_*`. The phone prop and its rows come with DT-18 (kit) and DT-22 (town fit). Test `jail/prison-phone-one-call`. Merged, in-dev.
+- 🔧 (2026-12-01, #5734, RF-6, in-dev) **A lieutenant with a pilot license draws the police helicopter at the hangar pad.** `LF_PoliceHeli` (`Feature/Police/LF_PoliceHeli.c`) reads one table from the pack overlay `LF_PoliceHeli_Everon1989.conf` (root class `LF_PoliceHeliConfig`: the prefab `LF_UH1H_Police` from #5733 and the rank id `lieutenant`; the core names no helicopter, and with no table the row hides). The hangar prop (`Prefabs/Props/LF_HangarPad.et`, the civil hangar of #5286) carries a fourth row, `LF_PoliceHeliDrawAction` "Draw the police helicopter": shown to police on duty, greyed with "The police helicopter is for the rank of Lieutenant and up." below the rank. The server (`LF_PoliceHeli.Draw`, rules in `LF_PoliceHeliRules.Refusal`) checks in order: police on duty (`#LF-PoliceHeli_OffDuty`), a rank on the table (`_NotIssued`), the rank (`_NeedsRank`, naming it), the pilot license (`_NeedsPilot`, the same `LF_FlightCheck.HoldsPilotLicence` the civil buy uses), the helicopter not already out (`_Out`: the force has one airframe, so a second officer waits), within 5 m of the prop (`_TooFar`) and the hangar pad free (`_PadBusy`). A draw spawns the helicopter on the hangar pad as an unlocked service vehicle held out of the world save (gone at a restart). **It goes back when its officer's duty ends** (clock-out or death, both through `LF_PoliceRanks.OnDutyChanged`/`OnDutyChangedAt`): at once when empty, else a 5 s check deletes it when the last passenger is out; a wreck counts as returned. A second officer's clock-out leaves it alone. Logs `[LFDebug:PoliceHeli]`. Tests `police/heli-gate` (`LF_Test_PoliceHeliGate`, WORLD) and `everon/police-heli` (pack leg). Manual: see the PR.

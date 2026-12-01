@@ -52,12 +52,37 @@ class LF_BoatContactRow
 }
 
 //------------------------------------------------------------------------------------------------
-//! The pack overlay file root: one row per drop spot.
+//! One week's cargo of the boat crate (#5725, D19): what the smuggler brought. The pack lists them in
+//! order; the week number picks one, so two weeks in a row differ and no state is saved.
+[BaseContainerProps()]
+class LF_BoatContactContentsRow
+{
+	[Attribute("", UIWidgets.EditBox, "Id of this week's cargo, e.g. cigarettes. Unique in the table")]
+	string m_sId;
+
+	[Attribute("", UIWidgets.ResourcePickerThumbnail, "The crate prefab that week: a prefab inheriting the contraband crate, with the cargo's name and look. Its buyer row (outpost:<id>:boat plus this prefab) prices it. Empty lands the plain contraband crate", "et")]
+	ResourceName m_sCratePrefab;
+
+	//------------------------------------------------------------------------------------------------
+	static LF_BoatContactContentsRow Make(string id, ResourceName cratePrefab = "")
+	{
+		LF_BoatContactContentsRow row = new LF_BoatContactContentsRow();
+		row.m_sId = id;
+		row.m_sCratePrefab = cratePrefab;
+		return row;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! The pack overlay file root: one row per drop spot, and the weekly cargo table.
 [BaseContainerProps(configRoot: true)]
 class LF_BoatContactConfig
 {
 	[Attribute("", UIWidgets.Object, "One row per drop spot")]
 	ref array<ref LF_BoatContactRow> m_aRows;
+
+	[Attribute("", UIWidgets.Object, "The cargo table: week n lands row n modulo the row count")]
+	ref array<ref LF_BoatContactContentsRow> m_aContents;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -133,6 +158,25 @@ class LF_BoatContactRules
 	{
 		return WindowStart(unix, row) >= 0;
 	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The UK week a unix second falls in, counted from the epoch with Monday the first day (1970-01-01 was
+	//! a Thursday, so day 4 is the first Monday). A pure function of the date: a restart gives the same week.
+	static int WeekNumber(int unix)
+	{
+		int local = unix + UkOffsetSeconds(unix);
+		return (local / DAY_S + 3) / 7;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The index into a cargo table of `count` rows for a week, or -1 for an empty table.
+	static int ContentsIndex(int week, int count)
+	{
+		if (count < 1)
+			return -1;
+
+		return week % count;
+	}
 }
 
 //------------------------------------------------------------------------------------------------
@@ -141,6 +185,10 @@ class LF_BoatContactDrop : Managed
 {
 	int m_iWindow;
 	EntityID m_CrateId = EntityID.INVALID;
+	//! The cargo id that week's table row gave (empty when the pack has no table).
+	string m_sContentsId;
+	//! The prefab that crate was landed as (the cargo's own crate, else the plain contraband crate).
+	ResourceName m_sCratePrefab;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -155,6 +203,8 @@ class LF_BoatContact
 	static const int TICK_MS = 30000;	// lf-fixed: how often a spot reads the clock; the window, not this, is the tuning knob
 
 	protected static ref array<ref LF_BoatContactRow> s_aRows;
+	//! The pack's weekly cargo table (#5725), loaded with the rows.
+	protected static ref array<ref LF_BoatContactContentsRow> s_aContents;
 	protected static bool s_bLoaded;
 	protected static ref map<string, ref LF_BoatContactDrop> s_mDrops;
 	//! Every crate the boat landed that has not been sold or taken back (#5577): the boat crate is the
@@ -171,6 +221,7 @@ class LF_BoatContact
 	static void ResetStatics()
 	{
 		s_aRows = null;
+		s_aContents = null;
 		s_bLoaded = false;
 		s_mDrops = null;
 		s_aBoatCrates = null;
@@ -220,16 +271,26 @@ class LF_BoatContact
 		InventoryStorageManagerComponent storage = LF_InventoryUtils.GetResponsibleStorageManager(user);
 		if (storage)
 		{
-			foreach (IEntity stored : LF_InventoryUtils.FindItemsByPrefab(storage, LF_Contraband.ITEM))
+			// The plain crate and every cargo crate of the pack's table are boat crates when marked.
+			array<ResourceName> prefabs = CargoPrefabs();
+			prefabs.Insert(LF_Contraband.ITEM);
+			foreach (ResourceName prefab : prefabs)
 			{
-				if (IsBoatCrate(stored))
-					return stored;
+				foreach (IEntity stored : LF_InventoryUtils.FindItemsByPrefab(storage, prefab))
+				{
+					if (IsBoatCrate(stored))
+						return stored;
+				}
 			}
 		}
 
 		foreach (IEntity held : LF_InventoryUtils.CollectCarried(user))
 		{
-			if (IsBoatCrate(held) && LF_Utils.SamePrefab(LF_Utils.GetPrefabName(held), LF_Contraband.ITEM))
+			if (!IsBoatCrate(held))
+				continue;
+
+			string heldPrefab = LF_Utils.GetPrefabName(held);
+			if (LF_Utils.SamePrefab(heldPrefab, LF_Contraband.ITEM) || !ContentsIdForPrefab(heldPrefab).IsEmpty())
 				return held;
 		}
 
@@ -277,6 +338,142 @@ class LF_BoatContact
 	{
 		s_aRows = rows;
 		s_bLoaded = true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Tests: makes `contents` the cargo table until ResetStatics (the rows stay as they are).
+	static void UseContentsForTest(array<ref LF_BoatContactContentsRow> contents)
+	{
+		if (!s_aRows)
+			s_aRows = new array<ref LF_BoatContactRow>();
+
+		s_aContents = contents;
+		s_bLoaded = true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The id of the cargo the boat brings in the week `week` falls in, or an empty string when the
+	//! pack has no table. Derived from the week alone: nothing is saved, a restart gives the same answer.
+	static string ContentsIdForWeek(int week)
+	{
+		Rows();
+		if (!s_aContents)
+			return "";
+
+		int index = LF_BoatContactRules.ContentsIndex(week, s_aContents.Count());
+		if (index < 0 || !s_aContents[index])
+			return "";
+
+		return s_aContents[index].m_sId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The crate prefab the cargo `contentsId` lands as: the table row's own crate, else the plain
+	//! contraband crate (a pack with no table, or a row with no prefab).
+	static ResourceName CratePrefabForContents(string contentsId)
+	{
+		Rows();
+		if (s_aContents && !contentsId.IsEmpty())
+		{
+			foreach (LF_BoatContactContentsRow row : s_aContents)
+			{
+				if (row && row.m_sId == contentsId && !row.m_sCratePrefab.IsEmpty())
+					return row.m_sCratePrefab;
+			}
+		}
+
+		return LF_Contraband.ITEM;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The cargo id whose crate prefab is `prefab`, or an empty string for the plain crate or any other item.
+	static string ContentsIdForPrefab(ResourceName prefab)
+	{
+		Rows();
+		if (!s_aContents || prefab.IsEmpty() || LF_Utils.SamePrefab(prefab, LF_Contraband.ITEM))
+			return "";
+
+		foreach (LF_BoatContactContentsRow row : s_aContents)
+		{
+			if (row && !row.m_sCratePrefab.IsEmpty() && LF_Utils.SamePrefab(prefab, row.m_sCratePrefab))
+				return row.m_sId;
+		}
+
+		return "";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The cargo crate prefabs of the pack's table (never the plain contraband crate), each once.
+	static array<ResourceName> CargoPrefabs()
+	{
+		Rows();
+		array<ResourceName> prefabs = {};
+		if (!s_aContents)
+			return prefabs;
+
+		foreach (LF_BoatContactContentsRow row : s_aContents)
+		{
+			if (!row || row.m_sCratePrefab.IsEmpty() || LF_Utils.SamePrefab(row.m_sCratePrefab, LF_Contraband.ITEM))
+				continue;
+
+			bool known;
+			foreach (ResourceName seen : prefabs)
+			{
+				if (LF_Utils.SamePrefab(seen, row.m_sCratePrefab))
+					known = true;
+			}
+
+			if (!known)
+				prefabs.Insert(row.m_sCratePrefab);
+		}
+
+		return prefabs;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return How many cargo crates (a table prefab, not the plain contraband crate) `user` carries.
+	static int CountCargoCrates(IEntity user)
+	{
+		if (!user)
+			return 0;
+
+		int total;
+		foreach (ResourceName prefab : CargoPrefabs())
+		{
+			int amount = LF_InventoryUtils.GetAmount(user, prefab);
+			if (amount > 0)
+				total += amount;
+		}
+
+		return total;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The cargo id of the crate lying at a spot, or an empty string when none lies there.
+	static string DropContentsId(string placeId)
+	{
+		if (!s_mDrops)
+			return "";
+
+		LF_BoatContactDrop drop = s_mDrops.Get(placeId);
+		if (!drop)
+			return "";
+
+		return drop.m_sContentsId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The prefab of the crate lying at a spot (its cargo's own crate), or empty when none lies there.
+	static ResourceName DropCratePrefab(string placeId)
+	{
+		if (!s_mDrops)
+			return "";
+
+		LF_BoatContactDrop drop = s_mDrops.Get(placeId);
+		if (!drop)
+			return "";
+
+		return drop.m_sCratePrefab;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -334,7 +531,18 @@ class LF_BoatContact
 		}
 
 		Withdraw(placeId);
-		IEntity crate = LF_Utils.SpawnEntityPrefab(LF_Contraband.ITEM, spot.GetOrigin());
+		// The week's cargo decides which crate lands (#5725): its own prefab, so the player sees what came in.
+		string contentsId = ContentsIdForWeek(LF_BoatContactRules.WeekNumber(window));
+		ResourceName cratePrefab = CratePrefabForContents(contentsId);
+		IEntity crate = LF_Utils.SpawnEntityPrefab(cratePrefab, spot.GetOrigin());
+		if (!crate && !LF_Utils.SamePrefab(cratePrefab, LF_Contraband.ITEM))
+		{
+			// A cargo crate that does not load still lands as the plain crate: the week is not lost.
+			LF_Debug.Error(FEATURE, string.Format("boat contact: cargo crate '%1' for '%2' did not spawn, the plain crate lands", cratePrefab, contentsId));
+			cratePrefab = LF_Contraband.ITEM;
+			crate = LF_Utils.SpawnEntityPrefab(cratePrefab, spot.GetOrigin());
+		}
+
 		if (!crate)
 		{
 			LF_Debug.Error(FEATURE, string.Format("boat contact: the crate did not spawn at '%1'", placeId));
@@ -344,9 +552,11 @@ class LF_BoatContact
 		LF_BoatContactDrop drop = new LF_BoatContactDrop();
 		drop.m_iWindow = window;
 		drop.m_CrateId = crate.GetID();
+		drop.m_sContentsId = contentsId;
+		drop.m_sCratePrefab = cratePrefab;
 		s_mDrops.Set(placeId, drop);
 		MarkBoatCrate(crate);
-		LF_Debug.Info(FEATURE, string.Format("boat contact: a crate landed at '%1' for %2 min", placeId, row.m_iWindowMinutes));
+		LF_Debug.Info(FEATURE, string.Format("boat contact: a crate landed at '%1' for %2 min, cargo '%3'", placeId, row.m_iWindowMinutes, drop.m_sContentsId));
 		return true;
 	}
 
@@ -393,13 +603,31 @@ class LF_BoatContact
 
 		s_bLoaded = true;
 		s_aRows = new array<ref LF_BoatContactRow>();
+		s_aContents = new array<ref LF_BoatContactContentsRow>();
 		array<ref Resource> resources = {};
 		array<ResourceName> names = {};
 		LF_ConfigOverlay.LoadPackOverlays(ResourceName.Empty, LF_BoatContactConfig, FEATURE, resources, names);
 		foreach (int i, Resource resource : resources)
 		{
 			LF_BoatContactConfig overlay = LF_BoatContactConfig.Cast(BaseContainerTools.CreateInstanceFromContainer(resource.GetResource().ToBaseContainer()));
-			if (!overlay || !overlay.m_aRows)
+			if (!overlay)
+				continue;
+
+			if (overlay.m_aContents)
+			{
+				foreach (LF_BoatContactContentsRow cargo : overlay.m_aContents)
+				{
+					if (!cargo || cargo.m_sId.IsEmpty())
+					{
+						LF_Debug.Error(FEATURE, string.Format("boat contact cargo row in %1 has no id", names[i]));
+						continue;
+					}
+
+					s_aContents.Insert(cargo);
+				}
+			}
+
+			if (!overlay.m_aRows)
 				continue;
 
 			foreach (LF_BoatContactRow row : overlay.m_aRows)

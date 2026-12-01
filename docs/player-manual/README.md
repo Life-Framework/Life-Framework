@@ -28,6 +28,10 @@ For the **0.3.0 alpha** on the real Everon island. Written for players, not deve
 | [11. Behind bars](11-behind-bars.md) | Breaking a crew member out of the station jail: the rules, the four phases, getting caught |
 | [12. Hauling](12-hauling.md) | Sacks, packs, and what a car, pickup, van and truck carry |
 | [13. Flying](13-flying.md) | The $750 pilot check, the $14,000 UH-1H, landing only on marked pads |
+| [14. Prison](11-prison.md) | The Correctional Center: cell or compound, the transfer log, your property, work, the fence |
+| [15. Turf](12-turf.md) | Village poles, the 30 minute raise, street tax, and how a gang loses a pole |
+| [16. The reserve depot](13-reserve.md) | The crew of four, the rota papers, the run, the alarm, the *Courier* |
+| [17. Towing](14-towing.md) | The police tow truck: hook a car, take it to the impound lot |
 | [Maps](maps.md) | Every map in one place |
 
 ## What is live, and what is not (read this first)

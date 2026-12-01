@@ -119,6 +119,10 @@ class LF_StreetTax
 		s_mDay.Set(poleId, day);
 		s_mPaid.Set(poleId, before + credit);
 		s_iCollected += share;
+		// The first tax of the pole's day goes out on the gang radio, once per held pole per day (TU-17, #5694).
+		if (before == 0)
+			LF_GangRadioTurf.NoticeTax(org.GetId(), poleId, credit);
+
 		LF_Debug.Info(FEATURE, string.Format("street tax pole=%1 org=%2 amount=%3 marked=%4 fund+%5 today=%6/%7 fund=%8", poleId, org.GetId(), credit, marked, share, before + credit, DAILY_CAP, org.GetFund()));
 		return credit;
 	}

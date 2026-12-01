@@ -1,0 +1,16 @@
+GenericEntity : "{968892A9535FE6A4}Prefabs/Items/Contraband/LF_ContrabandCrate.et" {
+ ID "7A1C3E5B90D2F864"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "#LF-BoatCrate_Cigarettes_Name"
+     Description "#LF-BoatCrate_Cigarettes_Desc"
+    }
+   }
+  }
+  MeshObject "{5A4ACD10B8DA304F}" {
+   Object "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+  }
+ }
+}

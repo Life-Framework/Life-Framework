@@ -3990,6 +3990,41 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Commendations"
      Comment "Title of the commendations plaque in the station hall (#4206)."
     }
+    CustomStringTableItem "{9F787BB9B41D45AC}" {
+     Id "LF-Commissary_BadOffer"
+     Target_en_us "The hatch doesn't sell that."
+     Comment "Commissary refusal: the action names an offer the hatch does not sell."
+    }
+    CustomStringTableItem "{A90215BF85AD8AD0}" {
+     Id "LF-Commissary_Buy"
+     Target_en_us "Buy %1 (%2 tokens)"
+     Comment "Action at the prison commissary hatch. %1 is the item (a coffee, cigarettes), %2 the price in tokens."
+    }
+    CustomStringTableItem "{26B47C441ED90E16}" {
+     Id "LF-Commissary_Cigarettes"
+     Target_en_us "cigarettes"
+     Comment "Commissary hatch item, inserted into LF-Commissary_Buy."
+    }
+    CustomStringTableItem "{74A0BF9424E93DC2}" {
+     Id "LF-Commissary_Coffee"
+     Target_en_us "a coffee"
+     Comment "Commissary hatch item, inserted into LF-Commissary_Buy."
+    }
+    CustomStringTableItem "{5A3E4B762C5F4B18}" {
+     Id "LF-Commissary_NoTokens"
+     Target_en_us "Not enough tokens. You have %1. Prison work pays tokens."
+     Comment "Commissary refusal: the balance does not cover the price. %1 is the token balance."
+    }
+    CustomStringTableItem "{37C19B69374C5059}" {
+     Id "LF-Commissary_NotPrisoner"
+     Target_en_us "The hatch only serves prisoners serving their term here."
+     Comment "Commissary refusal: the player is not a prisoner at the prison."
+    }
+    CustomStringTableItem "{67E273DE4903D16D}" {
+     Id "LF-Commissary_Served"
+     Target_en_us "Served at the hatch. Tokens left: %1"
+     Comment "Toast after a commissary buy. %1 is the token balance left."
+    }
     CustomStringTableItem "{4E1D7A30B6C2F907}" {
      Id "LF-Consume_Keybind_Throw"
      Target_en_us "Throw the food or drink in your hands"
@@ -4887,7 +4922,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{C15A4BAEABCFB734}" {
      Id "LF-Credits_229"
-     Target_en_us "Ural4320 police tow livery"
+     Target_en_us "UH1H police livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{53B28D555A161361}" {
@@ -4897,52 +4932,52 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{8433D456155DA746}" {
      Id "LF-Credits_230"
-     Target_en_us "CONTRABAND LABELS"
+     Target_en_us "Ural4320 police tow livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3FAAF58D5D370D68}" {
      Id "LF-Credits_231"
-     Target_en_us "Cigarette carton label"
+     Target_en_us "CONTRABAND LABELS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C72109F10DF737D4}" {
      Id "LF-Credits_232"
-     Target_en_us "Vodka bottle label"
+     Target_en_us "Cigarette carton label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C8F7DDA143DBCA92}" {
      Id "LF-Credits_233"
-     Target_en_us "WORK-SITE SOUNDS"
+     Target_en_us "Vodka bottle label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{E1F48877138DC670}" {
      Id "LF-Credits_234"
-     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
+     Target_en_us "WORK-SITE SOUNDS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{5FB1CC85406030FB}" {
      Id "LF-Credits_235"
-     Target_en_us "Desk sergeant's five lines"
+     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C66B3150AFCCB6D3}" {
      Id "LF-Credits_236"
-     Target_en_us "Booking typewriter and ink pad stamp sounds"
+     Target_en_us "Desk sergeant's five lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0E83194BB84E7F16}" {
      Id "LF-Credits_237"
-     Target_en_us "The south outpost trader's spoken lines: Marcel"
+     Target_en_us "Booking typewriter and ink pad stamp sounds"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{878813714D1CA6C3}" {
      Id "LF-Credits_238"
-     Target_en_us "The north outpost's spoken lines: quartermaster"
+     Target_en_us "The south outpost trader's spoken lines: Marcel"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{EEDFBCEDAC8A8A55}" {
      Id "LF-Credits_239"
-     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
+     Target_en_us "The north outpost's spoken lines: quartermaster"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{43162672CA02A922}" {
@@ -4952,11 +4987,16 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{E37F34D4B9B47766}" {
      Id "LF-Credits_240"
-     Target_en_us "The flight instructor's"
+     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{9DCD9BE64C9F964B}" {
      Id "LF-Credits_241"
+     Target_en_us "The flight instructor's"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{AD9A8F52DB9AD0F9}" {
+     Id "LF-Credits_242"
      Target_en_us "The north outpost's pirate radio station: four coded lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
@@ -5092,7 +5132,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{D3F401496BAE82D2}" {
      Id "LF-Credits_49"
-     Target_en_us "A route (a) retexture of the base game tanker coverall Suit_Tanker_US_01 through tools\\cli asset: the vanilla maps scaled to 2048, tinted washed prison orange, with stenciled lettering (NO."
+     Target_en_us "A route (a) retexture of the base game tanker coverall Suit_Tanker_US_01 through tools\\cli asset."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{024DCF01977FDC8E}" {
@@ -12542,6 +12582,101 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "A resident"
      Comment "Courier: stands in for a name that is not known."
     }
+    CustomStringTableItem "{9C41D7A2B35E6F08}" {
+     Id "LF-NewspaperPrison_Headline"
+     Target_en_us "Sent to the Correctional Center"
+     Comment "Courier headline (#5741): the week's prison transfers. A head count, never a name."
+    }
+    CustomStringTableItem "{D3A86E1F70B24C59}" {
+     Id "LF-NewspaperPrison_LineMany"
+     Target_en_us "%1 prisoners were moved to the Correctional Center this week."
+     Comment "Courier line (#5741) under the prison headline. %1 the number of prisoners transferred this week (two or more)."
+    }
+    CustomStringTableItem "{2E7B05F8A41C93D6}" {
+     Id "LF-NewspaperPrison_LineOne"
+     Target_en_us "One prisoner was moved to the Correctional Center this week."
+     Comment "Courier line (#5741) under the prison headline, when exactly one prisoner was transferred."
+    }
+    CustomStringTableItem "{A85489A0EF288609}" {
+     Id "LF-NewspaperReserve_Count_1"
+     Target_en_us "one"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{5FA6381D73E96FE4}" {
+     Id "LF-NewspaperReserve_Count_2"
+     Target_en_us "two"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{5CE24A60CD6D6B8E}" {
+     Id "LF-NewspaperReserve_Count_3"
+     Target_en_us "three"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{1B56BE331BC072E6}" {
+     Id "LF-NewspaperReserve_Count_4"
+     Target_en_us "four"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{A46625E62625314A}" {
+     Id "LF-NewspaperReserve_Count_5"
+     Target_en_us "five"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{784ABB1D30E6F90E}" {
+     Id "LF-NewspaperReserve_Count_6"
+     Target_en_us "six"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{2B281EE86D112A38}" {
+     Id "LF-NewspaperReserve_Count_7"
+     Target_en_us "seven"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{0505F473D4FBBF00}" {
+     Id "LF-NewspaperReserve_Count_8"
+     Target_en_us "eight"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{7DDF71DBD63A1407}" {
+     Id "LF-NewspaperReserve_Count_9"
+     Target_en_us "nine"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{0BA6D7B87D60D1EB}" {
+     Id "LF-NewspaperReserve_HitHeadline"
+     Target_en_us "Reserve depot hit; {police} seek %1"
+     Comment "Courier headline (RV-13): the reserve run escaped. %1 the crew size as a word (Count keys). Never names a robber."
+    }
+    CustomStringTableItem "{305BBD4AC8A0C32B}" {
+     Id "LF-NewspaperReserve_HitLine"
+     Target_en_us "The reserve depot was robbed in the night. {Police} are looking for a crew of %1."
+     Comment "Courier line (RV-13) under the hit headline. %1 the crew size as a word."
+    }
+    CustomStringTableItem "{B926ACE2335C8819}" {
+     Id "LF-NewspaperReserve_TakenHeadline"
+     Target_en_us "Robbers taken at the reserve depot"
+     Comment "Courier headline (RV-13): the reserve crew was stopped."
+    }
+    CustomStringTableItem "{E73248C69C3AFE86}" {
+     Id "LF-NewspaperReserve_TakenLine"
+     Target_en_us "{Police} stopped a crew of %1 at the reserve depot."
+     Comment "Courier line (RV-13) under the taken headline. %1 the crew size as a word."
+    }
+    CustomStringTableItem "{6F18C4B9E0D57A23}" {
+     Id "LF-NewspaperTurf_Headline"
+     Target_en_us "Who holds the villages"
+     Comment "Courier headline (#5741): the week's turf holders."
+    }
+    CustomStringTableItem "{B05E92D4C7A16F38}" {
+     Id "LF-NewspaperTurf_Line"
+     Target_en_us "%1 holds %2."
+     Comment "Courier line (#5741) under the turf headline, one per held village. %1 the gang's name, %2 the village. Never names a member."
+    }
+    CustomStringTableItem "{47D3A1E65B9C0F82}" {
+     Id "LF-NewspaperTurf_UnknownGang"
+     Target_en_us "A gang"
+     Comment "Courier (#5741): stands in for a gang that no longer exists."
+    }
     CustomStringTableItem "{60ED2D502AEE4A5F}" {
      Id "LF-Newspaper_BoardsBody"
      Target_en_us "The notice boards carry the latest notices, job offers and prices. Read them before you head out."
@@ -13086,6 +13221,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-OrgFlag_Name_20"
      Target_en_us "Flag 20"
      Comment "Neutral name of preset gang flag 20; a pack gives the real name."
+    }
+    CustomStringTableItem "{0D9E9A7B4DE3D796}" {
+     Id "LF-OrgInactivity_Lapsed"
+     Target_en_us "No member came by in %1 days: the gang lost %2 turf pole(s) and %3 hideout lease(s)."
+     Comment "Toast to the first gang members back online (#5683): %1 the days, %2 poles lost, %3 hideout leases lost."
+    }
+    CustomStringTableItem "{6284D4D83295BBAD}" {
+     Id "LF-OrgInactivity_Title"
+     Target_en_us "Gang"
+     Comment "Toast title of the gang inactivity lapse (#5683)."
     }
     CustomStringTableItem "{D1325EB69512F8BF}" {
      Id "LF-OrgProspect_Rank"
@@ -14902,6 +15047,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "No open tickets."
      Comment "Personal file My file tab: you owe nothing on a ticket."
     }
+    CustomStringTableItem "{7C1CE1BF9B26CB5A}" {
+     Id "LF-PlayerMenuFile_TimeServed"
+     Target_en_us "Time served at the Correctional Center"
+     Comment "Personal file My file tab: label of the total cell time across your booking records."
+    }
+    CustomStringTableItem "{07917679DCD5AE5D}" {
+     Id "LF-PlayerMenuFile_TimeServedMinutes"
+     Target_en_us "%1 min"
+     Comment "Personal file My file tab: total time served. %1 = whole minutes."
+    }
+    CustomStringTableItem "{57AE57E8110690FF}" {
+     Id "LF-PlayerMenuFile_TimeServedNone"
+     Target_en_us "none"
+     Comment "Personal file My file tab: no time served at the Correctional Center."
+    }
     CustomStringTableItem "{450FC8E2C44F3CBF}" {
      Id "LF-PlayerMenuFile_Waiting"
      Target_en_us "Pulling your file..."
@@ -15657,6 +15817,56 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Call for {police}"
      Comment "Toast title for a police call event"
     }
+    CustomStringTableItem "{D38CA06B7DEA2E7D}" {
+     Id "LF-PoliceHeli_Drawn"
+     Target_en_us "The {police} helicopter is on the pad."
+     Comment "Toast (#5734): the officer drew the {police} helicopter."
+    }
+    CustomStringTableItem "{43181251BB8AE013}" {
+     Id "LF-PoliceHeli_NeedsPilot"
+     Target_en_us "You need a pilot license to fly the {police} helicopter. Take the check at the flight school."
+     Comment "Toast (#5734): the officer has the rank but not the pilot license."
+    }
+    CustomStringTableItem "{9C08328D49E2F2C0}" {
+     Id "LF-PoliceHeli_NeedsRank"
+     Target_en_us "The {police} helicopter is for the rank of %1 and up."
+     Comment "Toast and greyed-row reason (#5734): the officer's rank is below the helicopter's. %1 = the title of the lowest rank that draws it."
+    }
+    CustomStringTableItem "{2672C44B9EA86EA1}" {
+     Id "LF-PoliceHeli_NotIssued"
+     Target_en_us "The force has no helicopter to draw here."
+     Comment "Toast (#5734): the pack names no police helicopter, or its rank is not on the ladder."
+    }
+    CustomStringTableItem "{344AA6C98D010EB2}" {
+     Id "LF-PoliceHeli_OffDuty"
+     Target_en_us "Clock in before you draw the {police} helicopter."
+     Comment "Toast (#5734): the officer is not on duty."
+    }
+    CustomStringTableItem "{D48E0B5122DACB81}" {
+     Id "LF-PoliceHeli_Out"
+     Target_en_us "The {police} helicopter is already out."
+     Comment "Toast (#5734): the force has one helicopter and an officer has it."
+    }
+    CustomStringTableItem "{E2DC99463B215DBD}" {
+     Id "LF-PoliceHeli_PadBusy"
+     Target_en_us "The hangar pad is not clear. Move the helicopter standing on it."
+     Comment "Toast (#5734): another helicopter holds the hangar pad."
+    }
+    CustomStringTableItem "{0BDD10DAD67C7B1A}" {
+     Id "LF-PoliceHeli_Returned"
+     Target_en_us "The {police} helicopter went back to the hangar."
+     Comment "Spare toast text (#5734): the helicopter returned at the end of a shift."
+    }
+    CustomStringTableItem "{F02ACF1DD7A1AB8E}" {
+     Id "LF-PoliceHeli_RowDraw"
+     Target_en_us "Draw the {police} helicopter"
+     Comment "Action on the hangar pad (#5734): an officer on duty draws the {police} helicopter."
+    }
+    CustomStringTableItem "{662566C75017F80E}" {
+     Id "LF-PoliceHeli_TooFar"
+     Target_en_us "Stand at the hangar to draw the {police} helicopter."
+     Comment "Toast (#5734): the officer is too far from the hangar."
+    }
     CustomStringTableItem "{622F0801A7A7F9E1}" {
      Id "LF-PoliceRankSet_BadRank"
      Target_en_us "There is no {police} rank %1."
@@ -16092,6 +16302,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-PrisonBreak_Unavailable"
      Target_en_us "Not now."
      Comment "Contact line for a broken request (bad-input, not-server, an unknown code)."
+    }
+    CustomStringTableItem "{B1C7A5E2D4F60931}" {
+     Id "LF-PrisonPhone_Call"
+     Target_en_us "Call %1's pager (one call per stay)"
+     Comment "Action at the prison visitor phone, one row per free player. %1 is the player's name (#5665)."
+    }
+    CustomStringTableItem "{C2D8B6F3E5A71A42}" {
+     Id "LF-PrisonPhone_NoFriend"
+     Target_en_us "Nobody is free to take your call. Try again later."
+     Comment "Prison phone refusal: no free player online to call. The call is not spent (#5665)."
+    }
+    CustomStringTableItem "{D3E9C7A4F6B82B53}" {
+     Id "LF-PrisonPhone_NotPrisoner"
+     Target_en_us "The visitor phone is for prisoners serving their term here."
+     Comment "Prison phone refusal: the caller is not a prisoner at the Correctional Center (#5665)."
+    }
+    CustomStringTableItem "{E4FAD8B5A7C93C64}" {
+     Id "LF-PrisonPhone_Page"
+     Target_en_us "%1 is calling you from the Correctional Center."
+     Comment "Page to the friend. %1 is the prisoner's name (#5665)."
+    }
+    CustomStringTableItem "{F50BE9C6B8DA4D75}" {
+     Id "LF-PrisonPhone_PagerLine"
+     Target_en_us "Call from the Correctional Center"
+     Comment "Pager entry summary for the same page; the place field carries the prisoner's name (#5665)."
+    }
+    CustomStringTableItem "{06C1FAD7C9EB5E86}" {
+     Id "LF-PrisonPhone_Sent"
+     Target_en_us "Your call went through to %1's pager. That was your call for this stay."
+     Comment "Toast to the prisoner after the one call. %1 is the friend's name (#5665)."
+    }
+    CustomStringTableItem "{17D20BE8DAFC6F97}" {
+     Id "LF-PrisonPhone_Title"
+     Target_en_us "Visitor phone"
+     Comment "Toast title for the prison visitor phone and the page it sends (#5665)."
+    }
+    CustomStringTableItem "{28E31CF9EB0D70A8}" {
+     Id "LF-PrisonPhone_Used"
+     Target_en_us "You have already made your call for this stay."
+     Comment "Prison phone refusal: one call per stay, already spent (#5665)."
     }
     CustomStringTableItem "{5A1C0E3B7D2F4A05}" {
      Id "LF-PrisonWork_BadStation"
@@ -17346,6 +17596,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Depot rota"
      Comment "Toast title for the reserve depot rota papers (Feature/Crime/LF_ReserveRota.c)."
     }
+    CustomStringTableItem "{3C5A9E1B7D204F68}" {
+     Id "LF-ReserveSubstation_Action"
+     Target_en_us "Pull the breakers"
+     Comment "Action row on the substation switch cabinet (Feature/Crime/LF_ReserveSubstationAction.c)."
+    }
+    CustomStringTableItem "{8B1E47C2A93D5F06}" {
+     Id "LF-ReserveSubstation_AlreadyCut"
+     Target_en_us "The breakers are already off."
+     Comment "Toast: the substation was already cut in this run."
+    }
+    CustomStringTableItem "{D6F03A58B1C92E74}" {
+     Id "LF-ReserveSubstation_Cut"
+     Target_en_us "The breakers go. The depot is dark and its alarm will be slow."
+     Comment "Toast: the crew cut the substation in prep."
+    }
+    CustomStringTableItem "{47A8D2E1930B6C5F}" {
+     Id "LF-ReserveSubstation_NotPrep"
+     Target_en_us "Nothing to cut the power for right now."
+     Comment "Toast: the switch was pressed outside the prep of a reserve run."
+    }
+    CustomStringTableItem "{E2B95C07A4D1836F}" {
+     Id "LF-ReserveSubstation_Title"
+     Target_en_us "Substation"
+     Comment "Toast title for the substation switch."
+    }
     CustomStringTableItem "{5C1E7A3D90B4F286}" {
      Id "LF-Reserve_AlarmCall"
      Target_en_us "Alarm at the reserve depot"
@@ -17390,6 +17665,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Reserve_RanToday"
      Target_en_us "The reserve depot was already hit today. Come back tomorrow."
      Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): one run per real day server-wide."
+    }
+    CustomStringTableItem "{1962A84843183EB3}" {
+     Id "LF-Reserve_RestartFailed"
+     Target_en_us "The server restarted during a reserve depot run. The run failed and the cash boxes are back in the vault."
+     Comment "Notification to everyone after a restart (Feature/Crime/LF_ReserveSavePayload.c): the run in progress ended as failed."
+    }
+    CustomStringTableItem "{79684273817BD86C}" {
+     Id "LF-Reserve_RestartTitle"
+     Target_en_us "Reserve depot"
+     Comment "Notification title (Feature/Crime/LF_ReserveSavePayload.c): a reserve run was cut off by a server restart."
     }
     CustomStringTableItem "{51C3BFFF112B62A7}" {
      Id "LF-ResidentNeed_Chain_Desc"
@@ -18469,6 +18754,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Sign_Read"
      Target_en_us "Read: %1"
      Comment "Interaction prompt on a sign, board, or notice. %1 is the sign title, e.g. Read: Mining area."
+    }
+    CustomStringTableItem "{BC36A9497ECDBF29}" {
+     Id "LF-Sign_ReserveDepot_Title"
+     Target_en_us "Reserve Depot"
+     Comment "Plate over the reserve depot's outer door (the depot kit, #5710)."
+    }
+    CustomStringTableItem "{E84875CB84E042BD}" {
+     Id "LF-Sign_ReserveDepot_What"
+     Target_en_us "State cash depot. Guarded around the clock. Staff only."
+     Comment "Reserve depot plate: what the building is."
     }
     CustomStringTableItem "{B4AC01A970C24DB6}" {
      Id "LF-Sign_Rules"
@@ -20117,6 +20412,61 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-TruckCheck_Unavailable"
      Target_en_us "The examiner cannot lend a truck right now."
      Comment "Examiner: the truck could not be lent (no truck prefab or the gates refused)."
+    }
+    CustomStringTableItem "{22F5AD5C74B69681}" {
+     Id "LF-TurfPole_HowTo"
+     Target_en_us "Stay at the pole with your gang for 30 minutes to raise your flag. A rival gang at the pole stops the raise; on-duty {police} can take a flag down."
+     Comment "Toast when a player presses the turf pole status row."
+    }
+    CustomStringTableItem "{5892583AA9D42F53}" {
+     Id "LF-TurfPole_StatusHeld"
+     Target_en_us "Turf: held by %1"
+     Comment "Status row on a turf pole; %1 is the holding gang's name."
+    }
+    CustomStringTableItem "{42541A9CF13DE6B6}" {
+     Id "LF-TurfPole_StatusRaising"
+     Target_en_us "Turf: raising, %1"
+     Comment "Status row on a turf pole while a gang raises it; %1 is the progress, such as 40%."
+    }
+    CustomStringTableItem "{67AF21A1090C6929}" {
+     Id "LF-TurfPole_StatusUnclaimed"
+     Target_en_us "Turf: unclaimed"
+     Comment "Status row on a turf pole that nobody holds."
+    }
+    CustomStringTableItem "{B83E4C71D2A95F06}" {
+     Id "LF-TurfPole_Title"
+     Target_en_us "Turf"
+     Comment "Toast title for the turf pole."
+    }
+    CustomStringTableItem "{6B1D0ACB5C366368}" {
+     Id "LF-TurfTakeDown_Action"
+     Target_en_us "Take the flag down"
+     Comment "Held action on a turf pole for an on-duty officer when a gang holds the pole (#5682)."
+    }
+    CustomStringTableItem "{1F9450F5BF2CB2BB}" {
+     Id "LF-TurfTakeDown_Done"
+     Target_en_us "You took the gang's flag down. {currency:sym}%1 added to your duty pay."
+     Comment "Toast to the officer: the turf pole is neutral again; %1 is the bonus added (0 when the hourly cap is full)."
+    }
+    CustomStringTableItem "{D0B542E27945F2EE}" {
+     Id "LF-TurfTakeDown_NotHeld"
+     Target_en_us "No gang flies a flag on this pole."
+     Comment "Toast to the officer: the pole is neutral, nothing to take down."
+    }
+    CustomStringTableItem "{9192E3FB8A9F1FD0}" {
+     Id "LF-TurfTakeDown_NotOfficer"
+     Target_en_us "Only an officer on duty can take the flag down."
+     Comment "Toast: the player is not an on-duty officer."
+    }
+    CustomStringTableItem "{D1C79E5B47E8E8F5}" {
+     Id "LF-TurfTakeDown_OutOfRange"
+     Target_en_us "Get closer to the pole."
+     Comment "Toast to the officer: they are outside the pole's radius."
+    }
+    CustomStringTableItem "{E1BF74A0A87971C1}" {
+     Id "LF-TurfTakeDown_OwnGang"
+     Target_en_us "That's your own gang's flag."
+     Comment "Toast to the officer: their own organisation holds the pole, so the take-down is refused."
     }
     CustomStringTableItem "{D820B2BCD7FC410A}" {
      Id "LF-UIKit_Keep"

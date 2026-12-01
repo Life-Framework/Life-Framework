@@ -419,6 +419,26 @@ StringTable {
      Target_en_us "Go to the post stand"
      Comment "Postal step title."
     }
+    CustomStringTableItem "{6D21A8F4C3B07E95}" {
+     Id "LF-Activity_ReserveRota_Name"
+     Target_en_us "Buy the reserve depot's rota"
+     Comment "Activity name (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{0B9E47D2A5C1F386}" {
+     Id "LF-Activity_ReserveRota_Pitch"
+     Target_en_us "$1,500 at the north outpost for a week of guard shifts; Marcel hears when it changes."
+     Comment "Activity pitch, one line (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{F4C8216E9D03B7A5}" {
+     Id "LF-Activity_ReserveRota_Rota_Note"
+     Target_en_us "Walk to the north outpost and ask the quartermaster for the depot's rota papers; Marcel says it changes on Sundays."
+     Comment "Reserve rota step note, one sentence (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{29A7E5C0B8D4163F}" {
+     Id "LF-Activity_ReserveRota_Rota_Title"
+     Target_en_us "Ask for the rota papers"
+     Comment "Reserve rota step title (F2 Next, #5738)."
+    }
     CustomStringTableItem "{7F9461515D48E518}" {
      Id "LF-Activity_Rumor_Name"
      Target_en_us "A rumor of easy money"
@@ -459,6 +479,46 @@ StringTable {
      Target_en_us "Smuggled goods from the boat, nothing above a pistol; ask Marcel."
      Comment "Activity pitch, one line."
     }
+    CustomStringTableItem "{1C85F0A6D93E7B24}" {
+     Id "LF-Activity_SupplyBoard_Board_Note"
+     Target_en_us "Walk to the supply board and read today's three runs; each pays when you hand the load in."
+     Comment "Supply board step note, one sentence (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{B63A9D5E2C710F84}" {
+     Id "LF-Activity_SupplyBoard_Board_Title"
+     Target_en_us "Read today's runs"
+     Comment "Supply board step title (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{34E6C9F1A8B2D570}" {
+     Id "LF-Activity_SupplyBoard_Name"
+     Target_en_us "Read the supply board"
+     Comment "Activity name (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{D7B4128E0F65A3C9}" {
+     Id "LF-Activity_SupplyBoard_Pitch"
+     Target_en_us "Three different supply runs every day, posted on the board at the depot."
+     Comment "Activity pitch, one line (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{7F20C4B8E1A59D36}" {
+     Id "LF-Activity_TowCall_Name"
+     Target_en_us "Take the tow truck"
+     Comment "Activity name (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{E8D1573A0B6C92F4}" {
+     Id "LF-Activity_TowCall_Pitch"
+     Target_en_us "Clear a car left on the road: hook it and tow it to the impound lot for a $50 bonus."
+     Comment "Activity pitch, one line (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{4A97B2E6D5C0183F}" {
+     Id "LF-Activity_TowCall_Truck_Note"
+     Target_en_us "Clock in at the duty desk, take the tow truck from the motor pool and answer a tow call on dispatch."
+     Comment "Tow call step note, one sentence (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{92C5E0183F7AB6D4}" {
+     Id "LF-Activity_TowCall_Truck_Title"
+     Target_en_us "Take the tow truck"
+     Comment "Tow call step title (F2 Next, #5738)."
+    }
     CustomStringTableItem "{EC45C29B22F1CF73}" {
      Id "LF-Activity_TruckCheck_Name"
      Target_en_us "Truck check"
@@ -478,6 +538,26 @@ StringTable {
      Id "LF-Activity_TruckCheck_Yard_Title"
      Target_en_us "Go to the truck yard"
      Comment "Truck check step title."
+    }
+    CustomStringTableItem "{8E35D1B7F6A2C049}" {
+     Id "LF-Activity_TurfPole_Name"
+     Target_en_us "Raise your crew's pole"
+     Comment "Activity name (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{C0F62B93E7184DA5}" {
+     Id "LF-Activity_TurfPole_Pitch"
+     Target_en_us "Hold a village square with your crew and take a cut of every carton sold there."
+     Comment "Activity pitch, one line (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{51B8E4A02D7C93F6}" {
+     Id "LF-Activity_TurfPole_Pole_Note"
+     Target_en_us "Walk to a turf pole in a village square; raise your crew's flag there or answer a rival's."
+     Comment "Turf pole step note, one sentence (F2 Next, #5738)."
+    }
+    CustomStringTableItem "{A9D3076BC5E1F482}" {
+     Id "LF-Activity_TurfPole_Pole_Title"
+     Target_en_us "Find a turf pole"
+     Comment "Turf pole step title (F2 Next, #5738)."
     }
     CustomStringTableItem "{D260354EBA36FC1E}" {
      Id "LF-Anniversary_Memorial_Title"
@@ -503,6 +583,56 @@ StringTable {
      Id "LF-Arrival_ClerkMark"
      Target_en_us "The town clerk"
      Comment "Everon pack override: the arrival waypoint's label, one name for the clerk everywhere (first-2-hours review A9)."
+    }
+    CustomStringTableItem "{8F1D4B7A0E62C395}" {
+     Id "LF-BoatCrate_Cigarettes_Desc"
+     Target_en_us "Foreign cigarettes, cartons stacked tight, no tax stamps. The rebel outposts pay fair money for them. Police take it on sight."
+     Comment "Item description of the cigarette boat crate (#5725)."
+    }
+    CustomStringTableItem "{2C6E9A41B7D53F08}" {
+     Id "LF-BoatCrate_Cigarettes_Name"
+     Target_en_us "Crate of cigarettes"
+     Comment "Item name of the weekly boat crate when its cargo is cigarettes (#5725)."
+    }
+    CustomStringTableItem "{67B5E1A04C9D3F82}" {
+     Id "LF-BoatCrate_Medicine_Desc"
+     Target_en_us "Boxed antibiotics and painkillers that never cleared customs. Scarce on the island, so the outposts pay well. Police take it on sight."
+     Comment "Item description of the medicine boat crate (#5725)."
+    }
+    CustomStringTableItem "{A93C60F5D28E1B74}" {
+     Id "LF-BoatCrate_Medicine_Name"
+     Target_en_us "Crate of medicine"
+     Comment "Item name of the weekly boat crate when its cargo is medicine (#5725)."
+    }
+    CustomStringTableItem "{0B84F6A9D31C7E52}" {
+     Id "LF-BoatCrate_Radios_Desc"
+     Target_en_us "Portable radios and spare batteries, packed in a plain wooden box. The outposts pay a premium for them. Police take it on sight."
+     Comment "Item description of the radio boat crate (#5725)."
+    }
+    CustomStringTableItem "{E2D7138C6A5F0B94}" {
+     Id "LF-BoatCrate_Radios_Name"
+     Target_en_us "Crate of radios"
+     Comment "Item name of the weekly boat crate when its cargo is radios (#5725)."
+    }
+    CustomStringTableItem "{51E8B2D6A3C70F49}" {
+     Id "LF-BoatCrate_Spirits_Desc"
+     Target_en_us "Whisky and brandy off the boat, bottles packed in straw. The outposts pay better than for cigarettes. Police take it on sight."
+     Comment "Item description of the spirits boat crate (#5725)."
+    }
+    CustomStringTableItem "{D40A7C13E95B2F86}" {
+     Id "LF-BoatCrate_Spirits_Name"
+     Target_en_us "Crate of imported spirits"
+     Comment "Item name of the weekly boat crate when its cargo is spirits (#5725)."
+    }
+    CustomStringTableItem "{3E95C0B7126DA84F}" {
+     Id "LF-BoatCrate_Watches_Desc"
+     Target_en_us "Swiss watches in a locked case, the most valuable thing the boat brings. The outposts pay the top price. Police take it on sight."
+     Comment "Item description of the watch boat crate (#5725)."
+    }
+    CustomStringTableItem "{F7A21D8E4B60C359}" {
+     Id "LF-BoatCrate_Watches_Name"
+     Target_en_us "Case of watches"
+     Comment "Item name of the weekly boat crate when its cargo is watches (#5725)."
     }
     CustomStringTableItem "{77A005A685815162}" {
      Id "LF-BusStop_BoardTitle"
@@ -593,6 +723,11 @@ StringTable {
      Id "LF-CasualtyCall_Woodlot"
      Target_en_us "Logger down at the woodlot, saw cut to the leg"
      Comment "Casualty call summary on the medic board and pager (#4829): a hurt logger at the woodlot."
+    }
+    CustomStringTableItem "{4B2E81C07D395A16}" {
+     Id "LF-Chain_Seasoning_Name"
+     Target_en_us "Seasoned timber"
+     Comment "Name of the pack chain timber_seasoned (#5718): planks stacked four hours at the timber yard."
     }
     CustomStringTableItem "{B62E9D0A47C3F158}" {
      Id "LF-Chain_Tobacco_Name"
@@ -6469,6 +6604,11 @@ StringTable {
      Target_en_us "Prison Coverall"
      Comment "Everon pack prison outfit item name: the orange coverall booked prisoners wear (tools/assets/prison-coverall)."
     }
+    CustomStringTableItem "{6C1D42E8A07B59F3}" {
+     Id "LF-Prison_Coverall_Number"
+     Target_en_us "Booking number %1. Property of Everon Corrections."
+     Comment "Everon pack prison coverall hover text: this prisoner's own booking number (#5662, LF_PrisonNumberUIInfo)."
+    }
     CustomStringTableItem "{349723BC9C46DF3D}" {
      Id "LF-Process_SmeltIronBar"
      Target_en_us "Smelt iron (2 nuggets and 1 coal make a bar)"
@@ -8633,6 +8773,11 @@ StringTable {
      Id "LF-Sign_Livery_UH1H_Civil_Title"
      Target_en_us "AERO EVERON"
      Comment "Tail-boom marking on the civil UH-1H, white with red trim (#5259)."
+    }
+    CustomStringTableItem "{81DBED45FE1FE863}" {
+     Id "LF-Sign_Livery_UH1H_Police_Title"
+     Target_en_us "POLICE"
+     Comment "Tail-boom marking on the police UH-1H, white with navy trim (#5733)."
     }
     CustomStringTableItem "{156BE656616C6972}" {
      Id "LF-Sign_LotPrice_Title"

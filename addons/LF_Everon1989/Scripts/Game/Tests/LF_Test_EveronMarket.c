@@ -139,7 +139,7 @@ class LF_Test_EveronMarket : LF_Test
 		// The set of goods, not a count: the eight the trader buys, the four lumber goods of the wholesale warehouse (#3269)
 		// and the granary grain (#3622, its own lot curve, read by LF_Test_EveronGrainBuyers).
 		// The honey jar and honeycomb (#3448) have their own slow curves, read by LF_Test_EveronHoney.
-		array<ResourceName> expected = {IRON_BAR, APPLE, PLUM, CEMENT, GRAVEL, SAND, WOOD_PLANK, CABBAGE, LF_Test_EveronLumberBuyers.BOARD, LF_Test_EveronLumberBuyers.POST, LF_Test_EveronLumberBuyers.FIREWOOD, LF_Test_EveronGrainBuyers.GRAIN, LF_Test_EveronHoney.JAR, LF_Test_EveronHoney.COMB, LF_Test_EveronMiningMarket.COAL, LF_Test_EveronScrapItems.SCRAP_METAL, LF_Test_EveronScrapItems.COPPER_WIRE, LF_Test_EveronScrapItems.RUBBER_SCRAP};
+		array<ResourceName> expected = {IRON_BAR, APPLE, PLUM, CEMENT, GRAVEL, SAND, WOOD_PLANK, CABBAGE, LF_Test_EveronLumberBuyers.BOARD, LF_Test_EveronLumberBuyers.POST, LF_Test_EveronLumberBuyers.FIREWOOD, LF_Test_EveronGrainBuyers.GRAIN, LF_Test_EveronHoney.JAR, LF_Test_EveronHoney.COMB, LF_Test_EveronMiningMarket.COAL, LF_Test_EveronScrapItems.SCRAP_METAL, LF_Test_EveronScrapItems.COPPER_WIRE, LF_Test_EveronScrapItems.RUBBER_SCRAP, LF_Test_EveronTimberSeasoning.SEASONED};
 		foreach (ResourceName want : expected)
 			ctx.True(config.FindGood(want) != null, "a curve exists for " + want);
 		foreach (LF_MarketGoodDef have : config.m_aGoods)
@@ -160,7 +160,7 @@ class LF_Test_EveronMarket : LF_Test
 		if (!rows || !coreRows)
 			return;
 
-		ctx.Equal(17, rows.Count(), "the pack trader lists 17 goods, each once (apple juice for the arrival route)");
+		ctx.Equal(18, rows.Count(), "the pack trader lists 18 goods, each once (apple juice for the arrival route, aged apple juice #5717)");
 		ctx.Equal(TraderPrice(rows, WOOD_PLANK), 6, "the pack trader buys planks at 6");
 		ctx.Equal(TraderPrice(rows, CABBAGE), 4, "the pack trader buys cabbages at 4");
 		ctx.Equal(-1, TraderPrice(coreRows, WOOD_PLANK), "the core trader list is untouched: no planks");
@@ -168,6 +168,10 @@ class LF_Test_EveronMarket : LF_Test
 
 		foreach (LF_MarketGoodDef good : config.m_aGoods)
 		{
+			// The seasoned plank (#5718) has its own curve; LF_Test_EveronTimberSeasoning reads it.
+			if (LF_Test_EveronTimberSeasoning.IsSeasonedGood(good.m_sGood))
+				continue;
+
 			// The lumber goods ride the wholesale curves of #3269 (own floor, drop and recovery); LF_Test_EveronLumberBuyers reads them.
 			if (LF_Test_EveronLumberBuyers.IsLumberGood(good.m_sGood))
 				continue;
