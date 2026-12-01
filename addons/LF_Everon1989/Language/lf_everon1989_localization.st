@@ -7789,6 +7789,16 @@ StringTable {
      Target_en_us "Iron in the hillside, a furnace to smelt the nuggets and the miners' desk. Sell the bars at the iron counter in the dock wholesale warehouse."
      Comment "Sign card for the Coalman's Brow mine plate, What section."
     }
+    CustomStringTableItem "{CA358E4BDF89919B}" {
+     Id "LF-Sign_Commissary_Title"
+     Target_en_us "COMMISSARY"
+     Comment "Pole plate at the prison work hall's commissary hatch (#5939). Printed on the sign and shown in the prompt as Read: COMMISSARY."
+    }
+    CustomStringTableItem "{178BB66A5A81B640}" {
+     Id "LF-Sign_Commissary_What"
+     Target_en_us "The inmate commissary. Spend work tokens at the hatch for coffee and cigarettes."
+     Comment "Sign card for the prison commissary plate, What section (#5939)."
+    }
     CustomStringTableItem "{155AD337C15BEB65}" {
      Id "LF-Sign_ConvoyDrop_How"
      Target_en_us "Park here, carry the crate to the empty crate cage, and Deliver contraband."
