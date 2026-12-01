@@ -66,6 +66,8 @@ class LF_BankVaultComponent : ScriptComponent
 		}
 
 		m_Tuning = BuildTuning(vaultId);
+		if (!vaultId.IsEmpty() && m_sSafeType == LF_SafeTypeConfig.TYPE_RESERVE_VAULT)
+			LF_ReserveVault.RegisterVault(vaultId);
 
 		if (!Replication.IsServer())
 			return;
