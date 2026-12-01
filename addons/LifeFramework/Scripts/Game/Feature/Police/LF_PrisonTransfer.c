@@ -13,8 +13,9 @@ enum LF_EPrisonTransferState
 }
 
 //------------------------------------------------------------------------------------------------
-//! One prisoner's transfer run. Plain values; server only, never saved: a restart mid-run puts the
-//! prisoner back under the cell rule, which is the abandoned-run outcome.
+//! One prisoner's transfer run. Plain values; server only. A run is not saved as a run: the
+//! "prisontransfer" section (#5658) completes a run that had the prisoner in the van, and a run only
+//! signed ends with the prisoner back under the cell rule.
 class LF_PrisonTransferRun
 {
 	string m_sPrisonerUid;

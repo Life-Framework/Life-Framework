@@ -381,6 +381,13 @@
   than 30 m away for 15 s, the prisoner leaves custody, is out of a vehicle for 5 minutes, or the run passes
   20 minutes: the prisoner is back under the cell rule. Runs are session state, not saved. Test:
   `LF_Test_PrisonTransferRun`.
+- 🔧 (2026-12-01, #5658, merged, in-dev) **A restart mid-transfer resumes safely.** The `prisontransfer` save section
+  (`LF_PrisonTransferSavePayload`, version 1, applied after `custody`) keeps each run with the prisoner in the van.
+  On load that prisoner's transfer completes (`LF_Custody.StartTransfer`): the Correctional Center term, and a spawn
+  inside the `prison` place (`LF_Jail.SpawnTarget`, the zone entity's origin; every `PRISON` prisoner spawns there now,
+  not in the station cell where the zone rule would call them an escapee). A run only signed ends with the restart;
+  the prisoner is back in the cell awaiting a transfer with the window running. A save without the section resumes
+  no run. Never free, never lost. Test: `LF_Test_PrisonTransferRestart`.
 
 ### `LF_Jail` — `Feature/Police/LF_Jail.c`
 - ✅ Placed cell and timed sentence (verified 2026-10-11). `GetJailPosition()`
