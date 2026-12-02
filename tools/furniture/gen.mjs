@@ -87,7 +87,10 @@ function materialsOf(vfs, chain) {
 function itemText(item, m, fp) {
   const id = item.id;
   const span = Math.max(m.max[0] - m.min[0], m.max[1] - m.min[1], m.max[2] - m.min[2]);
-  const distance = r3(Math.max(2, span * 1.6));
+  // The inventory camera frames the model's bounding sphere, not its width: at span*1.6 every piece over 1 m filled
+  // the slot edge to edge (CLIPPED on `shots previews`, #6308). 4.5x leaves a margin around the corner views.
+  // items.json `previewFactor` widens it for a model whose corner view overflows the slot (the workshop table).
+  const distance = r3(Math.max(1, span * (item.previewFactor || 4.5)));
   const assigns = m.materials.map((x, i) => `    MaterialAssignClass "{${guid(id, "material-" + i)}}" {\n     SourceMaterial "${x.source}"\n     AssignedMaterial "${x.assigned}"\n    }\n`).join("");
   const materials = m.materials.length ? `\n   Materials {\n${assigns}   }` : "";
   const hang = item.hang ? `\n   m_fHangHeight ${r3(item.hang)}` : "";
