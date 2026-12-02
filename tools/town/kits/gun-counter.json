@@ -90,20 +90,12 @@
       "role": "sign",
       "verb": "against wall",
       "offset": [
-        -0.05,
-        1.432,
-        -0.164
+        2.85,
+        3.03,
+        8.1
       ],
-      "yaw": 180,
-      "from": "GunStore.et",
+      "yaw": 0,
       "config": [
-        {
-          "component": "MeshObject",
-          "set": {},
-          "blocks": [
-            "Materials"
-          ]
-        },
         {
           "component": "LF_SignComponent",
           "set": {
@@ -113,17 +105,12 @@
             "m_vTextColor": "0.93 0.86 0.66"
           },
           "blocks": []
-        },
-        {
-          "component": "Hierarchy",
-          "set": {
-            "PivotID": "\"socket_win_420x275_01\""
-          },
-          "blocks": []
         }
       ],
-      "wall": "free",
-      "floor": "f0"
+      "wall": "+z",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.04
     },
     {
       "id": "electricity-box-small-01",

@@ -21,6 +21,18 @@ GenericEntity Fit_saint_philippe_gun_counter_clear {
  }
  coords 4552.9 17.7 10774.1
 }
+GenericEntity Fit_saint_philippe_gun_counter_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "gun_store"
+   m_vRimColor 0.85 0.68 0.3
+   m_vPaintColor 0.12 0.16 0.12
+   m_vTextColor 0.93 0.86 0.66
+  }
+ }
+ coords 4560.884 20.73 10772.614
+ angleY 80
+}
 GenericEntity Fit_saint_philippe_gun_counter_electricity_box_small_01 : "{CDE4035B661F9555}Prefabs/Structures/BuildingParts/Eletrical/ElectricityBoxes/ElectricityBox_small_01.et" {
  components {
   LF_AlarmMountComponent "{11746D992348D6FB}" {
