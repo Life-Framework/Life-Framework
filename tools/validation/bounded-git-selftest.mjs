@@ -10,6 +10,8 @@
 // never returned and the run was ended by the validate runner's own budget with no FAIL line (the hang itself);
 // with it restored the run prints OK. With `killSignal`/the ETIMEDOUT branch removed the run printed
 // `FAIL a hung command must throw LF_GIT_TIMEOUT`.
+// 2026-12-02 (main guard flake): under 2x CPU oversubscription the old 1500 ms x 2 retry case threw
+// `flaky.mjs did not return within 2 s (2 attempts)` in 5 of 6 runs; with 3000 ms x 3 attempts the same load passes.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { boundedGit, describeTimeout } from "../lib/bounded-git.mjs";
@@ -61,7 +63,11 @@ try {
   const marker = join(root, "flaky.marker");
   writeFileSync(flaky, `import { existsSync, writeFileSync } from "node:fs";\nconst m = ${JSON.stringify(marker)};\nif (!existsSync(m)) { writeFileSync(m, "1"); setInterval(() => {}, 1000); } else console.log("fine");\n`);
   mkdirSync(join(root, "x"), { recursive: true });
-  check(boundedGit([flaky], { cwd: root, cmd: process.execPath, budgetMs: 1500, attempts: 2 }).trim() === "fine", "a first-attempt hang followed by an answer must pass");
+  // The answering run must start and print inside the budget even on a box the main guard has loaded (node cold start
+  // measured ~1 s under 2x CPU oversubscription, 2026-12-02): a 1500 ms budget with 2 attempts failed there
+  // ("flaky.mjs did not return within 2 s"). A 3 s budget and a third attempt leave room for a run killed before it
+  // wrote the marker; the success path still costs one 3 s hang.
+  check(boundedGit([flaky], { cwd: root, cmd: process.execPath, budgetMs: 3000, attempts: 3 }).trim() === "fine", "a first-attempt hang followed by an answer must pass");
 
   check(/did not return within 60 s/.test(describeTimeout("git", ["ls-files", "-z", "-s", "--cached"], "C:/x", 60000, 2)), "describeTimeout must state the budget");
 } finally {
