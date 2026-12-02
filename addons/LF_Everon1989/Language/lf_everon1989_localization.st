@@ -9201,7 +9201,7 @@ StringTable {
     }
     CustomStringTableItem "{26F471C3F704E3F4}" {
      Id "LF-Sign_QuayFishing_What"
-     Target_en_us "The quay edge beside the harbour crane. Mackerel bite all day and bass come in at dusk; the harbour master tolerates a rod on the quay as long as it stays clear of the crane."
+     Target_en_us "The quay edge beside the harbor crane. Mackerel bite all day and bass come in at dusk; the harbor master tolerates a rod on the quay as long as it stays clear of the crane."
      Comment "Sign card for the Quay Fishing plate, What section."
     }
     CustomStringTableItem "{090D4A15534E09EE}" {
