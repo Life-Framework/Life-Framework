@@ -16,12 +16,12 @@ GenericEntity : "{776E0766BBDB17A3}Prefabs/Structures/BuildingParts/Doors/Door_H
    additionalActions + {
     LF_HouseLockAction "{F36B7CD188821BD9}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
     LF_SetHomeAction "{69A56BFA83EAD194}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }

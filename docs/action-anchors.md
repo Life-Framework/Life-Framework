@@ -60,6 +60,17 @@ missed on all four sides: `stand` could not take a 1 m spot there (the coalmans 
 range. That is the proof's spot, not the prefab (not investigated further). Furniture items, the hideout stash, the piles and the vault
 door live in DebugWorld and the grid, which the island session does not load; the same engine rule applies.
 
+### Context names
+
+An action is offered only through a context whose `ContextName` is in its `ParentContextList`. A new
+`UserActionContext` with no `ContextName` has an empty name, and a door's only context is the vanilla one
+named `SCR_DoorUserAction`; an action listing `"default"` on either is bound to nothing and no player sees
+it, while a harness `use` that calls the action directly still passes (#6377: the reserve vault, the
+substation switch, the bank vault and every door's lock, set-home and breach rows). Give a new context
+`ContextName "default"`; on a door list `"SCR_DoorUserAction"`. `validate-action-context-names` resolves
+both through the prefab chain and fails an unbound action; its baseline (vehicle rows, and frozen annex, town and island layer rows that only their own pass may edit) only
+shrinks. On an island session `harness.mjs send ctxs <entity>` lists the contexts that carry an action.
+
 Bounds say where the mesh is, not which side faces the street. Choose `--front`
 by looking at the entity in the world, or use `center`.
 
