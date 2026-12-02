@@ -5287,7 +5287,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{FE16DFCBBA5532B4}" {
      Id "LF-Credits_75"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Modelled in Blender by our own script (replaces the earlier Meshy stand-in, #6260); textured from CC0 ambientCG sets Metal047B, Metal058C, Metal046B and Rust009 (rows below)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4BB050278AF6FC4B}" {
