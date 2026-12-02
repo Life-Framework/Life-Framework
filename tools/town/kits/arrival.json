@@ -71,9 +71,9 @@
       "role": "npc",
       "verb": "on floor",
       "offset": [
-        8.35,
+        8.1,
         0.2,
-        3.1
+        2.2
       ],
       "yaw": 0,
       "class": "LF_NpcBaseEntity",

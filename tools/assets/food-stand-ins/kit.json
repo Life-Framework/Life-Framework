@@ -1,0 +1,19 @@
+{
+  "slug": "food-stand-ins",
+  "about": "A honeycomb frame for Items/Food/LF_Honeycomb.et (it used to inherit the cracker packet mesh, so both items were the same tan block): a rectangular wooden frame holding a slab of beeswax comb, hexagonal cells, some capped with pale wax and some open and amber. 18 x 13 x 3.5 cm, lying flat. Built by build.py in headless Blender (kitlib) with procedural wood and comb textures; vanilla has no honey frame and Meshy is reserved for fish and masks.",
+  "asset_dir": "Assets/Items/Food",
+  "prefab_dir": "Prefabs/Items/Food",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres; origin at the centre of the underside, y up. The frame lies flat on the ground.",
+    "frame_half_x": 0.09,
+    "frame_half_z": 0.065,
+    "frame_bar": 0.014,
+    "frame_h": 0.035,
+    "comb_h": 0.031
+  },
+  "texture_px": {"tile": 256},
+  "colliders": {
+    "Honeycomb": {"layerPreset": "ItemFireView", "gamemat": "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"}
+  }
+}

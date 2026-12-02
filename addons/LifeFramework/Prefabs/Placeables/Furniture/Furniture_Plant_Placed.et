@@ -1,4 +1,4 @@
-GenericEntity : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+GenericEntity : "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et" {
  ID "0E0B6B456A4BE682"
  components {
   ActionsManagerComponent "{AFED75824D80BE36}" {
@@ -6,7 +6,7 @@ GenericEntity : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
     UserActionContext "{DEF24E80F30CBBB7}" {
      ContextName "default"
      Position PointInfo "{E5C2BEC0477858F4}" {
-      Offset 0.004 0.357 0.017
+      Offset 0.005 0.129 -0.005
      }
      Radius 1.4
     }

@@ -10,7 +10,7 @@ GenericEntity : "{8B993DEBBF41116C}Prefabs/Items/Core/RoleplayItem_Base.et" {
      PreviewRenderAttributes "{76C1B2BA574582F0}" {
       CameraPreset Front
       CameraOrbitAngles -35 60 0
-      CameraDistanceToItem 2
+      CameraDistanceToItem 1
       FOV 20
      }
     }
@@ -27,12 +27,12 @@ GenericEntity : "{8B993DEBBF41116C}Prefabs/Items/Core/RoleplayItem_Base.et" {
    }
   }
   MeshObject "{5A4ACD10B8DA304F}" {
-   Object "{FBF4CB6139DDA041}Assets/Props/Furniture/PlantPotted_01/PlantRoom_01.xob"
+   Object "{12AC4C69CE9B4240}Assets/Props/Furniture/PlantRoom_03/PlantRoom_03.xob"
   }
   LF_PlaceableComponent "{B2860E58E102B54B}" {
    m_sPlacedPrefab "{F20EBA81A2FEECD8}Prefabs/Placeables/Furniture/Furniture_Plant_Placed.et"
-   m_vFootprintMins -0.305 0.1 -0.264
-   m_vFootprintMaxs 0.313 0.713 0.298
+   m_vFootprintMins -0.176 0.01 -0.182
+   m_vFootprintMaxs 0.186 0.257 0.172
    m_fReach 1
    m_fAimReach 4
    m_eSnap FLOOR

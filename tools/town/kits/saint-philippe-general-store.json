@@ -1,0 +1,755 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-general-store",
+  "system": "store",
+  "source": {
+    "file": "addons/LF_Everon1989/Prefabs/Buildings/GeneralStore/GeneralStore.et",
+    "group": "*",
+    "origin": "prefab",
+    "frame": "building-local",
+    "also": [
+      "tools/town/kits/sources/general-store.layer",
+      "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Shops.layer"
+    ]
+  },
+  "scope": "building",
+  "building": {
+    "mode": "override",
+    "via": "{9064E65F34097C8F}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_Base.et",
+    "vanilla": "{9064E65F34097C8F}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_Base.et"
+  },
+  "store": {
+    "prefab": "{5ED335114B9E795B}Prefabs/Buildings/GeneralStore/GeneralStore.et",
+    "config": [
+      {
+        "component": "MeshObject",
+        "set": {},
+        "blocks": [
+          "Materials"
+        ]
+      }
+    ]
+  },
+  "anchoring": {
+    "floorY": 0.194,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.194
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -0.05,
+        -1.254
+      ],
+      "max": [
+        2.07,
+        0
+      ]
+    },
+    "front": "-x",
+    "counters": [
+      {
+        "id": "general-store-till",
+        "wall": "+x",
+        "edgeGap": 0.022
+      }
+    ],
+    "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "general-store-furniture-01",
+      "prefab": "{5E0CC4C3522C8E2B}Prefabs/Buildings/GeneralStore/Furniture/GeneralStore_furniture_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "+z",
+      "floor": "all"
+    },
+    {
+      "id": "lf-sign-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -0.05,
+        1.432,
+        -0.164
+      ],
+      "yaw": 180,
+      "config": [
+        {
+          "component": "MeshObject",
+          "set": {},
+          "blocks": [
+            "Materials"
+          ]
+        },
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"general_store\"",
+            "m_vRimColor": "0.9 0.82 0.55",
+            "m_vPaintColor": "0.1 0.28 0.17",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        },
+        {
+          "component": "Hierarchy",
+          "set": {
+            "PivotID": "\"socket_win_420x275_01\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "-x",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-till",
+      "name": "Shop_GeneralStore_Till",
+      "prefab": "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et",
+      "role": "till",
+      "verb": "against wall",
+      "offset": [
+        2.07,
+        1.186,
+        -0.303
+      ],
+      "yaw": 0,
+      "from": "Shops.layer",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sKind": "\"FilmTill\"",
+            "m_sId": "\"street\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sShopName": "\"#LF-Shop_Name_General\"",
+            "m_sShopDescription": "\"#LF-Shop_Desc_General\"",
+            "m_sStockId": "\"general_store\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        }
+      ],
+      "wall": "+x",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-miners-till",
+      "name": "Shop_GeneralStore_MinersTill",
+      "prefab": "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et",
+      "role": "till",
+      "verb": "against wall",
+      "offset": [
+        1.2,
+        1.186,
+        -0.2
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sShopName": "\"#LF-Shop_Name_MinersSupply\"",
+            "m_sShopDescription": "\"#LF-Shop_Desc_MinersSupply\"",
+            "m_sOutletId": "\"miners_supply\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        }
+      ],
+      "wall": "+x",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-radio",
+      "name": "Shop_GeneralStore_Radio",
+      "prefab": "{6E621E4B599F06FD}Prefabs/Atmosphere/LF_Radio_Store.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        3,
+        1.152,
+        -0.4
+      ],
+      "yaw": 0,
+      "from": "Shops.layer",
+      "wall": "-z",
+      "floor": "f0"
+    },
+    {
+      "id": "anchor-counter",
+      "prefab": null,
+      "free": true,
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        2.07,
+        0.194,
+        -1.254
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_ResidentAnchorComponent",
+          "set": {
+            "m_sAnchorId": "\"counter\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-box-safe",
+      "name": "Shop_GeneralStore_BoxSafe",
+      "prefab": "{FDF16EF9B78A92F7}Prefabs/Props/Safes/LF_StoreBox.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        3.15,
+        0.194,
+        -1.3
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_HeistVaultComponent",
+          "set": {
+            "m_iStock": "1",
+            "m_fRefillSeconds": "2700"
+          },
+          "blocks": []
+        }
+      ],
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-crew-safe",
+      "name": "Shop_GeneralStore_CrewSafe",
+      "prefab": "{2E50B235476B8A55}Prefabs/Props/Commercial/LF_CrewSafe.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        3.15,
+        0.194,
+        -2.2
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-alarm-box",
+      "name": "Shop_GeneralStore_AlarmBox",
+      "prefab": "{CDE4035B661F9555}Prefabs/Structures/BuildingParts/Eletrical/ElectricityBoxes/ElectricityBox_small_01.et",
+      "role": "alarm",
+      "verb": "against wall",
+      "offset": [
+        -0.7,
+        2.6,
+        7.65
+      ],
+      "yaw": 0,
+      "from": "Shops.layer",
+      "config": [
+        {
+          "component": "LF_AlarmMountComponent",
+          "set": {
+            "m_vOffset": "0 0.167 0.065",
+            "m_fReach": "10"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-lamp-1",
+      "name": "GeneralStore_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.95,
+        -2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-lamp-2",
+      "name": "GeneralStore_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1,
+        2.95,
+        2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-lamp-3",
+      "name": "GeneralStore_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4,
+        2.95,
+        1
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-host-w1-b1-3",
+      "name": "General_Store_Host_w1_b1_3",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.262,
+        0.883,
+        5.548
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w1-b1-5",
+      "name": "General_Store_Host_w1_b1_5",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.262,
+        0.793,
+        5.205
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.2
+    },
+    {
+      "id": "general-store-host-w1-b1-7",
+      "name": "General_Store_Host_w1_b1_7",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.262,
+        0.789,
+        4.808
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w1-b2-2",
+      "name": "General_Store_Host_w1_b2_2",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.262,
+        1.282,
+        5.641
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 0.85
+    },
+    {
+      "id": "general-store-host-w1-b2-4",
+      "name": "General_Store_Host_w1_b2_4",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.262,
+        1.304,
+        5.262
+      ],
+      "yaw": 180,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.4
+    },
+    {
+      "id": "general-store-host-w1-b2-6",
+      "name": "General_Store_Host_w1_b2_6",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.262,
+        1.29,
+        4.904
+      ],
+      "yaw": 180,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.4
+    },
+    {
+      "id": "general-store-host-w1-b3-3",
+      "name": "General_Store_Host_w1_b3_3",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.262,
+        1.776,
+        5.447
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-host-w1-b3-7",
+      "name": "General_Store_Host_w1_b3_7",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.262,
+        1.883,
+        4.804
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w2-b1-2",
+      "name": "General_Store_Host_w2_b1_2",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.261,
+        0.789,
+        4.265
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w2-b1-4",
+      "name": "General_Store_Host_w2_b1_4",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.261,
+        0.897,
+        3.946
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w2-b1-7",
+      "name": "General_Store_Host_w2_b1_7",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.261,
+        0.789,
+        3.354
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w2-b2-2",
+      "name": "General_Store_Host_w2_b2_2",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.261,
+        1.282,
+        4.187
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 0.85
+    },
+    {
+      "id": "general-store-host-w2-b2-6",
+      "name": "General_Store_Host_w2_b2_6",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.261,
+        1.29,
+        3.45
+      ],
+      "yaw": 180,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.4
+    },
+    {
+      "id": "general-store-host-w2-b3-3",
+      "name": "General_Store_Host_w2_b3_3",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.261,
+        1.776,
+        3.993
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-host-w2-b3-7",
+      "name": "General_Store_Host_w2_b3_7",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.261,
+        1.883,
+        3.35
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w3-b1-7",
+      "name": "General_Store_Host_w3_b1_7",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2.115,
+        0.789,
+        -2.712
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w3-b2-3",
+      "name": "General_Store_Host_w3_b2_3",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.473,
+        1.282,
+        -2.712
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w3-b3-2",
+      "name": "General_Store_Host_w3_b3_2",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.321,
+        1.775,
+        -2.712
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.5
+    },
+    {
+      "id": "general-store-host-w3-b3-6",
+      "name": "General_Store_Host_w3_b3_6",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.971,
+        1.869,
+        -2.712
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w5-b1-3",
+      "name": "General_Store_Host_w5_b1_3",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5.506,
+        0.883,
+        -1.375
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w5-b1-7",
+      "name": "General_Store_Host_w5_b1_7",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5.506,
+        0.789,
+        -0.635
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w5-b2-3",
+      "name": "General_Store_Host_w5_b2_3",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5.506,
+        1.282,
+        -1.277
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "general-store-host-w5-b3-3",
+      "name": "General_Store_Host_w5_b3_3",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5.506,
+        1.776,
+        -1.274
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "general-store-host-w5-b3-7",
+      "name": "General_Store_Host_w5_b3_7",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5.506,
+        1.883,
+        -0.631
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    }
+  ],
+  "clear": [
+    "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et"
+  ]
+}

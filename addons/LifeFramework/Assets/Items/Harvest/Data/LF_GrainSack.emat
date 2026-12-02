@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{ADEE044CC5A22931}Assets/Items/Harvest/Sack/Data/GrainSack_Grain_BCR.edds"
+ NMOMap "{C984280AFAC2BB2C}Assets/Items/Harvest/Sack/Data/GrainSack_Grain_NMO.edds"
+}

@@ -328,9 +328,10 @@
   "Assets/Props/Furniture/PhoneTable_01/PhoneTable_01.xob": {
    "surfaces": []
   },
-  "Assets/Props/Furniture/PlantPotted_01/PlantRoom_01.xob": {
+  "Assets/Props/Furniture/PlantRoom_03/PlantRoom_03.xob": {
    "surfaces": [
-    [0.131, -0.093, 0.093, -0.093, 0.093]
+    [0.211, -0.068, 0.068, -0.068, 0.068],
+    [0.114, -0.078, 0.078, -0.078, 0.078]
    ]
   },
   "Assets/Props/Furniture/Rack_01/Rack_01_Long.xob": {

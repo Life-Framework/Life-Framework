@@ -1,0 +1,69 @@
+{
+  "slug": "grain-sack",
+  "name": "GrainSack",
+  "kind": "gadget",
+  "roadmap": "",
+  "concept": "The 25 kg cotton flour sack and the burlap grain sack a mill and a farm hand each other (LF_FlourSack, LF_GrainSack). One sack shape tied at the neck; the flour sack is bleached cotton with a blue print band, the grain sack is coarse tan burlap with a green band. It replaces the empty preview the two items had.",
+  "prompt": "Modelled in Blender by model.py: a filled sack with a pillow belly, a tied neck and a frill above the cord. no text, no logos.",
+  "texture_prompt": "",
+  "source": {
+    "blender": "model.py",
+    "textures": [
+      { "id": "Fabric045", "use": "flour: pale cotton weave" },
+      { "id": "Fabric030", "use": "grain: coarse linen weave, tinted to burlap" }
+    ]
+  },
+  "size_m": {
+    "length": 0.5,
+    "height": 0.7,
+    "width": 0.3
+  },
+  "budget": {
+    "lod0_tris": 2400,
+    "lod_ratios": [
+      0.5,
+      0.25
+    ],
+    "texture_px": 512,
+    "credits": 0
+  },
+  "fit": {
+    "offset": [
+      0,
+      0,
+      0
+    ]
+  },
+  "parts": [],
+  "asset_dir": "Assets/Items/Harvest/Sack",
+  "prefab_dir": "Prefabs/Items/Harvest",
+  "prefab": false,
+  "collider": {
+    "gamemat": "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"
+  },
+  "materials": {
+    "default": "fabric",
+    "regions": [],
+    "classes": {}
+  },
+  "variants": [
+    {
+      "name": "Flour",
+      "emat": "Assets/Items/Harvest/Data/LF_FlourSack.emat",
+      "materials": {
+        "default": "fabric",
+        "regions": [],
+        "classes": { "fabric": { "rough": [0.82, 0.97], "metal": [0, 0], "base_scale": 1 } }
+      }
+    },
+    {
+      "name": "Grain",
+      "emat": "Assets/Items/Harvest/Data/LF_GrainSack.emat",
+      "materials": {
+        "default": "fabric",
+        "regions": [],
+        "classes": { "fabric": { "rough": [0.85, 0.98], "metal": [0, 0], "base_scale": 1 } }
+      }
+    }
+  ]
+}
