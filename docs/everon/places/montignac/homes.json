@@ -1,0 +1,320 @@
+{
+ "schema": 1,
+ "place": "montignac",
+ "homes": [
+  {
+   "id": "sp:b03",
+   "houseId": "montignac.home.sp-b03",
+   "tier": "T4",
+   "price": 10000
+  },
+  {
+   "id": "sp:b04",
+   "houseId": "montignac.home.sp-b04",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b14",
+   "houseId": "montignac.home.sp-b14",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b25",
+   "houseId": "montignac.home.sp-b25",
+   "tier": "T4",
+   "price": 10000
+  },
+  {
+   "id": "sp:b26",
+   "houseId": "montignac.home.sp-b26",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b36",
+   "houseId": "montignac.home.sp-b36",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b39",
+   "houseId": "montignac.home.sp-b39",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b43",
+   "houseId": "montignac.home.sp-b43",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b46",
+   "houseId": "montignac.home.sp-b46",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b48",
+   "houseId": "montignac.home.sp-b48",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b49",
+   "houseId": "montignac.home.sp-b49",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b52",
+   "houseId": "montignac.home.sp-b52",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b53",
+   "houseId": "montignac.home.sp-b53",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b57",
+   "houseId": "montignac.home.sp-b57",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b58",
+   "houseId": "montignac.home.sp-b58",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b59",
+   "houseId": "montignac.home.sp-b59",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b62",
+   "houseId": "montignac.home.sp-b62",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b65",
+   "houseId": "montignac.home.sp-b65",
+   "tier": "T4",
+   "price": 10000
+  },
+  {
+   "id": "sp:b68",
+   "houseId": "montignac.home.sp-b68",
+   "tier": "T4",
+   "price": 10000
+  },
+  {
+   "id": "sp:b70",
+   "houseId": "montignac.home.sp-b70",
+   "tier": "T4",
+   "price": 10000
+  },
+  {
+   "id": "sp:b71",
+   "houseId": "montignac.home.sp-b71",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b77",
+   "houseId": "montignac.home.sp-b77",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b102",
+   "houseId": "montignac.home.sp-b102",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b111",
+   "houseId": "montignac.home.sp-b111",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b125",
+   "houseId": "montignac.home.sp-b125",
+   "tier": "T2",
+   "price": 6000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b12",
+   "type": "farm-small",
+   "partOf": "sp:b04",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b13",
+   "type": "shed",
+   "partOf": "sp:b25",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b17",
+   "type": "shed",
+   "partOf": "sp:b03",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b18",
+   "type": "farm-small",
+   "partOf": "sp:b03",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b19",
+   "type": "shed",
+   "partOf": "sp:b04",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b23",
+   "type": "shed",
+   "partOf": "sp:b36",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b27",
+   "type": "shed",
+   "partOf": "sp:b48",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b28",
+   "type": "farm-small",
+   "partOf": "sp:b49",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b37",
+   "type": "shed",
+   "partOf": "sp:b46",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b44",
+   "type": "farm-small",
+   "partOf": "sp:b26",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b45",
+   "type": "shed",
+   "partOf": "sp:b26",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b47",
+   "type": "farm-small",
+   "partOf": "sp:b26",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b54",
+   "type": "shed",
+   "partOf": "sp:b52",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b63",
+   "type": "shed",
+   "partOf": "sp:b59",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b64",
+   "type": "shed",
+   "partOf": "sp:b58",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b69",
+   "type": "garage",
+   "partOf": "sp:b53",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b72",
+   "type": "shed",
+   "partOf": "sp:b57",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b73",
+   "type": "farm-small",
+   "partOf": "sp:b62",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b74",
+   "type": "garage",
+   "partOf": "sp:b65",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b75",
+   "type": "garage",
+   "partOf": "sp:b70",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b78",
+   "type": "farm-small",
+   "partOf": "sp:b77",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b86",
+   "type": "farm-small",
+   "partOf": "sp:b70",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b87",
+   "type": "shed",
+   "partOf": "sp:b71",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b94",
+   "type": "shed",
+   "partOf": "sp:b77",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b135",
+   "type": "shed",
+   "partOf": "sp:b125",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b150",
+   "type": "shed",
+   "partOf": "sp:b111",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b152",
+   "type": "farm-small",
+   "partOf": "sp:b111",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}

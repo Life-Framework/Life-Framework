@@ -172,6 +172,12 @@
   `planned` rows with their cards, the fuel depot b95 as `exists`, 25 homes for sale with a tier and a `houseId`
   (`montignac.home.sp-bNN`), 27 outbuildings sold with them, and the rest locked. Church and chapel stay locked ("Fermé")
   until a slot opens them. The lock and home layers come from cards #6154 and #6156.
+- 🟡 (2026-12-02, #6154) `tools\cli town homes montignac` ran from `ws/town-draft-montignac-homes`: all 25 homes for sale have a
+  house marker, a night-lit For sale sign on the entrance wall, a price row in `LF_Property_Homes_Montignac.conf` and an
+  entry in `docs/everon/places/montignac/homes.json`; the 27 outbuildings are named as sold with their home. Strict audit clean on
+  `Homes_montignac.layer`. Signs were photographed by day and at 22:00 at the Hall Green town house (b03) and village house (b04).
+  Montignac has no door probe yet (`tools/town/probes/doors-montignac.json`), so the sign-out-of-the-door-swing test does not run
+  for these signs. Card #6156 writes the lock layer; the generator's own `Locks_montignac.layer` output is not part of this card.
 
 ### Homes for sale in the real town — `LF_HouseMarker.et`, `tools/town/homes.mjs` (2026-11-19, #3584, chapter #3201)
 - 🟡 `Prefabs/Systems/Houses/LF_HouseMarker.et` is the lock marker plus an `LF_HouseManagerComponent` (and an `RplComponent`): dropped inside a
