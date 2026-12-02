@@ -1,0 +1,178 @@
+MetaFileClass {
+ Name "{5FE85C46A38B9BBF}Assets/Vehicles/TowBed/TowBed.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{68436111DB9163A4}" {
+     SourceMaterial "TB_Steel"
+     AssignedMaterial "{82BEF54377ADEFA6}Assets/Vehicles/TowBed/Data/TB_Steel.emat"
+    }
+    MaterialAssignClass "{9C054CB3A5B814C6}" {
+     SourceMaterial "TB_Plate"
+     AssignedMaterial "{84B7E34CE33957DB}Assets/Vehicles/TowBed/Data/TB_Plate.emat"
+    }
+    MaterialAssignClass "{74327F360336ACE8}" {
+     SourceMaterial "TB_Paint"
+     AssignedMaterial "{7CF91E9D4CC5E066}Assets/Vehicles/TowBed/Data/TB_Paint.emat"
+    }
+    MaterialAssignClass "{EFE687AF3C8BE1FB}" {
+     SourceMaterial "TB_Side"
+     AssignedMaterial "{7E3007B2F771BB03}Assets/Vehicles/TowBed/Data/TB_Side.emat"
+    }
+    MaterialAssignClass "{0DD1E46407F53F9F}" {
+     SourceMaterial "TB_Navy"
+     AssignedMaterial "{EE786E4689068959}Assets/Vehicles/TowBed/Data/TB_Navy.emat"
+    }
+    MaterialAssignClass "{1EB6C943C089A345}" {
+     SourceMaterial "TB_Red"
+     AssignedMaterial "{944CF0416226F97E}Assets/Vehicles/TowBed/Data/TB_Red.emat"
+    }
+    MaterialAssignClass "{FEC651CFDD4F6C32}" {
+     SourceMaterial "TB_Blue"
+     AssignedMaterial "{B92670DA63B4F023}Assets/Vehicles/TowBed/Data/TB_Blue.emat"
+    }
+    MaterialAssignClass "{A7BA9F7AE0183752}" {
+     SourceMaterial "TB_Cable"
+     AssignedMaterial "{02448392578947C3}Assets/Vehicles/TowBed/Data/TB_Cable.emat"
+    }
+    MaterialAssignClass "{3416A657B7176643}" {
+     SourceMaterial "TB_Rubber"
+     AssignedMaterial "{C778AB98ACEE1055}Assets/Vehicles/TowBed/Data/TB_Rubber.emat"
+    }
+   }
+   MeshParams {
+    MeshParam TowBed {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_TowBed_01 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_02 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_03 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_04 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_05 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_06 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_07 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_08 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_09 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_10 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_11 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_12 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_TowBed_13 {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{E6526D2EDF272730}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.9 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{E9AACC2DA81C6277}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{F8CE903D7C8C9596}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{B1C65776895FE486}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{685BCC02B88DEE81}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

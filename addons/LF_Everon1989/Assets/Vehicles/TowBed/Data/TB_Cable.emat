@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{246377ED67F4DC0A}Assets/Vehicles/TowBed/Data/TB_Cable_BCR.edds"
+ NMOMap "{B61851191634A7CA}Assets/Vehicles/TowBed/Data/TB_Cable_NMO.edds"
+}
