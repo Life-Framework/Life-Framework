@@ -211,6 +211,22 @@
       "floor": "f0"
     },
     {
+      "id": "counter-chocolate",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "free": true,
+      "offset": [
+        -4.45,
+        1.172,
+        -0.42
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.4
+    },
+    {
       "id": "pump-a",
       "prefab": "{3328A0000000F001}Prefabs/Props/Fuel/LF_FuelPump.et",
       "role": "interactable",
