@@ -7,8 +7,9 @@ hideout lease and the two-per-crew rule see [Your crew's hideout](10-hideout.md)
 
 ## What is on the island today
 
-The rules are live and saved, and **a pole stands in each of the six villages**. The cloth is plain white for now; it does not
-yet change to the holder's gang flag. Police on duty can take a held pole's flag down (see below).
+The rules are live and saved, and **a pole stands in each of the six villages**. A pole's cloth is plain white
+while nobody holds it and flies the holding gang's flag once a gang raises it; it goes back to white when the flag comes
+down or the pole is lost. Police on duty can take a held pole's flag down (see below).
 
 ## The six villages
 
@@ -67,8 +68,8 @@ A hideout whose lease is paid cannot be taken from you, however many rivals stan
 
 ## A restart
 
-Who holds each pole is saved, and so is the 7-day count. Progress on a raise in the middle of a contest, and the day's tax
-tally, are not: a restart reopens that day's $1,500.
+Who holds each pole is saved, and so is the 7-day count. A raise in progress is saved too: after a restart the raising gang
+finishes the time it had left. The day's tax tally is saved, so a restart does not reopen that day's $1,500.
 
 ## Quick facts
 

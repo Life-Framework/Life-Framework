@@ -36,7 +36,6 @@ class LF_Test_OrgInactivityLapse : LF_Test
 		ctx.Equal(7 * DAY_S, LF_OrgInactivity.LAPSE_SECONDS, "the lapse is 7 days of seconds");
 
 		LF_TestLegacySnapshot kept = LF_TestLegacySnapshot.Take();
-		array<ref LF_TurfPoleRow> keptPoles = LF_TurfSavePayload.ExportRows();
 		array<ref LF_OrgInactivityRow> keptClocks = LF_OrgInactivity.ExportRows();
 
 		RunLapse(ctx, persistence);
@@ -47,9 +46,8 @@ class LF_Test_OrgInactivityLapse : LF_Test
 		if (!LF_Hideout.GetOwner(SITE_ONLINE).IsEmpty())
 			LF_Hideout.Release(SITE_ONLINE);
 
+		// The snapshot gives the turf poles back whole: holders, raises in progress and tax tallies.
 		kept.Restore();
-		LF_TurfPoles.ClearState();
-		LF_TurfSavePayload.ApplyAll(keptPoles, false);
 		LF_OrgInactivity.ApplyAll(keptClocks, 0, false);
 	}
 

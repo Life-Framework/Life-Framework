@@ -1,0 +1,58 @@
+# The turf pole's cloth shows the holder's gang flag (turf pole flag fix, release-0.5.0 known issue).
+# Session: node agent-box/session.mjs up --mission grid --profile full
+#          node agent-box/harness.mjs flow grid-turf-pole-flag
+# The neutral pole (id turf-demo-neutral, the one in cell slice-is-21 registers first; the copy in slice-tu-8 shares its id and
+# stays plain) starts unclaimed: the plain white cloth. `turfdemo` makes a stand-in gang its
+# holder: the cloth shows that gang's flag; a second gang there is a hand-over (the new gang's flag). A `turfdemo`
+# on the other pole (turf-demo-held) moves the holder there (turfdemo replaces every holder): R0_1 goes back to
+# white and R0_2 flies the third gang's flag. The take-down goes through the real action and returns R0_2's
+# cloth to white. The camera stands at the cloth
+# (5.45 m up the pole) offset 7 m out and 3 m below it.
+# A fresh profile answers the rules quiz and signs form R-89 first (the arrival-chain steps).
+ui
+click QuizOption1Button
+wait 1200
+click QuizNextButton
+wait 500
+click QuizOption0Button
+wait 1200
+click QuizNextButton
+wait 500
+click QuizOption2Button
+wait 1200
+click QuizNextButton
+wait 500
+click QuizOption1Button
+wait 1200
+click QuizNextButton
+wait 500
+click QuizOption0Button
+wait 1200
+click QuizNextButton
+wait 2500
+click QuizContinueButton
+wait 2500
+type RegFirstName Ada
+type RegLastName Moreau
+type RegAge 36
+click SignButton
+wait 7000
+state
+stand Grid_slice_is_21_R0_1 e2
+wait 1500
+shot world flag_neutral_unclaimed 414.43 6.3 61.0 7 -3 4
+send turfdemo turf-demo-neutral Lowtide
+wait 6000
+shot world flag_neutral_lowtide 414.43 6.3 61.0 7 -3 4
+send turfdemo turf-demo-neutral Wolfsbane
+wait 6000
+shot world flag_neutral_handover 414.43 6.3 61.0 7 -3 4
+send turfdemo turf-demo-held Nightjar
+wait 6000
+shot world flag_neutral_lost 414.43 6.3 61.0 7 -3 4
+shot world flag_held_nightjar 402.43 6.3 67.0 7 -3 4
+stand Grid_slice_tu_8_R0_2 e2
+wait 1500
+use LF_TurfTakeDownAction Grid_slice_tu_8_R0_2
+wait 6000
+shot world flag_held_taken_down 402.43 6.3 67.0 7 -3 4

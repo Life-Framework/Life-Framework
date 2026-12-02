@@ -6,7 +6,8 @@
 //! gangs on one pole freeze it (contested), the holder alone holds it and wipes a rival's progress.
 //! Raising takes RAISE_SECONDS of presence whatever the head count (counted members capped at one);
 //! one member on the square is enough (D17, #5907). The holder of every pole is
-//! the "turf_poles" save section (LF_TurfSavePayload); raise progress is runtime only.
+//! the "turf_poles" save section (LF_TurfSavePayload), and since its version 2 so is a raise in progress
+//! (the raiser and its seconds); a contest is not saved, the next sweep finds it again.
 
 class LF_TurfPoles
 {
@@ -250,6 +251,46 @@ class LF_TurfPoles
 			state.m_sHolderOrgId = orgIds[i];
 			state.m_fHoldSeconds = holdSeconds[i];
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Every raise in progress: pole ids, the raising organisation and its whole seconds, index for
+	//! index. The holder's own presence is no raise and is left out.
+	static void RaisesInProgress(notnull array<string> poleIds, notnull array<string> raiserOrgIds, notnull array<int> progressSeconds)
+	{
+		if (!s_mStates)
+			return;
+
+		foreach (string poleId, LF_SiteHoldState state : s_mStates)
+		{
+			if (!state || state.m_sCapturerOrgId.IsEmpty() || state.m_sCapturerOrgId == state.m_sHolderOrgId)
+				continue;
+
+			int seconds = Math.Floor(state.m_fCaptureProgress);
+			if (seconds <= 0)
+				continue;
+
+			poleIds.Insert(poleId);
+			raiserOrgIds.Insert(state.m_sCapturerOrgId);
+			progressSeconds.Insert(seconds);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Puts a saved raise back on its pole (the save load, after RestoreHolders): the raiser and its
+	//! seconds, clamped to RAISE_SECONDS. A raise by the pole's own holder is refused. \return Applied.
+	static bool RestoreRaise(string poleId, string raiserOrgId, int progressSeconds)
+	{
+		if (poleId.IsEmpty() || raiserOrgId.IsEmpty() || progressSeconds <= 0)
+			return false;
+
+		LF_SiteHoldState state = StateFor(poleId);
+		if (state.m_sHolderOrgId == raiserOrgId)
+			return false;
+
+		state.m_sCapturerOrgId = raiserOrgId;
+		state.m_fCaptureProgress = LF_Utils.MinInt(progressSeconds, RAISE_SECONDS);
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

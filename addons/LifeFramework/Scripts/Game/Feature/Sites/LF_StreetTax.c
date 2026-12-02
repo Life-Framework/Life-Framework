@@ -6,7 +6,8 @@
 //! the net and never charged twice, and a sale under two overlapping poles pays only the nearest. Tax on
 //! marked notes reaches the fund less the laundering cut (LF_LaunderConfig m_iCutPct), so the fund is no
 //! free wash. A sale outside every pole's radius, or at an unheld pole, pays nothing. The day's tally is
-//! runtime only: a restart reopens the day's cap.
+//! saved in the "turf_poles" section (version 2, LF_TurfSavePayload) keyed by pole id and real day, so a
+//! restart keeps the day's cap closed and sends no second radio tax line.
 //!
 //! A sale path calls Quote before its payout, pays `total - tax`, and calls Collect once the payout
 //! landed. Owed and Book are the seams tests use.
@@ -223,6 +224,38 @@ class LF_StreetTax
 		return tax - (tax / 100) * cut - ((tax % 100) * cut) / 100;
 	}
 
+
+	//------------------------------------------------------------------------------------------------
+	//! Every pole's day tally: pole ids, the real day and what it took that day, index for index.
+	static void Tallies(notnull array<string> poleIds, notnull array<int> days, notnull array<int> paid)
+	{
+		if (!s_mDay || !s_mPaid)
+			return;
+
+		foreach (string poleId, int day : s_mDay)
+		{
+			int took = s_mPaid.Get(poleId);
+			if (took <= 0)
+				continue;
+
+			poleIds.Insert(poleId);
+			days.Insert(day);
+			paid.Insert(took);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Replaces every pole's day tally (the save load). Idempotent; the caller checks the rows.
+	static void RestoreTallies(notnull array<string> poleIds, notnull array<int> days, notnull array<int> paid)
+	{
+		s_mDay = new map<string, int>();
+		s_mPaid = new map<string, int>();
+		for (int i = 0; i < poleIds.Count() && i < days.Count() && i < paid.Count(); i++)
+		{
+			s_mDay.Set(poleIds[i], days[i]);
+			s_mPaid.Set(poleIds[i], paid[i]);
+		}
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Street tax credited to funds since the last reset.
