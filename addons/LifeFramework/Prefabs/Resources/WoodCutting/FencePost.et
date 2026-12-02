@@ -12,6 +12,11 @@ GenericEntity : "{6697C9B8CEB5234C}Prefabs/Resources/WoodCutting/WoodKindling.et
      SizeSetupStrategy Volume
      ItemVolume 300
     }
+    CustomAttributes {
+     PreviewRenderAttributes "{5A5EE74F6DA6882D}" {
+      CameraDistanceToItem 30
+     }
+    }
    }
   }
   MeshObject "{5A4ACD10B8DA304F}" {
