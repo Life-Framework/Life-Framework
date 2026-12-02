@@ -89,7 +89,8 @@
       "why": [
         "ShopHouse_E_2I01t_householdwares (shop), 208.3 m2, 47 m from the scout centre, interior yes",
         "lead-approved: the household-wares shop-house east of the square (4515, 10746)"
-      ]
+      ],
+      "kit": "saint-philippe-general-store"
     },
     "clothing": {
       "building": "b38",
