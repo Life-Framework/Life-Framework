@@ -154,12 +154,20 @@ class LF_Custody
 	//------------------------------------------------------------------------------------------------
 	//! An officer starts the transfer: the prisoner becomes PRISON and the sentence is capped at the
 	//! prison term. The van drive and the gate are other cards' work.
+	//! \param signedRun A signed van run ends here (the gate, or its restart resume): the drive may have
+	//! taken the clock under 10 minutes, which no longer refuses it (LF_CustodyRules.CanCompleteRun).
 	//! \return False when the prisoner is not awaiting a transfer.
-	static bool StartTransfer(string playerUid)
+	static bool StartTransfer(string playerUid, bool signedRun = false)
 	{
 		LF_CustodyRow row = Find(playerUid);
 		int remaining = RemainingOf(playerUid);
-		if (!row || !LF_Jail.IsInCustody(playerUid) || !LF_CustodyRules.CanTransfer(row.m_iTier, remaining))
+		bool allowed;
+		if (row && signedRun)
+			allowed = LF_CustodyRules.CanCompleteRun(row.m_iTier, remaining);
+		else if (row)
+			allowed = LF_CustodyRules.CanTransfer(row.m_iTier, remaining);
+
+		if (!row || !LF_Jail.IsInCustody(playerUid) || !allowed)
 		{
 			LF_Debug.Warn(FEATURE, string.Format("transfer refused: %1 is not awaiting a transfer (remaining=%2)", playerUid, remaining));
 			return false;

@@ -39,3 +39,63 @@ GenericEntity Fit_prison_work_prison_work_hatch : "{1F5BECD330CE0736}Prefabs/Pro
  coords 7411.493 9.76 6756.891
  angleY 127
 }
+GenericEntity Fit_prison_work_prison_work_laundry_basket_a : "{5444982FED78FECE}Prefabs/Props/Furniture/BasketLaundry_01.et" {
+ coords 7408.91 9.76 6773.237
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_laundry_basket_b : "{5444982FED78FECE}Prefabs/Props/Furniture/BasketLaundry_01.et" {
+ coords 7407.586 9.76 6771.48
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_laundry_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 7408.414 9.76 6774.738
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_kitchen_counter : "{8FB2845D48F4E02A}Prefabs/Props/Furniture/TableOld_01/TableOld_01_white.et" {
+ coords 7402.67 9.76 6764.291
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_kitchen_prep_table : "{D349CAB0A6544C59}Prefabs/Props/Furniture/TableWorkshop_01_short.et" {
+ coords 7404.054 9.76 6766.128
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_kitchen_bucket : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
+ coords 7402.452 9.76 6765.331
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_hatch_back_cabinet_a : "{530C3C02C09C6B68}Prefabs/Props/Furniture/CabinetMetal_01_Base.et" {
+ coords 7412.832 9.76 6756.508
+ angleY -53
+}
+GenericEntity Fit_prison_work_prison_work_hatch_back_cabinet_b : "{530C3C02C09C6B68}Prefabs/Props/Furniture/CabinetMetal_01_Base.et" {
+ coords 7412.23 9.76 6755.709
+ angleY -53
+}
+GenericEntity Fit_prison_work_prison_work_hatch_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "commissary"
+   m_vRimColor 0.1 0.1 0.12
+   m_vPaintColor 0.93 0.9 0.78
+   m_vTextColor 0.1 0.1 0.12
+  }
+ }
+ coords 7412.637 9.76 6758.408
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_lamp_laundry : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7409.306 13.7 6771.436
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_lamp_kitchen : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7404.793 13.7 6765.446
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_lamp_workshop : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7398.534 13.7 6757.14
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_lamp_hatch : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7410.056 13.7 6757.974
+ angleY 127
+}

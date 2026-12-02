@@ -1469,6 +1469,29 @@ export function pullLocalEvidence(sdir, dest) {
   return got;
 }
 
+// Pictures a proof parks before a step that clears each client's capture folder (`session restart`; RC replay 2026-12-02: 13 of 15
+// `prison-term --shots` pictures were gone). `pull` copies this folder next to the session evidence as proof-captures/.
+export const PROOF_CAPTURES = join(ROOT, "tmp", "proof-captures");
+
+// Copies each client's newest el-captures into <dest>/<client>/el-captures. Returns the number of pictures copied.
+export function saveClientCaptures(sdir, dest) {
+  let saved = 0;
+  let clients = [];
+  try {
+    clients = readdirSync(sdir, { withFileTypes: true }).filter((d) => d.isDirectory() && /^client/.test(d.name)).map((d) => d.name);
+  } catch { /* no session dir */ }
+  for (const c of clients) {
+    const newest = newestSubdir(join(sdir, c, "logs"));
+    const cap = newest ? join(newest, "el-captures") : "";
+    if (!cap || !existsSync(cap)) continue;
+    const to = join(dest, c, "el-captures");
+    mkdirSync(to, { recursive: true });
+    cpSync(cap, to, { recursive: true });
+    saved += readdirSync(cap).length;
+  }
+  return saved;
+}
+
 async function pullFromSession(rest) {
   const ptr = readRemotePointer();
   if (!ptr) {
@@ -1476,6 +1499,10 @@ async function pullFromSession(rest) {
     const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
     const dest = resolve(rest[0] || join(ROOT, "tmp", "session-pull", `local-${stamp}`));
     const got = pullLocalEvidence(sdir, dest);
+    if (existsSync(PROOF_CAPTURES)) {
+      cpSync(PROOF_CAPTURES, join(dest, "proof-captures"), { recursive: true });
+      got.push({ what: "proof-captures (pictures a proof kept across a restart)", to: join(dest, "proof-captures") });
+    }
     if (!got.length) {
       console.log(`pull: the session is on this PC, but ${sdir} holds no client or server logs yet (was 'session up' run from this worktree?)`);
       return 1;
@@ -1495,6 +1522,9 @@ async function pullFromSession(rest) {
     "New-Item -ItemType Directory -Force $stage | Out-Null",
     `$reports = Join-Path ${tb.psQuote(ptr.dir)} 'agent-box\\reports'`,
     "if (Test-Path $reports) { Copy-Item -Recurse -Force $reports (Join-Path $stage 'reports') }",
+    // Pictures a proof parked before `session restart` (saveClientCaptures).
+    `$kept = Join-Path ${tb.psQuote(ptr.dir)} 'tmp\\proof-captures'`,
+    "if (Test-Path $kept) { Copy-Item -Recurse -Force $kept (Join-Path $stage 'proof-captures') }",
     // The run folder's own session dir (sessionDir: one per checkout, named after its folder).
     `$session = Join-Path $env:LOCALAPPDATA ${tb.psQuote(join("LifeFramework", "session", basename(String(ptr.dir).replace(/[\\/]+$/, ""))))}`,
     "Get-ChildItem -LiteralPath $session -Directory -Filter 'client*' -ErrorAction SilentlyContinue | ForEach-Object {",

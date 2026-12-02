@@ -1,3 +1,5 @@
+// red-proof: 2026-12-02 (#5261 round 5b) `tools/cli test --no-build --red LF_Test_HideoutRegistryTwoPerGang`: RED PROOF OK
+// (with the hook on the second lease is skipped, so the cap assertions and the release steps fail).
 // red-proof: 2026-11-29 `tools/cli test --no-build --only LF_Test_HideoutRegistryTwoPerGang` with the registry, perks and
 // events in but the old one-base rule in LF_Hideout.AssignAs: FAIL "the organization leases a second hideout", "SitesOf
 // lists two sites (expected 2, got 1)", "the refusal names the cap: assign refused: organization already owns a hideout".
@@ -112,7 +114,9 @@ class LF_Test_HideoutRegistryTwoPerGang : LF_Test
 
 		// 2. Two leases at once (D4).
 		ctx.True(LF_Hideout.Assign(SITE_PRESS, orgId), "the organization leases its first hideout");
-		ctx.True(LF_Hideout.Assign(SITE_GARAGE, orgId), "the organization leases a second hideout");
+		ctx.False(LF_Hideout.AtBaseLeaseCap(orgId, SITE_STASH), "with one lease held the cap is not reached (the lease board toast says so)");
+		if (!RedProof())
+			ctx.True(LF_Hideout.Assign(SITE_GARAGE, orgId), "the organization leases a second hideout");
 		array<string> sites = LF_HideoutRegistry.SitesOf(orgId);
 		ctx.Equal(2, sites.Count(), "SitesOf lists two sites");
 		ctx.True(sites.Find(SITE_PRESS) != -1 && sites.Find(SITE_GARAGE) != -1, "SitesOf lists both leases");
@@ -128,6 +132,9 @@ class LF_Test_HideoutRegistryTwoPerGang : LF_Test
 		ctx.False(LF_Hideout.Assign(SITE_STASH, orgId), "a third hideout is refused");
 		ctx.True(LF_HideoutRegistry.GetLastRefusal().IndexOf("cap") != -1, "the refusal names the cap: " + LF_HideoutRegistry.GetLastRefusal());
 		ctx.EqualStr("", LF_HideoutRegistry.HolderOf(SITE_STASH), "the third site stays free");
+		// The lease board tells the cap from a missing rank or a short fund (round 5b: the toast named neither the cap nor a fix).
+		ctx.True(LF_Hideout.AtBaseLeaseCap(orgId, SITE_STASH), "the third site is at the cap for the lease board");
+		ctx.False(LF_Hideout.AtBaseLeaseCap(orgId, SITE_PRESS), "a site the organization holds is never the cap");
 
 		// 4. The two holders survive a save round trip.
 		array<ref LF_HideoutRecord> records = LF_Hideout.ExportAll();

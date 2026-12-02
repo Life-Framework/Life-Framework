@@ -4,7 +4,8 @@
 //! save without the section leaves no break; a break saved past MAX_RUN_SECONDS settles everyone back
 //! in the cell. LF_RestartClose holds a scheduled restart while the break runs, closes once it ends,
 //! and never holds past 30 min. A stale settle also takes back a cellmate outside the crew (#5407).
-//! Restart: `wt e2e` resumes a bar and an escape-phase break seeded in pass 1 (window open, no new pick).
+//! Restart: `wt e2e` resumes a bar and an escape-phase break seeded in pass 1 (window open, no new pick),
+//! at the compound it was saved at (section v2, #5677 split), with the station cell door left shut.
 [LF_TestInfo(LF_TestTier.PERSISTENCE)]
 class LF_Test_PrisonBreakSave : LF_Test
 {
@@ -157,7 +158,7 @@ class LF_Test_PrisonBreakSave : LF_Test
 		row.m_sStarter = E2E_STARTER;
 		array<ref LF_PrisonBreakPrisonerRow> e2ePrisoners = new array<ref LF_PrisonBreakPrisonerRow>();
 		e2ePrisoners.Insert(LF_PrisonBreakPrisonerRow.Create(E2E_RETAKEN, LF_PrisonBreakTrack.OUTCOME_RETAKEN));
-		LF_PrisonBreakEventSavePayload.SeedForE2E(row, e2ePrisoners);
+		LF_PrisonBreakEventSavePayload.SeedForE2E(row, e2ePrisoners, LF_PrisonBreakCompound.SITE_COMPOUND);
 #endif
 	}
 
@@ -174,10 +175,22 @@ class LF_Test_PrisonBreakSave : LF_Test
 		ctx.EqualStr("", LF_PrisonBreakExtract.PickedLabel(), "the e2e break picks no new getaway point");
 		ctx.EqualStr(LF_PrisonBreakTrack.OUTCOME_RETAKEN, LF_PrisonBreakOutcome.OutcomeOf(E2E_RETAKEN), "the e2e break keeps its retake");
 		ctx.True(LF_BigJobLock.RunningJob(LF_BigJobLock.Now()) == LF_PrisonBreakEvent.JOB_KEY, "the e2e break holds the big-job lock again");
+		// The seed is a compound break (#5677 split); a save from before section v2 holds no site.
+		bool compoundChecked = false;
+		if (LF_E2E.RequiresSeed("a saved prison break site (prisonbreak_event v2)", LF_PrisonBreakEventSavePayload.FirstReadVersion() >= 2))
+		{
+			ctx.EqualStr(LF_PrisonBreakCompound.SITE_COMPOUND, LF_PrisonBreakCompound.Site(), "the e2e break runs at the compound again after the restart");
+			ctx.True(LF_PrisonBreak.IsWindowOpen(now), "the e2e compound break holds its window again");
+			ctx.False(LF_PrisonBreak.HoldsDoor(), "the e2e compound break never opens the station cell door");
+			compoundChecked = true;
+		}
+
 		LF_PrisonBreakEvent.Finish("e2e");
 		ctx.True(LF_PrisonBreakEvent.IsBarred(E2E_RETAKEN, now + 3600), "ending the e2e break bars its retake");
 		// The restart proof line (tools/test/e2e-shutdown.mjs RESTART_PROOFS): printed only when the check ran.
 		LF_Debug.Info(LF_PrisonBreakEvent.FEATURE, string.Format("e2e restart: %1's break ran again in its escape phase", E2E_STARTER));
+		if (compoundChecked)
+			LF_Debug.Info(LF_PrisonBreakEvent.FEATURE, string.Format("e2e restart: %1's break ran again at the compound", E2E_STARTER));
 	}
 
 	//------------------------------------------------------------------------------------------------

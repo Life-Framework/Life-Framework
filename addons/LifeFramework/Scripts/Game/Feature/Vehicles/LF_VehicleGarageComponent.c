@@ -55,6 +55,22 @@ class LF_VehicleGarageComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return The garage that retrieves onto padId, or null (a hangar yard or an impound pad is no garage).
+	static LF_VehicleGarageComponent FindByPad(string padId)
+	{
+		if (padId.IsEmpty())
+			return null;
+
+		foreach (LF_VehicleGarageComponent garage : s_aAll)
+		{
+			if (garage && garage.GetPadId() == padId)
+				return garage;
+		}
+
+		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return The first garage whose radius holds origin, or null.
 	static LF_VehicleGarageComponent FindAt(vector origin)
 	{

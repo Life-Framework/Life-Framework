@@ -15,6 +15,8 @@ import { openKit, selftestKit } from "./_island-kit.mjs";
 //            tick off the seated pilot's helicopter, the pilot license those gates grant, the trainer sent back.
 //   stand-in a session cannot fly: `heli hover` holds the helicopter at a point (re-set every 100 ms) and `heli fly`
 //            sets it at a height or on the ground, like `truckcheck` sets the lent truck: a teleport, not a flight.
+//            The town and hangar legs hold every climb with `heli hover` (climbWords): an engine-off airframe set
+//            once in the air falls and crashes before the next step (#5954).
 // The town pad legs need the two Saint-Philippe landing pads (WW-16); with none placed they print SKIP, not PASS.
 const DESK = process.env.FLIGHT_DESK ?? "Fit_airfield_desk_airfield_school_flight_desk";
 const HANGAR = process.env.HANGAR_PAD ?? "Fit_airfield_apron_airfield_apron_hangar_pad";
@@ -53,8 +55,31 @@ export function countLog(log, feature, phrase) {
   return String(log).split("\n").filter((l) => l.includes(`[LFDebug:${feature}]`) && l.includes(phrase)).length;
 }
 
+// The helicopter on a transit leg is HELD at CLIMB_M, never set there once: an engine-off airframe set 40 m up at rest
+// free-falls in about 3 s, and the harness answers a step 2 to 4 s apart, so a one-off `heli fly ... 40` crashed it
+// into the town and downed the pilot (#5954). The hold outlasts any gap between steps; the next `heli hover` replaces
+// it (LF_HeliHover.Start stops the old hold first), so the set-down is a short hover on the skids, never `heli fly`
+// (which would be pulled back up by a hold still running).
+export const CLIMB_M = 40;
+export const CLIMB_HOLD_MS = 30000;
+export const SETDOWN_HOLD_MS = 600;
+
+// Pure: the `heli` words that hold the helicopter CLIMB_M over x,z until the next hover replaces the hold.
+export function climbWords(x, z) {
+  return ["hover", String(x), String(z), String(CLIMB_M), String(CLIMB_HOLD_MS)];
+}
+
+// Pure: the `heli` words that set it down on the skids at x,z (replacing any climb hold), then let go.
+export function setDownWords(x, z) {
+  return ["hover", String(x), String(z), "0", String(SETDOWN_HOLD_MS)];
+}
+
 export function selftest() {
   const f = selftestKit();
+  const climb = climbWords(10, 20);
+  if (climb[0] !== "hover" || Number(climb[3]) !== CLIMB_M || Number(climb[4]) < 10000) f.push("a climb is a long hover hold, not a one-off fly (#5954)");
+  const down = setDownWords(10, 20);
+  if (down[0] !== "hover" || Number(down[3]) >= 1 || Number(down[4]) > 1000) f.push("a set-down is a short hover on the skids that replaces the climb hold");
   if (!flag("town=1 nearpad=0 allowed=0", "town")) f.push("town=1 reads true");
   if (flag("town=1 nearpad=0 allowed=0", "nearpad")) f.push("nearpad=0 reads false");
   if (!flag("town=true nearpad=false allowed=false", "town")) f.push("town=true reads true");
@@ -82,9 +107,11 @@ async function run(args) {
   }
   const pi = args.indexOf("--phase");
   const phase = pi >= 0 ? args[pi + 1] : "fly";
-  const k = await openKit("first-flight", { arriveFirst: phase === "fly" });
+  const k = await openKit("first-flight", { arriveFirst: phase === "fly" || phase === "store" });
   const { on, wait, step, state, shot, serverLog } = k;
   const heli = (...words) => on({ verb: "heli", words }, 15000);
+  const climb = (x, z) => heli(...climbWords(x, z));
+  const setDown = (x, z) => heli(...setDownWords(x, z));
   const worth = () => Number(state().cash || 0) + Number(state().bank || 0);
   const logSince = (mark) => serverLog().slice(mark);
   // A helicopter just handed out on the pad takes a few seconds to stand there: ask again (as enterWhenThere in drive-proof does).
@@ -114,6 +141,29 @@ async function run(args) {
     const seat = sitDown();
     step("11 the owner sits in the pilot seat of the helicopter taken out", seat.status === "ok", `${seat.status} ${seat.detail}`);
     shot("first_flight_after_restart");
+    return k.finish();
+  }
+
+  if (phase === "store") {
+    // The shortest road to `back`: hour 20, the $14,000 buy, the helicopter left stored in the hangar. No license
+    // sheet, no flying and no pad leg (the pad leg is `--phase fly`), so a restart can follow at once.
+    on({ verb: "checkpoint", words: ["20"] }, 20000);
+    wait(3000);
+    const s0 = state();
+    step("s0 checkpoint 20 leaves the account the price", worth() >= PRICE, `cash=${s0.cash} bank=${s0.bank} org=${s0.org}`);
+    // The license is a stand-in here (`licence PILOT`, the dev gate); `--phase fly` earns it at the desk.
+    const lic = on({ verb: "licence", name: "PILOT" }, 15000);
+    wait(2000);
+    step("s0b the pilot license is held (dev grant)", lic.status === "ok", `${lic.status} ${lic.detail}`);
+    on({ verb: "stand", entityName: HANGAR, words: ["e3"] });
+    wait(2500);
+    const before = worth();
+    const buy = heli("buy");
+    wait(2500);
+    step("s1 the hangar sells the UH-1H for $14,000", /buy done/.test(String(buy.detail)) && before - worth() === PRICE, `${buy.detail}; account ${before} -> ${worth()}`);
+    const stored = kv(heli("list").detail);
+    step("s2 it is stored in the hangar, nothing in the world", !!stored.stored && stored.stored !== "none" && stored.inworld === "0", JSON.stringify(stored));
+    console.log(`Now: node agent-box/session.mjs pull <dir>, then node agent-box/session.mjs restart, then first-flight --phase back (stored id ${stored.stored}).`);
     return k.finish();
   }
 
@@ -228,9 +278,9 @@ async function run(args) {
     console.log(`SKIP  5 the town landing legs: no landing pad stands in a town zone (pads found: ${JSON.stringify(pads)}); the two Saint-Philippe pads (WW-16) are not in this build`);
   } else {
     mark = serverLog().length;
-    heli("fly", String(offPad[0]), String(offPad[1]), "40");
+    climb(offPad[0], offPad[1]);
     wait(1800);
-    heli("fly", String(offPad[0]), String(offPad[1]), "0");
+    setDown(offPad[0], offPad[1]);
     wait(2500);
     step("5 an off-pad town landing is refused", countLog(logSince(mark), "LandingRule", "refused: touchdown") >= 1, `${offPad}`);
     // The hold lives in the get-out ROWS (modded SCR_GetOutAction and SCR_JumpOutAction), so the proof asks the rows
@@ -240,24 +290,24 @@ async function run(args) {
     const stuck = kv(heli("exitrow").detail);
     step("5b nobody gets out after the refused landing (every get-out row refuses)", Number(stuck.exitrows) >= 1 && stuck.refused === stuck.exitrows && stuck.mayexit === "0", JSON.stringify(stuck));
     mark = serverLog().length;
-    heli("fly", String(offPad[0]), String(offPad[1]), "40");
+    climb(offPad[0], offPad[1]);
     wait(1800);
-    heli("fly", String(townPad[0]), String(townPad[1]), "40");
+    climb(townPad[0], townPad[1]);
     wait(1800);
-    heli("fly", String(townPad[0]), String(townPad[1]), "0");
+    setDown(townPad[0], townPad[1]);
     wait(2500);
     step("6 the pad landing is allowed and frees the helicopter", countLog(logSince(mark), "LandingRule", "released: helicopter landed at") >= 1 && countLog(logSince(mark), "LandingRule", "refused: touchdown") === 0, `pad ${townPad}`);
     const freed = kv(heli("exitrow").detail);
     step("6b on the pad the pilot's get-out rows let them out again (other seats' rows stay out of reach)", Number(freed.exitrows) >= 1 && Number(freed.refused) < Number(freed.exitrows) && freed.mayexit === "1", JSON.stringify(freed));
     shot("first_flight_town_pad");
-    heli("fly", String(townPad[0]), String(townPad[1]), "40");
+    climb(townPad[0], townPad[1]);
     wait(1800);
   }
 
   // 7 back to the hangar pad (outside every town), set down, get out and put it away.
-  heli("fly", String(hx), String(hz), "40");
+  climb(hx, hz);
   wait(1800);
-  heli("fly", String(hx), String(hz), "0");
+  setDown(hx, hz);
   wait(2500);
   const gone = on({ verb: "vehicle", words: ["exit"] }, 15000);
   step("7 back at the hangar the pilot gets out", gone.status === "ok", `${gone.status} ${gone.detail}`);
@@ -275,7 +325,7 @@ async function run(args) {
 
 export default {
   name: "first-flight",
-  usage: "first-flight --phase fly|back [--selftest]   (on `up --mission island --profile full`; `session.mjs restart` between the phases)",
+  usage: "first-flight --phase fly|store|back [--selftest]   (on `up --mission island --profile full`; `session.mjs restart` between the phases; `store` is checkpoint 20 plus the buy, without the check flight or the pad leg)",
   // A reset clears the pockets and the owned helicopter; phase back reads what phase fly left.
   noReset: true,
   run: (ctx) => run(ctx?.args ?? []),

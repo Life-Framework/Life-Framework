@@ -7698,6 +7698,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "%1 is waiting on the pad in front of the garage."
      Comment "Retrieve succeeded. %1 is the plate"
     }
+    CustomStringTableItem "{7D2E5B91A4C86F13}" {
+     Id "LF-Garage_RetrievedBay"
+     Target_en_us "The pad was taken. %1 is waiting on the next free bay of the car lot beside the garage."
+     Comment "Retrieve succeeded on a car lot bay because the garage pad held another car (0.4.0 rounds #5255/#5258). %1 is the plate"
+    }
     CustomStringTableItem "{51F194E2FE80AEC0}" {
      Id "LF-Garage_SlotBought"
      Target_en_us "Slot bought. Your garage now holds %1 vehicles."
@@ -8502,6 +8507,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-HideoutGarage_TookOut"
      Target_en_us "The vehicle is out by the shed."
      Comment "Hidden garage take out done."
+    }
+    CustomStringTableItem "{5C1E7A93B4D208F6}" {
+     Id "LF-HideoutLease_AtCap"
+     Target_en_us "No lease. Your gang already holds %1 hideouts, the most it can. Give one up first."
+     Comment "Lease board toast when the gang already holds the most hideouts; %1 is that number."
     }
     CustomStringTableItem "{04644BCE9E374378}" {
      Id "LF-HideoutLease_Free"

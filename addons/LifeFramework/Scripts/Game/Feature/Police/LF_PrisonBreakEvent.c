@@ -447,6 +447,7 @@ class LF_PrisonBreakEvent
 	//! Raises the phase event and writes the replicated pair.
 	protected static void Announce(LF_EPrisonBreakPhase old, string reason)
 	{
+		LF_PrisonBreakCompound.OnPhase(s_ePhase);	// the site first: the extraction pick reads it (#5677)
 		LF_Debug.Info(FEATURE, string.Format("phase %1 -> %2, ends at %3", old, s_ePhase, s_iPhaseEndsAt));
 		LF_EventBus.Publish(LF_OnPrisonBreakPhase.Create(old, s_ePhase, s_iPhaseEndsAt, s_sStarterUid, reason));
 		if (!GetGame())

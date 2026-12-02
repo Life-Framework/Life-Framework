@@ -135,6 +135,40 @@ class LF_VehicleSpawnPointComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The next free bay of a car lot standing within radius of around (0.4.0 rounds #5255/#5258). A garage pad holds one
+	//! car; on a fresh server several newcomers collect a starter car at once, so the second one stands
+	//! on a bay of the lot beside the garage instead of being refused. Only lot bays count (a hangar
+	//! yard, a livery bay or an impound pad is never lent), and the garage's own pad is not asked again.
+	//! \param excludeShopId The pad id already tried.
+	//! \param[out] shopId The lot whose bay was found.
+	static bool FindFreeLotBayNear(string excludeShopId, vector around, float radius, out vector origin, out vector angles, out string shopId)
+	{
+		origin = "0 0 0";
+		angles = "0 0 0";
+		shopId = "";
+		foreach (LF_VehicleSpawnPointComponent point : s_aAll)
+		{
+			if (!point || !point.GetOwner() || point.GetShopId() == excludeShopId)
+				continue;
+
+			if (vector.Distance(point.GetOwner().GetOrigin(), around) > radius)
+				continue;
+
+			if (!LF_VehicleLotComponent.FindLot(point.GetShopId()))
+				continue;
+
+			if (point.TryNextOrigin(origin))
+			{
+				angles = point.m_vAngles;
+				shopId = point.GetShopId();
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A vehicle the sphere query returns takes the pad only when its origin is close enough for its
 	//! body to reach the pad. The query tests bounds, and a vehicle teleported while asleep (the cash
 	//! van between its stops) keeps bounds spanning its whole route: 36 m and 211 m away, it filled

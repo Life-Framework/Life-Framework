@@ -439,6 +439,11 @@ Before filing a chrome prop: read the fps in the picture's top bar and the sessi
 `0 fps`, wait for the client to settle or re-shoot with
 `session up --clients 1 --profile full`; only a chrome prop on a client at 20 fps or more is a material bug.
 
+A third case (#5938 follow-up, 2026-12-01): the Correctional Center compound wall in the #5947 after-restart picture
+drew as chrome. It is the vanilla `ConcreteWall_01` and `NetFence_04` (`docs/everon/places/prison/survey/walls.md`;
+no pack row touches it), and `look place:prison/gate` and `look 7447,6705 --world island` draw it as grey concrete.
+No layer or prefab change.
+
 ## Measured (2026-11-11, this PC: 15.6 GB, with a trailer agent's sessions and encodes beside it)
 
 | | `session up --profile full` + `shots area bank` | `look bank` | `look all` (23 areas) |

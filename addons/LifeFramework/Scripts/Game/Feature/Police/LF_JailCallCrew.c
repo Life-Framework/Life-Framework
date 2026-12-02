@@ -65,6 +65,27 @@ class LF_JailCallCrew
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The caller's in-game name on the page: the account's active character, never the account (the
+	//! platform) name, which GetPlayerName falls back to when the body carries no identity (0.4.0 rounds #5255/#5258).
+	//! \param fallback Used only when the account has no active character.
+	static string CharacterNameOf(string uid, string fallback)
+	{
+		LF_PlayerAccountManager accounts = LF_PlayerAccountManager.GetInstance();
+		if (accounts)
+		{
+			LF_PlayerAccount account = accounts.GetAccount(uid);
+			if (account && account.GetActiveCharacter())
+			{
+				string name = account.GetActiveCharacter().GetFullName();
+				if (!name.IsEmpty())
+					return name;
+			}
+		}
+
+		return fallback;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Tests: the keys Call paged since SetOnlineForTests.
 	static array<string> PagedForTests()
 	{
@@ -275,7 +296,7 @@ class LF_JailCallCrewAction : ScriptedUserAction
 		bool inCell = LF_Jail.HasCell() && LF_JailCallCrew.InCell(pUserEntity.GetOrigin(), LF_Jail.GetCellOrigin(), pOwnerEntity.GetOrigin());
 		int now = LF_PrisonBreakEvent.Now();
 		int pages;
-		string result = LF_JailCallCrew.Call(uid, LF_Utils.GetPlayerName(pUserEntity), inCell, now, pages);
+		string result = LF_JailCallCrew.Call(uid, LF_JailCallCrew.CharacterNameOf(uid, LF_Utils.GetPlayerName(pUserEntity)), inCell, now, pages);
 		LF_Utils.NotifyEntity(pUserEntity, LF_JailCallCrew.LineKey(result), "#LF-JailCall_Title", 6.0);
 	}
 }

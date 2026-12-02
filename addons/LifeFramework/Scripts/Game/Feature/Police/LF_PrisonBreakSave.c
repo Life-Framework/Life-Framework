@@ -170,7 +170,8 @@ modded class LF_PrisonBreakEvent
 	//! \param walkedOut Everyone who walked out in the saved break's window (crew or not); null for none.
 	//! \return The phase after the call.
 	//! \param doorOpen The jail door was held open by a breach when the save was written.
-	static LF_EPrisonBreakPhase ResumeSaved(LF_PrisonBreakEventRow row, array<ref LF_PrisonBreakPrisonerRow> prisoners, int now, array<string> walkedOut = null, bool doorOpen = false)
+	//! \param site The saved site (LF_PrisonBreakCompound.SITE_*); "" (an older save) is the cell.
+	static LF_EPrisonBreakPhase ResumeSaved(LF_PrisonBreakEventRow row, array<ref LF_PrisonBreakPrisonerRow> prisoners, int now, array<string> walkedOut = null, bool doorOpen = false, string site = "")
 	{
 		if (!row || row.m_iPhase <= LF_EPrisonBreakPhase.NONE || row.m_iPhase > LF_EPrisonBreakPhase.OUTCOME || row.m_sStarter.IsEmpty())
 		{
@@ -252,6 +253,8 @@ modded class LF_PrisonBreakEvent
 		// The saved point and outcomes first, then the phase change, which then picks no new point.
 		LF_PrisonBreakExtract.SetResuming(true);
 		LF_PrisonBreakExtract.RestoreSaved(row.m_sPointLabel, row.m_iDriverSecondsLeft, prisoners, now);
+		// The site before the phase change: a compound escape opens its gate and holds the window there.
+		LF_PrisonBreakCompound.RestoreSaved(site);
 		if (old != s_ePhase)
 			Announce(old, "resumed");
 
@@ -273,7 +276,7 @@ modded class LF_PrisonBreakEvent
 
 		// At least 1 s: a phase saved at its last second still needs its tick.
 		ScheduleTick(LF_Utils.MaxInt(1, row.m_iSecondsLeft));
-		LF_Debug.Info(FEATURE, string.Format("break by %1 resumed in phase %2: %3 s left, %4 prisoner(s), %5 walked out, point '%6'", s_sStarterUid, s_ePhase, row.m_iSecondsLeft, uids.Count(), walkers.Count(), row.m_sPointLabel));
+		LF_Debug.Info(FEATURE, string.Format("break by %1 resumed in phase %2 at the %3: %4 s left, %5 prisoner(s), %6 walked out, point '%7'", s_sStarterUid, s_ePhase, LF_PrisonBreakCompound.Site(), row.m_iSecondsLeft, uids.Count(), walkers.Count(), row.m_sPointLabel));
 		return s_ePhase;
 	}
 
@@ -373,10 +376,11 @@ modded class LF_PrisonBreakRules
 modded class LF_PrisonBreak
 {
 	//------------------------------------------------------------------------------------------------
-	//! Whether a breach holds the jail door open for the running window (the save writes it).
+	//! Whether a breach holds the jail door open for the running window (the save writes it). A window
+	//! held on the compound gate (#5677) is not the jail door: a resume must never open the station cell.
 	static bool HoldsDoor()
 	{
-		return !s_sWindowDoor.IsEmpty();
+		return !s_sWindowDoor.IsEmpty() && s_sWindowDoor == LF_Jail.DoorTargetId();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -504,13 +508,15 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 #ifdef LF_E2E_HOST_STOP
 	protected static ref LF_PrisonBreakEventRow s_E2ESeed;
 	protected static ref array<ref LF_PrisonBreakPrisonerRow> s_aE2ESeedPrisoners;
+	protected static string s_sE2ESeedSite;
 
 	//------------------------------------------------------------------------------------------------
-	//! wt e2e pass 1 only: a running break the shutdown save writes when no real break runs.
-	static void SeedForE2E(LF_PrisonBreakEventRow row, array<ref LF_PrisonBreakPrisonerRow> prisoners)
+	//! wt e2e pass 1 only: a running break the shutdown save writes when no real break runs, at `site`.
+	static void SeedForE2E(LF_PrisonBreakEventRow row, array<ref LF_PrisonBreakPrisonerRow> prisoners, string site = "")
 	{
 		s_E2ESeed = row;
 		s_aE2ESeedPrisoners = prisoners;
+		s_sE2ESeedSite = site;
 	}
 
 	protected static ref array<ref LF_PrisonBreakBarRow> s_aE2EBarSeeds;
@@ -545,9 +551,21 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The version of this section the boot's first read met (0 before any read): a pass-2 e2e check of
+	//! the saved site asks it, since a save from before v2 holds no site.
+	protected static int s_iFirstReadVersion;
+
+	//------------------------------------------------------------------------------------------------
+	static int FirstReadVersion()
+	{
+		return s_iFirstReadVersion;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! 2 (#5677 split): the "site" value, the running break's site (cell or compound).
 	override int Version()
 	{
-		return 1;
+		return 2;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -561,6 +579,8 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 
 		array<ref LF_PrisonBreakPrisonerRow> prisoners = LF_PrisonBreakEvent.ExportPrisoners();
 		array<string> walkedOut = LF_PrisonBreakEvent.ExportWalkedOut();
+		// "" when no break runs; the site of the running one otherwise.
+		string site = LF_PrisonBreakCompound.Site();
 #ifdef LF_E2E_HOST_STOP
 		// wt e2e pass 1: the SHUTDOWN save carries a running break for the reload boot to resume. It
 		// lives only in that save, so no later test of pass 1 (many reload every section) meets it.
@@ -570,6 +590,8 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 			rows.Insert(s_E2ESeed);
 			if (s_aE2ESeedPrisoners)
 				prisoners = s_aE2ESeedPrisoners;
+
+			site = s_sE2ESeedSite;
 		}
 #endif
 		array<ref LF_PrisonBreakBarRow> bars = LF_PrisonBreakEvent.ExportBars(now);
@@ -593,7 +615,8 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 			doorOpen = LF_PrisonBreak.HoldsDoor();
 
 		context.WriteValue("doorOpen", doorOpen);
-		LF_Debug.Log("Persistence", string.Format("saved %1 prison break(s), %2 prisoner(s), %3 bar(s)", rows.Count(), prisoners.Count(), bars.Count()));
+		context.WriteValue("site", site);
+		LF_Debug.Log("Persistence", string.Format("saved %1 prison break(s) at '%2', %3 prisoner(s), %4 bar(s)", rows.Count(), site, prisoners.Count(), bars.Count()));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -618,11 +641,22 @@ class LF_PrisonBreakEventSavePayload : LF_SavePayload
 		// Absent in an older save: the door is treated as shut (never opened for free).
 		bool doorOpen = false;
 		context.ReadValue("doorOpen", doorOpen);
+		if (s_iFirstReadVersion == 0)
+			s_iFirstReadVersion = savedVersion;
+
+		// v2 (#5677 split): the break's site. A v1 save never ran a break at the compound it knew of:
+		// its break resumes at the cell.
+		string site = LF_PrisonBreakCompound.SITE_CELL;
+		if (savedVersion >= 2 && !context.ReadValue("site", site))
+		{
+			LF_Debug.Warn(LF_PrisonBreakEvent.FEATURE, "prison break event v2 has no site; a saved break resumes at the cell");
+			site = LF_PrisonBreakCompound.SITE_CELL;
+		}
 
 		int now = LF_PrisonBreakEvent.Now();
 		int applied = LF_PrisonBreakEvent.ApplyBars(bars, now);
 		if (!rows.IsEmpty())
-			LF_PrisonBreakEvent.ResumeSaved(rows.Get(0), prisoners, now, walkedOut, doorOpen);
+			LF_PrisonBreakEvent.ResumeSaved(rows.Get(0), prisoners, now, walkedOut, doorOpen, site);
 
 		LF_Debug.Info("Persistence", string.Format("prison break event: %1 saved break(s), %2 bar(s) restored", rows.Count(), applied));
 		return true;

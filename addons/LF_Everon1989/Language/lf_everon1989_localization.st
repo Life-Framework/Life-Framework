@@ -6534,6 +6534,16 @@ StringTable {
      Target_en_us "Airfield pull-off"
      Comment "Prison break extraction point name (#5326, BB-11): the gravel pull-off outside the airfield fence, north of Saint-Philippe."
     }
+    CustomStringTableItem "{5A1189690EF6EEA8}" {
+     Id "LF-PrisonBreakPoint_compound-south"
+     Target_en_us "Correctional Center shore track"
+     Comment "Compound break getaway point name (#5677): the dirt shore track south of the Correctional Center main gate."
+    }
+    CustomStringTableItem "{5A1189690EF6EEA7}" {
+     Id "LF-PrisonBreakPoint_compound-west"
+     Target_en_us "Correctional Center west road"
+     Comment "Compound break getaway point name (#5677): the road edge west of the Correctional Center wall, past the west gate."
+    }
     CustomStringTableItem "{5A1189690EF6EEA2}" {
      Id "LF-PrisonBreakPoint_crabapple-ramp"
      Target_en_us "Crabapple Bay boat ramp"
@@ -7778,6 +7788,16 @@ StringTable {
      Id "LF-Sign_CoalmansBrowMine_What"
      Target_en_us "Iron in the hillside, a furnace to smelt the nuggets and the miners' desk. Sell the bars at the iron counter in the dock wholesale warehouse."
      Comment "Sign card for the Coalman's Brow mine plate, What section."
+    }
+    CustomStringTableItem "{CA358E4BDF89919B}" {
+     Id "LF-Sign_Commissary_Title"
+     Target_en_us "COMMISSARY"
+     Comment "Pole plate at the prison work hall's commissary hatch (#5939). Printed on the sign and shown in the prompt as Read: COMMISSARY."
+    }
+    CustomStringTableItem "{178BB66A5A81B640}" {
+     Id "LF-Sign_Commissary_What"
+     Target_en_us "The inmate commissary. Spend work tokens at the hatch for coffee and cigarettes."
+     Comment "Sign card for the prison commissary plate, What section (#5939)."
     }
     CustomStringTableItem "{155AD337C15BEB65}" {
      Id "LF-Sign_ConvoyDrop_How"

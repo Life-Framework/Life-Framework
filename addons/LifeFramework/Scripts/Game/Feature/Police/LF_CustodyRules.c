@@ -79,6 +79,15 @@ class LF_CustodyRules
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return True when a signed van run may end at the gate: still pending, time left. The log was
+	//! signed while CanTransfer held; the drive (about 6.5 minutes on Everon) may take the clock under
+	//! CELL_MAX_SECONDS and must not throw the run away at the gate (#5676).
+	static bool CanCompleteRun(LF_ECustodyTier tier, int remainingSeconds)
+	{
+		return tier == LF_ECustodyTier.TRANSFER_PENDING && remainingSeconds > 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return The Correctional Center term for `remainingSeconds` left at the transfer.
 	static int PrisonSeconds(int remainingSeconds)
 	{

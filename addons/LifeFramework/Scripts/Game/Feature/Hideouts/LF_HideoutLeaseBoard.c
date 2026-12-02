@@ -47,6 +47,7 @@ class LF_HideoutLeaseBoard
 {
 	static const string FEATURE = "HideoutLeaseBoard";
 	static const string TITLE = "#LF-HideoutLease_Title";
+	static const string KEY_AT_CAP = "#LF-HideoutLease_AtCap";
 	static const float TOAST_SECONDS = 6.0;	// lf-fixed: toast display time, not a balance knob
 	static const int CONFIRM_SECONDS = 10;	// lf-fixed: how long a "Give up the lease" ask waits for the second press
 
@@ -78,7 +79,11 @@ class LF_HideoutLeaseBoard
 			if (org)
 				cost = LF_HideoutRent.LeaseCost(org.GetId());
 
-			LF_Utils.NotifyEntity(user, "#LF-HideoutLease_LeaseRefused", TITLE, TOAST_SECONDS, cost.ToString());
+			if (org && LF_Hideout.AtBaseLeaseCap(org.GetId(), hideoutId))
+				LF_Utils.NotifyEntity(user, KEY_AT_CAP, TITLE, TOAST_SECONDS, LF_Hideout.MAX_BASE_LEASES.ToString());
+			else
+				LF_Utils.NotifyEntity(user, "#LF-HideoutLease_LeaseRefused", TITLE, TOAST_SECONDS, cost.ToString());
+
 			return false;
 		}
 

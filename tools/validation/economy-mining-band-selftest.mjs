@@ -3,6 +3,7 @@
 // shift, the Cadet's: #4178), iron near the design's $520 an hour, stone by truck on the high-tier rung near $656 (#4826, the truck is the climb), and flag only the foot haul of stone,
 // which stays unviable on purpose (a 280 minute walk for 10 limestone).
 // inputs: tools/lib/economy-mining.mjs, tools/economy/mining-assumptions.json, addons/LF_Everon1989/Configs/Market/LF_Market_Everon1989.conf, addons/LF_Everon1989/Configs/Market/LF_BuyerDemand_Everon1989.conf, addons/LifeFramework/Configs/Resources/ResourceChains.conf, tools/validation/economy-mining-band-selftest.mjs
+// red-proof (2026-12-02, stone on foot intended): with the `intended` line removed from the stone-foot row this printed "FAIL stone-foot lost its `intended` reason" and "FAIL the stone-foot flag does not say it is intended"; with it, OK.
 // red-proof (#4869): with the ladder's bandProblems made to return [] the three bandProblems cases print FAIL; with the real check it prints OK.
 // red-proof: on the #3240 rows (iron premium $26, copper wholesale 50 / 25 and premium $62, coal 3 / 2) this printed
 // "FAIL iron by pickup ..." for iron $675/h and copper $667/h (1.3x and 1.4x, too rich) and "FAIL coal feeder" for $159/h
@@ -10,7 +11,7 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildReport } from "../lib/economy.mjs";
-import { bandProblems } from "../lib/economy-mining.mjs";
+import { bandProblems, miningFlags, renderMining } from "../lib/economy-mining.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const fails = [];
@@ -18,6 +19,7 @@ const rep = buildReport(root, {});
 const loops = rep.mining?.loops ?? [];
 const by = (id) => loops.find((l) => l.id === id);
 const want = { "iron-pickup": 520, "stone-truck": 656 };
+const stoneTruckBelowHigh = () => !(by("stone-truck")?.steady >= 600);
 
 if (rep.error || loops.length === 0) fails.push(`FAIL no mining loops in the report (${rep.error ?? rep.mining?.problems?.join("; ")})`);
 for (const id of ["iron-pickup", "stone-truck", "coal-feeder"]) {
@@ -31,6 +33,21 @@ for (const [id, target] of Object.entries(want)) {
 }
 const flagged = loops.filter((l) => l.flagged).map((l) => l.id);
 if (flagged.join() !== "stone-foot") fails.push(`FAIL only stone-foot may stay below the rung (got ${flagged.join() || "none"})`);
+// The one flag is a decision, not a find (2026-12-02, playtest round 5 raised it again): stone on foot carries the row's
+// `intended` reason, the line and the flag say so, and the reason still holds (the truck is on the high rung, the walk
+// stays under the Cadet shift). A chain below the rung with no reason is NOT labelled intended.
+const foot = by("stone-foot");
+if (!foot?.intended) fails.push("FAIL stone-foot lost its `intended` reason in tools/economy/mining-assumptions.json: the flag would read as a bug");
+const footFlag = rep.flags.find((f) => f.id === "mining:stone-foot");
+if (!footFlag?.intended || !/INTENDED, not a bug/.test(footFlag.text)) fails.push(`FAIL the stone-foot flag does not say it is intended (got ${footFlag?.text})`);
+if (!renderMining(rep.mining).some((l) => l.includes("LOOP stone on foot") && l.includes("INTENDED, not a bug"))) fails.push("FAIL the stone-on-foot line does not say INTENDED");
+if (stoneTruckBelowHigh()) fails.push(`FAIL the intended reason is stale: stone by truck must stay on the high rung (>= $600/h), got $${by("stone-truck")?.steady}/h`);
+if (foot && !foot.flagged) fails.push(`FAIL stone on foot ($${foot.steady}/h) no longer sits under the Cadet shift: drop its \`intended\` reason or retune it`);
+{
+  const planted = { ...(foot ?? {}), intended: "", flagged: true, id: "planted", label: "planted", ratios: foot?.ratios ?? [], floor: 350, steady: 12 };
+  const f = miningFlags({ loops: [planted] })[0];
+  if (!f || f.intended || /INTENDED/.test(f.text)) fails.push(`FAIL a below-rung chain with no reason must flag as a plain bug (got ${f?.text})`);
+}
 if (by("copper-car")) fails.push("FAIL the island has no copper rock (#5069): the report must carry no copper chain");
 const iron = by("iron-pickup"), stone = by("stone-truck");
 if (iron && stone && !(stone.steady > iron.steady)) fails.push("FAIL the chains must differ: stone by truck (the truck rung, #4826) pays most");
