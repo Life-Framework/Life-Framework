@@ -2,7 +2,7 @@ GenericEntity : "{8594DC1E8A135607}Prefabs/Processor/ItemProcessor_Base.et" {
  ID "5B7376A7C355CB78"
  components {
   MeshObject "{598F21A867C4015C}" {
-   Object "{5071BCB7F29A6C14}Assets/Structures/Houses/Shed/Shed_03/Shed_03.xob"
+   Object "{25BB054DFF490303}Assets/Props/Jank/Smokehouse.xob"
   }
   ActionsManagerComponent "{598F21A8710B89C1}" {
    ActionContexts {
