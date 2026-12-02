@@ -36,6 +36,7 @@
     },
     "pub": {
       "building": "b01",
+      "kit": "chotain-pub",
       "score": 0.704,
       "why": [
         "type house, 527 m2 with 12 doors and a known front entrance: the largest, most central building with a walkable ground floor",
