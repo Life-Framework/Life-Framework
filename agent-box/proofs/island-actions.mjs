@@ -35,6 +35,8 @@ export function areaOf(place) {
 
 // A row offered only in a state: a cuffed suspect, a job, a sentence, an owned car. `aim none` there means "no state", not a hidden row.
 const STATE = [
+  // The motor-pool board's four Take rows show only to an on-duty officer (LF_PoliceCarPoolDrawAction.CanBeShownScript, #6343).
+  [/police_cars_board/i, "needs on-duty police"],
   [/booking|bail/i, "needs a cuffed suspect"],
   [/labour/i, "needs a job state"],
   [/jail_|prison|cell/i, "needs a prisoner state"],
