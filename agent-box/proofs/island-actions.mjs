@@ -43,6 +43,10 @@ const STATE = [
   // LF_MedicFleetPool.CanBeShownScript); the shortage notice hangs, and reads, only while the clinic is short (LF_ShortageNotice.Hangs).
   [/hospital_bed|medic_fleet_board/i, "needs medic duty"],
   [/shortage_notice/i, "only while the clinic is short"],
+  // #6376: the two Montignac tanks are vanilla FuelTank_01 props; the only context they carry is the vanilla hatch point 7.6 m up the
+  // tank (resolveChain: offset 0 7.58 -2.21, r 1.75), which no standing player can aim at. They host no Life Framework row; the
+  // depot's own row is `Fit_montignac_depot_depot_load` (LF_FuelDepot).
+  [/^Fit_montignac_depot_tank_/i, "vanilla tank prop: its only context is the hatch 7.6 m up, no mod row"],
 ];
 
 
