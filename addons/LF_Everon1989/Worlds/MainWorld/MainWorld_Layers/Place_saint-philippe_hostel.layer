@@ -48,7 +48,7 @@ GenericEntity Fit_saint_philippe_hostel_hostel_kit_decor_13 : "{8F05D427252644F8
  angleY -20
 }
 GenericEntity Fit_saint_philippe_hostel_hostel_kit_decor_22 : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
- coords 4479.953 12.456 10761.121
+ coords 4479.953 12.442 10761.121
  angleY -100
 }
 GenericEntity Fit_saint_philippe_hostel_hostel_kit_decor_23 : "{9ABAFFCBC76D824B}Prefabs/Props/Civilian/NoticeBoardCork_01.et" {
