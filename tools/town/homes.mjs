@@ -92,6 +92,15 @@ export function loadDoors(root, place) {
   return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).doors ?? [] : [];
 }
 
+// The warning a place with no door probe gets (#6154): its signs were seated with no door test, so the run says so, loudly, and how to fix it.
+export function noProbeWarning(place) {
+  return [
+    "!!! WARN  NO DOOR PROBE !!!",
+    `!!! tools/town/probes/doors-${place}.json does not exist, so no For sale sign was checked against a door's swing or walk-up.`,
+    `!!! Run \`tools\\cli town doorprobe ${place}\` (it reads the dump this run's audit wrote), then \`tools\\cli town homes ${place}\` again, and commit the probe.`,
+  ];
+}
+
 // Pure: the homes of a purpose file: a row with purpose "a", a houseId and a known tier.
 export function homeRows(purpose) {
   return (purpose.buildings ?? []).filter((r) => r.purpose === "a" && r.houseId && TIERS[r.tier]);
@@ -224,6 +233,8 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
   const readGame = await gameReader();
 
   const doors = loadDoors(root, place);
+  const noProbe = doors.length === 0;
+  if (noProbe) for (const l of noProbeWarning(place)) console.log(l);
   const done = [];
   const refused = [];
   let layerText = "";
@@ -275,7 +286,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
   const homesFile = join(outRoot, "docs", "everon", "places", place, "homes.json");
   const shown = (f) => relative(outRoot, f).replaceAll("\\", "/");
   if (flags.dry) {
-    console.log(`SUMMARY town-homes dry ${place}: ${done.length} of ${rows.length} home(s); would write ${shown(layerFile)}, ${shown(confFile)}, ${shown(homesFile)}`);
+    console.log(`SUMMARY town-homes dry ${place}: ${done.length} of ${rows.length} home(s); would write ${shown(layerFile)}, ${shown(confFile)}, ${shown(homesFile)}${noProbe ? "; WARN NO DOOR PROBE" : ""}`);
     return refused.length ? 1 : 0;
   }
   for (const f of [layerFile, confFile, homesFile]) mkdirSync(dirname(f), { recursive: true });
@@ -298,7 +309,8 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
       ok = false;
     }
   }
-  console.log(`SUMMARY town-homes ${ok ? "ok" : "fail"} ${place}: ${done.length} of ${rows.length} home(s), ${shown(layerFile)}, ${shown(confFile)}${steps.length ? `; ${steps.join(", ")}` : "; audit skipped"}`);
+  console.log(`SUMMARY town-homes ${ok ? "ok" : "fail"} ${place}: ${done.length} of ${rows.length} home(s), ${shown(layerFile)}, ${shown(confFile)}${steps.length ? `; ${steps.join(", ")}` : "; audit skipped"}${noProbe ? "; WARN NO DOOR PROBE (signs not checked against doors)" : ""}`);
+  if (noProbe) for (const l of noProbeWarning(place)) console.log(l);
   return ok ? 0 : 1;
 }
 
