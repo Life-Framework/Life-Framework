@@ -1,6 +1,6 @@
 // red-proof: 2026-11-18 `tools\cli test --no-build --only LF_Test_MiningReagentItems` before the prefabs existed: `coal lump prefab loads` and the other two failed (GUIDs not in the resource database). `--red` keeps RedProof() from spawning anything, so every check fails.
 //! mining/reagent-items (#3230): the coal lump, limestone block and acid carboy of the mining chains load,
-//! spawn with a vanilla mesh, carry localization keys for name and description, and weigh what the design
+//! spawn with their mesh (the coal and acid ones vanilla; limestone the shared RawMinerals model of #6310), carry localization keys for name and description, and weigh what the design
 //! says: coal is a light reagent, limestone is heavy (about 10 fill a backpack, so stone needs a truck) and
 //! the acid carboy is a full two-handed load.
 [LF_TestInfo(LF_TestTier.WORLD)]
@@ -20,7 +20,7 @@ class LF_Test_MiningReagentItems : LF_Test
 	override void Run(LF_TestContext ctx)
 	{
 		float coal = CheckItem(ctx, COAL, "the coal lump", "LF-Item_CoalLump", "Assets/Clutter/Coal/", 0.3, 2.0);
-		float limestone = CheckItem(ctx, LIMESTONE, "the limestone block", "LF-Item_Limestone", "Assets/Props/Debris/", 2.5, 6.0);
+		float limestone = CheckItem(ctx, LIMESTONE, "the limestone block", "LF-Item_Limestone", "Assets/Resources/Crafting/Minerals/RawMinerals.xob", 2.5, 6.0);
 		float acid = CheckItem(ctx, ACID, "the acid carboy", "LF-Item_AcidCarboy", "Assets/Items/Fuel/Jerrycan_01/Jerrycan_01.xob", 5.0, 20.0);
 
 		ctx.True(limestone > coal * 2, string.Format("a limestone block (%1 kg) is much heavier than a coal lump (%2 kg)", limestone, coal));
@@ -55,7 +55,7 @@ class LF_Test_MiningReagentItems : LF_Test
 		if (mesh)
 		{
 			string xob = mesh.GetResourceName();
-			ctx.True(xob.Contains(meshPart), label + " uses the vanilla mesh " + meshPart + " (" + xob + ")");
+			ctx.True(xob.Contains(meshPart), label + " uses the mesh " + meshPart + " (" + xob + ")");
 		}
 
 		float weight = 0;

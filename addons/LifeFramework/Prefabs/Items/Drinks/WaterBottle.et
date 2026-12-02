@@ -11,6 +11,11 @@ GenericEntity : "{693D54F74C95B3D6}Prefabs/Items/Drinks/Drink_Base.et" {
      HandAdditiveRotation 50 0 -90
      HandAdditiveTranslation 0.12 0.02 0
     }
+    CustomAttributes {
+     PreviewRenderAttributes "{187D57A8EE0E947C}" {
+      CameraDistanceToItem 0.27
+     }
+    }
    }
   }
   MeshObject "{5A4ACD10B8DA304F}" {
