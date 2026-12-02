@@ -15,6 +15,8 @@ import { openKit, selftestKit } from "./_island-kit.mjs";
 //            tick off the seated pilot's helicopter, the pilot license those gates grant, the trainer sent back.
 //   stand-in a session cannot fly: `heli hover` holds the helicopter at a point (re-set every 100 ms) and `heli fly`
 //            sets it at a height or on the ground, like `truckcheck` sets the lent truck: a teleport, not a flight.
+//            The town and hangar legs hold every climb with `heli hover` (climbWords): an engine-off airframe set
+//            once in the air falls and crashes before the next step (#5954).
 // The town pad legs need the two Saint-Philippe landing pads (WW-16); with none placed they print SKIP, not PASS.
 const DESK = process.env.FLIGHT_DESK ?? "Fit_airfield_desk_airfield_school_flight_desk";
 const HANGAR = process.env.HANGAR_PAD ?? "Fit_airfield_apron_airfield_apron_hangar_pad";
@@ -53,8 +55,31 @@ export function countLog(log, feature, phrase) {
   return String(log).split("\n").filter((l) => l.includes(`[LFDebug:${feature}]`) && l.includes(phrase)).length;
 }
 
+// The helicopter on a transit leg is HELD at CLIMB_M, never set there once: an engine-off airframe set 40 m up at rest
+// free-falls in about 3 s, and the harness answers a step 2 to 4 s apart, so a one-off `heli fly ... 40` crashed it
+// into the town and downed the pilot (#5954). The hold outlasts any gap between steps; the next `heli hover` replaces
+// it (LF_HeliHover.Start stops the old hold first), so the set-down is a short hover on the skids, never `heli fly`
+// (which would be pulled back up by a hold still running).
+export const CLIMB_M = 40;
+export const CLIMB_HOLD_MS = 30000;
+export const SETDOWN_HOLD_MS = 600;
+
+// Pure: the `heli` words that hold the helicopter CLIMB_M over x,z until the next hover replaces the hold.
+export function climbWords(x, z) {
+  return ["hover", String(x), String(z), String(CLIMB_M), String(CLIMB_HOLD_MS)];
+}
+
+// Pure: the `heli` words that set it down on the skids at x,z (replacing any climb hold), then let go.
+export function setDownWords(x, z) {
+  return ["hover", String(x), String(z), "0", String(SETDOWN_HOLD_MS)];
+}
+
 export function selftest() {
   const f = selftestKit();
+  const climb = climbWords(10, 20);
+  if (climb[0] !== "hover" || Number(climb[3]) !== CLIMB_M || Number(climb[4]) < 10000) f.push("a climb is a long hover hold, not a one-off fly (#5954)");
+  const down = setDownWords(10, 20);
+  if (down[0] !== "hover" || Number(down[3]) >= 1 || Number(down[4]) > 1000) f.push("a set-down is a short hover on the skids that replaces the climb hold");
   if (!flag("town=1 nearpad=0 allowed=0", "town")) f.push("town=1 reads true");
   if (flag("town=1 nearpad=0 allowed=0", "nearpad")) f.push("nearpad=0 reads false");
   if (!flag("town=true nearpad=false allowed=false", "town")) f.push("town=true reads true");
@@ -85,6 +110,8 @@ async function run(args) {
   const k = await openKit("first-flight", { arriveFirst: phase === "fly" });
   const { on, wait, step, state, shot, serverLog } = k;
   const heli = (...words) => on({ verb: "heli", words }, 15000);
+  const climb = (x, z) => heli(...climbWords(x, z));
+  const setDown = (x, z) => heli(...setDownWords(x, z));
   const worth = () => Number(state().cash || 0) + Number(state().bank || 0);
   const logSince = (mark) => serverLog().slice(mark);
   // A helicopter just handed out on the pad takes a few seconds to stand there: ask again (as enterWhenThere in drive-proof does).
@@ -228,9 +255,9 @@ async function run(args) {
     console.log(`SKIP  5 the town landing legs: no landing pad stands in a town zone (pads found: ${JSON.stringify(pads)}); the two Saint-Philippe pads (WW-16) are not in this build`);
   } else {
     mark = serverLog().length;
-    heli("fly", String(offPad[0]), String(offPad[1]), "40");
+    climb(offPad[0], offPad[1]);
     wait(1800);
-    heli("fly", String(offPad[0]), String(offPad[1]), "0");
+    setDown(offPad[0], offPad[1]);
     wait(2500);
     step("5 an off-pad town landing is refused", countLog(logSince(mark), "LandingRule", "refused: touchdown") >= 1, `${offPad}`);
     // The hold lives in the get-out ROWS (modded SCR_GetOutAction and SCR_JumpOutAction), so the proof asks the rows
@@ -240,24 +267,24 @@ async function run(args) {
     const stuck = kv(heli("exitrow").detail);
     step("5b nobody gets out after the refused landing (every get-out row refuses)", Number(stuck.exitrows) >= 1 && stuck.refused === stuck.exitrows && stuck.mayexit === "0", JSON.stringify(stuck));
     mark = serverLog().length;
-    heli("fly", String(offPad[0]), String(offPad[1]), "40");
+    climb(offPad[0], offPad[1]);
     wait(1800);
-    heli("fly", String(townPad[0]), String(townPad[1]), "40");
+    climb(townPad[0], townPad[1]);
     wait(1800);
-    heli("fly", String(townPad[0]), String(townPad[1]), "0");
+    setDown(townPad[0], townPad[1]);
     wait(2500);
     step("6 the pad landing is allowed and frees the helicopter", countLog(logSince(mark), "LandingRule", "released: helicopter landed at") >= 1 && countLog(logSince(mark), "LandingRule", "refused: touchdown") === 0, `pad ${townPad}`);
     const freed = kv(heli("exitrow").detail);
     step("6b on the pad the pilot's get-out rows let them out again (other seats' rows stay out of reach)", Number(freed.exitrows) >= 1 && Number(freed.refused) < Number(freed.exitrows) && freed.mayexit === "1", JSON.stringify(freed));
     shot("first_flight_town_pad");
-    heli("fly", String(townPad[0]), String(townPad[1]), "40");
+    climb(townPad[0], townPad[1]);
     wait(1800);
   }
 
   // 7 back to the hangar pad (outside every town), set down, get out and put it away.
-  heli("fly", String(hx), String(hz), "40");
+  climb(hx, hz);
   wait(1800);
-  heli("fly", String(hx), String(hz), "0");
+  setDown(hx, hz);
   wait(2500);
   const gone = on({ verb: "vehicle", words: ["exit"] }, 15000);
   step("7 back at the hangar the pilot gets out", gone.status === "ok", `${gone.status} ${gone.detail}`);
