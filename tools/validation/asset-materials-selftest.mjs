@@ -43,8 +43,18 @@ export async function main() {
   if (existsSync(exe)) {
     const dir = scratchDir("lf-materials-selftest-");
     const job = join(dir, "plan.json");
-    const height = resolveMaterials(spec("spike-strip"));
-    height.regions = [{ class: "spike_steel", above_height_m: 0.05 }];
+    // A height-region plan of its own (the spike strip's old Meshy spec carried this one; since #6263 the
+    // strip is our own Blender model with its maps baked, so the spec no longer holds classes).
+    const height = resolveMaterials({
+      materials: {
+        default: "rubber",
+        regions: [{ class: "spike_steel", above_height_m: 0.05 }],
+        classes: {
+          rubber: { base_lum: [0.035, 0.105], rough: [0.9, 0.9], metal: [0, 0] },
+          spike_steel: { base_lum: [0.12, 0.57], rough: [0.42, 0.42], metal: [0.85, 0.85] },
+        },
+      },
+    });
     writeFileSync(job, JSON.stringify({ default: resolveMaterials({}), height }));
     const res = spawnSync(exe, ["--background", "--factory-startup", "--python-exit-code", "3", "--python", join(ROOT, "tools", "assets", "pipeline", "blender", "materials_selftest.py"), "--", job],
       { encoding: "utf8", timeout: 120000, windowsHide: true });
