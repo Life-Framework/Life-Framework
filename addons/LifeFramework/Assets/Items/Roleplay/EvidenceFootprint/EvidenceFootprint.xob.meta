@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{4FF1A809590FC19D}Assets/Items/Roleplay/EvidenceFootprint/EvidenceFootprint.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{55026DE278183C5E}" {
+     SourceMaterial "EF_Card"
+     AssignedMaterial "{5473C338FB349A90}Assets/Items/Roleplay/EvidenceFootprint/Data/EF_Card.emat"
+    }
+    MaterialAssignClass "{BB61A893DA9AFA26}" {
+     SourceMaterial "EF_Mud"
+     AssignedMaterial "{EEAEE158C11E7C1F}Assets/Items/Roleplay/EvidenceFootprint/Data/EF_Mud.emat"
+    }
+   }
+   MeshParams {
+    MeshParam EvidenceFootprint {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_EvidenceFootprint_01 {
+     LayerPreset "ItemFireView"
+     SurfaceProperties {
+      "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_EvidenceFootprint_02 {
+     LayerPreset "ItemFireView"
+     SurfaceProperties {
+      "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{242BE0ED721E51BA}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.9 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{E8216C15DD3B32DF}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{93FC7CF2AB9C89C4}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{818413E4D856E3EB}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{5E3D7555503DD80F}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}
