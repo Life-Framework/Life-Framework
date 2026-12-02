@@ -1,0 +1,525 @@
+GenericEntity Home_montignac_sp_b03 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b03"
+  }
+ }
+ coords 4803.9 163.5 7121.9
+}
+GenericEntity HomeSign_montignac_sp_b03 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b03"
+  }
+ }
+ coords 4799.913 163.53 7117.144
+ angleY -119
+}
+GenericEntity Home_montignac_sp_b04 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b04"
+  }
+ }
+ coords 4733.4 161.3 7114.9
+}
+GenericEntity HomeSign_montignac_sp_b04 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b04"
+  }
+ }
+ coords 4732.735 161.33 7103.325
+ angleY 158
+}
+GenericEntity Home_montignac_sp_b14 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b14"
+  }
+ }
+ coords 4778.5 166.8 7030.8
+}
+GenericEntity HomeSign_montignac_sp_b14 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b14"
+  }
+ }
+ coords 4787.536 166.83 7035.404
+ angleY 63
+}
+GenericEntity Home_montignac_sp_b25 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b25"
+  }
+ }
+ coords 4749.3 163.9 7022.3
+}
+GenericEntity HomeSign_montignac_sp_b25 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b25"
+  }
+ }
+ coords 4746.266 163.93 7015.531
+ angleY 170
+}
+GenericEntity Home_montignac_sp_b26 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b26"
+  }
+ }
+ coords 4723.2 160.2 7152
+}
+GenericEntity HomeSign_montignac_sp_b26 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b26"
+  }
+ }
+ coords 4726.256 160.23 7163.183
+ angleY -10
+}
+GenericEntity Home_montignac_sp_b36 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b36"
+  }
+ }
+ coords 4783.25 162 7183.09
+}
+GenericEntity HomeSign_montignac_sp_b36 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b36"
+  }
+ }
+ coords 4780.681 162.03 7187.726
+ angleY -29
+}
+GenericEntity Home_montignac_sp_b39 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b39"
+  }
+ }
+ coords 4730.2 162.8 7017.6
+}
+GenericEntity HomeSign_montignac_sp_b39 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b39"
+  }
+ }
+ coords 4731.061 162.83 7012.721
+ angleY 170
+}
+GenericEntity Home_montignac_sp_b43 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b43"
+  }
+ }
+ coords 4850.43 170.2 7038.45
+}
+GenericEntity HomeSign_montignac_sp_b43 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b43"
+  }
+ }
+ coords 4838.464 170.23 7034.675
+ angleY -131
+}
+GenericEntity Home_montignac_sp_b46 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b46"
+  }
+ }
+ coords 4738.2 160.8 7185.8
+}
+GenericEntity HomeSign_montignac_sp_b46 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b46"
+  }
+ }
+ coords 4743.65 160.83 7193.543
+ angleY 20
+}
+GenericEntity Home_montignac_sp_b48 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b48"
+  }
+ }
+ coords 4867.8 170.2 7053.9
+}
+GenericEntity HomeSign_montignac_sp_b48 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b48"
+  }
+ }
+ coords 4875.336 170.23 7060.685
+ angleY 48
+}
+GenericEntity Home_montignac_sp_b49 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b49"
+  }
+ }
+ coords 4700.6 159.9 7022.3
+}
+GenericEntity HomeSign_montignac_sp_b49 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b49"
+  }
+ }
+ coords 4695.646 159.93 7022.214
+ angleY -91
+}
+GenericEntity Home_montignac_sp_b52 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b52"
+  }
+ }
+ coords 4885.8 169.9 7070.8
+}
+GenericEntity HomeSign_montignac_sp_b52 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b52"
+  }
+ }
+ coords 4891.927 169.93 7059.181
+ angleY 137
+}
+GenericEntity Home_montignac_sp_b53 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b53"
+  }
+ }
+ coords 4675.3 160.3 7023
+}
+GenericEntity HomeSign_montignac_sp_b53 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b53"
+  }
+ }
+ coords 4674.594 160.33 7033.116
+ angleY -4
+}
+GenericEntity Home_montignac_sp_b57 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b57"
+  }
+ }
+ coords 4862.1 171.1 6999.6
+}
+GenericEntity HomeSign_montignac_sp_b57 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b57"
+  }
+ }
+ coords 4850.749 171.13 6997.244
+ angleY -127
+}
+GenericEntity Home_montignac_sp_b58 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b58"
+  }
+ }
+ coords 4677 160.4 7003.8
+}
+GenericEntity HomeSign_montignac_sp_b58 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b58"
+  }
+ }
+ coords 4681.772 160.43 7004.133
+ angleY 86
+}
+GenericEntity Home_montignac_sp_b59 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b59"
+  }
+ }
+ coords 4877 171.1 7011.8
+}
+GenericEntity HomeSign_montignac_sp_b59 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b59"
+  }
+ }
+ coords 4880.844 171.13 7021.542
+ angleY 47
+}
+GenericEntity Home_montignac_sp_b62 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b62"
+  }
+ }
+ coords 4834.1 170.4 6970.8
+}
+GenericEntity HomeSign_montignac_sp_b62 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b62"
+  }
+ }
+ coords 4845.105 170.43 6971.392
+ angleY 55
+}
+GenericEntity Home_montignac_sp_b65 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b65"
+  }
+ }
+ coords 4799.7 169.7 6953.8
+}
+GenericEntity HomeSign_montignac_sp_b65 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b65"
+  }
+ }
+ coords 4797.904 169.73 6959.673
+ angleY -17
+}
+GenericEntity Home_montignac_sp_b68 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b68"
+  }
+ }
+ coords 4785.74 167.6 6947.53
+}
+GenericEntity HomeSign_montignac_sp_b68 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b68"
+  }
+ }
+ coords 4783.405 167.63 6955.165
+ angleY -17
+}
+GenericEntity Home_montignac_sp_b70 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b70"
+  }
+ }
+ coords 4759.1 165.8 6945.7
+}
+GenericEntity HomeSign_montignac_sp_b70 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b70"
+  }
+ }
+ coords 4759.1 165.83 6951.841
+ angleY 0
+}
+GenericEntity Home_montignac_sp_b71 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b71"
+  }
+ }
+ coords 4693.69 161.5 6963.52
+}
+GenericEntity HomeSign_montignac_sp_b71 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b71"
+  }
+ }
+ coords 4692.246 161.53 6976.879
+ angleY -28
+}
+GenericEntity Home_montignac_sp_b77 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b77"
+  }
+ }
+ coords 4918.8 171.9 7028.2
+}
+GenericEntity HomeSign_montignac_sp_b77 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b77"
+  }
+ }
+ coords 4919.489 171.93 7021.626
+ angleY -135
+}
+GenericEntity Home_montignac_sp_b102 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b102"
+  }
+ }
+ coords 4816.9 168.4 6916.8
+}
+GenericEntity HomeSign_montignac_sp_b102 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b102"
+  }
+ }
+ coords 4816.529 168.43 6905.786
+ angleY 150
+}
+GenericEntity Home_montignac_sp_b111 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b111"
+  }
+ }
+ coords 4796.8 168.2 6905.6
+}
+GenericEntity HomeSign_montignac_sp_b111 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b111"
+  }
+ }
+ coords 4785.208 168.23 6905.862
+ angleY -114
+}
+GenericEntity Home_montignac_sp_b125 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "montignac.home.sp-b125"
+  }
+ }
+ coords 4777.9 167.8 6898.2
+}
+GenericEntity HomeSign_montignac_sp_b125 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "montignac.home.sp-b125"
+  }
+ }
+ coords 4766.399 167.83 6899.671
+ angleY -108
+}
