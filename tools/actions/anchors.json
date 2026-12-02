@@ -28,5 +28,6 @@
   "Prefabs/Placeables/Furniture/Furniture_Crate_Placed.et": { "anchor": "center" },
   "Prefabs/Placeables/Furniture/Furniture_Fridge_Placed.et": { "anchor": "center" },
   "Prefabs/Placeables/Furniture/Furniture_KitchenUnit_Placed.et": { "anchor": "center" },
-  "Prefabs/Placeables/Furniture/Furniture_Stool_Placed.et": { "anchor": "center" }
+  "Prefabs/Placeables/Furniture/Furniture_Stool_Placed.et": { "anchor": "center" },
+  "addons/LF_Everon1989/Prefabs/Items/Story/LF_AnniversaryLetter.et": { "anchor": "center", "radius": 0.6 }
 }
