@@ -95,7 +95,6 @@ class LF_Test_VehicleActionContexts : LF_Test
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//------------------------------------------------------------------------------------------------
 	protected static string ContextNames(array<UserActionContext> contexts)
 	{
 		string names;

@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------------------------
-//! Harness verb `tipcar [name] [radius]` (#6409): the server names the nearest vehicle within radius
+//! Harness verb `tipcar [name] [radius]` (#6409): the server names the nearest unnamed vehicle within radius
 //! metres (default 10) of the caller `HarnessCar`, so `ctxs HarnessCar` finds a bought car that has no
 //! layer name, and without `name` also rolls it (empty) onto its roof, so a proof can aim at it and
 //! press the real "Push it back over" row (LF_VehicleUnflipAction) instead of calling the action. A
@@ -23,6 +23,11 @@ class LF_TipCarHarness
 	protected static bool Collect(IEntity entity)
 	{
 		if (!Vehicle.Cast(entity))
+			return true;
+
+		// A vehicle a layer or feature named keeps its name: features look such cars up by it.
+		string name = entity.GetName();
+		if (!name.IsEmpty() && name != NAME)
 			return true;
 
 		float d = vector.Distance(entity.GetOrigin(), s_vFrom);
@@ -60,6 +65,11 @@ class LF_TipCarHarness
 			LF_Debug.Error(FEATURE, string.Format("tipcar refused: no vehicle within %1 m", radius));
 			return "error no_vehicle";
 		}
+
+		// One HarnessCar at a time: the one named before gives the name up.
+		IEntity named = GetGame().GetWorld().FindEntityByName(NAME);
+		if (named && named != car)
+			named.SetName(string.Empty);
 
 		car.SetName(NAME);
 		string prefab = LF_Utils.GetPrefabName(car);
