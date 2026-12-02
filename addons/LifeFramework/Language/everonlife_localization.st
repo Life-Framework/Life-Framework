@@ -15099,8 +15099,8 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{7C1CE1BF9B26CB5A}" {
      Id "LF-PlayerMenuFile_TimeServed"
-     Target_en_us "Time served at the Correctional Center"
-     Comment "Personal file My file tab: label of the total cell time across your booking records."
+     Target_en_us "Time served"
+     Comment "Personal file My file tab: label of the total cell time across your booking records. Short on purpose: a third-width card cut the long form mid-word (#6367)."
     }
     CustomStringTableItem "{07917679DCD5AE5D}" {
      Id "LF-PlayerMenuFile_TimeServedMinutes"

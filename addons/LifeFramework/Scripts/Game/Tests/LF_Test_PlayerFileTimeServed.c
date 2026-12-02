@@ -1,4 +1,4 @@
-// red-proof: observed 2026-12-01 `tools/cli test --no-build --only LF_Test_PlayerFileTimeServed` on the unfixed tab: compile error (LF_PlayerMenuFileTab.TimeServedSeconds does not exist) -> red; green once the line is built. `--red` hook below drops the seeded bookings so the served total and its line fail.
+// red-proof (#6367 label fit): `--red` reads the old 38-character label and fails "the time-served label fits its card"; the shipped label is 11. Earlier proof: observed 2026-12-01 `tools/cli test --no-build --only LF_Test_PlayerFileTimeServed` on the unfixed tab: compile error (LF_PlayerMenuFileTab.TimeServedSeconds does not exist) -> red; green once the line is built. `--red` hook below drops the seeded bookings so the served total and its line fail.
 //! The F2 My file tab's time-served line (#5739): an account with two cell sentences (7 min and 3 min) and one
 //! fine paid at the desk shows "10 min" served at the Correctional Center, the paid fine adding nothing; an
 //! account with only a paid fine, and one with no booking at all, show "none"; another account's cell time
@@ -12,6 +12,7 @@ class LF_Test_PlayerFileTimeServed : LF_Test
 	protected static const string CLEAN = "timeserved-test-clean";
 	protected static const int TODAY = 40000;
 	protected static const string CODE = "#LF-Offence_UnpaidFine";
+	protected static const int LABEL_MAX_CHARS = 20; // lf-fixed: a text-fit measure of the Bookings card, not a gameplay tunable
 
 	//------------------------------------------------------------------------------------------------
 	override string GetName()
@@ -84,6 +85,13 @@ class LF_Test_PlayerFileTimeServed : LF_Test
 			return;
 
 		ctx.EqualStr("#LF-PlayerMenuFile_TimeServed", line.GetText(), "the line's label");
+
+		// #6367: the label read "Time served at the Correctional Center" (38 characters) and the third-width Bookings card
+		// cut it mid-word. A short label stays whole; `--red` reads the old text.
+		string label = LF_Terms.Text(line.GetText());
+		if (RedProof())
+			label = "Time served at the Correctional Center";
+		ctx.True(label.Length() <= LABEL_MAX_CHARS, "the time-served label fits its card (" + label.Length().ToString() + " characters)");
 		ctx.EqualStr(LF_Terms.Text("#LF-PlayerMenuFile_TimeServedMinutes", "10"), line.GetStatus(), "the line reads 10 min");
 	}
 
