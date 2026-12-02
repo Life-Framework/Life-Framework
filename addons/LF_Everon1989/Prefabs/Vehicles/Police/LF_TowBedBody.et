@@ -1,0 +1,46 @@
+GenericEntity : "{528AF1EBFC2E21F9}Assets/Vehicles/TowBed/LF_TowBed.et" {
+ ID "6B9E2D41A07C35F8"
+ components {
+  BaseLightManagerComponent "{6B9E2D41A07C3601}" {
+   LightsEnabled 1
+   LightSlots {
+    SCR_LightSlot "{6B9E2D41A07C3602}" : "{88DADCB91DCE5E4A}Prefabs/Vehicles/Core/Lights/Light_Rear.conf" {
+     LightPositionInfo EntitySlotInfo "{51E1774683E31D16}" {
+      Offset -0.88 1.08 -3.76
+      Angles 0 180 0
+     }
+    }
+    SCR_LightSlot "{6B9E2D41A07C3603}" : "{88DADCB91DCE5E4A}Prefabs/Vehicles/Core/Lights/Light_Rear.conf" {
+     LightPositionInfo EntitySlotInfo "{51E1774683E31D16}" {
+      Offset 0.88 1.08 -3.76
+      Angles 0 180 0
+     }
+    }
+    SCR_LightSlot "{6B9E2D41A07C3604}" : "{3F796555FD10152A}Prefabs/Vehicles/Core/Lights/Light_Brake.conf" {
+     LightPositionInfo EntitySlotInfo "{51E177468DA2D7F8}" {
+      Offset -0.88 1.08 -3.76
+      Angles 0 180 0
+     }
+    }
+    SCR_LightSlot "{6B9E2D41A07C3605}" : "{3F796555FD10152A}Prefabs/Vehicles/Core/Lights/Light_Brake.conf" {
+     LightPositionInfo EntitySlotInfo "{51E177468DA2D7F8}" {
+      Offset 0.88 1.08 -3.76
+      Angles 0 180 0
+     }
+    }
+    SCR_LightSlot "{6B9E2D41A07C3606}" : "{2F2322478D3C2660}Prefabs/Vehicles/Core/Lights/Light_HazardLeft.conf" {
+     LightPositionInfo EntitySlotInfo "{51E177468DA2D7F8}" {
+      Offset -0.95 1.0 -3.76
+      Angles 0 180 0
+     }
+    }
+    SCR_LightSlot "{6B9E2D41A07C3607}" : "{40762EC709F75183}Prefabs/Vehicles/Core/Lights/Light_HazardRight.conf" {
+     LightPositionInfo EntitySlotInfo "{51E177468DA2D7F8}" {
+      Offset 0.95 1.0 -3.76
+      Angles 0 180 0
+     }
+    }
+   }
+  }
+ }
+}
