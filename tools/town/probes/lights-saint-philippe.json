@@ -376,6 +376,11 @@
    "y": 16.16,
    "ty": 16.16,
    "on": "Eden"
+  },
+  "Lamp_front_atm_fuel": {
+   "y": 18.82,
+   "ty": 18.65,
+   "on": "FuelStation_E_01_platform"
   }
  },
  "rejected": [

@@ -33,6 +33,15 @@ GenericEntity : "{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.
      ItemVolume 150
      RestingUP Forward
     }
+    CustomAttributes {
+     PreviewRenderAttributes "{52D493152DA704BA}" {
+      CameraPreset Front
+      CameraOrbitAngles -30 30 0
+      CameraDistanceToItem 2
+      FOV 10
+      CameraOffset 0 0 0
+     }
+    }
    }
   }
   MeshObject "{5A30BAE7673C63D1}" {
