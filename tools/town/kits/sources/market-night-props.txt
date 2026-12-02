@@ -1,0 +1,2 @@
+Vanilla prop the market stall lamp rows add (island polish, #6040). GUID resolved from the game's own prefab index, listed because the kit check wants every vanilla GUID in a source file.
+{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et

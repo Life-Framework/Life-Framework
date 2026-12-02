@@ -108,3 +108,39 @@ GenericEntity Fit_saint_philippe_orchard_orchard_bucket : "{BCE07A58672955B9}Pre
  coords 4611.919 18.966 10772.676
  angleY 21
 }
+GenericEntity Fit_saint_philippe_orchard_orchard_lamp_barrel_sign : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4616.017 19.171 10771.098
+ angleY 31
+}
+GameEntity Fit_saint_philippe_orchard_orchard_lamp_sign : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4616.017 20.261 10771.098
+ angleY -9
+}
+GenericEntity Fit_saint_philippe_orchard_orchard_glow_sign : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4616.017 20.541 10771.098
+ angleY -9
+}
+GenericEntity Fit_saint_philippe_orchard_orchard_lamp_barrel_juicer : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4611.737 18.957 10774.47
+ angleY 141
+}
+GameEntity Fit_saint_philippe_orchard_orchard_lamp_juicer : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4611.737 20.047 10774.47
+ angleY -9
+}
+GenericEntity Fit_saint_philippe_orchard_orchard_glow_juicer : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4611.737 20.327 10774.47
+ angleY -9
+}
+GenericEntity Fit_saint_philippe_orchard_orchard_sacks : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
+ coords 4606.793 18.729 10773.079
+ angleY 16
+}
+GenericEntity Fit_saint_philippe_orchard_orchard_wheelbarrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords 4618.035 19.252 10780.732
+ angleY 61
+}
+GenericEntity Fit_saint_philippe_orchard_orchard_bench : "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et" {
+ coords 4620.364 19.292 10769.862
+ angleY 81
+}
