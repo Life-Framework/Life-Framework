@@ -10,12 +10,12 @@ FrameWidgetClass "{2D84A6B1C93E5F70}" {
     Anchor 0.5 0 0.5 0
     PositionX -150
     OffsetLeft -150
-    PositionY 96
-    OffsetTop 96
+    PositionY 108
+    OffsetTop 108
     SizeX 300
     OffsetRight -150
     SizeY 76
-    OffsetBottom -172
+    OffsetBottom -184
    }
    {
     ImageWidgetClass "{7E19B4C6D0A52F38}" {

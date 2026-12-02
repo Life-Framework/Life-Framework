@@ -147,6 +147,22 @@ async function runUiSweep(args) {
     wait(700);
   };
 
+  // `hud` (#6297): the always-on HUD (cash and bank corner, survival bars, the "Next:" line, the waypoint marker) as the
+  // player walks the square, by day and at 22:00, then the level cards below. Pictures `sweep_<phase>_hud_*`.
+  if (only.includes("hud")) {
+    for (const [name, hour] of [["hud_day", 12], ["hud_night", 22]]) {
+      c({ verb: "time", hour }, 15000);
+      wait(4000);
+      const text = readScreen();
+      const problems = lintParts(parseUiText(text));
+      shot(name);
+      record.push({ id: name, kind: "screen", text, problems });
+      console.log(`SCREEN ${name}: ${problems.length} problem(s)`);
+      for (const p of problems) console.log(`   LINT ${p.problem}: ${p.part} "${p.text}"`);
+    }
+    c({ verb: "time", hour: 12 }, 15000);
+  }
+
   // Phase screens that are not a world site: F2, F3, level cards, credits, welcome guide pages.
   const screens = [];
   if (!only || only.startsWith("!") || only.includes("f2")) {
@@ -188,7 +204,7 @@ async function runUiSweep(args) {
 
   if (phase === "rich") {
     for (const [job, lvl] of [["MINER", 2], ["MINER", 3], ["MINER", 6], ["LUMBER", 2], ["DELIVERY", 4]]) {
-      if (only && !only.startsWith("!") && !only.includes("level")) break;
+      if (only && !only.startsWith("!") && !only.includes("level") && !only.includes("hud")) break;
       c({ verb: "levelset", words: [job, String(lvl)] });
       wait(700);
       const text = readScreen();

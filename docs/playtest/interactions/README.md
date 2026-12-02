@@ -106,6 +106,10 @@ Also re-run once: `police-jail` 16 PASS, 1 FAIL (rank board), 46 SKIP (the range
 1 FAIL (wholesale fascia: no spot within reach of the plate); `transport` 29 PASS, 2 FAIL (airfield school desk and chair,
 #6355: 76 of 80 spots around them are blocked, so the proof cannot say yet).
 
+Shops sweep (2026-12-02, #6339): the attended fuel till `Fit_saint_philippe_fuel_till` is `SKIP`. Its only row,
+`LF_RobAction`, is `m_bDialogueOnly` and its `CanBeShownScript` is false: the till is robbed through the clerk's Talk row
+with a weapon drawn, so `aim none` at the till is the design, not a hidden row.
+
 ## Adding a row to the skip list
 
 A row that only works in a state goes in `STATE` with the reason. A row that works but looks broken to the proof (an
