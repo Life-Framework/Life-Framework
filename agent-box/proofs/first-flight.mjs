@@ -107,7 +107,7 @@ async function run(args) {
   }
   const pi = args.indexOf("--phase");
   const phase = pi >= 0 ? args[pi + 1] : "fly";
-  const k = await openKit("first-flight", { arriveFirst: phase === "fly" });
+  const k = await openKit("first-flight", { arriveFirst: phase === "fly" || phase === "store" });
   const { on, wait, step, state, shot, serverLog } = k;
   const heli = (...words) => on({ verb: "heli", words }, 15000);
   const climb = (x, z) => heli(...climbWords(x, z));
@@ -141,6 +141,29 @@ async function run(args) {
     const seat = sitDown();
     step("11 the owner sits in the pilot seat of the helicopter taken out", seat.status === "ok", `${seat.status} ${seat.detail}`);
     shot("first_flight_after_restart");
+    return k.finish();
+  }
+
+  if (phase === "store") {
+    // The shortest road to `back`: hour 20, the $14,000 buy, the helicopter left stored in the hangar. No license
+    // sheet, no flying and no pad leg (the pad leg is `--phase fly`), so a restart can follow at once.
+    on({ verb: "checkpoint", words: ["20"] }, 20000);
+    wait(3000);
+    const s0 = state();
+    step("s0 checkpoint 20 leaves the account the price", worth() >= PRICE, `cash=${s0.cash} bank=${s0.bank} org=${s0.org}`);
+    // The license is a stand-in here (`licence PILOT`, the dev gate); `--phase fly` earns it at the desk.
+    const lic = on({ verb: "licence", name: "PILOT" }, 15000);
+    wait(2000);
+    step("s0b the pilot license is held (dev grant)", lic.status === "ok", `${lic.status} ${lic.detail}`);
+    on({ verb: "stand", entityName: HANGAR, words: ["e3"] });
+    wait(2500);
+    const before = worth();
+    const buy = heli("buy");
+    wait(2500);
+    step("s1 the hangar sells the UH-1H for $14,000", /buy done/.test(String(buy.detail)) && before - worth() === PRICE, `${buy.detail}; account ${before} -> ${worth()}`);
+    const stored = kv(heli("list").detail);
+    step("s2 it is stored in the hangar, nothing in the world", !!stored.stored && stored.stored !== "none" && stored.inworld === "0", JSON.stringify(stored));
+    console.log(`Now: node agent-box/session.mjs pull <dir>, then node agent-box/session.mjs restart, then first-flight --phase back (stored id ${stored.stored}).`);
     return k.finish();
   }
 
@@ -265,7 +288,7 @@ async function run(args) {
     // `use SCR_GetOutAction` answers cannot_show to a seated pilot: neither says anything about the hold.
     wait(1000);
     const stuck = kv(heli("exitrow").detail);
-    step("5b nobody gets out after the refused landing (every get-out row refuses)", Number(stuck.exitrows) >= 1 && stuck.refused === stuck.exitrows && stuck.mayexit === "0", JSON.stringify(stuck));
+    step("5b nobody gets out after the refused landing (every get-out row refuses)", Number(stuck.exitrows) >= 1 && stuck.refused === stuck.exitrows && Number(stuck.seatrows) >= 1 && stuck.mayexit === "0", JSON.stringify(stuck));
     mark = serverLog().length;
     climb(offPad[0], offPad[1]);
     wait(1800);
@@ -275,7 +298,10 @@ async function run(args) {
     wait(2500);
     step("6 the pad landing is allowed and frees the helicopter", countLog(logSince(mark), "LandingRule", "released: helicopter landed at") >= 1 && countLog(logSince(mark), "LandingRule", "refused: touchdown") === 0, `pad ${townPad}`);
     const freed = kv(heli("exitrow").detail);
-    step("6b on the pad the pilot's get-out rows let them out again (other seats' rows stay out of reach)", Number(freed.exitrows) >= 1 && Number(freed.refused) < Number(freed.exitrows) && freed.mayexit === "1", JSON.stringify(freed));
+    // 6b judges the pilot's own seat rows (seatrows/seatrefused); the other seats' rows always refuse the pilot. On a
+    // miss the detail carries what the vanilla get-out row also checks (speedsq over 17.36, agl over 3, switching):
+    // with mayexit=1 the landing rule is not what holds the pilot (#5974).
+    step("6b on the pad the pilot's get-out rows let them out again (other seats' rows stay out of reach)", Number(freed.seatrows) >= 1 && Number(freed.seatrefused) < Number(freed.seatrows) && freed.mayexit === "1", JSON.stringify(freed));
     shot("first_flight_town_pad");
     climb(townPad[0], townPad[1]);
     wait(1800);
@@ -302,7 +328,7 @@ async function run(args) {
 
 export default {
   name: "first-flight",
-  usage: "first-flight --phase fly|back [--selftest]   (on `up --mission island --profile full`; `session.mjs restart` between the phases)",
+  usage: "first-flight --phase fly|store|back [--selftest]   (on `up --mission island --profile full`; `session.mjs restart` between the phases; `store` is checkpoint 20 plus the buy, without the check flight or the pad leg)",
   // A reset clears the pockets and the owned helicopter; phase back reads what phase fly left.
   noReset: true,
   run: (ctx) => run(ctx?.args ?? []),

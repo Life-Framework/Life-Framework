@@ -2,7 +2,7 @@ Vehicle : "{E1A2101BE1A00001}Prefabs/Vehicles/Wheeled/V2101/EL_V2101_beige.et" {
  ID "AD62D828A87E0535"
  components {
   SCR_UniversalInventoryStorageComponent "{6A52F7729A7257C0}" {
-   MaxCumulativeVolume 900
+   MaxCumulativeVolume 50000
    m_fMaxWeight 49
   }
  }
