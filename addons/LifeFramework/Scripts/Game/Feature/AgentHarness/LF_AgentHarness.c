@@ -1857,7 +1857,10 @@ class LF_AgentHarness
 			vector front = target.GetOrigin() + transform[2] * SIGN_STAND_FRONT;
 			front[1] = world.GetSurfaceY(front[0], front[2]);
 			destination = front;
-			s_fStandYaw = StandYaw(side);
+			// Face the plate: the spot is in front of its own face, whichever way that faces, so the side's
+			// compass yaw only looked at it when the sign happened to face a compass point (a 123 degree
+			// plate at 1.4 m missed its 0.8 m context sphere by 0.9 m; island-actions #6380).
+			s_fStandYaw = FaceYaw(front, target.GetOrigin());
 		}
 
 		s_StandTarget = LF_NetworkUtils.GetRplId(target);
@@ -2107,6 +2110,14 @@ class LF_AgentHarness
 
 		LF_Debug.Warn(FEATURE, string.Format("stand found no clear spot around %1; using %2", origin, plain));
 		return plain;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Yaw in degrees (CameraStand's convention: 0 faces +Z, -90 faces -X) of a character at \p from
+	//! looking at \p to, ignoring height.
+	static float FaceYaw(vector from, vector to)
+	{
+		return Math.Atan2(to[0] - from[0], to[2] - from[2]) * Math.RAD2DEG;
 	}
 
 	//------------------------------------------------------------------------------------------------

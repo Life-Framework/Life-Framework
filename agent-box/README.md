@@ -218,6 +218,9 @@ the game profile). Hooks:
   that entity so a 3m action radius can succeed, 1.2 m along +X and turned to
   face it, so `press F` aims at the entity. A side token with a trailing 2 (`n2`) stands 2 m
   out instead, to prove an action with a longer reach. It does not inject movement keys.
+  A sign (an `LF_SignComponent`) is stood in front of: 1.4 m along its own face, on the ground, turned to look at it
+  whichever way it faces (until 2026-12-02 the turn was the side's compass yaw, so a plate not facing a compass point
+  read `aim none` on all four sides, #6380).
   The spot is snapped to the floor and checked clear of other characters and props;
   when the side is taken (a second player at the same target) or blocked, `stand` steps
   around the target, then out in wider rings, and logs `stand spot beside ... using ...`.
