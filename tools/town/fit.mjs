@@ -673,7 +673,9 @@ export async function planFitSeated(opts, ctx = {}) {
   for (const e of plan.ents.rowEnts) if (byId.has(e.id)) e.coords = byId.get(e.id).coords;
   const skip = new Set(seat.skipped.map((r) => r.id));
   plan.ents.rowEnts = plan.ents.rowEnts.filter((e) => !skip.has(e.id));
-  for (const r of seat.skipped) plan.warnings.push(`row ${r.id} ${r.skip}`);
+  // A row left out of the layer is a missing sign, door or prop on the island, silently (the gun store had no street sign for
+  // weeks, #6413): the fit refuses, and the kit row gets a building-space offset instead.
+  for (const r of seat.skipped) (r.hostCarries ? plan.warnings : plan.errors).push(`row ${r.id} ${r.skip}`);
   for (const r of seat.furniture) plan.warnings.push(`row ${r.id} ${r.furniture}`);
   plan.claim.rows = plan.ents.rowEnts.length;
   renderFramed(plan, ctx, new Set(seat.rows.filter((r) => r.overGround).map((r) => r.id)));
@@ -777,8 +779,11 @@ function checkReport(plan, { root, place, slotId, layerFile, terrain = null }) {
     return Math.hypot(...r.to.map((v, i) => v - was[i])) > 0.02;
   }).length;
   const clips = plan.seat.clips.length;
-  console.log(`SUMMARY town-fit check ${clips ? "fail" : "ok"} ${place}.${slotId}: ${plan.seat.rows.length} row(s), ${moved} to correct, ${clips} clip(s)${onDisk ? "" : " (no layer on disk)"}; nothing written`);
-  return clips ? 1 : 0;
+  const dropped = (plan.seat.skipped ?? []).filter((r) => !r.hostCarries);
+  for (const r of dropped) console.log(`REFUSE  row ${r.id} ${r.skip}`);
+  const bad = clips + dropped.length;
+  console.log(`SUMMARY town-fit check ${bad ? "fail" : "ok"} ${place}.${slotId}: ${plan.seat.rows.length} row(s), ${moved} to correct, ${clips} clip(s), ${dropped.length} row(s) left out of the layer${onDisk ? "" : " (no layer on disk)"}; nothing written`);
+  return bad ? 1 : 0;
 }
 
 export async function main(args, { root = ROOT, run, shell: ctxShell = null } = {}) {

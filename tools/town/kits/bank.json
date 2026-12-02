@@ -66,6 +66,7 @@
     },
     {
       "id": "ladder-office-e-01-317-b",
+      "hostCarries": true,
       "prefab": "{C6D39474528BDB97}Prefabs/Structures/BuildingParts/Ladders/Ladder_Office_E_01_317_B.et",
       "role": "interactable",
       "verb": "against wall",
@@ -98,6 +99,7 @@
     },
     {
       "id": "ladder-metal-900-b",
+      "hostCarries": true,
       "prefab": "{CCBFEA66D534BC9C}Prefabs/Structures/BuildingParts/Ladders/Ladder_Metal_900_B.et",
       "role": "interactable",
       "verb": "against wall",
