@@ -51,12 +51,12 @@ Vehicle : "{A2E23CB8DDCFE82E}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transpor
     }
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
-      "default"
+      "Unflipper"
      }
     }
     LF_RepairKitAction "{3332A1C0E5D70011}" {
      ParentContextList {
-      "default"
+      "hood_repair"
      }
     }
     LF_VehicleLockAction "{A4320BE1A0000006}" {
