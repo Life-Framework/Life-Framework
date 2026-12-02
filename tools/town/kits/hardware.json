@@ -307,6 +307,23 @@
       "floor": "f0"
     },
     {
+      "id": "hardware-door-glow",
+      "name": "Hardware_Door_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        2.6,
+        6.9
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
       "id": "hardware-shelf-3",
       "name": "Hardware_Shelf_3",
       "prefab": "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et",
