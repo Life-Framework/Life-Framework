@@ -9,6 +9,7 @@ GenericEntity {
   ActionsManagerComponent "{A7D41E0C3B985203}" {
    ActionContexts {
     UserActionContext "{A7D41E0C3B985204}" {
+     ContextName "default"
      Position PointInfo "{A7D41E0C3B985205}" {
       Offset 0 1.35 0.45
      }
