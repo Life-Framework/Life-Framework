@@ -86,7 +86,7 @@ GenericEntity Fit_saint_philippe_butcher_butcher_rack_1_leg_31 : "{0D111763BAACC
  angleY -10
 }
 GenericEntity Fit_saint_philippe_butcher_butcher_chiller_meat_1 : "{0D111763BAACCF48}Prefabs/Props/Commercial/LF_ButcherLegDisplay.et" {
- coords 4476.966 12.725 10775.959
+ coords 4476.966 12.706 10775.959
  angleY -10
 }
 GenericEntity Fit_saint_philippe_butcher_butcher_chiller_meat_2 : "{F1E319DF62725A34}Prefabs/Props/Commercial/LF_ButcherMeatDisplay.et" {
@@ -94,7 +94,7 @@ GenericEntity Fit_saint_philippe_butcher_butcher_chiller_meat_2 : "{F1E319DF6272
  angleY -80
 }
 GenericEntity Fit_saint_philippe_butcher_butcher_chiller_meat_3 : "{0D111763BAACCF48}Prefabs/Props/Commercial/LF_ButcherLegDisplay.et" {
- coords 4478.069 12.725 10776.154
+ coords 4478.069 12.706 10776.154
  angleY -10
 }
 GenericEntity Fit_saint_philippe_butcher_butcher_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
