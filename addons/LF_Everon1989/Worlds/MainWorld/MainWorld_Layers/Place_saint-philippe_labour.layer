@@ -26,11 +26,11 @@ GenericEntity Fit_saint_philippe_labour_labour_sign : "{9182BD264965878C}Prefabs
  angleY -8
 }
 GenericEntity Fit_saint_philippe_labour_labour_chair_1 : "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et" {
- coords 4417.003 12.75 10646.627
+ coords 4417.003 12.73 10646.627
  angleY -98
 }
 GenericEntity Fit_saint_philippe_labour_labour_chair_2 : "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et" {
- coords 4416.864 12.75 10647.618
+ coords 4416.864 12.74 10647.618
  angleY -98
 }
 GenericEntity Fit_saint_philippe_labour_labour_clock : "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et" {
