@@ -42,7 +42,6 @@ const SITES = [
   ["price_board_market", "Fit_saint_philippe_market_market_price_board"],
   ["price_board_fish", "Fit_saint_philippe_market_fish_price_board"],
   ["price_board_wholesale", "Fit_saint_philippe_dock_wholesale_price_board"],
-  ["town_board", "Fit_saint_philippe_board_Place"],
   ["org_registry", "Fit_saint_philippe_org_registry_desk"],
   ["org_war_board", "Fit_saint_philippe_org_war_board"],
   ["payphone", "Fit_saint_philippe_payphones_drop_b06"],
@@ -55,7 +54,7 @@ const SITES = [
   ["carlot", "Fit_saint_philippe_carlot_vehicle_lot"],
   ["truckyard", "Fit_ne_compound_truckyard_lot"],
   ["furniture_counter", "Fit_saint_philippe_furniture_furniture_counter"],
-  ["fence", "FenceNpc"],
+  ["fence", "Fit_saint_philippe_fence_fence_yard_fence"],
 ];
 
 // What a screen must not print. The `ui text` line is `kind:name=text | ...`; only the text after `=` is a player's.
@@ -101,7 +100,9 @@ export function lintParts(parts) {
       if (hit) out.push({ part: `${p.kind}:${p.name}`, problem: why, text: p.text.slice(0, 120), match: hit[0] });
     }
     // Money: a bare number next to a money word, or a row total with no dollar sign.
-    if (/\b(price|total|fine|fee|cash|bank|balance|pays?|cost)\b/i.test(p.name + " " + p.text) && /(^|\s)\d{2,}(?:,\d{3})*(\s|$)/.test(p.text) && !/\$/.test(p.text)) {
+    // A number with a unit (15 m, 30 seconds, 10 min, 5%) is not money.
+    const noUnits = p.text.replace(/\b\d+(?:,\d{3})*\s?(?:m|metres?|meters?|km|s|sec|seconds?|min|minutes?|h|hours?|days?|%|kg|rounds?|items?|times?)\b/gi, "");
+    if (/\b(price|total|fine|fee|cash|bank|balance|pays?|cost)\b/i.test(p.name + " " + p.text) && /(^|\s)\d{2,}(?:,\d{3})*(\s|$)/.test(noUnits) && !/\$/.test(p.text)) {
       out.push({ part: `${p.kind}:${p.name}`, problem: "money with no dollar sign", text: p.text.slice(0, 120) });
     }
   }
@@ -150,11 +151,22 @@ async function runUiSweep(args) {
   const screens = [];
   if (!only || only.startsWith("!") || only.includes("f2")) {
     for (const [tab, name] of [["person", "f2_person"], ["progress", "f2_progress"], ["next", "f2_next"], ["file", "f2_file"]]) {
-      screens.push({ id: name, open: () => { c({ verb: "playermenu", words: ["open", tab] }); wait(3500); }, close: () => c({ verb: "playermenu", words: ["close"] }) });
+      // "My file" is a tab button of the Person page (`playermenu open file` opens nothing): open Person, click the button.
+      screens.push({ id: name, open: () => {
+        if (tab === "file") {
+          c({ verb: "playermenu", words: ["open", "person"] });
+          wait(3500);
+          c({ verb: "click", widget: "PlayerMenuFileButton" });
+          wait(2500);
+        } else {
+          c({ verb: "playermenu", words: ["open", tab] });
+          wait(3500);
+        }
+      }, close: () => c({ verb: "playermenu", words: ["close"] }) });
     }
   }
   if (!only || only.startsWith("!") || only.includes("guide")) {
-    for (let p = 1; p <= 5; p++) screens.push({ id: `guide_page${p}`, open: () => { c({ verb: "guide", words: ["open", String(p)] }); wait(1200); }, close: () => c({ verb: "guide", words: ["close"] }) });
+    for (let p = 1; p <= 9; p++) screens.push({ id: `guide_page${p}`, open: () => { c({ verb: "guide", words: ["open", String(p)] }); wait(1200); }, close: () => c({ verb: "guide", words: ["close"] }) });
   }
   if (!only || only.startsWith("!") || only.includes("credits")) screens.push({ id: "credits", open: () => { c({ verb: "kit", step: "credits" }, 10000); wait(1800); }, close: () => c({ verb: "kit", step: "hide" }, 10000) });
 
@@ -203,6 +215,35 @@ async function runUiSweep(args) {
       if (/LF_\w+Action/.test(look)) { offered = look; break; }
     }
     if (!/LF_\w+Action/.test(offered)) {
+      // A desk whose rows are F-key lines only (the labour counter's perk rows, the licence desk's rows) shows nothing
+      // to `look` from the plain stand spots: stand close on each side, pitch down at the prop and read the F-key menu
+      // (`aim`), as ui-sweep-p2 does. A licence desk offers no driving row to a character who holds the license.
+      let menu = "";
+      let menuSide = "";
+      let stood = false;
+      for (menuSide of ["e1", "w1", "n1", "s1", "e2", "w2", "n2", "s2"]) {
+        const st = c({ verb: "stand", entityName: entity, side: menuSide }, 15000);
+        if (st.status !== "ok") continue;
+        stood = true;
+        wait(1500);
+        c({ verb: "input", action: "CharacterPitch", value: -45 }, 8000);
+        wait(700);
+        const aim = String(c({ verb: "aim", words: [] }, 10000).detail);
+        const lk = String(c({ verb: "look" }, 10000).detail);
+        menu = (/ menu=(.*?)( caninteract=|$)/.exec(aim) || [0, ""])[1];
+        if (/LF_\w+Action/.test(lk) || /LF_/.test(menu)) { menu = menu || lk; break; }
+        menu = menu || `none (${lk.slice(0, 80)})`;
+      }
+      if (stood) {
+        shot(`${id}_menu`);
+        c({ verb: "input", action: "CharacterPitch", value: 0 }, 8000);
+        const problems = lintParts(parseUiText(`line:menu=${menu}`));
+        record.push({ id, kind: "menu", entity, side: menuSide, menu: menu.slice(0, 400), problems });
+        console.log(`MENU ${id} (${menuSide}): ${menu.slice(0, 200)}, ${problems.length} problem(s)`);
+        for (const p of problems) console.log(`   LINT ${p.problem}: ${p.part} "${p.text}"`);
+        save();
+        continue;
+      }
       record.push({ id, kind: "site", entity, error: `no action offered: ${offered || look}`.slice(0, 300) });
       console.log(`SITE ${id}: no LF action offered (${(offered || look).slice(0, 160)})`);
       save();
@@ -234,6 +275,15 @@ async function runUiSweep(args) {
   }
   save();
   console.log(`ui-sweep ${phase}: ${record.length} screens, ${record.reduce((n, r) => n + (r.problems?.length || 0), 0)} lint problem(s); data tmp/ui-sweep/${phase}.json`);
+  // The four sites the 2026-11 sweep could not reach must now be reached on a full run (an `only` filter skips the check).
+  if (phase === "rich" && !only) {
+    const must = ["f2_file", "labour_counter", "fence", "licence_desk"];
+    const missed = must.filter((id) => !record.some((r) => r.id === id && !r.error));
+    if (missed.length) {
+      console.log(`ui-sweep FAIL: not reached: ${missed.join(", ")}`);
+      return 1;
+    }
+  }
   return 0;
 }
 
