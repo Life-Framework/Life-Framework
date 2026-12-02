@@ -29,7 +29,7 @@ GenericEntity : "{F3919A62ADD6123A}Prefabs/Tools/Tool_Base.et" {
     CustomAttributes {
      PreviewRenderAttributes "{5990AD67802E3130}" {
       CameraPreset Front
-      CameraDistanceToItem 2.6
+      CameraDistanceToItem 4
       CameraOffset 0.14 0 0
       ItemRenderRotation -90 90 0
       FOV 10

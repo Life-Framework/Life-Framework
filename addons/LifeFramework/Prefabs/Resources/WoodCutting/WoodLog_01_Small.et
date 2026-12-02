@@ -7,6 +7,12 @@ GenericEntity : "{C418C6BBD8107C00}Prefabs/Items/Core/ShoulderCarryItem_Base.et"
      Name "Wooden log"
      Description "Part of a cut down tree. Too big for a pack: carry it on the shoulder or load it on a truck"
     }
+    CustomAttributes {
+     PreviewRenderAttributes "{59E4897D1350DC3B}" {
+      CameraOrbitAngles -35 30 0
+      CameraDistanceToItem 8.4
+     }
+    }
    }
   }
   LF_ShoulderCarryComponent "{DC5E49C8EB166223}" {
