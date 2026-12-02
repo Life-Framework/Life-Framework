@@ -15,3 +15,17 @@ GenericEntity Fit_meaux_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/L
  }
  coords 4530.5 14.477 9468
 }
+GenericEntity Fit_meaux_turf_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4533.5 0 9465.5
+}
+GenericEntity Fit_meaux_turf_turf_bench : "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et" {
+ coords 4535 14.547 9469.5
+ angleY -90
+}
+GenericEntity Fit_meaux_turf_turf_bin : "{5E99DD1E8377D27F}Prefabs/Props/Garbage/Bins/TrashBin_02.et" {
+ coords 4535 14.539 9471.5
+ angleY -90
+}
+GenericEntity Fit_meaux_turf_turf_board : "{8DBE697AA61EA7E3}Prefabs/Structures/Civilian/MessageBoard/MessageBoardSmall_01/MessageBoardSmall_01.et" {
+ coords 4530.5 14.5 9473.5
+}
