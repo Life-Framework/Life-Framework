@@ -1299,7 +1299,8 @@
       "class": "GenericEntity",
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": 0.015
     },
     {
       "id": "mine-lamp-ore",
@@ -1317,7 +1318,7 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0.5
+      "lift": 0.515
     },
     {
       "id": "mine-glow-ore",
@@ -1335,7 +1336,7 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0.75
+      "lift": 0.765
     },
     {
       "id": "mine-stool-sign",
@@ -1405,7 +1406,8 @@
       "class": "GenericEntity",
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": 0.03
     },
     {
       "id": "mine-lamp-shop",
@@ -1423,7 +1425,7 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0.5
+      "lift": 0.53
     },
     {
       "id": "mine-glow-shop",
@@ -1441,7 +1443,7 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0.75
+      "lift": 0.78
     }
   ]
 }
