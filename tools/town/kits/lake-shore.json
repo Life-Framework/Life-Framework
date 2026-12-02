@@ -6,7 +6,8 @@
     "file": "tools/town/kits/sources/lake-shore.layer",
     "group": "*",
     "also": [
-      "addons/LF_Everon1989/Prefabs/Props/Fishing/LF_LakeLantern.et"
+      "addons/LF_Everon1989/Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "tools/town/kits/sources/lake-shore-dressing.layer"
     ],
     "origin": "0,0,0",
     "frame": "origin-entity"
@@ -140,6 +141,66 @@
       ],
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "shore-bench-2",
+      "prefab": "{5BAA975FE04E94EF}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -0.443,
+        -0.848,
+        0.199
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    },
+    {
+      "id": "shore-bucket",
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        -0.488,
+        1.4
+      ],
+      "yaw": 40,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    },
+    {
+      "id": "shore-kindling-crate",
+      "prefab": "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2.19,
+        -0.422,
+        -1.003
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    },
+    {
+      "id": "shore-barrel",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.2,
+        -1.167,
+        -1.399
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
     }
   ]
 }

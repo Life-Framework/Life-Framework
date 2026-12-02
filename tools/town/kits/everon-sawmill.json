@@ -315,6 +315,111 @@
       "free": true,
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "shift-board-m1",
+      "prefab": "{A4E81D6C2F9B3057}Prefabs/Props/LF_ShiftBoard.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.622,
+        -0.031,
+        14.438
+      ],
+      "yaw": -139,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    },
+    {
+      "id": "whistle-morning",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        7.098,
+        1.4,
+        9.995
+      ],
+      "yaw": 41,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{8B272C3A6A0053BF}Sounds/Work/Work_ShiftWhistle.acp\"",
+            "m_fRadius": "105",
+            "m_fHourFrom": "6",
+            "m_fHourTo": "6.02",
+            "m_sGroup": "\"everon_sawmill_whistle\"",
+            "m_iPriority": "3"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "whistle-evening",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        7.886,
+        1.4,
+        10.9
+      ],
+      "yaw": 41,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{8B272C3A6A0053BF}Sounds/Work/Work_ShiftWhistle.acp\"",
+            "m_fRadius": "105",
+            "m_fHourFrom": "18",
+            "m_fHourTo": "18.02",
+            "m_sGroup": "\"everon_sawmill_whistle\"",
+            "m_iPriority": "3"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bed-shift",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.826,
+        0.8,
+        -2.96
+      ],
+      "yaw": 41,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{A21BF724F4B2550B}Sounds/Work/Work_SawmillBed.acp\"",
+            "m_fRadius": "38",
+            "m_fHourFrom": "6",
+            "m_fHourTo": "18",
+            "m_sGroup": "\"everon_sawmill_bed\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
     }
   ]
 }
