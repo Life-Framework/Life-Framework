@@ -2,8 +2,8 @@
   "schema": 1,
   "template": "village",
   "place": "laruns",
-  "status": "proposed",
-  "note": "Card #5687 (TU-10, turf chapter #5645): a proposal holding the village template's required slots (hall, board) and the `turf` slot the 0.5.0 pole needs; the other slots are not mapped because nothing fits them in 0.5.0. Approval is a reviewed PR holding only this file (label town-mapping). `tools\\cli town map laruns --check --template village` passes.",
+  "status": "approved",
+  "note": "Card #5687 (TU-10, turf chapter #5645) proposed the village template's required slots (hall, board) and the `turf` slot the 0.5.0 pole needs. Approved by card #6219 (island polish #6021): the hall (b04) and board (b01) stay, and the street-life and parked-cars drops are added so the village reads as lived-in. Pub (b02 is a real pub, left to the purpose card #6223), shop, fuel, garage, house, depot, factory and farm-plot stay unmapped; the turf slot is the tool's proposal. A reviewed PR holding only this file (label town-mapping). `tools\\cli town map laruns --check --template village` passes.",
   "dossier": {
     "schema": 1,
     "generated": "2026-12-01",
@@ -48,6 +48,29 @@
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (chapel), 16.6 m from the centre; the kit sets it against the kerb"
+      ]
+    },
+    "street-life": {
+      "drops": [
+        { "place": "laruns", "building": "b05" },
+        { "place": "laruns", "building": "b06" },
+        { "place": "laruns", "building": "b11" }
+      ],
+      "why": [
+        "island polish #6021, card #6219: benches, bins, flower boxes and washing lines on the village's homes, one drop per house: b05 (50.8 m out, east of the lawn), b06 (50.9 m, north-east) and b11 (59.5 m, on the back road), all within 60 m of the survey centre, so the props read as lived-in street life",
+        "none hosts another slot (b04 holds the hall, b01 the board, p1 the turf pole), so the props never crowd the hall front, the board kerb or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        { "place": "laruns", "building": "b02" },
+        { "place": "laruns", "building": "b05" },
+        { "place": "laruns", "building": "b11" },
+        { "place": "laruns", "building": "b09" }
+      ],
+      "why": [
+        "island polish #6021, card #6219: four parked-car markers: the pub kerb (b02), the driveways of b05 and b11 and the garage b09, so the village roads are not empty",
+        "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the board kerb (b01 frontage), the turf pole's lawn or a door, which the fit card's contact check enforces"
       ]
     }
   }
