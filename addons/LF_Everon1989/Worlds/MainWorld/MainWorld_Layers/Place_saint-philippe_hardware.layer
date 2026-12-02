@@ -40,7 +40,7 @@ GenericEntity Fit_saint_philippe_hardware_hardware_shop_counter : "{70C282F48D58
  angleY -99
 }
 GenericEntity Fit_saint_philippe_hardware_hardware_miners_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
- coords 4534.692 16.458 10631.513
+ coords 4534.297 16.458 10631.45
  angleY 81
 }
 GenericEntity Fit_saint_philippe_hardware_hardware_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
@@ -73,7 +73,7 @@ GenericEntity Fit_saint_philippe_hardware_hardware_shop_till : "{4E4E1620C6B02E1
    }
   }
  }
- coords 4532.223 17.497 10631.122
+ coords 4532.025 17.497 10631.09
  angleY 81
 }
 GenericEntity Fit_saint_philippe_hardware_hardware_miners_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
@@ -106,11 +106,11 @@ GenericEntity Fit_saint_philippe_hardware_hardware_miners_till : "{4E4E1620C6B02
    }
   }
  }
- coords 4534.495 17.497 10631.482
+ coords 4534.297 17.497 10631.45
  angleY -99
 }
 LF_NpcBaseEntity Fit_saint_philippe_hardware_hardware_clerk : "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et" {
- coords 4533.408 16.452 10631.309
+ coords 4533.062 16.452 10631.255
  angleY -99
 }
 GenericEntity Fit_saint_philippe_hardware_hardware_shelf_1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
