@@ -1,4 +1,8 @@
-# Next release: 0.6.0 (draft for review)
+# Next release: 0.6.0 (dropped)
+
+> **Dropped 2026-12-02.** The maintainer ended this plan before dispatch: no new features; the focus is the whole
+> island playable and polished with what exists (`docs/roadmap/island-polish.md`). The epic #5988 and its
+> chapters and cards are closed. The text below is kept as a record and as a source for later releases.
 
 **Draft.** Written 2026-12-02 for the maintainer's review, after the 0.5.0 release candidate passed
 ([RC round](../playtest/rounds/2026-12-02-rc-050.md)). No issue is created and nothing is dispatched until the
