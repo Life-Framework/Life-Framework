@@ -1,25 +1,12 @@
 {
-  "note": "Action rows bound to no context (#6377, #6409). Left: the DebugWorld annex (frozen; W6 deletes it, its GridWorld copy is fixed), the DebugWorld street layers and the island jail and prison-gate layers, each fixed on its own town- branch. Only shrinks.",
+  "note": "Action rows bound to no context (#6377, #6409). Left: the DebugWorld annex, frozen until W6 deletes it; its GridWorld copy is fixed. Only shrinks.",
   "rows": [
-    "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison_gate.layer|Fit_prison_gate_prison_gate_compound_door|LF_BreachArmAction",
-    "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison_gate.layer|Fit_prison_gate_prison_gate_compound_door|LF_BreachRepairAction",
-    "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe_jail.layer|Fit_saint_philippe_jail_jail_cell_door|LF_BreachArmAction",
-    "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe_jail.layer|Fit_saint_philippe_jail_jail_cell_door|LF_BreachRepairAction",
-    "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe_jail.layer|Fit_saint_philippe_jail_jail_outer_door|LF_BreachArmAction",
-    "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe_jail.layer|Fit_saint_philippe_jail_jail_outer_door|LF_BreachRepairAction",
     "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Annex.layer|Annex_Bank_Vault|LF_BankRobAction",
     "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Annex.layer|Annex_Bank_Vault|LF_BreachRepairAction",
     "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Annex.layer|Annex_Breach_Door|LF_BreachArmAction",
     "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Annex.layer|Annex_Breach_Door|LF_BreachRepairAction",
     "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Annex.layer|Annex_Jail_Door|LF_BreachArmAction",
     "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Annex.layer|Annex_Jail_Door|LF_BreachRepairAction",
-    "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Annex.layer|Annex_Lockpick_Door|LF_LockpickAction",
-    "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Breach.layer|Roadmap_Breach_Door|LF_BreachArmAction",
-    "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Breach.layer|Roadmap_Breach_Door|LF_BreachRepairAction",
-    "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Jail.layer|Roadmap_Jail_Door|LF_BreachArmAction",
-    "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Jail.layer|Roadmap_Jail_Door|LF_BreachRepairAction",
-    "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Jail.layer|Roadmap_Jail_OuterGate|LF_BreachArmAction",
-    "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Jail.layer|Roadmap_Jail_OuterGate|LF_BreachRepairAction",
-    "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Lockpick.layer|Roadmap_Lockpick_Door|LF_LockpickAction"
+    "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Annex.layer|Annex_Lockpick_Door|LF_LockpickAction"
   ]
 }
