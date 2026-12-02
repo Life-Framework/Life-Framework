@@ -24,17 +24,17 @@
     "footprint": {
       "source": "rows",
       "min": [
-        -64,
-        -27
+        -55.5,
+        -28.5
       ],
       "max": [
-        -53,
-        -22
+        -44,
+        -23.5
       ]
     },
     "front": null,
     "counters": [],
-    "adapt": "The northern stretch of the quay edge, beyond the harbour crane, 65 m north-west of the light tower (b01): a second fishing spot on the harbour table (the quay-fishing slot's spot is the cove table by the crane), a bench facing the water, a lantern with its night glow, nets and buoys, a crate and a barrel at the rim, and a pole plate on the apron side. Rows are rigid: shift, never stretch."
+    "adapt": "The northern stretch of the quay edge, beyond the harbour crane, 56 m north-west of the light tower (b01): a second fishing spot on the harbour table (the quay-fishing slot's spot is the cove table by the crane), a bench facing the water, a lantern with its night glow, nets and buoys, a crate and a barrel at the rim, and a pole plate on the apron side. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -45,9 +45,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -60.94,
+        -52.05,
         0,
-        -26.78
+        -28.19
       ],
       "yaw": 0,
       "config": [
@@ -74,9 +74,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -56.56,
+        -47.67,
         0,
-        -24.03
+        -25.44
       ],
       "yaw": 189,
       "wall": "free",
@@ -90,9 +90,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -63.58,
+        -54.69,
         0,
-        -24.94
+        -26.35
       ],
       "yaw": 20,
       "wall": "free",
@@ -106,9 +106,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -59.99,
+        -51.1,
         0,
-        -22.68
+        -24.09
       ],
       "yaw": 12,
       "wall": "free",
@@ -122,9 +122,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -62.13,
+        -53.24,
         0,
-        -22.13
+        -23.54
       ],
       "yaw": 0,
       "wall": "free",
@@ -138,9 +138,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -58.55,
+        -49.66,
         0,
-        -25.13
+        -26.54
       ],
       "yaw": 0,
       "wall": "free",
@@ -153,9 +153,9 @@
       "role": "light",
       "verb": "on lantern",
       "offset": [
-        -58.55,
+        -49.66,
         0,
-        -25.13
+        -26.54
       ],
       "yaw": 0,
       "class": "GenericEntity",
@@ -170,9 +170,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -53.28,
+        -44.39,
         0,
-        -22.52
+        -23.93
       ],
       "yaw": 9,
       "config": [
