@@ -72,7 +72,8 @@
       ],
       "yaw": 90,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.03
     },
     {
       "id": "bin",
@@ -121,7 +122,8 @@
       ],
       "yaw": 0,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.025
     },
     {
       "id": "drum-b",
@@ -137,7 +139,8 @@
       ],
       "yaw": 40,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.055
     },
     {
       "id": "tires",
@@ -153,7 +156,8 @@
       ],
       "yaw": 15,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.08
     }
   ]
 }
