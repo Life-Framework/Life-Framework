@@ -49,10 +49,12 @@ const STATE = [
   // LF_MedicFleetPool.CanBeShownScript); the shortage notice hangs, and reads, only while the clinic is short (LF_ShortageNotice.Hangs).
   [/hospital_bed|medic_fleet_board/i, "needs medic duty"],
   [/shortage_notice/i, "only while the clinic is short"],
-  // Police rows offered only on duty, the fuel till only in a robbery (begun through the clerk's Talk), confirmed by
-  // the police sweep, 2026-12-02.
-  [/saint_philippe_police_police_kit_(armory|case_board)$|saint_philippe_police_cars_board$/, "needs police duty"],
+  // The fuel till is offered only in a robbery, begun through the clerk's Talk (police sweep, 2026-12-02).
   [/^Fit_saint_philippe_fuel_till$/, "needs a robbery (started through the clerk's Talk)"],
+  // The station (#6342): the armory cabinet's Draw and Promote rows show only to an on-duty officer of a usable rank
+  // (LF_ArmoryDrawAction / LF_RankPromoteAction.CanBeShownScript), the case board's Pin and Unpin to on-duty police
+  // (LF_CaseBoardPinAction / LF_CaseBoardUnpinAction.CanBeShownScript). A civilian who has not clocked in sees neither.
+  [/police_kit_armory$|case_board/i, "needs on-duty police"],
   // #6376: the two Montignac tanks are vanilla FuelTank_01 props; the only context they carry is the vanilla hatch point 7.6 m up the
   // tank (resolveChain: offset 0 7.58 -2.21, r 1.75), which no standing player can aim at. They host no Life Framework row; the
   // depot's own row is `Fit_montignac_depot_depot_load` (LF_FuelDepot).
