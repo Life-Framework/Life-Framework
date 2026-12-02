@@ -298,7 +298,7 @@ GenericEntity Fit_saint_philippe_police_police_kit_law_book_lectern : "{A4C17E2B
  angleY -99
 }
 GenericEntity Fit_saint_philippe_police_police_kit_rank_board : "{6F2A9C41B7D305E8}Prefabs/Props/Police/LF_RankBoard.et" {
- coords 4546.954 19.7 10746.546
+ coords 4547.144 19.7 10745.36
  angleY -99
 }
 GenericEntity Fit_saint_philippe_police_police_kit_commendation_plaque : "{B1E4D7A290C86F35}Prefabs/Props/Police/LF_CommendationPlaque.et" {
