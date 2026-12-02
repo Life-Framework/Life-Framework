@@ -1882,7 +1882,7 @@ class LF_AgentHarness
 
 	//------------------------------------------------------------------------------------------------
 	//! Ground under (x, z), searching down from startY past characters. False when there is no floor.
-	protected static bool StandGround(IEntity self, float x, float z, float startY, out float groundY)
+	static bool StandGround(IEntity self, float x, float z, float startY, out float groundY)
 	{
 		float y = startY;
 		float floorY = startY - 12;
@@ -1908,7 +1908,7 @@ class LF_AgentHarness
 
 	//------------------------------------------------------------------------------------------------
 	//! True when a standing capsule at feet (spot) holds no other character and no prop.
-	protected static bool StandSpotClear(IEntity self, vector spot)
+	static bool StandSpotClear(IEntity self, vector spot)
 	{
 		s_StandSelf = self;
 		s_vStandCentre = spot;
