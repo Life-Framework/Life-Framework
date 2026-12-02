@@ -56,12 +56,12 @@ GenericEntity Grid_heist_run_Door : "{99D61E9EDBDF3CC8}Prefabs/Structures/Buildi
    additionalActions {
     LF_BreachArmAction "{0E2051E00CEF88DC}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
     LF_BreachRepairAction "{C3E99D255F4A0019}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
@@ -95,12 +95,12 @@ GenericEntity Grid_heist_run_Vault : "{99D61E9EDBDF3CC8}Prefabs/Structures/Build
    additionalActions {
     LF_BankRobAction "{8FEE3C4EA039B4C8}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
     LF_BreachRepairAction "{B5797EB1DFF345F3}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }

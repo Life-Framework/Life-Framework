@@ -189,7 +189,8 @@ try {
   throws(() => gen.planLivery(bad({ rows: [] }), vanilla), /at least one action/, "actions with no rows");
   throws(() => gen.planLivery(bad({ rows: [{ ...act.rows[0], name: "Run plate" }] }), vanilla), /#Key name/, "an action named in plain words");
   // The real table: every police rank car offers Run plate exactly once, from its core base prefab (#4606), in the
-  // `default` context (the door contexts are not offered from the seat, #4425). A build-appended row would be a second.
+  // `door_l01_int` context, the driver door's inside handle, which is offered from the seat. No vehicle context is named
+  // `default`, so the row once listed there was offered nowhere (#6409). A build-appended row would be a second.
   for (const v of ["S105", "S1203"]) {
     const row = table.LIVERIES.find((r) => r.vehicle === v && r.id === "Police");
     if (row?.actions?.rows.some((r) => r.cls === "LF_RunPlateAction")) fail(`the ${v} police row appends LF_RunPlateAction; its base already carries it`);
@@ -197,8 +198,8 @@ try {
   for (const rel of ["UAZ469/LF_UAZ469_Police.et", "S105/LF_S105_PoliceBase.et", "S1203/LF_S1203_PoliceBase.et"]) {
     const f = join(ROOT, "addons/LifeFramework/Prefabs/Vehicles/Wheeled", rel);
     if (!existsSync(f)) continue;
-    const m = readFileSync(f, "utf8").match(/LF_RunPlateAction "\{[0-9A-F]{16}\}" \{\n\s*ParentContextList \{\n\s*"default"\n\s*\}/g) || [];
-    if (m.length !== 1) fail(`${rel}: expected one LF_RunPlateAction row in the default context, found ${m.length}`);
+    const m = readFileSync(f, "utf8").match(/LF_RunPlateAction "\{[0-9A-F]{16}\}" \{\n\s*ParentContextList \{\n\s*"door_l01_int"\n\s*\}/g) || [];
+    if (m.length !== 1) fail(`${rel}: expected one LF_RunPlateAction row in the door_l01_int context, found ${m.length}`);
   }
 }
 
