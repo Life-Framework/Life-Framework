@@ -5,12 +5,16 @@ import { ROOT, entitySpans, isHandheld, resolveChain } from "../../tools/actions
 
 // Every placed interactable of a place, offered to a player (#6278, chapter #6025). One client on `up --mission island
 // --profile lowspec`: for each layer entity that carries a user-action context (its own or an inherited one) the client
-// stands 1 m off on all four sides (`stand`), looks level and then down (`input CharacterPitch`), and reads `aim` (the engine's
-// own pick under the crosshair: context sphere plus aim ray, the list the interact key offers). A row passes when some side and
-// pitch offers an action hosted by that entity (`selected=` or `offered=` names `@<entity>`). A row that is offered only in
+// stands beside it (`stand`, which streams it in), reads every context's world point and radius (`ctxs`), walks to a clear,
+// grounded spot within reach of that point with a line of sight to it (`reach`, several spots per context), looks straight at
+// the point (`lookat`: aim yaw and pitch) and reads `aim` (the engine's own pick under the crosshair: context sphere plus aim
+// ray, the list the interact key offers). A context off the entity's centre (a town-board card, a sign 3 m up, a tank hatch)
+// is aimed at where it is, not guessed (#6372 handoff). The old four-sides pitch sweep stays as a last resort. A row passes
+// when some context offers an action hosted by that entity (`selected=` or `offered=` names `@<entity>`); a FAIL prints the
+// player's spot, the context point and the reason. A row that is offered only in
 // a state (a cuffed suspect, a job) is marked `SKIP` and never failed. The table is by area (docs/playtest/interactions/README.md);
 // the proof prints one PASS/FAIL/SKIP line per row and a count per area.
-//   node agent-box/session.mjs island-actions --area <name>[,<name>] [--entity A,B] [--limit N] [--list] [--verbose]
+//   node agent-box/session.mjs island-actions --area <name>[,<name>] [--entity A,B] [--offset N] [--limit N] [--list] [--verbose]
 //   --list prints the discovered rows and needs no game. `--area all` is every area (hours); `--entity` names rows directly.
 // Builds on interaction-points-proof (the stand and look-down), prop-reach-proof (the pitch scan) and npc-talk-reach-proof.
 
@@ -49,6 +53,8 @@ const STATE = [
   // (LF_ArmoryDrawAction / LF_RankPromoteAction.CanBeShownScript), the case board's Pin and Unpin to on-duty police
   // (LF_CaseBoardPinAction / LF_CaseBoardUnpinAction.CanBeShownScript). A civilian who has not clocked in sees neither.
   [/police_kit_armory$|case_board/i, "needs on-duty police"],
+  // The fuel till shows only in a robbery, begun through the clerk's Talk (police sweep, 2026-12-02).
+  [/^Fit_saint_philippe_fuel_till$/, "needs a robbery (started through the clerk's Talk)"],
   // #6376: the two Montignac tanks are vanilla FuelTank_01 props; the only context they carry is the vanilla hatch point 7.6 m up the
   // tank (resolveChain: offset 0 7.58 -2.21, r 1.75), which no standing player can aim at. They host no Life Framework row; the
   // depot's own row is `Fit_montignac_depot_depot_load` (LF_FuelDepot).
@@ -67,13 +73,28 @@ const STATE = [
   [/saint_philippe_(hostel_hostel_fascia|cafe_cafe_fascia|hardware_hardware_lf_sign_fascia|supermarket_lf_sign_fascia|bank_lf_sign_fascia)$/, "sign only: the plate sits about 4 m up and is read by sight from the street"],
 ];
 
-// A prefab whose contexts the interact key's centre-screen pick cannot reach by design. LF_TownBoard has no mesh; its 12
-// card contexts are 0.12 m spheres 0.2 to 0.6 m off the board's centre line, so a reader aiming at the middle never hits
-// one (#6317). The harness has no yaw verb to aim at each card's own point.
-const PREFAB_SKIP = [
-  [/^LF_TownBoard\.et$/, "mesh-less board: 12 card spheres of 0.12 m off the centre line, needs a yaw aim at each card"],
-];
+// A prefab whose contexts the interact key cannot reach by design. Empty: the town board's 12 card spheres (#6317), once
+// skipped here, are now aimed at one by one through `ctxs` + `reach` + `lookat`.
+const PREFAB_SKIP = [];
 
+
+// How many contexts of one entity, and spots per context, the proof tries before the old sweep.
+const MAX_CONTEXTS = 8;
+const SPOTS_PER_CONTEXT = 3;
+
+// `ctxs ent=x,y,z n=2 c=Name:x,y,z:r;Other:x,y,z:r` -> [{ name, at: [x, y, z], r }]. Pure.
+export function parseContexts(detail) {
+  const m = String(detail).match(/\bc=(\S+)/);
+  if (!m || m[1] === "none") return [];
+  const out = [];
+  for (const part of m[1].split(";")) {
+    const [name, at, r] = part.split(":");
+    const xyz = String(at ?? "").split(",").map(Number);
+    if (!name || xyz.length !== 3 || xyz.some((v) => !Number.isFinite(v))) continue;
+    out.push({ name, at: xyz, r: Number(r) });
+  }
+  return out;
+}
 
 // The island's placed interactables, read from the layers: [{ place, area, entity, mesh }].
 export function discover(root = ROOT) {
@@ -114,6 +135,8 @@ async function runProof() {
     console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
     return 1;
   }
+  const offset = Number(flag("--offset", "0"));
+  if (offset > 0) rows = rows.slice(offset);
   if (limit > 0) rows = rows.slice(0, limit);
   if (process.argv.includes("--list")) {
     for (const r of rows) console.log(`${r.area}\t${r.place}\t${r.entity}${r.skip ? `\t(SKIP: ${r.skip})` : ""}`);
@@ -142,6 +165,36 @@ async function runProof() {
     const own = row.person ? { test: (aim) => /(selected|offered)=LF_(DialogueTalk|Quest|Roles)Action/.test(aim) || hosted.test(aim) } : hosted;
     const notes = [];
     let stood = 0;
+    // 1. Stand beside it (streams the entity in), then go to each context's own point.
+    const first = on({ verb: "stand", entityName: row.entity, side: "e1" }, 25000);
+    if (first.status !== "ok" && /entity_not_found/.test(String(first.detail))) return { ok: false, note: `stand ${first.detail}`, stood };
+    if (first.status === "ok") stood++;
+    wait(1200);
+    const listed = on({ verb: "ctxs", words: [row.entity] }, 15000);
+    const contexts = parseContexts(String(listed.detail));
+    if (listed.status !== "ok") notes.push(`ctxs ${String(listed.detail).slice(0, 60)}`);
+    else if (!contexts.length) notes.push("ctxs none");
+    let last = "";
+    for (const c of contexts.slice(0, MAX_CONTEXTS)) {
+      for (let n = 0; n < SPOTS_PER_CONTEXT; n++) {
+        const r = on({ verb: "reach", words: [...c.at.map((v) => v.toFixed(2)), row.entity, String(n)] }, 25000);
+        if (r.status !== "ok") { last = `${c.name}@${c.at.join(",")} r${c.r}: ${String(r.detail).slice(0, 90)}`; break; }
+        stood++;
+        const at = (String(r.detail).match(/at=([-\d.,]+)/) ?? [])[1] ?? "?";
+        wait(1500);
+        const look = on({ verb: "lookat", words: c.at.map((v) => v.toFixed(2)) }, 8000);
+        const pitch = Number((String(look.detail).match(/pitch=([-\d.]+)/) ?? [])[1] ?? 0);
+        for (const nudge of [0, -6, 6]) {
+          if (nudge) on({ verb: "input", action: "CharacterPitch", value: Math.round(pitch + nudge) }, 8000);
+          wait(500);
+          const aim = String(on({ verb: "aim", words: [] }, 10000).detail);
+          if (own.test(aim)) { on({ verb: "input", action: "CharacterPitch", value: 0 }, 8000); return { ok: true, note: `context ${c.name} from ${at} (spot ${n}${nudge ? `, pitch ${nudge > 0 ? "+" : ""}${nudge}` : ""})`, stood }; }
+          if (!nudge) last = `player ${at} context ${c.name}@${c.at.join(",")} r${c.r} ${String(look.detail).replace(/^lookat /, "")}: ${aim.replace(/ menu=.*$/, "").slice(0, 110)}`;
+        }
+      }
+    }
+    if (last) notes.push(last);
+    // 2. Last resort: the old four sides and fixed pitches at the entity's centre.
     for (const side of ["e1", "w1", "n1", "s1"]) {
       const s = on({ verb: "stand", entityName: row.entity, side }, 15000);
       if (s.status !== "ok") { notes.push(`${side}: stand ${String(s.detail).slice(0, 50)}`); if (/entity_not_found/.test(String(s.detail))) break; continue; }
@@ -183,6 +236,6 @@ async function runProof() {
 
 export default {
   name: "island-actions",
-  usage: "island-actions --area <name>[,<name>|all] [--entity A,B] [--limit N] [--list] [--verbose]   (one client on `up --mission island`)",
+  usage: "island-actions --area <name>[,<name>|all] [--entity A,B] [--offset N] [--limit N] [--list] [--verbose]   (one client on `up --mission island`)",
   run: () => runProof(),
 };
