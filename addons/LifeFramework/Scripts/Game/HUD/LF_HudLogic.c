@@ -19,6 +19,7 @@ class LF_HudLogic
 	static const float MONEY_IDLE_SECONDS = 5.0;	// lf-float: UI seconds
 	static const float MONEY_DIM_OPACITY = 0.4;
 	static const float MONEY_FULL_OPACITY = 0.95;
+	static const float MONEY_PLATE_FLOOR = 0.8;
 	//! Seconds a "+$100" delta stays before it fades.
 	static const float DELTA_SECONDS = 3.0;	// lf-float: UI seconds
 
@@ -100,6 +101,14 @@ class LF_HudLogic
 			return MONEY_FULL_OPACITY;
 
 		return MONEY_DIM_OPACITY;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The back plate behind the cash corner. The text dims after idle; the plate keeps a floor so the
+	//! dimmed text still reads on a sunlit wall (#6297 follow-up).
+	static float MoneyPlateOpacity(float textOpacity)
+	{
+		return Math.Max(textOpacity, MONEY_PLATE_FLOOR);
 	}
 
 	//------------------------------------------------------------------------------------------------
