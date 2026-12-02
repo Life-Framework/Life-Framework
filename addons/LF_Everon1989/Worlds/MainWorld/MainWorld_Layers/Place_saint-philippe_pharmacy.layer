@@ -20,19 +20,6 @@ GenericEntity Fit_saint_philippe_pharmacy_clear {
  }
  coords 4431.4 9 10841.5
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_aspirin : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4432.113 10.276 10838.019
- angleY 76
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_counter : "{E66CFB8EA2048E05}Prefabs/Props/Commercial/LF_PharmacyCounter.et" {
- components {
-  LF_ShopComponent "{837E80AF6CCDBB47}" {
-   m_sOutletId "pharmacy_counter"
-  }
- }
- coords 4431.909 9.236 10838.123
- angleY 76
-}
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
  components {
   LF_SignComponent "{6E3FF3980D87CACE}" {
@@ -45,179 +32,159 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_fascia : "{4697D9464B596C24}P
  coords 4437.821 12.25 10847.018
  angleY 76
 }
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_counter : "{E66CFB8EA2048E05}Prefabs/Props/Commercial/LF_PharmacyCounter.et" {
+ components {
+  LF_ShopComponent "{837E80AF6CCDBB47}" {
+   m_sOutletId "pharmacy_counter"
+  }
+ }
+ coords 4431.909 9.236 10838.123
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_anchor_counter {
+ coords 4430.937 9.231 10838.19
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{7C4D2E1A5B6F80A3}" {
+   m_sShopName "#LF-Shop_Name_Pharmacy"
+   m_sShopDescription "#LF-Shop_Desc_Pharmacy"
+   m_sStockId "pharmacy"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{7C4D2E1A5B6F80A4}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{7C4D2E1A5B6F80A5}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_ShopAction "{7C4D2E1A5B6F80A6}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{7C4D2E1A5B6F80A7}" {
+      Name "#LF-Shop_Open_Pharmacy"
+      Description "#LF-Shop_OpenDesc_Pharmacy"
+     }
+    }
+   }
+  }
+ }
+ coords 4431.774 10.276 10838.553
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_aspirin : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4432.113 10.276 10838.019
+ angleY 76
+}
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_gauze : "{1564801BABC5C304}Prefabs/Props/Commercial/LF_PharmDisplay_Gauze.et" {
  coords 4432.186 10.28 10837.728
  angleY 76
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b2_1 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4439.322 10.316 10838.425
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_tourniquet : "{DDF32314117FBA79}Prefabs/Props/Commercial/LF_PharmDisplay_Tourniquet.et" {
+ coords 4432.283 10.276 10838.371
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1 : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 4436.345 9.231 10836.961
+ angleY -14
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_aspirin : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4435.954 10.312 10837.081
+ angleY -14
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_gauze : "{1564801BABC5C304}Prefabs/Props/Commercial/LF_PharmDisplay_Gauze.et" {
+ coords 4435.595 10.312 10836.991
+ angleY -14
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_tourniquet : "{DDF32314117FBA79}Prefabs/Props/Commercial/LF_PharmDisplay_Tourniquet.et" {
+ coords 4435.227 10.312 10836.899
+ angleY -14
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2 : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 4434.734 9.231 10840.528
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_tourniquet : "{DDF32314117FBA79}Prefabs/Props/Commercial/LF_PharmDisplay_Tourniquet.et" {
+ coords 4434.853 9.819 10840.918
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_aspirin : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4434.764 9.819 10841.277
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_gauze : "{1564801BABC5C304}Prefabs/Props/Commercial/LF_PharmDisplay_Gauze.et" {
+ coords 4434.672 9.819 10841.646
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_b1_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4435.954 9.844 10837.081
+ angleY -14
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_b1_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4435.595 9.819 10836.991
  angleY -14
  scale 1.5
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b2_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4438.885 10.316 10838.316
- angleY -14
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b2_3 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4439.431 10.341 10837.988
- angleY -14
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4439.108 10.83 10838.372
- angleY -14
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b3_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4438.958 10.805 10838.025
- angleY -14
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b3_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4439.484 10.805 10837.775
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_b1_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4435.227 9.819 10836.899
  angleY -14
  scale 1.3
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b2_1 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4437.292 10.316 10844.198
- angleY -104
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b2_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4437.401 10.316 10843.762
- angleY -104
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b2_3 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4437.729 10.341 10844.307
- angleY -104
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4437.345 10.83 10843.985
- angleY -104
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b3_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4437.692 10.805 10843.834
- angleY -104
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b3_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4437.942 10.805 10844.36
- angleY -104
- scale 1.3
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b1_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4429.329 9.847 10838.398
- angleY 76
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b1_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4429.381 9.822 10838.19
- angleY 76
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b1_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4429.434 9.822 10837.976
- angleY 76
- scale 1.3
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b1_4 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4429.487 9.822 10837.762
- angleY 76
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b2_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4429.329 10.344 10838.398
- angleY 76
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b2_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4429.381 10.319 10838.19
- angleY 76
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b2_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4429.413 10.319 10838.061
- angleY 76
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b2_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4429.466 10.319 10837.846
- angleY 76
- scale 1.3
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4429.329 10.833 10838.398
- angleY 76
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b3_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4429.381 10.808 10838.19
- angleY 76
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b3_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4429.434 10.808 10837.976
- angleY 76
- scale 1.3
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b3_4 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4429.487 10.808 10837.762
- angleY 76
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b1_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4430.098 9.847 10835.489
- angleY -14
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b1_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4430.306 9.822 10835.541
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_b3_1 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4435.954 10.805 10837.081
  angleY -14
  scale 1.5
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b1_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4430.435 9.822 10835.573
- angleY -14
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b1_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4430.649 9.822 10835.627
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_b3_2 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4435.595 10.805 10836.991
  angleY -14
  scale 1.3
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b2_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4430.098 10.344 10835.489
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_b3_3 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4435.227 10.83 10836.899
  angleY -14
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b2_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4430.306 10.319 10835.541
- angleY -14
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b2_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4430.52 10.319 10835.595
- angleY -14
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_b2_1 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4434.853 10.312 10840.918
+ angleY 76
  scale 1.3
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b2_4 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4430.734 10.319 10835.648
- angleY -14
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_b2_2 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4434.764 10.337 10841.277
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_b2_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4434.672 10.312 10841.646
+ angleY 76
  scale 1.5
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4430.098 10.833 10835.489
- angleY -14
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4434.853 10.83 10840.918
+ angleY 76
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b3_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4430.306 10.808 10835.541
- angleY -14
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_b3_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4434.764 10.805 10841.277
+ angleY 76
  scale 1.5
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b3_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4430.435 10.808 10835.573
- angleY -14
- scale 1.5
-}
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b3_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4430.649 10.808 10835.627
- angleY -14
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_b3_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4434.672 10.805 10841.646
+ angleY 76
  scale 1.3
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4432.465 11.95 10838.468
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4434.697 11.95 10839.024
+ angleY 76
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w1_b1_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
  coords 4435.391 9.844 10843.795
@@ -229,12 +196,12 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w1_b1_2 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w1_b1_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4435.054 9.819 10843.711
+ coords 4435.055 9.819 10843.711
  angleY 166
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w1_b1_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4434.841 9.819 10843.657
+ coords 4434.841 9.819 10843.658
  angleY 166
  scale 1.3
 }
@@ -285,12 +252,12 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w1_b3_2 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w1_b3_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4435.054 10.805 10843.711
+ coords 4435.055 10.805 10843.711
  angleY 166
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w1_b3_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4434.841 10.805 10843.657
+ coords 4434.841 10.805 10843.658
  angleY 166
  scale 1.3
 }
@@ -318,7 +285,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b1_3 : "{7E3297C6C4AB
  scale 1.3
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b1_4 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4431.709 9.819 10835.902
+ coords 4431.709 9.819 10835.903
  angleY -14
  scale 1.5
 }
@@ -328,7 +295,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b1_5 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b1_6 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4432.046 9.844 10835.986
+ coords 4432.046 9.844 10835.987
  angleY -14
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b2_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
@@ -356,7 +323,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b2_5 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b2_6 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4432.046 10.337 10835.986
+ coords 4432.046 10.337 10835.987
  angleY -14
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
@@ -374,7 +341,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b3_3 : "{7E3297C6C4AB
  scale 1.3
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b3_4 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4431.709 10.805 10835.902
+ coords 4431.709 10.805 10835.903
  angleY -14
  scale 1.5
 }
@@ -384,7 +351,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b3_5 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w2_b3_6 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4432.046 10.83 10835.986
+ coords 4432.046 10.83 10835.987
  angleY -14
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w3_b1_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
@@ -397,7 +364,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w3_b1_2 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w3_b1_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4436.465 9.819 10844.063
+ coords 4436.465 9.819 10844.064
  angleY 166
  scale 1.5
 }
@@ -425,7 +392,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w3_b2_2 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w3_b2_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4436.381 10.312 10844.042
+ coords 4436.381 10.312 10844.043
  angleY 166
  scale 1.3
 }
@@ -453,7 +420,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w3_b3_2 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w3_b3_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4436.465 10.805 10844.063
+ coords 4436.465 10.805 10844.064
  angleY 166
  scale 1.5
 }
@@ -481,7 +448,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b1_2 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b1_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4429.125 9.819 10839.412
+ coords 4429.126 9.819 10839.412
  angleY 76
  scale 1.3
 }
@@ -496,7 +463,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b1_5 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b1_6 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4429.263 9.844 10838.861
+ coords 4429.263 9.844 10838.862
  angleY 76
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b2_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
@@ -514,7 +481,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b2_3 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b2_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4429.157 10.312 10839.283
+ coords 4429.158 10.312 10839.284
  angleY 76
  scale 1.3
 }
@@ -524,7 +491,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b2_5 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b2_6 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4429.263 10.337 10838.861
+ coords 4429.263 10.337 10838.862
  angleY 76
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
@@ -537,7 +504,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b3_2 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b3_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4429.125 10.805 10839.412
+ coords 4429.126 10.805 10839.412
  angleY 76
  scale 1.3
 }
@@ -552,7 +519,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b3_5 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w4_b3_6 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4429.263 10.83 10838.861
+ coords 4429.263 10.83 10838.862
  angleY 76
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b1_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
@@ -560,7 +527,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b1_1 : "{C7234D5F2615
  angleY -14
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b1_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4437.597 9.819 10837.374
+ coords 4437.597 9.819 10837.375
  angleY -14
  scale 1.5
 }
@@ -570,17 +537,17 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b1_3 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b1_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4437.939 9.819 10837.46
+ coords 4437.94 9.819 10837.46
  angleY -14
  scale 1.3
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b1_5 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4438.154 9.819 10837.513
+ coords 4438.154 9.819 10837.514
  angleY -14
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b1_6 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4438.361 9.844 10837.565
+ coords 4438.362 9.844 10837.565
  angleY -14
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b2_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
@@ -588,12 +555,12 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b2_1 : "{C7234D5F2615
  angleY -14
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b2_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4437.597 10.312 10837.374
+ coords 4437.597 10.312 10837.375
  angleY -14
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b2_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4437.81 10.312 10837.428
+ coords 4437.811 10.312 10837.428
  angleY -14
  scale 1.3
 }
@@ -603,12 +570,12 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b2_4 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b2_5 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4438.154 10.312 10837.513
+ coords 4438.154 10.312 10837.514
  angleY -14
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b2_6 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4438.361 10.337 10837.565
+ coords 4438.362 10.337 10837.565
  angleY -14
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
@@ -616,7 +583,7 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b3_1 : "{C7234D5F2615
  angleY -14
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b3_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4437.597 10.805 10837.374
+ coords 4437.597 10.805 10837.375
  angleY -14
  scale 1.5
 }
@@ -626,102 +593,186 @@ GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b3_3 : "{A83CE7CE9B04
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b3_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
- coords 4437.939 10.805 10837.46
+ coords 4437.94 10.805 10837.46
  angleY -14
  scale 1.3
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b3_5 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4438.154 10.805 10837.513
+ coords 4438.154 10.805 10837.514
  angleY -14
  scale 1.5
 }
 GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_w5_b3_6 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
- coords 4438.361 10.83 10837.565
+ coords 4438.362 10.83 10837.565
  angleY -14
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4432.465 11.95 10838.468
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b1_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4429.329 9.847 10838.398
  angleY 76
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4434.697 11.95 10839.024
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b1_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4429.381 9.822 10838.19
+ angleY 76
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b1_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4429.434 9.822 10837.976
+ angleY 76
+ scale 1.3
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b1_4 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4429.487 9.822 10837.762
+ angleY 76
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b2_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4429.329 10.344 10838.398
  angleY 76
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1 : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
- coords 4436.345 9.231 10836.961
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b2_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4429.381 10.319 10838.19
+ angleY 76
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b2_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4429.413 10.319 10838.061
+ angleY 76
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b2_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4429.466 10.319 10837.847
+ angleY 76
+ scale 1.3
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4429.329 10.833 10838.398
+ angleY 76
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b3_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4429.381 10.808 10838.19
+ angleY 76
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b3_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4429.434 10.808 10837.976
+ angleY 76
+ scale 1.3
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n1_b3_4 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4429.487 10.808 10837.762
+ angleY 76
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b1_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4430.098 9.847 10835.49
  angleY -14
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_aspirin : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4435.954 10.312 10837.081
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b1_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4430.306 9.822 10835.541
+ angleY -14
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b1_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4430.435 9.822 10835.574
+ angleY -14
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b1_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4430.65 9.822 10835.627
+ angleY -14
+ scale 1.3
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b2_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4430.098 10.344 10835.49
  angleY -14
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_gauze : "{1564801BABC5C304}Prefabs/Props/Commercial/LF_PharmDisplay_Gauze.et" {
- coords 4435.595 10.312 10836.991
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b2_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4430.306 10.319 10835.541
+ angleY -14
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b2_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4430.52 10.319 10835.595
+ angleY -14
+ scale 1.3
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b2_4 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4430.734 10.319 10835.648
+ angleY -14
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4430.098 10.833 10835.49
  angleY -14
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_1_tourniquet : "{DDF32314117FBA79}Prefabs/Props/Commercial/LF_PharmDisplay_Tourniquet.et" {
- coords 4435.227 10.312 10836.899
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b3_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4430.306 10.808 10835.541
+ angleY -14
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b3_3 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4430.435 10.808 10835.574
+ angleY -14
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_n2_b3_4 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4430.65 10.808 10835.627
+ angleY -14
+ scale 1.3
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b2_1 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4439.322 10.316 10838.425
+ angleY -14
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b2_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4438.886 10.316 10838.316
+ angleY -14
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b2_3 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4439.431 10.341 10837.989
  angleY -14
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2 : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
- coords 4434.734 9.231 10840.528
- angleY 76
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4439.109 10.83 10838.372
+ angleY -14
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_aspirin : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
- coords 4434.764 9.819 10841.277
- angleY 76
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b3_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4438.958 10.805 10838.025
+ angleY -14
+ scale 1.5
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_gauze : "{1564801BABC5C304}Prefabs/Props/Commercial/LF_PharmDisplay_Gauze.et" {
- coords 4434.672 9.819 10841.646
- angleY 76
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c1_b3_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4439.484 10.805 10837.775
+ angleY -14
+ scale 1.3
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_shelf_2_tourniquet : "{DDF32314117FBA79}Prefabs/Props/Commercial/LF_PharmDisplay_Tourniquet.et" {
- coords 4434.853 9.819 10840.918
- angleY 76
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b2_1 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4437.292 10.316 10844.199
+ angleY -104
+ scale 1.5
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
- components {
-  LF_ShopComponent "{7C4D2E1A5B6F80A3}" {
-   m_sShopName "#LF-Shop_Name_Pharmacy"
-   m_sShopDescription "#LF-Shop_Desc_Pharmacy"
-   m_sStockId "pharmacy"
-  }
-  ActionsManagerComponent "{5A4B0B84C86E4845}" {
-   ActionContexts {
-    UserActionContext "{7C4D2E1A5B6F80A4}" {
-     ContextName "default"
-     Radius 1.6
-     Position PointInfo "{7C4D2E1A5B6F80A5}" {
-      Offset 0 0.3 0.35
-     }
-    }
-   }
-   additionalActions {
-    LF_ShopAction "{7C4D2E1A5B6F80A6}" {
-     ParentContextList {
-      "default"
-     }
-     UIInfo UIInfo "{7C4D2E1A5B6F80A7}" {
-      Name "#LF-Shop_Open_Pharmacy"
-      Description "#LF-Shop_OpenDesc_Pharmacy"
-     }
-    }
-   }
-  }
- }
- coords 4431.774 10.276 10838.553
- angleY 76
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b2_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4437.401 10.316 10843.762
+ angleY -104
+ scale 1.5
 }
-GenericEntity Fit_saint_philippe_pharmacy_pharmacy_tourniquet : "{DDF32314117FBA79}Prefabs/Props/Commercial/LF_PharmDisplay_Tourniquet.et" {
- coords 4432.283 10.276 10838.371
- angleY 76
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b2_3 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4437.729 10.341 10844.307
+ angleY -104
 }
-GenericEntity Fit_saint_philippe_pharmacy_anchor_counter {
- components {
-  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
-   m_sAnchorId "counter"
-  }
- }
- coords 4430.937 9.231 10838.19
- angleY 76
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b3_1 : "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et" {
+ coords 4437.345 10.83 10843.985
+ angleY -104
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b3_2 : "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et" {
+ coords 4437.692 10.805 10843.835
+ angleY -104
+ scale 1.5
+}
+GenericEntity Fit_saint_philippe_pharmacy_pharmacy_host_c2_b3_3 : "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et" {
+ coords 4437.942 10.805 10844.361
+ angleY -104
+ scale 1.3
 }
