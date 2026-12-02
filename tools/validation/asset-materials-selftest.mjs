@@ -37,7 +37,7 @@ export async function main() {
     ok(materialProblems(s).length === 0, `materials: ${slug} declares valid materials`);
     ok(!existsSync(join(ROOT, "tools", "assets", slug, "tone-maps.py")), `materials: ${slug} has no hand-written tone-map beside its spec`);
   }
-  ok(resolveMaterials(spec("taser")).default === "plastic", "materials: the taser is plastic");
+  ok(resolveMaterials(spec("taser")).default === "scanned", "materials: the Blender-built taser keeps its baked palette (#6261)");
 
   const exe = blenderExe();
   if (existsSync(exe)) {

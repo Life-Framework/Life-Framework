@@ -51,7 +51,8 @@ export async function main() {
     const s = spec(slug);
     ok(specProblems(s).length === 0, `budget: the committed ${slug} spec passes (${specProblems(s)[0]})`);
     const b = budgetFor(s.kind);
-    ok(s.budget.lod0_tris >= b.min, `budget: ${slug} keeps at least the ${s.kind} floor`);
+    // A model our own Blender script builds (source.blender) has exactly the triangles it needs, as in checkBudget.
+    ok(s.source?.blender || s.budget.lod0_tris >= b.min, `budget: ${slug} keeps at least the ${s.kind} floor`);
   }
 
   const body = meshy.remeshBody(cuffs, "task-1", 8000);
