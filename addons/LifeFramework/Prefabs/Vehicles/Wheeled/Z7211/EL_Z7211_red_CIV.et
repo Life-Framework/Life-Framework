@@ -21,12 +21,12 @@ Vehicle : "{939AC713213C2BA1}Prefabs/Vehicles/Wheeled/Z7211/Z7211_red_CIV.et" {
    additionalActions + {
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
-      "default"
+      "Unflipper"
      }
     }
     LF_RepairKitAction "{3332A1C0E5D70011}" {
      ParentContextList {
-      "default"
+      "hood_front"
      }
     }
     LF_VehicleLockAction "{E1A7211BE1A00006}" {

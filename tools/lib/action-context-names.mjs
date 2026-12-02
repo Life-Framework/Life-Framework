@@ -92,6 +92,11 @@ export function parseActions(components) {
   return { contexts, actions };
 }
 
+// The vanilla door context (Prefabs/Structures/BuildingParts/Doors/Door_Base.et): its GUID is the one a door override
+// reuses, its name is "SCR_DoorUserAction", and it is the only context on the vanilla door chain. Known without the pak.
+export const DOOR_CONTEXT_GUID = "50888D37F529F720";
+export const DOOR_CONTEXT_NAME = "SCR_DoorUserAction";
+
 // Contexts and actions of an entity text through its whole chain. `complete` is false when a parent could not be read.
 export function resolveActions(root, text, seen = new Set()) {
   const parent = parentOf(text);
@@ -153,13 +158,40 @@ export function findOrphanActions(root) {
       const isLayer = abs.endsWith(".layer");
       const text = readFileSync(abs, "utf8");
       if (!/additionalActions/.test(text)) continue;
+      const path = relative(root, abs).replace(/\\/g, "/");
       for (const span of entitySpans(text, isLayer)) {
         for (const orphan of orphanActions(root, span.text)) {
           const name = isLayer ? (span.text.match(/^\s*\S+\s+(\S+)/) || [])[1] : null;
-          found.push({ path: relative(root, abs).replace(/\\/g, "/"), entity: name, ...orphan });
+          found.push({ path, entity: name, ...orphan });
         }
       }
+      if (!isLayer) for (const orphan of nestedDoorOrphans(text)) found.push({ path, ...orphan });
     }
   }
   return found;
+}
+
+// Door leaves overridden inside a prefab (a building's child `GenericEntity { ID "..." components { ... } }`, such as the
+// police station's cell door) are not on the prefab's own chain, so resolveActions never sees them. A child manager that
+// overrides the vanilla door context is a door leaf: its contexts are that one plus any it names itself.
+export function nestedDoorOrphans(text) {
+  const out = [];
+  const own = directComponents(text);
+  const re = /ActionsManagerComponent\s*"\{[0-9A-Fa-f]{16}\}"\s*\{/g;
+  let m;
+  while ((m = re.exec(text))) {
+    if (own && m.index >= own.start && m.index < own.end) continue;
+    const block = braceBlock(text, m.index + m[0].lastIndexOf("{"));
+    if (!block) continue;
+    const { contexts, actions } = parseActions(`{\n${text.slice(m.index, block.end)}\n}`);
+    if (!contexts.has(DOOR_CONTEXT_GUID)) continue;
+    const names = new Set([DOOR_CONTEXT_NAME]);
+    for (const ctx of contexts.values()) if (ctx.name !== undefined) names.add(ctx.name);
+    const id = [...text.slice(0, m.index).matchAll(/\bID\s+"([0-9A-Fa-f]{16})"/g)].pop()?.[1];
+    for (const [guid, act] of actions) {
+      if (!act.parents || !act.parents.length || act.parents.some((p) => names.has(p))) continue;
+      out.push({ entity: `child ${id ?? "?"}`, guid, cls: act.cls, parents: act.parents, contexts: [...names], unnamedNew: false });
+    }
+  }
+  return out;
 }

@@ -89,12 +89,12 @@ GenericEntity Annex_Bank_Vault : "{99D61E9EDBDF3CC8}Prefabs/Structures/BuildingP
    additionalActions {
     LF_BankRobAction "{7C31A9E04B18D6A1}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
     LF_BreachRepairAction "{7C31A9E04B18D6A2}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
@@ -154,12 +154,12 @@ GenericEntity Annex_Breach_Door : "{99D61E9EDBDF3CC8}Prefabs/Structures/Building
    additionalActions {
     LF_BreachArmAction "{9FC39D1FD2D5C563}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
     LF_BreachRepairAction "{34F9DEEE60EE9A85}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
@@ -184,7 +184,7 @@ GenericEntity Annex_Lockpick_Door : "{99D61E9EDBDF3CC8}Prefabs/Structures/Buildi
    additionalActions {
     LF_LockpickAction "{2D7E41B9C60A38F5}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
