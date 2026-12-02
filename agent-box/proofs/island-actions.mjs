@@ -48,6 +48,9 @@ const STATE = [
   // The attended fuel till (LF_FuelTill_Attended.et, #6339): its one row is LF_RobAction with m_bDialogueOnly, whose
   // CanBeShownScript is false; the till is robbed by talking to the clerk with a weapon drawn (crime-playtest-proof).
   [/fuel_till$/i, "robbed through the clerk's Talk row with a weapon drawn; the till's own row is never shown"],
+  // #6379: the north outpost's generator is the vanilla GeneratorPortable_USSR_01 used as dressing (kit role "dressing"). Its
+  // only context, `powerswitch`, has no action configured and no mod row is added to it, so `ctxs` lists nothing: decor, not a row.
+  [/^Fit_outpost_north_camp_outpost_generator$/, "decor: the vanilla generator's `powerswitch` context carries no action"],
   // The station (#6342): the armory cabinet's Draw and Promote rows show only to an on-duty officer of a usable rank
   // (LF_ArmoryDrawAction / LF_RankPromoteAction.CanBeShownScript), the case board's Pin and Unpin to on-duty police
   // (LF_CaseBoardPinAction / LF_CaseBoardUnpinAction.CanBeShownScript). A civilian who has not clocked in sees neither.

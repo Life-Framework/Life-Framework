@@ -92,3 +92,7 @@ with a weapon drawn, so `aim none` at the till is the design, not a hidden row.
 
 A row that only works in a state goes in `STATE` with the reason. A row that works but looks broken to the proof (an
 action hosted by a child entity, a context under a pitch the scan does not reach) is a proof bug: fix the proof, do not skip.
+
+Decor is a skip too, with its reason: the north outpost's generator (#6379) is the vanilla `GeneratorPortable_USSR_01`
+placed as dressing. Its `powerswitch` context carries no action, so the new `ctxs` verb lists nothing for it; the
+outpost's real rows (board, quartermaster, buyer, guards) are separate entities and stay checked.
