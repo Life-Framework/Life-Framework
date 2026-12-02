@@ -276,3 +276,19 @@ GenericEntity Fit_saint_philippe_carlot_vehicle_lot_sign : "{B7B489CA36A0E9F8}Pr
  coords 4396.498 15.494 10624.595
  angleY 171
 }
+GenericEntity Fit_saint_philippe_carlot_carlot_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4388.849 18.5 10628.142
+ angleY -9
+}
+GenericEntity Fit_saint_philippe_carlot_carlot_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4393.194 18.5 10628.83
+ angleY -9
+}
+GenericEntity Fit_saint_philippe_carlot_carlot_fill_3 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4396.553 18.5 10629.362
+ angleY -9
+}
+GenericEntity Fit_saint_philippe_carlot_carlot_counter_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4393.288 18.2 10628.237
+ angleY -9
+}
