@@ -7,12 +7,12 @@ GenericEntity Roadmap_Breach_Door : "{99D61E9EDBDF3CC8}Prefabs/Structures/Buildi
    additionalActions {
     LF_BreachArmAction "{9FC39D1FD2D5C563}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
     LF_BreachRepairAction "{34F9DEEE60EE9A85}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
