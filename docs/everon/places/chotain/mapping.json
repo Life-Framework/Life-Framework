@@ -3,7 +3,7 @@
   "template": "village",
   "place": "chotain",
   "status": "approved",
-  "note": "Card #4442 (CR-B9): the village template names its bar slot `pub`; the 0.3.0 barkeeper Josselin Vidal (#4516, buyer id `bar_chotain`) stands in it. Only `pub` is needed in 0.3.0; the other slots are tool proposals and are not fitted yet. A proposal: approval is a reviewed PR holding only this file (label town-mapping). `tools\\cli town map chotain --check --template village` passes.",
+  "note": "Card #4442 (CR-B9): the village template names its bar slot pub; the 0.3.0 barkeeper Josselin Vidal (#4516, buyer id bar_chotain) stands in it. Approved by card #6195 (island polish #6017): the slots name a building for the hall, pub (bar), shop, garage and house, plus the board and taxi on the pub frontage and the street-life and parked-cars drops. Fuel, depot, factory and farm-plot stay unmapped (no building or prefab fits); the turf slot is the tool proposal. A reviewed PR holding only this file (label town-mapping). tools\\\\cli town map chotain --check --template village passes.",
   "dossier": {
     "schema": 1,
     "generated": "2026-11-23",
@@ -162,6 +162,66 @@
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (house), 24.2 m from the centre; the kit sets it against the kerb"
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "chotain",
+          "building": "b06"
+        },
+        {
+          "place": "chotain",
+          "building": "b07"
+        },
+        {
+          "place": "chotain",
+          "building": "b14"
+        },
+        {
+          "place": "chotain",
+          "building": "b17"
+        },
+        {
+          "place": "chotain",
+          "building": "b19"
+        }
+      ],
+      "why": [
+        "island polish #6017, card #6195: benches, bins, flower boxes and washing lines on the residential streets, one drop per house: b06 and b07 (townhouses), b14, b17 and b19, all homes within 80 m of the village centre and all with known entrances, so the props read as lived-in street life, not as shop dressing",
+        "none hosts another slot (b01 holds the pub, board and taxi; b05 the house; b12 the hall), so the props never crowd a counter or the board kerb"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "chotain",
+          "building": "b12"
+        },
+        {
+          "place": "chotain",
+          "building": "b06"
+        },
+        {
+          "place": "chotain",
+          "building": "b07"
+        },
+        {
+          "place": "chotain",
+          "building": "b14"
+        },
+        {
+          "place": "chotain",
+          "building": "b19"
+        },
+        {
+          "place": "chotain",
+          "building": "b27"
+        }
+      ],
+      "why": [
+        "island polish #6017, card #6195: six parked-car markers on six buildings: the kerb of the hall (b12) and the driveways of five homes (b06, b07, b14, b19, b27), so the road through Chotain is not empty",
+        "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the taxi rank (b01 frontage), the board kerb or a door, which the fit card contact check enforces"
       ]
     }
   }
