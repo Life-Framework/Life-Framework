@@ -12,7 +12,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CONF_DIR, KEY_FOR_SALE, KEY_OWNED, LAYER_DIR, TIERS, doorHit, homeRows, loadDoors, renderOverlay, signBox } from "./homes.mjs";
+import { CONF_DIR, KEY_FOR_SALE, KEY_OWNED, LAYER_DIR, TIERS, doorHit, homeRows, loadDoors, outbuildingRows, renderOverlay, signBox } from "./homes.mjs";
 import { main as locksMain } from "./locks.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -78,6 +78,26 @@ check(doors.length > 0, `the door probe tools/town/probes/doors-${place}.json ha
 for (const m of layer.matchAll(/GenericEntity (HomeSign_\S+) : [^\n]*\{[\s\S]*?coords (\S+) (\S+) (\S+)\s+angleY (\S+)/g)) {
   const hit = doorHit(signBox([Number(m[2]), Number(m[3]), Number(m[4])], Number(m[5])), doors);
   check(!hit, `${m[1]}: no committed sign in a door's swing or walk-up (${hit?.text ?? ""})`);
+}
+
+// #6098: every purpose "a" row is a home or a named outbuilding of one, and every sale sign has its own dusk light.
+const outRows = outbuildingRows(purpose);
+const allA = purpose.buildings.filter((r) => r.purpose === "a");
+check(rows.length + outRows.length === allA.length, `every purpose a row is a home or an outbuilding of one (${rows.length} + ${outRows.length} of ${allA.length})`);
+const homeIds = new Set(rows.map((r) => r.id));
+check(outRows.every((r) => homeIds.has(r.partOf)), "every outbuilding row is part of a home that has a sign");
+const leftOut = existsSync(homesFile) ? JSON.parse(readFileSync(homesFile, "utf8")).leftOut ?? [] : [];
+check(leftOut.length === outRows.length && outRows.every((r) => leftOut.some((o) => o.id === r.id && o.partOf === r.partOf)), `homes.json names every outbuilding left out (${leftOut.length} of ${outRows.length})`);
+for (const h of done) {
+  const row = rows.find((r) => r.id === h.id);
+  const sign = layer.match(new RegExp(`GenericEntity HomeSign_${place.replace(/-/g, "_")}_${h.id.replace(":", "_")} : [^\\n]*\\{[\\s\\S]*?coords (\\S+) (\\S+) (\\S+)\\s+angleY (\\S+)`));
+  const glow = layer.match(new RegExp(`GenericEntity HomeSignGlow_${place.replace(/-/g, "_")}_${h.id.replace(":", "_")} : [^\\n]*\\{[\\s\\S]*?coords (\\S+) (\\S+) (\\S+)\\n`));
+  check(!!sign && !!glow, `${h.id}: the sale sign has a dusk light`);
+  if (sign && glow && row) {
+    const dx = Number(glow[1]) - Number(sign[1]);
+    const dz = Number(glow[3]) - Number(sign[3]);
+    check(Math.hypot(dx, dz) < 0.7 && Math.abs(Number(glow[2]) - Number(sign[2]) - 1.9) < 0.01, `${h.id}: the light stands in front of its plate`);
+  }
 }
 
 const st = readFileSync(join(ROOT, "addons/LF_Everon1989/Language/lf_everon1989_localization.st"), "utf8");

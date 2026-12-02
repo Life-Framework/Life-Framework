@@ -97,6 +97,37 @@ export function homeRows(purpose) {
   return (purpose.buildings ?? []).filter((r) => r.purpose === "a" && r.houseId && TIERS[r.tier]);
 }
 
+// Pure: the outbuildings the purpose table files under a home ("partOf": a shed, garage or greenhouse of a house). They are
+// part of the house's plot, so they get no sale sign of their own; the run names them so no row is left out unexplained.
+export function outbuildingRows(purpose) {
+  return (purpose.buildings ?? []).filter((r) => r.purpose === "a" && !r.houseId && r.partOf);
+}
+
+// The for-sale sign lights itself at dusk: a for-sale house has no window glow (the night-light layer skips it on purpose), so
+// without this the red plate is black at 22:00 and a player cannot find the one sign that sells the house.
+export const SIGN_GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";
+export const NIGHT_LIGHT_COMPONENT_GUID = "{56B3030CD27BB27B}"; // LF_NightLightComponent in LF_WindowGlow.et, overridden by GUID
+export const SIGN_GLOW_HOUR_OFF = 23; // on from the prefab's 18:00, off at 23:00 (a for-sale house is not up all night)
+export const SIGN_GLOW_OUT = 0.5; // metres in front of the plate
+export const SIGN_GLOW_UP = 1.9; // metres above the sign's origin: the plate's face (the post is 2.4 m above it)
+
+// Pure: the layer text for one sign's night light, a hair in front of the plate on the sign's facing.
+export function renderSignGlow({ place, row, sign }) {
+  const a = (sign.yaw * Math.PI) / 180;
+  const at = [r3(sign.coords[0] + Math.sin(a) * SIGN_GLOW_OUT), r3(sign.coords[1] + SIGN_GLOW_UP), r3(sign.coords[2] + Math.cos(a) * SIGN_GLOW_OUT)];
+  return [
+    `GenericEntity ${entityName("HomeSignGlow", place, row.id)} : "${SIGN_GLOW_PREFAB}" {`,
+    " components {",
+    `  LF_NightLightComponent "${NIGHT_LIGHT_COMPONENT_GUID}" {`,
+    `   m_fHourOff ${SIGN_GLOW_HOUR_OFF}`,
+    "  }",
+    " }",
+    ` coords ${at.join(" ")}`,
+    "}",
+    "",
+  ].join("\n");
+}
+
 // Pure: the layer text for one home: the house marker, then the sign.
 export function renderHome({ place, row, marker, sign }) {
   const id = row.id;
@@ -193,8 +224,9 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     const r = spawnSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], { cwd: root, encoding: "utf8", windowsHide: true });
     return r.status === 0 ? String(r.stdout).trim() : null;
   })();
-  if (!flags.dry && !flags["out-dir"] && branch !== `ws/town-draft-${place}-homes`) {
-    console.log(`REFUSE  town homes writes an island layer only from the worktree ws/town-draft-${place}-homes (this is ${branch ?? "unknown"}); or pass --dry`);
+  // The slot's own worktree, or a follow-up on it (`...-homes-<word>`, brief town) once the first PR has merged.
+  if (!flags.dry && !flags["out-dir"] && !(branch === `ws/town-draft-${place}-homes` || branch?.startsWith(`ws/town-draft-${place}-homes-`))) {
+    console.log(`REFUSE  town homes writes an island layer only from the worktree ws/town-draft-${place}-homes or ws/town-draft-${place}-homes-<word> (this is ${branch ?? "unknown"}); or pass --dry`);
     return 1;
   }
   const placeDir = join(root, "docs", "everon", "places", place);
@@ -253,10 +285,14 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     const a = (e.yaw * Math.PI) / 180;
     const coords = [r3(e.coords[0] + Math.sin(a) * 0.05), e.coords[1], r3(e.coords[2] + Math.cos(a) * 0.05)];
     layerText += renderHome({ place, row, marker, sign: { coords, yaw: e.yaw } });
+    layerText += renderSignGlow({ place, row, sign: { coords, yaw: e.yaw } });
     done.push(row);
     console.log(`home  ${row.id} ${row.houseId} ${TIERS[row.tier].label} $${TIERS[row.tier].price}: sign ${coords.join(" ")} yaw ${e.yaw}`);
   }
   for (const r of refused) console.log(`REFUSE  ${r}`);
+  // Every purpose "a" row is a home or an outbuilding of one: the second kind is named here and in homes.json, never silently skipped.
+  const leftOut = flags.only ? [] : outbuildingRows(purpose).map((r) => ({ id: r.id, type: r.type, partOf: r.partOf, reason: "outbuilding of the home it is part of; it shares that house's plot, sign and door pass" }));
+  if (leftOut.length) console.log(`left out ${leftOut.length} outbuilding row(s), each part of a home above: ${leftOut.map((o) => `${o.id}->${o.partOf}`).join(" ")}`);
 
   const outRoot = resolve(root, flags["out-dir"] ?? ".");
   const layerFile = join(outRoot, LAYER_DIR, `Homes_${place}.layer`);
@@ -273,7 +309,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
   writeFileSync(confFile, renderOverlay(done));
   writeFileSync(`${confFile}.meta`, metaText(`${guid(`home-conf:${place}`)}Configs/Property/LF_Property_Everon1989/${confName}`));
   const homes = done.map((r) => ({ id: r.id, houseId: r.houseId, tier: r.tier, price: TIERS[r.tier].price }));
-  writeFileSync(homesFile, `${JSON.stringify({ schema: 1, place, homes }, null, 1)}\n`);
+  writeFileSync(homesFile, `${JSON.stringify(leftOut.length ? { schema: 1, place, homes, leftOut } : { schema: 1, place, homes }, null, 1)}\n`);
   // The homes that are done lose their ForSaleSoon lock marker.
   const lockCode = locksMain([place], { root: outRoot });
   let ok = refused.length === 0 && lockCode === 0;
