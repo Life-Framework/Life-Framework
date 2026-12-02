@@ -7,6 +7,11 @@ GenericEntity : "{DFFBF5F097FCF797}Prefabs/Weapons/Magazines/Magazine_9x19_M9_15
      Name "#LF-Magazine_Taser_Name"
      Description "#LF-Magazine_Taser_Description"
     }
+    CustomAttributes {
+     PreviewRenderAttributes "{52D2D34361B24DD6}" {
+      CameraDistanceToItem 0.4
+     }
+    }
    }
   }
   SCR_MagazineComponent "{CA6BE4D6B4DAFD69}" {
@@ -20,6 +25,18 @@ GenericEntity : "{DFFBF5F097FCF797}Prefabs/Weapons/Magazines/Magazine_9x19_M9_15
    AmmoConfig "{DEEE04B6723628E2}Configs/Weapons/Ammo/LF_Ammo_Taser.conf"
    AmmoMapping {
     0
+   }
+  }
+  MeshObject "{CA6BE4D6A23F8EF0}" {
+   Object "{481DC09D11FBEAA6}Assets/Weapons/Handguns/Taser/Cartridge/Cartridge.xob"
+  }
+  ActionsManagerComponent "{F092E6B0537754FD}" {
+   ActionContexts {
+    UserActionContext "{5086F9AB010868CE}" {
+     Position PointInfo "{5086F9AC96DB9752}" {
+      Offset 0 0.0265 0
+     }
+    }
    }
   }
  }
