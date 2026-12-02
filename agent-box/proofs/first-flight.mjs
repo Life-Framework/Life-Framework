@@ -288,7 +288,7 @@ async function run(args) {
     // `use SCR_GetOutAction` answers cannot_show to a seated pilot: neither says anything about the hold.
     wait(1000);
     const stuck = kv(heli("exitrow").detail);
-    step("5b nobody gets out after the refused landing (every get-out row refuses)", Number(stuck.exitrows) >= 1 && stuck.refused === stuck.exitrows && stuck.mayexit === "0", JSON.stringify(stuck));
+    step("5b nobody gets out after the refused landing (every get-out row refuses)", Number(stuck.exitrows) >= 1 && stuck.refused === stuck.exitrows && Number(stuck.seatrows) >= 1 && stuck.mayexit === "0", JSON.stringify(stuck));
     mark = serverLog().length;
     climb(offPad[0], offPad[1]);
     wait(1800);
@@ -298,7 +298,10 @@ async function run(args) {
     wait(2500);
     step("6 the pad landing is allowed and frees the helicopter", countLog(logSince(mark), "LandingRule", "released: helicopter landed at") >= 1 && countLog(logSince(mark), "LandingRule", "refused: touchdown") === 0, `pad ${townPad}`);
     const freed = kv(heli("exitrow").detail);
-    step("6b on the pad the pilot's get-out rows let them out again (other seats' rows stay out of reach)", Number(freed.exitrows) >= 1 && Number(freed.refused) < Number(freed.exitrows) && freed.mayexit === "1", JSON.stringify(freed));
+    // 6b judges the pilot's own seat rows (seatrows/seatrefused); the other seats' rows always refuse the pilot. On a
+    // miss the detail carries what the vanilla get-out row also checks (speedsq over 17.36, agl over 3, switching):
+    // with mayexit=1 the landing rule is not what holds the pilot (#5974).
+    step("6b on the pad the pilot's get-out rows let them out again (other seats' rows stay out of reach)", Number(freed.seatrows) >= 1 && Number(freed.seatrefused) < Number(freed.seatrows) && freed.mayexit === "1", JSON.stringify(freed));
     shot("first_flight_town_pad");
     climb(townPad[0], townPad[1]);
     wait(1800);
