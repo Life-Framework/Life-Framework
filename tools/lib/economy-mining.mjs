@@ -101,7 +101,7 @@ export function computeMiningLoop(inp) {
   const costPerHour = trips * reagentPerTrip + num(c.fuelPerHour);
   const first = s.first - costPerHour, steady = s.steady - costPerHour;
   return {
-    id: c.id, label: c.label, vehicle: c.vehicle, note: c.note, problems,
+    id: c.id, label: c.label, vehicle: c.vehicle, note: c.note, intended: c.intended ?? "", problems,
     tripMinutes: round1(tripMinutes), tripsPerHour: round1(trips), productPerTrip: product, batchesPerTrip: batches, runsPerTrip: runs,
     gatherMinutes: round1(gatherMinutes), driveMinutes: round1(driveMinutes), processMinutes: round1(processMinutes),
     unitsPerHour: round1(unitsPerHour), premiumSteady: round1(s.premiumSteady), premiumFirst: round1(s.premiumFirst),
@@ -266,7 +266,8 @@ export function renderMining(m) {
   L.push(`mining loops (net of reagent and fuel, haul counted; steady = purse refill only, first = full purse, wholesale back at base each hour):`);
   for (const x of m.loops) {
     const duty = x.ratios.map((r) => `${r.job} ${money(r.pay)} = ${ratioText(r.ratio)}`).join(", ");
-    L.push(`  LOOP ${x.label}: steady ${money(x.steady)}/h net, first hour ${money(x.first)}/h; duty ${duty} ${rungText(x)}`);
+    const intended = x.flagged && x.intended ? `; INTENDED, not a bug (${x.intended})` : "";
+    L.push(`  LOOP ${x.label}: steady ${money(x.steady)}/h net, first hour ${money(x.first)}/h; duty ${duty} ${rungText(x)}${intended}`);
     L.push(`    trip ${x.tripMinutes} min (gather ${x.gatherMinutes}, plant ${x.processMinutes}, drive ${x.driveMinutes}), ${x.tripsPerHour} trips/h, ${x.unitsPerHour} units/h (${x.premiumSteady} premium steady); gross ${money(x.grossSteady)}/h less ${money(x.costPerHour)} reagent and fuel${x.note ? `; ${x.note}` : ""}`);
   }
   for (const x of m.ladders ?? []) {
@@ -281,7 +282,7 @@ export function renderMining(m) {
 export function miningFlags(m) {
   const band = (m.ladders ?? []).flatMap((x) => x.problems.map((p) => ({ kind: "smelting-band", id: `smelting:${x.id}`, text: `smelting ladder ${x.label}: ${p}` })));
   return band.concat(m.loops.filter((x) => x.flagged).map((x) => ({
-    kind: "mining-duty", id: `mining:${x.id}`,
-    text: `mining chain ${x.label} pays ${money(x.steady)}/h net steady; duty pay is ${x.ratios.map((r) => `${ratioText(r.ratio)} (${r.job} ${money(r.pay)})`).join(" and ")}, under the $${x.floor}/h Cadet shift`,
+    kind: "mining-duty", id: `mining:${x.id}`, intended: !!x.intended,
+    text: `mining chain ${x.label} pays ${money(x.steady)}/h net steady; duty pay is ${x.ratios.map((r) => `${ratioText(r.ratio)} (${r.job} ${money(r.pay)})`).join(" and ")}, under the $${x.floor}/h Cadet shift${x.intended ? ` (INTENDED, not a bug: ${x.intended})` : ""}`,
   })));
 }
