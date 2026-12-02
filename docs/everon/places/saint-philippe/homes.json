@@ -194,5 +194,139 @@
    "tier": "T6",
    "price": 20000
   }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b24",
+   "type": "shed",
+   "partOf": "sp:b18",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b42",
+   "type": "shed",
+   "partOf": "sp:b47",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b46",
+   "type": "shed",
+   "partOf": "sp:b40",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b51",
+   "type": "shed",
+   "partOf": "sp:b63",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b52",
+   "type": "farm-small",
+   "partOf": "sp:b72",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b80",
+   "type": "garage",
+   "partOf": "sp:b110",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b85",
+   "type": "garage",
+   "partOf": "sp:b92",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b86",
+   "type": "shed",
+   "partOf": "sp:b75",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b93",
+   "type": "farm-small",
+   "partOf": "sp:b111",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b102",
+   "type": "shed",
+   "partOf": "sp:b110",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b104",
+   "type": "garage",
+   "partOf": "sp:b75",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b105",
+   "type": "farm-small",
+   "partOf": "sp:b81",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b115",
+   "type": "garage",
+   "partOf": "sp:b106",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b116",
+   "type": "shed",
+   "partOf": "sp:b108",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b123",
+   "type": "farm-small",
+   "partOf": "sp:b114",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b128",
+   "type": "farm-small",
+   "partOf": "sp:b110",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "di:b02",
+   "type": "farm-small",
+   "partOf": "di:b05",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "di:b13",
+   "type": "garage",
+   "partOf": "di:b10",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "di:b15",
+   "type": "garage",
+   "partOf": "di:b10",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "di:b16",
+   "type": "garage",
+   "partOf": "di:b10",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "di:b18",
+   "type": "shed",
+   "partOf": "sp:b119",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "di:b63",
+   "type": "shed",
+   "partOf": "di:b46",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
  ]
 }
