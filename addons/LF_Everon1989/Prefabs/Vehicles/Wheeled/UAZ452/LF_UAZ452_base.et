@@ -2,7 +2,7 @@ Vehicle : "{E1A452BE1A000001}Prefabs/Vehicles/Wheeled/UAZ452/EL_UAZ452_base.et" 
  ID "E8CCFD79F49D0219"
  components {
   SCR_UniversalInventoryStorageComponent "{5D7E924E84B181BC}" {
-   MaxCumulativeVolume 1300
+   MaxCumulativeVolume 90000
    m_fMaxWeight 89
   }
  }
