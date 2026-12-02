@@ -205,6 +205,80 @@
    "y": 18.42,
    "z": 10642.85,
    "on": "Barn_E_01"
+  },
+  "Glow_sp_b06_0": {
+   "x": 4472.04,
+   "y": 14.6,
+   "z": 10753.24,
+   "on": "House_Town_E_2I01"
+  },
+  "Glow_sp_b06_1": {
+   "x": 4473.22,
+   "y": 17.94,
+   "z": 10745.74,
+   "on": "House_Town_E_2I01"
+  },
+  "Glow_sp_b20_0": {
+   "x": 4466.24,
+   "y": 13.7,
+   "z": 10783.04,
+   "on": "House_Town_E_2I01_orange"
+  },
+  "Glow_sp_b20_1": {
+   "x": 4467.37,
+   "y": 17.14,
+   "z": 10775.74,
+   "on": "House_Town_E_2I01_orange"
+  },
+  "Glow_sp_b25_0": {
+   "x": 4526.13,
+   "y": 17.65,
+   "z": 10657.25,
+   "on": "Barn_E_03_closed"
+  },
+  "Glow_sp_b43_0": {
+   "x": 4410.02,
+   "y": 11.91,
+   "z": 10765.59,
+   "on": "House_Town_E_2I02_yellow"
+  },
+  "Glow_sp_b43_1": {
+   "x": 4419.43,
+   "y": 15.49,
+   "z": 10770.59,
+   "on": "House_Town_E_2I02_yellow"
+  },
+  "Glow_sp_b59_0": {
+   "x": 4539.11,
+   "y": 18.28,
+   "z": 10634.55,
+   "on": "Workshop_02"
+  },
+  "Glow_sp_b66_0": null,
+  "Glow_sp_b66_1": null,
+  "Glow_sp_b73_0": {
+   "x": 4425.07,
+   "y": 18.88,
+   "z": 10604.55,
+   "on": "Barn_E_02"
+  },
+  "Glow_sp_b88_0": {
+   "x": 4440.09,
+   "y": 11.23,
+   "z": 10839.08,
+   "on": "ShopHouse_E_2I01t_drugstore"
+  },
+  "Glow_sp_b88_1": {
+   "x": 4438.31,
+   "y": 14.34,
+   "z": 10846.38,
+   "on": "ShopHouse_E_2I01t_drugstore"
+  },
+  "Glow_sp_b121_0": {
+   "x": 4336.56,
+   "y": 15.98,
+   "z": 10614.26,
+   "on": "Warehouse_01"
   }
  },
  "lamps": {
