@@ -98,7 +98,13 @@ export function resolveActions(root, text, seen = new Set()) {
   let inherited = { contexts: new Map(), actions: new Map(), complete: true };
   if (parent && !seen.has(parent)) {
     seen.add(parent);
-    const body = readResource(root, parent);
+    // A base-game parent on a machine with no pak reader (CI) throws: an unreadable parent, not a failure.
+    let body = null;
+    try {
+      body = readResource(root, parent);
+    } catch {
+      body = null;
+    }
     if (body) inherited = resolveActions(root, body, seen);
     else inherited = { contexts: new Map(), actions: new Map(), complete: false };
   }
