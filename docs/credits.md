@@ -94,6 +94,8 @@ https://creativecommons.org/publicdomain/zero/1.0/): no attribution required, cr
 | Rock 058 | ambientCG | https://ambientcg.com/view?id=Rock058 | CC0 1.0 | Host rock of the ore veins on the quarry rocks (darkened and desaturated; ore only in its crevices and thin veins) (`Assets/Resources/Mining/OreVein/`) |
 | Metal 038 | ambientCG | https://ambientcg.com/view?id=Metal038 | CC0 1.0 | Handcuff and lockpick steel: scratches, scuffs, roughness (`Assets/Items/Roleplay/Handcuffs/Data/`, `Lockpick/Data/`) |
 | Leather 014 | ambientCG | https://ambientcg.com/view?id=Leather014 | CC0 1.0 | Lockpick wallet leather grain (`Assets/Items/Roleplay/Lockpick/Data/`) |
+| Fabric 045 | ambientCG | https://ambientcg.com/view?id=Fabric045 | CC0 1.0 | Flour sack cotton weave (`Assets/Items/Harvest/Sack/`, `Data/LF_FlourSack_*`) |
+| Fabric 030 | ambientCG | https://ambientcg.com/view?id=Fabric030 | CC0 1.0 | Grain sack burlap weave, tinted tan (`Assets/Items/Harvest/Sack/`, `Data/LF_GrainSack_*`) |
 
 Which set feeds which map is in each asset's spec (`tools/assets/metal-ingot`, `ore-nugget`, `ore-veins`, `source.textures`).
 
