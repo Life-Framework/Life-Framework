@@ -84,6 +84,10 @@ supermarket, bank: sign-only, read by sight, #6318). Re-run in session: `cafe_ti
 contexts are 0.12 m spheres 0.2 to 0.6 m off the centre line, so the centre-screen pick never hits one and the harness has
 no yaw verb to aim at each card.
 
+Shops sweep (2026-12-02, #6339): the attended fuel till `Fit_saint_philippe_fuel_till` is `SKIP`. Its only row,
+`LF_RobAction`, is `m_bDialogueOnly` and its `CanBeShownScript` is false: the till is robbed through the clerk's Talk row
+with a weapon drawn, so `aim none` at the till is the design, not a hidden row.
+
 ## Adding a row to the skip list
 
 A row that only works in a state goes in `STATE` with the reason. A row that works but looks broken to the proof (an
