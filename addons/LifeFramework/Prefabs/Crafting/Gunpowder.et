@@ -20,25 +20,14 @@ GenericEntity : "{B26D228CF60863F6}Prefabs/Items/Core/InteractableItem_Base.et" 
      PreviewRenderAttributes "{61C967E059EF30FA}" {
       CameraPreset Front
       CameraOrbitAngles -35 30 0
-      CameraDistanceToItem 50
+      CameraDistanceToItem 0.9
       FOV 10
      }
     }
    }
   }
   MeshObject "{5A4ACD10B8DA304F}" {
-   Object "{1D309C35F90BE925}Assets/Props/Construction/GravelPile_01/GravelPile_01_large.xob"
-   Materials {
-    MaterialAssignClass "{61CB1B032539DFEE}" {
-     SourceMaterial "SandPile_01"
-     AssignedMaterial "{0A4BAF297553EF8F}Assets/Props/Construction/GravelPile_01/Data/GravelPile_01.emat"
-    }
-    MaterialAssignClass "{61CB1B032539DF01}" {
-     SourceMaterial "SandPile_01_Decal"
-     AssignedMaterial "{A504FC705DC948D8}Assets/Props/Construction/GravelPile_01/Data/GravelPile_01_Decal.emat"
-    }
-   }
+   Object "{FBF6F3B9B2880E98}Assets/Resources/Crafting/Minerals/RawMinerals.xob"
   }
  }
- scale 0.012
 }

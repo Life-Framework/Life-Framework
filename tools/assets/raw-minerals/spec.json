@@ -1,0 +1,79 @@
+{
+  "slug": "raw-minerals",
+  "name": "RawMinerals",
+  "kind": "gadget",
+  "roadmap": "",
+  "concept": "The three raw minerals a miner handles: a heap of black-powder grains, a heap of pale limestone chunks with fractured faces, and a heap of black charcoal lumps with a sheen. One heap shape (a main chunk with four pieces resting on it); gunpowder, limestone and charcoal are material variants that read apart at a glance.",
+  "prompt": "Modelled in Blender by model.py: a small heap of fractured chunks. no text, no logos.",
+  "texture_prompt": "",
+  "source": {
+    "blender": "model.py",
+    "textures": [
+      { "id": "Rock058", "use": "limestone: grain in the pale rock" },
+      { "id": "Rock030", "use": "charcoal: the black char, darkened" },
+      { "id": "Rust009", "use": "limestone: iron staining" }
+    ]
+  },
+  "size_m": {
+    "length": 0.13,
+    "height": 0.065,
+    "width": 0.1
+  },
+  "budget": {
+    "lod0_tris": 2400,
+    "lod_ratios": [
+      0.5,
+      0.25
+    ],
+    "texture_px": 512,
+    "credits": 0
+  },
+  "fit": {
+    "offset": [
+      0,
+      0,
+      0
+    ]
+  },
+  "parts": [],
+  "asset_dir": "Assets/Resources/Crafting/Minerals",
+  "prefab_dir": "Prefabs/Crafting",
+  "prefab": false,
+  "collider": {
+    "gamemat": "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+  },
+  "materials": {
+    "default": "stone",
+    "regions": [],
+    "classes": {}
+  },
+  "variants": [
+    {
+      "name": "Gunpowder",
+      "emat": "Assets/Resources/Crafting/Data/Gunpowder.emat",
+      "materials": {
+        "default": "stone",
+        "regions": [],
+        "classes": { "stone": { "rough": [0.5, 0.9], "metal": [0, 0], "base_scale": 1 } }
+      }
+    },
+    {
+      "name": "Limestone",
+      "emat": "Assets/Resources/Crafting/Data/Limestone.emat",
+      "materials": {
+        "default": "stone",
+        "regions": [],
+        "classes": { "stone": { "rough": [0.78, 0.97], "metal": [0, 0], "base_scale": 1 } }
+      }
+    },
+    {
+      "name": "Charcoal",
+      "emat": "Assets/Resources/Crafting/Data/Charcoal.emat",
+      "materials": {
+        "default": "stone",
+        "regions": [],
+        "classes": { "stone": { "rough": [0.2, 0.75], "metal": [0, 0], "base_scale": 1 } }
+      }
+    }
+  ]
+}
