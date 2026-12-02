@@ -18,7 +18,7 @@ tools\cli town kit extract <layer> <group>   # a kit from a building that alread
 tools\cli town fit <place> <slot> --no-look  # iterate with this: writes MainWorld_Layers/Place_<place>_<slot>.layer + a claim, audits; seconds
 tools\cli town fit <place> <slot>            # the same, then TWO island looks (outside and --interior auto): once, at the end
 tools\cli town fit <place> <slot> --refit   # re-fit a slot already claimed on main (its own claim); another PR's or slot's claim still refuses
-tools\cli town fit <place> <slot> --check    # per-row seat corrections (floor, wall, clip) against the layer on disk; writes nothing
+tools\cli town fit <place> <slot> --check    # per-row seat corrections (floor, wall, clip) against the layer on disk (a hostless plot: on the probed ground); fails on a layer row the kit lacks; writes nothing
 tools\cli town fit <place> <slot> --refit --terrain --no-look   # open-ground site (kit rows `"mount": "terrain"`): the server probes the ground under each row into tools/town/terrain/<place>-<slot>.json; a plain fit and --check read that file. A SCR_DestructibleEntity row (a net fence) counts its y over the ground: no probe, y about 0
 tools\cli town vegetation <place> <slot> [--write|--verify]   # open-ground slot only: the island's trees and bushes in its clearing -> the kit's boxed clear entries, hidden by the carrier (#4724; docs/architecture/base-world-clear.md)
 tools\cli town check <place>                 # static kinds and claims; then audit placement --world MainWorld
@@ -46,6 +46,8 @@ tools\cli look place:<place>/<slot> --interior <row>  # at one kit row (Fit_ nam
   `--refit` ignores this slot's own claim on `origin/main` (re-fitting a slot already merged) and still refuses an open PR, a sibling worktree or another slot holding it.
 
 ## Known traps
+- **Every row lives in the kit.** A fit rewrites the layer, so it refuses (and `--check` fails) on a row added by hand or by `mapper`
+  (#6121): move it into the kit (`"mount": "free"` keeps its spot), or name it in `--drop-rows <id,...>`.
 - **Never touch the maintainer's worktree** (`ws/town-maintainer-edits`) or the playtest town's layers. The lead
   ships those.
 - No step types a coordinate: every number comes from the dossier. A kit holds none.

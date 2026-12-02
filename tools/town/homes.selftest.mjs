@@ -8,11 +8,13 @@
 //   - every sign key the layer names is a row of the pack string table.
 //   - a sign beside a door passes and a sign in a leaf's swing or walk-up is refused (fixture), and no committed sign stands in a probed door's swing or walk-up (#3886).
 // red-proof (#3886): before the planner checked doors, the committed HomeSign_saint_philippe_sp_b44 stood in a door's swing and the "no committed sign in a door's swing" case printed FAIL.
+// red-proof (#6154, 2026-12-02): with tools/town/probes/doors-montignac.json moved away the "every Homes layer has a door probe" case printed FAIL; with the pre-probe Homes_montignac.layer back, "HomeSign_montignac_sp_b52: no committed sign in a door's swing or walk-up (in the walk-up to a door of DoorSet_WoodenFence_03_Gate)" printed FAIL; and `town homes montignac` with no probe printed the WARN NO DOOR PROBE banner and ended its SUMMARY with it.
 // red-proof: with homes.json moved away, `town locks` put a ForSaleSoon marker back on every home and the "homes.json is committed", "every home is done" and "locks --check" cases printed FAIL (2026-11-19).
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { doorsOfOut, nearSpots } from "./doorprobe.mjs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CONF_DIR, KEY_FOR_SALE, KEY_OWNED, LAYER_DIR, TIERS, doorHit, homeRows, loadDoors, outbuildingRows, renderOverlay, signBox } from "./homes.mjs";
+import { CONF_DIR, KEY_FOR_SALE, KEY_OWNED, LAYER_DIR, TIERS, doorHit, homeRows, loadDoors, noProbeWarning, outbuildingRows, renderOverlay, signBox } from "./homes.mjs";
 import { main as locksMain } from "./locks.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -79,6 +81,24 @@ for (const m of layer.matchAll(/GenericEntity (HomeSign_\S+) : [^\n]*\{[\s\S]*?c
   const hit = doorHit(signBox([Number(m[2]), Number(m[3]), Number(m[4])], Number(m[5])), doors);
   check(!hit, `${m[1]}: no committed sign in a door's swing or walk-up (${hit?.text ?? ""})`);
 }
+
+// #6154: every Homes layer belongs to a place with a door probe, and no committed sign of any of them stands in a probed door's swing or
+// walk-up; `town homes` warns loudly for a place with none (noProbeWarning).
+for (const f of readdirSync(join(ROOT, LAYER_DIR)).filter((n) => /^Homes_.+\.layer$/.test(n))) {
+  const p = f.replace(/^Homes_/, "").replace(/\.layer$/, "").replace(/_resident$/, "");
+  const pd = loadDoors(ROOT, p);
+  check(pd.length > 0, `every Homes layer has a door probe: ${f} needs tools/town/probes/doors-${p}.json (tools\\cli town doorprobe ${p})`);
+  if (p === place || !pd.length) continue;
+  const text = readFileSync(join(ROOT, LAYER_DIR, f), "utf8");
+  for (const m of text.matchAll(/GenericEntity (HomeSign_\S+) : [^\n]*\{[\s\S]*?coords (\S+) (\S+) (\S+)\s+angleY (\S+)/g)) {
+    const hit = doorHit(signBox([Number(m[2]), Number(m[3]), Number(m[4])], Number(m[5])), pd);
+    check(!hit, `${m[1]}: no committed sign in a door's swing or walk-up (${hit?.text ?? ""})`);
+  }
+}
+const warn = noProbeWarning("x-place").join("\n");
+check(warn.includes("NO DOOR PROBE") && warn.includes("doors-x-place.json") && warn.includes("town doorprobe x-place"), "the missing-probe warning names the probe file and the command that makes it");
+check(doorsOfOut("door name=G root=R rp=1,2,3 c=4,5,6 h=0.5,1,0.1 a0=1,0,0 a1=0,1,0 a2=0,0,1\nnoise").length === 1, "doorprobe reads a door line of the audit dump");
+check(nearSpots([{ c: [0, 0, 0] }, { c: [50, 0, 0] }], [{ x: 10, z: 0 }], 22).length === 1, "doorprobe keeps only the leaves near a sale sign");
 
 // #6098: every purpose "a" row is a home or a named outbuilding of one, and every sale sign has its own dusk light.
 const outRows = outbuildingRows(purpose);

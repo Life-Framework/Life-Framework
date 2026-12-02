@@ -25,6 +25,7 @@
 // red-proof: 2026-11-23 (#4444) with kitNameOf() returning the template slot's kit only this printed "FAIL kitNameOf ignored the mapping entry's kit", "FAIL a mapping entry's kit was not used" and "FAIL a mapping kit with no file was not refused by name".
 // red-proof: 2026-11-30 (#5328) with the `{slot}` substitution removed from planFit() this printed "FAIL a {slot} set value did not become the slot id" (observed below).
 // red-proof: 2026-12-01 (#5720) with the `{place}` substitution absent from planFit() this printed "FAIL a {place} set value did not become the place id" (observed below).
+// red-proof: 2026-12-02 (#6121 follow-up) with the lost-row refusal in main() and lostRows() switched off this printed "FAIL a hand row the kit lacks was not reported as lost", the `:"` case and "FAIL a refit over a hand row did not refuse with its name (exit 0)"; with the `:"` spacing tolerance removed from layerEntities() it printed "FAIL a layer row was misread ... (unnamed entity at 1 1 1)"; with the hostless branch of checkReport() off it printed "FAIL --check failed a sound hostless plot (... exit 1): ... 0 problem(s)" and three more (observed below).
 // red-proof: with the kit rows' yaw ignored (anchor yaw 0) this printed "FAIL shop row fit-display is not where kit apply puts it" (2026-11-16).
 // red-proof: 2026-11-19 (#3666) with the hostless branch of planFit()/planFitSeated() and the map check left out this printed 7 FAILs: "a hostless plot slot did not plan: mapping: slot shop: a plot needs a prefab to place on it", "the hostless claim is undefined", "a hostless plot on a lake was not refused", "a hostless terrain row did not take the probed height".
 
@@ -371,6 +372,79 @@ try {
   check(!mapMod.checkMapping(withKit, dossier, template).some((p) => /"kit"/.test(p)), "a plain mapping kit name was refused");
   const badKit = { ...mapping, slots: { ...mapping.slots, shop: { ...mapping.slots.shop, kit: "../x" } } };
   check(mapMod.checkMapping(badKit, dossier, template).some((p) => /"kit" must be a plain kit name/.test(p)), "a kit name with a path was accepted");
+}
+
+// ---- a rewrite never deletes a layer row in silence (#6121: a refit lost the mine's whistles, bed and siren)
+{
+  const { lostRows, layerEntities } = fitMod;
+  const now = 'GenericEntity Fit_p_s_Place {\n coords 0 0 0\n}\nGenericEntity Fit_p_s_lamp : "{AAAAAAAAAAAAAAA1}Prefabs/Lamp.et" {\n coords 1 2 3\n}\nGenericEntity Fit_p_s_bench : "{BBBBBBBBBBBBBBB2}Prefabs/Bench.et" {\n coords 4 5 6\n}\n';
+  const old = `${now}GenericEntity Fit_p_s_whistle : "{CCCCCCCCCCCCCCC3}Prefabs/Emitter.et" {\n components {\n  X "{DDDDDDDDDDDDDDD4}" {\n   m_f 1\n  }\n }\n coords 7 8 9\n}\nGenericEntity Fit_p_s_Place_Radio {\n coords 0 0 0\n}\nGenericEntity Mapper_p_s_M1 : "{BBBBBBBBBBBBBBB2}Prefabs/Bench.et" {\n coords 4 5 6.01\n}\nGenericEntity Fit_p_s_sign :"{EEEEEEEEEEEEEEE5}Prefabs/Sign.et" {\n coords 1 1 1\n}\n`;
+  const names = layerEntities(old).map((e) => e.name);
+  check(names.includes("Fit_p_s_sign") && names.length === 7 && !names.some((n) => /unnamed/.test(n)), `a layer row was misread (a \`:"\` with no space is still named): ${names.join(", ")}`);
+  const lost = lostRows(old, now, { place: "p", slotId: "s" });
+  check(lost.some((r) => r.id === "whistle"), "a hand row the kit lacks was not reported as lost");
+  check(lost.some((r) => r.id === "sign"), "a hand row written `Name :\"{GUID}...\"` was not reported as lost");
+  check(!lost.some((r) => r.id === "Place_Radio"), "a place marker the fit makes was reported as a lost row");
+  check(!lost.some((r) => r.name === "Mapper_p_s_M1"), "a Mapper prop the kit now holds on the same spot was reported as lost");
+  check(lostRows(old, now, { place: "p", slotId: "s", drop: ["whistle", "sign"] }).length === 0, "--drop-rows did not let named rows go");
+  check(lostRows(now, now, { place: "p", slotId: "s" }).length === 0, "an unchanged layer reported lost rows");
+
+  // end to end: a fit over a layer with a hand row refuses and leaves the file alone; --drop-rows writes it
+  const dir = scratchDir("lf-fit-lost-");
+  try {
+    const args = ["sample-square", "shop", "--no-fetch", "--no-audit", "--no-look", "--dossier", join(FIX, "map-dossier.json"), "--mapping", join(FIX, "fit-mapping.json"), "--template-file", join(FIX, "fit-template.json"), "--kits-dir", FIX, "--out-dir", dir];
+    const planned = fitMod.planFit(base, ctx());
+    const layerFile = join(dir, planned.layerName);
+    const hand = 'GenericEntity Fit_sample_square_shop_siren : "{7CEDFBCC105CECFF}Prefabs/Atmosphere/LF_SirenShift.et" {\n coords 1 2 3\n}\n';
+    writeFileSync(layerFile, planned.layerText + hand);
+    const quiet = console.log;
+    const said = [];
+    console.log = (...a) => said.push(a.join(" "));
+    let code, code2;
+    try {
+      code = await fitMod.main([...args, "--refit"], { root: ROOT, run: noGit, shell: { shell: async () => null } });
+      code2 = await fitMod.main([...args, "--refit", "--drop-rows", "siren"], { root: ROOT, run: noGit, shell: { shell: async () => null } });
+    } finally {
+      console.log = quiet;
+    }
+    check(code === 1 && said.some((l) => /REFUSE .*Fit_sample_square_shop_siren.*Move it into the kit as row "siren"/.test(l)), `a refit over a hand row did not refuse with its name (exit ${code}): ${said.filter((l) => /REFUSE|SUMMARY/.test(l)).join(" | ")}`);
+    check(code2 === 0 && !readFileSync(layerFile, "utf8").includes("_siren"), `--drop-rows siren did not write the layer without it (exit ${code2})`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// ---- `--check` on a hostless plot judges the rows on the probed ground (#6121: it failed with "0 problem(s)" on every one)
+{
+  const dir = scratchDir("lf-fit-hostless-check-");
+  try {
+    const hostless = { ...mapping, slots: { ...mapping.slots, shop: { plot: "p1", hostless: true, why: ["fixture"] } } };
+    const mapFile = join(dir, "mapping.json");
+    writeFileSync(mapFile, JSON.stringify(hostless));
+    const args = ["sample-square", "shop", "--check", "--dossier", join(FIX, "map-dossier.json"), "--mapping", mapFile, "--template-file", join(FIX, "fit-template.json"), "--kits-dir", FIX, "--out-dir", dir];
+    const hp = fitMod.planFit({ ...base, mapping: hostless }, ctx());
+    const quiet = console.log;
+    const said = [];
+    console.log = (...a) => said.push(a.join(" "));
+    let bare, onDisk, moved, hand;
+    try {
+      bare = await fitMod.main(args, { root: ROOT, run: noGit, shell: { shell: async () => null } });
+      writeFileSync(join(dir, hp.layerName), `${hp.layerText}GenericEntity Fit_sample_square_shop_whistle : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {\n coords 1 2 3\n}\n`);
+      hand = await fitMod.main(args, { root: ROOT, run: noGit, shell: { shell: async () => null } });
+      writeFileSync(join(dir, hp.layerName), hp.layerText);
+      onDisk = await fitMod.main(args, { root: ROOT, run: noGit, shell: { shell: async () => null } });
+      writeFileSync(join(dir, hp.layerName), hp.layerText.replace(/^( coords )([\d.-]+)/m, (m, a, x) => `${a}${Number(x) + 3}`));
+      moved = await fitMod.main(args, { root: ROOT, run: noGit, shell: { shell: async () => null } });
+    } finally {
+      console.log = quiet;
+    }
+    check(bare === 0 && onDisk === 0, `--check failed a sound hostless plot (no layer: exit ${bare}, layer on disk: exit ${onDisk}): ${said.filter((l) => /REFUSE|SUMMARY/.test(l)).join(" | ")}`);
+    check(said.some((l) => /^SUMMARY town-fit check ok sample-square\.shop: hostless/.test(l)), "--check on a hostless plot did not say it judged the rows on the ground");
+    check(hand === 1 && said.some((l) => /^REFUSE .*Fit_sample_square_shop_whistle/.test(l)), `--check passed a layer with a row the kit lacks (exit ${hand})`);
+    check(moved === 0 && said.some((l) => /hostless, \d+ row\(s\), [1-9]\d* to correct/.test(l)), "--check on a hostless plot did not report a row moved on disk as a correction");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 console.log(failed ? `SUMMARY town-fit-selftest fail ${failed}` : "SUMMARY town-fit-selftest ok");

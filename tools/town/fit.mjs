@@ -1,7 +1,7 @@
 // tools/town/fit.mjs - `tools\cli town fit <place> <slot>`: apply a slot's kit to the building the approved mapping names
 // (docs/architecture/everon-world.md 3.3 and 3.4, card #2205).
 //
-//   town fit <place> <slot> [--dry] [--check] [--refit] [--allow-clip] [--no-fetch] [--no-audit] [--no-look] [--building-prefab {GUID}path]
+//   town fit <place> <slot> [--dry] [--check] [--refit] [--allow-clip] [--no-fetch] [--no-audit] [--no-look] [--building-prefab {GUID}path] [--drop-rows id,...]
 //            [--destruction-guid {GUID}] [--dossier f] [--mapping f] [--template-file f] [--kits-dir d] [--out-dir d]
 //
 // Reads  docs/everon/places/<place>/dossier.json and mapping.json, tools/town/templates/<kind>.json, tools/town/kits/<kit>.json
@@ -47,8 +47,8 @@ const SLUG_RX = /^[a-z0-9][a-z0-9-]*$/;
 // a building the template's kit was not cut for (the Levie bar's house is not Chotain's, #4444).
 export const kitNameOf = (templateSlot, mappingEntry) => (typeof mappingEntry?.kit === "string" && mappingEntry.kit ? mappingEntry.kit : templateSlot?.kit);
 const REF_RE = /^\{([0-9A-Fa-f]{16})\}(.+)$/;
-const FLAGS = new Set(["dry", "check", "refit", "allow-clip", "no-fetch", "no-audit", "no-look", "terrain", "building-prefab", "destruction-guid", "dossier", "mapping", "template-file", "kits-dir", "out-dir", "help"]);
-const WITH_VALUE = new Set(["building-prefab", "destruction-guid", "dossier", "mapping", "template-file", "kits-dir", "out-dir"]);
+const FLAGS = new Set(["dry", "check", "refit", "allow-clip", "no-fetch", "no-audit", "no-look", "terrain", "building-prefab", "destruction-guid", "dossier", "mapping", "template-file", "kits-dir", "out-dir", "drop-rows", "help"]);
+const WITH_VALUE = new Set(["building-prefab", "destruction-guid", "dossier", "mapping", "template-file", "kits-dir", "out-dir", "drop-rows"]);
 const r3 = (n) => Math.round(n * 1000) / 1000;
 const norm = (d) => {
   let x = ((d % 360) + 360) % 360;
@@ -694,13 +694,74 @@ export async function planFitSeated(opts, ctx = {}) {
 export function layerCoords(text, place, slotId) {
   const pre = `Fit_${ident(place)}_${ident(slotId)}_`;
   const out = new Map();
-  for (const m of String(text).matchAll(/^\w+ (Fit_\w+)(?: : "[^"]+")? \{[\s\S]*?\n coords ([^\n]+)/gm)) {
+  for (const m of String(text).matchAll(/^\w+ (Fit_\w+)(?:\s*:\s*"[^"]+")?\s*\{[\s\S]*?\n coords ([^\n]+)/gm)) {
     if (m[1].startsWith(pre)) out.set(m[1].slice(pre.length), m[2].trim().split(/\s+/).map(Number));
   }
   return out;
 }
 
+// Every entity a layer text holds at its top level (or one level into a `$grp` block), by name; an unnamed one (a Workbench
+// save) is keyed by its prefab and coords. Returns [{ name, prefab, coords }].
+export function layerEntities(text) {
+  const out = [];
+  const lines = String(text).split(/\r?\n/);
+  let depth = 0;
+  let grp = false;
+  let cur = null;
+  for (const line of lines) {
+    const opens = (line.match(/\{/g) || []).length;
+    const closes = (line.match(/\}/g) || []).length;
+    const top = depth === 0 || (grp && depth === 1);
+    if (top && opens > closes) {
+      if (depth === 0 && /^\$grp\b/.test(line)) grp = true;
+      else {
+        // `Class Name : "{GUID}path" {`; the colon's spacing varies by hand (`Name :"{GUID}..."`), and a `$grp` child may give the name alone
+        const m = line.match(/^\s*(\w+)(?:\s+(\w+))?(?:\s*:\s*"([^"]+)")?\s*\{\s*$/) ?? [];
+        cur = { name: m[2] ?? (depth === 1 ? m[1] ?? null : null), prefab: m[3] ?? null, coords: null, depth };
+        out.push(cur);
+      }
+    } else if (cur && depth === cur.depth + 1 && /^\s*coords /.test(line)) cur.coords = line.trim().slice(7).trim();
+    depth += opens - closes;
+    if (depth === 0) grp = false;
+    if (cur && depth <= cur.depth) cur = null;
+  }
+  return out.map((e) => ({ name: e.name ?? `(unnamed ${e.prefab ?? "entity"} at ${e.coords ?? "?"})`, prefab: e.prefab, coords: e.coords }));
+}
+
+// Two layer entities (layerEntities) of the same prefab GUID standing within 2 cm of each other: one row, whatever its name.
+const refGuid = (p) => String(p ?? "").match(/^\{([0-9A-Fa-f]{16})\}/)?.[1]?.toUpperCase() ?? p;
+const xyzOf = (c) => String(c ?? "").trim().split(/\s+/).map(Number);
+export const sameSpot = (a, b) => Boolean(a.prefab && b.prefab && refGuid(a.prefab) === refGuid(b.prefab) && a.coords && b.coords && Math.hypot(...xyzOf(a.coords).map((v, i) => v - xyzOf(b.coords)[i])) <= 0.02);
+
+// The rows a rewrite of a slot's layer would delete: every entity of the layer on disk the new text lacks. The fit writes the
+// whole file from the kit, so a row added by hand (the mine's shift whistles, #6121) is lost in silence unless it is a kit
+// row. A name the fit itself makes (place markers, the building, the clear carriers) is the fit's to change; `drop` lists the
+// kit row ids the author removed on purpose. Returns [{ name, id, prefab, coords }], id = the kit row id the name maps to.
+export function lostRows(oldText, newText, { place, slotId, drop = [] } = {}) {
+  const pre = `Fit_${ident(place)}_${ident(slotId)}_`;
+  const next = layerEntities(newText);
+  const kept = new Set(next.map((e) => e.name));
+  // A row now in the kit under its own name (a `Mapper_` prop moved into the kit) is kept when the same prefab stands on the same spot.
+  const dropped = new Set(drop.map(ident));
+  const out = [];
+  for (const e of layerEntities(oldText)) {
+    if (kept.has(e.name) || next.some((n) => sameSpot(e, n))) continue;
+    const id = e.name.startsWith(pre) ? e.name.slice(pre.length) : null;
+    if (id && /^(Place(_\w+)?|Building|clear(_box\d+)?)$/.test(id)) continue;
+    if (id && dropped.has(id)) continue;
+    out.push({ ...e, id });
+  }
+  return out;
+}
+
+// The REFUSE lines for lostRows(): what to do with each.
+export function lostRowLines(lost, shown) {
+  return lost.map((r) => `layer row ${r.name}${r.prefab ? ` (${r.prefab}${r.coords ? ` at ${r.coords}` : ""})` : ""} in ${shown} is not a kit row: a rewrite would delete it. Move it into the kit${r.id ? ` as row "${r.id}"` : ""}, or name it in --drop-rows if it should go`);
+}
+
 // ------------------------------------------------------------------ CLI
+
+const dropList = (flags) => String(flags["drop-rows"] ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 
 function parseArgs(args) {
   const flags = {};
@@ -718,7 +779,7 @@ function parseArgs(args) {
   return { flags, pos, bad };
 }
 
-const USAGE = "usage: tools\\cli town fit <place> <slot> [--dry] [--check] [--refit] [--allow-clip] [--no-fetch] [--no-audit] [--no-look] [--terrain] [--building-prefab {GUID}path] [--destruction-guid {GUID}]";
+const USAGE = "usage: tools\\cli town fit <place> <slot> [--dry] [--check] [--refit] [--allow-clip] [--no-fetch] [--no-audit] [--no-look] [--terrain] [--building-prefab {GUID}path] [--destruction-guid {GUID}] [--drop-rows id,...]";
 const readJson = (f, what) => {
   if (!existsSync(f)) throw new Error(`no ${what}: ${f} does not exist`);
   return JSON.parse(readFileSync(f, "utf8"));
@@ -748,16 +809,68 @@ export function verifySteps(place, slotId, layerName, flags = {}) {
 }
 
 // `town fit --check`: per-row corrections, against the slot's layer on disk when there is one (a draft branch), else
-// against the kit's unseated positions. Writes nothing. Exit 1 on a clip or when the host cannot be read.
-function checkReport(plan, { root, place, slotId, layerFile, terrain = null }) {
+// against the kit's unseated positions. Writes nothing. Exit 1 on a clip, a layer row the kit lacks (a refit would delete
+// it), or when the host cannot be read. A hostless plot has no host: its rows are judged on the probed ground.
+// A hostless plot (#3666) has no host to seat on: its rows are judged on the probed ground (the pins of `--terrain`), the layer
+// the fit would write against the one on disk, both in the prefab's frame. A row whose frame needs a ground height no pin
+// gives is reported, not failed (the layer on disk was written on the probe).
+export function hostlessCheck(plan, { oldText = null, place, slotId, drop = [], terrain = null } = {}) {
+  const lines = [];
+  const planned = layerCoords(plan.layerText ?? "", place, slotId);
+  const written = oldText == null ? null : layerCoords(oldText, place, slotId);
+  const pre = `Fit_${ident(place)}_${ident(slotId)}_`;
+  const nextEnts = layerEntities(plan.layerText ?? "");
+  const oldEnts = oldText == null ? [] : layerEntities(oldText);
+  let moved = 0;
+  for (const [id, to] of planned) {
+    const was = written?.get(id);
+    if (written && !was) {
+      // a row moved into the kit from a hand-named one (a `Mapper_` prop): the same prefab on the same spot is no correction
+      const mine = nextEnts.find((e) => e.name === `${pre}${id}`);
+      if (mine && oldEnts.some((e) => sameSpot(e, mine))) continue;
+      lines.push(`  ${id}: not in the layer on disk (a fit adds it at ${to.join(" ")})`);
+      moved++;
+      continue;
+    }
+    if (!was) continue;
+    const d = Math.hypot(...to.map((v, i) => v - was[i]));
+    if (d > 0.02) {
+      moved++;
+      lines.push(`  ${id}: ${was.join(" ")} -> ${to.join(" ")} (${r3(d)} m)`);
+    }
+  }
+  // A ground row with no pin under it keeps the plot's height in the plan: name it rather than call its spot a correction.
+  const onGround = new Set((plan.kit?.rows ?? []).filter((q) => q.mount === "terrain").map((q) => q.id));
+  const unpinned = (plan.rows ?? []).filter((r) => onGround.has(r.id) && !Number.isFinite(terrain?.at(r.coords[0], r.coords[2]))).map((r) => r.id);
+  const pending = [...new Set([...(plan.framePending ?? []), ...unpinned])];
+  const lost = oldText == null ? [] : lostRows(oldText, plan.layerText ?? "", { place, slotId, drop });
+  return { lines, moved, pending, lost, rows: planned.size };
+}
+
+function checkReport(plan, { root, place, slotId, layerFile, terrain = null, drop = [] }) {
   const shown = relative(root, layerFile).replaceAll("\\", "/");
+  const oldText = existsSync(layerFile) ? readFileSync(layerFile, "utf8") : null;
+  const hostless = Boolean(plan.ok && plan.claim?.hostless);
+  if (hostless) {
+    const h = hostlessCheck(plan, { oldText, place, slotId, drop, terrain });
+    const a = plan.anchor;
+    console.log(`anchor ${a.x} ${a.y} ${a.z} yaw ${a.yaw} (${a.note}); hostless plot ${plan.claim.plot}: rows judged on the probed ground`);
+    console.log(oldText != null ? `corrections against ${shown}:` : "no layer on disk: nothing to compare");
+    for (const l of h.lines) console.log(l);
+    for (const w of plan.warnings ?? []) console.log(`warn  ${w}`);
+    if (h.pending.length) console.log(`warn  ${h.pending.length} row(s) need a ground height no pin gives (run town fit ${place} ${slotId} --terrain): ${h.pending.join(", ")}`);
+    for (const l of lostRowLines(h.lost, shown)) console.log(`REFUSE  ${l}`);
+    const bad = h.lost.length;
+    console.log(`SUMMARY town-fit check ${bad ? "fail" : "ok"} ${place}.${slotId}: hostless, ${h.rows} row(s), ${h.moved} to correct, ${h.lost.length} layer row(s) not in the kit${oldText != null ? "" : " (no layer on disk)"}; nothing written`);
+    return bad ? 1 : 0;
+  }
   if (!plan.seat?.host) {
     for (const e of plan.errors ?? []) console.log(`REFUSE  ${e}`);
     for (const w of plan.warnings ?? []) console.log(`warn  ${w}`);
     console.log(`SUMMARY town-fit check fail ${place}.${slotId}: ${plan.seat ? "the host's model could not be read" : `${(plan.errors ?? []).length} problem(s)`}; nothing written`);
     return 1;
   }
-  const written = existsSync(layerFile) ? layerCoords(readFileSync(layerFile, "utf8"), place, slotId) : null;
+  const written = oldText != null ? layerCoords(oldText, place, slotId) : null;
   // the layer names a row by ident(id) (dashes become underscores); a row the layer lacks is judged against its unseated spot
   // The disk holds each row in its prefab's frame (tools/lib/height-frame.mjs); the seat plans it in world heights, or over
   // the ground for a "ground" row. Compared in the seat's frame when the pins know the ground under it.
@@ -781,8 +894,10 @@ function checkReport(plan, { root, place, slotId, layerFile, terrain = null }) {
   const clips = plan.seat.clips.length;
   const dropped = (plan.seat.skipped ?? []).filter((r) => !r.hostCarries);
   for (const r of dropped) console.log(`REFUSE  row ${r.id} ${r.skip}`);
-  const bad = clips + dropped.length;
-  console.log(`SUMMARY town-fit check ${bad ? "fail" : "ok"} ${place}.${slotId}: ${plan.seat.rows.length} row(s), ${moved} to correct, ${clips} clip(s), ${dropped.length} row(s) left out of the layer${onDisk ? "" : " (no layer on disk)"}; nothing written`);
+  const lost = oldText != null && plan.layerText ? lostRows(oldText, plan.layerText, { place, slotId, drop }) : [];
+  for (const l of lostRowLines(lost, shown)) console.log(`REFUSE  ${l}`);
+  const bad = clips + dropped.length + lost.length;
+  console.log(`SUMMARY town-fit check ${bad ? "fail" : "ok"} ${place}.${slotId}: ${plan.seat.rows.length} row(s), ${moved} to correct, ${clips} clip(s), ${dropped.length} row(s) left out of the layer, ${lost.length} layer row(s) not in the kit${onDisk ? "" : " (no layer on disk)"}; nothing written`);
   return bad ? 1 : 0;
 }
 
@@ -841,7 +956,7 @@ export async function main(args, { root = ROOT, run, shell: ctxShell = null } = 
     console.log(`REFUSE  ${e.message}`);
     return 1;
   }
-  if (flags.check) return checkReport(plan, { root, place, slotId, terrain: fitCtx.terrain, layerFile: join(resolve(root, flags["out-dir"] ?? LAYER_DIR), layerNameOf(place, slotId)) });
+  if (flags.check) return checkReport(plan, { root, place, slotId, terrain: fitCtx.terrain, drop: dropList(flags), layerFile: join(resolve(root, flags["out-dir"] ?? LAYER_DIR), layerNameOf(place, slotId)) });
   for (const n of plan.notes ?? []) console.log(`note  ${n}`);
   for (const w of plan.warnings ?? []) console.log(`warn  ${w}`);
   if (!plan.ok) {
@@ -860,6 +975,16 @@ export async function main(args, { root = ROOT, run, shell: ctxShell = null } = 
   const layerFile = join(resolve(root, flags["out-dir"] ?? LAYER_DIR), plan.layerName);
   const claimFile = join(resolve(root, flags["out-dir"] ?? dirname(plan.claimFile)), basename(plan.claimFile));
   const shown = (f) => relative(root, f).replaceAll("\\", "/");
+  // A rewrite never deletes a row in silence (#6121: a refit lost the mine's whistles, bed and siren): every entity of the layer
+  // on disk is a kit row, a name the fit makes, or named in --drop-rows; anything else refuses the write.
+  const lost = existsSync(layerFile) ? lostRows(readFileSync(layerFile, "utf8"), plan.layerText, { place, slotId, drop: dropList(flags) }) : [];
+  if (lost.length) {
+    for (const l of lostRowLines(lost, shown(layerFile))) console.log(`${flags.dry ? "warn" : "REFUSE"}  ${l}`);
+    if (!flags.dry) {
+      console.log(`SUMMARY town-fit fail ${place}.${slotId}: ${lost.length} layer row(s) are not in the kit (${lost.map((r) => r.id ?? r.name).join(", ")}); nothing written`);
+      return 1;
+    }
+  }
   if (flags.dry) {
     console.log(plan.layerText);
     console.log(`${JSON.stringify(plan.claim, null, 2)}`);

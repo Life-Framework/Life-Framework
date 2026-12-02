@@ -198,6 +198,11 @@
   (1 m) and ground walk-up (3 m), by 0.2 m, using the door leaves in `tools/town/probes/doors-saint-philippe.json` (the audit's runtime
   dump); the planner slides the sign along the wall and tries the other sides. Selftest cases: a fixture sign beside, in front of and
   in the walk-up of a door, and every committed sign against the probe.
+- 🟡 (2026-12-02, #6154) Every place with a homes layer has a door probe (`tools/town/probes/doors-<place>.json`): `tools\cli town doorprobe <place>`
+  writes it from the dump the audit of `town homes <place>` leaves (leaves within 22 m of a sale sign), and `town homes` prints a
+  `WARN NO DOOR PROBE` banner and ends its SUMMARY with it when the file is missing. Montignac's probe (306 leaves) moved one sign:
+  `HomeSign_montignac_sp_b52` slid 3.4 m along its wall out of a door's walk-up. The homes selftest checks every committed Montignac sign
+  against the probe and fails a Homes layer with no probe.
 - 🟡 Prices by tier (a courier earns about $600 an hour, `tools\cli economy`): cottage 4000, village house 6000, family house 8000,
   town house 10000, farmhouse 13000, villa 20000. Selftest `node tools/town/homes.selftest.mjs`; in-game `houses/house-marker`.
 - 🟡 The cottage's door stage asks for a door kit (`Prefabs/Items/Resources/LF_DoorKit.et`, #3172), not the structure door

@@ -34,7 +34,7 @@
     },
     "front": null,
     "counters": [],
-    "adapt": "A hostless plot on the hillside of Coalman's Brow: no building, so the kit never turns. Every row rests on the probed ground (`--terrain`). Two spoil heaps stand on the uphill side (the buried shaft end that was the portal left its coal chunks floating above the ground, 0.2.1 final check V4, so it is gone); a pick pile and a lantern wait beside them; a granite rock face of nine boulders in two tiers closes the north side of the apron and the six iron ore rocks lie at its foot, 1.6 times the stone's size and streaked rust red so they stand apart from the grey granite, which stands 1.5 m further back (first-2h review B8), 2.7 m apart in a staggered row so two miners swing side by side; the furnace and its lamp stand on one side of the apron, the MINER job desk, the miner's supply counter (the pickaxe, so a new miner buys it where they take the job, first-2h review B3) and the sign on the other, all on the side the track comes in from. The iron buyer is not here: bars are sold at the dock wholesale warehouse. The camp is dressed as a worked 1989 site (#4180, playtest round 3 F3): a yellow site hut with its tool rack and bench (a lamp on the bench top) stands on the south side of the yard, two blue barrels (a lamp on one) and firewood logs beside it, two ore carts and a plank stack on the west, a wheelbarrow by the bench, and a fence line along the south edge with a gap for the track. Every prop is a vanilla one that rests on a slope (a pallet or a slab sinks or hovers on this hill, so no duckboards); the shift board and the sound emitters are hand rows in the layer that a refit drops, so a refit re-appends them from the committed layer. Rows are rigid: shift, never stretch."
+    "adapt": "A hostless plot on the hillside of Coalman's Brow: no building, so the kit never turns. Every row rests on the probed ground (`--terrain`). Two spoil heaps stand on the uphill side (the buried shaft end that was the portal left its coal chunks floating above the ground, 0.2.1 final check V4, so it is gone); a pick pile and a lantern wait beside them; a granite rock face of nine boulders in two tiers closes the north side of the apron and the six iron ore rocks lie at its foot, 1.6 times the stone's size and streaked rust red so they stand apart from the grey granite, which stands 1.5 m further back (first-2h review B8), 2.7 m apart in a staggered row so two miners swing side by side; the furnace and its lamp stand on one side of the apron, the MINER job desk, the miner's supply counter (the pickaxe, so a new miner buys it where they take the job, first-2h review B3) and the sign on the other, all on the side the track comes in from. The iron buyer is not here: bars are sold at the dock wholesale warehouse. The camp is dressed as a worked 1989 site (#4180, playtest round 3 F3): a yellow site hut with its tool rack and bench (a lamp on the bench top) stands on the south side of the yard, two blue barrels (a lamp on one) and firewood logs beside it, two ore carts and a plank stack on the west, a wheelbarrow by the bench, and a fence line along the south edge with a gap for the track. Every prop is a vanilla one that rests on a slope (a pallet or a slab sinks or hovers on this hill, so no duckboards); the two shift whistles, the work-bed emitter and the shift siren are kit rows (`free`: they stand where the layer had them), so a refit keeps them. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -1552,6 +1552,111 @@
       "floor": "f0",
       "mount": "terrain",
       "lift": 0.778
+    },
+    {
+      "id": "whistle-morning",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.5,
+        1.4,
+        -2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{8B272C3A6A0053BF}Sounds/Work/Work_ShiftWhistle.acp\"",
+            "m_fRadius": "105",
+            "m_fHourFrom": "6",
+            "m_fHourTo": "6.02",
+            "m_sGroup": "\"coalmans_brow_whistle\"",
+            "m_iPriority": "3"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "whistle-evening",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.5,
+        1.4,
+        -3.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{8B272C3A6A0053BF}Sounds/Work/Work_ShiftWhistle.acp\"",
+            "m_fRadius": "105",
+            "m_fHourFrom": "18",
+            "m_fHourTo": "18.02",
+            "m_sGroup": "\"coalmans_brow_whistle\"",
+            "m_iPriority": "3"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bed-shift",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.5,
+        0.6,
+        4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{10122AD07F4FE502}Sounds/Work/Work_MineBed.acp\"",
+            "m_fRadius": "36",
+            "m_fHourFrom": "6",
+            "m_fHourTo": "18",
+            "m_sGroup": "\"coalmans_brow_bed\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "siren",
+      "prefab": "{7CEDFBCC105CECFF}Prefabs/Atmosphere/LF_SirenShift.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.5,
+        1.4,
+        -1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
     }
   ]
 }
