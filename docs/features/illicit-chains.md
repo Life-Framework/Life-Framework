@@ -74,7 +74,8 @@
   convoy (barn to pub) carries; a bench is a `LF_ChainBarrel` placed with `m_sChainId "moonshine"` and `m_sStepId "pack"`
   (grid cell `slice-2441`; the town bench is #1935). Steps carry `m_bGoods`: `distill` sets it so the bottle stays
   chain goods for an officer search now that the crate is the last step. `Prefabs/Chains/LF_ChainStill.et`
-  is the barrel prefab with the boiler mesh and `distill`. The hidden DebugWorld site
+  is the barrel prefab with `distill`; its mesh is the copper pot still on a brick firebox with an oak worm tub
+  and coil (`MoonshineStill.xob`, built by `tools/assets/moonshine-still/model.py`, #6260). The hidden DebugWorld site
   (`Street_Moonshine.layer`, site `Moonshine_Site`) has three barrels at `380/384/388 0 300`
   and a still at `384 0 305`, about 150 m from the police station. Test: `chains/moonshine`
   (WORLD); `chains/moonshine-crate-pack` (WORLD) drives the bench. No save change.

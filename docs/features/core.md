@@ -499,8 +499,9 @@
   `DamageManagerComponent.EnableDamageHandling(false)` on it and its child destructibles. Every
   vanilla hit (explosive, shell, vehicle contact) goes through `HandleDamage`, so the building never
   reaches DESTROYED, never sends the destroy RPC and has no JIP state to replicate. Logs
-  `[LFDebug:FittedBuildings] <place id>: building ... is indestructible`; no building found is an
-  `Error` and the building stays destructible. No coordinates in core; no per-frame cost. A game
+  `[LFDebug:FittedBuildings] <place id>: building ... is indestructible`; no building found is a
+  `Warn` (it was an `Error` until 2026-12-02: the bunker and the dock hold no destructible building,
+  and the Error failed `server-doctor` on a healthy island boot). No coordinates in core; no per-frame cost. A game
   master `SetHealth(0)` still bypasses it (vanilla's own invulnerability rule). Test
   `world/fitted-building-indestructible` (DebugWorld spawns two garages; on CoreOnEveron it uses two
   real buildings near the map's middle).

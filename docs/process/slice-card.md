@@ -50,6 +50,7 @@ Optional: pointers, `path:line` places, decisions already made.
 | `acceptance` | `test LF_Test_X`, `proof <verb>`, `fixture <path>` | Written first and seen red |
 | `risk` | none, persistence, replication, money, inventory | Needs T2 and an independent reviewer |
 | `release-blocker` | yes, no | Flags the slice and every slice it depends on in the queue |
+| `worktree` | optional slug | The worktree the brief names; an island slot card sets `town-draft-<place>-<slot>`, the only name that writes an island layer (`tools\cli brief town`) |
 
 GitHub caps a parent at 100 sub-issues. A chapter past the cap files new cards under one of its epics with
 `slice new <chapter> --plan <file> --attach <epic>`; the card still names the chapter as its parent, and `slice list
