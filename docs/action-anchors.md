@@ -68,8 +68,11 @@ named `SCR_DoorUserAction`; an action listing `"default"` on either is bound to 
 it, while a harness `use` that calls the action directly still passes (#6377: the reserve vault, the
 substation switch, the bank vault and every door's lock, set-home and breach rows). Give a new context
 `ContextName "default"`; on a door list `"SCR_DoorUserAction"`. `validate-action-context-names` resolves
-both through the prefab chain and fails an unbound action; its baseline (vehicle rows, and frozen annex, town and island layer rows that only their own pass may edit) only
-shrinks. On an island session `harness.mjs send ctxs <entity>` lists the contexts that carry an action.
+both through the prefab chain, plus door leaves overridden inside a building prefab (the police station's cell door),
+and fails an unbound action; its baseline (frozen annex, town and island layer rows that only their own pass may edit)
+only shrinks. A vehicle has no "default" context: bind a row to the vanilla context it belongs to (#6409): unflip on
+`Unflipper`, a repair on `hood_repair` (else the engine hood), hotwire on `starter_switch`, a seated police row on
+`door_l01_int`, a row used from outside on `door_l01`, towing on `tow_hook`. On an island session `harness.mjs send ctxs <entity>` lists the contexts that carry an action.
 
 Bounds say where the mesh is, not which side faces the street. Choose `--front`
 by looking at the entity in the world, or use `center`.
