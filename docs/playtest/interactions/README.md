@@ -95,7 +95,7 @@ no yaw verb to aim at each card.
 | Area | Rows | FAIL before (second sweep) | PASS | FAIL | SKIP | Still failing |
 |---|---|---|---|---|---|---|
 | `shops` | 66 | 12 | 59 | 3 | 4 | pharmacy counter (#6340), supermarket shopkeeper (#6341, context at floor height r 0.3), market stall (a neighbouring trader's row wins the pick) |
-| `jobs` | 52 | 8 | 47 | 5 | 0 | three hives (#6348), flag wall (#6349), wheat unload (#6351) |
+| `jobs` | 52 | 8 | 47 | 5 | 0 | three hives (#6348), flag wall (#6349), wheat unload (#6351): main has since made all five state `SKIP`s (their CanBeShownScript gates) |
 | `outlying` | 182 | 33 | 166 | 8 | 8 | five lighthouse pallets (#6375: spot found, exact aim, `aim none`), outpost generator (#6379), reserve substation and vault (#6377: no context with an action at runtime, `ctxs none`) |
 
 Every other row the second sweep failed in these areas was a proof miss. The new STATE rows (police duty for the armory,
