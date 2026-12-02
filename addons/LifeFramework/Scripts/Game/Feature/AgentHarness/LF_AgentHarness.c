@@ -3456,6 +3456,21 @@ class LF_AgentHarness
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! What an inventory action's refusal may hang on: the left-hand gadget, the shoulder load and whether the
+	//! inventory animation is free (#5950).
+	protected static string HandsState(IEntity character)
+	{
+		CharacterControllerComponent controller = LF_Component<CharacterControllerComponent>.Find(character);
+		IEntity gadget;
+		if (controller)
+			gadget = controller.GetAttachedGadgetAtLeftHandSlot();
+
+		SCR_InventoryStorageManagerComponent manager = LF_Component<SCR_InventoryStorageManagerComponent>.Find(character);
+		bool animReady = manager && manager.IsAnimationReady();
+		return string.Format("gadget=%1 carried=%2 animReady=%3", gadget, LF_ShoulderCarry.Carried(character), animReady);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected static void DoUse(LF_AgentCommand cmd)
 	{
 		SCR_ChimeraCharacter character = LF_Utils.GetLocalCharacter();
@@ -3553,6 +3568,8 @@ class LF_AgentHarness
 
 				if (!localAction.CanBePerformedScript(character))
 				{
+					// The reply stays the bare token; which host the nearest-match took and why it refused go to this client's log.
+					LF_Debug.Info("AgentHarness", string.Format("use %1 on %2 at %3 (%4 m from the user): cannot_perform reason=%5 %6", cmd.Arg1, target, target.GetOrigin(), vector.Distance(target.GetOrigin(), character.GetOrigin()), localAction.GetCannotPerformReason(), HandsState(character)));
 					WriteResult(cmd.Id, "error", "cannot_perform");
 					return;
 				}
