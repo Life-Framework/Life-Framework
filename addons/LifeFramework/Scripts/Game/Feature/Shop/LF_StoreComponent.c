@@ -377,6 +377,7 @@ class LF_StoreComponent : ScriptComponent
 		LF_ShopComponent shop = GetShop();
 		foreach (LF_StoreLineState line : m_aState)
 		{
+			int deleted = 0;
 			for (int i = 0; i < line.m_aShelf.Count(); i++)
 			{
 				if (line.m_aShelf[i] == EntityID.INVALID)
@@ -388,7 +389,7 @@ class LF_StoreComponent : ScriptComponent
 					line.m_aShelf[i] = EntityID.INVALID;
 					line.m_iStock = Math.Max(line.m_iStock - 1, 0);
 					found++;
-					LF_Debug.Warn(LF_Stores.FEATURE, string.Format("store %1: a shelf %2 was deleted; stock now %3", m_sStoreKey, line.m_Prefab, line.m_iStock));
+					deleted++;
 					continue;
 				}
 
@@ -409,6 +410,10 @@ class LF_StoreComponent : ScriptComponent
 				LF_StoreShelfSave.Release(item);
 				LF_Stores.Tag(this, item, line.m_Prefab, price);
 			}
+
+			// One line per shelf line per pass, not one per copy: a sweep that took a whole shelf wrote 4,400 lines (0grind, 2026-12-02).
+			if (deleted > 0)
+				LF_Debug.Warn(LF_Stores.FEATURE, string.Format("store %1: %2 shelf copies of %3 were deleted; stock now %4", m_sStoreKey, deleted, line.m_Prefab, line.m_iStock));
 		}
 
 		if (found > 0)
