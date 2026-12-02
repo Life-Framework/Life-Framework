@@ -19,14 +19,6 @@ GenericEntity HomeSign_saint_philippe_sp_b01 : "{2F815241C89039BC}Prefabs/Props/
  coords 4498.375 13.93 10697.828
  angleY 82
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b01 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4498.87 15.83 10697.898
-}
 GenericEntity Home_saint_philippe_sp_b10 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -47,14 +39,6 @@ GenericEntity HomeSign_saint_philippe_sp_b10 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4506.182 14.83 10718.492
  angleY -98
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b10 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4505.687 16.73 10718.422
 }
 GenericEntity Home_saint_philippe_sp_b16 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -77,14 +61,6 @@ GenericEntity HomeSign_saint_philippe_sp_b16 : "{2F815241C89039BC}Prefabs/Props/
  coords 4536.43 16.43 10722.911
  angleY -8
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b16 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4536.36 18.33 10723.406
-}
 GenericEntity Home_saint_philippe_sp_b18 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -105,14 +81,6 @@ GenericEntity HomeSign_saint_philippe_sp_b18 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4531.461 16.03 10740.835
  angleY 171
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b18 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4531.539 17.93 10740.341
 }
 GenericEntity Home_saint_philippe_sp_b40 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -135,14 +103,6 @@ GenericEntity HomeSign_saint_philippe_sp_b40 : "{2F815241C89039BC}Prefabs/Props/
  coords 4563.213 18.53 10719.715
  angleY -9
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b40 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4563.135 20.43 10720.209
-}
 GenericEntity Home_saint_philippe_sp_b44 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -163,14 +123,6 @@ GenericEntity HomeSign_saint_philippe_sp_b44 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4391.696 10.43 10721.304
  angleY 179
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b44 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4391.705 12.33 10720.804
 }
 GenericEntity Home_saint_philippe_sp_b47 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -193,14 +145,6 @@ GenericEntity HomeSign_saint_philippe_sp_b47 : "{2F815241C89039BC}Prefabs/Props/
  coords 4466.337 9.73 10799.06
  angleY 166
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b47 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4466.458 11.63 10798.575
-}
 GenericEntity Home_saint_philippe_sp_b60 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -221,14 +165,6 @@ GenericEntity HomeSign_saint_philippe_sp_b60 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4465.728 17.73 10602.625
  angleY 172
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b60 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4465.798 19.63 10602.13
 }
 GenericEntity Home_saint_philippe_sp_b63 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -251,14 +187,6 @@ GenericEntity HomeSign_saint_philippe_sp_b63 : "{2F815241C89039BC}Prefabs/Props/
  coords 4556.256 17.83 10796.861
  angleY 79
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b63 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4556.747 19.73 10796.956
-}
 GenericEntity Home_saint_philippe_sp_b68 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -279,14 +207,6 @@ GenericEntity HomeSign_saint_philippe_sp_b68 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4594.336 18.23 10748.114
  angleY 170
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b68 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4594.423 20.13 10747.622
 }
 GenericEntity Home_saint_philippe_sp_b72 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -309,14 +229,6 @@ GenericEntity HomeSign_saint_philippe_sp_b72 : "{2F815241C89039BC}Prefabs/Props/
  coords 4552.687 17.43 10816.259
  angleY 80
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b72 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4553.179 19.33 10816.346
-}
 GenericEntity Home_saint_philippe_sp_b74 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -337,14 +249,6 @@ GenericEntity HomeSign_saint_philippe_sp_b74 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4589.372 18.13 10767.57
  angleY 170
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b74 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4589.459 20.03 10767.078
 }
 GenericEntity Home_saint_philippe_sp_b75 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -367,14 +271,6 @@ GenericEntity HomeSign_saint_philippe_sp_b75 : "{2F815241C89039BC}Prefabs/Props/
  coords 4356.747 10.23 10722.059
  angleY -10
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b75 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4356.66 12.13 10722.551
-}
 GenericEntity Home_saint_philippe_sp_b81 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -395,14 +291,6 @@ GenericEntity HomeSign_saint_philippe_sp_b81 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4573.623 17.63 10804.336
  angleY -10
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b81 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4573.536 19.53 10804.828
 }
 GenericEntity Home_saint_philippe_sp_b83 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -425,14 +313,6 @@ GenericEntity HomeSign_saint_philippe_sp_b83 : "{2F815241C89039BC}Prefabs/Props/
  coords 4375.452 4.23 10782.689
  angleY 138
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b83 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4375.787 6.13 10782.317
-}
 GenericEntity Home_saint_philippe_sp_b87 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -453,14 +333,6 @@ GenericEntity HomeSign_saint_philippe_sp_b87 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4453.5 9.23 10839.651
  angleY -104
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b87 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4453.015 11.13 10839.53
 }
 GenericEntity Home_saint_philippe_sp_b92 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -483,14 +355,6 @@ GenericEntity HomeSign_saint_philippe_sp_b92 : "{2F815241C89039BC}Prefabs/Props/
  coords 4389.057 16.23 10597.888
  angleY -98
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b92 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4388.562 18.13 10597.818
-}
 GenericEntity Home_saint_philippe_sp_b101 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -511,14 +375,6 @@ GenericEntity HomeSign_saint_philippe_sp_b101 : "{2F815241C89039BC}Prefabs/Props
  }
  coords 4628.403 19.33 10751.794
  angleY 86
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b101 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4628.902 21.23 10751.829
 }
 GenericEntity Home_saint_philippe_sp_b106 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -541,14 +397,6 @@ GenericEntity HomeSign_saint_philippe_sp_b106 : "{2F815241C89039BC}Prefabs/Props
  coords 4346.923 4.83 10760.628
  angleY 49
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b106 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4347.3 6.73 10760.956
-}
 GenericEntity Home_saint_philippe_sp_b108 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -569,14 +417,6 @@ GenericEntity HomeSign_saint_philippe_sp_b108 : "{2F815241C89039BC}Prefabs/Props
  }
  coords 4534.884 15.73 10842.585
  angleY 171
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b108 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4534.962 17.63 10842.091
 }
 GenericEntity Home_saint_philippe_sp_b110 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -599,14 +439,6 @@ GenericEntity HomeSign_saint_philippe_sp_b110 : "{2F815241C89039BC}Prefabs/Props
  coords 4430.838 9.13 10872.819
  angleY -15
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b110 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4430.709 11.03 10873.302
-}
 GenericEntity Home_saint_philippe_sp_b111 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -627,14 +459,6 @@ GenericEntity HomeSign_saint_philippe_sp_b111 : "{2F815241C89039BC}Prefabs/Props
  }
  coords 4340.72 6.73 10685.583
  angleY 81
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b111 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4341.214 8.63 10685.661
 }
 GenericEntity Home_saint_philippe_sp_b112 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -657,14 +481,6 @@ GenericEntity HomeSign_saint_philippe_sp_b112 : "{2F815241C89039BC}Prefabs/Props
  coords 4368.172 15.63 10598.165
  angleY -103
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b112 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4367.685 17.53 10598.053
-}
 GenericEntity Home_saint_philippe_sp_b114 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -685,14 +501,6 @@ GenericEntity HomeSign_saint_philippe_sp_b114 : "{2F815241C89039BC}Prefabs/Props
  }
  coords 4461.487 9.23 10865.308
  angleY 76
-}
-GenericEntity HomeSignGlow_saint_philippe_sp_b114 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4461.972 11.13 10865.429
 }
 GenericEntity Home_saint_philippe_sp_b119 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -715,14 +523,6 @@ GenericEntity HomeSign_saint_philippe_sp_b119 : "{2F815241C89039BC}Prefabs/Props
  coords 4648.304 20.03 10750.985
  angleY 92
 }
-GenericEntity HomeSignGlow_saint_philippe_sp_b119 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4648.804 21.93 10750.968
-}
 GenericEntity Home_saint_philippe_di_b05 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -743,14 +543,6 @@ GenericEntity HomeSign_saint_philippe_di_b05 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4675.637 22.43 10701.862
  angleY 176
-}
-GenericEntity HomeSignGlow_saint_philippe_di_b05 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4675.672 24.33 10701.363
 }
 GenericEntity Home_saint_philippe_di_b10 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -773,14 +565,6 @@ GenericEntity HomeSign_saint_philippe_di_b10 : "{2F815241C89039BC}Prefabs/Props/
  coords 4668.735 20.43 10755.546
  angleY 92
 }
-GenericEntity HomeSignGlow_saint_philippe_di_b10 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4669.235 22.33 10755.529
-}
 GenericEntity Home_saint_philippe_di_b34 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -801,14 +585,6 @@ GenericEntity HomeSign_saint_philippe_di_b34 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4753.619 23.83 10717.124
  angleY 84
-}
-GenericEntity HomeSignGlow_saint_philippe_di_b34 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4754.116 25.73 10717.176
 }
 GenericEntity Home_saint_philippe_di_b46 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -831,14 +607,6 @@ GenericEntity HomeSign_saint_philippe_di_b46 : "{2F815241C89039BC}Prefabs/Props/
  coords 4626.817 17.43 10593.357
  angleY 18
 }
-GenericEntity HomeSignGlow_saint_philippe_di_b46 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4626.972 19.33 10593.833
-}
 GenericEntity Home_saint_philippe_di_b48 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -859,14 +627,6 @@ GenericEntity HomeSign_saint_philippe_di_b48 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4658.619 17.93 10578.991
  angleY -64
-}
-GenericEntity HomeSignGlow_saint_philippe_di_b48 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4658.17 19.83 10579.21
 }
 GenericEntity Home_saint_philippe_di_b53 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
@@ -889,14 +649,6 @@ GenericEntity HomeSign_saint_philippe_di_b53 : "{2F815241C89039BC}Prefabs/Props/
  coords 4633.662 19.63 10823.995
  angleY 163
 }
-GenericEntity HomeSignGlow_saint_philippe_di_b53 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4633.808 21.53 10823.517
-}
 GenericEntity Home_saint_philippe_dk_b45 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
  components {
   LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
@@ -917,12 +669,4 @@ GenericEntity HomeSign_saint_philippe_dk_b45 : "{2F815241C89039BC}Prefabs/Props/
  }
  coords 4474.417 9.63 10971.134
  angleY 154
-}
-GenericEntity HomeSignGlow_saint_philippe_dk_b45 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4474.636 11.53 10970.685
 }

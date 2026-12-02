@@ -88,17 +88,12 @@ const homeIds = new Set(rows.map((r) => r.id));
 check(outRows.every((r) => homeIds.has(r.partOf)), "every outbuilding row is part of a home that has a sign");
 const leftOut = existsSync(homesFile) ? JSON.parse(readFileSync(homesFile, "utf8")).leftOut ?? [] : [];
 check(leftOut.length === outRows.length && outRows.every((r) => leftOut.some((o) => o.id === r.id && o.partOf === r.partOf)), `homes.json names every outbuilding left out (${leftOut.length} of ${outRows.length})`);
-for (const h of done) {
-  const row = rows.find((r) => r.id === h.id);
-  const sign = layer.match(new RegExp(`GenericEntity HomeSign_${place.replace(/-/g, "_")}_${h.id.replace(":", "_")} : [^\\n]*\\{[\\s\\S]*?coords (\\S+) (\\S+) (\\S+)\\s+angleY (\\S+)`));
-  const glow = layer.match(new RegExp(`GenericEntity HomeSignGlow_${place.replace(/-/g, "_")}_${h.id.replace(":", "_")} : [^\\n]*\\{[\\s\\S]*?coords (\\S+) (\\S+) (\\S+)\\n`));
-  check(!!sign && !!glow, `${h.id}: the sale sign has a dusk light`);
-  if (sign && glow && row) {
-    const dx = Number(glow[1]) - Number(sign[1]);
-    const dz = Number(glow[3]) - Number(sign[3]);
-    check(Math.hypot(dx, dz) < 0.7 && Math.abs(Number(glow[2]) - Number(sign[2]) - 1.9) < 0.01, `${h.id}: the light stands in front of its plate`);
-  }
-}
+// The sign prefab lights its own plate at dusk (a for-sale house has no window glow): 18:00 to 23:00, 0.4 m in front of the plate.
+const signPrefab = readFileSync(join(ROOT, "addons/LifeFramework/Prefabs/Props/Property/LF_HouseSaleSign.et"), "utf8");
+const nl = /LF_NightLightComponent "\{[0-9A-F]{16}\}" \{([^}]*)\}/.exec(signPrefab)?.[1] ?? "";
+check(nl.includes("m_fHourOn 18") && nl.includes("m_fHourOff 23"), "the sale sign prefab carries a night light, on 18:00 to 23:00");
+check(/m_vLightOffset 0 1\.9 0\.4/.test(nl), "the sale sign's light stands in front of its plate (local +z), at plate height");
+check(!layer.includes("HomeSignGlow"), "no loose glow rows in the homes layer: the light rides on the sign (one entity per sign)");
 
 const st = readFileSync(join(ROOT, "addons/LF_Everon1989/Language/lf_everon1989_localization.st"), "utf8");
 for (const key of [KEY_FOR_SALE, KEY_OWNED]) check(st.includes(`Id "${key.slice(1)}"`), `${key} is a row of the pack string table`);
