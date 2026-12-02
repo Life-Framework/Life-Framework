@@ -467,7 +467,8 @@
       ],
       "yaw": 25,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.069
     },
     {
       "id": "orchard-wheelbarrow",

@@ -133,7 +133,7 @@ GenericEntity Fit_saint_philippe_orchard_orchard_glow_juicer : "{86D9B6CC9F81ADA
  angleY -9
 }
 GenericEntity Fit_saint_philippe_orchard_orchard_sacks : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
- coords 4606.793 18.66 10773.079
+ coords 4606.793 18.729 10773.079
  angleY 16
 }
 GenericEntity Fit_saint_philippe_orchard_orchard_wheelbarrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
