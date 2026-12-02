@@ -43,6 +43,12 @@ class LF_Test_HudLogic : LF_Test
 		ctx.True(LF_HudLogic.MoneyOpacity(1, false) > 0.9, "fresh change: full brightness");
 		ctx.True(LF_HudLogic.MoneyOpacity(30, false) < 0.5, "idle: dimmed");
 		ctx.True(LF_HudLogic.MoneyOpacity(30, true) > 0.9, "inventory or map open: full brightness");
+		// The back plate keeps a floor while the text dims, so dim cash still reads on a bright wall.
+		float plateIdle = 0;
+		if (!RedProof())
+			plateIdle = LF_HudLogic.MoneyPlateOpacity(LF_HudLogic.MoneyOpacity(30, false));
+		ctx.True(plateIdle >= 0.75, "idle: the cash plate holds, the text dims");
+		ctx.True(LF_HudLogic.MoneyPlateOpacity(LF_HudLogic.MoneyOpacity(1, false)) > 0.9, "fresh change: the plate is full too");
 
 		// Delta and bank text.
 		ctx.EqualStr("+" + LF_MoneyFormat.FormatMoney(100), LF_HudLogic.DeltaText(1140, 1240), "a gain reads +$100");
