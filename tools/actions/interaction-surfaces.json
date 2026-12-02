@@ -328,9 +328,10 @@
   "Assets/Props/Furniture/PhoneTable_01/PhoneTable_01.xob": {
    "surfaces": []
   },
-  "Assets/Props/Furniture/PlantPotted_01/PlantRoom_01.xob": {
+  "Assets/Props/Furniture/PlantRoom_03/PlantRoom_03.xob": {
    "surfaces": [
-    [0.131, -0.093, 0.093, -0.093, 0.093]
+    [0.211, -0.068, 0.068, -0.068, 0.068],
+    [0.114, -0.078, 0.078, -0.078, 0.078]
    ]
   },
   "Assets/Props/Furniture/Rack_01/Rack_01_Long.xob": {
@@ -748,6 +749,24 @@
     [0.134, 1.044, 1.099, -0.162, 0.158]
    ]
   },
+  "Assets/Props/Jank/DryingRack.xob": {
+   "surfaces": [
+    [2, 1.09, 1.21, -0.07, 0.07],
+    [2, -1.21, -1.09, -0.07, 0.07],
+    [2, -1.21, 1.21, -0.07, 0.07]
+   ]
+  },
+  "Assets/Props/Jank/Smokehouse.xob": {
+   "surfaces": [
+    [3.97, -2.7, 2.7, -1.8, 1.8]
+   ]
+  },
+  "Assets/Props/Jank/StillPress.xob": {
+   "surfaces": [
+    [1.9, -0.5, 0.6, -0.25, 0.25],
+    [0.92, -1.2, 1.2, -0.49, 0.62]
+   ]
+  },
   "Assets/Props/Military/Training/TargetInfantry_01/TargetInfantry_01.xob": {
    "surfaces": [
     [0.374, -0.276, 0.277, -0.261, 0.262],
@@ -941,9 +960,6 @@
   "Assets/Structures/BuildingsParts/Signs/SignWall_01/SignWall_01_90x45.xob": {
    "surfaces": []
   },
-  "Assets/Structures/Civilian/ClothesLine/ClotheslineFrame_01.xob": {
-   "surfaces": []
-  },
   "Assets/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01.xob": {
    "surfaces": [
     [8.857, -8.839, 7.571, -1.427, -1.227],
@@ -998,23 +1014,6 @@
     [0.207, -5.7, 5.76, -8.308, 7.386],
     [0.2, -1.715, 5.935, -8.172, 7.433],
     [0.2, -5.715, -1.715, -6.301, 7.304]
-   ]
-  },
-  "Assets/Structures/Houses/Shed/Shed_03/Shed_03.xob": {
-   "surfaces": [
-    [3.397, -3.114, 2.973, 1.438, 1.606],
-    [3.395, -3.114, 2.964, 1.438, 1.606],
-    [3.308, 2.477, 2.606, 1.43, 1.57],
-    [3.258, -1.728, -1.559, 1.483, 1.592],
-    [3.256, -1.725, -1.556, 1.483, 1.592],
-    [3.254, 1.418, 1.6, 1.471, 1.58],
-    [2.799, -3.101, 2.947, -1.552, -1.377],
-    [2.799, -3.101, 2.959, -1.552, -1.377],
-    [2.678, -2.794, -2.559, -1.568, 1.586],
-    [2.674, -2.761, -2.561, -1.564, 1.577],
-    [2.643, 2.441, 2.653, -1.568, 1.583],
-    [2.639, 2.438, 2.648, -1.564, 1.579],
-    [2.639, 2.445, 2.648, -1.564, 1.577]
    ]
   },
   "Assets/Structures/Industrial/Houses/ConcretePlant_E_01/ConcretePlant_E_01.xob": {
@@ -1111,6 +1110,9 @@
    "surfaces": []
   },
   "Assets/Vehicles/Wheeled/Ural4320/Ural_4320_base.xob": {
+   "surfaces": []
+  },
+  "Assets/Weapons/Handguns/Taser/Cartridge/Cartridge.xob": {
    "surfaces": []
   },
   "Common/Models/Default.xob": {

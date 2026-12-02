@@ -82,3 +82,31 @@ GenericEntity Orchard_Cart : "{A208248B503EF831}Prefabs/Props/Civilian/Cart_01.e
  coords 6.4 0 -4.6
  angleY 95
 }
+// Deep pass (#6039): two lamp barrels with a lantern each (the glow rows are LF_LanternGlow, #6039) light the sign and the juicer at 22:00;
+// a sack pile, a wheelbarrow and a bench dress the stall and the tree lane.
+GenericEntity Orchard_Lamp_Barrel_Sign : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 6.9 0 -9.6
+ angleY 40
+}
+GenericEntity Orchard_Lamp_Sign : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 6.9 1.09 -9.6
+}
+GenericEntity Orchard_Lamp_Barrel_Juicer : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 3.2 0 -5.6
+ angleY 150
+}
+GenericEntity Orchard_Lamp_Juicer : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 3.2 1.09 -5.6
+}
+GenericEntity Orchard_Sacks : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
+ coords -1.9 0 -6.2
+ angleY 25
+}
+GenericEntity Orchard_Wheelbarrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords 10.4 0 -0.4
+ angleY 70
+}
+GenericEntity Orchard_Bench : "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et" {
+ coords 11 0 -11.5
+ angleY 90
+}

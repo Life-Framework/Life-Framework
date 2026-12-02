@@ -37,7 +37,7 @@ GenericEntity : "{6BF776E22ECF67E7}Prefabs/Items/Core/HandCarryItem_Base.et" {
      PreviewRenderAttributes "{59E4897D1350DC3B}" {
       CameraPreset Front
       CameraOrbitAngles -35 30 0
-      CameraDistanceToItem 5
+      CameraDistanceToItem 12
       FOV 10
      }
     }

@@ -20,18 +20,18 @@ GenericEntity : "{B26D228CF60863F6}Prefabs/Items/Core/InteractableItem_Base.et" 
      PreviewRenderAttributes "{61C8E5ED6C13B13D}" {
       CameraPreset Front
       CameraOrbitAngles -35 30 0
-      CameraDistanceToItem 1.15
+      CameraDistanceToItem 0.9
       FOV 10
      }
     }
    }
   }
   MeshObject "{5A4ACD10B8DA304F}" {
-   Object "{DC39837957E3B51B}Assets/Crafting/Charcoal/Coal.xob"
+   Object "{FBF6F3B9B2880E98}Assets/Resources/Crafting/Minerals/RawMinerals.xob"
    Materials {
-    MaterialAssignClass "{61CB1B003128D16C}" {
-     SourceMaterial "Coal_material"
-     AssignedMaterial "{0959066D607110FF}Assets/Crafting/Charcoal/Data/Coal_material.emat"
+    MaterialAssignClass "{6C10A2F7D3E54B91}" {
+     SourceMaterial "RawMinerals"
+     AssignedMaterial "{609BC6FAF13B9295}Assets/Resources/Crafting/Data/Charcoal.emat"
     }
    }
   }

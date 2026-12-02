@@ -1,0 +1,82 @@
+MetaFileClass {
+ Name "{25BB054DFF490303}Assets/Props/Jank/Smokehouse.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{C6421FF110632E59}" {
+     SourceMaterial "JK_Stone"
+     AssignedMaterial "{03C18940D5913E50}Assets/Props/Jank/Data/JK_Stone.emat"
+    }
+    MaterialAssignClass "{5B47145CBF979C92}" {
+     SourceMaterial "JK_WoodV"
+     AssignedMaterial "{FF8FA9542C1DF7FB}Assets/Props/Jank/Data/JK_WoodV.emat"
+    }
+    MaterialAssignClass "{BBEC071EBE4830F6}" {
+     SourceMaterial "JK_Roof"
+     AssignedMaterial "{45F17B9C7E2232A8}Assets/Props/Jank/Data/JK_Roof.emat"
+    }
+    MaterialAssignClass "{390B67C63336D0E6}" {
+     SourceMaterial "JK_WoodDarkH"
+     AssignedMaterial "{40DAFD4016A63D53}Assets/Props/Jank/Data/JK_WoodDarkH.emat"
+    }
+    MaterialAssignClass "{CCBAB997B8F7AB9F}" {
+     SourceMaterial "JK_WoodDarkV"
+     AssignedMaterial "{3FC5255AB01F29C8}Assets/Props/Jank/Data/JK_WoodDarkV.emat"
+    }
+    MaterialAssignClass "{339AC1831DC0A2DE}" {
+     SourceMaterial "JK_WoodH"
+     AssignedMaterial "{6F3975A5A7EFBFC5}Assets/Props/Jank/Data/JK_WoodH.emat"
+    }
+    MaterialAssignClass "{6E9B0C3EBAFE3F4B}" {
+     SourceMaterial "JK_Iron"
+     AssignedMaterial "{808FAC64B9907AFB}Assets/Props/Jank/Data/JK_Iron.emat"
+    }
+    MaterialAssignClass "{C7A102A016AD5D21}" {
+     SourceMaterial "JK_Soot"
+     AssignedMaterial "{1F686CD923EFEA80}Assets/Props/Jank/Data/JK_Soot.emat"
+    }
+    MaterialAssignClass "{0F7809877BCDDD66}" {
+     SourceMaterial "JK_Brick"
+     AssignedMaterial "{951B012F9FA6C689}Assets/Props/Jank/Data/JK_Brick.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Smokehouse {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_Smokehouse_01 {
+     LayerPreset "PropFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{F8886B6F97CE1741}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.9 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{4C474B7CA3A1AD6F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6C44CE55576B8E87}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{0B89DCFAB58B5F3C}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{DB3B9CDCE4FE75E8}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

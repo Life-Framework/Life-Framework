@@ -58,10 +58,10 @@ Broken rows found by a run are cards in chapter #6025.
 ## First sweep (2026-12-02, areas `square`, `bank`, `clinic`; 15 suspect rows re-run after the NPC fix)
 
 Rows still `FAIL` and filed: town map board (#6317), bank vault, money bag, staff door and fascia (#6318), church letter
-altar (#6319), clinic bed, shortage notice and medic fleet board (#6320). Some may be state-gated (the clinic bed
-needs a patient): the card says to add them to `STATE` if so. A character's row is matched by Talk, Quest or Roles, or
-by any action its entity or prefab hosts (`aim` names a resident by prefab, not layer name; a mannequin wears a
-Basebody mesh and counts as a person).
+altar (#6319), clinic bed, shortage notice and medic fleet board (#6320; all three are state-gated and now `SKIP`:
+the bed and the fleet board need an on-duty medic, the notice hangs only while the clinic is short; the clinic area
+re-ran 5 PASS, 0 FAIL, 4 SKIP). A character's row is matched by Talk, Quest or Roles, or by any action its entity or
+prefab hosts (`aim` names a resident by prefab, not layer name; a mannequin wears a Basebody mesh and counts as a person).
 
 ## Second sweep (2026-12-02, the remaining seven areas, one session each, 15 min hold)
 

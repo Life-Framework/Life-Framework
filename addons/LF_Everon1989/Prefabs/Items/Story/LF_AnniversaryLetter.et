@@ -10,6 +10,14 @@ GenericEntity : "{5CF603986376EAA9}Prefabs/Items/Misc/IntelligenceFolder_E_01/In
    }
   }
   ActionsManagerComponent "{508AB5952B584B2E}" {
+   ActionContexts {
+    UserActionContext "{508AC2ABEC97066C}" {
+     Position PointInfo "{508AC2ABEAC4A0F5}" {
+      Offset 0.015 0.0146 -0.0022
+     }
+     Radius 0.6
+    }
+   }
    additionalActions + {
     LF_ReadNoteAction "{3793E00000000001}" {
      ParentContextList {

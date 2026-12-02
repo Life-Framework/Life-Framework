@@ -5,7 +5,7 @@ MetaFileClass {
    ExportSkinning 1
    ExportSceneHierarchy 1
    MaterialAssigns {
-    MaterialAssignClass "{914D71597C5435C8}" {
+    MaterialAssignClass "{A0D75B9216394AE5}" {
      SourceMaterial "Taser"
      AssignedMaterial "{0006FDD7A1EE39FE}Assets/Weapons/Handguns/Taser/Data/Taser.emat"
     }

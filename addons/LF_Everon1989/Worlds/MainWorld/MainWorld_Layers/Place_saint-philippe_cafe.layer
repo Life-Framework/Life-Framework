@@ -13,6 +13,11 @@ GenericEntity Fit_saint_philippe_cafe_cafe_till : "{EEFD19AAC8216449}Prefabs/Pro
  coords 4460.034 14.118 10705.732
  angleY 172
 }
+GenericEntity Fit_saint_philippe_cafe_cafe_till_coffee_tin : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 4459.643 14.188 10705.677
+ angleY -98
+ scale 1.3
+}
 GenericEntity Fit_saint_philippe_cafe_anchor_counter {
  components {
   LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {

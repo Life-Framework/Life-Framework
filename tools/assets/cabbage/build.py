@@ -79,7 +79,9 @@ def make(level):
                     vs = [K.B(*c) for c in q]
                     mid = sum(vs, K.Vector((0, 0, 0))) / 4
                     p.face(vs, "CB_Leaf", want=mid - K.B(0, cy, 0))
-                    p.face(vs[::-1], "CB_Leaf", want=K.B(0, cy, 0) - mid)
+                    # the inside face sits 2 mm under the outside one: two coincident faces z-fight and read as glass
+                    inner = [v + (K.B(0, cy, 0) - v).normalized() * 0.002 for v in vs]
+                    p.face(inner[::-1], "CB_Leaf", want=K.B(0, cy, 0) - mid)
     # the cut stalk
     p.cyl((0, 0.0, 0), 0.016, 0.03, "y", "CB_Leaf", segs=8 if level == 0 else 5, caps=(True, False))
     return p.finish()

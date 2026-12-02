@@ -38,7 +38,7 @@ GenericEntity : "{8B993DEBBF41116C}Prefabs/Items/Core/RoleplayItem_Base.et" {
      }
      PreviewRenderAttributes "{59E4897D1350DC3B}" {
       CameraPreset Top
-      CameraDistanceToItem 2.2
+      CameraDistanceToItem 0.55
      }
     }
    }
