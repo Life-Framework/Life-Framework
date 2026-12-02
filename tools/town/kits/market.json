@@ -16,7 +16,8 @@
       "addons/LF_Everon1989/Prefabs/Props/Market/LF_ProduceCrate_Apple.et",
       "tools/town/kits/sources/orchard.layer",
       "tools/town/kits/sources/cafe.layer",
-      "tools/town/kits/sources/market-fish.layer"
+      "tools/town/kits/sources/market-fish.layer",
+      "tools/town/kits/sources/market-night-props.txt"
     ]
   },
   "scope": "room",
@@ -112,7 +113,7 @@
       "verb": "on floor",
       "offset": [
         -13.85,
-        0,
+        -0.114,
         -0.35
       ],
       "yaw": -90,
@@ -159,7 +160,7 @@
       "verb": "on floor",
       "offset": [
         -13.95,
-        0,
+        -0.085,
         1.15
       ],
       "yaw": -95,
@@ -305,6 +306,68 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain"
+    },
+    {
+      "id": "market-lamp",
+      "name": "Market_Lamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on market-stall",
+      "offset": [
+        -14.9,
+        0.946,
+        1.25
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "market-glow",
+      "name": "Market_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on market-lamp",
+      "offset": [
+        -14.9,
+        1.226,
+        1.25
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fish-lamp",
+      "name": "Fish_Lamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on fish-stall",
+      "offset": [
+        -14.9,
+        1.03,
+        -3.25
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fish-glow",
+      "name": "Fish_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on fish-lamp",
+      "offset": [
+        -14.9,
+        1.31,
+        -3.25
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
     },
     {
       "id": "anchor-fish-counter",

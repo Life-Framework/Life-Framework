@@ -65,6 +65,7 @@
     "labour": {
       "building": "b45",
       "shared": true,
+      "kit": "saint-philippe-labour",
       "why": [
         "the labour office counter (perk pick at levels 10 and 20, the perk change; #4416, #4684) rides in the town hall b45, the arrival slot's building, as the experience scope plans it (W13)"
       ]

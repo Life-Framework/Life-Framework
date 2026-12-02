@@ -355,6 +355,152 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain"
+    },
+    {
+      "id": "orchard-lamp-barrel-sign",
+      "name": "Orchard_Lamp_Barrel_Sign",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        6.9,
+        0,
+        -9.6
+      ],
+      "yaw": 40,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "orchard-lamp-sign",
+      "name": "Orchard_Lamp_Sign",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on orchard-lamp-barrel-sign",
+      "offset": [
+        6.9,
+        1.09,
+        -9.6
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "orchard-glow-sign",
+      "name": "Orchard_Glow_Sign",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on orchard-lamp-sign",
+      "offset": [
+        6.9,
+        1.37,
+        -9.6
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "orchard-lamp-barrel-juicer",
+      "name": "Orchard_Lamp_Barrel_Juicer",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.2,
+        0,
+        -5.6
+      ],
+      "yaw": 150,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.01
+    },
+    {
+      "id": "orchard-lamp-juicer",
+      "name": "Orchard_Lamp_Juicer",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on orchard-lamp-barrel-juicer",
+      "offset": [
+        3.2,
+        1.09,
+        -5.6
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "orchard-glow-juicer",
+      "name": "Orchard_Glow_Juicer",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on orchard-lamp-juicer",
+      "offset": [
+        3.2,
+        1.37,
+        -5.6
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "orchard-sacks",
+      "name": "Orchard_Sacks",
+      "prefab": "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -1.9,
+        0,
+        -6.2
+      ],
+      "yaw": 25,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.069
+    },
+    {
+      "id": "orchard-wheelbarrow",
+      "name": "Orchard_Wheelbarrow",
+      "prefab": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        10.4,
+        0,
+        -0.4
+      ],
+      "yaw": 70,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "orchard-bench",
+      "name": "Orchard_Bench",
+      "prefab": "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        11,
+        0,
+        -11.5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
     }
   ]
 }
