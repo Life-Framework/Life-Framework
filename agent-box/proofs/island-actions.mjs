@@ -46,6 +46,21 @@ const STATE = [
   // The attended fuel till (LF_FuelTill_Attended.et, #6339): its one row is LF_RobAction with m_bDialogueOnly, whose
   // CanBeShownScript is false; the till is robbed by talking to the clerk with a weapon drawn (crime-playtest-proof).
   [/fuel_till$/i, "robbed through the clerk's Talk row with a weapon drawn; the till's own row is never shown"],
+  // Bank back room (#6318): rows the robbery or breach gate offers, or a marker with no action of its own.
+  [/saint_philippe_bank_lf_bank_vault$/, "needs a robbery (LF_Bank.GateReason) or a breach to repair"],
+  [/saint_philippe_bank_bank_staff_door$/, "needs a breach charge in hand (LF_Breach.HasCharge)"],
+  [/saint_philippe_bank_lf_money_bag$/, "loot marker inside the locked vault, no action of its own"],
+  // Overhead shop signs (#6318): the plate sits about 4 m up and is read by sight from the street; its read context
+  // cannot be aimed from 1 m at pitch -45..40, and moving it down fails validate-action-reach.
+  // Only the plates the sweep found unaimable; the other fascias (bakery, butcher, clothing, ...) PASS and stay checked.
+  [/saint_philippe_(hostel_hostel_fascia|cafe_cafe_fascia|hardware_hardware_lf_sign_fascia|supermarket_lf_sign_fascia|bank_lf_sign_fascia)$/, "sign only: the plate sits about 4 m up and is read by sight from the street"],
+];
+
+// A prefab whose contexts the interact key's centre-screen pick cannot reach by design. LF_TownBoard has no mesh; its 12
+// card contexts are 0.12 m spheres 0.2 to 0.6 m off the board's centre line, so a reader aiming at the middle never hits
+// one (#6317). The harness has no yaw verb to aim at each card's own point.
+const PREFAB_SKIP = [
+  [/^LF_TownBoard\.et$/, "mesh-less board: 12 card spheres of 0.12 m off the centre line, needs a yaw aim at each card"],
 ];
 
 
@@ -63,8 +78,9 @@ export function discover(root = ROOT) {
       if (isHandheld(file, span.text)) continue;
       const chain = resolveChain(root, span.text);
       if (!chain.found) continue;
-      const skip = STATE.find(([re]) => re.test(m[1]));
       const prefab = span.text.split(/\r?\n/, 1)[0].match(/\}([^"}]+\.et)"/);
+      const prefabName = prefab ? prefab[1].split("/").pop() : "";
+      const skip = STATE.find(([re]) => re.test(m[1])) ?? PREFAB_SKIP.find(([re]) => re.test(prefabName));
       // A character hosts its own talk row and `aim` names it by prefab (`LF_Npc_Clerk_1.et`), not by the layer name.
       const person = /(^|\/)Characters\/|(^|\/)Basebody_/i.test(String(chain.mesh ?? "")) || /\/(Npc|Characters)\//.test(prefab ? prefab[1] : "");
       rows.push({ place, area: areaOf(place), entity: m[1], mesh: chain.mesh, person, prefab: prefab ? prefab[1].split("/").pop() : null, skip: skip ? skip[1] : null });
@@ -109,7 +125,10 @@ async function runProof() {
   const probe = (row) => {
     const prefabRe = row.prefab ? row.prefab.replace(/\./g, "\\.") : row.entity;
     // A resident's own rows are Talk, Quest and Roles (npc-talk-reach-proof); the host is named by prefab, not layer name.
-    const own = row.person ? /(selected|offered)=LF_(DialogueTalk|Quest|Roles)Action/ : new RegExp(`(selected|offered)=[^ ]*@(${row.entity}\\b|${prefabRe})`);
+    // A mannequin wears a Basebody mesh and a character may host its own row (Pascal's prison-break contact), so a person
+    // also passes on any action hosted by its entity or prefab.
+    const hosted = new RegExp(`(selected|offered)=[^ ]*@(${row.entity}\\b|${prefabRe})`);
+    const own = row.person ? { test: (aim) => /(selected|offered)=LF_(DialogueTalk|Quest|Roles)Action/.test(aim) || hosted.test(aim) } : hosted;
     const notes = [];
     let stood = 0;
     for (const side of ["e1", "w1", "n1", "s1"]) {

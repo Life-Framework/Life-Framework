@@ -187,6 +187,38 @@
       "yaw": 98,
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "church-fill-altar",
+      "name": "Church_Fill_Altar",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        3.2,
+        -10.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "church-fill-nave",
+      "name": "Church_Fill_Nave",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        3.2,
+        -3
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
     }
   ]
 }
