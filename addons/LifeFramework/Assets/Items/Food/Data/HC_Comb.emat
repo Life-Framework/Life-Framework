@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{0D5A6697078541DA}Assets/Items/Food/Data/HC_Comb_BCR.edds"
+ NMOMap "{90D2167DA2F41D40}Assets/Items/Food/Data/HC_Comb_NMO.edds"
+}
