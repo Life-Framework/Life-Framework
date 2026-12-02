@@ -131,12 +131,12 @@ GenericEntity Roadmap_Jail_Door : "{787617D5B683FE41}Prefabs/Structures/Building
    additionalActions {
     LF_BreachArmAction "{30DA080036F318AA}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
     LF_BreachRepairAction "{C82C7E9C610EFB5D}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
@@ -225,12 +225,12 @@ GenericEntity Roadmap_Jail_OuterGate : "{787617D5B683FE41}Prefabs/Structures/Bui
    additionalActions {
     LF_BreachArmAction "{30DA080036F318AA}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
     LF_BreachRepairAction "{C82C7E9C610EFB5D}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
