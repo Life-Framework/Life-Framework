@@ -211,6 +211,9 @@ async function run(args) {
     officer({ verb: "use", className: "LF_PoliceCallBoardAction", entityName: BOARD }, 10000);
     wait(2000);
     step("3 the officer takes the tow call", lines(log().slice(mark), "PoliceCalls", "taken by").length > 0);
+    // What the officer reads is a picture: the server log's call site is "<sign key>^<town key>" and `seen` reports the toast's
+    // message key, so neither shows the localized words (RC 0.5.0 note 4; the picture reads "Call taken: Cafe, Saint-Philippe").
+    if (args.includes("--shots")) officer({ verb: "capture", mode: "ui", name: "tow_call_taken" }, 30000);
   }
 
   // 4. The tow truck from the pool (slot 1 of the Cadet's board: the S105, the tow truck, the UAZ469).
@@ -303,6 +306,6 @@ function finish(results, label) {
 
 export default {
   name: "tow-and-impound",
-  usage: "tow-and-impound [--selftest]   (on `up --mission island --clients 2 --roster 1`; waits ~6 min of real time for the tow call)",
+  usage: "tow-and-impound [--selftest] [--shots]   (--shots: a picture of the call-taken toast, needs --profile full; on `up --mission island --clients 2 --roster 1`; waits ~6 min of real time for the tow call)",
   run: (ctx) => run(ctx?.args ?? []),
 };
