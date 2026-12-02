@@ -23,7 +23,7 @@ class LF_TurfPoleHarness
 
 		LF_Organization org = LF_OrganizationManager.FindByName(gangName);
 		if (!org)
-			org = LF_OrganizationManager.Create(FOUNDER, gangName);
+			org = LF_OrganizationManager.Create(FOUNDER + "-" + gangName, gangName);	// one founder per stand-in gang, so a second gang can be posed
 
 		if (!org)
 			return "error no_gang";

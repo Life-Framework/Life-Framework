@@ -7,8 +7,9 @@ hideout lease and the two-per-crew rule see [Your crew's hideout](10-hideout.md)
 
 ## What is on the island today
 
-The rules are live and saved, and **a pole stands in each of the six villages**. The cloth is plain white for now; it does not
-yet change to the holder's gang flag. Police on duty can take a held pole's flag down (see below).
+The rules are live and saved, and **a pole stands in each of the six villages**. A pole's cloth is plain white
+while nobody holds it and flies the holding gang's flag once a gang raises it; it goes back to white when the flag comes
+down or the pole is lost. Police on duty can take a held pole's flag down (see below).
 
 ## The six villages
 
