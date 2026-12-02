@@ -167,6 +167,11 @@
   Left out: fitted or in-flight rows, the churches and chapels (D1), `sp:b49` (org registry) and side buildings of a
   fitted business. `tools\cli town doors saint-philippe --planned` shows the carriers; a shop or home card that fits
   its building needs no edit here (the open marker wins). Selftest: `node tools/town/locks.selftest.mjs`.
+- 🟡 (2026-12-02, #6141) Montignac has its own table, `docs/everon/places/montignac/purpose.json` (95 enterable buildings, the
+  Saint-Philippe shape and tiers): the mapping's slots (hall b02, pub b38, shop b01, garage b32, house b11, factory b41) as
+  `planned` rows with their cards, the fuel depot b95 as `exists`, 25 homes for sale with a tier and a `houseId`
+  (`montignac.home.sp-bNN`), 27 outbuildings sold with them, and the rest locked. Church and chapel stay locked ("Fermé")
+  until a slot opens them. The lock and home layers come from cards #6154 and #6156.
 
 ### Homes for sale in the real town — `LF_HouseMarker.et`, `tools/town/homes.mjs` (2026-11-19, #3584, chapter #3201)
 - 🟡 `Prefabs/Systems/Houses/LF_HouseMarker.et` is the lock marker plus an `LF_HouseManagerComponent` (and an `RplComponent`): dropped inside a
