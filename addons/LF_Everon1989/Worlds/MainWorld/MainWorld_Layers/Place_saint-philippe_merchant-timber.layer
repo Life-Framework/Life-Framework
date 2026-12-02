@@ -26,7 +26,7 @@ GenericEntity Fit_saint_philippe_merchant_timber_timber_stack_1 : "{13FD3EC5D111
  angleY -9
 }
 GenericEntity Fit_saint_philippe_merchant_timber_timber_stack_2 : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
- coords 4526.692 16.05 10631.921
+ coords 4525.126 16.05 10623.27
  angleY -9
 }
 GenericEntity Fit_saint_philippe_merchant_timber_timber_barrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
@@ -34,11 +34,11 @@ GenericEntity Fit_saint_philippe_merchant_timber_timber_barrow : "{6DD0648BB7A52
  angleY -124
 }
 GenericEntity Fit_saint_philippe_merchant_timber_timber_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 4528.961 16 10625.902
+ coords 4526.718 15.972 10631.116
  angleY 81
 }
 GenericEntity Fit_saint_philippe_merchant_timber_timber_crate : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
- coords 4528.691 16 10626.973
+ coords 4525.606 15.956 10629.826
  angleY -109
 }
 GenericEntity Fit_saint_philippe_merchant_timber_timber_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {

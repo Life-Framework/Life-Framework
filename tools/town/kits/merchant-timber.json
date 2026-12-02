@@ -19,12 +19,12 @@
     "footprint": {
       "source": "rows",
       "min": [
-        -4.2,
+        -5.2,
         8.6
       ],
       "max": [
-        3.7,
-        12.2
+        3.2,
+        13.2
       ]
     },
     "front": "+z",
@@ -97,9 +97,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        3.7,
+        -4.6,
         -0.45,
-        9.8
+        12.7
       ],
       "yaw": 90,
       "wall": "free",
@@ -125,13 +125,14 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -2.6,
+        2.9,
         -0.5,
-        8.5
+        9.9
       ],
       "yaw": 180,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "ground"
     },
     {
       "id": "timber-crate",
@@ -139,13 +140,14 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -1.5,
+        1.8,
         -0.5,
-        8.6
+        11.2
       ],
       "yaw": -10,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "ground"
     },
     {
       "id": "timber-lamp",
