@@ -173,10 +173,21 @@ async function runTurfPole() {
   waitFor(/turf notice org=\S+ kind=raising pole=levie/, 60);
 
   // 5. A carton sold at the pub pays the tax.
+  // The wait in step 4 can run a minute and the barkeeper (a resident) drifts off the spot the first `stand` read, so the counter reach
+  // (3 m, `counter sale refused (TOO_FAR)` otherwise, #5924) is checked by the server log: stand at the counter again before the sale,
+  // and on a TOO_FAR try the next side of the barkeeper (a customer's side at 2 m first) until a sale goes through.
   on(1, { verb: "itemgive", prefab: CARTON }, 10000);
   wait(1500);
   const cash = Number(state(1).cash);
-  on(1, { verb: "use", className: "LF_CounterOutletAction", entityName: BARKEEPER }, 10000);
+  for (const side of ["n2", "s2", "e2", "w2", "n", "s"]) {
+    on(1, { verb: "stand", entityName: BARKEEPER, side }, 15000);
+    wait(2000);
+    const mark = log().length;
+    on(1, { verb: "use", className: "LF_CounterOutletAction", entityName: BARKEEPER }, 10000);
+    wait(2500);
+    if (!/counter sale refused \(TOO_FAR\)/.test(log().slice(mark))) break;
+    console.log(`NOTE  street tax sale: TOO_FAR from side ${side}, standing again`);
+  }
   waitFor(/street tax pole=levie/, 15);
   console.log(`client 1 cash ${cash} -> ${state(1).cash}`);
 

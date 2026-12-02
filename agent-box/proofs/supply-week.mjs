@@ -13,7 +13,7 @@ import { openKit } from "./_island-kit.mjs";
 //           differ on every day, three runs each, and a site the day does not post refuses a hand-in in words.
 //   truck   a car bought at the lot is set down at a posted drop, a crate goes into its trunk (`supplyday crate`), and the
 //           hand-in takes it from the trunk and pays the site's row once.
-//   barrel  six-times-the-batch of moonshine goes into the still-barn aging barrel, the clock moves on, the server restarts
+//   barrel  a 64-bottle batch (#5904) goes from a van backed up to the still-barn aging barrel (`trunkgive`), the clock moves on, the server restarts
 //           (`session restart`: shutdown save, load), the batch is still in the barrel and `chain_aging` counted the downtime
 //           (`station <key> aged N s while the server was down`), it is ready, the aged bottles come out, and the buyer pays
 //           the aged row for them in marked notes (the informant's tip, the buyer at the marked spot).
@@ -113,6 +113,7 @@ async function run(args) {
   const today = Math.floor(Date.now() / 1000 / DAY_SECONDS);
   const days = [today + 1, today + 2, today + 3]; // days ahead of the real one: the day book of an earlier run never answers for these
   const board = {};
+  let carBought = false; // the truck leg buys a car; the barrel leg reuses it, or buys its own
 
   on({ verb: "levelset", words: ["DELIVERY", "15"] }, 15000);
   wait(1500);
@@ -171,7 +172,8 @@ async function run(args) {
       on({ verb: "click", widget: "LotClose" });
       wait(1000);
       const st = state();
-      step("truck: a car is bought at the lot", !!st.parked && st.parked !== "none", `parked=${st.parked}`);
+      carBought = !!st.parked && st.parked !== "none";
+      step("truck: a car is bought at the lot", carBought, `parked=${st.parked}`);
       on({ verb: "levelset", words: ["DELIVERY", "15"] }, 15000);
       const park = on({ verb: "parkat", words: [pallet, "8"] }, 15000);
       wait(2500);
@@ -219,16 +221,46 @@ async function run(args) {
   // ---- barrel: set, restart, aged, collected, sold -------------------------------------------------------------------
   let agedBottles = 0;
   if (only.includes("barrel")) {
-    let given = 0;
-    for (let i = 0; i < batch; i++) if (on({ verb: "itemgive", prefab: MOONSHINE }, 10000).status === "ok") given++;
-    step(`barrel: the character carries a batch of ${batch} moonshine`, batch > 0 && given === batch, `${given}/${batch}`);
+    // A batch is 64 bottles (#5904): more than a character carries (`itemgive` stops at `no_room` near 54), so the barrel loads from a
+    // vehicle backed up to it. A car boot takes no loose bottle (a Sputnik T601 refused beer, water and moonshine, 1 of each, while an apple
+    // went in), so the proof buys the lot's van (its last row, $4,000), sets it 2 m ahead of the barrel, unlocks it, and `trunkgive` fills
+    // its trunk with the whole batch; the barrel then reports the load came `from the vehicle`.
+    on({ verb: "checkpoint", words: ["10"] }, 20000);
+    wait(3000);
+    on({ verb: "licence", name: "DRIVING_LICENCE" }, 10000);
+    wait(1000);
+    const topUp = 4500 - cash();
+    if (topUp > 0) on({ verb: "cash", player: String(state().player), amount: String(topUp) }, 10000);
+    on({ verb: "stand", entityName: LOT });
+    wait(2000);
+    on({ verb: "use", className: "LF_VehicleBuyAction", entityName: LOT }, 10000);
+    wait(2000);
+    const rows = [...String(on({ verb: "ui" }).detail).matchAll(/Car(\d+)_Action/g)].map((m) => Number(m[1]));
+    on({ verb: "click", widget: `Car${rows.length ? Math.max(...rows) : 5}_Action` });
+    wait(4000);
+    on({ verb: "click", widget: "LotClose" });
+    wait(2500);
+    const vanBought = !!state().parked && state().parked !== "none";
+    step("barrel: the van is bought for the batch", vanBought, `parked=${state().parked}`);
+    const park = on({ verb: "parkat", words: [BARREL, "2"] }, 15000);
+    wait(2500);
+    step("barrel: the car is set down at the barrel", park.status === "ok", `${park.status} ${String(park.detail).slice(0, 120)}`);
     on({ verb: "stand", entityName: BARREL, side: "e" }, 20000);
     wait(2500);
+    // A car set down stands locked and a locked trunk takes nothing: `trunkgive` answers `vehicle_locked` (the server's word, where the
+    // client's `seen` reads a lock state it has not replicated yet), the player unlocks it with the lock row, and the call is made again.
+    let give = on({ verb: "trunkgive", words: [MOONSHINE, String(batch)] }, 30000);
+    for (let tries = 0; tries < 3 && /vehicle_locked/.test(String(give.detail)); tries++) {
+      on({ verb: "use", className: "LF_VehicleLockAction" }, 10000);
+      wait(1500);
+      give = on({ verb: "trunkgive", words: [MOONSHINE, String(batch)] }, 30000);
+    }
+    step(`barrel: the car's trunk holds a batch of ${batch} moonshine`, batch > 0 && give.status === "ok", `${give.status} ${String(give.detail).slice(0, 120)}`);
     const mark = serverLog().length;
     const load = on({ verb: "use", className: STATION, entityName: BARREL }, 15000);
     wait(2000);
     const loaded = lines(since(mark), `station ${BARREL_KEY} loaded by`)[0];
-    step("barrel: the batch goes into the still-barn aging barrel and starts a timed step", load.status === "ok" && /moonshine_aged\/age cures for \d+ s/.test(loaded ?? ""), loaded ?? "no 'station ... loaded by' line");
+    step("barrel: the batch goes into the still-barn aging barrel from the car and starts a timed step", load.status === "ok" && /from the vehicle: moonshine_aged\/age cures for \d+ s/.test(loaded ?? ""), loaded ?? "no 'station ... loaded by' line");
     on({ verb: "chainclock", words: ["skip", "20000"] }, 15000);
     wait(1500);
 
@@ -255,6 +287,11 @@ async function run(args) {
     wait(1500);
     const ready = lines(since(mark2), `station ${BARREL_KEY} ready`)[0];
     step("barrel: the batch is ready after the eight hours", !!ready, ready ?? "no 'station ... ready' line");
+    // The aged batch goes into a car backed up to the barrel first (#5904), and the buyer sells only what the character carries. So the
+    // car is driven off (set 30 m away; after a restart it may not exist, which is fine) and the batch comes out to the worker: what fits
+    // in the pockets is carried, the rest is set down as bundles at the barrel (`collected by ... (into a vehicle: false)`).
+    on({ verb: "parkat", words: [BARREL, "30"] }, 15000);
+    wait(2500);
     on({ verb: "stand", entityName: BARREL, side: "e" }, 20000);
     wait(2500);
     const mark3 = serverLog().length;
@@ -262,7 +299,7 @@ async function run(args) {
     wait(2000);
     const collected = lines(since(mark3), `station ${BARREL_KEY} collected by`)[0];
     agedBottles = carried(AGED_NAME);
-    step("barrel: the aged bottles come out of the barrel", !!collected && agedBottles === batch, `${collected ?? "no 'collected by' line"}; carries ${AGED_NAME} x${agedBottles} (want ${batch})`);
+    step("barrel: the aged bottles come out of the barrel to the worker", !!collected && /into a vehicle: (false|0)/.test(collected) && agedBottles > 0, `${collected ?? "no 'collected by' line"}; carries ${AGED_NAME} x${agedBottles} (a batch is ${batch}; what does not fit is set down at the barrel)`);
 
     // The sale: the informant's tip marks a buyer spot, the buyer stands there, the aged row pays in marked notes.
     on({ verb: "repgrant", words: ["UNDERWORLD", "100"] }, 10000);
@@ -328,8 +365,14 @@ async function run(args) {
       on({ verb: "use", className: SALE, entityName: "" }, 10000);
       wait(3000);
       const sale = /buyer sale by \S+: (\d+) line\(s\) for (\d+) \((marked notes|cash)\)/.exec(since(saleMark));
-      const want = agedBottles * agedPrice;
-      step(`barrel: the buyer pays the aged row ($${agedPrice} a bottle) for the aged moonshine`, appeared && !!sale && Number(sale[2]) === want && cash() === cashPre, sale ? `${sale[2]} in ${sale[3]} (want ${want}); cash ${cashPre} -> ${cash()}` : `appeared=${appeared}; no 'buyer sale by' line`);
+      // The batch is 64 and a character holds about 54 of them (the rest is set down at the barrel), so the buyer takes what the pockets
+      // hold, not the batch. `carries` over-counts it (runs on 2026-12-02 read 65 and 66 carried against sales of 54 and 55 bottles with
+      // none left), so the aged row is checked on the payout itself: a whole number of bottles at the aged price, between 1 and the
+      // batch, none left unsold in the pockets, and marked notes (no cash) paid.
+      const paidBottles = sale ? Number(sale[2]) / agedPrice : 0;
+      const left = carried(AGED_NAME);
+      const whole = Number.isInteger(paidBottles) && paidBottles > 0 && paidBottles <= batch;
+      step(`barrel: the buyer pays the aged row ($${agedPrice} a bottle) for the aged moonshine`, appeared && !!sale && whole && left === 0 && cash() === cashPre, sale ? `${sale[2]} in ${sale[3]} = ${paidBottles} bottles; ${left} still carried; carries read ${agedBottles} before; cash ${cashPre} -> ${cash()}` : `appeared=${appeared}; no 'buyer sale by' line`);
     }
   }
 
@@ -342,9 +385,22 @@ async function run(args) {
     wait(8000); // the crate settles after it lands; a press inside 3 s said none_in_reach
     step("boat: the Saturday window lands a crate at the south cove", /landed=1|drop=(1|true)/.test(String(tick.detail)), String(tick.detail));
     // Since #5858 the landed crate is a cargo prefab, one of the `LF_BoatCrate_*` set (the conf's m_sCratePrefab rows).
-    const pick = on({ verb: "pickup", item: "LF_BoatCrate" }, 20000);
-    step("boat: the crate lifts into the inventory", pick.status === "ok", `${pick.status} ${String(pick.detail).slice(0, 100)}`);
-    on({ verb: "stand", entityName: NORTH_BUYER, side: "s2" }, 25000);
+    // The crate lands 2 m from where the character stands (inside the 3 m pickup reach), but on a fresh session the client has just been
+    // moved to the cove and has not streamed the crate in yet: the first press reads `none_in_reach` (#5925, the same session lifts it on
+    // the next press, and by hand `invstore pickup` found it at 2.0 m). A real player waits a moment too, so the proof asks again.
+    let pick = on({ verb: "pickup", item: "LF_BoatCrate" }, 20000);
+    let presses = 1;
+    for (; presses < 6 && pick.status !== "ok" && /none_in_reach/.test(String(pick.detail)); presses++) {
+      wait(5000);
+      pick = on({ verb: "pickup", item: "LF_BoatCrate" }, 20000);
+    }
+    step("boat: the crate lifts into the inventory", pick.status === "ok", `${pick.status} ${String(pick.detail).slice(0, 100)} (press ${presses})`);
+    // The north outpost is a long way off: `stand` answers `target_not_streamed` while the client loads the area ("wait and ask again").
+    for (let tries = 0; tries < 6; tries++) {
+      const st = on({ verb: "stand", entityName: NORTH_BUYER, side: "s2" }, 25000);
+      if (st.status === "ok") break;
+      wait(5000);
+    }
     wait(1500);
     const before = cash();
     const mark = serverLog().length;
