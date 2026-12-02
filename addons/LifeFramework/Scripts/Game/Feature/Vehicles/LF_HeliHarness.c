@@ -15,8 +15,10 @@
 //   heli state                 `pos=x,y,z height=<m> pilot=0|1` of the helicopter the sender sits in
 //   heli hover <x> <z> <h> <ms>  holds the helicopter the sender sits in h metres above x,z, at rest, for ms
 //                              milliseconds (re-set every 100 ms: an engine-off airframe would fall), then lets go
-//   heli exitrow               `exitrows=<n> refused=<n> mayexit=0|1`: the get-out and jump-out rows of the helicopter
-//                              the sender pilots, asked whether they would let the sender out (the landing hold)
+//   heli exitrow               `exitrows=<n> refused=<n> mayexit=0|1 seatrows=<n> seatrefused=<n> speedsq= agl=
+//                              switching=0|1`: the get-out and jump-out rows of the helicopter the sender pilots, asked
+//                              whether they would let the sender out (the landing hold); seat* counts only the rows
+//                              of the sender's own seat, and the readings are what the vanilla get-out row checks
 //   heli gates                 `gates=<n> 0:x,z;1:x,z;...`: the placed check-flight markers by order
 //   heli trainer               `out=0|1 open=0|1 next=<gate>`: the sender's school trainer and check flight
 //
@@ -106,7 +108,7 @@ class LF_HeliHarness
 
 	//------------------------------------------------------------------------------------------------
 	//! Counts the get-out and jump-out rows under an entity and how many of them refuse the user (depth is bounded).
-	protected static void CountExitRows(IEntity entity, IEntity user, out int rows, out int refused, int depth)
+	protected static void CountExitRows(IEntity entity, IEntity user, BaseCompartmentSlot seat, out int rows, out int refused, out int seatRows, out int seatRefused, int depth)
 	{
 		if (!entity || depth > 6)
 			return;
@@ -122,18 +124,60 @@ class LF_HeliHarness
 					continue;
 
 				rows++;
+				bool mine = false;
+				CompartmentUserAction compartmentRow = CompartmentUserAction.Cast(action);
+				if (seat && compartmentRow && compartmentRow.GetCompartmentSlot() == seat)
+				{
+					mine = true;
+					seatRows++;
+				}
+
 				ScriptedUserAction scripted = ScriptedUserAction.Cast(action);
 				if (scripted && !scripted.CanBePerformedScript(user))
+				{
 					refused++;
+					if (mine)
+						seatRefused++;
+				}
 			}
 		}
 
 		IEntity child = entity.GetChildren();
 		while (child)
 		{
-			CountExitRows(child, user, rows, refused, depth + 1);
+			CountExitRows(child, user, seat, rows, refused, seatRows, seatRefused, depth + 1);
 			child = child.GetSibling();
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! What the vanilla get-out row reads besides the seat: speed squared (m/s), the helicopter's AGL, and whether
+	//! the sender is mid get-in or get-out (#5974).
+	protected static string ExitReadings(Vehicle vehicle, IEntity user)
+	{
+		float speedSq = -1;
+		if (vehicle.GetPhysics())
+			speedSq = vehicle.GetPhysics().GetVelocity().LengthSq();
+
+		float agl = -1;
+		HelicopterControllerComponent controller = HelicopterControllerComponent.Cast(vehicle.GetVehicleController());
+		if (controller)
+		{
+			VehicleHelicopterSimulation simulation = VehicleHelicopterSimulation.Cast(controller.GetBaseSimulation());
+			if (simulation)
+				agl = simulation.GetAltitudeAGL();
+		}
+
+		int moving = 0;
+		ChimeraCharacter character = ChimeraCharacter.Cast(user);
+		if (character && character.GetCompartmentAccessComponent())
+		{
+			CompartmentAccessComponent access = character.GetCompartmentAccessComponent();
+			if (access.IsGettingIn() || access.IsGettingOut())
+				moving = 1;
+		}
+
+		return string.Format("speedsq=%1 agl=%2 switching=%3", speedSq, agl, moving);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -233,10 +277,21 @@ class LF_HeliHarness
 			if (!seated)
 				return "error not_in_a_vehicle";
 
+			BaseCompartmentSlot seat;
+			ChimeraCharacter rider = ChimeraCharacter.Cast(character);
+			if (rider && rider.GetCompartmentAccessComponent())
+				seat = rider.GetCompartmentAccessComponent().GetCompartment();
+
 			int rows = 0;
 			int refused = 0;
-			CountExitRows(seated, character, rows, refused, 0);
-			return string.Format("ok exitrows=%1 refused=%2 mayexit=%3", rows, refused, LF_LandingRule.MayExitVehicle(seated));
+			int seatRows = 0;
+			int seatRefused = 0;
+			CountExitRows(seated, character, seat, rows, refused, seatRows, seatRefused, 0);
+			int mayExit = 0;
+			if (LF_LandingRule.MayExitVehicle(seated))
+				mayExit = 1;
+
+			return string.Format("ok exitrows=%1 refused=%2 mayexit=%3 seatrows=%4 seatrefused=%5 %6", rows, refused, mayExit, seatRows, seatRefused, ExitReadings(seated, character));
 		}
 
 		if (word == "fly" || word == "state")

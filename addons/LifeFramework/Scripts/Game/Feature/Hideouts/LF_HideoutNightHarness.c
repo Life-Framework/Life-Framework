@@ -10,6 +10,8 @@
 //!   count <prefab>  how many of the prefab the caller carries
 //!   take          the first apple out of the owned stash into the caller's inventory, the move the
 //!                 inventory screen asks of the server
+//!   held          one line: how many sites the caller's gang holds, its fund, and each site as
+//!                 `<id>:perk<NAME>:cap<n>` (the perk and the stash size, #5261 second hideout)
 //!   state         one line: org, fund, holder, rent paid time and unpaid days, prospect, stash count,
 //!                 and the apples carried (server data)
 //! Everything the proof is about (the lease at the board, the stash right, the press perk, the save)
@@ -88,6 +90,23 @@ class LF_HideoutNightHarness
 			}
 
 			return string.Format("ok org=%1 fund=%2 holder=%3 paid=%4 unpaid=%5 prospect=%6 stash=%7 apples=%8", orgId, fund, holder, paid, unpaid, prospect, StashCount(), Carried(character, APPLE));
+		}
+
+		if (action == "held")
+		{
+			// Every site the caller's gang holds: id, perk number, stash capacity. The second hideout proof
+			// (`hideout-two`, #5261) reads it after each lease and after the restart.
+			if (!org)
+				return "error no_gang";
+
+			string sites = "";
+			array<string> held = LF_HideoutRegistry.SitesOf(org.GetId());
+			foreach (string siteId : held)
+			{
+				sites += string.Format(" %1:perk%2:cap%3", siteId, typename.EnumToString(LF_EHideoutPerk, LF_HideoutRegistry.PerkOf(siteId)), LF_HideoutStashSize.CapacityOf(siteId));
+			}
+
+			return string.Format("ok n=%1 fund=%2 perkbig=%3%4", held.Count(), org.GetFund(), LF_HideoutRegistry.HasPerk(org.GetId(), LF_EHideoutPerk.BIG_STASH), sites);
 		}
 
 		if (action == "fund")
