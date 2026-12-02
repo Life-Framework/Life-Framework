@@ -15,3 +15,24 @@ GenericEntity Fit_levie_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/L
  }
  coords 7478.4 135.909 4780.9
 }
+GenericEntity Fit_levie_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7475 135.877 4781.3
+ angleY 90
+}
+GenericEntity Fit_levie_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7474.9 135.803 4783.3
+}
+GenericEntity Fit_levie_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7481.6 0 4777.9
+}
+GenericEntity Fit_levie_turf_drum_a : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 7482.7 135.894 4783.5
+}
+GenericEntity Fit_levie_turf_drum_b : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 7483.6 135.856 4784.4
+ angleY 40
+}
+GenericEntity Fit_levie_turf_tires : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 7476.9 136.009 4776.7
+ angleY 15
+}

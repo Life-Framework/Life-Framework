@@ -1,0 +1,32 @@
+// Source of the `levie-turf` kit (tools/town/kits/levie-turf.json, #6180): Levie's turf pole on free plot p7, dressed. `town fit` reads each row's prefab and
+// component GUIDs from here. Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned).
+// The pole is the pack prefab LF_TurfPole.et (its id is the place slug, the row in the pack's LF_TurfPoles_Everon1989.conf); the rest is vanilla.
+GenericEntity Turf_Pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "levie"
+  }
+ }
+ coords 0 0 0
+}
+GenericEntity Turf_Bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords -3.4 0 0.4
+ angleY 90
+}
+GenericEntity Turf_Bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords -3.5 0 2.4
+}
+GenericEntity Turf_Lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 3.2 0 -3
+}
+GenericEntity Turf_Drum_A : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4.3 0 2.6
+}
+GenericEntity Turf_Drum_B : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 5.2 0 3.5
+ angleY 40
+}
+GenericEntity Turf_Tires : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords -1.5 0 -4.2
+ angleY 15
+}
