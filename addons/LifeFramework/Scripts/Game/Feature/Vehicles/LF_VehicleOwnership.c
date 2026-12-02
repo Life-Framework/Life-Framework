@@ -1320,6 +1320,18 @@ class LF_VehicleOwnership
 	//! \param keyHolder Receives a fresh key when the owner holds no live one; null drops it on the pad.
 	static bool Retrieve(string vehicleId, string ownerUid, string padId, IEntity keyHolder = null)
 	{
+		bool overflowed;
+		return RetrieveAt(vehicleId, ownerUid, padId, overflowed, keyHolder);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Retrieve that says where the car went. A garage pad holds one car, so when it is taken (another
+	//! newcomer collecting a starter car at the same time, 0.4.0 rounds #5255/#5258) the car goes on the next free bay of
+	//! the car lot beside that garage.
+	//! \param[out] overflowed True when the car stands on a lot bay, not on the garage's own pad.
+	static bool RetrieveAt(string vehicleId, string ownerUid, string padId, out bool overflowed, IEntity keyHolder = null)
+	{
+		overflowed = false;
 		LF_VehicleRecord record = Records().Get(vehicleId);
 		if (!Owned(record, ownerUid))
 		{
@@ -1338,14 +1350,27 @@ class LF_VehicleOwnership
 
 		vector origin;
 		vector angles;
+		string usedPad = padId;
 		if (!LF_VehicleSpawnPointComponent.FindFreePad(padId, origin, angles))
-			return false;
+		{
+			LF_VehicleGarageComponent garage = LF_VehicleGarageComponent.FindByPad(padId);
+			if (!garage || !garage.GetOwner())
+				return false;
+
+			if (!LF_VehicleSpawnPointComponent.FindFreeLotBayNear(padId, garage.GetOwner().GetOrigin(), LF_GarageConfig.GarageRadius(), origin, angles, usedPad))
+				return false;
+
+			overflowed = true;
+		}
 
 		if (!SpawnOwned(record, origin, angles, keyHolder))
+		{
+			overflowed = false;
 			return false;
+		}
 
 		record.m_bStored = false;
-		LF_Debug.Info("Vehicle", string.Format("retrieved %1 owner=%2 prefab=%3 pad=%4", vehicleId, ownerUid, record.m_sPrefab, padId));
+		LF_Debug.Info("Vehicle", string.Format("retrieved %1 owner=%2 prefab=%3 pad=%4", vehicleId, ownerUid, record.m_sPrefab, usedPad));
 		return true;
 	}
 

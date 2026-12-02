@@ -455,14 +455,19 @@ class LF_VehicleRetrieveAction : ScriptedUserAction
 			return;
 		}
 
-		if (!LF_VehicleOwnership.Retrieve(vehicleId, uid, garage.GetPadId(), pUserEntity))
+		bool onLotBay;
+		if (!LF_VehicleOwnership.RetrieveAt(vehicleId, uid, garage.GetPadId(), onLotBay, pUserEntity))
 		{
 			LF_NotificationManagerComponent.NotifyPlayer(PlayerId(pUserEntity), "#EL-Vehicle_Retrieve", "#LF-Garage_PadBusy", 4.0, LF_ENotificationType.WARNING);
 			return;
 		}
 
 		LF_PlayerInteraction.PlayGesture(pUserEntity, LF_PlayerInteraction.GESTURE_POINT);
-		LF_NotificationManagerComponent.NotifyPlayer(PlayerId(pUserEntity), "#EL-Vehicle_Retrieve", "#LF-Garage_Retrieved", 5.0, LF_ENotificationType.SUCCESS, LF_VehicleOwnership.GetPlate(vehicleId), LF_NotificationManagerComponent.SLOT_VEHICLE);
+		string doneKey = "#LF-Garage_Retrieved";
+		if (onLotBay)
+			doneKey = "#LF-Garage_RetrievedBay";
+
+		LF_NotificationManagerComponent.NotifyPlayer(PlayerId(pUserEntity), "#EL-Vehicle_Retrieve", doneKey, 5.0, LF_ENotificationType.SUCCESS, LF_VehicleOwnership.GetPlate(vehicleId), LF_NotificationManagerComponent.SLOT_VEHICLE);
 	}
 
 	//------------------------------------------------------------------------------------------------
