@@ -68,8 +68,8 @@ A hideout whose lease is paid cannot be taken from you, however many rivals stan
 
 ## A restart
 
-Who holds each pole is saved, and so is the 7-day count. Progress on a raise in the middle of a contest, and the day's tax
-tally, are not: a restart reopens that day's $1,500.
+Who holds each pole is saved, and so is the 7-day count. A raise in progress is saved too: after a restart the raising gang
+finishes the time it had left. The day's tax tally is saved, so a restart does not reopen that day's $1,500.
 
 ## Quick facts
 
