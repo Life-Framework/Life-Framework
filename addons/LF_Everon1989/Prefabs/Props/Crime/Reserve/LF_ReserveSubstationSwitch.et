@@ -4,6 +4,7 @@ SCR_DestructibleBuildingEntity : "{5E37989A2615F13F}Prefabs/Structures/Infrastru
   ActionsManagerComponent "{E0C9971CD69773CD}" {
    ActionContexts {
     UserActionContext "{2DC410723EE43334}" {
+     ContextName "default"
      Position PointInfo "{2DC410723EE43335}" {
       Offset 0 0.9 0.3
      }
