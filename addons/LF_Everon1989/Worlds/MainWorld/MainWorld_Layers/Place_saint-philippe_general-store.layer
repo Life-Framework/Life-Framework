@@ -24,6 +24,30 @@ GenericEntity Fit_saint_philippe_general_store_general_store_furniture_01 : "{5E
  coords 4515.3 15.3 10746.1
  angleY 171
 }
+GenericEntity Fit_saint_philippe_general_store_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  MeshObject "{5111E74D5E891458}" {
+   Materials {
+    MaterialAssignClass "{5EF79D9074AC18CC}" {
+     SourceMaterial "SignCommercial_01"
+     AssignedMaterial "{355E4F25429C2EF1}Assets/Signs/Data/LF_SignFace.emat"
+    }
+    MaterialAssignClass "{7EAFD7FF46F56085}" {
+     SourceMaterial "MLOD"
+     AssignedMaterial "{355E4F25429C2EF1}Assets/Signs/Data/LF_SignFace.emat"
+    }
+   }
+  }
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "general_store"
+   m_vRimColor 0.9 0.82 0.55
+   m_vPaintColor 0.1 0.28 0.17
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4513.675 18.33 10738.143
+ angleY 171
+}
 GenericEntity Fit_saint_philippe_general_store_general_store_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
  components {
   LF_PlaceComponent "{3C7B2E9A41D58F06}" {
