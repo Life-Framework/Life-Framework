@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{3E7A91C45D2B8F60}Configs/Signs/LF_Signs_Everon1989/LF_Signs_SaintPhilippeDock_FishingQuay.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
