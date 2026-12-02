@@ -1,0 +1,42 @@
+{
+  "slug": "taser-cartridge",
+  "name": "Cartridge",
+  "kind": "gadget",
+  "roadmap": "#341",
+  "concept": "The two-dart cartridge of the police stun gun: a square yellow polymer cartridge with a black label band, two steel dart tips at the front and two contact pins at the base. The taser's magazine.",
+  "prompt": "Modelled in Blender by model.py: a square yellow cartridge, a black label band with a red stripe, a black front cap with two steel dart tips, a grey base with two contact pins. no text, no logos.",
+  "texture_prompt": "",
+  "size_m": {
+    "length": 0.0266,
+    "height": 0.053,
+    "width": 0.0266
+  },
+  "budget": {
+    "lod0_tris": 1200,
+    "lod_ratios": [
+      0.6,
+      0.3
+    ],
+    "texture_px": 512,
+    "credits": 0
+  },
+  "fit": {
+    "offset": [
+      0,
+      0.0265,
+      0
+    ]
+  },
+  "parts": [],
+  "asset_dir": "Assets/Weapons/Handguns/Taser/Cartridge",
+  "prefab_dir": "Prefabs/Weapons/Handguns/Taser",
+  "prefab": false,
+  "materials": {
+    "default": "scanned",
+    "regions": [],
+    "classes": {}
+  },
+  "source": {
+    "blender": "model.py"
+  }
+}
