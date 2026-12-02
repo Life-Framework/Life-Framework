@@ -653,6 +653,7 @@
     },
     "woodlot": {
       "building": "b121",
+      "kit": "saint-philippe-woodlot",
       "alternatives": [
         {
           "building": "b124"
