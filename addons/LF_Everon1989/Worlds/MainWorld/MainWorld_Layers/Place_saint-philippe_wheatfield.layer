@@ -166,15 +166,15 @@ GenericEntity Fit_saint_philippe_wheatfield_wheat_field_glow_gate : "{86D9B6CC9F
  angleY -3
 }
 GenericEntity Fit_saint_philippe_wheatfield_wheat_field_barrel_unload : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 4436.107 23.525 10500.245
+ coords 4436.107 23.513 10500.245
  angleY 87
 }
 GameEntity Fit_saint_philippe_wheatfield_wheat_field_lamp_unload : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 4436.107 24.526 10500.245
+ coords 4436.107 24.602 10500.245
  angleY -3
 }
 GenericEntity Fit_saint_philippe_wheatfield_wheat_field_glow_unload : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4436.107 24.799 10500.245
+ coords 4436.107 24.875 10500.245
  angleY -3
 }
 GenericEntity Fit_saint_philippe_wheatfield_wheat_field_sign : "{F82F6440A45EE705}Prefabs/Props/Signs/LF_Sign_Chalkboard.et" {

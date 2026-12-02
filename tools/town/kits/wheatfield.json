@@ -615,7 +615,8 @@
       ],
       "yaw": 90,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.012
     },
     {
       "id": "wheat-field-lamp-unload",
@@ -633,7 +634,7 @@
       "class": "GameEntity",
       "wall": "free",
       "floor": "f0",
-      "lift": 1.04
+      "lift": 1.116
     },
     {
       "id": "wheat-field-glow-unload",
@@ -651,7 +652,7 @@
       "class": "GenericEntity",
       "wall": "free",
       "floor": "f0",
-      "lift": 1.32
+      "lift": 1.396
     },
     {
       "id": "wheat-field-sign",
