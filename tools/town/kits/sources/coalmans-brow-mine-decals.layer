@@ -1,0 +1,20 @@
+DecalEntity Mine_PadG : "{BAA55688399B3545}Prefabs/Decals/Dirt/Decal_Dirt_Patch_01.et" {
+ coords -9.5 0 -9.6
+ angleX -90
+ scale 6
+}
+DecalEntity Mine_PadH : "{4932978A48FA10B0}Prefabs/Decals/Dirt/Decal_Dirt_Patch_05.et" {
+ coords 4.5 0 6.6
+ angleX -90
+ scale 9
+}
+DecalEntity Mine_PadI : "{C0FAEF93F8DB08F5}Prefabs/Decals/Dirt/Decal_Dirt_Patch_07.et" {
+ coords 11.6 0 1.8
+ angleX -90
+ scale 6
+}
+DecalEntity Mine_StepsA : "{FC56FA6166DEE7B7}Prefabs/Decals/Dirt/Decal_Dirt_Footprints_01.et" {
+ coords 8 0 6
+ angleX -90
+ scale 3
+}
