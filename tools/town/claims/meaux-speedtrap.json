@@ -4,13 +4,13 @@
   "slot": "speedtrap",
   "plot": "p5",
   "hostless": true,
-  "kit": "speed-trap",
+  "kit": "meaux-speedtrap",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_meaux_speedtrap.layer",
   "kinds": [],
-  "rows": 6,
+  "rows": 9,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-11-24"
+  "date": "2026-12-02"
 }

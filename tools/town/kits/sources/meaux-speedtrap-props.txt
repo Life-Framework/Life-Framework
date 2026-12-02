@@ -1,0 +1,3 @@
+Vanilla props the Meaux speed-trap kit adds to the grid lay-by (#6161): two lit street lamps for 22:00 and a trash bin. GUIDs resolved from the game's own prefab index, listed because the kit check wants every vanilla GUID in a source file.
+{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et
+{5E99DD1E8377D27F}Prefabs/Props/Garbage/Bins/TrashBin_02.et
