@@ -255,9 +255,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -8.4,
+        -7.1,
         0,
-        11
+        11.4
       ],
       "yaw": 100,
       "wall": "free",
@@ -271,9 +271,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -8.4,
+        -7.1,
         0,
-        13.8
+        13.9
       ],
       "yaw": 80,
       "wall": "free",
@@ -325,7 +325,8 @@
       ],
       "yaw": 95,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.042
     },
     {
       "id": "farm-crate-1",
@@ -373,7 +374,8 @@
       ],
       "yaw": 40,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.019
     },
     {
       "id": "farm-lamp-west",
@@ -421,7 +423,8 @@
       ],
       "yaw": 150,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.023
     },
     {
       "id": "farm-lamp-east",

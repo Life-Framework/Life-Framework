@@ -90,11 +90,11 @@ GenericEntity Fit_saint_philippe_farm_farm_hive_3 : "{D4E1B8A27C3F5096}Prefabs/P
  angleY 101
 }
 GenericEntity Fit_saint_philippe_farm_farm_hay_1 : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
- coords 4436.047 17.683 10598.613
+ coords 4434.778 17.618 10598.123
  angleY -84
 }
 GenericEntity Fit_saint_philippe_farm_farm_hay_2 : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
- coords 4436.242 17.833 10595.82
+ coords 4434.952 17.764 10595.629
  angleY -104
 }
 GenericEntity Fit_saint_philippe_farm_farm_wheelbarrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
@@ -106,7 +106,7 @@ GenericEntity Fit_saint_philippe_farm_farm_bucket : "{BCE07A58672955B9}Prefabs/P
  angleY -154
 }
 GenericEntity Fit_saint_philippe_farm_farm_cart : "{A208248B503EF831}Prefabs/Props/Civilian/Cart_01.et" {
- coords 4432.962 17.849 10593.986
+ coords 4432.962 17.807 10593.986
  angleY -89
 }
 GenericEntity Fit_saint_philippe_farm_farm_crate_1 : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
@@ -118,26 +118,26 @@ GenericEntity Fit_saint_philippe_farm_farm_crate_2 : "{2B1D0128ED660BE9}Prefabs/
  angleY 166
 }
 GenericEntity Fit_saint_philippe_farm_farm_lamp_barrel_west : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 4432.184 17.261 10602.252
+ coords 4432.184 17.242 10602.252
  angleY -144
 }
 GameEntity Fit_saint_philippe_farm_farm_lamp_west : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 4432.184 18.351 10602.252
+ coords 4432.184 18.332 10602.252
  angleY 176
 }
 GenericEntity Fit_saint_philippe_farm_farm_glow_west : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4432.184 18.631 10602.252
+ coords 4432.184 18.612 10602.252
  angleY 176
 }
 GenericEntity Fit_saint_philippe_farm_farm_lamp_barrel_east : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 4419.2 16.733 10595.831
+ coords 4419.2 16.71 10595.831
  angleY -34
 }
 GameEntity Fit_saint_philippe_farm_farm_lamp_east : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 4419.2 17.823 10595.831
+ coords 4419.2 17.8 10595.831
  angleY 176
 }
 GenericEntity Fit_saint_philippe_farm_farm_glow_east : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4419.2 18.103 10595.831
+ coords 4419.2 18.08 10595.831
  angleY 176
 }
