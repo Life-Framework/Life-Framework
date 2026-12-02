@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-dock-fishing-quay",
+  "system": "fishing",
+  "source": {
+    "file": "addons/LifeFramework/Prefabs/Systems/Fishing/LF_FishingSpot.et",
+    "group": "*",
+    "also": [
+      "addons/LF_Everon1989/Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "tools/town/kits/sources/fishing-quay-props.txt"
+    ],
+    "origin": "prefab",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -64,
+        -27
+      ],
+      "max": [
+        -53,
+        -22
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The northern stretch of the quay edge, beyond the harbour crane, 65 m north-west of the light tower (b01): a second fishing spot on the harbour table (the quay-fishing slot's spot is the cove table by the crane), a bench facing the water, a lantern with its night glow, nets and buoys, a crate and a barrel at the rim, and a pole plate on the apron side. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "spot",
+      "name": "FishingQuay_Spot",
+      "prefab": "{E8C5BD1716B703E0}Prefabs/Systems/Fishing/LF_FishingSpot.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -60.94,
+        0,
+        -26.78
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_FishingSpotComponent",
+          "set": {
+            "m_sId": "\"harbour-quay-north\"",
+            "m_sTable": "\"harbour\"",
+            "m_fRadius": "20",
+            "m_iStock": "14",
+            "m_fRegrowSeconds": "90"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bench",
+      "name": "FishingQuay_Bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -56.56,
+        0,
+        -24.03
+      ],
+      "yaw": 189,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "gear",
+      "name": "FishingQuay_Gear",
+      "prefab": "{19968B13AD8B3115}Prefabs/Props/Naval/FishingGear_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -63.58,
+        0,
+        -24.94
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "crate",
+      "name": "FishingQuay_Crate",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -59.99,
+        0,
+        -22.68
+      ],
+      "yaw": 12,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel",
+      "name": "FishingQuay_Barrel",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -62.13,
+        0,
+        -22.13
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern",
+      "name": "FishingQuay_Lantern",
+      "prefab": "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -58.55,
+        0,
+        -25.13
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern-glow",
+      "name": "FishingQuay_Lantern_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lantern",
+      "offset": [
+        -58.55,
+        0,
+        -25.13
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sign",
+      "name": "FishingQuay_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -53.28,
+        0,
+        -22.52
+      ],
+      "yaw": 9,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"fishing-quay\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

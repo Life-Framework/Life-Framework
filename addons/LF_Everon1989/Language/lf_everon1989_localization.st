@@ -8194,6 +8194,21 @@ StringTable {
      Target_en_us "A sheltered cove below the lighthouse, with a bench and a lantern on its shore. Bass come in close at dusk."
      Comment "Sign card for the Fisherman's Bay plate, What section."
     }
+    CustomStringTableItem "{5C2E7A90B14D3F68}" {
+     Id "LF-Sign_FishingQuay_How"
+     Target_en_us "Bring a rod and a bait can, cast from the quay edge, and strike when the float dips. Nets and crates stay where they are."
+     Comment "Sign card for the North Quay plate, How section."
+    }
+    CustomStringTableItem "{7B0D48E2A3C91F56}" {
+     Id "LF-Sign_FishingQuay_Title"
+     Target_en_us "North Quay"
+     Comment "Title of the pole plate at the northern fishing spot on the Saint-Philippe quay (Everon 1989 pack, #6114). Printed on the sign and shown in the prompt as Read: North Quay."
+    }
+    CustomStringTableItem "{2F9A6C13D58E4B70}" {
+     Id "LF-Sign_FishingQuay_What"
+     Target_en_us "The long stretch of quay beyond the harbor crane, where the water is deep and the boats tie up. Mackerel run here all day, bass come in at dusk, and now and then a tuna."
+     Comment "Sign card for the North Quay plate, What section."
+    }
     CustomStringTableItem "{E06A7F731A017042}" {
      Id "LF-Sign_FuelDepotPrice_Next"
      Target_en_us "Load a tanker at the barrel, then drive it to a filling station."

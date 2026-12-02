@@ -115,10 +115,11 @@
     },
     "fishing-quay": {
       "building": "b01",
+      "kit": "saint-philippe-dock-fishing-quay",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (industrial-tower) at the quay road junction, sharing it with the dock, taxi and quay-fishing slots",
-        "D10 pick (#3346), card X17 #3383: two `LF_FishingSpot` entities (table harbour, radius about 20 m), one at the quay end and one along the quay wall, with the spot cones hidden below the quay edge; the 60 m margin reaches the quay end. It names the slot the quay-fishing card's worktree uses; #3315's `quay-fishing` maps the same quay and the lead can retire one of the two"
+        "D10 pick (#3346), card X17 #3383, fitted by #6114: one `LF_FishingSpot` (table harbour, radius 20 m) on the northern stretch of the quay wall, beyond the harbour crane, with its bench, lantern, nets, crate, barrel and pole plate. The quay-fishing slot (#6113, cove table) holds the spot by the crane 30 m south, so the two cover two stretches of the same quay and neither duplicates the other"
       ]
     },
     "containers": {
