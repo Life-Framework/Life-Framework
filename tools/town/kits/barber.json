@@ -158,6 +158,22 @@
           "blocks": []
         }
       ]
+    },
+    {
+      "id": "barber-fill-1",
+      "name": "Barber_Fill_1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        2.5,
+        -3.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
     }
   ],
   "stamp": {
