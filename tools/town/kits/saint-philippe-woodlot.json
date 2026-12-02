@@ -1,0 +1,456 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-woodlot",
+  "system": "lumber",
+  "source": {
+    "file": "tools/town/kits/sources/lumber-yard.layer",
+    "origin": "0,0,0",
+    "frame": "origin-entity",
+    "also": [
+      "tools/town/nightlights.mjs",
+      "tools/town/kits/sources/orchard.layer",
+      "tools/town/kits/sources/iron-mine.layer"
+    ],
+    "note": "variant of lumber-yard for the Saint-Philippe b121 hall (#6043): hall fill lights, a lamp at the sign, crew dressing"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -21,
+        -22.5
+      ],
+      "max": [
+        17.5,
+        0
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "Edge timber yard on the Warehouse_01 hall b121 (long side +x, the open apron on its -z side, away from the building front +z). The sawmill and the workplace desk stand on the hall floor; log decks, plank stacks, a saw bench, pallets, a truck bay, net fence with a gate gap, work lights on the south wall and the Scierie sign stand on the apron. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "saw",
+      "name": "TimberYard_Saw",
+      "prefab": "{61418A72BA63D059}Prefabs/Processor/Sawmill.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -9,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.052
+    },
+    {
+      "id": "desk",
+      "name": "TimberYard_Desk",
+      "prefab": "{F2DA01057E99744B}Prefabs/Jobs/LF_Workplace.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2,
+        0,
+        0
+      ],
+      "yaw": 90,
+      "config": [
+        {
+          "component": "LF_WorkplaceComponent",
+          "set": {
+            "m_sJob": "\"LUMBERJACK\"",
+            "m_sPlaceId": "\"saint_philippe_timber_yard\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.032
+    },
+    {
+      "id": "buyer",
+      "name": "TimberYard_Buyer",
+      "prefab": "{7C1E5A2D9B3F460C}Prefabs/Trader/LF_TimberBuyer_Everon1989.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -4,
+        0,
+        1.5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.052
+    },
+    {
+      "id": "wholesale",
+      "name": "TimberYard_Wholesale",
+      "prefab": "{7C1E5A2D9B3F4608}Prefabs/Trader/LF_WholesaleBuyer_Everon1989.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -4,
+        0,
+        -1.5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.032
+    },
+    {
+      "id": "deck-1",
+      "name": "TimberYard_Deck_1",
+      "prefab": "{13FD3EC5D111AD6D}Prefabs/Props/Forest/WoodPile/WoodPile_01_A.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        14
+      ],
+      "yaw": 90,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "planks-2",
+      "name": "TimberYard_Planks_2",
+      "prefab": "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -13,
+        0,
+        15
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "seasoning-stack",
+      "name": "TimberYard_Seasoning_Stack",
+      "prefab": "{00D086690FFF543F}Prefabs/Props/Industrial/LF_SeasoningStack.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        7.5,
+        0,
+        11.5
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.05,
+      "config": [
+        {
+          "component": "LF_ChainStationComponent",
+          "set": {
+            "m_sStationKey": "\"Woodlot_Seasoning\"",
+            "m_sChainId": "\"timber_seasoned\"",
+            "m_sStepId": "\"season\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "saw-bench",
+      "name": "TimberYard_Saw_Bench",
+      "prefab": "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        0,
+        13.5
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pallet-1",
+      "name": "TimberYard_Pallet_1",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        0,
+        13.5
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.015
+    },
+    {
+      "id": "pallet-2",
+      "name": "TimberYard_Pallet_2",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.5,
+        0,
+        13.5
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.02
+    },
+    {
+      "id": "truck",
+      "name": "TimberYard_Truck",
+      "prefab": "{A2E23CB8DDCFE82E}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        19,
+        0,
+        17
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_VehicleLockComponent",
+          "guid": "54D6FBC0EA806FE5",
+          "set": {
+            "m_bDebugLocked": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "light-1",
+      "name": "TimberYard_Light_1",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -12,
+        0,
+        -9.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "light-2",
+      "name": "TimberYard_Light_2",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        -9.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "light-3",
+      "name": "TimberYard_Light_3",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        12,
+        0,
+        -9.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "sign",
+      "name": "TimberYard_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        2.5,
+        0,
+        -21.5
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"saint_philippe_timber_yard\"",
+            "m_vRimColor": "0.1 0.1 0.1",
+            "m_vPaintColor": "0.55 0.36 0.16",
+            "m_vTextColor": "0.96 0.93 0.85"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-fill-1",
+      "name": "TimberYard_hall_fill_1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -9,
+        3.6,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-fill-2",
+      "name": "TimberYard_hall_fill_2",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4,
+        3.6,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-fill-3",
+      "name": "TimberYard_hall_fill_3",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        2,
+        3.6,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-fill-4",
+      "name": "TimberYard_hall_fill_4",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        8,
+        3.6,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-sign",
+      "name": "TimberYard_lamp_sign",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0.5,
+        0,
+        -21.5
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "crew-bench",
+      "name": "TimberYard_crew_bench",
+      "prefab": "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        8,
+        0,
+        -11.5
+      ],
+      "yaw": 180,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "crew-barrel-1",
+      "name": "TimberYard_crew_barrel_1",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        11.5,
+        0,
+        -11.2
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "crew-barrel-2",
+      "name": "TimberYard_crew_barrel_2",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.5,
+        0,
+        -11.4
+      ],
+      "yaw": 0,
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}
