@@ -172,6 +172,10 @@
   `planned` rows with their cards, the fuel depot b95 as `exists`, 25 homes for sale with a tier and a `houseId`
   (`montignac.home.sp-bNN`), 27 outbuildings sold with them, and the rest locked. Church and chapel stay locked ("Fermé")
   until a slot opens them. The lock and home layers come from cards #6154 and #6156.
+- 🟡 (2026-12-02, #6156) `Locks_montignac.layer` is generated: `node tools/town/locks.mjs montignac` writes 93 lock markers
+  (54 Private property, 24 For sale soon, 5 Opening soon, 4 Staff only, 6 Closed); `--check` is the acceptance. The 24 For sale
+  soon markers are the homes whose house markers (#6154, `homes.json`) have not landed: when that card merges, rerun the
+  script and the markers under the new house markers drop out.
 
 ### Homes for sale in the real town — `LF_HouseMarker.et`, `tools/town/homes.mjs` (2026-11-19, #3584, chapter #3201)
 - 🟡 `Prefabs/Systems/Houses/LF_HouseMarker.et` is the lock marker plus an `LF_HouseManagerComponent` (and an `RplComponent`): dropped inside a
