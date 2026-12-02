@@ -57,6 +57,11 @@ export const FRONTS = [
   { id: "registry", sign: [4503.49, 10621.95], from: [4503.5, 10615.5], ground: 16 },
   // 2026-12-02 atms deep pass (#6033): the fuel-station cash machine (atm.saint-philippe.b97, on the kiosk's south wall) is a screen with no light of its own.
   { id: "atm_fuel", sign: [4614.79, 10666.74], from: [4615.1, 10664.4], ground: 18.8, gap: 5 },
+  // 2026-12-02 night pass (#6029): the harbour. The dock cash machine (atm.saint-philippe-dock.b08, yaw -60, faces north-west), the harbour
+  // office plate (yaw -148, a pole plate with no light of its own) and the quay walk by the export crane spot, 20 m from the nearest quay lamp.
+  { id: "atm_dock", sign: [4421.26, 11022.52], from: [4419.2, 11023.7], ground: 1.7, gap: 5 },
+  { id: "harbour_office", sign: [4471.72, 11141.3], from: [4470.1, 11138.8], ground: 1.4, gap: 5, search: 8, road: 2.2, clear: 1.2 },
+  { id: "quay_walk", sign: [4407.96, 11111.95], from: [4413, 11112], ground: 1.6, gap: 9 },
 ];
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
@@ -88,6 +93,7 @@ export function loadPlace(root, place) {
   const purpose = JSON.parse(readFileSync(purposeFile, "utf8"));
   const buildings = new Map();
   const roads = [];
+  const allRoads = []; // every survey's roads: a front lamp on the quay keeps off the dock's carriageways too
   const lamps = [];
   const props = [];
   for (const [prefix, suffix] of Object.entries(SURVEYS)) {
@@ -96,12 +102,13 @@ export function loadPlace(root, place) {
     const d = JSON.parse(readFileSync(f, "utf8"));
     for (const b of d.buildings ?? []) buildings.set(`${prefix}:${b.id}`, b);
     if (prefix === "sp") for (const r of d.roads ?? []) roads.push(r.points);
+    for (const r of d.roads ?? []) allRoads.push(r.points);
     for (const p of d.props ?? []) {
       props.push(p);
       if (p.kind === "street-lamp") lamps.push(p);
     }
   }
-  return { purpose, buildings, roads, lamps, props };
+  return { purpose, buildings, roads, allRoads, lamps, props };
 }
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -241,7 +248,7 @@ const grow = (corners, c, m) =>
     return [q[0] + ((q[0] - c[0]) / d) * m, q[1] + ((q[1] - c[1]) / d) * m];
   });
 
-export function buildLamps({ buildings, roads, lamps, props }, rejected = []) {
+export function buildLamps({ buildings, roads, allRoads = roads, lamps, props }, rejected = []) {
   const errors = [];
   const out = [];
   // Existing lights a new post must keep away from.
@@ -292,20 +299,21 @@ export function buildLamps({ buildings, roads, lamps, props }, rejected = []) {
     const d = dist(f.from, f.sign) || 1;
     const u = [(f.from[0] - f.sign[0]) / d, (f.from[1] - f.sign[1]) / d];
     let best = null;
+    const reach = f.search ?? FRONT_SEARCH; // a front may widen its search (a cramped plaza)
     for (const side of [1, -1]) {
       const want = [f.sign[0] + u[0] * FRONT_OUT - u[1] * side * FRONT_SIDE, f.sign[1] + u[1] * FRONT_OUT + u[0] * side * FRONT_SIDE];
-      for (let dx = -FRONT_SEARCH; dx <= FRONT_SEARCH; dx++) {
-        for (let dz = -FRONT_SEARCH; dz <= FRONT_SEARCH; dz++) {
+      for (let dx = -reach; dx <= reach; dx++) {
+        for (let dz = -reach; dz <= reach; dz++) {
           const p = [want[0] + dx, want[1] + dz];
           const score = dist(p, want);
-          if (score > FRONT_SEARCH || (best && score >= best.score)) continue;
+          if (score > reach || (best && score >= best.score)) continue;
           const along = (p[0] - f.sign[0]) * u[0] + (p[1] - f.sign[1]) * u[1]; // out from the sign
           const lat = Math.abs(-(p[0] - f.sign[0]) * u[1] + (p[1] - f.sign[1]) * u[0]); // off the sign's axis
           if (along < 1.5 || lat < 1.8) continue;
           if (taken.some((t) => dist(t, p) < (f.gap ?? FRONT_LAMP_GAP))) continue;
           if (fpolys.some((q) => inPoly(p, q))) continue;
-          if (props.some((q) => dist([q.x, q.z], p) < 1.8)) continue;
-          if (nearestRoad(roads, p).d < (f.road ?? FRONT_ROAD)) continue;
+          if (props.some((q) => dist([q.x, q.z], p) < (f.clear ?? 1.8))) continue;
+          if (nearestRoad(allRoads, p).d < (f.road ?? FRONT_ROAD)) continue;
           if (rejected.some((q) => dist(q, p) < REJECT_RADIUS)) continue;
           best = { p, score };
         }

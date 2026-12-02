@@ -5107,7 +5107,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{BFC9A25C7430FA5A}" {
      Id "LF-Credits_37"
-     Target_en_us "Meshy text-to-3D, generated with Meshy"
+     Target_en_us "Modeled in Blender (one link, repeated and stacked by the clean stage; the first version was generated with Meshy), textures baked from procedural nodes"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{6DB121D762F94EB6}" {

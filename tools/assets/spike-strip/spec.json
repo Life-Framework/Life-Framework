@@ -3,13 +3,12 @@
   "name": "SpikeStrip",
   "kind": "deployable",
   "roadmap": "#646",
-  "concept": "Police stinger for 1989 Everon: a folding tyre-deflation strip an officer carries folded, lays across the road in front of a fleeing car and picks up again. Deployed it is about 3.5 m of low hinged links with two rows of hollow steel spikes; a wheel that crosses it goes flat, so the car slows and pulls to that side. The generator makes one link; the clean stage repeats it seven times along the length and stacks the same seven for the folded bundle.",
-  "prompt": "A flat low rectangular road plate, 50 cm long, 30 cm wide and 4 cm thick, lying flat on the ground. Two straight rows of short sharp upright steel spikes stand on its top face, seven spikes in each row along the length. A round hinge tube runs across each short end of the plate. Square edges, low profile, nothing above the spikes. Police stinger tyre-deflation strip segment from the 1980s. Clean hard-surface industrial design, single object, no text, no logos, no hands, no stand.",
-  "texture_prompt": "Matte black hard rubber base plate with light road scuffs, dull bare steel spikes, zinc-plated steel hinge tubes, no text, no logos, flat neutral lighting.",
-  "meshy": {
-    "ai_model": "latest",
-    "target_polycount": 6000,
-    "remesh": false
+  "concept": "Police stinger for 1989 Everon: a folding tyre-deflation strip an officer carries folded, lays across the road in front of a fleeing car and picks up again. Deployed it is about 3.5 m of low black hinged plates with two rows of hollow steel spikes; a wheel that crosses it goes flat, so the car slows and pulls to that side. Our own Blender model makes one link; the clean stage repeats it seven times along the length and stacks the same seven for the folded bundle (#6263).",
+  "prompt": "Modelled in Blender by model.py: one 50 cm link of a police stinger, a low black rubber plate with a raised lip on each long edge, two straight rows of five short steel spikes in zinc collars, and a zinc hinge tube across each end. no text, no logos.",
+  "texture_prompt": "",
+  "source": {
+    "blender": "model.py",
+    "textures": []
   },
   "size_m": {
     "length": 3.5,
@@ -17,14 +16,14 @@
     "width": 0.3
   },
   "budget": {
-    "lod0_tris": 14000,
+    "lod0_tris": 9000,
     "lod_ratios": [
-      0.5,
-      0.25,
-      0.125
+      0.6,
+      0.35,
+      0.2
     ],
     "texture_px": 1024,
-    "credits": 45
+    "credits": 0
   },
   "fit": {
     "offset": [
@@ -32,10 +31,8 @@
       0,
       0
     ],
-    "stretch": true,
     "repeat": 7,
-    "fold": true,
-    "bake": false
+    "fold": true
   },
   "parts": [],
   "asset_dir": "Assets/Props/Roleplay/SpikeStrip",
@@ -77,42 +74,8 @@
     ]
   },
   "materials": {
-    "default": "rubber",
-    "regions": [
-      {
-        "class": "spike_steel",
-        "above_height_m": 0.0505
-      }
-    ],
-    "classes": {
-      "rubber": {
-        "base_lum": [
-          0.035,
-          0.105
-        ],
-        "rough": [
-          0.9,
-          0.9
-        ],
-        "metal": [
-          0,
-          0
-        ]
-      },
-      "spike_steel": {
-        "base_lum": [
-          0.12,
-          0.57
-        ],
-        "rough": [
-          0.42,
-          0.42
-        ],
-        "metal": [
-          0.85,
-          0.85
-        ]
-      }
-    }
+    "default": "scanned",
+    "regions": [],
+    "classes": {}
   }
 }
