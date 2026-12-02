@@ -76,7 +76,8 @@
     {
       "id": "Plant",
       "label": "Potted plant",
-      "vanilla": "Prefabs/Props/Furniture/PlantRoom_01.et",
+      "vanilla": "Prefabs/Props/Furniture/PlantRoom_03.et",
+      "previewFactor": 3.2,
       "snap": "FLOOR",
       "weight": 4,
       "buy": 25,
@@ -124,6 +125,7 @@
       "id": "Workbench",
       "label": "Workbench",
       "vanilla": "Prefabs/Props/Furniture/TableWorkshop_01_short.et",
+      "previewFactor": 5.5,
       "snap": "FLOOR",
       "weight": 25,
       "buy": 130,
