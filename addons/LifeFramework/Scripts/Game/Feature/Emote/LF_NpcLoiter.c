@@ -49,6 +49,7 @@ class LF_NpcLoiter
 
 	protected static ref map<EntityID, ref LF_NpcLoiterState> s_mState;
 	protected static bool s_bWatching;
+	protected static int s_iStaticSkips;
 
 	//------------------------------------------------------------------------------------------------
 	//! Called from LF_NpcLoiter_StaticResetHook when a world ends.
@@ -58,6 +59,7 @@ class LF_NpcLoiter
 			GetGame().GetCallqueue().Remove(Watch);
 
 		s_bWatching = false;
+		s_iStaticSkips = 0;
 		s_mState = null;
 	}
 
@@ -92,6 +94,20 @@ class LF_NpcLoiter
 			s_mState = new map<EntityID, ref LF_NpcLoiterState>();
 
 		return s_mState;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True for a body that is not a character (an LF_NpcBaseEntity): no controller, so no loiter.
+	static bool IsStaticBody(IEntity npc)
+	{
+		return npc && !SCR_ChimeraCharacter.Cast(npc);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Tests: how many static bodies Settle left standing since the last reset.
+	static int StaticSkipCount()
+	{
+		return s_iStaticSkips;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -208,7 +224,8 @@ class LF_NpcLoiter
 		SCR_CharacterControllerComponent controller = Controller(npc);
 		if (!controller)
 		{
-			LF_Debug.Error(FEATURE, string.Format("npc loiter: %1 has no character controller", npc.GetID()));
+			// A character whose controller is missing is not broken for good (it may still be starting); it stands for now.
+			LF_Debug.Warn(FEATURE, string.Format("npc loiter: %1 has no character controller; it stands", npc.GetID()));
 			return false;
 		}
 
@@ -233,6 +250,15 @@ class LF_NpcLoiter
 		// A live resident does what their timetable line says (LF_ResidentActivity), never the role's own settle (#2948).
 		if (!LF_ResidentSpawner.ResidentIdOf(npc).IsEmpty())
 			return LF_ENpcLoiter.NONE;
+
+		// A static body (an LF_NpcBaseEntity townsfolk) has no character controller: it can neither sit nor lean,
+		// and stands at its post. By design, so one Debug line, not the Error that failed server-doctor (0grind boot, 2026-12-02).
+		if (IsStaticBody(npc))
+		{
+			s_iStaticSkips++;
+			LF_Debug.Info(FEATURE, string.Format("npc loiter: %1 is a static body, it stands at its post", npc.GetID()));
+			return LF_ENpcLoiter.NONE;
+		}
 
 		LF_SitAction seat = FindFreeSeat(npc);
 		if (seat && Sit(npc, seat))

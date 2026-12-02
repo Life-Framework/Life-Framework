@@ -242,7 +242,7 @@ first boots; the full list is in [debug log triage](../debug-log-triage.md).
 | `Wrong GUID` / `INVENTORY (W): Item ... not found in replication` | The server's mod download is incomplete; restart it and let the Workshop download finish |
 | `[LFDebug:Config] no owner config at $profile:LifeFramework/config.json` | Expected on a first boot; the server uses the shipped values |
 | `[LFDebug:Config] <path>.<key> is not <kind>` | The named field in `config.json` is the wrong type; that value falls back |
-| `[LFDebug:Whitelist] whitelist file missing, police faction closed` | Expected on a fresh server. It is logged as an error at the first join, just before `first player ... put on the empty police roster` creates the file |
+| `[LFDebug:Whitelist] whitelist file missing, police faction closed` | Expected on a fresh server. It is logged as a warning (an error before 2026-12-02) at the first join, just before `first player ... put on the empty police roster` creates the file |
 | `[LFDebug:Whitelist] no whitelist file yet: ...` | Expected before anyone has joined |
 | `Unable to start replication` | Another server already holds the port; end `ArmaReforgerServer.exe` and start again |
 | A save from another game build | After a game update, back up and test the save before keeping it; a different build may refuse it |
