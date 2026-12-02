@@ -1,0 +1,48 @@
+GenericEntity Fit_saint_philippe_dock_quay_fishing_Place {
+ components {
+  LF_PlaceComponent "{BF910ED457D92FA5}" {
+   m_sKind "FishingSpot"
+   m_sId "saint-philippe-dock.quay-fishing"
+  }
+  LF_FittedBuildingComponent "{D31C2C996CC9EC79}" {
+  }
+ }
+ coords 4429.18 1.7 11090.5
+}
+GenericEntity Fit_saint_philippe_dock_quay_fishing_spot : "{E8C5BD1716B703E0}Prefabs/Systems/Fishing/LF_FishingSpot.et" {
+ components {
+  LF_FishingSpotComponent "{4A0F573235D2E074}" {
+   m_sId "harbour-quay"
+   m_sTable "cove"
+   m_fRadius 22
+   m_iStock 14
+   m_fRegrowSeconds 90
+  }
+ }
+ coords 4394.8 1.595 11108.503
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_dock_quay_fishing_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4396.604 1.596 11104.597
+ angleY -90
+}
+GenericEntity Fit_saint_philippe_dock_quay_fishing_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+ coords 4396.404 1.596 11110.205
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_dock_quay_fishing_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4396.404 1.596 11110.205
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_dock_quay_fishing_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "quay-fishing"
+   m_vRimColor 0.12 0.1 0.08
+   m_vPaintColor 0.9 0.86 0.74
+   m_vTextColor 0.12 0.1 0.08
+  }
+ }
+ coords 4398.398 1.581 11102.604
+ angleY 90
+}
