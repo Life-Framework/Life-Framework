@@ -6,7 +6,10 @@
     "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Vehicles.layer",
     "group": "Roadmap_Vehicle_Lot,Roadmap_Garage,Roadmap_Impound_Desk,CarLot_Mechanic,Lot_Display_*",
     "origin": "Roadmap_Garage",
-    "frame": "origin-entity"
+    "frame": "origin-entity",
+    "also": [
+      "tools/town/kits/sources/carlot-yard-props.txt"
+    ]
   },
   "scope": "room",
   "anchoring": {
@@ -327,6 +330,102 @@
           "blocks": []
         }
       ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "carlot-fill-1",
+      "name": "CarLot_Fill_1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        2.7,
+        -1.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "carlot-fill-2",
+      "name": "CarLot_Fill_2",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        2.0,
+        2.7,
+        -1.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "carlot-fill-3",
+      "name": "CarLot_Fill_3",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        5.4,
+        2.7,
+        -1.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "carlot-counter-glow",
+      "name": "CarLot_CounterGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.8,
+        2.5,
+        -3.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "carlot-tire-pile",
+      "name": "CarLot_TirePile",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6.2,
+        0,
+        -4.4
+      ],
+      "yaw": 25,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "carlot-barrel",
+      "name": "CarLot_Barrel",
+      "prefab": "{7D52C517720EF2F6}Prefabs/Props/Industrial/BarrelMetal_01_grey.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -7.3,
+        0,
+        -3.9
+      ],
+      "yaw": 0,
       "wall": "free",
       "floor": "f0",
       "mount": "terrain"
