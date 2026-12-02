@@ -1,0 +1,28 @@
+{
+  "slug": "tow-bed",
+  "addon": "LF_Everon1989",
+  "about": "A 1989 wrecker body for the Ural4320 police tow truck (#6258, AS1): a steel sub-frame with a diamond-plate deck, two paint-white side tool boxes lettered POLICE TOW with a navy stripe, a headache rack with a roof light bar, a winch drum, a hydraulic boom on a pedestal with a sheave head, cable and hook, and a telescoping wheel lift with rubber roller pads at the rear. It replaces the vanilla green repair box (Ural_4320_repair_box.xob); AS2 fits it on the prefab. Built by build.py in headless Blender with kitlib and procedural textures. All printed text is US English, no brand, no place name.",
+  "asset_dir": "Assets/Vehicles/TowBed",
+  "prefab_dir": "Prefabs/Vehicles/TowBed",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Vehicle-local Enfusion metres (x right, y up, z forward), the origin of Ural4320_repair so the bed drops on the chassis at 0 0 0. The deck sits on the chassis rails at y 1.10 to 1.20, from the rear z -3.70 to the cab at z +0.60; the headache rack stands at z 0.42..0.58; the boom pedestal is at z -2.05..-1.35 and the boom head overhangs the rear to z -3.5; the wheel lift reaches z -5.05.",
+    "half_width": 1.22,
+    "deck_top": 1.2,
+    "deck_bottom": 1.0,
+    "z_rear": -3.7,
+    "z_front": 0.6,
+    "rack_top": 2.75
+  },
+  "texture_px": {
+    "tile": 512,
+    "side": [1024, 256],
+    "plate": 256
+  },
+  "colliders": {
+    "TowBed": {
+      "layerPreset": "VehicleFireView",
+      "gamemat": "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+  }
+}
