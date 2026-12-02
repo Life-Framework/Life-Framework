@@ -2,7 +2,7 @@ GenericEntity {
  ID "E2324C902085E4F3"
  components {
   MeshObject "{5387A4119B6CB2CA}" {
-   Object "{5F8CFB06FE1DC7A1}Assets/Structures/Civilian/ClothesLine/ClotheslineFrame_01.xob"
+   Object "{463A519BF8819577}Assets/Props/Jank/DryingRack.xob"
   }
   RigidBody "{89B3C2177E88EEBA}" {
    ModelGeometry 1

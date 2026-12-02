@@ -21,6 +21,12 @@ GenericEntity : "{8B993DEBBF41116C}Prefabs/Items/Core/RoleplayItem_Base.et" {
      ItemVolume 120
      RestingUP Up
     }
+    CustomAttributes {
+     PreviewRenderAttributes "{6E1D40B7A9F10001}" {
+      CameraPreset Top
+      CameraDistanceToItem 0.25
+     }
+    }
     ItemAnimationAttributes ItemAnimationAttributes "{6BD27321C1406B52}" {
      AnimationAttachments {
       AnimationAttachmentInfo "{9BC36903877C246B}" {

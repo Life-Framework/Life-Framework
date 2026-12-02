@@ -419,6 +419,10 @@ GenericEntity Lamp_saint_philippe_front_bank : "{E021E2FFF02ADF0C}Prefabs/Struct
  coords 4376.96 0.17 10648.25
  angleY -71.71
 }
+GenericEntity Lamp_saint_philippe_front_bank_west : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4357.4 0 10652.8
+ angleY 49.4
+}
 GenericEntity Lamp_saint_philippe_front_pharmacy : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 4438.5 0.15 10850.58
  angleY -169.21
@@ -446,4 +450,8 @@ GenericEntity Lamp_saint_philippe_front_cafe : "{E021E2FFF02ADF0C}Prefabs/Struct
 GenericEntity Lamp_saint_philippe_front_registry : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 4506.5 0 10618.45
  angleY -40.69
+}
+GenericEntity Lamp_saint_philippe_front_atm_fuel : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4612.28 0.17 10662.88
+ angleY 33.05
 }

@@ -1,6 +1,6 @@
 {
  "place": "saint-philippe",
- "at": "2026-11-25",
+ "at": "2026-12-02",
  "glows": {
   "Glow_sp_b03_0": {
    "x": 4460.61,
@@ -263,6 +263,11 @@
    "ty": 11.88,
    "on": "AsphaltPavement_01_Narrow_4m_A"
   },
+  "Lamp_front_bank_west": {
+   "y": 11.8,
+   "ty": 11.8,
+   "on": "Eden"
+  },
   "Lamp_front_pharmacy": {
    "y": 9.2,
    "ty": 9.05,
@@ -297,6 +302,11 @@
    "y": 16.16,
    "ty": 16.16,
    "on": "Eden"
+  },
+  "Lamp_front_atm_fuel": {
+   "y": 18.82,
+   "ty": 18.65,
+   "on": "FuelStation_E_01_platform"
   }
  },
  "rejected": [
