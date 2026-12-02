@@ -8,11 +8,11 @@
   "kinds": [
     "PubBar"
   ],
-  "rows": 22,
+  "rows": 32,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_levie_pub_Place"
   },
-  "date": "2026-11-26"
+  "date": "2026-12-02"
 }

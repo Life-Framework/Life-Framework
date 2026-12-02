@@ -297,6 +297,123 @@
       "floor": "f0"
     },
     {
+      "id": "bar-table-1",
+      "prefab": "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -1.15,
+        0.194,
+        1
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-table-1-stool-1",
+      "prefab": "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -2.15,
+        0.194,
+        1
+      ],
+      "yaw": 15,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-table-1-stool-2",
+      "prefab": "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -0.15,
+        0.194,
+        1
+      ],
+      "yaw": 120,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-table-1-glass",
+      "prefab": "{3F23DA7ACAC0ED90}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_01.et",
+      "role": "dressing",
+      "verb": "on bar-table-1",
+      "offset": [
+        -1.15,
+        1.104,
+        1
+      ],
+      "yaw": 30,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-table-2",
+      "prefab": "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -1.15,
+        0.194,
+        3.2
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-table-2-stool-1",
+      "prefab": "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -2.15,
+        0.194,
+        3.2
+      ],
+      "yaw": 60,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-table-2-stool-2",
+      "prefab": "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -0.15,
+        0.194,
+        3.2
+      ],
+      "yaw": 200,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-table-2-glass",
+      "prefab": "{5377EE9A760462BE}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_02.et",
+      "role": "dressing",
+      "verb": "on bar-table-2",
+      "offset": [
+        -1.05,
+        1.104,
+        3.2
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-plant",
+      "prefab": "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2,
+        0.194,
+        4
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
       "id": "pub-fascia",
       "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
       "role": "sign",
@@ -346,6 +463,22 @@
       "verb": "on floor",
       "offset": [
         0.9,
+        2.5,
+        2.2
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "free": true,
+      "wall": "free"
+    },
+    {
+      "id": "pub-fill-4",
+      "name": "Pub_Fill_4",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3.1,
         2.5,
         2.2
       ],
