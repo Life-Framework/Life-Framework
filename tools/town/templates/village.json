@@ -64,6 +64,16 @@
       "places": ["turf-pole"]
     },
     {
+      "id": "street-life", "required": false, "kit": "street-life", "host": "outposts", "poi": "none", "margin": 10,
+      "needs": { "interior": "optional" },
+      "places": []
+    },
+    {
+      "id": "parked-cars", "required": false, "kit": "parked-cars", "host": "outposts", "poi": "none", "margin": 14,
+      "needs": { "interior": "optional" },
+      "places": []
+    },
+    {
       "id": "board", "required": true, "kit": "board", "host": "street", "poi": "none",
       "needs": { "interior": "optional", "prefer": "near", "maxDistance": 80 },
       "places": ["TownBoard"]
