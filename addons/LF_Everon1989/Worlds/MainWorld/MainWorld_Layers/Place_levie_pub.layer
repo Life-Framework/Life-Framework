@@ -109,35 +109,35 @@ GenericEntity Fit_levie_pub_bar_stool_4 : "{BC77A0CE72611DC3}Prefabs/Props/Furni
  angleY 94
 }
 GenericEntity Fit_levie_pub_bar_table_1 : "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et" {
- coords 7439.066 137.794 4719.962
+ coords 7438.756 137.794 4719.881
  angleY 24
 }
 GenericEntity Fit_levie_pub_bar_table_1_stool_1 : "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et" {
- coords 7438.741 137.794 4719.231
+ coords 7437.843 137.794 4720.288
  angleY 39
 }
 GenericEntity Fit_levie_pub_bar_table_1_stool_2 : "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et" {
- coords 7439.391 137.794 4720.693
+ coords 7439.67 137.794 4719.475
  angleY 144
 }
 GenericEntity Fit_levie_pub_bar_table_1_glass : "{3F23DA7ACAC0ED90}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_01.et" {
- coords 7439.107 138.704 4720.054
+ coords 7438.756 138.704 4719.881
  angleY 54
 }
 GenericEntity Fit_levie_pub_bar_table_2 : "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et" {
- coords 7439.92 137.794 4721.881
+ coords 7439.651 137.794 4721.891
  angleY 24
 }
 GenericEntity Fit_levie_pub_bar_table_2_stool_1 : "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et" {
- coords 7439.615 137.794 4721.196
+ coords 7438.737 137.794 4722.298
  angleY 84
 }
 GenericEntity Fit_levie_pub_bar_table_2_stool_2 : "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et" {
- coords 7440.225 137.794 4722.566
+ coords 7440.565 137.794 4721.484
  angleY -136
 }
 GenericEntity Fit_levie_pub_bar_table_2_glass : "{5377EE9A760462BE}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_02.et" {
- coords 7439.971 138.704 4721.749
+ coords 7439.742 138.704 4721.85
  angleY 24
 }
 GenericEntity Fit_levie_pub_bar_plant : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
