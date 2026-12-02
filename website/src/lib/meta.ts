@@ -11,34 +11,34 @@ export type PageMeta = { title: string; description: string; og: string; path: s
 
 const pages: Record<string, Omit<PageMeta, "path">> = {
   "/": {
-    title: "Life Framework: the modern life and roleplay framework for Arma Reforger",
+    title: "Life Framework: life and roleplay on 1989 Everon for Arma Reforger",
     description:
-      "We are building the modern Life Framework for Arma Reforger: inspired by Altis Life, built in the world instead of menus, open source. Join the Discord, test what we build, or pick an issue.",
+      "An open-source life and roleplay game for Arma Reforger on 1989 Everon: crews, police, prison, turf and a living island. Read the player manual, join the Discord, or pick an issue.",
     og: "home",
   },
   "/roadmap": {
     title: "Roadmap",
-    description: "Milestones from M1 onward, each with its goal, its status, and its issues and epics, read from GitHub when the site is built.",
+    description: "What is built, what we are working on now, and the milestones behind it with their issues and epics, read from GitHub when the site is built.",
     og: "roadmap",
   },
   "/features": {
     title: "Features",
-    description: "What the M2 systems do in the playtest town today: moderation, comms, medic, investigation and the underworld.",
+    description: "What is built for Everon 1989, release by release: prison and turf, crews and hideouts, jobs and trucks, police, medics and more, with pictures from the game.",
     og: "roadmap",
   },
   "/gallery": {
     title: "Gallery",
-    description: "A few pictures taken in the game in the playtest village.",
+    description: "Pictures taken in the game on Everon: prison, turf, the reserve depot, hideouts, jobs and the villages.",
     og: "roadmap",
   },
   "/playtest": {
     title: "Join the playtest",
-    description: "The M2 Living Town community playtest: what it is, how to install and join, what to test, and where to send feedback.",
+    description: "How to play Life Framework: the Workshop mod, the alpha server sessions on Discord, the playtest download and where to send feedback.",
     og: "home",
   },
   "/news": {
     title: "News",
-    description: "What is new in each playtest build, in plain words: the bank vault, the fuel station robbery, new models and fixes.",
+    description: "What is new in each release, in plain words: 0.5.0 prison and turf, 0.4.0 crews and flying, 0.3.0 jobs and trucks, and the earlier playtest builds.",
     og: "devlog",
   },
   "/join": {

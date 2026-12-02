@@ -1,10 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { DiscordIcon, GitHubIcon, Mark } from "@/components/icons";
-import { DISCORD_URL, REPO_URL, githubData, milestoneProgress, CURRENT_MILESTONE, CURRENT_MILESTONE_NAME, formatDate, supportOpen } from "@/lib/content";
+import { DISCORD_URL, REPO_URL, githubData, formatDate, supportOpen } from "@/lib/content";
 
-const NAV = [
-  { to: "/playtest", label: "Playtest" },
+// The player manual is a static page (public/manual/), not a route, so it is a plain link.
+const NAV: { to: string; label: string; external?: boolean }[] = [
+  { to: "/manual/", label: "Manual", external: true },
+  { to: "/playtest", label: "Play" },
   { to: "/news", label: "News" },
   { to: "/roadmap", label: "Roadmap" },
   { to: "/features", label: "Features" },
@@ -53,20 +55,24 @@ function ThemeToggle() {
 // Announces the community playtest above the header on every page except the playtest page itself.
 // A dismissal is remembered in localStorage; index.html reads it before first paint and sets
 // data-banner="off" on <html>, so the server markup and the hydrated markup always match.
-const BANNER_KEY = "lf-banner-playtest-m2";
+const BANNER_KEY = "lf-banner-alpha-050";
 
 function PlaytestBanner() {
   const { pathname } = useLocation();
   if (pathname.replace(/\/+$/, "") === "/playtest") return null;
   return (
-    <div className="playtest-banner bg-sign text-on-sign border-b-2 border-on-sign" role="region" aria-label="Playtest announcement">
+    <div className="playtest-banner bg-sign text-on-sign border-b-2 border-on-sign" role="region" aria-label="Alpha announcement">
       <div className="wrap flex items-start sm:items-center justify-between gap-3 py-2">
         <p className="text-[0.9375rem] leading-snug">
-          <strong className="font-semibold">A community playtest is open.</strong> Download the M2 Living Town build, play it, and tell
-          us what broke.{" "}
-          <Link to="/playtest" className="underline underline-offset-2 font-semibold whitespace-nowrap">
-            Download and play
-          </Link>
+          <strong className="font-semibold">The Everon 1989 alpha runs in sessions.</strong> Read the player manual, then join the
+          Discord for the next session and the server password.{" "}
+          <a href="/manual/" className="underline underline-offset-2 font-semibold whitespace-nowrap">
+            Player manual
+          </a>
+          {" · "}
+          <a href={DISCORD_URL} className="underline underline-offset-2 font-semibold whitespace-nowrap">
+            Join the Discord
+          </a>
         </p>
         <button
           type="button"
@@ -80,7 +86,7 @@ function PlaytestBanner() {
             }
           }}
         >
-          Dismiss<span className="sr-only"> the playtest announcement</span>
+          Dismiss<span className="sr-only"> the announcement</span>
         </button>
       </div>
     </div>
@@ -91,7 +97,6 @@ function Header() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
-  const { done, total } = milestoneProgress(CURRENT_MILESTONE);
 
   return (
     <header className="bg-paper border-b-2 border-ink sticky top-0 z-40">
@@ -100,9 +105,11 @@ function Header() {
           <span className="truncate">
             Everon, 1989 · <span className="hidden sm:inline">open-source </span>life/RP for Arma Reforger
           </span>
-          <Link to="/roadmap" className="hidden sm:inline whitespace-nowrap hover:underline">
-            {CURRENT_MILESTONE} {CURRENT_MILESTONE_NAME}: {done}/{total} issues done
-          </Link>
+          <span className="hidden sm:inline whitespace-nowrap">
+            <a href="/manual/" className="hover:underline">Player manual</a>
+            {" · "}
+            <a href={DISCORD_URL} className="hover:underline">Discord</a>
+          </span>
         </div>
       </div>
       <div className="wrap flex items-center justify-between gap-4 h-16">
@@ -113,16 +120,25 @@ function Header() {
           <ul className="flex items-center gap-1">
             {NAV.map((n) => (
               <li key={n.to}>
-                <NavLink
-                  to={n.to}
-                  className={({ isActive }) =>
-                    `font-mono text-[0.8rem] uppercase tracking-[0.06em] px-2.5 py-2 border-b-2 ${
-                      isActive ? "border-stamp text-ink" : "border-transparent text-ink-2 hover:text-ink hover:border-rule"
-                    }`
-                  }
-                >
-                  {n.label}
-                </NavLink>
+                {n.external ? (
+                  <a
+                    href={n.to}
+                    className="font-mono text-[0.8rem] uppercase tracking-[0.06em] px-2.5 py-2 border-b-2 border-sign text-ink"
+                  >
+                    {n.label}
+                  </a>
+                ) : (
+                  <NavLink
+                    to={n.to}
+                    className={({ isActive }) =>
+                      `font-mono text-[0.8rem] uppercase tracking-[0.06em] px-2.5 py-2 border-b-2 ${
+                        isActive ? "border-stamp text-ink" : "border-transparent text-ink-2 hover:text-ink hover:border-rule"
+                      }`
+                    }
+                  >
+                    {n.label}
+                  </NavLink>
+                )}
               </li>
             ))}
           </ul>
@@ -150,14 +166,20 @@ function Header() {
         <ul className="wrap py-2">
           {NAV.map((n) => (
             <li key={n.to}>
-              <NavLink
-                to={n.to}
-                className={({ isActive }) =>
-                  `flex items-center justify-between py-3 border-b border-rule font-display font-bold uppercase text-2xl ${isActive ? "text-stamp" : ""}`
-                }
-              >
-                {n.label}
-              </NavLink>
+              {n.external ? (
+                <a href={n.to} className="flex items-center justify-between py-3 border-b border-rule font-display font-bold uppercase text-2xl">
+                  {n.label}
+                </a>
+              ) : (
+                <NavLink
+                  to={n.to}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between py-3 border-b border-rule font-display font-bold uppercase text-2xl ${isActive ? "text-stamp" : ""}`
+                  }
+                >
+                  {n.label}
+                </NavLink>
+              )}
             </li>
           ))}
           <li className="flex gap-6 py-4 font-mono text-sm uppercase tracking-[0.06em]">
@@ -193,7 +215,8 @@ function Footer() {
     {
       title: "Take part",
       links: [
-        { label: "Join the playtest", href: "/playtest" },
+        { label: "Player manual", href: "/manual/" },
+        { label: "How to play", href: "/playtest" },
         { label: "Server rules", href: "/rules" },
         { label: "Server owners", href: "/servers" },
         { label: "Config generator", href: "/config" },
@@ -230,7 +253,7 @@ function Footer() {
             <ul className="space-y-1.5 text-[0.9375rem]">
               {c.links.map((l) => (
                 <li key={l.label}>
-                  {l.href.startsWith("/") ? (
+                  {l.href.startsWith("/") && !l.href.endsWith("/manual/") ? (
                     <Link to={l.href} className="link">
                       {l.label}
                     </Link>

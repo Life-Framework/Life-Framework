@@ -8,11 +8,43 @@ const Roadmap = () => {
     <>
       <PageHeader kicker="Roadmap" title="The Tree of Life">
         <p>
-          The plan is a run of milestones on GitHub, from M1 onward. Some run side by side, and work that is merged but not yet
+          The island ships in releases, and the milestones on GitHub track the work behind them. Work that is merged but not yet
           played by a person is marked "Built, not verified", never "Done". Below the milestones, the Tree of Life sorts the same
           issues by topic. Find an open branch and claim it.
         </p>
       </PageHeader>
+
+      <div className="wrap mb-8">
+        <div className="sheet p-5 md:p-8 grid gap-8 lg:grid-cols-[1fr_1fr]">
+          <div>
+            <p className="kicker mb-2">Now</p>
+            <h2 className="display-3">The whole island, playable and polished</h2>
+            <p className="mt-3 muted">
+              The focus is getting every place and interaction on Everon to work and look right, including placements, screens,
+              the server and the community around it. New systems wait until that is solid.
+            </p>
+            <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+              <GoLink to="/features">What is built</GoLink>
+              <GoLink to="/news">Release notes</GoLink>
+            </p>
+          </div>
+          <div>
+            <p className="kicker mb-2">Built so far</p>
+            <ul className="border-t-2 border-ink">
+              {[
+                ["0.5.0", "Prison, turf, the reserve depot, aging goods, a tow truck"],
+                ["0.4.0", "Crew jobs, hideouts, the prison break, flying, the south outpost"],
+                ["0.3.0", "Mining, logging, trucks, the booking desk, gangs, homes"],
+              ].map(([v, t]) => (
+                <li key={v} className="grid grid-cols-[4rem_1fr] gap-3 py-2.5 border-b border-rule">
+                  <span className="font-mono text-sm text-stamp">{v}</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
 
       <div className="wrap mb-8">
         <div className="sheet p-5 md:p-8">

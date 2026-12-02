@@ -20,10 +20,10 @@ if (useDist) {
 
 // route -> text that only that page renders
 const pages = {
-  "/": "We are building the modern Life Framework",
+  "/": "Live on Everon, 1989",
   "/roadmap": "The Tree of Life",
-  "/playtest": "Download the playtest and play",
-  "/news": "What is new in each playtest build",
+  "/playtest": "Play Life Framework",
+  "/news": "What is new in each release",
   "/join": "An open-source life and roleplay framework for Arma Reforger",
   "/devlog": "What changed, day by day",
   "/servers": "Host it, tune it, build on it",
