@@ -89,6 +89,11 @@ GenericEntity Fit_saint_philippe_fuel_kiosk_display : "{FFC606F20579CCA5}Prefabs
  coords 4616.6 18.8 10658.7
  angleY -100
 }
+GenericEntity Fit_saint_philippe_fuel_counter_chocolate : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 4617.786 19.972 10654.391
+ angleY 80
+ scale 1.4
+}
 GenericEntity Fit_saint_philippe_fuel_pump_a : "{3328A0000000F001}Prefabs/Props/Fuel/LF_FuelPump.et" {
  coords 4610.55 0.166 10669.163
  angleY -100
