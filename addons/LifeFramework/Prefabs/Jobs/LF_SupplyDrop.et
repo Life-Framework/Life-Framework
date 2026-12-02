@@ -32,14 +32,29 @@ GenericEntity : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et
  {
   GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
    ID "6132B33875E0D8D5"
+   components {
+    RigidBody "{5872F0EB7DFB5A9D}" {
+     ModelGeometry 0
+    }
+   }
    coords -0.25 0.15 0
   }
   GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
    ID "C054568288A2E73D"
+   components {
+    RigidBody "{5872F0EB7DFB5A9D}" {
+     ModelGeometry 0
+    }
+   }
    coords 0.3 0.15 0
   }
   GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
    ID "63DD80E05E28D125"
+   components {
+    RigidBody "{5872F0EB7DFB5A9D}" {
+     ModelGeometry 0
+    }
+   }
    coords 0 0.65 0
    angles 0 15 0
   }

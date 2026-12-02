@@ -8,7 +8,7 @@ GenericEntity Roadmap_Lockpick_Door : "{99D61E9EDBDF3CC8}Prefabs/Structures/Buil
    additionalActions {
     LF_LockpickAction "{2D7E41B9C60A38F5}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
