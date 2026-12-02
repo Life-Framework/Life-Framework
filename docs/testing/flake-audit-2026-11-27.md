@@ -154,6 +154,29 @@ guess:** the validate runner now records the free RAM as each check ends, and th
 (`printed nothing and ended with exit code 1, 812 MB RAM free when it ended`; `selftest-git-selftest` pins it). The next
 silent exit shows whether memory was short. No retry was added: a retry would hide the cause.
 
+**The fourth one: `merge-drivers-selftest`, 12-02 (CI run 46976926900, attempt 1).** `FAIL section 'a scratch git init that
+always fails says so' exited 1`, nothing before or after it, the check at 28.9 s against 11.9 s on the rerun (a loaded
+runner). Same shape, and the section is deterministic: its assertions print their text with the merge's stderr, so an
+assertion failure could not be silent. Ruled out again: 24 runs of the whole selftest, 4 at once beside 16 CPU hogs on a
+16-core box (about 46 s each), all green; 40 runs of that one section at 8 in parallel, all green. Not reproducible
+locally. What the evidence allows: the section process died from outside (exit 1, no signal, no hook), as in the three
+above; the common factor in all four is a Windows runner running hundreds of short processes at once, where pids are
+reused fast and an unguarded `taskkill /PID` of a recorded pid (several selftests and `killTreeSync` callers keep one)
+kills whatever holds the number now. Unproven.
+
+**What changed (no longer silent, no longer fatal).** `tools/lib/selftest-sections.mjs`:
+- a section child installs an exit hook: any non-zero end writes (synchronously, to stderr) its exit code, the failures
+  it counted, the time it ran, the stack of a `process.exit()` call, and any uncaught throw or rejection. A section that
+  fails on its own is therefore never empty;
+- a section that ends non-zero with no output at all, so its hook never ran, is a kill from outside. The parent logs
+  `SILENT-SECTION section '<name>' printed nothing and ended with exit 1 after <n> ms, <n> MB RAM free; ...` on stderr
+  and runs that section once more (a section builds its own scratch folder and shares nothing). Two silent ends in a row
+  fail the run with that line. A section that wrote anything is a real result and is never re-run.
+`selftest-sections-selftest`: red (retry off: `a section ended silently once passes on its re-run`) then green.
+`merge-drivers-selftest`'s dead-init section now prints `describeRun` (exit, signal, stdout, stderr) on either failure and
+asserts the `merge --abort` after it. The next `SILENT-SECTION` line in a CI log names the section and the free RAM; if one
+ever repeats, look for a `taskkill` by a stale pid in the checks that ran beside it.
+
 ## Pipeline
 
 - `tools/main-guard.mjs` copies the raw transcripts a failing run names (`log=...`) to `tmp/logs/flakes/` (newest 80 kept)
