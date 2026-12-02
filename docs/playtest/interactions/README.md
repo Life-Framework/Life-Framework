@@ -65,6 +65,10 @@ re-ran 5 PASS, 0 FAIL, 4 SKIP). Not swept yet: `hostel`, `shops`, `police-jail`,
 row is matched by Talk, Quest or Roles (`aim` names a resident by prefab, not layer name); an overhead fascia sign needs
 pitch +40.
 
+Shops sweep (2026-12-02, #6339): the attended fuel till `Fit_saint_philippe_fuel_till` is `SKIP`. Its only row,
+`LF_RobAction`, is `m_bDialogueOnly` and its `CanBeShownScript` is false: the till is robbed through the clerk's Talk row
+with a weapon drawn, so `aim none` at the till is the design, not a hidden row.
+
 ## Adding a row to the skip list
 
 A row that only works in a state goes in `STATE` with the reason. A row that works but looks broken to the proof (an
