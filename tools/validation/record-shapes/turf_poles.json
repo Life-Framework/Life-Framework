@@ -1,8 +1,8 @@
 {
   "section": "turf_poles",
   "class": "LF_TurfSavePayload",
-  "version": 1,
-  "roots": "LF_TurfPoleRow",
+  "version": 2,
+  "roots": "LF_TurfPoleRow,LF_TurfRaiseRow,LF_StreetTaxDayRow",
   "records": {
     "LF_TurfPoleRow": {
       "fields": [
@@ -10,6 +10,20 @@
         "string m_sPoleId",
         "string m_sHolderOrgId",
         "int m_iHoldSeconds"
+      ]
+    },
+    "LF_TurfRaiseRow": {
+      "fields": [
+        "string m_sPoleId",
+        "string m_sRaiserOrgId",
+        "int m_iProgressSeconds"
+      ]
+    },
+    "LF_StreetTaxDayRow": {
+      "fields": [
+        "string m_sPoleId",
+        "int m_iDay",
+        "int m_iPaid"
       ]
     }
   }
