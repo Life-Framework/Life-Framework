@@ -176,8 +176,11 @@ addRepoDoc("docs/community/appeals.md", { slug: "appeals", group: "Research & co
 // docs/community/moderator-drill.md is staff-only (its last section is the maintainer's answer key): not on the site.
 addRepoDoc("docs/credits.md", { slug: "credits", group: "Research & community", order: 8 });
 
+// The 0.6.0 plan was dropped (the focus is the whole island, playable and polished), so its draft stays off the site.
+const DROPPED_PLANS = new Set(["docs/roadmap/next-release-0.6.0.md"]);
 const roadmapFiles = walk(path.join(repo, "docs", "roadmap"))
   .map((p) => toPosix(path.relative(repo, p)))
+  .filter((rel) => !DROPPED_PLANS.has(rel))
   .sort((a, b) => {
     const order = ["docs/roadmap/README.md", "docs/roadmap/m1-playtest-town.md", "docs/roadmap/m2-outline.md", "docs/roadmap/m3-outline.md", "docs/roadmap/m2-5-outline.md", "docs/roadmap/m4-outline.md", "docs/roadmap/m5-outline.md"];
     const rank = (p) => (order.includes(p) ? order.indexOf(p) : order.length);

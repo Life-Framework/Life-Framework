@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { PlaytestButtons } from "@/components/PlaytestButtons";
 import { GoLink, PageHeader, Section, Stamp } from "@/components/ui";
+import { DiscordIcon } from "@/components/icons";
 import { DISCORD_URL, REPO_URL, blob, formatDate } from "@/lib/content";
 import { PLAYTEST_DOWNLOAD_URL, buildLabel, formatSize, usePlaytestRelease } from "@/lib/release";
 
@@ -227,12 +228,47 @@ function LatestBuild() {
 
 const Playtest = () => (
   <>
-    <PageHeader kicker="Playtest" title="Download the playtest and play">
+    <PageHeader kicker="How to play" title="Play Life Framework">
       <p>
-        A small 1989 Everon town with jobs, a bank, police, medics and crime. All you need is Arma Reforger from Steam on a Windows PC.
+        There are two ways in. The island, 1989 Everon, is the alpha server. Join the Discord for the next session and the server
+        password. The download below is a small test town you can run on your own PC, an older build than the island.
       </p>
     </PageHeader>
-    <div className="wrap pb-12 -mt-2">
+    <div className="wrap pb-8 -mt-2">
+      <div className="sheet p-5 md:p-8 max-w-4xl">
+        <p className="kicker mb-1">The island</p>
+        <h2 className="display-3">The Everon 1989 alpha server</h2>
+        <ol className="mt-4 grid gap-3 list-decimal pl-5">
+          <li>
+            In Arma Reforger, open the Workshop, search for <strong>Life Framework</strong> and subscribe to it and to the{" "}
+            <strong>Life Framework: Everon 1989</strong> pack.
+          </li>
+          <li>
+            Join the <a href={DISCORD_URL} className="link">Discord</a>, say you want in and give your Steam name. Staff send the server
+            password. Sessions are announced there.
+          </li>
+          <li>
+            Read the <a href="/manual/" className="link">player manual</a>: the first ten minutes, every job, and the crime, prison and
+            turf rules.
+          </li>
+        </ol>
+        <div className="mt-6 flex flex-col sm:flex-row flex-wrap gap-x-3 gap-y-4">
+          <a href={DISCORD_URL} className="btn btn-big btn-discord">
+            <DiscordIcon className="w-7 h-7 shrink-0" /> Join our Discord
+          </a>
+          <a href="/manual/" className="btn btn-big btn-primary">
+            Read the player manual
+          </a>
+        </div>
+        <p className="mt-4 text-[0.9375rem] muted">
+          The server runs in sessions, and a save can be wiped with 24 hours' notice on Discord. <Link to="/alpha" className="link">More on the alpha</Link>
+          {" · "}
+          <Link to="/features" className="link">What is built</Link>
+        </p>
+      </div>
+    </div>
+    <div className="wrap pb-12">
+      <p className="kicker mb-3">The test town, on your own PC</p>
       <PlaytestButtons />
       <LatestBuild />
       <p className="mt-6 text-[1rem] muted">
@@ -275,7 +311,7 @@ const Playtest = () => (
       </div>
     </Section>
 
-    <Section id="what" kicker="What it is" title="M2 Living Town, in one small town" aside={<Stamp tone="ink">Test build</Stamp>}>
+    <Section id="what" kicker="What the download is" title="The M2 test town, in one small town" aside={<Stamp tone="ink">Older test build</Stamp>}>
       <div className="grid gap-10 lg:grid-cols-2 max-w-6xl">
         <div className="space-y-4">
           <p>
@@ -284,7 +320,8 @@ const Playtest = () => (
             and break it up at a chop shop. The town is the same village throughout; nothing here is the finished map.
           </p>
           <p className="muted">
-            This is a test build, and it has rough edges. What each system does is on the{" "}
+            This is an older test build, and it has rough edges. The island has moved on since. Prison, turf, crews, trucks and flying are
+            on the island, not in this town. What each system does is on the{" "}
             <Link to="/features" className="link">Features page</Link>; the full guide is{" "}
             <Link to="/docs/playtest" className="link">the playtest doc</Link>.
           </p>
