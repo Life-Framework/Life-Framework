@@ -20,10 +20,10 @@
       "source": "rows",
       "min": [
         -4.2,
-        8.8
+        8.6
       ],
       "max": [
-        2.4,
+        3.7,
         12.2
       ]
     },
@@ -88,6 +88,90 @@
         9.8
       ],
       "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "timber-stack-2",
+      "prefab": "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.7,
+        -0.45,
+        9.8
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "timber-barrow",
+      "prefab": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.4,
+        -0.5,
+        12.1
+      ],
+      "yaw": -25,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "timber-barrel",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.6,
+        -0.5,
+        8.5
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "timber-crate",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        -0.5,
+        8.6
+      ],
+      "yaw": -10,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "timber-lamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on timber-counter",
+      "offset": [
+        1.25,
+        0.48,
+        9.9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "timber-glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on timber-lamp",
+      "offset": [
+        1.25,
+        0.76,
+        9.9
+      ],
+      "yaw": 0,
       "wall": "free",
       "floor": "f0"
     },

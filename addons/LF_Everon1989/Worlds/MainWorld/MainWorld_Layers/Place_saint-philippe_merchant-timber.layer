@@ -25,6 +25,30 @@ GenericEntity Fit_saint_philippe_merchant_timber_timber_stack_1 : "{13FD3EC5D111
  coords 4527.928 16.05 10624.119
  angleY -9
 }
+GenericEntity Fit_saint_philippe_merchant_timber_timber_stack_2 : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
+ coords 4526.692 16.05 10631.921
+ angleY -9
+}
+GenericEntity Fit_saint_philippe_merchant_timber_timber_barrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords 4525.218 16 10626.524
+ angleY -124
+}
+GenericEntity Fit_saint_philippe_merchant_timber_timber_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4528.961 16 10625.902
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_merchant_timber_timber_crate : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 4528.691 16 10626.973
+ angleY -109
+}
+GenericEntity Fit_saint_philippe_merchant_timber_timber_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4526.976 16.98 10629.486
+ angleY -99
+}
+GenericEntity Fit_saint_philippe_merchant_timber_timber_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4526.976 17.26 10629.486
+ angleY -99
+}
 SCR_DestructibleEntity Fit_saint_philippe_merchant_timber_timber_board : "{7B452ADB636331A9}Prefabs/Props/Signs/LF_Sign_Pub.et" {
  components {
   LF_SignComponent "{DF6A14A1AD2B41F0}" {

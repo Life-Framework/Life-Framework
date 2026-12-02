@@ -45,3 +45,37 @@ $grp SCR_DestructibleEntity : "{7B452ADB636331A9}Prefabs/Props/Signs/LF_Sign_Pub
   coords 2.9 0 10.9
  }
 }
+$grp GenericEntity : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
+ MerchantTimber_Planks_2 {
+  coords 3.7 0 9.8
+  angleY 90
+ }
+}
+$grp GenericEntity : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ MerchantTimber_Barrow {
+  coords -1.4 0 12.1
+  angleY -25
+ }
+}
+$grp GenericEntity : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ MerchantTimber_Barrel {
+  coords -2.6 0 8.5
+  angleY 180
+ }
+}
+$grp GenericEntity : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ MerchantTimber_Crate {
+  coords -1.5 0 8.6
+  angleY -10
+ }
+}
+$grp GenericEntity : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ MerchantTimber_Lamp {
+  coords 1.25 1.04 9.9
+ }
+}
+$grp GenericEntity : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ MerchantTimber_Glow {
+  coords 1.25 1.32 9.9
+ }
+}
