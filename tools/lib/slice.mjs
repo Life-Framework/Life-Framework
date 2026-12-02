@@ -65,6 +65,8 @@ export function parseCard(body, extra = {}) {
     owns: list(field.owns),
     depends: list(field.depends).map((d) => (/^#?\d+$/.test(d) ? Number(d.replace("#", "")) : d)),
     acceptance: field.acceptance || "",
+    // Optional: the worktree slug the brief names, for an island slot card (town-draft-<place>-<slot>, the only name that writes an island layer).
+    worktree: (field.worktree || "").replace(/^`|`$/g, ""),
     risk: list(field.risk).map((r) => r.toLowerCase()),
     blocker: /^(yes|true)$/i.test(field["release-blocker"] || ""),
     capability: section(text, "Capability").trim(),
@@ -324,6 +326,7 @@ export function cardBody(s, parent, numbers = new Map()) {
     `- owns: ${c.owns.map((g) => "`" + g + "`").join(", ")}`,
     `- depends: ${deps.join(", ") || "none"}`,
     `- acceptance: ${c.acceptance}`,
+    ...(c.worktree ? [`- worktree: ${c.worktree}`] : []),
     `- risk: ${c.risk.join(", ") || "none"}`,
     `- release-blocker: ${c.blocker ? "yes" : "no"}`,
     "",
@@ -366,7 +369,7 @@ export const TEMPLATE = (parent) => `# Slices for #${parent}
 export function brief(issue, card, worktreeSlug) {
   // A town-placement pass runs in a town- worktree: that slug is what validate-world-zones lets edit town layers.
   const town = card.type === "town";
-  const slug = worktreeSlug || (town ? `town-${issue.number}` : `slice-${issue.number}`);
+  const slug = worktreeSlug || card.worktree || (town ? `town-${issue.number}` : `slice-${issue.number}`);
   const gate = {
     T0: "validate only",
     T1: "the targeted --only tests green; wt ship runs validate itself",
