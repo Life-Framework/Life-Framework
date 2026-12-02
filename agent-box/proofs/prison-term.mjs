@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { kv, openShutGate } from "./drive-proof.mjs";
-import { ROOT, arrive, clientBox, newestLog, parseState, readSession, resetJailState, sessionDir, sessionPaths } from "../session.mjs";
+import { PROOF_CAPTURES, ROOT, arrive, clientBox, newestLog, parseState, readSession, resetJailState, saveClientCaptures, sessionDir, sessionPaths } from "../session.mjs";
 
 // The Correctional Center term on the real island, one hour of a prisoner's life (#5676, chapter #5644):
 //   tools\cli session up --mission island --clients 2 --profile lowspec --hold 20 --wait
@@ -292,6 +292,13 @@ async function runPrisonTerm(ctx) {
 
   // 4. The real restart in the middle of the term.
   const before = Number(state(2).jail) || 0;
+  // The restart clears each client's capture folder: park the pictures taken so far where `session.mjs pull` finds them
+  // (tmp/proof-captures/<stamp>-before-restart/, copied by `pull` as proof-captures/; RC 2026-12-02 lost 13 of 15).
+  if (shots) {
+    const keep = join(PROOF_CAPTURES, `${new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19)}-before-restart`);
+    const kept = saveClientCaptures(dir, keep);
+    console.log(`prison-term: ${kept} pictures kept before the restart in ${keep}`);
+  }
   earlier += currentLog();
   const pre = earlier.length;
   logFrom = Math.min(logFrom, pre);
@@ -330,6 +337,6 @@ async function runPrisonTerm(ctx) {
 
 export default {
   name: "prison-term",
-  usage: "prison-term [--sentence <s, 601-1800, default 1200>] [--transfer drive|harness] [--shots]   (up --mission island --clients 2 --profile lowspec --hold 20 --wait)",
+  usage: "prison-term [--sentence <s, 601-1800, default 1200>] [--transfer drive|harness] [--shots]   (up --mission island --clients 2 --profile lowspec --hold 20 --wait; --shots needs --profile full and keeps the pre-restart pictures, `session.mjs pull` brings them back as proof-captures/)",
   run: (ctx) => runPrisonTerm(ctx),
 };
