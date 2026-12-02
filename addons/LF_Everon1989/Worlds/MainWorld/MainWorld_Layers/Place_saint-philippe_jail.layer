@@ -67,12 +67,12 @@ GenericEntity Fit_saint_philippe_jail_jail_cell_door : "{787617D5B683FE41}Prefab
    additionalActions {
     LF_BreachArmAction "{30DA080036F318AA}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
     LF_BreachRepairAction "{C82C7E9C610EFB5D}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
@@ -102,12 +102,12 @@ GenericEntity Fit_saint_philippe_jail_jail_outer_door : "{787617D5B683FE41}Prefa
    additionalActions {
     LF_BreachArmAction "{30DA080036F318AA}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
     LF_BreachRepairAction "{C82C7E9C610EFB5D}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
