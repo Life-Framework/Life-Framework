@@ -77,6 +77,22 @@ GenericEntity Fit_saint_philippe_market_fish_price_board : "{B47D2C9E5A1F8036}Pr
  coords 4478.433 13.449 10716.465
  angleY 22
 }
+GenericEntity Fit_saint_philippe_market_market_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4487.464 14.846 10717.229
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_market_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4487.464 15.126 10717.229
+ angleY 82
+}
+GenericEntity Fit_saint_philippe_market_fish_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4483.008 14.736 10716.603
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_fish_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4483.008 15.016 10716.603
+ angleY 82
+}
 GenericEntity Fit_saint_philippe_market_anchor_fish_counter {
  components {
   LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
