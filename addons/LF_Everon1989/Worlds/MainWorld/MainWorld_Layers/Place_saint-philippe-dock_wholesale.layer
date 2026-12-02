@@ -297,3 +297,23 @@ GenericEntity Fit_saint_philippe_dock_wholesale_anchor_chandler_counter {
  coords 4469.423 5.8 11185.949
  angleY -93
 }
+GenericEntity Fit_saint_philippe_dock_wholesale_wholesale_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4469.323 8.8 11185.943
+ angleY -93
+}
+GenericEntity Fit_saint_philippe_dock_wholesale_wholesale_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4468.384 8.8 11192.403
+ angleY -93
+}
+GenericEntity Fit_saint_philippe_dock_wholesale_wholesale_fill_3 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4467.539 8.8 11200.871
+ angleY -93
+}
+GenericEntity Fit_saint_philippe_dock_wholesale_wholesale_fill_4 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4476.409 8.8 11188.318
+ angleY -93
+}
+GenericEntity Fit_saint_philippe_dock_wholesale_wholesale_fill_5 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4473.978 8.8 11202.209
+ angleY -93
+}
