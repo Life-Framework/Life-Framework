@@ -26,7 +26,7 @@ GenericEntity Fit_saint_philippe_market_market_awning : "{2DAC8D663D5F3E2E}Prefa
  angleY -8
 }
 LF_NpcBaseEntity Fit_saint_philippe_market_market_vendor : "{BA9D931A066C1997}Prefabs/Characters/Npcs/Outfits/LF_Npc_Trader_1.et" {
- coords 4486.026 13.9 10715.967
+ coords 4486.026 13.786 10715.967
  angleY -8
 }
 GenericEntity Fit_saint_philippe_market_market_crate_apples : "{5D4B05BFB44A5F60}Prefabs/Props/Market/LF_ProduceCrate_Apple.et" {
@@ -38,7 +38,7 @@ GenericEntity Fit_saint_philippe_market_market_crate_plums : "{6C8514716701DB45}
  angleY -8
 }
 GenericEntity Fit_saint_philippe_market_market_crate_cabbages : "{37B197739B5B18A7}Prefabs/Props/Market/LF_ProduceCrate_Cabbage.et" {
- coords 4487.497 13.9 10716.274
+ coords 4487.497 13.815 10716.274
  angleY -13
 }
 GenericEntity Fit_saint_philippe_market_fish_stall : "{D8B83A318AE3611E}Prefabs/Props/Commercial/MarketStand_01.et" {
