@@ -28,6 +28,6 @@ GenericEntity Fit_saint_philippe_board_sign_town_map : "{EE587A113AF85FC5}Prefab
  angleY 153
 }
 GenericEntity Fit_saint_philippe_board_street_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 4440.376 11.1 10777.197
+ coords 4440.785 11.1 10776.395
  angleY 153
 }
