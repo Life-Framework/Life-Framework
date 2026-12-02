@@ -110,6 +110,21 @@
           "blocks": []
         }
       ]
+    },
+    {
+      "id": "ship-horn",
+      "prefab": "{4A360B5CEDDC0855}Prefabs/Atmosphere/LF_ShipHorn.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -13.87,
+        2.9,
+        -26.841
+      ],
+      "yaw": -81,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
     }
   ]
 }

@@ -1,0 +1,18 @@
+// Source of the four lakeside props of the `lake-shore` kit that `tools\cli mapper` once wrote straight into Place_blacklake_shore.layer
+// (a second bench, a bucket, a kindling crate, a barrel). Moved into the kit so a refit keeps them (#6121 follow-up). Offsets from the plot centre.
+GenericEntity Shore_shore_bench_2 : "{5BAA975FE04E94EF}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_green.et" {
+ coords -0.443 -0.848 0.199
+ angleY -90
+}
+GenericEntity Shore_shore_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 1.5 -0.488 1.4
+ angleY 40
+}
+GenericEntity Shore_shore_kindling_crate : "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et" {
+ coords 2.19 -0.422 -1.003
+ angleY 90
+}
+GenericEntity Shore_shore_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords -2.2 -1.167 -1.399
+ angleY 0
+}
