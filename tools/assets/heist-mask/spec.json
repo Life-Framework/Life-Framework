@@ -1,0 +1,56 @@
+{
+  "slug": "heist-mask",
+  "name": "HeistMask",
+  "kind": "clothing",
+  "route": "c",
+  "roadmap": "#5225",
+  "concept": "A 1989 charcoal-black rubber face mask with eye holes and a mouth slit: the plain, forgettable face a crew buys from the south outpost for a job. Not a costume piece and nothing from a film: a flat novelty-shop latex face with painted brows, forehead creases and nose folds. It is cut from the base body head by model.py (the same method as the doll mask, which fits Bohemia's head to the millimetre where a generated mesh would not) and worn through the vanilla knitted hat prefab, so it takes the Hat slot, the pickup and equip actions and the sounds of a hat.",
+  "base": "{BCCB7D5AB38BB3A7}Prefabs/Characters/HeadGear/Hat_Knitted_01/Hat_Knitted_01_base.et",
+  "slot": "Hat",
+  "hide": null,
+  "mesh": {
+    "build": "model.py",
+    "source": "build:heistmask.blend",
+    "object": "HeistMask",
+    "item_object": "HeistMask_item",
+    "material": "HeistMask",
+    "item_material": "HeistMask_item",
+    "maps": {
+      "BCRMap": "build:HeistMask_BCR.tif",
+      "NMOMap": "build:HeistMask_NMO.tif"
+    },
+    "params": {
+      "MetalnessScale": 0,
+      "DielectricReflectance": 0.02
+    },
+    "weights_from": "body",
+    "smooth": 2,
+    "clearance_m": 0.003,
+    "exporter": "stock",
+    "prune_skeleton": true
+  },
+  "materials": [],
+  "budget": {
+    "texture_px": 1024,
+    "lod0_tris": 4500,
+    "lod_ratios": [
+      0.5,
+      0.25,
+      0.12
+    ]
+  },
+  "addon": "LF_Everon1989",
+  "asset_dir": "Assets/Characters/HeadGear/HeistMask",
+  "prefab_dir": "Prefabs/Items/Clothing",
+  "prefab": {
+    "name_key": "#LF-HeistMask_Name",
+    "description_key": "#LF-HeistMask_Description"
+  },
+  "verify": {
+    "expect": "changed",
+    "min_diff": 0.15
+  },
+  "states": {
+    "prefab": "Prefabs/Items/Clothing/LF_HeistMask.et"
+  }
+}

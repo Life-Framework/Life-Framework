@@ -5,6 +5,7 @@
   "addon": "LF_Everon1989",
   "voice": {
     "id": "HL6h30e2Rd3SQjMZu1Wz",
+    "sex": "male",
     "name": "Raspy - Convincing and Weary Narrator",
     "public_owner_id": "8aba776a20ef1207599626c70ba4393e6aa675a1d44749709ccec0685962cd54",
     "why": "Rémi Duval is a tired man in his thirties at the end of a night shift. Raspy is a young male voice sold as weary, low and worn. Stability 0.4 and speed 0.9 let it sag between sentences instead of narrating.",
@@ -29,23 +30,49 @@
       "line": "greet",
       "options": [
         { "text": "zone", "next": "zone" },
-        { "text": "move", "next": "move" },
+        { "text": "heard", "action": "HeardAnything", "param": "informant" },
         { "text": "work", "next": "work" },
         { "text": "bye", "next": "bye" }
       ]
     },
-    { "id": "zone", "line": "about_zone", "options_from": "greet" },
+    {
+      "id": "zone",
+      "line": "about_zone",
+      "options": [
+        { "text": "move", "next": "move" },
+        { "text": "heard", "action": "HeardAnything", "param": "informant" },
+        { "text": "work", "next": "work" },
+        { "text": "bye", "next": "bye" }
+      ]
+    },
     { "id": "move", "line": "about_move", "options_from": "greet" },
-    { "id": "work", "line": "about_work", "options_from": "greet" },
+    {
+      "id": "work",
+      "line": "about_work",
+      "options": [
+        { "text": "zone", "next": "zone" },
+        { "text": "move", "next": "move" },
+        { "text": "tip", "next": "tip", "condition": "Informant", "action": "Informant" },
+        { "text": "bye", "next": "bye" }
+      ]
+    },
+    { "id": "tip", "options_from": "greet" },
     { "id": "bye", "line": "bye" }
   ],
   "lines": {
+    "informant_never_heard": { "for_key": "#LF-Informant_NeverHeard", "key_pin": "5f3860f0", "text": "Never heard of him. Go home." },
+    "informant_no_cash": { "for_key": "#LF-Informant_NoCash", "key_pin": "0d9bcf00", "text": "A tip costs cash, friend. Come back when you have it." },
+    "informant_told": { "for_key": "#LF-Informant_Told", "key_pin": "17835647", "text": "He is buying tonight. I marked the spot on your map; it will not keep past this shift." },
+    "informant_already": { "for_key": "#LF-Informant_Already", "key_pin": "e065e77d", "text": "I told you already. He is where I marked it." },
+    "informant_no_spot": { "for_key": "#LF-Informant_NoSpot", "key_pin": "ec29725c", "text": "Nobody is buying tonight. Nothing to tell you." },
+    "rumor_nothing_new": { "for_key": "#LF-RumorTalk_NothingNew", "key_pin": "84f9176b", "text": "Nothing new. Ask me tomorrow." },
+    "rumor_asked_today": { "for_key": "#LF-RumorTalk_AskedToday", "key_pin": "f51510e9", "text": "I have told you what I know today. Ask again tomorrow." },
     "greet_refuses": { "text": "I know your face from the night. Do not speak to me." },
     "greet_wary": { "text": "You again. Make it short, I have work." },
     "greet_friendly": { "text": "Ah, good evening. Good to see you. Sit if you like." },
     "greet_regular": { "text": "My friend! The night is long and your company shortens it. What do you want to know?" },
     "greet": { "text": "Evening. Or morning, I lose track on nights. You are one of the new families, yes? Sit if you like." },
-    "about_zone": { "text": "I worked near the Zone before they moved us. Twelve kilometres from the reactor. They told us three days. That was three years ago. I still keep my house key." },
+    "about_zone": { "text": "I worked near the Zone before they moved us. Twelve kilometers from the reactor. They told us three days. That was three years ago. I still keep my house key." },
     "about_move": { "text": "They gave us one bus and one suitcase each. The island is quiet, and the quiet is hard at first. But nobody asks you to leave in the middle of dinner." },
     "about_work": { "text": "If you need wages, read the town board on the square. It lists who is hiring. And the clerk's office has a bed upstairs, for the first nights. Ask the clerk." },
     "bye": { "text": "Good night. Walk safe." }
@@ -54,6 +81,8 @@
     "zone": "You worked near the Zone?",
     "move": "How was the move?",
     "work": "Is there work for me?",
+    "tip": "Heard anyone's buying, quiet like?",
+    "heard": "Heard anything?",
     "bye": "Goodbye."
   }
 }

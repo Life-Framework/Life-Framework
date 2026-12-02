@@ -3,7 +3,7 @@
   "template": "village",
   "place": "meaux",
   "status": "approved",
-  "note": "Hand-edited from the tool proposal with the Mix rule (D9, docs/architecture/everon-world.md): hall, shop and house are vanilla buildings converted in place. The police villa b07 and the church b17 have no slot in the village template and stay vanilla and dark. Approval is a reviewed PR holding only this file (label town-mapping); `toolscli town map meaux --check --template village` passes.",
+  "note": "Hand-edited from the tool proposal with the Mix rule (D9, docs/architecture/everon-world.md): hall, shop and house are vanilla buildings converted in place. The police villa b07 and the church b17 have no slot in the village template and stay vanilla and dark. Approval is a reviewed PR holding only this file (label town-mapping); `tools\\cli town map meaux --check --template village` passes.",
   "dossier": {
     "schema": 1,
     "generated": "2026-11-17",
@@ -84,6 +84,15 @@
       "none": true,
       "reason": "plot p8 (22 x 22 m) is the free plot that fits, but the village template lists no farm-plot prefab, so there is nothing to place on it; revisit when one is added"
     },
+    "turf": {
+      "plot": "p3",
+      "hostless": true,
+      "kit": "turf-pole",
+      "why": [
+        "free plot p3 (28 x 24 m, ground 13.9 to 14.9 m) is 10 m from the survey centre and 16.9 m off the E-W road r14, beside the newspaper kiosk b01: open ground on the square, the nearest plot to the centre the finder offers",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
+      ]
+    },
     "board": {
       "building": "b01",
       "shared": true,
@@ -96,6 +105,14 @@
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (kiosk), 7.6 m from the centre; the kit sets it against the kerb"
+      ]
+    },
+    "speedtrap": {
+      "plot": "p5",
+      "hostless": true,
+      "why": [
+        "Card #4708 (PO-R10): the speed trap on the Meaux road. Free plot p5 (12 x 52 m, ground 11 to 13.9 m) lies 10.9 m east of the N-S road r01, the main road south of the square, 73 m from it: room for a lay-by with the patrol car parked parallel to the road and the US English speed-limit signs on the verge",
+        "No building stands on the verge, so the slot is hostless (#3666): the kit anchors on the plot centre, never turns (it is written running north-south) and every row rests on the probed ground"
       ]
     }
   }

@@ -116,11 +116,44 @@ class LF_ItemSearch
 	//------------------------------------------------------------------------------------------------
 	//! The officer's toast text for a search: "Seized from <suspect>: A, B, C and 2 more". Three kinds
 	//! are named, the rest fold into the count. Empty when nothing was seized.
+	//! Server: the suspect as the officer knows them (#5145). The character name once the suspect
+	//! introduced themselves to the officer (LF_Introductions), else "an unknown person". Never the
+	//! account name: a stranger's identity does not leak through a search toast.
+	static string SuspectNameFor(string officerUid, string suspectUid)
+	{
+		if (!officerUid.IsEmpty() && !suspectUid.IsEmpty() && LF_Introductions.Knows(officerUid, suspectUid))
+		{
+			string name = LF_PlayerInteraction.DisplayName(suspectUid);
+			if (!name.IsEmpty())
+				return name;
+		}
+
+		return WidgetManager.Translate("#LF-Search_UnknownSuspect");
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static string SeizedText(string suspectName, notnull array<string> lines)
 	{
 		if (lines.IsEmpty())
 			return string.Empty;
 
+		return WidgetManager.Translate("#LF-Search_SeizedFrom", suspectName, ListText(lines));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The searched player's toast text: "The police took: A, B, C and 2 more". Empty when nothing was seized.
+	static string TakenText(notnull array<string> lines)
+	{
+		if (lines.IsEmpty())
+			return string.Empty;
+
+		return LF_Terms.Text("#LF-Search_TakenFromYou", ListText(lines));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! "A, B, C and 2 more": three kinds named, the rest folded into the count.
+	protected static string ListText(notnull array<string> lines)
+	{
 		string list;
 		for (int i = 0; i < lines.Count() && i < SEIZED_NAMED; i++)
 		{
@@ -133,7 +166,7 @@ class LF_ItemSearch
 		if (lines.Count() > SEIZED_NAMED)
 			list = WidgetManager.Translate("#LF-Search_SeizedMore", list, (lines.Count() - SEIZED_NAMED).ToString());
 
-		return WidgetManager.Translate("#LF-Search_SeizedFrom", suspectName, list);
+		return list;
 	}
 
 	//------------------------------------------------------------------------------------------------

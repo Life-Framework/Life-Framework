@@ -9,6 +9,23 @@ GenericEntity Fit_saint_philippe_clothing_Place {
  }
  coords 4441.4 11.5 10788.8
 }
+GenericEntity Fit_saint_philippe_clothing_clear {
+ components {
+  LF_BaseWorldClearComponent "{E7400E19F85E1BC2}" {
+   m_sBuilding "{92E8F78BCF17D93D}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_clothesstore.et"
+   m_aPrefabs {
+    "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et"
+    "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et"
+    "{4A6CAB11852FD31C}Prefabs/Props/Furniture/Chair_01/Chair_01_yellow.et"
+    "{76E3962626F4B633}Prefabs/Props/Furniture/CoatRack_02.et"
+    "{7BB30759D09C70B5}Prefabs/Props/Civilian/StepladderWooden_01.et"
+    "{9C231B6AC1BD0A26}Prefabs/Props/Civilian/Broom_01.et"
+    "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et"
+   }
+  }
+ }
+ coords 4441.4 11.3 10788.8
+}
 GenericEntity Fit_saint_philippe_clothing_shop_house_e_2_i01t_furniture_clothesstore_lf_01 : "{75EAFBE6D0099EB8}Prefabs/Buildings/ClothingStore/Furniture/ShopHouse_E_2I01t_furniture_clothesstore_lf_01.et" {
  coords 4441.4 11.3 10788.8
  angleY 153
@@ -24,11 +41,11 @@ GenericEntity Fit_saint_philippe_clothing_electricity_box_small_01 : "{CDE4035B6
  angleY 153
 }
 GenericEntity Fit_saint_philippe_clothing_counter_shop_01 : "{37C56F70D97B0214}Prefabs/Props/Commercial/LF_ClothesShopCounter.et" {
- coords 4439.854 11.499 10788.375
+ coords 4439.854 11.511 10788.375
  angleY 153
 }
-GenericEntity Fit_saint_philippe_clothing_cashier_shop_01 : "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et" {
- coords 4440.219 12.538 10788.563
+GenericEntity Fit_saint_philippe_clothing_cashier_shop_01 : "{2B5B0D22672580AA}Prefabs/Props/Commercial/LF_ClothesTill.et" {
+ coords 4440.219 12.55 10788.563
  angleY -27
 }
 GenericEntity Fit_saint_philippe_clothing_shelf_shop_01 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
@@ -43,35 +60,67 @@ GenericEntity Fit_saint_philippe_clothing_shelf_shop_01_3 : "{B7669B7F8B7923F6}P
  coords 4438.365 11.499 10782.091
  angleY 63
 }
-GenericEntity Fit_saint_philippe_clothing_counter_shop_01_2 : "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et" {
- coords 4440.62 11.499 10785.485
+GenericEntity Fit_saint_philippe_clothing_counter_shop_01_2 : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 4440.62 11.511 10785.485
  angleY 153
 }
-GenericEntity Fit_saint_philippe_clothing_counter_shop_01_3 : "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et" {
- coords 4441.664 11.499 10783.435
+GenericEntity Fit_saint_philippe_clothing_counter_shop_01_3 : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 4441.664 11.511 10783.435
  angleY 153
 }
 GenericEntity Fit_saint_philippe_clothing_lf_mannequin_denim : "{F55D2611E095EBAB}Prefabs/Props/Clothing/LF_Mannequin_Denim.et" {
- coords 4442.974 11.499 10781.746
- angleY 153
+ coords 4442.924 11.499 10782.506
+ angleY 33
 }
 GenericEntity Fit_saint_philippe_clothing_lf_mannequin_raincoat : "{918EEED162D663F2}Prefabs/Props/Clothing/LF_Mannequin_Raincoat.et" {
- coords 4441.281 11.499 10780.883
- angleY 153
+ coords 4440.965 11.499 10781.283
+ angleY 33
 }
 GenericEntity Fit_saint_philippe_clothing_lf_mannequin_knit : "{4DC523B95D7DFD0F}Prefabs/Props/Clothing/LF_Mannequin_Knit.et" {
- coords 4441.923 11.499 10781.715
- angleY 153
+ coords 4441.944 11.499 10782.006
+ angleY 33
 }
 GenericEntity Fit_saint_philippe_clothing_lf_mannequin_suit : "{88F59F323FF25661}Prefabs/Props/Clothing/LF_Mannequin_Suit.et" {
- coords 4444.931 11.499 10783.192
- angleY 153
+ coords 4436.722 11.499 10786.417
+ angleY 63
+}
+GenericEntity Fit_saint_philippe_clothing_lf_mannequin_backpack : "{F0BD498E7E7D7C6D}Prefabs/Props/Clothing/LF_Mannequin_Backpack.et" {
+ coords 4443.329 11.499 10786.887
+ angleY -177
 }
 GenericEntity Fit_saint_philippe_clothing_clothing_stock : "{B7F7DA7E20CBDC08}Prefabs/Buildings/ClothingStore/ClothingStore_Stock.et" {
  coords 4441.4 11.3 10788.8
  angleY 153
 }
 LF_NpcBaseEntity Fit_saint_philippe_clothing_village_clothing_store_clerk : "{50F89493E50AA61B}Prefabs/Characters/Npcs/LF_Npc_ClothingClerk.et" {
- coords 4439.608 11.499 10789.234
+ coords 4439.54 11.499 10789.367
+ angleY 153
+}
+GenericEntity Fit_saint_philippe_clothing_clothing_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "clothing_store"
+   m_vRimColor 0.9 0.88 0.82
+   m_vPaintColor 0.1 0.2 0.42
+   m_vTextColor 0.96 0.94 0.88
+  }
+ }
+ coords 4442.313 14.33 10780.73
+ angleY 153
+}
+GenericEntity Fit_saint_philippe_clothing_clothing_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4438.046 15.150 10788.775
+ angleY 153
+}
+GenericEntity Fit_saint_philippe_clothing_clothing_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4440.744 15.150 10786.783
+ angleY 153
+}
+GenericEntity Fit_saint_philippe_clothing_clothing_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4440.770 15.150 10783.428
+ angleY 153
+}
+GenericEntity Fit_saint_philippe_clothing_clothing_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4442.787 15.150 10782.773
  angleY 153
 }

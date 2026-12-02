@@ -37,6 +37,7 @@ docs/features/*.md merge=lf-markdown
 docs/debug-log-triage.md merge=lf-markdown
 docs/architecture/events.md merge=lf-markdown
 tools/validation/enforce-lint-baseline.json merge=lf-lint-baseline
+tools/place/island-baseline.json merge=lf-island-baseline
 
 # NOTE: Git LFS is NOT enabled yet. Binary assets are committed as plain blobs.
 # To migrate to LFS later (recommended once the repo is stable):
@@ -52,6 +53,10 @@ docs/architecture/core-pack-inventory.md merge=lf-markdown
 docs/decisions.md merge=lf-markdown
 # Per-area feature docs: sections features append (the ship queue never serializes on markdown).
 addons/*/Scripts/Game/Feature/*/Feature.md merge=lf-markdown
+
+# The credits source and what is generated from it: the string rows ride the string-table driver, the data file is regenerated (#4668).
+docs/credits.md merge=lf-markdown
+addons/LifeFramework/Scripts/Game/Feature/Credits/LF_CreditsData.c merge=lf-credits-data
 
 # Generated owner-config files: regenerated from the merged config classes (tools/merge/regen-config-schema.mjs).
 docs/config/config.schema.json merge=lf-regen-config-schema

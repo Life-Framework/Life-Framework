@@ -142,6 +142,14 @@ for (const id of ["arrival", "hostel", "cafe", "bank", "police", "clinic", "gene
   }
 }
 
+// ---- the village depot and factory slots (#3828): optional building slots, so a village that has neither (Meaux) still checks
+{
+  for (const [id, kit] of [["depot", "fuel-depot"], ["factory", "factory"]]) {
+    const s = village.slots.find((x) => x.id === id);
+    check(!!s && s.required === false && s.host === "building" && s.kit === kit, `the village template should have an optional building slot ${id} with kit ${kit}`);
+  }
+}
+
 if (failed) {
   console.log(`SUMMARY town-map-selftest fail ${failed}`);
   process.exit(1);
@@ -295,7 +303,7 @@ function throws(fn) {
 const tmp = scratchDir("lf-town-map-");
 try {
   const out = join(tmp, "mapping.json");
-  const cli = (...args) => spawnSync(process.execPath, [join(ROOT, "tools", "cli.mjs"), "town", ...args], { cwd: ROOT, encoding: "utf8", timeout: 60000, windowsHide: true });
+  const cli = (...args) => spawnSync(process.execPath, [join(ROOT, "tools", "cli.mjs"), "town", ...args], { cwd: ROOT, encoding: "utf8", timeout: 300000, windowsHide: true }); // 60 s flaked `--force` on a loaded box (main guard 2026-11-24)
   const noSub = cli();
   check(/\bmap\b/.test(noSub.stdout + noSub.stderr), "`town` with no subcommand should list `map`");
   const unknown = cli("nosuchsub");
@@ -381,7 +389,7 @@ for (const kind of ["town", "village", "districts"]) {
 
 // ---- the village shop slots (#3217): nine optional building slots, so `town ready` is unchanged; each shop card owns only its layer, kit and claim
 {
-  const SHOPS = [["supermarket", "StoreCounter", "b66"], ["hardware", "StoreCounter", "b59"], ["pharmacy", "StoreCounter", "b88"], ["newsagent", "StoreCounter", "b13"], ["seed-feed", "StoreCounter", "b25"], ["bakery", "StoreCounter", "b06"], ["butcher", "StoreCounter", "b20"], ["barber", "BarberChair", "b43"], ["furniture", "StoreCounter", "b55"]];
+  const SHOPS = [["supermarket", "StoreCounter", "b66"], ["hardware", "StoreCounter", "b59"], ["pharmacy", "StoreCounter", "b88"], ["newsagent", "StoreCounter", "b13"], ["seed-feed", "StoreCounter", "b25"], ["bakery", "StoreCounter", "b06"], ["butcher", "StoreCounter", "b20"], ["barber", "BarberChair", "b43"], ["furniture", "StoreCounter", "b23"]];
   for (const [id, kind] of SHOPS) {
     const s = town.slots.find((x) => x.id === id);
     check(!!s && s.required === false && s.host === "building" && s.places[0] === kind && typeof s.poi === "string", `the town template should have an optional building slot ${id} registering ${kind} and naming a poi`);

@@ -8,11 +8,43 @@ const Roadmap = () => {
     <>
       <PageHeader kicker="Roadmap" title="The Tree of Life">
         <p>
-          The plan is six milestones on GitHub, done in order. Each one ends with a public build and a filmed showcase, and the next
-          one's features wait until it is done. Below them, the Tree of Life sorts the same issues by topic. Find an open branch and
-          claim it.
+          The island ships in releases, and the milestones on GitHub track the work behind them. Work that is merged but not yet
+          played by a person is marked "Built, not verified", never "Done". Below the milestones, the Tree of Life sorts the same
+          issues by topic. Find an open branch and claim it.
         </p>
       </PageHeader>
+
+      <div className="wrap mb-8">
+        <div className="sheet p-5 md:p-8 grid gap-8 lg:grid-cols-[1fr_1fr]">
+          <div>
+            <p className="kicker mb-2">Now</p>
+            <h2 className="display-3">The whole island, playable and polished</h2>
+            <p className="mt-3 muted">
+              The focus is getting every place and interaction on Everon to work and look right, including placements, screens,
+              the server and the community around it. New systems wait until that is solid.
+            </p>
+            <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+              <GoLink to="/features">What is built</GoLink>
+              <GoLink to="/news">Release notes</GoLink>
+            </p>
+          </div>
+          <div>
+            <p className="kicker mb-2">Built so far</p>
+            <ul className="border-t-2 border-ink">
+              {[
+                ["0.5.0", "Prison, turf, the reserve depot, aging goods, a tow truck"],
+                ["0.4.0", "Crew jobs, hideouts, the prison break, flying, the south outpost"],
+                ["0.3.0", "Mining, logging, trucks, the booking desk, gangs, homes"],
+              ].map(([v, t]) => (
+                <li key={v} className="grid grid-cols-[4rem_1fr] gap-3 py-2.5 border-b border-rule">
+                  <span className="font-mono text-sm text-stamp">{v}</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
 
       <div className="wrap mb-8">
         <div className="sheet p-5 md:p-8">
@@ -21,7 +53,7 @@ const Roadmap = () => {
         </div>
       </div>
 
-      <Section id="milestones" kicker="M1 to M6" title="The milestones">
+      <Section id="milestones" kicker="By milestone" title="The milestones">
         <div className="grid gap-8">
           <div className="grid gap-x-10 gap-y-4 muted md:grid-cols-2 lg:grid-cols-3 lg:items-start">
             <p>
@@ -30,8 +62,8 @@ const Roadmap = () => {
               prices, period look, vehicle catalogue, and story of 1989 Everon.
             </p>
             <p>
-              Today both live in one addon. M3 splits them into two Workshop items, the <code>LifeFramework</code> core and the{" "}
-              <code>LF_Everon1989</code> pack, so another community can swap our pack for their own and keep the core.
+              They are two addons: the <code>LifeFramework</code> core and the <code>LF_Everon1989</code> pack. Another community can
+              swap our pack for their own and keep the core.
             </p>
             <p>
               Each epic is a branch, with its sub-issues listed in build order. ✓ is done, ◐ has someone on it, ○ is open. An item shows a tag

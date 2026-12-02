@@ -1,0 +1,343 @@
+{
+ "schema": 1,
+ "place": {
+  "name": "xz-7730-8345",
+  "key": null,
+  "kind": null,
+  "source": "coordinates",
+  "slug": "outpost-north",
+  "x": 7730,
+  "y": 7.1,
+  "z": 8345
+ },
+ "radius": 120,
+ "generated": {
+  "at": "2026-11-23",
+  "tool": "tools\\cli scout",
+  "command": "tools\\cli scout 7730,8345",
+  "view": 60,
+  "gameBuild": "Arma Reforger build 26266485 (installed 2026-11-08)",
+  "world": "Worlds/CoreOnEveron/CoreOnEveron.ent"
+ },
+ "nearbyPlaces": [
+  {
+   "name": "Schooner's End",
+   "kind": "natural",
+   "distance": 232,
+   "direction": "SE"
+  },
+  {
+   "name": "André's Beacon",
+   "kind": "natural",
+   "distance": 658,
+   "direction": "W"
+  },
+  {
+   "name": "Gillnet Pond",
+   "kind": "aquatic",
+   "distance": 676,
+   "direction": "W"
+  }
+ ],
+ "summary": {
+  "buildings": 0,
+  "byType": {},
+  "civic": 0,
+  "homes": 0,
+  "ruins": 0,
+  "enterable": 0,
+  "entrances": 0,
+  "doors": 0,
+  "props": 0,
+  "trees": 15,
+  "roads": 0,
+  "junctions": 0,
+  "freePlots": 8,
+  "waterBodies": 0,
+  "walls": 19,
+  "otherEntities": 1,
+  "portPieces": 0
+ },
+ "terrain": {
+  "min": 0,
+  "max": 26.9,
+  "mean": 12.9,
+  "range": 26.9,
+  "flatShare": 0.16,
+  "gentleShare": 0.23,
+  "steepShare": 0.21,
+  "steepest": {
+   "deg": 37.3,
+   "x": 7780,
+   "z": 8260
+  },
+  "tilt": {
+   "deg": 6.7,
+   "fallsToward": "E"
+  },
+  "waterShare": 0.25,
+  "nearestWater": {
+   "distance": 47.2,
+   "direction": "NE"
+  },
+  "notes": [
+   "ground 0 to 26.9 m (26.9 m of relief) within 120 m; mean 12.9 m",
+   "16% of the ground is under 3 degrees, 23% 3 to 8, 21% over 15",
+   "overall the ground falls 6.7 degrees toward the E",
+   "steepest ground 37.3 degrees at 7780, 8260",
+   "open water (the sea or a lake) is 47.2 m away to the NE (25% of the circle is water)"
+  ]
+ },
+ "water": {
+  "bodies": [],
+  "shore": [],
+  "note": "no lake or pond outline in the dump (the sea is read from the ground grid)"
+ },
+ "mainStreet": null,
+ "roads": [],
+ "junctions": [],
+ "buildings": [],
+ "props": [],
+ "propCounts": {},
+ "freePlots": {
+  "plots": [
+   {
+    "id": "p1",
+    "x": 7667,
+    "z": 8385,
+    "width": 50,
+    "depth": 56,
+    "area": 2800,
+    "ground": {
+     "min": 15.1,
+     "max": 16.9
+    },
+    "nearestRoad": null,
+    "nearestBuilding": null,
+    "distance": 74.6
+   },
+   {
+    "id": "p2",
+    "x": 7688,
+    "z": 8296,
+    "width": 20,
+    "depth": 118,
+    "area": 2360,
+    "ground": {
+     "min": 14.3,
+     "max": 18.5
+    },
+    "nearestRoad": null,
+    "nearestBuilding": null,
+    "distance": 64.5
+   },
+   {
+    "id": "p3",
+    "x": 7745,
+    "z": 8327,
+    "width": 34,
+    "depth": 60,
+    "area": 2040,
+    "ground": {
+     "min": 3.6,
+     "max": 11.5
+    },
+    "nearestRoad": null,
+    "nearestBuilding": null,
+    "distance": 23.4
+   },
+   {
+    "id": "p4",
+    "x": 7732,
+    "z": 8238,
+    "width": 64,
+    "depth": 18,
+    "area": 1152,
+    "ground": {
+     "min": 15,
+     "max": 17.3
+    },
+    "nearestRoad": null,
+    "nearestBuilding": null,
+    "distance": 107
+   },
+   {
+    "id": "p5",
+    "x": 7628,
+    "z": 8328,
+    "width": 28,
+    "depth": 30,
+    "area": 840,
+    "ground": {
+     "min": 23.4,
+     "max": 26.9
+    },
+    "nearestRoad": null,
+    "nearestBuilding": null,
+    "distance": 103.4
+   },
+   {
+    "id": "p6",
+    "x": 7664,
+    "z": 8267,
+    "width": 24,
+    "depth": 28,
+    "area": 672,
+    "ground": {
+     "min": 14.7,
+     "max": 18.3
+    },
+    "nearestRoad": null,
+    "nearestBuilding": null,
+    "distance": 102.2
+   },
+   {
+    "id": "p7",
+    "x": 7706,
+    "z": 8290,
+    "width": 12,
+    "depth": 46,
+    "area": 552,
+    "ground": {
+     "min": 13.9,
+     "max": 17.7
+    },
+    "nearestRoad": null,
+    "nearestBuilding": null,
+    "distance": 60
+   },
+   {
+    "id": "p8",
+    "x": 7679,
+    "z": 8429,
+    "width": 18,
+    "depth": 28,
+    "area": 504,
+    "ground": {
+     "min": 12.8,
+     "max": 15.8
+    },
+    "nearestRoad": null,
+    "nearestBuilding": null,
+    "distance": 98.3
+   }
+  ],
+  "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"
+ },
+ "pictures": [
+  {
+   "role": "overview",
+   "file": "img/overview-top.jpg",
+   "caption": "from above, north up"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-wide.jpg",
+   "caption": "wide, from the south"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob270.jpg",
+   "caption": "from the west"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob000.jpg",
+   "caption": "from the north"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob090.jpg",
+   "caption": "from the east"
+  }
+ ],
+ "notes": [
+  "no road geometry could be read from the engine: roads, junctions, the main street and free plots (which keep off roads) are incomplete",
+  "buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 0 of 0 matched an entity of the engine dump, which adds the door positions"
+ ],
+ "outpost": {
+  "site": {
+   "name": "Schooner's End camp",
+   "note": "A pine-ringed plateau (free plot p1) above the meadow on the shore of the north-east bulge, near the cove the map calls Schooner's End. The camp first stood on the meadow (plot p3) and moved up here on 2026-11-24 because the meadow falls 8 m to the sea. Survey picture: img/overview-top.jpg",
+   "centre": {
+    "x": 7661,
+    "z": 8395
+   },
+   "distanceFromSaintPhilippeKm": 3.94,
+   "minimumKm": 3.9,
+   "directionFromSaintPhilippe": "ENE",
+   "nearestMappedRoad": {
+    "id": "r02",
+    "distance": 242,
+    "at": [
+     7701,
+     8127
+    ],
+    "note": "the training-area yard road; no road inside the 120 m survey"
+   }
+  },
+  "bounds": {
+   "kind": "rect",
+   "minX": 7651,
+   "maxX": 7671,
+   "minZ": 8388,
+   "maxZ": 8405,
+   "note": "the fitted camp on plot p1; pines all round the plateau"
+  },
+  "safeZone": {
+   "x": 7661,
+   "z": 8395,
+   "radius": 60,
+   "note": "the outpost-site row of the fitted layer; the LF_Outposts.conf default radius"
+  },
+  "gate": {
+   "x": 7660.5,
+   "z": 8388.7,
+   "facing": "S",
+   "approach": "from the south: the free strip p2 (x 7688, z 8237 to 8355), then across the south half of p1",
+   "guardPosts": [
+    [
+     7654.8,
+     8390.7
+    ],
+    [
+     7665,
+     8390.7
+    ]
+   ]
+  },
+  "quartermaster": {
+   "x": 7657.9,
+   "z": 8399.2,
+   "faces": "S",
+   "note": "before the FIA tent by the table and the pallets; a stranger walks past the guards and the chalk board to reach him"
+  },
+  "slots": {
+   "chalkBoard": [
+    7656.8,
+    8392.6
+   ],
+   "contrabandBuyer": [
+    7665.4,
+    8397.7
+   ],
+   "mechanicCanopy": [
+    7666,
+    8402.7
+   ],
+   "campfire": [
+    7661.5,
+    8395.6
+   ],
+   "mast": [
+    7670.5,
+    8404.7
+   ],
+   "flagPole": [
+    7651.3,
+    8404.7
+   ]
+  },
+  "verified": "Centre, plots, terrain, water and the picture are from the scout dump. The part spots are read back from the fitted layer Place_outpost-north_camp.layer (2026-11-24)."
+ }
+}

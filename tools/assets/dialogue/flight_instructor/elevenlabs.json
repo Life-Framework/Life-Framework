@@ -1,0 +1,89 @@
+{
+  "id": "flight_instructor",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet": {
+      "hash": "a8e51db1f26aee99",
+      "date": "2026-11-30",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "voice_name": "Charlie - Deep, Confident, Energetic",
+      "model": "eleven_multilingual_v2",
+      "text": "Pete Harlan, flight school. Seven hundred fifty dollars at the desk buys the written sheet and one check flight. Pass both and you are a pilot.",
+      "chars": 143,
+      "chars_total": 57,
+      "request_id": "ocpHDecEWUqWZR1sz4Cg",
+      "seconds": 8.63,
+      "mouth": "59733599866543100179942316753210000001111279699898752195067697774622529976312109876328696286337871026765579985378511465431000000001111149975211998510200599898886248765321000"
+    },
+    "brief": {
+      "hash": "5917c6e748d75088",
+      "date": "2026-11-30",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "voice_name": "Charlie - Deep, Confident, Energetic",
+      "model": "eleven_multilingual_v2",
+      "text": "Sheet first. Get every answer right and I lend you a helicopter. Then four gates, in order. Lift off. Hover at the first marker. Cross the second. Land on the pad.",
+      "chars": 163,
+      "chars_total": 65,
+      "request_id": "9ZPFVqCqLcNKgEzwFx2H",
+      "seconds": 10.79,
+      "mouth": "349721196322100000000029896877762769972467754678489748773692143100000000000000000798811998497512877754320000000038951795111000000000000019949961631797329983564200000000239831443983432110000000000026977869785277431100"
+    },
+    "pass": {
+      "hash": "fadea396f43ba8ef",
+      "date": "2026-11-30",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "voice_name": "Charlie - Deep, Confident, Energetic",
+      "model": "eleven_multilingual_v2",
+      "text": "Clear all four gates and the license is yours, on the spot. Then the dealer in the hangar office will sell you a machine of your own.",
+      "chars": 133,
+      "chars_total": 53,
+      "request_id": "5oPn4Xmbl4ZYxgZiEtD7",
+      "seconds": 7.75,
+      "mouth": "48999998852198857975121100597867985279336449887732000005999742195321000000000111109998740000019853899887676755678889416421564228986988986348887498875432100"
+    },
+    "fail": {
+      "hash": "454d13538c066e5e",
+      "date": "2026-11-30",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "voice_name": "Charlie - Deep, Confident, Energetic",
+      "model": "eleven_multilingual_v2",
+      "text": "Miss a question and I name it. Miss a gate, or put her in the grass, and I name the gate you should have flown. The fee does not come back.",
+      "chars": 139,
+      "chars_total": 56,
+      "request_id": "U96PP8VB3LzUkMsw182f",
+      "seconds": 9.79,
+      "mouth": "9983772399742687400158988998887421000000000000000001995295599731000000007832989988645998752111000000000027988977899562498841000038953698521178765432100000000000076119998741000487587513898585421100"
+    },
+    "retake": {
+      "hash": "3621844b5902b8a4",
+      "date": "2026-11-30",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "voice_name": "Charlie - Deep, Confident, Energetic",
+      "model": "eleven_multilingual_v2",
+      "text": "Everybody wobbles the first time. Pay the desk again and we go round once more. It is the hover that catches most people.",
+      "chars": 121,
+      "chars_total": 48,
+      "request_id": "JYj2gZdOTnpRQQi9t9fC",
+      "seconds": 7.25,
+      "mouth": "9959959786898576328358761367653100000001115998774996238498885200017968589987888956883187543100000000001113979637853995866523786355498851386356200"
+    },
+    "bye": {
+      "hash": "785221b2697b8330",
+      "date": "2026-11-30",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "voice_name": "Charlie - Deep, Confident, Energetic",
+      "model": "eleven_multilingual_v2",
+      "text": "Eyes outside, nose level. Fly safe.",
+      "chars": 35,
+      "chars_total": 14,
+      "request_id": "g1iYUZbWhPkdU09jehop",
+      "seconds": 2.29,
+      "mouth": "6985994229976488873786322100000179852997411100"
+    }
+  },
+  "voice": {
+    "id": "IKne3meq5aSn9XLyUdCD",
+    "name": "Charlie - Deep, Confident, Energetic",
+    "source": "premade"
+  }
+}

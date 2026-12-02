@@ -367,6 +367,37 @@ class LF_DialogueFlow
 	//! Prefix of a spoken entry that is a bare caption key with no voiced line behind it.
 	static const string RAW_PREFIX = "#";
 	static const string SEPARATOR = ";";
+	//! Joins a dialogue id to a line id in one spoken entry: another dialogue's line said by this NPC (AnnounceAs).
+	static const string FROM = "@";
+
+	//------------------------------------------------------------------------------------------------
+	//! The spoken entry for line `lineId` of dialogue `dialogueId`.
+	static string EntryFrom(string dialogueId, string lineId)
+	{
+		return dialogueId + FROM + lineId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The dialogue id an entry names, or empty when it is a plain line id of the NPC's own dialogue.
+	static string DialogueOfEntry(string entry)
+	{
+		int at = entry.IndexOf(FROM);
+		if (at <= 0)
+			return string.Empty;
+
+		return entry.Substring(0, at); // lf-bounded: a dialogue id
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The line id of an entry, with any dialogue id before it dropped.
+	static string LineOfEntry(string entry)
+	{
+		int at = entry.IndexOf(FROM);
+		if (at <= 0)
+			return entry;
+
+		return entry.Substring(at + 1, entry.Length() - at - 1); // lf-bounded: a line id
+	}
 
 	//------------------------------------------------------------------------------------------------
 	static LF_DialogueNode FindNode(LF_DialogueConfig config, string id)
@@ -511,6 +542,7 @@ class LF_DialogueFlow
 		if (line && line.m_fSeconds > 0)
 			return line.m_fSeconds;
 
+		// lf-float: caption hold time, a character count times a seconds-per-char float; a few seconds at most.
 		return Math.Max(SILENT_SECONDS_MIN, captionLength * SILENT_SECONDS_PER_CHAR);
 	}
 

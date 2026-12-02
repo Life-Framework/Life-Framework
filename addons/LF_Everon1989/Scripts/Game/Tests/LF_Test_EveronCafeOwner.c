@@ -1,5 +1,5 @@
 // red-proof: observed 2026-11-17 (#1961) with `tools\cli test --no-build --red LF_Test_EveronCafeOwner`: RedProof() makes the act load a dialogue the pack lacks, so no conversation loads (RED-OK everon/cafe-owner, 3 assertions, `the café owner's dialogue loads`). Green without the hook (pack leg, worlds=LF_Everon1989_Test).
-//! #1961 in game: under the Everon 1989 header (the pack leg of `tools\cli test`), the café owner Odile Marchand
+//! #1961 in game: under the Everon 1989 header (the pack leg of `tools\cli test`), the café owner Odilon Marchand
 //! has a voiced conversation about the zone and the move, and three useful pointers (work, the clerk, the handbook).
 //! Every line has a caption key that resolves, a sound event and a length with a mouth envelope; every reply
 //! has its text; the conversation is playable and ends. The dialogue is pack content, voiced with ElevenLabs
@@ -33,17 +33,17 @@ class LF_Test_EveronCafeOwner : LF_Test
 
 		ctx.EqualStr("cafe_owner", config.m_sId, "the dialogue is the café owner's");
 		ctx.True(!config.m_sSoundProject.IsEmpty(), "the dialogue names its audio project");
-		ctx.EqualStr("Odile Marchand", WidgetManager.Translate(config.m_sSpeakerKey), "the speaker is Odile Marchand");
+		ctx.EqualStr("Odilon Marchand", WidgetManager.Translate(config.m_sSpeakerKey), "the speaker is Odilon Marchand");
 
 		array<string> problems = {};
 		LF_DialogueFlow.Problems(config, problems);
 		ctx.Equal(0, problems.Count(), "the café owner's dialogue is playable");
 
-		// Each line: a caption in the string table, a sound event, a length and a mouth envelope. Eleven lines: the
+		// Each line: a caption in the string table, a sound event, a length and a mouth envelope. Thirteen lines: the
 		// greeting, the four mood greetings (#2998: refuses, wary, friendly, regular), two memories (the zone, the move),
-		// three pointers (work, the clerk, the handbook) and the goodbye.
-		array<string> lineIds = {"greet", "greet_refuses", "greet_wary", "greet_friendly", "greet_regular", "zone", "move", "work", "clerk", "handbook", "bye"};
-		ctx.Equal(lineIds.Count(), config.m_aLines.Count(), "the café owner has exactly the eleven lines");
+		// three pointers (work, the clerk, the handbook), the goodbye and the two shipment rumours (#3008, voiced in #4055).
+		array<string> lineIds = {"greet", "greet_refuses", "greet_wary", "greet_friendly", "greet_regular", "zone", "move", "work", "clerk", "handbook", "bye", "rumour_reported", "rumour_sold"};
+		ctx.Equal(lineIds.Count(), config.m_aLines.Count(), "the café owner has exactly the thirteen lines");
 		foreach (string lineId : lineIds)
 		{
 			LF_DialogueLine line = LF_DialogueFlow.FindLine(config, lineId);

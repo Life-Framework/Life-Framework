@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "template": "stillbarn",
+  "place": "stillbarn",
+  "status": "approved",
+  "note": "Hand-written for #3402 (X35): a lone barn in the hills, found by scanning the island for a barn at least 800 m from Saint-Philippe with no road within 40 m and at most two other buildings within 80 m. The dossier is a scout of x 5361, z 9900 at radius 80. No sign and no map marker: `poi` is none. Approved with the card by the lead's standing rule (no maintainer approval since 2026-11-18).",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-11-19",
+    "buildings": 3,
+    "freePlots": 4
+  },
+  "slots": {
+    "1": {
+      "building": "b01",
+      "why": [
+        "Barn_E_01 (type farm), 163 m2, the only barn there; the nearest road is about 47 m away and the only other buildings are a small shed and a house on the far side of the lot",
+        "1,093 m from Saint-Philippe, clear of every safe zone"
+      ]
+    }
+  },
+  "hideout": {
+    "hideoutId": "still_barn",
+    "perk": "PRESS",
+    "slot": "1",
+    "building": "b01",
+    "layer": "Place_stillbarn_1.layer",
+    "placeId": "stillbarn.1",
+    "kit": "HO-8",
+    "town": "HO-11",
+    "purpose": "A gang's press: untaxed tobacco is pressed in the barn's back room, which only the lease holder can use (HO-6).",
+    "room": "The west end of Barn_E_01 behind the moonshine barrels; the dossier lists two back entrances, so the room has its own door and does not open onto the mash floor.",
+    "door": {
+      "entrance": "back, facing W",
+      "x": 5356.1,
+      "z": 9900.2,
+      "note": "the back door; the front doors face the lot and stay the barn's public face. Carries LF_HideoutDoorComponent, m_sHideoutId still_barn, m_bOrganizationHideout 1"
+    },
+    "stash": {
+      "x": 5358.6,
+      "z": 9900.1,
+      "note": "2.5 m inside the back door toward the barn centre; the members' stash (HO-3)"
+    },
+    "press": {
+      "x": 5359,
+      "z": 9898.2,
+      "note": "the perk station (HO-6), beside the stash, on the south wall of the room"
+    },
+    "leaseBoard": {
+      "wall": "inside face of the west wall, 1.5 m south of the back door",
+      "x": 5356.4,
+      "z": 9898.6,
+      "note": "the lease board (HO-2)"
+    },
+    "approach": "From the road the barn is about 47 m off to the west; the way in is the back (west) door across the unfenced yard.",
+    "note": "Proposed positions are world x/z from the dossier's building transform and entrances; the kit (HO-8, HO-9, HO-10) confirms them with `tools\\cli look --interior` before it builds."
+  }
+}

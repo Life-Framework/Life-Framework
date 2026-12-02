@@ -124,9 +124,14 @@ class LF_Jail
 	static const string PLACE_ID = "cell";
 
 	static const int RELEASE_DOOR_OPEN_MS = 5000;
+	// lf-fixed: UI sequencing delay (let the engine settle before the next step), not a balance value
 	static const int RELEASE_TOAST_DELAY_MS = 1500;
+	// lf-fixed: retry bound or retry delay of an engine-readiness wait, not a balance value
 	static const int DISMOUNT_RETRY_MS = 250;
+	// lf-fixed: retry bound or retry delay of an engine-readiness wait, not a balance value
 	static const int DISMOUNT_MAX_TRIES = 20;
+	//! Metres past the cell zone a body still counts as in the cell when the cells are blown.
+	static const float FREE_MARGIN_M = 2.0; // lf-fixed: the blast reaches a prisoner at the bars
 
 	protected static ref map<string, ref LF_JailSentence> s_mSentences;
 	protected static bool s_bCellPlaced;
@@ -134,10 +139,14 @@ class LF_Jail
 	protected static vector s_vReleaseOffset;
 	protected static int s_iDoorOpenings;
 	protected static string s_sDoorId;
+	//! The jail's outer door (LF_JailBreak layer 1), "" when the jail has only the cell door.
+	protected static string s_sOuterDoorId;
 	protected static int s_iSecondsPerWanted;
 	protected static int s_iMaxSeconds;
 	protected static int s_iWantedReduction;
 	protected static float s_fZoneRadius;
+	//! How many "Sentence served" toasts a release queued this session (tests read it).
+	protected static int s_iReleaseToasts;
 
 	//------------------------------------------------------------------------------------------------
 	protected static map<string, ref LF_JailSentence> Sentences()
@@ -206,6 +215,114 @@ class LF_Jail
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The release point moved onto the floor under it (a building floor or the terrain, characters
+	//! seen through). With no world or no floor found the point is returned unchanged.
+	static vector GroundedReleasePoint()
+	{
+		vector point = GetReleasePoint();
+		if (!GetGame() || !GetGame().GetWorld())
+			return point;
+
+		BaseWorld world = GetGame().GetWorld();
+		float top = point[1] + 1.5;
+		float bottom = point[1] - 3;
+		array<IEntity> exclude = {};
+		for (int i = 0; i < 4; i++)
+		{
+			TraceParam trace = new TraceParam();
+			trace.Start = Vector(point[0], top, point[2]);
+			trace.End = Vector(point[0], bottom, point[2]);
+			trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+			trace.LayerMask = EPhysicsLayerPresets.Projectile;
+			trace.ExcludeArray = exclude;
+			float fraction = world.TraceMove(trace, null);
+			if (fraction >= 1)
+				break;
+
+			IEntity hit = trace.TraceEnt;
+			if (!ChimeraCharacter.Cast(hit))
+				return Vector(point[0], top - fraction * (top - bottom), point[2]);
+
+			exclude.Insert(hit);
+		}
+
+		LF_Debug.Warn("Jail", string.Format("no floor under the release point %1; it is used as placed", point));
+		return point;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The jail's outer door (the first jailbreak layer). Empty clears it: the cell door alone.
+	static void SetOuterDoorTarget(string doorId)
+	{
+		s_sOuterDoorId = doorId;
+		if (!doorId.IsEmpty())
+			LF_Debug.Log("Jail", string.Format("outer door target %1", doorId));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static string OuterDoorTargetId()
+	{
+		return s_sOuterDoorId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool IsOuterDoorTarget(string targetId)
+	{
+		return !targetId.IsEmpty() && targetId == s_sOuterDoorId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The cells were blown (LF_JailBreak): every prisoner in custody whose body stands in the cell
+	//! (the zone plus FREE_MARGIN_M) is freed where they stand. The sentence ends with no release
+	//! move, no door motion and no wanted reduction; the slip is stamped. An offline prisoner (no
+	//! body) is not in the cell and serves on.
+	//! \param[out] outUids Uids freed. \param[out] outBodies Their bodies, same order.
+	static void FreeInside(notnull array<string> outUids, notnull array<IEntity> outBodies)
+	{
+		array<string> ids = {};
+		foreach (string uid, LF_JailSentence sentence : Sentences())
+		{
+			if (IsInCustody(uid))
+				ids.Insert(uid);
+		}
+
+		foreach (string uid : ids)
+		{
+			IEntity body = FindBody(uid);
+			if (!body || vector.Distance(body.GetOrigin(), s_vCellOrigin) > s_fZoneRadius + FREE_MARGIN_M)
+				continue;
+
+			LF_JailSentence freed = Sentences().Get(uid);
+			freed.m_bServing = false;
+			freed.m_fRemaining = 0;
+			freed.m_bEscaped = false;
+			LF_Commissary.OnReleased(uid); // #5664: a jailbreak ends the sentence without Complete
+			LF_PrisonPhone.OnReleased(uid); // #5665: the next stay gets its call back
+			LF_JailSlipComponent slip = LF_JailSlip.FindFor(body, uid);
+			if (slip && slip.GetHolderUid() == uid)
+				slip.Stamp();
+
+			outUids.Insert(uid);
+			outBodies.Insert(body);
+			LF_Debug.Warn("Jail", string.Format("%1 freed by a jailbreak: sentence ended in the cell", uid));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Bail is paid (LF_JailBail): the sentence ends the way a served one does (release at the exit
+	//! spot, wanted reduced). \return False when the prisoner is not serving.
+	static bool EndOnBail(string playerUid)
+	{
+		if (!IsServing(playerUid))
+			return false;
+
+		LF_Debug.Info("Jail", string.Format("%1 released on bail remaining=%2", playerUid, GetRemaining(playerUid)));
+		// LF_JailBail's own toast says the bail was paid and they are free; "Sentence served" would contradict it.
+		Complete(playerUid, false);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static void SetDoorTarget(string doorId)
 	{
 		if (doorId.IsEmpty())
@@ -216,6 +333,19 @@ class LF_Jail
 
 		s_sDoorId = doorId;
 		LF_Debug.Log("Jail", string.Format("door target %1", doorId));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The breach target id of the jail door, "" when none is set.
+	static string DoorTargetId()
+	{
+		return s_sDoorId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool IsDoorTarget(string targetId)
+	{
+		return !targetId.IsEmpty() && targetId == s_sDoorId;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -238,10 +368,19 @@ class LF_Jail
 		s_vReleaseOffset = "0 0 0";
 		s_iDoorOpenings = 0;
 		s_sDoorId = "";
+		s_sOuterDoorId = "";
 		s_iSecondsPerWanted = 0;
 		s_iMaxSeconds = 0;
 		s_iWantedReduction = 0;
 		s_fZoneRadius = 0;
+		s_iReleaseToasts = 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! How many "Sentence served" toasts releases have queued since the statics were reset.
+	static int ReleaseToastsQueued()
+	{
+		return s_iReleaseToasts;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -274,9 +413,10 @@ class LF_Jail
 	//------------------------------------------------------------------------------------------------
 	//! Starts a sentence for a wanted prisoner and moves standIn (or their connected
 	//! body) to the placed cell. A zero-length config releases in the same call.
+	//! `percent` is the booking option (LF_JailBooking.Scaled): 100 the full sentence, less a reduced one.
 	//! \return False when the officer is not on duty, the prisoner is clean, the cell
 	//! is missing, or the prisoner is already serving.
-	static bool Arrest(string officerUid, string prisonerUid, IEntity standIn)
+	static bool Arrest(string officerUid, string prisonerUid, IEntity standIn, int percent = 100)
 	{
 		if (officerUid.IsEmpty() || prisonerUid.IsEmpty())
 		{
@@ -328,19 +468,31 @@ class LF_Jail
 			return false;
 		}
 
-		if (prisoner.GetWantedLevel() <= 0)
+		// An escapee (#3422) is still serving but out on the run: the arrest puts them back in the cell.
+		bool escapee = LF_PrisonBreak.IsEscaped(prisonerUid);
+		if (prisoner.GetWantedLevel() <= 0 && !escapee)
 		{
 			LF_Debug.Log("Jail", string.Format("arrest refused: %1 is not wanted", prisonerUid));
 			return false;
 		}
 
-		if (IsServing(prisonerUid))
+		if (IsServing(prisonerUid) && !escapee)
 		{
 			LF_Debug.Log("Jail", string.Format("arrest refused: %1 is already serving", prisonerUid));
 			return false;
 		}
 
-		if (!Imprison(prisonerUid, LF_CrimeCatalog.SentenceFor(prisonerUid, SentenceSeconds(prisoner.GetWantedLevel())), prisoner.GetWantedLevel(), standIn))
+		if (escapee)
+		{
+			if (!Recapture(prisonerUid, LF_PrisonEscape.TermSeconds(), standIn))
+				return false;
+
+			LF_Restraint.OnJailed(prisonerUid, officerUid, standIn);
+			return true;
+		}
+
+		int fullSeconds = LF_CrimeCatalog.SentenceFor(prisonerUid, SentenceSeconds(prisoner.GetWantedLevel()));
+		if (!Imprison(prisonerUid, LF_JailBooking.Scaled(fullSeconds, percent), prisoner.GetWantedLevel(), standIn))
 			return false;
 
 		// The cuffs come off in the cell and go back to the arresting officer.
@@ -378,7 +530,13 @@ class LF_Jail
 		LF_Debug.Log("Jail", string.Format("sentence started %1 seconds=%2 wanted=%3", prisonerUid, seconds, wantedLevel));
 		LF_EventBus.Publish(LF_OnArrested.Create(prisonerUid, seconds, wantedLevel));
 		if (seconds > 0)
+		{
+			// Prison clothes first (#5331): the slip goes into the outfit's pocket.
+			if (body)
+				LF_PrisonProperty.Book(prisonerUid, body);
+
 			HandSlip(prisonerUid, body);
+		}
 
 		if (seconds <= 0)
 		{
@@ -386,6 +544,43 @@ class LF_Jail
 			Complete(prisonerUid);
 		}
 
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Serving and held: a sentence with time left whose prisoner is not out on the run after a break.
+	//! The escort checks this instead of IsServing, so an escapee can be walked back to the cell.
+	static bool IsInCustody(string playerUid)
+	{
+		return IsServing(playerUid) && !LF_PrisonBreak.IsEscaped(playerUid);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! An escapee is caught (#3422): the rest of the sentence plus `extraSeconds`, the escaped status
+	//! cleared, the body back in the cell and the slip refreshed. Arrest checks who may do this.
+	//! Returns false when the prisoner has no running sentence.
+	static bool Recapture(string prisonerUid, int extraSeconds, IEntity standIn)
+	{
+		LF_JailSentence sentence = Sentences().Get(prisonerUid);
+		if (!sentence || !sentence.m_bServing)
+		{
+			LF_Debug.Log("Jail", string.Format("recapture refused: %1 has no running sentence", prisonerUid));
+			return false;
+		}
+
+		if (extraSeconds < 0)
+			extraSeconds = 0;
+
+		sentence.m_fRemaining = sentence.m_fRemaining + extraSeconds;
+		sentence.m_bEscaped = false;
+		LF_PrisonBreak.ClearEscaped(prisonerUid);
+		LF_JailEscort.Drop(prisonerUid);
+		IEntity body = MoveToCell(prisonerUid, standIn);
+		if (body)
+			sentence.m_BodyId = body.GetID();
+
+		RefreshSlip(prisonerUid);
+		LF_Debug.Warn("Jail", string.Format("%1 recaptured: back in the cell remaining=%2 (escape term %3)", prisonerUid, sentence.m_fRemaining, extraSeconds));
 		return true;
 	}
 
@@ -469,6 +664,18 @@ class LF_Jail
 		if (!IsServing(playerUid))
 			return false;
 
+		// On a transfer run (#5657): the van takes them out of the cell.
+		if (LF_PrisonTransfer.IsRunning(playerUid))
+			return false;
+
+		// At the Correctional Center (#5657): the prison zone is the line, not the station cell.
+		if (LF_PrisonZone.IsPlaced() && LF_Custody.GetTier(playerUid) == LF_ECustodyTier.PRISON)
+			return false;
+
+		// Out in a break window (#3421): the status keeps them out after the door locks again.
+		if (LF_PrisonBreak.IsEscaped(playerUid))
+			return false;
+
 		return DoorIsLocked();
 	}
 
@@ -520,6 +727,11 @@ class LF_Jail
 				continue;
 
 			if (!sentence.m_bServing)
+				continue;
+
+			// Out on the run after a break (#3421): the clock holds, so the rest is served after a
+			// recapture rather than run out (and released at the gate) while they roam.
+			if (LF_PrisonBreak.IsEscaped(playerUid))
 				continue;
 
 			bool online = onlineUids.Find(playerUid) >= 0;
@@ -608,12 +820,49 @@ class LF_Jail
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Where a serving prisoner spawns: the station cell, or inside the prison place for one on the
+	//! Correctional Center term (#5658: a restart mid-transfer completes the run, and a cell spawn
+	//! would put them outside the zone, an escapee). An escapee keeps the station cell until recaptured.
+	static vector SpawnTarget(string playerUid)
+	{
+		vector arrival;
+		if (LF_Custody.GetTier(playerUid) == LF_ECustodyTier.PRISON && !LF_PrisonBreak.IsEscaped(playerUid) && LF_PrisonZone.ArrivalPoint(arrival))
+			return arrival;
+
+		return s_vCellOrigin;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, from LF_SpawnLogic.GetCreationPosition: a serving prisoner's body is created at their
+	//! SpawnTarget, not at the spawn point and moved after (#5938). The move in OnPlayerSpawned ran on
+	//! the server before the hand-over, so the owning client took the body at the spawn point and its
+	//! movement put it back there: a Correctional Center prisoner came back in the town square after a
+	//! restart and the zone judged them an escapee.
+	//! \return False when the player is not serving, the jail is off, or no cell is placed.
+	static bool ResolveSpawn(string playerUid, out vector position)
+	{
+		if (playerUid.IsEmpty() || !IsServing(playerUid) || !s_bCellPlaced || !LF_Systems.IsEnabled(SYSTEM))
+			return false;
+
+		position = SpawnTarget(playerUid);
+		LF_Debug.Info("Jail", string.Format("serving prisoner %1 spawns at %2", playerUid, position));
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A respawned or rejoined prisoner with time left goes back to the cell with their slip.
 	//! Called on every spawn path (LF_SpawnLogic).
 	static void OnPlayerSpawned(string playerUid, IEntity body)
 	{
-		if (playerUid.IsEmpty() || !body || !IsServing(playerUid))
+		if (playerUid.IsEmpty() || !body)
 			return;
+
+		// Freed while away, or out through a break (#5331): their own clothes come back now.
+		if (!IsServing(playerUid))
+		{
+			LF_PrisonProperty.Restore(playerUid, body);
+			return;
+		}
 
 		if (!LF_Systems.IsEnabled(SYSTEM))
 			return;
@@ -624,7 +873,15 @@ class LF_Jail
 			return;
 		}
 
-		MoveBody(body, s_vCellOrigin);
+		// A body created by ResolveSpawn already stands there; a second, server-side move is not needed.
+		vector target = SpawnTarget(playerUid);
+		if (vector.DistanceXZ(body.GetOrigin(), target) > 2)
+			MoveBody(body, target);
+
+		// Jailed while logged out (ImprisonOnReturn): booked at the rejoin. A held bag is never booked twice.
+		if (IsInCustody(playerUid))
+			LF_PrisonProperty.Book(playerUid, body);
+
 		HandSlip(playerUid, body);
 		LF_Debug.Info("Jail", string.Format("spawned prisoner %1 returned to the cell remaining=%2", playerUid, GetRemaining(playerUid)));
 	}
@@ -760,7 +1017,8 @@ class LF_Jail
 			return null;
 		}
 
-		MoveBody(target, s_vCellOrigin);
+		// A recaptured prison-term prisoner goes back inside the compound, not to the station cell (#5658).
+		MoveBody(target, SpawnTarget(prisonerUid));
 		LF_Debug.Log("Jail", string.Format("moved %1 to the cell", prisonerUid));
 		return target;
 	}
@@ -790,6 +1048,20 @@ class LF_Jail
 	//! in one ("When in a vehicle, teleport the vehicle instead", Scripts/Game/Global/Functions.c).
 	static void MoveBody(IEntity body, vector position)
 	{
+		Move(body, position, 0, false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! MoveBody, and the body ends up looking along yaw (degrees, 0 looks along +Z). A body in a vehicle
+	//! is only dismounted: its heading is left alone.
+	static void MoveBodyFacing(IEntity body, vector position, float yaw)
+	{
+		Move(body, position, yaw, true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void Move(IEntity body, vector position, float yaw, bool facing)
+	{
 		if (!body)
 			return;
 
@@ -807,11 +1079,14 @@ class LF_Jail
 		if (how == LF_EJailMove.TELEPORT_PLAYER)
 		{
 			bool teleported = SCR_Global.TeleportPlayer(playerId, position);
+			if (facing && teleported)
+				body.SetYawPitchRoll(Vector(yaw, 0, 0));
+
 			// On a dedicated server TeleportPlayer alone moved the body on the server only: the
 			// owning client's next movement update put the prisoner back where they were arrested
 			// (M1 RC QA: "moved ... to the cell" logged, the client never left the garage). The
 			// owner has to make the move itself.
-			if (AskOwnerToMove(body, position))
+			if (AskOwnerToMove(body, position, yaw, facing))
 				return;
 
 			if (teleported)
@@ -821,13 +1096,15 @@ class LF_Jail
 		}
 
 		body.SetOrigin(position);
+		if (facing)
+			body.SetYawPitchRoll(Vector(yaw, 0, 0));
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! A body a remote client owns is moved by that client, through the vanilla Game Master path
 	//! (SCR_EditableCharacterComponent.SetTransform asks the owner). False for a body this machine
 	//! owns (a listen host, a test stand-in): the caller's server move is enough there.
-	protected static bool AskOwnerToMove(IEntity body, vector position)
+	protected static bool AskOwnerToMove(IEntity body, vector position, float yaw = 0, bool facing = false)
 	{
 		RplComponent rpl = RplComponent.Cast(body.FindComponent(RplComponent));
 		if (!rpl || rpl.IsOwner())
@@ -842,6 +1119,9 @@ class LF_Jail
 
 		vector transform[4];
 		body.GetWorldTransform(transform);
+		if (facing)
+			Math3D.AnglesToMatrix(Vector(yaw, 0, 0), transform);
+
 		transform[3] = position;
 		editable.SetTransform(transform);
 		LF_Debug.Info("Jail", string.Format("asked the owning client to move the prisoner to %1", position));
@@ -900,6 +1180,17 @@ class LF_Jail
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The escort's take-out: a seated prisoner steps out at position, the vehicle stays put.
+	//! \return False when the body is not seated.
+	static bool DismountPrisoner(IEntity body, vector position)
+	{
+		if (!body)
+			return false;
+
+		return DismountTo(body, position);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Waits for the dismount, then makes sure the body stands at position. A body still seated
 	//! after DISMOUNT_MAX_TRIES is left where it is (logged) rather than moving the vehicle.
 	static void FinishDismount(IEntity body, vector position, int attempt)
@@ -950,6 +1241,7 @@ class LF_Jail
 		if (character)
 			name = character.GetFirstName() + " " + character.GetLastName();
 
+		LF_JailClock.Sync(body, GetRemaining(playerUid));
 		if (!LF_JailSlip.Grant(body, playerUid, name, account.GetWantedLevel(), GetRemaining(playerUid)))
 			return;
 
@@ -968,6 +1260,7 @@ class LF_Jail
 		if (!body)
 			return;
 
+		LF_JailClock.Sync(body, GetRemaining(playerUid));
 		LF_JailSlipComponent slip = LF_JailSlip.FindFor(body, playerUid);
 		if (slip && slip.GetHolderUid() == playerUid)
 			slip.Refresh(GetRemaining(playerUid));
@@ -976,7 +1269,7 @@ class LF_Jail
 	//------------------------------------------------------------------------------------------------
 	//! Release in the world: the cell door swings open (its vanilla door sound), the prisoner
 	//! stands outside the cell, the slip is stamped, and the toast follows.
-	protected static void Release(string playerUid)
+	protected static void Release(string playerUid, bool servedToast = true)
 	{
 		LF_JailSentence sentence = Sentences().Get(playerUid);
 		if (sentence)
@@ -987,7 +1280,8 @@ class LF_Jail
 		IEntity body = FindBody(playerUid);
 		if (body)
 		{
-			MoveBody(body, GetReleasePoint());
+			LF_JailClock.Sync(body, 0);
+			MoveBody(body, GroundedReleasePoint());
 			LF_JailSlipComponent slip = LF_JailSlip.FindFor(body, playerUid);
 			if (slip && slip.GetHolderUid() == playerUid)
 				slip.Stamp();
@@ -997,8 +1291,21 @@ class LF_Jail
 			LF_Debug.Info("Jail", string.Format("released %1 with no body in the world", playerUid));
 		}
 
-		if (GetGame() && GetGame().GetCallqueue())
+		// A normal release swaps the clothes back at once; an escapee keeps the prison clothes and gets the bag at
+		// the next spawn (#5331). Only the connected player's own body gets it; a logout or dead body leaves the bag
+		// for the next spawn too.
+		if (body && !LF_PrisonBreak.IsEscaped(playerUid))
+		{
+			LF_PlayerAccount owner;
+			if (body == LF_PoliceUtils.FindPlayerEntityByUid(playerUid, owner) || LF_PrisonProperty.TakesStandIns())
+				LF_PrisonProperty.Restore(playerUid, body);
+		}
+
+		if (servedToast && GetGame() && GetGame().GetCallqueue())
+		{
+			s_iReleaseToasts++;
 			GetGame().GetCallqueue().CallLater(NotifyReleased, RELEASE_TOAST_DELAY_MS, false, playerUid);
+		}
 
 		LF_Debug.Info("Jail", string.Format("released %1 outside the cell", playerUid));
 	}
@@ -1086,7 +1393,35 @@ class LF_Jail
 	static bool NoteEscape(string playerUid, vector current, IEntity body)
 	{
 		LF_JailSentence sentence = Sentences().Get(playerUid);
-		if (!sentence || !IsServing(playerUid) || !s_bCellPlaced)
+		if (!sentence || !IsServing(playerUid))
+			return false;
+
+		// A transfer run (#5657) is a prisoner in an officer's van, not an escapee.
+		if (LF_PrisonTransfer.IsRunning(playerUid))
+			return false;
+
+		// A placed prison zone (#5655) is the line outside a break: inside is fine, outside is an escapee.
+		LF_EPrisonZoneVerdict verdict = LF_PrisonZone.Judge(playerUid, current, body, sentence.m_fRemaining, System.GetUnixTime());
+		if (verdict == LF_EPrisonZoneVerdict.ESCAPED_NEW)
+		{
+			sentence.m_bEscaped = true;
+			return true;
+		}
+
+		if (verdict == LF_EPrisonZoneVerdict.INSIDE || verdict == LF_EPrisonZoneVerdict.ESCAPED_ALREADY)
+			return false;
+
+		// A compound prisoner (#5677) never walks out of the station cell door: only a compound break window frees them.
+		if (LF_PrisonBreakCompound.Judges(playerUid))
+		{
+			if (!LF_PrisonBreakCompound.NoteWalkOut(playerUid, current, body, sentence.m_fRemaining, System.GetUnixTime()))
+				return false;
+
+			sentence.m_bEscaped = true;
+			return true;
+		}
+
+		if (!s_bCellPlaced)
 			return false;
 
 		if (vector.Distance(current, s_vCellOrigin) <= s_fZoneRadius)
@@ -1099,13 +1434,20 @@ class LF_Jail
 			return false;
 
 		sentence.m_bEscaped = true;
+		bool firstEscape = LF_PrisonBreak.OnWalkedOut(playerUid, sentence.m_fRemaining, System.GetUnixTime());
 		LF_Debug.Warn("Jail", string.Format("%1 escaped the cell through the open door remaining=%2", playerUid, sentence.m_fRemaining));
-		LF_Dispatch.Report(playerUid, body, LF_WantedReports.OFFENCE_JAILBREAK, vector.Zero);
+		// One report per escape: the first walk in a break window is "Escaped custody" (#3422); a walk
+		// out of an open door with no window (or a second walk) stays the plain jailbreak report.
+		if (firstEscape)
+			LF_PrisonEscape.OnEscaped(playerUid, body);
+		else
+			LF_Dispatch.Report(playerUid, body, LF_WantedReports.OFFENCE_JAILBREAK, vector.Zero);
+
 		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static void Complete(string playerUid)
+	protected static void Complete(string playerUid, bool servedToast = true)
 	{
 		LF_JailSentence sentence = Sentences().Get(playerUid);
 		if (sentence)
@@ -1114,7 +1456,9 @@ class LF_Jail
 			sentence.m_fRemaining = 0;
 		}
 
-		Release(playerUid);
+		LF_Commissary.OnReleased(playerUid); // #5664: commissary tokens are only good inside
+		LF_PrisonPhone.OnReleased(playerUid); // #5665: the next stay gets its call back
+		Release(playerUid, servedToast);
 
 		LF_PlayerAccountManager accounts = LF_PlayerAccountManager.GetInstance();
 		if (!accounts)

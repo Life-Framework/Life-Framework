@@ -1,0 +1,50 @@
+GenericEntity : "{8594DC1E8A135607}Prefabs/Processor/ItemProcessor_Base.et" {
+ ID "228B69B127DCFF6B"
+ components {
+  MeshObject "{598F21A867C4015C}" {
+   Object "{855272895A58AD4D}Assets/Structures/BuildingsParts/Heating/BoilerLarge_02/BoilerLarge_02.xob"
+  }
+  ActionsManagerComponent "{598F21A8710B89C1}" {
+   ActionContexts {
+    UserActionContext "{598F21A871DA7304}" {
+     ContextName "default"
+     Position PointInfo "{598F21A875320722}" {
+      Offset 0 0.7011 0.5055
+     }
+     Radius 1
+    }
+   }
+   additionalActions {
+    LF_SackFillAction "{C144B565F18C7EA2}" {
+     ParentContextList {
+      "default"
+     }
+     m_SackPrefab "{714A78DDE4D2E0C2}Prefabs/Items/Haul/LF_IronBarCrate.et"
+     m_fGroundRadius 4
+    }
+    LF_ProcessAction "{598F21A877BE6DEE}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{B09F92F97CEFACC9}" {
+      Name "#LF-Process_SmeltIronBar"
+     }
+     m_sMachineId "smelter-iron"
+     Duration 6
+     m_bForceDropOutput 1
+     m_vDropOffset 0 0 1.6
+     m_vRotation 0 0 0
+    }
+   }
+  }
+  LF_ProcessRunFxComponent "{AEF721F2A1AB6EFC}" {
+   m_vSmokeOffset 0 1.95 -0.1
+  }
+  LF_AmbientEmitterComponent "{F804031051EBA4F5}" {
+   m_sSoundSlot "atmo_furnace"
+   m_fRadius 35
+   m_iPriority 1
+   m_vOffset 0 1 0
+  }
+ }
+}

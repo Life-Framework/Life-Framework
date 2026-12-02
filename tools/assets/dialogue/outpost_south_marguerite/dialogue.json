@@ -1,0 +1,51 @@
+{
+  "id": "outpost_south_marguerite",
+  "name": "OutpostSouthMarguerite",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-OutpostSouth_Marguerite_Name",
+  "voice": {
+    "id": "bIHbv24MWmeRgasZH58o",
+    "sex": "male",
+    "name": "Will - Relaxed Optimist",
+    "why": "Marcel runs the south camp from a barn in the hills: he sells what the boat brings and buys what the trucks leave. Will is a relaxed, easy, unhurried American voice, nothing like the north quartermaster's measured calm or the buyer's husky patter, and no other speaker uses this voice. The game has male bodies only (validate-voice-sex), so the voice is male until a female body ships.",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    }
+  },
+  "budget_chars": 1200,
+  "hear_range_m": 8,
+  "start": "greet",
+  "nodes": [
+    { "id": "greet", "line": "greet", "options": [
+      { "text": "stock", "next": "stock" },
+      { "text": "more", "next": "full" },
+      { "text": "badge", "next": "refuse", "condition": "OutpostOfficer" },
+      { "text": "bye", "next": "bye" } ] },
+    { "id": "stock", "line": "stock", "options": [
+      { "text": "more", "next": "full" },
+      { "text": "badge", "next": "refuse", "condition": "OutpostOfficer" },
+      { "text": "bye", "next": "bye" } ] },
+    { "id": "full", "line": "full", "options": [
+      { "text": "badge", "next": "refuse", "condition": "OutpostOfficer" },
+      { "text": "bye", "next": "bye" } ] },
+    { "id": "refuse", "line": "refuse" },
+    { "id": "bye", "line": "bye" }
+  ],
+  "lines": {
+    "greet": { "text": "Marcel. The boat brings what the north camp will not sell. Cartons, radios, a pistol if I like your face." },
+    "stock": { "text": "Look in the crate. Nothing bigger than a pistol leaves this barn. The longer I have known you, the more I show." },
+    "full": { "text": "My purse is full for today. Come back tomorrow and I will buy again." },
+    "refuse": { "for_key": "#LF-Outpost_TraderRefusesOfficer", "key_pin": "523cf32a", "text": "We don't deal with the law here. Take the badge off and come back." },
+    "bye": { "text": "Mind the road." }
+  },
+  "replies": {
+    "stock": "What are you selling?",
+    "more": "Will you buy more from me?",
+    "badge": "I'm on duty. I'd like to buy.",
+    "bye": "Goodbye."
+  }
+}

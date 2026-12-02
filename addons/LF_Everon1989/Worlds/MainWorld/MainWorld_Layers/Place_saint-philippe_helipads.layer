@@ -1,0 +1,8 @@
+GenericEntity Fit_saint_philippe_helipads_heli_pad_a : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
+ coords 4393.25 11.912 10676.5
+ angleY 172
+}
+GenericEntity Fit_saint_philippe_helipads_heli_pad_b : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
+ coords 4472 13.181 10733
+ angleY 172
+}

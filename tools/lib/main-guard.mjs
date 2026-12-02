@@ -7,6 +7,7 @@ import { sameLeaseHost } from "./guard-pin.mjs";
 
 export const BATCH_MS = 10 * 60 * 1000; // a burst of merges is checked once, at most every 10 min
 export const PRE_MOVE = ["e2e", "--pre-move", "502ebf39", "--mission", "playtest"];
+export const ISLAND_AUDIT = ["audit", "placement", "--world", "MainWorld", "--baseline", "--top", "60"];
 export const PLAIN_E2E = ["e2e"]; // the same save round trip with no old build: tells a pre-move-only red from a real one (#2812)
 
 // A pre-move e2e that fails twice while the plain e2e passes at the same head: a pass-2 check needs data the ref
@@ -16,6 +17,11 @@ export function needsSkip(stepName, plainCode) {
   return stepName === "pre-move e2e" && plainCode === 0;
 }
 
+// The env of a recheck and of every bisect probe (#3586): the shared rdb cache is off, so a corrupt entry that made the
+// first run red cannot make the same head (or a bisect probe) red again and pass for a deterministic failure.
+// 2026-11-19 it blamed an innocent #3557. The guard also drops the run worktree's rdb first (rdb-cache.dropAllRdbs).
+export const RECHECK_ENV = { LF_RDB_CACHE: "0" };
+
 // The full post-merge check, one step per entry. `recheck(failing)` is the cheap command that reruns only what failed.
 export const STEPS = [
   // --wait: a build lock held by another worktree queues (900 s) instead of failing at once (#2759).
@@ -23,6 +29,8 @@ export const STEPS = [
   { name: "suite", args: ["test", "--no-build", "--tier", "all"], recheck: (failing) => (failing.length ? ["test", "--no-build", "--no-cache", "--only", failing.join(",")] : ["test", "--no-build", "--no-cache", "--tier", "all"]) },
   { name: "placement audit", args: ["audit", "placement", "--strict"], recheck: () => ["audit", "placement", "--strict"] },
   { name: "grid placement audit", args: ["audit", "placement", "--grid", "--strict"], recheck: () => ["audit", "placement", "--grid", "--strict"] },
+  // The whole island with the runtime sweep (floating rows included) against tools/place/island-baseline.json: a new finding is red (#3888).
+  { name: "island placement audit", args: ISLAND_AUDIT, recheck: () => ISLAND_AUDIT },
   { name: "pre-move e2e", args: PRE_MOVE, recheck: () => PRE_MOVE },
 ];
 
@@ -95,6 +103,8 @@ export const INFRA_REFUSALS = [
   [/Couldn't build device list|^\s*ENV\s/i, "the Workbench died before compiling"],
   [/Workbench not found|game install not found/i, "the toolchain is missing on the machine"],
   [/This is the machine \(Workbench could not register/i, "the Workbench could not refresh the resource database"],
+  // #5117: a dirty run tree is leftovers of a worker that died mid-e2e, not a broken save: the guard cleans it and retries.
+  [/e2e --pre-move needs a clean tree/i, "the run worktree was not clean (leftovers of a dead run)"],
 ];
 // The compiler's or the suite's own words: with any of these in the transcript the step failed, whatever else it says.
 export const REAL_FAILURE = /does not compile|Can't compile|SCRIPT\s*\(E\)|\bVME\b|\[LFTEST\] FAIL /i;
@@ -173,6 +183,24 @@ export function failLines(text, max = 12) {
   return out;
 }
 
+// The raw transcripts a compact run points at (`log=tmp\logs\test-<ts>.log` in its SUMMARY line): they hold each failing
+// test's assertion lines, and the worktree they sit in rotates them within hours, so a flake entry could not be traced
+// afterwards (2026-11-27 flake audit: 8 of 10 suite flakes had no assertion text left). -> unique relative paths.
+export function rawLogPaths(text) {
+  const out = new Set();
+  for (const m of String(text ?? "").matchAll(/\blog=(\S+?\.log)(?=\s|$)/g)) out.add(m[1]);
+  return [...out];
+}
+
+// One flake-log line: when, head, step, what failed, the failing run's transcript, and (after " | ") what it said.
+export function flakeLine({ at, h8, step, what, log, text = "", kept = [] }) {
+  const lines = failLines(text, 4);
+  let out = `${at} ${h8} ${step}: ${what} failed once, passed on recheck (${log})`;
+  if (kept.length) out += ` raw: ${kept.join(", ")}`;
+  if (lines.length) out += ` | ${lines.join(" ; ")}`;
+  return out;
+}
+
 // Which of the recorded failing tests `failed` (what one probe run failed) hits. A probe that fails other tests,
 // or fails with no parseable test line (a test that does not exist yet, a test-plan problem), hits nothing.
 export function setHits(set, failed) {
@@ -193,7 +221,7 @@ export async function bisectBySet(list, set, probe, { head = null } = {}) {
   const none = (stop) => ({ culprit: null, tested: [], hits, missing: [...set], stop });
   if (!list.length) return none("no merge since the last green head to blame");
   const last = list[list.length - 1];
-  if (head && last.sha !== head) {
+  if (head && (last.probeSha ?? last.sha) !== head) {
     const h = setHits(set, await probe(last));
     hits.set(last.sha, h);
     if (!h.length) return none(`mixed causes: none of the failing tests (${set.slice(0, 3).join(", ")}) fail at the newest merge ${last.sha.slice(0, 8)}`);
@@ -213,6 +241,65 @@ export async function bisectBySet(list, set, probe, { head = null } = {}) {
   const r = { ...b, hits, missing, stop: null };
   if (b.culprit && missing.length) r.stop = `mixed causes: ${b.culprit.sha.slice(0, 8)} (${String(b.culprit.subject ?? "").slice(0, 50)}) fails only ${got.join(", ")}; ${missing.slice(0, 3).join(", ")} fail from another merge`;
   return r;
+}
+
+// ---- Newest first (2026-11-22). Main went red on two suite checks and the guard spent over an hour re-reproducing the red
+// and bisecting one old head after another while newer heads, which already held the fix, waited. Stage 2 always
+// judges the newest compiled-ok head, so a head that is no longer the newest is stale news: before the recheck, between
+// every bisect probe and before a revert, the guard looks for a newer compiled-ok head and runs the failing checks
+// there first. They pass: the red is fixed, the old head is not bisected or reverted, and the newest head gets its own
+// full check (green when it passes). They still fail: the newest head is the one to judge, and the recheck and the
+// bisect restart from it.
+export class Superseded extends Error {
+  constructor(sha) {
+    super(`superseded by ${String(sha).slice(0, 8)}`);
+    this.sha = sha;
+  }
+}
+export const MAX_HOPS = 4;
+
+// head: the red head; set: the failing tests recorded there ([] for build, audit, e2e).
+// newerThan(sha): the newest compiled-ok head that descends from sha, or null.
+// probe(sha, set) -> { verdict: "ok" | "red" | "env", failing: [...], why } runs just the failing checks at sha ("ok" =
+//   none of the set fails there, whatever else does).
+// run(cur, set, guard, seen): the judgement at one head (recheck, bisect, revert decision); `guard()` throws Superseded
+//   when a still newer head has appeared. Returns { kind: "done", head, set, value } | { kind: "fixed", by, from } |
+//   { kind: "env", sha, from, why }. `seen` caches probes (sha -> result), so a head is probed once.
+export async function newestFirst({ head, set = [], newerThan, probe, run, maxHops = MAX_HOPS }) {
+  const seen = new Map();
+  const probeOnce = async (sha, s) => {
+    if (!seen.has(sha)) seen.set(sha, await probe(sha, s));
+    return seen.get(sha);
+  };
+  let cur = head;
+  let curSet = set;
+  for (let hop = 0; hop <= maxHops; hop++) {
+    const n = await newerThan(cur);
+    if (n && n !== cur) {
+      const p = await probeOnce(n, curSet);
+      if (p.verdict === "env") return { kind: "env", sha: n, from: cur, why: p.why };
+      if (p.verdict === "ok") return { kind: "fixed", by: n, from: cur };
+      cur = n;
+      curSet = p.failing?.length ? p.failing : curSet;
+      continue;
+    }
+    const guard = hop === maxHops ? async () => {} : async () => { const m = await newerThan(cur); if (m && m !== cur) throw new Superseded(m); };
+    try {
+      return { kind: "done", head: cur, set: curSet, value: await run(cur, curSet, guard, probeOnce) };
+    } catch (e) {
+      if (!(e instanceof Superseded)) throw e;
+    }
+  }
+  return { kind: "done", head: cur, set: curSet, value: await run(cur, curSet, async () => {}, probeOnce) };
+}
+
+// Just before a revert: has a newer head already fixed it? -> the newest head whose probe passes the set, or null.
+// A head that still fails the set (the culprit is on it too) or has no verdict does not stop the revert.
+export async function newerFixes({ head, set = [], newerThan, probe }) {
+  const n = await newerThan(head);
+  if (!n || n === head) return null;
+  const p = await probe(n, set);
+  return p.verdict === "ok" ? n : null;
 }
 
 // May the guard revert this merge? Never a revert, never a merge from before the guard started, never one with
@@ -237,23 +324,74 @@ export function revertRefusal(c, state, { step, needsSkip: skip = false, codeDri
 const SHARED_FILE = /^(docs\/features(\/|\.md)|docs\/debug-log-triage|tools\/validation\/record-shapes)|\/Language\/|enforce-lint/;
 // c: the culprit merge; state.reverted: [{ pr, sha }]; landed(pr): that PR's revert is on main; isAfter(revertedSha,
 // cSha): c descends from the reverted merge; filesOf(sha): the files one merge changed. -> { pr, revertPr, files } | null
-export function explainedByEarlierRevert(c, state, { landed, isAfter, filesOf }) {
+//
+// A test-only follow-up needs no shared file (2026-11-27 revert audit, class D, #3017): it fixes the TEST for the data
+// the reverted PR added, so it touches the test file and not the data, and the file rule above never matched it. It
+// fails against the reverted data by construction. When `range` (the shas of the bisect's merges since the last green
+// head) is given, a test-only c that follows a landed revert of a PR inside that range is explained too.
+// range: Set of shas | null.
+export function explainedByEarlierRevert(c, state, { landed, isAfter, filesOf, range = null }) {
   const pr = prOfMerge(c?.subject);
   if (!pr || !c?.sha) return null;
   let mine = null;
+  let mineAll = null;
   for (const r of state?.reverted ?? []) {
     if (!r?.sha || !r.pr || r.pr === pr || r.sha === c.sha) continue;
     if (!landed(r.pr) || !isAfter(r.sha, c.sha)) continue;
-    mine ??= (filesOf(c.sha) ?? []).filter((f) => !SHARED_FILE.test(f));
+    mineAll ??= filesOf(c.sha) ?? [];
+    mine ??= mineAll.filter((f) => !SHARED_FILE.test(f));
     const theirs = new Set((filesOf(r.sha) ?? []).filter((f) => !SHARED_FILE.test(f)));
     const files = mine.filter((f) => theirs.has(f));
     if (files.length) return { pr: r.pr, revertPr: r.revertPr ?? null, files: files.slice(0, 3) };
+    if (range && range.has(r.sha) && isTestOnly(mineAll)) return { pr: r.pr, revertPr: r.revertPr ?? null, files: [], testOnly: true };
   }
   return null;
 }
 
 export function earlierRefusal(pr, earlier) {
-  return `#${pr} changes the same files as #${earlier.pr}, which the guard already reverted${earlier.revertPr ? ` (${earlier.revertPr})` : ""} and whose revert is on main: this red is explained by that revert, so #${pr} is not reverted. It ships together with the re-land of #${earlier.pr}`;
+  const how = earlier.testOnly ? `is a test-only change that follows #${earlier.pr}` : `changes the same files as #${earlier.pr}`;
+  return `#${pr} ${how}, which the guard already reverted${earlier.revertPr ? ` (${earlier.revertPr})` : ""} and whose revert is on main: this red is explained by that revert, so #${pr} is not reverted. It ships together with the re-land of #${earlier.pr}`;
+}
+
+// ---- Test-only follow-ups (2026-11-27 revert audit, class D). A test-only merge directly after a merge is the fix for the
+// test that merge broke (#3008 data, #3017 its test). Bisecting them one by one probes the state between them, where the
+// test fails, and blames the data PR (and, once that is reverted, the fix). The unit of the bisect is the merge plus the
+// test-only merges that follow it, probed at the LAST of them: when the fix repairs the test the unit is green and nothing
+// is blamed. A red unit blames its first merge (the follow-up is test-only and is not reverted with it).
+export const TEST_FILE = /(^|\/)Tests\/[^/]+\.c$|^tools\/validation\/[^/]*selftest[^/]*\.mjs$|^tools\/test\/[^/]+$/;
+// files: one merge's changed files (git diff --name-only M^1 M). Append-only shared files do not count.
+export function isTestOnly(files) {
+  const f = (files ?? []).filter((x) => x && !SHARED_FILE.test(x));
+  return f.length > 0 && f.every((x) => TEST_FILE.test(x));
+}
+
+// list: candidates, oldest first. testOnly(c) -> true when that merge changed only tests. -> units, oldest first:
+// { ...firstMerge, followers: [merges], probeSha }. A revert merge or a test-only merge with nothing before it starts a unit.
+export function groupFollowUps(list, testOnly) {
+  const units = [];
+  for (const c of list) {
+    const prev = units[units.length - 1];
+    if (prev && !isRevert(prev.subject, prev.branch) && !isRevert(c.subject, c.branch) && testOnly(c) && !testOnly(prev)) {
+      prev.followers.push(c);
+      prev.probeSha = c.sha;
+      continue;
+    }
+    units.push({ ...c, followers: [], probeSha: c.sha });
+  }
+  return units;
+}
+
+// ---- Several merges red, and the cause is the machine (2026-11-27 revert audit, class D, #2369: `build` was red for six
+// merges in a row and the bisect reverted the oldest, a layer-only PR). A `build` that is red at a compiled-ok head
+// (stage 1 compiled it) can only be blamed on a merge by the compiler's own words. When the range holds several merges,
+// every run (first, recheck, each probe) was red, and none of them printed a compile error or a named failure, the
+// build failed before it compiled or tested anything: that is infra, nothing is reverted and the lead is told.
+// tested: bisect's [{ sha, failed }]; texts: the transcripts of every run; n: merges in the range. -> reason | null
+export function infraRun({ step, n, tested = [], texts = [] }) {
+  if (step !== "build" || n < 2) return null;
+  if (!tested.every((t) => t.failed)) return null;
+  if (!texts.length || texts.some((t) => REAL_FAILURE.test(String(t ?? "")))) return null;
+  return `${n} merges since the last green head, every build run red (${tested.length + 2} runs) and none printed a compile error or a failing test: the build failed before it compiled anything, so no merge is to blame`;
 }
 
 export function revertTitle(pr, what) {
@@ -270,7 +408,7 @@ export function issuesOf(body) {
 // falsely reverted #2881 (#2884) and #2887 (#2899) on `FAIL lock 'build' is held`. The worker records the blob ids of
 // the code it loaded, compares them with origin/main every tick, never reverts while they differ, and restarts itself
 // on the current code once the main checkout fast-forwards.
-export const GUARD_CODE = ["tools/main-guard.mjs", "tools/lib/main-guard.mjs", "tools/lib/guard-pin.mjs"];
+export const GUARD_CODE = ["tools/main-guard.mjs", "tools/lib/main-guard.mjs", "tools/lib/guard-pin.mjs", "tools/lib/stale-git-lock.mjs"];
 
 // Blob ids from `git ls-tree <ref> -- <paths>` output -> { path: id }.
 export function parseLsTree(text) {
@@ -491,15 +629,25 @@ export function branchOfMerge(subject) {
 }
 export const MAINTAINER_BRANCH = /^(ws\/)?town-maintainer-[\w-]+$/;
 
+// A merge that changes more files than this is a feature PR, not a one-line break. The guard attaches the count to the
+// culprit (`c.files`, git diff --name-only <merge>^1 <merge>, append-only shared files left out: SHARED_FILE).
+export const LARGE_PR_FILES = 20;
+export const isLargePr = (c) => Number.isFinite(Number(c?.files)) && Number(c.files) > LARGE_PR_FILES;
+export const countFiles = (files) => (files ?? []).filter((f) => f && !SHARED_FILE.test(f)).length;
+
 // Never revert over town layout (#1872: town findings warn on every branch; a placement audit red is a fix card,
 // not a revert) and never auto-revert the maintainer's town edits for anything but a compile break.
 // Returns the reason when the guard must open a fix card instead, or null.
 export function fixCardInstead(c, step, { needsSkip: skip = false } = {}) {
   if (!c || step === "compile") return null;
   if (skip && step === "pre-move e2e") return "the plain e2e passes at this head: the pre-move failure is a pass-2 check for data the ref build cannot write, a missing LF_E2E.RequiresPayload guard (#2812); fixed forward, never reverted";
+  if (step === "island placement audit") return "a new island placement finding turns the head red and opens a fix card; fixed forward, never reverted (#3888)";
   if (step === "placement audit" || step === "grid placement audit") return "a placement audit finding is fixed forward, never reverted (town layout warns, #1872)";
   const br = c.branch || branchOfMerge(c.subject);
   if (MAINTAINER_BRANCH.test(br)) return `#${prOfMerge(c.subject)} is the maintainer's town edit (${br}); only a compile break reverts it`;
+  // A big merge is not reverted for a test or audit failure (2026-11-22: a feature PR was reverted for stale test
+  // expectations). The compile break and the stage-0 data-safety checks (step "validate", HARD_CHECKS) keep reverting.
+  if (step !== "validate" && isLargePr(c)) return `#${prOfMerge(c.subject)} is a large merge (${c.files} files, over ${LARGE_PR_FILES}): a feature-sized PR gets a fix card, never a revert, unless the compile breaks`;
   return null;
 }
 
@@ -530,6 +678,12 @@ export const REGEN_AFTER_REVERT = [
 // one, so "down" is three missed renewals (15 min), not the 30 min after which `start` may take the lease over.
 export const GUARD_DOWN_MS = 15 * 60 * 1000;
 export const GUARD_WEDGED_MS = 45 * 60 * 1000; // a live pid with a lease this old is hung, not slow
+// Local progress (2026-11-22): the lease alone cannot tell a hung worker from one whose lease writes fail (GitHub caps a
+// context at 1000 statuses per commit; the lease sat 65 h old under a live, working worker and `hung?` fired every 5 min).
+// The worker writes `beatAt` (its event loop runs) and `activityAt` (the newest write of the step it waits on, or now
+// when it only watches) to its state file every minute; the watchdog reads them.
+export const BEAT_STALE_MS = 10 * 60 * 1000; // no heartbeat for this long: the worker's event loop is stuck
+export const ACTIVITY_STALE_MS = 100 * 60 * 1000; // a running step silent this long (its budget is 90 min): no progress
 export const RESTART_CAP = 3; // restarts per RESTART_WINDOW_MS before the watchdog stops and only alerts
 export const RESTART_WINDOW_MS = 60 * 60 * 1000;
 
@@ -548,9 +702,11 @@ export function guardHealth(lease, { now = Date.now(), downMs = GUARD_DOWN_MS } 
 // The loud line for `lead` and `wt new`, null when the guard is fine or unknown. behind = commits between the pinned
 // compiled-ok head and origin/main (null when not known).
 // alive = this machine's worker pid: a live pid with a lease that is late but not hung is a busy guard, not a dead one.
-export function guardAlert(lease, { now = Date.now(), behind = null, downMs = GUARD_DOWN_MS, alive = null } = {}) {
+export function guardAlert(lease, { now = Date.now(), behind = null, downMs = GUARD_DOWN_MS, alive = null, local = null } = {}) {
   const h = guardHealth(lease, { now, downMs });
   if (alive && h.state === "down" && h.minutes * 60000 <= GUARD_WEDGED_MS) return null;
+  // A live, progressing worker with a stale lease is the watchdog's to renew (watchDecision "renew"), not a dead guard.
+  if (alive && h.state === "down" && workerProgress(local, now).state === "progressing") return null;
   const gap = behind === null || behind === undefined ? "" : `; you are ${behind} commit(s) behind main`;
   if (h.state === "down") return `main-guard down for ${h.minutes} min (last lease renewal on ${h.host}${gap}); \`tools\\cli main-guard start\`, or wait for the watchdog`;
   if (h.state === "stopped") return `main-guard stopped ${h.minutes} min ago${gap}; \`tools\\cli main-guard start\``;
@@ -558,13 +714,31 @@ export function guardAlert(lease, { now = Date.now(), behind = null, downMs = GU
   return null;
 }
 
+// Pure: is the live worker working? local = { beatAt, activityAt } from the worker's state file (ISO strings).
+// -> { state: "progressing" | "hung" | "unknown", why }. unknown: a worker from before the heartbeat existed.
+export function workerProgress(local, now = Date.now()) {
+  const beat = Date.parse(local?.beatAt ?? "");
+  if (!Number.isFinite(beat)) return { state: "unknown", why: "no heartbeat recorded (worker started before it existed)" };
+  const min = (t) => Math.max(0, Math.round((now - t) / 60000));
+  if (now - beat > BEAT_STALE_MS) return { state: "hung", why: `no heartbeat for ${min(beat)} min` };
+  const act = Date.parse(local?.activityAt ?? "");
+  if (Number.isFinite(act) && now - act > ACTIVITY_STALE_MS) return { state: "hung", why: `its running step wrote nothing for ${min(act)} min` };
+  return { state: "progressing", why: `heartbeat ${min(beat)} min ago${Number.isFinite(act) ? `, last step output ${min(act)} min ago` : ""}` };
+}
+
 // Pure: what one watchdog tick does. alive = pid of this machine's worker or null; restarts = ISO times of the
 // watchdog's recent restarts. -> { action: "none" | "restart" | "alert", why }.
-export function watchDecision({ off = false, alive = null, lease, host, now = Date.now(), restarts = [], downMs = GUARD_DOWN_MS, wedgedMs = GUARD_WEDGED_MS } = {}) {
+export function watchDecision({ off = false, alive = null, lease, host, now = Date.now(), restarts = [], downMs = GUARD_DOWN_MS, wedgedMs = GUARD_WEDGED_MS, local = null } = {}) {
   if (off) return { action: "none", why: "LF_MAIN_GUARD=0" };
   const h = guardHealth(lease, { now, downMs });
   if (alive) {
-    const stale = sameLeaseHost(lease?.host, host) && lease?.state === "held" && h.minutes * 60000 > wedgedMs;
+    const ours = sameLeaseHost(lease?.host, host) && lease?.state === "held";
+    const p = workerProgress(local, now);
+    // A working worker whose lease went stale (its own renewals failed): the watchdog renews it, so no other machine
+    // takes the guard over and `lead` does not shout. Only a worker that makes no progress is reported as hung.
+    if (ours && h.state === "down" && p.state === "progressing") return { action: "renew", why: `worker pid ${alive} is alive and progressing (${p.why}) but its lease is ${h.minutes} min old; renewing it` };
+    if (ours && h.state === "down" && p.state === "hung") return { action: "alert", why: `worker pid ${alive} is alive but makes no progress (${p.why}); lease ${h.minutes} min old (hung); not restarted` };
+    const stale = ours && h.minutes * 60000 > wedgedMs;
     return stale ? { action: "alert", why: `worker pid ${alive} is alive but its lease is ${h.minutes} min old (hung?); not restarted` } : { action: "none", why: `worker pid ${alive} alive` };
   }
   if (h.state === "live" && !sameLeaseHost(lease.host, host)) return { action: "none", why: `${lease.host} runs the guard` };
@@ -574,4 +748,71 @@ export function watchDecision({ off = false, alive = null, lease, host, now = Da
   // Our own pid is dead: ground truth, no need to wait for the lease to age. Another machine's lease must be overdue.
   if (h.state === "live" || h.state === "down") return { action: "restart", why: `worker dead (lease ${h.state}, ${h.minutes} min since renewal on ${h.host})` };
   return { action: "restart", why: h.state === "none" ? "no guard has ever held the lease" : "worker dead (lease unreadable, gh failed)" };
+}
+
+// ---- The stall watchdog (2026-11-27). On 2026-11-26 the worker sat 37 min on a stage-0 `validate --all` that wrote
+// nothing while origin/main moved 4 merges ahead ("main 527184fd: unchecked"); the heartbeat stayed fresh because the
+// worker's event loop and the silent step both looked alive, and only a stop/start moved it. Stage 0 now runs in the
+// background in its own worktree with its own budget (VALIDATE_BUDGET_MS), so the loop always reaches the compile, and
+// these rules notice when a head stays unchecked anyway: a fetch that keeps failing, a loop that stopped ticking, a
+// compile that never starts.
+export const STALL_MS = 30 * 60 * 1000; // origin/main unchecked this long with no compile started: stalled
+export const VALIDATE_BUDGET_MS = 30 * 60 * 1000; // a stage-0 validate past this is killed (no verdict, retried)
+export const LOOP_WEDGED_MS = 30 * 60 * 1000; // a worker loop that has not ticked this long is wedged
+export const STALL_RESTART_GAP_MS = 2 * 60 * 60 * 1000; // the worker restarts its own loop at most this often
+
+export function stallMsFrom(env = process.env) {
+  const m = Number(env.LF_MAIN_GUARD_STALL_MIN);
+  return Number.isFinite(m) && m > 0 ? m * 60000 : STALL_MS;
+}
+
+// A head is checked once stage 1 reached a verdict on it (compiled-ok or red); stage 2 follows on its own clock.
+export const headChecked = (state, head) => !!head && (head === state?.lastCompiled || head === state?.lastCompileRed);
+
+// Pure: the state patch that tracks since when origin/main has been unchecked (null when nothing changes). A burst of
+// merges keeps the first time: a guard that never catches up is as stalled as one that never starts.
+export function noteHead(state, head, now) {
+  if (!head) return null;
+  if (headChecked(state, head)) return state?.uncheckedSince ? { uncheckedSince: null, uncheckedHead: null } : null;
+  if (state?.uncheckedSince) return state.uncheckedHead === head ? null : { uncheckedHead: head };
+  return { uncheckedSince: new Date(now).toISOString(), uncheckedHead: head };
+}
+
+// Pure: is the guard stalled at this origin/main head? since = state.uncheckedSince, else headAt (the head's commit
+// time, for a reader such as `status` that sees a head the worker never noted). -> { stalled, minutes, why }.
+export function stallCheck(state, head, { now = Date.now(), headAt = null, stallMs = STALL_MS } = {}) {
+  const st = state ?? {};
+  const min = (t) => Math.max(0, Math.round((now - t) / 60000));
+  const fetchOk = Date.parse(st.fetchOkAt ?? "");
+  if (st.fetchErr && Number.isFinite(fetchOk) && now - fetchOk > stallMs) return { stalled: true, minutes: min(fetchOk), why: `git fetch has failed for ${min(fetchOk)} min (${String(st.fetchErr).slice(0, 120)}); origin/main is a stale ref` };
+  if (!head || headChecked(st, head)) return { stalled: false, minutes: 0, why: "main checked" };
+  let since = Date.parse(st.uncheckedSince ?? "");
+  if (!Number.isFinite(since)) since = Date.parse(headAt ?? "");
+  if (!Number.isFinite(since) || now - since <= stallMs) return { stalled: false, minutes: Number.isFinite(since) ? min(since) : 0, why: "within the stall window" };
+  const compileAt = Date.parse(st.lastCompileAt ?? "");
+  if (Number.isFinite(compileAt) && now - compileAt <= stallMs) return { stalled: false, minutes: min(since), why: `compiling (last compile started ${min(compileAt)} min ago)` };
+  const tick = Date.parse(st.tickAt ?? "");
+  const loop = Number.isFinite(tick) ? `loop ticked ${min(tick)} min ago` : "loop tick never recorded";
+  const v = st.validating ? `, validating ${String(st.validating.head ?? "").slice(0, 8)} since ${min(Date.parse(st.validating.at))} min` : "";
+  return { stalled: true, minutes: min(since), why: `origin/main ${head.slice(0, 8)} unchecked for ${min(since)} min and no compile started for ${Number.isFinite(compileAt) ? `${min(compileAt)} min` : "ever"} (${loop}${v})` };
+}
+
+// Pure: what the worker's own tick does about a stall. busy = { compiling, stage2 }. -> "none" | "kick" | "restart".
+// kick: log it loudly, fetch again, drop the batching clocks so stage 0 and 1 start this tick. restart: the loop breaks
+// and starts again (as for new guard code), at most once per STALL_RESTART_GAP_MS and never under a running stage 2.
+export function stallAction(stall, { now = Date.now(), stallMs = STALL_MS, stage2 = false, lastRestartAt = null } = {}) {
+  if (!stall?.stalled) return "none";
+  const last = Date.parse(lastRestartAt ?? "");
+  const mayRestart = !stage2 && (!Number.isFinite(last) || now - last > STALL_RESTART_GAP_MS);
+  return stall.minutes * 60000 > 2 * stallMs && mayRestart ? "restart" : "kick";
+}
+
+// Pure: the watchdog's (other process) view of a live worker whose loop stopped ticking while main is stalled: the
+// in-worker kick cannot run then, so the watchdog stops and starts it. Never under a running stage 2.
+export function stallRestart({ alive, state, stall, now = Date.now(), wedgedMs = LOOP_WEDGED_MS } = {}) {
+  if (!alive || !stall?.stalled) return null;
+  if (state?.running) return null;
+  const tick = Date.parse(state?.tickAt ?? "");
+  if (Number.isFinite(tick) && now - tick <= wedgedMs) return null;
+  return { action: "restart-stalled", why: `worker pid ${alive} is alive but main is stalled: ${stall.why}` };
 }

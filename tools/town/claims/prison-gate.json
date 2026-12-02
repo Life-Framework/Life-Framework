@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "prison",
+  "slot": "gate",
+  "building": "b10",
+  "kit": "prison-gate",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison_gate.layer",
+  "kinds": [
+    "prison"
+  ],
+  "rows": 35,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_prison_gate_Place"
+  },
+  "date": "2026-12-01"
+}

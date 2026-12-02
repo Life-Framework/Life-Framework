@@ -9,9 +9,16 @@
 //      takes well under half a second (measured, printed);
 //   5. `wt new` records the claim through recordClaim, and the lead's stray pass finds only untracked files in the
 //      guarded folders older than two minutes, leaves tracked edits alone (reports them), and moves with the relative path kept.
+//   6. (#3700) a Bash or PowerShell command that redirects, tees, edits in place (sed -i), Set-Content/Out-File/rm/cp-destination into the
+//      main checkout is denied from a worktree session (absolute, Git Bash and backslash paths, a cd into main, a relative path with the
+//      cwd in main); reads, a cp source, main tmp/, the worktree itself, /dev/null and the lead (no claim) are never denied.
+//   7. (2026-11-27) a shell git write (pull, merge, checkout, commit, stash, reset, branch -D, worktree remove ...) whose git dir
+//      is the main checkout is denied for every session, a fresh agent with no claim included, and points at `wt new`; reads,
+//      fetch, git in the worktree or another repo, and LF_ALLOW_MAIN_GIT=1 (environment or inline) are allowed.
 // inputs: tools/lib/main-write-guard.mjs, tools/hooks/main-write-guard.mjs, .claude/settings.json
+// red-proof: 2026-11-30, with 96 CPU hogs beside it the old absolute limit failed "a hook call stays fast (median 1959 ms, max 6232 ms)"; the relative claim (hook against a bare node start) passed under the same load.
 // red-proof: 2026-11-18, with decideWrite's claim lookup (liveClaim) returning null the "main-launched agent with a claim" check
-// failed; with the repo.linked branch removed the "cwd is a worktree" checks failed; with GUARDED emptied every deny check failed; restored.
+// failed; 2026-11-19, with the shell branch of decideWrite removed 14 shell checks failed; with the repo.linked branch removed the "cwd is a worktree" checks failed; with GUARDED emptied every deny check failed; 2026-11-27, with gitSubIsWrite's GIT_WRITE lookup returning false the 12 git-guard deny checks failed; with firstWord skipping no shell keyword the four loop and branch checks failed; restored.
 import { mkdirSync, writeFileSync, existsSync, readFileSync, utimesSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -80,7 +87,7 @@ writeFileSync(join(wtDir, ".git"), `gitdir: ${join(main, ".git", "worktrees", "L
 const hook = fileURLToPath(new URL("../hooks/main-write-guard.mjs", import.meta.url));
 const runHook = (payload, env = {}) => {
   const t = Date.now();
-  const r = spawnSync(process.execPath, [hook], { input: typeof payload === "string" ? payload : JSON.stringify(payload), encoding: "utf8", env: { ...process.env, LF_ALLOW_MAIN_WRITE: "", ...env } });
+  const r = spawnSync(process.execPath, [hook], { input: typeof payload === "string" ? payload : JSON.stringify(payload), encoding: "utf8", env: { ...process.env, LF_ALLOW_MAIN_WRITE: "", ...env }, timeout: 180000 }); // a real hang ends at 180 s and fails the deny/allow checks
   return { ms: Date.now() - t, code: r.status, out: r.stdout };
 };
 const blocked = runHook(w(inMain("addons/x.c")));
@@ -93,14 +100,128 @@ check(runHook("{not json").code === 0 && runHook("").out === "", "a malformed pa
 const times = [blocked.ms, allowed.ms, ...Array.from({ length: 5 }, () => runHook(w(inMain("addons/x.c"))).ms)];
 const avg = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
 // A node start costs ~100 ms idle. On a PC running ~20 agents one call can take seconds (max 2647 ms on 2026-11-18, which the
-// main guard blamed on an unrelated merge, #3283), so the claim is the median, with a loose cap that only a real hang breaks.
-const median = [...times].sort((a, b) => a - b)[Math.floor(times.length / 2)];
-check(median < 1500 && Math.max(...times) < 20000, `a hook call stays fast (median ${median} ms, max ${Math.max(...times)} ms)`);
+// main guard blamed on an unrelated merge, #3283; 41 s on 2026-11-23 on a frozen box), so the claim is the median alone: a real hang
+// is the 180 s spawn timeout above, which fails the deny and allow checks.
+// A wall-clock limit alone still flaked on 2026-11-30 (median 1538 ms, max 2225 ms on a loaded box, main guard): the box was
+// slow, not the hook. So the hook is also judged against a bare `node -e 0` started beside each call: under load both
+// slow down together (hook 134 ms vs bare 100 ms idle), and the claim fails only when the hook is slow compared to
+// node starting at all (a hang is the 180 s spawn timeout above).
+const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+const bare = Array.from({ length: times.length }, () => {
+  const t = Date.now();
+  spawnSync(process.execPath, ["-e", "0"], { windowsHide: true, timeout: 180000 });
+  return Date.now() - t;
+});
+const hookMedian = median(times);
+const bareMedian = median(bare);
+check(hookMedian < 1500 || hookMedian < bareMedian * 4 + 300, `a hook call stays fast (median ${hookMedian} ms against ${bareMedian} ms for a bare node start, max ${Math.max(...times)} ms)`);
 
 // settings.json wires the hook for the write tools
 const settings = JSON.parse(readFileSync(fileURLToPath(new URL("../../.claude/settings.json", import.meta.url)), "utf8"));
 const pre = settings.hooks?.PreToolUse?.[0];
 check(pre && /Write/.test(pre.matcher) && /Edit/.test(pre.matcher) && /NotebookEdit/.test(pre.matcher) && pre.hooks?.[0]?.command?.includes("tools/hooks/main-write-guard.mjs"), ".claude/settings.json runs the hook for Write, Edit and NotebookEdit");
+
+// 6. #3700: a shell write into main (Bash and PowerShell). Twice on 2026-11-19 a sed/script edit that the Write/Edit
+// hook cannot see blocked the main checkout's fast-forward.
+const sh = (tool, command, over = {}) => ({ tool_name: tool, tool_input: { command }, cwd: wtDir, session_id: "sess-a", ...over });
+const M = norm(main); // C:/.../agents/Life-Framework
+const gitBash = `/${M[0].toLowerCase()}${M.slice(2)}`; // /c/.../agents/Life-Framework
+const denied = [
+  ["Bash", `sed -i 's/a/b/' ${M}/docs/features/sites.md`, "sed -i on a main file (absolute path)"],
+  ["Bash", `sed -i 's/a/b/' ${gitBash}/tools/town/drops.mjs`, "sed -i on a Git Bash style main path"],
+  ["Bash", `echo hi > ${M}/tools/x.mjs`, "a > redirect into main"],
+  ["Bash", `echo hi >> "${M}/docs/x.md"`, "a >> redirect into main, quoted"],
+  ["Bash", `cat a | tee ${M}/addons/x.st`, "tee into main"],
+  ["Bash", `cd ${M} && sed -i 's/a/b/' tools/town/drops.mjs`, "cd into main then a relative sed -i"],
+  ["Bash", `cp ./x ${M}/addons/LifeFramework/x.c`, "cp with a main destination"],
+  ["Bash", `node -e 1; rm ${M}/docs/old.md`, "rm of a main file after another command"],
+  ["PowerShell", `Set-Content -Path ${M.replace(/\//g, "\\")}\\docs\\a.md -Value x`, "Set-Content on a main file (backslashes)"],
+  ["PowerShell", `"x" | Out-File ${M}/tools/a.txt`, "Out-File into main"],
+  ["PowerShell", `(Get-Content ${M}/docs/a.md) -replace 'a','b' | Set-Content ${M}/docs/a.md`, "a read-modify-write of a main file"],
+  ["PowerShell", `Add-Content ${M}/tools/a.txt "x"`, "Add-Content to main"],
+];
+for (const [tool, command, what] of denied) {
+  const d = decideWrite(sh(tool, command), { env: ev });
+  check(d.block === true && d.reason.includes(norm(wtDir)), `${tool}: ${what} is denied and names the worktree`);
+}
+// launched in main with a claim: a relative-path write with no cd lands in main
+check(decideWrite(sh("Bash", "sed -i 's/a/b/' tools/town/drops.mjs", { cwd: main }), { env: ev }).block === true, "cwd main + claim: a relative sed -i with no cd is denied");
+check(decideWrite(sh("Bash", `cd ${wtDir.replace(/\\/g, "/")} && sed -i 's/a/b/' tools/town/drops.mjs`, { cwd: main }), { env: ev }).block === false, "cwd main + claim: a cd into the worktree first is allowed");
+const allowedShell = [
+  ["Bash", `cat ${M}/docs/a.md`, "reading a main file"],
+  ["Bash", `grep -rn foo ${M}/tools`, "grep in main"],
+  ["Bash", `git -C ${M} status --short`, "git status in main"],
+  ["Bash", `cp ${M}/docs/a.md ${wtDir.replace(/\\/g, "/")}/docs/a.md`, "copying FROM main into the worktree"],
+  ["Bash", `sed -i 's/a/b/' ${wtDir.replace(/\\/g, "/")}/tools/x.mjs`, "sed -i in the worktree"],
+  ["Bash", `echo hi > ${M}/tmp/pr-body.md`, "a redirect into main tmp/"],
+  ["Bash", `echo hi > ${M}/lf.local.json`, "a redirect into main lf.local.json"],
+  ["Bash", `echo hi > /dev/null 2>&1`, "a redirect to /dev/null"],
+  ["Bash", `echo "a > ${M}/tools/x" | wc -l`, "a main path inside a quoted string with no write verb outside it"],
+  ["PowerShell", `Get-Content ${M}/docs/a.md | Select-Object -First 3`, "PowerShell reading main"],
+  ["PowerShell", `Set-Content -Path ${wtDir}/docs/a.md -Value x`, "Set-Content in the worktree"],
+  ["Bash", "git status", "an unrelated command"],
+];
+for (const [tool, command, what] of allowedShell) {
+  check(decideWrite(sh(tool, command), { env: ev }).block === false, `${tool}: ${what} is allowed`);
+}
+check(decideWrite(sh("Bash", `sed -i 's/a/b/' ${M}/docs/a.md`), { env: { LF_ALLOW_MAIN_WRITE: "1" } }).block === false, "LF_ALLOW_MAIN_WRITE=1 opens the gate for shell writes too");
+check(decideWrite(sh("Bash", `sed -i 's/a/b/' ${M}/docs/a.md`, { session_id: "sess-b", cwd: main }), { env: ev }).block === false, "the lead or maintainer (no claim, cwd main) shell-edits main freely");
+check(decideWrite({ tool_name: "Bash", tool_input: {}, cwd: wtDir }, { env: ev }).block === false && decideWrite({ tool_name: "Bash", tool_input: { command: 5 }, cwd: wtDir }, { env: ev }).block === false, "a Bash payload with no command string is allowed");
+const shellHook = runHook(sh("Bash", `sed -i 's/a/b/' ${M}/docs/a.md`));
+check(JSON.parse(shellHook.out || "{}")?.hookSpecificOutput?.permissionDecision === "deny", "the hook script denies a blocked shell write");
+check(runHook(sh("Bash", "git status")).out === "", "the hook script allows an unrelated shell command");
+check(/Bash/.test(pre.matcher) && /PowerShell/.test(pre.matcher), ".claude/settings.json runs the hook for Bash and PowerShell too");
+
+// 7. git writes in the main checkout are refused for every session, the agent that has not run `wt new` yet included
+// (three agents ran `git pull` there in the week of 2026-11-24).
+const WT = wtDir.replace(/\\/g, "/");
+const gitDenied = [
+  ["Bash", "git pull", { cwd: main, session_id: "fresh-agent" }, "a bare git pull with cwd main and no claim"],
+  ["Bash", "git pull --ff-only origin main", { cwd: main, session_id: "fresh-agent" }, "git pull --ff-only in main"],
+  ["PowerShell", `git -C ${M} pull`, {}, "git -C <main> pull from a worktree"],
+  ["Bash", `git -C ${gitBash} merge origin/main`, {}, "git -C with a Git Bash main path"],
+  ["Bash", `cd ${M} && git checkout -b ws/x`, {}, "cd into main then git checkout"],
+  ["Bash", "git stash", { cwd: main }, "git stash in main"],
+  ["Bash", "git reset --hard origin/main", { cwd: main }, "git reset in main"],
+  ["Bash", "git -c core.autocrlf=false commit -m x", { cwd: main }, "git commit with a -c option in main"],
+  ["Bash", "git branch -D ws/old", { cwd: main }, "git branch -D in main"],
+  ["Bash", "git worktree remove --force ../x", { cwd: main }, "git worktree remove in main"],
+  ["PowerShell", "git switch main; tools\\cli wt new x", { cwd: main }, "git switch before wt new"],
+  ["Bash", "for b in a; do git checkout $b; done", { cwd: main }, "git checkout behind a loop's do"],
+  ["Bash", "if true; then git pull; fi", { cwd: main }, "git pull behind then"],
+];
+for (const [tool, command, over, what] of gitDenied) {
+  const d = decideWrite(sh(tool, command, over), { env: ev });
+  check(d.block === true && /wt new/.test(d.reason) && /main checkout/.test(d.reason), `git guard: ${what} is denied and points at wt new`);
+}
+const gitAllowed = [
+  ["Bash", "git status", { cwd: main, session_id: "fresh-agent" }, "git status in main"],
+  ["Bash", "git log --oneline -5 origin/main", { cwd: main }, "git log in main"],
+  ["Bash", "git fetch origin --prune", { cwd: main }, "git fetch in main (touches no working tree)"],
+  ["Bash", "git diff --stat HEAD~1", { cwd: main }, "git diff in main"],
+  ["Bash", "git branch --list 'ws/*'", { cwd: main }, "git branch --list in main"],
+  ["Bash", "git branch", { cwd: main }, "a bare git branch in main"],
+  ["Bash", "git stash list", { cwd: main }, "git stash list in main"],
+  ["Bash", "git worktree list", { cwd: main }, "git worktree list in main"],
+  ["Bash", "git pull", {}, "git pull with cwd the worktree"],
+  ["Bash", `git -C ${WT} commit -m x`, { cwd: main }, "git -C <worktree> commit from main"],
+  ["Bash", `cd ${WT} && git merge origin/main`, { cwd: main }, "a cd into the worktree, then git merge"],
+  ["Bash", "LF_ALLOW_MAIN_GIT=1 git pull --ff-only", { cwd: main }, "an inline LF_ALLOW_MAIN_GIT=1"],
+  ["PowerShell", "$env:LF_ALLOW_MAIN_GIT=1; git pull", { cwd: main }, "a PowerShell $env:LF_ALLOW_MAIN_GIT=1"],
+  ["Bash", "echo 'git pull'", { cwd: main }, "git pull inside a quoted string"],
+  // 2026-11-27: the hook refused this very loop (the segment read "do cd ...", so the cd into each worktree was missed).
+  ["Bash", `for n in 5 6; do cd ${WT} && git merge -q --no-edit origin/main; done`, { cwd: main }, "a for loop that cds into a worktree before git merge"],
+  ["Bash", `if cd ${WT}; then git commit -m x; fi`, { cwd: main }, "if cd <worktree>; then git commit"],
+  ["Bash", `for n in 5 6; do cd /x/wt-$n && git merge origin/main; done`, { cwd: main }, "a cd to a variable path makes the git dir unknown (allowed, not guessed)"],
+];
+for (const [tool, command, over, what] of gitAllowed) {
+  check(decideWrite(sh(tool, command, over), { env: ev }).block === false, `git guard: ${what} is allowed`);
+}
+check(decideWrite(sh("Bash", "git pull", { cwd: main }), { env: { LF_ALLOW_MAIN_GIT: "1" } }).block === false, "git guard: LF_ALLOW_MAIN_GIT=1 in the environment opens it");
+const otherRepo = join(base, "elsewhere");
+mkdirSync(join(otherRepo, ".git"), { recursive: true });
+check(decideWrite(sh("Bash", `git -C ${otherRepo.replace(/\\/g, "/")} pull`, { cwd: main }), { env: ev }).block === false, "git guard: another repository is not this guard's business");
+check(JSON.parse(runHook(sh("Bash", "git pull", { cwd: main, session_id: "fresh-agent" })).out || "{}")?.hookSpecificOutput?.permissionDecision === "deny", "git guard: the hook script denies git pull in main");
 
 // 5. the lead's stray pass
 const st = parseStatus(["?? addons/LifeFramework/Scripts/Game/Tests/LF_Test_Stray.c", "?? addons/LifeFramework/new.st", " M tools/cli.mjs", "?? tmp/x.md", "?? lf.local.json.bak", "M  docs/a.md", ""].join("\0"));

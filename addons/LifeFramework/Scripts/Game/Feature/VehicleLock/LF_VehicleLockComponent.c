@@ -34,11 +34,17 @@ class LF_VehicleLockComponent : SCR_BaseLockComponent
 	[Attribute("", desc: "Editor binding: vehicle identifier this lock accepts. Leave empty to auto-generate at spawn.")]
 	protected string m_sDebugIdentifier;
 
+	[Attribute("0", desc: "A service car of this prefab is a medic service car (#4432): it opens for a medic on duty instead of an officer on duty. Off: police.")]
+	protected bool m_bMedicService;
+
 	[Attribute("0", desc: "The engine needs a matching key (or a hotwire, #412) to start. Off keeps the vanilla free start.")]
 	protected bool m_bIgnitionLocked;
 
 	[Attribute("0", desc: "Lock the vehicle when the world starts (a placed car, like LF_LockComponent.m_bDebugLocked on a door).")]
 	protected bool m_bDebugLocked;
+
+	[Attribute("0", desc: "A placed job car (the taxi rank's cab): a job started beside it hands it to that job's driver (HandNearestJobVehicle). Off: no job hands it out.")]
+	protected bool m_bJobCar;
 
 	[RplProp()]
 	protected bool m_bELIsLocked;
@@ -60,12 +66,23 @@ class LF_VehicleLockComponent : SCR_BaseLockComponent
 	[RplProp()]
 	protected string m_sKeyId;
 
+	//! A service vehicle (#3875): a police car standing outside the station. No civilian lockpick, hotwire, key,
+	//! chop shop or garage touches it. Server-written by the parked-car marker that put it out; never saved.
+	[RplProp()]
+	protected bool m_bServiceVehicle;
+
 	//! The owner's record key (#3366). LF_VehicleOwnership's tables exist on the server only, so this
 	//! is what a client reads to offer the owner's own car its "Store in garage" row. Server-written
 	//! when the car is bought or comes out of the garage; empty on a car nobody owns. Display gate
 	//! only: the server still checks LF_VehicleOwnership before it stores anything.
 	[RplProp()]
 	protected string m_sOwnerUid;
+
+	//! A job vehicle (no free cars): the player id of the one driver the job gave it to (the garbage round's truck, the
+	//! depot tanker after a load is bought); -1 none. While set, only that player gets in, whatever the locked
+	//! flag says. Server-written by the job; session state like the job itself, never saved.
+	[RplProp()]
+	protected int m_iJobDriverPlayerId = -1;
 
 	//------------------------------------------------------------------------------------------------
 	//! A key matches when both identifiers are non-empty and equal. Two empty identifiers must not
@@ -117,11 +134,132 @@ class LF_VehicleLockComponent : SCR_BaseLockComponent
 	//! \return True when the vehicle is locked.
 	override bool IsLocked(IEntity user, BaseCompartmentSlot compartmentSlot)
 	{
-		// VehicleLock off (#1076): a locked flag still saved on the vehicle does not shut the doors.
-		if (m_bELIsLocked && LF_Systems.IsEnabled("VehicleLock"))
+		// No slot named: the strict answer, as for the driver's seat.
+		bool pilot = !compartmentSlot || PilotCompartmentSlot.Cast(compartmentSlot) != null;
+		if (!MayEnter(user, pilot))
 			return true;
 
 		return super.IsLocked(user, compartmentSlot);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The one entry rule ("no free cars"), pure. A service car opens for an officer on duty only, locked or not.
+	//! A job vehicle's wheel is its job driver's only, locked or not; its other seats (a taxi fare, a mate on the
+	//! round) follow the locked flag like any car. Any other car opens when it is unlocked.
+	//! \param systemOn LF_Systems "VehicleLock" is on; off (#1076) a saved locked flag shuts no door.
+	//! \param jobDriverId The job vehicle's driver player id; -1 when the car is no job vehicle.
+	//! \param userPlayerId The asking character's player id; 0 or -1 for no player.
+	//! \param pilot The seat asked for is the driver's.
+	static bool EntryRule(bool systemOn, bool locked, bool service, bool onDutyPolice, int jobDriverId, int userPlayerId, bool pilot)
+	{
+		if (!systemOn)
+			return true;
+
+		if (service)
+			return onDutyPolice;
+
+		if (jobDriverId > 0 && pilot)
+			return userPlayerId == jobDriverId;
+
+		return !locked;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True when `user` may get into this vehicle now. Reads replicated state only, so the client's
+	//! get-in offer and the server's entry guard (LF_VehicleEntryGuard) agree.
+	//! \param pilot The seat asked for is the driver's.
+	bool MayEnter(IEntity user, bool pilot = true)
+	{
+		return EntryRule(LF_Systems.IsEnabled("VehicleLock"), m_bELIsLocked, m_bServiceVehicle, IsServiceDriver(user), m_iJobDriverPlayerId, LF_PlayerInteraction.PlayerIdOf(user), pilot);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True for a placed job car (m_bJobCar): only a job hands it out.
+	bool IsJobCar()
+	{
+		return m_bJobCar;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The job driver's player id; -1 when this is no job vehicle.
+	int GetJobDriverPlayerId()
+	{
+		return m_iJobDriverPlayerId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True when a job driver is set and that player is still on the server.
+	bool IsHeldByOnlinePlayer()
+	{
+		if (m_iJobDriverPlayerId <= 0 || !GetGame() || !GetGame().GetPlayerManager())
+			return false;
+
+		return GetGame().GetPlayerManager().GetPlayerControlledEntity(m_iJobDriverPlayerId) != null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: hands the nearest locked job car within `radius` of `point` (the taxi rank's cab) to `driver`.
+	//! A car whose holder stands within `radius` of it is skipped. \return The car's lock, or null (logged) when none is free.
+	static LF_VehicleLockComponent HandNearestJobVehicle(IEntity point, float radius, IEntity driver)
+	{
+		if (!Replication.IsServer() || !point || !driver)
+			return null;
+
+		int playerId = LF_PlayerInteraction.PlayerIdOf(driver);
+		LF_VehicleLockComponent best;
+		float bestDistance = radius;
+		array<IEntity> vehicles = LF_Utils.GetNearbyVehicles(point.GetOrigin(), radius);
+		foreach (IEntity vehicle : vehicles)
+		{
+			LF_VehicleLockComponent candidate = LF_Component<LF_VehicleLockComponent>.Find(vehicle);
+			if (!candidate || !candidate.IsJobCar())
+				continue;
+
+			// A cab whose holder is still beside it (or in it) is theirs; one left at the rank goes to the next driver.
+			int holder = candidate.GetJobDriverPlayerId();
+			if (holder > 0 && holder != playerId && candidate.IsHeldByOnlinePlayer())
+			{
+				IEntity holderBody = GetGame().GetPlayerManager().GetPlayerControlledEntity(holder);
+				if (vector.Distance(holderBody.GetOrigin(), vehicle.GetOrigin()) <= radius)
+					continue;
+			}
+
+			float distance = vector.Distance(point.GetOrigin(), vehicle.GetOrigin());
+			if (distance <= bestDistance)
+			{
+				bestDistance = distance;
+				best = candidate;
+			}
+		}
+
+		if (!best)
+		{
+			LF_Debug.Warn("VehicleLock", string.Format("no free job car within %1 m of %2 for player %3", radius, point.GetOrigin(), playerId));
+			return null;
+		}
+
+		best.SetJobDriver(playerId);
+		return best;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: gives the vehicle to one job driver (only they take the wheel; the doors unlock so riders board),
+	//! or -1 to end that: the car locks again.
+	void SetJobDriver(int playerId)
+	{
+		if (!Replication.IsServer())
+			return;
+
+		if (playerId <= 0)
+			playerId = -1;
+
+		if (m_iJobDriverPlayerId == playerId)
+			return;
+
+		m_iJobDriverPlayerId = playerId;
+		SetLocked(playerId < 0);
+		Replication.BumpMe();
+		LF_Debug.Info("VehicleLock", string.Format("job driver of %1 -> player %2", m_sVehicleIdentifier, playerId));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -161,6 +299,41 @@ class LF_VehicleLockComponent : SCR_BaseLockComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return True for a service vehicle (a police car on a marker): civilians cannot pick, wire, key, chop or store it.
+	bool IsServiceVehicle()
+	{
+		return m_bServiceVehicle;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A service vehicle opens and starts for an officer on duty and for nobody else, key or not. Reads the
+	//! replicated account state, so the client's offer and the server's check agree.
+	//! \param user The character asking.
+	//! \return True when this is a service vehicle and user is on duty as police.
+	bool IsServiceDriver(IEntity user)
+	{
+		if (!m_bServiceVehicle || !user)
+			return false;
+
+		int state = LF_AccountReplication.GetState(user);
+		if (m_bMedicService)
+			return LF_MedicDuty.IsOnDutyState(state);
+
+		return LF_AccountStateBits.IsOnDutyPolice(state);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: marks or clears the service-vehicle flag.
+	void SetServiceVehicle(bool service)
+	{
+		if (!Replication.IsServer() || m_bServiceVehicle == service)
+			return;
+
+		m_bServiceVehicle = service;
+		Replication.BumpMe();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: the engine may start for this player without a key.
 	void SetHotwiredBy(int playerId)
 	{
@@ -188,7 +361,7 @@ class LF_VehicleLockComponent : SCR_BaseLockComponent
 	//! \return A localized reason when locked, else the base spawn-protection text.
 	override LocalizedString GetCannotPerformReason(IEntity user)
 	{
-		if (m_bELIsLocked)
+		if (!MayEnter(user, false))
 			return "#EL-VehicleLock_Reason";
 
 		return super.GetCannotPerformReason(user);
@@ -237,6 +410,20 @@ class LF_VehicleLockComponent : SCR_BaseLockComponent
 
 		if (!Replication.IsServer() || !user || !GetOwner())
 			return false;
+
+		// A police car is nobody's to lock or unlock with a key (#3875); an officer on duty opens it.
+		if (m_bServiceVehicle && !IsServiceDriver(user))
+		{
+			LF_Debug.Warn("VehicleLock", string.Format("toggle refused (%1): service vehicle, user not on duty as police", source));
+			return false;
+		}
+
+		// A company garbage truck waiting to be taken back is never lockable (#3325).
+		if (LF_GarbageRound.IsPendingRemoval(GetOwner()))
+		{
+			LF_Debug.Warn("VehicleLock", string.Format("toggle refused (%1): company truck waiting to be taken back", source));
+			return false;
+		}
 
 		float distance = vector.Distance(user.GetOrigin(), GetOwner().GetOrigin());
 		if (!MayToggle(UserHasValidKey(user), distance))
@@ -410,6 +597,10 @@ class LF_VehicleLockComponent : SCR_BaseLockComponent
 	{
 		if (!user)
 			return false;
+
+		// A service vehicle takes no key: being on duty as police is the key (lock, U key, engine start).
+		if (m_bServiceVehicle)
+			return IsServiceDriver(user);
 
 		CharacterControllerComponent characterController = LF_Component<CharacterControllerComponent>.Find(user);
 		if (characterController && IsValidKey(characterController.GetAttachedGadgetAtLeftHandSlot()))

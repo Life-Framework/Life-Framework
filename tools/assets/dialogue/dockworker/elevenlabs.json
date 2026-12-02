@@ -1,0 +1,63 @@
+{
+  "id": "dockworker",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet": {
+      "hash": "7e76eeb5d294b7c1",
+      "date": "2026-11-22",
+      "voice_id": "BOoKlbsve2J6x9UnqHOS",
+      "voice_name": "Delgado Stephane",
+      "model": "eleven_multilingual_v2",
+      "text": "Mind your feet, the crane swings wide. You want something, or are you just watching us sweat?",
+      "chars": 93,
+      "chars_total": 37,
+      "request_id": "74GMAnPufmFWCUlGv2Xl",
+      "seconds": 5.88,
+      "mouth": "7798968933357732321472568789566356889976899989869741000037899935984797368416998678746854156943556655664396112311111000"
+    },
+    "about_cargo": {
+      "hash": "9f4de8052f938608",
+      "date": "2026-11-22",
+      "voice_id": "BOoKlbsve2J6x9UnqHOS",
+      "voice_name": "Delgado Stephane",
+      "model": "eleven_multilingual_v2",
+      "text": "Flour, diesel, machine parts. What is in the other crates is the harbor master's business, and he does not share.",
+      "chars": 113,
+      "chars_total": 91,
+      "request_id": "k9XRyg5qOYi9YP3EYTP6",
+      "seconds": 8.48,
+      "mouth": "33999888875211111111115879997769764111111111111799865999718976512695111111111100000589888789869998793579953567698489969977775368754787576555211278875985874254965411111000"
+    },
+    "about_work": {
+      "hash": "dd4c7f30404f3e14",
+      "date": "2026-11-22",
+      "voice_id": "BOoKlbsve2J6x9UnqHOS",
+      "voice_name": "Delgado Stephane",
+      "model": "eleven_multilingual_v2",
+      "text": "Ask the harbor master. He hires by the day when a boat comes in, and pays when the boat is empty.",
+      "chars": 97,
+      "chars_total": 78,
+      "request_id": "t8TUxtyy1wOh1Ccwdzs8",
+      "seconds": 6.03,
+      "mouth": "9993999975988986628741111111111114899896626996976997578776589716678877866211111111146515876456765459723655674157611111100"
+    },
+    "bye": {
+      "hash": "bd69153f1457db5b",
+      "date": "2026-11-22",
+      "voice_id": "BOoKlbsve2J6x9UnqHOS",
+      "voice_name": "Delgado Stephane",
+      "model": "eleven_multilingual_v2",
+      "text": "Off you go, then.",
+      "chars": 17,
+      "chars_total": 7,
+      "request_id": "Vy6DKU2VYoC8aenouVsR",
+      "seconds": 1.16,
+      "mouth": "996386498846555400000000"
+    }
+  },
+  "voice": {
+    "id": "BOoKlbsve2J6x9UnqHOS",
+    "name": "Delgado Stephane",
+    "source": "voice library"
+  }
+}

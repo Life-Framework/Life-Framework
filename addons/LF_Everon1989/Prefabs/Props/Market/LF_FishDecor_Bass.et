@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "704A7460F634610C"
+ components {
+ }
+ coords 0 0 0
+ {
+  GenericEntity Fish {
+   ID "D1A47B25C3E96F01"
+   components {
+    MeshObject "{81E2C05A94789ECE}" {
+     Object "{844FBF1EB8480E5C}Assets/Items/Fishing/FishBass/FishBass.xob"
+    }
+   }
+   coords 0 0.04 0
+   angles 0 0 90
+  }
+ }
+}

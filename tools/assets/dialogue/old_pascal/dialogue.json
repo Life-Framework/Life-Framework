@@ -1,0 +1,80 @@
+{
+  "id": "old_pascal",
+  "name": "OldPascal",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Dialogue_OldPascal_Name",
+  "voice": {
+    "id": "JC5CBXLZbkEMt52L9Raa",
+    "sex": "male",
+    "name": "Mark - Senior American male",
+    "public_owner_id": "5748ba2bb81b514c1ca7fff02aec7d4cfec14b59cfef591a93fc1d1344cf494f",
+    "why": "Old Pascal is an Everon local in his sixties who has outlived three sheriffs and says little. Mark is a calm senior American male voice from the library; stability 0.55 and speed 0.88 slow it to dry and unhurried, a long way from the shipment go-between (Cyril) that Pascal shared a voice with before he could speak in the world.",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.1,
+      "speed": 0.88
+    }
+  },
+  "budget_chars": 1400,
+  "hear_range_m": 6,
+  "start": "ready",
+  "nodes": [
+    {
+      "id": "ready",
+      "line": "ready"
+    }
+  ],
+  "lines": {
+    "none_inside": {
+      "text": "Nobody of yours is in the cell. Nothing for me to dig out.",
+      "for_key": "#LF-PrisonBreak_NoneInside", "key_pin": "3ef3af8b"
+    },
+    "sentence_short": {
+      "text": "Your man walks out soon anyway. Not worth the noise.",
+      "for_key": "#LF-PrisonBreak_SentenceShort", "key_pin": "7ec421b3"
+    },
+    "officers": {
+      "text": "I need two badges on duty, no fewer. Otherwise there is no game.",
+      "for_key": "#LF-PrisonBreak_NeedOfficers", "key_pin": "fb1ca1f7"
+    },
+    "cooldown": {
+      "text": "Too hot. Give it a while.",
+      "for_key": "#LF-PrisonBreak_Cooldown", "key_pin": "1a7391a8"
+    },
+    "big_job": {
+      "text": "Somebody else is working a big job tonight. Wait your turn.",
+      "for_key": "#LF-PrisonBreak_BigJob", "key_pin": "315c6d3e"
+    },
+    "not_member": {
+      "text": "I only deal with crews. Come back with one.",
+      "for_key": "#LF-PrisonBreak_NotMember", "key_pin": "92413c23"
+    },
+    "not_free": {
+      "text": "Not like this. Get yourself free first.",
+      "for_key": "#LF-PrisonBreak_NotFree", "key_pin": "0f8c045c"
+    },
+    "off": {
+      "text": "Not tonight. Nobody is doing that job.",
+      "for_key": "#LF-PrisonBreak_Off", "key_pin": "c808816b"
+    },
+    "running": {
+      "text": "It is already under way.",
+      "for_key": "#LF-PrisonBreak_Running", "key_pin": "aa2d711b"
+    },
+    "unavailable": {
+      "text": "Not now.",
+      "for_key": "#LF-PrisonBreak_Unavailable", "key_pin": "051c1c87"
+    },
+    "plan": {
+      "text": "You have a few minutes to get ready. When the door opens, move fast.",
+      "for_key": "#LF-PrisonBreak_Plan", "key_pin": "d0f4a45d"
+    },
+    "ready": {
+      "text": "Nothing is missing. Say the word and we start.",
+      "for_key": "#LF-PrisonBreak_Ready", "key_pin": "8d466e8a"
+    }
+  },
+  "replies": {}
+}

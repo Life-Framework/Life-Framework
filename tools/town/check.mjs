@@ -51,10 +51,12 @@ export const PLACE_RADIUS = 60;
 // system on; the component is what it runs: the jail's cell, the shop a counter sells from. A kind absent here needs nothing but its
 // marker (a clerk or teller is a resident the pack's timetable spawns at the marker). Keep the value a class name.
 export const BACKED_KINDS = { JailCell: "LF_JailCellComponent", StoreCounter: "LF_ShopComponent", ClothingCounter: "LF_ShopComponent", GunCounter: "LF_ShopComponent", CafeTable: "LF_ShopComponent" };
+// A placed vanilla street lamp (the timber yard's work lights): street lighting, outside the building budget.
+export const isStreetLamp = (node) => /\/Infrastructure\/Lamps\/LampStreet/.test(node?.ref ?? "");
 export const PLACE_LIMITS = { lights: 24, shadow: 12, entities: 1500 };
 // The market, chess and range slots (#3078): the trader's stall runs LF_TraderManagerComponent, the chess table LF_ChessTableComponent,
 // and a range lane is SCR_FiringRangeTarget, an entity class (BaseBuilding), not a component: `layerBacking` reads those heads too.
-Object.assign(BACKED_KINDS, { MarketTrader: "LF_TraderManagerComponent", ChessTable: "LF_ChessTableComponent", RangeLane: "SCR_FiringRangeTarget" });
+Object.assign(BACKED_KINDS, { MarketTrader: "LF_TraderManagerComponent", WholesaleCounter: "LF_TraderManagerComponent", ChessTable: "LF_ChessTableComponent", RangeLane: "SCR_FiringRangeTarget" });
 
 export const layerNameOf = (place, slot) => `Place_${place}_${slot}.layer`;
 export const claimNameOf = (place, slot) => `${place}-${slot}.json`;
@@ -327,7 +329,9 @@ export function checkPlace(data, opts = {}) {
       const markers = layerMarkers(row.layer);
       const have = new Set(markers.map((m) => m.kind));
       for (const kind of promised) if (!have.has(kind)) errors.push(`slot ${row.slot}: the layer registers no LF_PlaceComponent of kind ${kind}`);
-      for (const m of markers) if (promised.includes(m.kind) && m.id !== `${place}.${row.slot}`) errors.push(`slot ${row.slot}: ${m.kind} marker has id '${m.id}', expected '${place}.${row.slot}'`);
+      // A slot may carry extra circles of one kind (the hostel's second safe circle, #3350): `<place>.<slot>` or `<place>.<slot>-<suffix>`.
+      const slotId = `${place}.${row.slot}`;
+      for (const m of markers) if (promised.includes(m.kind) && m.id !== slotId && !m.id.startsWith(`${slotId}-`)) errors.push(`slot ${row.slot}: ${m.kind} marker has id '${m.id}', expected '${slotId}' or '${slotId}-<suffix>'`);
     }
     if (known) for (const kind of promised) if (!known.has(kind)) warnings.push(`slot ${row.slot}: kind ${kind} is in no system's m_aPlaces (LF_SystemCatalog.conf); the layer is right but nothing looks for it yet`);
   }
@@ -365,9 +369,15 @@ export function checkPlace(data, opts = {}) {
         errors.push(`slot ${row.slot}: claim size '${size}' is not small, medium or large`);
         continue;
       }
-      const t = countTree(parseEntities(row.layer), opts.resolve, seen);
+      // A vanilla street lamp standing in a yard is street lighting, not part of the building: the building budget does not count it
+      // (it is a spot, and the shadow limit of its row cannot be met by writing CastShadow on a vanilla prefab), the place limits do.
+      const nodes = parseEntities(row.layer);
+      const t = countTree(nodes.filter((n) => !isStreetLamp(n)), opts.resolve, seen);
+      const street = countTree(nodes.filter(isStreetLamp), opts.resolve, seen);
       const over = verdict(t, size);
-      perf.push({ slot: row.slot, size, centre: row.ground?.centre ?? null, entities: t.entities, lights: t.lights, shadow: t.shadow, unset: t.unset, point: t.point, over, unresolved: [...t.unresolved] });
+      // `lights` is what the limit counts: the fills (CastShadow 0) are listed beside it, they measured no cost.
+      const lit = (x) => x.lights - x.fill;
+      perf.push({ slot: row.slot, size, centre: row.ground?.centre ?? null, entities: t.entities + street.entities, lights: lit(t) + lit(street), fill: t.fill + street.fill, shadow: t.shadow + street.shadow, unset: t.unset, point: t.point, street: street.lights, over, unresolved: [...t.unresolved, ...street.unresolved] });
       for (const o of over) errors.push(`slot ${row.slot} (${size}): over the building budget: ${o}`);
       if (t.unresolved.size) warnings.push(`slot ${row.slot}: ${t.unresolved.size} prefab(s) could not be read, so their insides are not counted (e.g. ${[...t.unresolved][0]})`);
     }
@@ -398,14 +408,23 @@ export function placeOver(perf) {
 
 // Pure: only a `ws/town-draft-<place>-<slot>` branch may change a Place_<place>_<slot>.layer, and only its own. `files` are repo paths
 // changed on the branch. main, a detached HEAD and a missing branch are not checked.
-export function guardIslandLayers({ branch, files }) {
+// `carried(files)` -> Set of layers a `wt sync-base` branch (ws/sync-*) carries unchanged from another long-lived origin branch
+// (validate-world-zones carriedFiles: the blob exists on that branch's own history, where its town-draft PR passed this guard).
+// Only such a sync branch is exempt, and only for those layers; without `carried` nothing is exempt.
+export function guardIslandLayers({ branch, files, carried = null }) {
   const errors = [];
-  const touched = (files ?? []).map((f) => String(f).replace(/\\/g, "/")).filter((f) => f.startsWith(`${LAYER_DIR}/`) && /\/Place_[^/]+\.layer$/.test(f));
+  let touched = (files ?? []).map((f) => String(f).replace(/\\/g, "/")).filter((f) => f.startsWith(`${LAYER_DIR}/`) && /\/Place_[^/]+\.layer$/.test(f));
   if (!touched.length) return { errors, touched };
   const name = String(branch ?? "");
   if (!name || name === "main" || name === "HEAD") return { errors, touched, skipped: `branch '${name || "unknown"}' is not checked` };
   const slug = name.replace(/^ws\//, "");
   const draft = /^town-draft-([a-z0-9-]+)$/.exec(slug);
+  const sync = /^sync-/.test(slug);
+  if (sync && carried) {
+    const own = carried(touched);
+    touched = touched.filter((f) => !own.has(f));
+    if (!touched.length) return { errors, touched, skipped: `sync-base branch (${slug}): every island layer is carried from another long-lived branch` };
+  }
   for (const f of touched) {
     const base = f.slice(f.lastIndexOf("/") + 1, -".layer".length); // Place_<place>_<slot>
     if (!draft) {
@@ -491,8 +510,9 @@ export async function main(args, { root = ROOT } = {}) {
     for (const w of result.warnings) console.log(`WARN  ${w}`);
     for (const e of result.errors) console.log(`ERROR ${e}`);
     const lights = result.perf.reduce((n, p) => n + p.lights, 0);
+    const fills = result.perf.reduce((n, p) => n + (p.fill ?? 0), 0);
     const ents = result.perf.reduce((n, p) => n + p.entities, 0);
-    console.log(`SUMMARY town-check ${result.ok ? "ok" : "fail"} ${place}: ${result.fitted} fitted slot(s) of ${result.slots.length + result.unfitted.length} mapped${flags.has("--complete") ? ", --complete" : ""}, ${result.errors.length} error(s), ${result.warnings.length} warning(s)${result.perf.length ? `, ${ents} entities and ${lights} lights added` : ""}`);
+    console.log(`SUMMARY town-check ${result.ok ? "ok" : "fail"} ${place}: ${result.fitted} fitted slot(s) of ${result.slots.length + result.unfitted.length} mapped${flags.has("--complete") ? ", --complete" : ""}, ${result.errors.length} error(s), ${result.warnings.length} warning(s)${result.perf.length ? `, ${ents} entities and ${lights} lights (+${fills} unshadowed fills) added` : ""}`);
   }
   return result.ok ? 0 : 1;
 }

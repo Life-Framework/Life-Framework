@@ -1,0 +1,55 @@
+SCR_ChimeraCharacter : "{9B443DD4C1F6DCAD}Prefabs/Characters/Factions/CIV/Character_CIV_baseLoadout.et" {
+ ID "E13A872544D0363A"
+ components {
+  SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+   Identity Identity "{5584CBC6363C648B}" {
+    Name "Armand"
+    Surname "Thibault"
+   }
+  }
+  LF_NpcRoleComponent "{F20C676F61E832A2}" {
+   m_sRole "townsfolk"
+  }
+  LF_DialogueComponent "{27D222891754BB36}" {
+   m_sDialogueId "prison_warden"
+  }
+  LF_PlaceComponent "{6E1F0DE28E4825E8}" {
+   m_sKind "Townsfolk"
+   m_sId "prison_warden"
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Jacket {
+     Prefab "{E652D625A46A00FC}Prefabs/Characters/Uniforms/Jacket_Suit_01/Jacket_Suit_01_Grey_V1.et"
+    }
+    LoadoutSlotInfo Pants {
+     Prefab "{401072A652DD9849}Prefabs/Characters/Uniforms/Pants_Suit_01/Pants_Suit_01_grey_V1.et"
+    }
+    SCR_FeetLoadoutSlotInfo Boots {
+     Prefab "{DAAFD15478BDE1C3}Prefabs/Characters/Footwear/CombatBoots_US_01.et"
+    }
+   }
+  }
+  ActionsManagerComponent "{520EA1D2F659CE02}" {
+   ActionContexts + {
+    UserActionContext "{0376A3002F78FDA1}" {
+     ContextName "Talk"
+     Position PointInfo "{1CE01361E3835FDE}" {
+      PivotID "Spine5"
+     }
+     Radius 2.2
+    }
+   }
+   additionalActions + {
+    LF_DialogueTalkAction "{EE40DA97C9920416}" {
+     ParentContextList {
+      "Talk"
+     }
+     UIInfo UIInfo "{4425F2703D3ECE46}" {
+      Name "#LF-NpcTalk_Action"
+     }
+    }
+   }
+  }
+ }
+}

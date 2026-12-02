@@ -1,0 +1,102 @@
+{
+  "id": "barkeeper",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet": {
+      "hash": "6995885a0545990d",
+      "date": "2026-11-23",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "Evening. Beer is on the board. If you carry cartons or bottles that never saw a tax stamp, you see me, not the bar. Keep your voice down.",
+      "chars": 137,
+      "chars_total": 55,
+      "request_id": "DWDOB3FRvVmOAk1bKck6",
+      "seconds": 9.55,
+      "mouth": "47956663220000000000699999658675699999953200000015368427997523997334347559787665325524645314655423754211145442820010002672358767644210000025996127496655432000000001195597399952177654332110000"
+    },
+    "buy": {
+      "hash": "c6216b5e81cb1263",
+      "date": "2026-11-30",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "Cartons and vodka, yes. Use the counter, not your mouth. Six cartons a day, a few bottles. More than that and the owner notices.",
+      "chars": 128,
+      "chars_total": 155,
+      "request_id": "L2QyKaNfbyiApThLyXMO",
+      "seconds": 7.14,
+      "mouth": "29965578699993179757996211136523428764245455323544544521100100012942213995343644999766511762985655423556645445554434444343664411333211000000000"
+    },
+    "limit": {
+      "hash": "a2e49c351b9b8dcc",
+      "date": "2026-11-30",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "A bar that sells ten cartons a day is a shop, and a shop gets a visit. When my shelf is full, it is full. Come back tomorrow.",
+      "chars": 125,
+      "chars_total": 101,
+      "request_id": "4DSJwLmjmeEUo7YuldWf",
+      "seconds": 9,
+      "mouth": "4799999967623996325965349954537469777735422864539931000035743698761921000015126377333112110000000000045576328981653228875444200277843266333211000000000000000199798314775445433210000"
+    },
+    "law": {
+      "hash": "99d00241210d0bae",
+      "date": "2026-11-23",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "If you wear a badge, I sell beer. Nothing else, and I never saw you. Anyone else, the money is on the counter and nobody was here.",
+      "chars": 130,
+      "chars_total": 52,
+      "request_id": "0NPGBZfeQSpjMuJQtY4c",
+      "seconds": 7.21,
+      "mouth": "5569999977997655224667425993998543232136943757765111556658483288533223210011100489999799873211087986676476453476542476555887766652375423200000000"
+    },
+    "bye": {
+      "hash": "b7119d179695382f",
+      "date": "2026-11-23",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "Mind the step on your way out.",
+      "chars": 30,
+      "chars_total": 12,
+      "request_id": "XlPIfQp5oJvzzHMA2ehn",
+      "seconds": 2.21,
+      "mouth": "399996474225992183212444664876634320111121000"
+    },
+    "rumor_nothing_new": {
+      "hash": "900422ec65c56323",
+      "date": "2026-11-26",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "Nothing new. Ask me tomorrow.",
+      "chars": 29,
+      "chars_total": 12,
+      "request_id": "3loUT2ohpUum1phsRY6c",
+      "seconds": 1.59,
+      "mouth": "39929779976312364456857666542000"
+    },
+    "rumor_asked_today": {
+      "hash": "e2c83368624b38a5",
+      "date": "2026-11-26",
+      "voice_id": "KvaCHcJoMXfOzwtsULOZ",
+      "voice_name": "Hank Harvey - Gruff, Rugged and Wise",
+      "model": "eleven_multilingual_v2",
+      "text": "I have told you what I know today. Ask again tomorrow.",
+      "chars": 54,
+      "chars_total": 22,
+      "request_id": "KjHJIxiJohO1YRHcxxcd",
+      "seconds": 3.56,
+      "mouth": "279429996486999868862278965443100000000158622115357533322655433332221000"
+    }
+  },
+  "voice": {
+    "id": "KvaCHcJoMXfOzwtsULOZ",
+    "name": "Hank Harvey - Gruff, Rugged and Wise",
+    "source": "voice library"
+  }
+}

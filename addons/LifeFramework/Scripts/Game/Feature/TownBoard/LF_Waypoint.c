@@ -238,6 +238,38 @@ class LF_WaypointHud
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Pure: the world marker stays off while a conversation scene or its camera is up.
+	//! A downed or dead character sees no objective marker either: it drew over the death panel (#5201).
+	static bool HiddenFor(bool dialogueOpen, bool dialogueCamera, bool downedOrDead = false)
+	{
+		return dialogueOpen || dialogueCamera || downedOrDead;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: one rule for the body states that hide the marker and the objective line (#5228).
+	static bool HideForBody(bool downedOrDead, bool cuffed, bool escorted)
+	{
+		return downedOrDead || cuffed || escorted;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client: the local character is downed, dead, cuffed or being escorted to the cell (#5201, #5228).
+	static bool OwnerDownOrDead(IEntity character)
+	{
+		if (!character)
+			return false;
+
+		bool downedOrDead = LF_Downed.IsDowned(character);
+		if (!downedOrDead)
+		{
+			DamageManagerComponent damage = DamageManagerComponent.Cast(character.FindComponent(DamageManagerComponent));
+			downedOrDead = damage && damage.GetState() == EDamageState.DESTROYED;
+		}
+
+		return HideForBody(downedOrDead, LF_Restraint.IsRestrained(character), LF_JailEscort.IsEscorted(LF_Utils.GetPlayerUid(character)));
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected static void Tick()
 	{
 		if (!LF_Waypoint.IsActive() || !s_wRoot)
@@ -253,6 +285,12 @@ class LF_WaypointHud
 		WorkspaceWidget workspace = GetGame().GetWorkspace();
 		BaseWorld world = GetGame().GetWorld();
 		if (!workspace || !world || !s_wMarker)
+			return;
+
+		// A conversation owns the screen: the marker would draw over the reply hint (A11).
+		bool hidden = HiddenFor(LF_DialogueScene.IsOpen(), LF_DialogueCamera.IsActive(), OwnerDownOrDead(me));
+		s_wRoot.SetVisible(!hidden);
+		if (hidden)
 			return;
 
 		vector target = LF_Waypoint.GetTarget() + Vector(0, LIFT_METERS, 0);

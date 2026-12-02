@@ -1,4 +1,4 @@
-// red-proof: with the cost text builder skipped (RedProof), the bill line, the hospital line and the keeps-your-things line are all missing and every assertion fails.
+// red-proof: with the cost text builder skipped (RedProof), the bill line, the hospital line and the keeps-your-things line are all missing and every assertion fails. #5198 (2026-11-29): the starter-kit assertion rides the same hook; `test --no-build --red LF_Test_DeathScreenCost,LF_Test_LockerRent` printed `RED PROOF OK (all 2 listed test(s) fail with the hook on)`.
 //! The death screen tells the player what respawning costs (#3152): "You wake at the hospital. The bill is
 //! $150. What you carried stays with your body." The bill is the respawn config's, so a pack that sets
 //! another one shows it; a bill of 0 drops the bill sentence.
@@ -19,6 +19,7 @@ class LF_Test_DeathScreenCost : LF_Test
 		ctx.True(text.Contains("$150"), "the bill is on the screen: " + text);
 		ctx.True(text.Contains("hospital"), "it says where you wake: " + text);
 		ctx.True(text.Contains("carried"), "it says the body keeps your things: " + text);
+		ctx.True(text.Contains("starter kit"), "it says what the new body wakes with (the starter kit, cash included, #5198): " + text);
 
 		// Another pack's bill shows its own number, not 150.
 		string other = "";

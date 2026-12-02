@@ -1,0 +1,251 @@
+{
+  "id": "rumors_bar",
+  "name": "RumorsBar",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Townsfolk_Barkeeper_Name",
+  "voice": {
+    "id": "KvaCHcJoMXfOzwtsULOZ",
+    "sex": "male",
+    "name": "Hank Harvey - Gruff, Rugged and Wise",
+    "public_owner_id": "1a76b02cecffbd3f25a01b953eaecc6c05a281d4be25de83fa454db6a9c6eef6",
+    "why": "Josselin Vidal's own voice (Hank Harvey) for what the bar hears: shop and road tips, and the crime rumors only bar staff give to a regular they know.",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.25,
+      "speed": 0.95
+    }
+  },
+  "budget_chars": 1700,
+  "hear_range_m": 8,
+  "start": "bar_carlot",
+  "nodes": [
+    {
+      "id": "bar_carlot",
+      "line": "bar_carlot",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_fuel"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_fuel",
+      "line": "bar_fuel",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_hardware"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_hardware",
+      "line": "bar_hardware",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_taxi"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_taxi",
+      "line": "bar_taxi",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_still"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_still",
+      "line": "bar_still",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_chop"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_chop",
+      "line": "bar_chop",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_fence"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_fence",
+      "line": "bar_fence",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_backroom"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_backroom",
+      "line": "bar_backroom",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_pascal"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_pascal",
+      "line": "bar_pascal",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_south"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_south",
+      "line": "bar_south",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_laundry"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_laundry",
+      "line": "bar_laundry",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_pole"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_pole",
+      "line": "bar_pole",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_rota"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_rota",
+      "line": "bar_rota",
+      "options": [
+        {
+          "text": "more",
+          "next": "bar_supply"
+        },
+        {
+          "text": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bar_supply",
+      "line": "bar_supply",
+      "options": [
+        {
+          "text": "bye"
+        }
+      ]
+    }
+  ],
+  "lines": {
+    "bar_carlot": {
+      "text": "The car lot in town sells beaters cheap. Check the tires before you sign anything."
+    },
+    "bar_fuel": {
+      "text": "There is a fuel stop out on the road. If you run dry past the farms, that is your only hope."
+    },
+    "bar_hardware": {
+      "text": "The hardware store has tools. A man with a pick works faster than a man without one."
+    },
+    "bar_taxi": {
+      "text": "The taxi stand by the square. Drivers hear everything, but they only tell what pays."
+    },
+    "bar_still": {
+      "text": "The old barn off the road is not empty at night. Lights, a truck with no plates, a smell like sour mash. I pour what I pour and keep quiet."
+    },
+    "bar_chop": {
+      "text": "Cars go into the yard on the hill and parts come out. You can hear the saws from the road. That is all I know, and all I want to."
+    },
+    "bar_fence": {
+      "text": "A man buys odd goods behind a barn on the edge of town. Everybody sees who walks out there. Nobody says why."
+    },
+    "bar_backroom": {
+      "text": "That big barn has a back room nobody uses. Funny, then, how a lamp burns in it some nights."
+    },
+    "bar_pascal": {
+      "text": "Old Pascal at the end of my bar knows the cells down at the station better than the sergeant does. Buy him a drink and ask nicely."
+    },
+    "bar_south": {
+      "text": "There is a camp down on the south coast. They buy what the north will not touch, and they pay on the spot."
+    },
+    "bar_laundry": {
+      "text": "The laundry at the Correctional Center pays in tokens, not money. Tokens buy coffee and cigarettes at the hatch, nothing more."
+    },
+    "bar_pole": {
+      "text": "A crew has its eye on the pole outside Meaux. Stand there long enough and the pole goes up, then the street tax is theirs."
+    },
+    "bar_rota": {
+      "text": "The reserve depot's rota changes Sundays. The papers are sold at the north outpost, and it is not cheap."
+    },
+    "bar_supply": {
+      "text": "The supply board posts three hauling runs a day. Read it each morning, because tomorrow it is three different ones."
+    }
+  },
+  "replies": {
+    "more": "Go on.",
+    "bye": "That is all I wanted."
+  }
+}

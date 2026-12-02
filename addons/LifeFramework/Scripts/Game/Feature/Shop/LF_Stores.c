@@ -54,8 +54,10 @@ class LF_Stores
 	{
 		return LF_PrefabSlots.Get(SLOT_RECEIPT);
 	}
+	// lf-fixed: poll cadence of a loop, not a balance value
 	static const int TICK_MS = 500;
 	//! A fresh shelf is filled this long after the store appears, once the world has settled.
+	// lf-fixed: UI sequencing delay (let the engine settle before the next step), not a balance value
 	static const int FILL_DELAY_MS = 2000;
 
 	protected static ref array<ref LF_StoreUnpaidItem> s_aUnpaid;
@@ -63,6 +65,7 @@ class LF_Stores
 	protected static ref array<ref LF_StoreUnpaidRow> s_aParked;
 	protected static ref map<string, ref array<ref LF_StoreStockRow>> s_mPending;
 	protected static bool s_bTicking;
+	protected static bool s_bTickLogged;
 	protected static int s_iReceipts;
 	protected static EntityID s_LastReceipt = EntityID.INVALID;
 
@@ -101,6 +104,7 @@ class LF_Stores
 		s_aParked = null;
 		s_mPending = null;
 		s_bTicking = false;
+		s_bTickLogged = false;
 		s_iReceipts = 0;
 		s_LastReceipt = EntityID.INVALID;
 	}
@@ -160,6 +164,7 @@ class LF_Stores
 			Pending().Remove(key);
 		}
 
+		LF_Debug.Info(FEATURE, string.Format("store %1 registered; first fill in %2 ms, ticking=%3", key, FILL_DELAY_MS, s_bTicking));
 		GetGame().GetCallqueue().CallLater(store.FirstFill, FILL_DELAY_MS, false);
 		if (!s_bTicking)
 		{
@@ -388,6 +393,12 @@ class LF_Stores
 			return;
 
 		float nowMs = GetGame().GetWorld().GetWorldTime();
+		if (!s_bTickLogged)
+		{
+			s_bTickLogged = true;
+			LF_Debug.Info(FEATURE, string.Format("first store tick at %1 ms, %2 store(s)", nowMs, Stores().Count()));
+		}
+
 		foreach (string key, LF_StoreComponent store : Stores())
 		{
 			store.DetectTaken();
@@ -583,6 +594,7 @@ class LF_Stores
 		array<IEntity> staff = {};
 		StaffFor(store, key, staff);
 		foreach (IEntity npc : staff)
+			// lf-spoken: #LF-Store_ClerkThief
 			LF_Dialogue.Announce(npc, key);
 
 		return staff.Count();
@@ -1206,7 +1218,7 @@ class LF_ReceiptComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	string Describe()
 	{
-		return string.Format("no. %1: %2 item(s), $%3", m_iNumber, m_iItems, m_iTotal);
+		return string.Format("no. %1: %2 item(s), %3", m_iNumber, m_iItems, LF_MoneyFormat.FormatMoney(m_iTotal));
 	}
 }
 

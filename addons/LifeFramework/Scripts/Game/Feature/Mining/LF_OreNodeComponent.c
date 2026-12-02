@@ -45,6 +45,10 @@ class LF_OreNodeComponent : ScriptComponent
 	//! The system a server switches ore rocks off with (#1075).
 	static const string SYSTEM = "Mining";
 
+	//! Drop probe: starts this far over the higher of the terrain and the rock, reaches this far down (metres).
+	protected static const float PROBE_ABOVE = 1.0;	// lf-fixed: probe geometry for the ground under a piece, not a gameplay tunable
+	protected static const float PROBE_REACH = 2.5;	// lf-fixed: probe geometry for the ground under a piece, not a gameplay tunable
+
 	[Attribute("iron", UIWidgets.EditBox, "Node id in Configs/Resources/ResourceChains.conf: ore item, items per piece, pieces before the rock is spent, grow-back cooldown", category: "Ore")]
 	protected string m_sNodeId;
 
@@ -66,6 +70,12 @@ class LF_OreNodeComponent : ScriptComponent
 	[Attribute("0.45", UIWidgets.Slider, "Scale of the rock after its next-to-last piece breaks; it shrinks in equal steps from 1 (whole) to this", "0.1 1 0.05", category: "Ore")]
 	protected float m_fMinScale;
 
+	//! The whole rock's size: a place sets it to make its ore rocks stand out (first-2h review B8: the island's
+	//! ore rocks were knee-high stones in the grass beside big plain boulders). The mined shrink multiplies it,
+	//! so a big rock shrinks from its own size and never snaps back to the mesh size on the first break.
+	[Attribute("1", UIWidgets.Slider, "Size of the whole rock (1 is the mesh size); the mined shrink scales from this", "0.5 4 0.05", category: "Ore")]
+	protected float m_fBaseScale;
+
 	[RplProp(onRplName: "OnDepletedChanged")]
 	protected bool m_bDepleted;
 
@@ -75,6 +85,11 @@ class LF_OreNodeComponent : ScriptComponent
 
 	protected ref LF_OreYieldState m_State = new LF_OreYieldState();
 	protected int m_iDropped;
+	//! Tick of the last refusal toast sent for this rock (0: none yet).
+	protected int m_iLastTellMs;
+	protected static const int TELL_GAP_MS = 4000;	// lf-fixed: a toast gap so a held swing does not stack toasts, not a gameplay tunable
+	//! Next fan slot (LF_OreDrop) for a dropped piece; back to 0 when the rock grows back.
+	protected int m_iDropSlot;
 	protected vector m_vRestOrigin;
 	protected bool m_bRestOriginKnown;
 
@@ -82,6 +97,13 @@ class LF_OreNodeComponent : ScriptComponent
 	string GetNodeId()
 	{
 		return m_sNodeId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Tests: points a spawned rock at another node row (a layer entry sets m_sNodeId; a test has no layer).
+	void UseNodeForTest(string nodeId)
+	{
+		m_sNodeId = nodeId;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -125,7 +147,8 @@ class LF_OreNodeComponent : ScriptComponent
 	//! \param damage Effective damage the hit zone computed for the tool.
 	//! \param hitPos World hit point. \param hitDir Swing direction (toward the rock).
 	//! \param tool The swung tool, checked against the node row's tool when it names one.
-	int OnToolHit(float damage, vector hitPos, vector hitDir, IEntity tool)
+	//! \param miner Whoever swung it: an accepted hit wears their pickaxe (LF_ToolWear). Null wears nothing.
+	int OnToolHit(float damage, vector hitPos, vector hitDir, IEntity tool, IEntity miner = null)
 	{
 		IEntity owner = GetOwner();
 		if (!IsAuthority())
@@ -153,6 +176,18 @@ class LF_OreNodeComponent : ScriptComponent
 			LF_Debug.Info(FEATURE, string.Format("hit on %1 rock refused: %2 is not %3", m_sNodeId, LF_Utils.GetPrefabName(tool), row.m_ToolPrefab));
 			return 0;
 		}
+
+		// A gated node (a pack's richer or deeper seam) takes no hit from a miner below its level: no wear, no piece, the
+		// refusal in the job's words (the server decides; levels live here).
+		string gateRefusal = LevelRefusal(row, LF_JobLevels.LevelOfBody(miner, row.m_sLevelJob));
+		if (!gateRefusal.IsEmpty())
+		{
+			LF_Debug.Info(FEATURE, string.Format("hit on %1 rock refused: %2 level below %3", m_sNodeId, row.m_sLevelJob, row.m_iMinLevel));
+			TellMiner(miner, gateRefusal);
+			return 0;
+		}
+
+		LF_ToolWear.OnUse(miner, LF_ToolBench.KIND_PICKAXE, tool);
 
 		if (hitDir.LengthSq() < 0.0001)
 			hitDir = owner.GetOrigin() - hitPos;
@@ -200,6 +235,36 @@ class LF_OreNodeComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return The `#` key a miner at \p level reads at a rock of node \p row, or empty when the node has no gate or the level
+	//! meets it. No job, or a minimum of 1 or less, is no gate (the machine rule, LF_ProcessAction.LevelRefusal).
+	static string LevelRefusal(LF_ResourceNodeDef row, int level)
+	{
+		if (!row || row.m_sLevelJob.IsEmpty() || row.m_iMinLevel <= 1)
+			return "";
+
+		return LF_JobLevelWords.Refusal(row.m_sLevelJob, level, row.m_iMinLevel);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a refused swing tells the miner why, at most once every few seconds (a swing lands every second or so).
+	protected void TellMiner(IEntity miner, string refusalKey)
+	{
+		if (!miner || refusalKey.IsEmpty())
+			return;
+
+		int now = System.GetTickCount();
+		if (m_iLastTellMs != 0 && now - m_iLastTellMs < TELL_GAP_MS)
+			return;
+
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(miner);
+		if (playerId <= 0)
+			return;
+
+		m_iLastTellMs = now;
+		LF_NotificationManagerComponent.NotifyPlayer(playerId, "#LF-OreGate_Title", refusalKey, 5.0, LF_ENotificationType.WARNING);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: the rock grows back whole. The grow-back timer calls this; a test may too.
 	void Regrow()
 	{
@@ -219,6 +284,7 @@ class LF_OreNodeComponent : ScriptComponent
 		}
 
 		LF_OreYield.Refill(m_State);
+		m_iDropSlot = 0;
 		if (!m_bDepleted)
 			return;
 
@@ -231,31 +297,49 @@ class LF_OreNodeComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Spawns one ore item just outside the rock face, toward the miner, and lets
-	//! it fall. A dynamic body gets a small pop; a static one is set on the ground.
+	//! Spawns one ore item on the ground beside the rock, outside its footprint, in a fan around the miner's
+	//! side (LF_OreDrop.Spot), and rests its measured bottom on the surface under it with the shared runtime
+	//! probe (LF_PlaceSnap.Settle). Nothing is thrown: the piece lies where it was put, so it is never in the
+	//! rock, floating, sunk or stacked on another piece.
 	protected bool DropPiece(ResourceName prefab, vector hitPos, vector hitDir)
 	{
-		vector away = -hitDir;
-		away[1] = 0;
-		if (away.LengthSq() < 0.0001)
-			away = vector.Forward;
-		away.Normalize();
+		IEntity owner = GetOwner();
+		vector centre;
+		float halfX;
+		float halfZ;
+		LF_OreDrop.Footprint(owner, centre, halfX, halfZ);
+		vector spot = centre + LF_OreDrop.Spot(halfX, halfZ, -hitDir, m_iDropSlot);
+		m_iDropSlot = (m_iDropSlot + 1) % LF_OreDrop.SLOTS;
 
-		vector side = away * vector.Up;
-		vector pos = hitPos + away * Math.RandomFloatInclusive(0.35, 0.6) + side * Math.RandomFloatInclusive(-0.3, 0.3);
-		float ground = FindGroundY(pos, GetOwner());
-		pos[1] = LF_OreYield.RestHeight(ground, hitPos[1], 0.05);
-
-		IEntity piece = LF_Utils.SpawnEntityPrefab(prefab, pos, Vector(Math.RandomFloat(0, 360), 0, 0));
+		// Probe from 1 m over the higher of the terrain and the rock's own height, so a rock on a slab or a slope still finds its floor.
+		float terrain = GetGame().GetWorld().GetSurfaceY(spot[0], spot[2]);
+		float fromY = Math.Max(terrain, owner.GetOrigin()[1]) + PROBE_ABOVE;
+		IEntity piece = LF_Utils.SpawnEntityPrefab(prefab, Vector(spot[0], fromY - 0.3, spot[2]), Vector(Math.RandomFloat(0, 360), 0, 0));
 		if (!piece)
 			return false;
 
+		LF_PlaceSnap.CentreOn(piece, spot[0], spot[2]);
+		LF_PlaceSnapResult seat = LF_PlaceSnap.Settle(piece, LF_PlaceSnap.LIFT, PROBE_REACH, fromY);
+		if (seat)
+		{
+			LF_Debug.Info(FEATURE, string.Format("%1 piece rests on %2 (gap %3 m before, %4 m after), %5 m from the rock centre", m_sNodeId, seat.m_sOn, seat.m_fGapBefore, seat.m_fGap, vector.Distance(spot, centre)));
+		}
+		else
+		{
+			// Nothing under the footprint within reach: the terrain under the spot still holds the piece (never lost).
+			LF_Debug.Warn(FEATURE, string.Format("%1 piece found no surface under %2; set on the terrain", m_sNodeId, spot));
+			vector origin = piece.GetOrigin();
+			origin[1] = terrain;
+			piece.SetOrigin(origin);
+		}
+
+		// A dynamic body keeps the spot it was given: no velocity, awake so it settles on its collider.
 		Physics physics = piece.GetPhysics();
 		if (physics && physics.IsDynamic())
 		{
-			vector velocity = away * Math.RandomFloatInclusive(0.3, 0.8) + vector.Up * Math.RandomFloatInclusive(0.3, 0.8) + side * Math.RandomFloatInclusive(-0.3, 0.3);
-			physics.SetVelocity(velocity);
-			physics.SetAngularVelocity(Vector(Math.RandomFloat(-6, 6), Math.RandomFloat(-6, 6), Math.RandomFloat(-6, 6)));
+			physics.SetVelocity(vector.Zero);
+			physics.SetAngularVelocity(vector.Zero);
+			physics.SetActive(ActiveState.ACTIVE);
 		}
 
 		return true;
@@ -263,8 +347,8 @@ class LF_OreNodeComponent : ScriptComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! Height of the ground under `point`: a trace straight down from 1 m above it hits the
-	//! terrain or any solid, ignoring `ignore` (the rock). Falls back to the terrain height.
-	//! The point is the spawn point; an item put there with a clearance rests on the ground.
+	//! terrain or any solid, ignoring `ignore`. Falls back to the terrain height.
+	//! Used by the parcel ground check (LF_ParcelComponent); ore drops use LF_PlaceSnap.
 	static float FindGroundY(vector point, IEntity ignore)
 	{
 		BaseWorld world = GetGame().GetWorld();
@@ -369,10 +453,41 @@ class LF_OreNodeComponent : ScriptComponent
 		if (!owner)
 			return;
 
-		owner.SetScale(m_fRockScale);
+		owner.SetScale(ScaleOf(m_fBaseScale, m_fRockScale));
 		Physics physics = owner.GetPhysics();
 		if (physics)
 			physics.UpdateGeometries();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: the entity scale for a rock of \p baseScale at mined step \p rockScale (a base under 0.1 reads as 1).
+	static float ScaleOf(float baseScale, float rockScale)
+	{
+		if (baseScale < 0.1)
+			baseScale = 1;
+
+		return baseScale * rockScale;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	float GetBaseScale()
+	{
+		return m_fBaseScale;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		SetEventMask(owner, EntityEvent.INIT);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Every peer: a rock with its own size shows it from the start (the mined steps keep it through ApplyScale).
+	override void EOnInit(IEntity owner)
+	{
+		if (m_fBaseScale != 1 || m_fRockScale != 1)
+			ApplyScale();
 	}
 
 	//------------------------------------------------------------------------------------------------

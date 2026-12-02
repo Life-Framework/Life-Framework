@@ -13,6 +13,7 @@
 //   - a jail slot of a marker and no LF_JailCellComponent fails --complete (the #2975 case);
 //   - the cell may sit in a companion slot that rides in the promiser's building (`with: police`, the jail beside the police desk, #3099);
 //   - the committed Saint-Philippe place loads and checks without throwing.
+// red-proof: with the exact-id rule back this printed "FAIL a marker id <slot>-<suffix> is accepted" (2026-11-19, #3562).
 // red-proof: before BACKED_KINDS and the component check existed this printed "FAIL clothing [complete]: expected fail, got pass" (2026-11-18).
 // red-proof: before a companion slot counted, the "police [cell in the jail slot that rides with it]" case printed FAIL expecting a pass (2026-11-18).
 // red-proof: with the prefab walk reduced to the layer's own text this printed "FAIL clothing [shop in a prefab]: expected pass" (2026-11-18).
@@ -116,6 +117,12 @@ const resolve_ = (ref) => {
 {
   const clerk = checkPlace(place("desk", "Clerk", counter), { resolve: resolve_, complete: true });
   check(clerk.ok && !has(clerk.warnings, "Component"), `clerk: a marker alone is enough (errors: ${clerk.errors.join(" | ")}; warnings: ${clerk.warnings.join(" | ")})`);
+  // A slot may carry a second circle of its kind (`<place>.<slot>-<suffix>`, the hostel's safe circle, #3350); any other id is still wrong.
+  const circle = (id) => `GenericEntity Fit_desk_Circle {\n components {\n  LF_PlaceComponent "{AAAAAAAAAAAAAAA2}" {\n   m_sKind "Clerk"\n   m_sId "${id}"\n  }\n }\n coords 984 12.4 2015\n}\n`;
+  const extra = checkPlace(place("desk", "Clerk", counter + circle("sample-square.desk-hostel")), { resolve: resolve_, complete: true });
+  check(extra.ok, `a marker id <slot>-<suffix> is accepted (errors: ${extra.errors.join(" | ")})`);
+  const stray = checkPlace(place("desk", "Clerk", counter + circle("sample-square.deskhostel")), { resolve: resolve_, complete: true });
+  check(!stray.ok && has(stray.errors, "marker has id 'sample-square.deskhostel'"), `a marker id that is not <slot> or <slot>-<suffix> still fails (errors: ${stray.errors.join(" | ") || "none"})`);
   const blind = checkPlace(place("clothing", "ClothingCounter", mannequins), { resolve: null, complete: true });
   check(blind.ok && has(blind.notes, "LF_ShopComponent"), `no resolver: expected a pass with a note naming LF_ShopComponent (ok ${blind.ok}; notes: ${blind.notes.join(" | ") || "none"})`);
   const jail = place("police", "JailCell", counter);
@@ -157,6 +164,36 @@ const resolve_ = (ref) => {
   check(!other.ok && has(other.errors, "slot police"), `police [a jail slot that rides with another slot]: expected an error naming slot police (errors: ${other.errors.join(" | ") || "none"})`);
   const bare = checkPlace(ride(host, "jail", "JailCell", counter, { with: "police" }), { resolve: resolve_, complete: true });
   check(!bare.ok && has(bare.errors, "slot police"), `police [the riding jail slot has no cell either]: expected an error naming slot police (errors: ${bare.errors.join(" | ") || "none"})`);
+}
+
+// ------------------------------------------------------------------ the building budget: street lamps and unshadowed fills (#4763)
+// A placed vanilla street lamp is street lighting: it counts toward the place limits, not the building budget. A CastShadow 0 fill
+// light is not charged to the lights limit (unshadowed lights measured no cost); a shadowed or unset one still is.
+// red-proof: with check.mjs counting every light against the building (the woodlot's three LampStreet_E_01_4m) this printed
+// "FAIL  woodlot yard [street lamps]: expected a pass ... shadow casters 3 > 1", and with the lights limit counting fills, "lights 10 > 6" (2026-11-24).
+{
+  const LIGHT = (id, cast) => "LightEntity {\n ID \"" + id + "\"\n" + (cast === undefined ? "" : " CastShadow " + cast + "\n") + "}\n";
+  const lampBody = (n, cast) => "GenericEntity {\n " + Array.from({ length: n }, (_, i) => LIGHT("L" + i, cast)).join(" ") + "}\n";
+  const prefabs = {
+    "Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et": lampBody(1),
+    "Prefabs/Props/Lights/Yard_Lamp.et": lampBody(1),
+    "Prefabs/Props/Lights/Fill_Lamp.et": lampBody(5, 0),
+    "Prefabs/Props/Lights/Spot_Lamp.et": lampBody(7, 1),
+  };
+  const res = (ref) => ({ text: prefabs[ref.replace(/^\{[0-9A-Fa-f]{16}\}/, "")] ?? "GenericEntity {\n}\n", where: "fixture" });
+  const row = (n, path, i) => "GenericEntity Fit_yard_" + n + i + " : \"{3333333333333333}" + path + "\" {\n coords 981 12.4 " + (2010 + i) + "\n}\n";
+  const rows = (n, path, count) => Array.from({ length: count }, (_, i) => row(n, path, i)).join("");
+  const run = (extra) => checkPlace(place("clothing", "ClothingCounter", extra), { resolve: res });
+  const street = run(rows("lamp", "Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et", 3));
+  check(street.ok, "woodlot yard [street lamps]: expected a pass (errors: " + (street.errors.join(" | ") || "none") + ")");
+  check(street.perf.find((p) => p.slot === "clothing")?.lights === 3 && street.perf.find((p) => p.slot === "clothing")?.street === 3, "woodlot yard [street lamps]: the place limits must still count the three lamps (perf: " + JSON.stringify(street.perf.find((p) => p.slot === "clothing")) + ")");
+  const other = run(rows("lamp", "Prefabs/Props/Lights/Yard_Lamp.et", 3));
+  check(!other.ok && has(other.errors, "shadow casters 3 > 1"), "yard lamps that are not street lamps [medium budget]: expected shadow casters 3 > 1 (errors: " + (other.errors.join(" | ") || "none") + ")");
+  const fills = run(rows("fill", "Prefabs/Props/Lights/Fill_Lamp.et", 2));
+  check(fills.ok, "ten CastShadow 0 fills: expected a pass (errors: " + (fills.errors.join(" | ") || "none") + ")");
+  check(fills.perf.find((p) => p.slot === "clothing")?.fill === 10 && fills.perf.find((p) => p.slot === "clothing")?.lights === 0, "ten CastShadow 0 fills: perf lists them as fill, not lights (perf: " + JSON.stringify(fills.perf.find((p) => p.slot === "clothing")) + ")");
+  const shadowed = run(rows("spot", "Prefabs/Props/Lights/Spot_Lamp.et", 1));
+  check(!shadowed.ok && has(shadowed.errors, "lights 7 > 6"), "seven CastShadow 1 lights: expected lights 7 > 6 (errors: " + (shadowed.errors.join(" | ") || "none") + ")");
 }
 
 // ------------------------------------------------------------------ the committed Saint-Philippe place loads and checks

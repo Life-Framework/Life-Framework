@@ -1,0 +1,34 @@
+GenericEntity : "{220A96D43DC3C3AE}Prefabs/Props/Signs/LF_Sign_Board.et" {
+ ID "25915E7AF9E8FDCD"
+ components {
+  LF_SignComponent "{44FC6FF960E3CDE5}" {
+   m_sSignId "hideout_lease"
+  }
+  LF_HideoutLeaseBoardComponent "{788AFB7E767D1BC1}" {
+  }
+  ActionsManagerComponent "{6E065C9694DC3BE5}" {
+   ActionContexts {
+    UserActionContext "{360C30155120CB67}" {
+     Radius 1.5
+    }
+   }
+   additionalActions {
+    LF_HideoutLeaseBoardReadAction "{6CE52D2A7B6733DD}" {
+     ParentContextList {
+      "LF_Sign"
+     }
+    }
+    LF_HideoutLeaseBoardLeaseAction "{337D70C071B73BB3}" {
+     ParentContextList {
+      "LF_Sign"
+     }
+    }
+    LF_HideoutLeaseBoardGiveUpAction "{9C1F1A8A3B5246CA}" {
+     ParentContextList {
+      "LF_Sign"
+     }
+    }
+   }
+  }
+ }
+}

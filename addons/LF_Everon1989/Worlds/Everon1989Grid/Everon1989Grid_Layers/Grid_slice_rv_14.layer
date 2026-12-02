@@ -1,0 +1,146 @@
+// Grid cell c14r3 for slice-rv-14: written by tools\cli grid place (docs/architecture/world-zones.md). Debug zone: low look bar.
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_1 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 191 0 59
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_2 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 195.4 0 59
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_3 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 199.8 0 59
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_4 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 204.2 0 59
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_5 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 208.6 0 59
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_6 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 213 0 59
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_7 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 213 0 64
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_8 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 213 0 69
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_9 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 208.6 0 69
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_10 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 204.2 0 69
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_11 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 199.8 0 69
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_12 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 195.4 0 69
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_rv_14_Fence_13 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 191 0 69
+ angleY 90
+}
+GenericEntity Grid_slice_rv_14_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-rv-14"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 190.2 0.505 59.6
+ angleY -90
+}
+GenericEntity Grid_slice_rv_14_Spawn {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "GridCell"
+   m_sId "slice-rv-14"
+  }
+ }
+ coords 190.3 0 61.5
+ angleY 90
+}
+GenericEntity Grid_slice_rv_14_R0 : "{6E4CCBAF687DEC66}Prefabs/Props/Crime/Reserve/LF_ReserveOuterDoor.et" {
+ coords 203.5 -0.004 63.5
+ angleY -90
+}
+GenericEntity Grid_slice_rv_14_WallS : "{419130031F0009C9}Prefabs/Structures/Walls/Brick/BrickWall_01/BrickWall_01_4m.et" {
+ coords 203.5 1.433 59.484
+ angleY -90
+}
+GenericEntity Grid_slice_rv_14_WallN : "{419130031F0009C9}Prefabs/Structures/Walls/Brick/BrickWall_01/BrickWall_01_4m.et" {
+ coords 203.5 1.433 64.45
+ angleY -90
+}
+GenericEntity Grid_slice_rv_14_Vault : "{4D81B7E20C5A9F36}Prefabs/Props/Crime/Reserve/LF_ReserveVault.et" {
+ coords 207.6 0.007 63.5
+ angleY -90
+}
+GenericEntity Grid_slice_rv_14_RackA : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 210 0.478 62.52
+}
+GenericEntity Grid_slice_rv_14_Box1 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
+ components {
+  LF_ReserveCashBoxSlotComponent "{25372911CC81DFEB}" {
+   m_iSlot 1
+  }
+ }
+ coords 209.28 0.59 62.71
+}
+GenericEntity Grid_slice_rv_14_Box2 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
+ components {
+  LF_ReserveCashBoxSlotComponent "{25372911CC81DFEB}" {
+   m_iSlot 2
+  }
+ }
+ coords 209.28 1.066 62.71
+}
+GenericEntity Grid_slice_rv_14_Box3 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
+ components {
+  LF_ReserveCashBoxSlotComponent "{25372911CC81DFEB}" {
+   m_iSlot 3
+  }
+ }
+ coords 209.28 1.559 62.71
+}
+GenericEntity Grid_slice_rv_14_Box4 : "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et" {
+ components {
+  LF_ReserveCashBoxSlotComponent "{25372911CC81DFEB}" {
+   m_iSlot 4
+  }
+ }
+ coords 209.28 2.052 62.71
+}
+GenericEntity Grid_slice_rv_14_GuardPost1 : "{4F7A2C9E81B3D065}Prefabs/Characters/Reserve/LF_ReserveGuardPost.et" {
+ coords 200 0 62
+ angleY 90
+}
+GenericEntity Grid_slice_rv_14_GuardPost2 : "{4F7A2C9E81B3D065}Prefabs/Characters/Reserve/LF_ReserveGuardPost.et" {
+ components {
+  LF_ReserveGuardPostComponent "{6B2F90D41AE37C58}" {
+   m_iSlot 2
+  }
+ }
+ coords 200 0 65
+ angleY 90
+}
+GenericEntity Grid_slice_rv_14_DepotSign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "reserve_depot"
+   m_vRimColor 0.1 0.3 0.15
+   m_vPaintColor 0.95 0.95 0.92
+   m_vTextColor 0.1 0.3 0.15
+  }
+ }
+ coords 203.0 0.505 62.2
+ angleY -90
+}

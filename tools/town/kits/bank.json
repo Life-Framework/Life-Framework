@@ -40,7 +40,7 @@
         0
       ],
       "max": [
-        9.95,
+        8.1,
         4.4
       ]
     },
@@ -130,16 +130,24 @@
     },
     {
       "id": "lf-bank-vault",
-      "prefab": "{6177818988438527}Prefabs/Props/Roleplay/BankVault/LF_BankVault.et",
+      "prefab": "{B17A72DCB10A840C}Prefabs/Props/Roleplay/BankVault/LF_BankVault_RoomDoor.et",
       "role": "interactable",
-      "verb": "against wall",
+      "verb": "on floor",
       "offset": [
-        9.95,
-        0.007,
-        4.4
+        3.785,
+        1.097,
+        -1.02
       ],
       "yaw": 0,
       "config": [
+        {
+          "component": "LF_BreachTargetComponent",
+          "set": {
+            "m_sTargetId": "\"bank_vault\"",
+            "m_fSwingYaw": "55"
+          },
+          "blocks": []
+        },
         {
           "component": "LF_BankVaultComponent",
           "set": {
@@ -148,33 +156,18 @@
           "blocks": []
         }
       ],
-      "wall": "+x",
+      "wall": "free",
       "floor": "f0"
-    },
-    {
-      "id": "lf-bank-vault-small-roof",
-      "prefab": "{7A3C5E9D1B4F6082}Prefabs/Props/Roleplay/BankVault/LF_BankVault_SmallRoof.et",
-      "role": "interactable",
-      "verb": "against wall",
-      "offset": [
-        9.85,
-        2.907,
-        4.056
-      ],
-      "yaw": 0,
-      "scale": 1.2,
-      "wall": "+x",
-      "floor": "f1"
     },
     {
       "id": "lf-money-bag",
       "prefab": "{65DE48DCC1D4DD01}Prefabs/Items/Roleplay/LF_MoneyBag.et",
       "role": "interactable",
-      "verb": "against wall",
+      "verb": "on floor",
       "offset": [
-        9.95,
-        0.497,
-        2.41
+        5.2,
+        1.053,
+        -3.75
       ],
       "yaw": 0,
       "config": [
@@ -198,8 +191,33 @@
           "yaw": 0
         }
       ],
-      "wall": "+x",
-      "floor": "f0"
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.044
+    },
+    {
+      "id": "lf-locker-bank",
+      "prefab": "{271A5DA917F4DF47}Prefabs/Props/Lockers/LF_LockerBank.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        3,
+        1.053,
+        0.4
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_LockerBankComponent",
+          "set": {
+            "m_sSiteId": "\"saint_philippe_bank\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "-z",
+      "floor": "f0",
+      "lift": 0.044
     },
     {
       "id": "electricity-box-small-01",
@@ -208,7 +226,7 @@
       "verb": "against wall",
       "offset": [
         -0.4,
-        3,
+        3.7,
         7.42
       ],
       "yaw": 0,
@@ -296,6 +314,146 @@
       ],
       "wall": "+z",
       "floor": "f0"
+    },
+    {
+      "id": "bank-staff-door",
+      "name": "Bank_Staff_Door",
+      "prefab": "{D31F7A5C92B84E06}Prefabs/Props/Roleplay/BankVault/LF_BankStaffDoor.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        8.1,
+        1.1,
+        2.6
+      ],
+      "yaw": 90,
+      "wall": "+x",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-heist-site",
+      "name": "Bank_Heist_Site",
+      "prefab": "{A82E4D7B1F6C3590}Prefabs/Props/Roleplay/BankVault/LF_HeistSite_Bank.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0,
+        1.053,
+        2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-lamp-1",
+      "name": "Bank_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        3.8,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-lamp-2",
+      "name": "Bank_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        3.8,
+        3
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-lamp-3",
+      "name": "Bank_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3,
+        3.8,
+        4.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-lamp-4",
+      "name": "Bank_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.5,
+        3.8,
+        -3
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-lamp-5",
+      "name": "Bank_Lamp_5",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.5,
+        3.8,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{3001595FE0D14B45}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_COV_B.et",
+      "box": {
+        "offset": [
+          3.91,
+          -1.49
+        ],
+        "half": [
+          0.9,
+          0.5
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{E2C75A974A146D9F}Prefabs/Structures/BuildingParts/Doors/Door_Village_E_A_RIGHT_INT_COV_B.et",
+      "box": {
+        "offset": [
+          3.91,
+          -1.49
+        ],
+        "half": [
+          0.9,
+          0.5
+        ],
+        "height": 4
+      }
     }
   ]
 }

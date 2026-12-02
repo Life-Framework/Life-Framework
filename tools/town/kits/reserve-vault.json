@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "kit": "reserve-vault",
+  "system": "reserve",
+  "source": {
+    "file": "addons/LF_Everon1989/Worlds/Everon1989Grid/Everon1989Grid_Layers/Grid_slice_rv_14.layer",
+    "group": "Grid_slice_rv_14_*",
+    "origin": "Grid_slice_rv_14_Vault",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -4.016,
+        -3.3
+      ],
+      "max": [
+        1.5,
+        7.6
+      ]
+    },
+    "front": "-x",
+    "counters": [],
+    "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "slice-rv-14-r0",
+      "name": "Grid_slice_rv_14_R0",
+      "prefab": "{6E4CCBAF687DEC66}Prefabs/Props/Crime/Reserve/LF_ReserveOuterDoor.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        4.1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "slice-rv-14-wall-s",
+      "name": "Grid_slice_rv_14_WallS",
+      "prefab": "{419130031F0009C9}Prefabs/Structures/Walls/Brick/BrickWall_01/BrickWall_01_4m.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -4.016,
+        1.437,
+        4.1
+      ],
+      "yaw": 0,
+      "wall": "-x",
+      "floor": "f0"
+    },
+    {
+      "id": "slice-rv-14-wall-n",
+      "name": "Grid_slice_rv_14_WallN",
+      "prefab": "{419130031F0009C9}Prefabs/Structures/Walls/Brick/BrickWall_01/BrickWall_01_4m.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        0.95,
+        1.437,
+        4.1
+      ],
+      "yaw": 0,
+      "wall": "+x",
+      "floor": "f0"
+    },
+    {
+      "id": "slice-rv-14-vault",
+      "name": "Grid_slice_rv_14_Vault",
+      "prefab": "{4D81B7E20C5A9F36}Prefabs/Props/Crime/Reserve/LF_ReserveVault.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0.011,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "slice-rv-14-rack-a",
+      "name": "Grid_slice_rv_14_RackA",
+      "prefab": "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -0.98,
+        0.482,
+        -2.4
+      ],
+      "yaw": 90,
+      "wall": "-z",
+      "floor": "f0",
+      "mount": "free"
+    },
+    {
+      "id": "slice-rv-14-box1",
+      "name": "Grid_slice_rv_14_Box1",
+      "prefab": "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et",
+      "role": "dressing",
+      "verb": "on slice-rv-14-rack-a",
+      "offset": [
+        -0.79,
+        0.594,
+        -1.68
+      ],
+      "yaw": 90,
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_ReserveCashBoxSlotComponent",
+          "guid": "25372911CC81DFEB",
+          "set": {
+            "m_iSlot": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "slice-rv-14-box2",
+      "name": "Grid_slice_rv_14_Box2",
+      "prefab": "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et",
+      "role": "dressing",
+      "verb": "on slice-rv-14-rack-a",
+      "offset": [
+        -0.79,
+        1.07,
+        -1.68
+      ],
+      "yaw": 90,
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_ReserveCashBoxSlotComponent",
+          "guid": "25372911CC81DFEB",
+          "set": {
+            "m_iSlot": "2"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "slice-rv-14-box3",
+      "name": "Grid_slice_rv_14_Box3",
+      "prefab": "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et",
+      "role": "dressing",
+      "verb": "on slice-rv-14-rack-a",
+      "offset": [
+        -0.79,
+        1.563,
+        -1.68
+      ],
+      "yaw": 90,
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_ReserveCashBoxSlotComponent",
+          "guid": "25372911CC81DFEB",
+          "set": {
+            "m_iSlot": "3"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "slice-rv-14-box4",
+      "name": "Grid_slice_rv_14_Box4",
+      "prefab": "{E3D8028B177ED392}Prefabs/Props/Crime/Reserve/LF_ReserveCashBoxSlot.et",
+      "role": "dressing",
+      "verb": "on slice-rv-14-rack-a",
+      "offset": [
+        -0.79,
+        2.056,
+        -1.68
+      ],
+      "yaw": 90,
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_ReserveCashBoxSlotComponent",
+          "guid": "25372911CC81DFEB",
+          "set": {
+            "m_iSlot": "4"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "slice-rv-14-guard-post1",
+      "name": "Grid_slice_rv_14_GuardPost1",
+      "prefab": "{4F7A2C9E81B3D065}Prefabs/Characters/Reserve/LF_ReserveGuardPost.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        0.004,
+        7.6
+      ],
+      "yaw": 180,
+      "wall": "+z",
+      "floor": "f0"
+    },
+    {
+      "id": "slice-rv-14-guard-post2",
+      "name": "Grid_slice_rv_14_GuardPost2",
+      "prefab": "{4F7A2C9E81B3D065}Prefabs/Characters/Reserve/LF_ReserveGuardPost.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        0.004,
+        7.6
+      ],
+      "yaw": 180,
+      "config": [
+        {
+          "component": "LF_ReserveGuardPostComponent",
+          "guid": "6B2F90D41AE37C58",
+          "set": {
+            "m_iSlot": "2"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+x",
+      "floor": "f0"
+    },
+    {
+      "id": "slice-rv-14-depot-sign",
+      "name": "Grid_slice_rv_14_DepotSign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -1.3,
+        0.509,
+        4.6
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "guid": "026619B31213409D",
+          "set": {
+            "m_sSignId": "\"reserve_depot\"",
+            "m_vRimColor": "0.1 0.3 0.15",
+            "m_vPaintColor": "0.95 0.95 0.92",
+            "m_vTextColor": "0.1 0.3 0.15"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

@@ -28,11 +28,14 @@ class LF_QuestTrackerComponent : ScriptComponent
 
 	//! Reentrancy guard: a turn-in inside SettleChain settles again at its end.
 	protected bool m_bSettling;
+	// lf-fixed: loop guard against a runaway turn-in chain, not a balance value
 	static const int MAX_CHAIN_PASSES = 16;
 	static const string HANDOVER_SOUND = "SOUND_PICK_UP";
 
 	//! How long a chain step's errand or the giver's turn-in line stays up: long enough to read.
 	static const float STORY_SECONDS = 12.0;
+	//! The "you received" slip: under STORY_SECONDS so a conversation never swallows it.
+	static const float RECEIVED_SECONDS = 10.0; // lf-fixed: reading time of one slip, under STORY_SECONDS
 	static const int GREET_DELAY_MS = 5000;
 
 	//! How close (meters) a reader must stand to a sign for its read to count. The Read action
@@ -222,6 +225,10 @@ class LF_QuestTrackerComponent : ScriptComponent
 
 		RefreshFrameMask();
 
+		// A step that hands over a car puts it in the garage as it starts (once per character).
+		if (!def.m_sStartVehiclePrefab.IsEmpty())
+			LF_StarterVehicle.Grant(GetOwner(), OwnerUid(), def);
+
 		if (quiet)
 		{
 			LF_Debug.Log("Quests", string.Format("accepted quest=%1 (in conversation)", questId));
@@ -229,7 +236,8 @@ class LF_QuestTrackerComponent : ScriptComponent
 		else if (chained)
 		{
 			LF_Debug.Log("Quests", string.Format("accepted quest=%1 (chain step)", questId));
-			Notify(def.m_sDescriptionKey, def.m_sTitleKey, STORY_SECONDS);
+			// The next step's errand replaces the last step's note (only the current step shows).
+			Notify(def.m_sDescriptionKey, def.m_sTitleKey, STORY_SECONDS, LF_NotificationManagerComponent.SLOT_STEP);
 		}
 		else
 		{
@@ -253,6 +261,14 @@ class LF_QuestTrackerComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Pure rule: the first-hours greeting toast is for a free character; a prisoner who is serving
+	//! time (cell or Correctional Center) hears nothing about the clerk.
+	static bool GreetAllowed(string uid)
+	{
+		return !LF_Jail.IsServing(uid);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void OnDelete(IEntity owner)
 	{
 		if (GetGame() && GetGame().GetCallqueue())
@@ -264,6 +280,16 @@ class LF_QuestTrackerComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	protected void DoGreetNewcomer()
 	{
+		// First, so a character mid-quest is guided to their step again (rejoin, respawn).
+		RefreshGuide();
+
+		// A serving prisoner cannot walk to the clerk: no "New in town" toast until the term is done (#5938).
+		if (!GreetAllowed(OwnerUid()))
+		{
+			LF_Debug.Log("Quests", string.Format("newcomer greeting held back for %1 (serving a sentence)", OwnerUid()));
+			return;
+		}
+
 		foreach (string questId, LF_QuestDefinition def : LF_QuestManager.GetInstance().GetDefinitions())
 		{
 			if (!def || !def.m_bRewardIdCard)
@@ -275,6 +301,18 @@ class LF_QuestTrackerComponent : ScriptComponent
 			Notify(def.m_sDescriptionKey, def.m_sTitleKey, STORY_SECONDS);
 			return;
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: puts this character's current guided step on their screen and map (LF_ArrivalGuide), or
+	//! clears the marks when none is left. A spawn, a rejoin mid-quest, every turn-in and the welcome
+	//! guide's "Set waypoint" button call it. Returns the quest id guided to, "" when no mark stands.
+	string RefreshGuide()
+	{
+		if (!Replication.IsServer() || !GetOwner())
+			return string.Empty;
+
+		return LF_ArrivalGuide.Refresh(OwnerUid(), GetOwner().GetOrigin(), GetTurnedInQuestIds());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -378,8 +416,12 @@ class LF_QuestTrackerComponent : ScriptComponent
 		// (and remembered), never completed and payable a second time.
 		m_Tracker.TurnIn(questId, GetGame().GetWorld().GetWorldTime() / 1000.0);
 		LF_Progression.NoteTurnedIn(uid, questId);
+		LF_QuestDoneLog.Note(questId, GetGame().GetWorld().GetWorldTime() / 1000.0);	// an event condition waits on it (#3784)
 		RefreshFrameMask();
 		GrantReward(def);
+		GrantStanding(def, uid);
+		// The step is done: the waypoint and the map mark move to the next one, or clear.
+		RefreshGuide();
 
 		int rewardItems = 0;
 		if (def.m_aRewardItems)
@@ -387,8 +429,20 @@ class LF_QuestTrackerComponent : ScriptComponent
 		LF_Debug.Log("Quests", string.Format("turned in quest=%1 reward=money:%2 xp:%3 items:%4 idcard:%5", questId, def.m_iRewardMoney, def.m_fRewardXp, rewardItems, def.m_bRewardIdCard));
 
 		// A chain step turned in on its own stays quiet; the next step's errand is the news.
+		// A chain step's closing card takes the step slot, so it replaces the step's own card instead of
+		// standing beside it, and carries the next step's title (TurnInTitle).
 		if (!def.m_sTurnInKey.IsEmpty())
-			Notify(def.m_sTurnInKey, def.m_sTitleKey, STORY_SECONDS);
+		{
+			string turnInSlot;
+			if (def.m_bAutoTurnIn)
+				turnInSlot = LF_NotificationManagerComponent.SLOT_STEP;
+
+			Notify(def.m_sTurnInKey, def.TurnInTitle(), STORY_SECONDS, turnInSlot);
+		}
+
+		// What was handed over, as a slip the player can read after the talk (review A13).
+		if (!def.m_sReceivedKey.IsEmpty())
+			LF_Utils.NotifyEntity(GetOwner(), def.m_sReceivedKey, def.m_sTitleKey, RECEIVED_SECONDS, LF_MoneyFormat.FormatMoney(def.m_iRewardMoney));
 		else if (!def.m_bAutoTurnIn)
 			Notify("#LF-Quest_TurnedIn", "#LF-Quest_Title");
 
@@ -404,6 +458,7 @@ class LF_QuestTrackerComponent : ScriptComponent
 	protected bool TakeCollectedItems(LF_QuestDefinition def)
 	{
 		map<string, int> needed = new map<string, int>();
+		array<string> kept = {};
 		for (int i = 0; i < def.GetObjectiveCount(); i++)
 		{
 			LF_QuestObjective objective = def.GetObjective(i);
@@ -413,6 +468,8 @@ class LF_QuestTrackerComponent : ScriptComponent
 				continue;
 
 			needed.Set(objective.m_sFilter, needed.Get(objective.m_sFilter) + objective.m_iTarget);
+			if (objective.m_bKeepOnTurnIn)
+				kept.Insert(objective.m_sFilter);
 		}
 
 		if (needed.IsEmpty())
@@ -438,6 +495,10 @@ class LF_QuestTrackerComponent : ScriptComponent
 		map<string, int> taken = new map<string, int>();
 		foreach (string prefab, int amount : needed)
 		{
+			// A show-it step: held, checked above, and left in the bag.
+			if (kept.Find(prefab) != -1)
+				continue;
+
 			int removed = LF_InventoryUtils.RemoveAmount(owner, prefab, amount);
 			taken.Set(prefab, removed);
 			if (removed >= amount)
@@ -493,6 +554,21 @@ class LF_QuestTrackerComponent : ScriptComponent
 
 		LF_Debug.Error("Quests", string.Format("turn-in refused quest=%1 (the reward items have no inventory to go into)", def.m_sQuestId));
 		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The standing a turn-in earns (#3768): each reputation award action the quest names, paid once.
+	//! An action with no row is logged by LF_Reputation.Award and skipped; one bad row never stops the rest.
+	protected void GrantStanding(LF_QuestDefinition def, string uid)
+	{
+		if (!def.m_aTurnInAwards)
+			return;
+
+		foreach (string action : def.m_aTurnInAwards)
+		{
+			if (!action.IsEmpty())
+				LF_Reputation.Award(uid, action);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -573,6 +649,17 @@ class LF_QuestTrackerComponent : ScriptComponent
 	bool HasTurnedIn(string questId)
 	{
 		return m_Tracker.HasTurnedIn(questId);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return World second the quest was turned in (the restore second after a restart), -1 when it is not turned in.
+	float GetTurnedInAt(string questId)
+	{
+		LF_QuestState state = m_Tracker.GetState(questId);
+		if (!state || state.GetStatus() != LF_EQuestStatus.TURNED_IN)
+			return -1;
+
+		return state.GetLastTurnedInAt();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -823,6 +910,11 @@ class LF_QuestTrackerComponent : ScriptComponent
 
 		manager.ReportTalk(GetOwner(), giverId);
 
+		// What the player holds counts as they talk (a collect quest is checked at the giver, as the quest
+		// menu does when it opens), and a chain step that this settles is taken (#3768).
+		manager.ReportCollect(GetOwner());
+		SettleChain();
+
 		bool acted = false;
 		// Each pass hands in, then takes on at most one new quest whose talk may finish it at once.
 		for (int pass = 0; pass < MAX_CHAIN_PASSES; pass++)
@@ -840,6 +932,7 @@ class LF_QuestTrackerComponent : ScriptComponent
 				if (next && AcceptQuest(next.m_sQuestId, true, IsTalkOnly(next, giver.GetGiverId())))
 				{
 					manager.ReportTalk(GetOwner(), giverId);
+					manager.ReportCollect(GetOwner());
 					moved = true;
 				}
 			}
@@ -1021,7 +1114,7 @@ class LF_QuestTrackerComponent : ScriptComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: a toast for the owning player (EL notification toast, the same path as job pay).
-	protected void Notify(string message, string title, float duration = 4.0)
+	protected void Notify(string message, string title, float duration = 4.0, string slot = "")
 	{
 		if (!Replication.IsServer())
 			return;
@@ -1033,6 +1126,6 @@ class LF_QuestTrackerComponent : ScriptComponent
 			return;
 		}
 
-		LF_Utils.NotifyEntity(GetOwner(), message, title, duration);
+		LF_Utils.NotifyEntity(GetOwner(), message, title, duration, "", slot);
 	}
 }

@@ -1,0 +1,190 @@
+GenericEntity Fit_farmcompound_compound_Place {
+ components {
+  LF_PlaceComponent "{E1367E35A6004AEA}" {
+   m_sKind "FarmCompound"
+   m_sId "farmcompound.compound"
+  }
+  LF_FittedBuildingComponent "{B3B1EA838E45271B}" {
+  }
+ }
+ coords 6629.8 115.3 5959.2
+}
+GenericEntity Fit_farmcompound_compound_site_centre {
+ components {
+  LF_ContestedSiteComponent "{7A3C5E1B9D204F68}" {
+   m_sHideoutId "farm_compound"
+  }
+ }
+ coords 6638.419 116.249 5970.232
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_barn_door : "{99D61E9EDBDF3CC8}Prefabs/Structures/BuildingParts/Doors/EL_Door_Base.et" {
+ components {
+  LF_HideoutDoorComponent "{205C142A05C4A6B3}" {
+   m_sHideoutId "farm_compound"
+   m_bOrganizationHideout 1
+   m_ePerk 2
+  }
+  LF_LockComponent "{5AC29970429B33BB}" {
+   m_bDebugLocked 1
+  }
+ }
+ coords 6633.181 115.276 5963.284
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_barn_stash : "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et" {
+ coords 6631.891 115.188 5960.739
+ angleY -142
+}
+GenericEntity Fit_farmcompound_compound_barn_lease_board : "{71561948901AB42E}Prefabs/Hideouts/FarmCompoundLeaseBoard.et" {
+ coords 6630.014 115.188 5964.997
+ angleY -142
+}
+GenericEntity Fit_farmcompound_compound_garage_shed : "{CD482A0133DA4F12}Prefabs/Hideouts/FarmCompoundShed.et" {
+ coords 6655.19 0 5978.703
+ angleY -142
+}
+GenericEntity Fit_farmcompound_compound_garage_bench : "{A9642A5F16678821}Prefabs/Hideouts/FarmCompoundGarageBench.et" {
+ coords 6660.174 117.644 5979.885
+ angleY -142
+}
+GenericEntity Fit_farmcompound_compound_garage_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 6662.109 117.599 5978.627
+ angleY -157
+}
+GenericEntity Fit_farmcompound_compound_garage_tires : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 6651.227 117.419 5983.702
+ angleY -112
+}
+GenericEntity Fit_farmcompound_compound_garage_jerrycan : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 6651.678 117.543 5985.254
+ angleY -32
+}
+GenericEntity Fit_farmcompound_compound_site_flag : "{DDE764E40C17C5DC}Prefabs/Sites/LF_SiteFlag.et" {
+ components {
+  LF_SiteFlagComponent "{647283CFBB64650F}" {
+   m_sHideoutId "farm_compound"
+  }
+ }
+ coords 6641.473 115.907 5962.77
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_site_strongbox : "{28F82DEA95808829}Prefabs/Sites/LF_SiteStrongbox.et" {
+ components {
+  LF_SiteStrongboxComponent "{6D3B7B6CE6AA2908}" {
+   m_sHideoutId "farm_compound"
+  }
+ }
+ coords 6630.564 115.261 5967.487
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_site_plate : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "farm_compound"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 6636.154 116.623 5981.139
+ angleY 38
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_front_1 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6636.696 0 5984.269
+ angleY 128
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_front_2 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6639.848 0 5981.806
+ angleY 128
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_front_3 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6643 0 5979.344
+ angleY 128
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_front_4 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6649.304 0 5974.418
+ angleY 128
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_front_5 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6652.456 0 5971.956
+ angleY 128
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_front_6 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6655.608 0 5969.493
+ angleY 128
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_w_7 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6629.308 0 5974.813
+ angleY 38
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_e_8 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6649.796 0 5958.806
+ angleY 38
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_w_9 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6631.77 0 5977.965
+ angleY 38
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_e_10 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6652.259 0 5961.958
+ angleY 38
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_w_11 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6634.233 0 5981.117
+ angleY 38
+}
+SCR_DestructibleEntity Fit_farmcompound_compound_fence_e_12 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 6654.721 0 5965.11
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_lamp_barrel_door : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 6631.815 115.387 5966.002
+ angleY 58
+}
+GenericEntity Fit_farmcompound_compound_lamp_barrel_flag : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 6639.623 115.976 5963.327
+ angleY 178
+}
+GenericEntity Fit_farmcompound_compound_lamp_barrel_plate : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 6637.434 116.529 5977.093
+ angleY -62
+}
+GameEntity Fit_farmcompound_compound_farm_lamp_door : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 6631.815 116.477 5966.002
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_farm_glow_door : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6631.815 116.757 5966.002
+ angleY 38
+}
+GameEntity Fit_farmcompound_compound_farm_lamp_flag : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 6639.623 117.066 5963.327
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_farm_glow_flag : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6639.623 117.346 5963.327
+ angleY 38
+}
+GameEntity Fit_farmcompound_compound_farm_lamp_plate : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 6637.434 117.619 5977.093
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_farm_glow_plate : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6637.434 117.899 5977.093
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_farm_bed_dog : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
+ components {
+  LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
+   m_sSoundProject "{4F065EB2DEE30ADD}Sounds/Ambience/Hideouts/Atmosphere_HideoutDog.acp"
+   m_fRadius 55
+   m_fHourFrom 6
+   m_fHourTo 23
+   m_sGroup "hideout_farm_dog"
+   m_iPriority 1
+  }
+ }
+ coords 6642.015 116.405 5969.961
+ angleY 38
+}

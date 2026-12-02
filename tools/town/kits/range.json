@@ -47,7 +47,8 @@
       "yaw": -39,
       "class": "SCR_DestructibleEntity",
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "ground"
     },
     {
       "id": "shooting-range-fence-2",
@@ -63,7 +64,8 @@
       "yaw": -39,
       "class": "SCR_DestructibleEntity",
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "ground"
     },
     {
       "id": "shooting-range-fence-3",
@@ -79,7 +81,8 @@
       "yaw": -129,
       "class": "SCR_DestructibleEntity",
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "ground"
     },
     {
       "id": "shooting-range-fence-4",
@@ -95,7 +98,8 @@
       "yaw": 141,
       "class": "SCR_DestructibleEntity",
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "ground"
     },
     {
       "id": "shooting-range-fence-5",
@@ -111,7 +115,8 @@
       "yaw": 141,
       "class": "SCR_DestructibleEntity",
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "ground"
     },
     {
       "id": "shooting-range-fence-6",
@@ -127,7 +132,8 @@
       "yaw": 51,
       "class": "SCR_DestructibleEntity",
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "ground"
     },
     {
       "id": "shooting-range-fence-7",
@@ -143,7 +149,8 @@
       "yaw": 51,
       "class": "SCR_DestructibleEntity",
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "ground"
     },
     {
       "id": "shooting-range-sign",
@@ -151,6 +158,7 @@
       "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
       "role": "sign",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         -5.618,
         0.505,
@@ -178,6 +186,7 @@
       "prefab": "{4D1A82E96B30C7F5}Prefabs/Props/Range/LF_RangeTarget.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         -7.405,
         0,
@@ -194,6 +203,7 @@
       "prefab": "{4D1A82E96B30C7F5}Prefabs/Props/Range/LF_RangeTarget.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         -9.293,
         0,
@@ -210,6 +220,7 @@
       "prefab": "{4D1A82E96B30C7F5}Prefabs/Props/Range/LF_RangeTarget.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         -11.181,
         0,

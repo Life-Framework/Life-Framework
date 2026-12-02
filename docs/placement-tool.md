@@ -65,14 +65,14 @@ lie flat is not a physics-settled placement.
 Run it from a worktree. A probe or an audit is one boot of the test server, about 11 s, queued on the
 test lane like `tools\cli test`; no session, no client.
 
-## Heights on a prop: `toolscli measure`
+## Heights on a prop: `tools\cli measure`
 
 Where goods stand on a shelf, a counter top, a cooler deck: read them from the model, not from in-game
 test reruns.
 
 ```
-toolscli measure ShelfShop_01 --surfaces          a file name, a path, {GUID}path or a .xob
-toolscli measure Prefabs/Props/Commercial/CounterShop_01.et CoolingBoxShop_01 --json
+tools\cli measure ShelfShop_01 --surfaces          a file name, a path, {GUID}path or a .xob
+tools\cli measure Prefabs/Props/Commercial/CounterShop_01.et CoolingBoxShop_01 --json
 ```
 
 It reads the `.xob` (addon or game pak) offline: the visual bounds from its header and the colliders
@@ -215,7 +215,7 @@ that slips through still meets the audit there.
 
 ## Sizing a block on the grid: `grid place <slug> <prefab>`
 
-`toolscli grid place <slug> <prefab>` (docs/architecture/world-zones.md "One command for a building") reuses this tool
+`tools\cli grid place <slug> <prefab>` (docs/architecture/world-zones.md "One command for a building") reuses this tool
 instead of a second bounds reader: `prefabInfo` gives the bounds, the scale and the entity class (the prefab's root class,
 `SCR_DestructibleBuildingEntity` for a vanilla building); `tools/lib/game-prefab.mjs` `resolvePrefab` turns a bare name such as
 `Villa_E_2I01` into its `{GUID}path` (the paks carry no `.meta`, so `place` alone refuses a vanilla name no layer uses yet). The
@@ -280,3 +280,13 @@ edits first, one session.
 - Tests: `tools/validation/place-tool-selftest.mjs` (in `tools\cli validate`; one red-proof per
   primitive, listed at its top) and `LF_Test_PlacementProbe` (WORLD: a ray down onto a spawned table,
   a ray from its side, a ray through open air).
+
+## Importing a Reforger Mapper layout: `mapper import`
+
+`tools\cli mapper import <project.json> [--cell cXrY]` puts the placed prefabs of a Reforger Mapper project (a browser
+site-layout sketcher, MIT) into one debug-grid cell through `grid place` and `place ground`, with unknown or unmeshed prefabs
+dropped and reported (spike #3839, `docs/architecture/reforger-mapper-import.md`). `--slot <Layer.layer> --at x,z` targets a
+playtest-town layer on a `ws/town-*` branch only; `--slot Place_<place>_<slot>.layer` adds the props to an island slot on a
+`town-draft-<place>-<slot>[-word]` branch (#3851). Every prop of an import goes through one `place ground-many <plan.json>`
+run (a JSON array of `{ at: [x, z], prefab, yaw, name }`: one probe boot, one review, one write, all or nothing), not one
+`place ground` boot per prop.

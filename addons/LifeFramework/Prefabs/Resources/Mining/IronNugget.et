@@ -10,7 +10,7 @@ GenericEntity : "{B26D228CF60863F6}Prefabs/Items/Core/InteractableItem_Base.et" 
    Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
     ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
      Name "Iron Nugget"
-     Description "A piece of iron ore"
+     Description "A rough nugget of iron, ready for the furnace"
     }
     ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
      Weight 0.8
@@ -31,6 +31,8 @@ GenericEntity : "{B26D228CF60863F6}Prefabs/Items/Core/InteractableItem_Base.et" 
     }
     m_Size SLOT_1x1
    }
+  }
+  LF_LooseGlintComponent "{383043BE6DC8D9FF}" {
   }
   MeshObject "{5A4ACD10B8DA304F}" {
    Object "{A1CA5A6BDE069736}Assets/Resources/Mining/Nugget/OreNugget.xob"

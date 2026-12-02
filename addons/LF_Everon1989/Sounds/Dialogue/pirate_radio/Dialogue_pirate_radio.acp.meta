@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{526ACD79856980B7}Sounds/Dialogue/pirate_radio/Dialogue_pirate_radio.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

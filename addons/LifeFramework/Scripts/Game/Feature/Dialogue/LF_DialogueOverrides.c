@@ -23,7 +23,13 @@ class LF_DialogueOverrides
 	static const string KEY_CAPTIONS = "captions";
 
 	//! The key's replacement text. Server: what the last reload read. Client: what the stream carried.
-	protected static ref map<string, string> s_mCaptions = new map<string, string>();
+	protected static ref map<string, string> s_mCaptions;
+	protected static map<string, string> LzCaptions()
+	{
+		if (!s_mCaptions)
+			s_mCaptions = new map<string, string>();
+		return s_mCaptions;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! The text to show for a caption key: the override when there is one, else the key itself (the
@@ -31,6 +37,7 @@ class LF_DialogueOverrides
 	static string Text(string key)
 	{
 		string text;
+		LzCaptions();
 		if (s_mCaptions && s_mCaptions.Find(key, text))
 			return text;
 
@@ -41,15 +48,17 @@ class LF_DialogueOverrides
 	//! \return True when the key has an override.
 	static bool Has(string key)
 	{
+		LzCaptions();
 		return s_mCaptions && s_mCaptions.Contains(key);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	static int Count()
 	{
-		if (!s_mCaptions)
+		if (!LzCaptions())
 			return 0;
 
+		LzCaptions();
 		return s_mCaptions.Count();
 	}
 
@@ -57,10 +66,10 @@ class LF_DialogueOverrides
 	//! \return The overrides, for the config stream to write. Never null.
 	static map<string, string> GetCaptions()
 	{
-		if (!s_mCaptions)
+		if (!LzCaptions())
 			s_mCaptions = new map<string, string>();
 
-		return s_mCaptions;
+		return LzCaptions();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -77,7 +86,7 @@ class LF_DialogueOverrides
 	//! \param[in] source Where the text came from, for log lines.
 	//! \param[out] into The key to text pairs read.
 	//! \return Pairs read.
-	static int ReadCaptions(notnull SCR_JsonLoadContext ctx, string source, notnull map<string, string> into)
+	static int ReadCaptions(notnull JsonLoadContext ctx, string source, notnull map<string, string> into)
 	{
 		LF_EConfigJsonKind kind = LF_ConfigReader.KindOf(ctx, KEY_CAPTIONS);
 		if (kind == LF_EConfigJsonKind.ABSENT)
@@ -122,8 +131,8 @@ class LF_DialogueOverrides
 	static bool Parse(string json, string source, notnull map<string, string> into)
 	{
 		into.Clear();
-		SCR_JsonLoadContext ctx = new SCR_JsonLoadContext(false);
-		if (!ctx.ImportFromString(json))
+		JsonLoadContext ctx = new JsonLoadContext(false);
+		if (!ctx.LoadFromString(json))
 		{
 			LF_Debug.Error(LF_Dialogue.FEATURE, string.Format("%1 is not valid JSON; the overrides stay as they were", source));
 			return false;
@@ -171,6 +180,7 @@ class LF_DialogueOverrides
 			kept.Set(keepKey, keepText);
 		}
 		s_mCaptions = kept;
+		LzCaptions();
 		return string.Format("%1 added, %2 changed, %3 removed, %4 override(s) now", added, changed, removed, s_mCaptions.Count());
 	}
 
@@ -211,7 +221,7 @@ class LF_DialogueOverrides
 	//------------------------------------------------------------------------------------------------
 	//! Writes the stream section's content: the `captions` object.
 	//! \param[in] ctx A save context with the `devDialogue` object open.
-	static void WriteStream(notnull SCR_JsonSaveContext ctx, notnull map<string, string> captions)
+	static void WriteStream(notnull JsonSaveContext ctx, notnull map<string, string> captions)
 	{
 		ctx.StartObject(KEY_CAPTIONS);
 		foreach (string captionKey, string captionText : captions)
@@ -241,8 +251,8 @@ class LF_DialogueOverrides
 		map<string, string> next = new map<string, string>();
 		if (!payload.IsEmpty())
 		{
-			SCR_JsonLoadContext ctx = new SCR_JsonLoadContext(false);
-			if (ctx.ImportFromString(payload) && LF_ConfigReader.KindOf(ctx, SECTION) == LF_EConfigJsonKind.OBJECT && ctx.StartObject(SECTION))
+			JsonLoadContext ctx = new JsonLoadContext(false);
+			if (ctx.LoadFromString(payload) && LF_ConfigReader.KindOf(ctx, SECTION) == LF_EConfigJsonKind.OBJECT && ctx.StartObject(SECTION))
 			{
 				ReadCaptions(ctx, "stream", next);
 				ctx.EndObject();

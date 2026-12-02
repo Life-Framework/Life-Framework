@@ -1,0 +1,30 @@
+GenericEntity {
+ ID "0F597074985E9C68"
+ components {
+  LF_NightLightComponent "{9EA0FADFE29DA81E}" {
+   m_fHourOn 18
+   m_fHourOff 6
+   m_vColor 1 0.86 0.62
+   m_fLV 5
+   m_fRadius 12
+   m_bSpot 1
+   m_fConeAngle 120
+  }
+ }
+ {
+  LightEntity {
+   ID "73B1ED7C38B2827C"
+   coords 0 0 0
+   angles -90 0 0
+   Color 1 0.86 0.62 1
+   LV 5
+   ClipEV -10
+   CastShadow 0
+   Type Spot
+   Radius 12
+   NearPlane 0.31
+   SpotAngle 120
+   LensFlareType Disabled
+  }
+ }
+}

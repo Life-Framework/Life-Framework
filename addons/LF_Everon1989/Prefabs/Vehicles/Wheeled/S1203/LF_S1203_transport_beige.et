@@ -1,0 +1,9 @@
+Vehicle : "{E1A1203BE1A00001}Prefabs/Vehicles/Wheeled/S1203/EL_S1203_transport_beige.et" {
+ ID "754A15BF591E383F"
+ components {
+  SCR_UniversalInventoryStorageComponent "{607097C321D5128E}" {
+   MaxCumulativeVolume 90000
+   m_fMaxWeight 89
+  }
+ }
+}

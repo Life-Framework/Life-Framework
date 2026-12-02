@@ -399,10 +399,10 @@ GenericEntity GridMarker_c16r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c16r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:resident-work"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 214.5 0.505 25.5
@@ -471,10 +471,10 @@ GenericEntity GridMarker_c19r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c19r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:flag-wall"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 250.5 0.505 25.5
@@ -598,6 +598,318 @@ GenericEntity GridPlate_c24r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_P
   }
  }
  coords 321.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c25r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c25r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 322.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c25r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-wo-l9"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 322.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c26r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c26r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 345.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c26r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-wo-l9"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 345.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c27r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c27r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c27r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c28r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c28r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c28r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c29r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c29r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 370.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c29r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:speedtrap"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 370.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c30r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c30r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 393.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c30r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:speedtrap"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 393.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c31r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c31r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 394.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c31r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-ho-10"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 394.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c32r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c32r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 406.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c32r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-dt-18"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 406.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c33r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c33r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 429.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c33r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-dt-18"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 429.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c34r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c34r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c34r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c35r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c35r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c35r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c36r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c36r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c36r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 25.5
+ angleY 180
+}
+GenericEntity GridMarker_c37r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c37r0"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 23.5
+ angleY 180
+}
+GenericEntity GridPlate_c37r0 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 25.5
  angleY 180
 }
 GenericEntity GridMarker_c0r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -927,10 +1239,10 @@ GenericEntity GridMarker_c13r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c13r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:mapper-junkyard-small"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 178.5 0.505 37.5
@@ -999,7 +1311,7 @@ GenericEntity GridMarker_c16r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c16r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:slice-2684"
+   m_sSignId "grid:crew-safe"
    m_vRimColor 0.1 0.1 0.1
    m_vPaintColor 0.95 0.78 0.1
    m_vTextColor 0.1 0.1 0.1
@@ -1198,6 +1510,318 @@ GenericEntity GridPlate_c24r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_P
   }
  }
  coords 321.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c25r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c25r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 322.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c25r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-wo-l9"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 322.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c26r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c26r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 345.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c26r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-wo-l9"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 345.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c27r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c27r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c27r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c28r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c28r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c28r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c29r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c29r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 370.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c29r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5248"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 370.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c30r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c30r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 393.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c30r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5248"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 393.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c31r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c31r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 394.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c31r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-ho-8"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 394.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c32r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c32r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 406.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c32r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-dt-18"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 406.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c33r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c33r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 429.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c33r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-dt-18"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 429.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c34r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c34r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c34r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c35r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c35r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c35r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c36r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c36r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c36r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 37.5
+ angleY 180
+}
+GenericEntity GridMarker_c37r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c37r1"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 35.5
+ angleY 180
+}
+GenericEntity GridPlate_c37r1 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 37.5
  angleY 180
 }
 GenericEntity GridMarker_c0r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -1671,10 +2295,10 @@ GenericEntity GridMarker_c19r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c19r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3352"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 250.5 0.505 49.5
@@ -1695,10 +2319,10 @@ GenericEntity GridMarker_c20r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c20r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:scene-drive"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 262.5 0.505 49.5
@@ -1713,19 +2337,19 @@ GenericEntity GridMarker_c21r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 274.5 0.505 47.5
+ coords 285.5 0.505 47.5
  angleY 180
 }
 GenericEntity GridPlate_c21r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:scene-drive"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 274.5 0.505 49.5
+ coords 285.5 0.505 49.5
  angleY 180
 }
 GenericEntity GridMarker_c22r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -1737,19 +2361,19 @@ GenericEntity GridMarker_c22r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 286.5 0.505 47.5
+ coords 297.5 0.505 47.5
  angleY 180
 }
 GenericEntity GridPlate_c22r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:scene-drive"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 286.5 0.505 49.5
+ coords 297.5 0.505 49.5
  angleY 180
 }
 GenericEntity GridMarker_c23r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -1767,10 +2391,10 @@ GenericEntity GridMarker_c23r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c23r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-5259"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 298.5 0.505 49.5
@@ -1785,10 +2409,202 @@ GenericEntity GridMarker_c24r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 310.5 0.505 47.5
+ coords 321.5 0.505 47.5
  angleY 180
 }
 GenericEntity GridPlate_c24r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5259"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 321.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c25r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c25r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 322.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c25r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 322.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c26r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c26r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 334.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c26r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 334.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c27r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c27r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c27r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c28r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c28r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c28r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c29r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c29r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 370.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c29r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-dt-13"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 370.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c30r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c30r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 382.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c30r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-dt-16"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 382.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c31r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c31r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 394.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c31r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5705"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 394.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c32r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c32r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 406.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c32r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
    m_sSignId "grid:free"
@@ -1797,7 +2613,127 @@ GenericEntity GridPlate_c24r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_P
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 310.5 0.505 49.5
+ coords 406.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c33r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c33r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 418.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c33r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 418.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c34r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c34r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c34r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c35r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c35r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c35r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c36r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c36r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c36r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 49.5
+ angleY 180
+}
+GenericEntity GridMarker_c37r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c37r2"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 47.5
+ angleY 180
+}
+GenericEntity GridPlate_c37r2 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 49.5
  angleY 180
 }
 GenericEntity GridMarker_c0r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -2151,7 +3087,7 @@ GenericEntity GridMarker_c14r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c14r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:slice-2654"
+   m_sSignId "grid:slice-rv-14"
    m_vRimColor 0.1 0.1 0.1
    m_vPaintColor 0.95 0.78 0.1
    m_vTextColor 0.1 0.1 0.1
@@ -2169,19 +3105,19 @@ GenericEntity GridMarker_c15r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 202.5 0.505 59.5
+ coords 213.5 0.505 59.5
  angleY 180
 }
 GenericEntity GridPlate_c15r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-rv-14"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 202.5 0.505 61.5
+ coords 213.5 0.505 61.5
  angleY 180
 }
 GenericEntity GridMarker_c16r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -2199,10 +3135,10 @@ GenericEntity GridMarker_c16r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c16r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:garbage-round"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 214.5 0.505 61.5
@@ -2223,10 +3159,10 @@ GenericEntity GridMarker_c17r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c17r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:fuel-haul"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 226.5 0.505 61.5
@@ -2271,10 +3207,10 @@ GenericEntity GridMarker_c19r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c19r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-4233"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 250.5 0.505 61.5
@@ -2295,10 +3231,10 @@ GenericEntity GridMarker_c20r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c20r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-rv-15"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 262.5 0.505 61.5
@@ -2319,10 +3255,10 @@ GenericEntity GridMarker_c21r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c21r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:heist-run"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 274.5 0.505 61.5
@@ -2343,10 +3279,10 @@ GenericEntity GridMarker_c22r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c22r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-4462"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 286.5 0.505 61.5
@@ -2367,10 +3303,10 @@ GenericEntity GridMarker_c23r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c23r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:airfield-kit"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 298.5 0.505 61.5
@@ -2385,10 +3321,226 @@ GenericEntity GridMarker_c24r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 310.5 0.505 59.5
+ coords 321.5 0.505 59.5
  angleY 180
 }
 GenericEntity GridPlate_c24r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:airfield-kit"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 321.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c25r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c25r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 322.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c25r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 322.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c26r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c26r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 334.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c26r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 334.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c27r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c27r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c27r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c28r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c28r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c28r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c29r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c29r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 370.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c29r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:outpost-board"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 370.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c30r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c30r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 382.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c30r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5408"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 382.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c31r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c31r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 394.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c31r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-tu-8"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 394.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c32r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c32r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 406.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c32r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-is-21"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 406.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c33r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c33r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 418.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c33r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
    m_sSignId "grid:free"
@@ -2397,7 +3549,103 @@ GenericEntity GridPlate_c24r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_P
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 310.5 0.505 61.5
+ coords 418.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c34r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c34r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c34r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c35r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c35r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c35r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c36r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c36r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c36r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 61.5
+ angleY 180
+}
+GenericEntity GridMarker_c37r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c37r3"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 59.5
+ angleY 180
+}
+GenericEntity GridPlate_c37r3 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 61.5
  angleY 180
 }
 GenericEntity GridMarker_c0r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -2679,10 +3927,10 @@ GenericEntity GridMarker_c11r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c11r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:outpost-npcs"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 154.5 0.505 73.5
@@ -2727,10 +3975,10 @@ GenericEntity GridMarker_c13r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c13r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:recycler"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 178.5 0.505 73.5
@@ -2847,7 +4095,7 @@ GenericEntity GridMarker_c18r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c18r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:slice-2853"
+   m_sSignId "grid:slice-5274"
    m_vRimColor 0.1 0.1 0.1
    m_vPaintColor 0.95 0.78 0.1
    m_vTextColor 0.1 0.1 0.1
@@ -2919,10 +4167,10 @@ GenericEntity GridMarker_c21r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c21r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-4411"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 274.5 0.505 73.5
@@ -2943,10 +4191,10 @@ GenericEntity GridMarker_c22r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c22r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3263"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 286.5 0.505 73.5
@@ -2967,10 +4215,10 @@ GenericEntity GridMarker_c23r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c23r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:lawbook"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 298.5 0.505 73.5
@@ -2991,13 +4239,325 @@ GenericEntity GridMarker_c24r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c24r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:booking"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 310.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c25r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c25r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 322.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c25r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5733"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 322.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c26r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c26r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 345.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c26r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5733"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 345.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c27r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c27r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c27r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c28r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c28r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c28r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c29r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c29r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 370.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c29r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5702"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 370.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c30r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c30r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 382.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c30r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-ho-9"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 382.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c31r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c31r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 405.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c31r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-ho-9"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 405.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c32r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c32r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 406.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c32r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
    m_sSignId "grid:free"
    m_vRimColor 0.1 0.1 0.1
    m_vPaintColor 0.4 0.8 0.4
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 310.5 0.505 73.5
+ coords 406.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c33r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c33r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 418.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c33r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 418.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c34r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c34r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c34r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c35r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c35r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c35r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c36r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c36r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c36r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 73.5
+ angleY 180
+}
+GenericEntity GridMarker_c37r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c37r4"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 71.5
+ angleY 180
+}
+GenericEntity GridPlate_c37r4 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 73.5
  angleY 180
 }
 GenericEntity GridMarker_c0r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -3159,10 +4719,10 @@ GenericEntity GridMarker_c6r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_P
 GenericEntity GridPlate_c6r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3305"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 94.5 0.505 85.5
@@ -3303,10 +4863,10 @@ GenericEntity GridMarker_c12r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c12r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:crew-till"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 166.5 0.505 85.5
@@ -3327,10 +4887,10 @@ GenericEntity GridMarker_c13r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c13r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:beehive"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 178.5 0.505 85.5
@@ -3399,10 +4959,10 @@ GenericEntity GridMarker_c16r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c16r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-bb-2"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 214.5 0.505 85.5
@@ -3423,10 +4983,10 @@ GenericEntity GridMarker_c17r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c17r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3287"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 226.5 0.505 85.5
@@ -3441,19 +5001,19 @@ GenericEntity GridMarker_c18r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 238.5 0.505 83.5
+ coords 249.5 0.505 83.5
  angleY 180
 }
 GenericEntity GridPlate_c18r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3287"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 238.5 0.505 85.5
+ coords 249.5 0.505 85.5
  angleY 180
 }
 GenericEntity GridMarker_c19r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -3465,19 +5025,19 @@ GenericEntity GridMarker_c19r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 250.5 0.505 83.5
+ coords 261.5 0.505 83.5
  angleY 180
 }
 GenericEntity GridPlate_c19r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3287"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 250.5 0.505 85.5
+ coords 261.5 0.505 85.5
  angleY 180
 }
 GenericEntity GridMarker_c20r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -3489,19 +5049,19 @@ GenericEntity GridMarker_c20r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 262.5 0.505 83.5
+ coords 273.5 0.505 83.5
  angleY 180
 }
 GenericEntity GridPlate_c20r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3287"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 262.5 0.505 85.5
+ coords 273.5 0.505 85.5
  angleY 180
 }
 GenericEntity GridMarker_c21r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -3543,10 +5103,10 @@ GenericEntity GridMarker_c22r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c22r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3290"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 286.5 0.505 85.5
@@ -3561,19 +5121,19 @@ GenericEntity GridMarker_c23r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 298.5 0.505 83.5
+ coords 309.5 0.505 83.5
  angleY 180
 }
 GenericEntity GridPlate_c23r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3290"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 298.5 0.505 85.5
+ coords 309.5 0.505 85.5
  angleY 180
 }
 GenericEntity GridMarker_c24r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -3591,13 +5151,325 @@ GenericEntity GridMarker_c24r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c24r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bus-stops"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 310.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c25r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c25r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 322.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c25r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5733"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 322.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c26r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c26r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 345.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c26r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5733"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 345.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c27r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c27r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c27r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 346.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c28r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c28r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c28r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:bay"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.7 0.45 0.9
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 358.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c29r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c29r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 370.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c29r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-4698"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 370.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c30r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c30r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 382.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c30r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-ho-9"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 382.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c31r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c31r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 405.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c31r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-ho-9"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 405.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c32r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c32r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 406.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c32r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
    m_sSignId "grid:free"
    m_vRimColor 0.1 0.1 0.1
    m_vPaintColor 0.4 0.8 0.4
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 310.5 0.505 85.5
+ coords 406.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c33r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c33r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 418.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c33r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 418.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c34r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c34r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c34r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c35r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c35r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c35r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c36r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c36r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c36r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 85.5
+ angleY 180
+}
+GenericEntity GridMarker_c37r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c37r5"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 83.5
+ angleY 180
+}
+GenericEntity GridPlate_c37r5 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 85.5
  angleY 180
 }
 GenericEntity GridMarker_c0r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -3759,10 +5631,10 @@ GenericEntity GridMarker_c6r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_P
 GenericEntity GridPlate_c6r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:training-desk"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 94.5 0.505 97.5
@@ -3927,10 +5799,10 @@ GenericEntity GridMarker_c13r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c13r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3265"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 178.5 0.505 97.5
@@ -3945,19 +5817,19 @@ GenericEntity GridMarker_c14r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 190.5 0.505 95.5
+ coords 201.5 0.505 95.5
  angleY 180
 }
 GenericEntity GridPlate_c14r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3265"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 190.5 0.505 97.5
+ coords 201.5 0.505 97.5
  angleY 180
 }
 GenericEntity GridMarker_c15r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -3975,10 +5847,10 @@ GenericEntity GridMarker_c15r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c15r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-4187"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 202.5 0.505 97.5
@@ -4023,10 +5895,10 @@ GenericEntity GridMarker_c17r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c17r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3287"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 226.5 0.505 97.5
@@ -4041,19 +5913,19 @@ GenericEntity GridMarker_c18r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 238.5 0.505 95.5
+ coords 249.5 0.505 95.5
  angleY 180
 }
 GenericEntity GridPlate_c18r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3287"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 238.5 0.505 97.5
+ coords 249.5 0.505 97.5
  angleY 180
 }
 GenericEntity GridMarker_c19r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -4065,19 +5937,19 @@ GenericEntity GridMarker_c19r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 250.5 0.505 95.5
+ coords 261.5 0.505 95.5
  angleY 180
 }
 GenericEntity GridPlate_c19r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3287"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 250.5 0.505 97.5
+ coords 261.5 0.505 97.5
  angleY 180
 }
 GenericEntity GridMarker_c20r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -4089,19 +5961,19 @@ GenericEntity GridMarker_c20r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 262.5 0.505 95.5
+ coords 273.5 0.505 95.5
  angleY 180
 }
 GenericEntity GridPlate_c20r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3287"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 262.5 0.505 97.5
+ coords 273.5 0.505 97.5
  angleY 180
 }
 GenericEntity GridMarker_c21r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -4119,10 +5991,10 @@ GenericEntity GridMarker_c21r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c21r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:loot"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 274.5 0.505 97.5
@@ -4143,10 +6015,10 @@ GenericEntity GridMarker_c22r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c22r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3290"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
  coords 286.5 0.505 97.5
@@ -4161,19 +6033,19 @@ GenericEntity GridMarker_c23r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 298.5 0.505 95.5
+ coords 309.5 0.505 95.5
  angleY 180
 }
 GenericEntity GridPlate_c23r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:free"
+   m_sSignId "grid:slice-3290"
    m_vRimColor 0.1 0.1 0.1
-   m_vPaintColor 0.4 0.8 0.4
-   m_vTextColor 0.05 0.05 0.05
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 298.5 0.505 97.5
+ coords 309.5 0.505 97.5
  angleY 180
 }
 GenericEntity GridMarker_c24r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -4191,13 +6063,325 @@ GenericEntity GridMarker_c24r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_
 GenericEntity GridPlate_c24r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:police-car-pool"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 310.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c25r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c25r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 322.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c25r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-4389"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 322.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c26r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c26r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 345.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c26r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-4389"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 345.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c27r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c27r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 357.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c27r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-4389"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 357.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c28r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c28r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 369.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c28r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-4389"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 369.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c29r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c29r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 370.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c29r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5263"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 370.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c30r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c30r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 382.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c30r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-bb-11"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 382.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c31r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c31r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 394.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c31r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-5292"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 394.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c32r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c32r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 406.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c32r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
    m_sSignId "grid:free"
    m_vRimColor 0.1 0.1 0.1
    m_vPaintColor 0.4 0.8 0.4
    m_vTextColor 0.05 0.05 0.05
   }
  }
- coords 310.5 0.505 97.5
+ coords 406.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c33r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c33r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 418.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c33r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 418.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c34r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c34r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c34r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 430.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c35r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c35r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c35r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 442.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c36r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c36r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c36r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 454.5 0.505 97.5
+ angleY 180
+}
+GenericEntity GridMarker_c37r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:c37r6"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.25 0.6 0.95
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 95.5
+ angleY 180
+}
+GenericEntity GridPlate_c37r6 : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:free"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.4 0.8 0.4
+   m_vTextColor 0.05 0.05 0.05
+  }
+ }
+ coords 466.5 0.505 97.5
  angleY 180
 }
 StaticModelEntity GridPath_r0_1 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
@@ -4440,6 +6624,106 @@ StaticModelEntity GridPath_r0_100 : "{D93A7286584E122C}Prefabs/Props/Constructio
  coords 260.67 0.025 22
  scale 0.3
 }
+StaticModelEntity GridPath_r0_156 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 395.07 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_157 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 397.47 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_158 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 399.87 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_159 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 402.27 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_160 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 404.67 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_171 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 431.07 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_172 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 433.47 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_173 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 435.87 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_174 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 438.27 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_175 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 440.67 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_176 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 443.07 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_177 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 445.47 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_178 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 447.87 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_179 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 450.27 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_180 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 452.67 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_181 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 455.07 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_182 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 457.47 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_183 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 459.87 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_184 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 462.27 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_185 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 464.67 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_186 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 467.07 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_187 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 469.47 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_188 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 471.87 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_189 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 474.27 0.025 22
+ scale 0.3
+}
+StaticModelEntity GridPath_r0_190 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 476.67 0.025 22
+ scale 0.3
+}
 StaticModelEntity GridPath_r1_1 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 23.07 0.025 34
  scale 0.3
@@ -4560,6 +6844,106 @@ StaticModelEntity GridPath_r1_85 : "{D93A7286584E122C}Prefabs/Props/Construction
  coords 224.67 0.025 34
  scale 0.3
 }
+StaticModelEntity GridPath_r1_156 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 395.07 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_157 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 397.47 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_158 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 399.87 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_159 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 402.27 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_160 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 404.67 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_171 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 431.07 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_172 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 433.47 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_173 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 435.87 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_174 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 438.27 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_175 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 440.67 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_176 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 443.07 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_177 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 445.47 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_178 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 447.87 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_179 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 450.27 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_180 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 452.67 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_181 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 455.07 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_182 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 457.47 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_183 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 459.87 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_184 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 462.27 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_185 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 464.67 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_186 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 467.07 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_187 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 469.47 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_188 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 471.87 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_189 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 474.27 0.025 34
+ scale 0.3
+}
+StaticModelEntity GridPath_r1_190 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 476.67 0.025 34
+ scale 0.3
+}
 StaticModelEntity GridPath_r2_1 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 23.07 0.025 46
  scale 0.3
@@ -4660,6 +7044,106 @@ StaticModelEntity GridPath_r2_85 : "{D93A7286584E122C}Prefabs/Props/Construction
  coords 224.67 0.025 46
  scale 0.3
 }
+StaticModelEntity GridPath_r2_156 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 395.07 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_157 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 397.47 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_158 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 399.87 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_159 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 402.27 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_160 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 404.67 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_171 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 431.07 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_172 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 433.47 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_173 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 435.87 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_174 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 438.27 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_175 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 440.67 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_176 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 443.07 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_177 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 445.47 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_178 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 447.87 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_179 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 450.27 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_180 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 452.67 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_181 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 455.07 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_182 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 457.47 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_183 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 459.87 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_184 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 462.27 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_185 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 464.67 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_186 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 467.07 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_187 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 469.47 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_188 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 471.87 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_189 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 474.27 0.025 46
+ scale 0.3
+}
+StaticModelEntity GridPath_r2_190 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 476.67 0.025 46
+ scale 0.3
+}
 StaticModelEntity GridPath_r3_1 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 23.07 0.025 58
  scale 0.3
@@ -4718,46 +7202,6 @@ StaticModelEntity GridPath_r3_14 : "{D93A7286584E122C}Prefabs/Props/Construction
 }
 StaticModelEntity GridPath_r3_15 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 56.67 0.025 58
- scale 0.3
-}
-StaticModelEntity GridPath_r3_71 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 191.07 0.025 58
- scale 0.3
-}
-StaticModelEntity GridPath_r3_72 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 193.47 0.025 58
- scale 0.3
-}
-StaticModelEntity GridPath_r3_73 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 195.87 0.025 58
- scale 0.3
-}
-StaticModelEntity GridPath_r3_74 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 198.27 0.025 58
- scale 0.3
-}
-StaticModelEntity GridPath_r3_75 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 200.67 0.025 58
- scale 0.3
-}
-StaticModelEntity GridPath_r3_76 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 203.07 0.025 58
- scale 0.3
-}
-StaticModelEntity GridPath_r3_77 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 205.47 0.025 58
- scale 0.3
-}
-StaticModelEntity GridPath_r3_78 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 207.87 0.025 58
- scale 0.3
-}
-StaticModelEntity GridPath_r3_79 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 210.27 0.025 58
- scale 0.3
-}
-StaticModelEntity GridPath_r3_80 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 212.67 0.025 58
  scale 0.3
 }
 StaticModelEntity GridPath_r3_81 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
@@ -4840,104 +7284,184 @@ StaticModelEntity GridPath_r3_100 : "{D93A7286584E122C}Prefabs/Props/Constructio
  coords 260.67 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_101 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 263.07 0.025 58
+StaticModelEntity GridPath_r3_146 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 371.07 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_102 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 265.47 0.025 58
+StaticModelEntity GridPath_r3_147 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 373.47 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_103 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 267.87 0.025 58
+StaticModelEntity GridPath_r3_148 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 375.87 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_104 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 270.27 0.025 58
+StaticModelEntity GridPath_r3_149 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 378.27 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_105 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 272.67 0.025 58
+StaticModelEntity GridPath_r3_150 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 380.67 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_106 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 275.07 0.025 58
+StaticModelEntity GridPath_r3_151 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 383.07 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_107 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 277.47 0.025 58
+StaticModelEntity GridPath_r3_152 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 385.47 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_108 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 279.87 0.025 58
+StaticModelEntity GridPath_r3_153 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 387.87 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_109 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 282.27 0.025 58
+StaticModelEntity GridPath_r3_154 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 390.27 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_110 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 284.67 0.025 58
+StaticModelEntity GridPath_r3_155 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 392.67 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_111 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 287.07 0.025 58
+StaticModelEntity GridPath_r3_156 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 395.07 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_112 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 289.47 0.025 58
+StaticModelEntity GridPath_r3_157 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 397.47 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_113 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 291.87 0.025 58
+StaticModelEntity GridPath_r3_158 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 399.87 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_114 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 294.27 0.025 58
+StaticModelEntity GridPath_r3_159 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 402.27 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_115 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 296.67 0.025 58
+StaticModelEntity GridPath_r3_160 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 404.67 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_116 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 299.07 0.025 58
+StaticModelEntity GridPath_r3_161 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 407.07 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_117 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 301.47 0.025 58
+StaticModelEntity GridPath_r3_162 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 409.47 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_118 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 303.87 0.025 58
+StaticModelEntity GridPath_r3_163 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 411.87 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_119 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 306.27 0.025 58
+StaticModelEntity GridPath_r3_164 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 414.27 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_120 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 308.67 0.025 58
+StaticModelEntity GridPath_r3_165 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 416.67 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_121 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 311.07 0.025 58
+StaticModelEntity GridPath_r3_166 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 419.07 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_122 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 313.47 0.025 58
+StaticModelEntity GridPath_r3_167 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 421.47 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_123 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 315.87 0.025 58
+StaticModelEntity GridPath_r3_168 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 423.87 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_124 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 318.27 0.025 58
+StaticModelEntity GridPath_r3_169 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 426.27 0.025 58
  scale 0.3
 }
-StaticModelEntity GridPath_r3_125 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 320.67 0.025 58
+StaticModelEntity GridPath_r3_170 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 428.67 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_171 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 431.07 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_172 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 433.47 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_173 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 435.87 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_174 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 438.27 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_175 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 440.67 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_176 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 443.07 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_177 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 445.47 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_178 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 447.87 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_179 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 450.27 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_180 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 452.67 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_181 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 455.07 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_182 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 457.47 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_183 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 459.87 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_184 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 462.27 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_185 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 464.67 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_186 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 467.07 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_187 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 469.47 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_188 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 471.87 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_189 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 474.27 0.025 58
+ scale 0.3
+}
+StaticModelEntity GridPath_r3_190 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 476.67 0.025 58
  scale 0.3
 }
 StaticModelEntity GridPath_r4_1 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
@@ -5200,44 +7724,144 @@ StaticModelEntity GridPath_r4_115 : "{D93A7286584E122C}Prefabs/Props/Constructio
  coords 296.67 0.025 70
  scale 0.3
 }
-StaticModelEntity GridPath_r4_116 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 299.07 0.025 70
+StaticModelEntity GridPath_r4_146 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 371.07 0.025 70
  scale 0.3
 }
-StaticModelEntity GridPath_r4_117 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 301.47 0.025 70
+StaticModelEntity GridPath_r4_147 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 373.47 0.025 70
  scale 0.3
 }
-StaticModelEntity GridPath_r4_118 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 303.87 0.025 70
+StaticModelEntity GridPath_r4_148 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 375.87 0.025 70
  scale 0.3
 }
-StaticModelEntity GridPath_r4_119 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 306.27 0.025 70
+StaticModelEntity GridPath_r4_149 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 378.27 0.025 70
  scale 0.3
 }
-StaticModelEntity GridPath_r4_120 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 308.67 0.025 70
+StaticModelEntity GridPath_r4_150 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 380.67 0.025 70
  scale 0.3
 }
-StaticModelEntity GridPath_r4_121 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 311.07 0.025 70
+StaticModelEntity GridPath_r4_161 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 407.07 0.025 70
  scale 0.3
 }
-StaticModelEntity GridPath_r4_122 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 313.47 0.025 70
+StaticModelEntity GridPath_r4_162 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 409.47 0.025 70
  scale 0.3
 }
-StaticModelEntity GridPath_r4_123 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 315.87 0.025 70
+StaticModelEntity GridPath_r4_163 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 411.87 0.025 70
  scale 0.3
 }
-StaticModelEntity GridPath_r4_124 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 318.27 0.025 70
+StaticModelEntity GridPath_r4_164 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 414.27 0.025 70
  scale 0.3
 }
-StaticModelEntity GridPath_r4_125 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 320.67 0.025 70
+StaticModelEntity GridPath_r4_165 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 416.67 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_166 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 419.07 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_167 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 421.47 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_168 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 423.87 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_169 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 426.27 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_170 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 428.67 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_171 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 431.07 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_172 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 433.47 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_173 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 435.87 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_174 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 438.27 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_175 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 440.67 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_176 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 443.07 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_177 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 445.47 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_178 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 447.87 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_179 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 450.27 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_180 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 452.67 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_181 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 455.07 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_182 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 457.47 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_183 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 459.87 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_184 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 462.27 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_185 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 464.67 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_186 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 467.07 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_187 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 469.47 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_188 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 471.87 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_189 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 474.27 0.025 70
+ scale 0.3
+}
+StaticModelEntity GridPath_r4_190 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 476.67 0.025 70
  scale 0.3
 }
 StaticModelEntity GridPath_r5_1 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
@@ -5460,86 +8084,6 @@ StaticModelEntity GridPath_r5_85 : "{D93A7286584E122C}Prefabs/Props/Construction
  coords 224.67 0.025 82
  scale 0.3
 }
-StaticModelEntity GridPath_r5_86 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 227.07 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_87 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 229.47 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_88 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 231.87 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_89 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 234.27 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_90 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 236.67 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_91 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 239.07 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_92 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 241.47 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_93 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 243.87 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_94 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 246.27 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_95 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 248.67 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_96 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 251.07 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_97 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 253.47 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_98 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 255.87 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_99 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 258.27 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_100 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 260.67 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_101 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 263.07 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_102 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 265.47 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_103 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 267.87 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_104 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 270.27 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_105 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 272.67 0.025 82
- scale 0.3
-}
 StaticModelEntity GridPath_r5_106 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 275.07 0.025 82
  scale 0.3
@@ -5560,46 +8104,6 @@ StaticModelEntity GridPath_r5_110 : "{D93A7286584E122C}Prefabs/Props/Constructio
  coords 284.67 0.025 82
  scale 0.3
 }
-StaticModelEntity GridPath_r5_111 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 287.07 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_112 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 289.47 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_113 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 291.87 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_114 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 294.27 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_115 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 296.67 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_116 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 299.07 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_117 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 301.47 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_118 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 303.87 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_119 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 306.27 0.025 82
- scale 0.3
-}
-StaticModelEntity GridPath_r5_120 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 308.67 0.025 82
- scale 0.3
-}
 StaticModelEntity GridPath_r5_121 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 311.07 0.025 82
  scale 0.3
@@ -5618,6 +8122,146 @@ StaticModelEntity GridPath_r5_124 : "{D93A7286584E122C}Prefabs/Props/Constructio
 }
 StaticModelEntity GridPath_r5_125 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 320.67 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_146 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 371.07 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_147 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 373.47 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_148 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 375.87 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_149 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 378.27 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_150 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 380.67 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_161 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 407.07 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_162 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 409.47 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_163 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 411.87 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_164 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 414.27 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_165 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 416.67 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_166 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 419.07 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_167 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 421.47 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_168 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 423.87 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_169 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 426.27 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_170 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 428.67 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_171 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 431.07 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_172 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 433.47 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_173 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 435.87 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_174 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 438.27 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_175 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 440.67 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_176 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 443.07 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_177 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 445.47 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_178 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 447.87 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_179 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 450.27 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_180 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 452.67 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_181 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 455.07 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_182 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 457.47 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_183 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 459.87 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_184 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 462.27 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_185 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 464.67 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_186 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 467.07 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_187 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 469.47 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_188 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 471.87 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_189 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 474.27 0.025 82
+ scale 0.3
+}
+StaticModelEntity GridPath_r5_190 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 476.67 0.025 82
  scale 0.3
 }
 StaticModelEntity GridPath_r6_1 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
@@ -5820,26 +8464,6 @@ StaticModelEntity GridPath_r6_65 : "{D93A7286584E122C}Prefabs/Props/Construction
  coords 176.67 0.025 94
  scale 0.3
 }
-StaticModelEntity GridPath_r6_66 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 179.07 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_67 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 181.47 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_68 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 183.87 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_69 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 186.27 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_70 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 188.67 0.025 94
- scale 0.3
-}
 StaticModelEntity GridPath_r6_81 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 215.07 0.025 94
  scale 0.3
@@ -5858,86 +8482,6 @@ StaticModelEntity GridPath_r6_84 : "{D93A7286584E122C}Prefabs/Props/Construction
 }
 StaticModelEntity GridPath_r6_85 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 224.67 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_86 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 227.07 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_87 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 229.47 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_88 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 231.87 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_89 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 234.27 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_90 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 236.67 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_91 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 239.07 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_92 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 241.47 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_93 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 243.87 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_94 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 246.27 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_95 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 248.67 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_96 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 251.07 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_97 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 253.47 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_98 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 255.87 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_99 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 258.27 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_100 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 260.67 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_101 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 263.07 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_102 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 265.47 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_103 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 267.87 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_104 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 270.27 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_105 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 272.67 0.025 94
  scale 0.3
 }
 StaticModelEntity GridPath_r6_106 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
@@ -5960,46 +8504,6 @@ StaticModelEntity GridPath_r6_110 : "{D93A7286584E122C}Prefabs/Props/Constructio
  coords 284.67 0.025 94
  scale 0.3
 }
-StaticModelEntity GridPath_r6_111 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 287.07 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_112 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 289.47 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_113 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 291.87 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_114 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 294.27 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_115 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 296.67 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_116 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 299.07 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_117 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 301.47 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_118 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 303.87 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_119 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 306.27 0.025 94
- scale 0.3
-}
-StaticModelEntity GridPath_r6_120 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
- coords 308.67 0.025 94
- scale 0.3
-}
 StaticModelEntity GridPath_r6_121 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
  coords 311.07 0.025 94
  scale 0.3
@@ -6020,6 +8524,146 @@ StaticModelEntity GridPath_r6_125 : "{D93A7286584E122C}Prefabs/Props/Constructio
  coords 320.67 0.025 94
  scale 0.3
 }
+StaticModelEntity GridPath_r6_146 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 371.07 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_147 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 373.47 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_148 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 375.87 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_149 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 378.27 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_150 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 380.67 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_161 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 407.07 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_162 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 409.47 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_163 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 411.87 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_164 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 414.27 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_165 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 416.67 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_166 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 419.07 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_167 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 421.47 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_168 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 423.87 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_169 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 426.27 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_170 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 428.67 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_171 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 431.07 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_172 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 433.47 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_173 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 435.87 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_174 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 438.27 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_175 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 440.67 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_176 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 443.07 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_177 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 445.47 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_178 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 447.87 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_179 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 450.27 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_180 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 452.67 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_181 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 455.07 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_182 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 457.47 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_183 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 459.87 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_184 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 462.27 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_185 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 464.67 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_186 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 467.07 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_187 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 469.47 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_188 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 471.87 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_189 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 474.27 0.025 94
+ scale 0.3
+}
+StaticModelEntity GridPath_r6_190 : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 476.67 0.025 94
+ scale 0.3
+}
 GenericEntity Grid_frame_Spawn {
  components {
   LF_PlaceComponent "{3C7B2E9A41D58F06}" {
@@ -6033,7 +8677,7 @@ GenericEntity Grid_frame_Spawn {
 GenericEntity GridMapBoard : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
-   m_sSignId "grid:map c0r0 chess-table, c1r0 pr-features, c2r0 whitelist-chat, c3r0 shops-till, c4r0 crimes, c5r0 zones-spawn, c6r0 first-night, c7r0 bank-heist, c8r0 bank-heist, c9r0 hideout, c10r0 jail, c11r0 bank, c12r0 bank, c13r0 taxi-stand, c14r0 hostel, c15r0 hostel, c17r0 pub, c18r0 pub, c20r0 fuel-station, c21r0 fuel-station, c22r0 fuel-station, c23r0 clinic, c24r0 clinic, c0r1 roadblock, c1r1 retheme-proof, c2r1 slice-2677, c3r1 police-station-kit, c4r1 police-station-kit, c5r1 hospital, c6r1 chain-barrels, c7r1 chopshop, c8r1 lockpick-cars, c9r1 cash-van, c10r1 cash-van, c11r1 bank, c12r1 bank, c14r1 hostel, c15r1 hostel, c16r1 slice-2684, c17r1 pub, c18r1 pub, c19r1 furniture-vanilla, c20r1 furniture-vanilla, c21r1 furniture-storage, c22r1 furniture-storage, c23r1 clinic, c24r1 clinic, c0r2 jobs, c1r2 event-scene, c2r2 community-hall, c3r2 police-station-kit, c4r2 police-station-kit, c5r2 hospital, c6r2 impound, c7r2 police-desk, c8r2 police-desk, c9r2 dispatch, c10r2 convoy, c11r2 town-hall, c12r2 town-hall, c13r2 town-hall, c14r2 slice-2441, c15r2 plot-sign, c16r2 slice-2685, c17r2 slice-r1, c18r2 slice-3369, c0r3 houses-keys, c1r3 test-fixtures, c6r3 vehicle-lot, c7r3 job-depot, c8r3 job-depot, c9r3 zone-signs, c10r3 zone-signs, c11r3 town-hall, c12r3 town-hall, c13r3 town-hall, c14r3 slice-2654, c18r3 pack-fixture, c0r4 shooting-range, c1r4 fence-shop-2, c2r4 orgs-vehicles, c6r4 vehicle-lot, c7r4 apple-chain, c8r4 apple-chain, c9r4 org-desk, c10r4 atm, c12r4 slice-2925, c14r4 fence-yard, c15r4 fence-yard, c16r4 slice-2847, c17r4 parcel-kiosk, c18r4 slice-2853, c19r4 store-box, c20r4 slice-b1, c0r5 licence-desk, c1r5 everon-outlets, c2r5 signs-board-quests, c7r5 first-night-room, c8r5 first-night-room, c9r5 first-night-room, c10r5 furnace, c11r5 slice-fi4, c14r5 fence-yard, c15r5 fence-yard, c21r5 slice-2948, c0r6 race-track, c1r6 police, c2r6 npcs, c5r6 wanted-posters, c7r6 first-night-room, c8r6 first-night-room, c9r6 first-night-room, c10r6 gun-counter, c11r6 slice-3065, c12r6 slice-2675, c16r6 sign-overhaul"
+   m_sSignId "grid:map c0r0 chess-table, c1r0 pr-features, c2r0 whitelist-chat, c3r0 shops-till, c4r0 crimes, c5r0 zones-spawn, c6r0 first-night, c7r0 bank-heist, c8r0 bank-heist, c9r0 hideout, c10r0 jail, c11r0 bank, c12r0 bank, c13r0 taxi-stand, c14r0 hostel, c15r0 hostel, c16r0 resident-work, c17r0 pub, c18r0 pub, c19r0 flag-wall, c20r0 fuel-station, c21r0 fuel-station, c22r0 fuel-station, c23r0 clinic, c24r0 clinic, c25r0 slice-wo-l9, c26r0 slice-wo-l9, c29r0 speedtrap, c30r0 speedtrap, c31r0 slice-ho-10, c32r0 slice-dt-18, c33r0 slice-dt-18, c0r1 roadblock, c1r1 retheme-proof, c2r1 slice-2677, c3r1 police-station-kit, c4r1 police-station-kit, c5r1 hospital, c6r1 chain-barrels, c7r1 chopshop, c8r1 lockpick-cars, c9r1 cash-van, c10r1 cash-van, c11r1 bank, c12r1 bank, c13r1 mapper-junkyard-small, c14r1 hostel, c15r1 hostel, c16r1 crew-safe, c17r1 pub, c18r1 pub, c19r1 furniture-vanilla, c20r1 furniture-vanilla, c21r1 furniture-storage, c22r1 furniture-storage, c23r1 clinic, c24r1 clinic, c25r1 slice-wo-l9, c26r1 slice-wo-l9, c29r1 slice-5248, c30r1 slice-5248, c31r1 slice-ho-8, c32r1 slice-dt-18, c33r1 slice-dt-18, c0r2 jobs, c1r2 event-scene, c2r2 community-hall, c3r2 police-station-kit, c4r2 police-station-kit, c5r2 hospital, c6r2 impound, c7r2 police-desk, c8r2 police-desk, c9r2 dispatch, c10r2 convoy, c11r2 town-hall, c12r2 town-hall, c13r2 town-hall, c14r2 slice-2441, c15r2 plot-sign, c16r2 slice-2685, c17r2 slice-r1, c18r2 slice-3369, c19r2 slice-3352, c20r2 scene-drive, c21r2 scene-drive, c22r2 scene-drive, c23r2 slice-5259, c24r2 slice-5259, c29r2 slice-dt-13, c30r2 slice-dt-16, c31r2 slice-5705, c0r3 houses-keys, c1r3 test-fixtures, c6r3 vehicle-lot, c7r3 job-depot, c8r3 job-depot, c9r3 zone-signs, c10r3 zone-signs, c11r3 town-hall, c12r3 town-hall, c13r3 town-hall, c14r3 slice-rv-14, c15r3 slice-rv-14, c16r3 garbage-round, c17r3 fuel-haul, c18r3 pack-fixture, c19r3 slice-4233, c20r3 slice-rv-15, c21r3 heist-run, c22r3 slice-4462, c23r3 airfield-kit, c24r3 airfield-kit, c29r3 outpost-board, c30r3 slice-5408, c31r3 slice-tu-8, c32r3 slice-is-21, c0r4 shooting-range, c1r4 fence-shop-2, c2r4 orgs-vehicles, c6r4 vehicle-lot, c7r4 apple-chain, c8r4 apple-chain, c9r4 org-desk, c10r4 atm, c11r4 outpost-npcs, c12r4 slice-2925, c13r4 recycler, c14r4 fence-yard, c15r4 fence-yard, c16r4 slice-2847, c17r4 parcel-kiosk, c18r4 slice-5274, c19r4 store-box, c20r4 slice-b1, c21r4 slice-4411, c22r4 slice-3263, c23r4 lawbook, c24r4 booking, c25r4 slice-5733, c26r4 slice-5733, c29r4 slice-5702, c30r4 slice-ho-9, c31r4 slice-ho-9, c0r5 licence-desk, c1r5 everon-outlets, c2r5 signs-board-quests, c6r5 slice-3305, c7r5 first-night-room, c8r5 first-night-room, c9r5 first-night-room, c10r5 furnace, c11r5 slice-fi4, c12r5 crew-till, c13r5 beehive, c14r5 fence-yard, c15r5 fence-yard, c16r5 slice-bb-2, c17r5 slice-3287, c18r5 slice-3287, c19r5 slice-3287, c20r5 slice-3287, c21r5 slice-2948, c22r5 slice-3290, c23r5 slice-3290, c24r5 bus-stops, c25r5 slice-5733, c26r5 slice-5733, c29r5 slice-4698, c30r5 slice-ho-9, c31r5 slice-ho-9, c0r6 race-track, c1r6 police, c2r6 npcs, c5r6 wanted-posters, c6r6 training-desk, c7r6 first-night-room, c8r6 first-night-room, c9r6 first-night-room, c10r6 gun-counter, c11r6 slice-3065, c12r6 slice-2675, c13r6 slice-3265, c14r6 slice-3265, c15r6 slice-4187, c16r6 sign-overhaul, c17r6 slice-3287, c18r6 slice-3287, c19r6 slice-3287, c20r6 slice-3287, c21r6 loot, c22r6 slice-3290, c23r6 slice-3290, c24r6 police-car-pool, c25r6 slice-4389, c26r6 slice-4389, c27r6 slice-4389, c28r6 slice-4389, c29r6 slice-5263, c30r6 slice-bb-11, c31r6 slice-5292"
    m_vRimColor 0.1 0.1 0.1
    m_vPaintColor 0.95 0.95 0.9
    m_vTextColor 0.05 0.05 0.05

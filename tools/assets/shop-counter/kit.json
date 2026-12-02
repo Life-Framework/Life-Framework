@@ -1,0 +1,42 @@
+{
+  "slug": "shop-counter",
+  "about": "The 1989 village shop counter that replaced the vanilla yellow market cart CounterShop_01: a neutral oak carcass with three recessed veneer panels in a darker frame (stiles, rails and bevelled mouldings), a moulded top rail, a brushed steel kick plate, a beige speckled laminate top with a steel edge, open clerk shelves with kraft bags and a wrapping-paper roll. ShopCounterTill adds a 1980s electromechanical cash register (terraced round keys, colored department keys, a long TOTAL bar, a hand crank, a journal window with a slip, a CASH drawer with a brass lock, a pop-up AMOUNT tower readable from both sides), a service bell, a receipt spike with slips and a THANK YOU change mat. Built by build.py in headless Blender with kitlib and procedural textures; all printed text US English, no brand, no place name.",
+  "asset_dir": "Assets/Props/Commercial/ShopCounter",
+  "prefab_dir": "Prefabs/Props/Commercial",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, x right, y up, z forward. The footprint is the vanilla CounterShop_01 it replaces (x -0.75..0.75, y 0..1.039, z -0.525..0.597, same origin), so every placed counter keeps its seat and everything standing on it keeps its height. The customer front is +z; the clerk stands on the -z side (Saint-Philippe bakery clerk 0.98 m behind the origin).",
+    "half_width": 0.75,
+    "back_z": -0.525,
+    "front_z": 0.597,
+    "top_y": 1.039,
+    "top_thick": 0.035,
+    "till": {
+      "x": 0.38,
+      "z": -0.22
+    }
+  },
+  "texture_px": {
+    "tile": 512,
+    "till": [
+      1024,
+      512
+    ]
+  },
+  "colliders": {
+    "ShopCounter": {
+      "layerPreset": "PropFireView",
+      "gamemat": "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+    },
+    "ShopCounterTill": {
+      "layerPreset": "PropFireView",
+      "gamemat": "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+    }
+  },
+  "emissive": {
+    "about": "The till's figure display glows faintly green.",
+    "SC_Till": {
+      "lv": 0.6
+    }
+  }
+}

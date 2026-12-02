@@ -2,7 +2,7 @@ GenericEntity {
  ID "01EF6E7A7581856A"
  components {
   MeshObject "{1A69DDE17414A6B7}" {
-   Object "{3200A3508CA2E09B}Assets/Props/Commercial/CounterShop_01/CounterShop_01.xob"
+   Object "{CA80291A34584BC9}Assets/Props/Commercial/ShopCounter/ShopCounter.xob"
   }
   RigidBody "{CE417B28BACFAC96}" {
    Mass 10
@@ -19,7 +19,7 @@ GenericEntity {
     UserActionContext "{A72527A17B03C7B3}" {
      ContextName "default"
      Position PointInfo "{0567C98BCAC87732}" {
-      Offset 0 0.9 0
+      Offset 0 1.089 0
      }
      Radius 1.6
     }

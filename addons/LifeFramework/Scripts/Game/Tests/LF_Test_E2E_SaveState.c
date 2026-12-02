@@ -18,6 +18,9 @@
 // (`index >= version - 1`) left pass 1 green and failed pass 2 with
 // `SUMMARY tier=persistence passed=10 failed=1 total=11`,
 // `- e2e courier is still level 2 after the save load (expected 2, got 1)`,
+// (#4607, pre-move: the main guard's `e2e --pre-move 502ebf39` failed pass 2 with `- e2e courier is still level 2
+// after the save load (expected 2, got 3)`: the ref seeds 500 XP, the 30-level curve reads it as level 3. The exact
+// level now needs COURIER_CURVE_FLAG; pre-move and plain e2e green on 2026-11-23.)
 // `- e2e senior officer stays senior after the save load (expected 1, got 0)`,
 // `- e2e turned-in quest stays done after the save load`. Restored; both passes green.
 
@@ -41,6 +44,10 @@
 [LF_TestInfo(LF_TestTier.PERSISTENCE)]
 class LF_Test_E2E_SaveStateWrite : LF_Test
 {
+	//! Set on the courier by this pass 1 (#4607): its XP was seeded on the 30-level DELIVERY curve. The pinned
+	//! --pre-move ref seeds the old curve's level 2 (500 XP), which this curve reads as a different level.
+	static const string COURIER_CURVE_FLAG = "e2e-delivery-curve-4596";
+
 	protected static const string ACCOUNT_UID = "e2e-uid";
 	protected static const string SLOTS_UID = "e2e-slots-uid";
 	protected static const string CARRIED_CHARACTER_ID = "e2e-carried-character";
@@ -49,6 +56,9 @@ class LF_Test_E2E_SaveStateWrite : LF_Test
 	protected static const string OFFICER_UID = "e2e-officer";
 	protected static const string DUTY_UID = "e2e-duty-officer";
 	protected static const string MEDIC_UID = "e2e-duty-medic";
+	protected static const string DUTY_CASH_UID = "e2e-duty-cash-officer";
+	//! Cash the mid-shift officer left in the duty locker at the save (#5148).
+	protected static const int DUTY_LOCKER_CASH = 100;
 	protected static const string INTRO_KNOWER_UID = "e2e-intro-knower";
 	protected static const string GARAGE_OWNER_UID = "e2e-garage-owner";
 	protected static const string GARAGED_ID = "e2e-garaged-car";
@@ -223,6 +233,7 @@ class LF_Test_E2E_SaveStateWrite : LF_Test
 		LF_TestProgressionKit.SeedSeniorOfficer(ctx, OFFICER_UID);
 		LF_Progression.NoteTurnedIn(COURIER_UID, LF_TestProgressionKit.QUEST_ID);
 		LF_Progression.NoteFlag(COURIER_UID, LF_Quiz.PASS_FLAG);
+		LF_Progression.NoteFlag(COURIER_UID, COURIER_CURVE_FLAG);
 		// An introduction rides the "introductions" payload (save version 8): Bea still knows Ada.
 		LF_Introductions.Introduce(INTRO_KNOWER_UID, ACCOUNT_UID);
 		ctx.True(LF_Introductions.Knows(INTRO_KNOWER_UID, ACCOUNT_UID), "e2e introduction known before the save");
@@ -265,6 +276,8 @@ class LF_Test_E2E_SaveStateWrite : LF_Test
 			ctx.Equal(2, LF_InventoryUtils.AddAmount(medicBody, LF_TestCarriedInventoryKit.APPLE_PREFAB, 2), "e2e medic picks up 2 apples on shift");
 			ctx.EqualStr("", LF_DutyLocker.ClockOut(medicAccount, medicBody, LF_Faction.MEDIC), "e2e medic clocks out before the save");
 		}
+
+		SeedLockerCash(ctx);
 
 		LF_WantedReportRecord robbery = LF_WantedReports.Add(ACCOUNT_UID, LF_WantedReports.OFFENCE_ROBBERY, "#AR-Jacket_M88", "", "Fuel station", true);
 		robbery.m_sAppearance = WANTED_LOOK;
@@ -388,6 +401,7 @@ class LF_Test_E2E_SaveStateWrite : LF_Test
 		LF_Test_GarageSlotsPersist.SeedE2E(ctx);
 		LF_Test_LockerContentsPersist.SeedE2E(ctx);
 		LF_Test_FurnitureStoragePersist.SeedE2E(ctx);
+		LF_Test_BinEmptiesOnRestart.SeedE2E(ctx);
 		// A car on the street holds an apple (#2809): the shutdown save captures its cargo into "carried".
 		IEntity cargoPayer = LF_TestCharacterFixture.Spawn(ctx);
 		if (cargoPayer)
@@ -452,6 +466,7 @@ class LF_Test_E2E_SaveStateWrite : LF_Test
 		ctx.True(LF_Hideout.TryUnlock(ORG_FOUNDER, HELD_SITE), "e2e the founder unlocks the held site before the save");
 		ctx.True(LF_Hideout.SetHeldGround(HELD_SITE, orgId, HELD_SECONDS, HELD_POINTS), "e2e the organization holds its site before the save");
 		ctx.True(LF_Hideout.HandOver(CAPTURED_SITE, orgId, "e2e"), "e2e the organization captures a second site beside its base before the save");
+		LF_Test_HideoutRegistryTwoPerGang.SeedE2E(ctx, orgId);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -476,6 +491,28 @@ class LF_Test_E2E_SaveStateWrite : LF_Test
 		ctx.Equal(1, tags.Count(), "e2e the juice is tagged unpaid before the save");
 		foreach (LF_StoreUnpaidItem tag : tags)
 			tag.m_sCarrierKey = CARRIED_CHARACTER_ID;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! #5148: an officer clocks in with exactly DUTY_LOCKER_CASH on them and is still on duty at the
+	//! save. The cash waits in the duty locker (civilian_stash); the carried police gear holds none.
+	protected void SeedLockerCash(LF_TestContext ctx)
+	{
+		LF_PlayerAccount account = LF_TestPoliceKit.Account(DUTY_CASH_UID, true);
+		IEntity body = LF_TestCarriedInventoryKit.SpawnLoaded(ctx);
+		LF_TestDebrisProbe.Keep(body);
+		if (!body)
+			return;
+
+		int held = LF_MoneyUtils.GetCash(body);
+		if (held > 0)
+			LF_MoneyUtils.RemoveCash(body, held, "test");
+		ctx.Equal(DUTY_LOCKER_CASH, LF_MoneyUtils.AddCash(body, DUTY_LOCKER_CASH, "test"), "e2e the mid-shift officer carries the locker cash");
+		ctx.EqualStr("", LF_DutyLocker.ClockIn(account, body), "e2e the mid-shift officer clocks in before the save");
+		string characterId = account.GetActiveCharacter().GetId();
+		ctx.Equal(DUTY_LOCKER_CASH, LF_DutyLocker.LockerCash(characterId), "e2e the cash is in the duty locker before the save");
+		ctx.Equal(0, LF_MoneyUtils.GetCash(body), "e2e the officer on duty carries no cash before the save");
+		ctx.True(account.IsOnDuty(), "e2e the officer is still on duty at the save");
 	}
 }
 
@@ -517,6 +554,9 @@ class LF_Test_E2E_SaveStateVerify : LF_Test
 	protected static const string OFFICER_UID = "e2e-officer";
 	protected static const string DUTY_UID = "e2e-duty-officer";
 	protected static const string MEDIC_UID = "e2e-duty-medic";
+	protected static const string DUTY_CASH_UID = "e2e-duty-cash-officer";
+	//! Cash the mid-shift officer left in the duty locker at the save (#5148).
+	protected static const int DUTY_LOCKER_CASH = 100;
 	protected static const string INTRO_KNOWER_UID = "e2e-intro-knower";
 	protected static const string GARAGE_OWNER_UID = "e2e-garage-owner";
 	protected static const string GARAGED_ID = "e2e-garaged-car";
@@ -712,6 +752,7 @@ class LF_Test_E2E_SaveStateVerify : LF_Test
 		ctx.True(LF_Hideout.IsCaptured(LF_Test_E2E_SaveStateWrite.CAPTURED_SITE), "e2e the captured site is still captured after the restart");
 		ctx.False(LF_Hideout.IsCaptured(LF_Test_E2E_SaveStateWrite.HELD_SITE), "e2e the base lease is still a base lease after the restart");
 		ctx.Equal(1, LF_Hideout.SitesOf(org.GetId(), true).Count(), "e2e the organization holds one captured site after the restart");
+		LF_Test_HideoutRegistryTwoPerGang.VerifyE2E(ctx, org.GetId(), LF_Test_E2E_SaveStateWrite.HELD_SITE);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -865,8 +906,16 @@ class LF_Test_E2E_SaveStateVerify : LF_Test
 			}
 		}
 
-		ctx.Equal(2, LF_CivilianJob.GetLevel(COURIER_UID), "e2e courier is still level 2 after the save load");
-		ctx.True(LF_CivilianJob.CanSignUp(COURIER_UID, LF_EJobType.FUEL_DELIVERY), "e2e courier level 2 still opens fuel delivery");
+		// The courier's XP survives any save; an older build's pass 1 seeds it too. The exact level is that XP read
+		// through this build's DELIVERY curve, so it is checked only on a courier this build seeded (#4607: the
+		// --pre-move ref seeds 500 XP for the old level 2, which the 30-level table reads as level 3).
+		ctx.True(LF_CivilianJob.GetExperience(COURIER_UID) > 0, "e2e courier's delivery XP survives the save load");
+		ctx.True(LF_CivilianJob.GetLevel(COURIER_UID) > 1, "e2e courier is above level 1 after the save load");
+		if (LF_E2E.RequiresSeed("courier seeded on the 30-level DELIVERY curve", LF_Progression.HasFlag(COURIER_UID, LF_Test_E2E_SaveStateWrite.COURIER_CURVE_FLAG)))
+		{
+			ctx.Equal(LF_CivilianJob.RequiredLevel(LF_EJobType.FUEL_DELIVERY), LF_CivilianJob.GetLevel(COURIER_UID), "e2e courier keeps the fuel delivery level after the save load");
+			ctx.True(LF_CivilianJob.CanSignUp(COURIER_UID, LF_EJobType.FUEL_DELIVERY), "e2e courier still opens fuel delivery after the save load");
+		}
 		ctx.Equal(LF_EJobType.PARCEL, LF_CivilianJob.GetSignedUpJob(COURIER_UID), "e2e courier is still signed up for parcels after the save load");
 		LF_PlayerAccount officer = LF_PlayerAccountManager.GetInstance().GetFromCache(OFFICER_UID);
 		ctx.NotNull(officer, "e2e officer account present after the save load");
@@ -884,6 +933,12 @@ class LF_Test_E2E_SaveStateVerify : LF_Test
 
 		VerifyDutyInventories(ctx);
 		VerifyMedicInventory(ctx);
+#ifndef LF_E2E_LEGACY_SAVE
+#ifndef LF_E2E_PRE_MOVE
+		// The old saves hold no mid-shift officer with locker cash (#5148 came later).
+		VerifyLockerCash(ctx);
+#endif
+#endif
 		ctx.Equal(1, LF_WantedReports.CountFor(ACCOUNT_UID), "e2e wanted report present after the save load");
 		ctx.True(LF_WantedReports.IsIdentified(ACCOUNT_UID), "e2e wanted report stays identified after the save load");
 		array<ref LF_WantedReportRecord> robberyReports = LF_WantedReports.GetFor(ACCOUNT_UID);
@@ -1079,6 +1134,7 @@ class LF_Test_E2E_SaveStateVerify : LF_Test
 		if (LF_E2E.RequiresPayload("lockers"))
 			LF_Test_LockerContentsPersist.VerifyE2E(ctx);
 		LF_Test_FurnitureStoragePersist.VerifyE2E(ctx);
+		LF_Test_BinEmptiesOnRestart.VerifyE2E(ctx);
 		VerifyOrgLadder(ctx);
 		VerifyHeldGround(ctx);
 		if (LF_E2E.RequiresPayload("tenancy"))
@@ -1148,18 +1204,24 @@ class LF_Test_E2E_SaveStateVerify : LF_Test
 		ctx.Equal(0, LF_Stores.ReattachUnpaid(CARRIED_CHARACTER_ID, restored), "e2e a version 23 save has no unpaid tags: the juice comes back untagged");
 #else
 		ctx.True(LF_Stores.ParkedCount() >= 1, "e2e the unpaid tag waits for its carrier after the save load");
+		//! The tag keeps the price the item had when it was pocketed (#479), so the bill is the saved row's
+		//! price, not today's shelf price: the pre-move gate's reference build saved the juice at $6 and this
+		//! tree sells it at $20 (#4889). A save written by this tree has both equal.
+		int savedPrice;
+		foreach (LF_StoreUnpaidRow savedRow : LF_Stores.CopyParked())
+		{
+			if (savedRow.m_sCarrierKey == CARRIED_CHARACTER_ID && savedRow.m_sPrefab == LF_Test_E2E_SaveStateWrite.JUICE_PREFAB)
+				savedPrice = savedRow.m_iPrice;
+		}
+
+		ctx.True(savedPrice > 0, "e2e the saved unpaid juice row carries a price");
 		ctx.Equal(1, LF_Stores.ReattachUnpaid(CARRIED_CHARACTER_ID, restored), "e2e the unpaid tag goes back on the carried juice after the restart");
 		array<IEntity> juices = LF_InventoryUtils.FindItemsByPrefab(LF_InventoryUtils.GetResponsibleStorageManager(restored), LF_Test_E2E_SaveStateWrite.JUICE_PREFAB);
 		ctx.Equal(1, juices.Count(), "e2e the juice is carried after the restart");
 		if (!juices.IsEmpty())
 			ctx.True(LF_Stores.HoldsApart(juices[0]), "e2e the carried juice is still flagged unpaid after the restart");
 
-		LF_ShopComponent shop = LF_Component<LF_ShopComponent>.Find(store.GetOwner());
-		int price;
-		if (shop)
-			price = shop.GetBuyPrice(LF_Test_E2E_SaveStateWrite.JUICE_PREFAB);
-
-		ctx.True(price > 0, "e2e a juice has a price");
+		int price = savedPrice;
 		ctx.Equal(price, LF_Stores.OwedBy(store.GetStoreKey(), restored), "e2e the carrier still owes for the juice after the restart");
 		ctx.False(store.Contains(restored.GetOrigin()), "e2e the restored body spawned outside the store");
 		ctx.Equal(0, LF_Stores.SweepExits(), "e2e spawning away from the store after the restart is not shoplifting");
@@ -1171,6 +1233,42 @@ class LF_Test_E2E_SaveStateVerify : LF_Test
 		ctx.Equal(0, LF_Stores.OwedBy(store.GetStoreKey(), restored), "e2e nothing is owed once paid");
 		LF_Stores.DeleteLooseReceipt();
 #endif
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! #5148 after the restart: the officer saved mid-shift finds the locker cash in the locker,
+	//! exactly once (not lost, not doubled into the carried gear), and clock-out hands it back once.
+	protected void VerifyLockerCash(LF_TestContext ctx)
+	{
+		LF_PlayerAccount account = LF_PlayerAccountManager.GetInstance().GetFromCache(DUTY_CASH_UID);
+		ctx.NotNull(account, "e2e mid-shift officer account present after the save load");
+		if (!account || !account.GetActiveCharacter())
+			return;
+
+		string characterId = account.GetActiveCharacter().GetId();
+		ctx.True(account.IsOnDuty(), "e2e the mid-shift officer is still on duty after the restart");
+		ctx.Equal(DUTY_LOCKER_CASH, LF_DutyLocker.LockerCash(characterId), "e2e the locker cash survives the restart once");
+		LF_StorageSnapshotRecord carried = LF_StorageSnapshot.Get(characterId, LF_StorageSnapshot.SLOT_CARRIED);
+		ctx.NotNull(carried, "e2e the police gear is the carried snapshot after the restart");
+		ctx.Equal(0, LF_DutyLocker.CashIn(carried), "e2e the carried police gear holds no copy of the locker cash");
+		LF_Debug.Info(LF_DutyLocker.FEATURE, string.Format("e2e restart: locker cash %1, carried cash %2", LF_DutyLocker.LockerCash(characterId), LF_DutyLocker.CashIn(carried)));
+
+		IEntity body = LF_TestCharacterFixture.Spawn(ctx);
+		if (!body)
+			return;
+
+		if (carried)
+			LF_StorageSnapshot.Apply(body, carried);
+		account.SetFaction(LF_Faction.POLICE);
+		ctx.EqualStr("", LF_DutyLocker.ClockOut(account, body), "e2e the mid-shift officer clocks out after the restart");
+		int back = LF_MoneyUtils.GetCash(body);
+		// Shift pay rides on top; at $350-450 an hour it stays far below a second copy of the cash.
+		ctx.True(back >= DUTY_LOCKER_CASH, string.Format("e2e clock-out hands the locker cash back after the restart (got %1)", back));
+		ctx.True(back < 2 * DUTY_LOCKER_CASH, string.Format("e2e clock-out hands the locker cash back once (got %1)", back));
+		ctx.Equal(0, LF_DutyLocker.LockerCash(characterId), "e2e the locker is empty after clock-out");
+
+		LF_TestPoliceKit.Release(DUTY_CASH_UID);
+		LF_TestCharacterFixture.Delete(body);
 	}
 
 	//------------------------------------------------------------------------------------------------

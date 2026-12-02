@@ -34,6 +34,9 @@ class LF_Test_OrgLeaseRelease : LF_Test
 			return;
 		}
 
+		// #5293: each lease takes the first day's rent from the fund.
+		org.Credit(LF_OrgConfig.HideoutRentPerDay());
+		rival.Credit(LF_OrgConfig.HideoutRentPerDay());
 		ctx.Equal(LF_EOrgOfferResult.OFFERED, LF_OrgInvites.Offer(FOUNDER, 1, MEMBER, 1000), "the founder offers a place");
 		ctx.Equal(LF_EOrgOfferResult.JOINED, LF_OrgInvites.Accept(MEMBER, FOUNDER, 1000), "the member joins");
 		ctx.True(LF_OrgHideoutLease.Lease(FOUNDER, hideout), "the founder takes the lease");

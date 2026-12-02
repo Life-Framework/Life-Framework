@@ -52,13 +52,13 @@ class LF_DeathScreen
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! "You wake at the hospital. The bill is $150. What you carried stays with your body." A bill
+	//! "You wake at the hospital. The bill is $150. What you carried stays with your body. You wake with a fresh starter kit." A bill
 	//! of 0 or less drops the bill sentence.
 	static string BuildCostText(int bill)
 	{
 		string text = WidgetManager.Translate("#LF-Death_CostWake");
 		if (bill > 0)
-			text = text + " " + WidgetManager.Translate("#LF-Death_CostBill", bill.ToString());
+			text = text + " " + LF_Terms.Text("#LF-Death_CostBill", bill.ToString());
 
 		// The currency symbol is a term ({currency:sym}) a pack can rename.
 		return LF_Terms.Expand(text + " " + WidgetManager.Translate("#LF-Death_CostKeeps"));
@@ -67,12 +67,13 @@ class LF_DeathScreen
 	//------------------------------------------------------------------------------------------------
 	protected bool OpenInternal(PlayerController playerController)
 	{
-		if (!GetGame().GetWorkspace())
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		if (!workspace)
 			return false;
 
 		m_PlayerController = playerController;
 
-		m_wRoot = GetGame().GetWorkspace().CreateWidgets("{1CBC0B1329A8762C}UI/Layouts/DeathScreen.layout");
+		m_wRoot = workspace.CreateWidgets("{1CBC0B1329A8762C}UI/Layouts/DeathScreen.layout");
 		if (!m_wRoot)
 		{
 			LF_Debug.Error("Death", "failed to create the death screen layout");

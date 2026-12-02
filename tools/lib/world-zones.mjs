@@ -1,6 +1,6 @@
 // tools/lib/world-zones.mjs: the two world zones (docs/architecture/world-zones.md).
 //
-// Grid: the net-fenced annex (x 20..328, z 20..112; it was 20..112 before the lattice grew east), which lives in GridWorld
+// Grid: the net-fenced annex (x 20..484, z 20..112; it was 20..112 before the lattice grew east), which lives in GridWorld
 // (Worlds/GridWorld/GridWorld_Layers, docs/architecture/three-worlds.md); until slice W6 deletes
 // it, the legacy annex layers also sit in DebugWorld. One feature per cell, low look bar, written
 // by `tools\cli grid`. Town: every other layer the playtest town loads
@@ -11,14 +11,15 @@
 // tools/commands/grid.mjs, tools/validation/validate-world-zones.mjs, agent-box/place-audit.mjs,
 // tools/validation/validate-player-props.mjs and tools/visual/look.mjs.
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { CORE_ADDON, GRID_WORLD, PACK_ADDON, PACK_GRID_WORLD, PLAYTEST_WORLD, layersOf } from "./worlds.mjs";
-import { CELL, GRID_CENTRE, GRID_FENCE, allCells, cellBounds, cellId, claimCellIds, claimRect, claimSpan, isFrameClaim, parseCellId } from "../grid/lattice.mjs";
+import { CELL, GRID_CENTRE, GRID_FENCE, allCells, cellBounds, cellId, claimCellIds, claimRect, claimSpan, isFrameClaim, parseCellId, AUTHORING, authoringBays, isAuthoringCell, isAuthoringClaim, isBayClaim } from "../grid/lattice.mjs";
 
 // The lattice constants and cell maths live in tools/grid/lattice.mjs (with the grid frame).
-export { CELL, GRID_CENTRE, allCells, cellBounds, cellId, claimCellIds, claimRect, claimSpan, parseCellId };
+export { CELL, GRID_CENTRE, allCells, cellBounds, cellId, claimCellIds, claimRect, claimSpan, parseCellId, AUTHORING, authoringBays, isAuthoringCell, isAuthoringClaim, isBayClaim };
 
 export const DEBUG_LAYERS = `addons/${CORE_ADDON}/${layersOf(PLAYTEST_WORLD)}`;
 // Where Grid_<slug>.layer files are written and claims are checked: GridWorld, not the playtest world.
@@ -131,15 +132,27 @@ export function slugHash(slug) {
 // `taken` is a Set of cell ids claimed in tools/grid/cells/.
 // `span` is [cols, rows] for a big item: the first free block of that size, returned as the claim's rectangle
 // (its low corner's id, so a one-cell span is the same cell as before).
-export function allocate(slug, { ents = [], taken = new Set(), span = [1, 1] } = {}) {
+// The authoring bays (lattice.mjs AUTHORING) belong to `town author`: a normal call never returns a block that touches one, and
+// `authoring: true` returns only a free bay (the span is the bay's, a 2 x 2).
+export function allocate(slug, { ents = [], taken = new Set(), span = [1, 1], authoring = false } = {}) {
   const cells = allCells();
+  if (authoring) {
+    const bays = authoringBays();
+    const from = slugHash(slug) % bays.length;
+    for (let k = 0; k < bays.length; k++) {
+      const bay = bays[(from + k) % bays.length];
+      if (bay.cells.some((id) => taken.has(id) || blockers(cells.find((x) => x.id === id), ents).length)) continue;
+      return claimRect({ cell: bay.id, span: bay.span });
+    }
+    return null;
+  }
   const start = slugHash(slug) % cells.length;
   for (let k = 0; k < cells.length; k++) {
     const c = cells[(start + k) % cells.length];
     const rect = claimRect({ cell: c.id, span });
     if (!rect) continue;
     const ids = claimCellIds({ cell: c.id, span });
-    if (ids.some((id) => taken.has(id))) continue;
+    if (ids.some((id) => taken.has(id) || isAuthoringCell(id))) continue;
     if (ids.some((id) => blockers(cells.find((x) => x.id === id), ents).length)) continue;
     return rect;
   }
@@ -254,16 +267,49 @@ export function mainClaims(root, { fetch = true, ref = "origin/main" } = {}) {
   const ls = git(["ls-tree", "--name-only", "-r", ref, "--", `${CELLS_DIR}/`]);
   if (ls.status !== 0) return { claims: [], note: note || `no ${ref} here; claims on main were not checked` };
   const claims = [];
-  for (const file of ls.stdout.split(/\r?\n/).filter((f) => f.endsWith(".json"))) {
-    const show = git(["show", `${ref}:${file}`]);
-    if (show.status !== 0) continue;
+  const files = ls.stdout.split(/\r?\n/).filter((f) => f.endsWith(".json"));
+  // One `git cat-file --batch` for every claim file: a `git show` each was 116 spawns in one validate run.
+  const blobs = files.length ? spawnSync("git", ["cat-file", "--batch"], { cwd: root, input: files.map((f) => `${ref}:${f}\n`).join(""), timeout: 20000, maxBuffer: 64 * 1024 * 1024 }) : { status: 0, stdout: Buffer.alloc(0) };
+  const texts = blobs.status === 0 ? parseCatFileBatch(blobs.stdout, files.length) : null;
+  files.forEach((file, i) => {
+    let text = texts ? texts[i] : null;
+    if (texts === null) {
+      const show = git(["show", `${ref}:${file}`]); // the batch failed as a whole: the old way, one file at a time
+      text = show.status === 0 ? show.stdout : null;
+    }
+    if (text === null) return;
     try {
-      claims.push({ file, ...JSON.parse(show.stdout) });
+      claims.push({ file, ...JSON.parse(text) });
     } catch (e) {
       claims.push({ file, error: String(e.message || e) });
     }
-  }
+  });
   return { claims, note };
+}
+
+// The contents `git cat-file --batch` printed for `count` requested objects, in request order: each is
+// "<sha> <type> <size>\n<bytes>\n", or "<name> missing\n" (null here). Null for the whole when the stream does
+// not parse as `count` entries.
+export function parseCatFileBatch(buf, count) {
+  const out = [];
+  let pos = 0;
+  for (let i = 0; i < count; i++) {
+    const nl = buf.indexOf(10, pos);
+    if (nl < 0) return null;
+    const header = buf.toString("utf8", pos, nl);
+    pos = nl + 1;
+    if (header.endsWith(" missing") || header.endsWith(" ambiguous")) {
+      out.push(null);
+      continue;
+    }
+    const m = /^[0-9a-f]{40,64} \w+ (\d+)$/.exec(header);
+    if (!m) return null;
+    const size = Number(m[1]);
+    if (pos + size > buf.length) return null;
+    out.push(buf.toString("utf8", pos, pos + size));
+    pos += size + 1;
+  }
+  return out;
 }
 
 // ------------------------------------------------------------------ claims in sibling worktrees
@@ -305,9 +351,32 @@ export function siblingWorktrees(root, { run } = {}) {
   return { trees: trees.filter((t) => !t.skip && !samePath(t.path, root)), note: "" };
 }
 
-export function worktreeClaims(root, { run } = {}) {
+// Every claim file blob origin/main has ever held under tools/grid/cells/ (one `git log --full-history -m --raw`: a plain log prunes the side branch that added a claim). A sibling's
+// copy of such a blob is the merged world, not a claim in flight: the branch inherited it, its PR merged it,
+// or main freed it afterwards (`Grid: free stale slice cells`). Only a blob main never had is a claim a
+// worktree made itself. Without the ref (no origin/main here) the set is empty and every file counts.
+export function mainClaimBlobs(root, { ref = "origin/main", run } = {}) {
+  const exec = run ?? ((cmd, args) => spawnSync(cmd, args, { cwd: root, encoding: "utf8", timeout: 30000, maxBuffer: 256 * 1024 * 1024 }));
+  const blobs = new Set();
+  const r = exec("git", ["log", ref, "--full-history", "-m", "--raw", "--no-abbrev", "--format=", "--", `${CELLS_DIR}/`]);
+  if (!r || r.status !== 0) return blobs;
+  for (const line of String(r.stdout).split(/\r?\n/)) {
+    const m = /^:\d+ \d+ [0-9a-f]+ ([0-9a-f]{40}) [AM]\t/.exec(line);
+    if (m) blobs.add(m[1]);
+  }
+  return blobs;
+}
+
+// git's blob id of a file's bytes, so a worktree copy is compared with main's history without a git call each
+const blobId = (buf) => createHash("sha1").update(`blob ${buf.length}\0`).update(buf).digest("hex");
+
+// The same claim seen in many worktrees (warm-pool and detached checkouts hold copies of one file) is one
+// claim: it counts once, under the first worktree that holds it.
+export function worktreeClaims(root, { run, ref = "origin/main", mainBlobs } = {}) {
   const { trees, note } = siblingWorktrees(root, { run });
+  const merged = mainBlobs ?? mainClaimBlobs(root, { ref });
   const claims = [];
+  const seen = new Set();
   for (const t of trees) {
     const dir = join(t.path, CELLS_DIR);
     let files;
@@ -318,8 +387,14 @@ export function worktreeClaims(root, { run } = {}) {
     }
     for (const f of files) {
       try {
-        const j = JSON.parse(readFileSync(join(dir, f), "utf8"));
-        if (j.slug && j.cell) claims.push({ file: `${CELLS_DIR}/${f}`, slug: j.slug, cell: j.cell, ...(j.span ? { span: j.span } : {}), worktree: basename(t.path), branch: t.branch });
+        const buf = readFileSync(join(dir, f));
+        if (merged.has(blobId(buf))) continue; // main held this exact claim: the merged (or freed) world
+        const j = JSON.parse(buf.toString("utf8"));
+        if (!j.slug || !j.cell) continue;
+        const key = `${j.slug}|${j.cell}|${JSON.stringify(j.span ?? null)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        claims.push({ file: `${CELLS_DIR}/${f}`, slug: j.slug, cell: j.cell, ...(j.span ? { span: j.span } : {}), worktree: basename(t.path), branch: t.branch });
       } catch {
         // unreadable or half-written: validate-world-zones reports it in that worktree
       }

@@ -118,7 +118,9 @@ export function configOf(comps) {
       set[p.slice(0, i)] = p.slice(i + 1).trim();
     }
     const blocks = c.kids.map((x) => x.head.split(/\s+/)[0]);
-    if (Object.keys(set).length || blocks.length) out.push({ component: cls, set, blocks });
+    // The component GUID travels with its config (#3931): a layer override reuses it, and the kit then needs no source file for it.
+    const guid = /"{([0-9A-Fa-f]{16})}"/.exec(c.head)?.[1]?.toUpperCase();
+    if (Object.keys(set).length || blocks.length) out.push({ component: cls, ...(guid ? { guid } : {}), set, blocks });
   }
   return out;
 }
@@ -151,6 +153,12 @@ export function roleOf(e) {
 }
 
 const slug = (s) => String(s).replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+
+// The entity name a kit row gets in an authoring bay (`kit-grid.mjs put`), and the clear carrier's (#3987). Extract reads the
+// row name back to find the kit row it stands for.
+export const bayIdent = (s) => String(s).replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "");
+export const bayRowName = (kit, id) => `Kit_${bayIdent(kit)}_${bayIdent(id)}`;
+export const bayClearName = (kit) => `KitClear_${bayIdent(kit)}`;
 
 // ---------- extract ----------
 function readText(p) { return readFileSync(p, "utf8"); }
@@ -354,7 +362,9 @@ export function checkKit(kit, { root = ROOT } = {}) {
   if (kit.source?.frame === "origin-entity" || kit.source?.file?.endsWith(".layer")) {
     // no absolute coordinate left: no row sits farther from the origin than a building can be, and config scalars hold no world vector
     const farthest = Math.max(0, ...(kit.rows || []).map((r) => Math.hypot(r.offset?.[0] || 0, r.offset?.[2] || 0)));
-    if (farthest > 80) bad(`a row is ${r3(farthest)} m from the origin: an absolute coordinate was left in`);
+    // A kit with rows that really stand far out (a night beacon along a track, #5089) names its own `reach` in metres.
+    const reach = Number.isFinite(kit.reach) ? kit.reach : 80;
+    if (farthest > reach) bad(`a row is ${r3(farthest)} m from the origin: an absolute coordinate was left in`);
   }
   return errs;
 }

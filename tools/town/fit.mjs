@@ -8,6 +8,8 @@
 // Writes addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_<place>_<slot>.layer   (pack content, never a core layer)
 //        tools/town/claims/<place>-<slot>.json
 // Then runs `audit placement --strict --world MainWorld --layer <file>` and takes the `look` pictures (--no-audit, --no-look skip).
+// Open-ground kit rows (`"mount": "terrain"`) rest on terrain heights kept in tools/town/terrain/<place>-<slot>.json;
+// `--terrain` probes them on the island's test server first (tools/town/terrain.mjs), a plain fit and `--check` read the file.
 //
 // No step types a coordinate: every number comes from the dossier (the building's centre, floor and entrance) and the kit's
 // building-local offsets (`kit apply`). A host that shows the kit's own building model (the .xob of the kit's
@@ -28,9 +30,12 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { applyKit, checkKit, entitiesOf, parseBlocks } from "./kit.mjs";
+import { onWater } from "../scout/analyse.mjs";
+import { applyKit, checkKit, entitiesOf, parseBlocks, toWorld } from "./kit.mjs";
 import { checkMapping, loadTemplate } from "./map.mjs";
-import { sameShell, seatReport, seatRows, shellReader } from "./seat.mjs";
+import { mountOf, sameShell, seatReport, seatRows, shellReader } from "./seat.mjs";
+import { probeTerrain, readPins, terrainFromPins, writePins } from "./terrain.mjs";
+import { frameOf, gameVfsSync } from "../lib/height-frame.mjs";
 
 export const help = "fit <place> <slot> [--dry] [--check] [--refit] [--allow-clip] [--no-audit] [--no-look]   apply the slot's kit into its mapped building, rows seated on the host's floors and walls: Place_<place>_<slot>.layer (marker + kit rows) and a claim";
 
@@ -38,8 +43,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const LAYER_DIR = "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers";
 export const CLAIMS_DIR = "tools/town/claims";
 const SLUG_RX = /^[a-z0-9][a-z0-9-]*$/;
+// The kit a slot takes: the template's, unless the mapping entry names another (`"kit": "village-bar-1i04"`): the same slot fitted into
+// a building the template's kit was not cut for (the Levie bar's house is not Chotain's, #4444).
+export const kitNameOf = (templateSlot, mappingEntry) => (typeof mappingEntry?.kit === "string" && mappingEntry.kit ? mappingEntry.kit : templateSlot?.kit);
 const REF_RE = /^\{([0-9A-Fa-f]{16})\}(.+)$/;
-const FLAGS = new Set(["dry", "check", "refit", "allow-clip", "no-fetch", "no-audit", "no-look", "building-prefab", "destruction-guid", "dossier", "mapping", "template-file", "kits-dir", "out-dir", "help"]);
+const FLAGS = new Set(["dry", "check", "refit", "allow-clip", "no-fetch", "no-audit", "no-look", "terrain", "building-prefab", "destruction-guid", "dossier", "mapping", "template-file", "kits-dir", "out-dir", "help"]);
 const WITH_VALUE = new Set(["building-prefab", "destruction-guid", "dossier", "mapping", "template-file", "kits-dir", "out-dir"]);
 const r3 = (n) => Math.round(n * 1000) / 1000;
 const norm = (d) => {
@@ -52,6 +60,61 @@ const FRONT = { "+x": [1, 0], "-x": [-1, 0], "+z": [0, 1], "-z": [0, -1] };
 
 export const layerNameOf = (place, slot) => `Place_${place}_${slot}.layer`;
 export const claimFileOf = (place, slot) => `${CLAIMS_DIR}/${place}-${slot}.json`;
+// The vanilla props a kit hides inside its building (card #3882/#3924): kit.stamp.clear (what `town author` writes), or a top-level
+// kit.clear for a kit that is fitted rather than stamped. An entry is a resource name or { prefab }.
+// An entry with a `box` hides that prefab only inside a small box in the kit's frame (clearBoxesOf), never across the whole building.
+const clearEntries = (kit) => [...(kit?.stamp?.clear ?? []), ...(kit?.clear ?? [])];
+export const clearListOf = (kit) => [...new Set(clearEntries(kit).filter((c) => !c?.box).map((c) => (typeof c === "string" ? c : c?.prefab)).filter(Boolean))].sort();
+
+// The boxed entries: { prefab, box: { offset: [x, z], half: [hx, hz], height? } }, grouped by box, offset in the kit's frame like a row's x and z. One
+// vanilla door of a prefab the building uses many times (the bank's interior door behind the vault door) is hidden this way.
+export const clearBoxesOf = (kit) => {
+  const groups = new Map();
+  for (const c of clearEntries(kit)) {
+    if (!c?.box || !c.prefab) continue;
+    const offset = [Number(c.box.offset?.[0]) || 0, Number(c.box.offset?.[1]) || 0];
+    const half = [Number(c.box.half?.[0]) || 0, Number(c.box.half?.[1]) || 0];
+    const height = Number(c.box.height) || 4;
+    // How far the box reaches below the ground under its carrier: 1 m unless the entry says (a slope drops away from the carrier, #4724).
+    const below = Number(c.box.below) > 0 ? Number(c.box.below) : 1;
+    // Seconds between repeat passes, 0 = once at load: the forest streams in and out with the player (#4724).
+    const repeat = Number(c.box.repeat) > 0 ? Number(c.box.repeat) : 0;
+    const key = [...offset, ...half, height, below, repeat].join("|");
+    if (!groups.has(key)) groups.set(key, { prefabs: [], offset, half, height, below, repeat });
+    if (!groups.get(key).prefabs.includes(c.prefab)) groups.get(key).prefabs.push(c.prefab);
+  }
+  return [...groups.values()].map((g) => ({ ...g, prefabs: g.prefabs.sort() })).sort((p, q) => `${p.offset}|${p.half}|${p.height}|${p.below}|${p.repeat}`.localeCompare(`${q.offset}|${q.half}|${q.height}|${q.below}|${q.repeat}`));
+};
+
+// One box-mode carrier per distinct box (the entries that share one box list their prefabs together): no building, a box (half size on x and z) centred on the carrier and turned by its yaw, standing
+// on the terrain under it. The centre is the entry's kit-frame offset moved to the world by the anchor, the yaw the anchor's.
+export function clearBoxCarriers({ place, slot, anchor, boxes }) {
+  return boxes.map((bx, i) => {
+    const [wx, wz] = toWorld(bx.offset[0], bx.offset[1], anchor.yaw);
+    const list = ["{", ...bx.prefabs.map((p) => `    "${p}"`), "   }"].join("\n");
+    return {
+      name: `Fit_${ident(place)}_${ident(slot)}_clear_box${i + 1}`,
+      comps: [{ cls: "LF_BaseWorldClearComponent", guid: guidOf(place, slot, "base-world-clear-box", i + 1), set: { m_vBoxHalfM: `${bx.half[0]} 0 ${bx.half[1]}`, m_fBoxHeightM: String(bx.height), ...(bx.below !== 1 ? { m_fBoxBelowM: String(bx.below) } : {}), ...(bx.repeat > 0 ? { m_fRepeatS: String(bx.repeat) } : {}), m_aPrefabs: list } }],
+      coords: [r3(anchor.x + wx), anchor.y, r3(anchor.z + wz)],
+      yaw: anchor.yaw,
+    };
+  });
+}
+
+// The base-world clear carrier of one stamped copy: a GenericEntity at the building's x and z with LF_BaseWorldClearComponent.
+// It names the building prefab and the clear list; the game finds the building by prefab within 3 m on x and z and takes the
+// height from it, so the row's height is only a placeholder (the building origin), never a measured value.
+export function clearCarrier({ place, slot, host, clear }) {
+  if (!clear.length || !host?.prefab) return null;
+  const list = ["{", ...clear.map((p) => `    "${p}"`), "   }"].join("\n");
+  return {
+    name: `Fit_${ident(place)}_${ident(slot)}_clear`,
+    comps: [{ cls: "LF_BaseWorldClearComponent", guid: guidOf(place, slot, "base-world-clear"), set: { m_sBuilding: `"${host.prefab}"`, m_aPrefabs: list } }],
+    coords: [host.x, host.y, host.z],
+    yaw: 0,
+  };
+}
+
 const guidOf = (...parts) => createHash("sha1").update(parts.join("|")).digest("hex").slice(0, 16).toUpperCase();
 
 // ------------------------------------------------------------------ geometry from the dossier
@@ -81,6 +144,16 @@ export function anchorFor(building, kit, { sameShell = false } = {}) {
     note = `kit front ${kit.anchoring.front} turned to the entrance`;
   }
   return { x, y, z, yaw: r3(norm(yaw)), base: r3(y - (kit.anchoring?.floorY ?? 0)), marker: [x, y, z], note };
+}
+
+// A further marker kind may stand away from the building: `anchoring.markerOffsets["<Kind>"] = [dx, dz]` in the kit frame
+// (the orchard's waypoint kind stands on its first apple tree, not on the barn). The first kind never moves: it carries
+// LF_FittedBuildingComponent, which needs the marker inside the building.
+export function markerCoords(kit, kind, index, anchor) {
+  const off = index > 0 ? kit.anchoring?.markerOffsets?.[kind] : null;
+  if (!Array.isArray(off) || off.length !== 2) return anchor.marker;
+  const [wx, wz] = toWorld(off[0], off[1], anchor.yaw);
+  return [r3(anchor.marker[0] + wx), anchor.marker[1], r3(anchor.marker[2] + wz)];
 }
 
 // ------------------------------------------------------------------ prefab component guids (config overrides)
@@ -195,6 +268,9 @@ const asClaim = (text, extra) => {
   }
 };
 
+// A claim without where it was read from: what two copies of one claim file share.
+export const claimBody = (c) => JSON.stringify(Object.fromEntries(Object.entries(c).filter(([k]) => k !== "where" && k !== "file").sort(([a], [b]) => (a < b ? -1 : 1))));
+
 // Claim files origin/main holds.
 export function mainTownClaims(exec, { ref = "origin/main", fetch = true } = {}) {
   let note = "";
@@ -251,6 +327,18 @@ export function claimOfBase(c, { branch, place, slot }) {
   return new RegExp(`^open PR #[0-9]+ \\(${base}\\)$`).test(c.where) || c.where === `worktree Life-Framework-ws-town-draft-${place}-${slot}`;
 }
 
+// The blob ids claim file `file` has had on `ref`: a sibling worktree whose copy is one of these is cut from some main, not a rival.
+export function mainClaimBlobs(exec, file, ref = "origin/main") {
+  const log = exec("git", ["log", ref, "--format=%H", "--", file]);
+  if (log.status !== 0) return new Set();
+  const blobs = new Set();
+  for (const sha of String(log.stdout).split(/\r?\n/).filter(Boolean)) {
+    const b = exec("git", ["rev-parse", `${sha}:${file}`]);
+    if (b.status === 0) blobs.add(String(b.stdout).trim());
+  }
+  return blobs;
+}
+
 // Uncommitted claim files in sibling local worktrees: no network, read from `git worktree list --porcelain`.
 export function worktreeTownClaims(exec, root) {
   const ls = exec("git", ["worktree", "list", "--porcelain"]);
@@ -264,7 +352,10 @@ export function worktreeTownClaims(exec, root) {
     if (!existsSync(dir)) continue;
     for (const f of readdirSync(dir).filter((n) => n.endsWith(".json"))) {
       const c = asClaim(readFileSync(join(dir, f), "utf8"), { file: `${CLAIMS_DIR}/${f}`, where: `worktree ${basename(path)}` });
-      if (c) claims.push(c);
+      if (!c) continue;
+      // Where that copy lives, to hash it later: a worktree cut from an older main holds an older main version (#3566).
+      Object.defineProperty(c, "path", { value: join(dir, f), enumerable: false });
+      claims.push(c);
     }
   }
   return { claims, note: "" };
@@ -295,7 +386,7 @@ function renderBlock(b, indent) {
   return out;
 }
 
-function entityText({ cls = "GenericEntity", name, ref, comps = [], coords, yaw }) {
+function entityText({ cls = "GenericEntity", name, ref, comps = [], coords, yaw, pitch = 0, roll = 0, scale = 1 }) {
   const lines = [`${cls} ${name}${ref ? ` : "${ref}"` : ""} {`];
   if (comps.length) {
     lines.push(" components {");
@@ -308,7 +399,11 @@ function entityText({ cls = "GenericEntity", name, ref, comps = [], coords, yaw 
     lines.push(" }");
   }
   lines.push(` coords ${coords.map(String).join(" ")}`);
+  if (pitch) lines.push(` angleX ${pitch}`);
   if (yaw) lines.push(` angleY ${yaw}`);
+  if (roll) lines.push(` angleZ ${roll}`);
+  // A kit row's `scale` (a gravel pile at 0.5) is the layer's own `scale` line, which the audit and the game read; fit dropped it before #4778.
+  if (Number.isFinite(scale) && scale > 0 && scale !== 1) lines.push(` scale ${scale}`);
   lines.push("}");
   return lines.join("\n");
 }
@@ -339,8 +434,9 @@ export function planFit(opts, ctx = {}) {
   for (const p of checkMapping(mapping, opts.mappingDossier ?? dossier, template, entry.dossier ? { [entry.dossier]: dossier } : null)) if (!/^slot /.test(p) || p.startsWith(`slot ${slotId}:`)) errors.push(`mapping: ${p}`);
   if (errors.length) return fail();
 
-  const kit = opts.kits?.[slot.kit];
-  if (!kit) return (errors.push(`kit '${slot.kit}' (slot ${slotId}) was not found`), fail());
+  const kitName = kitNameOf(slot, entry);
+  const kit = opts.kits?.[kitName];
+  if (!kit) return (errors.push(`kit '${kitName}' (slot ${slotId}) was not found`), fail());
   const kitProblems = checkKit(kit, { root });
   if (kitProblems.length) return (errors.push(...kitProblems.map((p) => `kit: ${p}`)), fail());
 
@@ -360,15 +456,36 @@ export function planFit(opts, ctx = {}) {
   // `--refit`: this slot's own claim, already committed on origin/main (every worktree carries it), does not block its re-fit.
   // The same slot held by an open PR or a sibling worktree, and any other slot's claim on the building, still refuse.
   for (let i = taken.length - 1; i >= 0; i--) if (claimOfBase(taken[i], { branch: opts.branch, place, slot: slotId })) taken.splice(i, 1);
-  const blocking = opts.refit ? taken.filter((c) => !(c.place === place && c.slot === slotId && c.where === "origin/main")) : taken;
+  // A sibling worktree that has not touched the claim holds byte-for-byte what main holds (every worktree is cut from main), so under
+  // `--refit` that copy is main's own claim and not a rival either (all sixteen worktrees blocked a re-fit of the supermarket, #3516).
+  const mainOwn = taken.find((c) => c.place === place && c.slot === slotId && c.where === "origin/main");
+  // A worktree cut from an older main carries an older version of the file (police: 56 rows on main's earlier head, 57 now): its blob is
+  // in main's history for that file, so it is main's too (#3566).
+  const historyBlobs = new Map();
+  const inMainHistory = (c) => {
+    if (!c.path || !/^worktree /.test(c.where)) return false;
+    const h = exec("git", ["hash-object", c.path]);
+    if (h.status !== 0) return false;
+    if (!historyBlobs.has(c.file)) historyBlobs.set(c.file, mainClaimBlobs(exec, c.file));
+    return historyBlobs.get(c.file).has(String(h.stdout).trim());
+  };
+  const sameAsMain = (c) => /^worktree /.test(c.where) && ((Boolean(mainOwn) && claimBody(c) === claimBody(mainOwn)) || inMainHistory(c));
+  const blocking = opts.refit ? taken.filter((c) => !(c.place === place && c.slot === slotId && (c.where === "origin/main" || sameAsMain(c)))) : taken;
   errors.push(...conflicts(blocking, { place, slot: slotId, building: buildingKey, plot: entry.plot, shared: entry.shared }));
   if (errors.length) return { ...fail(), notes };
 
-  // The building: a mapped one stands where the dossier says; a plot gets the purpose-built building first (D9).
+  // The building: a mapped one stands where the dossier says; a plot gets the purpose-built building first (D9); a hostless
+  // plot (a lake, a pond, a field: `"hostless": true` on a plot entry, #3666) has no building at all, the kit stands on the open ground.
   let host;
   const out = [];
   let destruction;
-  if (building) {
+  if (entry.hostless) {
+    if (!plotE) return (errors.push(`slot ${slotId}: a hostless slot needs a plot of the dossier (${entry.plot ?? "none named"})`), { ...fail(), notes });
+    const wet = onWater(dossier.water?.bodies, plotE.x, plotE.z);
+    if (wet) return (errors.push(`slot ${slotId}: plot ${plotE.id} lies on the water ${wet.id} (${wet.name}); anchor it on a dry plot or a shore point`), { ...fail(), notes });
+    host = { x: plotE.x, y: plotE.ground ? r3((plotE.ground.min + plotE.ground.max) / 2) : plotE.y ?? 0, z: plotE.z, yaw: 0, entrances: [], footprint: null, prefab: null };
+    destruction = { mode: "none", reason: "hostless plot: no building stands in the slot" };
+  } else if (building) {
     host = building;
     destruction = null; // decided below: hooked through the place marker, or needs-hook without one
   } else {
@@ -388,7 +505,7 @@ export function planFit(opts, ctx = {}) {
   const markers = kinds.map((kind, i) => ({
     name: `Fit_${ident(place)}_${ident(slotId)}_Place${i ? `_${ident(kind)}` : ""}`,
     comps: [{ cls: "LF_PlaceComponent", guid: guidOf(place, slotId, kind), set: { m_sKind: `"${kind}"`, m_sId: `"${place}.${slotId}"` } }],
-    coords: anchor.marker,
+    coords: markerCoords(kit, kind, i, anchor),
     yaw: 0,
   }));
   if (!markers.length) warnings.push(`slot ${slotId} lists no LF_Places kind: the layer carries no place marker`);
@@ -404,6 +521,10 @@ export function planFit(opts, ctx = {}) {
     }
   }
 
+  const carrier = clearCarrier({ place, slot: slotId, host, clear: clearListOf(kit) });
+  if (carrier) out.push(carrier);
+  out.push(...clearBoxCarriers({ place, slot: slotId, anchor, boxes: clearBoxesOf(kit) }));
+
   const sourceCache = new Map();
   const srcRows = new Map(kit.rows.map((r) => [r.id, r]));
   const rowEnts = rows.map((r) => {
@@ -416,7 +537,7 @@ export function planFit(opts, ctx = {}) {
       // Nested blocks, and a component the prefabs do not have, come from the kit's source. An inherited GUID always wins:
       // the layer overrides that component, it never adds a second one.
       const fromSrc = sourceComponent(kit, src, c, root, sourceCache);
-      const guid = componentGuid(r.prefab, c.component, root, 6, ctx.readGame) ?? fromSrc?.guid ?? null;
+      const guid = componentGuid(r.prefab, c.component, root, 6, ctx.readGame) ?? (/^[0-9A-Fa-f]{16}$/.test(c.guid ?? "") ? c.guid.toUpperCase() : null) ?? fromSrc?.guid ?? null;
       if (!guid) {
         warnings.push(`row ${r.id}: no guid for ${c.component} in ${r.prefab}, its parents or the kit's source; its overrides were not written`);
         continue;
@@ -426,9 +547,13 @@ export function planFit(opts, ctx = {}) {
         if (fromSrc?.kids) blocks = fromSrc.kids;
         else warnings.push(`row ${r.id}: ${c.component} names the blocks ${c.blocks.join(", ")} but the kit's source holds no matching component; they were not written (re-extract the kit)`);
       }
-      comps.push({ cls: c.component, guid, set: c.set ?? {}, blocks });
+      // `{slot}` in a set value is this slot's id: a kit shared by slots that each need their own value (the prison-break
+      // extraction marker's place id is the slot id, the one the pack's conf lists). `{place}` is the place id the same way
+      // (the supply-drop pallet's id is `<place>_<slot>`: one kit for lighthouse, highstone, fishermansbay, outpost-north).
+      const set = Object.fromEntries(Object.entries(c.set ?? {}).map(([k, v]) => [k, typeof v === "string" ? v.split("{slot}").join(slotId).split("{place}").join(place) : v]));
+      comps.push({ cls: c.component, guid, set, blocks });
     }
-    return { id: r.id, cls: src.class && /^\w+$/.test(src.class) ? src.class : "GenericEntity", name: `Fit_${ident(place)}_${ident(slotId)}_${ident(r.id)}`, ref: r.prefab, comps, coords: r.coords, yaw: r.yaw };
+    return { id: r.id, cls: src.class && /^\w+$/.test(src.class) ? src.class : "GenericEntity", name: `Fit_${ident(place)}_${ident(slotId)}_${ident(r.id)}`, ref: r.prefab, comps, coords: r.coords, yaw: r.yaw, pitch: Number(src.pitch) || 0, roll: Number(src.roll) || 0, scale: Number(src.scale) > 0 ? Number(src.scale) : 1 };
   });
 
   const layerName = layerNameOf(place, slotId);
@@ -437,19 +562,58 @@ export function planFit(opts, ctx = {}) {
     schema: 1,
     place,
     slot: slotId,
-    ...(entry.building ? { building: buildingKey } : { plot: entry.plot }),
+    ...(entry.building ? { building: buildingKey } : { plot: entry.plot, ...(entry.hostless ? { hostless: true } : {}) }),
     ...(entry.shared ? { shared: true } : {}),
-    kit: slot.kit,
+    kit: kitName,
     layer: `${LAYER_DIR}/${layerName}`,
     kinds,
     rows: rows.length,
     destruction,
     date: (ctx.now ? ctx.now() : new Date()).toISOString().slice(0, 10),
   };
-  return { ok: true, errors, warnings, notes, layerName, layerText, claimFile: claimFileOf(place, slotId), claim, anchor, rows, host, kit, ents: { markers, out, rowEnts } };
+  const plan = { ok: true, errors, warnings, notes, layerName, layerText, claimFile: claimFileOf(place, slotId), claim, anchor, rows, host, kit, ents: { markers, out, rowEnts } };
+  renderFramed(plan, ctx);
+  return plan;
 }
 
 const renderLayer = ({ markers, out, rowEnts }) => `${[...markers, ...out, ...rowEnts].map(entityText).join("\n")}\n`;
+
+// The rows as the layer must hold them. Every row is planned in world heights (a host floor, the probed ground), or, for a
+// "ground" row (seat.mjs), as its height over the terrain. The engine reads a row's y in the frame its prefab's flags set
+// (tools/lib/height-frame.mjs: RELATIVE_Y means the height over the terrain, else a world height), so each row is turned
+// into that frame here, the one place the layer text is made. A conversion that needs the ground height under the row takes
+// it from the slot's probe pins (`--terrain`); without one the row is pending and the fit refuses.
+// Returns { rowEnts, pending: [id], points: [[x, z]], frames: { id: frame } }.
+export function framedRows(rowEnts, { root = ROOT, terrain = null, overGround = new Set(), frameOfRef = null } = {}) {
+  const fr = frameOfRef ?? ((ref) => frameOf(root, gameVfsSync(), ref));
+  const pending = [];
+  const points = [];
+  const frames = {};
+  const rows = rowEnts.map((e) => {
+    const frame = fr(e.ref);
+    frames[e.id] = frame;
+    const terrainFrame = frame === "terrain";
+    if (terrainFrame === overGround.has(e.id) || !e.coords) return e; // already in its frame
+    const [x, y, z] = e.coords;
+    points.push([x, z]);
+    const t = terrain?.at(x, z);
+    if (!Number.isFinite(t)) {
+      pending.push(e.id);
+      return e;
+    }
+    return { ...e, coords: [x, r3(terrainFrame ? y - t : y + t), z] };
+  });
+  return { rowEnts: rows, pending, points, frames };
+}
+
+// Render the plan's layer with every row in its prefab's frame; the pending rows and the ground points they need go on the plan.
+function renderFramed(plan, ctx, overGround = new Set()) {
+  const f = framedRows(plan.ents.rowEnts, { root: ctx.root ?? ROOT, terrain: ctx.terrain ?? null, overGround, frameOfRef: ctx.frameOf ?? null });
+  plan.framePending = f.pending;
+  plan.framePoints = f.points;
+  plan.frames = f.frames;
+  plan.layerText = renderLayer({ ...plan.ents, rowEnts: f.rowEnts });
+}
 
 // The host prefab the dossier (or the --building-prefab of a plot) gives, before planFit runs; null when the slot has none.
 function hostRefOf(opts) {
@@ -466,18 +630,41 @@ export async function planFitSeated(opts, ctx = {}) {
   const reader = ctx.shell;
   if (!reader) return planFit(opts, ctx);
   const tmpl = opts.template?.slots?.find((s) => s.id === opts.slot);
-  const kit = tmpl ? opts.kits?.[tmpl.kit] : null;
+  const kit = tmpl ? opts.kits?.[kitNameOf(tmpl, opts.mapping?.slots?.[opts.slot])] : null;
   const ref = hostRefOf(opts);
-  const same = kit && ref ? await sameShell(kit, ref, reader) : false;
+  // opts.sameShell (`town stamp`: the kit was authored around this very prefab) is taken as given; `town fit` asks the models.
+  const same = opts.sameShell != null ? Boolean(opts.sameShell) : kit && ref ? await sameShell(kit, ref, reader) : false;
   const plan = planFit({ ...opts, sameShell: same }, ctx);
   if (!plan.ok) return plan;
   plan.anchor.sameShell = same;
+  if (opts.mapping?.slots?.[opts.slot]?.hostless) {
+    // No host shell to seat on: an open-ground row rests on the ground the server probed under its point (`--terrain`), else it keeps the plot's height.
+    plan.terrainPoints = plan.rows.filter((r) => plan.kit.rows.find((q) => q.id === r.id)?.mount === "terrain").map((r) => [r.coords[0], r.coords[2]]);
+    for (const r of plan.rows) {
+      const src = plan.kit.rows.find((q) => q.id === r.id);
+      const h = src?.mount === "terrain" ? ctx.terrain?.at(r.coords[0], r.coords[2]) : null;
+      // A kit row's `lift` raises it over the probed ground, as on a host's floor (#3685): a trader on its counter top.
+      if (Number.isFinite(h)) r.coords[1] = r3(h + (Number.isFinite(src?.lift) ? src.lift : 0));
+    }
+    for (const e of plan.ents.rowEnts) {
+      const r = plan.rows.find((q) => q.id === e.id);
+      if (r) e.coords = r.coords;
+    }
+    renderFramed(plan, ctx);
+    plan.terrainPoints = [...plan.terrainPoints, ...plan.framePoints];
+    return plan;
+  }
   if (!plan.host?.prefab) {
     plan.warnings.push("the host has no prefab in the dossier: rows were not seated on it");
     return plan;
   }
-  const seat = await seatRows(plan.rows, plan.kit.rows, plan.host, { reader, allowClip: Boolean(opts.allowClip) });
+  // opts.seatOnly (`town stamp`): seat just the rows held that way (["wall"]); the others stand where the grid proved them.
+  const only = Array.isArray(opts.seatOnly) ? new Set(opts.seatOnly) : null;
+  const srcOf = new Map(plan.kit.rows.map((q) => [q.id, q]));
+  const toSeat = only ? plan.rows.filter((r) => only.has(mountOf({ ...(srcOf.get(r.id) ?? {}), prefab: r.prefab }).mount)) : plan.rows;
+  const seat = await seatRows(toSeat, plan.kit.rows, plan.host, { reader, allowClip: Boolean(opts.allowClip), terrain: ctx.terrain ?? null, flatWalls: Boolean(opts.flatWalls) });
   plan.seat = seat;
+  plan.terrainPoints = seat.terrainPoints ?? [];
   if (!seat.host) {
     plan.warnings.push(seat.note);
     return plan;
@@ -489,7 +676,8 @@ export async function planFitSeated(opts, ctx = {}) {
   for (const r of seat.skipped) plan.warnings.push(`row ${r.id} ${r.skip}`);
   for (const r of seat.furniture) plan.warnings.push(`row ${r.id} ${r.furniture}`);
   plan.claim.rows = plan.ents.rowEnts.length;
-  plan.layerText = renderLayer(plan.ents);
+  renderFramed(plan, ctx, new Set(seat.rows.filter((r) => r.overGround).map((r) => r.id)));
+  plan.terrainPoints = [...plan.terrainPoints, ...plan.framePoints];
   for (const r of seat.unseated) plan.warnings.push(`row ${r.id}: ${r.notes.filter((n) => /^no /.test(n)).join("; ")}`);
   const hostPath = String(plan.host.prefab).replace(/^\{[0-9A-Fa-f]{16}\}/, "");
   for (const c of seat.clips) {
@@ -528,7 +716,7 @@ function parseArgs(args) {
   return { flags, pos, bad };
 }
 
-const USAGE = "usage: tools\\cli town fit <place> <slot> [--dry] [--check] [--refit] [--allow-clip] [--no-fetch] [--no-audit] [--no-look] [--building-prefab {GUID}path] [--destruction-guid {GUID}]";
+const USAGE = "usage: tools\\cli town fit <place> <slot> [--dry] [--check] [--refit] [--allow-clip] [--no-fetch] [--no-audit] [--no-look] [--terrain] [--building-prefab {GUID}path] [--destruction-guid {GUID}]";
 const readJson = (f, what) => {
   if (!existsSync(f)) throw new Error(`no ${what}: ${f} does not exist`);
   return JSON.parse(readFileSync(f, "utf8"));
@@ -559,7 +747,7 @@ export function verifySteps(place, slotId, layerName, flags = {}) {
 
 // `town fit --check`: per-row corrections, against the slot's layer on disk when there is one (a draft branch), else
 // against the kit's unseated positions. Writes nothing. Exit 1 on a clip or when the host cannot be read.
-function checkReport(plan, { root, place, slotId, layerFile }) {
+function checkReport(plan, { root, place, slotId, layerFile, terrain = null }) {
   const shown = relative(root, layerFile).replaceAll("\\", "/");
   if (!plan.seat?.host) {
     for (const e of plan.errors ?? []) console.log(`REFUSE  ${e}`);
@@ -569,7 +757,16 @@ function checkReport(plan, { root, place, slotId, layerFile }) {
   }
   const written = existsSync(layerFile) ? layerCoords(readFileSync(layerFile, "utf8"), place, slotId) : null;
   // the layer names a row by ident(id) (dashes become underscores); a row the layer lacks is judged against its unseated spot
-  const onDisk = written ? new Map(plan.seat.rows.map((r) => [r.id, written.get(ident(r.id)) ?? r.from])) : null;
+  // The disk holds each row in its prefab's frame (tools/lib/height-frame.mjs); the seat plans it in world heights, or over
+  // the ground for a "ground" row. Compared in the seat's frame when the pins know the ground under it.
+  const worldOf = (id, c) => {
+    const diskOver = plan.frames?.[id] === "terrain";
+    const seatOver = Boolean(plan.seat.rows.find((r) => r.id === id)?.overGround);
+    if (!c || diskOver === seatOver) return c;
+    const t = terrain?.at(c[0], c[2]);
+    return Number.isFinite(t) ? [c[0], diskOver ? c[1] + t : c[1] - t, c[2]] : c;
+  };
+  const onDisk = written ? new Map(plan.seat.rows.map((r) => [r.id, written.has(ident(r.id)) ? worldOf(r.id, written.get(ident(r.id))) : r.from])) : null;
   const a = plan.anchor;
   console.log(`anchor ${a.x} ${a.y} ${a.z} yaw ${a.yaw} (${a.note}); host model ${plan.seat.host.mesh}`);
   console.log(onDisk ? `corrections against ${shown}:` : "no layer on disk: corrections against the kit's unseated positions:");
@@ -612,6 +809,8 @@ export async function main(args, { root = ROOT, run, shell: ctxShell = null } = 
   }
 
   let plan;
+  let fitOpts0;
+  let fitCtx;
   try {
     const placeDir = join(root, "docs", "everon", "places", place);
     const mappingDossier = readJson(resolve(root, flags.dossier ?? join(placeDir, "dossier.json")), "dossier");
@@ -624,22 +823,32 @@ export async function main(args, { root = ROOT, run, shell: ctxShell = null } = 
     const kits = {};
     if (entry) {
       const kitsDir = resolve(root, flags["kits-dir"] ?? "tools/town/kits");
-      const kf = join(kitsDir, `${entry.kit}.json`);
-      if (existsSync(kf)) kits[entry.kit] = readJson(kf, "kit");
+      const kitName = kitNameOf(entry, mapping.slots?.[slotId]);
+      const kf = join(kitsDir, `${kitName}.json`);
+      if (existsSync(kf)) kits[kitName] = readJson(kf, "kit");
     }
     const shell = ctxShell ?? shellReader(root);
     const fitOpts = { place, slot: slotId, dossier, mappingDossier, mapping, template, kits, buildingPrefab: flags["building-prefab"], destructionGuid: flags["destruction-guid"], branch, fetch: !flags["no-fetch"] && !flags.check, refit: Boolean(flags.refit), allowClip: Boolean(flags["allow-clip"]), skipClaims: Boolean(flags.check) };
-    plan = await planFitSeated(fitOpts, { root, run, readGame: await gameReader(), shell });
+    fitOpts0 = fitOpts;
+    fitCtx = { root, run, readGame: await gameReader(), shell, terrain: terrainFromPins(readPins(root, place, slotId)) };
+    plan = await planFitSeated(fitOpts, fitCtx);
   } catch (e) {
     console.log(`REFUSE  ${e.message}`);
     return 1;
   }
-  if (flags.check) return checkReport(plan, { root, place, slotId, layerFile: join(resolve(root, flags["out-dir"] ?? LAYER_DIR), layerNameOf(place, slotId)) });
+  if (flags.check) return checkReport(plan, { root, place, slotId, terrain: fitCtx.terrain, layerFile: join(resolve(root, flags["out-dir"] ?? LAYER_DIR), layerNameOf(place, slotId)) });
   for (const n of plan.notes ?? []) console.log(`note  ${n}`);
   for (const w of plan.warnings ?? []) console.log(`warn  ${w}`);
   if (!plan.ok) {
     for (const e of plan.errors) console.log(`REFUSE  ${e}`);
     console.log(`SUMMARY town-fit fail ${place}.${slotId}: ${plan.errors.length} problem(s)`);
+    return 1;
+  }
+  // A row whose frame needs the ground height under it and has none would be written in the wrong frame: refuse, unless
+  // --terrain is about to probe it (the first write only gives the probe server the world to boot around).
+  if (plan.framePending?.length && !flags.terrain) {
+    console.log(`REFUSE  ${plan.framePending.length} row(s) need the ground height under them to be written in their prefab's frame (tools/lib/height-frame.mjs): ${plan.framePending.slice(0, 6).join(", ")}${plan.framePending.length > 6 ? ", ..." : ""}; run town fit ${place} ${slotId} --terrain`);
+    console.log(`SUMMARY town-fit fail ${place}.${slotId}: ${plan.framePending.length} row(s) without a probed ground height`);
     return 1;
   }
 
@@ -656,6 +865,31 @@ export async function main(args, { root = ROOT, run, shell: ctxShell = null } = 
   mkdirSync(dirname(claimFile), { recursive: true });
   writeFileSync(layerFile, plan.layerText);
   writeFileSync(claimFile, `${JSON.stringify(plan.claim, null, 2)}\n`);
+
+  // --terrain: the island server measures the ground under every open-ground row (the layer just written gives it the
+  // world to boot around), the answers are kept in tools/town/terrain/, and the layer is written again on them.
+  if (flags.terrain && plan.terrainPoints?.length) {
+    try {
+      const probed = await probeTerrain(plan.terrainPoints, { layerName: plan.layerName, aroundY: plan.anchor.y });
+      if (probed.missing.length) console.log(`warn  the server gave no ground height at ${probed.missing.length} point(s): ${probed.missing.join(" ")}`);
+      const pinFile = writePins(root, place, slotId, probed.points, (fitCtx.now ? fitCtx.now() : new Date()).toISOString().slice(0, 10));
+      console.log(`terrain  ${Object.keys(probed.points).length} point(s) probed -> ${shown(pinFile)}`);
+      fitCtx.terrain = terrainFromPins({ points: probed.points });
+      plan = await planFitSeated(fitOpts0, fitCtx);
+      for (const w of plan.warnings ?? []) console.log(`warn  ${w}`);
+      if (plan.framePending?.length) plan = { ...plan, ok: false, errors: [...plan.errors, `no ground height came back for ${plan.framePending.join(", ")}: they cannot be written in their prefab's frame`] };
+      if (!plan.ok) {
+        for (const e of plan.errors) console.log(`REFUSE  ${e}`);
+        console.log(`SUMMARY town-fit fail ${place}.${slotId}: ${plan.errors.length} problem(s) after the terrain probe`);
+        return 1;
+      }
+      writeFileSync(layerFile, plan.layerText);
+      writeFileSync(claimFile, `${JSON.stringify(plan.claim, null, 2)}\n`);
+    } catch (e) {
+      console.log(`REFUSE  terrain probe: ${e.message}`);
+      return 1;
+    }
+  } else if (flags.terrain) console.log("note  --terrain: the kit has no open-ground row, nothing to probe");
 
   // Verify: the placement audit on the new layer, then the pictures. Each runs on a pool machine with a Workbench.
   const steps = [];

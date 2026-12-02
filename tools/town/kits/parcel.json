@@ -109,6 +109,47 @@
       ],
       "wall": "+z",
       "floor": "f0"
+    },
+    {
+      "id": "anchor-counter",
+      "prefab": null,
+      "free": true,
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -0.397,
+        0,
+        -0.628
+      ],
+      "yaw": -180,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_ResidentAnchorComponent",
+          "set": {
+            "m_sAnchorId": "\"counter\"",
+            "m_sPlaceId": "\"saint-philippe.parcel\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "parcel-lamp-1",
+      "name": "Parcel_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.65,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
     }
   ]
 }

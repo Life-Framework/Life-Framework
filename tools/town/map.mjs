@@ -356,6 +356,7 @@ export function checkMapping(mapping, dossierJson, template, others = null) {
       continue;
     }
     if (e.drops) out.push(`slot ${slot.id}: only an outposts slot lists drops`);
+    if (e.kit !== undefined && (typeof e.kit !== "string" || !SLUG_RX.test(e.kit))) out.push(`slot ${slot.id}: "kit" must be a plain kit name (a kit in tools/town/kits cut for this building)`);
     if (e.building && e.plot) out.push(`slot ${slot.id}: names both a building and a plot`);
     if (!e.building && !e.plot) {
       out.push(`slot ${slot.id}: names neither a building nor a plot`);
@@ -402,7 +403,9 @@ export function checkMapping(mapping, dossierJson, template, others = null) {
       const p = byPlot.get(e.plot);
       if (!p) out.push(`slot ${slot.id}: plot ${e.plot} is not in the dossier`);
       else if (slot.plot && !plotFits(p, slot.plot)) out.push(`slot ${slot.id}: plot ${p.id} is ${p.width} x ${p.depth} m, under the ${slot.plot.minWidth} x ${slot.plot.minDepth} the slot needs`);
-      if (!e.shared && !(e.prefab && typeof e.prefab.stem === "string" && e.prefab.stem)) out.push(`slot ${slot.id}: a plot needs a prefab to place on it`);
+      // A hostless plot (a lake, a pond, a field: nothing is built on it, the kit stands on the open ground) needs no prefab (#3666).
+      if (e.hostless && !(e.plot && !e.building)) out.push(`slot ${slot.id}: "hostless" belongs on a plot entry`);
+      if (!e.shared && !e.hostless && !(e.prefab && typeof e.prefab.stem === "string" && e.prefab.stem)) out.push(`slot ${slot.id}: a plot needs a prefab to place on it`);
       if (!e.shared) {
         const k = `plot:${e.plot}`;
         if (claimed.has(k)) out.push(`slot ${slot.id}: plot ${e.plot} is already claimed by slot ${claimed.get(k)}`);

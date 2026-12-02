@@ -29,8 +29,10 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as wt from "../wt.mjs";
 import * as q from "../lib/pool-queue.mjs";
+import * as gameUpdate from "../lib/game-update.mjs";
 import { PS_GPU_PROBE, PS_READ_HEARTBEAT, desktopLine, parseProbe, readLocalProbe } from "../lib/gpu-session.mjs";
 import * as pr from "../lib/pool-ram.mjs";
+import * as pc from "../lib/pool-commit.mjs";
 import * as pv from "../lib/pool-vram.mjs";
 import { idleVerdict } from "../lib/look-job.mjs";
 import * as gc from "../lib/session-gc.mjs";
@@ -42,7 +44,6 @@ import { reapOrphansThrottled } from "../lib/ram.mjs";
 import { trimProcs } from "../lib/ws-trim.mjs";
 import { statusLine } from "../lib/wb-lock.mjs";
 import { setMachineHostnameForTest } from "../lib/machine-locks.mjs";
-import * as shipQueue from "../lib/ship-queue.mjs";
 import { writeFileAtomic } from "../lib/atomic-file.mjs";
 
 const POOL_JSON = join(dirname(fileURLToPath(import.meta.url)), "..", "pool.json");
@@ -83,12 +84,16 @@ export function poolSettings(root) {
     sessionIdleMaxMin: pick("sessionIdleMaxMin", "LF_POOL_SESSION_IDLE_MAX_MIN"),
     promoteMin: pick("promoteMin", "LF_POOL_PROMOTE_MIN"),
     starveMin: pick("starveMin", "LF_POOL_STARVE_MIN"),
+    sessionStarveMin: pick("sessionStarveMin", "LF_POOL_SESSION_STARVE_MIN"),
+    waitWarnMin: pick("waitWarnMin", "LF_POOL_WAIT_WARN_MIN"),
     minFreeMb: pick("minFreeMb", "LF_POOL_MIN_FREE_MB"),
+    minFreeCommitMb: pick("minFreeCommitMb", "LF_POOL_MIN_FREE_COMMIT_MB"),
     roomyMb: pick("roomyMb", "LF_POOL_ROOMY_MB"),
     bootBudgetS: pick("bootBudgetS", "LF_POOL_BOOT_BUDGET_S"),
     sessionHoldMin: pick("sessionHoldMin", "LF_POOL_SESSION_HOLD_MIN"),
     sessionGraceMin: pick("sessionGraceMin", "LF_POOL_SESSION_GRACE_MIN"),
     sessionHoldMaxMin: pick("sessionHoldMaxMin", "LF_POOL_SESSION_HOLD_MAX_MIN"),
+    sessionBusyExtraMin: pick("sessionBusyExtraMin", "LF_POOL_SESSION_BUSY_EXTRA_MIN"),
     sessionKeepHours: pick("sessionKeepHours", "LF_POOL_SESSION_KEEP_H"),
     minFreeDiskGb: pick("minFreeDiskGb", "LF_POOL_MIN_FREE_DISK_GB"),
     rtIdleMin: pick("rtIdleMin", "LF_POOL_RT_IDLE_MIN"),
@@ -103,9 +108,6 @@ export function poolSettings(root) {
     // pool.json / lf.local.json "sessionReserveClientVramMb": { "lowspec": MB, "full": MB }, "minFreeVramMb".
     sessionReserveClientVramMb: { ...q.DEFAULTS.sessionReserveClientVramMb, ...(isObj(base.sessionReserveClientVramMb) ? base.sessionReserveClientVramMb : {}), ...(isObj(over.sessionReserveClientVramMb) ? over.sessionReserveClientVramMb : {}) },
     minFreeVramMb: pick("minFreeVramMb", "LF_POOL_MIN_FREE_VRAM_MB"),
-    // The ship queue's gate counts: "shipQueue": { "parallel": N, "light": N } in pool.json or the "pool" key of
-    // lf.local.json (tools/ship-queue.mjs gateSlots; the lf.local.json value wins per key).
-    shipQueue: { ...(isObj(base.shipQueue) ? base.shipQueue : {}), ...(isObj(over.shipQueue) ? over.shipQueue : {}) },
   };
 }
 
@@ -288,7 +290,7 @@ function normalize(m) {
     maxClients: Number(m.maxClients) > 0 ? Number(m.maxClients) : null,
     thermalLog: m.thermalLog ? String(m.thermalLog) : null,
     thermalHoldC: Number(m.thermalHoldC) > 0 ? Number(m.thermalHoldC) : 90,
-    // Workbenches this machine runs at once (the ship queue's gate slots, wb-gate's remote state); 1 when unset.
+    // Workbenches this machine runs at once (wb-gate's remote state); 1 when unset.
     workbenchLimit: Number(m.workbenchLimit) > 0 ? Math.floor(Number(m.workbenchLimit)) : 1,
     disabled: !!m.disabled,
   };
@@ -530,19 +532,33 @@ let lastTrimAt = 0;
 // The RAM gate is about to refuse: trim the working sets of every live session's processes (recorded
 // pids only). A session waiting for its next harness command holds about 1.8 GB resident and needs
 // ~0.13 GB of it (docs/worktrees.md "Session profiles"); the pages go to the standby list, which
-// counts as free to the gate, and fault back when the session works again. At most once per 20 s.
+// counts as free to the gate, and fault back when the session works again. At most once per 20 s on
+// this PC (a stamp file, not per process: on 2026-11-22 every waiting test trimmed every 20 s, so sessions
+// sat at 30 MB resident and booted slowly), and never a session still booting (its lock under 3 min old).
 // Returns how many processes were trimmed.
+export const TRIM_EVERY_MS = 20000;
+export const TRIM_BOOT_MS = 180000;
 export function trimLiveSessions(root, m, opts = {}) {
-  if (Date.now() - lastTrimAt < 20000) return 0;
+  const now = opts.now ?? Date.now();
+  if (now - lastTrimAt < TRIM_EVERY_MS) return 0;
+  const stamp = join(poolDir(root), "last-trim");
+  try {
+    if (now - statSync(stamp).mtimeMs < TRIM_EVERY_MS) return 0;
+  } catch {}
   const pids = [];
   for (const l of lanesFor(m, "session")) {
     const info = readJson(localLockFile(root, l.lock), null);
     if (!info || !pidAlive(info.pid) || info.purpose !== "session") continue;
+    if (now - Date.parse(info.at) < TRIM_BOOT_MS) continue;
     const dir = sessionDirOf(info.root ?? root, { LOCALAPPDATA: process.env.LOCALAPPDATA, USERPROFILE: process.env.USERPROFILE });
     pids.push(...sessionPids(readJson(join(dir, "session.json"), null)));
   }
   if (!pids.length) return 0;
-  lastTrimAt = Date.now();
+  lastTrimAt = now;
+  try {
+    mkdirSync(poolDir(root), { recursive: true });
+    writeFileSync(stamp, String(now));
+  } catch {}
   (opts.trim ?? trimProcs)(pids);
   console.log(`pool: RAM is short; trimmed the working sets of ${pids.length} session process(es) (their pages stay cached, free to the gate)`);
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2500);
@@ -670,7 +686,7 @@ export function localAdmission(root, m, except, meta, settings, opts = {}) {
   // reserve only in the seconds before; without one, by the old boot windows.
   const pendingMb = (procs ? pr.lockGapMb(infos, settings, peaks) : otherSessionLanes(root, m, except).reduce((n, s) => n + s.pendingMb, 0) + localBootingTestsMb(root, m, except, settings)) + (Number(opts.aheadMb) || 0);
   const growthMb = procs ? pr.unrealisedMb(seen, peaks, meta?.profile ?? "full") : 0;
-  return pr.admit({
+  const ram = pr.admit({
     freeMb: opts.freeMb ?? (seam || Math.round(freemem() / 1048576)),
     minFreeMb: settings.minFreeMb,
     reserveMb,
@@ -679,7 +695,32 @@ export function localAdmission(root, m, except, meta, settings, opts = {}) {
     island: spec.kind === "session" && spec.world === pr.ISLAND,
     islandRunning: procs ? pr.islandCount(procs) : 0,
     what: spec.kind === "session" ? "the session" : "the test",
+    // Capped at what this PC can ever free; with no other lane job here the job waits on nothing it could drain.
+    totalMb: opts.totalMb ?? (opts.freeMb !== undefined || seam ? undefined : Math.round(totalmem() / 1048576)),
+    idle: !infos.length && !(Number(opts.aheadMb) > 0),
   });
+  if (!ram.ok) return ram;
+  if (ram.alone) console.log(`pool: ${spec.kind} needs more RAM than this PC can ever free; it runs alone now that no other lane job runs here`);
+  // Commit headroom (tools/lib/pool-commit.mjs): physical RAM can be free while the commit limit is not.
+  // A free-RAM seam (opts.freeMb) reads no commit unless opts.commit is given: a selftest never depends on this PC.
+  const commit = opts.commit !== undefined ? opts.commit : opts.freeMb !== undefined ? null : pc.readLocalCommit();
+  if (!commit) return ram;
+  const cv = pc.commitAdmit({
+    usedMb: commit.usedMb,
+    limitMb: commit.limitMb,
+    floorMb: settings.minFreeCommitMb,
+    reserveMb: pc.jobCommitMb(peaks, spec),
+    pendingMb: procs ? pc.lockGapCommitMb(infos, peaks) : 0,
+    growthMb: procs ? pc.unrealisedCommitMb(seen, peaks) : 0,
+    what: spec.kind === "session" ? "the session" : "the test",
+  });
+  return cv.ok ? ram : { ok: false, needMb: ram.needMb, commit: true, reason: cv.reason };
+}
+
+function commitPeaksText(peaks) {
+  const t = pc.commitPeakTable(peaks);
+  const gb = (kind) => `${(t[kind] / 1024).toFixed(1)}${Array.isArray(peaks[pc.commitKey(kind)]) && peaks[pc.commitKey(kind)].length >= pr.MIN_SAMPLES ? "" : "*"}`;
+  return `client ${gb("client")}, Workbench ${gb("workbench")}, server ${gb("server")}, test ${gb("test")}`;
 }
 
 // One line for `pool status`: the peak each job kind reserves (GB), measured p90 or seed.
@@ -689,7 +730,7 @@ export function peaksLine(root) {
     const t = pr.peakTable(peaks);
     const n = (key) => (Array.isArray(peaks[key]) ? peaks[key].length : 0);
     const gb = (key) => `${(t[key] / 1024).toFixed(1)}${n(key) >= pr.MIN_SAMPLES ? "" : "*"}`;
-    return `RAM peaks (GB, p90 of observed runs, * = seed): server ${gb("server:small")} / island ${gb("server:island")}, client ${gb("client:small")} / island ${gb("client:island")}, test ${gb("test:small")}, Workbench ${gb("workbench:small")}`;
+    return `RAM peaks (GB, p90 of observed runs, * = seed): server ${gb("server:small")} / island ${gb("server:island")}, client ${gb("client:small")} / island ${gb("client:island")}, test ${gb("test:small")}, Workbench ${gb("workbench:small")}; commit peaks (GB, p90 of observed private bytes): ${commitPeaksText(peaks)}`;
   } catch {
     return "RAM peaks: unreadable";
   }
@@ -734,11 +775,14 @@ export function tryLocal(root, m, lane, meta, opts = {}) {
   const verdict = () => localAdmission(root, m, name, meta, settings, opts);
   let ram = opts.noRam ? { ok: true } : verdict();
   // Before refusing for RAM, trim what idle sessions hold resident and look again (not under test seams).
-  if (!ram.ok && opts.freeMb === undefined && !opts.noTrim && trimLiveSessions(root, m) > 0) ram = verdict();
+  // A commit refusal is not helped by it (a trim frees physical RAM, not commit): the lease reaper closes the idle session.
+  if (!ram.ok && !ram.commit && opts.freeMb === undefined && !opts.noTrim && trimLiveSessions(root, m) > 0) ram = verdict();
   if (!ram.ok) {
     if (opts.blocked) {
       opts.blocked.ram = ram.reason;
-      opts.blocked.needMb = ram.needMb;
+      opts.blocked.needMb = ram.commit ? undefined : ram.needMb;
+      if (ram.commit) opts.blocked.commit = true;
+      if (ram.neverFits) opts.blocked.neverFits = true;
     }
     return null;
   }
@@ -842,7 +886,7 @@ export const PS_RAM_GATE = String.raw`
 if ($cfg.ram -and $slots.Count -gt 0) {
   $os = Get-CimInstance Win32_OperatingSystem
   $free = [int]($os.FreePhysicalMemory / 1024)
-  $running = 0; $pending = 0
+  $running = 0; $pending = 0; $cpending = 0; $cm = $cfg.ram.commit
   # With the measured peaks (cfg.ram.peaks) the pool's own jobs count by their processes once those exist, so
   # a lock counts by its reserve only for its first 45 s; without them, the old boot windows.
   $sWin = 180; $tWin = [int]$cfg.ram.testBootS
@@ -853,12 +897,12 @@ if ($cfg.ram -and $slots.Count -gt 0) {
     try { $h = [IO.File]::ReadAllText($f) | ConvertFrom-Json } catch { continue }
     if (-not (Test-Alive $h.pid)) { continue }
     $running++
-    if ($h.purpose -eq 'session') { try { if (((Get-Date) - [datetime]$h.at).TotalSeconds -lt $sWin) { $c = 1; if ($h.clients) { $c = [int]$h.clients }; $pending += $cfg.ram.serverMb + $cfg.ram.clientMb * $c } } catch {} }
-    elseif ($h.purpose -and $cfg.ram.testMb) { try { if (((Get-Date) - [datetime]$h.at).TotalSeconds -lt $tWin) { $tm = [int]$cfg.ram.testMb; if ($h.world -eq 'island') { $ti = 0; try { $ti = [int]$cfg.ram.peaks.'test:island' } catch {}; if ($ti -gt $tm) { $tm = $ti } }; $pending += $tm } } catch {} }
+    if ($h.purpose -eq 'session') { try { if (((Get-Date) - [datetime]$h.at).TotalSeconds -lt $sWin) { $c = 1; if ($h.clients) { $c = [int]$h.clients }; $pending += $cfg.ram.serverMb + $cfg.ram.clientMb * $c; if ($cm) { $cpending += $cm.serverMb + $cm.clientMb * $c } } } catch {} }
+    elseif ($h.purpose -and $cfg.ram.testMb) { try { if (((Get-Date) - [datetime]$h.at).TotalSeconds -lt $tWin) { $tm = [int]$cfg.ram.testMb; if ($h.world -eq 'island') { $ti = 0; try { $ti = [int]$cfg.ram.peaks.'test:island' } catch {}; if ($ti -gt $tm) { $tm = $ti } }; $pending += $tm; if ($cm) { $cpending += $cm.testMb } } } catch {} }
   }
   # What every ArmaReforger process on the box (Workbench, guard, other pool jobs, the user's own) still grows
   # into: its kind's peak less the working set it holds now. A second island job also needs both peaks.
-  $growth = 0; $islands = 0
+  $growth = 0; $islands = 0; $cgrowth = 0
   if ($cfg.ram.peaks) {
 ${pr.PS_PROC_ROWS}
     foreach ($lfRow in @(Get-LfArmaRows)) {
@@ -867,15 +911,30 @@ ${pr.PS_PROC_ROWS}
       if ($lfRow.k -eq 'workbench' -and $lfRow.prof -eq 'tool') { $key = 'workbench:small:tool' } elseif ($lfRow.k -eq 'client' -and $w -eq 'small' -and $lfRow.prof -eq 'lowspec') { $key = 'client:small:lowspec' }
       $pk = 0; try { $pk = [int]$cfg.ram.peaks.$key } catch {}
       if (-not $pk) { try { $pk = [int]$cfg.ram.peaks.($lfRow.k + ':' + $w) } catch {} }
+      # A game process past the growth window has loaded (pool-ram GROWTH_WINDOW_S); a Workbench may load a new world.
+      if ($lfRow.k -ne 'workbench' -and $lfRow.age -gt ${pr.GROWTH_WINDOW_S}) { continue }
       if ($pk -gt $lfRow.ws -and $lfRow.priv -lt $pk) { $growth += ($pk - $lfRow.ws) }
+      if ($cm) { $cpk = 0; try { $cpk = [int]$cm.peaks.($lfRow.k) } catch {}; if ($cpk -gt $lfRow.priv) { $cgrowth += ($cpk - $lfRow.priv) } }
     }
   }
   $need = $cfg.ram.reserveMb + $pending + $growth + $cfg.ram.floorMb + [int]$cfg.ram.aheadMb
   if ($cfg.ram.island -and $islands -gt 0) { $need += $cfg.ram.reserveMb }
+  # pool-ram admit(): an ask is capped at what the box can ever free; a job whose own peak is over that runs
+  # alone once no pool job runs there.
+  $cap = [int]($os.TotalVisibleMemorySize / 1024) - $cfg.ram.floorMb
+  # The reported ask is capped; the refusal is not (a capped ask would let a job start under the floor).
+  $show = $need
+  if ($cap -gt 0 -and $need -gt $cap) { $show = $cap; if ($running -eq 0 -and [int]$cfg.ram.aheadMb -eq 0) { $need = 0 } }
   # Only a lane that is free (or stale) makes RAM the reason; all lanes taken is plain busy.
   $anyFree = $false
   foreach ($s in $slots) { $h = $null; try { $h = [IO.File]::ReadAllText((Join-Path $ld ($s.lock + '.lock'))) | ConvertFrom-Json } catch {}; if (-not $h -or -not (Test-Alive $h.pid)) { $anyFree = $true } }
-  if ($anyFree -and $free -lt $need) { Write-Host "lf-pool: ram $free $need $running"; exit 0 }
+  if ($anyFree -and $free -lt $need) { Write-Host "lf-pool: ram $free $show $running"; exit 0 }
+  # Commit headroom (tools/lib/pool-commit.mjs): committed memory against the commit limit, with its own floor.
+  if ($anyFree -and $cm) {
+    $chead = [int](($os.FreeVirtualMemory) / 1024)
+    $cneed = [int]$cm.reserveMb + $cpending + $cgrowth + [int]$cm.floorMb
+    if ($chead -lt $cneed) { Write-Host "lf-pool: commit-short $chead $cneed $running"; exit 0 }
+  }
   if ($anyFree -and $cfg.ram.thermal) {
     $thermDir = $cfg.ram.thermal.dir
 ${PS_THERMAL}
@@ -1168,6 +1227,7 @@ function spawnHolder(root, m, cfg, { onLost, onAcquired } = {}) {
       else if (t === "lf-pool: busy") done({ busy });
       else if ((mm = /^lf-pool: hot ([\d.]+)$/.exec(t))) done({ hot: Number(mm[1]) });
       else if ((mm = /^lf-pool: ram (\d+) (\d+) (\d+)$/.exec(t))) done({ ram: { freeMb: Number(mm[1]), needMb: Number(mm[2]), running: Number(mm[3]) } });
+      else if ((mm = /^lf-pool: commit-short (-?\d+) (\d+) (\d+)$/.exec(t))) done({ ram: { freeMb: Number(mm[1]), needMb: Number(mm[2]), running: Number(mm[3]), commit: true } });
       else if ((mm = /^lf-pool: error (.*)$/.exec(t))) done({ error: `${m.name}: ${mm[1]}` });
       else if (/^lf-pool: (reclaiming|stopping)/.test(t)) console.log(`pool: ${m.name}: ${t.slice(9)}`);
       else if (t === "lf-pool: ready") {
@@ -1297,6 +1357,14 @@ function holderReserveMb(root, settings, purpose, world, peaks = pr.readPeaks(wt
   return pr.jobReserveMb(settings, peaks, { kind: "test", world });
 }
 
+// The commit gate's part of the holder config: floor, the job's commit peak, the pool's own jobs' peaks per kind.
+function holderCommitConfig(root, m, settings, purpose) {
+  const peaks = machinePeaks(root, m);
+  const t = pc.commitPeakTable(peaks);
+  const reserveMb = laneKind(purpose) === "session" ? pc.jobCommitMb(peaks, { kind: "session", clients: 1 }) : pc.jobCommitMb(peaks, { kind: "test" });
+  return { floorMb: settings.minFreeCommitMb ?? q.DEFAULTS.minFreeCommitMb, reserveMb, serverMb: t.server, clientMb: t.client, testMb: t.test, peaks: t };
+}
+
 // The peaks a job on machine m is admitted by: this PC's hub, with m's own measured keys over them (its
 // remoteState read carries its hub's pool-peaks.json; the cached read, so this costs no ssh).
 export function machinePeaks(root, m, state = m?.via === "local" ? null : stateCache.get(m?.name)?.state) {
@@ -1334,7 +1402,7 @@ export function holderConfig(root, m, snap, { slots, purpose = "test", suffix = 
     candidates: [...new Set([snap.sha, snap.head, last, base].filter(Boolean))],
     slots: q.rotateSlots(slotList, freeLocks, position),
     dir: remoteRunDir(m, slug, 1, suffix),
-    ram: { ...(m.thermalLog ? { thermal: { dir: m.thermalLog, holdC: m.thermalHoldC } } : {}), locks: q.allLaneLocks(m), floorMb: settings.minFreeMb, reserveMb: holderReserveMb(root, settings, purpose, world, machinePeaks(root, m)), island: laneKind(purpose) === "session" && pr.worldClass(world) === pr.ISLAND, peaks: pr.peakTable(machinePeaks(root, m)), serverMb: settings.sessionReserveServerMb, clientMb: settings.sessionReserveClientMb, testMb: settings.testReserveMb, testBootS: settings.testBootS, aheadMb: Math.max(0, Math.round(Number(aheadMb) || 0)) },
+    ram: { ...(m.thermalLog ? { thermal: { dir: m.thermalLog, holdC: m.thermalHoldC } } : {}), locks: q.allLaneLocks(m), floorMb: settings.minFreeMb, reserveMb: holderReserveMb(root, settings, purpose, world, machinePeaks(root, m)), island: laneKind(purpose) === "session" && pr.worldClass(world) === pr.ISLAND, peaks: pr.peakTable(machinePeaks(root, m)), serverMb: settings.sessionReserveServerMb, clientMb: settings.sessionReserveClientMb, testMb: settings.testReserveMb, testBootS: settings.testBootS, aheadMb: Math.max(0, Math.round(Number(aheadMb) || 0)), commit: holderCommitConfig(root, m, settings, purpose) },
   };
 }
 
@@ -1528,6 +1596,8 @@ export function reapIdleSessions(root, locals, tickets, settings = poolSettings(
         if (w.fresh) console.log(`pool: the session of ${info.slug ?? "another worktree"} is past its ${capMin} min cap with ${waiters.length} waiting; warned, it closes in ${settings.sessionGraceMin} min`);
       }
       if (hv.phase !== "close") continue;
+      // A proof or restart is running (its heartbeat is fresh): let it finish rather than close the session under it.
+      if (q.busyDefersClose({ busyUntilMs: Date.parse(lease.busyUntil), now, heldMs: hv.heldMs, capMin, graceMin: settings.sessionGraceMin, extraMin: settings.sessionBusyExtraMin })) continue;
       reason = `held ${Math.round(hv.heldMs / 60000)} min (cap ${capMin}) with ${waiters.length} session request(s) waiting, warned ${settings.sessionGraceMin} min ago`;
       kind = "hold-cap";
     }
@@ -1586,7 +1656,7 @@ export function reapRemoteIdleSessions(root, m, settings = poolSettings(root), o
   const rows = (opts.read ?? readRemoteSessions)(m) ?? [];
   const out = [];
   for (const r of rows) {
-    const t = [r.lease?.lastCommandAt, r.readyAt, r.startedAt, r.lock?.at].map((x) => Date.parse(x)).filter(Number.isFinite);
+    const t = [r.lease?.lastCommandAt, r.lease?.busyUntil, r.readyAt, r.startedAt, r.lock?.at].map((x) => Date.parse(x)).filter(Number.isFinite);
     for (const ms of r.mtimes ?? []) if (Number.isFinite(Number(ms))) t.push(Number(ms));
     const lastActiveAt = t.length ? Math.max(...t) : NaN;
     const idleMin = opts.waiting ? settings.sessionIdleMin : settings.sessionIdleMaxMin;
@@ -1785,7 +1855,8 @@ function acquireSessionLane(root, { waitMs = 0, meta = {}, priority, callerPids 
   // stuck: "ram" | "lane" once a try failed for that reason (others may then backfill); needMb: free RAM it needs.
   let stuck = "";
   let needMb;
-  const body = () => ({ pid: process.pid, at: new Date(since).toISOString(), slug, purpose: "session", root, pinned: true, lane: "session", priority: prio, waitingOn, machines: [m.name], clients: meta.clients ?? 1, profile: meta.profile ?? "full", ...(stuck ? { stuck } : {}), ...(needMb ? { needMb } : {}) });
+  let neverFits = false;
+  const body = () => ({ pid: process.pid, at: new Date(since).toISOString(), slug, purpose: "session", root, pinned: true, lane: "session", priority: prio, waitingOn, machines: [m.name], clients: meta.clients ?? 1, profile: meta.profile ?? "full", ...(stuck ? { stuck } : {}), ...(needMb ? { needMb } : {}), ...(stuck === "ram" && neverFits ? { neverFits: true } : {}) });
   const ticket = writeTicket(root, body(), since);
   collapseRetries(root, ticket, slug);
   let lastReap = 0;
@@ -1835,10 +1906,12 @@ function acquireSessionLane(root, { waitMs = 0, meta = {}, priority, callerPids 
       }
       const want = blocked.ram ? [...laneList.map((l) => l.lock), "ram"] : laneList.map((l) => l.lock);
       const wantStuck = blockers.length >= laneList.length ? "" : blocked.ram ? "ram" : "lane";
-      if (want.join() !== waitingOn.join() || wantStuck !== stuck) {
+      const needMoved = Number.isFinite(blocked.needMb) !== Number.isFinite(needMb) || (Number.isFinite(blocked.needMb) && Math.abs(blocked.needMb - needMb) >= 512);
+      if (want.join() !== waitingOn.join() || wantStuck !== stuck || needMoved || !!blocked.neverFits !== neverFits) {
         waitingOn = want;
         stuck = wantStuck;
         needMb = blocked.needMb;
+        neverFits = !!blocked.neverFits;
         rewriteTicket(root, ticket, body());
       }
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, pollMs());
@@ -1859,8 +1932,22 @@ function acquireSessionLane(root, { waitMs = 0, meta = {}, priority, callerPids 
 // `session up` takes it; a lost race there exits LANE_BUSY_CODE and the caller asks again.
 export const LANE_BUSY_CODE = 75;
 
+// maxClients (heat) caps what the router sends to a POOL machine over ssh. The machine this process runs on is never
+// excluded by it: `session up` without --wait starts any client count here (cmdSessionUp checks no cap), so a
+// --wait that drops it left no candidate at all on the laptop, where the laptop is the local machine, and the router
+// answered "no session lane freed within 90 min" after one second (2026-11-27, `up --clients 4 --wait`).
 export function sessionMachineCandidates(root, clients) {
-  return loadMachines(root).filter((m) => m.caps.includes("server") && (clients <= 0 || (m.caps.includes("clients") && !(m.maxClients && clients > m.maxClients))));
+  return loadMachines(root).filter((m) => m.caps.includes("server") && (clients <= 0 || (m.caps.includes("clients") && (m.via === "local" || !(m.maxClients && clients > m.maxClients)))));
+}
+
+// The refusal for a --wait request no machine in the pool can ever run (a client count over every maxClients, or no
+// machine with the clients cap): said at once, not after a pretend 90 minute wait.
+export function noSessionMachineError(root, clients) {
+  const names = loadMachines(root).map((m) => `${m.name}${m.maxClients ? ` (max ${m.maxClients} client(s))` : ""}${m.caps.includes("clients") ? "" : " (no clients cap)"}`);
+  const e = new Error(`no machine in the pool can run a session with ${clients} client(s): ${names.join(", ") || "none configured"}; ask for fewer clients or use --machine <name>`);
+  e.poolHeld = true;
+  e.refusal = true;
+  return e;
 }
 
 // Free session lane on a remote machine (locks only): false when unreachable.
@@ -1882,9 +1969,10 @@ function localLockInfos(root, m) {
 // The blocking context of one machine for q.blocks: its free RAM and what the pool's jobs hold there.
 export function machineCtx(root, m, settings, remote = null) {
   const starveMs = settings.starveMin * 60000;
-  if (m.via === "local") return { starveMs, freeMb: Math.round(freemem() / 1048576), heldMb: heldMbOf(settings, localLockInfos(root, m)) };
-  if (!remote) return { starveMs };
-  return { starveMs, freeMb: remote.freeMb ?? undefined, heldMb: heldMbOf(settings, Object.values(remote.locks ?? {}).filter((i) => i?.alive)) };
+  const sessionStarveMs = (settings.sessionStarveMin ?? q.DEFAULTS.sessionStarveMin) * 60000;
+  if (m.via === "local") return { starveMs, sessionStarveMs, freeMb: Math.round(freemem() / 1048576), heldMb: heldMbOf(settings, localLockInfos(root, m)), capacityMb: Math.round(totalmem() / 1048576) - settings.minFreeMb };
+  if (!remote) return { starveMs, sessionStarveMs };
+  return { starveMs, sessionStarveMs, freeMb: remote.freeMb ?? undefined, heldMb: heldMbOf(settings, Object.values(remote.locks ?? {}).filter((i) => i?.alive)), ...(Number.isFinite(remote.totalMb) ? { capacityMb: remote.totalMb - settings.minFreeMb } : {}) };
 }
 
 // avoid: names of machines whose own `up` just refused this request (LANE_BUSY); they are not picked again while
@@ -1892,6 +1980,8 @@ export function machineCtx(root, m, settings, remote = null) {
 export async function chooseSessionMachine(root, { clients = 1, profile = "full", waitMs = 0, priority, meta = {}, log = console.log, opts = {}, avoid } = {}) {
   const all = sessionMachineCandidates(root, clients);
   // One machine configured: its own queue (cmdSessionUp) does the waiting.
+  // None can run it: with --wait that is a refusal, never "waited and nothing freed" (null means the wait ran out).
+  if (all.length === 0 && waitMs > 0) throw noSessionMachineError(root, clients);
   if (all.length < 2) return all[0] ?? null;
   const hereBuild = tb.serverBuildId(tb.localServerDir(root));
   const probeOf = opts.probe ?? ((m) => probe(root, m));
@@ -2133,7 +2223,20 @@ export async function acquireSlot(root, opts = {}) {
   const mode = opts.mode ?? "any";
   const started = Date.now();
   // opts.queuedAt (a test seam): the age the ticket carries, to prove promotion without waiting for it.
-  const queuedAt = Number(opts.queuedAt) || started;
+  // A rerun of the same run from the same worktree within QUEUED_KEEP_MS keeps the age of the request it
+  // replaces (an agent's 10-minute tool timeout killed the wait and the rerun went to the back, 2026-11-22).
+  const ageKey = `${purpose}:${slugFor(root)}`;
+  // Only a request whose predecessor is gone inherits: a live sibling (a shard, a second run) keeps its own age.
+  const inherit = () => {
+    try {
+      return liveTickets(root).some((t) => t.slug === slugFor(root) && t.purpose === purpose) ? started : queuedSince(root, ageKey, started);
+    } catch {
+      return started;
+    }
+  };
+  const queuedAt = Number(opts.queuedAt) || (process.env[SLOT_ENV] ? started : inherit());
+  let lastNoted = 0;
+  let lastPosAt = 0;
   if (process.env[SLOT_ENV]) {
     const s = heldSlotFromEnv(root);
     s.waitedMs = 0;
@@ -2226,8 +2329,9 @@ export async function acquireSlot(root, opts = {}) {
   let waitingOn = [];
   let stuck = "";
   let needMb;
+  let neverFits = false;
   let grantedOn = null;
-  const ticketBody = () => ({ pid: process.pid, at: new Date(queuedAt).toISOString(), slug, purpose, root, pinned, lane: kind, priority, waitingOn, machines: machines.map((m) => m.name), ...(opts.world ? { world: opts.world } : {}), ...(stuck ? { stuck } : {}), ...(needMb ? { needMb } : {}), ...(grantedOn ? { granted: grantedOn } : {}) });
+  const ticketBody = () => ({ pid: process.pid, at: new Date(queuedAt).toISOString(), slug, purpose, root, pinned, lane: kind, priority, waitingOn, machines: machines.map((m) => m.name), ...(opts.world ? { world: opts.world } : {}), ...(stuck ? { stuck } : {}), ...(needMb ? { needMb } : {}), ...(stuck === "ram" && neverFits ? { neverFits: true } : {}), ...(grantedOn ? { granted: grantedOn } : {}) });
   const ticket = writeTicket(root, ticketBody(), queuedAt);
   let lastReap = 0;
   const lastTry = new Map();
@@ -2349,7 +2453,7 @@ export async function acquireSlot(root, opts = {}) {
             const mine = tickets.findIndex((t) => t.file === ticket);
             blockers = mine < 0 ? [] : tickets.slice(0, mine).filter((t) => (t.machines ?? []).includes(m.name));
           } else if (me) {
-            const ctx = m.via === "local" ? machineCtx(root, m, poolSettings(root)) : { starveMs: poolSettings(root).starveMin * 60000 };
+            const ctx = m.via === "local" ? machineCtx(root, m, poolSettings(root)) : { starveMs: poolSettings(root).starveMin * 60000, sessionStarveMs: poolSettings(root).sessionStarveMin * 60000 };
             blockers = tickets.filter((t) => t.file !== ticket && q.blocks(t, me, m, nowMs, promoteMs, ctx));
           }
         } catch (e) {
@@ -2422,10 +2526,11 @@ export async function acquireSlot(root, opts = {}) {
         if (r.ram) {
           // A free lane there, but not the RAM: the same wait as this PC's gate.
           const gb = (x) => (x / 1024).toFixed(1);
-          ramBlocked = ramBlocked ?? { ram: `${m.name} has ${gb(r.ram.freeMb)} GB free, needs ${gb(r.ram.needMb)}`, needMb: r.ram.needMb };
+          const what = r.ram.commit ? "commit headroom" : "RAM";
+          ramBlocked = ramBlocked ?? { ram: `${m.name} has ${gb(r.ram.freeMb)} GB ${r.ram.commit ? "commit headroom" : "free"}, needs ${gb(r.ram.needMb)}`, ...(r.ram.commit ? {} : { needMb: r.ram.needMb }) };
           triedRemote = true;
           waits.add(`${m.name}:ram`);
-          note(`ram-${m.name}`, `pool: ${m.name} is short of RAM (${gb(r.ram.freeMb)} GB free, ${gb(r.ram.needMb)} GB needed with ${r.ram.running} server(s) there); waiting`);
+          note(`ram-${m.name}`, `pool: ${m.name} is short of ${what} (${gb(r.ram.freeMb)} GB ${r.ram.commit ? "headroom" : "free"}, ${gb(r.ram.needMb)} GB needed with ${r.ram.running} server(s) there); waiting`);
           continue;
         }
         if (r.busy) triedRemote = true;
@@ -2458,17 +2563,32 @@ export async function acquireSlot(root, opts = {}) {
       }
       const ahead = aheadCounts.length ? Math.min(...aheadCounts) : 0;
       const wantStuck = !triedLocal && !triedRemote ? "" : ramBlocked ? "ram" : "lane";
-      if (waits.size !== waitingOn.length || [...waits].some((w) => !waitingOn.includes(w)) || wantStuck !== stuck) {
+      // The ask moves as jobs start and end: a ticket kept the first one it saw, so `pool status` showed a 41.6 GB
+      // ask long after the gate wanted less. Rewritten when it moves by half a GB or more.
+      const wantNeed = ramBlocked?.needMb;
+      const needMoved = Number.isFinite(wantNeed) !== Number.isFinite(needMb) || (Number.isFinite(wantNeed) && Math.abs(wantNeed - needMb) >= 512);
+      const wantNever = !!ramBlocked?.neverFits;
+      if (waits.size !== waitingOn.length || [...waits].some((w) => !waitingOn.includes(w)) || wantStuck !== stuck || needMoved || wantNever !== neverFits) {
         waitingOn = [...waits];
         stuck = wantStuck;
-        needMb = ramBlocked?.needMb;
+        needMb = wantNeed;
+        neverFits = wantNever;
         rewriteTicket(root, ticket, ticketBody());
+      }
+      if (Date.now() - lastNoted > 30000) {
+        lastNoted = Date.now();
+        noteQueued(root, ageKey, queuedAt);
       }
       if (!announced) {
         announced = true;
-        console.log(`pool: ${kind} slots busy; queued as ${priority} (${ahead} ahead), it starts by itself when one frees`);
+        lastPosAt = Date.now();
+        console.log(`pool: ${kind} slots busy; queued as ${priority} (${ahead} ahead), it starts by itself when one frees${queuedAt < started ? `; kept the place of the earlier request (queued ${Math.round((started - queuedAt) / 60000)} min ago)` : ""}`);
+      } else if (Date.now() - lastPosAt > 60000) {
+        // One line a minute: an agent reading the output sees a busy pool, not a hang.
+        lastPosAt = Date.now();
+        console.log(`pool: still queued (${ahead} ahead${stuck === "ram" && ramBlocked?.ram ? `; ${ramBlocked.ram}` : ""}), waited ${Math.round((Date.now() - queuedAt) / 60000)} min; the pool is busy, not broken. A rerun of the same command within 15 min keeps this place`);
       }
-      if (Date.now() - started > waitMs) throw new Error(`pool: no slot within ${Math.round(waitMs / 60000)} min`);
+      if (Date.now() - started > waitMs) throw new Error(`pool: no slot within ${Math.round(waitMs / 60000)} min (${ahead} ahead): the pool is busy, not an environment failure; rerun the same command within 15 min and it keeps its place in the queue`);
       await sleep(pollMs());
     }
   } finally {
@@ -2478,6 +2598,7 @@ export async function acquireSlot(root, opts = {}) {
   // waited = time in the queue; the ssh connect and run-folder prep of the
   // winning attempt count as setup, not waiting.
   function finish(s, attemptAt = Date.now()) {
+    if (lastNoted) forgetQueued(root, ageKey);
     s.waitedMs = attemptAt - started;
     s.setupMs = Date.now() - attemptAt;
     s.startedAt = attemptAt;
@@ -2562,6 +2683,7 @@ export function remoteState(m) {
     `try { $dr = Get-PSDrive -Name ((Split-Path -Qualifier ${tb.psQuote(m.root)}).TrimEnd(':')) -ErrorAction Stop; Write-Host ('lf-pool: disk ' + ([math]::Round($dr.Free / 1GB, 1)).ToString([Globalization.CultureInfo]::InvariantCulture)) } catch {}`,
     "$os = Get-CimInstance Win32_OperatingSystem; Write-Host \"lf-pool: ram $([int]($os.FreePhysicalMemory / 1024)) $([int]($os.TotalVisibleMemorySize / 1024))\"",
     pr.PS_PROC_SCAN,
+    pc.PS_COMMIT_READ,
     // The box's own measured peaks (its look, rdb and holder jobs record there), one JSON line.
     `$pf = Join-Path ${tb.psQuote(m.root)} 'tmp\\wt\\pool-peaks.json'; if (Test-Path -LiteralPath $pf) { Write-Host ('lf-pool: peaks ' + ([IO.File]::ReadAllText($pf)).Trim()) }`,
     pv.PS_VRAM_READ,
@@ -2603,7 +2725,7 @@ export function parseRemoteState(text) {
   // The ArmaReforger processes there (Workbench, servers, clients: the pool's or not); null when the box
   // answered without the scan lines (an older holder), so its gate falls back to lock-based pending.
   const procs = freeMb !== null ? pr.parseScan(text) : null;
-  return { locks, freeMb, totalMb, vramFreeMb: pv.parseVramLine(text), vramTotalMb: pv.parseVramTotalLine(text), thermalC, diskGb, procs, peaks, gpuProbe: parseProbe(text), heartbeat: (/^lf-gpu-hb: (.*)$/m.exec(String(text)) ?? [])[1] ?? null };
+  return { locks, freeMb, totalMb, commit: pc.parseCommit(text), vramFreeMb: pv.parseVramLine(text), vramTotalMb: pv.parseVramTotalLine(text), thermalC, diskGb, procs, peaks, gpuProbe: parseProbe(text), heartbeat: (/^lf-gpu-hb: (.*)$/m.exec(String(text)) ?? [])[1] ?? null };
 }
 
 function remoteLocks(m) {
@@ -2640,19 +2762,20 @@ export function orderMachines(root, machines, settings, opts = {}) {
 // The rows of q.rankMachines for these machines ({ name, room, headroomMb, score }, best first).
 // vramReserveMb (#2634): what a client session takes on the GPU; with it a machine whose free VRAM cannot
 // hold the clients ranks as no room (q.rankMachines). localVramMb is a test seam for this PC's free VRAM.
-export function rankedMachines(root, machines, settings, { reserveMb = 0, vramReserveMb = 0, stateOf = () => null, localFreeMb, localVramMb } = {}) {
+export function rankedMachines(root, machines, settings, { reserveMb = 0, vramReserveMb = 0, stateOf = () => null, localFreeMb, localVramMb, localCommit, commitReserveMb = 0 } = {}) {
   const views = machines.map((m) => {
     if (m.via === "local") {
       // A scan counts what every running process still grows into (a Workbench loading included).
       const procs = localFreeMb !== undefined || ramSeamMb() ? null : localScan();
       const pendingMb = procs ? pr.unrealisedMb(procs, pr.readPeaks(wt.hubDirOf(root))) : otherSessionLanes(root, m, null).reduce((n, s) => n + s.pendingMb, 0);
-      return { name: m.name, freeMb: localFreeMb ?? Math.round(freemem() / 1048576), pendingMb, multiplier: m.budgetMultiplier, ...vramView(m, vramReserveMb, localVramFreeMb(localVramMb, vramReserveMb), localLockInfos(root, m), settings) };
+      const lc = localCommit !== undefined ? localCommit : localFreeMb !== undefined ? null : pc.readLocalCommit();
+      return { name: m.name, freeMb: localFreeMb ?? Math.round(freemem() / 1048576), pendingMb, ...(lc ? { commitFreeMb: lc.limitMb - lc.usedMb } : {}), multiplier: m.budgetMultiplier, ...vramView(m, vramReserveMb, localVramFreeMb(localVramMb, vramReserveMb), localLockInfos(root, m), settings) };
     }
     const st = stateOf(m);
     const pendingMb = st ? (st.procs ? pr.unrealisedMb(st.procs, pr.mergePeaks(pr.readPeaks(wt.hubDirOf(root)), st.peaks)) : remotePendingMb(settings, Object.values(st.locks ?? {}).filter((i) => i?.alive))) : 0;
-    return { name: m.name, freeMb: st?.freeMb ?? null, pendingMb, multiplier: m.budgetMultiplier, ...vramView(m, vramReserveMb, st?.vramFreeMb ?? null, Object.values(st?.locks ?? {}).filter((i) => i?.alive), settings) };
+    return { name: m.name, freeMb: st?.freeMb ?? null, pendingMb, ...(st?.commit ? { commitFreeMb: st.commit.limitMb - st.commit.usedMb } : {}), multiplier: m.budgetMultiplier, ...vramView(m, vramReserveMb, st?.vramFreeMb ?? null, Object.values(st?.locks ?? {}).filter((i) => i?.alive), settings) };
   });
-  return q.rankMachines(views, { minFreeMb: settings.minFreeMb, reserveMb, roomyMb: settings.roomyMb, vramReserveMb, minFreeVramMb: settings.minFreeVramMb });
+  return q.rankMachines(views, { minFreeMb: settings.minFreeMb, reserveMb, roomyMb: settings.roomyMb, vramReserveMb, minFreeVramMb: settings.minFreeVramMb, commitReserveMb, minFreeCommitMb: settings.minFreeCommitMb });
 }
 
 // This PC's free VRAM (MB) for a job that takes some (reserveMb > 0), else null without running nvidia-smi.
@@ -2726,7 +2849,7 @@ export function remoteAdmission(m, st, settings, { kind = "session", clients = 1
   const spec = { kind, clients, profile, world: pr.worldClass(world) };
   const reserveMb = pr.jobReserveMb(settings, peaks, spec);
   const pendingMb = procs ? pr.lockGapMb(live, settings, peaks, now) : remotePendingMb(settings, live, now);
-  return pr.admit({
+  const ram = pr.admit({
     freeMb: st.freeMb,
     minFreeMb: settings.minFreeMb,
     reserveMb,
@@ -2736,6 +2859,17 @@ export function remoteAdmission(m, st, settings, { kind = "session", clients = 1
     islandRunning: procs ? pr.islandCount(procs) : 0,
     what: kind === "session" ? "the session" : "the test",
   });
+  if (!ram.ok || !st.commit) return ram;
+  const cv = pc.commitAdmit({
+    usedMb: st.commit.usedMb,
+    limitMb: st.commit.limitMb,
+    floorMb: settings.minFreeCommitMb,
+    reserveMb: pc.jobCommitMb(peaks, spec),
+    pendingMb: procs ? pc.lockGapCommitMb(live, peaks, now) : 0,
+    growthMb: procs ? pc.unrealisedCommitMb(procs, peaks) : 0,
+    what: kind === "session" ? "the session" : "the test",
+  });
+  return cv.ok ? ram : { ok: false, needMb: ram.needMb, commit: true, reason: cv.reason };
 }
 
 // Whether a session (clients, profile) may start on a remote right now: a free session lane and
@@ -2760,9 +2894,11 @@ function mins(ms) {
   return m < 1 ? `${Math.max(0, Math.round(ms / 1000))}s` : m < 10 ? `${m.toFixed(1)}m` : `${Math.round(m)}m`;
 }
 
-function ramText(root) {
+function ramText(root, commit = pc.readLocalCommit()) {
   const free = freemem() / 1073741824;
-  return `RAM ${free.toFixed(1)}/${(totalmem() / 1073741824).toFixed(1)} GB free (floor ${(poolSettings(root).minFreeMb / 1024).toFixed(1)})`;
+  const settings = poolSettings(root);
+  const ct = commit ? `  ${pc.commitText(commit.usedMb, commit.limitMb, settings.minFreeCommitMb)}` : "";
+  return `RAM ${free.toFixed(1)}/${(totalmem() / 1073741824).toFixed(1)} GB free (floor ${(settings.minFreeMb / 1024).toFixed(1)})${ct}`;
 }
 
 // The hold cap of the session holding the lane, for pool status.
@@ -2861,6 +2997,11 @@ export function cmdPoolStatus(root, verbose = process.env.LF_OUTPUT === "full") 
   } catch (e) {
     console.log(`WARN  pool: idle-session check failed (${String(e?.message ?? e).split("\n")[0]})`);
   }
+  // This PC's Steam apps out of step (client updated, server not): every `session up` here would fail (tools/lib/game-update.mjs).
+  try {
+    const gu = gameUpdate.check(root);
+    if (gu.line) console.log(gu.line);
+  } catch {}
   // Per machine: reachable, its lane locks (alive or stale), its live free RAM.
   const seen = new Map();
   for (const m of machines) {
@@ -2871,7 +3012,7 @@ export function cmdPoolStatus(root, verbose = process.env.LF_OUTPUT === "full") 
     for (const n of m.laneNotes ?? []) console.log(`WARN  ${m.name}: ${n}`);
     const st = h.reachable && m.via !== "local" ? remoteState(m) : null;
     const heat = st && Number.isFinite(st.thermalC) ? `  ${st.thermalC} °C (holds new jobs at ${m.thermalHoldC})` : m.thermalLog && st ? "  temperature unknown (thermal log stale)" : "";
-    const ram = m.via === "local" ? ramText(root) : st && Number.isFinite(st.freeMb) ? `RAM ${(st.freeMb / 1024).toFixed(1)}/${(st.totalMb / 1024).toFixed(1)} GB free (floor ${(settings.minFreeMb / 1024).toFixed(1)})${heat}` : "";
+    const ram = m.via === "local" ? ramText(root) : st && Number.isFinite(st.freeMb) ? `RAM ${(st.freeMb / 1024).toFixed(1)}/${(st.totalMb / 1024).toFixed(1)} GB free (floor ${(settings.minFreeMb / 1024).toFixed(1)})${st.commit ? `  ${pc.commitText(st.commit.usedMb, st.commit.limitMb, settings.minFreeCommitMb)}` : ""}${heat}` : "";
     // GPU memory (#2634): free and used VRAM; nothing when nvidia-smi is missing or does not answer.
     const vram = m.via === "local" ? pv.vramUsageText(pv.readVramFreeMb(), pv.readVramTotalMb()) : st ? pv.vramUsageText(st.vramFreeMb, st.vramTotalMb) : "";
     const head = `${m.name}  ${where}  ${healthWord(h, now)}  ${build}  ${ram ? `${ram}${vram}  ` : vram ? `${vram.trim()}  ` : ""}${lanes}`.replace(/ {2,}$/, "");
@@ -2911,7 +3052,9 @@ export function cmdPoolStatus(root, verbose = process.env.LF_OUTPUT === "full") 
     console.log(`  desktop: ${desk}`);
     for (const r of shown) console.log(r);
     const freeMb = m.via === "local" ? Math.round(freemem() / 1048576) : st?.freeMb;
-    seen.set(m.name, { m, infos, capMin, freeMb });
+    const commit = m.via === "local" ? pc.readLocalCommit() : st?.commit;
+    const totalMb = m.via === "local" ? Math.round(totalmem() / 1048576) : st?.totalMb;
+    seen.set(m.name, { m, infos, capMin, freeMb, capacityMb: Number.isFinite(totalMb) ? totalMb - settings.minFreeMb : undefined, commitText: commit ? pc.commitText(commit.usedMb, commit.limitMb) : "" });
   }
   const diskGb = gc.freeDiskGb(sessionBase());
   console.log(statusLine(root)); // the Workbench limit of this PC (tools/lib/wb-lock.mjs)
@@ -2924,6 +3067,13 @@ export function cmdPoolStatus(root, verbose = process.env.LF_OUTPUT === "full") 
   const perLane = new Map();
   const dupFiles = q.duplicateSessionTickets(tickets);
   const freeMbOf = (name) => seen.get(name)?.freeMb;
+  const commitOf = (name) => seen.get(name)?.commitText;
+  const capacityMbOf = (name) => seen.get(name)?.capacityMb;
+  const heldOf = (name) => {
+    const s = seen.get(name);
+    if (!s) return undefined;
+    return heldMbOf(settings, Object.values(s.infos ?? {}).filter((i) => i && i.alive !== false && (s.m.via !== "local" || pidAlive(i.pid))));
+  };
   for (const t of ordered) {
     const lane = t.lane ?? "session";
     if (!verbose && (perLane.get(lane) ?? 0) >= 4) {
@@ -2935,7 +3085,7 @@ export function cmdPoolStatus(root, verbose = process.env.LF_OUTPUT === "full") 
     const base = q.normalizePriority(t.priority) ?? "normal";
     const eff = q.PRIORITIES[q.effectiveRank(t, now, promoteMs)];
     const prio = eff === base ? base : `${base}>${eff}`;
-    const why = q.waitReason(t, pos - 1, { now, starveMs, freeMbOf, otherMachines: machines.map((x) => x.name) });
+    const why = q.waitReason(t, pos - 1, { now, starveMs, freeMbOf, commitOf, otherMachines: machines.map((x) => x.name) });
     // Estimated start: the (ahead+1)-th projected lane release on the machines it can use. A RAM wait
     // ends when a session on those machines lets go (a test frees little and is gone in seconds).
     const releases = [];
@@ -2950,6 +3100,9 @@ export function cmdPoolStatus(root, verbose = process.env.LF_OUTPUT === "full") 
     const etaText = eta === null ? "  est. start unknown (no machine of it answers)" : eta <= now + 30000 ? "  est. start now" : `  est. start ~${clock(eta)} (in ${mins(eta - now)})`;
     console.log(`  ${lane} #${pos}  ${prio.padEnd(11)} ${String(t.slug ?? "?").padEnd(20).slice(0, 24)} ${String(t.purpose ?? "").padEnd(11)} waited ${mins(now - Date.parse(t.at)).padStart(4)}  on ${(t.machines ?? []).join("|")}${t.clients ? ` (${t.clients}-client ${t.profile ?? "full"})` : ""}${t.pinned ? " (pinned)" : ""}`);
     console.log(`        waits: ${why || (t.waitingOn ?? []).join(",") || "its turn"};${etaText}${dupFiles.has(t.file) ? "  DUPLICATE (same worktree already queued)" : ""}`);
+    const stuckWhy = q.stuckReason(t, { capacityMbOf, freeMbOf, heldMbOf: heldOf });
+    if (stuckWhy) console.log(`        STUCK: ${stuckWhy}`);
+    else if (now - Date.parse(t.at) > settings.waitWarnMin * 60000) console.log(`        WAITING LONG: over ${settings.waitWarnMin} min${t.stuck === "ram" ? " on RAM" : ""}`);
   }
   try {
     const all = runs.filter(isTestRun);
@@ -2978,10 +3131,6 @@ ${q.formatRunsByPurpose(kinds)}`);
     console.log(`  ${localTime(r.at)}  ${String(r.machine).padEnd(11)} ${String(r.slug).padEnd(20)} ${String(r.purpose).padEnd(19)} wait ${String(r.waitS).padStart(6)} s  ran ${String(r.durS).padStart(6)} s  ${r.result}${r.passed !== undefined ? ` ${r.passed}/${r.total}` : ""}`);
   }
   printSessions(runs.filter(isSession), 8);
-  // The ship queue wt ship feeds (tools/ship-queue.mjs): what gates now, what waits and why, the last few done.
-  const sq = shipQueue.readQueue(wt.hubDirOf(root));
-  if (sq.entries.length) for (const l of shipQueue.statusLines(sq, { waits: shipQueue.pickRunnable(sq.entries, { slots: 99, lightSlots: 99 }).wait.filter((w) => !/gate slot/.test(w.why)) })) console.log(l);
-  else console.log("ship queue: empty (tools\cli ship-queue status)");
   return 0;
 }
 

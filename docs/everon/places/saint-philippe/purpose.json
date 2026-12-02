@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "place": "saint-philippe",
- "generated": "2026-11-18",
+ "generated": "2026-12-02",
  "note": "Building purpose allocation (C:/LF/lead/town-allocation-saint-philippe.md). Every enterable building of the three Saint-Philippe surveys, once; scenery with no door is left out. A row with partOf is carried by its parent building's marker (a side shed or workshop of a fitted slot).",
  "tiers": {
   "T1": {
@@ -44,6 +44,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b01",
+   "homeName": "Café Lane Farmhouse",
    "status": "planned",
    "card": "H1",
    "issue": 3211
@@ -88,8 +89,8 @@
    "doors": 13,
    "purpose": "b",
    "use": "bakery (boulangerie)",
-   "status": "planned",
-   "card": "S7",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3227
   },
   {
@@ -103,7 +104,7 @@
    "doors": 18,
    "purpose": "d",
    "use": "church (Saint-Philippe), open",
-   "status": "planned",
+   "status": "exists",
    "card": "D1",
    "issue": 3238
   },
@@ -136,6 +137,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.sp-b10",
+   "homeName": "Store Row Family House",
    "status": "planned",
    "card": "H1",
    "issue": 3211
@@ -165,8 +167,8 @@
    "doors": 1,
    "purpose": "b",
    "use": "newsagent / tabac kiosk (tourist map, papers)",
-   "status": "planned",
-   "card": "S4",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3222
   },
   {
@@ -193,7 +195,7 @@
    "z": 10670.6,
    "doors": 11,
    "purpose": "c",
-   "use": "café owner's home (Odile Marchand); shared House place today",
+   "use": "café owner's home (Odilon Marchand); shared House place today",
    "status": "exists",
    "card": "EXISTS"
   },
@@ -211,6 +213,7 @@
    "tier": "T4",
    "price": 15000,
    "houseId": "saint-philippe.home.sp-b16",
+   "homeName": "Station Row Town House",
    "status": "planned",
    "card": "H1",
    "issue": 3211
@@ -244,6 +247,7 @@
    "tier": "T4",
    "price": 15000,
    "houseId": "saint-philippe.home.sp-b18",
+   "homeName": "Market Square Town House",
    "status": "planned",
    "card": "H1",
    "issue": 3211
@@ -274,8 +278,8 @@
    "doors": 13,
    "purpose": "b",
    "use": "butcher (boucherie-charcuterie)",
-   "status": "planned",
-   "card": "S8",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3228
   },
   {
@@ -301,11 +305,10 @@
    "x": 4501.3,
    "z": 10648.5,
    "doors": 4,
-   "purpose": "e",
-   "use": "farm barn: Propriété privée",
-   "status": "planned",
-   "card": "L0",
-   "issue": 3204
+   "purpose": "b",
+   "use": "furniture store (Meubles): all house furniture, stock furniture; the cleared farm barn (#3891)",
+   "status": "flight",
+   "card": "FLIGHT"
   },
   {
    "id": "sp:b24",
@@ -333,8 +336,8 @@
    "doors": 4,
    "purpose": "b",
    "use": "seed & feed (farm supply)",
-   "status": "planned",
-   "card": "S5",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3223
   },
   {
@@ -434,10 +437,10 @@
    "x": 4544.2,
    "z": 10663.2,
    "doors": 1,
-   "purpose": "b",
-   "use": "fence yard side workshop (part of b33)",
-   "status": "flight",
-   "card": "FLIGHT"
+   "purpose": "e",
+   "use": "fence yard side workshop: Propriété privée",
+   "status": "planned",
+   "card": "L0"
   },
   {
    "id": "sp:b37",
@@ -496,6 +499,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b40",
+   "homeName": "Fire Station Road Farmhouse",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -541,8 +545,8 @@
    "doors": 15,
    "purpose": "b",
    "use": "barber (coiffeur)",
-   "status": "planned",
-   "card": "B1",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3236
   },
   {
@@ -559,6 +563,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b44",
+   "homeName": "Bank Road Farmhouse",
    "status": "planned",
    "card": "H4",
    "issue": 3214
@@ -606,6 +611,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.sp-b47",
+   "homeName": "Hostel Lane Family House",
    "status": "planned",
    "card": "H3",
    "issue": 3213
@@ -635,8 +641,8 @@
    "doors": 1,
    "purpose": "b",
    "use": "org registry (organisation office, war board)",
-   "status": "planned",
-   "card": "X33",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3410
   },
   {
@@ -693,11 +699,11 @@
    "x": 4397.5,
    "z": 10767.8,
    "doors": 13,
-   "purpose": "b",
-   "use": "furniture store (Meubles): all house furniture, stock furniture",
+   "purpose": "e",
+   "use": "town house: Propriété privée (the old furniture hall; the furniture store moved to the barn b23, #3891)",
    "status": "planned",
-   "card": "S9",
-   "issue": 3256
+   "card": "L0",
+   "issue": 3204
   },
   {
    "id": "sp:b56",
@@ -740,8 +746,8 @@
    "doors": 4,
    "purpose": "b",
    "use": "hardware store (quincaillerie et matériaux): tools, build materials, flashlight, radio, miner's supply counter",
-   "status": "planned",
-   "card": "S2",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3220
   },
   {
@@ -758,6 +764,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b60",
+   "homeName": "Garage Row Farmhouse",
    "status": "planned",
    "card": "H5",
    "issue": 3215
@@ -776,6 +783,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b63",
+   "homeName": "Gunsmith Lane Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -806,8 +814,8 @@
    "doors": 9,
    "purpose": "b",
    "use": "supermarket (food and drink)",
-   "status": "planned",
-   "card": "S1",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3219
   },
   {
@@ -824,6 +832,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b68",
+   "homeName": "Barn Road Farmhouse",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -857,6 +866,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b72",
+   "homeName": "Schoolyard Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -871,9 +881,9 @@
    "z": 10609,
    "doors": 4,
    "purpose": "e",
-   "use": "farm barn: Propriété privée",
-   "status": "planned",
-   "card": "L0",
+   "use": "farm (plots, seed crates)",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3204
   },
   {
@@ -890,6 +900,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b74",
+   "homeName": "Cow Lane Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -908,6 +919,7 @@
    "tier": "T6",
    "price": 30000,
    "houseId": "saint-philippe.home.sp-b75",
+   "homeName": "Marché Hill Villa",
    "status": "planned",
    "card": "H4",
    "issue": 3214
@@ -984,6 +996,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b81",
+   "homeName": "School Lane Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -1002,6 +1015,7 @@
    "tier": "T1",
    "price": 4000,
    "houseId": "saint-philippe.home.sp-b83",
+   "homeName": "Old Hall Lane Cottage",
    "status": "planned",
    "card": "H4",
    "issue": 3214
@@ -1050,6 +1064,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b87",
+   "homeName": "Pharmacy Lane Village House",
    "status": "planned",
    "card": "H3",
    "issue": 3213
@@ -1065,8 +1080,8 @@
    "doors": 14,
    "purpose": "b",
    "use": "pharmacy (drugstore)",
-   "status": "planned",
-   "card": "S3",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3221
   },
   {
@@ -1098,6 +1113,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b92",
+   "homeName": "Hillside Barn Farmhouse",
    "status": "planned",
    "card": "H5",
    "issue": 3215
@@ -1155,10 +1171,10 @@
    "x": 4615.5,
    "z": 10669.4,
    "doors": 1,
-   "purpose": "b",
-   "use": "fuel station kiosk (part of b107)",
-   "status": "flight",
-   "card": "FLIGHT"
+   "purpose": "e",
+   "use": "fuel station kiosk: Propriété privée",
+   "status": "planned",
+   "card": "L0"
   },
   {
    "id": "sp:b100",
@@ -1170,9 +1186,9 @@
    "z": 10779.5,
    "doors": 4,
    "purpose": "e",
-   "use": "farm barn: Propriété privée",
-   "status": "planned",
-   "card": "L0",
+   "use": "orchard (apple trees, fruit crates)",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3204
   },
   {
@@ -1189,6 +1205,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b101",
+   "homeName": "Old Barn Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -1252,6 +1269,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b106",
+   "homeName": "Chapel Road Village House",
    "status": "planned",
    "card": "H4",
    "issue": 3214
@@ -1284,6 +1302,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b108",
+   "homeName": "Schoolhouse Hill Village House",
    "status": "planned",
    "card": "H3",
    "issue": 3213
@@ -1317,6 +1336,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.sp-b110",
+   "homeName": "Drugstore Corner Family House",
    "status": "planned",
    "card": "H3",
    "issue": 3213
@@ -1335,6 +1355,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.sp-b111",
+   "homeName": "Wayside Chapel Family House",
    "status": "planned",
    "card": "H4",
    "issue": 3214
@@ -1353,6 +1374,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b112",
+   "homeName": "Car Lot Lane Village House",
    "status": "planned",
    "card": "H5",
    "issue": 3215
@@ -1371,6 +1393,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.sp-b114",
+   "homeName": "Southgate Farmhouse",
    "status": "planned",
    "card": "H3",
    "issue": 3213
@@ -1434,6 +1457,7 @@
    "tier": "T2",
    "price": 8000,
    "houseId": "saint-philippe.home.sp-b119",
+   "homeName": "East Road Village House",
    "status": "planned",
    "card": "H2",
    "issue": 3212
@@ -1448,10 +1472,10 @@
    "z": 10623.2,
    "doors": 4,
    "purpose": "e",
-   "use": "co-op warehouse: Coopérative, staff only",
-   "status": "planned",
-   "card": "L0",
-   "issue": 3204
+   "use": "timber yard",
+   "status": "exists",
+   "card": "EXISTS",
+   "issue": 3175
   },
   {
    "id": "sp:b122",
@@ -1464,7 +1488,7 @@
    "doors": 1,
    "purpose": "d",
    "use": "wayside chapel, open",
-   "status": "planned",
+   "status": "exists",
    "card": "D1",
    "issue": 3238
   },
@@ -1542,6 +1566,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.di-b05",
+   "homeName": "Pink Chapel Farmhouse",
    "status": "planned",
    "card": "H6",
    "issue": 3216
@@ -1560,6 +1585,7 @@
    "tier": "T5",
    "price": 20000,
    "houseId": "saint-philippe.home.di-b10",
+   "homeName": "Mechanic Lane Farmhouse",
    "status": "planned",
    "card": "H6",
    "issue": 3216
@@ -1635,7 +1661,7 @@
    "doors": 1,
    "purpose": "d",
    "use": "pink chapel, open",
-   "status": "planned",
+   "status": "exists",
    "card": "D1",
    "issue": 3238
   },
@@ -1698,6 +1724,7 @@
    "tier": "T1",
    "price": 4000,
    "houseId": "saint-philippe.home.di-b34",
+   "homeName": "Chapel Hill Cottage",
    "status": "planned",
    "card": "H6",
    "issue": 3216
@@ -1746,6 +1773,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.di-b46",
+   "homeName": "Workshop Road Family House",
    "status": "planned",
    "card": "H5",
    "issue": 3215
@@ -1764,6 +1792,7 @@
    "tier": "T1",
    "price": 4000,
    "houseId": "saint-philippe.home.di-b48",
+   "homeName": "Southeast Road Cottage",
    "status": "planned",
    "card": "H5",
    "issue": 3215
@@ -1782,6 +1811,7 @@
    "tier": "T3",
    "price": 12000,
    "houseId": "saint-philippe.home.di-b53",
+   "homeName": "Outlook Road Family House",
    "status": "planned",
    "card": "H6",
    "issue": 3216
@@ -1810,11 +1840,11 @@
    "x": 4645.4,
    "z": 10561.3,
    "doors": 4,
-   "purpose": "a",
-   "partOf": "di:b48",
-   "status": "planned",
-   "card": "H5",
-   "issue": 3215
+   "purpose": "e",
+   "status": "exists",
+   "card": "EXISTS",
+   "issue": 3215,
+   "use": "fishing pond barn (pond slot)"
   },
   {
    "id": "di:b76",
@@ -2054,9 +2084,11 @@
    "tier": "T6",
    "price": 30000,
    "houseId": "saint-philippe.home.dk-b45",
+   "homeName": "Dock Road Villa",
    "status": "planned",
    "card": "H6",
    "issue": 3216
   }
- ]
+ ],
+ "refreshed": "2026-12-02 (#6097): every row whose slot has a claim on main reads `exists`; b01 stays a home (the market slot is `shared` on it)."
 }

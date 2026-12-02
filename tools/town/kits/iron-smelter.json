@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "kit": "iron-smelter",
+  "system": "mining",
+  "source": {
+    "file": "tools/town/kits/sources/iron-smelter.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -12,
+        10
+      ],
+      "max": [
+        11,
+        22
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The centre-east iron smelter on the open works apron in front of the compound workshop (the host): the kit frame is the workshop's, +z is its door side, and every row rests on the probed ground (`--terrain`). The furnace (the plant, the vanilla cast-iron `BoilerLarge_02` boiler at 1.6x, 3.1 m with its flue pipe, which runs into a brick stack behind it: the vanilla ruined-house chimney at 0.8x, 6 m; 2 iron nuggets and 1 coal make a bar) stands at the door end; a heap of black coal lumps (the pack's `LF_CoalHeap`, mesh only) with a barrow and bucket lies beside it to the west, a hopper (shaft tippler, metal bin and a rail cart) and a Ural parked along the fence with its tail at the bin make the truck bay to the east, two flood lamps light the apron and the pole plate with its card stands in front. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "smelter-furnace",
+      "name": "Smelter_Furnace",
+      "prefab": "{CBFF9864374D9542}Prefabs/Processor/LF_IronSmelter.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -3.5,
+        0,
+        11.5
+      ],
+      "yaw": 0,
+      "scale": 1.6,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-flue",
+      "name": "Smelter_Flue",
+      "prefab": "{4B2072D6C07CC8C1}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Chimney.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -3.5,
+        0,
+        10.45
+      ],
+      "yaw": 0,
+      "scale": 0.8,
+      "lift": 1.2,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-coal-heap",
+      "name": "Smelter_CoalHeap",
+      "prefab": "{1FCEFB5ED3E34996}Prefabs/Props/Industrial/LF_CoalHeap.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6.1,
+        0,
+        12.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-barrow",
+      "name": "Smelter_Barrow",
+      "prefab": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -7.5,
+        0,
+        14
+      ],
+      "yaw": 25,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-bucket",
+      "name": "Smelter_Bucket",
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -8.8,
+        0,
+        15.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-tippler",
+      "name": "Smelter_Tippler",
+      "prefab": "{8CBA9D089278A4D7}Prefabs/Structures/Industrial/CoalMineShaft_01/CoalMineShaft_USSR_01_tippler.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-bin",
+      "name": "Smelter_Bin",
+      "prefab": "{17ADCDC2721AC2E7}Prefabs/Props/Construction/ContainerMetal_01/ContainerMetal_01_low_grey.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6,
+        0,
+        19
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": -0.03
+    },
+    {
+      "id": "smelter-cart",
+      "name": "Smelter_Cart",
+      "prefab": "{5F178E159D8DA763}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_cargo.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6.5,
+        -0.329,
+        15.5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-truck",
+      "name": "Smelter_Truck",
+      "prefab": "{A2E23CB8DDCFE82E}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -0.3,
+        0,
+        19
+      ],
+      "yaw": 270,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_VehicleLockComponent",
+          "guid": "54D6FBC0EA806FE5",
+          "set": {
+            "m_bDebugLocked": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "smelter-flood-a",
+      "name": "Smelter_FloodA",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1,
+        0,
+        14.5
+      ],
+      "yaw": 160,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.5
+    },
+    {
+      "id": "smelter-flood-b",
+      "name": "Smelter_FloodB",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        10,
+        0,
+        11
+      ],
+      "yaw": -160,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.5
+    },
+    {
+      "id": "smelter-sign",
+      "name": "Smelter_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        18.5
+      ],
+      "yaw": 180,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "guid": "026619B31213409D",
+          "set": {
+            "m_sSignId": "\"iron-smelter\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-stool-a",
+      "name": "Smelter_Stool_A",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1,
+        0,
+        14.5
+      ],
+      "yaw": 20,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-glow-a",
+      "name": "Smelter_Glow_A",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1,
+        0,
+        14.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.75
+    },
+    {
+      "id": "smelter-stool-b",
+      "name": "Smelter_Stool_B",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10,
+        0,
+        11
+      ],
+      "yaw": -30,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-glow-b",
+      "name": "Smelter_Glow_B",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        10,
+        0,
+        11
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.75
+    },
+    {
+      "id": "smelter-stool-sign",
+      "name": "Smelter_Stool_Sign",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.9,
+        0,
+        16.9
+      ],
+      "yaw": -40,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-lamp-sign",
+      "name": "Smelter_Lamp_Sign",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.9,
+        0,
+        16.9
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.5
+    },
+    {
+      "id": "smelter-glow-sign",
+      "name": "Smelter_Glow_Sign",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.9,
+        0,
+        16.9
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.75
+    }
+  ]
+}

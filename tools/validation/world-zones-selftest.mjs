@@ -11,6 +11,9 @@
 // (gh stubbed, the reader injected).
 // Sibling worktree claims (2026-11-16): grid place and list skip or show a cell an uncommitted claim in another local
 // worktree holds, naming the worktree (real `git worktree add` fixture; no network).
+// red-proof: with CELL.cols back at 32 (tools/grid/lattice.mjs) this printed 5 FAILs, from "the lattice is 38 x 7 cells" to "the six new
+// columns hold one free 6 x 7 block" and "with c0..c31 taken a 28 x 19 m shell (a 3 x 2 block) still finds room east (got null)" (2026-12-01, #5670);
+// at 38 it passes. The `grid list` largest-block line fails the same way with the summary text reverted.
 // red-proof: with tools/commands/grid.mjs reverted to its text before the sibling-worktree reader (`git show HEAD:...`) this printed
 // 5 FAILs, from "grid place --span 2x2 avoids a cell a sibling worktree claims" (it took the sibling's c6r3) to "a failing worktree
 // reader is a warning" (2026-11-16); fixed, it passes.
@@ -20,12 +23,13 @@
 // "FAIL a slice that edits Street_Hospital.layer is refused" and exited 1 (2026-11-15); restored, it passes.
 
 import { spawnSync } from "node:child_process";
+import { gitSync } from "../lib/git-retry.mjs";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import * as P from "../place/place.mjs";
 import { main as gridMain, yardLayer } from "../commands/grid.mjs";
-import { CELLS_DIR, DEBUG_LAYERS, GRID_LAYERS, allCells, allocate, blockers, cellBounds, claimCellIds as claimCellIdsOf, gapSide, inGrid, layerOfSlug, lookArea, mainClaims as mainClaimsOf, openPrClaims, rowLine, worktreeClaims, yardPlan, zoneOfLayer, zoneOfPath } from "../lib/world-zones.mjs";
-import { checkClaims, checkFreeze, checkGuard, topLevelCoords } from "./validate-world-zones.mjs";
+import { CELLS_DIR, DEBUG_LAYERS, GRID_LAYERS, allCells, allocate, blockers, cellBounds, claimCellIds as claimCellIdsOf, gapSide, inGrid, layerOfSlug, lookArea, mainClaimBlobs, mainClaims as mainClaimsOf, openPrClaims, parseCatFileBatch, rowLine, worktreeClaims, yardPlan, zoneOfLayer, zoneOfPath } from "../lib/world-zones.mjs";
+import { carriedFiles, checkClaims, checkFreeze, checkGuard, topLevelCoords } from "./validate-world-zones.mjs";
 import { scratchDir } from "../lib/scratch.mjs";
 
 let failed = 0;
@@ -135,7 +139,7 @@ const natural = allocate("clash-probe");
 const mainClaim = (slug, c) => JSON.stringify({ slug, cell: c, layer: layerOfSlug(slug), rows: 0, created: "2026-11-15" });
 const root2 = scratchDir("lf-grid-main-");
 try {
-  const git = (...a) => spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...a], { cwd: root2, encoding: "utf8" });
+  const git = (...a) => gitSync(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...a], { cwd: root2, encoding: "utf8" });
   git("init", "-q");
   put(root2, `${CELLS_DIR}/earlier-slice.json`, mainClaim("earlier-slice", natural.id));
   put(root2, `${GRID_LAYERS}/Annex.layer`, "");
@@ -155,6 +159,11 @@ try {
   const realLogMain = console.log;
   const mc = mainClaimsOf(root2, { fetch: false });
   ok(mc.claims.length === 1 && mc.claims[0].cell === natural.id, `origin/main's claims are read from git (got ${JSON.stringify(mc.claims.map((c) => c.cell))})`);
+  const sha = "a".repeat(40);
+  const batch = Buffer.from(`${sha} blob 3\nabc\nrefs/x:gone.json missing\n${sha} blob 3\nhé\n`, "utf8");
+  const parsed = parseCatFileBatch(batch, 3);
+  ok(parsed && parsed[0] === "abc" && parsed[1] === null && parsed[2] === "hé",`cat-file --batch output parses: contents in order, a missing object is null (got ${JSON.stringify(parsed)})`);
+  ok(parseCatFileBatch(Buffer.from(`${sha} blob 9\nabc\n`), 1) === null, "a truncated cat-file --batch stream parses as null, so the caller falls back to git show");
   let g = await run("place", "clash-probe", "--dry", "--no-fetch");
   ok(g.code === 0 && !g.out.some((l) => l.includes(`-> cell ${natural.id} `)), `grid place avoids a cell origin/main already claims (${natural.id}); got ${g.out[0]}`);
   g = await run("place", "clash-probe", "--dry", "--no-fetch", "--cell", natural.id);
@@ -163,6 +172,7 @@ try {
   ok(g.code === 1 && g.out.some((l) => /origin\/main already/.test(l)), `grid place refuses a slug origin/main already claims (${g.out.join(" | ")})`);
   g = await run("list", "--no-fetch");
   ok(g.out.some((l) => /origin\/main/.test(l) && l.includes(natural.id)), "grid list shows the claims only origin/main has");
+  ok(/\d+ free, largest free block \d+x\d+ cells \(\d+ x \d+ m\) at c\d+r\d+/.test(g.out[0]), `grid list prints the largest free block beside the free count (#5670; got ${g.out[0]})`);
 } finally {
   rmSync(root2, { recursive: true, force: true });
 }
@@ -185,14 +195,14 @@ try {
 // ---- capacity (2026-11-16): the lattice grew east, and a claim may span several cells
 {
   const L = await import("../grid/lattice.mjs");
-  ok(L.CELL.cols === 25 && L.CELL.rows === 7 && allCells().length === 175, "the lattice is 25 x 7 cells");
+  ok(L.CELL.cols === 38 && L.CELL.rows === 7 && allCells().length === 266, "the lattice is 38 x 7 cells (25, four east columns of authoring bays, three more ordinary columns, six more for the 3 x 2 blocks, #5670)");
   ok(cellBounds(0, 0).x0 === 22 && cellBounds(6, 6).x1 === 106, "the old cells keep their coordinates (c0r0 at 22,22; c6r6 ends at 106)");
-  ok(L.GRID_FENCE.x1 === 328 && L.GRID_FENCE.z1 === 112 && L.GRID_FENCE.x0 === 20, "the outer fence is x 20..328, z 20..112");
+  ok(L.GRID_FENCE.x1 === 484 && L.GRID_FENCE.z1 === 112 && L.GRID_FENCE.x0 === 20, "the outer fence is x 20..484, z 20..112");
   ok(L.GRID_FENCE.x1 < L.TERRAIN_SIZE && L.GRID_FENCE.z1 < L.TERRAIN_SIZE, "the grid fits inside GridTerrain (512 m)");
-  ok(inGrid(150, 30) && inGrid(320, 30) && !inGrid(329, 30), "inGrid follows the wider fence");
+  ok(inGrid(150, 30) && inGrid(478, 30) && !inGrid(485, 30), "inGrid follows the wider fence");
   ok(allCells().find((c) => c.id === "c3r4") && cellBounds(7, 0).x0 === 106 && gapSide({ ...cellBounds(10, 3) }).side === "west", "the new east cells face the centre, so an old cell's gap never flips");
   ok(L.claimCellIds({ cell: "c2r1", span: [3, 2] }).join() === "c2r1,c3r1,c4r1,c2r2,c3r2,c4r2", "a 3 x 2 claim covers six cells");
-  ok(L.claimCellIds({ cell: "c23r6", span: [3, 1] }).length === 0 && L.claimCellIds({ cell: "c0r0", span: [0, 1] }).length === 0, "a span that leaves the lattice or is empty covers nothing");
+  ok(L.claimCellIds({ cell: "c36r6", span: [3, 1] }).length === 0 && L.claimCellIds({ cell: "c0r0", span: [0, 1] }).length === 0, "a span that leaves the lattice or is empty covers nothing");
   ok(L.claimCellIds({ cell: "c3r3" }).join() === "c3r3", "no span is one cell");
   const r = L.claimRect({ cell: "c7r0", span: [3, 2] });
   ok(r.x0 === 106 && r.x1 === 142 && r.z0 === 22 && r.z1 === 46, "a 3 x 2 claim from c7r0 is the 36 x 24 m rectangle (a 33 x 19 m hotel fits)");
@@ -202,6 +212,13 @@ try {
   for (const id of L.claimCellIds({ cell: "c8r2", span: [3, 2] })) taken.delete(id);
   ok(allocate("hotel", { span: [3, 2], ents: [], taken })?.id === "c8r2", "allocate takes the one free block, never a block with a claimed cell in it");
   ok(allocate("hotel", { span: [3, 2], ents: [], taken: new Set([...taken, "c9r3"]) }) === null, "a block with one claimed cell is not free");
+  // #5670: every cell of the first 32 columns taken (the grid as it stood full on 2026-12-01), the six east columns still give a free 3 x 2 block and a whole 6 x 7 one.
+  const full32 = new Set(allCells().filter((c) => c.col < 32).map((c) => c.id));
+  const east = allocate("shell-28x19", { span: [3, 2], ents: [], taken: full32 });
+  ok(east && east.col >= 32 && east.w === 3 && east.h === 2, `with c0..c31 taken a 28 x 19 m shell (a 3 x 2 block) still finds room east (got ${east && east.id})`);
+  const whole = allocate("shell-big", { span: [6, 7], ents: [], taken: full32 });
+  ok(whole && whole.id === "c32r0" && whole.w === 6 && whole.h === 7, `the six new columns hold one free 6 x 7 block (got ${whole && whole.id})`);
+  ok(allocate("shell-wide", { span: [7, 1], ents: [], taken: full32 }) === null, "a 7-wide block does not fit in the six new columns");
   const wide = yardPlan(r);
   ok(wide.runs.length === 22 && wide.signAt, `a 3 x 2 yard (34 x 22 m) has 7+7+5+5 runs less the 2 left out for the gap (got ${wide.runs.length})`);
   const big = rowLine(r, 0);
@@ -337,7 +354,7 @@ try {
 // (ws/police-station-kit and ws/building-bank both took c3r1 for a 2x2, 2026-11-16). Real git worktrees.
 {
   const dir = scratchDir("lf-grid-wt-");
-  const git = (cwd, ...args) => spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...args], { cwd, encoding: "utf8" });
+  const git = (cwd, ...args) => gitSync(["-c", "user.name=t", "-c", "user.email=t@t", ...args], { cwd, encoding: "utf8" });
   try {
     const mainTree = join(dir, "main");
     const sibTree = join(dir, "Life-Framework-ws-building-bank");
@@ -405,6 +422,39 @@ try {
     ok(nogit.claims.length === 0 && /could not list the worktrees/.test(nogit.note), `no git is a note, not a throw (got ${nogit.note})`);
     put(sibTree, `${CELLS_DIR}/broken.json`, "{ not json");
     ok(worktreeClaims(mainTree).claims.length === 1, "an unreadable claim file in a sibling is skipped");
+
+    // Merged, freed and duplicated claims are not claims in flight (2026-11-23: 3966 "claimed", 0 free, from 919 worktrees).
+    // A claim merged by a --no-ff PR and freed on main afterwards; a plain `git log -- cells/` prunes the side branch.
+    rmSync(join(sibTree, CELLS_DIR, "broken.json"));
+    const merged = JSON.stringify({ slug: "slice-merged", cell: "c1r1", layer: layerOfSlug("slice-merged"), rows: 0, created: "2026-11-01" });
+    git(mainTree, "checkout", "-q", "-b", "feature");
+    put(mainTree, `${CELLS_DIR}/slice-merged.json`, merged);
+    git(mainTree, "add", "-A");
+    git(mainTree, "commit", "-q", "-m", "claim");
+    git(mainTree, "checkout", "-q", "main");
+    put(mainTree, "other.txt", "x");
+    git(mainTree, "add", "-A");
+    git(mainTree, "commit", "-q", "-m", "other");
+    git(mainTree, "merge", "-q", "--no-ff", "-m", "merge feature", "feature");
+    git(mainTree, "rm", "-q", `${CELLS_DIR}/slice-merged.json`);
+    git(mainTree, "commit", "-q", "-m", "Grid: free stale slice cells");
+    ok(mainClaimBlobs(mainTree, { ref: "main" }).size >= 1, "mainClaimBlobs finds a claim a merge added and main freed");
+    // stale copies of the merged claim in three checkouts (a detached look checkout, warm-pool copies)
+    const extra = [];
+    for (const n of ["look-viewer", "warm-1", "warm-2"]) {
+      const t = join(dir, n);
+      git(mainTree, "worktree", "add", "-q", "--detach", t);
+      put(t, `${CELLS_DIR}/slice-merged.json`, merged);
+      put(t, `${CELLS_DIR}/slice-live.json`, JSON.stringify({ slug: "slice-live", cell: "c2r2", rows: 0 }));
+      extra.push(t);
+    }
+    let live = worktreeClaims(mainTree, { ref: "main" });
+    ok(!live.claims.some((c) => c.slug === "slice-merged"), `a sibling's copy of a claim main merged then freed is free (got ${JSON.stringify(live.claims.map((c) => c.slug))})`);
+    ok(live.claims.filter((c) => c.slug === "slice-live").length === 1, "the same claim held by three worktrees counts once");
+    ok(live.claims.some((c) => c.slug === "building-bank"), "a claim main never held still counts");
+    // without the history (the red state: no origin/main to read) every copy counts, three times
+    live = worktreeClaims(mainTree, { ref: "no-such-ref" });
+    ok(live.claims.some((c) => c.slug === "slice-merged"), "red proof: with no history the stale claim is counted");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -421,6 +471,54 @@ ok(checkGuard({ branch: "ws/slice-1500", files: [`${DEBUG_LAYERS}/Grid_slice_150
 ok(checkGuard({ branch: "main", files: [hosp], baseline: [] }).skipped, "main is not checked");
 ok(checkGuard({ branch: "ws/town-m4-ch2", files: [hosp, `${GRID_LAYERS}/Grid_x.layer`], baseline: [] }).errors.length === 0, "a town change on a town- branch still passes beside a GridWorld edit");
 ok(checkGuard({ branch: "ws/slice-1500", files: [`${GRID_LAYERS}/Grid_slice_1500.layer`, `${GRID_LAYERS}/Annex.layer`], baseline: [] }).errors.length === 0, "GridWorld layers are free to edit");
+
+// ---- a wt sync-base branch carries town edits that already passed the guard on the other long-lived branch (2026-11-23)
+// red-proof: with SYNC_BRANCH made never to match (`/^never-match-/`) this printed 2 FAILs, "a sync branch that only carries release
+// town layers passes" and "a sync branch still fails for a town layer that is not carried", and exited 1 (2026-11-23); restored, it passes.
+ok(checkGuard({ branch: "ws/sync-main-202611222205", files: [hosp, packTown], baseline: [], carried: (fs) => new Set(fs) }).errors.length === 0, "a sync branch that only carries release town layers passes");
+ok(checkGuard({ branch: "ws/sync-main-202611222205", files: [hosp, packTown], baseline: [], carried: (fs) => new Set([hosp]) }).errors.length === 1, "a sync branch still fails for a town layer that is not carried");
+ok(checkGuard({ branch: "ws/slice-1500", files: [hosp], baseline: [], carried: (fs) => new Set(fs) }).errors.length === 1, "a normal slice gets no carried exemption");
+ok(checkGuard({ branch: "ws/syncing-1500", files: [hosp], baseline: [], carried: (fs) => new Set(fs) }).errors.length === 1, "only the sync- slug prefix counts");
+{
+  const dir = scratchDir("lf-zone-sync-");
+  const git = (...a) => gitSync(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...a], { cwd: dir, encoding: "utf8" });
+  const write = (rel, text) => {
+    mkdirSync(dirname(join(dir, rel)), { recursive: true });
+    writeFileSync(join(dir, rel), text);
+  };
+  const commit = (msg) => {
+    git("add", "-A");
+    git("commit", "-q", "-m", msg);
+  };
+  git("init", "-q", "-b", "main");
+  write(hosp, "v1\n");
+  write("tools/x.txt", "x\n");
+  commit("base");
+  git("update-ref", "refs/remotes/origin/main", "HEAD");
+  git("checkout", "-q", "-b", "release-0.2.1");
+  write(hosp, "v2\n");
+  commit("town- PR on the release branch");
+  git("update-ref", "refs/remotes/origin/release-0.2.1", "HEAD");
+  write(hosp, "v4\n"); // the release moves on after the sync was cut
+  commit("later town- PR on the release branch");
+  git("update-ref", "refs/remotes/origin/release-0.2.1", "HEAD");
+  git("update-ref", "refs/remotes/origin/ws/other", "HEAD"); // a ws/ branch is never a source
+  // the sync branch: cut from main, the release merged in at its first town edit
+  git("checkout", "-q", "-b", "ws/sync-main", "origin/main");
+  git("merge", "-q", "--no-edit", "release-0.2.1~1");
+  const carried = carriedFiles(dir, [hosp], "origin/main");
+  ok(carried.has(hosp), "carriedFiles finds a layer the release branch committed, even after it moved on");
+  // a slice's own edit hidden in a sync branch is not on any long-lived branch
+  write(hosp, "slice edit\n");
+  ok(!carriedFiles(dir, [hosp], "origin/main").has(hosp), "carriedFiles refuses a town layer nobody committed on a long-lived branch");
+  git("checkout", "-q", "--", hosp);
+  // a ws/ branch alone does not carry anything
+  git("checkout", "-q", "-b", "ws/slice-2", "origin/main");
+  write(hosp, "v9\n");
+  commit("slice edit");
+  git("update-ref", "refs/remotes/origin/ws/slice-2", "HEAD");
+  ok(!carriedFiles(dir, [hosp], "origin/main").has(hosp), "a ws/ branch is not a source of carried layers");
+}
 
 // ---- the freeze: no new or changed entity inside the annex rectangle in DebugWorld (until W6 deletes it)
 const ent = (name, x, z) => `GenericEntity ${name} : "{1111111111111111}Prefabs/Desk.et" {

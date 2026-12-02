@@ -1,0 +1,8 @@
+GenericEntity : "{4E20578608E8F0CC}Prefabs/Items/Haul/LF_ReserveCashBoxSlot.et" {
+ ID "B09E3A5D7F1264C8"
+ components {
+  LF_ReserveCashBoxSlotComponent "{25372911CC81DFEB}" {
+   m_BoxPrefab "{C8C6492671EE2D5B}Prefabs/Items/Haul/LF_ArmoredCashBoxCarry.et"
+  }
+ }
+}

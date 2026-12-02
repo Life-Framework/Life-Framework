@@ -32,7 +32,7 @@ harmless to your editor because the worktree is a separate directory.
   the redirect off. A holder started by older code in the old file still blocks until it ends.
   The per-worktree `(gamePort, a2sPort)` pair from `wt list` is still passed
   and is what a2s uses.
-- **Shared rdb cache** — a refresh that leaves the rdb fresh stores it in `<hub>/rdb-cache/<addon>/<key>.rdb` (key = sha1 of addon, every `path`+GUID of its `.meta` files and the Workbench exe size:mtime; 40 entries per addon, `tools/lib/rdb-cache.mjs`). The next worktree with the identical resource set copies it in (~0.4 s, verified with `rdbFreshness`) and logs `reused shared rdb <key8> (no Workbench)`; a refresh already queued for the Workbench slot or the build lock polls the cache each wait and stops waiting when the entry appears. A stale entry is deleted. The refresh itself takes a per-worktree `rdb-<slug>` lock, not the hub-wide `build` lock, so refreshes of different worktrees overlap up to the Workbench slot limit. `LF_RDB_CACHE=0` turns the cache off. `rdb-cache-selftest` proves it.
+- **Shared rdb cache** — a refresh that leaves the rdb fresh stores it in `<hub>/rdb-cache/<addon>/<key>.rdb` (key = sha1 of addon, every `path`+GUID of its `.meta` files and the Workbench exe size:mtime; 40 entries per addon, `tools/lib/rdb-cache.mjs`). The next worktree with the identical resource set copies it in (~0.4 s, verified with `rdbFreshness`) and logs `reused shared rdb <key8> (no Workbench)` (a boot that then ends with no SUMMARY evicts that entry and the worktree's copy and prints `rdb cache: evicted ...`; the main guard's recheck and bisect probes run with `LF_RDB_CACHE=0` and no rdb, #3586); a refresh already queued for the Workbench slot or the build lock polls the cache each wait and stops waiting when the entry appears. A stale entry is deleted. The refresh itself takes a per-worktree `rdb-<slug>` lock, not the hub-wide `build` lock, so refreshes of different worktrees overlap up to the Workbench slot limit. `LF_RDB_CACHE=0` turns the cache off. `rdb-cache-selftest` proves it.
 - **A stale rdb never passes silently** — when a test run on this PC ends with an rdb still stale (the refresh failed or timed out in the Workbench queue), a whole-suite pass becomes `SUMMARY test fail rdb-stale=<addons>` and exits 1; a fast or `--only` run keeps its result and prints `SUMMARY test warn rdb-stale=...`. Neither goes into the pass cache. `LF_ALLOW_STALE_RDB=1` turns the failure into the warning (`tools/lib/rdb-stale-verdict.mjs`; on 2026-11-17, 8 of 36 runs started on a stale rdb reported green).
 - **Resource database** — `resourceDatabase.rdb` is gitignored and only Workbench
   writes it. `wt new`, `test`, `dev`, `serve`, `session up`, `host start`, and `wt e2e`
@@ -119,6 +119,13 @@ tools\cli wt prune <slug>       # remove a merged worktree + branch
 `wt <command> <slug>` can be run from anywhere; it always uses the latest
 tooling against the named worktree.
 
+**Before building an old issue, `tools\cli issue-check <N>`** (`tools/lib/issue-preflight.mjs`, advice, exit 0). One
+verdict per issue. LIKELY DONE: a merged PR or commit that is for it (title ends `(#N)`, a `Refs`/`Closes`/`Fixes #N`
+line, a PR titled like the issue, every card a `Sliced: #N` comment names done, or a done label). CHECK: a plain mention
+or a commit naming the issue's key `LF_` classes and `validate-*` checks. CLEAR: nothing found. It cites the PRs: read
+them before writing code. On 2026-11-27 three of five old bugs were already fixed; say "already fixed (PR #N)" and ship
+nothing. `--skip-list <file>` takes the lead's stale-issue file (`LF_STALE_LIST`).
+
 ## Workbench per worktree
 
 Each linked checkout has its own `addons/LifeFramework/LifeFramework.gproj`, so
@@ -151,6 +158,25 @@ gate before a merge; the main guard (next section) checks `main` after it.
    no open finding in `tmp/review-<slug>.md`).
 2. Preflight, seconds: `git merge-tree` against `origin/<base>` (a conflict outside the driver-merged files stops it; a
    driver-only conflict merges main in here) and `validate` of the changed inputs. `--no-preflight` skips it.
+   `git merge-tree` runs the custom merge drivers and GitHub does not, so a file with a `lf-*` merge driver (a
+   `docs/features/*.md` row append) that both the branch and `origin/<base>` changed is called clean locally and
+   CONFLICTING on GitHub (#3735, #3736, and five crime-police PRs the night of 2026-11-19). Ship merges `origin/<base>` in
+   before the push in that case, even with `--no-preflight`, so the driver runs and the PR is born mergeable.
+   Before that validate, a branch that changes a config class (`Scripts/**/*.c`), a `.conf` under `Configs/` or
+   `Missions/`, or `tools/config/schema-overrides.json` gets `node tools/config/schema.mjs --write` run, and any change
+   in `docs/config/` is committed with it (`tools/lib/config-schema-regen.mjs`, #3717; main went red on a stale
+   schema in #3510, #3527 and #3716). It runs again after a behind-merge.
+   Before the preflight ship prints the tests this diff can break and GitHub's `validate` does not run (advice only,
+   never a failure; `tools/lib/touched-tests.mjs`, `touched-tests-selftest.mjs`, `docs/testing/revert-audit-2026-11-27.md`):
+   a changed test file runs its class; a changed file runs the tests whose source names its stem, a class it declares or
+   a string Id it adds; a changed `.conf`, `.et` or `.layout` also runs the tests that read it (they name its file name
+   or `{GUID}`, name a class whose script holds that path in a string, such as `LF_SignCatalog` for `LF_Signs.conf`, one
+   fixture deeper, or for a conf name a top-level `m_a...` member the test iterates), printed first under "tests that
+   read the changed data" with one line per reason (#5173 added sign rows and `signs/next` was found only by luck);
+   **any pack data change (`addons/LF_Everon1989` Configs, Prefabs, Missions, Language, UI) prints
+   the whole pack leg** as one `tools\cli test --no-build --only ...` (about 40 s: a pack test reads the merged config
+   and rarely names the file it pins); persistence files add `--tier persistence` and `wt e2e`; a world layer adds
+   `audit placement --strict`; the test world pin lists add `--tier all`. Run what it prints, then ship.
 3. Pushes, opens the PR (or reuses the open one) and runs `gh pr merge --auto --merge` at once. If GitHub refuses
    because the branch is behind ("Base branch was modified", not up to date) or reports it `BEHIND`, ship merges
    `origin/<base>` in, pushes again and retries.
@@ -165,9 +191,8 @@ marks the PR ready and merges it (`ship-direct.mjs` `draft`, `wt-ship-draft-self
 reuses it and, because an earlier ship may have left it ready with auto-merge queued, runs `gh pr merge --disable-auto` and
 `gh pr ready --undo` on it; ship prints `draft: auto-merge off (REVIEW-NEEDED)` (#2940). `prs heal` re-queues auto-merge only on a PR
 that already had it. `--pr-only` stops after opening the PR. `--gate` runs the old local tiered gate before the push (`wt gate`). `wt gate
-<slug>` stays as an optional manual check (tiers in `tools/lib/gate-tier.mjs`, `gate-risk.mjs`). The ship queue
-(`tools/ship-queue.mjs`), `wt ship-status`, `wait ship` and the tier selection in ship are retired; their code stays
-on disk until someone deletes it.
+<slug>` stays as an optional manual check (tiers in `tools/lib/gate-tier.mjs`, `gate-risk.mjs`). `wt ship-status`, `wait ship` and the tier selection in ship are retired (`wt ship-status` and `wait ship` only print that); the
+ship queue itself (`tools/ship-queue.mjs`, its worker, `ship-queue` command and file) is deleted.
 
 ### Main guard
 
@@ -176,11 +201,20 @@ The gate now runs on `main`, after the merge (`tools/main-guard.mjs`, rules in `
 through the pool at `--priority high`.
 
 ```sh
-toolscli main-guard start | stop | status | watch   # status is also a line in `toolscli lead`
+tools\cli main-guard start | stop | status | watch   # status is also a line in `tools\cli lead`
 ```
 
+**Stale git locks.** A git ended mid-command (the worker killed during a step) leaves `index.lock` or `HEAD.lock`
+in the run tree's admin dir, and every later git there fails "File exists" (2026-11-27 13:14: stage 2 failed "after 3
+tries" until the lead deleted `.git/worktrees/Life-Framework-warm-mwi3fq28/index.lock`; that admin dir is the guard's
+run tree, claimed from the warm pool on 11-15, a move keeps the admin dir's name). The guard's git wrapper and `wt.git`
+(the warm pool's claim, fill and discard) now remove such a lock when it is older than 5 min (`LF_GIT_STALE_LOCK_MIN`)
+and no running git started at or before the lock's last write, log `git lock self-heal: removed stale <path>` once (the
+guard log, or `tmp/wt/warm.log` and stderr for `wt.git`) and re-run the call. A younger lock, an unreadable process list
+and every other lock file are left alone (`tools/lib/stale-git-lock.mjs`, `stale-git-lock-selftest.mjs`).
+
 0. **Stage 0, validate (#2889).** On a new head (batched to one run per 3 min, retried at ~10 min after a no-verdict) the guard
-   runs `validate --all` (about 3 min, no Workbench) in the compile worktree before the compile; it never holds the
+   starts `validate --all` (about 3 min, no Workbench) in its own worktree, in the background, before the compile; it never holds the
    compile or stage 2 and never marks the head red on GitHub. A failure reruns just the failing checks at the same
    head (`LF_VALIDATE_ONLY=<script,...>`, read by `validate`); green on the rerun is a flake
    (`main-guard-flakes.log`). Red twice bisects the merges since the last green validate by the failing check set
@@ -198,13 +232,32 @@ toolscli main-guard start | stop | status | watch   # status is also a line in `
    `main-guard-validate-selftest.mjs`. A running worker needs a restart (`main-guard stop`, `start`) to load it.
 1. **Stage 1, compile first.** On a new `origin/main` head (batched to one run per 3 min) it runs the Workbench compile
    (`ci --wb-only --compile-only`, on a pool machine with the `workbench` cap) in `Life-Framework-ws-main-guard-compile`.
+   The same step then compiles on the dedicated server with the session defines (`-scrDefine LF_SESSION_IDENTITY
+   -scrDefine LF_HARNESS`, `tools/lib/server-compile.mjs`, about 8 s): that compiler crashed on a long test method that
+   Workbench validate and the suite compiled, and no harness session booted (#5180). Its crash prints `does not compile`.
    Pass: the head is `compiled-ok`. Fail: no recheck (a compile error is deterministic); it bisects the first-parent
    PR merges since the last `compiled-ok` head and reverts the culprit at once. Exit 3 or 4 (no machine, Workbench died
    short of RAM) is no verdict; it tries again next tick.
 2. **Stage 2, the rest**, on the newest `compiled-ok` head, at most every 10 min, in `Life-Framework-ws-main-guard-run`:
    `build`, `test --no-build --tier all`, `audit placement --strict`, `e2e --pre-move 502ebf39 --mission playtest`.
    All pass: `green`. A red step reruns at the same head; a pass on the rerun is a flake
-   (`tmp/logs/main-guard-flakes.log`), red twice bisects and reverts.
+   (`tmp/logs/main-guard-flakes.log`), red twice bisects and reverts. Two rules from the revert audit
+   (`docs/testing/revert-audit-2026-11-27.md`, class D), proven by `main-guard-bisect-selftest.mjs` on the real cases
+   (#2369, #2881, #2887, #3017):
+   - **Several red merges and no compiler output is infra.** When a `build` bisect covers two or more merges, every run
+     (first, recheck, each probe) is red and none printed a compile error or a failing test, the build died before it
+     compiled anything: nothing is reverted, the head is marked `infra` (not red), the staff webhook gets one line per
+     head, and a later tick runs it again (`infraRun`; a held lock was already infra, #2759).
+   - **A dirty run tree is cleaned, and its refusal is infra (#5117).** The pre-move e2e checks out an old ref in the
+     guard's run worktree; a worker that dies mid-run leaves untracked files under `addons/`, and the next run refused
+     with `e2e --pre-move needs a clean tree` (03731faa and 921ff355 were called red twice and got a wrong fix card).
+     Before every checkout and every `--pre-move` run the guard drops untracked and ignored files under `addons/` of
+     that one worktree through `cleanRunFolder` (never follows a game-addons junction, keeps `resourceDatabase.rdb`),
+     and the refusal itself classifies as infra (`run-tree-clean.mjs`, `main-guard-clean-run-tree-selftest.mjs`).
+   - **A test-only merge is bisected with the merge it follows.** A merge that changes only tests (`isTestOnly`)
+     directly after another is probed at the test fix, never between the two (`groupFollowUps`), so a data PR whose
+     test fix landed is not blamed. After the data PR is reverted, a test-only merge in the same range is explained by
+     that landed revert with no shared file needed: comment, no revert, ships with the re-land.
    **A pre-move-only red is `needs-skip`, not a revert (#2812).** When `pre-move e2e` reproduces, the guard runs the
    plain `e2e` at the same head; if that passes, a pass-2 check needs data the pinned ref build's pass 1 cannot write
    (the #2480 and #2798 shape). The bisect still names the PR, which gets a PR comment and a fix card, and nothing is
@@ -233,6 +286,22 @@ toolscli main-guard start | stop | status | watch   # status is also a line in `
    gets a `mixed causes: ...` line, the head's `main-guard/suite` status says `red: suite failed; mixed causes ...`,
    and nothing is reverted. A suite red with no readable test name is not reverted either. Build, audit and e2e keep
    red/green. A compile break and a machine exit (logoff, budget kill) are handled as before.
+   **Newest first (2026-11-22).** When main went red on two suite checks the guard spent over an hour re-reproducing the red
+   and bisecting one old head after another while newer heads that already held the fix (#4135) waited. Stage 2 always
+   judges the newest compiled-ok head, so a red at an older head is first tried at the newer one
+   (`newestFirst` in `tools/lib/main-guard.mjs`): after the first red, before the recheck, between every bisect probe and
+   after the recheck, the guard looks for a newer compiled-ok head (`lastCompiled`, a descendant) and runs just the failing
+   tests there (`probe-<sha>` in `tmp/logs`). They pass: the old head is not rechecked, bisected or reverted
+   (`superseded` in `lastResult`, a `... is fixed at the newer head` log line; a head that already reproduced is marked red
+   with the note) and the newest head gets its own full check at once (`lastRunAt` cleared), green when it passes. They
+   still fail: the newest head becomes the one judged (its own failing set, recheck and bisect). A newer head with no
+   verdict (a held lock, no machine) judges nothing. Each head is probed once, at most 4 hops, and a requested check
+   (`main-guard check <sha>`) is pinned to its commit and never moved. Validate (stage 0) still bisects its own head.
+   **Revert caution.** Two more refusals before a revert PR (`revertRefusal`, `fixCardInstead`): a newer head that already
+   passes the failing tests means the fix is on main (`newerFixes`, the probe above), so no revert; and a merge that changes
+   more than `LARGE_PR_FILES` (20) files, append-only shared files not counted, is a feature PR and gets a fix card and a PR
+   comment, never a revert (2026-11-22: #4128 reverted a big feature PR for stale test expectations). The compile break
+   keeps its auto-revert, and so do the stage-0 data-safety checks (`HARD_CHECKS`). Proven by `main-guard-selftest.mjs`.
    **Stage 2b, the town tests (warn-only).** The 12 tests of `tools/test/town-tests.json` (the roadmap scenarios, the
    narrative loop, the sign coverage) are not in the suite: `test --tier all`, `ci`, `wt gate` and `wt ship` skip them.
    After the suite goes `green`, the guard runs them once as their own stage, `test --no-build --town` (one boot of the
@@ -245,20 +314,41 @@ toolscli main-guard start | stop | status | watch   # status is also a line in `
    `<hub>/main-guard-state.json` on the guard machine is only a cache, used when GitHub has no verdict or `gh` fails
    (`tools/lib/guard-pin.mjs`). `main-guard status` on any machine prints who runs the guard, main's head verdict
    and the newest checked commit, all from GitHub.
-   **One guard:** the worker holds a lease, the `main-guard/lease` status on the repository's root commit ("held
-   <host> <pid> <time>", renewed every 5 min, stale after 30). `start` and the worker refuse while another machine
+   **One guard:** the worker holds a lease, a `main-guard/lease/<yyyymmdd>` status on the repository's root commit ("held
+   <host> <pid> <time>", renewed every 5 min, stale after 30). The context carries the UTC day because GitHub keeps at most
+   1000 statuses per commit and context: the single `main-guard/lease` context filled on 2026-11-20, every renewal after it
+   failed with a 422 nobody logged, and the lease sat 65 h old under a live worker (the `hung?` alert every 5 min). A reader
+   takes the newest status of any context `main-guard/lease` or under it (`leaseFromStatuses`); a full context moves on
+   to `-2`; a renewal that fails is logged (`lease renewal FAILED`) and its reason is in `main-guard status`
+   and the state file (`leaseErr`). `start` and the worker refuse while another machine
    holds a fresh lease; `stop` releases it.
    **Watchdog (#2754).** The worker renews the lease on its own 5-min timer (not between ticks: a long compile
-   once left it 16 min stale under a live worker). `toolscli main-guard watch [--dry-run]` is one watchdog tick: it
+   once left it 16 min stale under a live worker). `tools\cli main-guard watch [--dry-run]` is one watchdog tick: it
    reads the lease and this machine's worker pid and restarts a dead worker with `start` (rule `watchDecision` in
-   `tools/lib/main-guard.mjs`). It never touches a live worker (a live pid with a lease over 45 min old is only
-   reported as hung), never restarts a guard that was stopped on purpose (`stop` releases the lease) or one another
+   `tools/lib/main-guard.mjs`). It never kills a live worker. The worker writes a heartbeat to its state file every minute
+   (`beatAt`: its event loop runs; `activityAt`: the newest write of the step it waits on, else now). A live worker whose lease
+   is over 15 min old but that beats and whose step still writes (under 100 min silent; a step's budget is 90) is
+   **progressing**: the watchdog renews the lease for it (`watch: renew`, rule `renew` in `watchDecision`; `lead` shows no
+   alert). Only a worker with no heartbeat for 10 min, or a step silent for 100, is reported as hung, and the alert says
+   which (`workerProgress`). A worker from before the heartbeat keeps the old rule (a lease over 45 min old is reported
+   hung), never restarts a guard that was stopped on purpose (`stop` releases the lease) or one another
    machine runs fresh, and stops after 3 restarts in an hour (a crash loop alerts instead). Restarts and alerts go to
    `tmp/logs/main-guard.log` and the staff webhook, at most one alert per 30 min. The laptop runs it from the
    scheduled task `LF-MainGuardWatch` every 5 min (`C:\LF\health\CHANGES.md` has the wiring and undo). Down means
    the lease is over 15 min old: `lead` prints `!! MAIN GUARD DOWN: main-guard down for N min; you are X commit(s)
    behind main` and `wt new` prints the same as `WARNING:` (a live local worker with a late lease is only a warning
    past 45 min). `main-guard-watch-selftest` proves the rule.
+   **Stall watchdog (2026-11-27).** On 2026-11-26 a stage-0 validate wrote nothing for 37 min while the tick awaited it,
+   so four merges sat unchecked under a "watching" worker with a fresh heartbeat until a stop and start. Stage 0 now runs
+   in the background in `Life-Framework-ws-main-guard-validate` with a 30-min budget (`VALIDATE_BUDGET_MS`; killed with its
+   tree, no verdict, retried), and the tick's fetch has a 2-min timeout and records `fetchErr`/`fetchOkAt`. Each tick the
+   worker notes since when origin/main has been unchecked (`uncheckedSince`; checked = a stage-1 verdict). Unchecked over
+   30 min (`LF_MAIN_GUARD_STALL_MIN`) with no compile started in that window, or a fetch failing that long, is a stall
+   (`stallCheck`): the worker logs `STALL:` and a staff line, fetches again and drops the batching clocks (a kick); past
+   60 min with no stage 0 or 2 running it restarts its own loop, at most once per 2 h (`stallAction`). A loop that has not
+   ticked for 30 min under a stall is restarted by `watch` (`restart-stalled`, stop then start, never under a running stage
+   2, inside the restart cap). `main-guard status` prints `STALLED: ...` for it. `main-guard-stall-selftest` replays the
+   incident.
 4. **Reverts.** `git revert -m 1` on `ws/revert-pr<N>-guard`, a PR `Revert #N (main guard: <what>)` with auto-merge, a
    comment on #N, its issues reopened as `regression`, one line to the staff webhook (`LF_STAFF_WEBHOOK_URL` or
    `"mainGuard": { "webhookUrl" }` in `lf.local.json`).
@@ -318,8 +408,50 @@ tools\cli prs heal [<n>...]              # do it (maintainer/lead)
 `prs status` lists number, state, auto-merge on/off, checks, age, and the
 worktree: `LIVE` when an edit, commit or session log landed in the last 15 minutes (directory and git-metadata touches from prune or fetch do not count)
 (modified or untracked files, the worktree's git index/HEAD/reflog, `tmp/`,
-server logs), `idle`, or `none`. An `UNKNOWN` state is re-read through the REST
+server logs), `done (ship)` / `done (heal)`, `idle`, or `none`. An `UNKNOWN` state is re-read through the REST
 API, which makes GitHub compute it.
+
+### Auto-heal on GitHub (`pr-autoheal`)
+
+GitHub runs no custom merge driver, and it ignores `merge=union` too (tested 2026-11-27, PRs #5030-#5033: the union
+file went CONFLICTING like the control). So every merge to main turned the other PRs that append rows to a
+driver-merged file CONFLICTING, and each one cost a `prs heal` (about 15 sweep PRs on the night of 2026-11-26).
+
+`.github/workflows/pr-autoheal.yml` runs `tools/pr-autoheal.mjs` on every push to main, every 20 minutes and by hand.
+For each open, non-draft, same-repo PR into main with no `no-autoheal` label:
+
+1. `git merge-tree` with no drivers (GitHub's view). Clean: skipped.
+2. Every conflicted path must carry a `merge=lf-*` attribute at the PR head. Any other conflict is left for a human.
+3. Merges `origin/main` into the PR head with `tools/merge/drivers.gitconfig` included and pushes the merge commit,
+   never forced. A push that lost a race with the agent, or that would change a workflow file (GITHUB_TOKEN may not),
+   is skipped and logged.
+4. GitHub parks the `pull_request` runs that a GITHUB_TOKEN push starts as `action_required` (the bot counts as a
+   first-time contributor), so the required `validate` check never reports. The script approves the parked runs on
+   the exact head it pushed (`POST /actions/runs/<id>/approve`). A `workflow_dispatch` validate run does not work: its
+   check suite is not linked to the PR, which stays BLOCKED (PR #5038).
+
+Proof, 2026-11-27: two scratch PRs appended to `docs/features/atmosphere.md` on a scratch base. After one merged, the
+other went CONFLICTING, the workflow healed it and it read MERGEABLE (#5034, #5035). A PR into main CONFLICTING on the
+same file was healed, its validate run approved by the workflow's own token, and it read MERGEABLE with `validate`
+green and `mergeStateStatus` CLEAN (#5040). The island baseline (`tools/place/island-baseline.json`) got its own driver
+(`lf-island-baseline`, a three-way row-set merge) in the same change, so two shrinks no longer conflict.
+
+The agent's side: the remote branch now has a commit the worktree lacks. `wt ship` treats a non-fast-forward push
+refusal as that case: it fetches the branch, merges it with the drivers and pushes again (`ship-direct-selftest`).
+A plain `git push` from the worktree needs `git pull --no-rebase` first. `prs heal` stays the fallback for what the
+workflow skips.
+
+### Healing by hand (`prs heal`)
+
+**Hand-off marker (2026-11-27).** On 2026-11-25 six night-light PRs that appended to `docs/features/*.md` sat
+CONFLICTING for about an hour. Each agent had shipped and stopped. The ship's own logs in `tmp/`, and then heal's own
+merge commit (a fresh reflog entry), read as `LIVE 7m`, so every pass skipped the PR it had just healed while main
+moved again. GitHub runs no custom merge driver, so a both-sides append to the same area file always goes CONFLICTING
+there. The fix is to heal it fast, not to wait. A successful `wt ship` and every heal push write
+`tmp/wt/handoff.json` with the head they left. While HEAD is still that commit and nothing outside `tmp/` is modified
+or untracked, the worktree reads as `done` and heal merges at once. A new edit or commit makes it LIVE again. A
+`gh pr merge --auto` that fails with a transient GitHub answer (GraphQL "Something went wrong", 502/503/504, timeout)
+is retried twice, 5 s apart (`autoMergeWithRetry`). `pr-keeper-selftest` covers both.
 
 `prs heal`, per PR:
 
@@ -330,6 +462,14 @@ being merged and `origin/main`, and says so on stderr (`lf-merge: <driver>
 from <ref>`). The string-table driver refuses a side it cannot parse whole
 and writes git's line merge with exit 1 instead. `merge-content-selftest`
 merges real branches and compares the result byte for byte (#1154, #1161).
+
+The credits rows are generated, numbered in `docs/credits.md` order, so two branches that each add an entry write the
+same `LF-Credits_<n>` Id with different text (#4668). The string-table driver (and the conf driver
+that unions the same table) drops those rows from all three sides, merges the rest, and regenerates the rows from the
+merged `docs/credits.md`, read at the base, ours and theirs commits because git merges it after the table
+(`tools/merge/credits-rows.mjs`). `LF_CreditsData.c` has its own driver (`lf-credits-data`) that does the same; when both
+branches write byte-identical copies git takes the file without a driver, so `wt ship` re-runs `tools\cli credits` after
+it merges main and commits any change. `credits-merge-selftest` merges and rebases two real branches.
 
 Tests carry `[LF_TestInfo]`; there is no registry and no `lf-regen-tests` driver (#2618). A child process costs about
 230 ms on a loaded laptop, so a driver never spawns one per file. `LF_MERGE_DRIVER_TRACE=<file>` appends `<ms> <command>`
@@ -624,7 +764,7 @@ check, so a gate right after a green `--tier all` reuses it.
   pass from any pool machine, and `LF_Test_PerfBudget` is calibrated per
   machine. Docs and the rest of `tools/` are not in it.
 - **The gate trusts the agent's own run.** The gate's test step asks the cache for the pass its own run would
-  produce, so an agent that ran `toolscli test --no-build --tier all` on the exact tree being gated
+  produce, so an agent that ran `tools\cli test --no-build --tier all` on the exact tree being gated
   (same addons incl. untracked, rdb, `tools/test`, addon list and server build; main not moved over them) is not run
   again: the gate prints `test: reused agent pass <key>` and the usual `CACHED pass` line. `ci`'s sharded suite
   checks the cache per pass (normal and core-only; it did not before) and stores a merged pass under the
@@ -701,7 +841,7 @@ machine with RAM and a free Workbench slot runs the steps; if every roomy
 machine's Workbench limit is full, they queue on the best of those. If no
 machine has the RAM, the gate prints why (each machine's free RAM) and
 re-checks every 30 s for up to an hour (`LF_WB_RAM_WAIT_S`), then fails as a
-pool failure, which the ship queue requeues. A pool machine that does not
+pool failure. A pool machine that does not
 answer, or answers and exits 3, leaves the choice to the rest (this PC when
 nothing else answers).
 
@@ -716,8 +856,7 @@ The remote run is `ci --wb-only --local` in a
 (uncommitted state included). ssh is session 0, which has no GPU device, so the box reruns it in its signed-in desktop session (`run-interactive.ps1`); with nobody signed in it exits 3 and the gate chooses again. `ci --local` keeps everything here;
 `ci --remote` uses pool machines only; `ci --remote <name>` / `--machine <name>`
 pin one machine, even a short one. `wt gate` and `wt ship` pass `--local`,
-`--remote [name]` and `--machine <name>` through to that `ci` (the ship queue
-gate included). Agents do not pin; a human or the lead can.
+`--remote [name]` and `--machine <name>` through to that `ci`. Agents do not pin; a human or the lead can.
 The placement audit takes a test lane through the pool like `test` (any
 machine) and on a pool machine runs `audit placement` in the synced run folder.
 
@@ -726,7 +865,7 @@ machine) and on a pool machine runs `audit placement` in the synced run folder.
 "This PC" is the maintainer's world-editor machine, Gaming-Box, and only it. Agents never
 run a headless Workbench there. On lf-testbox (PC1, the laptop and primary dev box) and lf-cloud
 the `workbench` cap is present, a Workbench runs there through the pool, and nothing below applies.
-`toolscli status` prints `workbench: ALLOWED` or `NOT allowed` for the machine you are on.
+`tools\cli status` prints `workbench: ALLOWED` or `NOT allowed` for the machine you are on.
 
 On Gaming-Box that is `workbench` missing from the machine's
 caps: `lf.local.json` `pool.machines` entry `{ "name": "local", "caps":
@@ -847,6 +986,19 @@ it, picks a lane and a budget, and prints one line per outcome.
   `session up --hold`. `wt gate` and `wt ship` hold a test lane only for the suite run itself,
   never while `validate --full` or the build runs (`cmdCi` takes no lane; the selftest asserts
   that no gate function acquires one).
+  **A proof or restart is never closed under itself (2026-11-27, `tools/lib/session-heartbeat.mjs`).** A
+  `session.mjs <proof>`, `restart`, `wait` or `run` starts a detached heartbeat that stamps `lease.json` every 30 s
+  (`busyUntil`, three beats ahead) until the command's process ends, at most 45 min. The idle rule counts a busy
+  session as active, and the hold cap waits for it, up to `sessionBusyExtraMin` (20) past cap plus grace so a hung
+  proof cannot keep a lane for ever. `--hold` only raises the hold cap: it never stops the idle rule, which is why a
+  `--hold 20` session was still closed after 5-6 idle minutes. What idles a session is a command that never reaches it:
+  a harness command with no `--client` used to write the default profile (now it goes to client 1, `agent-box/README.md`
+  "session-scoped"). Selftests: `tools/validation/session-tooling-selftest.mjs`, `pool-selftest` "A proof or restart
+  in progress".
+  **`session up --wait` and `maxClients`.** The heat cap `maxClients` limits what the router sends to a pool machine over
+  ssh; the machine you run on is never excluded by it (`up` without `--wait` starts any client count there). With
+  `--wait`, a request no machine can run at all (no machine with the `clients` cap) now refuses at once with the
+  machines it looked at, instead of saying "no session lane freed within 90 min" after a second.
 - **RAM gate (every machine, read live).** A job starts on a machine only when that machine's
   free RAM, read at that moment (`freemem` here, one ssh read on a pool machine, the same check in
   the box's slot holder), covers it. A session reserves its server (`sessionReserveServerMb`, 600)
@@ -888,6 +1040,23 @@ it, picks a lane and a budget, and prints one line per outcome.
   for an idle session's 3-5 min reap instead of starting beside it. Selftests: `tools/validation/pool-ram-selftest.mjs`
   (full machine queues, island refused, small test admitted, Workbench counted); `pool-selftest` pins its RAM with
   `LF_POOL_TEST_FREE_MB` so this PC's real load never decides it.
+- **Commit headroom (2026-11-19, `tools/lib/pool-commit.mjs`).** Free physical RAM is not what Windows refuses
+  allocations on: committed memory (every private page promised to a process, resident or not) against the commit limit
+  (RAM plus the fixed pagefile) is. lf-testbox sat at 70.2 of 71.2 GB committed with about 9 GB of RAM free, so the pool kept
+  starting clients (3.8-5.3 GB of commit each), Workbenches (2.7-5.7 GB) and servers (1-2.6 GB), and git (0xc000012d,
+  STATUS_COMMITMENT_LIMIT), gh ("out of memory allocating heap arena map"), bash fork and the Claude agents (0xC0000409)
+  crashed. Every start now also needs commit headroom: `limit - committed - fresh lane locks - what running processes still
+  grow into - the job's commit peak` must stay at or over **`minFreeCommitMb`** (default 6 GB, kept free for agents, git and
+  node; `pool.json` / `lf.local.json` "pool", env `LF_POOL_MIN_FREE_COMMIT_MB`), else the job queues with a reason that
+  names it (`commit 70.2/71.2 GB used (1.0 GB headroom) minus 5.5 GB commit peak for the session would be under 6.0 GB`).
+  Per-kind commit peaks: seeds client 5.5, Workbench 6, server 2.6, test 1.5 GB, then the p90 of the highest private bytes
+  each ended process held (`commit:<kind>` in `pool-peaks.json`, same samples rule as the RAM peaks). The commit is read
+  with the same PowerShell call that reads RAM (`Win32_OperatingSystem`: `TotalVirtualMemorySize - FreeVirtualMemory`
+  over `TotalVirtualMemorySize`), here, over ssh (`remoteState`) and in the slot holder's own gate (`commit-short`). A
+  machine under its commit floor ranks as having no room, and `pool status` prints `commit used/limit GB used (floor ...)`
+  beside the RAM figure and on the queue line of a job waiting on RAM; the peaks line adds the commit peaks. A working-set
+  trim frees physical RAM but no commit, so a commit refusal skips it: what frees commit is a session closing, which the
+  idle-session reaper does after 3 min while a job waits. Selftest: `tools/validation/pool-commit-selftest.mjs` (faked 70.2/71.2 GB with 9 GB of RAM free).
 - **What each process is, and whose peaks (2026-11-17, `docs/architecture/ram-budget.md`).** One PowerShell classifier
   (`Get-LfArmaRows` in `pool-ram.mjs`) serves the pool's scan and the box holder's gate. A server whose `-profile` is
   `<checkout>\server\profile\test` is a **test** (its peaks used to land under `server`, so `test:*` never left its seed);
@@ -905,7 +1074,28 @@ it, picks a lane and a budget, and prints one line per outcome.
   a RAM-stuck one drains its machine (no new job of either lane kind starts there, since tests eat
   the same RAM) until it fits, as long as draining can help it (its need fits in free RAM plus what
   the pool's running jobs there hold). A job that could not fit even on an empty machine never
-  blocks anyone.
+  blocks anyone. A **session** waiting on RAM holds its place after `sessionStarveMin` (10) minutes, so
+  a stream of tests cannot keep it out (sessions waited 35-65 min on 2026-11-22).
+- **No ticket waits forever (2026-11-22, `pool-unstick-selftest`).** An ask is capped at the machine's
+  RAM less the floor; a job whose own peak is over that is `neverFits`: it never holds the machine and
+  starts alone once no other lane job runs there. Only a game process in its first `GROWTH_WINDOW_S`
+  (300 s) counts toward "what the running jobs still grow into" (a Workbench always may); before,
+  every live process counted up to its p90 peak for its whole life and the RAM trim cut working sets
+  to tens of MB, so lf-testbox read 38 GB of growth with 19 GB free and tests waited on 23-42 GB asks
+  with every lane free. The trim runs at most once per 20 s for the whole PC (`<hub>/pool/last-trim`)
+  and never on a session under 3 min old. A ticket's ask is rewritten when it moves by 0.5 GB.
+  `pool status` prints `STUCK: <why>` under a ticket that cannot start as things stand and
+  `WAITING LONG` past `waitWarnMin` (10); `tools\cli lead` lists those tickets in its POOL block.
+- **Waits survive an agent's tool timeout.** A `test` rerun from the same worktree for the same purpose
+  within 15 min keeps the queue age of the request it replaces (when that one is gone), as `session up`
+  already did. A waiting run prints its position once a minute and, if its own wait budget runs out,
+  says the pool is busy, not broken: rerun the same command.
+- **Process load.** Concurrent `validate` runs share one fan-out (`<hub>/validate-runs`, `shareConcurrency`):
+  eight at once had started 96 checks with their git and PowerShell children, and Git Bash ran out of
+  processes at about 520. `tools\cli hidden --orphans [--hours N] [--close]` lists (stops) our node, bash,
+  sh, PowerShell and timeout helpers whose parent died over N hours ago (default 6; lane-lock holders and
+  daemons such as the main-guard worker excepted). The write-guard hook exits after 10 s when its caller
+  never closes stdin (one ran 68 h).
 - **Where the RAM goes, and orphans (2026-11-17, `tools/lib/ram.mjs`).** `tools\cli ram [--machine <name>]` prints,
   per pool machine, free RAM and commit, working set and private bytes by role (claude agents, MCP children per claude,
   tools/cli node, test and session servers, clients, Workbench, main guard, T3, git, shells, Defender, Search, NVIDIA,
@@ -1026,7 +1216,7 @@ on the laptop's desktop. Everything that drives them follows the session there: 
 state`, `reset`, `join`, `roster`, `film` and every proof verb run in the run folder over ssh (`--local` keeps
 one on this PC), and a path of this worktree among a proof's arguments (an out dir) is mapped into the run folder
 and copied home afterwards. `asset states <slug> --shots` follows the session the same way; `--local` pins it here.
-`session pull` copies other evidence back. Filming there is #482.
+`session pull` copies other evidence back (a session on this PC: each client's newest `console.log` and `el-captures` and the server log into `tmp/session-pull/local-<time>/`). Filming there is #482.
 
 **A machine that goes away.** A remote test or e2e run whose slot holder drops, or whose ssh fails while the machine
 stops answering, is not a verdict: the machine is marked down for the health window and the run queues again
@@ -1043,6 +1233,14 @@ runs `--profile full`; `--res`, `--visible` and `--sound` without `--profile` al
 profile is recorded in `session.json`, kept by `join` and `restart`, and shown by `status`. A
 `capture` on a lowspec session prints one WARN (the shot still goes out; the proofs capture to
 move the camera, so they run unchanged); `shots`, `journey` and `film` refuse a lowspec session.
+
+**`--host` (listen-host session).** `session up --host [--clients N]` boots client 1 as a listen server
+instead of starting a dedicated server (`agent-box/README.md` "Listen-host session"): `--clients N` adds N
+joiners, so `--host --clients 1` is two players. It takes the same pool lane, port, queue, hold cap and RAM
+gate as any session, runs under either profile, and is recorded as `host: true` in `session.json`
+(`status` shows one pid as both server and client 1). `restart` and `rejoin 1` are refused (closing the
+host closes the server). Use it only for what a host's own character shows; everything else stays on a
+dedicated server.
 
 A profile is a list of levers, each one measured below; `--levers a,b` runs any subset.
 `lowspec` = `res fps tex geom post shadow view`:
@@ -1119,6 +1317,14 @@ late-join path (`session join`) trims first when free RAM is under the floor plu
 reserve, then refuses with a one-line reason if it still would breach the floor (#563). The lane count (`lanes.session`) stays 2 here: raise it only after a run with three
 concurrent proofs holds the floor.
 
+**Pictures leave before `down` (2026-11-27).** `session down` deletes each client's screenshot folders (`el-captures`)
+with the session, and a `--profile full` round's pictures went with it more than once. Copy them out first:
+`node agent-box/session.mjs pull <dir>` (every client's newest `el-captures` and `console.log`, the server log), or
+`tools\cli evidence ...` for a PR picture. A UI, HUD or two-player proof that takes pictures (`clinic-bed-proof`,
+`lot-sheet-proof`, `crime-playtest-proof`, `downed-call`, `downed-flow-proof`) is `--profile full`; the log-reading
+proofs (`map-search-proof`, `jip-sweep-proof`) are lowspec. The list with their arguments is in `agent-box/README.md`
+("Proofs added 2026-11-27"). If `session up` fails with `GAME UPDATE PENDING`, do not retry it: see "Game update guard".
+
 ### Session boot time
 
 Where `session up` spends its time (lf-cloud, lowspec, 1 client, 2026-11-14, from the box's `up.log` and
@@ -1188,6 +1394,41 @@ child of the session when the connection closes. Without the cap a remote machin
 `restart`, the harness and the proof verbs from that worktree go there (above). `journey` drives clients in-process,
 so it runs on this PC; it refuses `--machine lf-testbox` and a recorded remote session. Clients on this PC can join a
 box server over the LAN (manual steps below).
+
+### Game update guard (`game-update`)
+
+On 2026-11-27 (~15:03) Steam updated the Reforger client (app 1874880, build 26639613) but not the dedicated server
+(app 1874900, stayed on 26257316): Steam suspends a server update while any `ArmaReforgerServer.exe` runs. Every
+`session up` then booted a server that answered `Client uses unsupported protocol version`, waited ~5 min for
+"server not ready", and the agents' retries kept a server running, which kept Steam from updating
+(`docs/debug-log-triage.md`). The guard reads what is on disk (`tools/lib/game-update.mjs`, milliseconds, no process
+started) and says it at once:
+
+- **Signals.** The app build ids are different numbers even when the apps are in step (client 26639613, server
+  26634883 on a good day), so they are not compared with each other. The check is the game version in the exes
+  (`ArmaReforgerSteam.exe` against `ArmaReforgerServer.exe`, e.g. 1.9.0.42, read from the version resource's string
+  table) plus each Steam manifest (`appmanifest_<id>.acf`: `buildid` against `TargetBuildID`, and a `StateFlags` bit
+  for update required, running, paused, started, downloading, staging or committing). Paths come from
+  `ENFUSION_GAME_PATH`, `ENFUSION_SERVER_PATH`, `ENFUSION_WORKBENCH_PATH` (env, then `lf.local.json`, then the Steam
+  defaults).
+- **`session up`** (the machine that boots the server runs it, so a pool machine checks itself) fails in under a second
+  with `FAIL  GAME UPDATE PENDING: client 1.9.0.42 (build 26639613) vs server 1.8.1.7 (build 26257316): the server is
+  behind the client. Fix: tools\cli game-update ...`. Do not retry it: each retry starts a server that keeps Steam out.
+  A `--clients 0` session starts no client, so there it is a `WARN` and the session boots. `LF_SKIP_GAME_UPDATE_CHECK=1`
+  skips the check. `test`, `e2e` and `dev` boot only the server (no client joins), so the protocol line cannot occur
+  there and they do not check.
+- **`tools\cli status`** always prints one `game:` line; **`pool status`** prints the `GAME UPDATE PENDING` line when
+  this PC's apps disagree or a manifest says an update is queued.
+- **`tools\cli game-update [--check] [--dry-run] [--wait-min N] [--update-min N]`** is the fix. It refuses at once
+  while any session lane on this PC is held (`session down` there first); waits up to `--wait-min` (default 20) for
+  running Reforger processes of the lagging apps to end, never stopping one (test servers finish on their own, and
+  while the install is out of step no new session starts); asks Steam to update through `steam://install/<app id>`;
+  and waits up to `--update-min` (default 30) for the manifests and exe versions to match. `--check` only prints the
+  verdict (exit 1 when pending). It touches this machine's own install and nothing else: never the 0grind server.
+  Run it on a pool machine over ssh (`node tools/cli.mjs game-update`) for that machine's install.
+
+`selftest`: `tools/validation/game-update-selftest.mjs` (fixture manifests and exes; the held-session, wait-budget,
+update and timeout paths over fake effects).
 
 ### Box setup
 
@@ -1274,7 +1515,7 @@ the `ci --wb-only` steps (`build`, the compile, `validate --full`) re-run in it 
 through `interactiveSpawnDetached`; `ui-image`, `asset run`, `pack` and `call wb_*` re-run in it when started over ssh. With no
 signed-in (or a disconnected) session each stops at once with `<machine> has no signed-in desktop session: log in once`;
 `chooseGate` never picks such a machine (a pin or "all of them" is `none`, not a wait) and `pool status` shows its
-`desktop:` line. The `LF-DesktopHelper` logon task (`toolscli desktop-helper setup <machine>`, docs/setup.md "Desktop helper")
+`desktop:` line. The `LF-DesktopHelper` logon task (`tools\cli desktop-helper setup <machine>`, docs/setup.md "Desktop helper")
 keeps the session awake and writes the heartbeat `pool status` reads.
 
 ssh runs in session 0. The box's signed-in desktop is session 1, so
@@ -1441,6 +1682,10 @@ as `tmp/pr-body.md`. A shared session scratch dir lets one agent publish
 another's file. `validate-worktrees` warns when the main checkout has
 untracked files under `addons/` or `tools/`.
 
+A node selftest's temp folder comes from `scratchDir()` (`tools/lib/scratch.mjs`) and is removed when the process
+ends; `tools\cli tmp-sweep [--hours N] [--dry-run]` deletes older `lf-*` folders a killed run left in the OS temp dir
+(link-safe, default 24 h).
+
 **One-time setup**: GitHub CLI must be authenticated once per machine
 (`gh auth login`). The REST API fallback works with a `GITHUB_TOKEN` env var
 instead.
@@ -1451,9 +1696,9 @@ The maintainer edits DebugWorld by hand in Workbench in his own worktree (`Life-
 branch `ws/town-maintainer-edits`). When he says done, the lead runs, from the main checkout on that PC:
 
 ```sh
-toolscli world diff --wt town-maintainer-edits          # what changed, one line per entity, NOISE apart (under 3 s)
-toolscli world ship --wt town-maintainer-edits --dry-run
-toolscli world ship --wt town-maintainer-edits          # one SUMMARY line; then toolscli wt ship-status town-maintainer-edits
+tools\cli world diff --wt town-maintainer-edits          # what changed, one line per entity, NOISE apart (under 3 s)
+tools\cli world ship --wt town-maintainer-edits --dry-run
+tools\cli world ship --wt town-maintainer-edits          # one SUMMARY line; then tools\cli wt ship-status town-maintainer-edits
 ```
 
 - **diff** (`tools/lib/world-diff.mjs`) matches entities by name, or by prefab plus parent path when unnamed, children
@@ -1470,7 +1715,7 @@ toolscli world ship --wt town-maintainer-edits          # one SUMMARY line; then
 - **Gate tier T1w** ("Gate tiers"): the queue gates such a branch with static validate, the placement audit on the
   touched layers and the layer-named tests (a failing test warns, it does not block). A property or component change, a new layer, a prefab no layer used
   before or any other `addons/` file makes it T2.
-- `toolscli world sync` is the other half (`tools/lib/world-sync.mjs`, a separate change).
+- `tools\cli world sync` is the other half (`tools/lib/world-sync.mjs`, a separate change).
 - Agents never touch the maintainer's worktree; the proofs run on fixtures (`tools/test/fixtures/world-diff/`).
 
 ## Keeping your world editor safe
@@ -1488,7 +1733,7 @@ toolscli world ship --wt town-maintainer-edits          # one SUMMARY line; then
 ## Maintainer world edits
 
 The maintainer hand-edits DebugWorld in Workbench, in his own worktree (`ws/town-maintainer-edits`) on the lead's PC, with
-uncommitted `.layer` edits at any time. `toolscli world-sync` keeps that worktree level with `origin/main` without losing
+uncommitted `.layer` edits at any time. `tools\cli world-sync` keeps that worktree level with `origin/main` without losing
 or mangling them. (Other tools for this workflow add their own `###` subsections under this heading.)
 
 ### What blocks a world ship, what warns
@@ -1504,8 +1749,8 @@ On any `town-maintainer-*` branch the `ci` placement audit (full gate, T1 and T1
 ### Keeping it level with main (`world-sync`)
 
 ```sh
-toolscli world-sync [--wt <slug>] [--dry-run] [--force]     # default --wt town-maintainer-edits; run on the PC that has it
-toolscli world-sync --watch-hint                            # prints the line the lead runs at each check-in (no daemon)
+tools\cli world-sync [--wt <slug>] [--dry-run] [--force]     # default --wt town-maintainer-edits; run on the PC that has it
+tools\cli world-sync --watch-hint                            # prints the line the lead runs at each check-in (no daemon)
 ```
 
 Engine: `tools/lib/world-sync.mjs` (`syncWorktree(dir, { dryRun, force })`); the CLI entry is `tools/commands/world-sync.mjs`.
@@ -1593,7 +1838,22 @@ fan-out on this PC at 1-3 GB free took validate itself down; docs/architecture/r
   worktree: a fresh worktree skips each check another worktree passed on identical inputs (2026-11-17: 318 of 361
   checks skipped on a fresh worktree; before, each slice's first validate ran all of them, ~4-6 min under load).
   `always` and `ttl=` checks never use it. Delete the file to stop sharing.
-- Checks start longest first (from the recorded times) and every run ends with `slowest: ...`.
+- Checks start longest first and every run ends with `slowest: ...`. The time of a check comes from this worktree's last
+  green run, else from `tools/lib/validate-order-seed.json` (`tools/lib/validate-order.mjs`): a fresh worktree and every CI run
+  (a fresh checkout, only the green fingerprints cached) used to start in file-name order, so `world-sync-selftest` and
+  `merge-drivers-selftest` began last and ran alone (2026-11-27: 486 s wall for 308 s of work per worker). Refresh the seed after
+  a `validate --all` with `node tools/lib/validate-order.mjs --write`; it only orders, a stale seed costs nothing.
+- GitHub already caches a green set (`actions/cache`, .github/workflows/validate.yml: #3189), so a PR runs only the checks whose
+  inputs changed; a push to main runs every check and refreshes it. A PR that touches `tools/lib/` re-runs every selftest
+  that imports it, so keep the slow selftests fast: see below.
+- **A git-heavy selftest is split into sections** (`tools/lib/selftest-sections.mjs`): `S.add("name", () => {...})` per scene,
+  `process.exit(await S.run({ failed: () => failed, summary }))` at the end. The parent re-runs the file once per section
+  (`LF_SELFTEST_SECTION`), up to `LF_SELFTEST_JOBS` (default half the CPUs, 2-4) at a time, replays the output in order and
+  adds up the failures; every assertion still runs once, in the same code. spawnSync blocks the event loop, so scenes in one
+  process only ever added up. Used by world-sync, merge-drivers, pr-keeper and output-budget (84 to 28 s, 93 to 15 s in isolation,
+  2026-11-27). A section builds its own scratch repo; sections share nothing. Setup spawns are the other cost (about 45-80 ms
+  each on Windows): write a scratch repo's identity into `.git/config` instead of five `git config` calls, and `commit -a`
+  instead of `add -A` + `commit` after the first commit. `selftest-sections-selftest.mjs` proves the helper and the ordering.
 - Each check has a budget: 600 s (`LF_VALIDATE_CHECK_BUDGET_S`), 1200 s for the Workbench compile and `world-sync-selftest` and `selftest-scratch-selftest` (`SLOW_CHECK_S in `tools/cli.mjs`; it spawns ~500 git processes). A check over it
   prints `TIMEOUT validate/<check>`, is killed with its children and fails. Check times leave out any time the
   validate process itself was frozen (a synchronous call beside the checks, as `ci` runs validate beside the build);
@@ -1622,7 +1882,6 @@ parallel, each with its own timeout; one that fails prints one line and the rest
   5 min (a busy box, lf-cloud's 7 s ssh), `DOWN` otherwise, with `** slow: no answer in 9 s **`; a slow machine never drops the section.
   When the budget itself cuts a machine the section ends with `pool budget N s exceeded ... partial rows for ...`. A machine whose
   free RAM is under the pool floor (`minFreeMb`, 1.5 GB) adds `WARN RAM: <machine> has 0.5 GB free, under its 1.5 GB floor`: it takes no new job.
-- SHIP QUEUE: `SHIP QUEUE 1 gating, 2 queued, oldest wait 14 min (<slug> #<pr>)`, from the same file `ship-queue status` prints.
 - USAGE: one line, the Gaming plan's real 5h and weekly utilization, pace and advice from `usage --plan` (docs/agent-budget.md "Plan utilization"); `USAGE Gaming: plan usage unavailable (why)` when the endpoint or token fails.
 - ACCOUNTS and SLICES appear when `usage --accounts` and `slice list --ready` exist; until then each prints one skip line.
 
@@ -1637,7 +1896,15 @@ GitHub cannot list the merged PRs it prunes nothing.
 
 On 2026-11-17/18 three agents wrote a localization diff and several `LF_Test_*.c` files into the lead's main checkout instead of their worktree, and each one blocked `git pull --ff-only`. Most agents are launched with the main checkout as their cwd and `cd` into the worktree only for shell commands, so the cwd alone is not a signal. Two pieces, both cheap:
 
-- **PreToolUse hook** (`.claude/settings.json` runs `tools/hooks/main-write-guard.mjs`, rule in `tools/lib/main-write-guard.mjs`). Write, Edit, MultiEdit and NotebookEdit are denied on a file under the main checkout's `addons/`, `tools/`, `docs/`, `website/`, `agent-box/`, `.claude/`, `.githooks/` or `.github/` when the session is an agent: its cwd is a linked worktree, or `wt new` ran in this session (it writes `tmp/wt/session-claims/<session id>.json`; a claim ends when the worktree folder is gone or after 48 h). The deny names the worktree path to write instead. Never denied: the session's own worktree, main's `tmp/` and `lf.local.json`, a session with no claim and cwd in main (the lead, the maintainer's own editing), Read and Bash. `LF_ALLOW_MAIN_WRITE=1` turns it off. A broken hook allows the call. One call costs about 60 ms (`main-write-guard-selftest` prints the measure).
+- **PreToolUse hook** (`.claude/settings.json` runs `tools/hooks/main-write-guard.mjs`, rule in `tools/lib/main-write-guard.mjs`). Write, Edit, MultiEdit and NotebookEdit are denied on a file under the main checkout's `addons/`, `tools/`, `docs/`, `website/`, `agent-box/`, `.claude/`, `.githooks/` or `.github/` when the session is an agent: its cwd is a linked worktree, or `wt new` ran in this session (it writes `tmp/wt/session-claims/<session id>.json`; a claim ends when the worktree folder is gone or after 48 h). The deny names the worktree path to write instead. Never denied: the session's own worktree, main's `tmp/` and `lf.local.json`, a session with no claim and cwd in main (the lead, the maintainer's own editing), Read, and a shell command that only reads. `LF_ALLOW_MAIN_WRITE=1` turns it off. A broken hook allows the call. One call costs about 60 ms (`main-write-guard-selftest` prints the measure).
 - **`tools\cli lead stray [--dry-run]`**, also run by the lead view (`STRAY` line; `LF_LEAD_STRAY=0` turns it off): in the main checkout on branch `main`, untracked files under those folders older than 2 minutes are moved to `C:\LF\lead\stray\<timestamp>\<same relative path>` (`LF_LEAD_STRAY_DIR` overrides; `tmp/stray` when there is no `C:\LF\lead`). Tracked files an agent modified are listed with the `git diff` hint, never reverted.
 
-The hook cannot see a shell write (`echo > file`, a script); the stray pass is the net for those.
+**Shell writes (#3700).** The same hook now runs for Bash and PowerShell. `shellWriteTargets` reads the command line (quotes respected, `;` `&&` `|` split, `cd`/`Set-Location` followed) and denies a `>`/`>>` redirect, `tee`, `sed -i`/`perl -i`, `Set-Content`/`Add-Content`/`Out-File`/`New-Item`/`Remove-Item`/`Move-Item`, `rm`, `mv`, `touch` or a `cp` destination that lands in the guarded folders of the main checkout, from the same agent sessions and with the same exceptions (own worktree, main `tmp/`, `lf.local.json`, the lead, `LF_ALLOW_MAIN_WRITE=1`). Reads, a `cp` source and `/dev/null` are never denied. A script that writes by itself (`node x.mjs`) is still invisible to it; the stray pass and the stash below are the net.
+
+**Git writes (2026-11-27).** Three agents ran `git pull` in the main checkout before `wt new` in the week of 2026-11-24. The write guard could not catch it: before `wt new` an agent has no session claim and looks like the lead. Nobody needs a shell git write there (`wt new` fetches and branches from `origin`; the lead view and the main guard fast-forward through node, which the hook never sees), so `shellGitWrites` refuses `git pull`, `merge`, `rebase`, `reset`, `checkout`, `switch`, `commit`, `stash` (not `stash list`/`show`), `cherry-pick`, `revert`, `clean`, `restore`, `add`, `rm`, `mv`, `push`, `tag`, a branch delete or move and `worktree remove`/`prune`/`move` whose git dir is the main checkout (the cwd followed through `cd`, or `git -C <dir>`), for every session. Reads (`status`, `log`, `diff`, `show`, `fetch`, `branch --list`, `worktree list`) and any git in a worktree or another repository stay open. `LF_ALLOW_MAIN_GIT=1`, in the environment or as an inline prefix (`LF_ALLOW_MAIN_GIT=1 git pull`, `$env:LF_ALLOW_MAIN_GIT=1; git pull`), is the human override. `main-write-guard-selftest` section 7 proves it.
+
+**A blocked fast-forward heals itself (#3700).** On 2026-11-19 a stray tracked edit (`docs/features/sites.md`, then `tools/town/drops.mjs`) stalled the main guard ~2 h and left the checkout 173 commits behind. The guard's `freshenMainCheckout` and `lead` (when `origin/main` is ahead and a tracked file is modified) call `healBlockedFastForward` (`tools/lib/main-ff-heal.mjs`): when `merge --ff-only origin/main` fails because of tracked edits, every modified file that is not under a `Worlds/` folder goes to `git stash push` with a label naming the files (`lf-main-ff-heal <time>: stray tracked edits ...`; never discarded, `git stash pop` in the main checkout restores it), the fast-forward is retried, and one alert line goes to `tmp/logs/main-guard.log` (`ALERT ...`) and to `<hub>/main-ff-alert.json`, which the lead view prints as a `MAINFF` line for 12 h. A `Worlds/` file is the maintainer's hand work (see "Maintainer world edits"): it is never stashed, and the alert names it. An untracked file in the way is left to `lead stray`. `main-ff-heal-selftest` proves it on throwaway repos.
+
+**Untracked collisions heal too (#3795).** The same day the checkout sat 2+ h behind again because agents left two untracked copies of files main later added (`LF_CrewRob.c`, `LF_Test_PrisonBreak.c`): git stops with "untracked working tree files would be overwritten by merge". `healBlockedFastForward` now reads `git status -uall`, keeps the untracked paths that `origin/main` tracks (`git ls-tree`), and stashes them with the tracked edits in one `git stash push -u -m "lf-main-ff-heal ...: stray edits and untracked copies of files main added ..." -- <files>` (the pathspec leaves every other untracked file where it is; `git stash pop` restores them), retries the fast-forward and writes one alert line. A colliding path under `Worlds/` is still the maintainer's and is never stashed. The earlier tracked-edit case did not heal because the running guard (started 2026-11-15) still held pre-#3700 code: the guard can only restart on new code after the checkout fast-forwards, and the checkout could not fast-forward without the heal, so the STALE state looped (main-guard.log 03:35 to 09:13 UTC); `lead` runs from the current worktree's code and heals a modified-file block on its own, and a guard restart after a merge to `tools/main-guard.mjs` or `tools/lib/main-ff-heal.mjs` picks it up.
+
+The hook cannot see every shell write (a script that writes by itself); the stray pass is the net for those.

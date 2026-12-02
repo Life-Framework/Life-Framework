@@ -30,6 +30,7 @@ class LF_ChainTraceListener : Managed
 class LF_ChainTrace
 {
 	static const string FEATURE = "Chains";
+	// lf-fixed: poll cadence of a loop, not a balance value
 	static const int SWEEP_MS = 5000;
 	static const float CUE_COOLDOWN_S = 60;
 	static const float LEAD_COOLDOWN_S = 300;
@@ -295,7 +296,8 @@ class LF_ChainSmellLead : LF_EventSubscriber
 			return true;
 
 		string place = LF_WantedReports.DescribePlace(smell.m_vPosition);
-		LF_ServiceCalls.Place(smell.m_sListenerUid, "police", place, "#LF-Chain_SmellLead", smell.m_vPosition);
+		// A tip, not a 911 call: the listener only smelled it, so an unfounded close never counts against them (#4606).
+		LF_ServiceCalls.Place(smell.m_sListenerUid, "police", place, "#LF-Chain_SmellLead", smell.m_vPosition, null, true);
 		LF_Debug.Info(LF_ChainTrace.FEATURE, string.Format("smell lead for site %1 at '%2'", smell.m_sSiteId, place));
 		return true;
 	}

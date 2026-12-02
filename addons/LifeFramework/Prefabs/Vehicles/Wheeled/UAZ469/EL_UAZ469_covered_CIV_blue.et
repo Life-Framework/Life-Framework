@@ -1,12 +1,46 @@
 Vehicle : "{C8B16ABCA57679A2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_blue.et" {
  ID "E1A469BE1A000002"
  components {
+  LF_LicensePlateManagerComponent "{5984C85FA25812F2}" {
+   m_Plates {
+    LF_LicensePlatePointInfo "{FAC374EBE54FAA60}" {
+     Offset -0.34 0.78 -1.92
+     Angles 0 0 0
+    }
+    LF_LicensePlatePointInfo "{1B8930908B08FD01}" {
+     Offset 0 0.62 2.22
+     Angles 180 0 0
+    }
+   }
+  }
   LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
   }
   LF_VehicleStorageAccessControl "{E1A469BE1A000004}" {
   }
   ActionsManagerComponent "{C97BE5489221AE18}" {
    additionalActions + {
+    LF_VehicleLoadAction "{186B0139BDE765A3}" {
+     ParentContextList {
+      "door_rear"
+     }
+     "Sort Priority" 15
+    }
+    LF_VehicleUnloadAction "{7EACE44D3EDCECF4}" {
+     ParentContextList {
+      "door_rear"
+     }
+     "Sort Priority" 16
+    }
+    LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
+     ParentContextList {
+      "default"
+     }
+    }
+    LF_RepairKitAction "{3332A1C0E5D70011}" {
+     ParentContextList {
+      "default"
+     }
+    }
     LF_VehicleLockAction "{E1A469BE1A000006}" {
      ParentContextList {
       "door_l01"
@@ -32,6 +66,14 @@ Vehicle : "{C8B16ABCA57679A2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_
      }
      UIInfo UIInfo "{5EA2C40700000002}" {
       Name "#LF-Search_Vehicle_Action"
+     }
+    }
+    LF_VehicleSearchFullAction "{5EA2C50700000001}" {
+     ParentContextList {
+      "door_l01"
+     }
+     UIInfo UIInfo "{5EA2C50700000002}" {
+      Name "#LF-Search_Full_Action"
      }
     }
    }

@@ -29,8 +29,8 @@ tools\cli grid place <slug> --cell cXrY --span WxH     # fenced yard + claim fil
 1. **BUILD.** Host building as a whole-building kit in its claim. Every interactable is an existing system (read its
    `Feature.md` and `docs/features/<area>.md`; a shop is a `store` block in `spec.json`). Props: era-current 1989 vanilla
    first, then CC0, then Meshy. Look: `look grid:<slug>` plus `look --interior` per room, day and night. Grade it C.
-2. **POLISH 1 (C to B).** A light in every room, the facade lit at night, walls dressed, every surface stocked or used,
-   signage. Look again.
+2. **POLISH 1 (C to B).** A light in every room, the facade lit at night (`polish` "Night"), walls dressed, every shelf
+   stocked with single items (no piles, no empty runs), signage. Look again. (A sign plate is blank in `look`: read it in a session.)
 3. **POLISH 2 (B to A).** Lived-in detail, clutter with a story, night mood. Fix whatever the pictures show floating,
    clipping, empty or white. `tools\cli building check <slug>` (offline, every pass) and `tools\cli audit placement --grid --strict`
    (in the world, once per pass) clean.
@@ -72,8 +72,8 @@ pass, the counts table, `## Manual testing`. No town layers, no `ws/town-maintai
   `"pack": true`, and the layer is committed like any other. Never keep a layer untracked, never put a pack prefab in
   `GridWorld_Layers/` (`validate-addon-boundary`). A layer already written there: `grid free <slug>`, then `grid place ... --again`.
   `look grid:<slug>`, `audit placement --grid` and `session up --mission grid` load it through the pack grid world.
-- A GUID is made once and kept (rule 2); typed coordinates only in a building-space row the script writes. `look` queues on the pool, never here.
+- A GUID is made once and kept (rule 2); typed coordinates only in a building-space row the script writes. `look` queues on the pool, never here. One price owner per item, mannequins wear what their outlet sells, an action prop has an `RplComponent` (`validate-shop-price-owners`, `-mannequin-outfits`, `-actions-have-rpl`). A session picture: `session.mjs pull <dir>` before `down` deletes it.
 
 ## Environment
-No Workbench on the maintainer's PC (Gaming-Box); on lf-testbox (PC1) it is allowed through the pool (`toolscli status` says which you are on). Never pin a machine. Run in the foreground (timeout up to 600000 ms) or `t3_background_wait`;
+No Workbench on the maintainer's PC (Gaming-Box); on lf-testbox (PC1) it is allowed through the pool (`tools\cli status` says which you are on). Never pin a machine. Run in the foreground (timeout up to 600000 ms) or `t3_background_wait`;
 never end the turn with a run pending. Never `--force`, `rm -rf` or `Remove-Item -Recurse` a worktree (`wt prune`).

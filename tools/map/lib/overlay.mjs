@@ -33,9 +33,18 @@ const fixtureAreaOf = (b) => {
   return a;
 };
 
+// A listed overlay LF_MapPois_X.conf owns the folder LF_MapPois_X/ beside it (LF_ConfigOverlay.LoadFolderOverlays): its files
+// load right after it, in path order.
 const confFiles = (root, dir, prefix) => {
   const d = join(root, dir);
-  return existsSync(d) ? readdirSync(d).filter((n) => n.startsWith(prefix) && n.endsWith(".conf")).sort().map((n) => join(d, n)) : [];
+  if (!existsSync(d)) return [];
+  const out = [];
+  for (const n of readdirSync(d).filter((x) => x.startsWith(prefix) && x.endsWith(".conf")).sort()) {
+    out.push(join(d, n));
+    const folder = join(d, n.slice(0, -5));
+    if (existsSync(folder)) out.push(...readdirSync(folder).filter((x) => x.endsWith(".conf")).sort().map((x) => join(folder, x)));
+  }
+  return out;
 };
 
 // One row of LF_MapAreas.conf (class LF_MapAreaRow, members as the game reads them) as the renderer draws it. Points
@@ -77,7 +86,8 @@ export function loadKinds(root) {
     for (const f of confFiles(root, d, "LF_MapPois")) {
       for (const b of findBlocks(parseConf(readFileSync(f, "utf8")), "LF_MapPoiKind")) {
         const kind = str(b.props.m_sKind);
-        if (!kind) continue;
+        // A removal row belongs to the town-only overlay (LF_MapPois_PlaytestTown.conf): the island map never loads it.
+        if (!kind || str(b.props.m_sOp) === "remove") continue;
         rows.set(kind, { kind, category: str(b.props.m_sCategory, "civic"), icon: str(b.props.m_sIcon), label: str(b.props.m_sLabel), minZoom: num(b.props.m_fMinZoom, 0), visibility: str(b.props.m_eVisibility, "PUBLIC").toUpperCase(), role: str(b.props.m_sRole) });
       }
     }

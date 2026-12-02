@@ -1,0 +1,625 @@
+{
+  "schema": 1,
+  "kit": "farm-compound",
+  "system": "sites",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Hideout.layer",
+    "group": "*",
+    "origin": "Roadmap_Hideout",
+    "frame": "origin-entity",
+    "also": [
+      "addons/LifeFramework/Worlds/GridWorld/GridWorld_Layers/Grid_slice_2685.layer",
+      "tools/town/kits/sources/farm-compound-centre.layer",
+      "tools/town/kits/sources/farm-compound-night-props.txt"
+    ]
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -10,
+        5
+      ],
+      "max": [
+        16,
+        38
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "An open farm yard: the barn is the host (its front doors at +z), the centre of the contested site stands 14 m in front of the front wall, the flag, strongbox and plate within 10 m of it, and a net-fence ring with a gate gap around the yard. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "site-centre",
+      "name": "FarmCompound_Centre",
+      "prefab": null,
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        0,
+        0,
+        14
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_ContestedSiteComponent",
+          "set": {
+            "m_sHideoutId": "\"farm_compound\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barn-door",
+      "name": "FarmCompound_Door",
+      "prefab": "{99D61E9EDBDF3CC8}Prefabs/Structures/BuildingParts/Doors/EL_Door_Base.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0.15,
+        -0.024,
+        5.3
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_HideoutDoorComponent",
+          "set": {
+            "m_sHideoutId": "\"farm_compound\"",
+            "m_bOrganizationHideout": "1",
+            "m_ePerk": "2"
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_LockComponent",
+          "set": {
+            "m_bDebugLocked": "1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barn-stash",
+      "name": "FarmCompound_Stash",
+      "prefab": "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [0.7, 0, 2.5],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barn-lease-board",
+      "name": "FarmCompound_LeaseBoard",
+      "prefab": "{71561948901AB42E}Prefabs/Hideouts/FarmCompoundLeaseBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [-3.4, 0, 4.7],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-shed",
+      "name": "FarmCompound_GarageShed",
+      "prefab": "{CD482A0133DA4F12}Prefabs/Hideouts/FarmCompoundShed.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [8, 0, 31],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-bench",
+      "name": "FarmCompound_GarageBench",
+      "prefab": "{A9642A5F16678821}Prefabs/Hideouts/FarmCompoundGarageBench.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [11.2, 0, 35],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-toolbox",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [13.5, 0, 35.2],
+      "yaw": 165,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-tires",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [1.8, 0, 32.5],
+      "yaw": -150,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-jerrycan",
+      "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [1.2, 0, 34],
+      "yaw": -70,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "site-flag",
+      "prefab": "{DDE764E40C17C5DC}Prefabs/Sites/LF_SiteFlag.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        7,
+        0,
+        10
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SiteFlagComponent",
+          "set": {
+            "m_sHideoutId": "\"farm_compound\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "site-strongbox",
+      "prefab": "{28F82DEA95808829}Prefabs/Sites/LF_SiteStrongbox.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4.5,
+        0,
+        7
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SiteStrongboxComponent",
+          "set": {
+            "m_sHideoutId": "\"farm_compound\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "site-plate",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -8.5,
+        0,
+        21.2
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"farm_compound\"",
+            "m_vRimColor": "0.1 0.1 0.1",
+            "m_vPaintColor": "0.95 0.78 0.1",
+            "m_vTextColor": "0.1 0.1 0.1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-front-1",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -10,
+        0,
+        24
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-front-2",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        24
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-front-3",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2,
+        0,
+        24
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-front-4",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6,
+        0,
+        24
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-front-5",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10,
+        0,
+        24
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-front-6",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        14,
+        0,
+        24
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-w-7",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -10,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-e-8",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        16,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-w-9",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -10,
+        0,
+        16
+      ],
+      "yaw": 0,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-e-10",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        16,
+        0,
+        16
+      ],
+      "yaw": 0,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-w-11",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -10,
+        0,
+        20
+      ],
+      "yaw": 0,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "fence-e-12",
+      "prefab": "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        16,
+        0,
+        20
+      ],
+      "yaw": 0,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "ground"
+    },
+    {
+      "id": "lamp-barrel-door",
+      "name": "Farm_Lamp_Barrel_Door",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.6,
+        0,
+        6.6
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.012
+    },
+    {
+      "id": "lamp-barrel-flag",
+      "name": "Farm_Lamp_Barrel_Flag",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        5.2,
+        0,
+        9.3
+      ],
+      "yaw": 140,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-barrel-plate",
+      "name": "Farm_Lamp_Barrel_Plate",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -5,
+        0,
+        18.8
+      ],
+      "yaw": 260,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.013
+    },
+    {
+      "id": "farm-lamp-door",
+      "name": "Farm_Lamp_Door",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on lamp-barrel-door",
+      "offset": [
+        -2.6,
+        1.09,
+        6.6
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-glow-door",
+      "name": "Farm_Glow_Door",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on farm-lamp-door",
+      "offset": [
+        -2.6,
+        1.37,
+        6.6
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-lamp-flag",
+      "name": "Farm_Lamp_Flag",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on lamp-barrel-flag",
+      "offset": [
+        5.2,
+        1.09,
+        9.3
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-glow-flag",
+      "name": "Farm_Glow_Flag",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on farm-lamp-flag",
+      "offset": [
+        5.2,
+        1.37,
+        9.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-lamp-plate",
+      "name": "Farm_Lamp_Plate",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on lamp-barrel-plate",
+      "offset": [
+        -5,
+        1.09,
+        18.8
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-glow-plate",
+      "name": "Farm_Glow_Plate",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on farm-lamp-plate",
+      "offset": [
+        -5,
+        1.37,
+        18.8
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-bed-dog",
+      "name": "Hideout_Bed_dog",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3,
+        0,
+        16
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{4F065EB2DEE30ADD}Sounds/Ambience/Hideouts/Atmosphere_HideoutDog.acp\"",
+            "m_fRadius": "55",
+            "m_fHourFrom": "6",
+            "m_fHourTo": "23",
+            "m_sGroup": "\"hideout_farm_dog\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}

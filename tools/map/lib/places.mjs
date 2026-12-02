@@ -23,6 +23,8 @@ export const PLACE_SOURCES = {
   LF_HospitalTillComponent: { kind: "HospitalSite", idAttr: "m_sTargetId" },
   LF_HospitalCabinetComponent: { kind: "HospitalSite", idAttr: "m_sTargetId" },
   LF_PlotComponent: { kind: "PlotForSale", idAttr: "m_sPlotKey" },
+  // A payphone (a phone with no dispatch service) registers itself as a "Payphone" place (LF_PhoneComponent.OnPostInit).
+  LF_PhoneComponent: { kind: "Payphone", skipAttr: "m_sDispatchService" },
 };
 
 // --world names. main: the pack's island. town: what the playtest mission loads around the village (the
@@ -60,7 +62,7 @@ export function headerLiveStates(root) {
 export const isLive = (state, liveStates) => state < 0 || !liveStates || liveStates.length === 0 || liveStates.includes(state);
 
 /**
- * Places of a world. opts: { world, files (override the file list), liveStates (override the header's) }.
+ * Places of a world. opts: { world, files (override the file list), liveStates (override the header's), sources (component table) }.
  * Returns { world, files, places: [{ kind, id, x, z, state, live, source, entity }], dupes }.
  */
 export function loadPlaces(root, opts = {}) {
@@ -71,9 +73,10 @@ export function loadPlaces(root, opts = {}) {
   const seen = new Set();
   let dupes = 0;
   for (const e of readLayers(root, files)) {
-    for (const [cls, src] of Object.entries(PLACE_SOURCES)) {
+    for (const [cls, src] of Object.entries(opts.sources || PLACE_SOURCES)) {
       const p = e.comps[cls];
       if (!p) continue;
+      if (src.skipAttr && p[src.skipAttr]) continue;
       const kind = src.kind || p[src.kindAttr] || "";
       let id = p[src.idAttr] || e.name;
       const order = src.orderAttr ? Number(p[src.orderAttr] ?? -1) : -1;

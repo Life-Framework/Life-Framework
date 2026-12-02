@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "kit": "speed-trap",
+  "system": "speed-trap",
+  "source": {
+    "file": "addons/LF_Everon1989/Worlds/Everon1989Grid/Everon1989Grid_Layers/Grid_speedtrap.layer",
+    "group": "Grid_speedtrap_R0_*,Grid_speedtrap_PatrolCar,Grid_speedtrap_Barrier",
+    "origin": "382,28,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -5,
+        -24.6
+      ],
+      "max": [
+        1.8,
+        14.6
+      ]
+    },
+    "front": "-x",
+    "counters": [],
+    "adapt": "An open lay-by on a verge, hostless (a free plot beside the road): the kit never turns, so it is written running north-south with the road on its -x side. The patrol car parks parallel to the road with its nose to the end barrier; one gravel pile at scale 0.5 (about 4 m across; the fit writes a row's scale since #4778, and the audit takes 0.5 to 2) is the small gravel pad beyond the barrier; the limit signs stand on the verge facing the drivers they speak to (30 and 100 northbound, 50 southbound). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "speedtrap-r0-1",
+      "name": "Grid_speedtrap_R0_1",
+      "prefab": "{395925C97F4D53DE}Prefabs/Props/Signs/LF_SpeedLimit30.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        0.506,
+        -14
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "speedtrap-r0-2",
+      "name": "Grid_speedtrap_R0_2",
+      "prefab": "{2311E06DD41A54BF}Prefabs/Props/Signs/LF_SpeedLimit50.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        0.506,
+        14
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "speedtrap-r0-3",
+      "name": "Grid_speedtrap_R0_3",
+      "prefab": "{937A43570DF08420}Prefabs/Props/Signs/LF_SpeedLimit100.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        0.506,
+        -24
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "speedtrap-patrol-car",
+      "name": "Grid_speedtrap_PatrolCar",
+      "prefab": "{D1C459F87589D01D}Prefabs/Vehicles/Liveries/LF_S105_Police.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -0.1,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "class": "Vehicle",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "speedtrap-barrier",
+      "name": "Grid_speedtrap_Barrier",
+      "prefab": "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -0.1,
+        0.012,
+        6.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "speedtrap-gravel-1",
+      "name": "Grid_speedtrap_Gravel_1",
+      "prefab": "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et",
+      "class": "StaticModelEntity",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0.046,
+        9.3
+      ],
+      "yaw": 90,
+      "scale": 0.5,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}

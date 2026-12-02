@@ -1,0 +1,22 @@
+GenericEntity Fit_prison_break_stillbarn_track_extract_marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
+ components {
+  LF_PlaceComponent "{5C17B3A1E4D8F20A}" {
+   m_sId "stillbarn-track"
+  }
+ }
+ coords 5498.6 32.8 9255
+}
+Vehicle Fit_prison_break_stillbarn_track_extract_car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
+ components {
+  LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
+   m_bDebugLocked 1
+  }
+ }
+ coords 5499.6 32.831 9255
+}
+GenericEntity Fit_prison_break_stillbarn_track_extract_cone_1 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 5498.7 32.772 9251.5
+}
+GenericEntity Fit_prison_break_stillbarn_track_extract_cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 5500.5 32.828 9251.5
+}

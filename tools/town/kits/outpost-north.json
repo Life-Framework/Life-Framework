@@ -1,0 +1,1122 @@
+{
+  "schema": 1,
+  "kit": "outpost-north",
+  "reach": 240,
+  "system": "outpost",
+  "source": {
+    "file": "tools/town/kits/sources/outpost-north.layer",
+    "group": "*",
+    "origin": "Grid_outpost_north_Spawn",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -16.104,
+        0
+      ],
+      "max": [
+        3.495,
+        19.701
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "A hostless open-ground camp on the north outpost site: no building, so the kit never turns past the dossier yaw. Every row rests on the probed ground (`--terrain`). Rows are rigid: shift, never stretch. (#4675: the six named spots became the real rows: the chalk board, the quartermaster (the crate), the buyer, the two gate guards and the mechanic, each a placed character the way the shop clerks are, and `outpost-site`, the `LF_OutpostComponent` row that makes the camp a safe zone and the place `north`.)"
+  },
+  "rows": [
+    {
+      "id": "outpost-board",
+      "name": "Outpost_ChalkBoard",
+      "prefab": "{6C4AFD9C193BC4EC}Prefabs/Outposts/LF_OutpostBoard.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        -10.2,
+        0,
+        7.6
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "outpost-site",
+      "name": "Outpost_Site",
+      "prefab": null,
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        -6,
+        0,
+        10
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_OutpostComponent",
+          "guid": "5E8C31A47D92B6F0",
+          "set": {
+            "m_sOutpostId": "\"north\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "outpost-npc-quartermaster",
+      "name": "Outpost_Quartermaster",
+      "prefab": "{D9C9D205CD9D4A61}Prefabs/Characters/Outposts/LF_Outpost_Quartermaster.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -9.1,
+        0,
+        14.2
+      ],
+      "yaw": 180,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-npc-buyer",
+      "name": "Outpost_Buyer",
+      "prefab": "{ABD45E880BD19544}Prefabs/Characters/Outposts/LF_Outpost_Buyer.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -1.6,
+        0,
+        12.7
+      ],
+      "yaw": 180,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-npc-guard-s",
+      "name": "Outpost_GuardGate1",
+      "prefab": "{C974EBD0B66A34F4}Prefabs/Characters/Outposts/LF_Outpost_GuardGate1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -2,
+        0,
+        5.7
+      ],
+      "yaw": 180,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-npc-guard-n",
+      "name": "Outpost_GuardGate2",
+      "prefab": "{6B2180250B983E0F}Prefabs/Characters/Outposts/LF_Outpost_GuardGate2.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -12.2,
+        0,
+        5.7
+      ],
+      "yaw": 180,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-npc-mechanic",
+      "name": "Outpost_Mechanic",
+      "prefab": "{D9E78AC61656C5CA}Prefabs/Characters/Outposts/LF_Outpost_Mechanic.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -3.6,
+        0,
+        17.8
+      ],
+      "yaw": 90,
+      "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-gate-sandbag-s1",
+      "name": "Outpost_Gate_SandbagS1",
+      "prefab": "{BE16EE8FAA315FE2}Prefabs/Props/Military/Sandbags/Sandbag_01_long_high_burlap.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.823,
+        0,
+        3.691
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-gate-sandbag-s2",
+      "name": "Outpost_Gate_SandbagS2",
+      "prefab": "{B547CF929FCC6BB7}Prefabs/Props/Military/Sandbags/Sandbag_01_end_high_burlap.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0.197,
+        0,
+        3.702
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-gate-sandbag-n1",
+      "name": "Outpost_Gate_SandbagN1",
+      "prefab": "{BE16EE8FAA315FE2}Prefabs/Props/Military/Sandbags/Sandbag_01_long_high_burlap.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -10.423,
+        0,
+        3.691
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-gate-sandbag-n2",
+      "name": "Outpost_Gate_SandbagN2",
+      "prefab": "{B547CF929FCC6BB7}Prefabs/Props/Military/Sandbags/Sandbag_01_end_high_burlap.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -13.403,
+        0,
+        3.702
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-fire",
+      "name": "Outpost_Fire",
+      "prefab": "{0FB935C50541B694}Prefabs/Crafting/Fireplace.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -5.52,
+        0.187,
+        10.645
+      ],
+      "yaw": -90,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.188
+    },
+    {
+      "id": "outpost-generator",
+      "name": "Outpost_Generator",
+      "prefab": "{FCBEDECB2A39B6BC}Prefabs/Props/Military/Generators/GeneratorPortable_USSR_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -15.563,
+        0,
+        8.705
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0
+    },
+    {
+      "id": "outpost-mast",
+      "name": "Outpost_Mast",
+      "prefab": "{5B8922E61D8DF345}Prefabs/Props/Military/Antennas/Antenna_R161_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.495,
+        0.32,
+        19.7
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-flag-pole",
+      "name": "Outpost_FlagPole",
+      "prefab": "{1A8791C2BC2B8B75}Prefabs/Structures/Military/Flags/FlagPole_01/FlagPole_01_empty.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -15.673,
+        0,
+        19.701
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-tent-quartermaster",
+      "name": "Outpost_Tent_Quartermaster",
+      "prefab": "{4A1E3B17DB672E35}Prefabs/Structures/Military/Camps/TentFIA_01/TentFIA_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -8.611,
+        0,
+        16.309
+      ],
+      "yaw": 0,
+      "class": "SCR_DestructibleBuildingEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-table",
+      "name": "Outpost_Table",
+      "prefab": "{1A1020205E2B1710}Prefabs/Props/Military/Furniture/TableMilitary_USSR_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -11.1,
+        0.001,
+        12.2
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.016
+    },
+    {
+      "id": "outpost-pallet-1",
+      "name": "Outpost_Pallet_1",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -16.088,
+        0.004,
+        12.708
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.006
+    },
+    {
+      "id": "outpost-pallet-box-1",
+      "name": "Outpost_PalletBox_1",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -16.104,
+        0.05,
+        15.299
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.041
+    },
+    {
+      "id": "outpost-barrel-1",
+      "name": "Outpost_Barrel_1",
+      "prefab": "{4BE795374BE3D67E}Prefabs/Props/Industrial/BarrelFuel_01_closed.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2.411,
+        0.001,
+        6.178
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0
+    },
+    {
+      "id": "outpost-canvas-cover-crates",
+      "name": "Outpost_CanvasCover_Crates",
+      "prefab": "{BFC48B664ED362EE}Prefabs/Structures/Military/Camps/Canvas_Covers/CanvasCover_Medium_Base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0.9,
+        0,
+        9.7
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-camo-net-pallets",
+      "scale": 0.5,
+      "name": "Outpost_CamoNet_Pallets",
+      "prefab": "{79AA43911CC6C3E8}Prefabs/Structures/Military/CamoNets/Soviet/CamoNet_Small_Soviet.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -16.1,
+        0,
+        14
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-stool-w",
+      "name": "Outpost_Stool_W",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -5.5,
+        0,
+        9.001
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0
+    },
+    {
+      "id": "outpost-stool-n",
+      "name": "Outpost_Stool_N",
+      "prefab": "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -7.09,
+        0.002,
+        10.894
+      ],
+      "yaw": -60,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0
+    },
+    {
+      "id": "outpost-stool-s",
+      "name": "Outpost_Stool_S",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -3.8,
+        0,
+        10.301
+      ],
+      "yaw": -110,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0
+    },
+    {
+      "id": "outpost-bench-box",
+      "name": "Outpost_Bench_Box",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -5.004,
+        0.022,
+        12.4
+      ],
+      "yaw": -75,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.024
+    },
+    {
+      "id": "outpost-workbench-1",
+      "name": "Outpost_Workbench_1",
+      "prefab": "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.6,
+        0.001,
+        16.302
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.015
+    },
+    {
+      "id": "outpost-workbench-2",
+      "name": "Outpost_Workbench_2",
+      "prefab": "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.98,
+        0.001,
+        19.301
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.019
+    },
+    {
+      "id": "outpost-canopy-mechanic",
+      "name": "Outpost_Canopy_Mechanic",
+      "prefab": "{C2789448B0BD05F8}Prefabs/Structures/Military/Camps/Canvas_Covers/CanvasCover_Medium_A_Base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1,
+        0,
+        17.7
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-flag-cloth",
+      "name": "Outpost_FlagCloth",
+      "prefab": "{AE09DA7896F9DB37}Prefabs/Props/Fabric/Flags/Flag_1_2.et",
+      "role": "dressing",
+      "verb": "on outpost-flag-pole",
+      "offset": [
+        -15.573,
+        5.45,
+        19.701
+      ],
+      "yaw": -90,
+      "config": [
+        {
+          "component": "MeshObject",
+          "guid": "52AE82368499B365",
+          "set": {},
+          "blocks": [
+            "Materials"
+          ]
+        }
+      ],
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-bed-generator",
+      "name": "Outpost_Bed_generator",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -14.6,
+        0,
+        8.7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{D4A74CE484CF999A}Sounds/Ambience/Outposts/Atmosphere_OutpostGenerator.acp\"",
+            "m_fRadius": "30",
+            "m_fHourFrom": "5",
+            "m_fHourTo": "23",
+            "m_sGroup": "\"outpost_north_generator\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "outpost-bed-fire",
+      "name": "Outpost_Bed_fire",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -5.52,
+        0,
+        10.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{8EBDC9701649F251}Sounds/Ambience/Outposts/Atmosphere_OutpostFire.acp\"",
+            "m_fRadius": "24",
+            "m_fHourFrom": "17",
+            "m_fHourTo": "5",
+            "m_sGroup": "\"outpost_north_fire\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "outpost-bed-radio",
+      "name": "Outpost_Bed_radio",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -9.6,
+        0,
+        17.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{A483FD5B3992DD8A}Sounds/Ambience/Outposts/Atmosphere_OutpostRadio.acp\"",
+            "m_fRadius": "20",
+            "m_fHourFrom": "8",
+            "m_fHourTo": "23",
+            "m_sGroup": "\"outpost_north_radio\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "outpost-bed-wind",
+      "name": "Outpost_Bed_wind",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{93CF38268BAAEC25}Sounds/Ambience/Outposts/Atmosphere_OutpostWind.acp\"",
+            "m_fRadius": "45",
+            "m_fHourFrom": "21",
+            "m_fHourTo": "5",
+            "m_sGroup": "\"outpost_north_wind\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "outpost-lamp-table",
+      "name": "Outpost_Lamp_Table",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on outpost-table",
+      "offset": [
+        -11.1,
+        0.8,
+        12.2
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-glow-table",
+      "name": "Outpost_Glow_Table",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on outpost-lamp-table",
+      "offset": [
+        -11.1,
+        1.02,
+        12.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-stool-board",
+      "name": "Outpost_Stool_Board",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -8.9,
+        0,
+        7.4
+      ],
+      "yaw": -90,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-lamp-board",
+      "name": "Outpost_Lamp_Board",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on outpost-stool-board",
+      "offset": [
+        -8.9,
+        0.53,
+        7.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-glow-board",
+      "name": "Outpost_Glow_Board",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on outpost-lamp-board",
+      "offset": [
+        -8.9,
+        0.81,
+        7.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-lamp-gate-s",
+      "name": "Outpost_Lamp_GateS",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on outpost-gate-sandbag-s1",
+      "offset": [
+        -2.823,
+        1.5,
+        3.691
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-glow-gate-s",
+      "name": "Outpost_Glow_GateS",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on outpost-lamp-gate-s",
+      "offset": [
+        -2.823,
+        1.78,
+        3.691
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-lamp-gate-n",
+      "name": "Outpost_Lamp_GateN",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on outpost-gate-sandbag-n1",
+      "offset": [
+        -10.423,
+        1.36,
+        3.691
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-glow-gate-n",
+      "name": "Outpost_Glow_GateN",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on outpost-lamp-gate-n",
+      "offset": [
+        -10.423,
+        1.64,
+        3.691
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-flame-fire",
+      "name": "Outpost_Flame_Fire",
+      "prefab": "{670141A8D29E85F2}Prefabs/Props/Lights/LF_CampFlame.et",
+      "role": "light",
+      "verb": "on outpost-fire",
+      "offset": [
+        -5.52,
+        0.34,
+        10.645
+      ],
+      "yaw": 0,
+      "class": "ParticleEffectEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "approach-lamp-1",
+      "name": "Approach_Lamp_1",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -201,
+        0,
+        -93
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "approach-fire-1",
+      "name": "Approach_Fire_1",
+      "prefab": "{670141A8D29E85F2}Prefabs/Props/Lights/LF_CampFlame.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -205,
+        0,
+        -89
+      ],
+      "yaw": 0,
+      "class": "ParticleEffectEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.15
+    },
+    {
+      "id": "approach-lamp-2",
+      "name": "Approach_Lamp_2",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -107,
+        0,
+        -41
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "approach-fire-2",
+      "name": "Approach_Fire_2",
+      "prefab": "{670141A8D29E85F2}Prefabs/Props/Lights/LF_CampFlame.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -111,
+        0,
+        -37
+      ],
+      "yaw": 0,
+      "class": "ParticleEffectEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.15
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{0572596E23DDDC10}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_pinus_sylvestris_2f.et",
+      "box": {
+        "offset": [
+          -6.304,
+          9.851
+        ],
+        "half": [
+          12.8,
+          12.851
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{2FE01B5E743D5205}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_pinus_sylvestris_1s.et",
+      "box": {
+        "offset": [
+          -6.304,
+          9.851
+        ],
+        "half": [
+          12.8,
+          12.851
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{425761285F36BF16}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1s.et",
+      "box": {
+        "offset": [
+          -6.304,
+          9.851
+        ],
+        "half": [
+          12.8,
+          12.851
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{68C5231808D63103}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2f.et",
+      "box": {
+        "offset": [
+          -6.304,
+          9.851
+        ],
+        "half": [
+          12.8,
+          12.851
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{727831E6D77F3360}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_pinus_sylvestris_3f.et",
+      "box": {
+        "offset": [
+          -6.304,
+          9.851
+        ],
+        "half": [
+          12.8,
+          12.851
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{960EA50FD57CD7D5}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1sw.et",
+      "box": {
+        "offset": [
+          -6.304,
+          9.851
+        ],
+        "half": [
+          12.8,
+          12.851
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{9C6CE0F73E3AED80}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_pinus_sylvestris_1f.et",
+      "box": {
+        "offset": [
+          -6.304,
+          9.851
+        ],
+        "half": [
+          12.8,
+          12.851
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et",
+      "box": {
+        "offset": [
+          -6.304,
+          9.851
+        ],
+        "half": [
+          12.8,
+          12.851
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{C8E68C4C6AF159DA}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2sw.et",
+      "box": {
+        "offset": [
+          -6.304,
+          9.851
+        ],
+        "half": [
+          12.8,
+          12.851
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et",
+      "box": {
+        "offset": [
+          -6.304,
+          9.851
+        ],
+        "half": [
+          12.8,
+          12.851
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{0572596E23DDDC10}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_pinus_sylvestris_2f.et",
+      "box": {
+        "offset": [
+          -6.603,
+          -7
+        ],
+        "half": [
+          7.3,
+          4
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{727831E6D77F3360}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_pinus_sylvestris_3f.et",
+      "box": {
+        "offset": [
+          -6.603,
+          -7
+        ],
+        "half": [
+          7.3,
+          4
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{59D79F785D414D67}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_01/Granite_ForestStone_01.et",
+      "note": "the granite stone that stood in the gate opening on plot p1 (#4675 follow-up)",
+      "box": {
+        "offset": [
+          -7.25,
+          2.92
+        ],
+        "half": [
+          2.5,
+          2.5
+        ],
+        "height": 6,
+        "below": 4,
+        "repeat": 5
+      }
+    }
+  ]
+}

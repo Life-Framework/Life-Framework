@@ -159,6 +159,9 @@ class LF_JobStartRunAction : ScriptedUserAction
 	[Attribute("5", UIWidgets.ComboBox, "Job", "", ParamEnumArray.FromEnum(LF_EJobType))]
 	protected LF_EJobType m_eJob;
 
+	//! How far from the rank's pad the cab may stand, in metres.
+	static const float TAXI_CAB_REACH_M = 15; // lf-fixed: a kerb's reach from the rank sign, not a gameplay knob
+
 	//------------------------------------------------------------------------------------------------
 	LF_EJobType GetJob()
 	{
@@ -275,13 +278,17 @@ class LF_JobStartRunAction : ScriptedUserAction
 			return;
 		}
 
+		// No free cars: the rank's locked cab opens for the driver who started the fare, nobody else.
+		if (m_eJob == LF_EJobType.TAXI)
+			LF_VehicleLockComponent.HandNearestJobVehicle(pOwnerEntity, TAXI_CAB_REACH_M, pUserEntity);
+
 		// The nearest drop goes on the map and the waypoint (LF_JobMapMarks; a taxi run gets none).
 		LF_JobMapMarks.OnRunStarted(uid, m_eJob, pUserEntity.GetOrigin());
 
 		// A first-time courier does not know where the drop is; the toast says.
 		string startedKey = LF_CivilianJob.RunStartedKey(m_eJob);
 		if (!startedKey.IsEmpty())
-			LF_Utils.NotifyEntity(pUserEntity, startedKey, LF_CivilianJob.NameKey(m_eJob), 8.0);
+			LF_Utils.NotifyEntity(pUserEntity, startedKey, LF_CivilianJob.NameKey(m_eJob), 8.0, deposit.ToString());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -350,7 +357,12 @@ class LF_JobDropoffAction : ScriptedUserAction
 		else
 			LF_Debug.Error("Jobs", "dropoff action: player has no LF_PlayerJobComponent");
 
-		LF_Utils.NotifyEntity(pUserEntity, "#EL-Job_Paid", LF_CivilianJob.NameKey(finished), 4.0, paid.ToString());
+		// The toast names each part of the pay (#3148): the run, the night rate, the bonus.
+		LF_JobPayParts parts = LF_CivilianJob.TakeLastParts(uid);
+		if (!parts)
+			parts = LF_JobPayParts.Make(paid, 0, 0);
+
+		LF_Utils.NotifyEntity(pUserEntity, parts.ToastKey(), LF_CivilianJob.NameKey(finished), 4.0, parts.ToastArg());
 
 		// Hidden progression: no level text. When the experience opens new work, the clerk says so.
 		LF_EJobType opened = LF_CivilianJob.NewlyOpened(levelBefore, LF_CivilianJob.GetLevel(uid));

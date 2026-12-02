@@ -4,7 +4,7 @@
 //
 //   node agent-box/session.mjs up --clients 2     boot the server, launch the clients
 //   node agent-box/session.mjs up --clients 2 --mission playtest   the pack header LF_PlaytestTown.conf, harness build
-//   node agent-box/session.mjs restart            save, stop, load, rejoin (playtest mission)
+//   node agent-box/session.mjs restart            save, stop, load, rejoin (playtest or island mission)
 //   node agent-box/session.mjs wait [--timeout 600]   block until a starting session is ready (exit 0), or say why not
 //   node agent-box/session.mjs down               close every process the session started
 //   node agent-box/session.mjs status             pids, profiles, logs
@@ -24,10 +24,16 @@
 // with -scrDefine LF_HARNESS on the server and every client: the harness
 // (stand, pose, use) passes its own gate in that build only, the debug menu
 // stays closed, and a client without the define is refused at the door.
-// `restart` (playtest only) stops the server through the host stop file (the
+// `restart` (playtest and island: both headers carry the stop file) stops the server through the host stop file (the
 // engine writes its SHUTDOWN save), boots it with -loadSessionSave, and
 // rejoins the same client profiles in the same order (same player ids, so the
 // same LF_SESSION_IDENTITY accounts).
+//
+// `up --host` boots client 1 as a LISTEN server (one game process: the host plays and serves; `--clients N`
+// adds N joiners, so `--host --clients 1` is two players). Use it for what only a host's own character
+// shows: replication callbacks the server never sends to itself, and RPC rules that differ on a listen host
+// (docs/architecture/rpc-routing.md). Harness verbs address the host as `--client 1`. No restart and no
+// rejoin of client 1 (closing it ends the server); `down` closes everything.
 //
 // `up` and `down` run through `tools\cli session` because the server boot
 // shares the CLI's machine-wide server-2001 lock and addon junction helper.
@@ -38,11 +44,12 @@
 import "../tools/lib/quiet-gate.mjs";
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { isTemplateMission, templateLaunch, templateVariant, variants as templateVariants } from "../tools/server-template/template.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { startHeartbeat } from "../tools/lib/session-heartbeat.mjs";
 import { extendLease, readReaped, sessionBase as leaseBase, sessionDirOf, takeHoldWarning, touchLease } from "../tools/lib/session-lease.mjs";
 import { EVERON_WORLD, GRID_MISSION, ISLAND_MISSION, PACK_ADDON, PACK_GRID_MISSION, hasPackGridLayers } from "../tools/lib/worlds.mjs";
 import { addonsArgs, CORE_PLAYTEST_MISSION, launchAddons, launchAddonsFor, playtestMission, townWorld } from "../tools/lib/addons.mjs";
@@ -182,6 +189,11 @@ export function sessionPaths(dir, clients = MAX_CLIENTS) {
     const profile = join(dir, `client${n}`);
     out.clients.push({ n, profile, box: join(profile, "profile", "agent-box"), logs: join(profile, "logs") });
   }
+  // A live `up --host` session: the listen server is client 1, so its logs and profile are the server's.
+  try {
+    const s = JSON.parse(readFileSync(out.state, "utf8"));
+    if (s.host && !s.stoppedAt) out.server = join(dir, "client1");
+  } catch {}
   return out;
 }
 
@@ -254,6 +266,20 @@ export function serverArgs({ addonsDir, profile, mission = "debug", loadSave = f
   return args;
 }
 
+// `up --host`: client 1 is a listen server. One game process hosts the mission (-server, the lane's
+// -addr and -a2sPort) and plays as player 1 with its own profile and window; the other clients join it on
+// the lane port as they do a dedicated server. It carries the same script defines as the joiners (the
+// join is refused on a checksum mismatch) and the -lfSession id, so the harness addresses it as
+// `--client 1`. Its console.log is the server log (state.serverProfile is client 1's profile).
+export function hostArgs(opts) {
+  const world = serverArgs(opts)[1];
+  const rest = clientArgs({ ...opts, n: 1 }).slice(2);
+  const args = ["-server", world, ...rest, ...laneArgs(opts.port ?? 2001)];
+  if (opts.loadSave) args.push("-loadSessionSave");
+  if (process.env.LF_PERF === "1") args.push("-lfPerf");
+  return args;
+}
+
 // Small windows in rows of three along the top of the screen, so the user's desk
 // stays usable. -screenWidth/-screenHeight/-posX/-posY need -window.
 export function windowFor(n, res = WINDOW) {
@@ -320,6 +346,13 @@ export function sessionRes(args, rp) {
 
 export function parseClients(args) {
   const i = args.indexOf("--clients");
+  // --host: client 1 is the listen server itself and --clients N adds N joiners, so the count is 1 + N
+  // (`--host` alone is the host by itself; `--host --clients 1` is two players, the host and client 2).
+  if (args.includes("--host")) {
+    const joiners = i === -1 ? 0 : Number(args[i + 1]);
+    if (!Number.isInteger(joiners) || joiners < 0 || joiners + 1 > MAX_CLIENTS) throw new Error(`--clients with --host is the number of joiners, 0..${MAX_CLIENTS - 1}`);
+    return joiners + 1;
+  }
   // One client by default: a second costs ~18 s of boot and 0.7 to 1.5 GB; ask for --clients 2 when the proof needs two players.
   const n = i === -1 ? 1 : Number(args[i + 1]);
   // 0 is a server-only session (the only kind a remote pool machine runs).
@@ -474,6 +507,13 @@ export function selftestSession() {
     a = assignIdentities([a.clients[0], { n: 2, launchedAt: "3" }], slots, a.seen);
     if (a.clients[1].identity.uid !== uid(2) || a.clients[1].identity.playerId !== 3) failures.push(`a rejoined client keeps its slot: ${JSON.stringify(a.clients[1])}`);
     if (a.clients[0].identity.slot !== 1) failures.push("a client that did not rejoin lost its identity");
+    // #4954: a restart starts a new log, so identities are read from slot line 0 again, and each must match.
+    // red-proof 2026-11-25: with slotSeen carried over (2) the restarted clients got no identity.
+    const before = assignIdentities([{ n: 1, launchedAt: "1" }, { n: 2, launchedAt: "2" }], slots.slice(0, 2), 0).clients;
+    const restarted = assignIdentities([{ n: 1, launchedAt: "5" }, { n: 2, launchedAt: "6" }], slots.slice(0, 2), 0).clients;
+    if (identityChanges(before, restarted).length) failures.push(`a restart changed identities: ${identityChanges(before, restarted)}`);
+    if (identityChanges(before, assignIdentities(restarted.map(({ n, launchedAt }) => ({ n, launchedAt })), slots.slice(0, 2), 2).clients).length !== 2) failures.push("identities missing after a restart are not reported");
+    if (identityChanges(before, [{ n: 1, identity: before[1].identity }, before[1]]).length !== 1) failures.push("a swapped identity is not reported");
   }
   {
     // #1450 harness prerequisites. red-proof 2026-11-15: with the --admin-client branch of parseSeeds disabled,
@@ -509,6 +549,28 @@ export function selftestSession() {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  }
+  {
+    // red-proof 2026-11-24 (#4867): with mirrorCheckpoints returning [] the files check below failed.
+    const dir = mkdtempSync(join(tmpdir(), "lf-ckpt-"));
+    try {
+      const src = join(dir, "src");
+      mkdirSync(src);
+      writeFileSync(join(src, "hour-7.json"), '{"cash":1}');
+      writeFileSync(join(src, "hour-0.json"), "{}");
+      writeFileSync(join(src, "notes.md"), "x");
+      const out = mirrorCheckpoints(join(dir, "server"), src).map((f) => f.replaceAll("\\", "/").split("/").pop());
+      if (out.join() !== "hour-0.json,hour-7.json") failures.push(`mirrorCheckpoints wrote ${out.join()}`);
+      if (readFileSync(join(fixtureDir(join(dir, "server")), "checkpoints", "hour-7.json"), "utf8") !== '{"cash":1}') failures.push("mirrorCheckpoints did not put hour-7.json in $profile:LifeFramework/checkpoints");
+      if (mirrorCheckpoints(join(dir, "server2"), join(dir, "none")).length !== 0) failures.push("a missing checkpoints folder was not a no-op");
+      // The real folder ships every hour 0 to 10 and the server's reader looks for exactly these names.
+      const real = mirrorCheckpoints(join(dir, "server3"));
+      if (real.length < 11) failures.push(`the repo ships ${real.length} checkpoint files, want hours 0 to 10`);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+    const cli = readFileSync(join(ROOT, "tools", "cli.mjs"), "utf8");
+    if (!cli.includes("session.mirrorCheckpoints(paths.server)")) failures.push("sessionLaunch no longer mirrors the checkpoints folder (#4867)");
   }
   const p = sessionPaths("S", 2);
   if (p.clients.length !== 2) failures.push("sessionPaths did not list 2 clients");
@@ -619,6 +681,21 @@ export function selftestSession() {
     failures.push(`--clients ${MAX_CLIENTS + 1} was accepted`);
   } catch {}
   if (parseClients([]) !== 1) failures.push("default client count is not 1");
+  {
+    // red-proof 2026-11-28: with the --host branch of parseClients removed, `--host` alone read as one client and `--host --clients 1` as one, not two.
+    if (parseClients(["--host"]) !== 1 || parseClients(["--host", "--clients", "1"]) !== 2) failures.push("--host is the listen server itself and --clients N adds N joiners");
+    try {
+      parseClients(["--host", "--clients", String(MAX_CLIENTS)]);
+      failures.push("--host with more joiners than the client limit was accepted");
+    } catch {}
+    const ha = hostArgs({ addonsDir: "A", profile: "P1", mission: "island", port: 2011, session: "ab12" });
+    const word = (a, f) => a[a.indexOf(f) + 1];
+    if (ha[0] !== "-server" || ha.includes("-client") || ha.includes("-noBackend") === false) failures.push("hostArgs is not a -server boot with the session flags");
+    if (ha.filter((a) => a === "-scrDefine").length !== clientArgs({ n: 2, addonsDir: "A", profile: "P2", mission: "island" }).filter((a) => a === "-scrDefine").length || !ha.includes(HARNESS_DEFINE)) failures.push("hostArgs does not carry the joiners' script defines (the join is refused on a checksum mismatch)");
+    if (word(ha, "-addr") !== "127.0.0.1:2011" || word(ha, "-a2sPort") !== String(sessionA2sPort(2011))) failures.push("hostArgs does not listen on the session lane's port");
+    if (word(ha, "-lfSession") !== "ab12" || word(ha, "-profile") !== "P1" || !ha.includes("-window")) failures.push("hostArgs lost the session id, the profile or the window");
+    if (hostArgs({ addonsDir: "A", profile: "P1" }).includes("-addr")) failures.push("hostArgs on the default lane passes -addr");
+  }
   const civ0 = "faction=CIVILIAN duty=0 wanted=0 rank=0 cash=500 bank=0 job=UNEMPLOYED org=none toast=none";
   const civ1 = "faction=CIVILIAN duty=0 wanted=1 rank=0 cash=650 bank=0 job=UNEMPLOYED org=none toast=none";
   const cop = `faction=POLICE duty=1 wanted=0 rank=0 cash=500 bank=0 job=UNEMPLOYED org=none toast=${ROB_ALERT}`;
@@ -783,6 +860,9 @@ export function passQuiz(on, n, wait) {
   if (ui.status !== "ok" || !ui.detail.includes("QuizOption0Button")) return false;
   for (const answer of quizAnswers()) {
     on(n, { verb: "click", widget: `QuizOption${answer}Button` });
+    wait(1200);
+    // Each answer is judged first (right or wrong plus the rule); Next moves on.
+    on(n, { verb: "click", widget: "QuizNextButton" });
     wait(500);
   }
   wait(2500);
@@ -802,6 +882,19 @@ export function arrive(on, n, wait) {
   wait(400);
   on(n, { verb: "click", widget: "SignButton" });
   wait(1500);
+}
+
+// The jail proofs (prison-break-proof, island-jail-breach-proof) share one island jail and leave their state behind: a
+// sentence (the prisoner's pockets are the prison outfit's), the island and jail-door cooldowns, a door left open, a
+// charge in hand. Each starts, and ends, with this so they pass in either order in one session. `prisonbreak reset`
+// runs on the caller's body (LF_PrisonBreakHarness.Reset), so every client sends it; `hold none` puts the hands away.
+export function resetJailState(on, wait, clients = [1, 2]) {
+  for (const n of clients) {
+    on(n, { verb: "hold", item: "none" }, 10000);
+    on(n, { verb: "prisonbreak", words: ["reset"] }, 10000);
+  }
+  // The release opens the cell door for a few seconds and the clothes swap back through the call queue.
+  wait(6000);
 }
 
 // The session identity of a player id (LF_Utils.BuildSessionIdentity).
@@ -898,6 +991,20 @@ export function seedProfile(serverDir, seeds) {
   });
 }
 
+// The harness checkpoints (`harness.mjs checkpoint <hour>`, #4825) are read from $profile:LifeFramework/checkpoints/.
+// Every `up` copies the whole agent-box/checkpoints folder there (what the test runner does, #4845), so `checkpoint N`
+// works in any session without `--seed`. Returns the files written (none when the source folder is missing).
+export function mirrorCheckpoints(serverDir, srcDir = join(ROOT, "agent-box", "checkpoints")) {
+  if (!existsSync(srcDir)) return [];
+  const dest = join(fixtureDir(serverDir), "checkpoints");
+  mkdirSync(dest, { recursive: true });
+  return readdirSync(srcDir).filter((n) => n.endsWith(".json")).sort().map((n) => {
+    const f = join(dest, n);
+    copyFileSync(join(srcDir, n), f);
+    return f;
+  });
+}
+
 // The harness-only seed files (--admin-client, --no-instant-approval, --skip-playtime-gate) live in the server
 // profile, which a checkout keeps from one session to the next. A fresh `up` removes them first, so a flag asked
 // for once never leaks into a later session; `restart` keeps them (same session). Returns the files removed.
@@ -936,6 +1043,19 @@ export function assignIdentities(clients, slotLines, seen = 0) {
     c.identity = slotLines[seen++];
   }
   return { clients: out, seen };
+}
+
+// Pure: after a restart each client must be the account it was (same profile, same join order, same slot).
+// Returns one line per client whose identity is missing or not the one it had before.
+export function identityChanges(before, after) {
+  const out = [];
+  for (const b of before) {
+    if (!b.identity) continue;
+    const a = after.find((c) => c.n === b.n);
+    if (!a?.identity) out.push(`client ${b.n} has no identity after the restart (was ${b.identity.uid})`);
+    else if (a.identity.uid !== b.identity.uid) out.push(`client ${b.n} came back as ${a.identity.uid}, was ${b.identity.uid}`);
+  }
+  return out;
 }
 
 function writeRoster(playerIds) {
@@ -1312,10 +1432,83 @@ async function runWhereSession(rest) {
 // `pull [dest]`: copies the remote session's evidence here: the run folder's
 // agent-box/reports (journey.html, films), each client's newest el-captures and the server's console.log (server/console.log).
 // Lands in tmp/session-pull/<machine>-<time>/ unless dest is given.
+// The newest subfolder of `dir` by mtime, or null.
+function newestSubdir(dir) {
+  try {
+    const subs = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => join(dir, d.name));
+    subs.sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
+    return subs[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// A session on this PC: the same evidence the remote pull stages, copied from the local session dir (2026-11-25: "session
+// pull says no remote session recorded", and the round's pictures had to be dug out of each client's el-captures by hand).
+// Returns [{ what, to }] for what was copied. Exported for the selftest.
+export function pullLocalEvidence(sdir, dest) {
+  const got = [];
+  let clients = [];
+  try {
+    clients = readdirSync(sdir, { withFileTypes: true }).filter((d) => d.isDirectory() && /^client/.test(d.name)).map((d) => d.name);
+  } catch { /* no session dir */ }
+  for (const c of clients) {
+    const newest = newestSubdir(join(sdir, c, "logs"));
+    if (!newest) continue;
+    const to = join(dest, c);
+    mkdirSync(to, { recursive: true });
+    if (existsSync(join(newest, "console.log"))) { copyFileSync(join(newest, "console.log"), join(to, "console.log")); got.push({ what: `${c} console.log`, to }); }
+    if (existsSync(join(newest, "el-captures"))) { cpSync(join(newest, "el-captures"), join(to, "el-captures"), { recursive: true }); got.push({ what: `${c} el-captures`, to: join(to, "el-captures") }); }
+  }
+  const sn = newestSubdir(join(sdir, "server", "logs"));
+  if (sn && existsSync(join(sn, "console.log"))) {
+    mkdirSync(join(dest, "server"), { recursive: true });
+    copyFileSync(join(sn, "console.log"), join(dest, "server", "console.log"));
+    got.push({ what: "server console.log", to: join(dest, "server") });
+  }
+  return got;
+}
+
+// Pictures a proof parks before a step that clears each client's capture folder (`session restart`; RC replay 2026-12-02: 13 of 15
+// `prison-term --shots` pictures were gone). `pull` copies this folder next to the session evidence as proof-captures/.
+export const PROOF_CAPTURES = join(ROOT, "tmp", "proof-captures");
+
+// Copies each client's newest el-captures into <dest>/<client>/el-captures. Returns the number of pictures copied.
+export function saveClientCaptures(sdir, dest) {
+  let saved = 0;
+  let clients = [];
+  try {
+    clients = readdirSync(sdir, { withFileTypes: true }).filter((d) => d.isDirectory() && /^client/.test(d.name)).map((d) => d.name);
+  } catch { /* no session dir */ }
+  for (const c of clients) {
+    const newest = newestSubdir(join(sdir, c, "logs"));
+    const cap = newest ? join(newest, "el-captures") : "";
+    if (!cap || !existsSync(cap)) continue;
+    const to = join(dest, c, "el-captures");
+    mkdirSync(to, { recursive: true });
+    cpSync(cap, to, { recursive: true });
+    saved += readdirSync(cap).length;
+  }
+  return saved;
+}
+
 async function pullFromSession(rest) {
   const ptr = readRemotePointer();
   if (!ptr) {
-    console.log("pull: no remote session recorded; the evidence is already on this PC");
+    const sdir = sessionDir();
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+    const dest = resolve(rest[0] || join(ROOT, "tmp", "session-pull", `local-${stamp}`));
+    const got = pullLocalEvidence(sdir, dest);
+    if (existsSync(PROOF_CAPTURES)) {
+      cpSync(PROOF_CAPTURES, join(dest, "proof-captures"), { recursive: true });
+      got.push({ what: "proof-captures (pictures a proof kept across a restart)", to: join(dest, "proof-captures") });
+    }
+    if (!got.length) {
+      console.log(`pull: the session is on this PC, but ${sdir} holds no client or server logs yet (was 'session up' run from this worktree?)`);
+      return 1;
+    }
+    for (const g of got) console.log(`pull: ${g.what} -> ${g.to}`);
+    console.log(`pull: local session evidence -> ${dest} (captures are numbered per client and restart after 'session restart')`);
     return 0;
   }
   const tb = await import("../tools/remote/testbox.mjs");
@@ -1329,6 +1522,9 @@ async function pullFromSession(rest) {
     "New-Item -ItemType Directory -Force $stage | Out-Null",
     `$reports = Join-Path ${tb.psQuote(ptr.dir)} 'agent-box\\reports'`,
     "if (Test-Path $reports) { Copy-Item -Recurse -Force $reports (Join-Path $stage 'reports') }",
+    // Pictures a proof parked before `session restart` (saveClientCaptures).
+    `$kept = Join-Path ${tb.psQuote(ptr.dir)} 'tmp\\proof-captures'`,
+    "if (Test-Path $kept) { Copy-Item -Recurse -Force $kept (Join-Path $stage 'proof-captures') }",
     // The run folder's own session dir (sessionDir: one per checkout, named after its folder).
     `$session = Join-Path $env:LOCALAPPDATA ${tb.psQuote(join("LifeFramework", "session", basename(String(ptr.dir).replace(/[\\/]+$/, ""))))}`,
     "Get-ChildItem -LiteralPath $session -Directory -Filter 'client*' -ErrorAction SilentlyContinue | ForEach-Object {",
@@ -1471,6 +1667,9 @@ async function relayToSession(cmd, rest, ptr) {
   return code;
 }
 
+// Commands that return at once or start/stop a session: no heartbeat (`up` is covered by the lock time and readyAt).
+const QUICK_COMMANDS = new Set(["up", "down", "status", "state", "lease", "selftest", "help", "pull", "reset"]);
+
 async function main(argv) {
   let [cmd, ...rest] = argv;
   if (rest.includes("--help") || rest.includes("-h") || cmd === "help" || cmd === "--help") {
@@ -1488,6 +1687,10 @@ async function main(argv) {
     touchLease(sessionDir(), cmd);
     const warn = takeHoldWarning(sessionDir());
     if (warn) console.log(warn);
+    // A proof, a restart or a wait can run minutes with no command to the clients (all its loops block this process,
+    // so no timer here could stamp the lease): a detached heartbeat says "busy" until this process ends, so the pool
+    // never closes the session under it (2026-11-27: sessions vanished a few minutes after `ready`).
+    if (!QUICK_COMMANDS.has(cmd) && !process.env.LF_NO_HEARTBEAT) startHeartbeat(sessionDir(), cmd);
   }
   if (cmd === "lease") {
     const min = Number(rest[0] ?? 30);
@@ -1518,6 +1721,7 @@ async function main(argv) {
     if (!clientArgs({ n: 1, addonsDir: "a", profile: "p" }).includes("-noSound")) f.push("a default client is not -noSound");
     if (clientArgs({ n: 1, addonsDir: "a", profile: "p", sound: true }).includes("-noSound")) f.push("--sound still passes -noSound");
     f.push(...(await import("./proofs/_reset.mjs")).selftestReset().map((x) => `reset: ${x}`));
+    f.push(...(await import("./proofs/_preconditions.mjs")).selftestPreconditions().map((x) => `preconditions: ${x}`));
     f.push(...(await import("./proofs/_scratch-host.mjs")).selftestScratchHost().map((x) => `scratch host: ${x}`));
     f.push(...(await import("./proofs/crash-rejoin-proof.mjs")).selftestCrashRejoin().map((x) => `crash rejoin: ${x}`));
     for (const x of f) console.log(`  ${x}`);

@@ -60,6 +60,12 @@ class LF_ChainStepDef
 	[Attribute("10", UIWidgets.Auto, "Hands-on work units one batch needs. One worker takes this many work ticks, N workers about 1/N of that time")]
 	int m_iWork;
 
+	[Attribute("0", UIWidgets.Auto, "Seconds a loaded batch takes on its own (#5519: tobacco dries 1800 s on the rack). Above 0 the step is timed: no Work, m_iWork is unused, the batch is ready when the time has passed. 0 means a hands-on step")]
+	int m_iCureSeconds;
+
+	[Attribute("0", UIWidgets.CheckBox, "A timed step that ages (#5715, D18: a moonshine barrel, a juice cask, a timber stack): its seconds are real unix time and keep counting while the server is down, so a batch set at night is ready in the morning. Off (tobacco drying) the time left at a save is the time left after the restart")]
+	bool m_bAging;
+
 	[Attribute(defvalue: "0", UIWidgets.ComboBox, "Licence the worker must hold. UNEMPLOYED (everyone has it) means no licence gate", "", ParamEnumArray.FromEnum(LF_ELicenseType))]
 	LF_ELicenseType m_eLicense;
 
@@ -89,6 +95,30 @@ class LF_ChainStepDef
 
 	[Attribute("40", UIWidgets.Auto, "Explosive damage the blast does to a character beside the station, less with distance")]
 	float m_fBlastDamage;
+
+	//------------------------------------------------------------------------------------------------
+	//! A timed step (#5519) cures on its own after the load; a hands-on step needs Work.
+	bool IsTimed()
+	{
+		return m_iCureSeconds > 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A timed step whose clock counts server downtime too (#5715). A hands-on step never ages.
+	bool IsAging()
+	{
+		return IsTimed() && m_bAging;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! What one batch needs: seconds for a timed step, work units for a hands-on one.
+	int Needed()
+	{
+		if (IsTimed())
+			return m_iCureSeconds;
+
+		return m_iWork;
+	}
 }
 
 //------------------------------------------------------------------------------------------------

@@ -46,7 +46,8 @@ enum LF_ELicenseType
 
 	// Civilian permits (#988): a licence an outlet's gate asks for. Its own range so a family never shifts.
 	FIREARM_PERMIT = 300,       // Carry and buy a handgun at a licensed gun counter
-	DRIVING_LICENCE = 301       // #3128: sold at the licence desk; no car lot asks for it yet
+	DRIVING_LICENCE = 301,      // #3128: sold at the licence desk; no car lot asks for it yet
+	PILOT = 302                 // #5277: earned at the flight school's check flight
 }
 
 //------------------------------------------------------------------------------------------------
@@ -187,7 +188,8 @@ class LF_LicenseBits
 				LF_ELicenseType.CRIMINAL_WEED, LF_ELicenseType.CRIMINAL_ROBBERY, LF_ELicenseType.CRIMINAL_BLACKMARKET, LF_ELicenseType.CRIMINAL_WEAPONS,
 				LF_ELicenseType.CRIMINAL_VEHICLES, LF_ELicenseType.CRIMINAL_CLOTHES,
 				LF_ELicenseType.FIREARM_PERMIT,
-				LF_ELicenseType.DRIVING_LICENCE
+				LF_ELicenseType.DRIVING_LICENCE,
+				LF_ELicenseType.PILOT
 			};
 			s_aOrder = order;
 		}
@@ -523,6 +525,13 @@ class LF_LicenseManagerComponent : ScriptComponent
 		drivingLicence.m_iMinLevelRequired = 1;
 		m_mLicenseConfigs.Set(LF_ELicenseType.DRIVING_LICENCE, drivingLicence);
 
+		LF_LicenseConfig pilotLicence = new LF_LicenseConfig();
+		pilotLicence.m_eLicenseType = LF_ELicenseType.PILOT;
+		pilotLicence.m_sLicenseName = "Pilot licence";
+		pilotLicence.m_sDescription = "Earned at the flight school: the written sheet and the check flight.";
+		pilotLicence.m_iMinLevelRequired = 1;
+		m_mLicenseConfigs.Set(LF_ELicenseType.PILOT, pilotLicence);
+
 		// The owner's `licences` section (D8): initial and whitelist flags.
 		LF_LicencesConfig.ApplyTo(m_mLicenseConfigs);
 	}
@@ -549,11 +558,15 @@ class LF_LicenseManagerComponent : ScriptComponent
 		// Ya desbloqueada
 		if (HasLicense(licenseType))
 			return false;
-		
+
+		// A conviction's licence ban refuses it until the ban ends (#3430).
+		if (LF_LicenceBans.IsBanned(LF_Utils.GetPlayerUID(GetOwner()), licenseType))
+			return false;
+
 		LF_LicenseConfig config = m_mLicenseConfigs.Get(licenseType);
 		if (!config)
 			return false;
-		
+
 		// Verificar whitelist si es necesaria
 		if (config.m_bRequiresWhitelist)
 		{
@@ -686,7 +699,7 @@ class LF_LicenseManagerComponent : ScriptComponent
 		{
 			string message = WidgetManager.Translate("#LF-License_Granted", 
 				WidgetManager.Translate(config.m_sLicenseName), WidgetManager.Translate(config.m_sDescription));
-			SCR_HintManagerComponent.ShowCustomHint(message, WidgetManager.Translate("#LF-License_Granted_Title"), 5.0);
+			LF_Utils.NoteToast(message, WidgetManager.Translate("#LF-License_Granted_Title"), 5.0);
 		}
 		
 		Replication.BumpMe();

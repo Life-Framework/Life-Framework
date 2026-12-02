@@ -5,6 +5,8 @@
 //           pose a player's Sit uses, so a late joiner sees it through the base game loiter replication).
 //   serve   the resident faces the anchor's facing and stands behind the counter.
 //   loiter  the LF_NpcLoiter stand set (lean or smoke), picked by the resident's id.
+//   carry, hammer, sweep   the resident holds that job's work pose at the anchor (LF_ResidentWorkLoop,
+//           #4366); a new line, a walk or a despawn stops the loop.
 //   idle    (and empty) the resident faces the anchor's facing and stands.
 // An activity that is none of these falls back to idle with one LF_Debug.Warn per name. A sit with no
 // free seat near the anchor falls back to idle too, warned once per name. So does a sit or loiter for a
@@ -41,13 +43,16 @@ class LF_ResidentActivity
 		if (name == SIT || name == SERVE || name == LOITER)
 			return name;
 
+		if (LF_ResidentWorkLoop.IsWork(name))
+			return name;
+
 		known = false;
 		return IDLE;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: puts the resident to their activity at `spot`. The body is first turned to the spot's
-	//! facing. \return The activity the resident ended up doing (sit, serve, loiter or idle).
+	//! facing. \return The activity the resident ended up doing (sit, serve, loiter, carry, hammer, sweep or idle).
 	static string Apply(IEntity entity, string activity, LF_ResidentSpot spot)
 	{
 		if (!entity || !Replication.IsServer())
@@ -57,6 +62,10 @@ class LF_ResidentActivity
 		string what = Normalise(activity, known);
 		if (!known)
 			WarnOnce(activity, string.Format("resident activity '%1' is unknown; the resident idles", activity));
+
+		// A new line ends the work the resident was doing (a no-op when they were not working).
+		if (!LF_ResidentWorkLoop.IsWork(what))
+			LF_ResidentWorkLoop.Stop(entity);
 
 		if (spot)
 			Face(entity, spot.m_vAngles);
@@ -70,7 +79,13 @@ class LF_ResidentActivity
 
 		if (what == SIT)
 		{
-			LF_SitAction seat = LF_NpcLoiter.FindFreeSeat(entity, SEAT_RANGE);
+			// Around the anchor, not the body: a teleport to the anchor lands a frame later (#3707).
+			LF_SitAction seat;
+			if (spot)
+				seat = LF_NpcLoiter.FindFreeSeatAt(spot.m_vOrigin, SEAT_RANGE);
+			else
+				seat = LF_NpcLoiter.FindFreeSeat(entity, SEAT_RANGE);
+
 			if (seat && LF_NpcLoiter.Sit(entity, seat))
 				return SIT;
 
@@ -88,7 +103,40 @@ class LF_ResidentActivity
 			return IDLE;
 		}
 
+		if (LF_ResidentWorkLoop.IsWork(what))
+		{
+			// A static body has no character controller; Begin warns for it and the resident stands.
+			if (LF_ResidentWorkLoop.Begin(entity, what))
+				return what;
+
+			WarnOnce(what, string.Format("resident could not start the %1 work loop; the resident idles", what));
+			return IDLE;
+		}
+
 		return what;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The spot a resident about to stand at `spot` takes (#3831): the spot itself when it is a `sit` and a
+	//! free seat is within reach (the seat takes the body) or when nobody stands on it; else the nearest free
+	//! spot beside it, facing the same way. Two residents due on one anchor (a third on a two-seat bench, a
+	//! resident on the counter a scene's walker stands at) never share a body. `ignore` is the body asking
+	//! (a resident already in the world); a copy comes back, the anchor's own spot is never edited.
+	static LF_ResidentSpot FreeSpot(notnull LF_ResidentSpot spot, string activity, string who, EntityID ignore = EntityID.INVALID)
+	{
+		bool known;
+		if (Normalise(activity, known) == SIT && LF_NpcLoiter.FindFreeSeatAt(spot.m_vOrigin, SEAT_RANGE))
+			return spot;
+
+		vector free = LF_NpcSpots.Free(spot.m_vOrigin, spot.m_vAngles[0], "resident '" + who + "'", ignore);
+		if (vector.DistanceXZ(free, spot.m_vOrigin) < 0.01)
+			return spot;
+
+		LF_ResidentSpot moved = new LF_ResidentSpot();
+		moved.m_vOrigin = free;
+		moved.m_vAngles = spot.m_vAngles;
+		moved.m_bAnchored = spot.m_bAnchored;
+		return moved;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -103,6 +151,7 @@ class LF_ResidentActivity
 	//! tests call it).
 	static void Release(IEntity entity)
 	{
+		LF_ResidentWorkLoop.Stop(entity);
 		LF_NpcLoiter.Release(entity, "resident activity released");
 	}
 

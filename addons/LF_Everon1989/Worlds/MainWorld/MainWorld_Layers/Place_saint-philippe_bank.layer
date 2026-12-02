@@ -27,21 +27,35 @@ GenericEntity Fit_saint_philippe_bank_Place_BankCounter {
  }
  coords 4368.8 13.1 10655.9
 }
+GenericEntity Fit_saint_philippe_bank_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{78524A7DB190A021}" {
+   m_vBoxHalfM 0.9 0 0.5
+   m_fBoxHeightM 4
+   m_aPrefabs {
+    "{3001595FE0D14B45}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_COV_B.et"
+    "{E2C75A974A146D9F}Prefabs/Structures/BuildingParts/Doors/Door_Village_E_A_RIGHT_INT_COV_B.et"
+   }
+  }
+ }
+ coords 4364.738 13.1 10656.902
+ angleY 173
+}
 GenericEntity Fit_saint_philippe_bank_bank_furniture_01 : "{054FFEA0FE082CAE}Prefabs/Buildings/Bank/Furniture/Bank_furniture_01.et" {
  coords 4368.8 12 10655.9
  angleY 173
 }
-GenericEntity Fit_saint_philippe_bank_lf_bank_vault : "{6177818988438527}Prefabs/Props/Roleplay/BankVault/LF_BankVault.et" {
+GenericEntity Fit_saint_philippe_bank_lf_bank_vault : "{B17A72DCB10A840C}Prefabs/Props/Roleplay/BankVault/LF_BankVault_RoomDoor.et" {
  components {
-  LF_BankVaultComponent "{3B1F6C0A7D2E4858}" {
+  LF_BreachTargetComponent "{A7D41E0C3B985208}" {
+   m_sTargetId "bank_vault"
+   m_fSwingYaw 55
+  }
+  LF_BankVaultComponent "{A7D41E0C3B985209}" {
    m_sVaultId "bank_vault"
   }
  }
- coords 4359.46 12.007 10650.32
- angleY 173
-}
-GenericEntity Fit_saint_philippe_bank_lf_bank_vault_small_roof : "{7A3C5E9D1B4F6082}Prefabs/Props/Roleplay/BankVault/LF_BankVault_SmallRoof.et" {
- coords 4359.518 14.907 10650.674
+ coords 4364.919 13.097 10656.451
  angleY 173
 }
 GenericEntity Fit_saint_philippe_bank_lf_money_bag : "{65DE48DCC1D4DD01}Prefabs/Items/Roleplay/LF_MoneyBag.et" {
@@ -51,7 +65,16 @@ GenericEntity Fit_saint_philippe_bank_lf_money_bag : "{65DE48DCC1D4DD01}Prefabs/
    m_sId "bank_vault"
   }
  }
- coords 4359.218 12.497 10652.295
+ coords 4363.182 13.097 10658.988
+ angleY 173
+}
+GenericEntity Fit_saint_philippe_bank_lf_locker_bank : "{271A5DA917F4DF47}Prefabs/Props/Lockers/LF_LockerBank.et" {
+ components {
+  LF_LockerBankComponent "{8C396AE2B9915D0A}" {
+   m_sSiteId "saint_philippe_bank"
+  }
+ }
+ coords 4365.905 13.097 10654.856
  angleY 173
 }
 GenericEntity Fit_saint_philippe_bank_electricity_box_small_01 : "{CDE4035B661F9555}Prefabs/Structures/BuildingParts/Eletrical/ElectricityBoxes/ElectricityBox_small_01.et" {
@@ -61,7 +84,7 @@ GenericEntity Fit_saint_philippe_bank_electricity_box_small_01 : "{CDE4035B661F9
    m_fReach 12
   }
  }
- coords 4370.101 15 10648.584
+ coords 4370 15.7 10649.41
  angleY 173
 }
 GenericEntity Fit_saint_philippe_bank_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
@@ -90,5 +113,33 @@ GenericEntity Fit_saint_philippe_bank_lf_sign_atm : "{884DF4029C8307DB}Prefabs/P
   }
  }
  coords 4376.154 14.3 10650.165
+ angleY 173
+}
+GenericEntity Fit_saint_philippe_bank_bank_staff_door : "{D31F7A5C92B84E06}Prefabs/Props/Roleplay/BankVault/LF_BankStaffDoor.et" {
+ coords 4366.316 13.1 10652.975
+ angleY -97
+}
+GenericEntity Fit_saint_philippe_bank_bank_heist_site : "{A82E4D7B1F6C3590}Prefabs/Props/Roleplay/BankVault/LF_HeistSite_Bank.et" {
+ coords 4369.044 13.053 10653.915
+ angleY 173
+}
+GenericEntity Fit_saint_philippe_bank_bank_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4368.800 15.800 10655.900
+ angleY 173
+}
+GenericEntity Fit_saint_philippe_bank_bank_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4369.166 15.800 10652.922
+ angleY 173
+}
+GenericEntity Fit_saint_philippe_bank_bank_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4366.371 15.800 10651.068
+ angleY 173
+}
+GenericEntity Fit_saint_philippe_bank_bank_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4363.968 15.800 10658.329
+ angleY 173
+}
+GenericEntity Fit_saint_philippe_bank_bank_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4373.084 15.800 10657.937
  angleY 173
 }

@@ -1,0 +1,184 @@
+{
+  "good": [
+    {
+      "id": "FixtureBlue",
+      "vehicle": "UAZ469",
+      "base": "{EFEB161F9BC2031D}Prefabs/Vehicles/Wheeled/UAZ469/LF_UAZ469_Police.et",
+      "colors": {
+        "1": [
+          0.62,
+          0.62,
+          0.6
+        ],
+        "2": [
+          0.012,
+          0.03,
+          0.09
+        ]
+      },
+      "credit": {
+        "source": "Derived from Bohemia Interactive `UAZ469_Body_CIV_BLUE.emat`",
+        "license": "Arma Public License, base-game asset",
+        "purpose": "Fixture door plates"
+      },
+      "plate": {
+        "text": "POLICE",
+        "paint": [
+          0.95,
+          0.95,
+          0.93
+        ],
+        "ink": [
+          0.05,
+          0.1,
+          0.35
+        ],
+        "rim": [
+          0.05,
+          0.1,
+          0.35
+        ]
+      }
+    },
+    {
+      "id": "FixtureWhite",
+      "vehicle": "S1203",
+      "base": "{543799AC5C52989C}Prefabs/Vehicles/Wheeled/S1203/S1203_transport_beige.et",
+      "colors": {
+        "1": [
+          0.62,
+          0.62,
+          0.6,
+          1
+        ]
+      },
+      "enabled": {
+        "2": false
+      },
+      "credit": {
+        "source": "Derived from Bohemia Interactive `S1203_body.emat`",
+        "license": "Arma Public License, base-game asset",
+        "purpose": "Fixture colour repaint"
+      },
+      "panels": {
+        "sign": "livery_fixture",
+        "paint": [
+          0.55,
+          0.03,
+          0.03
+        ],
+        "ink": [
+          0.97,
+          0.97,
+          0.95
+        ],
+        "rim": [
+          0.97,
+          0.97,
+          0.95
+        ],
+        "at": [
+          {
+            "name": "FixtureLetters_L",
+            "coords": [
+              -0.94,
+              1.15,
+              -1.2
+            ],
+            "yaw": -90,
+            "scale": 0.8,
+            "tilt": -10
+          },
+          {
+            "name": "FixtureLetters_R",
+            "coords": [
+              0.94,
+              1.15,
+              -1.2
+            ],
+            "yaw": 90,
+            "scale": 0.8
+          }
+        ]
+      }
+    }
+  ],
+  "noCredit": {
+    "id": "NoCredit",
+    "vehicle": "S1203",
+    "base": "{543799AC5C52989C}Prefabs/Vehicles/Wheeled/S1203/S1203_transport_beige.et",
+    "colors": {
+      "1": [
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "maskLettering": {
+    "id": "MaskLetters",
+    "vehicle": "UAZ469",
+    "base": "{EFEB161F9BC2031D}Prefabs/Vehicles/Wheeled/UAZ469/LF_UAZ469_Police.et",
+    "colors": {
+      "1": [
+        0.62,
+        0.62,
+        0.6
+      ],
+      "2": [
+        0.012,
+        0.03,
+        0.09
+      ]
+    },
+    "credit": {
+      "source": "Derived from Bohemia Interactive `UAZ469_Body_CIV_BLUE.emat`",
+      "license": "Arma Public License, base-game asset",
+      "purpose": "Fixture door plates"
+    },
+    "lettering": {
+      "mode": "tiled",
+      "text": "POLICE"
+    }
+  },
+  "badPlateText": {
+    "id": "BadPlate",
+    "vehicle": "UAZ469",
+    "base": "{EFEB161F9BC2031D}Prefabs/Vehicles/Wheeled/UAZ469/LF_UAZ469_Police.et",
+    "colors": {
+      "1": [
+        0.62,
+        0.62,
+        0.6
+      ],
+      "2": [
+        0.012,
+        0.03,
+        0.09
+      ]
+    },
+    "credit": {
+      "source": "Derived from Bohemia Interactive `UAZ469_Body_CIV_BLUE.emat`",
+      "license": "Arma Public License, base-game asset",
+      "purpose": "Fixture door plates"
+    },
+    "plate": {
+      "text": "Police",
+      "paint": [
+        0.95,
+        0.95,
+        0.93
+      ],
+      "ink": [
+        0.05,
+        0.1,
+        0.35
+      ],
+      "rim": [
+        0.05,
+        0.1,
+        0.35
+      ]
+    }
+  }
+}

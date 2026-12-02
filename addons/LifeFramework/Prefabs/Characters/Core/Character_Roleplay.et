@@ -76,19 +76,37 @@ LF_PlayerJobComponent "{A68F47E449868508}" {
     LF_ReviveAction "{F6F19446ACCE7688}" {
      ParentContextList {
       "LF_ID"
+      "default"
+      "Head"
+      "Chest"
+      "LowerTorso"
+      "LeftLeg"
+      "RightLeg"
+      "LeftArm"
+      "RightArm"
      }
      UIInfo UIInfo "{F065AB922FA3605C}" {
       Name "#LF-Revive_Action"
      }
      Duration 4
+     "Sort Priority" -10
     }
     LF_LoadPatientAction "{6D1C0A1E7B3F4A04}" {
      ParentContextList {
       "LF_ID"
+      "default"
+      "Head"
+      "Chest"
+      "LowerTorso"
+      "LeftLeg"
+      "RightLeg"
+      "LeftArm"
+      "RightArm"
      }
      UIInfo UIInfo "{6D1C0A1E7B3F4A14}" {
       Name "#LF-Carry_Load"
      }
+     "Sort Priority" -9
     }
     LF_ConfiscateAction "{5D4BEB8233CF0FEC}" {
      ParentContextList {
@@ -103,7 +121,24 @@ LF_PlayerJobComponent "{A68F47E449868508}" {
       "LF_ID"
      }
      UIInfo UIInfo "{56C5730E07320FFE}" {
-      Name "#EL-Jail_Arrest"
+      Name "#LF-JailBook_Full"
+     }
+    }
+    LF_JailArrestAction "{4B0A6C2E8D1F3A57}" {
+     ParentContextList {
+      "LF_ID"
+     }
+     UIInfo UIInfo "{9E2D4F6A1C3B5E78}" {
+      Name "#LF-JailBook_Reduced"
+     }
+     m_iPercent 50
+    }
+    LF_JailEscortArrestAction "{3431A0E100000011}" {
+     ParentContextList {
+      "LF_ID"
+     }
+     UIInfo UIInfo "{3431A0E100000012}" {
+      Name "#LF-Escort_Action"
      }
     }
     LF_RestrainAction "{3751D3B9F77802F3}" {
@@ -141,6 +176,15 @@ LF_PlayerJobComponent "{A68F47E449868508}" {
       Name "#LF-Interact_RoleSlot"
      }
      m_sSlot "org_invite"
+    }
+    LF_PlayerRoleAction "{47400C1FE838FF99}" {
+     ParentContextList {
+      "LF_ID"
+     }
+     UIInfo UIInfo "{8E567AE0D92D0A51}" {
+      Name "#LF-Interact_RoleSlot"
+     }
+     m_sSlot "org_decline"
     }
     LF_PlayerRoleAction "{BD73B5C7D7AA3BFF}" {
      ParentContextList {

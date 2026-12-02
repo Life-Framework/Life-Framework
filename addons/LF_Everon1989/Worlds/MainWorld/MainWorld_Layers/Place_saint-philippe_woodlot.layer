@@ -1,0 +1,115 @@
+GenericEntity Fit_saint_philippe_woodlot_Place {
+ components {
+  LF_PlaceComponent "{D4C58F69C11CC54B}" {
+   m_sKind "LogPile"
+   m_sId "saint-philippe.woodlot"
+  }
+  LF_FittedBuildingComponent "{0511860A28B785C5}" {
+  }
+ }
+ coords 4343.63 14.1 10624.55
+}
+GenericEntity Fit_saint_philippe_woodlot_Place_Processor {
+ components {
+  LF_PlaceComponent "{10D4013CF455B68E}" {
+   m_sKind "Processor"
+   m_sId "saint-philippe.woodlot"
+  }
+ }
+ coords 4343.63 14.1 10624.55
+}
+GenericEntity Fit_saint_philippe_woodlot_Place_Workplace {
+ components {
+  LF_PlaceComponent "{A2AAD29B87E9B3E5}" {
+   m_sKind "Workplace"
+   m_sId "saint-philippe.woodlot"
+  }
+ }
+ coords 4343.63 14.1 10624.55
+}
+GenericEntity Fit_saint_philippe_woodlot_saw : "{61418A72BA63D059}Prefabs/Processor/Sawmill.et" {
+ coords 4334.795 14.068 10622.833
+ angleY -11
+}
+GenericEntity Fit_saint_philippe_woodlot_desk : "{F2DA01057E99744B}Prefabs/Jobs/LF_Workplace.et" {
+ components {
+  LF_WorkplaceComponent "{BB227AA77D72A6F6}" {
+   m_sJob "LUMBERJACK"
+   m_sPlaceId "saint_philippe_timber_yard"
+  }
+ }
+ coords 4345.593 14.068 10624.932
+ angleY 79
+}
+GenericEntity Fit_saint_philippe_woodlot_buyer : "{7C1E5A2D9B3F460C}Prefabs/Trader/LF_TimberBuyer_Everon1989.et" {
+ coords 4339.417 14.071 10625.259
+ angleY 79
+}
+GenericEntity Fit_saint_philippe_woodlot_wholesale : "{7C1E5A2D9B3F4608}Prefabs/Trader/LF_WholesaleBuyer_Everon1989.et" {
+ coords 4339.99 14.068 10622.314
+ angleY 79
+}
+GenericEntity Fit_saint_philippe_woodlot_deck_1 : "{13FD3EC5D111AD6D}Prefabs/Props/Forest/WoodPile/WoodPile_01_A.et" {
+ coords 4335.069 13.135 10637.148
+ angleY 79
+}
+GenericEntity Fit_saint_philippe_woodlot_planks_2 : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
+ coords 4328.007 13.182 10636.794
+ angleY -11
+}
+GenericEntity Fit_saint_philippe_woodlot_seasoning_stack : "{00D086690FFF543F}Prefabs/Props/Industrial/LF_SeasoningStack.et" {
+ components {
+  LF_ChainStationComponent "{9026206E2C8EB777}" {
+   m_sStationKey "Woodlot_Seasoning"
+   m_sChainId "timber_seasoned"
+   m_sStepId "season"
+  }
+ }
+ coords 4348.798 12.93 10637.27
+ angleY -11
+}
+GenericEntity Fit_saint_philippe_woodlot_saw_bench : "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et" {
+ coords 4339.582 13.096 10637.516
+ angleY -11
+}
+GenericEntity Fit_saint_philippe_woodlot_pallet_1 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 4342.527 13.011 10638.088
+ angleY -11
+}
+GenericEntity Fit_saint_philippe_woodlot_pallet_2 : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 4344.49 12.955 10638.47
+ angleY -11
+}
+GenericEntity Fit_saint_philippe_woodlot_truck : "{A2E23CB8DDCFE82E}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_base.et" {
+ components {
+  LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
+   m_bDebugLocked 1
+  }
+ }
+ coords 4359.037 11.897 10644.863
+ angleY -11
+}
+GenericEntity Fit_saint_philippe_woodlot_light_1 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4333.682 0 10612.837
+ angleY -11
+}
+GenericEntity Fit_saint_philippe_woodlot_light_2 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4345.462 0 10615.126
+ angleY -11
+}
+GenericEntity Fit_saint_philippe_woodlot_light_3 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4357.241 0 10617.416
+ angleY -11
+}
+GenericEntity Fit_saint_philippe_woodlot_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "saint_philippe_timber_yard"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.55 0.36 0.16
+   m_vTextColor 0.96 0.93 0.85
+  }
+ }
+ coords 4350.186 14.194 10603.922
+ angleY -11
+}

@@ -125,8 +125,10 @@ class LF_PlayerJobComponent : ScriptComponent
 	}
 	
 	//------------------------------------------------------------------------------------------------
-	//! Set player's job
-	bool SetJob(LF_EJobType jobType)
+	//! Set player's job.
+	//! param giveEquipment False for a sign-up whose tools are sold (the gathering-job desks: the pickaxe and the
+	//! axe are bought at the tills); true keeps the old free job kit for the other callers.
+	bool SetJob(LF_EJobType jobType, bool giveEquipment = true)
 	{
 		if (m_eCurrentJob == jobType)
 			return true;
@@ -137,7 +139,7 @@ class LF_PlayerJobComponent : ScriptComponent
 			LF_LicenseManagerComponent licenseManager = LF_Component<LF_LicenseManagerComponent>.Find(GetOwner());
 			if (!licenseManager || !licenseManager.HasLicense(LF_ELicenseType.POLICE_ACCESS))
 			{
-				SCR_HintManagerComponent.ShowCustomHint(
+				LF_Utils.NoteToast(
 					LF_Terms.Text("#LF-Job_NeedPoliceBadge"),
 					WidgetManager.Translate("#LF-Job_AccessDenied"),
 					5.0
@@ -152,7 +154,7 @@ class LF_PlayerJobComponent : ScriptComponent
 			LF_LicenseManagerComponent licenseManager = LF_Component<LF_LicenseManagerComponent>.Find(GetOwner());
 			if (!licenseManager || !licenseManager.HasLicense(LF_ELicenseType.MEDIC_ACCESS))
 			{
-				SCR_HintManagerComponent.ShowCustomHint(
+				LF_Utils.NoteToast(
 					WidgetManager.Translate("#LF-Job_NeedMedicCard"),
 					WidgetManager.Translate("#LF-Job_AccessDenied"),
 					5.0
@@ -196,7 +198,7 @@ class LF_PlayerJobComponent : ScriptComponent
 			string accountUid = LF_Utils.GetAccountUID(owner);
 			if (!LF_WhitelistManager.IsWhitelistedForJob(accountUid, jobType))
 			{
-				SCR_HintManagerComponent.ShowCustomHint(
+				LF_Utils.NoteToast(
 					WidgetManager.Translate("#LF-Job_NotWhitelisted"),
 					WidgetManager.Translate("#LF-Job_AccessDenied")
 				);
@@ -263,10 +265,11 @@ class LF_PlayerJobComponent : ScriptComponent
 			title = WidgetManager.Translate("#LF-Job_Hired_Title");
 		}
 		
-		SCR_HintManagerComponent.ShowCustomHint(message, title, 4.0);
+		LF_Utils.NoteToast(message, title, 4.0);
 		
 		// Give job equipment
-		GiveJobEquipment();
+		if (giveEquipment)
+			GiveJobEquipment();
 
 		if (LF_CivilianJob.IsDeliveryJob(jobType))
 			PullCareer();
@@ -349,9 +352,15 @@ class LF_PlayerJobComponent : ScriptComponent
 			}
 		}
 
-		return SetJob(jobType);
+		if (!SetJob(jobType))
+			return false;
+
+		// The saved desk job follows the switch (#4959): a gathering job is recorded, any other job (off
+		// duty, police, medic, a delivery job) clears it, so a stale miner record never comes back later.
+		LF_WorkplaceJobs.Note(LF_Utils.GetPlayerUID(owner), jobType);
+		return true;
 	}
-	
+
 	//------------------------------------------------------------------------------------------------
 	//! Get current job type
 	LF_EJobType GetJob()

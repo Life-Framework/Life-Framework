@@ -6,8 +6,57 @@ enum LF_EIdentityFallback
 	SESSION_SLOT
 }
 
+//! One QueryEntitiesBySphere pass for LF_Utils.GetNearbyVehicles and GetNearbyCharacters. The hits go
+//! into the caller's array, so no static outlives the call.
+class LF_NearbyEntityCollector : Managed
+{
+	protected array<IEntity> m_aFound; // the caller owns it
+	protected string m_sRequiredComponent;
+
+	//------------------------------------------------------------------------------------------------
+	void LF_NearbyEntityCollector(array<IEntity> found, string requiredComponent = "")
+	{
+		m_aFound = found;
+		m_sRequiredComponent = requiredComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool Insert(IEntity entity)
+	{
+		if (!entity)
+			return true;
+
+		m_aFound.Insert(entity);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool FilterVehicle(IEntity entity)
+	{
+		if (!entity || !entity.IsInherited(Vehicle))
+			return false;
+
+		if (m_sRequiredComponent.IsEmpty())
+			return true;
+
+		typename componentType = m_sRequiredComponent.ToType();
+		if (!componentType)
+			return true;
+
+		return entity.FindComponent(componentType) != null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool FilterCharacter(IEntity entity)
+	{
+		return !!SCR_ChimeraCharacter.Cast(entity);
+	}
+}
+
 class LF_Utils : Managed
 {
+	static const int MAX_PREFAB_ANCESTRY = 12; // lf-fixed: a loop guard on the ancestor walk, not a tunable
+
 	//! Integer min, max and clamp for anything that can be large: unix seconds, millisecond stamps, money,
 	//! XP, running counters. Enforce `Math.Max`, `Math.Min` and `Math.Clamp` work in floats, so above
 	//! 2^24 (16,777,216) an int loses its low bits (unix 1800000480 comes back as 1800000512, #2787).
@@ -36,8 +85,6 @@ class LF_Utils : Managed
 		return value;
 	}
 
-	protected static ref array<IEntity> s_aNearbyEntities = {};
-	protected static string s_sRequiredComponent = "";
 	//! Tests only: the body (entity id as text) that stands in for a player, and its uid.
 	protected static string s_sTestUidBody;
 	protected static string s_sTestUid;
@@ -59,57 +106,41 @@ class LF_Utils : Managed
 	//------------------------------------------------------------------------------------------------
 	static array<IEntity> GetNearbyVehicles(vector center, float radius, string requiredComponent = "")
 	{
-		s_aNearbyEntities = new array<IEntity>();
-		s_sRequiredComponent = requiredComponent;
-		GetGame().GetWorld().QueryEntitiesBySphere(center, radius, InsertNearbyEntity, FilterVehicleEntity);
-		return s_aNearbyEntities;
+		array<IEntity> found = new array<IEntity>();
+		LF_NearbyEntityCollector collector = new LF_NearbyEntityCollector(found, requiredComponent);
+		GetGame().GetWorld().QueryEntitiesBySphere(center, radius, collector.Insert, collector.FilterVehicle);
+		return found;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	static array<IEntity> GetNearbyCharacters(vector center, float radius)
 	{
-		s_aNearbyEntities = new array<IEntity>();
-		s_sRequiredComponent = "";
-		GetGame().GetWorld().QueryEntitiesBySphere(center, radius, InsertNearbyEntity, FilterCharacterEntity);
-		return s_aNearbyEntities;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected static bool InsertNearbyEntity(IEntity entity)
-	{
-		if (!entity)
-			return true;
-
-		s_aNearbyEntities.Insert(entity);
-		return true;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected static bool FilterVehicleEntity(IEntity entity)
-	{
-		if (!entity || !entity.IsInherited(Vehicle))
-			return false;
-
-		if (s_sRequiredComponent.IsEmpty())
-			return true;
-
-		typename componentType = s_sRequiredComponent.ToType();
-		if (!componentType)
-			return true;
-
-		return entity.FindComponent(componentType) != null;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected static bool FilterCharacterEntity(IEntity entity)
-	{
-		return !!SCR_ChimeraCharacter.Cast(entity);
+		array<IEntity> found = new array<IEntity>();
+		LF_NearbyEntityCollector collector = new LF_NearbyEntityCollector(found);
+		GetGame().GetWorld().QueryEntitiesBySphere(center, radius, collector.Insert, collector.FilterCharacter);
+		return found;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	static void Notify(string message, string title = "", float duration = 3.0)
 	{
-		SCR_HintManagerComponent.ShowCustomHint(message, title, duration);
+		NoteToast(message, title, duration);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A note on this machine in the cream note style (first-2-hours review C11: the vanilla hint was a dark
+	//! panel with an orange heading beside the cream quest notes). Falls back to the vanilla hint when the
+	//! game mode has no notification manager (a world without it).
+	static void NoteToast(string message, string title = "", float duration = 3.0, LF_ENotificationType type = LF_ENotificationType.INFO)
+	{
+		LF_NotificationManagerComponent manager = LF_NotificationManagerComponent.GetInstance();
+		if (manager)
+		{
+			manager.ShowNotificationToast(title, message, duration, type);
+			return;
+		}
+
+		SCR_HintManagerComponent.ShowCustomHint(LF_Terms.Shown(message), LF_Terms.Shown(title), duration);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -118,7 +149,8 @@ class LF_Utils : Managed
 	//! hint on the machine that calls it, which on a dedicated server is nobody.
 	//! A client call is a no-op: the server copy of the same action sends the toast.
 	//! \param messageArg Fills %1 in a #key message on the receiving client.
-	static void NotifyEntity(IEntity player, string message, string title = "", float duration = 3.0, string messageArg = "")
+	//! \param slot A toast with a slot replaces the one still showing in that slot (LF_NotificationManagerComponent.SLOT_STEP).
+	static void NotifyEntity(IEntity player, string message, string title = "", float duration = 3.0, string messageArg = "", string slot = "")
 	{
 		if (!Replication.IsServer() || !player)
 			return;
@@ -134,7 +166,7 @@ class LF_Utils : Managed
 			return;
 		}
 
-		LF_NotificationManagerComponent.NotifyPlayer(playerId, title, message, duration, LF_ENotificationType.INFO, messageArg);
+		LF_NotificationManagerComponent.NotifyPlayer(playerId, title, message, duration, LF_ENotificationType.INFO, messageArg, slot);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -740,6 +772,56 @@ class LF_Utils : Managed
 			return PrefabGuid(a) == PrefabGuid(b);
 
 		return PrefabPathKey(a) == PrefabPathKey(b);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True when the prefab `name` is `ancestor` or a prefab that inherits it. A tier of a tool (worn,
+	//! standard and fine pickaxe, #4188) is its base tool for every rule that asks "which tool is this",
+	//! so a node, a gather and a rod row name the base and every tier counts (#4790). An empty name
+	//! or ancestor is never the same as anything; a prefab that does not load inherits nothing.
+	static bool PrefabInherits(string name, string ancestor)
+	{
+		if (name.IsEmpty() || ancestor.IsEmpty())
+			return false;
+
+		if (SamePrefab(name, ancestor))
+			return true;
+
+		Resource resource = Resource.Load(name);
+		if (!resource || !resource.IsValid())
+			return false;
+
+		return ContainerInherits(resource.GetResource().ToBaseContainer(), ancestor);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \ref PrefabInherits(string, string), for a live entity: its own prefab and every ancestor of it.
+	static bool EntityInherits(IEntity entity, string ancestor)
+	{
+		if (!entity || ancestor.IsEmpty())
+			return false;
+
+		EntityPrefabData data = entity.GetPrefabData();
+		if (!data)
+			return false;
+
+		return ContainerInherits(data.GetPrefab(), ancestor);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool ContainerInherits(BaseContainer prefab, string ancestor)
+	{
+		int depth = 0;
+		while (prefab && depth < MAX_PREFAB_ANCESTRY)
+		{
+			if (SamePrefab(prefab.GetResourceName(), ancestor))
+				return true;
+
+			prefab = prefab.GetAncestor();
+			depth++;
+		}
+
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------

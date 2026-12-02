@@ -85,6 +85,7 @@ class LF_Test_OrgRegistry : LF_Test
 		ctx.Equal(LF_EOrgLease.FREE, LF_OrgHideoutLease.StateFor(org.GetId(), LF_Hideout.OrgHideoutId()), "the yard starts free");
 		ctx.Equal(LF_EOrgOfferResult.OFFERED, LF_OrgInvites.Offer(founder, 1, member, now), "the founder asks the member back");
 		ctx.Equal(LF_EOrgOfferResult.JOINED, LF_OrgInvites.Accept(member, founder, now), "the member is back");
+		org.Credit(LF_OrgConfig.HideoutRentPerDay());	// #5293: the lease takes the first day's rent
 		ctx.False(LF_OrgHideoutLease.Lease(member, LF_Hideout.OrgHideoutId()), "a member cannot take the lease");
 		ctx.True(LF_OrgHideoutLease.Lease(founder, LF_Hideout.OrgHideoutId()), "the founder takes the lease");
 		ctx.Equal(LF_EOrgLease.OURS, LF_OrgHideoutLease.StateFor(org.GetId(), LF_Hideout.OrgHideoutId()), "the yard is ours");

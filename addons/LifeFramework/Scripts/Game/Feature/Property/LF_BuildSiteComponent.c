@@ -142,6 +142,14 @@ class LF_BuildSiteComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Where the house shell stands, in world space (the sign's transform plus m_vShellOffset). Server and
+	//! client; placement reads it to tell whether a spot is inside the built house (#3173).
+	vector GetShellOrigin()
+	{
+		return GetOwner().CoordToParent(m_vShellOffset);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: the shell standing for the finished stage, null when none.
 	IEntity GetShell()
 	{
@@ -207,7 +215,8 @@ class LF_BuildSiteComponent : ScriptComponent
 		if (!key)
 			return false;
 
-		return LF_VehicleLockComponent.IdentifiersMatch(key.GetHouseIdentifier(), plotKey);
+		// The door rule: same house and its current lock generation (a re-keyed house refuses an old key, #5316).
+		return LF_LockComponent.KeyOpens(key.GetHouseIdentifier(), plotKey);
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -1,6 +1,7 @@
 // Title, description, and share image for every route. The prerender writes these into each
 // page's <head>; the client updates the title on navigation.
 import { docs } from "@/lib/content";
+import { RELEASE_040_LIVE, SHOW_040 } from "@/lib/preview";
 
 // Where the site is served.
 export const SITE_URL = "https://life-framework.org";
@@ -10,34 +11,34 @@ export type PageMeta = { title: string; description: string; og: string; path: s
 
 const pages: Record<string, Omit<PageMeta, "path">> = {
   "/": {
-    title: "Life Framework: the modern life and roleplay framework for Arma Reforger",
+    title: "Life Framework: life and roleplay on 1989 Everon for Arma Reforger",
     description:
-      "We are building the modern Life Framework for Arma Reforger: inspired by Altis Life, built in the world instead of menus, open source. Join the Discord, test what we build, or pick an issue.",
+      "An open-source life and roleplay game for Arma Reforger on 1989 Everon: crews, police, prison, turf and a living island. Read the player manual, join the Discord, or pick an issue.",
     og: "home",
   },
   "/roadmap": {
     title: "Roadmap",
-    description: "Milestones M1 to M6, each with its goal, its status, and its issues and epics, read from GitHub when the site is built.",
+    description: "What is built, what we are working on now, and the milestones behind it with their issues and epics, read from GitHub when the site is built.",
     og: "roadmap",
   },
   "/features": {
     title: "Features",
-    description: "What the M2 systems do in the playtest town today: moderation, comms, medic, investigation and the underworld.",
+    description: "What is built for Everon 1989, release by release: prison and turf, crews and hideouts, jobs and trucks, police, medics and more, with pictures from the game.",
     og: "roadmap",
   },
   "/gallery": {
     title: "Gallery",
-    description: "A few pictures taken in the game in the playtest village.",
+    description: "Pictures taken in the game on Everon: prison, turf, the reserve depot, hideouts, jobs and the villages.",
     og: "roadmap",
   },
   "/playtest": {
     title: "Join the playtest",
-    description: "The M2 Living Town community playtest: what it is, how to install and join, what to test, and where to send feedback.",
+    description: "How to play Life Framework: the Workshop mod, the alpha server sessions on Discord, the playtest download and where to send feedback.",
     og: "home",
   },
   "/news": {
     title: "News",
-    description: "What is new in each playtest build, in plain words: the bank vault, the fuel station robbery, new models and fixes.",
+    description: "What is new in each release, in plain words: 0.5.0 prison and turf, 0.4.0 crews and flying, 0.3.0 jobs and trucks, and the earlier playtest builds.",
     og: "devlog",
   },
   "/join": {
@@ -101,6 +102,18 @@ const pages: Record<string, Omit<PageMeta, "path">> = {
     description: "Direction, decisions, the roadmap scopes, and the community guides, rendered from the repository.",
     og: "docs",
   },
+  // Hidden until the 0.4.0 release (src/lib/preview.ts): absent unless a preview build or the live flag asks for it.
+  ...(SHOW_040
+    ? {
+        "/next": {
+          title: "Coming in 0.4.0",
+          description:
+            "A look at the 0.4.0 alpha build in pictures: crew jobs and hideouts, the prison break, a pilot license and a civilian helicopter, the carry ladder, and the south outpost.",
+          og: "roadmap",
+          noindex: !RELEASE_040_LIVE,
+        },
+      }
+    : {}),
 };
 
 export function metaFor(pathname: string): PageMeta {
@@ -121,3 +134,6 @@ export const fullTitle = (m: PageMeta) => (m.path === "/" ? m.title : `${m.title
 export function allRoutes(): string[] {
   return [...Object.keys(pages), ...docs.filter((d) => d.href.startsWith("/docs/")).map((d) => d.href)];
 }
+
+// The routes that go in sitemap.xml: every route except an unlisted preview page.
+export const sitemapRoutes = (): string[] => allRoutes().filter((r) => r !== "/next" || RELEASE_040_LIVE);

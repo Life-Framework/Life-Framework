@@ -19,7 +19,12 @@
   Proof: `LF_Test_LockerRent` (WORLD).
 - ✅ Saved as the `lockers` payload (save v57); a pre-v57 save loads with nobody renting. Proof: `LF_Test_LockerPersist`
   (PERSISTENCE), `tools\cli wt e2e`.
-- ⚠️ No bank placed in a world yet; a pack placement sets `m_sSiteId`.
+- 🧪 The Saint-Philippe bank holds one locker bank (2026-11-19, #3192): kit row `lf-locker-bank` in `tools/town/kits/bank.json`,
+  site id `saint_philippe_bank`, fitted into `Place_saint-philippe_bank.layer` in the ground-floor corridor. Needs a session
+  check on the island (rent, store, rejoin, reopen).
+- 🧪 Pack rent (2026-11-19, #3192): `LF_LockerConfig` reads pack overlays (the mission header's `m_aLF_ConfigOverlays`); a root
+  `LF_LockerConfig` sets the fields it names, an out-of-range one is refused. Everon 1989 rents at 40 cash a week, reclaim 25
+  (`LF_Lockers_Everon1989.conf`). Proof: `LF_Test_LockerPackOverlay` (LOGIC).
 
 ### `LF_LockerStorageManagerComponent` — `Feature/Lockers/LF_LockerStorageManagerComponent.c`, `LF_LockerOpenAction.c`, `LF_LockerPlayerController.c`
 - 🧪 Open your own locker (2026-11-18, #2661): "Open your locker" on the bank. The server finds the bank from the
@@ -42,3 +47,13 @@
 - ⚠️ A snapshot is current at every capture, not marked "open" in the save: a crash between a change and the next capture
   loses that change, it never duplicates an item (the opener's carried inventory is captured with it). The lost-and-found
   sweep and reclaim are wave 2.
+
+### `LF_LostAndFound` — `Feature/Lockers/LF_LostAndFound.c`, `LF_LostAndFoundBoxComponent.c`, `LF_LostAndFoundReclaimAction.c`
+- ✅ Lapse and reclaim (2026-11-19, #3457): `Prefabs/Props/Lockers/LF_LostAndFoundBox.et` beside a bank. A locker past paid-until plus grace is
+  freed (`LF_LockerBank.Free`) and its contents move to the owner's `lostfound:<siteId>` snapshot (the existing `carried`
+  payload, no new section); a slow sweep armed by the first bank or box, the renter's visit to the box and their next open all run it. "Reclaim your things
+  (fee)" takes `reclaimFee` after every check and moves every item to the owner's inventory or feet; a stranger gets nothing,
+  short of the fee is refused, a second try finds nothing. Proof: `LF_Test_LostAndFound`, `LF_Test_LockerLapseOnOpen` (WORLD).
+- ⚠️ The prompt is hidden from non-owners on a listen host only; a dedicated client shows it and the server refuses with a toast.
+  No box is placed in a world yet.
+- 🧪 (2026-11-29, #5201) **The rent toast names the price and says whether the rent runs out.** `LF_LockerBank.RentedKey(rentPeriodDays)`: "You rented a locker here for $40. The rent runs out, so renew it at the locker bank." (`#LF-LockerBank_RentedPeriod`), or "... It never runs out." at a period of 0 days (`#LF-LockerBank_RentedOnce`); `LF_LockerRentAction` sends the configured price. Test `lockers/rent`.

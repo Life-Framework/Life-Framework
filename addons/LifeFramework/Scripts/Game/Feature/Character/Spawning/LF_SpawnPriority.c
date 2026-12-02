@@ -5,7 +5,7 @@
 //! point) lives in LF_HouseSpawnComponent.
 enum LF_SpawnRule
 {
-	//! Serving a sentence: spawn normally, LF_Jail.OnPlayerSpawned then moves the body to the cell.
+	//! Serving a sentence: the body is created at LF_Jail.SpawnTarget (the cell, or the compound on the prison term; #5938).
 	JAIL,
 	//! A death is pending: wake in a hospital bed (LF_HospitalRespawn).
 	HOSPITAL,
@@ -93,6 +93,13 @@ class LF_SpawnPriority
 		LF_HouseSpawnComponent spawn = LF_Component<LF_HouseSpawnComponent>.Find(house.GetOwner());
 		if (!spawn)
 		{
+			// A house with no authored points wakes the player at its sale sign (#5312).
+			if (LF_HouseSignOwner.SignSpawnPoint(houseId, position, yawPitchRoll))
+			{
+				LF_Debug.Info(FEATURE, string.Format("player %1 spawns at the sign of house %2 at %3", playerId, houseId, position));
+				return true;
+			}
+
 			LF_Debug.Info(FEATURE, string.Format("player %1 spawn house %2 has no spawn points: role spawn", playerId, houseId));
 			return false;
 		}

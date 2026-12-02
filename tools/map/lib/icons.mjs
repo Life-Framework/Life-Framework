@@ -11,8 +11,13 @@ import { join } from "node:path";
 
 export const CELL = 64;
 export const ATLAS = 512;
+// The pack's badges outgrew 64 quads (2026-11-22, one pictogram per place type): its atlas is 1024.
+export const ATLAS_SIZE = { core: 512, pack: 1024 };
 
 export const CATEGORIES = ["civic", "shop", "work", "law", "health", "travel", "story", "underworld"];
+// A category with no fallback glyph of its own: its rows must name their own pictogram (m_sIcon). `town` is the road map's
+// category (LF_RoadMapRules.TOWN_CATEGORY, #4474): a printed map marks the towns, and the key column has no group for it.
+export const ICON_ONLY_CATEGORIES = ["town"];
 
 // Quads both imagesets carry: personal pencil marks, shared pins, map stamps.
 export const PENCIL = ["pencil_cross", "pencil_circle", "pencil_arrow", "pencil_note", "pencil_question"];
@@ -25,6 +30,16 @@ export const SHARED = [...PENCIL, ...PINS, ...STAMPS];
 export const PACK_KINDS = [
   "Bank", "PoliceStation", "PoliceArmoury", "HospitalSite", "Workplace", "Fence", "Fuel", "Payphone",
   "Quarry", "Fish", "Story", "Taxi", "Harbour", "Farm", "Shop", "TownHall", "Church", "Pub", "Fire", "Depot",
+  "IdCard", "Atm", "Garage", "Bed", "Sawmill", "Scrap",
+  // One pictogram per place type (map rework after the 0.2.0 playtest): the shops, food, work sites and
+  // services that all drew the same bag, barn or category glyph before.
+  "Grocer", "Bakery", "Butcher", "Cafe", "Market", "News", "Clothing", "Hardware", "Guns", "Pharmacy", "Barber",
+  "Furniture", "FarmSupply", "Wholesale", "Orchard", "Wheat", "Woodlot", "Mine", "Plant", "Smokehouse", "Board",
+  "PlotForSale", "CarLot", "Range",
+  // Types that still shared a quad with another (map clean-up 2026-11-22), and the bus stop that had none.
+  "FarmYard", "SeedFeed", "FuelDepot", "Supermarket", "TimberMerchant", "LoggingYard", "BusStop", "PostOffice", "TruckLot",
+  // The gang registry and the labor office (#4748).
+  "OrgDesk", "LabourOffice",
 ];
 
 // Tileable hatch textures (PolygonDrawCommand.m_pTexture): not imageset quads.
@@ -56,9 +71,9 @@ export function packQuadNames() {
   return [...CATEGORIES.map(catQuad), ...PACK_KINDS.map(poiQuad), ...SHARED];
 }
 
-// Quad name -> { x, y, w, h } on the 512 atlas, row-major in manifest order.
-export function layout(names) {
-  const per = ATLAS / CELL;
+// Quad name -> { x, y, w, h } on the atlas (512 unless given), row-major in manifest order.
+export function layout(names, size = ATLAS) {
+  const per = size / CELL;
   if (names.length > per * per) throw new Error(`${names.length} quads do not fit a ${per}x${per} atlas`);
   const out = new Map();
   names.forEach((n, i) => out.set(n, { x: (i % per) * CELL, y: Math.floor(i / per) * CELL, w: CELL, h: CELL }));
@@ -95,6 +110,11 @@ export function confRows(text) {
     }
     const body = text.slice(re.lastIndex, i - 1);
     const get = (k) => (new RegExp(`${k}\\s+"([^"]*)"`).exec(body) ?? [])[1] ?? "";
+    // A removal row (a town-only overlay dropping a kind) draws nothing, so it needs no pictogram.
+    if (get("m_sOp") === "remove") {
+      re.lastIndex = i;
+      continue;
+    }
     rows.push({ kind: get("m_sKind"), category: get("m_sCategory"), icon: get("m_sIcon") });
     re.lastIndex = i;
   }
@@ -140,7 +160,9 @@ export function iconProblems(root, confs = []) {
   for (const c of confs) {
     for (const r of confRows(c.text)) {
       const cat = r.category || cats.get(r.kind) || "";
-      if (cat && !CATEGORIES.includes(cat)) out.push(`${c.path}: kind ${r.kind} has category "${cat}"; the icon set has ${CATEGORIES.join(", ")}`);
+      if (cat && ICON_ONLY_CATEGORIES.includes(cat)) {
+        if (!r.icon) out.push(`${c.path}: kind ${r.kind} is in the ${cat} category, which has no fallback glyph; give it its own m_sIcon`);
+      } else if (cat && !CATEGORIES.includes(cat)) out.push(`${c.path}: kind ${r.kind} has category "${cat}"; the icon set has ${CATEGORIES.join(", ")}`);
       if (r.icon && !pack.has(r.icon) && !core.has(r.icon)) out.push(`${c.path}: kind ${r.kind} names icon "${r.icon}", which is in neither LF_MapIcons imageset`);
       if (!r.icon && !pack.has(poiQuad(r.kind)) && !(cat && pack.has(catQuad(cat)))) out.push(`${c.path}: kind ${r.kind} has no pictogram (${poiQuad(r.kind)}) and no category fallback in the pack imageset`);
     }

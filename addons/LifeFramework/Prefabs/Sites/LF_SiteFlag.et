@@ -15,10 +15,28 @@ GenericEntity : "{31CE12B3D1F6789E}Prefabs/Structures/Military/Flags/FlagPole_01
        SourceMaterial "SignGeneric_01"
        AssignedMaterial "{355E4F25429C2EF1}Assets/Signs/Data/LF_SignFace.emat"
       }
+      MaterialAssignClass "{04CC3C9401280EAD}" {
+       SourceMaterial "SignGeneric_01_MLOD"
+       AssignedMaterial "{355E4F25429C2EF1}Assets/Signs/Data/LF_SignFace.emat"
+      }
      }
     }
     SCR_DestructionMultiPhaseComponent "{5496C1EF00137501}" {
      Enabled 0
+    }
+   }
+  }
+  GenericEntity Cloth : "{AE09DA7896F9DB37}Prefabs/Props/Fabric/Flags/Flag_1_2.et" {
+   ID "4D51C2E8A7B3096F"
+   coords 0 5.45 -0.1
+   components {
+    MeshObject "{52AE82368499B365}" {
+     Materials {
+      MaterialAssignClass "{7A3E51C90B2D84F6}" {
+       SourceMaterial "Flag_1_2"
+       AssignedMaterial "{6E9DA07CBCE6BE7F}Assets/Props/Fabric/Flags/Data/Flag_1_2_White.emat"
+      }
+     }
     }
    }
   }

@@ -1,0 +1,138 @@
+SCR_ChimeraCharacter : "{9B443DD4C1F6DCAD}Prefabs/Characters/Factions/CIV/Character_CIV_baseLoadout.et" {
+ ID "97CB14AF9EC964D7"
+ components {
+  LF_DialogueComponent "{F1EEFFD01A8721B4}" {
+   m_sDialogueId "outpost_quartermaster"
+  }
+  LF_OutpostStockComponent "{24577A0E80D36771}" {
+  }
+  ActionsManagerComponent "{520EA1D2F659CE02}" {
+   ActionContexts + {
+    UserActionContext "{7A6F3E4E6AC15CA4}" {
+     ContextName "Talk"
+     Position PointInfo "{9F643D53F006924C}" {
+      PivotID "Spine5"
+     }
+     Radius 0.6
+    }
+    UserActionContext "{BC29A563414EDAB0}" {
+     ContextName "Crate"
+     Position PointInfo "{C4183B6DF31F92E9}" {
+      PivotID "Spine5"
+     }
+     Radius 1
+    }
+   }
+   additionalActions + {
+    LF_DialogueTalkAction "{D3F58C71DE764479}" {
+     ParentContextList {
+      "Talk"
+     }
+     UIInfo UIInfo "{C98D1B6DD5141F79}" {
+      Name "#LF-NpcTalk_Action"
+     }
+    }
+    LF_OutpostStockBuyAction "{C03A008B7EBB8252}" {
+     ParentContextList {
+      "Crate"
+     }
+     UIInfo UIInfo "{65BE63E85848E6FA}" {
+      Name "#LF-OutpostStock_Buy"
+     }
+    }
+    LF_OutpostStockBuyAction "{96A27E4E10311AA4}" {
+     ParentContextList {
+      "Crate"
+     }
+     UIInfo UIInfo "{02D6F1DBB05C9948}" {
+      Name "#LF-OutpostStock_Buy"
+     }
+     m_iIndex 1
+    }
+    LF_OutpostStockBuyAction "{CD9FA611AFCFB67A}" {
+     ParentContextList {
+      "Crate"
+     }
+     UIInfo UIInfo "{E9ACBD7A6FDC9576}" {
+      Name "#LF-OutpostStock_Buy"
+     }
+     m_iIndex 2
+    }
+    LF_OutpostStockBuyAction "{CD244C2819D8C02C}" {
+     ParentContextList {
+      "Crate"
+     }
+     UIInfo UIInfo "{1A5E433A72D0200C}" {
+      Name "#LF-OutpostStock_Buy"
+     }
+     m_iIndex 3
+    }
+    LF_OutpostStockBuyAction "{AAB3BB0CB5B89C48}" {
+     ParentContextList {
+      "Crate"
+     }
+     UIInfo UIInfo "{3149D0432FBC6D1A}" {
+      Name "#LF-OutpostStock_Buy"
+     }
+     m_iIndex 4
+    }
+    LF_OutpostStockBuyAction "{7EFA7A63C8837D8A}" {
+     ParentContextList {
+      "Crate"
+     }
+     UIInfo UIInfo "{02AA0FD34997A9C8}" {
+      Name "#LF-OutpostStock_Buy"
+     }
+     m_iIndex 5
+    }
+    LF_OutpostStockBuyAction "{A15B633825BA7FAE}" {
+     ParentContextList {
+      "Crate"
+     }
+     UIInfo UIInfo "{460C6FD886D1A2F7}" {
+      Name "#LF-OutpostStock_Buy"
+     }
+     m_iIndex 6
+    }
+    LF_OutpostStockBuyAction "{92E5A957829EDF5D}" {
+     ParentContextList {
+      "Crate"
+     }
+     UIInfo UIInfo "{4C6AE01A60B819C2}" {
+      Name "#LF-OutpostStock_Buy"
+     }
+     m_iIndex 7
+    }
+    LF_ReserveRotaBuyAction "{6E2A9D41C7B3F815}" {
+     ParentContextList {
+      "Crate"
+     }
+     UIInfo UIInfo "{D2B7F4E9A1C36058}" {
+      Name "#LF-ReserveRota_Buy"
+     }
+    }
+   }
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Hat {
+     Enabled 1
+     Prefab "{67662815EFF734DD}Prefabs/Characters/HeadGear/Hat_FlatCap_01/Hat_FlatCap_01_darkgrey.et"
+    }
+    LoadoutSlotInfo Jacket {
+     Prefab "{27162F1F6EE6581A}Prefabs/Characters/Uniforms/Jacket_Denim_01/Jacket_Denim_01_brownShirt.et"
+    }
+    LoadoutSlotInfo Pants {
+     Prefab "{06BC3F18B47799AE}Prefabs/Characters/Uniforms/Pants_M70.et"
+    }
+    LoadoutSlotInfo Vest {
+     Enabled 1
+     Prefab "{9713FE6DDCC9510D}Prefabs/Characters/Vests/Vest_Lifchik/Vest_Lifchik.et"
+    }
+    SCR_FeetLoadoutSlotInfo Boots {
+     Prefab "{4C6029AB8BF5C044}Prefabs/Characters/Footwear/CombatBoots_Soviet_01_Dirty.et"
+    }
+   }
+  }
+ }
+}

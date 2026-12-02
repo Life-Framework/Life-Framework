@@ -21,7 +21,7 @@ class LF_WhitelistManager
 
 	protected static ref map<string, ref array<LF_EFactionType>> s_mFactionWhitelist;
 	protected static ref map<string, ref array<LF_EJobType>> s_mJobWhitelist;
-	protected static string s_sSavePath = "";
+	protected static string s_sSavePath;
 	protected static int s_iMissingFileReports;
 	protected static int s_iFactionRefusals;
 
@@ -353,7 +353,7 @@ class LF_WhitelistManager
 
 	//------------------------------------------------------------------------------------------------
 	//! Replace the cache from the versioned file. A second call ends on the same list.
-	//! A missing file logs LF_Debug.Error and leaves restricted factions closed.
+	//! A missing file logs LF_Debug.Warn (a first run) and leaves restricted factions closed.
 	//! A present file that cannot be read sets the load-failed flag, which blocks Save().
 	static void Load()
 	{
@@ -363,9 +363,10 @@ class LF_WhitelistManager
 		string path = GetSavePath();
 		if (!FileIO.FileExists(path))
 		{
-			// No file is a first run, not a failure: there is nothing on disk to protect.
+			// No file is a first run, not a failure: there is nothing on disk to protect. A Warn, not an Error: the Error
+			// failed server-doctor and the Workshop boot-check on every fresh server profile (2026-12-02).
 			s_iMissingFileReports++;
-			LF_Debug.Error("Whitelist", string.Format("whitelist file missing, police faction closed: %1", path));
+			LF_Debug.Warn("Whitelist", string.Format("whitelist file missing, police faction closed: %1", path));
 			return;
 		}
 

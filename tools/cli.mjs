@@ -38,7 +38,8 @@
 //
 //   [name] is one of: enfusion-mcp, enfusion-workbench. Omitted = all.
 
-import { areaConcurrency } from "./lib/validate-concurrency.mjs";
+import { areaConcurrency, registerValidate, shareConcurrency } from "./lib/validate-concurrency.mjs";
+import { loadSeed, orderJobs } from "./lib/validate-order.mjs";
 import "./lib/quiet-gate.mjs";
 import { spawn, spawnSync } from "node:child_process";
 import { appendFileSync, closeSync, copyFileSync, cpSync, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, rmdirSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -67,7 +68,7 @@ import { addonsArgs, addonsDirArgs, addonDir, flagshipMission, gprojOf, launchAd
 import { runPerf } from "./perf/perf-report.mjs";
 import { newestSummaryLine, suiteValidCode, isSuiteSafePath, selftestSuiteStamp } from "./suite-stamp.mjs";
 import { runScopeCli } from "./scope/scaffold.mjs";
-import { cmdPrs, healMerge as healMergeSync } from "./prs.mjs";
+import { cmdPrs, healMerge as healMergeSync, markHandoff } from "./prs.mjs";
 import { cmdPromote } from "./promote.mjs";
 import { runRelease } from "./release/release.mjs";
 import { runDiscordCli } from "./discord-mcp/relay-ctl.mjs";
@@ -82,12 +83,15 @@ import * as pool from "./remote/pool.mjs";
 import * as shards from "./lib/test-shards.mjs";
 import * as testCache from "./lib/test-cache.mjs";
 import * as testWorld from "./lib/test-world.mjs";
+import { onlyArgs } from "./lib/test-only-args.mjs";
 import { planE2eLegs } from "./lib/e2e-legs.mjs";
 import * as wbGate from "./lib/wb-gate.mjs";
+import * as serverCompile from "./lib/server-compile.mjs";
 import * as wbRoute from "./lib/wb-route.mjs";
 import * as gateTier from "./lib/gate-tier.mjs";
 import * as worldDiff from "./lib/world-diff.mjs";
 import * as worldChecks from "./lib/world-checks.mjs";
+import * as touchedTestsLib from "./lib/touched-tests.mjs";
 import * as gateWarnings from "./lib/gate-warnings.mjs";
 import * as worldTestJudge from "./lib/world-test-judge.mjs";
 import * as e2eShutdown from "./test/e2e-shutdown.mjs";
@@ -103,6 +107,7 @@ import { checkBudgetMs, createWatchdog } from "./lib/check-budget.mjs";
 import { silentFailureNote } from "./lib/silent-failure.mjs";
 import { killTreeSync, pidAlive as wbPidAlive, waitUntilDone } from "./lib/wb-until.mjs";
 import { findFreezeDump, stallReason, steamSignedIn } from "./lib/wb-launch-health.mjs";
+import * as gameUpdate from "./lib/game-update.mjs";
 
 function mcpDirFor(root) {
   const own = join(root, "tools", "mcp");
@@ -403,6 +408,12 @@ function cmdStatus() {
   } catch (e) {
     console.log(`  workbench: unknown (${e.message})`);
   }
+  try {
+    const gu = gameUpdate.check(ROOT, { dirs: gameUpdate.dirsFromEnv(envOf()) });
+    console.log(`  ${gu.line ?? gameUpdate.okLine(gu.install)}`);
+  } catch (e) {
+    console.log(`  game: unknown (${e.message})`);
+  }
   console.log("");
   console.log("mcp servers (tools/mcp/):");
   let nativeBroken = false;
@@ -662,8 +673,21 @@ const FULL_ONLY = new Set(["validate-scripts.ps1"]);
 
 // Checks that are healthy but slow when the PC is busy get a longer budget (seconds). world-sync-selftest runs
 // ~500 git processes; with ~20 agents validating at once it took 113-393 s green and then past 600 s on
-// 2026-11-18, which the main guard blamed on an unrelated merge (#3283).
-const SLOW_CHECK_S = new Map([["validate-scripts.ps1", 1200], ["world-sync-selftest.mjs", 1200], ["selftest-scratch-selftest.mjs", 1200]]);
+// 2026-11-18, which the main guard blamed on an unrelated merge (#3283). merge-drivers-selftest (hundreds of git
+// processes plus two real regen-localization runs) and promote-selftest hit the same wall on 2026-11-22: 603-605 s
+// red on four main heads with a green recheck each time, process spawns taking seconds on a loaded lf-testbox.
+const SLOW_CHECK_S = new Map([
+  ["validate-scripts.ps1", 1200],
+  ["world-sync-selftest.mjs", 1200],
+  ["selftest-scratch-selftest.mjs", 1200],
+  ["merge-drivers-selftest.mjs", 1200],
+  ["promote-selftest.mjs", 1200],
+  // The same wall on 2026-11-22 for the other scratch-repo selftests: main-ff-heal (600 s, twice), main-guard-validate
+  // (602 s) and pool-selftest (486 s, reaping 30-minute-old leases) were red on 600 s with a green recheck.
+  ["main-ff-heal-selftest.mjs", 1200],
+  ["main-guard-validate-selftest.mjs", 1200],
+  ["pool-selftest.mjs", 1200],
+]);
 
 // Checks are independent read-only scripts, so they run concurrently (most of
 // their time is PowerShell start-up), fewer at once when free RAM is short (tools/lib/validate-concurrency.mjs).
@@ -698,7 +722,9 @@ function invokeScriptAsync(full, opts = {}) {
     child.stdout.on("data", (d) => { stdout += d; });
     child.stderr.on("data", (d) => { stderr += d; });
     child.on("error", (e) => done({ status: 1, stdout, stderr: stderr + `failed to spawn ${cmd}: ${e.message}` }));
-    child.on("close", (code, signal) => done({ status: code ?? 1, signal, stdout, stderr }));
+    // freeMb: the box's free RAM as the check ended, for the silent exit-1 flakes (test-cache, town-map, world-sync,
+    // 2026-11-27..29: no output, no signal, nothing to read) so the next one can be matched against memory pressure.
+    child.on("close", (code, signal) => done({ status: code ?? 1, signal, stdout, stderr, freeMb: Math.round(os.freemem() / 1048576) }));
     // kill(why): end the check and its children now and settle with a failure (the budget ran out).
     // Settles without waiting for `close`: a grandchild holding the pipes open must not hold the run.
     onSpawn?.({
@@ -758,9 +784,8 @@ async function cmdRunArea(area, root = ROOT, opts = {}) {
     if (inc?.get(s)?.unchanged) return { s, skipped: inc.get(s).why, incremental: true };
     return { s };
   });
-  // Longest first (from the last recorded times) so one slow check never starts last.
-  const lastSecs = (j) => state?.checks[j.s]?.secs ?? 0;
-  const queue = jobs.filter((j) => !j.skipped).sort((a, b) => lastSecs(b) - lastSecs(a));
+  // Longest first (this worktree's last times, else the committed seed) so one slow check never starts last.
+  const queue = orderJobs(jobs.filter((j) => !j.skipped), state, loadSeed());
   const env = toolEnv();
   // Per-check budget (tools/lib/check-budget.mjs): a check over it is killed and fails by name. Times
   // leave out any freeze of this process, which is reported once below instead of blamed on a check.
@@ -795,7 +820,9 @@ async function cmdRunArea(area, root = ROOT, opts = {}) {
       job.frozen = own ? own.frozenMs / 1000 : 0;
     }
   };
-  await Promise.all(Array.from({ length: AREA_CONCURRENCY }, worker));
+  // Shared with the other validates running on this PC (tools/lib/validate-concurrency.mjs shareConcurrency).
+  const workers = shareConcurrency(AREA_CONCURRENCY, registerValidate(join(wt.hubDirOf(ROOT), "validate-runs")));
+  await Promise.all(Array.from({ length: workers }, worker));
   dog.stop();
   let failed = 0;
   let skippedIncr = 0;
@@ -929,7 +956,7 @@ function removeGeneratedAddonRoot(repoRoot, target) {
   rmdirSync(targetPath);
 }
 
-function serverGameAddons(root) {
+function serverGameAddons(root, scope = "serve") {
   const env = envOf();
   const configured = env.ENFUSION_SERVER_PATH || "C:/Program Files (x86)/Steam/steamapps/common/Arma Reforger Server";
   const serverDir = /\.exe$/i.test(configured) ? dirname(configured) : configured;
@@ -942,7 +969,7 @@ function serverGameAddons(root) {
     source = join(gameDir, "addons");
   }
 
-  const target = join(root, "server", "profile", "serve", "game-addons");
+  const target = join(root, "server", "profile", scope, "game-addons");
   removeGeneratedAddonRoot(root, target);
   mkdirSync(target, { recursive: true });
   createJunction(join(target, "data"), join(source, "data"));
@@ -1723,6 +1750,14 @@ async function cmdUiImageBatch(flags) {
     // rest of a RebuildResourceFiles list is dropped until they are registered), so boot again for
     // what is still missing; each boot is ~12 s. Stops when a boot builds nothing.
     const eddsOf = (t) => t.replace(/\.tif$/i, ".edds");
+    // A .edds older than its .tif is stale (the generator rewrote the source): drop it so the loop below
+    // rebuilds it. Before this a regenerated atlas was skipped and still reported as built (2026-11-22).
+    for (const t of tifs) {
+      if (existsSync(eddsOf(t)) && statSync(eddsOf(t)).mtimeMs < statSync(t).mtimeMs) {
+        rmSync(eddsOf(t));
+        console.log(`ui-image: ${eddsOf(t).replace(root, "")} is older than its .tif; rebuilding it`);
+      }
+    }
     let boots = 0;
     for (let pending = tifs.filter((t) => !existsSync(eddsOf(t))); pending.length && boots <= tifs.length; pending = tifs.filter((t) => !existsSync(eddsOf(t)))) {
       const before = pending.length;
@@ -1753,7 +1788,7 @@ async function cmdUiImage(flags) {
   const sizeIdx = (flags ?? []).indexOf("--size");
   const size = sizeIdx >= 0 ? Number(flags[sizeIdx + 1]) : 0;
   if (!src || !name || !/^[A-Za-z0-9_]+$/.test(name)) {
-    console.log("usage: tools\cli ui-image <file.svg|file.png> <name> [--size N] [--no-imageset]");
+    console.log("usage: tools\\cli ui-image <file.svg|file.png> <name> [--size N] [--no-imageset]");
     return 2;
   }
   if (wt.isMainCheckout(root)) { console.log("FAIL  ui-image runs only in a worktree"); return 1; }
@@ -2487,7 +2522,7 @@ function cmdSessionDown(dir) {
   for (const c of s.clients ?? []) {
     console.log(`session: client ${c.n} pid ${c.pid} ${killTree(c.pid) ? "closed" : "already gone"}`);
   }
-  console.log(`session: server pid ${s.serverPid} ${killTree(s.serverPid) ? "closed" : "already gone"}`);
+  console.log(`session: ${s.host ? "listen server (client 1)" : "server"} pid ${s.serverPid} ${killTree(s.serverPid) ? "closed" : "already gone"}`);
   for (let i = 0; i < 20 && host.pidAlive(s.serverPid); i++) sleepMs(500);
   wt.releaseLock(ROOT, laneLockOf(s), s.serverPid);
   const stoppedAt = new Date().toISOString();
@@ -2603,6 +2638,10 @@ function cmdSessionRejoin(root, dir, flags) {
     console.log("usage: session rejoin <n> on a running session that has client <n>");
     return 1;
   }
+  if (s.host && n === 1) {
+    console.log("session: client 1 is the listen host; closing it ends the server, so it cannot rejoin (rejoin a joiner instead)");
+    return 1;
+  }
   if (!c.identity) recordIdentities(dir, s);
   const before = session.readSession(dir).clients.find((x) => x.n === n)?.identity;
   if (!before) {
@@ -2696,10 +2735,24 @@ function cmdSessionUp(root, dir, flags) {
   // is gone hold no lane; they are reaped further down by their recorded pids.
   const exe = serverExe();
   const game = gameClientExe();
-  for (const f of clients > 0 ? [exe, game] : [exe]) {
+  // --host: client 1 is the listen server, so there is no separate server process (and no server exe).
+  const hostMode = flags.includes("--host");
+  for (const f of hostMode ? [game] : clients > 0 ? [exe, game] : [exe]) {
     if (!existsSync(f)) {
       console.log(`FAIL  not found: ${f}`);
       return 1;
+    }
+  }
+  // A client on a newer game than the server is refused by it ("Client uses unsupported protocol version"): fail in
+  // seconds with both builds, not after ~5 min of "server not ready" (docs/worktrees.md "Game update guard").
+  if (process.env.LF_SKIP_GAME_UPDATE_CHECK !== "1") {
+    const gu = gameUpdate.check(root, { dirs: gameUpdate.dirsFromEnv(envOf()) });
+    if (gu.line) {
+      if (clients > 0) {
+        console.log(`FAIL  ${gu.line}`);
+        return 1;
+      }
+      console.log(`WARN  ${gu.line} (a server-only session starts no client, so it boots)`);
     }
   }
   const holderOf = () => {
@@ -2746,12 +2799,15 @@ function cmdSessionUp(root, dir, flags) {
   const waitS = Math.round((lane?.queuedMs ?? Date.now() - queuedAt) / 100) / 10;
   resetLease(dir);
   const paths = session.sessionPaths(dir, clients);
+  // The listen host's console.log and profile ARE the server's: every proof that reads the server log or
+  // writes the server profile (owner config, seeds) goes through sessionPaths(dir).server, which reads this.
+  paths.server = hostMode ? paths.clients[0].profile : join(dir, "server");
   sessionLog = join(dir, "up.log");
   try {
     writeFileSync(sessionLog, "");
   } catch {}
   // id names this session's clients (-lfSession); harness commands from other checkouts are refused.
-  const state = { id: session.newSessionId(), lane: { lock: laneLock, port: lanePort }, root, mission, pack: packArg?.name, res, profile: rp.profile, levers: rp.levers, visible, sound, startedAt: new Date().toISOString(), serverPid: 0, serverProfile: paths.server, clients: [], expectClients: clients,
+  const state = { id: session.newSessionId(), lane: { lock: laneLock, port: lanePort }, root, mission, pack: packArg?.name, res, profile: rp.profile, levers: rp.levers, visible, sound, host: hostMode || undefined, startedAt: new Date().toISOString(), serverPid: 0, serverProfile: paths.server, clients: [], expectClients: clients,
     // The hold cap judges only a session that carries holdCap (pool.mjs reapIdleSessions).
     holdCap: true, holdMin: hold.min, heldSince, waitS, priority: pool.resolvePriority(root, priorityFlag(flags)), boots: 1, bootS: [] };
   if (hold.note) console.log(hold.note);
@@ -2909,6 +2965,9 @@ function sessionLaunch(root, dir, state, paths, { exe, game, mission, res, visib
     console.log(`session: seeded ${f}`);
     slog(`seeded ${f}`);
   }
+  // `harness.mjs checkpoint <hour>` reads agent-box/checkpoints/hour-N.json from the profile (#4867).
+  const mirrored = session.mirrorCheckpoints(paths.server);
+  if (mirrored.length) slog(`checkpoints: ${mirrored.length} file(s) mirrored to $profile:LifeFramework/checkpoints`);
   if (isTemplateMission(mission)) {
     // What server/example/start.cmd does: the owner config goes to $profile:LifeFramework/config.json (#295).
     const owner = join(paths.server, "profile", "LifeFramework");
@@ -2916,32 +2975,46 @@ function sessionLaunch(root, dir, state, paths, { exe, game, mission, res, visib
     copyFileSync(join(root, "server", "example", "config.json"), join(owner, "config.json"));
     slog(`template: config.json copied to ${owner}`);
   }
-  const sArgs = session.serverArgs({ addonsDir: [join(root, "addons"), junction].join(","), profile: paths.server, mission, loadSave, port: state.lane?.port ?? 2001, rp: session.profileOf(state), addons: launchAddonsFor(root, state.pack), header: state.pack ? parsePackFlag(["--pack", state.pack], root)?.header : "" });
-  slog(`launching server: ${exe}\n  ${sArgs.join(" ")}`);
   const before = new Set(existsSync(join(paths.server, "logs")) ? readdirSync(join(paths.server, "logs")) : []);
-  const srv = process.env.SSH_CONNECTION ? spawnOutsideSsh(exe, sArgs, dirname(exe)) : spawn(exe, sArgs, { cwd: dirname(exe), detached: true, stdio: "ignore", windowsHide: true });
-  srv.unref?.();
-  if (!srv.pid) return fail("server did not start");
-  state.serverPid = srv.pid;
-  wt.transferLock(root, laneLockOf(state), srv.pid);
-  session.writeSession(dir, state);
-
-  // Client 1 starts with the server (tools/lib/session-overlap.mjs): its 28-32 s of engine and script
-  // start-up hide the server's 10-15 s boot. The lane already belongs to the server's pid here.
-  const overlap = overlapPlan({ clients: paths.clients.length });
-  const launchedEarly = new Set();
-  if (overlap.early) {
-    const first = paths.clients[0];
-    const failed = sessionLaunchClient(root, dir, state, first, { game, mission, res, visible, fail, settleMs: 0 });
-    if (failed !== null) return failed;
-    launchedEarly.add(first.n);
-    slog(`client ${first.n} launched with the server (${overlap.reason})`);
-  }
-
+  const hostMode = !!state.host;
   let log = null;
   let readyAt = 0;
+  const launchedEarly = new Set();
+  let serverPid = 0;
+  if (hostMode) {
+    // A listen host: client 1 is the server (one process, its own profile). The lane lock moves to it
+    // like it moves to a dedicated server, and its console.log is the server log.
+    const first = paths.clients[0];
+    const failed = sessionLaunchClient(root, dir, state, first, { game, mission, res, visible, fail, host: true, loadSave });
+    if (failed !== null) return failed;
+    launchedEarly.add(first.n);
+    serverPid = state.serverPid;
+    wt.transferLock(root, laneLockOf(state), serverPid);
+    slog(`listen host launched as client 1 (pid ${serverPid})`);
+  } else {
+    const sArgs = session.serverArgs({ addonsDir: [join(root, "addons"), junction].join(","), profile: paths.server, mission, loadSave, port: state.lane?.port ?? 2001, rp: session.profileOf(state), addons: launchAddonsFor(root, state.pack), header: state.pack ? parsePackFlag(["--pack", state.pack], root)?.header : "" });
+    slog(`launching server: ${exe}\n  ${sArgs.join(" ")}`);
+    const srv = process.env.SSH_CONNECTION ? spawnOutsideSsh(exe, sArgs, dirname(exe)) : spawn(exe, sArgs, { cwd: dirname(exe), detached: true, stdio: "ignore", windowsHide: true });
+    srv.unref?.();
+    if (!srv.pid) return fail("server did not start");
+    serverPid = srv.pid;
+    state.serverPid = srv.pid;
+    wt.transferLock(root, laneLockOf(state), srv.pid);
+    session.writeSession(dir, state);
+    // Client 1 starts with the server (tools/lib/session-overlap.mjs): its 28-32 s of engine and script
+    // start-up hide the server's 10-15 s boot. The lane already belongs to the server's pid here.
+    const overlap = overlapPlan({ clients: paths.clients.length });
+    if (overlap.early) {
+      const first = paths.clients[0];
+      const failed = sessionLaunchClient(root, dir, state, first, { game, mission, res, visible, fail, settleMs: 0 });
+      if (failed !== null) return failed;
+      launchedEarly.add(first.n);
+      slog(`client ${first.n} launched with the server (${overlap.reason})`);
+    }
+  }
+
   const deadline = Date.now() + 300000;
-  while (Date.now() < deadline && host.pidAlive(srv.pid)) {
+  while (Date.now() < deadline && host.pidAlive(serverPid)) {
     sleepMs(500);
     const f = session.newestLog(join(paths.server, "logs"));
     if (f && !before.has(basenameOfLogDir(f))) log = f;
@@ -2951,9 +3024,9 @@ function sessionLaunch(root, dir, state, paths, { exe, game, mission, res, visib
     }
   }
   if (!log || !readFileSync(log, "utf8").includes(session.SERVER_READY)) return fail(`server not ready (log ${log ?? "none"})`);
-  slog(`server up (pid ${srv.pid}); log ${log}; ${Math.round((readyAt - Date.parse(state.startedAt)) / 100) / 10} s after the lane was taken`);
+  slog(`${hostMode ? "listen host" : "server"} up (pid ${serverPid}); log ${log}; ${Math.round((readyAt - Date.parse(state.startedAt)) / 100) / 10} s after the lane was taken`);
 
-  if (launchedEarly.has(1)) {
+  if (launchedEarly.has(1) && !hostMode) {
     const failed = sessionFirstClientConnects(root, dir, state, paths.clients[0], { game, mission, res, visible, fail, readyAt });
     if (failed !== null) return failed;
   }
@@ -2977,13 +3050,15 @@ function sessionLaunch(root, dir, state, paths, { exe, game, mission, res, visib
 
 // Launches one session client (its own profile) and records it in the session state. Returns
 // null, or the code fail() returned.
-function sessionLaunchClient(root, dir, state, c, { game, mission, res, visible, fail, settleMs = 3000 }) {
+function sessionLaunchClient(root, dir, state, c, { game, mission, res, visible, fail, settleMs = 3000, host: asHost = false, loadSave = false }) {
   mkdirSync(c.box, { recursive: true });
   const rp = session.profileOf(state);
   // The profile's engine settings go into the client profile before every launch (full clears them).
   session.applyClientSettings(c.profile, rp);
-  const cArgs = session.clientArgs({ n: c.n, addonsDir: join(root, "addons"), profile: c.profile, mission, port: state.lane?.port ?? 2001, session: state.id, res, sound: !!state.sound, rp, addons: launchAddonsFor(root, state.pack) });
-  slog(`launching client ${c.n}: ${game}\n  ${cArgs.join(" ")}`);
+  const argOpts = { n: c.n, addonsDir: join(root, "addons"), profile: c.profile, mission, port: state.lane?.port ?? 2001, session: state.id, res, sound: !!state.sound, rp, addons: launchAddonsFor(root, state.pack) };
+  // The listen host (up --host) is client 1 booted as the server; every other client joins it.
+  const cArgs = asHost ? session.hostArgs({ ...argOpts, loadSave, header: state.pack ? parsePackFlag(["--pack", state.pack], root)?.header : "" }) : session.clientArgs(argOpts);
+  slog(`launching ${asHost ? "listen host (client 1)" : `client ${c.n}`}: ${game}\n  ${cArgs.join(" ")}`);
   // Clients render on the hidden LF-Agents desktop; harness screenshots still work.
   // --visible puts them on the user's desktop (with -noFocus) so tools/film can record.
   // Over ssh (a pool machine such as lf-testbox) there is no desktop: the client
@@ -3015,7 +3090,9 @@ function sessionLaunchClient(root, dir, state, c, { game, mission, res, visible,
     }
   }
   if (!child.pid) return fail(`client ${c.n} did not start`);
-  state.clients.push({ n: c.n, pid: child.pid, profile: c.profile, box: c.box, logs: c.logs, launchedAt: new Date().toISOString() });
+  state.clients.push({ n: c.n, pid: child.pid, profile: c.profile, box: c.box, logs: c.logs, launchedAt: new Date().toISOString(), ...(asHost ? { host: true } : {}) });
+  // The host process is also the server: its pid is the one that ends the session.
+  if (asHost) state.serverPid = child.pid;
   session.writeSession(dir, state);
   // The next client waits for this one's join line (sessionLaunch); here only a client that dies at once is caught.
   // settleMs 0: a client launched with the server is watched by sessionFirstClientConnects instead.
@@ -3153,7 +3230,7 @@ function cmdSessionWait(dir, flags) {
   }
 }
 
-// Playtest only: the host stop file closes the server gracefully (the engine
+// Playtest and island only (both inherit the flagship header's m_bLF_HostStopFile): the host stop file closes the server gracefully (the engine
 // writes its SHUTDOWN save), then the same client profiles rejoin, in the same
 // order, a server that loaded that save.
 function cmdSessionRestart(root, dir, flags) {
@@ -3165,8 +3242,12 @@ function cmdSessionRestart(root, dir, flags) {
     console.log("session: no running session to restart; 'node agent-box/session.mjs up --mission playtest' first");
     return 1;
   }
-  if (prev.mission !== "playtest") {
-    console.log("session: restart needs --mission playtest (the bare DebugWorld has no stop file, so no shutdown save)");
+  if (prev.host) {
+    console.log("session: restart is not offered for an up --host session (the host is client 1: closing it closes the server); down, then up --host again");
+    return 1;
+  }
+  if (prev.mission !== "playtest" && prev.mission !== "island") {
+    console.log("session: restart needs --mission playtest or island (the bare DebugWorld has no stop file, so no shutdown save)");
     return 1;
   }
   const exe = serverExe();
@@ -3197,7 +3278,8 @@ function cmdSessionRestart(root, dir, flags) {
   const clients = (prev.clients ?? []).length;
   const paths = session.sessionPaths(dir, clients);
   sessionLog = join(dir, "up.log");
-  const state = { ...prev, restartedAt: new Date().toISOString(), readyAt: undefined, serverPid: 0, clients: [], boots: (prev.boots ?? 1) + 1 };
+  // The new server has a new log and fresh session slots: identities are read again from slot line 0 (#4954).
+  const state = { ...prev, restartedAt: new Date().toISOString(), readyAt: undefined, serverPid: 0, clients: [], slotSeen: 0, boots: (prev.boots ?? 1) + 1 };
   const bootT0 = Date.now();
   const fail = (msg) => {
     console.log(`FAIL  ${msg}`);
@@ -3213,9 +3295,14 @@ function cmdSessionRestart(root, dir, flags) {
     if (joined < 0) return 1;
     const loaded = /session continued from a save point|loading the latest save point/.test(readFileSync(log, "utf8"));
     const bootS = Math.round((Date.now() - bootT0) / 100) / 10;
+    // Proofs read clients[n].identity (truck-check-proof): the rejoined clients get theirs from the new log (#4954).
+    recordIdentities(dir, state);
+    const changed = session.identityChanges(prev.clients ?? [], state.clients);
     session.writeSession(dir, { ...state, readyAt: new Date().toISOString(), bootS: [...(prev.bootS ?? []), bootS] });
     console.log(`session: restarted in ${bootS} s${loaded ? " from the save" : "; WARN the server log does not say it loaded a save"}; ${joined} client(s) rejoined`);
-    return 0;
+    for (const c of state.clients) console.log(`session: client ${c.n} ${c.identity ? `player ${c.identity.playerId} slot ${c.identity.slot} identity ${c.identity.uid}` : "no identity recorded"}`);
+    for (const x of changed) console.log(`FAIL  ${x}`);
+    return changed.length ? 1 : 0;
   } catch (e) {
     return fail(e.message);
   } finally {
@@ -3223,7 +3310,7 @@ function cmdSessionRestart(root, dir, flags) {
   }
 }
 
-const SESSION_USAGE = "usage: tools\\cli session up [--profile lowspec|full (default lowspec; shots and filming need full)] [--levers a,b] [--clients N (default 1)] [--hold min (max 45)] [--mission debug|playtest|grid] [--res WxH] [--visible] [--sound] [--wait] [--machine any|local|<name>] [--roster ids] [--seed file] [--admin-client n[,n]] [--no-instant-approval] [--skip-playtime-gate] | wait [--timeout s] | join <n> | rejoin <n> | identity [n] | restart | down | status";
+const SESSION_USAGE = "usage: tools\\cli session up [--profile lowspec|full (default lowspec; shots and filming need full)] [--levers a,b] [--clients N (default 1)] [--host (client 1 is a listen server; --clients N then adds N joiners)] [--hold min (max 45)] [--mission debug|playtest|grid] [--res WxH] [--visible] [--sound] [--wait] [--machine any|local|<name>] [--roster ids] [--seed file] [--admin-client n[,n]] [--no-instant-approval] [--skip-playtime-gate] | wait [--timeout s] | join <n> | rejoin <n> | identity [n] | restart | down | status";
 
 function cmdSession(args) {
   const list = args ?? [];
@@ -3232,7 +3319,7 @@ function cmdSession(args) {
     console.log(SESSION_USAGE);
     return 0;
   }
-  // `toolscli session up` goes through the router (agent-box/session.mjs), which picks the machine:
+  // `tools\cli session up` goes through the router (agent-box/session.mjs), which picks the machine:
   // this PC or a pool machine with a lane and the RAM. The router's own local leg sets LF_SESSION_ROUTED.
   if (list[0] === "up" && process.env.LF_SESSION_ROUTED !== "1") {
     const r = spawnSync(process.execPath, [join(ROOT, "agent-box", "session.mjs"), "up", ...list.slice(1)], { windowsHide: true, stdio: "inherit", cwd: ROOT, env: { ...process.env, LF_CALLER_PID: process.env.LF_CALLER_PID || String(process.ppid) } });
@@ -3487,6 +3574,7 @@ async function testOnce(root, { purpose, tier, only, red, exact, opts, lastTry, 
       const r = await testbox.runRemote(root, slot, { args, writeSyncState: pool.writeSyncState, files });
       code = r.code;
       if (r.summary) extra = { passed: r.summary.passed, total: r.summary.total };
+      judgeRestoredRdb(root, !!r.summary, "");
       if (r.sync) extra.syncS = Math.round(r.sync.ms / 100) / 10;
       recordTestTimes(root, r.localLog, tier, only, opts);
       if (!lastTry && pool.machineGone(root, slot, code)) {
@@ -3500,6 +3588,7 @@ async function testOnce(root, { purpose, tier, only, red, exact, opts, lastTry, 
     code = runLocalTest(root, tier, only, opts.world, opts.coreOnly, red);
     // test-e2e.ps1 stamps summaries.jsonl lazily (at the next boot), so read this run's printed SUMMARY.
     const sum = lastLocalSummary ?? newestStamp(root, before, opts.coreOnly);
+    judgeRestoredRdb(root, !!lastLocalSummary, lastLocalText);
     if (sum) extra = { passed: sum.passed, total: sum.total };
     if (sum) recordTestTimes(root, sum.consoleLog, tier, only, opts);
     // A stale rdb (refresh failed or timed out) never yields a silent pass (tools/lib/rdb-stale-verdict.mjs).
@@ -3724,7 +3813,7 @@ function runLocalTest(root, tier, only, world, coreOnly, red = false) {
       "-A2sPort", String(ports.a2sPort),
       ...(laneListenAddr() ? ["-ListenAddr", laneListenAddr()] : []),
       ...budgetArgs(),
-      ...(only.length ? ["-Only", only.join(",")] : []),
+      ...onlyArgs(root, only), // a long list travels as a file: argv tops out at 32K on Windows (#4842)
       ...(red ? ["-Red"] : []),
       ...(world ? ["-Mission", world] : []),
       ...(coreOnly ? ["-CoreOnly"] : []),
@@ -3732,10 +3821,21 @@ function runLocalTest(root, tier, only, world, coreOnly, red = false) {
     process.stdout.write(res.stdout + res.stderr);
     const m = /test-e2e: SUMMARY tier=(\w+) passed=(\d+) failed=(\d+) total=(\d+)/.exec(res.stdout);
     lastLocalSummary = m ? { tier: m[1], passed: +m[2], failed: +m[3], total: +m[4] } : null;
+    lastLocalText = res.stdout + res.stderr;
     return res.status;
   });
 }
 let lastLocalSummary = null;
+let lastLocalText = "";
+
+// An rdb that came from the shared cache (tools/lib/rdb-cache.mjs) is trusted only once a boot printed a SUMMARY with it.
+// A boot that died with none evicts the entry and this worktree's copy, so the next run refreshes (#3586).
+function judgeRestoredRdb(root, hasSummary, text) {
+  try {
+    if (hasSummary) rdbCache.confirmRestored(root);
+    else if (rdbCache.bootDiedWithoutVerdict({ hasSummary, text })) rdbCache.evictRestored(root);
+  } catch {}
+}
 
 async function cmdDev(tier = "all", root = ROOT, opts = {}) {
   // Fast dev loop: skip the headless Workbench build (the dedicated server
@@ -3952,6 +4052,25 @@ async function ciWorldEdit(root, c, tests, opts = {}, maint = maintainerGate(roo
   return failed === 0 ? 0 : 1;
 }
 
+// The dedicated server's compile under the session defines (LF_SESSION_IDENTITY, LF_HARNESS): 0 pass, 1 fail,
+// wbGate.ENV_SHORT_CODE when the machine gave no verdict (no server install, a server that quit or hung).
+async function serverCompileStep(root) {
+  const t0 = Date.now();
+  let r;
+  try {
+    const profile = join(root, "server", "profile", "compile-probe");
+    const args = serverCompile.serverCompileArgs({ mission: playtestMission(launchAddons(root)), addonsDirs: [join(root, "addons"), serverGameAddons(root, "compile-probe")], addons: launchAddons(root), profile });
+    r = await serverCompile.runServerCompile({ exe: serverExe(), args, profile, spawnFn: (exe, a, o) => quietSpawn(exe, a, o) });
+  } catch (e) {
+    r = { verdict: "env", why: String(e?.message ?? e), lines: [] };
+  }
+  console.log(`${serverCompile.verdictLine(r)} (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
+  for (const l of (r.lines ?? []).slice(0, 25)) console.log(`  ${l}`);
+  if (r.log) console.log(`  log: ${r.log}`);
+  if (r.verdict === "ok") return 0;
+  return r.verdict === "env" ? wbGate.ENV_SHORT_CODE : 1;
+}
+
 // The Workbench compile (validate-scripts.ps1) and the build, on this PC, under one Workbench slot.
 async function ciWorkbench(root, opts = {}) {
   // Over ssh (a pool machine's remote gate) this is session 0, which has no GPU device: Workbench
@@ -3993,6 +4112,13 @@ async function ciWorkbench(root, opts = {}) {
       }
       console.log(`${res.status === 0 ? "PASS" : "FAIL"}  validate/validate-scripts.ps1 (${seconds.toFixed(1)} s)`);
       ok = res.status === 0;
+      // The build a session boots (LF_HARNESS) on the compiler that boots it: Workbench validate misses a crash
+      // only the dedicated server's compiler has (#5180; tools/lib/server-compile.mjs).
+      if (ok && !skip.has("server-compile")) {
+        const sc = await serverCompileStep(root);
+        if (sc === wbGate.ENV_SHORT_CODE) return sc;
+        ok = sc === 0;
+      }
     }
     if (opts.compileOnly) return ok ? 0 : 1;
     console.log("--- ci: build ---");
@@ -4174,7 +4300,42 @@ async function placementAudit(root, a, opts = {}) {
 
 // Tool runs live on the private LF-Agents desktop (tools/lib/quiet-launch.mjs),
 // so nobody can see or close them by hand. This lists them; --close ends them.
+// --orphans [--hours N]: instead, our node/bash/sh/PowerShell helpers whose parent is gone and that have run
+// N hours (default 6), lane-lock holders excepted (tools/lib/tool-orphans.mjs); --close stops them.
+async function cmdHiddenOrphans(flags) {
+  const to = await import("./lib/tool-orphans.mjs");
+  const hi = flags.indexOf("--hours");
+  const minAgeH = hi >= 0 && Number(flags[hi + 1]) > 0 ? Number(flags[hi + 1]) : to.DEFAULT_MIN_AGE_H;
+  const procs = to.scanProcesses();
+  if (!procs) {
+    console.log("FAIL  hidden: could not list processes");
+    return 1;
+  }
+  const keep = new Set();
+  try {
+    const dir = join(wt.hubDirOf(ROOT), "locks");
+    for (const f of readdirSync(dir)) {
+      let pid = 0;
+      try {
+        pid = Number(JSON.parse(readFileSync(join(dir, f), "utf8"))?.pid);
+      } catch {}
+      if (pid > 0) keep.add(pid);
+    }
+  } catch {}
+  const plan = to.planToolOrphans(procs, { minAgeH, keep });
+  console.log(`hidden: ${procs.length} processes; ${plan.length} orphaned tool process(es) older than ${minAgeH} h`);
+  for (const o of plan) console.log(`  pid ${o.pid}  ${o.name}  ${o.why}  ${o.cmd}`);
+  if (!plan.length || !flags.includes("--close")) {
+    if (plan.length) console.log("stop them with: tools\\cli hidden --orphans --close");
+    return 0;
+  }
+  const done = new Set(to.stopOrphans(plan));
+  for (const o of plan) console.log(`${done.has(o.pid) ? "stopped" : "FAIL  could not stop"} pid ${o.pid} ${o.name}`);
+  return 0;
+}
+
 function cmdHidden(flags) {
+  if (flags.includes("--orphans")) return cmdHiddenOrphans(flags);
   const procs = listHidden();
   if (procs.length === 0) {
     console.log("hidden: no windows on the LF-Agents desktop");
@@ -4346,6 +4507,7 @@ the world-editor copy. Create a worktree first: tools\\cli wt new <feature>.
                                 discord selftest checks its event filter (docs/community/onboarding.md)
   call <tool> '<json>'|@file    call an MCP tool directly (see tools/mcp-call.mjs)
   hidden [--close]              list (or close) tool processes on the private LF-Agents desktop
+  hidden --orphans [--hours N] [--close]  our node/bash/PowerShell helpers whose parent died N h ago (default 6)
                                 (Workbench/server runs started there never show a window)
   validate [--full|--all]       run the checks in tools/validation/ whose declared inputs changed since their last green
                                 run in this worktree (it names how many it skipped); --all runs every check; --full also adds the
@@ -4570,13 +4732,10 @@ function wtHelpFull() {
                                        sync/ branch, never a force push); auto-merges when green
   tools\\cli wt ship <slug> [--refs N] [--body-file F] [--pr-only] [--draft] [--skip-gate] [--skip-sync] [--full-gate] [--base B] [--remote <name>|--machine <name>|--local] [--wait] [--no-preflight]
                                        clean-tree and PR-body checks, preflight (merge-tree conflicts, validate of changed
-                                       inputs) -> push -> PR (auto-merge off) -> ship queue: merge origin/<base> once,
-                                       ci --remote on a pool machine, push, auto-merge (docs/worktrees.md "Async ship").
-                                       Returns once queued; --wait blocks until gated (old behaviour); --no-queue gates
-                                       here the old way; a machine pin (humans and the lead only) goes to the gate's ci
-  tools\\cli wt ship-status <slug>     one line: queued|running|passed|failed, PR, why, log (exit 1 when failed)
-  tools\\cli wait ship <slug> [--budget s]   block until the gate ends or the budget (default 540 s) runs out;
-                                       one SUMMARY line, exit 0 passed, 1 failed, 2 still going (re-run it)
+                                       inputs) -> push -> PR -> auto-merge on; GitHub's validate is the gate (docs/worktrees.md
+                                       "Ship"); --gate runs the old local gate first (a machine pin goes to its ci)
+  tools\\cli wt ship-status <slug>     retired: prints how to check the PR with gh
+  tools\\cli wait ship <slug>          retired: prints how to check the PR with gh
   tools\\cli wt prune <slug> [--force] remove a merged worktree + its branch (a squash-merged PR counts as merged)
   tools\\cli wt prune --merged [--yes]  list every worktree with a MERGED PR, clean, idle (30 min), unlocked; --yes prunes them (ancestry alone never counts)
   tools\\cli wt fix-drivers            drop merge drivers the repo no longer declares (lf-regen-tests) from the shared git
@@ -4636,8 +4795,9 @@ function wtNewCmd(args) {
     console.log("");
     console.log(`  cd ${r.path}`);
     console.log(`  tools\\cli dev --tier fast        # iterate (no build)`);
-    console.log(`  tools\\cli wt gate ${r.slug}      # validate + build + test`);
-    console.log(`  tools\\cli wt ship ${r.slug}      # gate, PR, auto-merge`);
+    console.log(`  tools\\cli validate                # cheap checks, run it often`);
+    console.log(`  tools\\cli wt ship ${r.slug}      # PR + auto-merge (GitHub validate is the gate)`);
+    console.log(`  Run git and tools\\cli from this worktree only; git writes in the main checkout are refused.`);
     return 0;
   } catch (e) {
     console.log(`FAIL  ${e.message}`);
@@ -4883,7 +5043,7 @@ function runE2ePass(root, tier, opts = {}) {
     console.log("e2e: resource database still stale after the refresh; retrying the refresh once");
     rdbStale = ensureResourceDatabase(root);
     if (rdbStale) {
-      console.log("FAIL  e2e: the resource database is still stale after two refreshes, so the server cannot load the pre-move tree. This is the machine (Workbench could not register the resources), not the saved build; rerun when its Workbench is free (tools\cli pool status).");
+      console.log("FAIL  e2e: the resource database is still stale after two refreshes, so the server cannot load the pre-move tree. This is the machine (Workbench could not register the resources), not the saved build; rerun when its Workbench is free (tools\\cli pool status).");
       return 1;
     }
   }
@@ -5101,9 +5261,28 @@ function runE2ePasses(root, profile, e, legacy, legacySave, oldBuild, mission, b
   }
   const pass2Defines = ["LF_E2E_LOAD_BOOT", legacySave ? "LF_E2E_LEGACY_SAVE" : "", oldBuild ? "LF_E2E_EXPECT_OLD_BUILD" : "", preMove ? "LF_E2E_PRE_MOVE" : ""].filter(Boolean).join(",");
   console.log(`e2e: pass 2/2 - reload boot (tier=persistence, KeepProfile, ${mission}, -loadSessionSave latest, ${pass2Defines})`);
-  const pass2 = runE2ePass(e.path, "persistence", { mission, keepProfile: true, loadLatestSave: true, extraDefine: pass2Defines, requireFreshRdb: preMove, only: only ? only.join(",") : undefined });
-  const log2 = e2eShutdown.newestTestConsole(e.path);
+  // Pass 2 keeps the profile, so pass 1's log folder is still there: only a folder pass 2's own boot made counts (#3569).
+  const before2 = e2eShutdown.testLogDirs(e.path);
+  let pass2 = runE2ePass(e.path, "persistence", { mission, keepProfile: true, loadLatestSave: true, extraDefine: pass2Defines, requireFreshRdb: preMove, only: only ? only.join(",") : undefined });
+  const log2 = e2eShutdown.newestTestConsole(e.path, before2);
   for (const line of e2eShutdown.loadLines(log2 ? readFileSync(log2, "utf8") : "")) console.log(`e2e: pass 2 ${line}`);
+  if (pass2 === 0) {
+    const boot = e2eShutdown.checkReloadBoot(log2 ? readFileSync(log2, "utf8") : null);
+    if (!boot.ok) {
+      console.log(`e2e: FAILED in pass 2 (reload boot): ${boot.reason}`);
+      console.log(`e2e: log ${log2 ?? "(none)"}`);
+      pass2 = 1;
+    }
+  }
+  // #3630: a restart proof whose pass-2 check skips quietly (no seed, no section) must not turn the leg green.
+  // An older save (--legacy-save, --pre-move) holds none of it, so those runs are not asked.
+  if (pass2 === 0 && !legacySave && !preMove) {
+    for (const p of e2eShutdown.missingRestartProofs(log2 ? readFileSync(log2, "utf8") : "", only)) {
+      console.log(`e2e: FAILED in pass 2 (restart proof): ${p.what} never reached its check (the reload boot's log has no "${p.text}" line: the seed or the section read was skipped)`);
+      console.log(`e2e: log ${log2 ?? "(none)"}`);
+      pass2 = 1;
+    }
+  }
   console.log(`e2e: profile ${profile}`);
   console.log(`e2e: pass1 exit=${pass1} pass2 exit=${pass2} ${pass1 === 0 && pass2 === 0 ? "OK" : "FAILED"}`);
   return pass1 === 0 && pass2 === 0 ? 0 : (pass1 === 0 ? pass2 : pass1);
@@ -5287,19 +5466,80 @@ async function wtSyncBaseCmd(args) {
 
 async function shipDirectCmd({ slug, flags, e, base, wtRoot, closes, customBody }) {
   const draft = flags.includes("--draft"); // a draft PR, auto-merge never requested
-  const { shipDirect, shipMergeBase } = await import("./lib/ship-direct.mjs");
+  const { shipDirect, shipMergeBase, bothSidesTouched } = await import("./lib/ship-direct.mjs");
+  const { regenConfigSchema } = await import("./lib/config-schema-regen.mjs");
   const subjects = wt.commitSubjects(wtRoot, `origin/${base}..HEAD`);
   const body = refsBody(customBody ?? [`Automated ship from worktree \`${slug}\`.`, "", "## Commits", ...subjects.map((x) => `- ${x}`)].join("\n"), closes);
   const gh = (a) => wt.run(wt.ghBin(), a, { cwd: wtRoot });
   const r = await shipDirect({
     log: (l) => console.log(l),
+    touchedTests: () => {
+      // The tests a diff can break that GitHub's validate never runs (revert audit, docs/testing/revert-audit-2026-11-27.md).
+      const tt = touchedTestsLib;
+      const files = wt.git(wtRoot, ["diff", "--name-only", `origin/${base}...HEAD`]).stdout.split(/\r?\n/).filter(Boolean);
+      const tests = tt.scanTests(wtRoot);
+      const stDiff = files.some((f) => f.endsWith(".st")) ? wt.git(wtRoot, ["diff", "-U0", `origin/${base}...HEAD`, "--", "*.st"]).stdout : "";
+      return tt.renderLines(tt.pickTests({ files, tests, sources: () => tt.scanSources(wtRoot), readFile: (p) => (existsSync(join(wtRoot, p)) ? readFileSync(join(wtRoot, p), "utf8") : null), addedIds: tt.addedStringIds(stDiff) }));
+    },
     mergeTree: () => wt.git(wtRoot, ["merge-tree", "--write-tree", "--name-only", "HEAD", `origin/${base}`]),
+    driverOverlap: () => {
+      const lines = (a) => wt.git(wtRoot, a).stdout.split(/\r?\n/).filter(Boolean);
+      const mb = wt.git(wtRoot, ["merge-base", "HEAD", `origin/${base}`]);
+      if (mb.status !== 0) return [];
+      const sha = mb.stdout.trim();
+      const both = bothSidesTouched(lines(["diff", "--name-only", sha, "HEAD"]), lines(["diff", "--name-only", sha, `origin/${base}`]));
+      if (!both.length) return [];
+      // Only a file with a custom merge driver (a `merge=lf-...` attribute) is the case: a plain text conflict is merge-tree's to report.
+      const attr = wt.git(wtRoot, ["check-attr", "merge", "--", ...both]).stdout.split(/\r?\n/);
+      return both.filter((f) => attr.some((l) => l.startsWith(`${f}: merge: lf-`)));
+    },
     mergeBase: () => {
       wt.git(wtRoot, ["fetch", "origin", "--prune"]);
       shipMergeBase(wtRoot, base, healMergeSync, (l) => console.log(l));
     },
-    validate: () => spawnSync(process.execPath, [join(wtRoot, "tools", "cli.mjs"), "validate"], { cwd: wtRoot, stdio: "inherit", windowsHide: true }).status ?? 1,
+    regenSchema: () => {
+      // The credits rows derive from docs/credits.md like the schema derives from the config classes. Two branches that
+      // each add one entry write the same LF_CreditsData.c, which git resolves without a driver (#4668): re-derive it here.
+      try {
+        const cli = join(wtRoot, "tools", "cli.mjs");
+        const changedDocs = wt.git(wtRoot, ["diff", "--name-only", `origin/${base}...HEAD`, "--", "docs/credits.md"]).stdout.trim();
+        if (changedDocs && spawnSync(process.execPath, [cli, "credits"], { cwd: wtRoot, encoding: "utf8", windowsHide: true }).status === 0) {
+          const scope = ["addons/LifeFramework/Language", "addons/LifeFramework/Scripts/Game/Feature/Credits"];
+          if (wt.git(wtRoot, ["status", "--porcelain", "--", ...scope]).stdout.trim()) {
+            spawnSync(process.execPath, [cli, "regen-localization"], { cwd: wtRoot, encoding: "utf8", windowsHide: true });
+            wt.git(wtRoot, ["add", "--", ...scope]);
+            const c = wt.git(wtRoot, ["commit", "-q", "-m", "Regenerate the credits rows from docs/credits.md", "--", ...scope]);
+            console.log(c.status === 0 ? "ship: regenerated and committed the credits rows (docs/credits.md changed)" : "ship: credits rows regenerated but not committed; validate will report it");
+          }
+        }
+      } catch (err) {
+        console.log(`ship: credits regeneration threw (${err.message}); validate will report it`);
+      }
+      return regenConfigSchema({
+        log: (l) => console.log(l),
+        changed: () => wt.git(wtRoot, ["diff", "--name-only", `origin/${base}...HEAD`]).stdout.split(/\r?\n/).filter(Boolean),
+        write: () => spawnSync(process.execPath, [join(wtRoot, "tools", "config", "schema.mjs"), "--write"], { cwd: wtRoot, encoding: "utf8", windowsHide: true }),
+        dirty: () => wt.git(wtRoot, ["status", "--porcelain", "--", "docs/config"]).stdout.split(/\r?\n/).filter(Boolean),
+        commit: () => {
+          const a = wt.git(wtRoot, ["add", "--", "docs/config"]);
+          if (a.status !== 0) return a;
+          return wt.git(wtRoot, ["commit", "-q", "-m", "Regenerate docs/config schema (config classes or confs changed)", "--", "docs/config"]);
+        },
+      });
+    },
+    validate: async () => {
+      const v = spawnSync(process.execPath, [join(wtRoot, "tools", "cli.mjs"), "validate"], { cwd: wtRoot, stdio: "inherit", windowsHide: true }).status ?? 1;
+      if (v !== 0) return v;
+      // The island gate (#3888): an island layer, kit, generator, marker or spawner diff must add no new MainWorld finding.
+      const files = wt.git(wtRoot, ["diff", "--name-only", `origin/${base}...HEAD`]).stdout.split(/\r?\n/).filter(Boolean);
+      return (await import("./lib/placement-gate.mjs")).runIslandGate(files, (a) => spawnSync(process.execPath, [join(wtRoot, "tools", "cli.mjs"), "audit", "placement", ...a], { cwd: wtRoot, stdio: "inherit", windowsHide: true }).status ?? 1);
+    },
     push: () => wt.git(wtRoot, ["push", "-u", "origin", e.branch]),
+    pullBranch: () => {
+      const f = wt.git(wtRoot, ["fetch", "origin", e.branch]);
+      if (f.status !== 0) throw new Error((f.stderr || f.stdout).trim());
+      shipMergeBase(wtRoot, e.branch, healMergeSync, (l) => console.log(l));
+    },
     findPr: () => wt.findOpenPrGh(wtRoot, e.branch),
     createPr: (o) => wt.createPrGh(wtRoot, { head: e.branch, title: subjects[0] ?? e.branch, body, base, draft: o?.draft === true }),
     autoMerge: (n) => gh(["pr", "merge", String(n), "--auto", "--merge"]),
@@ -5310,8 +5550,11 @@ async function shipDirectCmd({ slug, flags, e, base, wtRoot, closes, customBody 
   const head = wt.git(wtRoot, ["rev-parse", "HEAD"]).stdout.trim();
   console.log(`SUMMARY ship ${r.code === 0 ? "ok" : "fail"} ${slug}${r.pr ? ` PR #${r.pr.number}` : ""} auto-merge ${r.code === 0 && !draft ? "on" : "off"}${draft ? " (draft)" : ""}`);
   if (r.pr) console.log(`PR ${r.pr.url}, head ${head}`);
+  // The hand-off: `prs heal` may merge main into this worktree as soon as GitHub calls the PR CONFLICTING, without
+  // waiting out the 15-minute LIVE window the ship's own logs would start. A later edit or commit here ends it.
+  if (r.code === 0 && !draft) markHandoff(wtRoot, head, "ship");
   if (r.code === 0 && draft) console.log(`ship: draft PR left open for review. Prune after it merges: 'cli wt prune ${slug}'`);
-  else if (r.code === 0) console.log(`ship: merged, in-dev once GitHub merges it. If GitHub later reports CONFLICTING, re-run 'cli wt ship ${slug}'. Prune after merge: 'cli wt prune ${slug}'`);
+  else if (r.code === 0) console.log(`ship: merged, in-dev once GitHub merges it. A CONFLICTING state from driver-merged files heals itself (pr-autoheal workflow); for any other conflict re-run 'cli wt ship ${slug}'. Prune after merge: 'cli wt prune ${slug}'`);
   return r.code;
 }
 
@@ -5425,12 +5668,9 @@ async function wtShipCmd(args) {
     }
     if (customBody !== null) customBody = withReview(customBody, reviewText);
   }
-  // The ship queue (tools/ship-queue.mjs, docs/worktrees.md "Ship queue"): push, open the PR with
-  // auto-merge off, enqueue; the queue worker merges main once, gates on the pool, pushes, queues
-  // auto-merge. --no-queue (or LF_SHIP_QUEUE=0) is the old local gate below.
   // No pre-merge gate (maintainer decision 2026-11-15): preflight, push, PR, auto-merge on. GitHub's validate
-  // check gates the merge; the main guard checks main after it (docs/worktrees.md "Ship"). The ship queue
-  // (tools/ship-queue.mjs) is retired from the flow; --gate runs the old local gate before the push.
+  // check gates the merge; the main guard checks main after it (docs/worktrees.md "Ship"). --gate runs
+  // the old local gate before the push.
   if (!flags.includes("--pr-only") && !flags.includes("--gate") && wt.ghAvailable()) return shipDirectCmd({ slug, flags, e, base, wtRoot, closes, customBody });
   // Merge main only when it conflicts. A clean branch goes up as is: the PR's
   // validate check and auto-merge cover the combination with main.
@@ -5593,7 +5833,7 @@ const cmds = {
     const list = flags ?? [];
     return cmdDev(argValue(list, "--tier") ?? "all", ROOT, { force: list.includes("--force"), wait: list.includes("--wait"), coreOnly: list.includes("--core-only"), ...remoteFlags(list) });
   },
-  test: (flags) => {
+  test: async (flags) => {
     const list = flags ?? [];
     const noBuild = list.includes("--no-build");
     const only = list.includes("--only") ? (argValue(list, "--only") ?? "") : undefined;
@@ -5606,13 +5846,19 @@ const cmds = {
         console.log("test: --town runs the whole town list on the playtest world; it takes no --only, --red, --only-classes or --world");
         return 2;
       }
-      const leg = testWorld.townLeg({ names: testWorld.testNames(ROOT), town: testWorld.readTown(ROOT) });
-      if (!leg) {
+      const legs = testWorld.townLegs({ names: testWorld.testNames(ROOT), town: testWorld.readTown(ROOT) });
+      if (!legs.length) {
         console.log(`test: --town: ${testWorld.TOWN_FILE} lists no tests`);
         return 2;
       }
-      console.log(`test: --town ${leg.classes.length} test(s) on ${leg.world}`);
-      return cmdTest(noBuild, "all", ROOT, { force: list.includes("--force"), noCache: list.includes("--no-cache"), wait: list.includes("--wait"), onlyClasses: leg.classes.join(","), world: leg.world, coreOnly: list.includes("--core-only"), ...remoteFlags(list) });
+      // One boot per leg: the playtest world, then each mission header a town test names (the parity test).
+      let code = 0;
+      for (const leg of legs) {
+        console.log(`test: --town ${leg.classes.length} test(s) on ${leg.world}`);
+        const r = await cmdTest(noBuild, "all", ROOT, { force: list.includes("--force"), noCache: list.includes("--no-cache"), wait: list.includes("--wait"), onlyClasses: leg.classes.join(","), world: leg.world, coreOnly: list.includes("--core-only"), ...remoteFlags(list) });
+        if (r !== 0 && code === 0) code = r;
+      }
+      return code;
     }
     return cmdTest(noBuild, argValue(list, "--tier") ?? "all", ROOT, { force: list.includes("--force"), noCache: list.includes("--no-cache"), wait: list.includes("--wait"), only, onlyClasses, shards: shardsFlag, both: list.includes("--both"), red, world: argValue(list, "--world"), coreOnly: list.includes("--core-only"), ...remoteFlags(list) });
   },
@@ -5654,7 +5900,7 @@ const cmds = {
   "suite-valid": (flags) => cmdSuiteValid(flags),
   scope: (flags) => runScopeCli(flags),
   call: () => cmdMcpCall(rest),
-  hidden: (flags) => cmdHidden(flags ?? []),
+  hidden: () => cmdHidden(rest),
   rdb: () => cmdRdb(ROOT, rest),
   "ui-image": () => cmdUiImage(rest),
   help: () => cmdHelp(),

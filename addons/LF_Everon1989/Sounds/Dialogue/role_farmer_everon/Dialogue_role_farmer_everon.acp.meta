@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{551AF8AC80AD8509}Sounds/Dialogue/role_farmer_everon/Dialogue_role_farmer_everon.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

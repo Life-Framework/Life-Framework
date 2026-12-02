@@ -7,12 +7,11 @@ modded class LF_InventoryUtils
 		if (!target) return -1;
 		if (prefab.IsEmpty()) return 0; // an empty prefab slot (LF_PrefabSlots) counts nothing
 
-		// No quantity used, so default engine count function
-		if (!SCR_BaseContainerTools.FindComponentSource(Resource.Load(prefab), LF_QuantityComponent))
-		{
-			return target.GetDepositItemCountByResource(target.GetOwner(), prefab) + CarriedAmount(target, prefab, null);
-		}
-
+		// Every item counts its quantity, or 1 without a quantity component. One FindItemsByPrefab walks the
+		// storages; what it misses (the hands, the gadget slot, the weapon storage) is CarriedAmount's.
+		// Never the engine's GetDepositItemCountByResource: called on a client whose last stack had just gone
+		// (paying a fine, depositing all cash) it answered -1 and the engine then held the game thread for
+		// 15-30 s (#4824, #4870). validate-no-deposit-count keeps it out.
 		array<IEntity> foundItems = FindItemsByPrefab(target, prefab);
 		int totalAmount;
 		foreach (IEntity item : foundItems)
@@ -22,10 +21,6 @@ modded class LF_InventoryUtils
 			if (quantity) amount = quantity.GetQuantity();
 			totalAmount += amount;
 		}
-
-		// FindItems misses a carried stack. The deposit count still sees it.
-		if (totalAmount == 0 && target.GetOwner())
-			totalAmount = target.GetDepositItemCountByResource(target.GetOwner(), prefab);
 
 		return totalAmount + CarriedAmount(target, prefab, foundItems);
 	}
@@ -56,15 +51,25 @@ modded class LF_InventoryUtils
 			array<LF_QuantityComponent> sortedQuantityComponents = LF_QuantityComponent.SortByQuantity(quantityComponents);
 			foreach (LF_QuantityComponent quantityComponent : sortedQuantityComponents)
 			{
+				// A stack weighs what it holds (#5401): top it up only as far as its storage's weight cap.
+				int topUp = remainingAmount;
+				int room = LF_QuantityComponent.RoomFor(quantityComponent, quantityComponent.UnitWeight(), topUp);
+				if (room == 0)
+					continue;
+				if (room > 0)
+					topUp = room;
+
 				int added;
-				quantityComponent.AddQuantity(remainingAmount, true, added);
+				quantityComponent.AddQuantity(topUp, true, added);
 				remainingAmount -= added;
 				if (remainingAmount <= 0) return amount;
 			}
 		}
 
+		int dropped;
 		while (remainingAmount > 0)
 		{
+			int remainingBefore = remainingAmount;
 			IEntity item = LF_Utils.SpawnEntityPrefab(prefab, storageManager.GetOwner().GetOrigin());
 			if (!item)
 			{
@@ -97,8 +102,18 @@ modded class LF_InventoryUtils
 					int spawnedQuantity = quantityComponent.GetQuantity();
 					if (remainingAmount > spawnedQuantity)
 					{
+						// In a storage, grow the new stack only to the weight cap; the rest goes round again (another
+						// storage, the feet, or the refusal). On the ground it takes everything.
+						int grow = remainingAmount - spawnedQuantity;
+						if (inserted)
+						{
+							int growRoom = LF_QuantityComponent.RoomFor(quantityComponent, quantityComponent.UnitWeight(), grow);
+							if (growRoom >= 0)
+								grow = growRoom;
+						}
+
 						int added;
-						quantityComponent.AddQuantity(remainingAmount - spawnedQuantity, true, added);
+						quantityComponent.AddQuantity(grow, true, added);
 						remainingAmount -= added + spawnedQuantity;
 					}
 					else
@@ -112,9 +127,36 @@ modded class LF_InventoryUtils
 			{
 				remainingAmount--;
 			}
+
+			// The item stays where it spawned, at the owner's feet: count what it holds so the player is told (N1).
+			if (!inserted)
+				dropped += remainingBefore - remainingAmount;
 		}
 
+		if (dropped > 0)
+			ReportDropped(storageManager.GetOwner(), prefab, dropped);
+
 		return amount - remainingAmount;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! "No room on you: Apple Juice x1 is on the ground at your feet."
+	static string DroppedText(ResourceName prefab, int dropped)
+	{
+		string name = "#LF-Gather_Unknown";
+		UIInfo uiInfo = LF_UIInfoUtils.GetInfo(prefab);
+		if (uiInfo && !uiInfo.GetName().IsEmpty())
+			name = uiInfo.GetName();
+
+		return LF_Terms.Text("#LF-Inventory_DroppedAtFeet", LF_Terms.Text(name), dropped.ToString());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A give that did not fit was left on the ground: log it and tell the owner, if a player, where it is.
+	protected static void ReportDropped(IEntity owner, ResourceName prefab, int dropped)
+	{
+		LF_Debug.Warn("Quantity", string.Format("inventory refused %1 x%2: dropped at the feet of %3", prefab, dropped, owner));
+		LF_Utils.NotifyEntity(owner, DroppedText(prefab, dropped), "", 6.0);
 	}
 
 	//------------------------------------------------------------------------------------------------

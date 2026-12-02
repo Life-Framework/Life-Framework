@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "place": "prison",
+  "slot": "bay",
+  "building": "b75",
+  "kit": "prison-bay",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison_bay.layer",
+  "kinds": [],
+  "rows": 5,
+  "destruction": {
+    "mode": "needs-hook",
+    "reason": "a vanilla building stands in the terrain and the slot has no place marker to carry LF_FittedBuildingComponent (D15)"
+  },
+  "date": "2026-12-01"
+}

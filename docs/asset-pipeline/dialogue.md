@@ -95,7 +95,7 @@ dialogue or patch can only name these; `validate` and the runtime refuse any oth
 
 | Name | File |
 |---|---|
-| `QuestConverse`, `QuestTurnedIn`, `QuestNotTurnedIn` | `Feature/Quests/LF_QuestDialogue.c` |
+| `QuestConverse`, `QuestTurnedIn`, `QuestNotTurnedIn`, `QuestTurnedInOnly` (param `a,b,c`: `a` handed in, `b` and `c` not: an exclusive choice of endings, #3809) | `Feature/Quests/LF_QuestDialogue.c` |
 | `IdCardMissing`, `IdCardReplace` | `Feature/Identity/LF_IdCardClerk.c` |
 | `RobArmed`, `RobReady`, `RobBlocked`, `RobStart`, `RobRefused` | `Feature/Crime/LF_RobDialogue.c` |
 | `Contract` (condition: standing gate passes; action: start the contract), `ContractLocked` (condition: gate does not pass yet) | `Feature/Reputation/LF_DialogueHook_Contract.c`, `LF_DialogueHook_ContractLocked.c` |
@@ -135,7 +135,7 @@ tools\cli asset dialogue clerk_everon               write Configs/Dialogue/LF_Di
 
 - A line is a `patch` when the core has its id and an `add` when it does not (`"op": "remove"` removes). A
   node takes `"op"` the same way and a node with `options` replaces its reply list (a reply has no id).
-- A pack made with `toolscli pack new <Name>` is taken by `--addon LF_<Name>` (its `.gproj` is read; no list to edit). Its string table may still be the empty one `pack new` wrote.
+- A pack made with `tools\cli pack new <Name>` is taken by `--addon LF_<Name>` (its `.gproj` is read; no list to edit). Its string table may still be the empty one `pack new` wrote.
 - A node with `options` replaces the core node's list, so write every reply the node should keep, and give each a text in `replies` (a reply the patch does not list is refused). `"options_from"` may name a core node.
 - Without a `voice` every patched line is text only: no ElevenLabs call, no budget, no wav. The core's
   recording (if it has one) keeps playing for the lines the patch does not touch; a reworded line shows its
@@ -182,7 +182,7 @@ It is reached by id only once the pack's index overlay lists it and the NPC pref
 ## A line with a Piper voice (free)
 
 A line may carry its own `"voice": {"engine": "piper", "id": "en_US-ljspeech-high"}`. The stage then makes it with Piper
-(MIT, offline, `toolscli film-make --setup` installs it into `tools/film/.tts`): no key, no characters, no budget.
+(MIT, offline, `tools\cli film-make --setup` installs it into `tools/film/.tts`): no key, no characters, no budget.
 The same block as the dialogue's top-level `voice` gives every line Piper (the Everon clerk, #1959: one voice per character); a single-line voice is for a mixed dialogue, which sounds like two people, so avoid it for one NPC. Only licence-safe voices are accepted
 (`tools/assets/pipeline/piper.mjs`: `en_US-ljspeech-high` and `-medium`, trained on public-domain LJ Speech); `lessac`, `libritts_r`
 and any voice fine-tuned from them are refused (docs/credits.md "Voice-over"). Each line's provenance in `elevenlabs.json`
@@ -201,3 +201,22 @@ records `"engine": "piper"`. Credit the voice in `docs/credits.md`. The clerk's 
 - It does not judge the performance. Listen; `--force <line>` buys another take.
 - It does not write hooks, put the component on the prefab, or write tests.
 - It does not translate. Captions go through the string table; the voice is English.
+
+## A voice effect: `voice.fx` (2026-11-30, #5288)
+
+A voice that is not a clean studio take sets `"fx": "radio"` in `voice`. The stage then runs the effect in ffmpeg after the
+trim and loudness step and bakes it into the wav: a narrow band, a crushed bit depth, hiss and sparse crackle under the voice,
+1.2 s of static before the first word and 2.8 s after the last, so a looped line never goes quiet between plays. The effect is
+part of the line's hash (a new `fx` re-makes the line; a line without one keeps its hash). The effects are `FX` in
+`tools/assets/pipeline/dialogue.mjs`; an unknown name is refused before any character is bought. The pirate station
+(`tools/assets/dialogue/pirate_radio/`) is the one user.
+
+## A spoken source needs a line (2026-11-27)
+
+`tools\cli validate` also runs `validate-npc-lines-voiced`. A hook that puts keys in `spoken` declares them above its class
+(`// lf-spoken: #LF-Key #LF-Other`; `// lf-not-spoken: #LF-Key` for a system caption; a trailing `*` or `{param}` matches
+a family). Every dialogue that names the hook as an `action`, every quest giver's description, hand-in and idle string, every
+rumor row and every `LF_Dialogue.Announce` key needs a line with that `for_key`. A `for_key` line also carries a `key_pin`,
+the hash of the string it paraphrases: when the string changes the check fails, so re-read the line, `--force <line>` it if
+the words moved, then `node tools/validation/validate-npc-lines-voiced.mjs --update`. A line that follows a different string
+than its key (the foremen follow the unlock rows) sets `"pin_key"`.

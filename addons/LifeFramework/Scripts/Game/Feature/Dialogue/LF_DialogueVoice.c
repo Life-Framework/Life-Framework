@@ -155,7 +155,12 @@ class LF_DialogueVoice
 			s_aPlaying = {};
 
 		s_aPlaying.Insert(utterance);
-		FaceOf(npc.GetID(), true);
+		// A dialogue nobody stands near (hear range 0) is a radio: the listener's own face stays still.
+		if (config.m_fHearRange > 0)
+			FaceOf(npc.GetID(), true);
+		else
+			utterance.m_sMouth = "";
+
 		EnsureTicking();
 
 		return hold;
@@ -165,16 +170,28 @@ class LF_DialogueVoice
 	//! A bystander: say every entry of an answer, one after another.
 	static void SayList(IEntity npc, string spoken)
 	{
-		LF_DialogueConfig config = LF_DialogueComponent.ConfigOf(npc);
-		if (!config || spoken.IsEmpty())
-			return;
-
 		array<string> entries = {};
 		spoken.Split(LF_DialogueFlow.SEPARATOR, entries, true);
 		if (entries.IsEmpty())
 			return;
 
+		// An entry "dialogue@line" is another dialogue's line (LF_Dialogue.AnnounceAs); any other is the NPC's own.
 		string first = entries[0];
+		LF_DialogueConfig config;
+		string otherId = LF_DialogueFlow.DialogueOfEntry(first);
+		if (otherId.IsEmpty())
+		{
+			config = LF_DialogueComponent.ConfigOf(npc);
+		}
+		else
+		{
+			config = LF_Dialogue.ConfigById(otherId);
+			first = LF_DialogueFlow.LineOfEntry(first);
+		}
+
+		if (!config)
+			return;
+
 		entries.RemoveOrdered(0);
 		Say(npc, config, first, entries);
 	}
@@ -434,6 +451,7 @@ class LF_DialogueVoice
 	{
 		BaseWorld world = GetGame().GetWorld();
 		int now = System.GetTickCount();
+		// lf-float: a frame delta in seconds clamped to 0..0.1; the millisecond difference is divided before the clamp.
 		float dt = Math.Clamp((now - s_iLastTickMs) / 1000.0, 0, 0.1);
 		s_iLastTickMs = now;
 		if (s_aPlaying && world)

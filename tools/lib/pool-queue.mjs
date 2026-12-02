@@ -12,7 +12,15 @@ export const DEFAULTS = {
   sessionIdleMin: 3,
   sessionIdleMaxMin: 5,
   promoteMin: 20, starveMin: 20,
+  // A session waiting on RAM this long holds its machine: tests stop starting there until it fits (sessions
+  // waited 35-65 min behind a stream of tests on 2026-11-22). Tests keep starveMin.
+  sessionStarveMin: 10,
+  // `pool status` and `lead` flag a ticket waiting longer than this.
+  waitWarnMin: 10,
   minFreeMb: 1500,
+  // Commit (physical RAM plus pagefile, promised to processes) kept free after a start, for agents, git and node: the
+  // pool queues a job that would cross it (tools/lib/pool-commit.mjs; 2026-11-19 git and the agents died at 70.2 of 71.2 GB).
+  minFreeCommitMb: 6144,
   // RAM headroom past which a machine counts as roomy: the speed (budgetMultiplier) then decides
   // between machines, not more RAM (rankMachines).
   roomyMb: 6144,
@@ -40,6 +48,9 @@ export const DEFAULTS = {
   sessionHoldMin: 10,
   sessionGraceMin: 2,
   sessionHoldMaxMin: 20,
+  // A session whose heartbeat says a proof or restart is running is not closed by the hold cap until this many
+  // minutes past cap plus grace (busyDefersClose); the idle rule never closes it (a running command is activity).
+  sessionBusyExtraMin: 20,
   // Session folders older than this many hours (not in use, not film) are removed; a session or
   // test refuses to start with less free disk than minFreeDiskGb (docs/worktrees.md "Disk hygiene").
   sessionKeepHours: 24,
@@ -216,15 +227,37 @@ export function blocks(other, mine, m, now, promoteMs, ctx = {}) {
   return !canBackfill(other, now, ctx);
 }
 
-function starved(t, now, { starveMs = DEFAULTS.starveMin * 60000 } = {}) {
-  return starveMs > 0 && now - Date.parse(t.at) > starveMs;
+// A session ticket (lane "session", or none: an older CLI) starves after sessionStarveMs, a test after starveMs.
+export function starved(t, now, { starveMs = DEFAULTS.starveMin * 60000, sessionStarveMs = DEFAULTS.sessionStarveMin * 60000 } = {}) {
+  const ms = (t.lane ?? "session") === "session" ? Math.min(starveMs, sessionStarveMs) : starveMs;
+  return ms > 0 && now - Date.parse(t.at) > ms;
 }
 
 // Whether holding everyone else back can ever let t start: its need fits in free RAM plus what
-// the pool's own running jobs on the machine hold. Unknown numbers count as "it can".
-function drainHelps(t, { freeMb, heldMb } = {}) {
+// the pool's own running jobs on the machine hold, and in what the machine can free at all
+// (capacityMb: its RAM less the floor). A neverFits ticket (its own peak is over that) never holds the
+// machine: it starts alone when the machine goes idle. Unknown numbers count as "it can".
+function drainHelps(t, { freeMb, heldMb, capacityMb } = {}) {
+  if (t.neverFits) return false;
+  if (Number.isFinite(t.needMb) && Number.isFinite(capacityMb) && t.needMb >= capacityMb) return false;
   if (!Number.isFinite(t.needMb) || !Number.isFinite(freeMb)) return true;
   return t.needMb <= freeMb + (Number.isFinite(heldMb) ? heldMb : Infinity);
+}
+
+// Why a ticket can never start as things stand, for the STUCK line of `pool status` and `lead` (null when
+// it can). ctx per machine name: capacityMbOf(name), freeMbOf(name), heldMbOf(name).
+export function stuckReason(t, { capacityMbOf = () => undefined, freeMbOf = () => undefined, heldMbOf = () => undefined } = {}) {
+  if (t.stuck !== "ram" || t.granted) return null;
+  const gb = (x) => (x / 1024).toFixed(1);
+  if (t.neverFits) return `its own peak is more than ${(t.machines ?? []).join("|")} can ever free; it starts only when no other lane job runs there`;
+  if (!Number.isFinite(t.needMb)) return null;
+  const rows = (t.machines ?? []).map((n) => ({ n, cap: capacityMbOf(n), free: freeMbOf(n), held: heldMbOf(n) }));
+  if (!rows.length) return null;
+  const never = rows.filter((r) => Number.isFinite(r.cap) && t.needMb >= r.cap);
+  if (never.length === rows.length) return `asks ${gb(t.needMb)} GB free, more than ${never.map((r) => `${r.n} (${gb(r.cap)} GB usable)`).join(", ")} can ever free`;
+  const noDrain = rows.filter((r) => Number.isFinite(r.free) && Number.isFinite(r.held) && t.needMb > r.free + r.held);
+  if (noDrain.length === rows.length) return `asks ${gb(t.needMb)} GB free; ${noDrain.map((r) => `${r.n} has ${gb(r.free)} free and its lane jobs hold ${gb(r.held)}`).join(", ")}: closing every lane job would not free enough (the rest is held outside the pool)`;
+  return null;
 }
 
 // True when a ticket that is served first is stuck (RAM or lane) and may be passed: it has not
@@ -239,18 +272,21 @@ export function canBackfill(t, now, ctx = {}) {
 // Why a ticket waits, for `pool status`: "ram 2-client full: needs 3.8 GB free, local has 1.1 GB",
 // "lane", "behind N", plus "starved: holds the machine" once it reserves. freeMbOf(name) gives a
 // machine's live free RAM (MB) when known.
-export function waitReason(t, ahead = 0, { now = Date.now(), starveMs, freeMbOf, otherMachines = [] } = {}) {
+export function waitReason(t, ahead = 0, { now = Date.now(), starveMs, freeMbOf, commitOf, otherMachines = [] } = {}) {
   const hold = (t.stuck === "ram" || t.stuck === "lane") && starved(t, now, { starveMs }) ? "; starved, so it holds its place" : "";
   if (t.stuck === "ram") {
     const what = `ram${t.clients ? ` ${t.clients}-client` : ""}${t.profile && t.clients ? ` ${t.profile}` : ""}`;
     // A pinned job (--local / --machine) will not move: say which machine it is not allowed to use has room.
     const roomy = t.pinned ? roomElsewhere(t.needMb, t.machines, otherMachines.map((n) => ({ name: n, freeMb: freeMbOf?.(n) }))) : [];
     const pin = roomy.length ? ` (pinned; ${roomy.join(", ")} ${roomy.length > 1 ? "have" : "has"} room)` : "";
-    if (!Number.isFinite(t.needMb)) return `${what}${pin}${hold}`;
+    // The machines' commit (committed memory against the limit): a job can wait on it with free RAM to spare.
+    const cm = (t.machines ?? []).map((n) => [n, commitOf?.(n)]).filter(([, c]) => c).map(([n, c]) => `${n} ${c}`);
+    const commit = cm.length ? `; ${cm.join(", ")}` : "";
+    if (!Number.isFinite(t.needMb)) return `${what}${commit}${pin}${hold}`;
     const gb = (x) => (x / 1024).toFixed(1);
     const busy = t.busyOn ?? [];
     const have = (t.machines ?? []).filter((n) => !busy.includes(n)).map((n) => [n, freeMbOf?.(n)]).filter(([, f]) => Number.isFinite(f)).map(([n, f]) => `${n} has ${gb(f)}`);
-    return `${what}: needs ${gb(t.needMb)} GB free${have.length ? `, ${have.join(", ")}` : ""}${busy.length ? `; every session lane taken on ${busy.join(", ")}` : ""}${pin}${hold}`;
+    return `${what}: needs ${gb(t.needMb)} GB free${have.length ? `, ${have.join(", ")}` : ""}${commit}${busy.length ? `; every session lane taken on ${busy.join(", ")}` : ""}${pin}${hold}`;
   }
   if (t.stuck === "lane") return `lane${hold}`;
   return ahead > 0 ? `behind ${ahead}` : "";
@@ -376,13 +412,16 @@ export function ramVerdict({ running = 0, freeMb, minFreeMb, reserveMb = 0, pend
 // needs vramFreeMb - vramPendingMb - vramReserveMb >= minFreeVramMb to count as having room; one that
 // cannot fit goes with the no-room machines even when its RAM is roomy. Unknown VRAM, or a job with no
 // client, leaves the rule out, so the order is the RAM order.
-export function rankMachines(cands, { minFreeMb = DEFAULTS.minFreeMb, reserveMb = 0, roomyMb = DEFAULTS.roomyMb, vramReserveMb = 0, minFreeVramMb = DEFAULTS.minFreeVramMb } = {}) {
+// Commit: a candidate with commitFreeMb (commit limit - committed, known) whose headroom less the job's
+// commitReserveMb is under minFreeCommitMb has no room either, whatever its free RAM (tools/lib/pool-commit.mjs).
+export function rankMachines(cands, { minFreeMb = DEFAULTS.minFreeMb, reserveMb = 0, roomyMb = DEFAULTS.roomyMb, vramReserveMb = 0, minFreeVramMb = DEFAULTS.minFreeVramMb, commitReserveMb = 0, minFreeCommitMb = DEFAULTS.minFreeCommitMb } = {}) {
   const rows = cands.map((c, i) => {
     const known = Number.isFinite(c.freeMb);
     const headroomMb = known ? c.freeMb - (Number(c.pendingMb) || 0) - reserveMb : null;
     const multiplier = Number(c.multiplier) > 0 ? Number(c.multiplier) : 1;
     const vramOk = vramVerdict({ freeMb: c.vramFreeMb, minFreeMb: minFreeVramMb, reserveMb: vramReserveMb, pendingMb: Number(c.vramPendingMb) || 0 }).ok;
-    const room = known ? headroomMb >= minFreeMb && vramOk : vramOk ? null : false;
+    const commitOk = !Number.isFinite(c.commitFreeMb) || c.commitFreeMb - (Number(c.commitPendingMb) || 0) - commitReserveMb >= minFreeCommitMb;
+    const room = known ? headroomMb >= minFreeMb && vramOk && commitOk : vramOk && commitOk ? null : false;
     const score = known ? Math.min(headroomMb, roomyMb) / multiplier : 0;
     return { name: c.name, room, headroomMb, score, multiplier, i };
   });
@@ -436,6 +475,13 @@ export function clampHoldMin(v, { holdMin, maxMin }) {
   const n = Number(v);
   if (!Number.isFinite(n) || n <= 0) return holdMin;
   return Math.min(maxMin, Math.max(holdMin, Math.round(n)));
+}
+
+// A session whose heartbeat (tools/lib/session-heartbeat.mjs) is fresh is running a command right now: the hold cap
+// waits for it to finish, up to extraMin past cap plus grace so a hung proof cannot keep a lane for ever.
+export function busyDefersClose({ busyUntilMs, now, heldMs, capMin, graceMin, extraMin }) {
+  if (!Number.isFinite(busyUntilMs) || busyUntilMs <= now) return false;
+  return heldMs < (capMin + graceMin + extraMin) * 60000;
 }
 
 export function holdVerdict({ heldSinceMs, capMin, graceMin, warnedAtMs, waiting, now, capped = true }) {

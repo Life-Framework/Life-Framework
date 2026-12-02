@@ -132,7 +132,7 @@ class LF_OrgInvites
 //------------------------------------------------------------------------------------------------
 //! The hideout yard off the registry alley is leased at the ledger. One organization holds it;
 //! its members open the gate (LF_Hideout.AllowsUnlock). Taking the lease locks the gate. The lease
-//! costs nothing in M1.
+//! takes the first day's rent from the gang fund (#5293, LF_HideoutRent); the rent sweep takes the rest.
 enum LF_EOrgLease
 {
 	FREE,
@@ -157,8 +157,11 @@ class LF_OrgHideoutLease
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: a character with the buy right takes the free hideout for their organization.
-	static bool Lease(string characterId, string hideoutId)
+	//! Server: a character with the buy right takes the free hideout for their organization. The first
+	//! day's rent (LF_OrgConfig.HideoutRentPerDay) comes out of the fund at once; a fund short of it is
+	//! refused, and a lease refused after the charge gives the rent back.
+	//! \param nowUnix Unix seconds the lease is signed at; 0 reads the clock.
+	static bool Lease(string characterId, string hideoutId, int nowUnix = 0)
 	{
 		LF_Organization org = LF_OrganizationManager.GetByCharacter(characterId);
 		if (!org)
@@ -179,13 +182,31 @@ class LF_OrgHideoutLease
 			return false;
 		}
 
-		if (!LF_Hideout.Assign(hideoutId, org.GetId()))
+		int paid = LF_HideoutRent.TakeFirstDay(org, hideoutId);
+		if (paid < 0)
 			return false;
+
+		if (!LF_Hideout.Assign(hideoutId, org.GetId()))
+		{
+			if (paid > 0)
+			{
+				org.Credit(paid);
+				LF_Debug.Warn("Organizations", string.Format("lease refused after the rent: %1, rent %2 returned, fund %3", hideoutId, paid, org.GetFund()));
+			}
+
+			return false;
+		}
+
+		int now = nowUnix;
+		if (now <= 0)
+			now = System.GetUnixTime();
+
+		LF_HideoutRent.Start(hideoutId, org.GetId(), now, true);
 
 		// A new lease starts with the gate shut: only members open it from here on.
 		LF_Hideout.LockDoor(characterId, hideoutId);
 
-		LF_Debug.Info("Organizations", string.Format("lease org=%1 hideout=%2", org.GetId(), hideoutId));
+		LF_Debug.Info("Organizations", string.Format("lease org=%1 hideout=%2 rent=%3 fund=%4", org.GetId(), hideoutId, paid, org.GetFund()));
 		return true;
 	}
 

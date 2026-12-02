@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{90E923ABA0F4D779}Assets/Items/Roleplay/EvidenceFootprint/Data/EF_Card_BCR.edds"
+ NMOMap "{D95D30833A65DA16}Assets/Items/Roleplay/EvidenceFootprint/Data/EF_Card_NMO.edds"
+}

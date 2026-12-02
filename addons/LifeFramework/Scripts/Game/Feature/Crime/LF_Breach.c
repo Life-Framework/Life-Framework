@@ -56,6 +56,8 @@ class LF_BreachTarget : Managed
 	//! The footprint card the arm planned. It lies when the charge detonates (Open), never before;
 	//! a cancelled, repaired or reset charge drops it.
 	ref LF_PendingFootprint m_Footprint;
+	//! Who armed the last charge; LF_OnBreachOpened carries it (#3411).
+	string m_sArmedBy;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -165,6 +167,7 @@ class LF_Breach
 	//! next stop and the armory store is refilled; neither is a player repair.
 	static void Reset(string targetId)
 	{
+		LF_EvidenceLockerFill.OnBreakIn(targetId);
 		LF_BreachTarget target = Targets().Get(targetId);
 		if (!target)
 			return;
@@ -254,6 +257,56 @@ class LF_Breach
 			return false;
 		}
 
+		// A jail layer (LF_JailBreak): no breach from inside, the outer door first, the cooldown. Refused
+		// before the charge is taken, so a refused arm costs nothing.
+		string jailRefusal = LF_JailBreak.ArmRefusal(targetId, playerUid, System.GetUnixTime());
+		if (!jailRefusal.IsEmpty())
+		{
+			LF_Debug.Warn(LF_JailBreak.FEATURE, string.Format("arm on %1 refused for %2: %3", targetId, playerUid, jailRefusal));
+			IEntity refused = suspect;
+			if (!refused)
+				refused = chargeCarrier;
+
+			if (refused)
+				LF_Utils.NotifyEntity(refused, jailRefusal, "", 4.0);
+
+			return false;
+		}
+
+		// A heist job's door (#4492): the big-job lock is taken at arming, so a second crew is refused
+		// inside the first crew's fuse window. Asked before the charge is taken, so a refusal costs nothing.
+		string lockWhy;
+		string lockRefusal = LF_HeistRun.ArmLockRefusal(targetId, lockWhy);
+		if (!lockRefusal.IsEmpty())
+		{
+			LF_Debug.Info("Breach", string.Format("arm on %1 refused for %2: %3", targetId, playerUid, lockWhy));
+			IEntity lockTold = suspect;
+			if (!lockTold)
+				lockTold = chargeCarrier;
+
+			if (lockTold)
+				LF_Utils.NotifyEntity(lockTold, lockRefusal, "", 4.0);
+
+			return false;
+		}
+
+		// The reserve depot's door and vault open only in the breach phase of the run (RV-5), the vault
+		// only behind an open door. Refused before the charge is taken, so a refused arm costs nothing.
+		// The running crew may arm the outer door in prep: that charge brings the run to the door (#5900, below).
+		string reserveGang = LF_OrgWarKills.OrgIdOfUid(playerUid);
+		string reserveRefusal = LF_ReserveVault.ArmRefusal(targetId, reserveGang);
+		if (!reserveRefusal.IsEmpty())
+		{
+			IEntity reserveTold = suspect;
+			if (!reserveTold)
+				reserveTold = chargeCarrier;
+
+			if (reserveTold)
+				LF_Utils.NotifyEntity(reserveTold, reserveRefusal, "", 4.0);
+
+			return false;
+		}
+
 		if (!ChargePrefabLoads())
 			return false;
 
@@ -267,9 +320,21 @@ class LF_Breach
 		if (chargeCarrier && !TakeCharge(chargeCarrier, targetId))
 			return false;
 
+		// The charge is set: the running crew at the reserve depot's outer door moves the run PREP -> BREACH.
+		LF_ReserveRun.OnDoorArm(targetId, reserveGang, LF_BigJobLock.Now());
+
+		// Same call as ArmLockState above, so nothing took the lock in between; the run adopts it.
+		LF_HeistRun.ClaimAtArm(targetId, playerUid);
+
 		string offence = target.m_sOffence;
 		if (offence.IsEmpty())
 			offence = LF_WantedReports.OFFENCE_BREAK_IN;
+
+		offence = LF_JailBreak.OffenceFor(targetId, offence);
+		target.m_bLoud = LF_JailBreak.IsLoud(targetId, target.m_bLoud);
+		SetAlarmKind(targetId, LF_JailBreak.AlarmKindFor(targetId, target.m_sAlarmKind));
+		target.m_fFuseSeconds = LF_JailBreak.FuseFor(targetId, target.m_fFuseSeconds);
+		target.m_fFuseSeconds = LF_ReserveVault.FuseFor(targetId, target.m_fFuseSeconds);
 
 		LF_CrimeCatalog.ApplyWanted(account, playerUid, offence);
 		LF_PlayerAccountManager accountManager = LF_PlayerAccountManager.GetInstance();
@@ -291,6 +356,8 @@ class LF_Breach
 
 		target.m_bChargeArmed = true;
 		target.m_fElapsed = 0;
+		LF_PrisonBreak.OnArmed(targetId, playerUid, suspect);
+		target.m_sArmedBy = playerUid;
 
 		if (FuseElapsed(target.m_fFuseSeconds, 0))
 			Open(target);
@@ -328,11 +395,13 @@ class LF_Breach
 		if (!target || !target.m_bChargeArmed)
 			return;
 
+		LF_EvidenceLockerFill.OnBreakIn(targetId);
 		target.m_bChargeArmed = false;
 		target.m_fElapsed = 0;
 		target.m_Footprint = null;
 		SyncTarget(target);
 		LF_Debug.Error("Breach", string.Format("charge cancelled on %1: %2", targetId, reason));
+		LF_HeistRun.ArmAbandoned(targetId, "charge cancelled");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -381,6 +450,7 @@ class LF_Breach
 			return false;
 		}
 
+		bool chargeDefused = target.m_bChargeArmed && !target.m_bOpen;
 		target.m_bOpen = false;
 		target.m_bChargeArmed = false;
 		target.m_fElapsed = 0;
@@ -388,6 +458,8 @@ class LF_Breach
 		WriteLock(targetId, true);
 		SyncTarget(target);
 		LF_Debug.Log("Breach", string.Format("repaired %1 by %2", targetId, playerUid));
+		if (chargeDefused)
+			LF_HeistRun.ArmAbandoned(targetId, "repaired before the fuse ran out");
 		return true;
 	}
 
@@ -498,6 +570,11 @@ class LF_Breach
 		SyncTarget(target);
 		LF_Debug.Log("Breach", string.Format("lock opened: %1", target.m_sTargetId));
 		LeaveEvidence(target);
+		LF_PrisonBreak.OnOpened(target.m_sTargetId);
+		LF_JailBreak.OnOpened(target.m_sTargetId, target.m_sArmedBy, System.GetUnixTime());
+		LF_ReserveVault.OnOpened(target.m_sTargetId);
+		if (Replication.IsServer())
+			LF_EventBus.Publish(LF_OnBreachOpened.Create(target.m_sTargetId, target.m_sArmedBy));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -662,7 +739,7 @@ class LF_Breach
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static vector TargetOrigin(string targetId)
+	static vector TargetOrigin(string targetId)
 	{
 		// World position: the cash van door is a child of the van and moves with it.
 		vector origin = "0 0 0";

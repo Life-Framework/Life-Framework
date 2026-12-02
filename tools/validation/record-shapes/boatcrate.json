@@ -1,0 +1,16 @@
+{
+  "section": "boatcrate",
+  "class": "LF_BoatCrateSavePayload",
+  "version": 1,
+  "roots": "LF_StorageBoatCrateRecord",
+  "records": {
+    "LF_StorageBoatCrateRecord": {
+      "fields": [
+        "string m_sOwnerKey",
+        "string m_sSlot",
+        "int m_iItemCount",
+        "array<int> m_aBoatCrates"
+      ]
+    }
+  }
+}

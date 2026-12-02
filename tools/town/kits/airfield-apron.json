@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "kit": "airfield-apron",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/sources/airfield-apron.layer",
+    "group": "AirfieldApron_*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -25,
+        -25
+      ],
+      "max": [
+        26,
+        28
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "A hostless paved apron: no building, so the kit never turns past the dossier yaw. Every row rests on the probed ground (--terrain). The footprint is the course the check flight flies (gate 0 lift off, 1 hover, 2 cross, 3 land at the landing pad), the hangar pad sits in front of the hangar mouth and the windsock on the grass island by the tower. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "airfield-apron-hangar-pad",
+      "name": "AirfieldApron_HangarPad",
+      "prefab": "{5E8B2A9D4C71F036}Prefabs/Props/LF_HangarPad.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        13,
+        0,
+        -13
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-hangar-mark",
+      "name": "AirfieldApron_HangarMark",
+      "prefab": "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1,
+        0,
+        -13
+      ],
+      "yaw": 0,
+      "class": "StaticModelEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-landing-pad",
+      "name": "AirfieldApron_LandingPad",
+      "prefab": "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -25,
+        0,
+        -15
+      ],
+      "yaw": 0,
+      "class": "StaticModelEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-gate0",
+      "name": "AirfieldApron_Gate0",
+      "prefab": "{ABD59ED9FF9F2BEC}Prefabs/Props/License/LF_FlightCheckGate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1,
+        0,
+        -25
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_FlightCheckGateComponent",
+          "guid": "0AC0BD2F782C660D",
+          "set": {
+            "m_iOrder": "0"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-gate1",
+      "name": "AirfieldApron_Gate1",
+      "prefab": "{ABD59ED9FF9F2BEC}Prefabs/Props/License/LF_FlightCheckGate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1,
+        0,
+        17
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_FlightCheckGateComponent",
+          "guid": "0AC0BD2F782C660D",
+          "set": {
+            "m_iOrder": "1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-gate2",
+      "name": "AirfieldApron_Gate2",
+      "prefab": "{ABD59ED9FF9F2BEC}Prefabs/Props/License/LF_FlightCheckGate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -25,
+        0,
+        17
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_FlightCheckGateComponent",
+          "guid": "0AC0BD2F782C660D",
+          "set": {
+            "m_iOrder": "2"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-gate3",
+      "name": "AirfieldApron_Gate3",
+      "prefab": "{ABD59ED9FF9F2BEC}Prefabs/Props/License/LF_FlightCheckGate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -25,
+        0,
+        -6
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_FlightCheckGateComponent",
+          "guid": "0AC0BD2F782C660D",
+          "set": {
+            "m_iOrder": "3"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-windsock",
+      "name": "AirfieldApron_Windsock",
+      "prefab": "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        31.5,
+        0,
+        28
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}

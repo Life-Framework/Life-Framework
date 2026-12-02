@@ -19,18 +19,122 @@ class LF_MapLegend
 	//! The legend order of the categories (the POI table's `m_sCategory` words).
 	static ref array<string> s_aOrder = {"civic", "shop", "work", "law", "health", "travel", "story", "underworld"};
 	//! Categories this viewer hid. A per-viewer preference, held by this client only and never sent.
-	protected static ref array<string> s_aHidden = {};
+	protected static ref array<string> s_aHidden;
+	protected static array<string> LzHidden()
+	{
+		if (!s_aHidden)
+			s_aHidden = new array<string>();
+		return s_aHidden;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	static array<string> Hidden()
 	{
-		return s_aHidden;
+		return LzHidden();
 	}
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
+		LzHidden();
 		s_aHidden.Clear();
+		s_sSolo = "";
+	}
+
+	//! The one place type the key column shows alone (a click on its row), "" for all. Per viewer, never sent.
+	protected static string s_sSolo;
+
+	//------------------------------------------------------------------------------------------------
+	static string Solo()
+	{
+		return s_sSolo;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A click on a key row: show only that type; the same row again shows every type. \return the solo type now.
+	static string ToggleSolo(string typeKey)
+	{
+		if (s_sSolo == typeKey)
+			s_sSolo = "";
+		else
+			s_sSolo = typeKey;
+
+		return s_sSolo;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One key row per icon and type name: "poi_Bakery|shop|Bakery". Two kinds that draw the same icon under
+	//! the same name share a row (and a highlight, and a solo filter).
+	static string TypeKey(notnull LF_MapPoi poi)
+	{
+		string icon = poi.m_sIcon;
+		if (icon.IsEmpty())
+			icon = "poi_" + poi.m_sKind;
+
+		return icon + "|" + poi.m_sCategory + "|" + TypeName(poi);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The key column's lines: a header for each category in legend order, then one row per type in it.
+	//! `pois` are the places the map knows (before any filter). \return how many lines.
+	static int KeyLines(notnull array<ref LF_MapPoi> pois, notnull array<ref LF_MapKeyLine> into)
+	{
+		into.Clear();
+		array<int> rows = {};
+		IconRows(pois, rows);
+		string category = "\n";
+		foreach (int index : rows)
+		{
+			LF_MapPoi poi = pois[index];
+			if (poi.m_sCategory != category)
+			{
+				category = poi.m_sCategory;
+				into.Insert(LF_MapKeyLine.Header(category));
+			}
+
+			into.Insert(LF_MapKeyLine.Row(category, TypeKey(poi), index));
+		}
+
+		// The marks drawn over the badges: the robbery alarm ring and a job run's dashed chain.
+		if (!into.IsEmpty())
+		{
+			into.Insert(LF_MapKeyLine.Note("#LF-MapKey_Alarm", 0xFFD8231E, false));
+			into.Insert(LF_MapKeyLine.Note("#LF-MapKey_Run", 0xFF1C1A16, true));
+		}
+
+		return into.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A category header's swatch: the badge disc colour of that group (tools/map/icons/build-icons.mjs
+	//! GROUP_FILL), so the header matches the badges under it.
+	static int CategoryColor(string category)
+	{
+		if (category == "civic")
+			return 0xFF1F9D9A;
+
+		if (category == "shop")
+			return 0xFF2FA04A;
+
+		if (category == "work")
+			return 0xFFB87A34;
+
+		if (category == "law")
+			return 0xFF2D4FD0;
+
+		if (category == "health")
+			return 0xFFE0352F;
+
+		if (category == "travel")
+			return 0xFF3A9BD9;
+
+		if (category == "story")
+			return 0xFFD0388C;
+
+		if (category == "underworld")
+			return 0xFF6B5B8A;
+
+		return 0xFF4F5D6B;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -89,6 +193,9 @@ class LF_MapLegend
 			if (IsHidden(hidden, poi.m_sCategory))
 				continue;
 
+			if (!s_sSolo.IsEmpty() && TypeKey(poi) != s_sSolo)
+				continue;
+
 			into.Insert(poi);
 			added++;
 		}
@@ -97,10 +204,51 @@ class LF_MapLegend
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! "Bank, Saint-Philippe": what the hover card and the search list call a place.
+	//! "Bank, Saint-Philippe": what the hover card and the search list call a place. The kind's key may
+	//! name a term ("{Police} station"), so it runs through the terms path (#958) like the legend's type name.
 	static string NameOf(notnull LF_MapPoi poi)
 	{
-		return LF_MapPlaceCard.Title(WidgetManager.Translate(poi.m_sLabel), poi.m_sTown);
+		return LF_MapPlaceCard.Title(TypeName(poi), poi.m_sTown);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A place's type as the legend prints it: its kind's name, no town ("Bakery").
+	static string TypeName(notnull LF_MapPoi poi)
+	{
+		return LF_Terms.Expand(WidgetManager.Translate(poi.m_sLabel));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The icon legend's lines: one POI per icon and type name the list holds (the many payphones are one
+	//! line, and so are two kinds that draw the same icon under the same name), in the legend's category order, then first seen. A pencil mark (a place only suspected) has no
+	//! line: its type is not known. \return how many lines.
+	static int IconRows(notnull array<ref LF_MapPoi> pois, notnull array<int> into)
+	{
+		array<string> seen = {};
+		array<int> priorities = {};
+		array<int> found = {};
+		foreach (int i, LF_MapPoi poi : pois)
+		{
+			if (poi.m_eState == LF_EMapPoiState.PENCIL)
+				continue;
+
+			string key = TypeKey(poi);
+			if (seen.Find(key) != -1)
+				continue;
+
+			seen.Insert(key);
+			found.Insert(i);
+			priorities.Insert(LF_MapDeclutter.Priority(poi.m_sCategory, LF_EMapPoiState.FULL, false));
+		}
+
+		array<int> order = {};
+		LF_MapDeclutter.Order(priorities, order);
+		foreach (int at : order)
+		{
+			into.Insert(found[at]);
+		}
+
+		return order.Count();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -254,7 +402,7 @@ modded class LF_MapPlacesUI
 			m_aAllPois.Insert(poi);
 		}
 
-		if (LF_MapLegend.Hidden().Count() > 0)
+		if (LF_MapLegend.Hidden().Count() > 0 || !LF_MapLegend.Solo().IsEmpty())
 			ApplyLegendFilter();
 	}
 
@@ -337,13 +485,21 @@ modded class LF_MapPlacesUI
 		if (m_sFlashId.IsEmpty())
 			return;
 
+		// The place may share a crowded mark with others: pin the mark that holds it.
 		foreach (int i, LF_MapClusterGroup group : m_aGroups)
 		{
-			if (group.IsSingle() && m_aPois[group.m_aMembers[0]].m_sId == m_sFlashId)
+			if (!group.HasLead())
+				continue;
+
+			foreach (int member : group.m_aMembers)
 			{
+				if (m_aPois[member].m_sId != m_sFlashId)
+					continue;
+
 				m_iPinned = i;
 				ShowCard(i);
-				break;
+				m_sFlashId = "";
+				return;
 			}
 		}
 
@@ -362,8 +518,32 @@ class LF_MapLegendUI : SCR_MapUIBaseComponent
 	protected static const float TAB_LEFT = 8;	// lf-fixed: the tab sits at the left edge of the map
 	protected static const float TAB_TOP = 260;	// lf-fixed: under the vanilla tool strip
 	protected static const float LIST_HEIGHT = 190;	// lf-fixed: eight rows scroll inside the sheet
+	protected static const float KEY_RIGHT = 10;	// lf-fixed: the key column's margin from the right edge
+	protected static const float KEY_TOP = 118;	// lf-fixed: under the vanilla top bar and the HUD money block (cash, bank, wanted), which stays on top of the map
+	protected static const float KEY_TAB_GAP = 36;	// lf-fixed: the column starts under its tab
+	protected static const float KEY_PAD = 6;	// lf-fixed
+	protected static const int KEY_PAPER = 0xC8EEE6D6;	// lf-fixed: the paper theme at about 78 % so the map shows through
+	protected static const float KEY_OFF_ALPHA = 0.4;	// lf-fixed: a hidden group or filtered-out type in the key
 
 	protected Widget m_wTab;
+	protected Widget m_wKeyTab;
+	protected TextWidget m_wKeyTabText;
+	protected ref LF_MapKeyTabHandler m_KeyTabHandler;
+	protected static const float KEY_TAB_WIDTH = 136;	// lf-fixed: "Key: hide" in the tab type
+	protected static const float KEY_TAB_HEIGHT = 32;	// lf-fixed
+	protected static const int KEY_CHIP = 0xFFEEE6D6;	// lf-fixed: the paper theme, opaque so the tab reads on any map colour
+	protected static const int KEY_RIM = 0xFF3E403A;	// lf-fixed: the card rim (LF_MapPoiCard's Metal)
+	protected Widget m_wKey;
+	protected bool m_bKeyFolded;
+	protected int m_iKeyBuiltFor = -1;
+	protected ref array<ref LF_MapKeyRowHandler> m_aKeyHandlers = {};
+	//! The groups whose rows are open (the rest show only their header); empty on every map open.
+	protected ref array<string> m_aKeyOpen = {};
+	protected bool m_bKeyDirty;
+	protected static float s_fKeyX;
+	protected static float s_fKeyY;
+	protected static float s_fKeyW;
+	protected static float s_fKeyH;
 	protected ref LF_UIScreen m_Sheet;
 	protected ref array<ref LF_MapPoi> m_aResults = {};
 
@@ -402,16 +582,405 @@ class LF_MapLegendUI : SCR_MapUIBaseComponent
 		{
 			LF_Debug.Error(LF_MapLegend.FEATURE, "the map key tab has no button component");
 		}
+
+		BuildKey(workspace);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The key column on the right edge of the map (map clean-up 2026-11-22, the maintainer: "a key that shows
+	//! what the different things are on the right side without it being too obtrusive"). One header per group
+	//! with its badge colour, then the badge and short name of each type this map shows. Hovering a row lifts
+	//! those badges on the map and dims the rest; a click on a row shows only that type (again: all), a click
+	//! on a header hides or shows the group. The Key tab folds it to a thin tab, remembered per player. It
+	//! replaces the Legend slip that opened under Map key: one list of icons.
+	protected void BuildKey(notnull WorkspaceWidget workspace)
+	{
+		m_aKeyOpen.Clear();
+		m_bKeyDirty = false;
+		m_bKeyFolded = LF_MapHelp.LoadFolded(LF_MapKeyLine.PREF_PATH);
+		// The tab: a paper chip with dark ink (the kit button drew near-white on the grey map, 2026-11-22).
+		m_wKeyTab = workspace.CreateWidget(WidgetType.FrameWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.NOFOCUS, Color.FromInt(Color.WHITE), 0, m_RootWidget);
+		if (!m_wKeyTab)
+		{
+			LF_Debug.Error(LF_MapLegend.FEATURE, "the key tab was not created; the map shows no key");
+			return;
+		}
+
+		FrameSlot.SetAnchorMin(m_wKeyTab, 1, 0);
+		FrameSlot.SetAnchorMax(m_wKeyTab, 1, 0);
+		FrameSlot.SetAlignment(m_wKeyTab, 1, 0);
+		FrameSlot.SetPos(m_wKeyTab, -KEY_RIGHT, KEY_TOP);
+		FrameSlot.SetSize(m_wKeyTab, KEY_TAB_WIDTH, KEY_TAB_HEIGHT);
+		Widget rim = workspace.CreateWidget(WidgetType.ImageWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR | WidgetFlags.NOFOCUS, Color.FromInt(KEY_RIM), 0, m_wKeyTab);
+		if (rim)
+		{
+			FrameSlot.SetAnchorMin(rim, 0, 0);
+			FrameSlot.SetAnchorMax(rim, 1, 1);
+			FrameSlot.SetOffsets(rim, 0, 0, 0, 0);
+		}
+
+		Widget chip = workspace.CreateWidget(WidgetType.ImageWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR | WidgetFlags.NOFOCUS, Color.FromInt(KEY_CHIP), 0, m_wKeyTab);
+		if (chip)
+		{
+			FrameSlot.SetAnchorMin(chip, 0, 0);
+			FrameSlot.SetAnchorMax(chip, 1, 1);
+			FrameSlot.SetOffsets(chip, 2, 2, 2, 2);
+		}
+
+		m_wKeyTabText = TextWidget.Cast(workspace.CreateWidgets(LF_MapPlacesUI.TYPE_LAYOUT, m_wKeyTab));
+		if (m_wKeyTabText)
+		{
+			m_wKeyTabText.SetFlags(WidgetFlags.IGNORE_CURSOR);
+			m_wKeyTabText.SetExactFontSize(LF_MapKeyLine.FONT_SIZE + 2);
+			FrameSlot.SetPos(m_wKeyTabText, 10, 4);
+			FrameSlot.SetSize(m_wKeyTabText, KEY_TAB_WIDTH - 14, KEY_TAB_HEIGHT - 6);
+		}
+
+		LF_MapKeyTabHandler handler = new LF_MapKeyTabHandler();
+		handler.m_Owner = this;
+		m_wKeyTab.AddHandler(handler);
+		m_KeyTabHandler = handler;
+		RebuildKey();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void OnKeyTabClicked()
+	{
+		SetKeyFolded(!m_bKeyFolded);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void SetKeyFolded(bool folded)
+	{
+		m_bKeyFolded = folded;
+		LF_MapHelp.SaveFolded(folded, LF_MapKeyLine.PREF_PATH);
+		LF_Debug.Info(LF_MapLegend.FEATURE, string.Format("key column folded=%1", folded));
+		HighlightRow(null);
+		RebuildKey();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Builds the column from the places the map knows now: a soft paper backing, then the lines top down,
+	//! flowing into a second column (to the left) when one is full.
+	protected void RebuildKey()
+	{
+		ClearKey();
+		if (!m_wKeyTab)
+			return;
+
+		if (m_wKeyTabText)
+		{
+			if (m_bKeyFolded)
+				m_wKeyTabText.SetText(WidgetManager.Translate("#LF-MapKey_TabFolded"));
+			else
+				m_wKeyTabText.SetText(WidgetManager.Translate("#LF-MapKey_Tab"));
+		}
+
+		LF_MapPlacesUI places = Places();
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		if (!places || !places.GetAllPois() || !workspace)
+			return;
+
+		m_iKeyBuiltFor = places.GetAllPois().Count();
+		if (m_bKeyFolded)
+			return;
+
+		array<ref LF_MapKeyLine> lines = {};
+		LF_MapLegend.KeyLines(places.GetAllPois(), lines);
+		// Groups start collapsed to one header each (first-2-hours review 2026-11-22: 59 rows were a wall); a click on
+		// a header opens its rows. The sign lines (alarm ring, job run) always show.
+		int count = LF_MapKeyLine.Collapse(lines, m_aKeyOpen);
+		if (count == 0)
+			return;
+
+		array<int> cols = {};
+		array<int> rows = {};
+		int perColumn = LF_MapKeyLine.PerColumn(count);
+		int columns = LF_MapKeyLine.Place(lines, perColumn, cols, rows);
+		float width = columns * LF_MapKeyLine.COLUMN_WIDTH + KEY_PAD * 2;
+		float height = perColumn * LF_MapKeyLine.ROW_HEIGHT + KEY_PAD * 2;
+		m_wKey = workspace.CreateWidget(WidgetType.FrameWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.NOFOCUS, Color.FromInt(Color.WHITE), 0, m_RootWidget);
+		if (!m_wKey)
+		{
+			LF_Debug.Error(LF_MapLegend.FEATURE, "the key column was not created");
+			return;
+		}
+
+		FrameSlot.SetAnchorMin(m_wKey, 1, 0);
+		FrameSlot.SetAnchorMax(m_wKey, 1, 0);
+		FrameSlot.SetAlignment(m_wKey, 1, 0);
+		FrameSlot.SetPos(m_wKey, -KEY_RIGHT, KEY_TOP + KEY_TAB_GAP);
+		FrameSlot.SetSize(m_wKey, width, height);
+		Widget backing = workspace.CreateWidget(WidgetType.ImageWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR | WidgetFlags.NOFOCUS, Color.FromInt(KEY_PAPER), 0, m_wKey);
+		if (backing)
+		{
+			FrameSlot.SetAnchorMin(backing, 0, 0);
+			FrameSlot.SetAnchorMax(backing, 1, 1);
+			FrameSlot.SetOffsets(backing, 0, 0, 0, 0);
+		}
+
+		foreach (int i, LF_MapKeyLine line : lines)
+		{
+			float x = KEY_PAD + cols[i] * LF_MapKeyLine.COLUMN_WIDTH;
+			float y = KEY_PAD + rows[i] * LF_MapKeyLine.ROW_HEIGHT;
+			AddKeyLine(workspace, line, places.GetAllPois(), x, y);
+		}
+
+		RefreshKeyDim();
+		LF_Debug.Info(LF_MapLegend.FEATURE, string.Format("key column: %1 line(s) in %2 column(s)", count, columns));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One line: a header (colour swatch and group name) or a row (badge and type name), each a frame that
+	//! takes the pointer through LF_MapKeyRowHandler.
+	protected void AddKeyLine(notnull WorkspaceWidget workspace, notnull LF_MapKeyLine line, notnull array<ref LF_MapPoi> pois, float x, float y)
+	{
+		Widget row = workspace.CreateWidget(WidgetType.FrameWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.NOFOCUS, Color.FromInt(Color.WHITE), 0, m_wKey);
+		if (!row)
+			return;
+
+		FrameSlot.SetPos(row, x, y);
+		FrameSlot.SetSize(row, LF_MapKeyLine.COLUMN_WIDTH - 4, LF_MapKeyLine.ROW_HEIGHT);
+		float iconSize = LF_MapKeyLine.ROW_HEIGHT - 3;
+		string text;
+		if (!line.m_sNote.IsEmpty())
+		{
+			Widget mark = workspace.CreateWidget(WidgetType.ImageWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR | WidgetFlags.NOFOCUS, Color.FromInt(line.m_iSwatch), 0, row);
+			if (mark && line.m_bThinSwatch)
+			{
+				FrameSlot.SetPos(mark, 1, iconSize * 0.5);
+				FrameSlot.SetSize(mark, iconSize - 2, 2);
+			}
+			else if (mark)
+			{
+				FrameSlot.SetPos(mark, 4, 4);
+				FrameSlot.SetSize(mark, iconSize - 8, iconSize - 8);
+			}
+
+			text = WidgetManager.Translate(line.m_sNote);
+		}
+		else if (line.m_bHeader)
+		{
+			Widget swatch = workspace.CreateWidget(WidgetType.ImageWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR | WidgetFlags.NOFOCUS, Color.FromInt(LF_MapLegend.CategoryColor(line.m_sCategory)), 0, row);
+			if (swatch)
+			{
+				FrameSlot.SetPos(swatch, 2, 4);
+				FrameSlot.SetSize(swatch, iconSize - 4, iconSize - 6);
+			}
+
+			text = WidgetManager.Translate(LF_MapLegend.CategoryKey(line.m_sCategory));
+			text.ToUpper();
+			// A plus on a shut group, a minus on an open one: the click opens or shuts its rows.
+			if (m_aKeyOpen.Find(line.m_sCategory) >= 0)
+				text += "  -";
+			else
+				text += "  +";
+		}
+		else
+		{
+			LF_MapPoi poi = pois[line.m_iPoi];
+			Widget icon = workspace.CreateWidgets(LF_MapPlacesUI.POI_LAYOUT, row);
+			if (icon)
+			{
+				icon.SetFlags(WidgetFlags.IGNORE_CURSOR);
+				FrameSlot.SetPos(icon, 0, 1);
+				FrameSlot.SetSize(icon, iconSize, iconSize);
+				ImageWidget image = ImageWidget.Cast(icon.FindAnyWidget("Icon"));
+				array<string> candidates = {};
+				LF_MapPlaceIcons.Candidates(poi.m_sKind, poi.m_sIcon, poi.m_sCategory, candidates);
+				if (image)
+				{
+					LF_MapPlaceCard.FillParent(image);
+					LF_MapPlaceIcons.Resolve(image, candidates);
+				}
+
+				Widget count = icon.FindAnyWidget("Count");
+				if (count)
+					count.SetVisible(false);
+			}
+
+			text = LF_MapLegend.TypeName(poi);
+		}
+
+		TextWidget name = TextWidget.Cast(workspace.CreateWidgets(LF_MapPlacesUI.TYPE_LAYOUT, row));
+		if (name)
+		{
+			name.SetFlags(WidgetFlags.IGNORE_CURSOR);
+			name.SetText(text);
+			name.SetExactFontSize(LF_MapKeyLine.FONT_SIZE);
+			FrameSlot.SetPos(name, iconSize + 5, 2);
+			FrameSlot.SetSize(name, LF_MapKeyLine.COLUMN_WIDTH - iconSize - 10, LF_MapKeyLine.ROW_HEIGHT - 2);
+		}
+
+		LF_MapKeyRowHandler handler = new LF_MapKeyRowHandler();
+		handler.m_Owner = this;
+		handler.m_Line = line;
+		handler.m_wRow = row;
+		row.AddHandler(handler);
+		m_aKeyHandlers.Insert(handler);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A row of a hidden group, or of a type the solo filter leaves out, is faded in the key.
+	protected void RefreshKeyDim()
+	{
+		foreach (LF_MapKeyRowHandler handler : m_aKeyHandlers)
+		{
+			if (!handler.m_wRow)
+				continue;
+
+			bool off = LF_MapLegend.IsHidden(LF_MapLegend.Hidden(), handler.m_Line.m_sCategory);
+			string solo = LF_MapLegend.Solo();
+			if (!handler.m_Line.m_bHeader && !solo.IsEmpty() && handler.m_Line.m_sType != solo)
+				off = true;
+
+			if (off)
+				handler.m_wRow.SetOpacity(KEY_OFF_ALPHA);
+			else
+				handler.m_wRow.SetOpacity(1);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The pointer is on a key line (null: it left). A type row lifts its badges on the map.
+	void HighlightRow(LF_MapKeyLine line)
+	{
+		LF_MapPlacesUI places = Places();
+		if (!places)
+			return;
+
+		if (line && !line.m_bHeader && line.m_sNote.IsEmpty())
+			places.HighlightType(line.m_sType);
+		else
+			places.HighlightType("");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A click on a key line: a row shows only its type (again: every type), a header opens or shuts its group.
+	void ClickRow(notnull LF_MapKeyLine line)
+	{
+		if (!line.m_sNote.IsEmpty())
+			return;
+
+		if (line.m_bHeader)
+		{
+			// Open or shut the group. The rebuild waits for the next Update: this click comes from a row that
+			// the rebuild would delete.
+			bool open = LF_MapKeyLine.ToggleOpen(m_aKeyOpen, line.m_sCategory);
+			m_bKeyDirty = true;
+			LF_Debug.Info(LF_MapLegend.FEATURE, string.Format("key: group %1 open=%2", line.m_sCategory, open));
+			return;
+		}
+		else
+		{
+			string solo = LF_MapLegend.ToggleSolo(line.m_sType);
+			LF_Debug.Info(LF_MapLegend.FEATURE, string.Format("key: only '%1'", solo));
+		}
+
+		LF_MapPlacesUI places = Places();
+		if (places)
+			places.ApplyLegendFilter();
+
+		RefreshKeyDim();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True when the map cursor (reference units, SCR_MapCursorInfo) is over the key column or its tab, so a
+	//! click there never also lands on a badge or the map under it.
+	static bool CursorOverKey(float x, float y)
+	{
+		return s_fKeyW > 0 && x >= s_fKeyX && x <= s_fKeyX + s_fKeyW && y >= s_fKeyY && y <= s_fKeyY + s_fKeyH;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Keeps the column's screen box for CursorOverKey (reference units), tab included.
+	protected void StoreKeyBox()
+	{
+		s_fKeyW = 0;
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		if (!workspace || !m_wKeyTab)
+			return;
+
+		float x0 = 1e9;
+		float y0 = 1e9;
+		float x1 = -1e9;
+		float y1 = -1e9;
+		array<Widget> parts = {m_wKeyTab, m_wKey};
+		foreach (Widget part : parts)
+		{
+			if (!part)
+				continue;
+
+			float px;
+			float py;
+			float pw;
+			float ph;
+			part.GetScreenPos(px, py);
+			part.GetScreenSize(pw, ph);
+			x0 = Math.Min(x0, workspace.DPIUnscale(px));
+			y0 = Math.Min(y0, workspace.DPIUnscale(py));
+			x1 = Math.Max(x1, workspace.DPIUnscale(px + pw));
+			y1 = Math.Max(y1, workspace.DPIUnscale(py + ph));
+		}
+
+		if (x1 <= x0)
+			return;
+
+		s_fKeyX = x0;
+		s_fKeyY = y0;
+		s_fKeyW = x1 - x0;
+		s_fKeyH = y1 - y0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void ClearKey()
+	{
+		HighlightRow(null);
+		m_aKeyHandlers.Clear();
+		if (m_wKey)
+			m_wKey.RemoveFromHierarchy();
+
+		m_wKey = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Places learned after the map opened (the server's private ones) join the key; the pointer box and
+	//! the pulse of the lifted badges follow every frame.
+	override void Update(float timeSlice)
+	{
+		super.Update(timeSlice);
+		if (!m_wKeyTab)
+			return;
+
+		LF_MapPlacesUI places = Places();
+		if (m_bKeyDirty || (places && places.GetAllPois() && places.GetAllPois().Count() != m_iKeyBuiltFor))
+		{
+			m_bKeyDirty = false;
+			RebuildKey();
+		}
+
+		StoreKeyBox();
+		if (places)
+			places.PulseHighlight(timeSlice);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override void OnMapClose(MapConfiguration config)
 	{
 		CloseSheet();
+		ClearKey();
 		if (m_wTab)
 			m_wTab.RemoveFromHierarchy();
 
+		if (m_wKeyTab)
+			m_wKeyTab.RemoveFromHierarchy();
+
 		m_wTab = null;
+		m_wKeyTab = null;
+		m_wKeyTabText = null;
+		m_KeyTabHandler = null;
+		m_iKeyBuiltFor = -1;
+		s_fKeyW = 0;
 		super.OnMapClose(config);
 	}
 
@@ -559,16 +1128,54 @@ class LF_MapLegendUI : SCR_MapUIBaseComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	void HarnessSearch(string word)
+	//! `maplegend icons [open|folded]`: unfold or fold the key column (default: unfold).
+	void HarnessIcons(string word = "")
+	{
+		SetKeyFolded(word == "folded");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! `maplegend hover <n>`: the pointer on key line n (as the mouse does), -1 to leave it.
+	string HarnessKeyLine(int index, bool click)
+	{
+		if (index < 0 || index >= m_aKeyHandlers.Count())
+		{
+			HighlightRow(null);
+			return string.Format("lines=%1", m_aKeyHandlers.Count());
+		}
+
+		LF_MapKeyLine line = m_aKeyHandlers[index].m_Line;
+		if (click)
+			ClickRow(line);
+		else
+			HighlightRow(line);
+
+		return string.Format("line=%1 header=%2 type=%3", index, line.m_bHeader, line.m_sType);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! `maplegend search <word>`: types the word and presses Find. \return `results=N names=A|B|C`, the rows as the
+	//! list shows them (the names a player reads, `|` between); `sheet=0` when the sheet would not open.
+	string HarnessSearch(string word)
 	{
 		if (!m_Sheet)
 			OpenSheet();
 
 		if (!m_Sheet)
-			return;
+			return "sheet=0 results=0 names=";
 
 		m_Sheet.SetFieldText("SearchField", word);
 		RunSearch();
+		string names;
+		foreach (int i, LF_MapPoi poi : m_aResults)
+		{
+			if (i > 0)
+				names += "|";
+
+			names += LF_MapLegend.NameOf(poi);
+		}
+
+		return string.Format("results=%1 names=%2", m_aResults.Count(), names);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -612,7 +1219,7 @@ class LF_MapLegendUI : SCR_MapUIBaseComponent
 			hidden += category + ",";
 		}
 
-		return string.Format("sheet=%1 hidden=%2 known=%3 results=%4 mean_x=%5 mean_z=%6", m_Sheet != null, hidden, known, m_aResults.Count(), meanX, meanZ);
+		return string.Format("sheet=%1 hidden=%2 known=%3 results=%4 mean_x=%5 mean_z=%6 key_folded=%7 key_lines=%8 solo=%9", m_Sheet != null, hidden, known, m_aResults.Count(), meanX, meanZ, m_bKeyFolded, m_aKeyHandlers.Count(), LF_MapLegend.Solo());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -638,7 +1245,7 @@ class LF_MapLegendUI : SCR_MapUIBaseComponent
 //! Session harness for the legend (#2244). FINAL PROOF ONLY (`map-legend-shots`):
 //!   maplegend open            open the Map key sheet on the open map
 //!   maplegend demo <x> <z>     add four stand-in places around a point (no world has POIs yet)
-//!   maplegend search <word>   type the word into the search blank and press Find
+//!   maplegend search <word>   type the word into the search blank, press Find, answer results=N names=A|B|C
 //!   maplegend toggle <cat>    Hide / Show a category as its button does
 //!   maplegend close           close the sheet
 //!   maplegend status          sheet open flag, hidden categories, places drawn and known
@@ -685,14 +1292,24 @@ class LF_MapLegendHarness
 		else if (action == "close")
 			legend.HarnessClose();
 		else if (action == "search")
-			legend.HarnessSearch(argument);
+		{
+			detail = legend.HarnessSearch(argument);
+			return true;
+		}
 		else if (action == "toggle")
 			legend.HarnessToggle(argument);
+		else if (action == "icons")
+			legend.HarnessIcons(argument);
+		else if (action == "hover" || action == "solo")
+		{
+			detail = legend.HarnessKeyLine(argument.ToInt(), action == "solo");
+			return true;
+		}
 		else if (action == "demo")
 			legend.HarnessDemo(Vector(argument.ToFloat(), 0, argument2.ToFloat()));
 		else if (action != "status")
 		{
-			detail = "usage: maplegend open|close|search <word>|toggle <category>|demo <x> <z>|status";
+			detail = "usage: maplegend open|close|search <word>|toggle <category>|icons [folded]|hover <line>|solo <line>|demo <x> <z>|status";
 			return false;
 		}
 

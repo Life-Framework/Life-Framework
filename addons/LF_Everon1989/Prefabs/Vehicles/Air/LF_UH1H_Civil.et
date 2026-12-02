@@ -1,0 +1,101 @@
+Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ ID "93DD07CED80623B3"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Materials {
+    MaterialAssignClass "{CB5A080DDCDAF6A5}" {
+     SourceMaterial "UH_1H_Body01_6224CA051369DE45"
+     AssignedMaterial "{7C5A6E1E93148B57}Prefabs/Vehicles/Air/LF_UH1H_Civil.emat"
+    }
+    MaterialAssignClass "{36D91B79988F2A7F}" {
+     SourceMaterial "UH_1H_Text_Decals_Ext_30EC8A12786836F9"
+     AssignedMaterial "{E244CE4CE64A92D8}Assets/Vehicles/Helicopters/UH1H/Data/UH1H_Text_Decals_Ext_CIV.emat"
+    }
+   }
+  }
+  SCR_UniversalInventoryStorageComponent "{5E1E994304F0E0D3}" {
+   m_fMaxWeight 49
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    RegisteringComponentSlotInfo USArmyDecal {
+     Prefab ""
+    }
+   }
+  }
+ }
+ {
+  GenericEntity AeroEveronMark_L {
+   ID "F0090E5130197BA9"
+   components {
+    Hierarchy "{602EF7C66DF62F84}" {
+    }
+    MeshObject "{CDE533FE1D32B66B}" {
+     Object "{8825082D2DEB3C8C}Assets/Structures/BuildingsParts/Signs/SignWall_01/SignWall_01_90x45.xob"
+     Materials {
+      MaterialAssignClass "{23AC75B97519DBB2}" {
+       SourceMaterial "SignWall_01_90X45"
+       AssignedMaterial "{355E4F25429C2EF1}Assets/Signs/Data/LF_SignFace.emat"
+      }
+      MaterialAssignClass "{900CFB1BDCC25849}" {
+       SourceMaterial "SignWall_01_90X45_MLOD"
+       AssignedMaterial "{355E4F25429C2EF1}Assets/Signs/Data/LF_SignFace.emat"
+      }
+     }
+    }
+    LF_SignComponent "{F539F9CDD7BE04A0}" {
+     m_sSignId "livery_uh1h_civil"
+     m_bFaceOnOwner 1
+     m_sFaceLayout "{5783648244305C88}UI/Layouts/Signs/LF_SignPaintFace.layout"
+     m_vTitlePos 60 56 0
+     m_vTitleSize 904 400 0
+     m_iTitleFontMax 220
+     m_vFaceArea 1024 512 0
+     m_fRimWidth 26
+     m_vRimColor 0.55 0.03 0.03
+     m_vPaintColor 0.92 0.92 0.9
+     m_vTextColor 0.55 0.03 0.03
+    }
+   }
+   coords -0.2 2.0 -3.4
+   angles 0 -90 0
+   scale 0.8
+  }
+  GenericEntity AeroEveronMark_R {
+   ID "D0FA005EA5D6FB94"
+   components {
+    Hierarchy "{4F1B838676C43AF1}" {
+    }
+    MeshObject "{448E16C2D5F2B565}" {
+     Object "{8825082D2DEB3C8C}Assets/Structures/BuildingsParts/Signs/SignWall_01/SignWall_01_90x45.xob"
+     Materials {
+      MaterialAssignClass "{F78EDEFEB1DF1A89}" {
+       SourceMaterial "SignWall_01_90X45"
+       AssignedMaterial "{355E4F25429C2EF1}Assets/Signs/Data/LF_SignFace.emat"
+      }
+      MaterialAssignClass "{2CCAEF823FE991AB}" {
+       SourceMaterial "SignWall_01_90X45_MLOD"
+       AssignedMaterial "{355E4F25429C2EF1}Assets/Signs/Data/LF_SignFace.emat"
+      }
+     }
+    }
+    LF_SignComponent "{9A5E0FC46AF0E6F8}" {
+     m_sSignId "livery_uh1h_civil"
+     m_bFaceOnOwner 1
+     m_sFaceLayout "{5783648244305C88}UI/Layouts/Signs/LF_SignPaintFace.layout"
+     m_vTitlePos 60 56 0
+     m_vTitleSize 904 400 0
+     m_iTitleFontMax 220
+     m_vFaceArea 1024 512 0
+     m_fRimWidth 26
+     m_vRimColor 0.55 0.03 0.03
+     m_vPaintColor 0.92 0.92 0.9
+     m_vTextColor 0.55 0.03 0.03
+    }
+   }
+   coords 0.2 2.0 -3.4
+   angles 0 90 0
+   scale 0.8
+  }
+ }
+}

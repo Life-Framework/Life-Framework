@@ -1,0 +1,24 @@
+GenericEntity : "{8F2C06D1F757C40F}Prefabs/Items/Food/LF_Crackers.et" {
+ ID "7E3A9C1B5D2F4A60"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    CustomAttributes {
+     PreviewRenderAttributes "{7BDC48FD4E998DE1}" {
+      CameraPreset Front
+      CameraOrbitAngles -35 40 0
+      CameraDistanceToItem 0.9
+      FOV 20
+     }
+    }
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "#LF-Item_Honeycomb"
+     Description "#LF-Item_HoneycombDesc"
+    }
+   }
+  }
+  MeshObject "{5A4ACD10B8DA304F}" {
+   Object "{10314B04FCB2BB3E}Assets/Items/Food/Honeycomb.xob"
+  }
+ }
+}

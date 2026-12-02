@@ -368,6 +368,7 @@ class LF_Plants
 		RefreshVisual(row);
 		StartTicking();
 		LF_Debug.Info(FEATURE, string.Format("%1 planted %2 as %3 at %4", ownerKey, crop.m_sCropId, plantId, spot));
+		LF_Watcher.OnAct(user, !crop.m_bLegal);
 		return LF_EPlantResult.OK;
 	}
 
@@ -401,6 +402,7 @@ class LF_Plants
 
 		row.m_iWateredAt = Now();
 		LF_Debug.Info(FEATURE, string.Format("%1 watered %2 (%3)", LF_Utils.GetPlayerUID(user), plantId, row.m_sCropId));
+		LF_Watcher.OnAct(user, !crop.m_bLegal);
 		return LF_EPlantResult.OK;
 	}
 
@@ -441,7 +443,46 @@ class LF_Plants
 		if (jobManager)
 			jobManager.OnGatherCompleted(user, crop.m_HarvestPrefab);
 
+		LF_Watcher.OnAct(user, !crop.m_bLegal);
 		return LF_EPlantResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Is this plant an illegal crop (m_bLegal false) (#5275). False for an unknown plant or crop.
+	static bool IsIllegal(string plantId)
+	{
+		LF_PlantRow row = Plants().Get(plantId);
+		if (!row)
+			return false;
+
+		LF_CropRow crop = FindCrop(row.m_sCropId);
+		return crop && !crop.m_bLegal;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: destroys every illegal plant within radius of centre (#5275, police Burn the plot): no
+	//! harvest, the rows and meshes go and the next save forgets them. Legal crops stay.
+	//! \param[out] outIds The ids burned.
+	//! \return How many plants were burned.
+	static int BurnIllegalWithin(vector centre, float radius, notnull array<string> outIds)
+	{
+		outIds.Clear();
+		if (!Replication.IsServer())
+			return 0;
+
+		foreach (string id, LF_PlantRow row : Plants())
+		{
+			if (vector.Distance(row.m_vPosition, centre) <= radius && IsIllegal(id))
+				outIds.Insert(id);
+		}
+
+		// Collect first, then remove: removing while walking the live map skips rows.
+		foreach (string burned : outIds)
+		{
+			Remove(burned);
+		}
+
+		return outIds.Count();
 	}
 
 	//------------------------------------------------------------------------------------------------

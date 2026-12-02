@@ -1,0 +1,6 @@
+MatPBRBasic : "{5CDDE2709BA9A5EE}Assets/_BaseMaterials/Characters_MatPBRBasic.emat" {
+ MetalnessScale 0
+ DielectricReflectance 0.02
+ BCRMap "{79DC505DDE97873F}Assets/Characters/HeadGear/HeistMask/Data/HeistMask_BCR.edds"
+ NMOMap "{5121C278A82B4B2A}Assets/Characters/HeadGear/HeistMask/Data/HeistMask_NMO.edds"
+}

@@ -19,6 +19,7 @@ class LF_SignDef : LF_ConfigRecord
 	[Attribute("", UIWidgets.ResourcePickerThumbnail, "Optional diagram under the title: an imageset made by tools/cli ui-image", params: "imageset")]
 	ResourceName m_sImage;
 
+	// lf-lint-ok: a name, not a number; an empty name selects nothing, so "full" is the only useful unset value (LF_Test_SignImage pins it)
 	[Attribute("full", UIWidgets.EditBox, "Image name inside the imageset")]
 	string m_sImageName = "full";
 
@@ -39,6 +40,9 @@ class LF_SignDef : LF_ConfigRecord
 
 	[Attribute("", UIWidgets.EditBox, "Face style id in Configs/Signs/LF_SignStyles.conf. Empty: the prop's style (LF_SignComponent.m_sStyle)")]
 	string m_sStyle;
+
+	[Attribute("0", UIWidgets.CheckBox, "Not a place name: a board that is not a site (a bus timetable, a price board). A dispatch call never reads its title as the robbed place (#5640)")]
+	bool m_bNotAPlace;
 
 	[Attribute("", UIWidgets.Object, "Rows printed on a styled face under the title: a label and a value (a price board's goods). A pack replaces the whole sign to change them")]
 	ref array<ref LF_SignRow> m_aRows;
@@ -200,6 +204,8 @@ class LF_SignList : LF_ConfigList
 		if (container.IsVariableSetDirectly("m_sNext") && container.Get("m_sNext", sign.m_sNext))
 			changed++;
 		if (container.IsVariableSetDirectly("m_sStyle") && container.Get("m_sStyle", sign.m_sStyle))
+			changed++;
+		if (container.IsVariableSetDirectly("m_bNotAPlace") && container.Get("m_bNotAPlace", sign.m_bNotAPlace))
 			changed++;
 
 		return changed;
@@ -398,6 +404,7 @@ class LF_SignCatalog
 		copy.m_sRules = sign.m_sRules;
 		copy.m_sNext = sign.m_sNext;
 		copy.m_sStyle = sign.m_sStyle;
+		copy.m_bNotAPlace = sign.m_bNotAPlace;
 		copy.m_aRows = sign.m_aRows;
 		return copy;
 	}

@@ -16,17 +16,26 @@
 // is rerun, bisected to the merge that introduced it, and that PR gets a comment, the staff a line and a fix card; only a
 // hard data-safety check (HARD_CHECKS) reverts. A red explained by an earlier guard revert still on main (the follow-up
 // of a reverted PR) is commented, never reverted. Never reverts a revert, never touches a merge from before it started, never pushes main. LF_MAIN_GUARD=0 stops it.
+// Newest first (2026-11-22): a red at an older head is first tried at the newest compiled-ok head (mg.newestFirst); a pass
+// there drops the bisect, and a revert is refused when a newer head already passes or the culprit is a large merge
+// (mg.isLargePr). The lease renewal is checked and logged; the heartbeat (beatAt/activityAt) lets the watchdog renew a
+// stale lease for a worker that still progresses (mg.watchDecision).
 // One worker per repo (hub lock); state in <hub>/main-guard.json; log tmp/logs/main-guard.log.
 
 import { spawn, spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, openSync, closeSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, openSync, closeSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as wt from "./wt.mjs";
 import { wtDirFor } from "./lib/local-config.mjs";
 import * as mg from "./lib/main-guard.mjs";
+import { healBlockedFastForward, noteAlert } from "./lib/main-ff-heal.mjs";
+import * as rdbCache from "./lib/rdb-cache.mjs";
 import * as pin from "./lib/guard-pin.mjs";
+import { runGitHealing } from "./lib/stale-git-lock.mjs";
 import { hostname } from "node:os";
+import { killTreeSync } from "./lib/wb-until.mjs";
+import { cleanRunTree } from "./lib/run-tree-clean.mjs";
 
 const HOST = pin.leaseHostName(process.env.LF_MACHINE_NAME || hostname());
 
@@ -35,6 +44,9 @@ const TICK_MS = 60 * 1000;
 const STEP_BUDGET_MS = 90 * 60 * 1000;
 const RUN_SLUG = "main-guard-run";
 const COMPILE_SLUG = "main-guard-compile";
+// Stage 0 has its own worktree so it runs beside the compile, never in front of it (the 2026-11-26 stall).
+const VALIDATE_SLUG = "main-guard-validate";
+const FETCH_TIMEOUT_MS = 2 * 60 * 1000;
 const now = () => new Date().toISOString();
 
 const hub = (root) => wt.ensureHub(root);
@@ -77,7 +89,13 @@ export function workerAlive(root) {
   }
 }
 
-const git = (cwd, args) => spawnSync("git", ["-C", cwd, ...args], { encoding: "utf8", windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
+// A git ended mid-command (the worker killed during a step) leaves index.lock behind and every later call in the run
+// tree failed "File exists" until the lead deleted it (2026-11-27 13:14, stage 2 "after 3 tries"). A stale lock is
+// removed, logged and the call re-run (tools/lib/stale-git-lock.mjs).
+const git = (cwd, args, opts = {}) =>
+  runGitHealing(() => spawnSync("git", ["-C", cwd, ...args], { encoding: "utf8", windowsHide: true, maxBuffer: 64 * 1024 * 1024, ...opts }), {
+    log: (line) => log(cwd, line),
+  });
 const gh = (cwd, args) => {
   const bin = wt.ghBin();
   if (!bin) return { status: 1, stdout: "", stderr: "gh not found" };
@@ -101,8 +119,12 @@ const codeDriftNow = (dir) => mg.codeDrift(LOADED_CODE, originCodeIds(dir));
 function freshenMainCheckout(root) {
   const mr = mainRoot(root);
   if (git(mr, ["symbolic-ref", "--short", "HEAD"]).stdout.trim() === "main") {
-    const ff = git(mr, ["merge", "--ff-only", "-q", "origin/main"]);
-    if (ff.status !== 0) log(root, `main checkout did not fast-forward: ${String(ff.stderr || ff.stdout).trim().split(/\r?\n/)[0]}`);
+    // A stray tracked edit an agent left there is stashed (never discarded) so the checkout can move; the maintainer's
+    // Worlds/ edits are left alone and alerted (#3700).
+    const heal = healBlockedFastForward(mr, (args) => git(mr, args));
+    if (heal.line) {
+      if (noteAlert(hub(root), heal.line)) log(root, `ALERT ${heal.line}`);
+    }
   }
   return mg.codeDrift(diskCodeIds(mr), originCodeIds(mr)).length === 0;
 }
@@ -152,7 +174,7 @@ function checkout(dir, sha) {
   for (let i = 0; i < 3; i++) {
     git(dir, ["reset", "-q", "--hard"]);
     const r = git(dir, ["checkout", "-q", "--detach", sha]);
-    if (r.status === 0) return;
+    if (r.status === 0) { dropStrays(dir); return; }
     // An empty stderr was a spawn that never ran git (killed, no buffer): name the real reason.
     last = (r.stderr || r.stdout || "").trim() || `git exited ${r.status ?? "-"}${r.signal ? ` (${r.signal})` : ""}${r.error ? `: ${r.error.message}` : ""}`;
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 3000);
@@ -160,24 +182,71 @@ function checkout(dir, sha) {
   throw new Error(`checkout ${sha.slice(0, 8)} in ${dir}: ${last} (after 3 tries)`);
 }
 
+// #5117: untracked files under addons/ that an old-ref checkout left when the worker died mid-pre-move-e2e make the next
+// pre-move e2e refuse ("needs a clean tree"). Dropped through the link-safe helper (never follows a junction); a failure is
+// logged, never fatal: the step itself then reports what is still dirty.
+function dropStrays(dir, say = () => {}) {
+  try {
+    const gone = cleanRunTree(dir);
+    if (gone.length) say(`cleaned ${gone.length} untracked path(s) under addons/ in ${dir}: ${gone.slice(0, 5).join(", ")}`);
+  } catch (e) { say(`clean of ${dir} failed: ${e?.message ?? e}`); }
+}
+
 // One cli command in the run worktree, at high pool priority (LF_PRIORITY: `build` takes no --priority flag and read it as an addon), logged to its own file; resolves { code, text, log }.
-function runCli(root, dir, args, tag, extraEnv = {}) {
+// dropRdb: delete the run worktree's rdb first, so a recheck or a bisect probe never starts from the (possibly
+// corrupt) rdb the first run restored from the shared cache (#3586).
+// The step logs of the children running now: the worker's progress heartbeat is their newest write (activityNow).
+const activeLogs = new Set();
+function activityNow() {
+  let newest = 0;
+  for (const f of activeLogs) { try { newest = Math.max(newest, statSync(f).mtimeMs); } catch {} }
+  return new Date(newest || Date.now()).toISOString();
+}
+
+// budgetMs: the step is killed (its whole tree: a check's git and PowerShell children too) past it; timedOut says so.
+function runCli(root, dir, args, tag, extraEnv = {}, dropRdb = false, budgetMs = STEP_BUDGET_MS) {
+  if (dropRdb) rdbCache.dropAllRdbs(dir);
+  if (args.includes("--pre-move")) dropStrays(dir, (m) => log(root, m));
   const file = join(mainRoot(root), "tmp", "logs", `main-guard-${tag}-${Date.now()}.log`);
   mkdirSync(dirname(file), { recursive: true });
+  activeLogs.add(file);
   return new Promise((res) => {
     const fd = openSync(file, "a");
     const child = spawn(process.execPath, [join(dir, "tools", "cli.mjs"), ...args], { cwd: dir, env: { ...process.env, LF_PRIORITY: "high", LF_MAIN_GUARD_JOB: "1", ...extraEnv }, stdio: ["ignore", fd, fd], windowsHide: true });
-    const timer = setTimeout(() => { try { child.kill(); } catch {} }, STEP_BUDGET_MS);
+    let timedOut = false;
+    const timer = setTimeout(() => { timedOut = true; killTreeSync(child.pid); try { child.kill(); } catch {} }, budgetMs);
     const done = (code) => {
       clearTimeout(timer);
+      activeLogs.delete(file);
       try { closeSync(fd); } catch {}
       let text = "";
       try { text = readFileSync(file, "utf8"); } catch {}
-      res({ code: code ?? 1, text, log: file });
+      res({ code: code ?? 1, text, log: file, timedOut });
     };
     child.on("exit", done);
     child.on("error", () => done(1));
   });
+}
+
+// A flake leaves its evidence: the raw transcripts the failing run named (`log=...` in its SUMMARY line, in the guard's
+// worktree, rotated within hours) are copied to <main>/tmp/logs/flakes/ (newest 80 kept), so the failing assertion is
+// still there when someone audits the flake log days later. Returns the copied paths, relative to <main>.
+function keepFlakeEvidence(root, dir, h8, stepName, text) {
+  const kept = [];
+  try {
+    const out = join(mainRoot(root), "tmp", "logs", "flakes");
+    mkdirSync(out, { recursive: true });
+    for (const rel of mg.rawLogPaths(text)) {
+      const from = resolve(dir, rel);
+      if (!existsSync(from) || statSync(from).size > 20 * 1024 * 1024) continue;
+      const to = join(out, `${h8}-${stepName}-${rel.split(/[\\/]/).pop()}`);
+      copyFileSync(from, to);
+      kept.push(join("tmp", "logs", "flakes", to.split(/[\\/]/).pop()));
+    }
+    const all = readdirSync(out).map((n) => ({ n, t: statSync(join(out, n)).mtimeMs })).sort((a, b) => b.t - a.t);
+    for (const old of all.slice(80)) unlinkSync(join(out, old.n));
+  } catch {}
+  return kept;
 }
 
 // The merges since the last green head, oldest first, each marked beforeStart when it was on main when the guard started.
@@ -193,12 +262,14 @@ function revertLanded(dir, pr) {
   return r.status === 0 && !!r.stdout.trim();
 }
 // The follow-up of a reverted PR (lib explainedByEarlierRevert): merged after it, touching its files.
-function earlierRevertFor(dir, c, state) {
+// range: the shas of the bisect's merges, for the test-only follow-up rule (a test fix needs no shared file).
+function earlierRevertFor(dir, c, state, range = null) {
   const filesOf = (sha) => { const r = git(dir, ["diff", "--name-only", `${sha}^1`, sha]); return r.status === 0 ? r.stdout.split(/\r?\n/).filter(Boolean) : []; };
   return mg.explainedByEarlierRevert(c, state, {
     landed: (pr) => revertLanded(dir, pr),
     isAfter: (revertedSha, sha) => revertedSha !== sha && git(dir, ["merge-base", "--is-ancestor", revertedSha, sha]).status === 0,
     filesOf,
+    range,
   });
 }
 
@@ -210,8 +281,41 @@ function commentOnPr(root, dir, pr, body, tag) {
   if (r.status !== 0) log(root, `comment on #${pr} failed: ${String(r.stderr || "").trim().slice(0, 160)}`);
 }
 
-async function checkHead(root, dir, head) {
-  const state = readState(root);
+// The files one merge changed (the guard's first-parent view), for the large-PR rule (mg.isLargePr).
+function mergeFiles(dir, sha) {
+  const r = git(dir, ["diff", "--name-only", `${sha}^1`, sha]);
+  return r.status === 0 ? r.stdout.split(/\r?\n/).filter(Boolean) : [];
+}
+
+// Newest first (mg.newestFirst): the newest compiled-ok head that descends from `sha`, or null. A requested check of an
+// exact commit (pinned) is never moved to a newer head.
+const newerThanFn = (root, dir, pinned) => (sha) => {
+  if (pinned) return null;
+  const n = readState(root).lastCompiled;
+  if (!n || n === sha) return null;
+  return git(dir, ["merge-base", "--is-ancestor", sha, n]).status === 0 ? n : null;
+};
+
+// Run just the failing checks of `step` at one commit: { verdict: ok | red | env, failing, why, code, text, log }. "ok"
+// means none of the recorded failing tests fails there (another test failing is that head's own business).
+const probeFn = (root, dir, step) => async (sha, set) => {
+  checkout(dir, sha);
+  const x = await runCli(root, dir, step.recheck(set), `probe-${sha.slice(0, 8)}`, mg.RECHECK_ENV, true);
+  const failed = step.name === "suite" ? mg.failingTests(x.text, testSources(dir)) : [];
+  const v = mg.classifyStep(step.name, x.code, x.text, failed);
+  const base = { code: x.code, text: x.text, log: x.log };
+  let out;
+  if (v.verdict === "env" || v.verdict === "infra") out = { ...base, verdict: "env", why: v.why, failing: [] };
+  else if (x.code === 0) out = { ...base, verdict: "ok", failing: [] };
+  else if (step.name === "suite" && set.length) {
+    const hits = mg.setHits(set, failed);
+    out = hits.length ? { ...base, verdict: "red", failing: hits } : { ...base, verdict: "ok", failing: [] };
+  } else out = { ...base, verdict: "red", failing: failed };
+  log(root, `  probe ${sha.slice(0, 8)} ${step.name}: ${out.verdict}${out.verdict === "red" ? ` (${out.failing.slice(0, 3).join(", ") || step.name})` : out.verdict === "env" ? ` (${out.why})` : ""} (log ${x.log})`);
+  return out;
+};
+
+async function checkHead(root, dir, head, { pinned = false } = {}) {
   writeState(root, { lastRunAt: now(), running: { head, step: "checkout", at: now() } });
   checkout(dir, head);
   for (const step of mg.STEPS) {
@@ -230,94 +334,163 @@ async function checkHead(root, dir, head) {
       return;
     }
     const what = failing.length ? failing.slice(0, 3).join(", ") : step.name;
-    log(root, `${head.slice(0, 8)} ${step.name} RED (exit ${r.code}, ${what}); rechecking at the same head (log ${r.log})`);
-    const again = await runCli(root, dir, step.recheck(failing), `${head.slice(0, 8)}-recheck`);
-    const v2 = mg.classifyStep(step.name, again.code, again.text, step.name === "suite" ? mg.failingTests(again.text, testSources(dir)) : []);
-    if (v2.verdict === "env" || v2.verdict === "infra") {
-      log(root, `${head.slice(0, 8)} ${step.name} recheck: ${v2.verdict.toUpperCase()} (${v2.why}), not the commit; no revert, retried on a later tick`);
-      writeState(root, { running: null, lastResult: { head, verdict: v2.verdict, step: step.name, what: v2.why, at: now() } });
+    log(root, `${head.slice(0, 8)} ${step.name} RED (exit ${r.code}, ${what})`);
+    // Newest first: a newer compiled-ok head runs the failing checks before this old head is rechecked or bisected.
+    const reproduced = new Set();
+    const nf = await mg.newestFirst({
+      head,
+      set: failing,
+      newerThan: newerThanFn(root, dir, pinned),
+      probe: probeFn(root, dir, step),
+      run: (cur, set, guard, probeOnce) => redAt(root, dir, step, cur, cur === head ? r : null, set, guard, probeOnce, { pinned, reproduced }),
+    });
+    if (nf.kind === "env") {
+      log(root, `${head.slice(0, 8)} ${step.name}: newer head ${nf.sha.slice(0, 8)} gave no verdict (${nf.why}); nothing judged, retried on a later tick`);
+      writeState(root, { running: null, lastResult: { head, verdict: "env", step: step.name, what: nf.why, at: now() } });
       return;
     }
-    const verdict = mg.judgeRecheck(true, again.code !== 0);
-    if (verdict === "flake") {
-      try { appendFileSync(flakeLog(root), `${now()} ${head.slice(0, 8)} ${step.name}: ${what} failed once, passed on recheck (${r.log})\n`); } catch {}
-      log(root, `${head.slice(0, 8)} ${step.name}: flake (${what}), no revert`);
-      continue;
-    }
-    // #2812: a pre-move e2e red is blamed on a PR only when the plain e2e fails too. A pass-2 check for data the ref
-    // build's pass 1 cannot write fails the pre-move run alone; that PR gets a fix card and a comment, no revert.
-    let needsSkip = false;
-    if (step.name === "pre-move e2e") {
-      log(root, `${head.slice(0, 8)} pre-move e2e reproduced; running the plain e2e to tell a pre-move-only failure from a real one`);
-      const plain = await runCli(root, dir, mg.PLAIN_E2E, `${head.slice(0, 8)}-plain-e2e`);
-      const pv = mg.classifyStep("e2e", plain.code, plain.text);
-      if (pv.verdict === "env" || pv.verdict === "infra") {
-        log(root, `${head.slice(0, 8)} plain e2e: ${pv.verdict.toUpperCase()} (${pv.why}), not the commit; no revert, retried on a later tick`);
-        writeState(root, { running: null, lastResult: { head, verdict: pv.verdict, step: step.name, what: pv.why, at: now() } });
-        return;
-      }
-      needsSkip = mg.needsSkip(step.name, plain.code);
-      log(root, `${head.slice(0, 8)} plain e2e ${plain.code === 0 ? "passes: needs-skip, the pre-move failure is not a broken save" : "fails too: a real failure"} (log ${plain.log})`);
-    }
-    // Reproduced twice: find the merge that broke it.
-    const recheck = step.recheck(failing);
-    const list = mg.candidates(mergesSince(dir, state.lastGreen ?? state.startHead, head, state.startHead));
-    log(root, `${head.slice(0, 8)} ${step.name} reproduced (${what}); bisecting ${list.length} merge(s) since ${(state.lastGreen ?? state.startHead ?? "").slice(0, 8)}`);
-    writeState(root, { running: { head, step: `bisect ${step.name}`, at: now() } });
-    // The recorded red set (#2052): the failing tests and FAIL lines at this head. The suite bisect treats a commit as
-    // red only when it fails one of these tests; other steps (build, audit, e2e) have no test set and stay red/green.
-    const redLines = step.name === "suite" ? mg.failLines(r.text) : [];
-    if (step.name === "suite") log(root, `${head.slice(0, 8)} suite red set: ${failing.length ? failing.join(", ") : "(no test names parsed)"}${redLines.length ? ` | ${redLines.slice(0, 3).join(" | ")}` : ""}`);
-    let b;
-    if (step.name === "suite" && !failing.length) {
-      b = { culprit: null, stop: "no failing test name could be read from the suite output, so no merge can be matched to it" };
-    } else if (step.name === "suite") {
-      b = await mg.bisectBySet(list, failing, async (c) => {
-        checkout(dir, c.sha);
-        const x = await runCli(root, dir, recheck, `bisect-${c.sha.slice(0, 8)}`);
-        const failed = mg.failingTests(x.text, testSources(dir));
-        const xv = mg.classifyStep(step.name, x.code, x.text, failed);
-        if (xv.verdict === "env" || xv.verdict === "infra") throw new Error(`bisect ${c.sha.slice(0, 8)}: ${xv.verdict} (${xv.why}), not the commit; nothing is reverted`);
-        const hit = mg.setHits(failing, failed);
-        log(root, `  bisect ${c.sha.slice(0, 8)} ${hit.length ? `red (${hit.slice(0, 3).join(", ")})` : x.code === 0 ? "green" : `green for the set (exit ${x.code}, other failures: ${failed.slice(0, 3).join(", ") || "none parsed"})`} (${c.subject.slice(0, 60)})`);
-        return failed;
-      }, { head });
-    } else {
-      b = await mg.bisect(list, async (c) => {
-        checkout(dir, c.sha);
-        const x = await runCli(root, dir, recheck, `bisect-${c.sha.slice(0, 8)}`);
-        const xv = mg.classifyStep(step.name, x.code, x.text);
-        if (xv.verdict === "env" || xv.verdict === "infra") throw new Error(`bisect ${c.sha.slice(0, 8)}: ${xv.verdict} (${xv.why}), not the commit; nothing is reverted`);
-        log(root, `  bisect ${c.sha.slice(0, 8)} ${x.code === 0 ? "green" : "red"} (${c.subject.slice(0, 60)})`);
-        return x.code !== 0;
-      });
-    }
-    checkout(dir, head);
-    // Stale guard code judged this run (2026-11-18, #2884, #2899): no red mark, no revert; the restart rechecks the head.
-    const drift = codeDriftNow(dir);
-    if (drift.length) {
-      log(root, `${head.slice(0, 8)} ${step.name} red, not acted on: ${mg.staleRefusal(drift)}`);
-      writeState(root, { running: null });
+    if (nf.kind === "fixed") {
+      const by8 = nf.by.slice(0, 8);
+      log(root, `${head.slice(0, 8)} ${step.name} red (${what}) is fixed at the newer head ${by8}: no bisect, no revert; ${by8} gets its full check next`);
+      for (const sha of reproduced) mark(root, dir, sha, "red", { step: step.name, what, note: `fixed at ${by8}; not bisected` });
+      writeState(root, { running: null, lastRunAt: null, lastResult: { head, verdict: "superseded", step: step.name, what, by: nf.by, at: now() } });
       return;
     }
-    const earlier = b.culprit && !b.stop ? earlierRevertFor(dir, b.culprit, readState(root)) : null;
-    const refusal = b.stop ?? mg.revertRefusal(b.culprit, readState(root), { step: step.name, needsSkip }) ?? (earlier ? mg.earlierRefusal(mg.prOfMerge(b.culprit.subject), earlier) : null);
-    if (refusal) {
-      log(root, `${head.slice(0, 8)} ${step.name} red, no revert: ${refusal}`);
-      if (earlier && b.culprit) commentOnPr(root, dir, mg.prOfMerge(b.culprit.subject), `**Main guard:** ${what} fails on main after this PR merged, but ${mg.earlierRefusal(mg.prOfMerge(b.culprit.subject), earlier)}. Not reverted. Log on the guard machine: \`${r.log}\``, "explained");
-      if (mg.fixCardInstead(b.culprit, step.name, { needsSkip })) openFixCard(root, dir, b.culprit, step.name, what, r.log, { needsSkip });
-      mark(root, dir, head, "red", { step: step.name, what, note: b.stop ? refusal : "" });
-      writeState(root, { running: null, lastChecked: head, lastResult: { head, verdict: "red", step: step.name, what, at: now(), note: refusal, failing, failLines: redLines } });
-      return;
-    }
-    await revert(root, dir, b.culprit, what, r.log);
-    mark(root, dir, head, "red", { step: step.name, what });
-    writeState(root, { running: null, lastChecked: head, lastResult: { head, verdict: "red", step: step.name, what, at: now(), culprit: mg.prOfMerge(b.culprit.subject), failing, failLines: redLines } });
-    return;
+    if (nf.value === "done" || nf.head !== head) return;
+    // "flake": the same head passed on the rerun; go on with the next step.
   }
   mark(root, dir, head, "green");
   writeState(root, { running: null, lastChecked: head, lastGreen: head, lastResult: { head, verdict: "green", at: now() } });
   log(root, `${head.slice(0, 8)} green`);
+}
+
+// A red step at one head (cur), after newest-first found no newer head to try first: rerun it at the same head (a pass
+// is a flake), bisect the merges since the last green head, and revert or open a fix card. Returns "flake" or "done".
+// `r` is the first run at cur (a newer head's is the probe's); guard() throws Superseded when a still newer head appears.
+async function redAt(root, dir, step, cur, r, set, guard, probeOnce, { pinned, reproduced }) {
+  const state = readState(root);
+  const h8 = cur.slice(0, 8);
+  if (!r) r = await probeOnce(cur, set);
+  const failing = set;
+  const what = failing.length ? failing.slice(0, 3).join(", ") : step.name;
+  checkout(dir, cur);
+  writeState(root, { running: { head: cur, step: step.name, at: now() } });
+  log(root, `${h8} ${step.name} rechecking at the same head (${what}; log ${r.log})`);
+  const again = await runCli(root, dir, step.recheck(failing), `${h8}-recheck`, mg.RECHECK_ENV, true);
+  const v2 = mg.classifyStep(step.name, again.code, again.text, step.name === "suite" ? mg.failingTests(again.text, testSources(dir)) : []);
+  if (v2.verdict === "env" || v2.verdict === "infra") {
+    log(root, `${h8} ${step.name} recheck: ${v2.verdict.toUpperCase()} (${v2.why}), not the commit; no revert, retried on a later tick`);
+    writeState(root, { running: null, lastResult: { head: cur, verdict: v2.verdict, step: step.name, what: v2.why, at: now() } });
+    return "done";
+  }
+  const verdict = mg.judgeRecheck(true, again.code !== 0);
+  if (verdict === "flake") {
+    try { appendFileSync(flakeLog(root), `${now()} ${h8} ${step.name}: ${what} failed once, passed on recheck (${r.log})\n`); } catch {}
+    log(root, `${h8} ${step.name}: flake (${what}), no revert`);
+    return "flake";
+  }
+  reproduced.add(cur);
+  await guard(); // a newer head may have arrived during the recheck
+  // #2812: a pre-move e2e red is blamed on a PR only when the plain e2e fails too. A pass-2 check for data the ref
+  // build's pass 1 cannot write fails the pre-move run alone; that PR gets a fix card and a comment, no revert.
+  let needsSkip = false;
+  if (step.name === "pre-move e2e") {
+    log(root, `${h8} pre-move e2e reproduced; running the plain e2e to tell a pre-move-only failure from a real one`);
+    const plain = await runCli(root, dir, mg.PLAIN_E2E, `${h8}-plain-e2e`, mg.RECHECK_ENV, true);
+    const pv = mg.classifyStep("e2e", plain.code, plain.text);
+    if (pv.verdict === "env" || pv.verdict === "infra") {
+      log(root, `${h8} plain e2e: ${pv.verdict.toUpperCase()} (${pv.why}), not the commit; no revert, retried on a later tick`);
+      writeState(root, { running: null, lastResult: { head: cur, verdict: pv.verdict, step: step.name, what: pv.why, at: now() } });
+      return "done";
+    }
+    needsSkip = mg.needsSkip(step.name, plain.code);
+    log(root, `${h8} plain e2e ${plain.code === 0 ? "passes: needs-skip, the pre-move failure is not a broken save" : "fails too: a real failure"} (log ${plain.log})`);
+  }
+  // Reproduced twice: find the merge that broke it.
+  const rerun = step.recheck(failing);
+  // A test-only merge right after another is that merge's test fix: they are one unit, probed at the fix (mg.groupFollowUps).
+  const merges = mg.candidates(mergesSince(dir, state.lastGreen ?? state.startHead, cur, state.startHead));
+  const list = mg.groupFollowUps(merges, (c) => mg.isTestOnly(mergeFiles(dir, c.sha)));
+  const range = new Set(merges.map((c) => c.sha));
+  const grouped = list.filter((u) => u.followers.length).map((u) => `#${mg.prOfMerge(u.subject)}+${u.followers.map((f) => `#${mg.prOfMerge(f.subject)}`).join("+")}`);
+  log(root, `${h8} ${step.name} reproduced (${what}); bisecting ${list.length} merge(s) since ${(state.lastGreen ?? state.startHead ?? "").slice(0, 8)}${grouped.length ? `; test-only follow-ups probed with the merge they follow: ${grouped.join(", ")}` : ""}`);
+  const texts = [r.text, again.text];
+  writeState(root, { running: { head: cur, step: `bisect ${step.name}`, at: now() } });
+  // The recorded red set (#2052): the failing tests and FAIL lines at this head. The suite bisect treats a commit as
+  // red only when it fails one of these tests; other steps (build, audit, e2e) have no test set and stay red/green.
+  const redLines = step.name === "suite" ? mg.failLines(r.text) : [];
+  if (step.name === "suite") log(root, `${h8} suite red set: ${failing.length ? failing.join(", ") : "(no test names parsed)"}${redLines.length ? ` | ${redLines.slice(0, 3).join(" | ")}` : ""}`);
+  let b;
+  if (step.name === "suite" && !failing.length) {
+    b = { culprit: null, stop: "no failing test name could be read from the suite output, so no merge can be matched to it" };
+  } else if (step.name === "suite") {
+    b = await mg.bisectBySet(list, failing, async (c) => {
+      await guard();
+      checkout(dir, c.probeSha ?? c.sha);
+      const x = await runCli(root, dir, rerun, `bisect-${c.sha.slice(0, 8)}`, mg.RECHECK_ENV, true);
+      const failed = mg.failingTests(x.text, testSources(dir));
+      const xv = mg.classifyStep(step.name, x.code, x.text, failed);
+      if (xv.verdict === "env" || xv.verdict === "infra") throw new Error(`bisect ${c.sha.slice(0, 8)}: ${xv.verdict} (${xv.why}), not the commit; nothing is reverted`);
+      const hit = mg.setHits(failing, failed);
+      log(root, `  bisect ${c.sha.slice(0, 8)} ${hit.length ? `red (${hit.slice(0, 3).join(", ")})` : x.code === 0 ? "green" : `green for the set (exit ${x.code}, other failures: ${failed.slice(0, 3).join(", ") || "none parsed"})`} (${c.subject.slice(0, 60)})`);
+      return failed;
+    }, { head: cur });
+  } else {
+    b = await mg.bisect(list, async (c) => {
+      await guard();
+      checkout(dir, c.probeSha ?? c.sha);
+      const x = await runCli(root, dir, rerun, `bisect-${c.sha.slice(0, 8)}`, mg.RECHECK_ENV, true);
+      const xv = mg.classifyStep(step.name, x.code, x.text);
+      if (xv.verdict === "env" || xv.verdict === "infra") throw new Error(`bisect ${c.sha.slice(0, 8)}: ${xv.verdict} (${xv.why}), not the commit; nothing is reverted`);
+      log(root, `  bisect ${c.sha.slice(0, 8)} ${x.code === 0 ? "green" : "red"} (${c.subject.slice(0, 60)})`);
+      texts.push(x.text);
+      return x.code !== 0;
+    });
+    // Several merges red and no compiler output anywhere: the machine, not a merge (mg.infraRun). Nothing is reverted.
+    const why = mg.infraRun({ step: step.name, n: list.length, tested: b.tested, texts });
+    if (why) {
+      checkout(dir, cur);
+      log(root, `${h8} ${step.name} red, INFRA, no revert: ${why} (log ${r.log})`);
+      if (readState(root).infraAlertHead !== cur) await staffLine(root, `main guard: ${step.name} is red at ${h8} but looks like infra, nothing reverted: ${why}`);
+      writeState(root, { running: null, infraAlertHead: cur, lastResult: { head: cur, verdict: "infra", step: step.name, what: why, at: now() } });
+      return "done";
+    }
+  }
+  checkout(dir, cur);
+  // Stale guard code judged this run (2026-11-18, #2884, #2899): no red mark, no revert; the restart rechecks the head.
+  const drift = codeDriftNow(dir);
+  if (drift.length) {
+    log(root, `${h8} ${step.name} red, not acted on: ${mg.staleRefusal(drift)}`);
+    writeState(root, { running: null });
+    return "done";
+  }
+  // The size of the culprit (mg.isLargePr): a feature-sized merge gets a fix card, not a revert.
+  if (b.culprit && !b.stop) b.culprit.files = mg.countFiles(mergeFiles(dir, b.culprit.sha));
+  const earlier = b.culprit && !b.stop ? earlierRevertFor(dir, b.culprit, readState(root), range) : null;
+  const refusal = b.stop ?? mg.revertRefusal(b.culprit, readState(root), { step: step.name, needsSkip }) ?? (earlier ? mg.earlierRefusal(mg.prOfMerge(b.culprit.subject), earlier) : null);
+  if (refusal) {
+    log(root, `${h8} ${step.name} red, no revert: ${refusal}`);
+    const pr = b.culprit ? mg.prOfMerge(b.culprit.subject) : null;
+    if (earlier && b.culprit) commentOnPr(root, dir, pr, `**Main guard:** ${what} fails on main after this PR merged, but ${mg.earlierRefusal(pr, earlier)}. Not reverted. Log on the guard machine: \`${r.log}\``, "explained");
+    else if (!b.stop && b.culprit && mg.isLargePr(b.culprit)) commentOnPr(root, dir, pr, `**Main guard:** ${what} fails on main after this PR merged, and the bisect points here. The PR changes ${b.culprit.files} files, so the guard opens a fix card instead of a revert (it reverts a merge this large only for a compile break). Fix forward on a branch. Log on the guard machine: \`${r.log}\``, "large");
+    if (mg.fixCardInstead(b.culprit, step.name, { needsSkip })) openFixCard(root, dir, b.culprit, step.name, what, r.log, { needsSkip });
+    mark(root, dir, cur, "red", { step: step.name, what, note: b.stop ? refusal : "" });
+    writeState(root, { running: null, lastChecked: cur, lastResult: { head: cur, verdict: "red", step: step.name, what, at: now(), note: refusal, failing, failLines: redLines } });
+    return "done";
+  }
+  // A newer head that already passes the failing checks means the fix is on main: no revert.
+  const fixedBy = await mg.newerFixes({ head: cur, set: failing, newerThan: newerThanFn(root, dir, pinned), probe: probeOnce });
+  if (fixedBy) {
+    const note = `a newer head ${fixedBy.slice(0, 8)} already passes the failing checks; culprit #${mg.prOfMerge(b.culprit.subject)} is not reverted`;
+    log(root, `${h8} ${step.name} red, no revert: ${note}`);
+    mark(root, dir, cur, "red", { step: step.name, what, note });
+    writeState(root, { running: null, lastRunAt: null, lastChecked: cur, lastResult: { head: cur, verdict: "red", step: step.name, what, at: now(), note, failing, failLines: redLines } });
+    return "done";
+  }
+  await revert(root, dir, b.culprit, what, r.log);
+  mark(root, dir, cur, "red", { step: step.name, what });
+  writeState(root, { running: null, lastChecked: cur, lastResult: { head: cur, verdict: "red", step: step.name, what, at: now(), culprit: mg.prOfMerge(b.culprit.subject), failing, failLines: redLines } });
+  return "done";
 }
 
 // Stage 0: validate --all on a new head (#2889), in the compile worktree, before the compile. It never marks the head red
@@ -330,8 +503,12 @@ async function validateHead(root, vdir, head) {
     const state = readState(root);
     const run = async (sha, only) => {
       checkout(vdir, sha);
-      const x = await runCli(root, vdir, mg.VALIDATE, `${sha.slice(0, 8)}-validate${only ? "-probe" : ""}`, only ? { [mg.VALIDATE_ONLY_ENV]: only.join(",") } : {});
+      const x = await runCli(root, vdir, mg.VALIDATE, `${sha.slice(0, 8)}-validate${only ? "-probe" : ""}`, only ? { [mg.VALIDATE_ONLY_ENV]: only.join(",") } : {}, false, mg.VALIDATE_BUDGET_MS);
       lastLog = x.log;
+      if (x.timedOut) {
+        log(root, `  validate ${sha.slice(0, 8)} TIMED OUT after ${mg.VALIDATE_BUDGET_MS / 60000} min with ${x.text.trim() ? "partial" : "no"} output; killed, no verdict (${x.log})`);
+        return { verdict: "env", failed: [], why: "validate timed out", text: x.text, log: x.log };
+      }
       const failed = mg.failingChecks(x.text);
       const v = mg.classifyStep("validate", x.code, x.text, failed);
       if (only) log(root, `  validate ${sha.slice(0, 8)} ${x.code === 0 ? "green" : v.verdict === "red" ? `red (${failed.slice(0, 3).join(", ") || "no check named"})` : v.verdict.toUpperCase()} for ${only.slice(0, 3).join(", ")}`);
@@ -566,7 +743,12 @@ export async function runWorker(root) {
   log(root, `worker pid ${process.pid} starts`);
   const dir = ensureRunWorktree(root);
   const cdir = ensureRunWorktree(root, COMPILE_SLUG);
+  // Stage 0's worktree; without it validate shares the compile worktree and runs inline again (bounded by its budget).
+  let vdir = cdir;
+  try { vdir = ensureRunWorktree(root, VALIDATE_SLUG); } catch (e) { log(root, `validate worktree unavailable (${e?.message ?? e}); stage 0 runs inline in the compile worktree`); }
   let stage2 = null;
+  let stage0 = null;
+  let stallSaidAt = 0;
   git(dir, ["fetch", "origin", "--prune"]);
   const head0 = git(dir, ["rev-parse", "origin/main"]).stdout.trim();
   const st = readState(root);
@@ -580,33 +762,75 @@ export async function runWorker(root) {
   if (lease === undefined) log(root, "lease: gh could not read it; starting on the local lock only");
   else if (!ld.ok) { log(root, `lease refused: ${ld.why}; worker exits`); try { unlinkSync(lockPath(root)); } catch {} return 1; }
   log(root, `lease: ${lease === undefined ? "unreadable" : ld.why}`);
-  pin.writeLease(dir, "held", HOST, process.pid);
-  writeState(root, { running: null, pid: process.pid });
+  const first = pin.writeLeaseChecked(dir, "held", HOST, process.pid);
+  if (!first.ok) log(root, `lease write FAILED at start: ${first.why}`);
+  writeState(root, { running: null, pid: process.pid, beatAt: now(), activityAt: now(), leaseErr: first.ok ? null : first.why });
   // The lease is renewed on its own timer: the loop below awaits a compile for many minutes, and a lease renewed only
   // between ticks went 16 min stale under a live worker (#2754), which the watchdog and `lead` read as a dead guard.
   let leaseLost = null;
   let restart = false;
   let staleSaidAt = 0;
   writeState(root, { code: LOADED_CODE, codeFrom: dirname(dirname(SELF)) });
+  // A renewal that fails is logged, never swallowed (2026-11-22: GitHub refused every one from 2026-11-20 on, 422 "maximum
+  // number of statuses", and nothing said so). The watchdog renews a stale lease for a worker that still progresses.
+  let leaseFails = 0;
   const beat = setInterval(() => {
     try {
       const cur = pin.readLease(dir);
       if (cur && cur.state === "held" && !pin.sameLeaseHost(cur.host, HOST)) { leaseLost = cur.host; return; }
-      pin.writeLease(dir, "held", HOST, process.pid);
+      const w = pin.writeLeaseChecked(dir, "held", HOST, process.pid);
+      if (w.ok) {
+        if (leaseFails) log(root, `lease renewal ok again after ${leaseFails} failure(s) (${w.ctx})`);
+        leaseFails = 0;
+        if (readState(root).leaseErr) writeState(root, { leaseErr: null });
+      } else {
+        leaseFails++;
+        if (leaseFails === 1 || leaseFails % 6 === 0) log(root, `lease renewal FAILED (${leaseFails} in a row): ${w.why}; the watchdog renews it while this worker progresses`);
+        writeState(root, { leaseErr: w.why });
+      }
     } catch (e) { log(root, `lease renewal failed: ${e?.message ?? e}`); }
   }, 5 * 60 * 1000);
   beat.unref?.();
+  // The local heartbeat (mg.workerProgress): the event loop runs (beatAt) and the step it waits on writes (activityAt).
+  const pulse = setInterval(() => { try { writeState(root, { beatAt: now(), activityAt: activityNow() }); } catch {} }, 60 * 1000);
+  pulse.unref?.();
   for (;;) {
     if (leaseLost) { log(root, `lease taken by ${leaseLost}; worker exits`); break; }
     if (off()) { log(root, "LF_MAIN_GUARD=0: worker exits"); break; }
     if (readState(root).stop) { writeState(root, { stop: false }); log(root, "stop requested: worker exits"); break; }
     try {
-      git(dir, ["fetch", "origin", "--prune"]);
+      writeState(root, { tickAt: now() });
+      // A fetch that fails leaves origin/main a stale ref and every head looks checked: record it (stallCheck reads it).
+      const f = git(dir, ["fetch", "origin", "--prune"], { timeout: FETCH_TIMEOUT_MS });
+      if (f.status === 0) { if (readState(root).fetchErr) { log(root, "fetch ok again"); } writeState(root, { fetchOkAt: now(), fetchErr: null }); }
+      else {
+        const why = (f.error ? f.error.message : (f.stderr || "").trim().split(/\r?\n/).pop()) || `exit ${f.status}`;
+        if (!readState(root).fetchErr) log(root, `fetch FAILED: ${why}`);
+        writeState(root, { fetchErr: why });
+      }
       const head = git(dir, ["rev-parse", "origin/main"]).stdout.trim();
+      { const p = mg.noteHead(readState(root), head, Date.now()); if (p) writeState(root, p); }
+      // The stall watchdog: main unchecked too long with no compile started. Loud, then a re-fetch and the batching
+      // clocks dropped so stage 0 and 1 start now; past twice the window (and no stage 2 running) the loop restarts.
+      {
+        const sms = mg.stallMsFrom();
+        const sc = mg.stallCheck(readState(root), head, { now: Date.now(), stallMs: sms });
+        const act = mg.stallAction(sc, { now: Date.now(), stallMs: sms, stage2: !!stage2 || !!stage0, lastRestartAt: readState(root).stallRestartAt });
+        if (act !== "none" && Date.now() - stallSaidAt > 15 * 60 * 1000) {
+          stallSaidAt = Date.now();
+          log(root, `STALL: ${sc.why}; ${act === "restart" ? "restarting the worker loop" : "re-fetching and starting stage 0 and 1 now"}`);
+          await staffLine(root, `main guard STALL: ${sc.why}; ${act === "restart" ? "restarting its loop" : "kicked"}`);
+        }
+        if (act === "restart") { writeState(root, { stallRestartAt: now() }); restart = true; break; }
+        if (act === "kick") {
+          git(dir, ["fetch", "origin", "--prune"], { timeout: FETCH_TIMEOUT_MS });
+          writeState(root, { lastCompileAt: null, ...(stage0 ? {} : { lastValidateAt: null }) });
+        }
+      }
       // Stale code judges nothing: wait for a running stage 2 (it cannot revert), then restart on origin/main's code.
       const drift = codeDriftNow(dir);
       if (drift.length) {
-        const act = mg.staleAction({ drift, busy: !!stage2, checkoutFresh: !stage2 && freshenMainCheckout(root) });
+        const act = mg.staleAction({ drift, busy: !!stage2 || !!stage0, checkoutFresh: !stage2 && !stage0 && freshenMainCheckout(root) });
         if (act === "restart") { log(root, `guard code changed on origin/main (${drift.join(", ")}); restarting on ${head.slice(0, 8)}`); restart = true; break; }
         if (act === "stuck" && Date.now() - staleSaidAt > 30 * 60 * 1000) {
           staleSaidAt = Date.now();
@@ -627,13 +851,16 @@ export async function runWorker(root) {
         log(root, `  compile ${req.slice(0, 8)}: ${v} (exit ${x.code}, ${x.log})`);
         if (v === "ok") {
           mark(root, cdir, req, "compiled-ok");
-          stage2 = checkHead(root, dir, req).catch((e) => { log(root, `stage 2 failed: ${e?.message ?? e}`); writeState(root, { running: null }); }).finally(() => { stage2 = null; });
+          stage2 = checkHead(root, dir, req, { pinned: true }).catch((e) => { log(root, `stage 2 failed: ${e?.message ?? e}`); writeState(root, { running: null }); }).finally(() => { stage2 = null; });
         } else if (v === "fail") mark(root, cdir, req, "red", { step: "compile" });
         else { log(root, `${req.slice(0, 8)}: no compile verdict; request kept`); writeState(root, { request: req }); }
       }
       // Stage 0: validate the newest head (cheap, no Workbench); a failure here is flagged, it does not hold the compile.
-      if (mg.shouldValidate(readState(root), head, Date.now()).run) {
-        try { await validateHead(root, cdir, head); } catch (e) { log(root, `validate stage failed: ${e?.message ?? e}`); writeState(root, { validating: null }); }
+      // It runs in the background in its own worktree: awaited here, one silent validate held every later head (2026-11-26).
+      if (!stage0 && mg.shouldValidate(readState(root), head, Date.now()).run) {
+        const v0 = validateHead(root, vdir, head).catch((e) => { log(root, `validate stage failed: ${e?.message ?? e}`); writeState(root, { validating: null }); });
+        if (vdir === cdir) await v0;
+        else stage0 = v0.finally(() => { stage0 = null; });
       }
       // Stage 1 next: compile the newest head.
       const c = mg.shouldCompile(readState(root), head, Date.now());
@@ -652,6 +879,7 @@ export async function runWorker(root) {
     await new Promise((r) => setTimeout(r, TICK_MS));
   }
   clearInterval(beat);
+  clearInterval(pulse);
   try { unlinkSync(lockPath(root)); } catch {}
   if (restart) {
     // The lease stays held (same host), so the new worker takes it over as ours with no gap another machine could use.
@@ -675,7 +903,16 @@ export async function watch(root, dryRun = false) {
   wt.git(mr, ["fetch", "origin", "--prune"]);
   const lease = pin.readLease(mr);
   const alive = workerAlive(root);
-  const d = mg.watchDecision({ off: off(), alive, lease, host: HOST, restarts: w.restarts ?? [] });
+  const st = readState(root);
+  let d = mg.watchDecision({ off: off(), alive, lease, host: HOST, restarts: w.restarts ?? [], local: { beatAt: st.beatAt, activityAt: st.activityAt } });
+  // A live worker whose loop stopped ticking while main sits unchecked: its own stall kick cannot run, so stop and start it.
+  if (d.action === "none" && alive) {
+    const head = wt.git(mr, ["rev-parse", "origin/main"]).stdout.trim();
+    const headAt = wt.git(mr, ["log", "-1", "--format=%cI", head]).stdout.trim() || null;
+    const sr = mg.stallRestart({ alive, state: st, stall: mg.stallCheck(st, head, { headAt, stallMs: mg.stallMsFrom() }) });
+    const recent = (w.restarts ?? []).filter((t) => Date.now() - Date.parse(t) < mg.RESTART_WINDOW_MS).length;
+    if (sr) d = recent >= mg.RESTART_CAP ? { action: "alert", why: `${sr.why}; ${recent} restarts in the last hour, not restarting` } : sr;
+  }
   console.log(`main-guard watch: ${d.action}: ${d.why}`);
   if (dryRun || d.action === "none") return 0;
   log(root, `watch: ${d.action}: ${d.why}`);
@@ -685,8 +922,15 @@ export async function watch(root, dryRun = false) {
     await staffLine(root, text);
   };
   if (d.action === "alert") { await say(`main guard watchdog: ${d.why}`); save(); return 1; }
+  if (d.action === "renew") {
+    const rw = pin.writeLeaseChecked(mr, "held", HOST, alive);
+    log(root, `watch: renew: ${rw.ok ? `lease renewed on ${rw.ctx} for pid ${alive}` : `FAILED: ${rw.why}`}`);
+    if (!rw.ok) { await say(`main guard watchdog: worker pid ${alive} is progressing but its lease cannot be written: ${rw.why}`); save(); return 1; }
+    return 0;
+  }
   w.restarts = [...(w.restarts ?? []), now()].slice(-10);
   save();
+  if (d.action === "restart-stalled") await main(["stop"], { root });
   const code = await main(["start"], { root });
   const up = workerAlive(root);
   log(root, `watch: restart ${up ? `ok (pid ${up})` : "FAILED"}`);
@@ -739,7 +983,7 @@ export async function main(args, { root }) {
   }
   if (sub === "check") {
     const want = args[1];
-    if (!want) { console.log("usage: tools\cli main-guard check <sha>   compile, then the full check, on exactly that main commit"); return 1; }
+    if (!want) { console.log("usage: tools\\cli main-guard check <sha>   compile, then the full check, on exactly that main commit"); return 1; }
     wt.git(mainRoot(root), ["fetch", "origin", "--prune"]);
     const sha = wt.git(mainRoot(root), ["rev-parse", `${want}^{commit}`]).stdout.trim();
     if (!sha || wt.git(mainRoot(root), ["merge-base", "--is-ancestor", sha, "origin/main"]).status !== 0) { console.log(`FAIL  ${want} is not a commit on origin/main`); return 1; }
@@ -761,7 +1005,12 @@ export async function main(args, { root }) {
   }
   if (sub === "status" || !sub) {
     const alive = workerAlive(root);
-    if (alive) console.log(mg.statusLine(readState(root), { alive, off: off() }));
+    if (alive) {
+      console.log(mg.statusLine(readState(root), { alive, off: off() }));
+      const ws = readState(root);
+      const p = mg.workerProgress({ beatAt: ws.beatAt, activityAt: ws.activityAt });
+      console.log(`  worker: ${p.state} (${p.why})${ws.leaseErr ? `; its lease writes fail: ${ws.leaseErr}` : ""}`);
+    }
     // From GitHub, so every machine sees the same guard: who holds the lease, main's head, the newest checked commit.
     const mr = mainRoot(root);
     wt.git(mr, ["fetch", "origin", "--prune"]);
@@ -778,6 +1027,12 @@ export async function main(args, { root }) {
       console.log(`  code: ${dr.length ? `STALE (${dr.join(", ")} differ from origin/main; the worker restarts itself when idle, or reverts nothing)` : "origin/main's"}`);
     }
     console.log(`  main ${head.slice(0, 8)}: ${hs ?? "unchecked"}; newest compiled-ok or better: ${ck ? `${ck.sha.slice(0, 8)} (${ck.status}, ${ck.behind} behind)` : "none"}`);
+    // The stall watchdog's view (2026-11-26: "watching", heartbeat fresh, main 4 merges unchecked for 40 min).
+    if (alive && !hs) {
+      const headAt = wt.git(mr, ["log", "-1", "--format=%cI", head]).stdout.trim() || null;
+      const sc = mg.stallCheck(readState(root), head, { headAt, stallMs: mg.stallMsFrom() });
+      if (sc.stalled) console.log(`  STALLED: ${sc.why}; the worker kicks itself and the watchdog restarts a wedged loop (by hand: main-guard stop, then start)`);
+    }
     console.log(`  log ${logPath(root)}; flakes ${flakeLog(root)}`);
     return 0;
   }

@@ -1,0 +1,415 @@
+{
+    "schema":  1,
+    "kit":  "stillbarn",
+    "system":  "chains",
+    "source":  {
+                   "file":  "tools/town/kits/sources/stillbarn.layer",
+                   "group":  "*",
+                   "origin":  "0,0,0",
+                   "frame":  "origin-entity"
+               },
+    "scope":  "room",
+    "anchoring":  {
+                      "floorY":  0,
+                      "floors":  [
+                                     {
+                                         "id":  "f0",
+                                         "y":  0
+                                     }
+                                 ],
+                      "footprint":  {
+                                        "source":  "rows",
+                                        "min":  [
+                                                    -6.4,
+                                                    -4.4
+                                                ],
+                                        "max":  [
+                                                    6.4,
+                                                    3.8
+                                                ]
+                                    },
+                      "front":  null,
+                      "counters":  [
+                                       {
+                                           "id":  "source-still-barn-still",
+                                           "wall":  "-z",
+                                           "edgeGap":  0.8
+                                       }
+                                   ],
+                      "adapt":  "A lone barn with a big open floor: the back wall (-z) carries the mash barrels, the still and the packing bench in a row, the laundering bench stands against the right wall, hay and crates fill the corners and two lamps light the bays. Rows are rigid: shift, never stretch."
+                  },
+    "rows":  [
+                 {
+                     "id":  "source-still-barn-mash-1",
+                     "name":  "Source_StillBarn_Mash_1",
+                     "prefab":  "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et",
+                     "role":  "interactable",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    -5.2,
+                                    0,
+                                    -4
+                                ],
+                     "yaw":  0,
+                     "config":  [
+                                    {
+                                        "component":  "LF_ChainStationComponent",
+                                        "set":  {
+                                                    "m_sStationKey":  "\"StillBarn_Mash_1\"",
+                                                    "m_sSiteId":  "\"stillbarn_site\"",
+                                                    "m_sChainId":  "\"moonshine\"",
+                                                    "m_sStepId":  "\"mash\""
+                                                },
+                                        "blocks":  [
+
+                                                   ]
+                                    }
+                                ],
+                     "wall":  "-z",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-mash-2",
+                     "name":  "Source_StillBarn_Mash_2",
+                     "prefab":  "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et",
+                     "role":  "interactable",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    -3.9,
+                                    0,
+                                    -4.2
+                                ],
+                     "yaw":  40,
+                     "config":  [
+                                    {
+                                        "component":  "LF_ChainStationComponent",
+                                        "set":  {
+                                                    "m_sStationKey":  "\"StillBarn_Mash_2\"",
+                                                    "m_sSiteId":  "\"stillbarn_site\"",
+                                                    "m_sChainId":  "\"moonshine\"",
+                                                    "m_sStepId":  "\"mash\""
+                                                },
+                                        "blocks":  [
+
+                                                   ]
+                                    }
+                                ],
+                     "wall":  "-z",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-mash-3",
+                     "name":  "Source_StillBarn_Mash_3",
+                     "prefab":  "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et",
+                     "role":  "interactable",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    -2.6,
+                                    0,
+                                    -4
+                                ],
+                     "yaw":  80,
+                     "config":  [
+                                    {
+                                        "component":  "LF_ChainStationComponent",
+                                        "set":  {
+                                                    "m_sStationKey":  "\"StillBarn_Mash_3\"",
+                                                    "m_sSiteId":  "\"stillbarn_site\"",
+                                                    "m_sChainId":  "\"moonshine\"",
+                                                    "m_sStepId":  "\"mash\""
+                                                },
+                                        "blocks":  [
+
+                                                   ]
+                                    }
+                                ],
+                     "wall":  "-z",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-still",
+                     "name":  "Source_StillBarn_Still",
+                     "prefab":  "{4C1A9E07B35D8210}Prefabs/Chains/LF_ChainStill.et",
+                     "role":  "interactable",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    0,
+                                    0,
+                                    -3.6
+                                ],
+                     "yaw":  0,
+                     "config":  [
+                                    {
+                                        "component":  "LF_ChainStationComponent",
+                                        "set":  {
+                                                    "m_sStationKey":  "\"StillBarn_Still\"",
+                                                    "m_sSiteId":  "\"stillbarn_site\""
+                                                },
+                                        "blocks":  [
+
+                                                   ]
+                                    }
+                                ],
+                     "wall":  "-z",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-aging",
+                     "name":  "Source_StillBarn_Aging",
+                     "prefab":  "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et",
+                     "role":  "interactable",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    -1.5,
+                                    0,
+                                    -4
+                                ],
+                     "yaw":  0,
+                     "config":  [
+                                    {
+                                        "component":  "LF_ChainStationComponent",
+                                        "set":  {
+                                                    "m_sStationKey":  "\"StillBarn_Aging\"",
+                                                    "m_sSiteId":  "\"stillbarn_site\"",
+                                                    "m_sChainId":  "\"moonshine_aged\"",
+                                                    "m_sStepId":  "\"age\""
+                                                },
+                                        "blocks":  [
+
+                                                   ]
+                                    }
+                                ],
+                     "wall":  "-z",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-pack",
+                     "name":  "Source_StillBarn_Pack",
+                     "prefab":  "{4C1A9E07B35D8200}Prefabs/Chains/LF_ChainBarrel.et",
+                     "role":  "interactable",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    3,
+                                    0,
+                                    -4
+                                ],
+                     "yaw":  0,
+                     "config":  [
+                                    {
+                                        "component":  "LF_ChainStationComponent",
+                                        "set":  {
+                                                    "m_sStationKey":  "\"StillBarn_Pack\"",
+                                                    "m_sSiteId":  "\"stillbarn_site\"",
+                                                    "m_sChainId":  "\"moonshine\"",
+                                                    "m_sStepId":  "\"pack\""
+                                                },
+                                        "blocks":  [
+
+                                                   ]
+                                    }
+                                ],
+                     "wall":  "-z",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-launder",
+                     "name":  "Source_StillBarn_Launder",
+                     "prefab":  "{978FC469D81E785A}Prefabs/Props/Laundering/LF_LaunderStation.et",
+                     "role":  "interactable",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    6,
+                                    0,
+                                    0.5
+                                ],
+                     "yaw":  -90,
+                     "config":  [
+                                    {
+                                        "component":  "LF_LaunderStationComponent",
+                                        "set":  {
+                                                    "m_sSiteId":  "\"stillbarn_launder\""
+                                                },
+                                        "blocks":  [
+
+                                                   ]
+                                    }
+                                ],
+                     "wall":  "+x",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-crate-1",
+                     "name":  "Source_StillBarn_Crate_1",
+                     "prefab":  "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+                     "role":  "dressing",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    6,
+                                    0,
+                                    -4.2
+                                ],
+                     "yaw":  10,
+                     "wall":  "-z",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-crate-2",
+                     "name":  "Source_StillBarn_Crate_2",
+                     "prefab":  "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et",
+                     "role":  "dressing",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    4.6,
+                                    0,
+                                    -4.4
+                                ],
+                     "yaw":  -15,
+                     "wall":  "-z",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-hay-1",
+                     "name":  "Source_StillBarn_Hay_1",
+                     "prefab":  "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et",
+                     "role":  "dressing",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    -6,
+                                    0,
+                                    3.4
+                                ],
+                     "yaw":  90,
+                     "wall":  "+z",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-hay-2",
+                     "name":  "Source_StillBarn_Hay_2",
+                     "prefab":  "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et",
+                     "role":  "dressing",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    -6,
+                                    0,
+                                    1.6
+                                ],
+                     "yaw":  85,
+                     "wall":  "-x",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-sacks",
+                     "name":  "Source_StillBarn_Sacks",
+                     "prefab":  "{662766254306EE2D}PrefabLibrary/DefaultLibrary/Props/Agricultural/SackUniversal_01_Pile.et",
+                     "role":  "dressing",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    6,
+                                    0,
+                                    3.8
+                                ],
+                     "yaw":  0,
+                     "wall":  "+z",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-lamp-w",
+                     "name":  "Source_StillBarn_Lamp_W",
+                     "prefab":  "{FA81E4DDBA1189AF}Prefabs/Props/Furniture/LampInterior_01.et",
+                     "role":  "light",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    -6.4,
+                                    0,
+                                    -1
+                                ],
+                     "yaw":  0,
+                     "wall":  "-x",
+                     "floor":  "f0"
+                 },
+                 {
+                     "id":  "source-still-barn-lamp-e",
+                     "name":  "Source_StillBarn_Lamp_E",
+                     "prefab":  "{FA81E4DDBA1189AF}Prefabs/Props/Furniture/LampInterior_01.et",
+                     "role":  "light",
+                     "verb":  "against wall",
+                     "offset":  [
+                                    6.4,
+                                    0,
+                                    -2
+                                ],
+                     "yaw":  0,
+                     "wall":  "+x",
+                     "floor":  "f0"
+                 },
+        {"id":"source-still-barn-hideout-door","name":"Source_StillBarn_HideoutDoor","prefab":"{99D61E9EDBDF3CC8}Prefabs/Structures/BuildingParts/Doors/EL_Door_Base.et","role":"interactable","verb":"against wall","offset":[1.3,0,-5],"yaw":0,"config":[{"component":"LF_LockComponent","guid":"5AC29970429B33BB","set":{"m_bDebugLocked":"1"},"blocks":[]},{"component":"LF_HideoutDoorComponent","guid":"205C142A05C4A6B3","set":{"m_sHideoutId":"\"still_barn\"","m_bOrganizationHideout":"1","m_ePerk":"1"},"blocks":[]}],"wall":"-z","floor":"f0"},
+        {"id":"source-still-barn-hideout-press","name":"Source_StillBarn_HideoutPress","prefab":"{86E0A6D3358E7CA6}Prefabs/Hideouts/StillBarnPress.et","role":"interactable","verb":"against wall","offset":[3.6,0,3.8],"yaw":180,"config":[{"component":"LF_HideoutMachineComponent","guid":"9EDE2C2CAFE4404F","set":{"m_sHideoutId":"\"still_barn\"","m_eRequiredPerk":"1"},"blocks":[]}],"wall":"+z","floor":"f0"},
+        {"id":"source-still-barn-hideout-stash","name":"Source_StillBarn_HideoutStash","prefab":"{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et","role":"interactable","verb":"against wall","offset":[-3.2,0,3.8],"yaw":180,"wall":"+z","floor":"f0","config":[{"component":"LF_HideoutStashStorageManagerComponent","guid":"E7B14A09000C5EB1","set":{"m_sHideoutId":"\"still_barn\""},"blocks":[]}]},
+        {"id":"source-still-barn-hideout-board","name":"Source_StillBarn_HideoutBoard","prefab":"{6E0624F154D539E3}Prefabs/Hideouts/StillBarnLeaseBoard.et","role":"board","verb":"against wall","offset":[-4.6,0,3.8],"yaw":180,"wall":"+z","floor":"f0"},
+        {"id":"barn-fill-w","name":"Barn_Fill_W","prefab":"{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et","role":"light","verb":"on floor","offset":[-5.9,1.5,-1],"yaw":0,"free":true,"wall":"free","floor":"f0"},
+        {"id":"barn-fill-e","name":"Barn_Fill_E","prefab":"{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et","role":"light","verb":"on floor","offset":[5.9,1.5,-2],"yaw":0,"free":true,"wall":"free","floor":"f0"},
+        {"id":"barn-fill-c","name":"Barn_Fill_C","prefab":"{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et","role":"light","verb":"on floor","offset":[0,2.4,-1.5],"yaw":0,"free":true,"wall":"free","floor":"f0"},
+    {
+      "id": "still-bed-kettle",
+      "name": "Hideout_Bed_kettle",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.2,
+        0,
+        -3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{E689DE34BB40B25D}Sounds/Ambience/Hideouts/Atmosphere_HideoutKettle.acp\"",
+            "m_fRadius": "20",
+            "m_fHourFrom": "6",
+            "m_fHourTo": "22",
+            "m_sGroup": "\"hideout_still_kettle\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "still-bed-radio",
+      "name": "Hideout_Bed_radio",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        -0.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{D34AE1E6B360C56E}Sounds/Ambience/Hideouts/Atmosphere_HideoutStillRadio.acp\"",
+            "m_fRadius": "24",
+            "m_fHourFrom": "8",
+            "m_fHourTo": "23",
+            "m_sGroup": "\"hideout_still_radio\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}

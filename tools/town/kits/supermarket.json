@@ -62,13 +62,27 @@
       "floor": "f0"
     },
     {
+      "id": "supermarket-shelves",
+      "prefab": "{5153D03AA99A065A}Prefabs/Buildings/Supermarket/Supermarket_Shelves.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
       "id": "lf-sign-fascia",
       "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
       "role": "sign",
       "verb": "against wall",
       "offset": [
-        9,
-        3.3,
+        9.8,
+        2.8,
         6.3
       ],
       "yaw": 0,
@@ -94,7 +108,7 @@
       "verb": "against wall",
       "offset": [
         8.1,
-        2.6,
+        2.0,
         6.3
       ],
       "yaw": 0,
@@ -112,6 +126,44 @@
       "floor": "f0"
     },
     {
+      "id": "supermarket-box-safe",
+      "name": "Shop_Supermarket_BoxSafe",
+      "prefab": "{FDF16EF9B78A92F7}Prefabs/Props/Safes/LF_StoreBox.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        9.4,
+        0.1,
+        3.65
+      ],
+      "yaw": 90,
+      "config": [
+        {
+          "component": "LF_HeistVaultComponent",
+          "set": {
+            "m_iStock": "1",
+            "m_fRefillSeconds": "2700"
+          },
+          "blocks": []
+        }
+      ],
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-crew-safe",
+      "name": "Shop_Supermarket_CrewSafe",
+      "prefab": "{2E50B235476B8A55}Prefabs/Props/Commercial/LF_CrewSafe.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        9.4,
+        0,
+        1.3
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
       "id": "village-supermarket-shopkeeper",
       "name": "Village_Supermarket_Shopkeeper",
       "prefab": "{AB73D0036F42E73E}Prefabs/Characters/Npcs/LF_Shopkeeper.et",
@@ -125,6 +177,102 @@
       "yaw": 90,
       "class": "LF_NpcBaseEntity",
       "from": "Village_Buildings.layer",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-1",
+      "name": "Supermarket_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        3.4,
+        -7.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-2",
+      "name": "Supermarket_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        6,
+        3.4,
+        -7.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-3",
+      "name": "Supermarket_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -7.5,
+        3.4,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-4",
+      "name": "Supermarket_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        3.4,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-5",
+      "name": "Supermarket_Lamp_5",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        6,
+        3.4,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-6",
+      "name": "Supermarket_Lamp_6",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        9,
+        3.4,
+        3
+      ],
+      "yaw": 0,
+      "free": true,
       "wall": "free",
       "floor": "f0"
     }

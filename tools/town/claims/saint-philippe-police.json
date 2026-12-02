@@ -11,11 +11,11 @@
     "PoliceDesk",
     "Armoury"
   ],
-  "rows": 56,
+  "rows": 31,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_saint_philippe_police_Place"
   },
-  "date": "2026-11-18"
+  "date": "2026-11-24"
 }

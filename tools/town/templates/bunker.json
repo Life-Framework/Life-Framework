@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "bunker",
+  "about": "A lone coastal bunker with a gang's stash room on its ground floor: the hideout door, the members' stash and the lease board. One slot, no sign and no map marker. Same shape as town.json, including `poi`. Tooling data: no coordinates and no place names.",
+  "slots": [
+    {
+      "id": "1", "required": true, "kit": "bunker", "host": "building", "poi": "none", "margin": 24,
+      "needs": { "interior": "optional", "minArea": 30, "prefer": "far", "types": ["military"] },
+      "places": ["Bunker"]
+    }
+  ]
+}

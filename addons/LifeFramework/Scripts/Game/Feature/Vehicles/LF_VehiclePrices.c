@@ -51,6 +51,23 @@ class LF_VehiclePriceEntry : LF_ConfigRecord
 	[Attribute("-1", UIWidgets.Auto, "Garage fee override; -1 derives it", params: "-1 1000000")]
 	int m_iGarageOverride;
 
+	//! 0.3.0 W20 (#4417): a row with a lot id is sold only by the lot with that id; no lot id: every lot.
+	[Attribute("", UIWidgets.EditBox, "Lot id that sells this row (LF_VehicleLotComponent lot id). Empty: every lot")]
+	string m_sLotId;
+
+	[Attribute("", UIWidgets.EditBox, "Capacity class from LF_Capacity (car, pickup, van, truck). Empty: unclassed")]
+	string m_sCapacityClass;
+
+	[Attribute("", UIWidgets.EditBox, "Localization key of the catalogue row, for a lot that lists this row itself")]
+	string m_sNameKey;
+
+	//------------------------------------------------------------------------------------------------
+	//! True when the lot with this id sells the row. A row with no lot id is sold at every lot.
+	bool SoldAt(string lotId)
+	{
+		return m_sLotId.IsEmpty() || m_sLotId == lotId;
+	}
+
 	//------------------------------------------------------------------------------------------------
 	//! Test and setup seam: an entry built in script has no attributes to fill.
 	static LF_VehiclePriceEntry Make(ResourceName prefab, ResourceName spawnPrefab, int basePrice)
@@ -123,7 +140,7 @@ class LF_VehiclePriceModel
 	static bool ParseGuidKey(string key, out string guid)
 	{
 		string text = key;
-		text.Trim();
+		text = text.Trim();
 		if (text.StartsWith("{") && text.EndsWith("}"))
 			text = text.Substring(1, text.Length() - 2);
 
@@ -193,6 +210,11 @@ class LF_VehiclePricesConfig
 	[Attribute("0", UIWidgets.Auto, "Percent of the base price a garage charges (free today)", params: "0 1000")]
 	int m_iGaragePercent;
 
+	//! #3151: the car lot refuses a buyer without the driving licence. Core ships it off; a pack
+	//! overlay turns it on (what the server is). Server only: the lot's buy runs on the server.
+	[Attribute("0", UIWidgets.CheckBox, "The car lot sells only to a buyer who holds the driving licence")]
+	bool m_bLotNeedsDrivingLicence;
+
 	[Attribute("", UIWidgets.Object, "Per-vehicle base prices and overrides")]
 	ref array<ref LF_VehiclePriceEntry> m_aVehicles;
 
@@ -236,6 +258,23 @@ class LF_VehiclePricesConfig
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! #3151: whether the lot asks for the driving licence on this server (false with no config).
+	static bool LotNeedsDrivingLicence()
+	{
+		LF_VehiclePricesConfig config = Get();
+		return config && config.m_bLotNeedsDrivingLicence;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Test seam: turns the lot's licence gate on or off until the next Reload().
+	static void SetLotNeedsDrivingLicenceForTest(bool on)
+	{
+		LF_VehiclePricesConfig config = Get();
+		if (config)
+			config.m_bLotNeedsDrivingLicence = on;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Layers the pack overlays of the core file (in load order), then the owner's "vehicles"
 	//! section, over this instance, which holds the core `.conf`; then (on a client) the server's
 	//! streamed values over that. The list merges through LF_ConfigOverlay (#962, #1109).
@@ -269,7 +308,7 @@ class LF_VehiclePricesConfig
 	//! Writes the effective values a client reads into the config stream (#285): the percents, the
 	//! chop cap and every vehicle in list order, keyed "0".."n-1" (ApplyStream replaces the list).
 	//! \param[in] ctx A save context with this section's object open.
-	void WriteStream(notnull SCR_JsonSaveContext ctx)
+	void WriteStream(notnull JsonSaveContext ctx)
 	{
 		ctx.WriteValue("buyPercent", m_iBuyPercent);
 		ctx.WriteValue("sellBackPercent", m_iSellBackPercent);
@@ -298,6 +337,12 @@ class LF_VehiclePricesConfig
 				ctx.WriteValue("chopOverride", entry.m_iChopOverride);
 				ctx.WriteValue("impoundOverride", entry.m_iImpoundOverride);
 				ctx.WriteValue("garageOverride", entry.m_iGarageOverride);
+				string lotId = entry.m_sLotId;
+				string capacityClass = entry.m_sCapacityClass;
+				string nameKey = entry.m_sNameKey;
+				ctx.WriteValue("lotId", lotId);
+				ctx.WriteValue("capacityClass", capacityClass);
+				ctx.WriteValue("nameKey", nameKey);
 				ctx.EndObject();
 				index++;
 			}
@@ -353,6 +398,15 @@ class LF_VehiclePricesConfig
 				reader.ReadInt("chopOverride", entry.m_iChopOverride, OVERRIDE_MIN, PRICE_MAX);
 				reader.ReadInt("impoundOverride", entry.m_iImpoundOverride, OVERRIDE_MIN, PRICE_MAX);
 				reader.ReadInt("garageOverride", entry.m_iGarageOverride, OVERRIDE_MIN, PRICE_MAX);
+				string lotId;
+				string capacityClass;
+				string nameKey;
+				reader.ReadString("lotId", lotId);
+				reader.ReadString("capacityClass", capacityClass);
+				reader.ReadString("nameKey", nameKey);
+				entry.m_sLotId = lotId;
+				entry.m_sCapacityClass = capacityClass;
+				entry.m_sNameKey = nameKey;
 				vehicles.Insert(entry);
 				reader.EndRecord();
 			}
@@ -396,6 +450,8 @@ class LF_VehiclePricesConfig
 			changed++;
 		if (container.IsVariableSetDirectly("m_iGaragePercent") && container.Get("m_iGaragePercent", m_iGaragePercent))
 			changed++;
+		if (container.IsVariableSetDirectly("m_bLotNeedsDrivingLicence") && container.Get("m_bLotNeedsDrivingLicence", m_bLotNeedsDrivingLicence))
+			changed++;
 
 		if (!m_aVehicles)
 			m_aVehicles = new array<ref LF_VehiclePriceEntry>();
@@ -413,7 +469,7 @@ class LF_VehiclePricesConfig
 	//! \param[in] reader A reader on the section.
 	void ApplyOwner(notnull LF_ConfigReader reader, string source = "config.json")
 	{
-		array<string> ownerKeys = {"buyPercent", "sellBackPercent", "chopPercent", "chopValueCap", "impoundPercent", "garagePercent", "vehicles"};
+		array<string> ownerKeys = {"buyPercent", "sellBackPercent", "chopPercent", "chopValueCap", "impoundPercent", "garagePercent", "lotNeedsDrivingLicence", "vehicles"};
 		reader.WarnUnknownKeys(ownerKeys);
 		reader.ReadInt("buyPercent", m_iBuyPercent, PERCENT_MIN, PERCENT_MAX);
 		reader.ReadInt("sellBackPercent", m_iSellBackPercent, PERCENT_MIN, PERCENT_MAX);
@@ -421,6 +477,7 @@ class LF_VehiclePricesConfig
 		reader.ReadInt("chopValueCap", m_iChopValueCap, PRICE_MIN, PRICE_MAX);
 		reader.ReadInt("impoundPercent", m_iImpoundPercent, PERCENT_MIN, PERCENT_MAX);
 		reader.ReadInt("garagePercent", m_iGaragePercent, PERCENT_MIN, PERCENT_MAX);
+		reader.ReadBool("lotNeedsDrivingLicence", m_bLotNeedsDrivingLicence);
 
 		if (!m_aVehicles)
 			m_aVehicles = new array<ref LF_VehiclePriceEntry>();
@@ -504,6 +561,47 @@ class LF_VehiclePricesConfig
 		}
 
 		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! #4417: whether the lot with this id may offer the vehicle. A removed vehicle is never offered;
+	//! an unpriced one, or one whose row names no lot, is offered everywhere (saves and the playtest
+	//! town keep working); a row that names a lot is offered only there.
+	bool IsOfferedAt(ResourceName prefab, string lotId)
+	{
+		if (IsRemoved(prefab))
+			return false;
+
+		LF_VehiclePriceEntry entry = Find(prefab);
+		return !entry || entry.SoldAt(lotId);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The capacity class a vehicle's row names ("truck"), or "" when unlisted or unclassed.
+	string CapacityClassOf(ResourceName prefab)
+	{
+		LF_VehiclePriceEntry entry = Find(prefab);
+		if (!entry)
+			return string.Empty;
+
+		return entry.m_sCapacityClass;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Test seam: forgets every row's lot id and capacity class until the next Reload() (the red proof).
+	void ClearLotRulesForTest()
+	{
+		if (!m_aVehicles)
+			return;
+
+		foreach (LF_VehiclePriceEntry entry : m_aVehicles)
+		{
+			if (!entry)
+				continue;
+
+			entry.m_sLotId = string.Empty;
+			entry.m_sCapacityClass = string.Empty;
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -674,13 +772,19 @@ class LF_VehiclePriceList : LF_ConfigList
 			changed++;
 		if (container.IsVariableSetDirectly("m_iGarageOverride") && container.Get("m_iGarageOverride", entry.m_iGarageOverride))
 			changed++;
+		if (container.IsVariableSetDirectly("m_sLotId") && container.Get("m_sLotId", entry.m_sLotId))
+			changed++;
+		if (container.IsVariableSetDirectly("m_sCapacityClass") && container.Get("m_sCapacityClass", entry.m_sCapacityClass))
+			changed++;
+		if (container.IsVariableSetDirectly("m_sNameKey") && container.Get("m_sNameKey", entry.m_sNameKey))
+			changed++;
 		return changed;
 	}
 
 	override void PatchFromReader(notnull LF_ConfigRecord record, notnull LF_ConfigReader reader)
 	{
 		LF_VehiclePriceEntry entry = LF_VehiclePriceEntry.Cast(record);
-		array<string> recordKeys = {"op", "spawnPrefab", "basePrice", "buyOverride", "sellBackOverride", "chopOverride", "impoundOverride", "garageOverride"};
+		array<string> recordKeys = {"op", "spawnPrefab", "basePrice", "buyOverride", "sellBackOverride", "chopOverride", "impoundOverride", "garageOverride", "lotId", "capacityClass", "nameKey"};
 		reader.WarnUnknownKeys(recordKeys);
 		string spawn = entry.m_SpawnPrefab;
 		if (reader.ReadString("spawnPrefab", spawn))
@@ -691,6 +795,15 @@ class LF_VehiclePriceList : LF_ConfigList
 		reader.ReadInt("chopOverride", entry.m_iChopOverride, LF_VehiclePricesConfig.OVERRIDE_MIN, LF_VehiclePricesConfig.PRICE_MAX);
 		reader.ReadInt("impoundOverride", entry.m_iImpoundOverride, LF_VehiclePricesConfig.OVERRIDE_MIN, LF_VehiclePricesConfig.PRICE_MAX);
 		reader.ReadInt("garageOverride", entry.m_iGarageOverride, LF_VehiclePricesConfig.OVERRIDE_MIN, LF_VehiclePricesConfig.PRICE_MAX);
+		string lotId = entry.m_sLotId;
+		if (reader.ReadString("lotId", lotId))
+			entry.m_sLotId = lotId;
+		string capacityClass = entry.m_sCapacityClass;
+		if (reader.ReadString("capacityClass", capacityClass))
+			entry.m_sCapacityClass = capacityClass;
+		string nameKey = entry.m_sNameKey;
+		if (reader.ReadString("nameKey", nameKey))
+			entry.m_sNameKey = nameKey;
 	}
 
 	//! An unpriced vehicle would sell for nothing, and a vehicle with no prefab cannot be found.

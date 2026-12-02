@@ -1,0 +1,23 @@
+GenericEntity : "{0327968D17D249FD}Prefabs/Items/Fishing/LF_FishingRod.et" {
+ ID "10849D099541584B"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "#LF-Item_ToolRodFine_Name"
+    }
+   }
+  }
+  MeshObject "{DB9AEA85B40D5D8E}" {
+   Materials {
+    MaterialAssignClass "{CD0263B179D7858E}" {
+     SourceMaterial "FishingRod"
+     AssignedMaterial "{10F655DC5ED4DE36}Prefabs/Tools/Tiers/LF_Tool_Rod_Fine.emat"
+    }
+   }
+  }
+  LF_ToolConditionComponent "{A09684EB4C8F67A6}" {
+   m_iTier 2
+  }
+ }
+}

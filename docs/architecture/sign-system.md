@@ -46,21 +46,26 @@ a placed sign without touching the layer). The component keeps `m_sSignId`, the 
 
 | Style id | Look | Carrier |
 |---|---|---|
-| `chalk` | Dark smudged slate, chalk-white lettering at 0.85 alpha, a faint ghost of rubbed-out writing, a slight hand tilt, dot leaders on price rows | the chalkboard, the A-frame pavement board, the price board |
+| `chalk` | Dark smudged slate, chalk-white lettering at 0.93 alpha (the title in RobotoCondensed Bold, up to 240 units; rows Regular), a faint ghost of rubbed-out writing, a slight hand tilt, dot leaders on price rows | the chalkboard, the A-frame pavement board, the price board |
+| `slate` | The chalk layouts on a near-black school slate (no teal), chalk-white ink at 0.86 alpha, a stronger ghost, the title held to a quarter of the face (160 units) so the rows lead | the outpost stock board (#4675) |
 | `poster` | Printed paper, off-white, black ink, a red band, worn edges and tape at the corners | notices, wanted and event posters |
 | `wood` | Painted wooden board, cream letters on a stained ground, grain texture | farm, hideout, hand-made signs |
 | `enamel` | Enamel metal plate: white rim, deep colour, chipped corners | civic plates (police, post, hospital), pole plates |
 | `fascia` | Shop front lettering: large condensed capitals with a drop shadow on the fascia colour | bank, stores, garage |
 | `card` | A small printed notice or price card: one title, up to six rows | shop counters, shelves |
 | `plaque` | Engraved door plaque: brass ground, dark letters | houses, offices |
-| `road` | Road and direction sign: white on blue or black on white, arrows | junctions, the town entry |
+| `road` | Road and direction sign: white on highway green, capitals, a compass letter and miles per row (`LF_SignStyles_Road.conf`, #4478) | junctions, the town entry |
 
 ### Sizes (carriers)
 
 Every face is drawn on a one-mesh quad with UV 0..1, so the layout's whole area is the shown area and no text is
-rotated. Size rows today: `quad16x9` (`LF_BoardFace.et`, 1920 x 1080 units). The carrier kit card adds Blender quads
+rotated. Size rows today: `quad16x9` (`LF_BoardFace.et`, 1920 x 1080 units) and the carrier kit (#3307), Blender quads
 at 1:1, 4:3, 3:2, 2:1, 4:1 and 1:2 (one mesh, `LF_SignFace.emat` baked, the merge-face rule from #3039), each with a
-size row. Plates whose vanilla mesh is the face (`SignWall_01`, `SignCommercial_01`) keep their re-materialed body
+size row named `quad<W>x<H>`. A carrier is 1 m tall (the 4:1 is 4 m wide, the 1:2 half a metre) and faces +X like
+`LF_BoardFace`; the prefab's scale sets the real size. `node tools/assets/sign-carriers/build.mjs` rebuilds the six
+FBX files from `LF_BoardFace.fbx` and writes their metas and prefabs (`tools\cli rebuild-fbx` then bakes the `.xob`).
+A new aspect is one entry in `build.py` plus a size row; `LF_Test_SignCarriers` holds every `quad*` row to its id's
+shape. Plates whose vanilla mesh is the face (`SignWall_01`, `SignCommercial_01`) keep their re-materialed body
 as the carrier and get a size row with the measured shown area (from the 2026-11-08 quadrant cards in the feature doc).
 
 ## Rendering
@@ -79,6 +84,11 @@ as the carrier and get a size row with the measured shown area (from the 2026-11
 The legacy path (`m_sStyle` empty) is unchanged until each prefab migrates.
 
 ## Config and the pack
+
+**A new pack sign goes in its own file.** Put it under `Configs/Signs/LF_Signs_Everon1989/`
+(`LF_Signs_<Shop>.conf`, root `LF_SignConfig`, `add` verb, plus a `.meta` with a fresh GUID). The pack overlay
+loads the folder after `LF_Signs_Everon1989.conf` with no header line and no append to the shared file, so two
+shop-fit PRs never conflict on the signs conf (#3555; `docs/config/override-model.md`). `pharmacy` is the first.
 
 `LF_SignStyles.conf` follows the sign catalog's overlay model (`LF_ConfigOverlay`, verbs add, replace, patch, remove;
 `docs/config/override-model.md`), overlay name `signstyles`. A pack style is a row plus its own layout under the pack's
@@ -99,9 +109,9 @@ rows a pack writes are literal values; live rows (the market book, a shop's pric
 | Prefab | Style | Size | Card |
 |---|---|---|---|
 | `LF_Sign_Chalkboard`, `LF_PriceBoard` | `chalk` | `quad16x9` | S1 (this PR), S2 |
-| `LF_Sign_Pub` (A-frame) | `chalk` | kit `4:3` | S5 |
+| `LF_Sign_Pub` (A-frame) | `chalk` | `quad16x9` at the lean now (merged, #3305); kit `4:3` later | S5 |
 | `LF_Sign_Fascia` | `fascia` | `fascia` (vanilla body) | S3 |
-| `LF_Sign_Plate`, `_PlateSmall`, `_PolePlate` | `enamel` | vanilla bodies | S4 |
+| `LF_Sign_Plate`, `_PlateSmall`, `_PolePlate` | `enamel` | vanilla bodies | S4 (`LF_Sign_HoursPlate` is the first: style `enamel`, size `plate` 1024 x 512, `LF_SignStyles_Plate.conf`, #4834; the three legacy plates still print the paint face) |
 | `LF_Sign_Board`, `LF_Sign_Notice` | `poster` | kit `1:2` / vanilla A4 | S6 |
 | `LF_Sign_Posts`, `LF_PlotSign` | `wood` / `road` | `quad16x9`, kit | S10 |
 
@@ -119,7 +129,7 @@ defect (`docs/features/ui-layouts-localization.md`, #3075).
 
 ## Slices
 
-Epic #3286; cards are its sub-issues (`toolscli slice list 3286 --ready`). `weekend` marks what players see on
+Epic #3286; cards are its sub-issues (`tools\cli slice list 3286 --ready`). `weekend` marks what players see on
 Saint-Philippe this weekend.
 
 | Key | Issue | Card | Depends |

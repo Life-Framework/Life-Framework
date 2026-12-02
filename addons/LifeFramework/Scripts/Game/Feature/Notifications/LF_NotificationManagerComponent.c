@@ -25,6 +25,8 @@ class LF_NotificationConfig
 	string m_sIconPath;
 	Color m_Color;
 	bool m_bShowSound;
+	//! A toast with a slot replaces the one still showing in that slot; empty stacks as usual.
+	string m_sSlot;
 	
 	//------------------------------------------------------------------------------------------------
 	void LF_NotificationConfig(string title, string message, float duration = 5.0, LF_ENotificationType type = LF_ENotificationType.INFO)
@@ -91,6 +93,17 @@ class LF_NotificationManagerComponentClass : ScriptComponentClass
 class LF_NotificationManagerComponent : ScriptComponent
 {
 	protected static LF_NotificationManagerComponent s_Instance;
+
+	//! The slot of the note for the step a player is on (an activity or quest step). A new step's note
+	//! replaces the last one, so only the current step shows (first-2h review B4).
+	static const string SLOT_STEP = "step";
+
+	//! The slot of the cards about the player's car coming out of the garage ("waiting on the pad", then the
+	//! hand-over with the plate and the hazard lights). The second replaces the first: one car card, not two.
+	static const string SLOT_VEHICLE = "vehicle";
+
+	//! Client: slot -> the toast showing in it.
+	protected ref map<string, Widget> m_mSlotToasts = new map<string, Widget>();
 	
 	//------------------------------------------------------------------------------------------------
 	static LF_NotificationManagerComponent GetInstance()
@@ -162,7 +175,7 @@ class LF_NotificationManagerComponent : ScriptComponent
 		// Owner RPC on the target's own controller: only that client receives the payload.
 		// The old Broadcast-and-filter sent every player's private toast to every client.
 		LF_Debug.Log("Notify", string.Format("notify player %1: %2", playerId, config.m_sMessage));
-		controller.LF_DeliverNotification(config.m_sTitle, config.m_sMessage, config.m_fDuration, config.m_eType, config.m_sMessageArg);
+		controller.LF_DeliverNotification(config.m_sTitle, config.m_sMessage, config.m_fDuration, config.m_eType, config.m_sMessageArg, config.m_sSlot);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -267,7 +280,7 @@ class LF_NotificationManagerComponent : ScriptComponent
 	
 	//------------------------------------------------------------------------------------------------
 	//! Send notification to specific player (static)
-	static void NotifyPlayer(int playerId, string title, string message, float duration = 5.0, LF_ENotificationType type = LF_ENotificationType.INFO, string messageArg = "")
+	static void NotifyPlayer(int playerId, string title, string message, float duration = 5.0, LF_ENotificationType type = LF_ENotificationType.INFO, string messageArg = "", string slot = "")
 	{
 		LF_NotificationManagerComponent manager = GetInstance();
 		if (!manager)
@@ -279,6 +292,7 @@ class LF_NotificationManagerComponent : ScriptComponent
 		
 		LF_NotificationConfig config = new LF_NotificationConfig(title, message, duration, type);
 		config.m_sMessageArg = messageArg;
+		config.m_sSlot = slot;
 		manager.SendToPlayer(playerId, config);
 	}
 	
@@ -353,40 +367,50 @@ class LF_NotificationManagerComponent : ScriptComponent
 	}
 	
 	//------------------------------------------------------------------------------------------------
-	//! Show notification toast on this machine. Called by the owner-RPC on the local controller.
-	void ShowNotificationToast(string title, string message, float duration, LF_ENotificationType type, string messageArg = "")
+	//! The localization key of the title a toast of this type shows when the sender gave none; empty for
+	//! none (the slip shows its message only). Plain words, never a bracketed tag.
+	static string FallbackTitleKey(LF_ENotificationType type)
 	{
-		// A toast with no title gets the one for its type, as a localization key translated below.
+		switch (type)
+		{
+			case LF_ENotificationType.POLICE_ALERT:
+				return "#LF-Notify_TitlePolice";
+			case LF_ENotificationType.EMS_ALERT:
+				return "#LF-Notify_TitleEms";
+			case LF_ENotificationType.ROBBERY_ALERT:
+				return "#LF-Notify_TitleRobbery";
+			case LF_ENotificationType.SMS_RECEIVED:
+				return "#LF-Notify_TitleSms";
+		}
+
+		// Info, success, warning and error carry their kind in the slip's colour strip: no title row.
+		return string.Empty;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Show notification toast on this machine. Called by the owner-RPC on the local controller.
+	void ShowNotificationToast(string title, string message, float duration, LF_ENotificationType type, string messageArg = "", string slot = "")
+	{
+		// A slotted toast takes the place of the one still showing in its slot (before it is created,
+		// so it stacks where the old one stood).
+		if (!slot.IsEmpty())
+		{
+			Widget previous = m_mSlotToasts.Get(slot);
+			if (previous && previous.GetParent())
+			{
+				previous.RemoveFromHierarchy();
+				LF_Debug.Log("Notify", "toast in slot " + slot + " replaced");
+			}
+		}
+
+		// A toast with no title gets the one for its type (an alert kind), translated here. Most types get
+		// none: the slip then shows its message only.
 		string displayTitle = title;
 		if (title.IsEmpty())
 		{
-			switch (type)
-			{
-				case LF_ENotificationType.POLICE_ALERT:
-					displayTitle = "#LF-Notify_TitlePolice";
-					break;
-				case LF_ENotificationType.EMS_ALERT:
-					displayTitle = "#LF-Notify_TitleEms";
-					break;
-				case LF_ENotificationType.ROBBERY_ALERT:
-					displayTitle = "#LF-Notify_TitleRobbery";
-					break;
-				case LF_ENotificationType.SMS_RECEIVED:
-					displayTitle = "#LF-Notify_TitleSms";
-					break;
-				case LF_ENotificationType.SUCCESS:
-					displayTitle = "#LF-Notify_TitleSuccess";
-					break;
-				case LF_ENotificationType.WARNING:
-					displayTitle = "#LF-Notify_TitleWarning";
-					break;
-				case LF_ENotificationType.ERROR:
-					displayTitle = "#LF-Notify_TitleError";
-					break;
-				default:
-					displayTitle = "#LF-Notify_TitleInfo";
-					break;
-			}
+			displayTitle = FallbackTitleKey(type);
+			if (!displayTitle.IsEmpty())
+				displayTitle = LF_Terms.Text(displayTitle);
 		}
 		else if (displayTitle.StartsWith("#"))
 		{
@@ -400,7 +424,21 @@ class LF_NotificationManagerComponent : ScriptComponent
 			string displayArg = messageArg;
 			if (displayArg.StartsWith("#"))
 				displayArg = LF_Terms.Text(displayArg);
-			displayMessage = LF_Terms.Text(displayMessage, displayArg);
+			if (displayArg.StartsWith(LF_JobPayParts.PACKED_MARK))
+			{
+				// A packed argument ("~a|b|c") fills %1 to %4 (the pay toast's parts, #3148).
+				array<string> packed = {};
+				string packedText = displayArg.Substring(1, displayArg.Length() - 1);
+				packedText.Split(LF_JobPayParts.PACKED_SEP, packed, false);
+				while (packed.Count() < 4)
+					packed.Insert(string.Empty);
+
+				displayMessage = LF_Terms.Text(displayMessage, packed[0], packed[1], packed[2], packed[3]);
+			}
+			else
+			{
+				displayMessage = LF_Terms.Text(displayMessage, displayArg);
+			}
 		}
 		
 		// Create notification widget on HUD layer
@@ -444,7 +482,12 @@ class LF_NotificationManagerComponent : ScriptComponent
 			LF_Debug.Error("Notify", "toast dropped: failed to create the notification widget");
 			return;
 		}
-		
+
+		// A full-screen sheet (the personal file) holds toasts: this one waits hidden until it closes.
+		LF_NotificationHold.Track(toastWidget);
+		if (!slot.IsEmpty())
+			m_mSlotToasts.Set(slot, toastWidget);
+
 		
 		// Get handler and show
 		LF_NotificationToastUI handler = LF_NotificationToastUI.Cast(toastWidget.FindHandler(LF_NotificationToastUI));

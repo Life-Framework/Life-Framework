@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "template": "leaf-clearing",
+  "place": "leaf-clearing-2",
+  "status": "approved",
+  "note": "Hand-written for SO-12 (#5278), the second hidden leaf clearing. The site was found by scanning the island's trees around the south outpost barn (6333, 4780) for open ground ringed by woods with no building within 110 m, then scouted (dossier at x 6518, z 4950, radius 130): a meadow pocket in the woods, no building in the survey, the nearest roads r03 (about 73 m from the plot) and r04 beyond it. Hostless slot (#3666): the kit anchors on the plot centre and every row rests on the probed ground. Hidden: poi is none, no sign and no map marker. Approved with the card by the lead's standing rule (no maintainer approval since 2026-11-18).",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-11-30",
+    "buildings": 0,
+    "freePlots": 8
+  },
+  "slots": {
+    "plot": {
+      "plot": "p1",
+      "hostless": true,
+      "why": [
+        "free plot p1 (124 x 122 m, ground 68.8 to 85 m) in the woods east of the south outpost: the largest plot of the survey and 73 m from the nearest road, with the planting patch (14 x 12 m) on the centre where the ground is gentlest",
+        "about 250 m north-east of the south outpost barn (6333, 4780): a short drive on the hill road and a walk through the trees; no building in the 130 m survey, the nearest named places are Simon's Wood (536 m west) and Reed Pond (627 m north)"
+      ],
+      "kit": "leaf-clearing-2"
+    }
+  }
+}

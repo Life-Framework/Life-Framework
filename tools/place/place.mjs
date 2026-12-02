@@ -7,7 +7,7 @@
 //   place arrange on <surface> <prefab>... --layer L.layer [--count n] [--spacing 0.05] [--at north]
 //   place arrange row <x1,z1> <x2,z2> <prefab>... --layer L.layer [--yaw deg]
 //   place bounds <prefab|entity>      size, base, scale, rigid body
-//   place measure                    write tools/place/prefab-bounds.json: mesh bounds of every vanilla prefab the layers use
+//   place measure [<prefab>...]      merge into tools/place/prefab-bounds.json: mesh bounds of every vanilla prefab the layers use (or only the named ones); other rows stay
 //   place probe <surface>             trace a surface's real top into tools/place/surface-cache.json
 //   place verify <entity>...          the placement audit, on those entities only
 //
@@ -28,6 +28,7 @@ import { spawnSync } from "node:child_process";
 import { layerFile as townLayerFile, worldLayerDirs } from "../lib/addons.mjs";
 import { GRID_LAYERS, PACK_GRID_LAYERS } from "../lib/world-zones.mjs";
 import { layerEntityPrefabs } from "../lib/layer-prefabs.mjs";
+import { frameOf, gameVfsSync } from "../lib/height-frame.mjs";
 import { boundsOf, braceBlock, matchBlock, parentOf, readResource, resolveChain } from "../actions/place-action-contexts.mjs";
 import { meshOf, ownMesh, parseTree, prefabOf } from "../actions/prop-on-surface.mjs";
 import { LIMITS, analyse, auditRecords, doorZone, gridBar, insideFraction, isKind, measureTown, obbAabb, obbPenetration, parseDoor, parseKv, parseRoads, parseRow, polylineDistance, readJson } from "../../agent-box/place-audit.mjs";
@@ -875,9 +876,11 @@ export function parseRays(outText) {
 // `settle`: `settle <id> <token>` lines (settleLine): the server rests each entity by its measured mesh bottom
 // (LF_PlaceSnap, LF_PlacementAudit.SettleLine) after the rays and BEFORE the entity rows, so the audit rows of the
 // same boot measure the props already settled. The answers come back as `settles` (parseSettles).
-export function serverRun(rayLines = [], { grid = false, measure = measureTown, settle = [] } = {}) {
+// `records`: the entity list to measure when the caller already has it (a selftest that runs several boots over the same
+// world reads the layers once); by default the layers are read here.
+export function serverRun(rayLines = [], { grid = false, measure = measureTown, settle = [], records: given } = {}) {
   mkdirSync(TMP, { recursive: true });
-  const records = grid ? auditRecords({ grid: true }) : auditRecords({ annex: true });
+  const records = given ?? (grid ? auditRecords({ grid: true }) : auditRecords({ annex: true }));
   // The probe goes through the pool like `test` (RAM admission, FIFO queue, a run budget). This PC goes first
   // while it has room (a probe is seconds; another machine adds a sync); under the RAM floor the pool sends it
   // to the machine with headroom, carrying in.txt up and out.txt back. Never pinned (`local: true` timed out
@@ -1139,12 +1142,15 @@ function commit(ctx, plans, flags) {
         const [lx, lz] = unrot(par.yaw, p.x - par.x, p.z - par.z);
         coords = [lx, p.y - par.y, lz];
         yaw = p.yaw - par.yaw;
-      }
+      } else if (Number.isFinite(p.ty) && frameOf(ROOT, gameVfsSync(), it.prefab ?? it.ent?.prefab) === "terrain") coords = [p.x, r3(p.y - p.ty), p.z];
       edit(ctx.prefabFile ?? layerFile(ROOT, it.ent.file), (t) => setTransform(t, it.ent.name || it.ent, { coords, yaw, scale: it.setScale ?? null }));
       p.at = at(ctx.prefabFile ?? layerFile(ROOT, it.ent.file), coords);
     } else {
-      edit(layerFile(ROOT, it.layer), (t) => appendEntity(t, { cls: it.info.cls, name: it.name, guid: it.ref.guid, path: it.ref.path, coords: [p.x, p.y, p.z], yaw: p.yaw, scale: it.setScale }));
-      p.at = at(layerFile(ROOT, it.layer), [p.x, p.y, p.z]);
+      // The layer holds y in the prefab's own frame (tools/lib/height-frame.mjs): a RELATIVE_Y prefab counts from the terrain.
+      // The town and the grid stand on flat terrain at 0, where both frames agree; a probed ground height is used when there is one.
+      const ly = frameOf(ROOT, gameVfsSync(), it.prefab) === "terrain" && Number.isFinite(p.ty) ? r3(p.y - p.ty) : p.y;
+      edit(layerFile(ROOT, it.layer), (t) => appendEntity(t, { cls: it.info.cls, name: it.name, guid: it.ref.guid, path: it.ref.path, coords: [p.x, ly, p.z], yaw: p.yaw, scale: it.setScale }));
+      p.at = at(layerFile(ROOT, it.layer), [p.x, ly, p.z]);
     }
   }
   const files = [...originals.keys()].map((f) => f.slice(ROOT.length + 1).replace(/\\/g, "/"));
@@ -1338,6 +1344,17 @@ function groundYaw(flags, at) {
   return flags.yaw != null ? normYaw(Number(flags.yaw)) : 0;
 }
 
+// Where a footprint is probed for ground: its centre first (a mesh is not always centred on its pivot), then its corners
+// pulled 10% in. `at` is where the footprint centre goes; the pivot follows from the mesh. Shared with the island slot
+// writer of `mapper import` (tools/mapper/island.mjs), which probes the island's terrain through the same points.
+export function groundProbePoints(item, at, yaw) {
+  const fp = footprintRect(item.bounds, item.scale, yaw);
+  const mid = [(fp.min[0] + fp.max[0]) / 2, (fp.min[1] + fp.max[1]) / 2];
+  const pivot = [at[0] - mid[0], at[1] - mid[1]];
+  const pts = [at, ...footprintCorners(item.bounds, item.scale, yaw).map((p) => [pivot[0] + mid[0] + (p[0] - mid[0]) * 0.9, pivot[1] + mid[1] + (p[1] - mid[1]) * 0.9])];
+  return { pivot, pts };
+}
+
 // Ground placements: one probe boot for every footprint's heights, then the shared commit.
 function groundPlans(ctx, wants, flags) {
   if (ctx.prefabFile) throw new PlaceError("--in works on a prefab's children: use place on root");
@@ -1350,11 +1367,9 @@ function groundPlans(ctx, wants, flags) {
   const early = [];
   wants.forEach((w, i) => {
     // The centre of the footprint first (a mesh is not always centred on its pivot), then its corners pulled 10% in.
-    const fp = footprintRect(w.item.bounds, w.item.scale, w.yaw);
-    const mid = [(fp.min[0] + fp.max[0]) / 2, (fp.min[1] + fp.max[1]) / 2];
-    // --at is where the footprint centre goes; the pivot follows from the mesh.
-    w.pivot = [w.at[0] - mid[0], w.at[1] - mid[1]];
-    const pts = [w.at, ...footprintCorners(w.item.bounds, w.item.scale, w.yaw).map((p) => [w.pivot[0] + mid[0] + (p[0] - mid[0]) * 0.9, w.pivot[1] + mid[1] + (p[1] - mid[1]) * 0.9])];
+    const gp = groundProbePoints(w.item, w.at, w.yaw);
+    w.pivot = gp.pivot;
+    const pts = gp.pts;
     const y0 = hintOf(w.at);
     early.push({ x: w.pivot[0], y: isKind(w.item, "vegetation") ? y0 : y0 - w.item.bounds.min[1] * w.item.scale, z: w.pivot[1], yaw: w.yaw, item: w.item });
     pts.forEach((p, k) => lines.push(rayLine(`g${i}_${k}`, [p[0], y0 + 3, p[1]], [p[0], y0 - 8, p[1]], excludeOf(w.item))));
@@ -1377,7 +1392,8 @@ function groundPlans(ctx, wants, flags) {
     const under = samples[0].hit;
     const notes = [...res.notes];
     if (under !== "terrain" && under !== "none") notes.push(`standing on ${under}`);
-    return { x: w.pivot[0], y: res.y, z: w.pivot[1], yaw: w.yaw, notes, item: w.item };
+    // The terrain under the footprint centre: what a RELATIVE_Y prefab's layer y counts from (tools/lib/height-frame.mjs).
+    return { x: w.pivot[0], y: res.y, z: w.pivot[1], yaw: w.yaw, notes, item: w.item, ty: run.rays.get(`g${i}_0`)?.sy };
   });
   return commit(ctx, plans, flags);
 }
@@ -1389,6 +1405,35 @@ function cmdGround(args, flags) {
   const items = itemsOf(ctx, prefabs, flags);
   if (items.length !== 1) throw new PlaceError("place ground takes one prop; use place arrange row for several");
   return groundPlans(ctx, [{ item: items[0], at, yaw: groundYaw(flags, at) }], flags);
+}
+
+// `place ground-many <plan.json> --layer L.layer [--y-hint 0] [--no-verify]`: every prop of a plan in ONE command, so one probe
+// boot, one offline review and one write for the lot (the per-prop `ground` boots a test server each: 4 props took 3.5 min,
+// #3851). The plan is a JSON array of { "at": [x, z], "prefab": "{GUID}path.et", "yaw": deg, "name": "Entity_Name" }. All or
+// nothing: one prop the checks refuse (or ground that is not level) stops the batch with nothing written, and the caller
+// can fall back to `ground` per prop to name it.
+function cmdGroundMany(args, flags) {
+  const [file] = args;
+  if (!file) throw new PlaceError("usage: place ground-many <plan.json> --layer L.layer   (plan: [{ at: [x, z], prefab, yaw, name }])");
+  if (!existsSync(resolve(file))) throw new PlaceError(`no plan file ${file}`);
+  let rows;
+  try {
+    rows = JSON.parse(readFileSync(resolve(file), "utf8"));
+  } catch (e) {
+    throw new PlaceError(`${file} is not JSON (${e.message})`);
+  }
+  if (!Array.isArray(rows) || !rows.length) throw new PlaceError(`${file} holds no rows: expected a JSON array of { at, prefab, yaw, name }`);
+  const names = new Set();
+  for (const r of rows) {
+    if (!r || !Array.isArray(r.at) || r.at.length !== 2 || r.at.some((v) => !Number.isFinite(v)) || typeof r.prefab !== "string") throw new PlaceError("every plan row needs at: [x, z] (numbers) and a prefab string");
+    if (r.name) {
+      if (names.has(r.name)) throw new PlaceError(`the plan names ${r.name} twice`);
+      names.add(r.name);
+    }
+  }
+  const ctx = openWorld(flags);
+  const wants = rows.map((r) => ({ item: itemsOf(ctx, [r.prefab], { ...flags, name: r.name ?? "" })[0], at: r.at, yaw: normYaw(Number(r.yaw ?? 0)) }));
+  return groundPlans(ctx, wants, flags);
 }
 
 function cmdAgainst(args, flags) {
@@ -1526,23 +1571,61 @@ export function vanillaPrefabs(root = ROOT) {
   return [...set].sort();
 }
 
-function cmdMeasure() {
-  const prefabs = {};
-  const unmeasured = [];
-  for (const path of vanillaPrefabs()) {
-    const info = prefabInfo(ROOT, path, { fresh: true });
+// `place measure` MERGES into prefab-bounds.json (#4506): it replaces only the rows of the prefabs it measured. Rows other
+// branches added for prefabs no layer places (a payphone, medicine, a backpack a script spawns) used to vanish on a full
+// re-measure and agents hand-inserted them again. `doc` is the file as read, `measured` the new rows by prefab path,
+// `noMesh` the measured paths with no mesh. A path measured now is first removed from both lists, then goes where it belongs.
+const BOUNDS_NOTE = "Mesh bounds of the vanilla prefabs the layers use, written by `tools/cli place measure` and read by prefabInfo so place does not re-measure. Re-run after a layer starts using a new vanilla prefab. unmeasured: no mesh (managers, road generators).";
+
+export function readBoundsDoc(file = BOUNDS_FILE) {
+  if (!existsSync(file)) return { unmeasured: [], prefabs: {} };
+  let doc;
+  try {
+    doc = JSON.parse(readFileSync(file, "utf8"));
+  } catch (e) {
+    throw new PlaceError(`${file} is not valid JSON (${e.message}); fix or restore it before measuring: place measure never overwrites rows it cannot read`);
+  }
+  return { unmeasured: Array.isArray(doc.unmeasured) ? doc.unmeasured : [], prefabs: doc.prefabs && typeof doc.prefabs === "object" ? doc.prefabs : {} };
+}
+
+export function mergeBoundsDoc(doc, measured, noMesh) {
+  const prefabs = { ...doc.prefabs };
+  const gone = new Set([...Object.keys(measured), ...noMesh]);
+  for (const p of gone) delete prefabs[p];
+  Object.assign(prefabs, measured);
+  const unmeasured = new Set((doc.unmeasured ?? []).filter((p) => !gone.has(p)));
+  for (const p of noMesh) unmeasured.add(p);
+  const sorted = Object.fromEntries(Object.entries(prefabs).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+  return { unmeasured: [...unmeasured].sort(), prefabs: sorted };
+}
+
+export function renderBoundsDoc(doc) {
+  const rows = Object.entries(doc.prefabs).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
+  return ["{", ` "_note": ${JSON.stringify(BOUNDS_NOTE)},`, ` "unmeasured": ${JSON.stringify(doc.unmeasured)},`, ' "prefabs": {', rows.join(",\n"), " }", "}", ""].join("\n");
+}
+
+// `file` and `measure` are replaceable so the selftest runs the whole command on a scratch file with fixed answers.
+export function cmdMeasure(args = [], { file = BOUNDS_FILE, measure = (p) => prefabInfo(ROOT, p, { fresh: true }), vanilla = vanillaPrefabs } = {}) {
+  const doc = readBoundsDoc(file);
+  const paths = args.length ? args : vanilla();
+  const measured = {};
+  const noMesh = [];
+  const missing = [];
+  for (const path of paths) {
+    const info = measure(path);
+    if (args.length && !info.found) missing.push(path);
     if (!info.bounds) {
-      unmeasured.push(path);
+      noMesh.push(path);
       continue;
     }
-    prefabs[path] = { cls: info.cls, mesh: info.mesh, bounds: { min: info.bounds.min.map(r3), max: info.bounds.max.map(r3) }, scale: info.scale, dynamic: info.dynamic };
+    measured[path] = { cls: info.cls, mesh: info.mesh, bounds: { min: info.bounds.min.map(r3), max: info.bounds.max.map(r3) }, scale: info.scale, dynamic: info.dynamic };
   }
-  const note = "Mesh bounds of the vanilla prefabs the layers use, written by `tools/cli place measure` and read by prefabInfo so place does not re-measure. Re-run after a layer starts using a new vanilla prefab. unmeasured: no mesh (managers, road generators).";
-  const rows = Object.entries(prefabs).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
-  const body = ["{", ` "_note": ${JSON.stringify(note)},`, ` "unmeasured": ${JSON.stringify(unmeasured)},`, ' "prefabs": {', rows.join(",\n"), " }", "}", ""].join("\n");
-  writeFileSync(BOUNDS_FILE, body);
-  console.log(`place measure: ${Object.keys(prefabs).length} vanilla prefabs measured -> ${BOUNDS_FILE}`);
-  if (unmeasured.length) console.log(`  no mesh bounds (kept out, measured on demand): ${unmeasured.join(", ")}`);
+  if (missing.length) throw new PlaceError(`no such prefab: ${missing.join(", ")} (a path like Prefabs/Props/X.et with the real folder casing); nothing written`);
+  const next = mergeBoundsDoc(doc, measured, noMesh);
+  const kept = Object.keys(next.prefabs).filter((p) => !(p in measured)).length;
+  writeFileSync(file, renderBoundsDoc(next));
+  console.log(`place measure: ${Object.keys(measured).length} vanilla prefabs measured, ${kept} other rows kept -> ${file}`);
+  if (noMesh.length) console.log(`  no mesh bounds (kept out, measured on demand): ${noMesh.join(", ")}`);
   return 0;
 }
 
@@ -1614,9 +1697,11 @@ const USAGE = `usage: tools\\cli place <command>   (docs/placement-tool.md)
   on <surface> <prefab> --layer L.layer [--name N] [--at center|north|south-east|u,v] [--near x,z] [--yaw deg | --facing north|deg]
   against <target> <prefab> --layer L.layer (--near x,z | --face north [--along 0..1]) [--hang m] [--front +z|-z|+x|-x] [--allow-uneven]
   ground <x,z> <prefab> --layer L.layer [--yaw deg | --facing north|deg | --face-to x,z] [--allow-road]
+  ground-many <plan.json> --layer L.layer   every prop of a JSON plan ([{ at, prefab, yaw, name }]) in one probe boot and one write
   arrange on <surface> <prefab>... --layer L.layer [--count n] [--spacing m] [--at north]
   arrange row <x1,z1> <x2,z2> <prefab>... --layer L.layer [--yaw deg]
   bounds <prefab|entity> | probe <surface> | verify <entity>...
+  measure [<prefab>...]   merge mesh bounds into tools/place/prefab-bounds.json: every vanilla prefab the layers use, or only the named ones; rows it did not measure stay
   settle <entity>... [--layer L.layer] [--dry] [--force]   rest props by their measured mesh bottom; only the coords height changes
   --settle snap|off|physics (on|ground|arrange|against: height from the contact settle, the default; the probed height; or a rigid body simulated to rest in Workbench play, GridWorld only)
   --move <Entity>[,...] re-places existing entities; --in <Prefabs/X.et> works on a prefab's children (surface: root)
@@ -1629,9 +1714,10 @@ export async function main(argv) {
     if (cmd === "on") return cmdOn(args, flags);
     if (cmd === "against") return cmdAgainst(args, flags);
     if (cmd === "ground") return cmdGround(args, flags);
+    if (cmd === "ground-many") return cmdGroundMany(args, flags);
     if (cmd === "arrange") return cmdArrange(args, flags);
     if (cmd === "bounds") return cmdBounds(args, flags);
-    if (cmd === "measure") return cmdMeasure();
+    if (cmd === "measure") return cmdMeasure(args);
     if (cmd === "probe") return cmdProbe(args, flags);
     if (cmd === "verify") return cmdVerify(args, flags);
     if (cmd === "settle") return cmdSettle(args, flags);

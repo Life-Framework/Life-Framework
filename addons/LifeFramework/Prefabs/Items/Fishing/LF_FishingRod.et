@@ -26,7 +26,7 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
     CustomAttributes {
      PreviewRenderAttributes "{F4A564631BA8842C}" {
       CameraOrbitAngles -25 -25 0
-      CameraDistanceToItem 3.6
+      CameraDistanceToItem 2.3
       FOV 20
      }
     }
@@ -43,6 +43,9 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
   LF_FishingRodComponent "{3D9A61C47E2B5F42}" {
    m_eAnimVariable ADRIANOV
    m_sToolId "rod"
+  }
+  LF_ToolConditionComponent "{A09684EB4C8F67A6}" {
+   m_eKind ROD
   }
  }
 }

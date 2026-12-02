@@ -1,6 +1,18 @@
 Vehicle : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
  ID "E1A105BE1A000002"
  components {
+  LF_LicensePlateManagerComponent "{5984C85FA25812F2}" {
+   m_Plates {
+    LF_LicensePlatePointInfo "{A12A76B30C7A6D9D}" {
+     Offset 0 0.88 -2.12
+     Angles 0 0 0
+    }
+    LF_LicensePlatePointInfo "{C5F926778E66FC65}" {
+     Offset 0 0.50 2.22
+     Angles 180 0 0
+    }
+   }
+  }
   LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
    m_bIgnitionLocked 1
   }
@@ -10,6 +22,28 @@ Vehicle : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
   }
   ActionsManagerComponent "{C97BE5489221AE18}" {
    additionalActions + {
+    LF_VehicleLoadAction "{68139BDCA9C9AA9A}" {
+     ParentContextList {
+      "hood_front"
+     }
+     "Sort Priority" 15
+    }
+    LF_VehicleUnloadAction "{86D49D5143878233}" {
+     ParentContextList {
+      "hood_front"
+     }
+     "Sort Priority" 16
+    }
+    LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
+     ParentContextList {
+      "default"
+     }
+    }
+    LF_RepairKitAction "{3332A1C0E5D70011}" {
+     ParentContextList {
+      "default"
+     }
+    }
     LF_VehicleLockAction "{E1A105BE1A000006}" {
      ParentContextList {
       "door_l01"
@@ -60,6 +94,14 @@ Vehicle : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
      }
      UIInfo UIInfo "{5EA2C40100000002}" {
       Name "#LF-Search_Vehicle_Action"
+     }
+    }
+    LF_VehicleSearchFullAction "{5EA2C50100000001}" {
+     ParentContextList {
+      "door_l01"
+     }
+     UIInfo UIInfo "{5EA2C50100000002}" {
+      Name "#LF-Search_Full_Action"
      }
     }
    }

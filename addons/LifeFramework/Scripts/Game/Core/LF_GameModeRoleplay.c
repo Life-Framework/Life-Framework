@@ -74,14 +74,24 @@ class LF_GameModeRoleplay: SCR_BaseGameMode
 		}
 		LF_IncidentLog.Install();
 		LF_AimIntent.Start();
+		// A hold-up or held aim offers the target the hands-up prompt (server only, #3396).
+		LF_HandsUp.EnsureSubscribed();
 		LF_DevGameMaster.Install(AreDevToolsEnabled());
 		LF_ServiceCallDispatch.Install();
 		LF_ServiceBoard.Install();
 		LF_ChainTrace.Install();
+		// A depot guard stunned past the alarm delay raises the reserve alarm (server only, #5706).
+		LF_ReserveAlarmGuards.EnsureSubscribed();
+		// The evidence locker's convoy order starts the truck and its escort (server only, #3382).
+		LF_EvidenceConvoy.Install();
 		// The replicated DELIVERY level follows every job level change (server only, #749).
 		LF_JobLevelSync.EnsureSubscribed();
 		// Mining, logging and medic work earn MINER, LUMBERJACK and MEDIC XP (server only, #2707).
 		LF_JobLevelSources.EnsureSubscribed();
+		// Police XP from outcomes: a recovered stolen car (server only, #4424).
+		LF_PoliceSkill.EnsureSubscribed();
+		// Medic XP from first aid and the steady-carry bookkeeping (server only, #4433).
+		LF_MedicSkill.EnsureSubscribed();
 		// Interaction menu role slots, on every machine (offer on the client, decide on the server).
 		LF_OrgInviteRole.Register();
 		LF_HoldUpRole.Register();
@@ -93,6 +103,10 @@ class LF_GameModeRoleplay: SCR_BaseGameMode
 		LF_CrimeRecord.EnsureSubscribed();
 		// Every arrest stamps a dated conviction, read by the permit desk (server only, #1914).
 		LF_ConvictionRecord.EnsureSubscribed();
+		// Every sentence is booked into a custody tier: cell or Correctional Center (server only, #5656).
+		LF_Custody.EnsureSubscribed();
+		// An arrest for a mapped crime code seizes the licence and bans it for days (server only, #3432).
+		LF_LicenceSeizure.EnsureSubscribed();
 		// The record board keeps each character's best race time per course (server only, #1925).
 		LF_RaceRecords.EnsureSubscribed();
 		// The war notice board keeps each ended war for an hour (server only, #2677).
@@ -111,14 +125,23 @@ class LF_GameModeRoleplay: SCR_BaseGameMode
 		LF_PoliceCalls.Install();
 		// Playtime per account and job, credited to online players (server only, #692).
 		LF_Playtime.Start();
-		// A fine at the site completes the officer's police call and pays it (server only, #2478).
+		// A fine at the site completes the officer's police call and earns its duty bonus (server only, #2478, #4319).
 		LF_PoliceCallPay.Install();
+		// A revive or a delivered patient earns the medic's duty bonus, paid at clock-out (server only, #4319).
+		LF_MedicDutyBonus.Install();
 		// A playtest mission remembers where its vehicles stand, for the world reset (server only).
 		LF_WorldReset.Start();
 		// Organization wars lapse and end on time, an emptied org forfeits, the island is told (server only, #2669).
 		LF_OrgWarSweep.Start();
+		// A gang with no member online for 7 days loses its turf poles and hideout leases (server only, #5683).
+		LF_OrgInactivity.Start();
+		// Turf news on the gang radio from boot, not only once the gang bands load: a fresh server has no
+		// band save, so the RAISING poll and the raise listener never started (server only, #5907).
+		LF_GangRadioTurf.Watch();
 		// Abandoned owned cars are towed to the impound lot (server only, #2657).
 		LF_VehicleTow.Start();
+		// A car the sweep will tow, or one left on a road, becomes a tow call on the police board (server only, #5731).
+		LF_TowCalls.Start();
 		// Residents appear on their anchors near players and leave when nobody is (server only, #2858).
 		LF_ResidentSpawner.Start();
 		// The illicit buyer stands at the open chain_buyer spot when a player is near (server only, #2919).
@@ -406,7 +429,7 @@ class LF_GameModeRoleplay: SCR_BaseGameMode
 	//------------------------------------------------------------------------------------------------
 	protected void LF_RefreshAccountReplication()
 	{
-		LF_AccountReplication.RefreshAll();
+		LF_AccountReplication.StartRefreshPass();
 	}
 
 	//------------------------------------------------------------------------------------------------

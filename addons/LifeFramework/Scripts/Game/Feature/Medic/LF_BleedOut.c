@@ -9,6 +9,7 @@
 class LF_BleedOut
 {
 	static const string FEATURE = "Medic";
+	// lf-fixed: poll cadence of a loop, not a balance value
 	static const int TICK_MS = 1000;
 
 	//! The replicated copy moves when it differs from the real value by at least this many seconds.
@@ -63,6 +64,18 @@ class LF_BleedOut
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Whole seconds the player still waits before giving up, never under 1 while it is refused (the
+	//! too-early toast named the full delay however long the player had been down: playtest 2026-11-27).
+	static int SecondsUntilGiveUp(float downedFor, float delay)
+	{
+		int left = Math.Ceil(delay - downedFor);
+		if (left < 1)
+			return 1;
+
+		return left;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Whether the replicated copy (`synced`, whole seconds) is stale enough to be bumped.
 	//! Always true at zero so the client sees the end.
 	static bool NeedsSync(int synced, float left)
@@ -72,6 +85,14 @@ class LF_BleedOut
 			return synced != 0;
 
 		return Math.AbsInt(synced - whole) >= SYNC_STEP_SECONDS;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether the replicated "seconds downed" copy (`synced`, whole seconds) trails the real clock
+	//! (`downedFor`) by a full step. The client counts between copies, so a rejoiner reads the true wait.
+	static bool NeedsDownedSync(int synced, float downedFor)
+	{
+		return downedFor - synced >= SYNC_STEP_SECONDS;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -157,7 +178,7 @@ class LF_BleedOut
 			if (LF_DownedPatient.IsPatient(character))
 				continue;
 
-			if (character.LF_BleedStep(dt))
+			if (character.LF_BleedStep(dt * LF_MedicSkill.BleedScaleFor(character))) // steady-carry perk (#4433)
 				expired.Insert(character);
 		}
 
@@ -200,7 +221,7 @@ class LF_BleedOut
 		if (!CanGiveUp(character.LF_GetDownedForSeconds(), delay))
 		{
 			LF_Debug.Info(FEATURE, string.Format("give up refused for %1: downed %2s, needs %3s", LF_Utils.GetPlayerUID(character), character.LF_GetDownedForSeconds(), delay));
-			LF_Utils.NotifyEntity(character, "#LF-Medic_GiveUpTooEarly", "", 3.0, Math.Ceil(delay).ToString());
+			LF_Utils.NotifyEntity(character, "#LF-Medic_GiveUpTooEarly", "", 3.0, SecondsUntilGiveUp(character.LF_GetDownedForSeconds(), delay).ToString());
 			return false;
 		}
 
@@ -298,6 +319,11 @@ modded class SCR_ChimeraCharacter
 	[RplProp()]
 	protected int m_iLF_BleedSecondsLeft = -1;
 
+	//! Whole seconds downed at the last server write (moved every SYNC_STEP_SECONDS): the start time of
+	//! the downed HUD's give-up wait, so a client that takes the body over mid-fall counts from it.
+	[RplProp()]
+	protected int m_iLF_DownedForSecs;
+
 	protected float m_fLF_BleedLeft;
 	protected float m_fLF_DownedFor;
 
@@ -306,6 +332,7 @@ modded class SCR_ChimeraCharacter
 	{
 		m_fLF_BleedLeft = seconds;
 		m_fLF_DownedFor = 0;
+		m_iLF_DownedForSecs = 0;
 		m_iLF_BleedSecondsLeft = Math.Ceil(seconds);
 		Replication.BumpMe();
 	}
@@ -315,6 +342,7 @@ modded class SCR_ChimeraCharacter
 	{
 		m_fLF_BleedLeft = 0;
 		m_fLF_DownedFor = 0;
+		m_iLF_DownedForSecs = 0;
 		if (m_iLF_BleedSecondsLeft == -1)
 			return;
 
@@ -326,7 +354,7 @@ modded class SCR_ChimeraCharacter
 	//! Server: `dt` seconds passed. \return True when the time has run out.
 	bool LF_BleedStep(float dt)
 	{
-		m_fLF_DownedFor += dt;
+		LF_AdvanceDownedFor(dt);
 		m_fLF_BleedLeft = LF_BleedOut.Elapse(m_fLF_BleedLeft, dt);
 		if (LF_BleedOut.NeedsSync(m_iLF_BleedSecondsLeft, m_fLF_BleedLeft))
 		{
@@ -342,6 +370,19 @@ modded class SCR_ChimeraCharacter
 	void LF_AdvanceDownedFor(float dt)
 	{
 		m_fLF_DownedFor += dt;
+		if (LF_BleedOut.NeedsDownedSync(m_iLF_DownedForSecs, m_fLF_DownedFor))
+		{
+			m_iLF_DownedForSecs = Math.Floor(m_fLF_DownedFor);
+			Replication.BumpMe();
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whole seconds downed as the client last heard (up to SYNC_STEP_SECONDS stale; the downed HUD
+	//! counts on from it).
+	int LF_GetDownedForShown()
+	{
+		return m_iLF_DownedForSecs;
 	}
 
 	//------------------------------------------------------------------------------------------------

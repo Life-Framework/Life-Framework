@@ -77,6 +77,21 @@ class LF_CashVanRoute
 
 		return near;
 	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Puts the van at the next stop and stops it there. Update() moves its bounds too: without it a
+	//! vehicle query still found the van at the old stop (the island car lot's pads read as taken).
+	static void MoveVan(notnull IEntity van, vector transform[4])
+	{
+		van.SetTransform(transform);
+		van.Update();
+		Physics physics = van.GetPhysics();
+		if (physics)
+		{
+			physics.SetVelocity(vector.Zero);
+			physics.SetAngularVelocity(vector.Zero);
+		}
+	}
 }
 
 //------------------------------------------------------------------------------------------------
@@ -201,27 +216,69 @@ class LF_CashVanRouteComponent : ScriptComponent
 			return;
 		}
 
-		int next = LF_CashVanRoute.NextStop(m_iStop, stops.Count());
-		IEntity stop = stops[next];
+		MoveOn(van, stops);
+	}
 
+	//------------------------------------------------------------------------------------------------
+	//! Server: the van to the next stop, the box set down beside it, the vault restocked.
+	protected void MoveOn(notnull IEntity van, notnull array<IEntity> stops)
+	{
+		int next = LF_CashVanRoute.NextStop(m_iStop, stops.Count());
 		vector transform[4];
-		stop.GetWorldTransform(transform);
-		van.SetTransform(transform);
-		// The box goes with the van: set down at its kerb-side door from the van's new pose, on the surface there.
-		door.SetOrigin(LF_Dispatch.RestingSpot(van.CoordToParent(m_vBoxOffset) + "0 0.5 0", door));
-		door.SetAngles(van.GetAngles() + Vector(0, m_fBoxYaw, 0));
-		Physics physics = van.GetPhysics();
-		if (physics)
-		{
-			physics.SetVelocity(vector.Zero);
-			physics.SetAngularVelocity(vector.Zero);
-		}
+		stops[next].GetWorldTransform(transform);
+		int perfToken = LF_Perf.Begin();
+		LF_CashVanRoute.MoveVan(van, transform);
+		LF_Perf.End("Bank.vanMove", perfToken);
+		perfToken = LF_Perf.Begin();
+		SetBoxBeside(van);
+		LF_Perf.End("Bank.vanBox", perfToken);
 
 		m_iStop = next;
-		LF_BankVaultComponent vault = LF_Component<LF_BankVaultComponent>.Find(door);
+		perfToken = LF_Perf.Begin();
+		RestockVault();
+		LF_Perf.End("Bank.vanRestock", perfToken);
+
+		LF_Debug.Info("Bank", string.Format("cash van moved to stop %1 of %2 and restocked", next, GetRouteId()));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The box goes with the van: set down at its kerb-side door from the van's pose, on the surface there.
+	protected void SetBoxBeside(notnull IEntity van)
+	{
+		IEntity door = GetOwner();
+		door.SetOrigin(LF_Dispatch.RestingSpot(van.CoordToParent(m_vBoxOffset) + "0 0.5 0", door));
+		door.SetAngles(van.GetAngles() + Vector(0, m_fBoxYaw, 0));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void RestockVault()
+	{
+		LF_BankVaultComponent vault = LF_Component<LF_BankVaultComponent>.Find(GetOwner());
 		if (vault)
 			LF_Bank.Restock(vault.GetVaultId());
+	}
 
-		LF_Debug.Info("Bank", string.Format("cash van moved to stop %1 of %2 and restocked", next, routeId));
+	//------------------------------------------------------------------------------------------------
+	//! Harness `vanstall` (#5630): one part of the step with no player check; `step` is the whole move.
+	void StepPart(string part)
+	{
+		IEntity van = LF_CashVanRoute.FindVan(GetRouteId());
+		if (!van)
+			return;
+
+		if (part == "step")
+		{
+			array<IEntity> stops = {};
+			if (LF_CashVanRoute.FindStops(GetRouteId(), stops) >= 2)
+				MoveOn(van, stops);
+		}
+		else if (part == "box")
+		{
+			SetBoxBeside(van);
+		}
+		else if (part == "restock")
+		{
+			RestockVault();
+		}
 	}
 }

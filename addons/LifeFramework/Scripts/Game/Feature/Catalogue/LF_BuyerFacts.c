@@ -26,6 +26,20 @@ class LF_BuyerFacts
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The buyer's wanted level; 0 when clean.
+	int WantedLevel()
+	{
+		return 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether the buyer can take an item over a counter: alive, not downed, not restrained.
+	bool CanTrade()
+	{
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The localization key of a licence's name, for a refusal.
 	string LicenceName(LF_ELicenseType licence)
 	{
@@ -48,6 +62,7 @@ class LF_BuyerFacts
 class LF_EntityBuyerFacts : LF_BuyerFacts
 {
 	static const string JOB_POLICE = "POLICE";
+	static const string JOB_MEDIC = "MEDIC";
 
 	protected IEntity m_Buyer;
 
@@ -62,6 +77,11 @@ class LF_EntityBuyerFacts : LF_BuyerFacts
 	//------------------------------------------------------------------------------------------------
 	override bool HasLicence(LF_ELicenseType licence)
 	{
+		// The ambulance service ID is never issued; a medic clocked in at the clinic duty desk stands
+		// for it, so a gate or a stop search that asks for it accepts the on-duty medic (#5065).
+		if (licence == LF_ELicenseType.MEDIC_ACCESS && JobRank(JOB_MEDIC) >= 0)
+			return true;
+
 		LF_LicenseManagerComponent licences = LF_Component<LF_LicenseManagerComponent>.Find(m_Buyer);
 		if (!licences)
 			return false;
@@ -72,6 +92,19 @@ class LF_EntityBuyerFacts : LF_BuyerFacts
 	//------------------------------------------------------------------------------------------------
 	override int JobRank(string job)
 	{
+		if (job == JOB_MEDIC)
+		{
+			// On duty at the clinic desk is the qualification (the medic rank); a medic who took the job
+			// through the job component (a granted ambulance service ID) keeps the job level.
+			LF_PlayerAccountManager medicAccounts = LF_PlayerAccountManager.GetInstance();
+			if (medicAccounts)
+			{
+				int dutyRank = LF_MedicDuty.QualifyingRank(medicAccounts.GetAccount(m_Buyer));
+				if (dutyRank >= 0)
+					return dutyRank;
+			}
+		}
+
 		if (job != JOB_POLICE)
 		{
 			// The buyer must be in that job now (LF_EJobType name); an id no job has never matches.
@@ -101,6 +134,32 @@ class LF_EntityBuyerFacts : LF_BuyerFacts
 			return 0;
 
 		return LF_OrgRules.RightsOf(LF_OrganizationManager.GetByCharacter(characterId), characterId);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override int WantedLevel()
+	{
+		LF_PlayerAccountManager accounts = LF_PlayerAccountManager.GetInstance();
+		if (!accounts)
+			return 0;
+
+		LF_PlayerAccount account = accounts.GetAccount(m_Buyer);
+		if (!account)
+			return 0;
+
+		return account.GetWantedLevel();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanTrade()
+	{
+		if (!LF_Utils.IsAliveState(m_Buyer))
+			return false;
+
+		if (LF_Downed.IsDowned(m_Buyer))
+			return false;
+
+		return !LF_Restraint.IsRestrained(m_Buyer);
 	}
 
 	//------------------------------------------------------------------------------------------------

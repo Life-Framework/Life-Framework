@@ -18,6 +18,8 @@
 //      use every lane behind the holder's RAM and heat gate; a machine that goes away requeues the run.
 //   7. burst starts (#1195): N queued runs start together on N free lanes, in queue order, behind the RAM of the
 //      starts in flight; a granted ticket stops blocking; atomic lane locks across racing holders; one snapshot per burst.
+// Sections (2026-11-27): nine parallel processes, each with the isolation below and the guard check at its end. red-proof: the
+// session-folder guard check inverted and the holder-config lane list changed printed their FAIL lines in two sections; restored.
 // red-proof 2026-11-17 (pool VRAM end to end, #2634), on main before the change: "pool settings do not carry the VRAM reserves (undefined, floor undefined)"; "the remote state read does not carry free and total VRAM"; "a 2-client full session went to a PC whose card has 1000 MB free (local) while the laptop had 6000 MB"; "a session started on a laptop with 1000 MB of VRAM free (lf-testbox)"; after it the file passes.
 // red-proof 2026-11-17 (pool-budget-lanes, #1700 #1699), each broken alone: with the boot budget flat 30 s (the old budgetsFor) "CoreOnEveron still gets the 30 s boot budget that killed it (#1700)"; with LF_POOL_THIS_LANES ignored (the old loadMachines) "the leg on lf-cloud still sees 2 session lane(s), the router counted 9 (#1699; this PC: 2)"; with withoutAvoided returning every machine "an avoided machine was still ranked"; with a flat 3 s retry "the lane refusal backoff is 3000,3000,3000,3000,3000,3000".
 // red-proof 2026-11-16 (place-probe-pool): with `local: true` back in place.mjs serverRun "probe: the server run goes through the pool and is not hard-local" (place-tool-selftest); with preferRoomy unused "a probe does not take this PC while it has room".
@@ -68,6 +70,7 @@
 // floor "3x p95 of 9 s runs is under the 30 s floor but was not floored"; with the
 // RAM verdict always ok "RAM gate: a second server started with 0.9 GB free".
 import { spawn, spawnSync } from "node:child_process";
+import { gitSync } from "../lib/git-retry.mjs";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -101,7 +104,7 @@ const REAL_SESSION_BASE = sessionBase();
 const ISO = scratchDir("lf-pool-iso-");
 mkdirSync(join(ISO, "home", "AppData", "Local"), { recursive: true });
 mkdirSync(join(ISO, "cwd"), { recursive: true });
-spawnSync("git", ["init", "-q", join(ISO, "cwd")], { windowsHide: true });
+gitSync(["init", "-q", join(ISO, "cwd")], { windowsHide: true });
 copyFileSync(join(REAL_REPO, "tools", "pool.json"), join(ISO, "pool.json"));
 process.env.LF_POOL_JSON = join(ISO, "pool.json");
 process.env.LOCALAPPDATA = join(ISO, "home", "AppData", "Local");
@@ -127,15 +130,31 @@ const check = (ok, msg) => {
   if (!ok) failures.push(msg);
 };
 
+// Speed (2026-11-27): the pool selftest was one 1,500-line story of about 50 s. Its parts share no state beyond the isolation above, which every
+// process sets up, so they are sections run in parallel child processes (tools/lib/selftest-sections.mjs). Every section ends with the
+// guard check (nothing touched the real pool) and prints its failures; the parent adds them up.
+import { sections } from "../lib/selftest-sections.mjs";
+const S = sections(import.meta.url);
+const section = (name, fn) => S.add(name, async () => {
+  try {
+    await fn();
+  } catch (e) {
+    failures.push(`section '${name}' threw: ${e.stack || e.message}`);
+  }
+  const touched = guard.violations();
+  check(touched.length === 0, `the selftest touched the real pool (${touched.length}): ${[...new Set(touched)].slice(0, 5).join(' | ')}`);
+  for (const m of failures) console.log(`FAIL  ${m}`);
+});
+
+const deadPid = spawnSync(process.execPath, ["-e", ""]).pid;
+const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
+
+section("isolation guard and remote verdicts", () => {
 check(guard.expectViolation(() => readdirSync(join(REAL_HUB, "locks"))), "the guard does not stop a read of the real tmp/wt/locks");
 check(guard.expectViolation(() => writeFileSync(join(REAL_HUB, "locks", "server-2001.lock"), "{}")), "the guard does not stop a write of the real server-2001 lock");
 check(guard.expectViolation(() => readdirSync(REAL_SESSION_BASE)), "the guard does not stop a listing of the real session folders");
 check(guard.expectViolation(() => spawnSync("taskkill", ["/T", "/F", "/PID", "4"])), "the guard does not stop a taskkill of a process this selftest did not start");
 check(!existsSync(join(ISO, "home", "AppData", "Local", "LifeFramework", "session", "x")) && pool.poolSettings(join(ISO, "cwd")) !== null, "the pool does not run on the fixture pool.json and session base");
-
-const deadPid = spawnSync(process.execPath, ["-e", ""]).pid;
-const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
-
 // 1. dead owner of a remote slot
 const remote = { name: "server-2001", pid: 4242, token: "t", rDir: "C:/LF/x", slug: "s", purpose: "test only", origin: hostname(), at: ago(1), serverAlive: true };
 check(pool.remoteBusyVerdict({ ...remote, originPid: deadPid }, [])?.kind === "dead-owner", "dead owner pid on this PC: no reclaim verdict");
@@ -158,10 +177,12 @@ try {
 } catch (e) {
   failures.push(`holder script: ${e.message}`);
 }
+});
 
 const dir = scratchDir("lf-pool-selftest-");
+section("config flip, hung holder, lanes, queue, reaper, hold cap", async () => {
 try {
-  spawnSync("git", ["init", "-q", dir], { windowsHide: true });
+  gitSync(["init", "-q", dir], { windowsHide: true });
 
   // 2. config flip while waiting
   const cfg = (disabled) => writeFileSync(join(dir, "lf.local.json"), JSON.stringify({ pool: { machines: [{ name: "local", disabled }] } }));
@@ -353,7 +374,7 @@ try {
   const live = spawn(process.execPath, ["-e", "setTimeout(()=>{},120000)"], { stdio: "ignore", windowsHide: true });
   const rLockDir = join(rdir, "tmp", "wt", "locks");
   mkdirSync(rLockDir, { recursive: true });
-  spawnSync("git", ["init", "-q", rdir], { windowsHide: true });
+  gitSync(["init", "-q", rdir], { windowsHide: true });
   writeFileSync(join(rdir, "lf.local.json"), JSON.stringify({ pool: { machines: [{ name: "lf-testbox", disabled: true }, { name: "local", lanes: { test: 1 } }] } }));
   const hold = (name, extra = {}) => writeFileSync(join(rLockDir, `${name}.lock`), JSON.stringify({ pid: live.pid, at: new Date().toISOString(), name, root: rdir, slug: "holder", ...extra }));
   const envKeys = ["LF_POOL_MIN_FREE_MB", "LF_POOL_PROMOTE_MIN", "LF_POOL_SESSION_IDLE_MIN", "LF_POOL_SESSION_RESERVE_SERVER_MB", "LF_POOL_SESSION_RESERVE_CLIENT_MB"];
@@ -509,6 +530,27 @@ try {
       const old = lease();
       writeFileSync(join(sdir, "lease.json"), JSON.stringify({ ...old, lastCommandAt: new Date().toISOString(), holdSeenAt: new Date(Date.now() - 5 * 60000).toISOString(), holdWarnedAt: new Date(Date.now() - 10 * 60000).toISOString() }));
       check(reapHold(sessWait).length === 0, "a warning whose waiters left closed the session at once");
+
+      // A proof or restart in progress (a fresh heartbeat, tools/lib/session-heartbeat.mjs) is never closed under it:
+      // not as idle, not by the hold cap once the grace is over; a stale heartbeat or a hung proof past the extra window is.
+      // 2026-11-27: two sessions were closed as idle 5-6 min after `ready` while their agent's command waited.
+      {
+        const busySettings = { ...settings, sessionBusyExtraMin: 20 };
+        const reapBusy = (lease, held = 25) => {
+          const at = new Date(Date.now() - held * 60000).toISOString();
+          writeFileSync(join(sdir, "session.json"), JSON.stringify({ startedAt: at, readyAt: at, heldSince: at, holdCap: true, holdMin: 20 }));
+          writeFileSync(join(sdir, "lease.json"), JSON.stringify(lease));
+          rmSync(join(sdir, "reaped.json"), { force: true });
+          return pool.reapIdleSessions(rdir, [lanes], sessWait, busySettings, { sessionDir: sdir, close: (i) => closed.push(i.pid) }).length;
+        };
+        const iso = (offMs) => new Date(Date.now() + offMs).toISOString();
+        const warned = { holdSeenAt: iso(0), holdWarnedAt: iso(-10 * 60000) };
+        check(reapBusy({ lastCommandAt: iso(-30 * 60000), busyUntil: iso(60000), ...warned }) === 0, "a session with a fresh heartbeat was closed (idle or hold cap) under its running proof");
+        check(reapBusy({ lastCommandAt: iso(-30 * 60000) }) === 1, "a session idle 30 min with no heartbeat was kept");
+        check(reapBusy({ lastCommandAt: iso(-30 * 60000), busyUntil: iso(-20 * 60000) }) === 1, "a session whose heartbeat stopped 20 min ago was kept as busy");
+        check(reapBusy({ lastCommandAt: iso(0), busyUntil: iso(-1000), ...warned }) === 1, "a driven session past its hold cap and grace, heartbeat gone, was kept");
+        check(reapBusy({ lastCommandAt: iso(0), busyUntil: iso(60000), ...warned }, 50) === 1, "a hung proof (heartbeat on, 50 min held, cap 20 + 5 + 20) kept its lane for ever");
+      }
     }
 
     // Short timeout end to end: a queued session request closes an idle session and takes the slot.
@@ -607,7 +649,18 @@ try {
     } catch {}
     rmSync(rdir, { recursive: true, force: true });
   }
+} finally {
+  rmSync(dir, { recursive: true, force: true });
+}
+});
 
+section("run folders, retention, budgets, lane env, bundle checkout", async () => {
+try {
+  gitSync(["init", "-q", dir], { windowsHide: true });
+  // what the earlier part of this story declared and the rest still reads
+  const local = { name: "local", via: "local", slots: 1 };
+  const lanes = { name: "local", via: "local", slots: 1, lanes: { test: 2, session: 1 } };
+  const T0 = Date.parse("2026-01-01T00:00:00Z");
   // #542: three stacked requests from one worktree are one queue entry; the older ones are dropped.
   {
     const sk = (file, slug, pid, lane = "session") => ({ file, slug, pid, lane, at: new Date(T0).toISOString() });
@@ -896,14 +949,14 @@ try {
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
+});
 
 const dir0 = () => {
   const d = scratchDir("lf-holdercfg2-");
-  spawnSync("git", ["init", "-q", d], { windowsHide: true });
+  gitSync(["init", "-q", d], { windowsHide: true });
   return d;
 };
-// 6. Throughput (pool-throughput): sessions of any size on any machine, live RAM per machine,
-// a machine that goes away requeues the job.
+section("throughput: laptop verdicts, holder config and its RAM gate", async () => {
 {
   const laptop = { name: "lf-testbox", via: "ssh", host: "lf-testbox", root: "C:/LF/Life-Framework", slots: 1, lanes: { test: 3, session: 3 }, caps: ["server", "clients"] };
   const settings = { minFreeMb: 1500, sessionReserveServerMb: 600, sessionReserveClientMb: 850, sessionReserve: { lowspec: { serverMb: 600, clientMb: 800 } } };
@@ -921,7 +974,7 @@ const dir0 = () => {
   check(pool.heldMbOf(settings, [{ purpose: "session", clients: 2, profile: "full" }, { purpose: "test only" }, { purpose: "session", clients: 1, profile: "lowspec", alive: false }]) === 2300 + 600, "heldMbOf");
   // Remote tests use every test lane of the laptop (54 of 54 laptop test runs used server-test-1 only), behind the RAM gate.
   const tdir = scratchDir("lf-holdercfg-");
-  spawnSync("git", ["init", "-q", tdir], { windowsHide: true });
+  gitSync(["init", "-q", tdir], { windowsHide: true });
   const snap = { sha: "a".repeat(40), head: "b".repeat(40) };
   const hc = pool.holderConfig(tdir, laptop, snap, { purpose: "test only", settings });
   check(hc.slots.map((x) => x.lock).join() === "server-test-1,server-test-2,server-test-3", `remote tests do not try every test lane (${hc.slots.map((x) => x.lock).join()})`);
@@ -943,6 +996,15 @@ const dir0 = () => {
     check(/lf-pool: pass/.test(gate(0, 1)), "the holder's RAM gate refused a test with RAM to spare");
     rmSync(ld, { recursive: true, force: true });
   }
+}
+});
+
+section("throughput: burst starts", async () => {
+{
+  const laptop = { name: "lf-testbox", via: "ssh", host: "lf-testbox", root: "C:/LF/Life-Framework", slots: 1, lanes: { test: 3, session: 3 }, caps: ["server", "clients"] };
+  const settings = { minFreeMb: 1500, sessionReserveServerMb: 600, sessionReserveClientMb: 850, sessionReserve: { lowspec: { serverMb: 600, clientMb: 800 } } };
+  const st = pool.parseRemoteState(['lf-pool: lock server-2001 True {"pid":5,"purpose":"session","clients":2,"profile":"full","at":"2026-01-01T00:00:00Z"}', "lf-pool: lock server-2011 free", 'lf-pool: lock server-2021 False {"pid":6}', "lf-pool: ram 2867 15606"].join(String.fromCharCode(13, 10)));
+  const snap = { sha: "a".repeat(40), head: "b".repeat(40) };
   // Burst starts (#1195): with N free lanes and N queued runs for a machine, all N start together.
   // Before, only the head of a machine's queue tried it and each remote start (2-3 s, 22 s for a new
   // run folder) held everyone behind it: 14 runs on a 16-lane box never ran more than 7 at once.
@@ -985,7 +1047,7 @@ const dir0 = () => {
     const sl = ["server-test-1", "server-test-2", "server-test-3", "server-test-4"].map((lock) => ({ lock }));
     check(q.rotateSlots(sl, ["server-test-2", "server-test-4"], 1).map((x) => x.lock).join() === "server-test-4,server-test-1,server-test-2,server-test-3" && q.rotateSlots(sl, ["server-test-2"], 0) === sl, "rotateSlots");
     const tdir2 = scratchDir("lf-burstcfg-");
-    spawnSync("git", ["init", "-q", tdir2], { windowsHide: true });
+    gitSync(["init", "-q", tdir2], { windowsHide: true });
     const hb = pool.holderConfig(tdir2, cloud, { sha: "a".repeat(40), head: "b".repeat(40) }, { purpose: "test fast", settings: bst, aheadMb: 2400, freeLocks: ["server-test-3", "server-test-5"], position: 1 });
     check(hb.ram.aheadMb === 2400 && hb.ram.testMb === 800 && hb.ram.testBootS === 60 && hb.slots[0].lock === "server-test-5" && /Life-Framework-lane-server-test-5$/.test(hb.slots[0].dir) && hb.slots.length === 16, "the holder of a burst start does not carry the in-flight reserves or its own first lane");
     rmSync(tdir2, { recursive: true, force: true });
@@ -1054,10 +1116,10 @@ const dir0 = () => {
     // One snapshot per burst: runs asked together from one worktree share it (14 private snapshots at
     // once took 5-19 s and one failed on a loose object another was writing).
     const sr = scratchDir("lf-snapshare-");
-    spawnSync("git", ["init", "-q", sr], { windowsHide: true });
+    gitSync(["init", "-q", sr], { windowsHide: true });
     writeFileSync(join(sr, "a.txt"), "a");
-    spawnSync("git", ["-C", sr, "add", "-A"], { windowsHide: true });
-    spawnSync("git", ["-C", sr, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "a"], { windowsHide: true });
+    gitSync(["-C", sr, "add", "-A"], { windowsHide: true });
+    gitSync(["-C", sr, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "a"], { windowsHide: true });
     let takes = 0;
     let clock = 1000000;
     const fake = () => ({ sha: "c".repeat(40), head: "d".repeat(40), n: ++takes });
@@ -1109,6 +1171,15 @@ const dir0 = () => {
     check(shas.every(Boolean) && new Set(shas).size === 1 && took === 1, "six runs asked together did not share one snapshot (" + took + " takes, " + new Set(shas).size + " shas; " + sixRuns.find((o) => !/sha /.test(o))?.slice(0, 200) + ")");
     rmSync(sr, { recursive: true, force: true });
   }
+}
+});
+
+section("throughput: heat, idle sessions, a machine that goes away", async () => {
+{
+  const laptop = { name: "lf-testbox", via: "ssh", host: "lf-testbox", root: "C:/LF/Life-Framework", slots: 1, lanes: { test: 3, session: 3 }, caps: ["server", "clients"] };
+  const settings = { minFreeMb: 1500, sessionReserveServerMb: 600, sessionReserveClientMb: 850, sessionReserve: { lowspec: { serverMb: 600, clientMb: 800 } } };
+  const st = pool.parseRemoteState(['lf-pool: lock server-2001 True {"pid":5,"purpose":"session","clients":2,"profile":"full","at":"2026-01-01T00:00:00Z"}', "lf-pool: lock server-2011 free", 'lf-pool: lock server-2021 False {"pid":6}', "lf-pool: ram 2867 15606"].join(String.fromCharCode(13, 10)));
+  const snap = { sha: "a".repeat(40), head: "b".repeat(40) };
   // Heat (the laptop powers itself off at ~95 °C): a fresh reading at or over thermalHoldC holds new jobs there.
   check(pool.parseRemoteState("lf-pool: ram 4000 15606" + String.fromCharCode(10) + "lf-pool: thermal 93.1").thermalC === 93.1, "parseRemoteState drops the temperature");
   const hot = pool.remoteSessionVerdict({ ...laptop, thermalHoldC: 90 }, { ...st, freeMb: 9000, thermalC: 93.1 }, settings, { clients: 1, profile: "lowspec" });
@@ -1135,7 +1206,7 @@ const dir0 = () => {
   // nobody waiting; a lease protects one; a fresh client command counts as activity.
   {
     const rroot = scratchDir("lf-rreap-");
-    spawnSync("git", ["init", "-q", rroot], { windowsHide: true });
+    gitSync(["init", "-q", rroot], { windowsHide: true });
     const now = Date.parse("2026-11-14T12:00:00Z");
     const ago2 = (min) => new Date(now - min * 60000).toISOString();
     const row = (name, idleMin, extra = {}) => ({ name, lock: { slug: name, root: "C:/LF/rt-" + name, at: ago2(60) }, readyAt: ago2(60), lease: { lastCommandAt: ago2(idleMin) }, mtimes: [], dir: "x", ...extra });
@@ -1151,7 +1222,7 @@ const dir0 = () => {
   // A machine that went away mid-run: the run is queued again, the machine marked down.
   {
     const groot = scratchDir("lf-gone-");
-    spawnSync("git", ["init", "-q", groot], { windowsHide: true });
+    gitSync(["init", "-q", groot], { windowsHide: true });
     const slot = { local: false, machine: laptop, lost: false };
     check(pool.machineGone(groot, slot, 255, { probe: () => ({ reachable: false }) }) === true, "a run whose machine stopped answering was not queued again");
     const hf = join(groot, "tmp", "wt", "pool", "health.json");
@@ -1162,11 +1233,20 @@ const dir0 = () => {
     check(pool.machineGone(groot, { local: true }, 255) === false, "a local run counts as a lost machine");
     rmSync(groot, { recursive: true, force: true });
   }
+}
+});
+
+section("throughput: busy but answering machines, a machine that comes back", async () => {
+{
+  const laptop = { name: "lf-testbox", via: "ssh", host: "lf-testbox", root: "C:/LF/Life-Framework", slots: 1, lanes: { test: 3, session: 3 }, caps: ["server", "clients"] };
+  const settings = { minFreeMb: 1500, sessionReserveServerMb: 600, sessionReserveClientMb: 850, sessionReserve: { lowspec: { serverMb: 600, clientMb: 800 } } };
+  const st = pool.parseRemoteState(['lf-pool: lock server-2001 True {"pid":5,"purpose":"session","clients":2,"profile":"full","at":"2026-01-01T00:00:00Z"}', "lf-pool: lock server-2011 free", 'lf-pool: lock server-2021 False {"pid":6}', "lf-pool: ram 2867 15606"].join(String.fromCharCode(13, 10)));
+  const snap = { sha: "a".repeat(40), head: "b".repeat(40) };
   // 2026-11-14: lf-cloud ran 3 servers, 6 clients and 2 Workbenches with 18 GB free, one ssh probe
   // timed out, and `pool status` said DOWN. A busy machine that answered lately stays in use as "slow".
   {
     const hroot = scratchDir("lf-health-");
-    spawnSync("git", ["init", "-q", hroot], { windowsHide: true });
+    gitSync(["init", "-q", hroot], { windowsHide: true });
     const hf = join(hroot, "tmp", "wt", "pool", "health.json");
     const cloud = { name: "lf-cloud", via: "ssh", host: "lf-cloud", root: "C:/LF/Life-Framework" };
     const OK = { stdout: "lf-remote: buildid 123\nlf-pool: ok\n" };
@@ -1240,7 +1320,7 @@ const dir0 = () => {
   // request keeps every machine and takes the laptop as soon as it answers.
   {
     const croot = scratchDir("lf-choose-");
-    spawnSync("git", ["init", "-q", croot], { windowsHide: true });
+    gitSync(["init", "-q", croot], { windowsHide: true });
     writeFileSync(join(croot, "lf.local.json"), JSON.stringify({ pool: { machines: [{ name: "local", lanes: { test: 1, session: 1 } }] } }));
     const holder = spawn(process.execPath, ["-e", "setTimeout(()=>{},60000)"], { stdio: "ignore", windowsHide: true });
     mkdirSync(join(croot, "tmp", "wt", "locks"), { recursive: true });
@@ -1265,12 +1345,21 @@ const dir0 = () => {
       rmSync(croot, { recursive: true, force: true });
     }
   }
+}
+});
+
+section("throughput: VRAM and RAM headroom choice", async () => {
+{
+  const laptop = { name: "lf-testbox", via: "ssh", host: "lf-testbox", root: "C:/LF/Life-Framework", slots: 1, lanes: { test: 3, session: 3 }, caps: ["server", "clients"] };
+  const settings = { minFreeMb: 1500, sessionReserveServerMb: 600, sessionReserveClientMb: 850, sessionReserve: { lowspec: { serverMb: 600, clientMb: 800 } } };
+  const st = pool.parseRemoteState(['lf-pool: lock server-2001 True {"pid":5,"purpose":"session","clients":2,"profile":"full","at":"2026-01-01T00:00:00Z"}', "lf-pool: lock server-2011 free", 'lf-pool: lock server-2021 False {"pid":6}', "lf-pool: ram 2867 15606"].join(String.fromCharCode(13, 10)));
+  const snap = { sha: "a".repeat(40), head: "b".repeat(40) };
   // GPU memory end to end (#2634, tools/lib/pool-vram.mjs): the router (chooseSessionMachine) reads free VRAM
   // per machine (this PC through opts.localVramMb, the laptop through remoteState's vramFreeMb) and sends a
   // client session to the machine whose card holds its clients, though the other has the RAM and is faster.
   {
     const vroot = scratchDir("lf-vram-");
-    spawnSync("git", ["init", "-q", vroot], { windowsHide: true });
+    gitSync(["init", "-q", vroot], { windowsHide: true });
     writeFileSync(join(vroot, "lf.local.json"), JSON.stringify({ pool: { machines: [{ name: "local", lanes: { test: 1, session: 1 } }] } }));
     mkdirSync(join(vroot, "tmp", "wt", "locks"), { recursive: true });
     const quiet = () => {};
@@ -1401,15 +1490,13 @@ const dir0 = () => {
     rmSync(mroot, { recursive: true, force: true });
   }
 }
+});
 
-// Lane run folders (run-overhead): a remote test runs in its lane's shared folder, owned through the lane
-// lock; sessions and gate syncs keep per-worktree folders; the bundle ref is unique per process; the
-// box-side checkout of a shared folder drops what the last run left under addons/ (rdb kept), through
-// the box clone's link-safe delete, and never follows a junction.
+section("lane run folders and the rdb plan", async () => {
 {
   const lroot = scratchDir("lf-lanes-");
   try {
-    spawnSync("git", ["init", "-q", lroot], { windowsHide: true });
+    gitSync(["init", "-q", lroot], { windowsHide: true });
     const box = { name: "lf-x", via: "ssh", host: "lf-x", root: "C:/LF/Life-Framework", slots: 1, lanes: { test: 2, session: 1 } };
     const lsettings = { minFreeMb: 1500, sessionReserveServerMb: 600, sessionReserveClientMb: 850, sessionReserve: { lowspec: { serverMb: 600, clientMb: 800 } } };
     const snap = { sha: "a".repeat(40), head: "b".repeat(40) };
@@ -1429,7 +1516,7 @@ const dir0 = () => {
     writeFileSync(join(main, "tools", "link-safety.mjs"), readFileSync(new URL("../link-safety.mjs", import.meta.url)));
     writeFileSync(join(main, "addons", "A", "Tracked.c"), "tracked");
     writeFileSync(join(main, ".gitignore"), "tmp/\nresourceDatabase.rdb\n");
-    const g = (...a) => spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { windowsHide: true, encoding: "utf8" });
+    const g = (...a) => gitSync(["-c", "user.name=t", "-c", "user.email=t@t", ...a], { windowsHide: true, encoding: "utf8" });
     g("init", "-q", main);
     g("-C", main, "add", "-A");
     g("-C", main, "commit", "-q", "-m", "base");
@@ -1457,9 +1544,6 @@ const dir0 = () => {
   }
 }
 
-// The rdb of a remote run (run-overhead item 4): a pool machine with Workbench refreshes a stale one in
-// its own run, so this PC neither starts its Workbench for it nor sends it the stale copy; a fresh rdb
-// is still sent by hash, and a machine without Workbench still gets this PC's.
 {
   const rr = scratchDir("lf-rdbplan-");
   try {
@@ -1485,17 +1569,12 @@ const dir0 = () => {
     rmSync(rr, { recursive: true, force: true });
   }
 }
+});
 
-const touched = guard.violations();
-check(touched.length === 0, `the selftest touched the real pool (${touched.length}): ${[...new Set(touched)].slice(0, 5).join(" | ")}`);
-guard.uninstall();
-try {
-  safeRemoveTree(ISO);
-} catch {}
-
-if (failures.length) {
-  console.log("pool-selftest: FAIL");
-  for (const f of failures) console.log(`  ${f}`);
-  process.exit(1);
-}
-console.log("pool-selftest: OK (dead remote owner reclaimed, config re-read per poll, hung holder reclaimed + logged, lanes, priority order + promotion, RAM gate, self-deadlock, idle-session reaper, session hold cap + warning + record, queue age kept across retries, runtime budgets, a machine's own hostname entry is local there, sessions consider every machine, a failed bundle fetch shows git's error, retries, then asks for a full bundle, stacked session requests collapse to one, old session folders are removed link-safely, a low disk refuses a start, a session of any size takes whichever machine has the lane and the RAM, a machine that comes back is used, a starved RAM head drains its machine, the laptop is never over-committed, remote tests use every lane behind a RAM gate, a machine that goes away requeues the run)");
+process.exitCode = await S.run({
+  failed: () => failures.length,
+  summary: (n) => {
+    guard.uninstall();
+    return n ? 'pool-selftest: FAIL' : "pool-selftest: OK (dead remote owner reclaimed, config re-read per poll, hung holder reclaimed + logged, lanes, priority order + promotion, RAM gate, self-deadlock, idle-session reaper, session hold cap + warning + record, queue age kept across retries, runtime budgets, a machine's own hostname entry is local there, sessions consider every machine, a failed bundle fetch shows git's error, retries, then asks for a full bundle, stacked session requests collapse to one, old session folders are removed link-safely, a low disk refuses a start, a session of any size takes whichever machine has the lane and the RAM, a machine that comes back is used, a starved RAM head drains its machine, the laptop is never over-committed, remote tests use every lane behind a RAM gate, a machine that goes away requeues the run)";
+  },
+});

@@ -27,6 +27,8 @@ processing upgrade are kept at the desk.
 - `LF_OrganizationManager` / `LF_Organization` — the persisted register (save
   payload unchanged by M1-17). Names checked by `LF_OrgRules.RefuseName` and
   `IsNameTaken`.
+- `LF_OrgProspect` (#4455): an invited member is a prospect for 48 h with no fund or stash right; a
+  leader's promote ends it early; join times are save section `org_prospects`.
 - `LF_OrganizationPlayer` — cash boundary: `Found` (fee from carried MoneyStack),
   deposit, withdraw, buy; `MemberLines` for the ledger.
 - `LF_OrganizationCharacter.c` — ledger RPCs; every register change is refused
@@ -105,3 +107,4 @@ processing upgrade are kept at the desk.
   `node agent-box/session.mjs test-org-sign-proof`.
 - `LF_OrgWarKills` - war kills (#2670, W5). `LF_Murder` skips a kill between members of two organizations at war with `SKIP_ORG_WAR` (no murder, no wanted) unless `warKillsAreMurder` is on; the subscriber on `LF_OnPlayerKilled` files a `war_kill` incident when `tagWarKills` is on. Membership is by the account's active character. A war never lifts a safe zone.
 - `LF_OrgHeldSites` — the held-site rows (#2834): the ledger page lists the base lease and each captured site (`RowsFor`, sent in `RpcDo_LF_OrganizationSites` after each page); a lease change (`LF_OnHideoutLeaseChanged`) refreshes the open ledger of every online member; the war board adds one "held by / unclaimed" line per contested site (`LF_EOrgWarNotice.SITE`).
+- `LF_OrgFlagWall` - the flag sample wall at the registry (#4449): 20 sample flags from slots `gang_flag_01..20`, one in-world action "Fly the <name> flag" each (`LF_OrgFlagWallAction`). A leader's pick goes through `LF_OrgFlagRules.Pick`; a flag held by a gang with a member online is refused in words with the holder named. WORLD `org/flag-wall-actions`.

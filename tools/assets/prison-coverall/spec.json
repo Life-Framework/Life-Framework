@@ -1,0 +1,118 @@
+{
+  "slug": "prison-coverall",
+  "name": "PrisonCoverall",
+  "kind": "clothing",
+  "route": "a",
+  "roadmap": "",
+  "concept": "1989 Everon prison coverall: the vanilla tanker coverall (same mesh, so it fits every body) in washed prison orange, with stenciled black lettering: EVERON CORRECTIONS across the back (route a); a booking number on the chest (#5662): one texture variant per number (variants below, each its own child prefab), and the booking dresses the prisoner in the variant whose number it assigns.",
+  "variants": [
+    { "id": "1138", "paint": "lettering-1138.png" },
+    { "id": "2204", "paint": "lettering-2204.png" },
+    { "id": "2917", "paint": "lettering-2917.png" },
+    { "id": "3066", "paint": "lettering-3066.png" },
+    { "id": "3481", "paint": "lettering-3481.png" },
+    { "id": "4471", "paint": "lettering-4471.png" },
+    { "id": "4930", "paint": "lettering-4930.png" },
+    { "id": "5512", "paint": "lettering-5512.png" },
+    { "id": "6027", "paint": "lettering-6027.png" },
+    { "id": "6753", "paint": "lettering-6753.png" },
+    { "id": "7389", "paint": "lettering-7389.png" },
+    { "id": "8145", "paint": "lettering-8145.png" }
+  ],
+  "base": "{1D99585CF8E34D91}Prefabs/Characters/Uniforms/Suit_Tanker_US_01/Suit_Tanker_US_01.et",
+  "slot": "Jacket",
+  "hide": null,
+  "materials": [
+    {
+      "use": "worn",
+      "maps": {
+        "BCR_1": {
+          "tint": {
+            "rgb": [
+              0.8,
+              0.33,
+              0.06
+            ],
+            "strength": 1,
+            "mask": {
+              "lum": [
+                0,
+                1
+              ],
+              "sat": [
+                0,
+                1
+              ]
+            }
+          },
+          "size": 2048,
+          "paint": "lettering.png"
+        },
+        "DirtBCRMap": {
+          "tint": {
+            "rgb": [
+              0.85,
+              0.35,
+              0.05
+            ],
+            "strength": 1,
+            "mask": {
+              "lum": [
+                0,
+                1
+              ],
+              "sat": [
+                0,
+                1
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "use": "item",
+      "maps": {
+        "BCRMap": {
+          "tint": {
+            "rgb": [
+              0.85,
+              0.35,
+              0.05
+            ],
+            "strength": 1,
+            "mask": {
+              "lum": [
+                0,
+                1
+              ],
+              "sat": [
+                0,
+                1
+              ]
+            }
+          },
+          "size": 2048
+        }
+      }
+    }
+  ],
+  "budget": {
+    "texture_px": 2048,
+    "lod0_tris": 9000,
+    "lod_ratios": [
+      0.5,
+      0.25,
+      0.12
+    ]
+  },
+  "asset_dir": "Assets/Characters/Uniforms/LF/PrisonCoverall",
+  "prefab_dir": "Prefabs/Characters/Uniforms/LF",
+  "prefab": {
+    "name_key": "#LF-Prison_Coverall_Name",
+    "description_key": null
+  },
+  "verify": {
+    "expect": "changed"
+  }
+}

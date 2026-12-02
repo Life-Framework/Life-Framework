@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{A8FCAF264F774C11}Assets/Props/Jank/Data/JK_Rope_BCR.edds"
+ NMOMap "{F5AA57B13C8A849E}Assets/Props/Jank/Data/JK_Rope_NMO.edds"
+}

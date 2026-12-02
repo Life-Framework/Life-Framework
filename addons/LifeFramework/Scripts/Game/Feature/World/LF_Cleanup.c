@@ -209,10 +209,19 @@ class LF_CleanupConfig
 class LF_Cleanup
 {
 	static const string FEATURE = "Cleanup";
+	//! What Consider did with one entity.
+	static const int CONSIDER_SKIP = 0;
+	static const int CONSIDER_KEPT = 1;
+	static const int CONSIDER_REMOVED = 2;
+
+	//! Script time one frame of the timed sweep may take before it stops and resumes next frame.
+	static const int SLICE_BUDGET_MS = 2;	// lf-fixed: frame budget share, not gameplay
 
 	protected static ref map<string, int> s_mLastNearMs;
 	protected static ref set<string> s_mExempt;
 	protected static bool s_bRunning;
+	//! The timed sweep in progress, one slice a frame; null between sweeps.
+	protected static ref LF_CleanupPass s_Pass;
 
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
@@ -220,8 +229,12 @@ class LF_Cleanup
 		s_mLastNearMs = null;
 		s_mExempt = null;
 		if (GetGame() && GetGame().GetCallqueue())
+		{
 			GetGame().GetCallqueue().Remove(SweepWorld);
+			GetGame().GetCallqueue().Remove(SweepSlice);
+		}
 		s_bRunning = false;
+		s_Pass = null;
 		LF_CleanupConfig.Reload();
 	}
 
@@ -262,91 +275,175 @@ class LF_Cleanup
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server, every m_iSweepIntervalSeconds: starts a sweep over the dynamic entities that runs one slice a
+	//! frame (SLICE_BUDGET_MS each) until it has looked at all of them. The one-frame sweep cost 33 ms on
+	//! Everon (22,000 entities) and grows with population.
 	protected static void SweepWorld()
 	{
 		if (!LF_Systems.IsEnabled("World"))
 			return;
 
-		array<vector> players = {};
-		PlayerManager pm = GetGame().GetPlayerManager();
-		if (pm)
-		{
-			array<int> ids = {};
-			pm.GetPlayers(ids);
-			foreach (int id : ids)
-			{
-				IEntity controlled = pm.GetPlayerControlledEntity(id);
-				if (controlled)
-					players.Insert(controlled.GetOrigin());
-			}
-		}
-
-		Sweep(LF_WorldResetScan.All(), players, System.GetTickCount());
+		StartTimedPass();
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! One sweep over the given entities. players: player positions. nowMs: tick count.
+	//! Server: collects the candidates and starts the sliced sweep. A sweep still running is left to
+	//! finish and this beat is skipped: two passes never run at once.
+	//! \return False when a sweep was already running.
+	static bool StartTimedPass()
+	{
+		if (s_Pass && !s_Pass.IsDone())
+		{
+			LF_Debug.Warn(FEATURE, string.Format("sweep still running (%1 of %2 looked at), this beat skipped", s_Pass.Next(), s_Pass.Count()));
+			return false;
+		}
+
+		// The candidates are collected in slices too: the one-frame query plus copy cost 13 ms on Everon.
+		int perfToken = LF_Perf.Begin();
+		s_Pass = LF_CleanupPass.World(PlayerPositions(), System.GetTickCount());
+		LF_Perf.End("Cleanup.begin", perfToken);
+		GetGame().GetCallqueue().CallLater(SweepSlice, 0, true);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Starts the timed pass over the given entities without scheduling it (tests step it by hand).
+	//! \return False when a timed pass is already running (one that has looked at everything does not count).
+	static bool BeginTimedPass(notnull array<IEntity> entities, notnull array<vector> players, int nowMs)
+	{
+		if (s_Pass && !s_Pass.IsDone())
+			return false;
+
+		int perfToken = LF_Perf.Begin();
+		s_Pass = new LF_CleanupPass(entities, players, nowMs);
+		LF_Perf.End("Cleanup.begin", perfToken);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The timed pass in progress, or null.
+	static LF_CleanupPass TimedPass()
+	{
+		return s_Pass;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, each frame while a timed sweep runs.
+	protected static void SweepSlice()
+	{
+		if (!s_Pass)
+		{
+			GetGame().GetCallqueue().Remove(SweepSlice);
+			return;
+		}
+
+		int perfToken = LF_Perf.Begin();
+		bool done = s_Pass.Step(0, SLICE_BUDGET_MS);
+		LF_Perf.End("Cleanup.slice", perfToken);
+		if (!done)
+			return;
+
+		LF_Perf.Gauge("Cleanup.slicesPerSweep", s_Pass.Slices());
+		LF_Perf.Gauge("Cleanup.entitiesPerSweep", s_Pass.Count());
+		s_Pass = null;
+		GetGame().GetCallqueue().Remove(SweepSlice);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Positions of the players' controlled entities now.
+	static array<vector> PlayerPositions()
+	{
+		array<vector> players = {};
+		PlayerManager pm = GetGame().GetPlayerManager();
+		if (!pm)
+			return players;
+
+		array<int> ids = {};
+		pm.GetPlayers(ids);
+		foreach (int id : ids)
+		{
+			IEntity controlled = pm.GetPlayerControlledEntity(id);
+			if (controlled)
+				players.Insert(controlled.GetOrigin());
+		}
+
+		return players;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! What the sweep looks at. Every kind it removes (vehicle, body, loose item) is a dynamic entity, so
+	//! the static world (trees, rocks, buildings: nearly all of Everon's ~295,000) is never collected;
+	//! collecting it froze the server for 1.7 s each sweep (#5630).
+	static array<IEntity> Candidates()
+	{
+		return LF_WorldResetScan.Dynamic();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: one sweep over the given entities with the players' positions now, all in this frame.
+	static int SweepWith(notnull array<IEntity> entities)
+	{
+		return Sweep(entities, PlayerPositions(), System.GetTickCount());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One sweep over the given entities, all in this frame. players: player positions. nowMs: tick count.
+	//! The same pass the timer runs in slices, stepped to the end at once.
 	//! \return How many entities were removed. Logs each removal and one summary line.
 	static int Sweep(notnull array<IEntity> entities, notnull array<vector> players, int nowMs)
 	{
-		LF_CleanupConfig config = LF_CleanupConfig.Get();
-		if (!config)
-			return 0;
+		LF_CleanupPass pass = new LF_CleanupPass(entities, players, nowMs);
+		pass.Step(0, 0);
+		return pass.Removed();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The sweep's verdict on one entity, acted on: a doomed entity is removed here.
+	//! \return CONSIDER_SKIP (not a kind with a rule), CONSIDER_KEPT or CONSIDER_REMOVED.
+	static int Consider(notnull IEntity entity, notnull LF_CleanupConfig config, notnull array<vector> players, int nowMs, notnull set<string> shelf)
+	{
+		LF_ECleanupKind kind = KindOf(entity);
+		if (kind == LF_ECleanupKind.NONE)
+			return CONSIDER_SKIP;
+
+		LF_CleanupRule rule = config.Find(KindName(kind));
+		if (!rule)
+			return CONSIDER_SKIP;
 
 		if (!s_mLastNearMs)
 			s_mLastNearMs = new map<string, int>();
 
-		array<IEntity> doomed = {};
-		int kept;
-		foreach (IEntity entity : entities)
+		string stay = ProtectedReason(entity, shelf);
+		if (stay.IsEmpty())
 		{
-			LF_ECleanupKind kind = KindOf(entity);
-			if (kind == LF_ECleanupKind.NONE)
-				continue;
+			string key = entity.GetID().ToString();
+			float distance = NearestPlayer(entity.GetOrigin(), players);
+			if (!s_mLastNearMs.Contains(key) || distance < rule.m_iMinPlayerDistance)
+				s_mLastNearMs.Set(key, nowMs);
 
-			LF_CleanupRule rule = config.Find(KindName(kind));
-			if (!rule)
-				continue;
-
-			string stay = ProtectedReason(entity);
-			if (stay.IsEmpty())
-			{
-				string key = entity.GetID().ToString();
-				float distance = NearestPlayer(entity.GetOrigin(), players);
-				if (!s_mLastNearMs.Contains(key) || distance < rule.m_iMinPlayerDistance)
-					s_mLastNearMs.Set(key, nowMs);
-
-				int ageSeconds = (nowMs - s_mLastNearMs.Get(key)) / 1000;
-				stay = rule.Verdict(ageSeconds, distance, HealthPercent(entity), LF_Utils.GetPrefabName(entity));
-			}
-
-			if (stay.IsEmpty())
-				doomed.Insert(entity);
-			else
-				kept++;
+			int ageSeconds = (nowMs - s_mLastNearMs.Get(key)) / 1000;
+			stay = rule.Verdict(ageSeconds, distance, HealthPercent(entity), LF_Utils.GetPrefabName(entity));
 		}
 
-		int removed;
-		foreach (IEntity gone : doomed)
-		{
-			LF_Debug.Info(FEATURE, string.Format("removed %1 %2 at %3", KindName(KindOf(gone)), gone.GetPrefabData().GetPrefabName(), gone.GetOrigin()));
-			s_mLastNearMs.Remove(gone.GetID().ToString());
-			SCR_EntityHelper.DeleteEntityAndChildren(gone);
-			removed++;
-		}
+		if (!stay.IsEmpty())
+			return CONSIDER_KEPT;
 
-		if (removed > 0)
-			LF_Debug.Info(FEATURE, string.Format("sweep removed %1, kept %2", removed, kept));
-
-		return removed;
+		LF_Debug.Info(FEATURE, string.Format("removed %1 %2 at %3", KindName(kind), entity.GetPrefabData().GetPrefabName(), entity.GetOrigin()));
+		s_mLastNearMs.Remove(entity.GetID().ToString());
+		SCR_EntityHelper.DeleteEntityAndChildren(entity);
+		return CONSIDER_REMOVED;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Why an entity is never swept whatever the rule says, or an empty string.
-	static string ProtectedReason(IEntity entity)
+	//! shelf: the ids of every store's display copies (LF_StoreComponent.CollectShelfIds).
+	static string ProtectedReason(IEntity entity, notnull set<string> shelf)
 	{
 		if (s_mExempt && s_mExempt.Contains(entity.GetID().ToString()))
 			return "registered exempt";
+
+		if (shelf.Contains(entity.GetID().ToString()))
+			return "store shelf display";
 
 		if (!entity.GetName().IsEmpty())
 			return "named mission entity";
@@ -420,6 +517,260 @@ class LF_Cleanup
 			return LF_CleanupConfig.PERCENT_MAX;
 
 		return Math.Round(damage.GetHealthScaled() * LF_CleanupConfig.PERCENT_MAX);
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! One cleanup sweep over a fixed list of entities, run in slices. It keeps entity ids, not entities:
+//! each is looked up again when its turn comes, so one deleted while the pass runs is skipped. The
+//! players' positions, the clock and the store shelf ids are taken once, when the pass starts, as the
+//! one-frame sweep did; an entity is judged and, if doomed, removed in the same slice.
+class LF_CleanupPass
+{
+	//! Entities between two looks at the clock.
+	static const int CLOCK_EVERY = 16;	// lf-fixed: loop granularity, not gameplay
+
+	protected ref array<EntityID> m_aIds = {};
+	protected ref array<vector> m_aPlayers = {};
+	protected ref set<string> m_Shelf = new set<string>();
+	protected int m_iNowMs;
+	protected int m_iNext;
+	protected int m_iRemoved;
+	protected int m_iKept;
+	protected int m_iSlices;
+	protected bool m_bLogged;
+
+	//! The world pass collects in TILES x TILES columns over the world's bounds, a few a frame.
+	static const int TILES = 16;	// lf-fixed: collection granularity, not gameplay
+
+	//! Next tile to collect; TILES * TILES when collection is over (or there was none to do).
+	protected int m_iTile = TILES * TILES;
+	protected vector m_vMins;
+	protected float m_fTileX;
+	protected float m_fTileZ;
+	protected float m_fMinY;
+	protected float m_fMaxY;
+
+	//------------------------------------------------------------------------------------------------
+	//! A pass over the given entities (tests, the one-frame Sweep).
+	void LF_CleanupPass(notnull array<IEntity> entities, notnull array<vector> players, int nowMs)
+	{
+		foreach (IEntity entity : entities)
+		{
+			if (entity)
+				m_aIds.Insert(entity.GetID());
+		}
+
+		m_aPlayers.Copy(players);
+		m_iNowMs = nowMs;
+
+		// Goods a store owns on its shelves are displays, not litter (#4819).
+		foreach (string storeKey, LF_StoreComponent store : LF_Stores.Stores())
+			store.CollectShelfIds(m_Shelf);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A pass over every dynamic entity of the world (what LF_Cleanup.Candidates finds), collected a
+	//! few tiles a frame by CollectStep before any is judged.
+	static LF_CleanupPass World(notnull array<vector> players, int nowMs)
+	{
+		array<IEntity> none = {};
+		LF_CleanupPass pass = new LF_CleanupPass(none, players, nowMs);
+		pass.StartCollect();
+		return pass;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The same space LF_WorldResetScan.Query covers (the world box grown to its bounding sphere), cut
+	//! into tiles. Each entity a tile query finds is kept by one tile only: the tile its origin falls in,
+	//! an origin outside the grid counting for the nearest edge tile.
+	protected void StartCollect()
+	{
+		BaseWorld world;
+		if (GetGame())
+			world = GetGame().GetWorld();
+
+		if (!world)
+			return;
+
+		vector mins, maxs;
+		world.GetBoundBox(mins, maxs);
+		vector centre = (mins + maxs) * 0.5;
+		float radius = vector.Distance(mins, maxs) * 0.5 + 100;
+		m_vMins = Vector(centre[0] - radius, 0, centre[2] - radius);
+		m_fTileX = radius * 2 / TILES;
+		m_fTileZ = radius * 2 / TILES;
+		m_fMinY = centre[1] - radius;
+		m_fMaxY = centre[1] + radius;
+		m_iTile = 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool IsCollecting()
+	{
+		return m_iTile < TILES * TILES;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Collects tiles until budgetMs have passed (0: no budget) or maxTiles are done (0: no cap); one tile at least.
+	//! \return True when collection is over.
+	bool CollectStep(int budgetMs, int maxTiles = 0)
+	{
+		BaseWorld world;
+		if (GetGame())
+			world = GetGame().GetWorld();
+
+		if (!world)
+			m_iTile = TILES * TILES;
+
+		int start = System.GetTickCount();
+		int done;
+		while (IsCollecting())
+		{
+			if (budgetMs > 0 && done > 0 && System.GetTickCount(start) >= budgetMs)
+				break;
+
+			if (maxTiles > 0 && done >= maxTiles)
+				break;
+
+			int column = m_iTile % TILES;
+			int row = m_iTile / TILES;
+			vector lo = Vector(m_vMins[0] + column * m_fTileX, m_fMinY, m_vMins[2] + row * m_fTileZ);
+			vector hi = Vector(lo[0] + m_fTileX, m_fMaxY, lo[2] + m_fTileZ);
+			world.QueryEntitiesByAABB(lo, hi, CollectInTile, null, EQueryEntitiesFlags.DYNAMIC);
+			m_iTile++;
+			done++;
+		}
+
+		return !IsCollecting();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool CollectInTile(IEntity entity)
+	{
+		if (!entity)
+			return true;
+
+		vector origin = entity.GetOrigin();
+		int column = Math.ClampInt(Math.Floor((origin[0] - m_vMins[0]) / m_fTileX), 0, TILES - 1);
+		int row = Math.ClampInt(Math.Floor((origin[2] - m_vMins[2]) / m_fTileZ), 0, TILES - 1);
+		if (row * TILES + column == m_iTile)
+			m_aIds.Insert(entity.GetID());
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The ids collected or given so far (tests).
+	array<EntityID> Ids()
+	{
+		return m_aIds;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One slice: collection first (a world pass), then at most maxEntities (0: no cap), stopping once
+	//! budgetMs of script time have passed (0: no budget). A slice always does some work, so every pass
+	//! ends.
+	//! \return True when the pass has looked at every entity (the summary line is logged then).
+	bool Step(int maxEntities, int budgetMs)
+	{
+		if (IsCollecting())
+		{
+			m_iSlices++;
+			CollectStep(budgetMs);
+			return false;
+		}
+
+		if (IsDone())
+			return Finish();
+
+		LF_CleanupConfig config = LF_CleanupConfig.Get();
+		BaseWorld world;
+		if (GetGame())
+			world = GetGame().GetWorld();
+
+		if (!config || !world)
+		{
+			m_iNext = m_aIds.Count();
+			return Finish();
+		}
+
+		m_iSlices++;
+		int start = System.GetTickCount();
+		int looked;
+		while (m_iNext < m_aIds.Count())
+		{
+			if (maxEntities > 0 && looked >= maxEntities)
+				break;
+
+			if (budgetMs > 0 && looked > 0 && looked % CLOCK_EVERY == 0 && System.GetTickCount(start) >= budgetMs)
+				break;
+
+			IEntity entity = world.FindEntityByID(m_aIds[m_iNext]);
+			m_iNext++;
+			looked++;
+			if (!entity)
+				continue;
+
+			int verdict = LF_Cleanup.Consider(entity, config, m_aPlayers, m_iNowMs, m_Shelf);
+			if (verdict == LF_Cleanup.CONSIDER_REMOVED)
+				m_iRemoved++;
+			else if (verdict == LF_Cleanup.CONSIDER_KEPT)
+				m_iKept++;
+		}
+
+		if (IsDone())
+			return Finish();
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool Finish()
+	{
+		if (!m_bLogged && m_iRemoved > 0)
+			LF_Debug.Info(LF_Cleanup.FEATURE, string.Format("sweep removed %1, kept %2", m_iRemoved, m_iKept));
+
+		m_bLogged = true;
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool IsDone()
+	{
+		return !IsCollecting() && m_iNext >= m_aIds.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Entities in the pass.
+	int Count()
+	{
+		return m_aIds.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Entities looked at so far.
+	int Next()
+	{
+		return m_iNext;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	int Removed()
+	{
+		return m_iRemoved;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	int Kept()
+	{
+		return m_iKept;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	int Slices()
+	{
+		return m_iSlices;
 	}
 }
 

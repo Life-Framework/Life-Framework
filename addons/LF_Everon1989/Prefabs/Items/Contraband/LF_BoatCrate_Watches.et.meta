@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{69C2E1B5A4D07F38}Prefabs/Items/Contraband/LF_BoatCrate_Watches.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

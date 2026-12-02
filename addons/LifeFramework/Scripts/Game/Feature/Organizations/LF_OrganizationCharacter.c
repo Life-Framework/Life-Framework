@@ -201,7 +201,7 @@ modded class SCR_ChimeraCharacter
 		if (!LF_OrgLedgerGate.AdmitCharacter(this, "withdraw"))
 			return;
 
-		string notice = "#LF-Org_CashRefused";
+		string notice = LF_OrganizationPlayer.WithdrawRefusalKey(LF_OrganizationPlayer.CharacterId(this));
 		if (!LF_RefuseAwayFromOrganizationDesk("withdraw", amount) && LF_OrganizationPlayer.WithdrawCash(this, amount))
 			notice = "#LF-Org_Withdrawn";
 
@@ -337,6 +337,14 @@ modded class SCR_ChimeraCharacter
 			notice = "#LF-Org_Bought";
 
 		LF_PushOrganizationView(notice);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a fresh ledger page for this player after the fund moved without them (hideout rent,
+	//! #5408). An open ledger repaints; a closed one drops it. Spends no rate bucket.
+	void LF_RefreshOrganizationLedger()
+	{
+		LF_PushOrganizationView("");
 	}
 
 	//------------------------------------------------------------------------------------------------

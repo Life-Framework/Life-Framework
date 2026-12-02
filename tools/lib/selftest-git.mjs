@@ -8,18 +8,21 @@
 //      failing a check whose assertions already ran.
 //   3. A failed git call showed `stderr || stdout`, which is empty when git is ended without a word.
 //      `gitMust` and `describeRun` always say the exit code, the signal and what git printed.
-//   4. Still on the runner (PR #2587 `git commit -q`, PR #2563 `git checkout -b`: exit 1, no output, a rerun
+//   4. (#3616) The retry itself lives in tools/lib/git-retry.mjs (gitSync, execGit, spawnRetrying; the hook
+//      LF_GIT_FAIL_SILENTLY=<n> forces n silent failures per call for a red proof). Every selftest and the merge
+//      driver run git through it; runGit adds the trace evidence on top.
+//   5. Still on the runner (PR #2587 `git commit -q`, PR #2563 `git checkout -b`: exit 1, no output, a rerun
 //      passes), so git is now run through `runGit`: a failure that printed nothing is re-run at once with
 //      GIT_TRACE on, the lock files and the repo state are read, and the evidence goes to stderr (the CI log);
 //      a re-run that passes is accepted, since a failed git call changed nothing. A parent process's GIT_DIR,
 //      GIT_INDEX_FILE and friends (set when validate runs under a hook) are removed from the environment, and
 //      hooks are pinned off, so only the scratch repo decides.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { safeRemoveTree } from "../link-safety.mjs";
-import { describeRun } from "../wt.mjs";
+import { describeRun, expectedGitExits, nap, spawnRetrying } from "./git-retry.mjs";
 import { scratchDir } from "./scratch.mjs";
 
 export { describeRun };
@@ -80,9 +83,6 @@ export function useHermeticGit() {
   return env;
 }
 
-const nap = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-const quiet = (r) => !String(r.stderr ?? "").trim() && !String(r.stdout ?? "").trim();
-
 // What a silent failure left behind: lock files, the repo state, and the trace of a re-run.
 function silentEvidence(cwd, label, first, second) {
   const probe = (a) => {
@@ -105,25 +105,26 @@ function silentEvidence(cwd, label, first, second) {
 }
 
 // Runs git and returns the spawnSync result. A failure that printed nothing (exit 1 and no message, seen on the
-// Windows runner under `-q`) is re-run up to twice with GIT_TRACE on, the evidence printed to stderr each time;
-// the first re-run that passes is returned, because a git call that failed changed nothing. A failure that did
-// print something is returned as it is. Callers decide whether a nonzero status is an error.
-export function runGit(cwd, args, { retries = 2, command = ["git"] } = {}) {
+// Windows runner under `-q`) is re-run up to `retries` times through the shared retry (tools/lib/git-retry.mjs)
+// with GIT_TRACE on, the evidence printed to stderr each time; the first re-run that passes is returned, because
+// a git call that failed changed nothing. A failure that did print something is returned as it is. Callers
+// decide whether a nonzero status is an error.
+export function runGit(cwd, args, { retries = 2, command = ["git"], expectExit } = {}) {
   const opts = { cwd, encoding: "utf8", windowsHide: true };
-  const exec = (o) => spawnSync(command[0], [...command.slice(1), ...args], o);
-  let result = exec(opts);
-  if (result.status === 0 || result.error || !quiet(result)) return result;
-  const first = result;
-  for (let i = 0; i < retries; i++) {
-    nap(300 * (i + 1));
-    const traceFile = join(tmpdir(), `lf-git-trace-${process.pid}-${i}.log`);
-    const traced = exec({ ...opts, env: { ...process.env, GIT_TRACE: traceFile, GIT_TRACE_SETUP: traceFile } });
-    traced.trace = existsSync(traceFile) ? readFileSync(traceFile, "utf8") : "";
-    console.error(silentEvidence(cwd, `git ${args.join(" ")} (retry ${i + 1})`, first, traced));
-    result = traced;
-    if (traced.status === 0 || !quiet(traced)) break;
-  }
-  if (result.status !== 0 && quiet(result)) result = { ...result, stderr: silentEvidence(cwd, `git ${args.join(" ")}`, first, null) };
+  const label = `git ${args.join(" ")}`;
+  const traceFile = (attempt) => join(tmpdir(), `lf-git-trace-${process.pid}-${attempt - 2}.log`);
+  let result = spawnRetrying(command[0], [...command.slice(1), ...args], opts, {
+    attempts: retries + 1,
+    label,
+    expectExit: expectExit ?? (command[0] === "git" ? expectedGitExits(args) : []), // a probe's "no" is an answer
+    optionsFor: (attempt, o) => ({ ...o, env: { ...process.env, GIT_TRACE: traceFile(attempt), GIT_TRACE_SETUP: traceFile(attempt) } }),
+    onAttempt: (attempt, traced, first) => {
+      const file = traceFile(attempt);
+      traced.trace = existsSync(file) ? readFileSync(file, "utf8") : "";
+      console.error(silentEvidence(cwd, `${label} (retry ${attempt - 1})`, first, traced));
+    },
+  });
+  if (result.silentFailure) result = { ...result, stderr: silentEvidence(cwd, label, result, null) };
   return result;
 }
 
@@ -154,4 +155,59 @@ export function removeScratch(dir, { waitMs = 20000 } = {}) {
   }
   console.error(`WARN  selftest scratch folder left behind: ${dir} (${last?.code ?? ""} ${last?.message ?? last})`);
   return false;
+}
+
+// ---- fast history (one `git fast-import` spawn instead of one git call per commit) ----------------------------
+// A selftest that needs "main with merge commits for PRs 11, 12, 13" used to run init, add, commit, checkout, merge
+// and push for each of them: 6 to 7 spawns each, and a git spawn costs 0.3 s on the Windows runner and the dev
+// boxes. FastStream writes the same commits (same trees, same merge-commit messages) as one fast-import stream.
+//
+//   const fs = new FastStream();
+//   fs.commit("refs/heads/main", { mark: 1, message: "base", files: { "base.txt": "base\n" } });
+//   fs.commit("refs/tmp/pr11", { mark: 2, from: 1, message: "work", files: { "a.txt": "pr11\n" } });
+//   fs.commit("refs/heads/main", { mark: 3, from: 1, merge: [2], message: "Merge pull request #11", files: { "a.txt": "pr11\n" } });
+//   fs.reset("refs/heads/stable", 3);
+//   const sha = fastImport(originDir, fs);   // sha[1], sha[2], sha[3] by mark
+// A merge commit's tree starts from its first parent (`from`), so it lists the files the merged side brought in.
+export class FastStream {
+  constructor({ start = Math.floor(Date.now() / 1000) - 100000 } = {}) {
+    this.time = start;
+    this.parts = [];
+  }
+  data(text) {
+    return `data ${Buffer.byteLength(text, "utf8")}\n${text}\n`;
+  }
+  commit(ref, { mark, from, merge = [], message, files = {} }) {
+    this.time += 60;
+    const who = `t <t@t> ${this.time} +0000`;
+    let s = `commit ${ref}\n`;
+    if (mark !== undefined) s += `mark :${mark}\n`;
+    s += `author ${who}\ncommitter ${who}\n${this.data(message)}`;
+    if (from !== undefined) s += `from ${typeof from === "number" ? `:${from}` : from}\n`;
+    for (const m of merge) s += `merge ${typeof m === "number" ? `:${m}` : m}\n`;
+    for (const [path, text] of Object.entries(files)) s += `M 100644 inline ${path}\n${this.data(text)}`;
+    this.parts.push(`${s}\n`);
+    return this;
+  }
+  reset(ref, from) {
+    this.parts.push(`reset ${ref}\nfrom ${typeof from === "number" ? `:${from}` : from}\n\n`);
+    return this;
+  }
+  toString() {
+    return this.parts.join("");
+  }
+}
+
+// Feeds a FastStream (or a string) to `git fast-import` in `repo` (a bare or a normal repo) and returns { mark: sha }.
+export function fastImport(repo, stream) {
+  const marksFile = join(repo, `lf-fast-import-marks-${process.pid}`);
+  const r = spawnSync("git", ["fast-import", "--quiet", `--export-marks=${marksFile}`], { cwd: repo, input: String(stream), encoding: "utf8", windowsHide: true });
+  if (r.error || r.status !== 0) throw new Error(`git fast-import in ${repo}: ${describeRun(r)}`);
+  const sha = {};
+  for (const line of readFileSync(marksFile, "utf8").split("\n")) {
+    const m = /^:(\d+) ([0-9a-f]{40,64})$/.exec(line.trim());
+    if (m) sha[Number(m[1])] = m[2];
+  }
+  try { rmSync(marksFile, { force: true }); } catch { /* the folder is removed with the scratch repo anyway */ }
+  return sha;
 }

@@ -31,6 +31,14 @@ class LF_ConfiscateAction : ScriptedUserAction
 			return false;
 		}
 
+		// Only a target that has given up (hands up or restrained) is searched (#3399).
+		string notGivenUp = LF_HandsUpGate.Refusal(GetOwner());
+		if (!notGivenUp.IsEmpty())
+		{
+			SetCannotPerformReason(notGivenUp);
+			return false;
+		}
+
 		return true;
 	}
 
@@ -63,9 +71,15 @@ class LF_ConfiscateAction : ScriptedUserAction
 			return;
 		}
 
+		if (!LF_HandsUpGate.Check(pUserEntity, pOwnerEntity, "search"))
+			return;
+
 		// The search is police contact for the logout rule (#2102), found or clean: stamped before it
 		// runs, so an offence the search files still lands on a suspect who just met an officer.
 		StampContact(LF_Utils.GetPlayerUID(LF_PlayerInteraction.PlayerIdOf(pOwnerEntity)));
+
+		// Leaf and cartons classed on the charge sheet before any seizure runs: A up to 2 units, B up to 10, C above (#5275).
+		LF_BurnPlotAction.ClassTheLoad(pUserEntity, pOwnerEntity);
 
 		// Any player can be searched at a stop for chain goods (#419); the weapon and scanner
 		// confiscation below stays for a wanted suspect.
@@ -144,14 +158,24 @@ class LF_ConfiscateAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: tells the officer what the search seized (#2154). Chain goods carry no item line, so a
-	//! search that took only those keeps the plain "contraband found" toast.
+	//! Server: tells the officer what the search seized (#2154), and the searched player what they lost
+	//! (they saw nothing before: agent playtest 2026-11-27). Chain goods carry no item line, so a search
+	//! that took only those keeps the plain "contraband found" toast for the officer and the plain
+	//! "the police took what you may not carry" one for the suspect.
 	protected static void NotifySeized(IEntity officer, IEntity suspect, notnull array<string> seizedLines)
 	{
-		string text = LF_ItemSearch.SeizedText(LF_Utils.GetPlayerName(suspect), seizedLines);
+		// The name the officer was told, never the account name (#5145).
+		string suspectName = LF_ItemSearch.SuspectNameFor(LF_Utils.GetPlayerUID(officer), LF_Utils.GetPlayerUID(suspect));
+		string text = LF_ItemSearch.SeizedText(suspectName, seizedLines);
 		if (text.IsEmpty())
 			text = "#LF-Search_Found";
 
 		LF_Utils.NotifyEntity(officer, text, "#EL-Police_Title", 4.0);
+
+		string taken = LF_ItemSearch.TakenText(seizedLines);
+		if (taken.IsEmpty())
+			taken = "#LF-Search_TakenPlain";
+
+		LF_Utils.NotifyEntity(suspect, taken, "#EL-Police_Title", 5.0);
 	}
 };

@@ -10,6 +10,10 @@
 class LF_VehicleLot
 {
 	static const string FEATURE = "Vehicle";
+	//! The sheet title of a lot with no title row of its own.
+	static const string DEFAULT_TITLE = "#LF-Lot_Title";
+	//! A lot's own title row is this prefix plus its lot id (dashes as underscores), no "#".
+	static const string TITLE_ID_PREFIX = "LF-Lot_Title_";
 
 	//------------------------------------------------------------------------------------------------
 	//! "" when the offer can be bought now, else the line printed instead of Buy. Prices at or
@@ -28,6 +32,35 @@ class LF_VehicleLot
 			return string.Empty;
 
 		return WidgetManager.Translate("#LF-Lot_NeedsBank", LF_MoneyFormat.FormatMoney(price));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The row's name text. A truck row (the capacity class Buy checks for the truck license,
+	//! LF_VehicleLotComponent.TruckRefusal) says so beside the name, so the player learns it before
+	//! saving up; a car row, or a row with no class, keeps the plain name.
+	static string RowLabel(string nameText, string capacityClass)
+	{
+		if (capacityClass != LF_VehicleLotComponent.CLASS_TRUCK)
+			return nameText;
+
+		return WidgetManager.Translate("#LF-Lot_RowNeedsTruck", nameText);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The sheet title's own key for a lot id: TITLE_ID_PREFIX plus the id with its dashes as
+	//! underscores. The row lives in a string table, so a pack titles its lot by adding a row;
+	//! no row (or no lot id) is the default title.
+	static string TitleKeyFor(string lotId)
+	{
+		if (lotId.IsEmpty())
+			return DEFAULT_TITLE;
+
+		lotId.Replace("-", "_");
+		string key = "#" + TITLE_ID_PREFIX + lotId;
+		if (LF_DialogueAudit.IsUntranslated(key))
+			return DEFAULT_TITLE;
+
+		return key;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -123,7 +156,7 @@ class LF_VehicleLot
 			bought = lot.BuyColour(uid, offer.GetPrefab(), colour, buyer, vehicleId, cashCharged, reasonKey);
 		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(buyer);
 		if (!reasonKey.IsEmpty() && playerId > 0)
-			LF_NotificationManagerComponent.NotifyPlayer(playerId, "#EL-Vehicle_Buy", reasonKey);
+			LF_NotificationManagerComponent.NotifyPlayer(playerId, "#EL-Vehicle_Buy", reasonKey, 5.0, LF_ENotificationType.INFO, LF_VehicleLotComponent.ReasonArg(reasonKey));
 
 		if (bought)
 		{
@@ -187,10 +220,55 @@ class LF_VehicleLotSheet
 	static const string ROW_PREFIX = "Car";
 	//! The change-locks row (#2411). Not ROW_PREFIX, so RowIndex never reads it as an offer.
 	static const string LOCKS_ROW = "ChangeLocks";
-	static const float LIST_HEIGHT = 330;
+	static const float LIST_HEIGHT = 312;	// lf-fixed: eight compact rows of 39 (UI sweep 2026-11-27)
 
 	protected static ref LF_UIScreen s_Screen;
 	protected static RplId s_LotId;
+	//! What the open sheet shows, one line per row (RowLine), for the harness `lotsheet` verb.
+	protected static ref array<string> s_aRowLines = {};
+	protected static string s_sTitle;
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: one row as the harness reads it back, "Car0=<label> | <status> | <button or none>".
+	static string RowLine(string rowName, string label, string status, string action)
+	{
+		string button = action;
+		if (button.IsEmpty())
+			button = "no button";
+
+		return rowName + "=" + label + " | " + status + " | " + button;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True while the sheet is on screen.
+	static bool IsOpen()
+	{
+		return s_Screen && s_Screen.IsOpen();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The open sheet's title and rows as one harness answer, "" when no sheet is open.
+	static string ReadBack()
+	{
+		if (!IsOpen())
+			return string.Empty;
+
+		string text = string.Format("title=%1 rows=%2", s_sTitle, s_aRowLines.Count());
+		foreach (string line : s_aRowLines)
+		{
+			text = text + " ## " + line;
+		}
+
+		return text;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void ResetStatics()
+	{
+		s_Screen = null;
+		s_aRowLines.Clear();
+		s_sTitle = string.Empty;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	static void Open(array<string> nameKeys, array<int> prices, int cashCeiling, int cash, int bank, int locksPrice, string locksPlate, RplId lotId)
@@ -198,11 +276,20 @@ class LF_VehicleLotSheet
 		Close();
 		s_LotId = lotId;
 
+		// The lot's entity is layer data, present on the client; its id picks the title.
+		IEntity lot = LF_NetworkUtils.FindEntityByRplId(lotId);
+		string lotKey;
+		LF_VehicleLotComponent lotComponent = LF_Component<LF_VehicleLotComponent>.Find(lot);
+		if (lotComponent)
+			lotKey = lotComponent.GetLotId();
+
 		array<ref LF_UIPart> parts = {};
-		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.TITLE, "LotTitle", "#LF-Lot_Title"));
+		s_aRowLines.Clear();
+		s_sTitle = WidgetManager.Translate(LF_VehicleLot.TitleKeyFor(lotKey));
+		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.TITLE, "LotTitle", LF_VehicleLot.TitleKeyFor(lotKey)));
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "LotMoney", WidgetManager.Translate("#LF-Lot_Money", LF_MoneyFormat.FormatMoney(bank), LF_MoneyFormat.FormatMoney(cash))));
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "LotRule", WidgetManager.Translate("#LF-Lot_Rule", LF_MoneyFormat.FormatMoney(cashCeiling))));
-		parts.Insert(LF_UIPart.CreateList(LIST));
+		parts.Insert(LF_UIPart.CreateList(LIST).Compact());
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.CLOSE, "LotClose", "#LF-Lot_Leave"));
 
 		s_Screen = LF_UIScreen.Open(parts, LF_UISkin.PriceList());
@@ -215,7 +302,6 @@ class LF_VehicleLotSheet
 		s_Screen.SetListHeight(LIST, LIST_HEIGHT);
 		s_Screen.CloseOnDeath();
 		s_Screen.CloseWhenUncontrolled();
-		IEntity lot = LF_NetworkUtils.FindEntityByRplId(lotId);
 		if (lot)
 			s_Screen.CloseBeyond(4, lot.GetID());
 
@@ -231,11 +317,28 @@ class LF_VehicleLotSheet
 				action = string.Empty;
 			}
 
-			s_Screen.AddListRow(LIST, ROW_PREFIX + i.ToString(), WidgetManager.Translate(nameKeys[i]), status, action);
+			// The offers are layer data, present on the client; the row's class comes from the same
+			// price config the server's Buy reads.
+			string capacityClass;
+			if (lotComponent)
+			{
+				LF_VehicleOffer offer = lotComponent.GetOfferAt(i);
+				if (offer)
+					capacityClass = offer.CapacityClassIn(LF_VehiclePricesConfig.Get());
+			}
+
+			string label = LF_VehicleLot.RowLabel(WidgetManager.Translate(nameKeys[i]), capacityClass);
+			s_Screen.AddListRow(LIST, ROW_PREFIX + i.ToString(), label, status, action);
+			s_aRowLines.Insert(RowLine(ROW_PREFIX + i.ToString(), label, status, WidgetManager.Translate(action)));
 		}
 
 		if (locksPrice > 0)
-			s_Screen.AddListRow(LIST, LOCKS_ROW, WidgetManager.Translate("#LF-Lot_ChangeLocksRow", locksPlate), LF_MoneyFormat.FormatMoney(locksPrice), "#LF-Lot_ChangeLocksButton");
+		{
+			string locksLabel = WidgetManager.Translate("#LF-Lot_ChangeLocksRow", locksPlate);
+			string locksPrices = LF_MoneyFormat.FormatMoney(locksPrice);
+			s_Screen.AddListRow(LIST, LOCKS_ROW, locksLabel, locksPrices, "#LF-Lot_ChangeLocksButton");
+			s_aRowLines.Insert(RowLine(LOCKS_ROW, locksLabel, locksPrices, WidgetManager.Translate("#LF-Lot_ChangeLocksButton")));
+		}
 
 		s_Screen.GetOnButton().Insert(OnButton);
 		LF_Debug.Info(LF_VehicleLot.FEATURE, string.Format("lot sheet open: %1 car(s), bank %2", count, bank));

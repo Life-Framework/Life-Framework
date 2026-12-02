@@ -5,7 +5,7 @@ import { StaticRouter } from "react-router-dom/server";
 import App from "@/App";
 import { prime } from "@/lib/data";
 import { serversOgDescription } from "@/pages/Servers";
-import { SITE_NAME, SITE_URL, allRoutes, fullTitle, metaFor } from "@/lib/meta";
+import { SITE_NAME, SITE_URL, allRoutes, fullTitle, metaFor, sitemapRoutes } from "@/lib/meta";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -40,4 +40,4 @@ export function render(url: string) {
   return { html, head };
 }
 
-export { allRoutes, prime, SITE_URL };
+export { allRoutes, prime, sitemapRoutes, SITE_URL };

@@ -1,0 +1,16 @@
+{
+  "section": "housekeys",
+  "class": "LF_HouseSpareKeySavePayload",
+  "version": 1,
+  "roots": "LF_HouseSpareKeyRow",
+  "records": {
+    "LF_HouseSpareKeyRow": {
+      "fields": [
+        "int m_iVersion",
+        "string m_sHouseId",
+        "int m_iGeneration",
+        "int m_iSpares"
+      ]
+    }
+  }
+}

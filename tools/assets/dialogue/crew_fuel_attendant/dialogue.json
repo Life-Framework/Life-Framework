@@ -1,0 +1,30 @@
+{
+  "id": "crew_fuel_attendant",
+  "name": "CrewFuelAttendant",
+  "addon": "LF_Everon1989",
+  "speaker_key": "#LF-Dialogue_CrewFuelAttendant_Name",
+  "voice": {
+    "engine": "piper",
+    "id": "en_US-ljspeech-high",
+    "sex": "female",
+    "name": "Piper en_US-ljspeech (high)",
+    "why": "The crew job at the fuel till (#5221, CN-3 of #5213) is heard in the free Piper ljspeech voice: public-domain training data, so the lines may appear in public videos (lessac and its fine-tunes are not allowed). The attendant answers at the default pace."
+  },
+  "budget_chars": 400,
+  "hear_range_m": 15,
+  "start": "okay",
+  "nodes": [
+    { "id": "okay", "line": "okay" }
+  ],
+  "lines": {
+    "hands_up": {
+      "for_key": "#LF-CrewRob_HandsUp", "key_pin": "4c37848c",
+      "text": "Hands where I can see them!",
+      "voice": { "engine": "piper", "id": "en_US-ljspeech-high", "length_scale": 0.85 }
+    },
+    "okay": { "for_key": "#LF-CrewRob_ClerkOkay", "key_pin": "0e18bca7", "text": "Okay, okay, take it!" },
+    "register": { "for_key": "#LF-CrewRob_ClerkRegister", "key_pin": "85172a69", "text": "The register's open, don't shoot!" },
+    "gone": { "for_key": "#LF-CrewRob_ClerkGone", "key_pin": "ca17434d", "text": "They're gone, call the gendarmes!" }
+  },
+  "replies": {}
+}

@@ -54,12 +54,17 @@ export const voicedText = (line) => (line.say || line.text || "").trim();
 // `say` with its [audio tags] removed: what must read the same as the caption.
 export const untagged = (say) => say.replace(/\[[a-z][a-z ,'-]*\]/g, " ").replace(/\s+/g, " ").trim();
 
+// A term placeholder in caption text: {police}, {Town}, {currency:sym} (tools/lib/terms.mjs).
+export const TERM_PLACEHOLDER = /\{[A-Za-z][A-Za-z0-9]*(?::[a-z0-9]+)?\}/g;
+
 // The voice a line is made with: its own (a Piper line in an ElevenLabs dialogue, #1959) else the spec's.
 export const lineVoice = (spec, line) => line?.voice || spec.voice;
 
 export function lineHash(voice, text) {
   if (piper.isPiper(voice)) return createHash("sha1").update(JSON.stringify([voice.engine, voice.id, voice.length_scale ?? 1, text])).digest("hex").slice(0, 16);
-  return createHash("sha1").update(JSON.stringify([voice.id, voice.model || eleven.DEFAULT_MODEL, voice.settings || null, text])).digest("hex").slice(0, 16);
+  const parts = [voice.id, voice.model || eleven.DEFAULT_MODEL, voice.settings || null, text];
+  if (voice.fx) parts.push(voice.fx); // only when set: every older line keeps its hash
+  return createHash("sha1").update(JSON.stringify(parts)).digest("hex").slice(0, 16);
 }
 
 // A stable 16-hex id for an object inside a generated file, so a rerun does not churn them.
@@ -100,6 +105,7 @@ export function voiceProblems(spec) {
   const out = [];
   if (!spec.voice?.id) out.push("voice.id is missing (docs/asset-pipeline/dialogue.md \"Voices\")");
   out.push(...piper.voiceProblems(spec.voice));
+  out.push(...fxProblems(spec.voice));
   for (const [lineId, line] of Object.entries(spec.lines || {})) if (line.voice) out.push(...lineVoiceProblems(lineId, line.voice));
   if (!(spec.budget_chars > 0 && spec.budget_chars <= MAX_BUDGET)) out.push(`budget_chars must be 1 to ${MAX_BUDGET}`);
   return out;
@@ -141,7 +147,10 @@ export function specProblems(spec, strings = new Map()) {
     if (!/^[a-z][a-z0-9_]*$/.test(id)) out.push(`line id '${id}' must be lowercase letters, digits and underscores`);
     const text = (line.text || "").trim();
     if (text.length < 2 || text.length > 320) out.push(`line ${id}: text must be 2 to 320 characters (a longer speech is two lines)`);
-    if (/[<>{}\[\]%]|#[A-Z]/.test(text)) out.push(`line ${id}: text has markup or a placeholder; the voice would read it aloud`);
+    // A text-only line is never spoken, so it may name a term ({police}, {town}, {currency:sym}); the dialogue
+    // scene expands it (LF_Terms). A pack's voiced patch of it writes the words the voice says.
+    const markup = spec.text_only ? text.replace(TERM_PLACEHOLDER, "") : text;
+    if (/[<>{}\[\]%]|#[A-Z]/.test(markup)) out.push(`line ${id}: text has markup or a placeholder; the voice would read it aloud`);
     if (line.say !== undefined && spec.text_only) out.push(`line ${id}: a text_only dialogue has no voice to say it`);
     else out.push(...sayProblems(id, line));
     if (line.for_key) {
@@ -212,10 +221,12 @@ export function upsertStrings(stText, entries, guid = () => freshGuid(new Set([.
     }
   }
   if (!add.length) return text;
-  let tail = text.lastIndexOf("  }\n }\n}");
-  // `pack new` writes an empty table (` Items {\n }\n}`); the first rows go in before its closing braces.
-  if (tail < 0 && /\n Items \{\n \}\n\}\n?$/.test(text)) tail = text.lastIndexOf(" }\n}");
+  // New rows go in just before the line that closes the Items block (` }` then `}`), after the last item's own
+  // closing brace. Matching "  }\n }\n}" instead also hit inside a last item closed by "    }", and cut its brace off.
+  // An empty table (` Items {\n }\n}`, from `pack new`) has the same closing line.
+  let tail = text.lastIndexOf("\n }\n}");
   if (tail < 0) throw new Error("string table does not end with the Items block");
+  tail += 1;
   return text.slice(0, tail) + add.join("") + text.slice(tail);
 }
 
@@ -273,13 +284,39 @@ async function ffmpegPath() {
   return ff.path;
 }
 
-// mp3 from the service -> trimmed, loudness-normalised mono 44.1 kHz 16-bit wav.
-export function processAudio(ffmpeg, src, dst) {
+// Voice effects a spec may name in `voice.fx` (a station broadcaster is not a clean studio take, #5288). The effect
+// is baked into the wav; the game plays the file as it is. Part of the line's hash, so a new effect re-makes the line.
+export const FX = {
+  // A shortwave broadcast: a narrow band, a crushed bit depth, hiss and sparse crackle under the voice, a lead-in
+  // of static before the voice and a tail of it after, so a looped line never cuts to silence.
+  radio: {
+    lead_s: 1.2,
+    tail_s: 2.8,
+    chain: "highpass=f=420,lowpass=f=3100,acrusher=bits=9:mode=lin:aa=1:mix=0.4,acompressor=threshold=0.06:ratio=8:attack=5:release=60:makeup=2",
+    hiss: "anoisesrc=color=pink:amplitude=0.045:sample_rate=44100,highpass=f=500,lowpass=f=4800",
+    crackle: "aevalsrc='if(lt(random(0),0.0006),(random(1)-0.5)*1.1,0)':s=44100,lowpass=f=5000",
+  },
+};
+
+export const fxProblems = (voice, where = "voice") => (voice?.fx && !FX[voice.fx] ? [`${where}.fx '${voice.fx}' is not a known effect (${Object.keys(FX).join(", ")})`] : []);
+
+// mp3 from the service -> trimmed, loudness-normalised mono 44.1 kHz 16-bit wav (with an optional effect).
+export function processAudio(ffmpeg, src, dst, fx = "") {
   const trim = "silenceremove=start_periods=1:start_duration=0:start_threshold=-45dB:detection=peak";
-  const af = `${trim},areverse,${trim},areverse,loudnorm=I=-20:TP=-2:LRA=11,afade=t=in:d=0.01,apad=pad_dur=0.12`;
+  const base = `${trim},areverse,${trim},areverse,loudnorm=I=-20:TP=-2:LRA=11`;
+  const out = ["-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", dst];
+  let args;
+  if (fx) {
+    const f = FX[fx];
+    if (!f) throw new Error(`unknown voice effect '${fx}'`);
+    const lead = Math.round(f.lead_s * 1000);
+    const graph = `[0:a]${base},${f.chain},adelay=${lead}|${lead},apad=pad_dur=${f.tail_s}[v];${f.hiss}[h];${f.crackle}[c];[v][h][c]amix=inputs=3:duration=first:normalize=0:weights=1 0.8 0.5,volume=7dB,alimiter=limit=0.9`;
+    args = ["-hide_banner", "-loglevel", "error", "-y", "-i", src, "-filter_complex", graph, ...out];
+  } else {
+    args = ["-hide_banner", "-loglevel", "error", "-y", "-i", src, "-af", `${base},afade=t=in:d=0.01,apad=pad_dur=0.12`, ...out];
+  }
   mkdirSync(dirname(dst), { recursive: true });
-  const res = spawnSync(ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-i", src, "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", dst],
-    { encoding: "utf8", timeout: 60000, windowsHide: true });
+  const res = spawnSync(ffmpeg, args, { encoding: "utf8", timeout: 60000, windowsHide: true });
   if (res.error || res.status !== 0) throw new Error(`ffmpeg failed on ${src}: ${res.error?.message || res.stderr.trim().split("\n").pop()}`);
 }
 
@@ -358,7 +395,7 @@ export function staleLines(root, spec, prov) {
 // into the addon that owns the voice: wav + meta per line, the provenance file, lines that left the spec removed,
 // the audio project's meta. The caller writes the audio project and the conf from the returned provenance.
 function piperCheck(root) {
-  if (!piper.piperPath(root)) throw new Error("this dialogue has Piper lines and Piper is not installed. Run: tools\cli film-make --setup");
+  if (!piper.piperPath(root)) throw new Error("this dialogue has Piper lines and Piper is not installed. Run: tools\\cli film-make --setup");
 }
 
 async function voiceStage(root, id, spec, { dryRun, force, fetchImpl, ffmpeg, convert, log, piperRun }) {
@@ -420,7 +457,7 @@ async function voiceStage(root, id, spec, { dryRun, force, fetchImpl, ffmpeg, co
     }
     const res = wavRes(spec, t.lineId);
     const wav = join(addon, res);
-    convert(ff, t.mp3, wav);
+    convert(ff, t.mp3, wav, t.voice.fx || "");
     if (!existsSync(wav + ".meta")) writeFileSync(wav + ".meta", wavMeta(res, freshGuid(used)));
     const env = envelope(readFileSync(wav));
     const old = prov.lines[t.lineId] || {};

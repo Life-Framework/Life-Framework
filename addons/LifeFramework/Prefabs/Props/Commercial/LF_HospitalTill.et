@@ -2,7 +2,7 @@ GenericEntity {
  ID "4F352E8FAF20D24B"
  components {
   MeshObject "{A67EF01CF892F323}" {
-   Object "{3200A3508CA2E09B}Assets/Props/Commercial/CounterShop_01/CounterShop_01.xob"
+   Object "{72258E19652CC943}Assets/Props/Commercial/ShopCounter/ShopCounterTill.xob"
   }
   RigidBody "{44F89E03AC824B3A}" {
    Mass 10
@@ -14,7 +14,7 @@ GenericEntity {
     UserActionContext "{DA84252F030504D1}" {
      ContextName "default"
      Position PointInfo "{8CB9734EB9CDDA24}" {
-      Offset 0 1 0
+      Offset 0 1.089 0
      }
      Radius 3
     }
@@ -30,6 +30,16 @@ GenericEntity {
      m_iMoneyAmount 200
      m_fCooldown 60
      m_iMinPoliceOnDuty 0
+    }
+    LF_TreatmentBillPayAction "{7A3D5C18E2B94F61}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{3E81B6A0D7C24F95}" {
+      Name "#LF-Bill_PayGeneric"
+      Description "#LF-Bill_PayDesc"
+     }
+     "Sort Priority" 2
     }
    }
   }

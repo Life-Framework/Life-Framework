@@ -1,0 +1,1050 @@
+{
+  "schema": 1,
+  "kit": "wholesale",
+  "system": "market",
+  "source": {
+    "file": "tools/town/kits/wholesale.json",
+    "origin": "building",
+    "frame": "building-local",
+    "also": [
+      "tools/town/kits/sources/cafe.layer"
+    ]
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{80A5B37A1472B084}Prefabs/Structures/Industrial/Garages/Garage_E_02/Garage_E_02.et"
+  },
+  "anchoring": {
+    "floorY": 0.1,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.1
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -12.8,
+        -8
+      ],
+      "max": [
+        12.8,
+        9.4
+      ]
+    },
+    "front": "+z",
+    "counters": [
+      {
+        "id": "wholesale-counter",
+        "wall": "free",
+        "edgeGap": 4.5
+      }
+    ],
+    "adapt": "The harbour wholesale warehouse (Garage_E_02, 28 x 19 m, one big ground-floor hall with truck bays all round, a mezzanine over the east end that stays). The kit shows the same model as the host, so its offsets are in the building's own frame, front +z. Both buying counters are plank workbenches (the buyers' cash boxes are wooden boxes). The buyer's counter stands mid-hall facing the front bays, the clerk behind it and the chalk price board beside it; the Coalman's Brow iron buyer has its own counter, clerk, platform scale and chalk board east of the wholesale counter (the mine has no till of its own); planks and logs stack along the west wall, ore bins and a barrel row along the back wall, cement and iron on pallets on the east side; work lights hang over the bays. Rows are rigid: shift, never stretch. Chandler counter (#4646): a third plank workbench west of the buyer counter, a coil of rope on it and a pile of fishing gear beside it; the ship chandler (Joseph Vidal, resident dock_chandler) takes the `counter` anchor behind it, bound to the dock wholesale place with m_sPlaceId (#4624)."
+  },
+  "rows": [
+    {
+      "id": "wholesale-counter",
+      "prefab": "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0.049,
+        4.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "wholesale-buyer",
+      "name": "Wholesale_Buyer",
+      "prefab": "{7C1E5A2D9B3F4608}Prefabs/Trader/LF_WholesaleBuyer_Everon1989.et",
+      "role": "interactable",
+      "verb": "on wholesale-counter",
+      "offset": [
+        0,
+        1.01,
+        4.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "clerk",
+      "prefab": "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0.03,
+        3.1
+      ],
+      "yaw": 0,
+      "name": "Wholesale_Clerk",
+      "class": "LF_NpcBaseEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "price-board",
+      "name": "Wholesale_PriceBoard",
+      "prefab": "{B47D2C9E5A1F8036}Prefabs/Props/Market/LF_PriceBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        -4.2,
+        0,
+        4.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "iron-counter",
+      "name": "Iron_Counter",
+      "prefab": "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        7,
+        0.049,
+        5.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "iron-buyer",
+      "name": "Iron_Buyer",
+      "prefab": "{CDE1C29873CECBC0}Prefabs/Trader/LF_IronBuyer_Everon1989.et",
+      "role": "interactable",
+      "verb": "on iron-counter",
+      "offset": [
+        7,
+        1.01,
+        5.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "iron-clerk",
+      "name": "Iron_Clerk",
+      "prefab": "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        7,
+        0.03,
+        4
+      ],
+      "yaw": 0,
+      "class": "LF_NpcBaseEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "iron-scale",
+      "name": "Iron_Scale",
+      "prefab": "{AC76F47F96377547}Prefabs/Props/Agriculture/WeighingScale_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10.2,
+        0.05,
+        4.2
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "iron-board",
+      "name": "Iron_Board",
+      "prefab": "{7B452ADB636331A9}Prefabs/Props/Signs/LF_Sign_Pub.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        9.4,
+        0.03,
+        6.6
+      ],
+      "yaw": 0,
+      "class": "SCR_DestructibleEntity",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"coalmans-brow-buyer\"",
+            "m_sStyle": "\"\"",
+            "m_sSize": "\"\"",
+            "m_vFaceAngles": "0 -15 0",
+            "m_fFaceScale": "2.6"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "plank-pile-1",
+      "prefab": "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -11.9,
+        0.03,
+        1.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "wood-pile-1",
+      "prefab": "{13FD3EC5D111AD6D}Prefabs/Props/Forest/WoodPile/WoodPile_01_A.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.5,
+        0.03,
+        -7
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "ore-bin-1",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0.07,
+        -3.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "ore-bin-2",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        0.07,
+        -3.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "ore-bin-3",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.8,
+        0.07,
+        -3.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-1",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -8.6,
+        0.065,
+        -3.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-2",
+      "prefab": "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -9.5,
+        0.065,
+        -3.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "cement-pallet-1",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5,
+        0.051,
+        -2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "cement-bag-1",
+      "prefab": "{D58674633332DC86}Prefabs/Items/Resources/CementBag.et",
+      "role": "dressing",
+      "verb": "on cement-pallet-1",
+      "offset": [
+        5,
+        0.282,
+        -2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "cement-bag-2",
+      "prefab": "{D58674633332DC86}Prefabs/Items/Resources/CementBag.et",
+      "role": "dressing",
+      "verb": "on cement-pallet-2",
+      "offset": [
+        5,
+        0.282,
+        -0.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "cement-pallet-2",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5,
+        0.051,
+        -0.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "crate-1",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        7,
+        0.03,
+        1
+      ],
+      "yaw": 20,
+      "lift": -0.017,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "work-light-1",
+      "prefab": "{8F17372BAB5A9CF8}Prefabs/Structures/BuildingParts/Lights/LightIndustrial_02.et",
+      "role": "light",
+      "verb": "against wall",
+      "mount": "wall",
+      "offset": [
+        -12.4,
+        3.2,
+        0.5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "work-light-2",
+      "prefab": "{8F17372BAB5A9CF8}Prefabs/Structures/BuildingParts/Lights/LightIndustrial_02.et",
+      "role": "light",
+      "verb": "against wall",
+      "mount": "wall",
+      "offset": [
+        -3,
+        3.2,
+        -7.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "work-light-3",
+      "prefab": "{8F17372BAB5A9CF8}Prefabs/Structures/BuildingParts/Lights/LightIndustrial_02.et",
+      "role": "light",
+      "verb": "against wall",
+      "mount": "wall",
+      "offset": [
+        12.4,
+        3.2,
+        -1
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lf-sign-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        0,
+        5.3,
+        9.3
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"wholesale\"",
+            "m_vRimColor": "0.85 0.72 0.3",
+            "m_vPaintColor": "0.16 0.2 0.18",
+            "m_vTextColor": "0.95 0.92 0.8"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0"
+    },
+    {
+      "id": "bench-east",
+      "name": "Wholesale_BenchEast",
+      "prefab": "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        12.3,
+        0.03,
+        -3.4
+      ],
+      "yaw": -90,
+      "wall": "+x",
+      "floor": "f0",
+      "lift": -0.017
+    },
+    {
+      "id": "bench-anvil",
+      "name": "Wholesale_Anvil",
+      "prefab": "{300FD56E74AB0C49}Prefabs/Props/Furniture/Anvil_01/Anvil_01_base.et",
+      "role": "dressing",
+      "verb": "on bench-east",
+      "offset": [
+        12.3,
+        1.045,
+        -4.2
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bench-toolbox",
+      "name": "Wholesale_Toolbox",
+      "prefab": "{174E332EF84362B2}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_base.et",
+      "role": "dressing",
+      "verb": "on bench-east",
+      "offset": [
+        12.3,
+        1.044,
+        -2.5
+      ],
+      "yaw": -80,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "ore-cart",
+      "name": "Wholesale_OreCart",
+      "prefab": "{5F178E159D8DA763}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_cargo.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -0.5,
+        -0.281,
+        -4.6
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pick-pile",
+      "name": "Wholesale_PickPile",
+      "prefab": "{C1686BEC82BCE823}Prefabs/Props/Industrial/Mine/MiningPick_01/MiningPick_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.9,
+        0.055,
+        -4.4
+      ],
+      "yaw": 30,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sack-pile",
+      "name": "Wholesale_SackPile",
+      "prefab": "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -10.6,
+        0.03,
+        -5.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sack-truck",
+      "name": "Wholesale_SackTruck",
+      "prefab": "{EB66EE2298D16D18}Prefabs/Props/Civilian/SackTruck_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.4,
+        0.03,
+        3.4
+      ],
+      "yaw": 25,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-3",
+      "name": "Wholesale_Barrel3",
+      "prefab": "{7D52C517720EF2F6}Prefabs/Props/Industrial/BarrelMetal_01_grey.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        11.4,
+        0.065,
+        6.9
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-4",
+      "name": "Wholesale_Barrel4",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.2,
+        0.065,
+        6.9
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "work-light-4",
+      "name": "Wholesale_Light4",
+      "prefab": "{8F17372BAB5A9CF8}Prefabs/Structures/BuildingParts/Lights/LightIndustrial_02.et",
+      "role": "light",
+      "verb": "against wall",
+      "mount": "wall",
+      "offset": [
+        7.2,
+        3.2,
+        -7.7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "work-light-5",
+      "name": "Wholesale_Light5",
+      "prefab": "{8F17372BAB5A9CF8}Prefabs/Structures/BuildingParts/Lights/LightIndustrial_02.et",
+      "role": "light",
+      "verb": "against wall",
+      "mount": "wall",
+      "offset": [
+        12.4,
+        3.2,
+        -3.4
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "ore-bin-4",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -7.9,
+        0.07,
+        -4.95
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "name": "Wholesale_OreBin4"
+    },
+    {
+      "id": "ore-bin-5",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6.3,
+        0.07,
+        -4.95
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "name": "Wholesale_OreBin5"
+    },
+    {
+      "id": "sack-pile-2",
+      "name": "Wholesale_SackPile2",
+      "prefab": "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -9.4,
+        0.03,
+        7.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "cement-pallet-3",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        7,
+        0.051,
+        -2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "name": "Wholesale_CementPallet3"
+    },
+    {
+      "id": "cement-bag-3",
+      "prefab": "{D58674633332DC86}Prefabs/Items/Resources/CementBag.et",
+      "role": "dressing",
+      "verb": "on cement-pallet-3",
+      "offset": [
+        7,
+        0.282,
+        -2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "Wholesale_CementBag3"
+    },
+    {
+      "id": "cement-pallet-4",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        7,
+        0.051,
+        -0.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "name": "Wholesale_CementPallet4"
+    },
+    {
+      "id": "cement-bag-4",
+      "prefab": "{D58674633332DC86}Prefabs/Items/Resources/CementBag.et",
+      "role": "dressing",
+      "verb": "on cement-pallet-4",
+      "offset": [
+        7,
+        0.282,
+        -0.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "Wholesale_CementBag4"
+    },
+    {
+      "id": "cement-pallet-5",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5,
+        0.051,
+        1.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "name": "Wholesale_CementPallet5"
+    },
+    {
+      "id": "cement-bag-5",
+      "prefab": "{D58674633332DC86}Prefabs/Items/Resources/CementBag.et",
+      "role": "dressing",
+      "verb": "on cement-pallet-5",
+      "offset": [
+        5,
+        0.282,
+        1.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "Wholesale_CementBag5"
+    },
+    {
+      "id": "crate-2",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.2,
+        0.03,
+        2.2
+      ],
+      "yaw": -15,
+      "lift": -0.017,
+      "wall": "free",
+      "floor": "f0",
+      "name": "Wholesale_Crate2"
+    },
+    {
+      "id": "crate-3",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10.4,
+        0.03,
+        2.4
+      ],
+      "yaw": 8,
+      "lift": -0.017,
+      "wall": "free",
+      "floor": "f0",
+      "name": "Wholesale_Crate3"
+    },
+    {
+      "id": "box-pile-1",
+      "name": "Wholesale_BoxPile1",
+      "prefab": "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        8.4,
+        0.013,
+        -0.6
+      ],
+      "yaw": 10,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.017
+    },
+    {
+      "id": "box-pile-2",
+      "name": "Wholesale_BoxPile2",
+      "prefab": "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9,
+        0.013,
+        -0.5
+      ],
+      "yaw": -12,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.017
+    },
+    {
+      "id": "ore-cart-2",
+      "name": "Wholesale_OreCart2",
+      "prefab": "{5F178E159D8DA763}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_cargo.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2.6,
+        -0.281,
+        -5.6
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pick-pile-2",
+      "name": "Wholesale_PickPile2",
+      "prefab": "{C1686BEC82BCE823}Prefabs/Props/Industrial/Mine/MiningPick_01/MiningPick_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.3,
+        0.055,
+        -4.2
+      ],
+      "yaw": -40,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-5",
+      "name": "Wholesale_Barrel5",
+      "prefab": "{7D52C517720EF2F6}Prefabs/Props/Industrial/BarrelMetal_01_grey.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10.6,
+        0.065,
+        7.8
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-6",
+      "name": "Wholesale_Barrel6",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        11.8,
+        0.065,
+        8.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chandler-counter",
+      "name": "Chandler_Counter",
+      "prefab": "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        -8,
+        0.049,
+        4.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chandler-rope",
+      "name": "Chandler_Rope",
+      "prefab": "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et",
+      "role": "dressing",
+      "verb": "on chandler-counter",
+      "offset": [
+        -8.7,
+        1.01,
+        4.4
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chandler-gear",
+      "name": "Chandler_Gear",
+      "prefab": "{19968B13AD8B3115}Prefabs/Props/Naval/FishingGear_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -5.9,
+        0.03,
+        3.2
+      ],
+      "yaw": -20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "anchor-chandler-counter",
+      "prefab": null,
+      "free": true,
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -8,
+        0,
+        3.1
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_ResidentAnchorComponent",
+          "set": {
+            "m_sAnchorId": "\"counter\"",
+            "m_sPlaceId": "\"saint-philippe-dock.wholesale\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{C67A378521482995}Prefabs/Props/Furniture/Rack_03.et"
+    },
+    {
+      "prefab": "{0712799E7E8A0D56}Prefabs/Props/Industrial/GasTank_02_rusty.et"
+    },
+    {
+      "prefab": "{CC8D07933AD0B07E}Prefabs/Props/Industrial/GasTank_01_red.et"
+    },
+    {
+      "prefab": "{1EDBE01AAD5EE137}Prefabs/Props/Industrial/GasTank_02_blue.et"
+    },
+    {
+      "prefab": "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et"
+    },
+    {
+      "prefab": "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et"
+    },
+    {
+      "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et"
+    },
+    {
+      "prefab": "{B8185BFEEFD58533}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_stack.et"
+    },
+    {
+      "prefab": "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et"
+    },
+    {
+      "prefab": "{4BF528DF7A469909}Prefabs/Props/Construction/PalletJack_01.et"
+    },
+    {
+      "prefab": "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et"
+    },
+    {
+      "prefab": "{EB66EE2298D16D18}Prefabs/Props/Civilian/SackTruck_01.et"
+    },
+    {
+      "prefab": "{50A752B7D5E679A2}Prefabs/Props/Industrial/Repair/GasWelder_01.et"
+    },
+    {
+      "prefab": "{7BB30759D09C70B5}Prefabs/Props/Civilian/StepladderWooden_01.et"
+    },
+    {
+      "prefab": "{46A95C6081A28586}Prefabs/Props/Industrial/Pallets/MarsBox_01_white.et"
+    },
+    {
+      "prefab": "{88A1A9164B53E2E5}Prefabs/Props/Industrial/Pallets/MarsBox_01_green.et"
+    },
+    {
+      "prefab": "{90A74133C1DC6226}Prefabs/Props/Industrial/Repair/EngineCrane_01.et"
+    },
+    {
+      "prefab": "{B557358F8F64AE31}Prefabs/Props/Industrial/Repair/HydraulicCarJack_01.et"
+    },
+    {
+      "prefab": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et"
+    },
+    {
+      "prefab": "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et"
+    },
+    {
+      "prefab": "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et"
+    },
+    {
+      "prefab": "{D27D94CE584C22E6}Prefabs/Props/Garbage/Cardboard/Cardboard_02.et"
+    },
+    {
+      "prefab": "{0AD5FD0F21C53CBA}Prefabs/Props/Garbage/Cardboard/Cardboard_04.et"
+    },
+    {
+      "prefab": "{EF49B1F62D20ABD1}Prefabs/Props/Garbage/Cardboard/Cardboard_05.et"
+    },
+    {
+      "prefab": "{6E3320C3C37CAFE5}Prefabs/Props/Garbage/Cardboard/Cardboard_Pile_04.et"
+    },
+    {
+      "prefab": "{A419F4547954DA05}Prefabs/Props/Construction/CableReel/CableReelWooden_01.et"
+    },
+    {
+      "prefab": "{FCBEDECB2A39B6BC}Prefabs/Props/Military/Generators/GeneratorPortable_USSR_01.et"
+    }
+  ]
+}

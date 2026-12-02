@@ -1,0 +1,17 @@
+GenericEntity Fit_levie_turf_Place {
+ components {
+  LF_PlaceComponent "{18C2F2E2A8C05D57}" {
+   m_sKind "turf-pole"
+   m_sId "levie.turf"
+  }
+ }
+ coords 7478.4 135.1 4780.9
+}
+GenericEntity Fit_levie_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "levie"
+  }
+ }
+ coords 7478.4 135.909 4780.9
+}

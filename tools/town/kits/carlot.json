@@ -21,7 +21,7 @@
       "source": "rows",
       "min": [
         -9.5,
-        -3.8
+        -8.5
       ],
       "max": [
         11,
@@ -40,9 +40,9 @@
       "role": "interactable",
       "verb": "against wall",
       "offset": [
-        -0.7,
-        0,
-        -2.9
+        -2.4,
+        -0.058,
+        -2.2
       ],
       "yaw": 0,
       "config": [
@@ -62,7 +62,7 @@
           "component": "LF_VehicleSpawnPointComponent",
           "set": {
             "m_sShopId": "\"roadmap-lot\"",
-            "m_vOffset": "-0.7 0 12.5"
+            "m_vOffset": "1 0 11.8"
           },
           "blocks": []
         },
@@ -126,7 +126,7 @@
           "set": {
             "m_sShopId": "\"roadmap-garage\"",
             "m_vOffset": "3 0 14.5",
-            "m_iSlots": "2",
+            "m_iSlots": "1",
             "m_vSlotStep": "5 0 0",
             "m_vAngles": "0 0 0"
           },
@@ -208,7 +208,7 @@
           "set": {
             "m_sShopId": "\"roadmap-impound\"",
             "m_vOffset": "9 0 14.5",
-            "m_iSlots": "2",
+            "m_iSlots": "1",
             "m_vSlotStep": "5 0 0",
             "m_vAngles": "0 0 0"
           },
@@ -256,14 +256,52 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -7.2,
-        -2.05,
-        10.5
+        6.76,
+        0,
+        -8.46
       ],
-      "yaw": 20,
+      "yaw": 99,
       "class": "Vehicle",
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_VehicleLockComponent",
+          "guid": "54D6FBC0EA806FE5",
+          "set": {
+            "m_bDebugLocked": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "lot-display-uaz452",
+      "name": "Lot_Display_uaz452",
+      "prefab": "{988A61BA68420AFE}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.82,
+        0,
+        -7.68
+      ],
+      "yaw": 99,
+      "class": "Vehicle",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_VehicleLockComponent",
+          "guid": "54D6FBC0EA806FE5",
+          "set": {
+            "m_bDebugLocked": "1"
+          },
+          "blocks": []
+        }
+      ]
     },
     {
       "id": "vehicle-lot-sign",
@@ -272,11 +310,11 @@
       "role": "sign",
       "verb": "on floor",
       "offset": [
-        -8.5,
-        -0.84,
-        5.5
+        4.6,
+        0,
+        -6.1
       ],
-      "yaw": 0,
+      "yaw": 180,
       "config": [
         {
           "component": "LF_SignComponent",
@@ -290,7 +328,8 @@
         }
       ],
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "terrain"
     }
   ]
 }

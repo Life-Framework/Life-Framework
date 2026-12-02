@@ -39,6 +39,8 @@
 # writes $profile:LF_TestOnly.txt and defines LF_TEST_ONLY; the suite then
 # reports tier=only, so suite-stamp never mistakes it for a full tier run.
 #
+# -OnlyList <file> is -Only read from a file (a long list passes the 32K command line, #4842).
+#
 # -Red (with -Only) is the batched red proof (tools\cli test --red): it adds the define LF_TEST_RED, so
 # each listed test runs once with its RedProof() hook on and the suite reports tier=red. A test
 # counts as passed there only by FAILING; "failed" in that SUMMARY is the hollow tests (still
@@ -61,9 +63,14 @@ param(
   [string]$Mission,
   [switch]$HostStop,
   [string]$HostStopAfter,
+  # Pause between the -HostStopAfter line and the stop file: over a second, so the SHUTDOWN save never
+  # shares a whole-second timestamp with the save before the marker (see the host-stop block below).
+  [int]$HostStopAfterGapMs = 1100,
   [int]$GracefulCloseSeconds = 30,
   [string]$ExtraDefine,
   [string]$Only,
+  # A file holding the -Only list: a long list (the core leg of --tier all, 1367+ names) passes the 32K Windows command line (#4842).
+  [string]$OnlyList,
   [switch]$Red,
   [string]$Addons,
   [switch]$CoreOnly
@@ -165,6 +172,11 @@ if ($CoreOnly) { Set-Content -LiteralPath (Join-Path $profile "lf-core-only.mark
 $craftingMirror = Join-Path $profile "profile\crafting-addon\Prefabs\Crafting"
 New-Item -ItemType Directory -Force -Path $craftingMirror | Out-Null
 Copy-Item -Path (Join-Path $root "addons\LifeFramework\Prefabs\Crafting\*") -Destination $craftingMirror -Recurse -Force
+
+# The harness checkpoints (agent-box/checkpoints/hour-N.json, #4825) are read from $profile:LifeFramework/checkpoints.
+$checkpointMirror = Join-Path $profile "profile\LifeFramework\checkpoints"
+New-Item -ItemType Directory -Force -Path $checkpointMirror | Out-Null
+Copy-Item -Path (Join-Path $root "agent-box\checkpoints\*.json") -Destination $checkpointMirror -Force
 
 # tools\cli audit placement (agent-box/place-audit.mjs) hands over the town's entity list in
 # LF_PLACE_AUDIT_IN; LF_Test_PlacementAuditTown reads it as $profile:place-audit/in.txt.
@@ -279,12 +291,17 @@ if ($Tier -eq "fast") {
 $expectedTier = $Tier
 $onlyFile = Join-Path $profile "profile\LF_TestOnly.txt"
 Remove-Item -LiteralPath $onlyFile -Force -ErrorAction SilentlyContinue
+if (-not [string]::IsNullOrEmpty($OnlyList)) {
+  if (-not (Test-Path -LiteralPath $OnlyList)) { Write-Host "ERROR -OnlyList not found: $OnlyList"; exit 2 }
+  $Only = ([System.IO.File]::ReadAllText($OnlyList)).Trim()
+}
 if (-not [string]::IsNullOrEmpty($Only)) {
   New-Item -ItemType Directory -Force -Path (Split-Path -Parent $onlyFile) | Out-Null
   [System.IO.File]::WriteAllText($onlyFile, $Only, (New-Object System.Text.UTF8Encoding $false))
   $args += @("-scrDefine", "LF_TEST_ONLY")
   $expectedTier = "only"
-  Write-Host "test-e2e: only $Only"
+  $onlyCount = ($Only -split ",").Count
+  if ($Only.Length -le 2000) { Write-Host "test-e2e: only $Only" } else { Write-Host "test-e2e: only $onlyCount tests (list in $onlyFile)" }
   if ($Red) {
     $args += @("-scrDefine", "LF_TEST_RED")
     $expectedTier = "red"
@@ -347,6 +364,12 @@ if ($Tier -eq "perf") {
   else { Write-Host ("WARN  test-e2e: perf idle check: CPU still {0}% (limit {1}%) after {2} s; measuring on a busy machine, so a pass is meaningful and a fail may be noise: rerun when idle" -f $cpu, $idlePct, $idleMax) }
 }
 
+# With -KeepProfile the profile still holds the previous boot's logs_* folders (the reload pass of
+# `wt e2e`). Get-LogDir skips every folder that existed before this launch, so a SUMMARY left by the
+# previous boot is never taken for this boot's verdict (#3569: pass 2 went green in ~1 s without booting).
+$preLogDirs = @{}
+foreach ($d in @(Get-ChildItem (Join-Path $profile "logs") -Directory -ErrorAction SilentlyContinue)) { $preLogDirs[$d.Name] = $true }
+
 Write-Host "test-e2e: launching $exe (tier=$Tier)"
 Write-Host "test-e2e: args $($args -join ' ')"
 # The server runs on the private LF-Agents desktop with no console window, so a
@@ -358,6 +381,7 @@ $p = Start-LfQuietProcess -FilePath $exe -ArgumentList $args -WorkingDirectory $
 
 function Get-LogDir {
   Get-ChildItem (Join-Path $profile "logs") -Directory -ErrorAction SilentlyContinue |
+    Where-Object { -not $preLogDirs.ContainsKey($_.Name) } |
     Sort-Object Name | Select-Object -Last 1
 }
 
@@ -547,6 +571,12 @@ if ($alive -and $HostStop -and $lastSummary) {
     while (-not $p.HasExited -and $hsSw.Elapsed.TotalSeconds -lt $GracefulCloseSeconds -and -not ((Read-Console $lastSummary.LogDir) -match $HostStopAfter)) {
       Start-Sleep -Milliseconds 500
     }
+    # A save point's meta-info stamps m_iSavedAtUnix in whole seconds, and -loadSessionSave picks the latest
+    # by it: a SHUTDOWN save in the same second as the manual save before the marker ties, and the reload
+    # sometimes loaded the manual one (no marker; 3 of 11 same-second runs failed e2e/shutdown-save-loaded,
+    # 0 of 85 a second or more apart, 2026-11-24..30). The marker prints after the manual save, so a stop
+    # written more than a second after it puts the shutdown save in a later second.
+    Start-Sleep -Milliseconds $HostStopAfterGapMs
   }
   if (-not $p.HasExited) {
     # The file tools\cli host stop writes; LF_HostStop polls it every 2 s.
@@ -600,25 +630,48 @@ if ($lastSummary) {
   # the main guard could not bisect). The red tier prints its FAIL lines below, so it keeps the assertions only.
   $failPattern = '\[LFTEST\] FAIL |\[LFTEST\]   - '
   if ($lastSummary.Tier -eq "red") { $failPattern = '\[LFTEST\]   - ' }
-  $fails = @($console -split "`n" | Where-Object { $_ -match $failPattern })
+  # One pass over the log: a core-leg console.log is 6 MB and 50k+ lines, and the old per-line
+  # PowerShell pipeline (a -replace and Set-Content per debug line) alone took 43 s of every core leg.
+  # IgnoreCase: the old -match and -replace were case-insensitive.
+  $ic = [System.Text.RegularExpressions.RegexOptions]::IgnoreCase
+  $failRe = New-Object System.Text.RegularExpressions.Regex($failPattern, $ic)
+  $redRe = New-Object System.Text.RegularExpressions.Regex('\[LFTEST\] (RED-OK|FAIL) |\[LFTEST\]   red: ', $ic)
+  $skipRe = New-Object System.Text.RegularExpressions.Regex('\[LFTEST\] SKIP .*needs the pack', $ic)
+  $errRe = New-Object System.Text.RegularExpressions.Regex('\( E \)', $ic)
+  $dbgRe = New-Object System.Text.RegularExpressions.Regex('\[LFDebug:', $ic)
+  $fails = New-Object System.Collections.Generic.List[string]
+  $reds = New-Object System.Collections.Generic.List[string]
+  $packSkips = New-Object System.Collections.Generic.List[string]
+  $debugLines = New-Object System.Collections.Generic.List[string]
+  $errors = New-Object System.Collections.Generic.List[string]
+  foreach ($line in $console.Split("`n")) {
+    if ($line.Length -eq 0) { continue }
+    if ($failRe.IsMatch($line)) { $fails.Add($line) }
+    if ($redRe.IsMatch($line)) { $reds.Add($line) }
+    if ($skipRe.IsMatch($line)) { $packSkips.Add($line) }
+    if ($dbgRe.IsMatch($line)) { $debugLines.Add($line) }
+    if ($errRe.IsMatch($line)) { $errors.Add($line) }
+  }
   foreach ($f in $fails) { Write-Host "  $f" }
   if ($lastSummary.Tier -eq "red") {
     # The proof's evidence: each test's red verdict and the assertion it failed on.
-    foreach ($r in @($console -split "`n" | Where-Object { $_ -match '\[LFTEST\] (RED-OK|FAIL) |\[LFTEST\]   red: ' })) { Write-Host "  $($r.Trim() -replace '^.*\[LFTEST\]\s*', '')" }
+    foreach ($r in $reds) { Write-Host "  $($r.Trim() -replace '^.*\[LFTEST\]\s*', '')" }
   }
   # A core-only run names every test it skipped for the pack, with the reason (#326).
-  $packSkips = @($console -split "`n" | Where-Object { $_ -match '\[LFTEST\] SKIP .*needs the pack' })
   if ($packSkips.Count -gt 0) {
     Write-Host "test-e2e: skipped $($packSkips.Count) test(s) that need the pack:"
     foreach ($k in $packSkips) { Write-Host "  $($k -replace '.*\[LFTEST\] SKIP ', '')" }
   }
 
-  $debugLines = @($console -split "`n" | Where-Object { $_ -match '\[LFDebug:' })
   if ($debugLines.Count -gt 0) {
     # Hundreds of lines per run: a count and a file by default; the lines inline
     # only with LF_TEST_DEBUG_LINES=1 (tools\cli dev prints its own).
     $dbgFile = Join-Path $lastSummary.LogDir "lfdebug-lines.txt"
-    $debugLines | ForEach-Object { $_ -replace '.*\[LFDebug:', '[LFDebug:' } | Set-Content -LiteralPath $dbgFile -Encoding utf8
+    $dbgStrip = New-Object System.Text.RegularExpressions.Regex('.*\[LFDebug:', $ic)
+    $dbgOut = New-Object System.Collections.Generic.List[string]
+    foreach ($d in $debugLines) { $dbgOut.Add($dbgStrip.Replace($d, '[LFDebug:', 1)) }
+    # UTF-8 with BOM and CRLF, as Set-Content -Encoding utf8 wrote it.
+    [System.IO.File]::WriteAllLines($dbgFile, $dbgOut, (New-Object System.Text.UTF8Encoding $true))
     Write-Host "test-e2e: feature debug lines ($($debugLines.Count)): $dbgFile"
     if ($env:LF_TEST_DEBUG_LINES -eq '1') {
       foreach ($d in $debugLines) { Write-Host "  $($d -replace '.*\[LFDebug:', '[LFDebug:')" }
@@ -630,7 +683,6 @@ if ($lastSummary) {
     exit 1
   }
 
-  $errors = @($console -split "`n" | Where-Object { $_ -match '\( E \)' })
   if ($errors.Count -gt 0) {
     Write-Host "test-e2e: FAILED ($($errors.Count) engine/script error(s) during the run):"
     foreach ($e in ($errors | Select-Object -First 10)) { Write-Host "  $($e.Trim())" }
@@ -657,6 +709,17 @@ if ($compileFailed) {
 if ($crashLines.Count -gt 0) {
   Write-Host "test-e2e: server crashed (crash.log / VM exception present):"
   foreach ($l in $crashLines) { Write-Host "  $($l.Trim())" }
+  # Which test was running when the engine died: the profile folder is overwritten by the next run, so two
+  # access-violation crashes on 2026-11-24 (same offset, both in the pack leg) left nothing to trace them by.
+  try {
+    $tests = @((Read-Console (Get-LogDir).FullName) -split "`n" | Where-Object { $_ -match '\[LFTEST\] (START|PASS|FAIL) ' })
+    $lastStart = @($tests | Where-Object { $_ -match '\[LFTEST\] START ' } | Select-Object -Last 1)
+    if ($lastStart.Count -gt 0) { Write-Host "test-e2e: the last test started before the crash: $($lastStart[0].Trim() -replace '^.*\[LFTEST\]\s*START\s*', '')" }
+    $prev = @($tests | Where-Object { $_ -match '\[LFTEST\] (PASS|FAIL) ' } | Select-Object -Last 2)
+    foreach ($p in $prev) { Write-Host "test-e2e:   before it: $($p.Trim() -replace '^.*\[LFTEST\]\s*', '')" }
+  } catch {
+    Write-Host "test-e2e: (could not read the console to name the last test: $($_.Exception.Message))"
+  }
   Write-Host "test-e2e: FAILED (crash) - log $((Get-LogDir).FullName)"
   exit 1
 }

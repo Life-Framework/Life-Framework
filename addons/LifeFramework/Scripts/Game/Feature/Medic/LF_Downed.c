@@ -24,6 +24,7 @@ class LF_Downed
 	static const int ABSORB = 2;
 
 	//! Smallest damage a lethal hit still deals (health points).
+	// lf-fixed: numeric epsilon so a lethal hit always cuts health, not a balance value
 	static const float MIN_LETHAL_CUT = 0.01;
 
 	//! Shortest gap between two absorbed-hit log lines for one body (ms).
@@ -396,6 +397,7 @@ modded class SCR_ChimeraCharacter
 		if (!rpl || !rpl.IsOwner())
 			return;
 
+		LF_DownedHud.OnLocal(this);
 		SCR_CharacterDamageManagerComponent damageManager = SCR_CharacterDamageManagerComponent.Cast(FindComponent(SCR_CharacterDamageManagerComponent));
 		if (!damageManager)
 			return;
@@ -454,6 +456,7 @@ modded class SCR_ChimeraCharacter
 		Replication.BumpMe();
 		LF_StunBuzz.Sync(this);
 		LF_Knockout.Sync(this);
+		LF_DownedHud.OnServerChanged(this);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -475,6 +478,9 @@ modded class SCR_ChimeraCharacter
 	{
 		LF_StunBuzz.Sync(this);
 		LF_Knockout.Sync(this);
+		RplComponent rpl = RplComponent.Cast(FindComponent(RplComponent));
+		if (rpl && rpl.IsOwner())
+			LF_DownedHud.OnLocal(this);
 	}
 
 	//! Server only: world time (s) the current knockout ends at.
@@ -531,6 +537,7 @@ modded class SCR_ChimeraCharacter
 		Replication.BumpMe();
 		LF_StunBuzz.Sync(this);
 		LF_Knockout.Sync(this);
+		LF_DownedHud.OnServerChanged(this);
 		return m_iLF_StunToken;
 	}
 

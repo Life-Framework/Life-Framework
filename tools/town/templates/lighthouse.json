@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "lighthouse",
+  "about": "The lighthouse supply run (#5299, WW-19/WW-20, #5301): one depot where a hauler takes the crate and one drop pallet by each keeper's cottage. A drop slot id is the suffix of the lighthouse id the pack's LF_SupplyRun_Everon1989.conf lists (`lighthouse_<slot>`); the depot slot sits on the airfield's east side. Every slot is hostless on open ground, one town-draft branch per slot. Tooling data: no coordinates and no place names.",
+  "slots": [
+    { "id": "depot", "required": true, "kit": "supply-depot", "host": "plot", "poi": "none", "needs": { "interior": "optional" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] },
+    { "id": "west", "required": true, "kit": "lighthouse-drop", "host": "plot", "poi": "none", "needs": { "interior": "optional" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] },
+    { "id": "north", "required": true, "kit": "lighthouse-drop", "host": "plot", "poi": "none", "needs": { "interior": "optional" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] },
+    { "id": "south", "required": true, "kit": "lighthouse-drop", "host": "plot", "poi": "none", "needs": { "interior": "optional" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] },
+    { "id": "east", "required": true, "kit": "lighthouse-drop", "host": "plot", "poi": "none", "needs": { "interior": "optional" }, "plot": { "minWidth": 8, "minDepth": 8, "prefabs": [] }, "places": [] }
+  ]
+}

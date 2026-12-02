@@ -76,21 +76,25 @@ class LF_GatherAction : ScriptedUserAction
 		}
 
 		SCR_InventoryStorageManagerComponent inventoryManager = LF_Component<SCR_InventoryStorageManagerComponent>.Find(pUserEntity);
-		int added = LF_InventoryUtils.AddAmount(inventoryManager, m_GatherItemPrefab, m_GatherAmount);
+		// A trade perk can double the yield (#4408); the stock above is taken once either way.
+		string uid = LF_Utils.GetPlayerUID(pUserEntity);
+		string family = LF_GatherTools.JobFamily(m_Node);
+		string xpJob = FamilyJob(family);
+		int amount = LF_PerkEffects.RollYield(uid, xpJob, m_GatherAmount);
+		int added = LF_InventoryUtils.AddAmount(inventoryManager, m_GatherItemPrefab, amount);
 		if (added > 0)
 		{
 			inventoryManager.RpcAsk_PlaySound(LF_NetworkUtils.GetRplId(pUserEntity), "SOUND_PICK_UP");
 			LF_Debug.Log("Gathering", string.Format("gathered %1 x%2", m_GatherItemPrefab, added));
 			// The level source awards XP from this event; the toast reports what it actually paid.
-			string uid = LF_Utils.GetPlayerUID(pUserEntity);
-			string family = LF_GatherTools.JobFamily(m_Node);
-			string xpJob = FamilyJob(family);
 			int xpBefore = LF_JobLevels.XpOf(uid, xpJob);
 			LF_EventBus.Publish(LF_OnGathered.Create(uid, m_sNodeId, family, m_GatherItemPrefab, added, ToolSpeedFor(pUserEntity)));
 			int xpPaid = 0;
 			if (!xpJob.IsEmpty())
 				xpPaid = LF_JobLevels.XpOf(uid, xpJob) - xpBefore;
 			NotifyGathered(pUserEntity, m_GatherItemPrefab, added, xpPaid);
+			if (LF_GatherTools.NeedsTool(m_Node))
+				LF_ToolWear.OnGather(pUserEntity, family);
 
 			// Notify job manager for reward
 			LF_JobManager jobManager = LF_JobManager.GetInstance();
@@ -142,7 +146,7 @@ class LF_GatherAction : ScriptedUserAction
 			string format = m_sActionFormat;
 			if (format.IsEmpty())
 				format = "#LF-Gather_Action";
-			m_sDisplayName = WidgetManager.Translate(format, WidgetManager.Translate(itemName));
+			m_sDisplayName = WidgetManager.Translate(format, SentenceCaseItem(WidgetManager.Translate(itemName)));
 		}
 
 		outName = m_sDisplayName;
@@ -186,7 +190,7 @@ class LF_GatherAction : ScriptedUserAction
 			return false;
 		}
 
-		m_fToolSpeed = ToolSpeedFor(user);
+		m_fToolSpeed = ToolSpeedFor(user) * PerkSpeedFor(user);
 		return true;
  	}
 
@@ -211,6 +215,16 @@ class LF_GatherAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Hold speed factor of the user's swift-hands perk for this node's trade (#4408): 1 with no perk.
+	//! A remote client reads its own perks from the owner sync (LF_PerkSync, #4525), so its hold is
+	//! as short as the server's.
+	protected float PerkSpeedFor(IEntity user)
+	{
+		string trade = FamilyJob(LF_GatherTools.JobFamily(m_Node));
+		return LF_PerkEffects.SpeedFactor(LF_Utils.GetPlayerUID(user), trade);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server-side gate mirroring the client checks: cooldown and remaining gathers first,
 	//! then the tool requirement. A forged perform cannot skip these.
 	protected bool LF_CanGatherServer(IEntity user)
@@ -226,7 +240,7 @@ class LF_GatherAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! True if the user holds the configured tool (right hand, left gadget, or
+	//! True if the user holds the configured tool (right hand, left gadget, drawn weapon, or
 	//! anywhere in inventory when m_CheckInventoryForToolRequirement is set).
 	protected bool LF_HasGatherTool(IEntity user)
 	{
@@ -241,15 +255,9 @@ class LF_GatherAction : ScriptedUserAction
 	{
 		if (!tool) return true;
 
-		CharacterControllerComponent characterController = LF_Component<CharacterControllerComponent>.Find(user);
-		if (characterController)
-		{
-			IEntity rightHandItem = characterController.GetRightHandItem();
-			if (LF_Utils.SamePrefab(LF_Utils.GetPrefabName(rightHandItem), tool)) return true;
-
-			IEntity leftHandItem = characterController.GetAttachedGadgetAtLeftHandSlot();
-			if (LF_Utils.SamePrefab(LF_Utils.GetPrefabName(leftHandItem), tool)) return true;
-		}
+		array<IEntity> held = {};
+		LF_GatherTools.HeldItems(user, held);
+		if (LF_GatherTools.AnyIsTool(held, tool)) return true;
 
 		if (checkInventory)
 		{
@@ -370,11 +378,12 @@ class LF_GatherAction : ScriptedUserAction
 		if (!def)
 			return 0;
 
+		// A price per lot (#3622) is shown per unit: 0 (no hint) when one unit fetches less than 1 cash.
 		int live = LF_MarketBook.CurrentPrice(good);
 		if (live > 0)
-			return live;
+			return live / def.Lot();
 
-		return def.m_iBase;
+		return def.m_iBase / def.Lot();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -437,6 +446,16 @@ class LF_GatherAction : ScriptedUserAction
 			name = uiInfo.GetName();
 
 		return LF_Terms.Text(name);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! An item's own name is Title Case ("Apple", "Iron Ore"); inside the action row it reads as part of
+	//! the sentence, so "Gather apple" matches the other rows (first-2-hours re-review A24).
+	static string SentenceCaseItem(string itemName)
+	{
+		string lower = itemName;
+		lower.ToLower();
+		return lower;
 	}
 
 	//------------------------------------------------------------------------------------------------

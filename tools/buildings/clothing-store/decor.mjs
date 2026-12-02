@@ -58,9 +58,6 @@ const P = {
   sewing: "Prefabs/Props/Civilian/SewingMachine_01.et",
   box06: "Prefabs/Props/Crates/CardboardBox/CardboardBox_06.et",
   box03: "Prefabs/Props/Crates/CardboardBox/CardboardBox_03.et",
-  box01: "Prefabs/Props/Crates/CardboardBox/CardboardBox_01.et",
-  box05: "Prefabs/Props/Crates/CardboardBox/CardboardBox_05.et",
-  box07: "Prefabs/Props/Crates/CardboardBox/CardboardBox_07.et",
   bin: "Prefabs/Props/Garbage/Bins/BinInterior_01_green.et",
   pot: "Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et",
   crate: "Prefabs/Props/Crates/Crate_01_orange.et",
@@ -135,12 +132,10 @@ put(P.chandelier, 2.7, 3.99, 1.8, 0, 1, null, GLASS_ON);
 // ---- The window display (street side, z 6.4..7.15) ----
 put(P.carpet, 2.75, F, 6.8, 90);
 // a third mannequin in the middle, the denim one left and the raincoat one right come from the spec fixtures
-// riser at the left end: two crates, shoe boxes and a price card
+// riser at the left end: two crates and a price card. The cardboard shoe boxes that sat on top read as stock dumped in
+// the window, so they are gone (first-2h review C12); the shoe cabinet and the stock room keep the boxes.
 put(P.crate, 0.98, F, 6.95, 4);
 put(P.crate, 0.98, F + 0.223, 6.95, -6);
-put(P.box01, 0.88, F + 0.446, 6.93, 90, 0.5);
-put(P.box07, 1.08, F + 0.446, 6.96, 84, 0.5);
-put(P.box05, 0.88, F + 0.446 + 0.213, 6.93, 96, 0.5);
 put(P.noticeH1, 0.98, F + 0.12, 7.16, 0, 0.7);
 // riser at the right end: a crate with folded knitwear and a basket of caps; a hat stand beyond
 put(P.crate, 4.35, F, 6.35, -8);
@@ -148,35 +143,26 @@ fold("foldTurtleBlue", 4.35, F + 0.223, 6.35, 12);
 put(P.basket, 4.72, F, 6.95, 0, 0.55);
 wear("knitRed", 4.72, F + 0.2, 6.95, 20);
 wear("knitBlue", 4.78, F + 0.18, 6.9, -30);
-put(P.coatTree, 0.45, F, 6.0);
-wear("capGrey", 0.45, F + 0.05, 6.0, 0);
-wear("capBlue", 0.6, F - 0.2, 6.05, 40);
-wear("knitBrown", 0.32, F - 0.2, 5.95, -40);
 
 // ---- Walls ----
-// x 5.75 wall (faces -x): coat boards with a coat each, the long mirror by the window, paintings over the shelves
-put(P.coatBoard, 5.745, F, -0.55, -90);
-wear("raincoatYellow", 5.53, F + 0.1, -0.55, -90);
-put(P.coatBoard, 5.745, F, 0.3, -90);
-wear("suitJacketGrey", 5.53, F + 0.1, 0.3, -90);
+// x 5.75 wall (faces -x): the long mirror by the window, paintings over the shelves. The coat boards gave way to the
+// suit and backpack mannequins (kit rows, 2026-11-22: the mannequins sell what they wear)
 put(P.paintingBig9, 5.765, 2.45, 4.6, -90);
 put(P.paintingSmall3, 5.765, 2.4, 2, -90);
 put(P.mirrorFull, 5.745, F + 1.3, 6.35, -90, 1, "0 -90 90"); // full length: the 2.1 m wide mirror stood on its side
-// x -1.54 wall (faces +x): coat boards by the hall door, a painting over the shelf, the poster by the window
-put(P.coatBoard, -1.535, F, 1.9, 90);
-wear("denimJacket", -1.32, F + 0.1, 1.9, 90);
-put(P.coatBoard, -1.535, F, 2.8, 90);
-wear("raincoatGreen", -1.32, F + 0.1, 2.8, 90);
+// x -1.54 wall (faces +x): a painting over the shelf, the poster by the window (the coat board left with the rack
+// clutter, 2026-11-22).
 put(P.paintingBig4, -1.535, 2.35, 4.4, 90);
 put(P.radioPoster, -1.535, 1.6, 6.4, 90);
 // back wall z -3.0 (faces +z): clock, notices, and the hat rack
 put(P.clock, 2.3, 2.6, -3.015);
 put(P.noticeH3, 0.9, 1.7, -2.995);
-put(P.insurance, 4.85, 1.7, -2.995);
-put(P.hatBoard, 3.95, F, -2.995, 0);
-wear("capDark", 3.7, F + 0.0, -2.88, 0);
-wear("knitBrown", 3.97, F - 0.05, -2.88, 10);
-wear("capBlue", 4.2, F + 0.0, -2.88, -8);
+put(P.insurance, 5.35, 1.7, -2.995);
+// The back-room door leaf spans x 3.55..4.87 on this wall: the hat board stands left of it, clear of the swing.
+put(P.hatBoard, 1.95, F, -2.995, 0);
+wear("capDark", 1.7, F + 0.0, -2.88, 0);
+wear("knitBrown", 1.97, F - 0.05, -2.88, 10);
+wear("capBlue", 2.2, F + 0.0, -2.88, -8);
 
 // ---- The fitting corner and the shoe corner ----
 put(P.stool, 5.05, F, 6.2, 90);
@@ -189,7 +175,7 @@ put(P.plant, 5.3, F, 7);
 put(P.notebook, 1.75, 1.238, -0.25, 180);
 put(P.pen, 1.98, 1.245, -0.2, 25);
 put(P.phone, 2.1, 1.238, -0.65, 200);
-put(P.radio, 1, 1.238, -0.75, 0);
+// no radio here: its turn-on action sat 0.45 m from the register and won the F key over the till (2026-11-19)
 put(P.frame, 2.25, 1.238, -0.05, 195);
 put(P.sewing, 0, F, -2.5, 0);
 put(P.box06, -0.95, F, -2.5, 0);

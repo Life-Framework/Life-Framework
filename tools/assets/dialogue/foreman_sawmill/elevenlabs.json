@@ -1,0 +1,115 @@
+{
+  "id": "foreman_sawmill",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet": {
+      "hash": "9ee91506dc9280a7",
+      "date": "2026-11-23",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger - Laid-Back, Casual, Resonant",
+      "model": "eleven_multilingual_v2",
+      "text": "Lucien Maury. I keep the saws running at the Everon mill. Bring logs, and I will keep you busy.",
+      "chars": 95,
+      "chars_total": 38,
+      "request_id": "65UrNSDQJ2IwEFg6QYCn",
+      "seconds": 6.35,
+      "mouth": "69995498766677679975410000000000005992793165479886447866567366795666655555554100000018987779999634466787666412992484378436532000"
+    },
+    "bye": {
+      "hash": "13483e8c9754836a",
+      "date": "2026-11-23",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger - Laid-Back, Casual, Resonant",
+      "model": "eleven_multilingual_v2",
+      "text": "Watch your fingers.",
+      "chars": 19,
+      "chars_total": 8,
+      "request_id": "bNaeuOhHgwuGkydQIo8U",
+      "seconds": 1.07,
+      "mouth": "4997589427976886443000"
+    },
+    "next_top": {
+      "hash": "f4b8006ef2bb9638",
+      "date": "2026-11-23",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger - Laid-Back, Casual, Resonant",
+      "model": "eleven_multilingual_v2",
+      "text": "I have nothing left to show you. You know every saw in this yard.",
+      "chars": 65,
+      "chars_total": 26,
+      "request_id": "HNKNKXc0d9nOjlxIXE9M",
+      "seconds": 3.56,
+      "mouth": "999975888959866862365577756675200000003799998873754468876665436666643000"
+    },
+    "next_02": {
+      "hash": "560d4d73f0cd01da",
+      "date": "2026-11-24",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger - Laid-Back, Casual, Resonant",
+      "model": "eleven_multilingual_v2",
+      "text": "Next up, level 2. Felling permit: fell trees with an axe. Keep the blade sharp.",
+      "chars": 79,
+      "chars_total": 60,
+      "request_id": "UQ9p2JWFCs38sbT9FDMc",
+      "seconds": 5.22,
+      "mouth": "999463997269958733438898887200129868841586697210000129984439666457566655354310000279339368873455877411000"
+    },
+    "next_03": {
+      "hash": "6872a3c028bb6a23",
+      "date": "2026-11-24",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger - Laid-Back, Casual, Resonant",
+      "model": "eleven_multilingual_v2",
+      "text": "Next up, level 3. Sawmill hand license: saw logs into planks. Keep the blade sharp.",
+      "chars": 83,
+      "chars_total": 59,
+      "request_id": "ADbaGVZ6GMKhWKzZye1M",
+      "seconds": 5.31,
+      "mouth": "79945698247957631778877542000013499888767977677643664343999679854575511687644320000029916747884454777411000"
+    },
+    "next_04": {
+      "hash": "f4ef6478cff73abd",
+      "date": "2026-11-24",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger - Laid-Back, Casual, Resonant",
+      "model": "eleven_multilingual_v2",
+      "text": "Next up, level 4. Seasoned logger license: fell trees twice as fast. Keep the blade sharp.",
+      "chars": 90,
+      "chars_total": 64,
+      "request_id": "ZWd1PWLFXr7TrflXEXkX",
+      "seconds": 6.23,
+      "mouth": "89845299348948522398776530000013449958755699758567643775320000028994459886513598456425776664210000002793294369873455876412100"
+    },
+    "next_10": {
+      "hash": "88d939167274a979",
+      "date": "2026-11-24",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger - Laid-Back, Casual, Resonant",
+      "model": "eleven_multilingual_v2",
+      "text": "Next up, level 10. First perk: pick Double yield or Swift hands at the labor office. Keep the blade sharp.",
+      "chars": 106,
+      "chars_total": 70,
+      "request_id": "PTr2Am1RtCr99ESkBTtp",
+      "seconds": 6.46,
+      "mouth": "8985689934897784142587655531000000029994028662210007931199687788874776552992298764944668847666436543100001793483688635656875211000"
+    },
+    "next_20": {
+      "hash": "8e989a067ecf3515",
+      "date": "2026-11-24",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger - Laid-Back, Casual, Resonant",
+      "model": "eleven_multilingual_v2",
+      "text": "Next up, level 20. Second perk: Light touch and Good word join the choices at the labor office. Keep the blade sharp.",
+      "chars": 117,
+      "chars_total": 71,
+      "request_id": "vWegaJRoMl3TnTOw406A",
+      "seconds": 7.39,
+      "mouth": "9994739971699487342399488654100000003589397429772210000000169995449834775897567875445988876246896365772555898576774465421000002951945888456898622100"
+    }
+  },
+  "voice": {
+    "id": "CwhRBWXzGAHq8TQ4Fs17",
+    "name": "Roger - Laid-Back, Casual, Resonant",
+    "source": "premade"
+  }
+}

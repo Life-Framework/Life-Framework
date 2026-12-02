@@ -77,11 +77,20 @@ class LF_ProcessAction : ScriptedUserAction
 		}
 
 		// The machine's job-level gate (#3226): the server decides, the player reads the job's words.
-		string levelRefusal = LevelRefusal(m_Machine, LevelFor(pUserEntity, m_Machine));
+		int level = LevelFor(pUserEntity, m_Machine);
+		string levelRefusal = LevelRefusal(m_Machine, level);
 		if (!levelRefusal.IsEmpty())
 		{
 			LF_Debug.Info("Processing", string.Format("refused process at %1: %2 level below %3", m_sMachineId, m_Machine.m_sLevelJob, m_Machine.m_iMinLevel));
-			LF_Utils.NotifyEntity(pUserEntity, LF_Terms.Text(levelRefusal), "", 4.0);
+			LF_Utils.NotifyEntity(pUserEntity, LF_Terms.Shown(levelRefusal), "", 4.0);
+			return;
+		}
+
+		// A timed machine runs one job at a time (#3229); the second worker reads that it is busy.
+		if (m_Machine && m_Machine.m_iProcessSeconds > 0 && LF_ProcessRun.IsBusy(pOwnerEntity))
+		{
+			LF_Debug.Info("Processing", string.Format("refused process at %1: a run is under way", m_sMachineId));
+			LF_Utils.NotifyEntity(pUserEntity, LF_Terms.Text("#LF-Process_Busy"), "", 4.0);
 			return;
 		}
 
@@ -89,7 +98,7 @@ class LF_ProcessAction : ScriptedUserAction
 
 		// As many whole batches as the inventory covers, up to the machine's cap.
 		array<int> held = HeldAmounts(inventoryManager, m_aProcessingInputs);
-		int batches = BatchesFor(held, m_aProcessingInputs, MaxBatches(m_Machine));
+		int batches = BatchesFor(held, m_aProcessingInputs, MaxBatchesAt(m_Machine, level));
 		if (batches < 1)
 		{
 			ResourceName missing;
@@ -105,21 +114,41 @@ class LF_ProcessAction : ScriptedUserAction
 		array<ref LF_ProcessingInput> inputs = ScaleInputs(m_aProcessingInputs, batches);
 		array<ref LF_ProcessingOutput> outputs = ScaleOutputs(m_aProcessingOutputs, batches);
 
-		// Every input is verified and removed together, or none is.
+		// Every input is verified and removed together, or none is. A chain sack of an input opens first (#5397).
+		OpenSacksFor(inventoryManager, inputs, pUserEntity);
 		if (!TryConsumeInputs(inventoryManager, inputs))
 			return;
+
+		// A timed machine keeps the outputs back: they drop at the machine when the time is up (#3229).
+		if (m_Machine && m_Machine.m_iProcessSeconds > 0)
+		{
+			int seconds = SecondsAt(m_Machine, level);
+			if (!LF_ProcessRun.Start(pOwnerEntity, pUserEntity, m_sMachineId, outputs, batches, seconds, m_vDropOffset, m_vRotation))
+			{
+				RestoreInputs(inventoryManager, inputs);
+				LF_Debug.Error("Processing", string.Format("rejected process at %1: the timed run did not start, inputs given back", m_sMachineId));
+				return;
+			}
+
+			LF_Utils.NotifyEntity(pUserEntity, LF_Terms.Text("#LF-Process_Started", seconds.ToString()), "", 4.0);
+			return;
+		}
 
 		array<IEntity> spawnedOutputs = {};
 		foreach (LF_ProcessingOutput processingOutput : outputs)
 		{
 			if (m_bForceDropOutput)
 			{
-				for (int i = 0; i < processingOutput.m_iOutputAmount; i++)
+				// A hand-carry output that stacks (planks) drops as carried bundles: one trip takes a bundle (#4875).
+				int left = processingOutput.m_iOutputAmount;
+				while (left > 0)
 				{
-					IEntity outputEntity = LF_Utils.SpawnEntityPrefab(processingOutput.m_OutputPrefab, pOwnerEntity.GetOrigin() + m_vDropOffset, m_vRotation);
+					IEntity outputEntity = LF_Utils.SpawnEntityPrefab(processingOutput.m_OutputPrefab, LF_ProcessDrop.PointFor(pOwnerEntity, pUserEntity, m_vDropOffset), m_vRotation);
 					if (outputEntity)
 					{
 						spawnedOutputs.Insert(outputEntity);
+						LF_ProcessDrop.Mark(outputEntity);
+						left -= LF_ProcessRun.TakeIntoBundle(outputEntity, left);
 						continue;
 					}
 
@@ -155,6 +184,9 @@ class LF_ProcessAction : ScriptedUserAction
 			LF_Debug.Log("Processing", string.Format("processed %1 x%2 (%3 batch(es))", processingOutput.m_OutputPrefab, processingOutput.m_iOutputAmount, batches));
 		}
 
+		// The machine's trade pays its XP once for the whole run (a furnace pays SMELTING, #4337).
+		LF_ProcessXp.PayBatches(pUserEntity, m_sMachineId, batches);
+
 		LF_Utils.NotifyEntity(pUserEntity, ToastText(outputs), "", 4.0);
 
 		// The machine is heard running for a while (Feature/Atmosphere); no switch on the prefab, no sound.
@@ -169,8 +201,33 @@ class LF_ProcessAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! While a timed run is under way the row reads the time left ("Smelt iron ore: 3:12 left").
+	override bool GetActionNameScript(out string outName)
+	{
+		LF_ProcessRunFxComponent fx = LF_Component<LF_ProcessRunFxComponent>.Find(GetOwner());
+		if (!fx || !fx.IsRunning())
+			return false;
+
+		UIInfo info = GetUIInfo();
+		string name;
+		if (info)
+			name = info.GetName();
+
+		outName = WidgetManager.Translate("#LF-Process_RunningLeft", WidgetManager.Translate(name), LF_ProcessRunFxComponent.Clock(fx.GetSecondsLeft()));
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
   	{
+		// A run under way: the row shows the time left and takes no second load (the server refuses it too).
+		LF_ProcessRunFxComponent runFx = LF_Component<LF_ProcessRunFxComponent>.Find(GetOwner());
+		if (runFx && runFx.IsRunning())
+		{
+			SetCannotPerformReason("#LF-Process_Busy");
+			return false;
+		}
+
 		if (m_pHideoutMachine && Replication.IsServer() && !LF_Hideout.CanProcessUser(user, m_pHideoutMachine.GetHideoutId()))
 		{
 			SetCannotPerformReason("#EL-Hideout_NoUpgrade");
@@ -210,7 +267,7 @@ class LF_ProcessAction : ScriptedUserAction
 	//! The player's level in the machine's gate job; 0 when the machine has no gate.
 	protected static int LevelFor(IEntity user, LF_ResourceMachineDef machine)
 	{
-		if (LevelRefusal(machine, 0).IsEmpty())
+		if (!machine || machine.m_sLevelJob.IsEmpty())
 			return 0;
 
 		return LF_JobLevels.LevelOfBody(user, machine.m_sLevelJob);
@@ -238,6 +295,43 @@ class LF_ProcessAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return The batch cap of a worker at \p level: the row's cap, raised by any step of m_aSteps at or below the level (#4861).
+	static int MaxBatchesAt(LF_ResourceMachineDef machine, int level)
+	{
+		int cap = MaxBatches(machine);
+		if (!machine || !machine.m_aSteps)
+			return cap;
+
+		foreach (LF_MachineStep step : machine.m_aSteps)
+		{
+			if (step && step.m_iLevel <= level && step.m_iMaxBatches > cap)
+				cap = step.m_iMaxBatches;
+		}
+
+		return cap;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The seconds a run takes for a worker at \p level: the row's time, cut by any step of m_aSteps at or below the level; 0 for an instant machine (#4861).
+	static int SecondsAt(LF_ResourceMachineDef machine, int level)
+	{
+		if (!machine || machine.m_iProcessSeconds <= 0)
+			return 0;
+
+		int seconds = machine.m_iProcessSeconds;
+		if (!machine.m_aSteps)
+			return seconds;
+
+		foreach (LF_MachineStep step : machine.m_aSteps)
+		{
+			if (step && step.m_iLevel <= level && step.m_iProcessSeconds > 0 && step.m_iProcessSeconds < seconds)
+				seconds = step.m_iProcessSeconds;
+		}
+
+		return seconds;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return How much of each input the inventory holds, in the order of \p inputs.
 	static array<int> HeldAmounts(InventoryStorageManagerComponent inventoryManager, array<ref LF_ProcessingInput> inputs)
 	{
@@ -253,10 +347,26 @@ class LF_ProcessAction : ScriptedUserAction
 				continue;
 			}
 
-			held.Insert(LF_InventoryUtils.GetAmount(inventoryManager, input.m_InputPrefab));
+			// A chain sack of the input (#5397) counts as its pieces; OpenSacksFor opens it before the inputs go.
+			held.Insert(LF_InventoryUtils.GetAmount(inventoryManager, input.m_InputPrefab) + LF_HaulSack.SackUnits(inventoryManager, input.m_InputPrefab));
 		}
 
 		return held;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: opens the chain sacks in p inventoryManager that the (scaled) p inputs need into loose pieces, so
+	//! TryConsumeInputs takes them as it takes any piece (#5397). Opens no more sacks than the batch needs.
+	static void OpenSacksFor(InventoryStorageManagerComponent inventoryManager, array<ref LF_ProcessingInput> inputs, IEntity tell = null)
+	{
+		if (!inputs)
+			return;
+
+		foreach (LF_ProcessingInput input : inputs)
+		{
+			if (input)
+				LF_HaulSack.OpenFor(inventoryManager, input.m_InputPrefab, input.m_iInputAmount, tell);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------

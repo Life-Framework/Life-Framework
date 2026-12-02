@@ -18,6 +18,72 @@ GenericEntity Fit_saint_philippe_market_market_trader : "{3A9F6E21C47D8B71}Prefa
  angleY -8
 }
 GenericEntity Fit_saint_philippe_market_market_price_board : "{B47D2C9E5A1F8036}Prefabs/Props/Market/LF_PriceBoard.et" {
- coords 4489.197 13.9 10717.473
+ coords 4488.83 13.9 10717.926
+ angleY -38
+}
+GenericEntity Fit_saint_philippe_market_market_awning : "{2DAC8D663D5F3E2E}Prefabs/Props/Commercial/MarketStand_01_Umbrella.et" {
+ coords 4484.503 13.9 10717.823
+ angleY -8
+}
+LF_NpcBaseEntity Fit_saint_philippe_market_market_vendor : "{BA9D931A066C1997}Prefabs/Characters/Npcs/Outfits/LF_Npc_Trader_1.et" {
+ coords 4486.026 13.9 10715.967
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_market_crate_apples : "{5D4B05BFB44A5F60}Prefabs/Props/Market/LF_ProduceCrate_Apple.et" {
+ coords 4485.385 14.846 10716.937
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_market_crate_plums : "{6C8514716701DB45}Prefabs/Props/Market/LF_ProduceCrate_Plum.et" {
+ coords 4487.068 14.846 10717.173
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_market_crate_cabbages : "{37B197739B5B18A7}Prefabs/Props/Market/LF_ProduceCrate_Cabbage.et" {
+ coords 4487.497 13.9 10716.274
+ angleY -13
+}
+GenericEntity Fit_saint_philippe_market_fish_stall : "{D8B83A318AE3611E}Prefabs/Props/Commercial/MarketStand_01.et" {
+ coords 4481.671 13.706 10716.415
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_fish_crate : "{A9C5A2042D3CB200}Prefabs/Props/Market/LF_FishCrate_Mackerel.et" {
+ coords 4480.879 14.736 10716.303
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_fish_crate_2 : "{B53ED78726EE7B92}Prefabs/Props/Market/LF_FishCrate_Trout.et" {
+ coords 4482.463 14.736 10716.526
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_fish_scale : "{2A0C495C5BB7E833}Prefabs/Props/Commercial/ScaleShop_01/ScaleShop_01_Base.et" {
+ coords 4481.671 14.736 10716.415
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_fish_bass : "{BD66C45C63DFAC81}Prefabs/Props/Market/LF_FishDecor_Bass.et" {
+ coords 4481.324 14.813 10716.366
+ angleY 172
+}
+GenericEntity Fit_saint_philippe_market_fish_tuna : "{8A1CDDD1EB92D7E7}Prefabs/Props/Market/LF_FishDecor_TunaSmall.et" {
+ coords 4481.998 14.807 10716.461
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_fish_crate_3 : "{205372D08C3BE977}Prefabs/Props/Market/LF_FishCrate_Perch.et" {
+ coords 4481.671 13.991 10716.415
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_market_fish_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 4479.623 13.436 10717.339
+ angleY 82
+}
+GenericEntity Fit_saint_philippe_market_fish_price_board : "{B47D2C9E5A1F8036}Prefabs/Props/Market/LF_PriceBoard.et" {
+ coords 4478.433 13.449 10716.465
+ angleY 22
+}
+GenericEntity Fit_saint_philippe_market_anchor_fish_counter {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "counter"
+   m_sPlaceId "saint-philippe.market"
+  }
+ }
+ coords 4481.761 13.9 10715.418
  angleY -8
 }

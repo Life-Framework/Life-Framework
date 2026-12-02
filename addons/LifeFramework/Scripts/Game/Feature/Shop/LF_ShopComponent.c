@@ -60,6 +60,34 @@ class LF_ShopComponent : ScriptComponent
 		// so every way in and out of it (list, buy, price, raid) reads the catalogue and its gates.
 		if (m_bBackRoom && m_sOutletId.IsEmpty() && m_sStockId.IsEmpty())
 			m_sOutletId = LF_BackRoomRules.OUTLET_BACK_ROOM;
+
+		// Every shop is a place a system can find (the Courier lists the open ones). A mannequin shows
+		// a counter's goods; it is not a shop of its own.
+		if (!owner.FindComponent(LF_MannequinOutfitComponent))
+			LF_Places.Register(LF_NewspaperEditionShops.PLACE_KIND, string.Format("shop_%1", owner.GetID()), owner);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether a fresh player can use this shop: not a fence, not a back room, and it sells at least one
+	//! line with no license, job, rank, organization-right or crime-record gate (#5368).
+	bool IsOpenToNewcomer()
+	{
+		if (m_bFence || m_bBackRoom || !SellsAnything())
+			return false;
+
+		if (!m_sStockId.IsEmpty())
+			return LF_NewspaperEditionShops.StockOpen(GetStock());
+
+		if (!m_sOutletId.IsEmpty())
+			return LF_NewspaperEditionShops.OutletOpen(LF_ItemCatalogueConfig.Get(), m_sOutletId);
+
+		foreach (LF_ShopItem item : m_aShopItems)
+		{
+			if (item && !item.GetItemPrefab().IsEmpty() && item.GetMinCrimes() <= 0)
+				return true;
+		}
+
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -589,6 +617,26 @@ class LF_ShopComponent : ScriptComponent
 		return LF_EShopRefusal.NONE;
 	}
 
+	//! While BuyDropOverflow runs: what does not fit in the buyer's pockets is dropped at their feet.
+	protected bool m_bDropOverflow;
+	//! Units the last BuyDropOverflow left at the buyer's feet.
+	protected int m_iLastDropped;
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: \see Buy, except that goods with no room in the pockets are dropped at the buyer's feet
+	//! (and paid for) instead of refused and refunded. A mannequin sale uses it (LF_MannequinOutfitComponent).
+	//! \param[out] dropped Units left at the buyer's feet.
+	LF_EShopRefusal BuyDropOverflow(ResourceName prefab, int quantity, IEntity buyer, out int charged, out string missing, out int dropped)
+	{
+		m_bDropOverflow = true;
+		m_iLastDropped = 0;
+		LF_EShopRefusal result = Buy(prefab, quantity, buyer, charged, missing);
+		m_bDropOverflow = false;
+		dropped = m_iLastDropped;
+		m_iLastDropped = 0;
+		return result;
+	}
+
 	//------------------------------------------------------------------------------------------------
 	//! Server: charge the buyer the config buy price and deliver the items. Only what was delivered
 	//! is charged; a partial delivery refunds the difference. The till slip shows the outcome, so
@@ -632,13 +680,20 @@ class LF_ShopComponent : ScriptComponent
 		if (gate != LF_EShopRefusal.NONE)
 			return gate;
 
+		// A farm implement (#3295) is not an inventory item: the purchase goes on the buyer's owned list.
+		if (!LF_OwnedImplements.IdForPrefab(prefab).IsEmpty())
+			return LF_OwnedImplements.ShopBuy(prefab, buyer, unitPrice, quantity, charged);
+
 		string buyerUid;
 		if (m_bFence)
 		{
 			buyerUid = LF_Utils.GetPlayerUid(buyer);
 			LF_EShopRefusal trust = LF_FenceRules.Check(buyerUid, GetMinCrimes(prefab), prefab);
 			if (trust != LF_EShopRefusal.NONE)
+			{
+				LF_FenceVoice.OnBuy(GetOwner(), buyer, trust, prefab);
 				return trust;
+			}
 		}
 
 		int units = LF_ShopRules.StackTradeOutputCount(quantity);
@@ -675,14 +730,28 @@ class LF_ShopComponent : ScriptComponent
 			return LF_EShopRefusal.OUT_OF_STOCK;
 		}
 
-		int added = LF_InventoryUtils.AddAmount(buyer, prefab, units);
+		int carriedBefore;
+		if (m_bDropOverflow)
+			carriedBefore = LF_InventoryUtils.GetAmount(buyer, prefab);
+		int added = LF_InventoryUtils.AddAmount(buyer, prefab, units, m_bDropOverflow);
+		if (m_bDropOverflow)
+		{
+			m_iLastDropped = added - (LF_InventoryUtils.GetAmount(buyer, prefab) - carriedBefore);
+			if (m_iLastDropped < 0)
+				m_iLastDropped = 0;
+			if (m_iLastDropped > 0)
+				LF_Debug.Info("Shop", string.Format("pockets full: dropped %1 of %2 at the buyer's feet", m_iLastDropped, prefab));
+		}
 		LF_CatalogueStock.Take(stockOffer, added, nowMs);
 		if (added == units)
 		{
 			charged = totalPrice;
 			LF_Debug.Info("Shop", string.Format("bought item=%1 qty=%2 price=%3", prefab, units, totalPrice));
 			if (m_bFence)
+			{
 				LF_EventBus.Publish(LF_OnFenceSale.Create(buyerUid, prefab, units, totalPrice, m_sOutletId));
+				LF_FenceVoice.OnBuy(GetOwner(), buyer, LF_EShopRefusal.NONE, prefab);
+			}
 			else if (IsLicensedWeaponLine(prefab))
 				LF_FenceSerials.OnWeaponSale(buyer, LF_Utils.GetPlayerUid(buyer), prefab, units, m_sOutletId);
 			return LF_EShopRefusal.NONE;
@@ -883,7 +952,15 @@ class LF_ShopComponent : ScriptComponent
 
 		LF_ShopCatalogItem source = manager.GetItem(prefab);
 		if (source)
+		{
+			// The catalog built this row's name without the pack-key probe; the first row shown pays for it.
+			if (!source.m_bNameResolved)
+			{
+				source.m_sDisplayName = LF_ShopManagerComponent.ResolveDisplayName(prefab);
+				source.m_bNameResolved = true;
+			}
 			return source;
+		}
 
 		LF_ShopCatalogItem item = new LF_ShopCatalogItem();
 		item.m_ItemPrefab = prefab;

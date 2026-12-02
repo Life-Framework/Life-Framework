@@ -835,7 +835,7 @@ CustomStringTableItem "{AA76A797BE84093A}" {
    }
   CustomStringTableItem "{FDB3A4352A9457A4}" {
    Id "EL-Item_Sold"
-   Target_en_us "Sold item for {currency:sym}%1!"
+   Target_en_us "Sold for {currency:sym}%1!"
    Target_es_es "Item vendido por {currency:sym}%1!"
    Target_de_de "Item für {currency:sym}%1 verkauft!"
    Target_fr_fr "Objet vendu pour {currency:sym}%1!"
@@ -1905,14 +1905,79 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_pt_br "Placa de lista de permissões"
      Comment "Whitelist sign interactive action name"
     }
+    CustomStringTableItem "{AA8EFD68EBC44F28}" {
+     Id "LF-ATMTransfer_Done"
+     Target_en_us "SENT %1 TO ...%2. BALANCE %3."
+     Comment "ATM transfer page status line after a transfer. %1 amount, %2 last four characters of the recipient's number, %3 the new balance."
+    }
+    CustomStringTableItem "{8359F0DA9137A580}" {
+     Id "LF-ATMTransfer_FieldTarget"
+     Target_en_us "SEND TO ACCOUNT NUMBER"
+     Comment "ATM transfer page: caption over the box where the recipient's account number is typed."
+    }
+    CustomStringTableItem "{B07FF790CDDE54BC}" {
+     Id "LF-ATMTransfer_Header"
+     Target_en_us "TRANSFER"
+     Comment "ATM transfer page title."
+    }
+    CustomStringTableItem "{6FDD215150BDD14B}" {
+     Id "LF-ATMTransfer_KeyMenu"
+     Target_en_us "MENU"
+     Comment "ATM transfer page: key back to the terminal's main screen."
+    }
+    CustomStringTableItem "{C08EF8EC1F48F181}" {
+     Id "LF-ATMTransfer_KeySend"
+     Target_en_us "SEND"
+     Comment "ATM transfer page: confirm key."
+    }
+    CustomStringTableItem "{6CAF1AF5B5009021}" {
+     Id "LF-ATMTransfer_LineAmount"
+     Target_en_us "AMOUNT > %1_"
+     Comment "ATM transfer page entry line with a cursor. %1 is the amount keyed in so far."
+    }
+    CustomStringTableItem "{7E5731E1EBAE9D1A}" {
+     Id "LF-ATMTransfer_LineFee"
+     Target_en_us "FEE %1  TOTAL %2"
+     Comment "ATM transfer page: the fee for the amount keyed in and what leaves the account. %1 fee, %2 total."
+    }
+    CustomStringTableItem "{FC75BE37C547EB67}" {
+     Id "LF-ATMTransfer_LineOwn"
+     Target_en_us "YOUR NUMBER: %1"
+     Comment "ATM transfer page: the player's own account number, to tell someone. %1 is the number."
+    }
+    CustomStringTableItem "{6005A6BA2670AB55}" {
+     Id "LF-ATMTransfer_Prompt"
+     Target_en_us "KEY IN THE NUMBER AND AMOUNT, THEN SEND."
+     Comment "ATM transfer page status line while idle."
+    }
+    CustomStringTableItem "{D2E85BF67E21E2DC}" {
+     Id "LF-ATMTransfer_RefuseFailed"
+     Target_en_us "THE TRANSFER DID NOT GO THROUGH. NO MONEY MOVED."
+     Comment "ATM transfer page refusal: the transfer id was used or the bank refused for a reason the player cannot fix."
+    }
+    CustomStringTableItem "{B77B1450A1912D0E}" {
+     Id "LF-ATMTransfer_RefuseRate"
+     Target_en_us "SLOW DOWN. TRY AGAIN IN A MOMENT."
+     Comment "ATM transfer page refusal: too many requests from this player in a few seconds."
+    }
+    CustomStringTableItem "{B49AD51FE0064222}" {
+     Id "LF-ATMTransfer_Sent"
+     Target_en_us "You sent %1 to the account ending %2."
+     Comment "Toast after a bank transfer. %1 is the amount, %2 the last four characters of the recipient's number."
+    }
+    CustomStringTableItem "{EA0C8B8F73FBDA3F}" {
+     Id "LF-ATMTransfer_ToastTitle"
+     Target_en_us "Bank transfer"
+     Comment "Toast title after a bank transfer went through."
+    }
     CustomStringTableItem "{4A64CBDDC70A3B14}" {
      Id "LF-ATM_Deposited"
-     Target_en_us "DEPOSITED %1. THANK YOU."
+     Target_en_us "DEPOSITED %1"
      Comment "ATM terminal status line after a deposit. %1 is the amount."
     }
     CustomStringTableItem "{CAF4A9272F7A5651}" {
      Id "LF-ATM_Dispensed"
-     Target_en_us "PLEASE TAKE YOUR CASH: %1"
+     Target_en_us "TAKE CASH %1"
      Comment "ATM terminal status line after a withdrawal. %1 is the amount paid out."
     }
     CustomStringTableItem "{2028FAF6D9D3BF5C}" {
@@ -1940,6 +2005,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "DEPOSIT"
      Comment "ATM terminal key: pay the keyed amount of carried cash into the account."
     }
+    CustomStringTableItem "{ACF0AF7CCD90F1B7}" {
+     Id "LF-ATM_KeyTransfer"
+     Target_en_us "TRANSFER"
+     Comment "ATM terminal key that opens the transfer page."
+    }
     CustomStringTableItem "{9BA4937AFAD95E3E}" {
      Id "LF-ATM_KeyWithdraw"
      Target_en_us "WITHDRAW"
@@ -1965,9 +2035,14 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "AMOUNT > %1_"
      Comment "ATM terminal entry line with a cursor. %1 is the amount keyed in so far."
     }
+    CustomStringTableItem "{6B1D3E9A0C4F7285}" {
+     Id "LF-ATM_Manage"
+     Target_en_us "Manage bank account"
+     Comment "Action description on a placed ATM (LF_ATM.et)."
+    }
     CustomStringTableItem "{7880A378781D2C8D}" {
      Id "LF-ATM_NoReply"
-     Target_en_us "NO REPLY FROM THE BANK. TRY AGAIN."
+     Target_en_us "NO REPLY. RETRY"
      Comment "ATM terminal status line when the server did not answer within 5 seconds."
     }
     CustomStringTableItem "{C69157C8E92DD27F}" {
@@ -1975,35 +2050,140 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "KEY IN AN AMOUNT, THEN DEPOSIT OR WITHDRAW"
      Comment "ATM terminal status line when idle."
     }
+    CustomStringTableItem "{8EB7067ED400B203}" {
+     Id "LF-ATM_QuickBalance"
+     Target_en_us "Check balance"
+     Comment "ATM screen and keypad line: show the balance."
+    }
+    CustomStringTableItem "{55BAFAE9BB29A9AB}" {
+     Id "LF-ATM_QuickCannotAct"
+     Target_en_us "Your hands are not free"
+     Comment "Why ATM lines are greyed: dead, downed or cuffed."
+    }
+    CustomStringTableItem "{3DFE09BD44E660F8}" {
+     Id "LF-ATM_QuickDeposit"
+     Target_en_us "Deposit %1"
+     Comment "ATM deposit drawer line. %1 = the amount."
+    }
+    CustomStringTableItem "{A067E84B7AE4FD1F}" {
+     Id "LF-ATM_QuickDepositAll"
+     Target_en_us "Deposit all cash (%1)"
+     Comment "ATM deposit drawer line: every note carried. %1 = that amount."
+    }
+    CustomStringTableItem "{DED7547D25B8045D}" {
+     Id "LF-ATM_QuickDepositAllPlain"
+     Target_en_us "Deposit all cash"
+     Comment "ATM deposit drawer line before the cash is known."
+    }
+    CustomStringTableItem "{8E750AA3EE40D7B3}" {
+     Id "LF-ATM_QuickNoBalance"
+     Target_en_us "Not enough in the bank"
+     Comment "Why an ATM withdraw line is greyed."
+    }
+    CustomStringTableItem "{7DBB5D014D923E13}" {
+     Id "LF-ATM_QuickNoCash"
+     Target_en_us "Not enough cash on you"
+     Comment "Why an ATM deposit line is greyed."
+    }
+    CustomStringTableItem "{11964E8003A3B483}" {
+     Id "LF-ATM_QuickOverLimit"
+     Target_en_us "Over the machine limit"
+     Comment "Why an ATM line is greyed: above the single-transaction limit."
+    }
+    CustomStringTableItem "{1F77DAC6D39BBF60}" {
+     Id "LF-ATM_QuickReading"
+     Target_en_us "Reading your balance"
+     Comment "Why an ATM 'all' line is greyed for a moment on arrival."
+    }
+    CustomStringTableItem "{95DB60E5BBB58114}" {
+     Id "LF-ATM_QuickTransfer"
+     Target_en_us "Bank transfer"
+     Comment "ATM keypad line: open the transfer page."
+    }
+    CustomStringTableItem "{EFCE03C5109AA40C}" {
+     Id "LF-ATM_QuickWithdraw"
+     Target_en_us "Withdraw %1"
+     Comment "ATM cash slot line. %1 = the amount."
+    }
+    CustomStringTableItem "{23550C5C06BBA898}" {
+     Id "LF-ATM_QuickWithdrawAll"
+     Target_en_us "Withdraw all (%1)"
+     Comment "ATM cash slot line: the whole balance. %1 = that amount."
+    }
+    CustomStringTableItem "{C3F4D1C5361502B7}" {
+     Id "LF-ATM_QuickWithdrawAllPlain"
+     Target_en_us "Withdraw all"
+     Comment "ATM cash slot line before the balance is known."
+    }
+    CustomStringTableItem "{74042C8BB24E2579}" {
+     Id "LF-ATM_QuickWorking"
+     Target_en_us "Machine working"
+     Comment "Why ATM lines are greyed while a request is on its way."
+    }
     CustomStringTableItem "{234C990779F19F26}" {
      Id "LF-ATM_RefuseAccount"
-     Target_en_us "REFUSED: ACCOUNT UNAVAILABLE"
+     Target_en_us "ACCOUNT ERROR"
      Comment "ATM refusal: the player's account could not be found."
     }
     CustomStringTableItem "{8839595C4DED196B}" {
      Id "LF-ATM_RefuseAmount"
-     Target_en_us "REFUSED: KEY IN AN AMOUNT ABOVE ZERO"
+     Target_en_us "CHECK AMOUNT"
      Comment "ATM refusal: the amount is zero or outside the transaction limit."
     }
     CustomStringTableItem "{FA6C0202EB152BE3}" {
      Id "LF-ATM_RefuseBalance"
-     Target_en_us "REFUSED: INSUFFICIENT FUNDS IN ACCOUNT"
+     Target_en_us "NOT ENOUGH FUNDS"
      Comment "ATM refusal: a withdrawal larger than the account balance."
+    }
+    CustomStringTableItem "{B166036CBE991244}" {
+     Id "LF-ATM_RefuseCannotAct"
+     Target_en_us "HANDS NOT FREE"
+     Comment "ATM refusal: the player is dead, downed or cuffed."
     }
     CustomStringTableItem "{4FE6F21A50365940}" {
      Id "LF-ATM_RefuseCash"
-     Target_en_us "REFUSED: YOU DO NOT CARRY THAT MUCH CASH"
+     Target_en_us "NOT ENOUGH CASH"
      Comment "ATM refusal: a deposit larger than the cash the player carries."
     }
     CustomStringTableItem "{2FA569A76F73369A}" {
      Id "LF-ATM_RefuseFar"
-     Target_en_us "REFUSED: STAND AT THE MACHINE"
+     Target_en_us "STAND AT MACHINE"
      Comment "ATM refusal: the server found no ATM within 5 m of the player."
     }
     CustomStringTableItem "{9AC0372760E9657E}" {
      Id "LF-ATM_RefusePockets"
-     Target_en_us "REFUSED: NO ROOM IN YOUR POCKETS FOR THE CASH"
+     Target_en_us "POCKETS FULL"
      Comment "ATM refusal: the withdrawn cash does not fit in the inventory; the balance is restored."
+    }
+    CustomStringTableItem "{2B2DD7DA486A3225}" {
+     Id "LF-ATM_ScreenBank"
+     Target_en_us "BANK  %1"
+     Comment "ATM screen line drawn on the machine for the player at it. %1 = bank balance."
+    }
+    CustomStringTableItem "{A52D49E2D7C6ACAC}" {
+     Id "LF-ATM_ScreenCash"
+     Target_en_us "CASH  %1"
+     Comment "ATM screen line drawn on the machine for the player at it. %1 = cash carried."
+    }
+    CustomStringTableItem "{2C48CC14A874751E}" {
+     Id "LF-ATM_ScreenHello"
+     Target_en_us "LOOK AT A SLOT"
+     Comment "ATM screen status line when the player walks up: look at the cash slot or deposit drawer."
+    }
+    CustomStringTableItem "{091A87E9815898A1}" {
+     Id "LF-ATM_ToastBalance"
+     Target_en_us "Bank %1. Cash %2"
+     Comment "Toast for the ATM's Check balance. %1 = balance, %2 = cash carried."
+    }
+    CustomStringTableItem "{9AD68281491E7D15}" {
+     Id "LF-ATM_ToastDeposited"
+     Target_en_us "Deposited %1. Bank %2"
+     Comment "Toast after an ATM deposit. %1 = amount, %2 = new balance."
+    }
+    CustomStringTableItem "{C15EE5CA1CDE1A4F}" {
+     Id "LF-ATM_ToastWithdrew"
+     Target_en_us "Withdrew %1. Bank %2"
+     Comment "Toast after an ATM withdrawal. %1 = amount, %2 = new balance."
     }
     CustomStringTableItem "{E54FB6AD91A6A823}" {
      Id "LF-ATM_Unknown"
@@ -2014,6 +2194,131 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-ATM_Working"
      Target_en_us "PLEASE WAIT ..."
      Comment "ATM terminal status line while the server handles a request."
+    }
+    CustomStringTableItem "{6AFAA16B46ED882D}" {
+     Id "LF-Activity_FactsDone"
+     Target_en_us "You know the way now. Keep at it to level up."
+     Comment "Next tab line for a done activity."
+    }
+    CustomStringTableItem "{414E495D4669B3BB}" {
+     Id "LF-Activity_FactsStep"
+     Target_en_us "Step %1 of %2: %3"
+     Comment "Next tab line for a running activity. %1 step number, %2 step count, %3 the step's title."
+    }
+    CustomStringTableItem "{EF3F0550425B6438}" {
+     Id "LF-Activity_FactsStepOne"
+     Target_en_us "1 short step, with a waypoint."
+     Comment "Next tab line for an activity not started that has exactly one step."
+    }
+    CustomStringTableItem "{C70A4369B3A513B9}" {
+     Id "LF-Activity_FactsSteps"
+     Target_en_us "%1 short steps, each with a waypoint."
+     Comment "Next tab line for an activity not started. %1 is the number of steps (2 or more; one step uses LF-Activity_FactsStepOne)."
+    }
+    CustomStringTableItem "{6E9D97E2C0EE30C6}" {
+     Id "LF-Activity_Guide"
+     Target_en_us "Resume"
+     Comment "Next tab button on a running activity: put the waypoint and the step note back on its current step."
+    }
+    CustomStringTableItem "{917EF52F3C24A83B}" {
+     Id "LF-Activity_Guided"
+     Target_en_us "The waypoint is back on your current step."
+     Comment "Next tab line after Resume."
+    }
+    CustomStringTableItem "{366A7B92337FE227}" {
+     Id "LF-Activity_Kilometres"
+     Target_en_us "%1 km"
+     Comment "Next tab distance. %1 is kilometres with one decimal."
+    }
+    CustomStringTableItem "{3C9143AD27977EBB}" {
+     Id "LF-Activity_Metres"
+     Target_en_us "%1 m"
+     Comment "Next tab distance under a kilometre. %1 is metres."
+    }
+    CustomStringTableItem "{2AAF598BE0DFACAE}" {
+     Id "LF-Activity_NeedPapers"
+     Target_en_us "First get your papers from the clerk: the waypoint shows the way. Work opens up after that."
+     Comment "Next tab line for a newcomer who has not been registered by the clerk yet: no run can start."
+    }
+    CustomStringTableItem "{3471AB6ECF42E732}" {
+     Id "LF-Activity_None"
+     Target_en_us "Nothing new to start right now. Check back after your next level."
+     Comment "Next tab line when no activity is open to the player."
+    }
+    CustomStringTableItem "{D0DAF9C307AB6A0D}" {
+     Id "LF-Activity_PayDistance"
+     Target_en_us "%1 · %2"
+     Comment "Next tab row status. %1 is the pay an hour, %2 the distance."
+    }
+    CustomStringTableItem "{16B4C404FE5B8ED1}" {
+     Id "LF-Activity_PayHour"
+     Target_en_us "%1/h"
+     Comment "Next tab row status. %1 is money, e.g. $470."
+    }
+    CustomStringTableItem "{7E1A4C93D05B2F68}" {
+     Id "LF-Activity_PayNone"
+     Target_en_us "no wage"
+     Comment "Next tab row status for a row that pays nothing by the hour (founding a crew); it is a first step, not a job."
+    }
+    CustomStringTableItem "{4835914B88D22934}" {
+     Id "LF-Activity_PayUnknown"
+     Target_en_us "pay varies"
+     Comment "Next tab row status when the pay an hour is not known."
+    }
+    CustomStringTableItem "{2A700326525E7C6D}" {
+     Id "LF-Activity_PickedPitch"
+     Target_en_us "%1: %2"
+     Comment "Next tab detail line: the picked run and its pitch. %1 = run name, %2 = pitch."
+    }
+    CustomStringTableItem "{BC67C95738DDED4A}" {
+     Id "LF-Activity_Refused"
+     Target_en_us "That cannot start right now."
+     Comment "Next tab line when the server refused Start."
+    }
+    CustomStringTableItem "{AF249A8804DAF7AF}" {
+     Id "LF-Activity_RowStarted"
+     Target_en_us "%1 · in progress"
+     Comment "Next tab row status of a running activity. %1 is pay and distance."
+    }
+    CustomStringTableItem "{5B14E9465D155E95}" {
+     Id "LF-Activity_Start"
+     Target_en_us "Start"
+     Comment "Next tab button: begin the picked activity's guided first steps."
+    }
+    CustomStringTableItem "{9A24A1CE4D148E68}" {
+     Id "LF-Activity_Started"
+     Target_en_us "Started. Follow the waypoint on your screen and map."
+     Comment "Next tab line after Start was accepted."
+    }
+    CustomStringTableItem "{B94F998107F25B04}" {
+     Id "LF-Activity_StateDone"
+     Target_en_us "Done"
+     Comment "Next tab: the activity's guided steps are all done."
+    }
+    CustomStringTableItem "{58A349D528905815}" {
+     Id "LF-Activity_Summary"
+     Target_en_us "Ways to earn a living, and first steps to take (a row marked no wage pays nothing). Pick one and press Start: each step puts a waypoint on your map."
+     Comment "Next tab line above the activity list."
+    }
+    CustomStringTableItem "{51D3548DA687534E}" {
+     Id "LF-Activity_Tab"
+     Target_en_us "Next"
+     Comment "Player menu tab label: what to do next (the activities the player can start)."
+    }
+    CustomStringTableItem "{E073897869DE9A6D}" {
+     Id "LF-Activity_Title"
+     Target_en_us "PERSONAL FILE · WHAT TO DO NEXT"
+     Comment "Player menu title on the next tab."
+    }
+    CustomStringTableItem "{E4BA7BB0A0BF3887}" {
+     Id "LF-Activity_Waiting"
+     Target_en_us "Looking up what you can do..."
+     Comment "Next tab line while the server's answer is on its way."
+    }
+    CustomStringTableItem "{5E1B7A39C2D40F68}" {
+     Id "LF-Arrival_ClerkMark"
+     Target_en_us "The registry clerk"
+     Comment "Name on the waypoint and the map mark that guide a new player to the registry clerk (the arrival chain, first and last step). 32 characters at most."
     }
     CustomStringTableItem "{EA5E950371F7CE44}" {
      Id "LF-Atmosphere_SwitchOff"
@@ -2052,7 +2357,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{2E7A4C1B90D8635F}" {
      Id "LF-Balaclava_Description"
-     Target_en_us "A black knitted balaclava with a single eye opening. Anyone wearing it can't be recognised by their face."
+     Target_en_us "A black knitted balaclava with a single eye opening. Anyone wearing it can't be recognized by their face."
      Comment "Headgear item description (tools/assets/balaclava, #1997)"
     }
     CustomStringTableItem "{6B2D90E4A1C37F58}" {
@@ -2064,6 +2369,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-BankKit_Take"
      Target_en_us "Take bank robbery kit"
      Comment "Playtest kit stand beside the bank: hands out a drill, keycard and charge (#605). Debug game mode only."
+    }
+    CustomStringTableItem "{45B885CB207E6AFA}" {
+     Id "LF-BankTransfer_RefuseAmount"
+     Target_en_us "Enter an amount above zero."
+     Comment "Bank transfer refusal: the amount is zero or negative."
+    }
+    CustomStringTableItem "{095535993A8D1611}" {
+     Id "LF-BankTransfer_RefuseBalance"
+     Target_en_us "Your balance doesn't cover the amount and the fee."
+     Comment "Bank transfer refusal: the balance is short of the amount plus the fee."
+    }
+    CustomStringTableItem "{EED4BC3488E3080F}" {
+     Id "LF-BankTransfer_RefuseLimit"
+     Target_en_us "That would pass today's transfer limit."
+     Comment "Bank transfer refusal: the amount would take the sender past the daily limit."
+    }
+    CustomStringTableItem "{65E7F78A397137B3}" {
+     Id "LF-BankTransfer_RefuseOwn"
+     Target_en_us "You can't transfer money to your own account."
+     Comment "Bank transfer refusal: the account number keyed in is the sender's own."
+    }
+    CustomStringTableItem "{2D4831EC50F493F3}" {
+     Id "LF-BankTransfer_RefuseUnknown"
+     Target_en_us "There is no account with that number."
+     Comment "Bank transfer refusal: no account holds the number keyed in."
     }
     CustomStringTableItem "{A3AB2264A6CAAA6D}" {
      Id "LF-Bank_Drill"
@@ -2220,6 +2550,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Stand at the bed to put a patient in it."
      Comment "Refusal: medic too far from the bed."
     }
+    CustomStringTableItem "{EE2695450DA92ACF}" {
+     Id "LF-BigJob_Busy"
+     Target_en_us "Another big job is already underway on the island. Wait until it is over."
+     Comment "Big-job lock refusal (Feature/Crime/LF_BigJobLock.c): one pharmacy, bank or depot job runs on the server at a time."
+    }
+    CustomStringTableItem "{F9776BD9715991D9}" {
+     Id "LF-BigJob_Cooldown"
+     Target_en_us "This place was hit recently. Try again in %1 min."
+     Comment "Big-job lock refusal (Feature/Crime/LF_BigJobLock.c): the job is cooling down. %1 is the minutes left."
+    }
+    CustomStringTableItem "{BE941138C8540332}" {
+     Id "LF-BigJob_Unavailable"
+     Target_en_us "This job cannot be started right now."
+     Comment "Big-job lock refusal (Feature/Crime/LF_BigJobLock.c): a broken request (no job or player key)."
+    }
     CustomStringTableItem "{CEF674540C6B082E}" {
      Id "LF-Bill_NeedCash"
      Target_en_us "Carry %1 in cash to pay the bill"
@@ -2270,6 +2615,121 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Treatment bill"
      Comment "Notification title for treatment bills."
     }
+    CustomStringTableItem "{3C8E1F5A7D2B9406}" {
+     Id "LF-Bin_Name"
+     Target_en_us "Trash can"
+     Comment "Inventory name of a tagged bin: an open container that is emptied by the world reset."
+    }
+    CustomStringTableItem "{B7A20D6E94C31F58}" {
+     Id "LF-Bin_Open"
+     Target_en_us "Look in trash can"
+     Comment "Action on a bin: opens it as normal storage."
+    }
+    CustomStringTableItem "{293BEFA5FB5FC2B2}" {
+     Id "LF-BookingDesk_Book"
+     Target_en_us "Book suspect"
+     Comment "Officer action on the booking desk: book the cuffed suspect beside them."
+    }
+    CustomStringTableItem "{8878A3308543871F}" {
+     Id "LF-BookingDesk_BookDesc"
+     Target_en_us "Charge the cuffed suspect beside you from their open crime reports."
+     Comment "Description of the booking desk action."
+    }
+    CustomStringTableItem "{E594E2FD93031AF6}" {
+     Id "LF-BookingDesk_NoCharges"
+     Target_en_us "This suspect has no open crime reports to charge."
+     Comment "Refusal toast: nothing to charge."
+    }
+    CustomStringTableItem "{AB63EECA4E69E45E}" {
+     Id "LF-BookingDesk_NoOffer"
+     Target_en_us "You have no open booking offer."
+     Comment "Refusal toast to a suspect at the desk."
+    }
+    CustomStringTableItem "{451E083737C61271}" {
+     Id "LF-BookingDesk_NoSuspect"
+     Target_en_us "Bring the cuffed suspect beside you to book them."
+     Comment "Refusal toast: no cuffed suspect next to the officer."
+    }
+    CustomStringTableItem "{CCE5E7A7F854490C}" {
+     Id "LF-BookingDesk_NotHere"
+     Target_en_us "Stand at the booking desk to book a suspect."
+     Comment "Refusal toast: the officer is too far from the desk."
+    }
+    CustomStringTableItem "{F52CFB9B10946A42}" {
+     Id "LF-BookingDesk_NotOnDuty"
+     Target_en_us "Only an on-duty officer can book a suspect."
+     Comment "Refusal toast at the booking desk."
+    }
+    CustomStringTableItem "{B4D1D0BA2B144D2B}" {
+     Id "LF-BookingDesk_OfferOpen"
+     Target_en_us "This suspect already has an open offer. Wait for their answer."
+     Comment "Refusal toast: a second booking while an offer is open."
+    }
+    CustomStringTableItem "{4F8886A116F29389}" {
+     Id "LF-BookingDesk_OfferSuspect"
+     Target_en_us "You are booked: %1. Use the booking desk to pay now or take the time."
+     Comment "Toast to the suspect. %1 = the terms, e.g. '$450 or 10 min'."
+    }
+    CustomStringTableItem "{C0EEBA23914CB0C0}" {
+     Id "LF-BookingDesk_Offered"
+     Target_en_us "Suspect booked: %1."
+     Comment "Toast to the officer. %1 = the terms, e.g. '$450 or 10 min'."
+    }
+    CustomStringTableItem "{B5946EAD645CA27D}" {
+     Id "LF-BookingDesk_OfficerGone"
+     Target_en_us "The booking officer has left. Ask an officer to book you again."
+     Comment "Toast: the officer who made the offer is gone."
+    }
+    CustomStringTableItem "{DFCCB05F185F73C7}" {
+     Id "LF-BookingDesk_Pay"
+     Target_en_us "Pay {currency:sym}%1 now"
+     Comment "Suspect action on the booking desk. %1 = the fine in dollars."
+    }
+    CustomStringTableItem "{F1D9BD9D6D6D5724}" {
+     Id "LF-BookingDesk_PayClosed"
+     Target_en_us "Paying at the desk is not open yet. Take the time instead."
+     Comment "Toast: the pay-now payment is not wired yet."
+    }
+    CustomStringTableItem "{8FEBD62161726822}" {
+     Id "LF-BookingDesk_PayName"
+     Target_en_us "Pay the fine now"
+     Comment "Fallback name of the pay-now desk action."
+    }
+    CustomStringTableItem "{F2D64E8553CB15FA}" {
+     Id "LF-BookingDesk_Time"
+     Target_en_us "Take the time (%1 min)"
+     Comment "Suspect action on the booking desk. %1 = minutes in the cell."
+    }
+    CustomStringTableItem "{CCB82C75C103A361}" {
+     Id "LF-BookingDesk_TimeName"
+     Target_en_us "Take the time"
+     Comment "Fallback name of the take-the-time desk action."
+    }
+    CustomStringTableItem "{79A50A782818ECCC}" {
+     Id "LF-BookingDesk_Title"
+     Target_en_us "Booking desk"
+     Comment "Toast title for the police booking desk."
+    }
+    CustomStringTableItem "{312172B24DB5B820}" {
+     Id "LF-BreakIn_Barely"
+     Target_en_us "Barely started"
+     Comment "Break-in progress word: under a third of the way."
+    }
+    CustomStringTableItem "{C4526971F8C1E519}" {
+     Id "LF-BreakIn_Halfway"
+     Target_en_us "Halfway"
+     Comment "Break-in progress word: about halfway."
+    }
+    CustomStringTableItem "{77D4B7DDEE0EFF43}" {
+     Id "LF-BreakIn_Nearly"
+     Target_en_us "Nearly through"
+     Comment "Break-in progress word: close to done."
+    }
+    CustomStringTableItem "{54827F9A7CED2A2C}" {
+     Id "LF-BreakIn_Through"
+     Target_en_us "Through"
+     Comment "Break-in progress word: the last stage is finished."
+    }
     CustomStringTableItem "{F2A63B8D5C07E914}" {
      Id "LF-BuildingLock_Closed"
      Target_en_us "Closed"
@@ -2294,6 +2754,201 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-BuildingLock_StaffOnly"
      Target_en_us "Staff only"
      Comment "Door prompt on a building a lock marker shuts: staff only"
+    }
+    CustomStringTableItem "{5B2E7A1C94D03F68}" {
+     Id "LF-BurnPlot_Action"
+     Target_en_us "Burn the plot"
+     Comment "Action on an illegal plant for an on-duty officer: a 5 s held action that burns every illegal plant within 4 m (#5275)."
+    }
+    CustomStringTableItem "{5B2E7A1C94D03F69}" {
+     Id "LF-BurnPlot_Done"
+     Target_en_us "You burn the plot: %1 illegal plant(s) destroyed."
+     Comment "Toast to the officer after Burn the plot. %1 = how many plants burned (#5275)."
+    }
+    CustomStringTableItem "{5B2E7A1C94D03F6A}" {
+     Id "LF-BurnPlot_LoadClass"
+     Target_en_us "Contraband load: class %1."
+     Comment "Toast to the officer: the search classed the leaf and cartons found as class A (up to 2 units), B (up to 10) or C (above). %1 = the letter (#5275)."
+    }
+    CustomStringTableItem "{950C69C056C83985}" {
+     Id "LF-BusStop_Action"
+     Target_en_us "Take the bus"
+     Comment "Bus stop action fallback name (a slot with no stop is hidden)."
+    }
+    CustomStringTableItem "{B29A8D0906A937C3}" {
+     Id "LF-BusStop_ActionTo"
+     Target_en_us "Bus to %1: {currency:sym}%2, %3 s"
+     Comment "Bus stop action, one per destination. %1 the stop name, %2 the fare in cash, %3 seconds of wait."
+    }
+    CustomStringTableItem "{FBFD6EFAC0C8BAE5}" {
+     Id "LF-BusStop_Arrived"
+     Target_en_us "You get off at %1."
+     Comment "Bus toast on arrival. %1 the stop's name."
+    }
+    CustomStringTableItem "{8205388EAC928159}" {
+     Id "LF-BusStop_BoardFare"
+     Target_en_us "{currency:sym}%1"
+     Comment "Timetable board: the fare to one stop. %1 the fare in cash."
+    }
+    CustomStringTableItem "{7D1971DA5E0F73C4}" {
+     Id "LF-BusStop_BoardHere"
+     Target_en_us "You are here"
+     Comment "Timetable board: the mark on the reader's own stop."
+    }
+    CustomStringTableItem "{C60B8ECDA5501469}" {
+     Id "LF-BusStop_BoardNext"
+     Target_en_us "Pick your stop in the sign's action list, pay the fare in cash and wait at the stop."
+     Comment "Timetable sign card: what to do next."
+    }
+    CustomStringTableItem "{60F8C241BEAFD60D}" {
+     Id "LF-BusStop_BoardTitle"
+     Target_en_us "Bus timetable"
+     Comment "Printed heading of the timetable board on a bus stop pole. A pack names its line."
+    }
+    CustomStringTableItem "{37586E8F50271ECB}" {
+     Id "LF-BusStop_BoardWhat"
+     Target_en_us "Every stop on this line and the cash fare to it from here."
+     Comment "Timetable sign card: what the board shows."
+    }
+    CustomStringTableItem "{877447BCF40EC4B5}" {
+     Id "LF-BusStop_Boarded"
+     Target_en_us "Ticket paid ({currency:sym}%1). The bus comes in %2 s: wait at the stop."
+     Comment "Bus ticket bought. %1 the fare, %2 seconds until it leaves."
+    }
+    CustomStringTableItem "{5AA92EECCAE01BD7}" {
+     Id "LF-BusStop_Busy"
+     Target_en_us "You already have a ticket. Wait for the bus."
+     Comment "Bus refusal: a trip is already waiting."
+    }
+    CustomStringTableItem "{D451B9D7F357DBB4}" {
+     Id "LF-BusStop_CancelAction"
+     Target_en_us "Cancel trip (refund {currency:sym}%1): bus in %2 s"
+     Comment "Bus stop action while a ticket waits. %1 the fare refunded, %2 seconds until the bus leaves."
+    }
+    CustomStringTableItem "{4414BA244BADCE0C}" {
+     Id "LF-BusStop_CancelAsked"
+     Target_en_us "Trip canceled. Fare refunded."
+     Comment "Bus toast: the player cancelled the waiting ticket."
+    }
+    CustomStringTableItem "{157F9BBFC17C40C2}" {
+     Id "LF-BusStop_CancelHurt"
+     Target_en_us "Trouble at the stop. Fare refunded."
+     Comment "Bus toast: the wait was cancelled by damage or a fight."
+    }
+    CustomStringTableItem "{F384123F6B414805}" {
+     Id "LF-BusStop_CancelMoved"
+     Target_en_us "You left the stop. Fare refunded."
+     Comment "Bus toast: the wait was cancelled because the player walked away."
+    }
+    CustomStringTableItem "{A75E225C4DBB2344}" {
+     Id "LF-BusStop_CancelNoArrival"
+     Target_en_us "The far stop is blocked. Fare refunded."
+     Comment "Bus toast: no clear ground at the destination stop."
+    }
+    CustomStringTableItem "{C9F34037FCA484C5}" {
+     Id "LF-BusStop_CancelState"
+     Target_en_us "The bus could not take you. Fare refunded."
+     Comment "Bus toast: the wait was cancelled (downed, cuffed, in a vehicle or gone)."
+    }
+    CustomStringTableItem "{BB22261A6CC4006C}" {
+     Id "LF-BusStop_CancelTitle"
+     Target_en_us "Cancel trip"
+     Comment "Bus stop action name in the prefab (the script fills in the fare and the countdown)."
+    }
+    CustomStringTableItem "{4B1037495C5FD284}" {
+     Id "LF-BusStop_Combat"
+     Target_en_us "Not in the middle of a fight."
+     Comment "Bus refusal: player-on-player damage just now."
+    }
+    CustomStringTableItem "{90CF3A002F678C51}" {
+     Id "LF-BusStop_Cuffed"
+     Target_en_us "Not while restrained."
+     Comment "Bus refusal: cuffed, escorted or jailed."
+    }
+    CustomStringTableItem "{85574F3C6DA7EC77}" {
+     Id "LF-BusStop_Dead"
+     Target_en_us "You cannot travel like this."
+     Comment "Bus refusal: the character is dead."
+    }
+    CustomStringTableItem "{6579493E43551662}" {
+     Id "LF-BusStop_Downed"
+     Target_en_us "You are hurt too badly to travel."
+     Comment "Bus refusal: the character is downed."
+    }
+    CustomStringTableItem "{066B1C6D5DABA0CC}" {
+     Id "LF-BusStop_Driving"
+     Target_en_us "Get out of the vehicle first."
+     Comment "Bus refusal: the player is in a vehicle."
+    }
+    CustomStringTableItem "{34BE773FFD417AE1}" {
+     Id "LF-BusStop_GridNorth"
+     Target_en_us "Test yard, north stop"
+     Comment "Debug grid bus stop name."
+    }
+    CustomStringTableItem "{3A30D291DD7F9391}" {
+     Id "LF-BusStop_GridSouth"
+     Target_en_us "Test yard, south stop"
+     Comment "Debug grid bus stop name."
+    }
+    CustomStringTableItem "{917B6AE39DA8392B}" {
+     Id "LF-BusStop_NoCash"
+     Target_en_us "You do not have the fare in cash."
+     Comment "Bus refusal: not enough cash on the character."
+    }
+    CustomStringTableItem "{94226B8949AC68DF}" {
+     Id "LF-BusStop_NoCharacter"
+     Target_en_us "You cannot travel right now."
+     Comment "Bus refusal: no character or no body."
+    }
+    CustomStringTableItem "{E831F4748B626430}" {
+     Id "LF-BusStop_NoStop"
+     Target_en_us "That stop is not in service."
+     Comment "Bus refusal: a stop id does not resolve."
+    }
+    CustomStringTableItem "{ECEE3370AC404CF1}" {
+     Id "LF-BusStop_NotAtStop"
+     Target_en_us "Stand at the stop to buy a ticket."
+     Comment "Bus refusal: the player is too far from the sign."
+    }
+    CustomStringTableItem "{51E5F33D3681F447}" {
+     Id "LF-BusStop_Pursuit"
+     Target_en_us "The driver will not stop with {police} on your tail."
+     Comment "Bus refusal: wanted with an on-duty officer close."
+    }
+    CustomStringTableItem "{BCB996F6837C3299}" {
+     Id "LF-BusStop_SameStop"
+     Target_en_us "You are already at that stop."
+     Comment "Bus refusal: the destination is this stop."
+    }
+    CustomStringTableItem "{333EA45031FB3696}" {
+     Id "LF-BusStop_Title"
+     Target_en_us "BUS STOP"
+     Comment "Printed heading of the bus timetable and the bus toasts."
+    }
+    CustomStringTableItem "{6F547920FFED03C6}" {
+     Id "LF-BusStop_TooSoon"
+     Target_en_us "The next bus is not due yet. Try again shortly."
+     Comment "Bus refusal: the request or trip cooldown."
+    }
+    CustomStringTableItem "{2192680E4E040B4E}" {
+     Id "LF-BusStop_WhyBusy"
+     Target_en_us "Ticket already bought"
+     Comment "Greyed bus action reason: a ticket is already waiting."
+    }
+    CustomStringTableItem "{D3E1EB179C2F1379}" {
+     Id "LF-BusStop_WhyNoCash"
+     Target_en_us "Not enough cash"
+     Comment "Greyed bus action reason: the fare is more than the cash carried."
+    }
+    CustomStringTableItem "{CC7F4F43A1B2B050}" {
+     Id "LF-BusStop_WhyPursuit"
+     Target_en_us "{police} nearby"
+     Comment "Greyed bus action reason: wanted with an on-duty officer close."
+    }
+    CustomStringTableItem "{54D8814DF61E3B22}" {
+     Id "LF-BusStop_WhyTooSoon"
+     Target_en_us "Next bus not due yet"
+     Comment "Greyed bus action reason: the ask or trip cooldown."
     }
     CustomStringTableItem "{7E1C40B2A93D5F06}" {
      Id "LF-BuyerSale_Action"
@@ -2334,6 +2989,156 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-CC_Wait_Identity"
      Target_en_us "Connecting to the online service. Your registration form opens in a moment."
      Comment "Toast while the server waits for the joining player's platform identity before it opens their account (a listen host gets it seconds after the join)."
+    }
+    CustomStringTableItem "{1865CC4D25E5D9B7}" {
+     Id "LF-CallAbuse_LowPriority"
+     Target_en_us "Low priority: caller charged for false reports"
+     Comment "Dispatch board tag on a call whose caller was charged for false reports today (#4421)."
+    }
+    CustomStringTableItem "{4FCE393F14E712BB}" {
+     Id "LF-CallOutcome_ActionNoOneFound"
+     Target_en_us "Radio: no one found"
+     Comment "Police car radio row (#4585): close the call the officer holds; the suspect was gone."
+    }
+    CustomStringTableItem "{BCB191D62965EE1B}" {
+     Id "LF-CallOutcome_ActionResolved"
+     Target_en_us "Radio: call resolved"
+     Comment "Police car radio row (#4585): close the call the officer holds as resolved (a fine, an arrest or a revive settled it)."
+    }
+    CustomStringTableItem "{4F3D79F1FCC93949}" {
+     Id "LF-CallOutcome_ActionUnfounded"
+     Target_en_us "Radio: call unfounded"
+     Comment "Police car radio row (#4585): close the call the officer holds as unfounded (nothing happened; counts against the caller)."
+    }
+    CustomStringTableItem "{AEB31D9E1738B09F}" {
+     Id "LF-CallOutcome_NoCall"
+     Target_en_us "That call is not open."
+     Comment "Toast to the officer: the call is closed, unknown or no outcome was chosen (#4203)."
+    }
+    CustomStringTableItem "{0FC408BF75CB2693}" {
+     Id "LF-CallOutcome_NoOneFound"
+     Target_en_us "Call closed: no one found."
+     Comment "Toast to the officer: the call closed with the outcome no one found (#4203)."
+    }
+    CustomStringTableItem "{0B1CFA4FF5F9A337}" {
+     Id "LF-CallOutcome_NoScene"
+     Target_en_us "Dispatch cannot place this call on the map. Close it with a fine at the scene."
+     Comment "Toast to the officer: the call has no position to check presence against (#4203)."
+    }
+    CustomStringTableItem "{02A2956C3E052118}" {
+     Id "LF-CallOutcome_NoneHeld"
+     Target_en_us "You hold no call. Take one at the dispatch board."
+     Comment "Toast when an officer radios a call closed without holding one (#4585)."
+    }
+    CustomStringTableItem "{E371BE1A6F20F92F}" {
+     Id "LF-CallOutcome_NotHeld"
+     Target_en_us "That call is not yours."
+     Comment "Toast to the officer: another officer holds the call (#4203)."
+    }
+    CustomStringTableItem "{B6C9B26C8B13D5D5}" {
+     Id "LF-CallOutcome_Resolved"
+     Target_en_us "Call closed: resolved."
+     Comment "Toast to the officer: the call closed as resolved (#4203)."
+    }
+    CustomStringTableItem "{BF2441E69414044F}" {
+     Id "LF-CallOutcome_TooFar"
+     Target_en_us "You are too far from the scene to close this call. Get within %1 m."
+     Comment "Toast to the officer: a close from outside the scene radius; %1 is the radius in meters (#4203)."
+    }
+    CustomStringTableItem "{020D9D70E1490659}" {
+     Id "LF-CallOutcome_Unfounded"
+     Target_en_us "Call closed: unfounded."
+     Comment "Toast to the officer: the call closed as unfounded (#4203)."
+    }
+    CustomStringTableItem "{CCA19DCF527EF2A2}" {
+     Id "LF-CarPool_BayBlocked"
+     Target_en_us "The bay is blocked. Move the car out of the bay first."
+     Comment "Toast (#4352): a vehicle stands in the car pool's bay."
+    }
+    CustomStringTableItem "{0A300420FA34288B}" {
+     Id "LF-CarPool_CarOut"
+     Target_en_us "Your last car is still out with people in it."
+     Comment "Toast (#4352): an officer's previous pool car is occupied, so it cannot go back for a new one."
+    }
+    CustomStringTableItem "{0A273A404E690928}" {
+     Id "LF-CarPool_Drawn"
+     Target_en_us "Your car is in the bay."
+     Comment "Toast (#4352): the car pool put the officer's car in the bay."
+    }
+    CustomStringTableItem "{793A240492C52CCA}" {
+     Id "LF-CarPool_OffDuty"
+     Target_en_us "Clock in before you take a car from the pool."
+     Comment "Toast (#4352): the car pool refused a player who is not police on duty."
+    }
+    CustomStringTableItem "{D099389B5BAEADCD}" {
+     Id "LF-CarPool_Take"
+     Target_en_us "Take the %1 car"
+     Comment "Action on the police car pool board (#4352). %1 = the title of the lowest rank that draws this car (Cadet, Patrol)."
+    }
+    CustomStringTableItem "{2552B4871B415278}" {
+     Id "LF-CarPool_TooFar"
+     Target_en_us "Stand at the car pool board to take a car."
+     Comment "Toast (#4352): the officer is too far from the pool board."
+    }
+    CustomStringTableItem "{8EC773517A0DB2DD}" {
+     Id "LF-CarPool_TooSoon"
+     Target_en_us "You just took a car. Wait a moment."
+     Comment "Toast (#4352): the officer drew a car seconds ago."
+    }
+    CustomStringTableItem "{B27102B0C486F20E}" {
+     Id "LF-Cargo_Empty"
+     Target_en_us "The bed is empty."
+     Comment "Toast: unload pressed on an empty bed (#3265)."
+    }
+    CustomStringTableItem "{3B4A64303E9729FD}" {
+     Id "LF-Cargo_Full"
+     Target_en_us "The bed is full."
+     Comment "Toast and reason: no room for this load (#3265)."
+    }
+    CustomStringTableItem "{EE82A1CD38C1F4B8}" {
+     Id "LF-Cargo_HandsFull"
+     Target_en_us "Your hands are full."
+     Comment "Toast and reason: unload needs free hands (#3265)."
+    }
+    CustomStringTableItem "{26FEFFF494632DD3}" {
+     Id "LF-Cargo_Load"
+     Target_en_us "Load onto the truck"
+     Comment "F-key action name: put the carried load on the bed (#3265)."
+    }
+    CustomStringTableItem "{0854C8AB56AD9EFB}" {
+     Id "LF-Cargo_NoBed"
+     Target_en_us "This vehicle has no cargo bed."
+     Comment "Toast: a car cannot carry a load (#3265)."
+    }
+    CustomStringTableItem "{07D0C122499A5FB9}" {
+     Id "LF-Cargo_NoItemPrefab"
+     Target_en_us "That load can't come off the truck yet."
+     Comment "Toast: the top load of the bed has no item to put on the shoulder (#4886)."
+    }
+    CustomStringTableItem "{BF7D47302660AF18}" {
+     Id "LF-Cargo_NoLoad"
+     Target_en_us "You are not carrying anything."
+     Comment "Toast: load pressed with empty shoulders (#3265)."
+    }
+    CustomStringTableItem "{F17DC59B6A1E5566}" {
+     Id "LF-Cargo_NotAccepted"
+     Target_en_us "The bed does not take this."
+     Comment "Toast: a kind the bed refuses (#3265)."
+    }
+    CustomStringTableItem "{1DCA2E1743D81081}" {
+     Id "LF-Cargo_Title"
+     Target_en_us "Cargo"
+     Comment "Toast title for the truck bed (#3265)."
+    }
+    CustomStringTableItem "{41666EAF598EC0C9}" {
+     Id "LF-Cargo_TooFar"
+     Target_en_us "Move closer to the tailgate."
+     Comment "Toast and reason: the carrier stands too far from the bed to load or unload (#4886)."
+    }
+    CustomStringTableItem "{B742E763B9E68070}" {
+     Id "LF-Cargo_Unload"
+     Target_en_us "Unload onto your shoulder"
+     Comment "F-key action name: take the top load off the bed (#3265)."
     }
     CustomStringTableItem "{7A30C5E1D49B6A08}" {
      Id "LF-Carry_Busy"
@@ -2465,6 +3270,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Card taken down. It stays logged in the locker."
      Comment "Toast after unpinning (#148)."
     }
+    CustomStringTableItem "{DE6F4994046855A2}" {
+     Id "LF-CasualtyTreat_Action"
+     Target_en_us "Treat the patient"
+     Comment "Hold action on a hurt resident from a medic call (casualty), offered to an on-duty medic."
+    }
+    CustomStringTableItem "{95C4237C07E41A13}" {
+     Id "LF-CasualtyTreat_Done"
+     Target_en_us "Patient treated. The call is closed."
+     Comment "Toast to the medic after treating a casualty."
+    }
+    CustomStringTableItem "{1407ED04A160A420}" {
+     Id "LF-Cell_Locked"
+     Target_en_us "The cell is locked"
+     Comment "Door action cannot-perform reason on a locked jail cell door (LF_LockComponent m_sLockedReason)."
+    }
     CustomStringTableItem "{C4A100000000A004}" {
      Id "LF-Chain_Cider_Name"
      Target_en_us "Cider"
@@ -2475,6 +3295,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Take the product"
      Comment "Chain station action: take a finished batch out (#417)."
     }
+    CustomStringTableItem "{A0EC364644AC026C}" {
+     Id "LF-Chain_CollectedToVehicle"
+     Target_en_us "Collected. The batch went into the vehicle at the station."
+     Comment "Toast (#5726 follow-up): a finished aging batch was put in the vehicle backed up to the station (what did not fit went to the worker, then the ground)."
+    }
+    CustomStringTableItem "{F74726ED732FE939}" {
+     Id "LF-Chain_Cure_Left"
+     Target_en_us "Ready in about %1 min"
+     Comment "Greyed chain station row while a timed batch cures on its own (#5519). %1 = whole minutes left."
+    }
+    CustomStringTableItem "{23961B5EB0487BCD}" {
+     Id "LF-Chain_Curing"
+     Target_en_us "Leave it until it is ready"
+     Comment "Why the timed chain station row cannot be used: the batch needs time, not work (#5519)."
+    }
     CustomStringTableItem "{C4A100000000A019}" {
      Id "LF-Chain_Failed"
      Target_en_us "That did not work"
@@ -2484,6 +3319,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Chain_Load"
      Target_en_us "Load the batch"
      Comment "Chain station action: put a batch in (#417)."
+    }
+    CustomStringTableItem "{EC4D2331B740778F}" {
+     Id "LF-Chain_LoadedFromVehicle"
+     Target_en_us "Loaded. %1 of the batch came from the vehicle."
+     Comment "Toast (#5726 follow-up): an aging station topped its batch up from the vehicle backed up to it. %1 = pieces taken from the vehicle."
     }
     CustomStringTableItem "{C4A100000000A017}" {
      Id "LF-Chain_MissingInputs"
@@ -2670,6 +3510,126 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Every character slot on this account is taken."
      Comment "Character creation refused because the account already holds the configured maximum number of characters."
     }
+    CustomStringTableItem "{2DF6913A7B6E562C}" {
+     Id "LF-ChargePayment_Failed"
+     Target_en_us "The payment did not go through. Try again or take the time."
+     Comment "Toast to the suspect: the money could not be taken; nothing was charged."
+    }
+    CustomStringTableItem "{1B6EC4D1194BE38F}" {
+     Id "LF-ChargePayment_Paid"
+     Target_en_us "You paid your fine of {currency:sym}%1. You are free to go."
+     Comment "Toast to the suspect: the fine was paid at the booking desk. %1 = the fine in dollars."
+    }
+    CustomStringTableItem "{5142F0A862D4F263}" {
+     Id "LF-ChargePayment_Short"
+     Target_en_us "You can't cover {currency:sym}%1, so you take the time."
+     Comment "Toast to the suspect: cash and bank fall short of the fine; they go to the cell. %1 = the fine in dollars."
+    }
+    CustomStringTableItem "{C7F8DEA56AF6FF3E}" {
+     Id "LF-ChargeSheet_Capped"
+     Target_en_us "Your rank limits this fine to {currency:sym}%1."
+     Comment "Note under the total when the rank cap cut the fine. %1 = the cap in dollars."
+    }
+    CustomStringTableItem "{B8446036CAFF4715}" {
+     Id "LF-ChargeSheet_Close"
+     Target_en_us "Close"
+     Comment "Button: put the charge sheet away unsigned."
+    }
+    CustomStringTableItem "{69E3DA5CDB56BD12}" {
+     Id "LF-ChargeSheet_Minutes"
+     Target_en_us "%1 min"
+     Comment "Time on the charge sheet. %1 = minutes."
+    }
+    CustomStringTableItem "{C508E98273CBBFC9}" {
+     Id "LF-ChargeSheet_Money"
+     Target_en_us "{currency:sym}%1"
+     Comment "Money amount on the charge sheet. %1 = dollars."
+    }
+    CustomStringTableItem "{66067AFF1E8DAEE8}" {
+     Id "LF-ChargeSheet_NoSheet"
+     Target_en_us "There is no open charge sheet. Book the suspect again."
+     Comment "Toast: the signature came with no open sheet."
+    }
+    CustomStringTableItem "{D845C156A3BF5987}" {
+     Id "LF-ChargeSheet_None"
+     Target_en_us "None"
+     Comment "Foot of the charge sheet: no fine or no time."
+    }
+    CustomStringTableItem "{C9A056B424C32FB9}" {
+     Id "LF-ChargeSheet_NoneTicked"
+     Target_en_us "Check at least one charge before you sign."
+     Comment "Toast and note: nothing ticked on the sheet."
+    }
+    CustomStringTableItem "{835F52B991AB4548}" {
+     Id "LF-ChargeSheet_NothingYet"
+     Target_en_us "Nothing is charged until you sign."
+     Comment "Note under the total before anything is ticked."
+    }
+    CustomStringTableItem "{F15EDBFA8B381B38}" {
+     Id "LF-ChargeSheet_OverCap"
+     Target_en_us "%1, over your limit"
+     Comment "Greyed row status: the charge's own fine, which the rank fine cap cuts from the total. %1 = the charge fine as money text (LF-ChargeSheet_Money). Keep it short: the status column of the row is narrow and clips past about 25 characters (#5081); the note under the total explains the rank cap."
+    }
+    CustomStringTableItem "{36EB17C89AD9A18C}" {
+     Id "LF-ChargeSheet_Pick"
+     Target_en_us "Check the charges for this booking, then sign."
+     Comment "Line under the charge sheet heading."
+    }
+    CustomStringTableItem "{E82CC390D85B24C1}" {
+     Id "LF-ChargeSheet_ReadyNote"
+     Target_en_us "Sign to offer the suspect the fine or the time."
+     Comment "Note under the total once a charge is ticked."
+    }
+    CustomStringTableItem "{77A83752D2D25124}" {
+     Id "LF-ChargeSheet_RowBoth"
+     Target_en_us "{currency:sym}%1, %2 min"
+     Comment "Row status: the charge fine and time. %1 = dollars, %2 = minutes."
+    }
+    CustomStringTableItem "{1C7B8A037C80487D}" {
+     Id "LF-ChargeSheet_RowFine"
+     Target_en_us "{currency:sym}%1"
+     Comment "Row status: a fine-only charge. %1 = dollars."
+    }
+    CustomStringTableItem "{BE3A5D08F999C233}" {
+     Id "LF-ChargeSheet_RowJail"
+     Target_en_us "Jail, %1 min"
+     Comment "Row status: a jail-only charge. %1 = minutes."
+    }
+    CustomStringTableItem "{70A741E7B4D11E90}" {
+     Id "LF-ChargeSheet_Sign"
+     Target_en_us "Sign"
+     Comment "Button: sign the charge sheet and send the booking offer."
+    }
+    CustomStringTableItem "{C4B5F5A93D276780}" {
+     Id "LF-ChargeSheet_Stacked"
+     Target_en_us "Stacked"
+     Comment "Greyed row status: another ticked charge of the same group counts instead."
+    }
+    CustomStringTableItem "{0891C336368D2A53}" {
+     Id "LF-ChargeSheet_Tick"
+     Target_en_us "Check"
+     Comment "Button on an open charge row: add it to the sheet."
+    }
+    CustomStringTableItem "{946CEC656180D415}" {
+     Id "LF-ChargeSheet_Title"
+     Target_en_us "Charge sheet"
+     Comment "Heading of the charge sheet paper the booking officer signs."
+    }
+    CustomStringTableItem "{6A50B06BBA8655E8}" {
+     Id "LF-ChargeSheet_TotalFine"
+     Target_en_us "Total fine"
+     Comment "Foot of the charge sheet: the fine the sheet asks for."
+    }
+    CustomStringTableItem "{E3534A731156B2B9}" {
+     Id "LF-ChargeSheet_TotalTime"
+     Target_en_us "Time in the cell"
+     Comment "Foot of the charge sheet: the time the sheet asks for."
+    }
+    CustomStringTableItem "{45572A2EE371E594}" {
+     Id "LF-ChargeSheet_Untick"
+     Target_en_us "Uncheck"
+     Comment "Button on a ticked charge row: take it off the sheet."
+    }
     CustomStringTableItem "{294B1C333502C014}" {
      Id "LF-Chess_BlackInCheck"
      Target_en_us "Black to move, in check"
@@ -2685,6 +3645,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Black wins"
      Comment "Chess board: the game ended."
     }
+    CustomStringTableItem "{1F68D2A4E70B93C5}" {
+     Id "LF-Chess_CannotAfford"
+     Target_en_us "Not enough cash for the stake"
+     Comment "Reason a staked chess action cannot be used: the player carries less than the stake."
+    }
     CustomStringTableItem "{8441B5995A901878}" {
      Id "LF-Chess_Draw"
      Target_en_us "Drawn game"
@@ -2699,6 +3664,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Chess_Play"
      Target_en_us "Play chess"
      Comment "Action on a chess table: sit and play, or watch when both seats are taken."
+    }
+    CustomStringTableItem "{4C0E9B7A21D358F6}" {
+     Id "LF-Chess_PlayFor"
+     Target_en_us "Play for {currency:sym}%1"
+     Comment "Action on a chess table: sit and play a game where each player puts the stake (%1, 20 or 50) in escrow and the winner takes the pot."
     }
     CustomStringTableItem "{EAB56E5EA3549E64}" {
      Id "LF-Chess_Selected"
@@ -2749,6 +3719,51 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Chess_YouWhite"
      Target_en_us "You play white"
      Comment "Chess board: your seat."
+    }
+    CustomStringTableItem "{53C4F6BAC7AAF841}" {
+     Id "LF-ChopFit_Action"
+     Target_en_us "Fit a hidden compartment"
+     Comment "Action: fit a hidden compartment to your car at the chop shop bench (#3776)."
+    }
+    CustomStringTableItem "{067E82FC427CEEAC}" {
+     Id "LF-ChopFit_AlreadyFitted"
+     Target_en_us "This car already has a compartment"
+     Comment "Toast: the car in the yard already has one (#3776)."
+    }
+    CustomStringTableItem "{1AD684CDD3AA9AF8}" {
+     Id "LF-ChopFit_Done"
+     Target_en_us "Compartment fitted for %1. Only you can open it."
+     Comment "Toast: fitted; %1 = the price paid (#3776)."
+    }
+    CustomStringTableItem "{733264AC2EA28EAA}" {
+     Id "LF-ChopFit_Failed"
+     Target_en_us "The yard could not fit it. You were not charged"
+     Comment "Toast: the compartment did not build and the price was handed back (#3776)."
+    }
+    CustomStringTableItem "{A8C83E644C7756E7}" {
+     Id "LF-ChopFit_NoVehicle"
+     Target_en_us "Park your car by the bench first"
+     Comment "Toast: no car in the drop area (#3776)."
+    }
+    CustomStringTableItem "{26A5C4DD24616668}" {
+     Id "LF-ChopFit_NotOwner"
+     Target_en_us "That is not your car"
+     Comment "Toast: the car in the yard is not owned by you (#3776)."
+    }
+    CustomStringTableItem "{1E8F5D0E98750F73}" {
+     Id "LF-ChopFit_ShortPurse"
+     Target_en_us "Fitting costs %1. You do not carry enough cash"
+     Comment "Toast: short of cash; %1 = the price (#3776)."
+    }
+    CustomStringTableItem "{A337DA90CA34D072}" {
+     Id "LF-ChopFit_TooFar"
+     Target_en_us "Step up to the bench"
+     Comment "Toast: too far from the bench (#3776)."
+    }
+    CustomStringTableItem "{8D7A5FEA2D016218}" {
+     Id "LF-ChopFit_Unsupported"
+     Target_en_us "The yard cannot fit a compartment in this car"
+     Comment "Toast: the car has no row in the compartment table (#3776)."
     }
     CustomStringTableItem "{87229FC4BD0FB108}" {
      Id "LF-Chop_Busy"
@@ -2845,6 +3860,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Cleanup is not available."
      Comment "Greyed-out reason and toast when cleanup is refused (#690)."
     }
+    CustomStringTableItem "{343B6E24B7A77DB7}" {
+     Id "LF-ClinicShortage_Prices"
+     Target_en_us "Medicine"
+     Comment "Clinic shortage notice row label: what changed."
+    }
+    CustomStringTableItem "{89FB7CD603CEB2B2}" {
+     Id "LF-ClinicShortage_PricesValue"
+     Target_en_us "Prices raised"
+     Comment "Clinic shortage notice: medicine prices are higher."
+    }
+    CustomStringTableItem "{9E13187BE04DD170}" {
+     Id "LF-ClinicShortage_Until"
+     Target_en_us "Until"
+     Comment "Clinic shortage notice row label: how long."
+    }
+    CustomStringTableItem "{F8B0EA0FB0209C5E}" {
+     Id "LF-ClinicShortage_UntilValue"
+     Target_en_us "Further notice"
+     Comment "Clinic shortage notice: no date is promised."
+    }
+    CustomStringTableItem "{F3DA3091EFA304D0}" {
+     Id "LF-ClinicShortage_Why"
+     Target_en_us "Why"
+     Comment "Clinic shortage notice row label (#4448)."
+    }
+    CustomStringTableItem "{7376B8A6E82EC0D4}" {
+     Id "LF-ClinicShortage_WhyValue"
+     Target_en_us "Stock stolen"
+     Comment "Clinic shortage notice: why the pharmacy is closed."
+    }
     CustomStringTableItem "{B56342EA30F0AFB8}" {
      Id "LF-ClipStamp_Action"
      Target_en_us "Show clip stamp"
@@ -2859,6 +3904,171 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-ClipStamp_Line"
      Target_en_us "%1  /  %2  /  %3 UTC"
      Comment "The clip stamp text: server name, tail of the player id, real server date and time (UTC). Matches the incident log's clock (#1173)."
+    }
+    CustomStringTableItem "{434952EDC3418374}" {
+     Id "LF-Colour_Beige"
+     Target_en_us "Beige"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{F0F8C8C4E7FCFFAC}" {
+     Id "LF-Colour_Blue"
+     Target_en_us "Blue"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{1A5FAC7D11F4EB3A}" {
+     Id "LF-Colour_Brown"
+     Target_en_us "Brown"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{5E66599DFE939C4E}" {
+     Id "LF-Colour_DarkBlue"
+     Target_en_us "Dark blue"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{B618DE1FC7637194}" {
+     Id "LF-Colour_DarkBrown"
+     Target_en_us "Dark brown"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{5CB9FF47A1C7F19B}" {
+     Id "LF-Colour_DarkRed"
+     Target_en_us "Dark red"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{4619BC52F54FEE2D}" {
+     Id "LF-Colour_Forest"
+     Target_en_us "Forest green"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{A0F1A3C81E2E29D2}" {
+     Id "LF-Colour_Green"
+     Target_en_us "Green"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{6527F4E5B67FD106}" {
+     Id "LF-Colour_Grey"
+     Target_en_us "Gray"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{D8C60705E728D184}" {
+     Id "LF-Colour_LightBlue"
+     Target_en_us "Light blue"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{DF8FB55E0BF47747}" {
+     Id "LF-Colour_LightGreen"
+     Target_en_us "Light green"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{FE5E0C97D593F0D9}" {
+     Id "LF-Colour_Orange"
+     Target_en_us "Orange"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{8A49425DF7088ABA}" {
+     Id "LF-Colour_Red"
+     Target_en_us "Red"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{7E4D3C8838195FA1}" {
+     Id "LF-Colour_Teal"
+     Target_en_us "Teal"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{068873DB84698E08}" {
+     Id "LF-Colour_White"
+     Target_en_us "White"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{72198C3EB0E55A4C}" {
+     Id "LF-Colour_Yellow"
+     Target_en_us "Yellow"
+     Comment "Car paint colour name, shown on the lot sheet and the respray bay row."
+    }
+    CustomStringTableItem "{E35B0CC84DBE0C44}" {
+     Id "LF-Commendations_None"
+     Target_en_us "No commendations yet."
+     Comment "Plaque line when nobody has been commended (#4206)."
+    }
+    CustomStringTableItem "{D241025EB28BCFC9}" {
+     Id "LF-Commendations_Read"
+     Target_en_us "Read the commendations plaque"
+     Comment "Action on the commendations plaque in the station hall (#4206)."
+    }
+    CustomStringTableItem "{6BABF1BF0291EF96}" {
+     Id "LF-Commendations_Title"
+     Target_en_us "Commendations"
+     Comment "Title of the commendations plaque in the station hall (#4206)."
+    }
+    CustomStringTableItem "{9F787BB9B41D45AC}" {
+     Id "LF-Commissary_BadOffer"
+     Target_en_us "The hatch doesn't sell that."
+     Comment "Commissary refusal: the action names an offer the hatch does not sell."
+    }
+    CustomStringTableItem "{A90215BF85AD8AD0}" {
+     Id "LF-Commissary_Buy"
+     Target_en_us "Buy %1 (%2 tokens)"
+     Comment "Action at the prison commissary hatch. %1 is the item (a coffee, cigarettes), %2 the price in tokens."
+    }
+    CustomStringTableItem "{26B47C441ED90E16}" {
+     Id "LF-Commissary_Cigarettes"
+     Target_en_us "cigarettes"
+     Comment "Commissary hatch item, inserted into LF-Commissary_Buy."
+    }
+    CustomStringTableItem "{74A0BF9424E93DC2}" {
+     Id "LF-Commissary_Coffee"
+     Target_en_us "a coffee"
+     Comment "Commissary hatch item, inserted into LF-Commissary_Buy."
+    }
+    CustomStringTableItem "{5A3E4B762C5F4B18}" {
+     Id "LF-Commissary_NoTokens"
+     Target_en_us "Not enough tokens. You have %1. Prison work pays tokens."
+     Comment "Commissary refusal: the balance does not cover the price. %1 is the token balance."
+    }
+    CustomStringTableItem "{37C19B69374C5059}" {
+     Id "LF-Commissary_NotPrisoner"
+     Target_en_us "The hatch only serves prisoners serving their term here."
+     Comment "Commissary refusal: the player is not a prisoner at the prison."
+    }
+    CustomStringTableItem "{67E273DE4903D16D}" {
+     Id "LF-Commissary_Served"
+     Target_en_us "Served at the hatch. Tokens left: %1"
+     Comment "Toast after a commissary buy. %1 is the token balance left."
+    }
+    CustomStringTableItem "{4E1D7A30B6C2F907}" {
+     Id "LF-Consume_Keybind_Throw"
+     Target_en_us "Throw the food or drink in your hands"
+     Comment "Keybind menu entry for the throw action (default key G, with food or drink in the hands)."
+    }
+    CustomStringTableItem "{4E1D7A30B6C2F902}" {
+     Id "LF-Consume_Refused_Busy"
+     Target_en_us "You cannot do that right now."
+     Comment "Toast: eating, drinking or throwing refused, no better reason (not a character)."
+    }
+    CustomStringTableItem "{4E1D7A30B6C2F904}" {
+     Id "LF-Consume_Refused_Cuffed"
+     Target_en_us "You cannot eat or drink with your hands cuffed."
+     Comment "Toast: eating, drinking or throwing refused while restrained."
+    }
+    CustomStringTableItem "{4E1D7A30B6C2F903}" {
+     Id "LF-Consume_Refused_Down"
+     Target_en_us "You are in no state to eat or drink."
+     Comment "Toast: eating, drinking or throwing refused while dead, downed or knocked out."
+    }
+    CustomStringTableItem "{4E1D7A30B6C2F905}" {
+     Id "LF-Consume_Refused_Vehicle"
+     Target_en_us "Get out of the vehicle first."
+     Comment "Toast: eating, drinking or throwing refused while seated in a vehicle."
+    }
+    CustomStringTableItem "{4E1D7A30B6C2F906}" {
+     Id "LF-Consume_Refused_Water"
+     Target_en_us "You cannot eat or drink while swimming."
+     Comment "Toast: eating, drinking or throwing refused while swimming."
+    }
+    CustomStringTableItem "{4E1D7A30B6C2F901}" {
+     Id "LF-Consume_Title"
+     Target_en_us "Eating and drinking"
+     Comment "Toast title when eating, drinking or throwing food is refused."
     }
     CustomStringTableItem "{5C1E7A3B90D24F68}" {
      Id "LF-Contraband_Cooldown"
@@ -2970,6 +4180,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "That contract isn't on offer."
      Comment "Contract refusal (#2702): the contract id has no row or no delivery job."
     }
+    CustomStringTableItem "{825B941D7F8A5C59}" {
+     Id "LF-CounterOutlet_Action"
+     Target_en_us "Sell under the counter"
+     Comment "Barkeeper action: sell the smuggled cartons and bottles the bar buys (#4200)."
+    }
+    CustomStringTableItem "{70843034317124F3}" {
+     Id "LF-CounterOutlet_Full"
+     Target_en_us "That's enough for now. Come back later."
+     Comment "Toast: the bar's demand for the period is spent (#4200)."
+    }
+    CustomStringTableItem "{506F32AAE67FCF37}" {
+     Id "LF-CounterOutlet_Nothing"
+     Target_en_us "You have nothing the bar takes."
+     Comment "Toast and cannot-perform reason: no goods this bar buys (#4200)."
+    }
+    CustomStringTableItem "{F63D693CF85C59FE}" {
+     Id "LF-CounterOutlet_Police"
+     Target_en_us "Not with that badge on, officer."
+     Comment "Toast: the barkeeper refuses an on-duty police officer (#4200)."
+    }
+    CustomStringTableItem "{17E9077EC7547E6D}" {
+     Id "LF-CounterOutlet_Sold"
+     Target_en_us "Under the counter it goes. You get %1."
+     Comment "Toast: goods sold under the counter. %1 = the amount paid (#4200)."
+    }
+    CustomStringTableItem "{67B2BD45B6D5677C}" {
+     Id "LF-CounterOutlet_Title"
+     Target_en_us "The barkeeper"
+     Comment "Toast title at an under-the-counter outlet (#4200)."
+    }
     CustomStringTableItem "{E83AB3CDE17F447B}" {
      Id "LF-Credits_1"
      Target_en_us "PROJECTS WE BUILD ON AND BORROW FROM"
@@ -2982,267 +4222,547 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{17725D5EE1952883}" {
      Id "LF-Credits_100"
-     Target_en_us "Taser sounds: shot, dry fire, cartridge out and in, stun buzz"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{27F672D865E0C90E}" {
      Id "LF-Credits_101"
-     Target_en_us "ElevenLabs text-to-sound-effects, generated with ElevenLabs"
+     Target_en_us "Fabric 045"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{52A89444BDFCFD47}" {
      Id "LF-Credits_102"
-     Target_en_us "GENERATED AUDIO"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B34B54B3270EA1AB}" {
      Id "LF-Credits_103"
-     Target_en_us "Retail store alarm"
+     Target_en_us "Fabric 030"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{08B073F287287452}" {
      Id "LF-Credits_104"
-     Target_en_us "Hospital robbery alarm"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{47D4FB9C4781CDA3}" {
      Id "LF-Credits_105"
-     Target_en_us "Store radio and pub music"
+     Target_en_us "POLY HAVEN MODELS (CC0)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{FBFB66BA23F58688}" {
      Id "LF-Credits_106"
-     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, music_v1, instrumental)"
+     Target_en_us "Cement Bag"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{53B06789666BA9A0}" {
      Id "LF-Credits_107"
-     Target_en_us "Radio track \"Estrada ballad\", a slow 92 bpm estrada ballad"
+     Target_en_us "PierreB3D"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{191CB88166129132}" {
      Id "LF-Credits_108"
-     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, music_v1, instrumental)"
+     Target_en_us "LIBRARY AND PURCHASED MODELS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A8D038048737972B}" {
      Id "LF-Credits_109"
-     Target_en_us "Radio track \"Estrada dance\", an upbeat estrada dance number"
+     Target_en_us "Models taken from the open libraries (CC0, CC-BY) or bought by a human on CGTrader and similar markets (Royalty Free), then run through clean and import."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{857E5E05902D8F44}" {
      Id "LF-Credits_11"
-     Target_en_us "Bohemia Interactive, Arma Public License (the Workshop build); game assets belong to Bohemia Interactive"
+     Target_en_us "thebonbon/EveronLife: roleplay chat, mining, jump pad and spike strip code. The mining code was ported with the author's permission given to the maintainer."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C0DF6FBEA91CB184}" {
      Id "LF-Credits_110"
-     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, music_v1, instrumental)"
+     Target_en_us "GENERATED SOUND EFFECTS (ELEVENLABS)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{1E14413C1D94DD1F}" {
      Id "LF-Credits_111"
-     Target_en_us "Radio track \"Accordion waltz\", a 3/4 accordion waltz"
+     Target_en_us "Taser sounds: shot, dry fire, cartridge out and in, stun buzz"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{96FE8BDEC46005B9}" {
      Id "LF-Credits_112"
-     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, music_v1, instrumental)"
+     Target_en_us "ElevenLabs text-to-sound-effects, generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{863CCDCE20D8134D}" {
      Id "LF-Credits_113"
-     Target_en_us "Radio track \"Accordion kolo\", a 2/4 Balkan kolo"
+     Target_en_us "GENERATED AUDIO"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{90202C71BA2045BB}" {
      Id "LF-Credits_114"
-     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, music_v1, instrumental)"
+     Target_en_us "Retail store alarm"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BD650073C9503BC9}" {
      Id "LF-Credits_115"
-     Target_en_us "Radio track \"Orchestral morning\", a light orchestral morning piece"
+     Target_en_us "Hospital robbery alarm"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BF312B42B05FCAC5}" {
      Id "LF-Credits_116"
-     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, music_v1, instrumental)"
+     Target_en_us "Jailbreak siren"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AD8474D21ADA71ED}" {
      Id "LF-Credits_117"
-     Target_en_us "Radio track \"Orchestral serenade\", a Mediterranean serenade"
+     Target_en_us "Store radio and pub music"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A20FA264480F9153}" {
      Id "LF-Credits_118"
-     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, music_v1, instrumental)"
+     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, instrumental)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{8D2FBE7CB9BA1A19}" {
      Id "LF-Credits_119"
-     Target_en_us "Background loops: furnace, sawmill, quarry, farm, still, police desk, chop shop, square, bank murmur, bank till and clock, hospital equipment, hospital ward, payphone line, fuel pump, cash van idle"
+     Target_en_us "Radio track 'Estrada ballad', a slow 92 bpm estrada ballad"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0A5B0A916F1F634A}" {
      Id "LF-Credits_12"
-     Target_en_us "thebonbon/EveronLife: roleplay chat, mining, jump pad and spike strip code. The mining code was ported with the author's permission given to the maintainer."
+     Target_en_us "rekterakathom/EveronLife: parts of the inventory storage manager and the shop rules."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C06863243F369B82}" {
      Id "LF-Credits_120"
-     Target_en_us "ElevenLabs text-to-sound-effects, generated with ElevenLabs"
+     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, instrumental)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{034AB24F20B9C523}" {
      Id "LF-Credits_121"
-     Target_en_us "GENERATED VOICES"
+     Target_en_us "Radio track 'Estrada dance', an upbeat estrada dance number"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{6FE700B6BDC757ED}" {
      Id "LF-Credits_122"
-     Target_en_us "Town clerk's spoken lines: all thirteen, the old arrival lines and the newcomer's welcome"
+     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, instrumental)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{2B6B443BB2E0DFB9}" {
      Id "LF-Credits_123"
-     Target_en_us "ElevenLabs text-to-speech, voice \"Julien - Serious\" from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "Radio track 'Accordion waltz', a 3/4 accordion waltz"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0C744196304685EB}" {
      Id "LF-Credits_124"
-     Target_en_us "Café owner's seven lines"
+     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, instrumental)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{9954645FD5FC4292}" {
      Id "LF-Credits_125"
-     Target_en_us "ElevenLabs text-to-speech, voice \"Mariva Viva Muse - Warm and Energetic\" from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "Radio track 'Accordion kolo', a 2/4 Balkan kolo"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C35B3ADBB9D89721}" {
      Id "LF-Credits_126"
-     Target_en_us "Night-shift worker's spoken lines"
+     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, instrumental)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{9968FD984CF4FABF}" {
      Id "LF-Credits_127"
-     Target_en_us "ElevenLabs text-to-speech, voice \"Raspy - Convincing and Weary Narrator\" from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "Radio track 'Orchestral morning', a light orchestral morning piece"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{9604C54EE7C42A8F}" {
      Id "LF-Credits_128"
-     Target_en_us "Old man Gaspard Lenoir's five lines"
+     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, instrumental)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{2A31B23D96B99646}" {
      Id "LF-Credits_129"
-     Target_en_us "ElevenLabs text-to-speech, voice \"Alder - Warm, Raspy and Comforting\" from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "Radio track 'Orchestral serenade', a Mediterranean serenade"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4698D3AC325BC21D}" {
      Id "LF-Credits_13"
-     Target_en_us "rekterakathom/EveronLife: parts of the inventory storage manager and the shop rules."
+     Target_en_us "Jacob-Mango/EveronLife: parts of the quantity component."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{EF83CE5E501404F6}" {
      Id "LF-Credits_130"
-     Target_en_us "Harbour master Marcel Roux's ten spoken lines"
+     Target_en_us "Music generated with ElevenLabs (ElevenLabs Music, instrumental)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{2E46C1E4691E2B33}" {
      Id "LF-Credits_131"
-     Target_en_us "ElevenLabs text-to-speech, voice \"LaRauque - Hoarse, Deep, and Dramatic\" from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Target_en_us "Background loops: furnace, sawmill, quarry, farm, still, police desk, chop shop, square, bank murmur, bank till and clock, hospital equipment, hospital ward, payphone line, fuel pump, cash van idle"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A636049B1615FBC6}" {
      Id "LF-Credits_132"
-     Target_en_us "MUSIC"
+     Target_en_us "ElevenLabs text-to-sound-effects, generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{16186E0A5EB3A7AA}" {
      Id "LF-Credits_133"
-     Target_en_us "\"Carefree\""
+     Target_en_us "Ambience beds: harbor by day"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{FE189EB428AF142A}" {
      Id "LF-Credits_134"
-     Target_en_us "Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+     Target_en_us "ElevenLabs text-to-sound-effects, loop on, generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4D04FB45B8DBCE90}" {
      Id "LF-Credits_135"
-     Target_en_us "\"Hitman\""
+     Target_en_us "Outpost ambience beds: generator hum, campfire crackle, a radio murmuring in a tent, wind through the nets"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{282E8AC7953417F3}" {
      Id "LF-Credits_136"
-     Target_en_us "Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+     Target_en_us "ElevenLabs text-to-sound-effects, loop on, generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A096E2717EAFA002}" {
      Id "LF-Credits_137"
-     Target_en_us "VOICE-OVER"
+     Target_en_us "Hideout ambience beds: a kettle simmering in the still barn and a farm dog barking now and then"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A8B2E6676A5FC762}" {
      Id "LF-Credits_138"
-     Target_en_us "Piper"
+     Target_en_us "ElevenLabs text-to-sound-effects, loop on, generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4165A33B0CDDFEFA}" {
      Id "LF-Credits_139"
-     Target_en_us "Michael Hansen / Rhasspy, MIT"
+     Target_en_us "Prison ambience beds: a distant yard PA, a gate buzzer and the laundry machines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{CA6300164F63F92D}" {
      Id "LF-Credits_14"
-     Target_en_us "Jacob-Mango/EveronLife: parts of the quantity component."
+     Target_en_us "CONTRIBUTORS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{ADFB88278344FB5B}" {
      Id "LF-Credits_140"
-     Target_en_us "Voice en_US-ljspeech-high"
+     Target_en_us "ElevenLabs text-to-sound-effects, loop on, generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{856667E0087DE2BB}" {
      Id "LF-Credits_141"
-     Target_en_us "Trained from scratch on LJ Speech (Keith Ito), Public domain (dataset https://keithito.com/LJ-Speech-Dataset/)"
+     Target_en_us "GENERATED VOICES"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A8A3DCF36786BA71}" {
      Id "LF-Credits_142"
-     Target_en_us "FONTS AND LOGO"
+     Target_en_us "Town clerk's spoken lines: all thirteen, the old arrival lines and the newcomer's welcome"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{740D77BACEA78D9C}" {
      Id "LF-Credits_143"
-     Target_en_us "Captions and cards use the system sans-serif (Segoe UI on Windows)."
+     Target_en_us "ElevenLabs text-to-speech, voice 'Julien - Serious' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{3CA96CAAEC9AB85D}" {
+     Id "LF-Credits_144"
+     Target_en_us "Cafe owner's seven lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{66D2E150BBB2BBDF}" {
+     Id "LF-Credits_145"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Mariva Viva Muse - Warm and Energetic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{92C2B4F451409735}" {
+     Id "LF-Credits_146"
+     Target_en_us "Gendarme's three lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{E884C0110C5B632F}" {
+     Id "LF-Credits_147"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Cedric - Calm' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{427FC7360D73D3A9}" {
+     Id "LF-Credits_148"
+     Target_en_us "Dispatcher's 27 radio lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{CBA36637CDF4AE7F}" {
+     Id "LF-Credits_149"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Eric - Smooth, Trustworthy' from the ElevenLabs premade voices. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{1E61840F28B6ADBC}" {
      Id "LF-Credits_15"
-     Target_en_us "CONTRIBUTORS"
+     Target_en_us "Everyone who has committed to the repository is on the GitHub contributors list, counted from the commit history."
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{D71B88C351B4EA69}" {
+     Id "LF-Credits_150"
+     Target_en_us "Dockworkers' four lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{CDA2F516388DB3A1}" {
+     Id "LF-Credits_151"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Delgado Stephane' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{A4F5C98AFC7B32E9}" {
+     Id "LF-Credits_152"
+     Target_en_us "Fishmonger's four lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{6D1FD16D6C772E09}" {
+     Id "LF-Credits_153"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Chris - Charming, Down-to-Earth' from the ElevenLabs premade voices. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{1519D7ABE5844759}" {
+     Id "LF-Credits_154"
+     Target_en_us "Chandler's four lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{312C6E9E98AFEA2C}" {
+     Id "LF-Credits_155"
+     Target_en_us "ElevenLabs text-to-speech, voice 'George - Warm, Captivating Storyteller' from the ElevenLabs premade voices. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{B4E1994EB6122A72}" {
+     Id "LF-Credits_156"
+     Target_en_us "Passers-by's four lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{E9299E95D9B8F174}" {
+     Id "LF-Credits_157"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Sylvain - International english' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{4444E26E9DCF449C}" {
+     Id "LF-Credits_158"
+     Target_en_us "Relocated walkers' four lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{AC305FCEA4FFD18B}" {
+     Id "LF-Credits_159"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Real Jeremy - Conversational' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{59CAD5C15A66EDA7}" {
      Id "LF-Credits_16"
-     Target_en_us "Everyone who has committed to the repository is on the GitHub contributors list, counted from the commit history."
+     Target_en_us "LICENSES"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{0625D39270A113DC}" {
+     Id "LF-Credits_160"
+     Target_en_us "Anselme's nine lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{6A3DD60E0145C890}" {
+     Id "LF-Credits_161"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Bacbuc - Audiobooks' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{09BDBEC3C3443456}" {
+     Id "LF-Credits_162"
+     Target_en_us "Marius Caron's nine lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{0AB81D75DD0A7FCC}" {
+     Id "LF-Credits_163"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Alex - Warm, Empathetic, Confident' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{C489B5F7558670CF}" {
+     Id "LF-Credits_164"
+     Target_en_us "Pierre Vasseur's"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{2FA0C88C63E929C7}" {
+     Id "LF-Credits_165"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Kevin Nitcheu' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{D24D05840A3D9820}" {
+     Id "LF-Credits_166"
+     Target_en_us "Lucien Roux's"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{473EC6052D855BB0}" {
+     Id "LF-Credits_167"
+     Target_en_us "ElevenLabs text-to-speech, voice 'JP - Social media' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{4ED77DE7DEE2573C}" {
+     Id "LF-Credits_168"
+     Target_en_us "Shopkeepers' five lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{0774CCE82D802254}" {
+     Id "LF-Credits_169"
+     Target_en_us "ElevenLabs text-to-speech, voice 'James - French Podcast' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AD56C627EA2AD519}" {
      Id "LF-Credits_17"
-     Target_en_us "LICENCES"
+     Target_en_us "The source in this repository is MIT. Contributions are licensed under MIT."
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{6FDBFD431F29A691}" {
+     Id "LF-Credits_170"
+     Target_en_us "Store clerks' five role lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{24B6F60FC64E50FE}" {
+     Id "LF-Credits_171"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Jamie - French Accent & Charismatic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{8B3125F791403A21}" {
+     Id "LF-Credits_172"
+     Target_en_us "Bank teller's five role lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{6DEF465ED9803D1A}" {
+     Id "LF-Credits_173"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Nicolas - French English Male' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{331934ECDCED4E47}" {
+     Id "LF-Credits_174"
+     Target_en_us "Desk officer's five role lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{B9BF5DC2926087D1}" {
+     Id "LF-Credits_175"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Benjamin - Deep and Calm' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{CC2101DE9FC8F7B8}" {
+     Id "LF-Credits_176"
+     Target_en_us "Clinic doctor's five role lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{C9C86A5A1ED40DCE}" {
+     Id "LF-Credits_177"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Antoine - Articulate, Calm and Bright' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{8A4563FF1C5E590F}" {
+     Id "LF-Credits_178"
+     Target_en_us "Mechanics' five role lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{1FC189AF5F7BE2CC}" {
+     Id "LF-Credits_179"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Loic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3A24A564BBC40F8F}" {
      Id "LF-Credits_18"
-     Target_en_us "The source in this repository is MIT (LICENSE). Contributions are licensed under MIT (CONTRIBUTING.md)."
+     Target_en_us "The build published on the Arma Reforger Workshop is licensed under the Arma Public License (APL), because the Workshop Terms of Use require an APL-family license for uploaded content."
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{BDA999D625B19F3D}" {
+     Id "LF-Credits_180"
+     Target_en_us "The fence's five role lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{A0A7AF015F2F74D4}" {
+     Id "LF-Credits_181"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Lucas - Deep, Raspy and Natural' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{0D1A861CFC75EB60}" {
+     Id "LF-Credits_182"
+     Target_en_us "Town civilians' five role lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{861D6EE9C532FE97}" {
+     Id "LF-Credits_183"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Eliot - Relaxed & Casual' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{FD0F462ADB68D02E}" {
+     Id "LF-Credits_184"
+     Target_en_us "The market trader's five role lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{00BFA04619043DFC}" {
+     Id "LF-Credits_185"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Nicolas Estrem - Mature' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{90696CB2BFCA919F}" {
+     Id "LF-Credits_186"
+     Target_en_us "Farmers' five role lines plus 'Take a look. Cash only.'"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{13C921E553E1333A}" {
+     Id "LF-Credits_187"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Joseph Ortman - Deep & Raspy' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{1FD2D69733781B26}" {
+     Id "LF-Credits_188"
+     Target_en_us "Night-shift worker's spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{413CD254F961C2CC}" {
+     Id "LF-Credits_189"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Raspy - Convincing and Weary Narrator' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{9B225E9F684B34BE}" {
      Id "LF-Credits_19"
-     Target_en_us "The build published on the Arma Reforger Workshop is licensed under the Arma Public License (APL), because the Workshop Terms of Use require an APL-family licence for uploaded content."
+     Target_en_us "Third-party code keeps its own license and notice. Third-party assets so far are only the CC0 texture sets under 'Textures (CC0)'."
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{FB7F01DA30ED5462}" {
+     Id "LF-Credits_190"
+     Target_en_us "Old man Gaspard Lenoir's six lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{20D09EC5580FB73B}" {
+     Id "LF-Credits_191"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Alder - Warm, Raspy and Comforting' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{EB138655CB017E1B}" {
+     Id "LF-Credits_192"
+     Target_en_us "Go-between Hugo Valmy's five spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{ADAAD0ACB3D62D04}" {
+     Id "LF-Credits_193"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Cyril - French-Accented Narrator' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{4BC652FE250FB8F9}" {
+     Id "LF-Credits_194"
+     Target_en_us "Tally clerk Marcel Brun's five spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{B19D39615671DC17}" {
+     Id "LF-Credits_195"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Antonin - Warm, Unsettling, Elegant' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{031A67A6561231CB}" {
+     Id "LF-Credits_196"
+     Target_en_us "Coal yard clerk Gaston Roux's three spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{41B72E8D01F8E68E}" {
+     Id "LF-Credits_197"
+     Target_en_us "ElevenLabs text-to-speech, voice 'James - Relaxed American Voice' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{899288C00EFEEAC6}" {
+     Id "LF-Credits_198"
+     Target_en_us "Barkeeper Josselin Vidal's five spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{AB6DB02C0E62EDEF}" {
+     Id "LF-Credits_199"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Hank Harvey - Gruff, Rugged and Wise' from the ElevenLabs voice library. Voice generated with ElevenLabs"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{CFC4ECAEFB5E7DFF}" {
@@ -3252,107 +4772,352 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{07EEDCD277D92D50}" {
      Id "LF-Credits_20"
-     Target_en_us "Third-party code keeps its own licence and notice (THIRD_PARTY.md). Third-party assets are listed in assets-source/LICENSES.md: so far only the CC0 texture sets under \"Textures (CC0)\"."
+     Target_en_us "TOOLS"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{98645FC8B2D9330E}" {
+     Id "LF-Credits_200"
+     Target_en_us "Registrar Gaspard Perrin's six spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{31D05720B5CD5B48}" {
+     Id "LF-Credits_201"
+     Target_en_us "ElevenLabs text-to-speech, voice 'Liam - Energetic, Social Media Creator' (premade). Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{4D22C5E97B2689AA}" {
+     Id "LF-Credits_202"
+     Target_en_us "Harbor master Marcel Roux's fourteen spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{D12E84B0D1EB5D48}" {
+     Id "LF-Credits_203"
+     Target_en_us "ElevenLabs text-to-speech, voice 'LaRauque - Hoarse, Deep, and Dramatic' from the ElevenLabs voice library. Voice generated with ElevenLabs"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{E5F5B4D1BBEFC2E5}" {
+     Id "LF-Credits_204"
+     Target_en_us "Correctional Center staff and inmates: the warden, cook, property clerk and two inmates, three lines each"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{8DF88C3D0E2242BE}" {
+     Id "LF-Credits_205"
+     Target_en_us "ElevenLabs text-to-speech, five voices from the ElevenLabs voice library: 'Jerry B."
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{BE5E5996E3159D99}" {
+     Id "LF-Credits_206"
+     Target_en_us "Fuel station crew job lines: the robber's 'Hands where I can see them!' and the attendant's three answers"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{3357BDF3A3C49CCF}" {
+     Id "LF-Credits_207"
+     Target_en_us "Piper text-to-speech, voice en_US-ljspeech-high (trained on public-domain LJ Speech; see Voice-over below). Voice: Piper en_US-ljspeech (LJ Speech, public domain)"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{C1690BAB498831CF}" {
+     Id "LF-Credits_208"
+     Target_en_us "MUSIC"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{92B8B9DD3342AC1A}" {
+     Id "LF-Credits_209"
+     Target_en_us "'Carefree'"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{09A1E735EF193A11}" {
      Id "LF-Credits_21"
-     Target_en_us "TOOLS"
+     Target_en_us "Arma Reforger Tools and the Workbench IDE by Bohemia Interactive build and test the mod."
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{BCC6DE3AE86E2A44}" {
+     Id "LF-Credits_210"
+     Target_en_us "Kevin MacLeod (incompetech.com)"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{B77F496979C34298}" {
+     Id "LF-Credits_211"
+     Target_en_us "'Hitman'"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{7E19D38663FDACAA}" {
+     Id "LF-Credits_212"
+     Target_en_us "Kevin MacLeod (incompetech.com)"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{D8C2792E870AA9C3}" {
+     Id "LF-Credits_213"
+     Target_en_us "VOICE-OVER"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{F36B1E4FCF515481}" {
+     Id "LF-Credits_214"
+     Target_en_us "Piper"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{1A410F6815AF10B2}" {
+     Id "LF-Credits_215"
+     Target_en_us "Michael Hansen / Rhasspy"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{BD8D70A1D99DD608}" {
+     Id "LF-Credits_216"
+     Target_en_us "Voice en_US-ljspeech-high"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{0AC90225C1A0D9FD}" {
+     Id "LF-Credits_217"
+     Target_en_us "Trained from scratch on LJ Speech (Keith Ito)"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{C2A33E2596D13DB2}" {
+     Id "LF-Credits_218"
+     Target_en_us "FONTS AND LOGO"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{C6A1555A111852AA}" {
+     Id "LF-Credits_219"
+     Target_en_us "Anniversary priest Father Étienne Morel's memorial speech"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B8555A0EF2D6690B}" {
      Id "LF-Credits_22"
-     Target_en_us "Arma Reforger Tools and the Workbench IDE by Bohemia Interactive build and test the mod."
+     Target_en_us "The clothing pipeline runs Bohemia Interactive's Enfusion Blender Tools (GPL-3.0) from the local Arma Reforger Tools install."
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{D2E4EF8E85E93FA3}" {
+     Id "LF-Credits_220"
+     Target_en_us "Gaspard Lenoir's two anniversary letter lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{2BF516A298D246D4}" {
+     Id "LF-Credits_221"
+     Target_en_us "LIVERIES"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{A1FF308AABDDB73E}" {
+     Id "LF-Credits_222"
+     Target_en_us "UAZ469 police livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{FBC5BB6E3FE8C6DE}" {
+     Id "LF-Credits_223"
+     Target_en_us "S105 police livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{2EF3422A1AF6784E}" {
+     Id "LF-Credits_224"
+     Target_en_us "UAZ469 rebel livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{A20CDFAC301566F7}" {
+     Id "LF-Credits_225"
+     Target_en_us "Ural4320 rebel livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{92283BAD2D77546F}" {
+     Id "LF-Credits_226"
+     Target_en_us "S1203 police livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{A25F24BBFE87A569}" {
+     Id "LF-Credits_227"
+     Target_en_us "UAZ452 ambulance livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{E16BE80BEA717388}" {
+     Id "LF-Credits_228"
+     Target_en_us "S1203 ambulance livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{C15A4BAEABCFB734}" {
+     Id "LF-Credits_229"
+     Target_en_us "S105 taxi livery"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{53B28D555A161361}" {
      Id "LF-Credits_23"
-     Target_en_us "The clothing pipeline (docs/asset-pipeline/clothing.md) runs Bohemia Interactive's Enfusion Blender Tools (GPL-3.0) from the local Arma Reforger Tools install, and downloads the character templates..."
+     Target_en_us "ArchBuilder by Arribas, a Blender add-on, generates the buildings. Each user runs their own licensed copy; none of its source, keys or buyer details are in the repo."
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{8433D456155DA746}" {
+     Id "LF-Credits_230"
+     Target_en_us "S1203 company bakery livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{3FAAF58D5D370D68}" {
+     Id "LF-Credits_231"
+     Target_en_us "S1203 company factory livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{C72109F10DF737D4}" {
+     Id "LF-Credits_232"
+     Target_en_us "UAZ452 company hardware livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{C8F7DDA143DBCA92}" {
+     Id "LF-Credits_233"
+     Target_en_us "Ural4320 company timber livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{E1F48877138DC670}" {
+     Id "LF-Credits_234"
+     Target_en_us "UH1H civil livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{5FB1CC85406030FB}" {
+     Id "LF-Credits_235"
+     Target_en_us "UH1H police livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{C66B3150AFCCB6D3}" {
+     Id "LF-Credits_236"
+     Target_en_us "Ural4320 police tow livery"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{0E83194BB84E7F16}" {
+     Id "LF-Credits_237"
+     Target_en_us "CONTRABAND LABELS"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{878813714D1CA6C3}" {
+     Id "LF-Credits_238"
+     Target_en_us "Cigarette carton label"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{EEDFBCEDAC8A8A55}" {
+     Id "LF-Credits_239"
+     Target_en_us "Vodka bottle label"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{43162672CA02A922}" {
      Id "LF-Credits_24"
-     Target_en_us "ArchBuilder by Arribas, a Blender add-on, generates the buildings (tools\\cli building, docs/building-pipeline/README.md). Each user runs their own licensed copy; none of its source, keys or buyer..."
+     Target_en_us "Piper makes the trailer voice-over (see Voice-over below)."
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{E37F34D4B9B47766}" {
+     Id "LF-Credits_240"
+     Target_en_us "WORK-SITE SOUNDS"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{9DCD9BE64C9F964B}" {
+     Id "LF-Credits_241"
+     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{AD9A8F52DB9AD0F9}" {
+     Id "LF-Credits_242"
+     Target_en_us "Desk sergeant's five lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{7D24D7BCA1C96BCC}" {
+     Id "LF-Credits_243"
+     Target_en_us "Booking typewriter and ink pad stamp sounds"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{3B477742FC6CE99A}" {
+     Id "LF-Credits_244"
+     Target_en_us "The south outpost trader's spoken lines: Marcel"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{0042E60743EDEF08}" {
+     Id "LF-Credits_245"
+     Target_en_us "The north outpost's spoken lines: quartermaster"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{E2D0D1C39A70B0FC}" {
+     Id "LF-Credits_246"
+     Target_en_us "Old Pascal's, the break driver's and the break radio's spoken lines"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{2774124064277128}" {
+     Id "LF-Credits_247"
+     Target_en_us "The flight instructor's"
+     Comment "Generated from docs/credits.md by tools\cli credits (#481)"
+    }
+    CustomStringTableItem "{C5B555F057B3C127}" {
+     Id "LF-Credits_248"
+     Target_en_us "The north outpost's pirate radio station: four coded lines"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3F64A1C030B6AE18}" {
      Id "LF-Credits_25"
-     Target_en_us "Piper makes the trailer voice-over (see Voice-over below)."
+     Target_en_us "The website is Vite, React, TypeScript and Tailwind, hosted on Cloudflare Pages, built from this repository and GitHub."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B3FFF0D2F5696CB3}" {
      Id "LF-Credits_26"
-     Target_en_us "The website is Vite, React, TypeScript and Tailwind, hosted on Cloudflare Pages, built from this repository and GitHub (website/README.md)."
+     Target_en_us "Life Framework is built with AI coding agents under the maintainer's direction, on a Claude subscription."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{74FEA389AE2630A6}" {
      Id "LF-Credits_27"
-     Target_en_us "Life Framework is built with AI coding agents under the maintainer's direction, on a Claude subscription (docs/community/support.md)."
+     Target_en_us "GENERATED 3D ASSETS"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4D47E82197EE184B}" {
      Id "LF-Credits_28"
-     Target_en_us "GENERATED 3D ASSETS"
+     Target_en_us "Taser model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{5470B26BCCCFFD50}" {
      Id "LF-Credits_29"
-     Target_en_us "Taser model"
+     Target_en_us "Meshy text-to-3D, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BB787B4246452E5C}" {
      Id "LF-Credits_3"
-     Target_en_us "Arkensor and its contributors, MIT"
+     Target_en_us "Arkensor and its contributors"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3FB703A789E0C8B2}" {
      Id "LF-Credits_30"
-     Target_en_us "Meshy text-to-3D, generated with Meshy"
+     Target_en_us "Handcuffs model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{CDF5AA0DB3987497}" {
      Id "LF-Credits_31"
-     Target_en_us "Handcuffs model"
+     Target_en_us "Modeled in Blender (articulated strands; the first version was generated with Meshy), textures baked from procedural nodes"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{A138B1E6121712F3}" {
      Id "LF-Credits_32"
-     Target_en_us "Modelled in Blender by tools/assets/handcuffs/model.py (articulated strands; the first version was generated with Meshy, see meshy.json), textures baked from procedural nodes"
+     Target_en_us "Vault drill model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{864246B648D44A9E}" {
      Id "LF-Credits_33"
-     Target_en_us "Vault drill model"
+     Target_en_us "Meshy text-to-image, then Meshy image-to-3D, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C23117FC3D0CE6E0}" {
      Id "LF-Credits_34"
-     Target_en_us "Meshy text-to-image, then Meshy image-to-3D, generated with Meshy"
+     Target_en_us "Bank vault door and frame detail"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3811717078DB0F62}" {
      Id "LF-Credits_35"
-     Target_en_us "Bank vault door and frame detail"
+     Target_en_us "Meshy image-to-image and image-to-3D, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{12D57416F4266B17}" {
      Id "LF-Credits_36"
-     Target_en_us "Meshy image-to-image and image-to-3D, generated with Meshy"
+     Target_en_us "Spike strip model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BFC9A25C7430FA5A}" {
      Id "LF-Credits_37"
-     Target_en_us "Spike strip model"
+     Target_en_us "Meshy text-to-3D, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{6DB121D762F94EB6}" {
      Id "LF-Credits_38"
-     Target_en_us "Meshy text-to-3D, generated with Meshy"
+     Target_en_us "Cash strongbox model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{F29C51000776C6AB}" {
      Id "LF-Credits_39"
-     Target_en_us "Cash strongbox model"
+     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BC3386AB2D3DCC03}" {
@@ -3362,107 +5127,107 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{450CA04B3D097A32}" {
      Id "LF-Credits_40"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Lockpick model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AD63B637AFDC04F0}" {
      Id "LF-Credits_41"
-     Target_en_us "Lockpick model"
+     Target_en_us "Modeled in Blender (a leather wallet, hook pick and tension wrench; the first version was generated with Meshy), textures baked from procedural nodes"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{B770ED13520D3FD0}" {
      Id "LF-Credits_42"
-     Target_en_us "Modelled in Blender by tools/assets/lockpick/model.py (a leather wallet, hook pick and tension wrench; the first version was generated with Meshy, see meshy.json), textures baked from procedural nodes"
+     Target_en_us "Balaclava"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BACD20FE558CCF0E}" {
      Id "LF-Credits_43"
-     Target_en_us "Balaclava"
+     Target_en_us "Modeled in Blender: cut from the head of Bohemia's base body (Body_LOD0 in the Arma Reforger Samples, downloaded at run time and never committed), pushed out 6 mm with an eye opening."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{92F893564225C354}" {
      Id "LF-Credits_44"
-     Target_en_us "Modelled in Blender by tools/assets/balaclava/model.py: cut from the head of Bohemia's base body (Body_LOD0 in the Arma Reforger Samples, downloaded at run time and never committed), pushed out 6 mm..."
+     Target_en_us "Doll mask"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{086D86A2EDA2B8CF}" {
      Id "LF-Credits_45"
-     Target_en_us "Doll mask"
+     Target_en_us "Modeled in Blender: cut from the head of Bohemia's base body (Body_LOD0 in the Arma Reforger Samples, downloaded at run time and never committed), held clear of the skin."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{2979BA666C42667B}" {
      Id "LF-Credits_46"
-     Target_en_us "Modelled in Blender by tools/assets/doll-mask/model.py on tools/assets/pipeline/blender/mask_shell.py: cut from the head of Bohemia's base body (Body_LOD0 in the Arma Reforger Samples, downloaded at..."
+     Target_en_us "Heist mask"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{F035DFEB809CA450}" {
      Id "LF-Credits_47"
-     Target_en_us "Hockey mask"
+     Target_en_us "Modeled in Blender: cut from the head of Bohemia's base body (Body_LOD0 in the Arma Reforger Samples, downloaded at run time and never committed), held clear of the skin, with eye holes."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{067B4509CC39E039}" {
      Id "LF-Credits_48"
-     Target_en_us "Modelled in Blender by tools/assets/hockey-mask/model.py on the same mask_shell.py (cut from the Samples body head as above, with eye slits and an elastic strap); the faded paint, vent holes and..."
+     Target_en_us "Prison coverall"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{D3F401496BAE82D2}" {
      Id "LF-Credits_49"
-     Target_en_us "1989 general-store food and drink models"
+     Target_en_us "A route (a) retexture of the base game tanker coverall Suit_Tanker_US_01 through tools\\cli asset."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{024DCF01977FDC8E}" {
      Id "LF-Credits_5"
-     Target_en_us "Aaron Static, the maintainer of Overthrow, Arma Public License Share Alike upstream; used with the owner's permission and relicensed MIT for Life Framework only"
+     Target_en_us "Aaron Static, the maintainer of Overthrow"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{F730C1A960A78829}" {
      Id "LF-Credits_50"
-     Target_en_us "Modelled in Blender by tools/assets/canned-fish/model.py, canned-meat/model.py, coffee-tin/model.py, milk-bottle/model.py, chocolate-bar/model.py and pickle-jar/model.py (plain colour wrappers, no..."
+     Target_en_us "Hockey mask"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{F30094F417F14EDD}" {
      Id "LF-Credits_51"
-     Target_en_us "Fishing rod, bait tin and trout models"
+     Target_en_us "Modeled in Blender (cut from the Samples body head as above, with eye slits and an elastic strap); the faded paint, vent holes and cracks are drawn by the same script (numpy)."
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BC78749D66D5773D}" {
      Id "LF-Credits_52"
-     Target_en_us "Modelled in Blender by tools/assets/fishing-rod/model.py, bait-tin/model.py, fish-trout/model.py (the small and large trout are the same script, scaled), textures baked from procedural nodes"
+     Target_en_us "1989 general-store food and drink models"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BD94432B1728051F}" {
      Id "LF-Credits_53"
-     Target_en_us "Fishing float model"
+     Target_en_us "Modeled in Blender (plain color wrappers, no text or brands), textures baked from procedural nodes; the bread and soda water items use the base game meshes S2_Bread and SodaBottle_01 (a siphon)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AE4C658004027BAA}" {
      Id "LF-Credits_54"
-     Target_en_us "Modelled in Blender by tools/assets/fishing-float/model.py (a red-and-white round bobber on a quill), texture baked from procedural nodes"
+     Target_en_us "Bakery and butcher foods"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{280AE9553E12DCF0}" {
      Id "LF-Credits_55"
-     Target_en_us "Fish models: mackerel, bass, tuna, perch, carp, each in three sizes"
+     Target_en_us "Modeled in Blender (plain colors baked from procedural nodes, no text or brands); the ham joint item uses the base game mesh MeatLeg_01"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{59A5E16ECC87C9D1}" {
      Id "LF-Credits_56"
-     Target_en_us "Meshy text-to-3D (preview, refine, remesh), generated with Meshy; no CC0 or CC-BY fish fit, so the library rungs came first and were skipped"
+     Target_en_us "Fishing rod, bait tin and trout models"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{127400A67F429364}" {
      Id "LF-Credits_57"
-     Target_en_us "Evidence marker model"
+     Target_en_us "Modeled in Blender (the small and large trout are the same script, scaled), textures baked from procedural nodes"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{315390E10DFAFDB2}" {
      Id "LF-Credits_58"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Fishing float model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3A91C10B099318FB}" {
      Id "LF-Credits_59"
-     Target_en_us "Pager model"
+     Target_en_us "Modeled in Blender (a red-and-white round bobber on a quill), texture baked from procedural nodes"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{45A798B997EBD08B}" {
@@ -3472,107 +5237,107 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{FD7062FD324F25B7}" {
      Id "LF-Credits_60"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Fish models: mackerel, bass, tuna, perch, carp, each in three sizes"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{80D21A43FAC2B85A}" {
      Id "LF-Credits_61"
-     Target_en_us "Money bag model"
+     Target_en_us "Meshy text-to-3D (preview, refine, remesh), generated with Meshy; no CC0 or CC-BY fish fit, so the library rungs came first and were skipped"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{708E4EC4AFBEC67D}" {
      Id "LF-Credits_62"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Evidence marker model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3AC68A94A8103570}" {
      Id "LF-Credits_63"
-     Target_en_us "Apple juicer model"
+     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{D08F14333F89DB8C}" {
      Id "LF-Credits_64"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Pager model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3DC31C741325E00A}" {
      Id "LF-Credits_65"
-     Target_en_us "Police scanner model"
+     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{6973D488BECA5042}" {
      Id "LF-Credits_66"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Money bag model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3CAE93E3CE89F176}" {
      Id "LF-Credits_67"
-     Target_en_us "Post parcel model"
+     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{250D4D6A466ED5C6}" {
      Id "LF-Credits_68"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Apple juicer model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{115DDAA18230398D}" {
      Id "LF-Credits_69"
-     Target_en_us "Moonshine still model"
+     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{0A506CD8FC4C3064}" {
      Id "LF-Credits_7"
-     Target_en_us "LNGCGenetic, MIT"
+     Target_en_us "LNGCGenetic"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AF97E8FC2EF2C69E}" {
      Id "LF-Credits_70"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Police scanner model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C96DB5CDAEB0CD3B}" {
      Id "LF-Credits_71"
-     Target_en_us "Smelter furnace model"
+     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{F31FEA189E5AF4EA}" {
      Id "LF-Credits_72"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Post parcel model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{46595D86CD131263}" {
      Id "LF-Credits_73"
-     Target_en_us "Dispatch console model"
+     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AFAD89EA248BB053}" {
      Id "LF-Credits_74"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Moonshine still model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{FE16DFCBBA5532B4}" {
      Id "LF-Credits_75"
-     Target_en_us "TEXTURES (CC0)"
+     Target_en_us "Modeled in Blender by our own script (replaces the earlier Meshy stand-in, #6260); textured from CC0 ambientCG sets Metal047B, Metal058C, Metal046B and Rust009 (rows below)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{4BB050278AF6FC4B}" {
      Id "LF-Credits_76"
-     Target_en_us "Metal 046 B"
+     Target_en_us "Smelter furnace model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C3252F897790C80D}" {
      Id "LF-Credits_77"
-     Target_en_us "ambientCG, CC0 1.0"
+     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{50AF76D0FD61586D}" {
      Id "LF-Credits_78"
-     Target_en_us "Metal 047 B"
+     Target_en_us "Dispatch console model"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{F5CCE61786E1F741}" {
      Id "LF-Credits_79"
-     Target_en_us "ambientCG, CC0 1.0"
+     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{2CC9132CA7FA3223}" {
@@ -3582,107 +5347,107 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{450BEEBC033F072C}" {
      Id "LF-Credits_80"
-     Target_en_us "Metal 048 B"
+     Target_en_us "TEXTURES (CC0)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{F386EBE00044EE4B}" {
      Id "LF-Credits_81"
-     Target_en_us "ambientCG, CC0 1.0"
+     Target_en_us "Metal 046 B"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{CFAB4F5659DE4528}" {
      Id "LF-Credits_82"
-     Target_en_us "Metal 058 C"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{01785E5C9E42AE6E}" {
      Id "LF-Credits_83"
-     Target_en_us "ambientCG, CC0 1.0"
+     Target_en_us "Metal 047 B"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{50C157F2EB525B36}" {
      Id "LF-Credits_84"
-     Target_en_us "Rust 009"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{62B659557E7B6464}" {
      Id "LF-Credits_85"
-     Target_en_us "ambientCG, CC0 1.0"
+     Target_en_us "Metal 048 B"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{BB3735C9B27F3750}" {
      Id "LF-Credits_86"
-     Target_en_us "Rock 035"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{135C13CA084B8504}" {
      Id "LF-Credits_87"
-     Target_en_us "ambientCG, CC0 1.0"
+     Target_en_us "Metal 058 C"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{F7B8FCDCE0544A88}" {
      Id "LF-Credits_88"
-     Target_en_us "Rock 058"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{7320D160EB0096E2}" {
      Id "LF-Credits_89"
-     Target_en_us "ambientCG, CC0 1.0"
+     Target_en_us "Rust 009"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{99FF09A0FE490E2D}" {
      Id "LF-Credits_9"
-     Target_en_us "Arribas, GPL-3.0-or-later add-on, sold with a personal key (ko-fi.com/arribas)"
+     Target_en_us "Arribas"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AE8C2BFD5BDF0B32}" {
      Id "LF-Credits_90"
-     Target_en_us "Metal 038"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3D8F4A1805394D57}" {
      Id "LF-Credits_91"
-     Target_en_us "ambientCG, CC0 1.0"
+     Target_en_us "Rock 035"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{8501F8EBAEAC730A}" {
      Id "LF-Credits_92"
-     Target_en_us "Leather 014"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{D633223051CC74DB}" {
      Id "LF-Credits_93"
-     Target_en_us "ambientCG, CC0 1.0"
+     Target_en_us "Rock 058"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{359938F793945EA0}" {
      Id "LF-Credits_94"
-     Target_en_us "POLY HAVEN MODELS (CC0)"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{9D89028E9844FF11}" {
      Id "LF-Credits_95"
-     Target_en_us "Cement Bag"
+     Target_en_us "Rock 030"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{D3080A6969C70816}" {
      Id "LF-Credits_96"
-     Target_en_us "PierreB3D, CC0 1.0"
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{AA282A4B5F344509}" {
      Id "LF-Credits_97"
-     Target_en_us "LIBRARY AND PURCHASED MODELS"
+     Target_en_us "Metal 038"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{FA45D273D68AA84A}" {
      Id "LF-Credits_98"
-     Target_en_us "Models taken from the open libraries through 3d-asset-server (CC0, CC-BY) or bought by a human on CGTrader and similar markets (Royalty Free), then run through clean and import..."
+     Target_en_us "ambientCG"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C38448870F6795CB}" {
      Id "LF-Credits_99"
-     Target_en_us "GENERATED SOUND EFFECTS (ELEVENLABS)"
+     Target_en_us "Leather 014"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{8B6C65DD4369872B}" {
@@ -3715,9 +5480,114 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "CREDITS"
      Comment "Heading of the in-game credits screen (#481)."
     }
+    CustomStringTableItem "{67770498C05C0FBE}" {
+     Id "LF-CrewRob_ActionHold"
+     Target_en_us "Hold the till"
+     Comment "Action name on a crew till: the holder keeps the spot while the take grows. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{1A8963B2D3092AF2}" {
+     Id "LF-CrewRob_ActionHoldSafe"
+     Target_en_us "Hold the safe"
+     Comment "Action name on a crew safe: the holder keeps the clerk at gunpoint while the take grows. (Feature/Crime/LF_CrewRobSafe.c)"
+    }
+    CustomStringTableItem "{8EB8592BEBD4AE2D}" {
+     Id "LF-CrewRob_ActionStart"
+     Target_en_us "Start the job"
+     Comment "Action name on a crew till: forms the crew and sounds the alarm. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{457F6AD0EAA7943A}" {
+     Id "LF-CrewRob_ActionTake"
+     Target_en_us "Take the money"
+     Comment "Action name on a crew till: the holder ends the job and the crew is paid. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{C322408C87718678}" {
+     Id "LF-CrewRob_Failed"
+     Target_en_us "The job fell through."
+     Comment "Toast to the crew when the holder went down, was cuffed or left. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{84917ADCBAB1B882}" {
+     Id "LF-CrewRob_Holding"
+     Target_en_us "You hold the till. Stay on the spot while the take grows."
+     Comment "Toast to the holder when they begin holding the till. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{D3D593ECA8A52107}" {
+     Id "LF-CrewRob_Paid"
+     Target_en_us "Your cut: %1"
+     Comment "Toast to a crew member paid a share. %1 = the amount. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{76F2D351B5B1A676}" {
+     Id "LF-CrewRob_PoliceNear"
+     Target_en_us "Lookout: an officer is coming!"
+     Comment "Toast to the lookouts when an on-duty officer comes within range of the till. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{3930B91C65872081}" {
+     Id "LF-CrewRob_PoliceRadio"
+     Target_en_us "Cops coming!"
+     Comment "Radio call to a lookout carrying a gang radio on the gang band when an on-duty officer comes within range of the till. (Feature/Crime/LF_CrewRobLookout.c)"
+    }
+    CustomStringTableItem "{46FA120726B4AAC4}" {
+     Id "LF-CrewRob_Refused_Busy"
+     Target_en_us "A job is already running at this till."
+     Comment "Toast: a crew job cannot start, one is running. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{23A32E84E4438425}" {
+     Id "LF-CrewRob_Refused_Crew"
+     Target_en_us "You need armed partners close by to start a job."
+     Comment "Toast: too few armed crew to start a crew job. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{3BA8E7838D3118D9}" {
+     Id "LF-CrewRob_Refused_Holding"
+     Target_en_us "You are already holding the till."
+     Comment "Toast: hold pressed twice. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{87D05614C8D3B0D4}" {
+     Id "LF-CrewRob_Refused_NoJob"
+     Target_en_us "No job is running here."
+     Comment "Toast: hold or take pressed with no job running. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{2AF6238C7A3DFF23}" {
+     Id "LF-CrewRob_Refused_NotHolder"
+     Target_en_us "Only the one who started the job can do that."
+     Comment "Toast: a lookout pressed the holder's action. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{F7C397C4E7B78F30}" {
+     Id "LF-CrewRob_Refused_Nothing"
+     Target_en_us "There is nothing to take yet. Hold the till first."
+     Comment "Toast: take pressed with an empty take. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{21B51EAAD8601D52}" {
+     Id "LF-CrewRob_Started"
+     Target_en_us "The job is on. The holder holds the till; stay close."
+     Comment "Toast to every crew member when a crew till robbery starts. (Feature/Crime/LF_CrewRobActions.c)"
+    }
+    CustomStringTableItem "{6840C6E361DF4A61}" {
+     Id "LF-CrewRob_Suspects2"
+     Target_en_us "Armed robbery in progress: 2 suspects"
+     Comment "Dispatch board line of a crew till robbery, crew of 2. (Feature/Crime/LF_CrewRobLookout.c)"
+    }
+    CustomStringTableItem "{680A400A9463CB91}" {
+     Id "LF-CrewRob_Suspects3"
+     Target_en_us "Armed robbery in progress: 3 suspects"
+     Comment "Dispatch board line of a crew till robbery, crew of 3. (Feature/Crime/LF_CrewRobLookout.c)"
+    }
+    CustomStringTableItem "{93258A93C17DBB24}" {
+     Id "LF-CrewRob_Suspects4"
+     Target_en_us "Armed robbery in progress: 4 suspects"
+     Comment "Dispatch board line of a crew till robbery, crew of 4. (Feature/Crime/LF_CrewRobLookout.c)"
+    }
+    CustomStringTableItem "{90F6DE235AEC9245}" {
+     Id "LF-CrewRob_SuspectsMany"
+     Target_en_us "Armed robbery in progress: a large crew"
+     Comment "Dispatch board line of a crew till robbery with more than 4 in the crew. (Feature/Crime/LF_CrewRobLookout.c)"
+    }
+    CustomStringTableItem "{0E341FD4A5F997EA}" {
+     Id "LF-CrewRob_Title"
+     Target_en_us "Crew job"
+     Comment "Toast title of the crew till robbery. (Feature/Crime/LF_CrewRobActions.c)"
+    }
     CustomStringTableItem "{7E4AE1269E743655}" {
      Id "LF-Crime_RobCar_Desc"
-     Target_en_us "Steal an armoured car"
+     Target_en_us "Steal an armored car"
      Comment "Annex vehicle theft action description"
     }
     CustomStringTableItem "{D79CB0009B448B8F}" {
@@ -3752,8 +5622,8 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{3152A1C0B7D34E03}" {
      Id "LF-Death_CostKeeps"
-     Target_en_us "What you carried stays with your body."
-     Comment "Death screen cost line: the dead body keeps the carried items (#3152)."
+     Target_en_us "What you carried stays with your body. You wake with a fresh starter kit."
+     Comment "Death screen cost line: the dead body keeps everything carried (cash too); the new body gets the starter kit (#3152, #5198)."
     }
     CustomStringTableItem "{3152A1C0B7D34E01}" {
      Id "LF-Death_CostWake"
@@ -3870,9 +5740,39 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Time to earn your first wages. The post office is down the street. Take courier work at the counter, pick up a parcel, carry it to the drop at the east end of the street, and complete the run."
      Comment "Dialogue caption, spoken by the clerk NPC (voiced; tools/assets/dialogue/clerk). Changing it needs: tools\\cli asset dialogue clerk"
     }
+    CustomStringTableItem "{3982603FE3CADC9F}" {
+     Id "LF-Dialogue_FeeFailed"
+     Target_en_us "Not now. Your pockets are full. Your money is still yours."
+     Comment "NPC caption: the item could not be handed over (no room); the fee was given back (#4381)."
+    }
+    CustomStringTableItem "{A6F453B61D373DD7}" {
+     Id "LF-Dialogue_FeeHeld"
+     Target_en_us "You already have one. Keep your money."
+     Comment "NPC caption: the player already carries the item a dialogue fee buys; nothing was taken (#4381)."
+    }
+    CustomStringTableItem "{6BEE27F424522CB8}" {
+     Id "LF-Dialogue_FeePaid"
+     Target_en_us "Paid. Here it is."
+     Comment "NPC caption after a dialogue fee is paid and the item handed over; a dialogue voices it with a line whose for_key is this key (#4381)."
+    }
+    CustomStringTableItem "{664E7189E2645BDB}" {
+     Id "LF-Dialogue_FeePaidToast"
+     Target_en_us "You paid %1 in cash."
+     Comment "Toast after paying an NPC's fee in a conversation. %1 is the fee, formatted as money (#4381)."
+    }
+    CustomStringTableItem "{A156B3598A7D9B80}" {
+     Id "LF-Dialogue_FeeShort"
+     Target_en_us "That is not enough. Come back with the full amount."
+     Comment "NPC caption: the player picked a paid reply but carries less cash than the fee; nothing was taken (#4381)."
+    }
+    CustomStringTableItem "{6D96E2F833B5BC10}" {
+     Id "LF-Dialogue_FeeTitle"
+     Target_en_us "Payment"
+     Comment "Toast title after paying an NPC's fee in a conversation (#4381)."
+    }
     CustomStringTableItem "{D472603DD9705158}" {
      Id "LF-Dialogue_FuelClerk_AboutWhere"
-     Target_en_us "This is the only fuel in town, friend. Petrol at the pumps, oil and maps in here."
+     Target_en_us "This is the only fuel in town, friend. Gas at the pumps, maps and snacks in here."
      Comment "Dialogue caption, spoken by the fuel_clerk NPC (voiced; tools/assets/dialogue/fuel_clerk). Changing it needs: tools\\cli asset dialogue fuel_clerk"
     }
     CustomStringTableItem "{EB24FB16C4F34B2F}" {
@@ -3975,14 +5875,19 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "My hands, I cannot stop my hands. It is coming, it is almost open, please..."
      Comment "Dialogue caption, spoken by the fuel_clerk NPC (voiced; tools/assets/dialogue/fuel_clerk). Changing it needs: tools\\cli asset dialogue fuel_clerk"
     }
+    CustomStringTableItem "{D7641543B9FD8567}" {
+     Id "LF-Dialogue_Goodbye"
+     Target_en_us "Goodbye"
+     Comment "Conversation scene: the last numbered row, always 0, that ends the talk with any NPC."
+    }
     CustomStringTableItem "{857383630EAB1A5D}" {
      Id "LF-Dialogue_HintChoose"
-     Target_en_us "1 to 4, or Up, Down and Confirm: answer    Back: leave"
+     Target_en_us "Press the number, or Up, Down and Confirm: answer    0 or Back: goodbye"
      Comment "Conversation scene, small hint under the numbered replies."
     }
     CustomStringTableItem "{B3D8A9678B34F5A7}" {
      Id "LF-Dialogue_HintLine"
-     Target_en_us "Confirm: skip    Back: leave"
+     Target_en_us "Confirm: skip    0 or Back: goodbye"
      Comment "Conversation scene, small hint under the caption while the NPC speaks. Confirm and Back are the menu confirm and back keys."
     }
     CustomStringTableItem "{6456C75F481973C0}" {
@@ -4025,6 +5930,501 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Goodbye."
      Comment "Dialogue reply: end the talk with a resident (#2908)."
     }
+    CustomStringTableItem "{BB8285A67D4786AF}" {
+     Id "LF-Dialogue_RoleFarmer_Bye"
+     Target_en_us "Good luck."
+     Comment "Dialogue caption, spoken by the role_farmer NPC (text only; tools/assets/dialogue/role_farmer). Changing it needs: tools\\cli asset dialogue role_farmer"
+    }
+    CustomStringTableItem "{672AF218DC52558A}" {
+     Id "LF-Dialogue_RoleFarmer_Greet"
+     Target_en_us "Afternoon. Mind the beds, I just planted."
+     Comment "Dialogue caption, spoken by the role_farmer NPC (text only; tools/assets/dialogue/role_farmer). Changing it needs: tools\\cli asset dialogue role_farmer"
+    }
+    CustomStringTableItem "{49D6F0917F2094B1}" {
+     Id "LF-Dialogue_RoleFarmer_Rumour"
+     Target_en_us "Somebody has been pulling cabbages at night. I have started to sleep with the window open."
+     Comment "Dialogue caption, spoken by the role_farmer NPC (text only; tools/assets/dialogue/role_farmer). Changing it needs: tools\\cli asset dialogue role_farmer"
+    }
+    CustomStringTableItem "{A770C056E580BC3B}" {
+     Id "LF-Dialogue_RoleFarmer_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_farmer NPC."
+    }
+    CustomStringTableItem "{57D44C3DB422CBB8}" {
+     Id "LF-Dialogue_RoleFarmer_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the role_farmer NPC."
+    }
+    CustomStringTableItem "{230AF1985AFE7B39}" {
+     Id "LF-Dialogue_RoleFarmer_SayMore"
+     Target_en_us "One more thing."
+     Comment "Dialogue reply the player can pick when talking to the role_farmer NPC."
+    }
+    CustomStringTableItem "{F546C9C36A132C7B}" {
+     Id "LF-Dialogue_RoleFarmer_SayRumour"
+     Target_en_us "Heard anything lately?"
+     Comment "Dialogue reply the player can pick when talking to the role_farmer NPC."
+    }
+    CustomStringTableItem "{842EED28B27B41F2}" {
+     Id "LF-Dialogue_RoleFarmer_SayWhat"
+     Target_en_us "What do you do here?"
+     Comment "Dialogue reply the player can pick when talking to the role_farmer NPC."
+    }
+    CustomStringTableItem "{3A23156F0559B43B}" {
+     Id "LF-Dialogue_RoleFarmer_SayWhere"
+     Target_en_us "Can you point me somewhere?"
+     Comment "Dialogue reply the player can pick when talking to the role_farmer NPC."
+    }
+    CustomStringTableItem "{C60BACF5E4DC8105}" {
+     Id "LF-Dialogue_RoleFarmer_What"
+     Target_en_us "Cabbages, mostly. Plant them, water them, pull them. They sell at the market square when they are ready."
+     Comment "Dialogue caption, spoken by the role_farmer NPC (text only; tools/assets/dialogue/role_farmer). Changing it needs: tools\\cli asset dialogue role_farmer"
+    }
+    CustomStringTableItem "{CD5BD1D218A8FD1B}" {
+     Id "LF-Dialogue_RoleFarmer_Where"
+     Target_en_us "The market square is down the main street. The traders there pay fair for a good cabbage."
+     Comment "Dialogue caption, spoken by the role_farmer NPC (text only; tools/assets/dialogue/role_farmer). Changing it needs: tools\\cli asset dialogue role_farmer"
+    }
+    CustomStringTableItem "{72B8972E2A4208C1}" {
+     Id "LF-Dialogue_RoleFence_Bye"
+     Target_en_us "We never spoke."
+     Comment "Dialogue caption, spoken by the role_fence NPC (text only; tools/assets/dialogue/role_fence). Changing it needs: tools\\cli asset dialogue role_fence"
+    }
+    CustomStringTableItem "{9CAB529816DBD464}" {
+     Id "LF-Dialogue_RoleFence_Greet"
+     Target_en_us "You did not see me. Now, what are you after?"
+     Comment "Dialogue caption, spoken by the role_fence NPC (text only; tools/assets/dialogue/role_fence). Changing it needs: tools\\cli asset dialogue role_fence"
+    }
+    CustomStringTableItem "{489F6B2B5E785654}" {
+     Id "LF-Dialogue_RoleFence_Rumour"
+     Target_en_us "Somebody sold a drill and a charge to the wrong customer. The wrong customer was the {police}."
+     Comment "Dialogue caption, spoken by the role_fence NPC (text only; tools/assets/dialogue/role_fence). Changing it needs: tools\\cli asset dialogue role_fence"
+    }
+    CustomStringTableItem "{C2E59637D5CBE2A6}" {
+     Id "LF-Dialogue_RoleFence_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_fence NPC."
+    }
+    CustomStringTableItem "{2F97D1CEAEE77234}" {
+     Id "LF-Dialogue_RoleFence_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the role_fence NPC."
+    }
+    CustomStringTableItem "{15418E634F494DAD}" {
+     Id "LF-Dialogue_RoleFence_SayMore"
+     Target_en_us "One more thing."
+     Comment "Dialogue reply the player can pick when talking to the role_fence NPC."
+    }
+    CustomStringTableItem "{69B6DDE0717502FE}" {
+     Id "LF-Dialogue_RoleFence_SayRumour"
+     Target_en_us "Heard anything lately?"
+     Comment "Dialogue reply the player can pick when talking to the role_fence NPC."
+    }
+    CustomStringTableItem "{CB888F1B27B62BC7}" {
+     Id "LF-Dialogue_RoleFence_SayWhat"
+     Target_en_us "What do you do here?"
+     Comment "Dialogue reply the player can pick when talking to the role_fence NPC."
+    }
+    CustomStringTableItem "{24ED4897A132D126}" {
+     Id "LF-Dialogue_RoleFence_SayWhere"
+     Target_en_us "Can you point me somewhere?"
+     Comment "Dialogue reply the player can pick when talking to the role_fence NPC."
+    }
+    CustomStringTableItem "{2DCEA52CDB49F614}" {
+     Id "LF-Dialogue_RoleFence_What"
+     Target_en_us "I sell tools to people who do not ask what they are for. Locks are hard and the {police} are harder. Choose the right tool."
+     Comment "Dialogue caption, spoken by the role_fence NPC (text only; tools/assets/dialogue/role_fence). Changing it needs: tools\\cli asset dialogue role_fence"
+    }
+    CustomStringTableItem "{1714310B44EC7DEA}" {
+     Id "LF-Dialogue_RoleFence_Where"
+     Target_en_us "Ask nobody about me. Keep to the back streets."
+     Comment "Dialogue caption, spoken by the role_fence NPC (text only; tools/assets/dialogue/role_fence). Changing it needs: tools\\cli asset dialogue role_fence"
+    }
+    CustomStringTableItem "{ED9DC30135F01105}" {
+     Id "LF-Dialogue_RoleMechanic_Bye"
+     Target_en_us "Drive safe."
+     Comment "Dialogue caption, spoken by the role_mechanic NPC (text only; tools/assets/dialogue/role_mechanic). Changing it needs: tools\\cli asset dialogue role_mechanic"
+    }
+    CustomStringTableItem "{8A5E80DD173EF8C2}" {
+     Id "LF-Dialogue_RoleMechanic_Greet"
+     Target_en_us "Mind the oil. What is wrong with it?"
+     Comment "Dialogue caption, spoken by the role_mechanic NPC (text only; tools/assets/dialogue/role_mechanic). Changing it needs: tools\\cli asset dialogue role_mechanic"
+    }
+    CustomStringTableItem "{4834C033B5A5A764}" {
+     Id "LF-Dialogue_RoleMechanic_Rumour"
+     Target_en_us "Somebody keeps asking me how to start a car without the key. I tell them to buy the key."
+     Comment "Dialogue caption, spoken by the role_mechanic NPC (text only; tools/assets/dialogue/role_mechanic). Changing it needs: tools\\cli asset dialogue role_mechanic"
+    }
+    CustomStringTableItem "{F6C964C69F6B8F1C}" {
+     Id "LF-Dialogue_RoleMechanic_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_mechanic NPC."
+    }
+    CustomStringTableItem "{642F8B4067F562BA}" {
+     Id "LF-Dialogue_RoleMechanic_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the role_mechanic NPC."
+    }
+    CustomStringTableItem "{C74F909F4819B632}" {
+     Id "LF-Dialogue_RoleMechanic_SayMore"
+     Target_en_us "One more thing."
+     Comment "Dialogue reply the player can pick when talking to the role_mechanic NPC."
+    }
+    CustomStringTableItem "{06ED0CB591544621}" {
+     Id "LF-Dialogue_RoleMechanic_SayRumour"
+     Target_en_us "Heard anything lately?"
+     Comment "Dialogue reply the player can pick when talking to the role_mechanic NPC."
+    }
+    CustomStringTableItem "{A5850A643C048613}" {
+     Id "LF-Dialogue_RoleMechanic_SayWhat"
+     Target_en_us "What do you do here?"
+     Comment "Dialogue reply the player can pick when talking to the role_mechanic NPC."
+    }
+    CustomStringTableItem "{48F37B5201E8BA51}" {
+     Id "LF-Dialogue_RoleMechanic_SayWhere"
+     Target_en_us "Can you point me somewhere?"
+     Comment "Dialogue reply the player can pick when talking to the role_mechanic NPC."
+    }
+    CustomStringTableItem "{00D50CF213CD743C}" {
+     Id "LF-Dialogue_RoleMechanic_What"
+     Target_en_us "I fix cars. A new battery, a repair kit, the right fuel, and it runs. Most breakdowns are a dead battery."
+     Comment "Dialogue caption, spoken by the role_mechanic NPC (text only; tools/assets/dialogue/role_mechanic). Changing it needs: tools\\cli asset dialogue role_mechanic"
+    }
+    CustomStringTableItem "{41AD34A13B8CAFD3}" {
+     Id "LF-Dialogue_RoleMechanic_Where"
+     Target_en_us "The car lot is on the east side, and the fuel station is down the road. Fill up before you go far."
+     Comment "Dialogue caption, spoken by the role_mechanic NPC (text only; tools/assets/dialogue/role_mechanic). Changing it needs: tools\\cli asset dialogue role_mechanic"
+    }
+    CustomStringTableItem "{A47534F3909B3682}" {
+     Id "LF-Dialogue_RoleMedic_Bye"
+     Target_en_us "Look after yourself."
+     Comment "Dialogue caption, spoken by the role_medic NPC (text only; tools/assets/dialogue/role_medic). Changing it needs: tools\\cli asset dialogue role_medic"
+    }
+    CustomStringTableItem "{C0790ABB8E8A1045}" {
+     Id "LF-Dialogue_RoleMedic_Greet"
+     Target_en_us "Come in. Are you hurt?"
+     Comment "Dialogue caption, spoken by the role_medic NPC (text only; tools/assets/dialogue/role_medic). Changing it needs: tools\\cli asset dialogue role_medic"
+    }
+    CustomStringTableItem "{78303B3C326DD13D}" {
+     Id "LF-Dialogue_RoleMedic_Rumour"
+     Target_en_us "A lot of cuts from the sawmill this month. The men will not wear gloves."
+     Comment "Dialogue caption, spoken by the role_medic NPC (text only; tools/assets/dialogue/role_medic). Changing it needs: tools\\cli asset dialogue role_medic"
+    }
+    CustomStringTableItem "{BEB9F935BABDA793}" {
+     Id "LF-Dialogue_RoleMedic_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_medic NPC."
+    }
+    CustomStringTableItem "{76E46E710BAAC893}" {
+     Id "LF-Dialogue_RoleMedic_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the role_medic NPC."
+    }
+    CustomStringTableItem "{5A6656089219089F}" {
+     Id "LF-Dialogue_RoleMedic_SayMore"
+     Target_en_us "One more thing."
+     Comment "Dialogue reply the player can pick when talking to the role_medic NPC."
+    }
+    CustomStringTableItem "{4EDC252C93C5CD44}" {
+     Id "LF-Dialogue_RoleMedic_SayRumour"
+     Target_en_us "Heard anything lately?"
+     Comment "Dialogue reply the player can pick when talking to the role_medic NPC."
+    }
+    CustomStringTableItem "{D630BB2820B82FFF}" {
+     Id "LF-Dialogue_RoleMedic_SayWhat"
+     Target_en_us "What do you do here?"
+     Comment "Dialogue reply the player can pick when talking to the role_medic NPC."
+    }
+    CustomStringTableItem "{A9D81D6A9C42641C}" {
+     Id "LF-Dialogue_RoleMedic_SayWhere"
+     Target_en_us "Can you point me somewhere?"
+     Comment "Dialogue reply the player can pick when talking to the role_medic NPC."
+    }
+    CustomStringTableItem "{52D0C205FD1FC027}" {
+     Id "LF-Dialogue_RoleMedic_What"
+     Target_en_us "I patch people up. A bandage stops bleeding. Anything worse, come to me before it gets worse."
+     Comment "Dialogue caption, spoken by the role_medic NPC (text only; tools/assets/dialogue/role_medic). Changing it needs: tools\\cli asset dialogue role_medic"
+    }
+    CustomStringTableItem "{4827D5A1883880E8}" {
+     Id "LF-Dialogue_RoleMedic_Where"
+     Target_en_us "If you need a bandage and I am not here, the general store keeps dressings by the counter."
+     Comment "Dialogue caption, spoken by the role_medic NPC (text only; tools/assets/dialogue/role_medic). Changing it needs: tools\\cli asset dialogue role_medic"
+    }
+    CustomStringTableItem "{4B94B75B08F3D7A1}" {
+     Id "LF-Dialogue_RolePolice_Bye"
+     Target_en_us "Stay out of trouble."
+     Comment "Dialogue caption, spoken by the role_police NPC (text only; tools/assets/dialogue/role_police). Changing it needs: tools\\cli asset dialogue role_police"
+    }
+    CustomStringTableItem "{070510F9A973D44C}" {
+     Id "LF-Dialogue_RolePolice_Greet"
+     Target_en_us "Officer on duty. Keep your hands where I can see them, and we will get along."
+     Comment "Dialogue caption, spoken by the role_police NPC (text only; tools/assets/dialogue/role_police). Changing it needs: tools\\cli asset dialogue role_police"
+    }
+    CustomStringTableItem "{03A36F9FF760B4AC}" {
+     Id "LF-Dialogue_RolePolice_Rumour"
+     Target_en_us "We have had burglaries along the main street. If you saw anything, tell us. People here remember faces."
+     Comment "Dialogue caption, spoken by the role_police NPC (text only; tools/assets/dialogue/role_police). Changing it needs: tools\\cli asset dialogue role_police"
+    }
+    CustomStringTableItem "{B8F1FFC241757861}" {
+     Id "LF-Dialogue_RolePolice_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_police NPC."
+    }
+    CustomStringTableItem "{96391F67DB4EFF26}" {
+     Id "LF-Dialogue_RolePolice_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the role_police NPC."
+    }
+    CustomStringTableItem "{8036AA8BA603F9C1}" {
+     Id "LF-Dialogue_RolePolice_SayMore"
+     Target_en_us "One more thing."
+     Comment "Dialogue reply the player can pick when talking to the role_police NPC."
+    }
+    CustomStringTableItem "{FD1045C855D454AF}" {
+     Id "LF-Dialogue_RolePolice_SayRumour"
+     Target_en_us "Heard anything lately?"
+     Comment "Dialogue reply the player can pick when talking to the role_police NPC."
+    }
+    CustomStringTableItem "{E82C872BB54A7C13}" {
+     Id "LF-Dialogue_RolePolice_SayWhat"
+     Target_en_us "What do you do here?"
+     Comment "Dialogue reply the player can pick when talking to the role_police NPC."
+    }
+    CustomStringTableItem "{DBC662504B4C29F3}" {
+     Id "LF-Dialogue_RolePolice_SayWhere"
+     Target_en_us "Can you point me somewhere?"
+     Comment "Dialogue reply the player can pick when talking to the role_police NPC."
+    }
+    CustomStringTableItem "{B829883E7B6C2CD6}" {
+     Id "LF-Dialogue_RolePolice_What"
+     Target_en_us "I keep the peace and take the reports. Break into a shop or hurt someone and you will see me again."
+     Comment "Dialogue caption, spoken by the role_police NPC (text only; tools/assets/dialogue/role_police). Changing it needs: tools\\cli asset dialogue role_police"
+    }
+    CustomStringTableItem "{B8DF7D1CC370A494}" {
+     Id "LF-Dialogue_RolePolice_Where"
+     Target_en_us "The station is the building behind me. The {town} board on the square lists everything else."
+     Comment "Dialogue caption, spoken by the role_police NPC (text only; tools/assets/dialogue/role_police). Changing it needs: tools\\cli asset dialogue role_police"
+    }
+    CustomStringTableItem "{215C350813A39835}" {
+     Id "LF-Dialogue_RoleStoreClerk_Bye"
+     Target_en_us "Take care out there."
+     Comment "Dialogue caption, spoken by the role_store_clerk NPC (text only; tools/assets/dialogue/role_store_clerk). Changing it needs: tools\\cli asset dialogue role_store_clerk"
+    }
+    CustomStringTableItem "{837320B83A023DC6}" {
+     Id "LF-Dialogue_RoleStoreClerk_Greet"
+     Target_en_us "Morning. Looking for something in particular?"
+     Comment "Dialogue caption, spoken by the role_store_clerk NPC (text only; tools/assets/dialogue/role_store_clerk). Changing it needs: tools\\cli asset dialogue role_store_clerk"
+    }
+    CustomStringTableItem "{0583E2202A9B88AD}" {
+     Id "LF-Dialogue_RoleStoreClerk_Rumour"
+     Target_en_us "Somebody has been asking whether I keep a safe under the counter. I do not, and I do not keep much cash either."
+     Comment "Dialogue caption, spoken by the role_store_clerk NPC (text only; tools/assets/dialogue/role_store_clerk). Changing it needs: tools\\cli asset dialogue role_store_clerk"
+    }
+    CustomStringTableItem "{D02DE736B1C189F6}" {
+     Id "LF-Dialogue_RoleStoreClerk_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_store_clerk NPC."
+    }
+    CustomStringTableItem "{E295C8499B5DC28E}" {
+     Id "LF-Dialogue_RoleStoreClerk_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the role_store_clerk NPC."
+    }
+    CustomStringTableItem "{71126CF29DBAF863}" {
+     Id "LF-Dialogue_RoleStoreClerk_SayMore"
+     Target_en_us "One more thing."
+     Comment "Dialogue reply the player can pick when talking to the role_store_clerk NPC."
+    }
+    CustomStringTableItem "{B557DE56CC98BF98}" {
+     Id "LF-Dialogue_RoleStoreClerk_SayRumour"
+     Target_en_us "Heard anything lately?"
+     Comment "Dialogue reply the player can pick when talking to the role_store_clerk NPC."
+    }
+    CustomStringTableItem "{DCCDC991624EA96E}" {
+     Id "LF-Dialogue_RoleStoreClerk_SayWhat"
+     Target_en_us "What do you do here?"
+     Comment "Dialogue reply the player can pick when talking to the role_store_clerk NPC."
+    }
+    CustomStringTableItem "{901913ED0AD3E834}" {
+     Id "LF-Dialogue_RoleStoreClerk_SayWhere"
+     Target_en_us "Can you point me somewhere?"
+     Comment "Dialogue reply the player can pick when talking to the role_store_clerk NPC."
+    }
+    CustomStringTableItem "{C663B941AD0AF51E}" {
+     Id "LF-Dialogue_RoleStoreClerk_What"
+     Target_en_us "I run the till and keep the shelves full. Bread, water, apples, dressings. If we do not have it, nobody in {town} does."
+     Comment "Dialogue caption, spoken by the role_store_clerk NPC (text only; tools/assets/dialogue/role_store_clerk). Changing it needs: tools\\cli asset dialogue role_store_clerk"
+    }
+    CustomStringTableItem "{52B9BF00FA3A31A1}" {
+     Id "LF-Dialogue_RoleStoreClerk_Where"
+     Target_en_us "The market square is south of the main street if you want fruit and vegetables. Cars are sold at the lot on the east side."
+     Comment "Dialogue caption, spoken by the role_store_clerk NPC (text only; tools/assets/dialogue/role_store_clerk). Changing it needs: tools\\cli asset dialogue role_store_clerk"
+    }
+    CustomStringTableItem "{254171EDBB61901B}" {
+     Id "LF-Dialogue_RoleTeller_Bye"
+     Target_en_us "Good day. Mind your money."
+     Comment "Dialogue caption, spoken by the role_teller NPC (text only; tools/assets/dialogue/role_teller). Changing it needs: tools\\cli asset dialogue role_teller"
+    }
+    CustomStringTableItem "{1E386EA66A79D064}" {
+     Id "LF-Dialogue_RoleTeller_Greet"
+     Target_en_us "Good day. Welcome to the bank. How can I help?"
+     Comment "Dialogue caption, spoken by the role_teller NPC (text only; tools/assets/dialogue/role_teller). Changing it needs: tools\\cli asset dialogue role_teller"
+    }
+    CustomStringTableItem "{D6055E830E7F5903}" {
+     Id "LF-Dialogue_RoleTeller_Rumour"
+     Target_en_us "A man with no work and a drill in his bag asked me about the vault. I told him the vault is none of my business."
+     Comment "Dialogue caption, spoken by the role_teller NPC (text only; tools/assets/dialogue/role_teller). Changing it needs: tools\\cli asset dialogue role_teller"
+    }
+    CustomStringTableItem "{C669101DB3ED75DA}" {
+     Id "LF-Dialogue_RoleTeller_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_teller NPC."
+    }
+    CustomStringTableItem "{FD8A53E8E314BAB2}" {
+     Id "LF-Dialogue_RoleTeller_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the role_teller NPC."
+    }
+    CustomStringTableItem "{F7729E35FD22B45E}" {
+     Id "LF-Dialogue_RoleTeller_SayMore"
+     Target_en_us "One more thing."
+     Comment "Dialogue reply the player can pick when talking to the role_teller NPC."
+    }
+    CustomStringTableItem "{6229E07D0BE61F10}" {
+     Id "LF-Dialogue_RoleTeller_SayRumour"
+     Target_en_us "Heard anything lately?"
+     Comment "Dialogue reply the player can pick when talking to the role_teller NPC."
+    }
+    CustomStringTableItem "{466EC34322788915}" {
+     Id "LF-Dialogue_RoleTeller_SayWhat"
+     Target_en_us "What do you do here?"
+     Comment "Dialogue reply the player can pick when talking to the role_teller NPC."
+    }
+    CustomStringTableItem "{F49C6DECCD91201D}" {
+     Id "LF-Dialogue_RoleTeller_SayWhere"
+     Target_en_us "Can you point me somewhere?"
+     Comment "Dialogue reply the player can pick when talking to the role_teller NPC."
+    }
+    CustomStringTableItem "{9BDCA80D237262AF}" {
+     Id "LF-Dialogue_RoleTeller_What"
+     Target_en_us "I keep the counter and the accounts. Cash in your pocket is gone when you die. Money in the bank is not. The cash machine on the wall does deposits and withdrawals."
+     Comment "Dialogue caption, spoken by the role_teller NPC (text only; tools/assets/dialogue/role_teller). Changing it needs: tools\\cli asset dialogue role_teller"
+    }
+    CustomStringTableItem "{1344BEA384FEF57D}" {
+     Id "LF-Dialogue_RoleTeller_Where"
+     Target_en_us "The post office is right beside us. The {town} board on the square lists the rest, and the {police} station is a short walk up the street."
+     Comment "Dialogue caption, spoken by the role_teller NPC (text only; tools/assets/dialogue/role_teller). Changing it needs: tools\\cli asset dialogue role_teller"
+    }
+    CustomStringTableItem "{760EF9A0B053C005}" {
+     Id "LF-Dialogue_RoleTownsfolk_Bye"
+     Target_en_us "Take care."
+     Comment "Dialogue caption, spoken by the role_townsfolk NPC (text only; tools/assets/dialogue/role_townsfolk). Changing it needs: tools\\cli asset dialogue role_townsfolk"
+    }
+    CustomStringTableItem "{9D6D3E297FD1E80A}" {
+     Id "LF-Dialogue_RoleTownsfolk_Greet"
+     Target_en_us "Hello. New in {town}?"
+     Comment "Dialogue caption, spoken by the role_townsfolk NPC (text only; tools/assets/dialogue/role_townsfolk). Changing it needs: tools\\cli asset dialogue role_townsfolk"
+    }
+    CustomStringTableItem "{6996FE7EEA1A16B1}" {
+     Id "LF-Dialogue_RoleTownsfolk_Rumour"
+     Target_en_us "People say the {police} are watching the main street. Burglars are about. Keep your doors locked."
+     Comment "Dialogue caption, spoken by the role_townsfolk NPC (text only; tools/assets/dialogue/role_townsfolk). Changing it needs: tools\\cli asset dialogue role_townsfolk"
+    }
+    CustomStringTableItem "{EF1E1D862F9B7CD6}" {
+     Id "LF-Dialogue_RoleTownsfolk_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_townsfolk NPC."
+    }
+    CustomStringTableItem "{A8908318C66BA656}" {
+     Id "LF-Dialogue_RoleTownsfolk_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the role_townsfolk NPC."
+    }
+    CustomStringTableItem "{ECE3B0D4E9E9C443}" {
+     Id "LF-Dialogue_RoleTownsfolk_SayMore"
+     Target_en_us "One more thing."
+     Comment "Dialogue reply the player can pick when talking to the role_townsfolk NPC."
+    }
+    CustomStringTableItem "{8A9193841DC4B4C7}" {
+     Id "LF-Dialogue_RoleTownsfolk_SayRumour"
+     Target_en_us "Heard anything lately?"
+     Comment "Dialogue reply the player can pick when talking to the role_townsfolk NPC."
+    }
+    CustomStringTableItem "{A837FF22CF4C203D}" {
+     Id "LF-Dialogue_RoleTownsfolk_SayWhat"
+     Target_en_us "What do you do here?"
+     Comment "Dialogue reply the player can pick when talking to the role_townsfolk NPC."
+    }
+    CustomStringTableItem "{024D9A2F77FD5231}" {
+     Id "LF-Dialogue_RoleTownsfolk_SayWhere"
+     Target_en_us "Can you point me somewhere?"
+     Comment "Dialogue reply the player can pick when talking to the role_townsfolk NPC."
+    }
+    CustomStringTableItem "{79E7D7034D374C37}" {
+     Id "LF-Dialogue_RoleTownsfolk_What"
+     Target_en_us "I live here. I get by, as everyone does. The work is simple and the people are decent."
+     Comment "Dialogue caption, spoken by the role_townsfolk NPC (text only; tools/assets/dialogue/role_townsfolk). Changing it needs: tools\\cli asset dialogue role_townsfolk"
+    }
+    CustomStringTableItem "{2D6C68B37351635D}" {
+     Id "LF-Dialogue_RoleTownsfolk_Where"
+     Target_en_us "The {town} board on the square shows everything. The post office hires couriers, and the bank is beside it."
+     Comment "Dialogue caption, spoken by the role_townsfolk NPC (text only; tools/assets/dialogue/role_townsfolk). Changing it needs: tools\\cli asset dialogue role_townsfolk"
+    }
+    CustomStringTableItem "{0480851C614F500C}" {
+     Id "LF-Dialogue_RoleTrader_Bye"
+     Target_en_us "Come back when you have more."
+     Comment "Dialogue caption, spoken by the role_trader NPC (text only; tools/assets/dialogue/role_trader). Changing it needs: tools\\cli asset dialogue role_trader"
+    }
+    CustomStringTableItem "{044A09B67AE8403E}" {
+     Id "LF-Dialogue_RoleTrader_Greet"
+     Target_en_us "Fresh today. Have a look."
+     Comment "Dialogue caption, spoken by the role_trader NPC (text only; tools/assets/dialogue/role_trader). Changing it needs: tools\\cli asset dialogue role_trader"
+    }
+    CustomStringTableItem "{85382A3BA6F52559}" {
+     Id "LF-Dialogue_RoleTrader_Rumour"
+     Target_en_us "The price of apples went up this week. Somebody is hoarding them, I think."
+     Comment "Dialogue caption, spoken by the role_trader NPC (text only; tools/assets/dialogue/role_trader). Changing it needs: tools\\cli asset dialogue role_trader"
+    }
+    CustomStringTableItem "{B9F1EEBA03AEE5C2}" {
+     Id "LF-Dialogue_RoleTrader_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_trader NPC."
+    }
+    CustomStringTableItem "{06AFB982644BACC5}" {
+     Id "LF-Dialogue_RoleTrader_SayBye"
+     Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the role_trader NPC."
+    }
+    CustomStringTableItem "{CF810FCD0C599BCE}" {
+     Id "LF-Dialogue_RoleTrader_SayMore"
+     Target_en_us "One more thing."
+     Comment "Dialogue reply the player can pick when talking to the role_trader NPC."
+    }
+    CustomStringTableItem "{35ECA074421F23AF}" {
+     Id "LF-Dialogue_RoleTrader_SayRumour"
+     Target_en_us "Heard anything lately?"
+     Comment "Dialogue reply the player can pick when talking to the role_trader NPC."
+    }
+    CustomStringTableItem "{348716388B238F15}" {
+     Id "LF-Dialogue_RoleTrader_SayWhat"
+     Target_en_us "What do you do here?"
+     Comment "Dialogue reply the player can pick when talking to the role_trader NPC."
+    }
+    CustomStringTableItem "{161CFACD316FD080}" {
+     Id "LF-Dialogue_RoleTrader_SayWhere"
+     Target_en_us "Can you point me somewhere?"
+     Comment "Dialogue reply the player can pick when talking to the role_trader NPC."
+    }
+    CustomStringTableItem "{4FB85CE47EB1A778}" {
+     Id "LF-Dialogue_RoleTrader_What"
+     Target_en_us "I buy and sell at the stall. Bring me what you grow or make and I will give you a fair price."
+     Comment "Dialogue caption, spoken by the role_trader NPC (text only; tools/assets/dialogue/role_trader). Changing it needs: tools\\cli asset dialogue role_trader"
+    }
+    CustomStringTableItem "{A975EEDFA78026D4}" {
+     Id "LF-Dialogue_RoleTrader_Where"
+     Target_en_us "The farm is out past the greenhouse. For anything else, the {town} board on the square will tell you."
+     Comment "Dialogue caption, spoken by the role_trader NPC (text only; tools/assets/dialogue/role_trader). Changing it needs: tools\\cli asset dialogue role_trader"
+    }
     CustomStringTableItem "{BC6FD589CFCCD2F2}" {
      Id "LF-Dialogue_Shopkeeper_Bye"
      Target_en_us "Good day to you."
@@ -4043,6 +6443,11 @@ CustomStringTableItem "{44869271883D0402}" {
     CustomStringTableItem "{D49BC0984F3395E4}" {
      Id "LF-Dialogue_Shopkeeper_SayBye"
      Target_en_us "Goodbye."
+     Comment "Dialogue reply the player can pick when talking to the shopkeeper NPC."
+    }
+    CustomStringTableItem "{C3B22B8F511083DF}" {
+     Id "LF-Dialogue_Shopkeeper_SayHeard"
+     Target_en_us "Heard anything?"
      Comment "Dialogue reply the player can pick when talking to the shopkeeper NPC."
     }
     CustomStringTableItem "{16D8E0E89EE9DE1A}" {
@@ -4084,6 +6489,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Dispatch_BoardRadioed"
      Target_en_us "%1 on duty, radioed"
      Comment "Dispatch outcome: %1 = number of officers on duty who got the radio call."
+    }
+    CustomStringTableItem "{80FDC5082308648B}" {
+     Id "LF-Dispatch_BoardTagged"
+     Target_en_us "%1 (%2)"
+     Comment "Dispatch board line with a tag after it (#4585). %1 = the dispatch line, %2 = the tag, e.g. low priority."
     }
     CustomStringTableItem "{F03D5F8438D95A26}" {
      Id "LF-Dispatch_Radio"
@@ -4197,13 +6607,28 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{3D8A61F0B24C9E75}" {
      Id "LF-DollMask_Description"
-     Target_en_us "A moulded white plastic doll mask with a painted smile and rosy cheeks, the kind from a toy shop. Anyone wearing it can't be recognised by their face."
+     Target_en_us "A molded white plastic doll mask with a painted smile and rosy cheeks, the kind from a toy shop. Anyone wearing it can't be recognized by their face."
      Comment "Headgear item description (tools/assets/doll-mask)"
     }
     CustomStringTableItem "{9E4C27B1A0583DF6}" {
      Id "LF-DollMask_Name"
      Target_en_us "Smiling Doll Mask"
      Comment "Headgear item name (tools/assets/doll-mask)"
+    }
+    CustomStringTableItem "{59E6B892B42DD6DB}" {
+     Id "LF-DownedCall_Summary"
+     Target_en_us "Person down, bleeding out"
+     Comment "Medic call summary (board row, pager card) placed automatically when a player goes down (#5152)."
+    }
+    CustomStringTableItem "{7D2A91C4E5B3F609}" {
+     Id "LF-DownedHud_Ready"
+     Target_en_us "Bleeding out: %1. Hold X to give up, or wait for help."
+     Comment "HUD line of a downed player once give-up is open (#5155). %1 is the bleed-out time left (m:ss)."
+    }
+    CustomStringTableItem "{7D2A91C4E5B3F608}" {
+     Id "LF-DownedHud_Wait"
+     Target_en_us "Bleeding out: %1. You can give up in %2."
+     Comment "HUD line of a downed player before give-up opens (#5155). %1 is the bleed-out time left (m:ss), %2 the wait before give-up (m:ss)."
     }
     CustomStringTableItem "{B20154B0D085697C}" {
      Id "LF-Duty_AlreadyOn"
@@ -4225,6 +6650,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Clock out"
      Comment "Duty desk action: punch the card, go off duty, collect duty pay, get the civilian inventory back."
     }
+    CustomStringTableItem "{62E1A14A9FCEE005}" {
+     Id "LF-Duty_ClockedIn"
+     Target_en_us "You are now on duty. Your own clothes, cash and things wait in the duty locker until you clock out."
+     Comment "Toast at the duty desk on clock-in: the duty locker keeps the civilian inventory, cash included, and gives it back at clock-out"
+    }
+    CustomStringTableItem "{D7EB4DB6446F954F}" {
+     Id "LF-Duty_LockerCashReturned"
+     Target_en_us "Your {currency:sym}%1 cash is back from your duty locker."
+     Comment "Toast at clock-out when the civilian inventory handed back held cash (#5148); %1 is the amount. Shown apart from the duty pay toast."
+    }
     CustomStringTableItem "{AB08E8AF6A8954AD}" {
      Id "LF-Duty_NoAccount"
      Target_en_us "Register your character first."
@@ -4237,7 +6672,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{F8D832E3CE9C3E7A}" {
      Id "LF-Duty_NotOnRoster"
-     Target_en_us "Only officers on the {police} roster can clock in. Ask an admin to join the {police}."
+     Target_en_us "Only officers on the {police} roster can clock in. Use Apply at this desk to join the {police}."
      Comment "Duty desk refusal: the player is not whitelisted for police."
     }
     CustomStringTableItem "{342841806FB0631D}" {
@@ -4270,6 +6705,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Not while restrained"
      Comment "Greyed-out reason on an emote or on Sit while the body is cuffed or stunned (#982)."
     }
+    CustomStringTableItem "{43F735E577FB3E9D}" {
+     Id "LF-Escort_Action"
+     Target_en_us "Escort"
+     Comment "Officer action on a cuffed suspect: walk them along."
+    }
     CustomStringTableItem "{2AB2FE3B951F79E3}" {
      Id "LF-Escort_HeldByOther"
      Target_en_us "Another officer already has them."
@@ -4279,6 +6719,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-EventMap_Place"
      Target_en_us "Event"
      Comment "Map mark and area label: where a story event is running, shown to everyone until it ends. A pack may override the Id with a place or event name."
+    }
+    CustomStringTableItem "{F1A4B8E26C3D7095}" {
+     Id "LF-EventTimer_BreakEscape"
+     Target_en_us "Escape"
+     Comment "HUD event timer label: the prison break escape phase."
+    }
+    CustomStringTableItem "{5D90C3E7A1B2486F}" {
+     Id "LF-EventTimer_BreakExtraction"
+     Target_en_us "Extraction"
+     Comment "HUD event timer label: the prison break extraction phase."
+    }
+    CustomStringTableItem "{A6E3F1D9B8C52047}" {
+     Id "LF-EventTimer_BreakOutcome"
+     Target_en_us "Wrap-up"
+     Comment "HUD event timer label: the prison break outcome phase."
+    }
+    CustomStringTableItem "{8C2F6D0A4E1B9573}" {
+     Id "LF-EventTimer_BreakPrep"
+     Target_en_us "Prep"
+     Comment "HUD event timer label: the prison break prep phase."
+    }
+    CustomStringTableItem "{3B7E1A9C5D204F68}" {
+     Id "LF-EventTimer_Line"
+     Target_en_us "%1: %2"
+     Comment "HUD event timer line (#5325); %1 is the phase label, %2 is m:ss left."
+    }
+    CustomStringTableItem "{A83D4F1B6E20C795}" {
+     Id "LF-EventTimer_ReserveAlarm"
+     Target_en_us "Reserve alarm"
+     Comment "HUD event timer label: the reserve depot alarm is running (Feature/Crime/LF_ReserveAlarm.c)."
+    }
+    CustomStringTableItem "{7D3E91A4C26B58F1}" {
+     Id "LF-EvidenceConvoy_Title"
+     Target_en_us "Evidence transfer"
+     Comment "Title of the dispatch toast the on-duty police get when the evidence convoy leaves."
+    }
+    CustomStringTableItem "{3B6A0F58E1D47C92}" {
+     Id "LF-EvidenceConvoy_Underway"
+     Target_en_us "Evidence transfer under way."
+     Comment "Dispatch toast to on-duty police: the evidence convoy has left the station with the seized goods."
     }
     CustomStringTableItem "{4587AF3655D18A21}" {
      Id "LF-Evidence_Bag_Action"
@@ -4339,6 +6819,101 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Evidence_Title"
      Target_en_us "Evidence"
      Comment "Toast title for scene evidence."
+    }
+    CustomStringTableItem "{6D4D3AC06971B7AB}" {
+     Id "LF-ExportBoard_Label"
+     Target_en_us "%1 x %2 to %3"
+     Comment "Export board line, left: %1 count, %2 goods, %3 destination."
+    }
+    CustomStringTableItem "{549877E1A15E5C3B}" {
+     Id "LF-ExportBoard_Next"
+     Target_en_us "Reach Delivery level 10, then take one order here."
+     Comment "Sign catalog 'next' text of the export order board."
+    }
+    CustomStringTableItem "{4D2F0366855B9C5F}" {
+     Id "LF-ExportBoard_None"
+     Target_en_us "No export orders open"
+     Comment "Export board: the line printed when the book is empty."
+    }
+    CustomStringTableItem "{B8ED2D4329B98696}" {
+     Id "LF-ExportBoard_Take"
+     Target_en_us "Take the order: %1"
+     Comment "Action on the export order board. %1 = the line, e.g. '20 x iron bars to the steamer'."
+    }
+    CustomStringTableItem "{97ECFD4AF3EADE58}" {
+     Id "LF-ExportBoard_Taken"
+     Target_en_us "taken"
+     Comment "Export board: shown for a taken order when the reader does not know the hauler's name."
+    }
+    CustomStringTableItem "{4053BE6CB7189143}" {
+     Id "LF-ExportBoard_Title"
+     Target_en_us "Export orders"
+     Comment "Sign title of the dock export order board."
+    }
+    CustomStringTableItem "{F45CF14B1EA62E15}" {
+     Id "LF-ExportBoard_Value"
+     Target_en_us "{currency:sym}%1 by %2"
+     Comment "Export board line, right, an open order: %1 pay in dollars, %2 deadline (24 h clock)."
+    }
+    CustomStringTableItem "{E694C546DCD90482}" {
+     Id "LF-ExportBoard_ValueTaken"
+     Target_en_us "{currency:sym}%1 by %2 - %3"
+     Comment "Export board line, right, a taken order: %1 pay, %2 deadline, %3 the hauler's name if known else 'taken'."
+    }
+    CustomStringTableItem "{0CD0D32BF7C637E8}" {
+     Id "LF-ExportBoard_What"
+     Target_en_us "Orders from the steamer and the freighters: bring the goods to the crane before the deadline."
+     Comment "Sign catalog 'what' text of the export order board (the face prints the live orders)."
+    }
+    CustomStringTableItem "{E4BA35B4EE3B794F}" {
+     Id "LF-ExportCrane_HandIn"
+     Target_en_us "Hand in the export order"
+     Comment "Action row at the dock crane spot: hand in the goods of the export order you took."
+    }
+    CustomStringTableItem "{CE33AF47A541C472}" {
+     Id "LF-ExportCrane_Paid"
+     Target_en_us "Order handed in. The shipper paid you {currency:sym}%1."
+     Comment "Toast after a full export order hand-in at the crane. %1 = the cash paid."
+    }
+    CustomStringTableItem "{033372B427C8F462}" {
+     Id "LF-ExportOrder_RefuseGone"
+     Target_en_us "That order is no longer on the board."
+     Comment "Export order board: the order closed or was never open."
+    }
+    CustomStringTableItem "{8651760D8ABA0ABB}" {
+     Id "LF-ExportOrder_RefuseHoldsOne"
+     Target_en_us "You already have an export order. Hand it in first."
+     Comment "Export order board: one order per hauler."
+    }
+    CustomStringTableItem "{75449B377FCD4EF0}" {
+     Id "LF-ExportOrder_RefuseLevel"
+     Target_en_us "Export orders are for haulers at level 10 or higher. Keep hauling."
+     Comment "Export order board: a hauler under the level gate tries to take an order."
+    }
+    CustomStringTableItem "{827665D19E29D2A6}" {
+     Id "LF-ExportOrder_RefuseNoneHeld"
+     Target_en_us "You have no export order to hand in."
+     Comment "Export order crane: the player holds no order."
+    }
+    CustomStringTableItem "{333B1F31AD7A4561}" {
+     Id "LF-ExportOrder_RefuseShort"
+     Target_en_us "That is not the full order. Bring every unit, then hand it in."
+     Comment "Export order crane: fewer goods than the order asks for; nothing is taken."
+    }
+    CustomStringTableItem "{6A1F0C3D9B7E4285}" {
+     Id "LF-ExportOrder_RefuseShortCount"
+     Target_en_us "That is not the full order: %1 more unit(s) needed. Bring every unit, then hand it in."
+     Comment "Export order crane: fewer goods than the order asks for; nothing is taken. %1 = how many units are still missing."
+    }
+    CustomStringTableItem "{1BA87EB81FC07ECF}" {
+     Id "LF-ExportOrder_RefuseTaken"
+     Target_en_us "Another hauler already took that order."
+     Comment "Export order board: someone else holds the order."
+    }
+    CustomStringTableItem "{74ADDCEE01ADC72A}" {
+     Id "LF-ExportOrder_Taken"
+     Target_en_us "Order taken. Hand it in at the dock crane by %1."
+     Comment "Toast after taking an export order. %1 = the deadline (24 h clock)."
     }
     CustomStringTableItem "{E6E02AC329CA9010}" {
      Id "LF-Farm_CabbageSeeds"
@@ -4457,8 +7032,13 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{C5BD575D50A5AAF2}" {
      Id "LF-Fishing_NoBait"
-     Target_en_us "You need bait. Buy a tin at the chandler."
+     Target_en_us "You need bait. Buy a can at the chandler."
      Comment "Toast: a cast with no bait in the inventory (#2930)."
+    }
+    CustomStringTableItem "{7D3E91A0C54B2F68}" {
+     Id "LF-Fishing_NoLicence"
+     Target_en_us "You need a fishing license to cast. %1"
+     Comment "Toast: a cast when the fishing config names a licence the angler lacks (#3449); %1 says where to get it and the fee (#3150)."
     }
     CustomStringTableItem "{10A11C7FDC837A35}" {
      Id "LF-Fishing_NoRod"
@@ -4484,6 +7064,251 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Fishing_Title"
      Target_en_us "Fishing"
      Comment "Toast title for every fishing message (#2930)."
+    }
+    CustomStringTableItem "{59C64C607C00A49B}" {
+     Id "LF-FlightDesk_Action"
+     Target_en_us "Book pilot check ({currency:sym}750)"
+     Comment "Scroll action at the flight school desk (#5341). $750 is LF_FlightCheck.FEE (D7)."
+    }
+    CustomStringTableItem "{5768FAF249D4ED5F}" {
+     Id "LF-FlightDesk_AlreadyBooked"
+     Target_en_us "Your pilot check is already booked. Finish the written sheet."
+     Comment "Flight desk: a second visit while a check is open (#5341)."
+    }
+    CustomStringTableItem "{74DCFC5625449B25}" {
+     Id "LF-FlightDesk_AlreadyHeld"
+     Target_en_us "You already hold a pilot license."
+     Comment "Flight desk refusal: the player holds the pilot license (#5341)."
+    }
+    CustomStringTableItem "{B0E7C634F3072F2C}" {
+     Id "LF-FlightDesk_Booked"
+     Target_en_us "Booked. {currency:sym}750 paid, not refunded. Fill in the written sheet."
+     Comment "Flight desk: the check is booked and the written sheet opens (#5341)."
+    }
+    CustomStringTableItem "{354DDC179046F469}" {
+     Id "LF-FlightDesk_Failed"
+     Target_en_us "The desk could not book your check. Try again."
+     Comment "Flight desk: the booking failed on the server (#5341)."
+    }
+    CustomStringTableItem "{4C780E54A825D4E5}" {
+     Id "LF-FlightDesk_NoCash"
+     Target_en_us "Refused: the pilot check costs {currency:sym}750 in carried cash."
+     Comment "Flight desk refusal: not enough carried cash (#5341)."
+    }
+    CustomStringTableItem "{05B87FD2C5277D1F}" {
+     Id "LF-FlightDesk_NoRun"
+     Target_en_us "You have no pilot check booked. Book one at the desk."
+     Comment "Flight desk: a sheet or gate arrived with no booking (#5341)."
+    }
+    CustomStringTableItem "{0CE0D2574E183AD0}" {
+     Id "LF-FlightDesk_Seized"
+     Target_en_us "Refused: your pilot license is seized."
+     Comment "Flight desk refusal: the pilot license is banned (#5341)."
+    }
+    CustomStringTableItem "{D4577BBEB732A92D}" {
+     Id "LF-FlightDesk_SheetPassed"
+     Target_en_us "Written sheet passed. The check flight is open: fly the four gates in order."
+     Comment "Flight desk: every answer was right, the check flight starts (#5341)."
+    }
+    CustomStringTableItem "{1442ACA5DDD00E23}" {
+     Id "LF-FlightDesk_SheetWrong"
+     Target_en_us "Question %1 is wrong. The fee is not refunded. Book the check again."
+     Comment "Flight desk: the sheet failed; %1 = the question number, one based (#5341)."
+    }
+    CustomStringTableItem "{C94E2D7B2333EF9B}" {
+     Id "LF-FlightDesk_Title"
+     Target_en_us "Flight school"
+     Comment "Notification title for every flight school desk answer (#5341)."
+    }
+    CustomStringTableItem "{553CE62DDDDDAA60}" {
+     Id "LF-FlightDesk_Wanted"
+     Target_en_us "Refused: you're wanted by the {police}."
+     Comment "Flight desk refusal: the player's wanted level is above zero (#5341)."
+    }
+    CustomStringTableItem "{C4A0135DF3AEA971}" {
+     Id "LF-FlightSheet_Close"
+     Target_en_us "Close"
+     Comment "Written sheet close button (#5341)."
+    }
+    CustomStringTableItem "{7963A6B103DED5A1}" {
+     Id "LF-FlightSheet_Intro"
+     Target_en_us "Answer all five questions."
+     Comment "Written sheet: first line before the question loads (#5341)."
+    }
+    CustomStringTableItem "{2D1FF0B6F62DBF65}" {
+     Id "LF-FlightSheet_Progress"
+     Target_en_us "Question %1 of %2"
+     Comment "Written sheet progress line (#5341). %1 = this question, %2 = the count."
+    }
+    CustomStringTableItem "{71CF34004FE07EC4}" {
+     Id "LF-FlightSheet_Q1"
+     Target_en_us "What do you check before you lift off?"
+     Comment "Written sheet question 1 (#5341)."
+    }
+    CustomStringTableItem "{E57D7A923CB332DB}" {
+     Id "LF-FlightSheet_Q1_1"
+     Target_en_us "Where the nearest bar is"
+     Comment "Written sheet question 1, choice 1."
+    }
+    CustomStringTableItem "{68F6B155938589A8}" {
+     Id "LF-FlightSheet_Q1_2"
+     Target_en_us "Fuel, clear space around the rotors and the weather"
+     Comment "Written sheet question 1, choice 2 (right)."
+    }
+    CustomStringTableItem "{44EAAC1311D31976}" {
+     Id "LF-FlightSheet_Q1_3"
+     Target_en_us "The paint on the tail"
+     Comment "Written sheet question 1, choice 3."
+    }
+    CustomStringTableItem "{84540BA910184726}" {
+     Id "LF-FlightSheet_Q2"
+     Target_en_us "The engine fails over open ground. What do you do first?"
+     Comment "Written sheet question 2 (#5341)."
+    }
+    CustomStringTableItem "{72ABAFB1BC394EDB}" {
+     Id "LF-FlightSheet_Q2_1"
+     Target_en_us "Lower the collective and glide to a clear spot"
+     Comment "Written sheet question 2, choice 1 (right)."
+    }
+    CustomStringTableItem "{0FA6D3E74E7D1AED}" {
+     Id "LF-FlightSheet_Q2_2"
+     Target_en_us "Pull the collective up hard"
+     Comment "Written sheet question 2, choice 2."
+    }
+    CustomStringTableItem "{864F44AC28F1560F}" {
+     Id "LF-FlightSheet_Q2_3"
+     Target_en_us "Switch off the radio"
+     Comment "Written sheet question 2, choice 3."
+    }
+    CustomStringTableItem "{EE0494CBBBCB20CC}" {
+     Id "LF-FlightSheet_Q3"
+     Target_en_us "Where may you set a helicopter down?"
+     Comment "Written sheet question 3 (#5341)."
+    }
+    CustomStringTableItem "{2B6CC3DA5398EB05}" {
+     Id "LF-FlightSheet_Q3_1"
+     Target_en_us "On a road with traffic on it"
+     Comment "Written sheet question 3, choice 1."
+    }
+    CustomStringTableItem "{EA161CF3B5F004F5}" {
+     Id "LF-FlightSheet_Q3_2"
+     Target_en_us "On any rooftop you like"
+     Comment "Written sheet question 3, choice 2."
+    }
+    CustomStringTableItem "{2EFA58EFC4529D3C}" {
+     Id "LF-FlightSheet_Q3_3"
+     Target_en_us "On a clear, open pad away from people and wires"
+     Comment "Written sheet question 3, choice 3 (right)."
+    }
+    CustomStringTableItem "{DD82B5E77DFCDB9C}" {
+     Id "LF-FlightSheet_Q4"
+     Target_en_us "You fail the check. What happens to the {currency:sym}750 fee?"
+     Comment "Written sheet question 4 (#5341)."
+    }
+    CustomStringTableItem "{629C24670571654C}" {
+     Id "LF-FlightSheet_Q4_1"
+     Target_en_us "It is refunded at the desk"
+     Comment "Written sheet question 4, choice 1."
+    }
+    CustomStringTableItem "{BE791D27082FD7FE}" {
+     Id "LF-FlightSheet_Q4_2"
+     Target_en_us "It is not refunded; you pay again to book"
+     Comment "Written sheet question 4, choice 2 (right)."
+    }
+    CustomStringTableItem "{6F6A894504815CE3}" {
+     Id "LF-FlightSheet_Q4_3"
+     Target_en_us "It is doubled next time"
+     Comment "Written sheet question 4, choice 3."
+    }
+    CustomStringTableItem "{4A4242A0130B03CB}" {
+     Id "LF-FlightSheet_Q5"
+     Target_en_us "In what order do you fly the check?"
+     Comment "Written sheet question 5 (#5341)."
+    }
+    CustomStringTableItem "{8AEA77625135186F}" {
+     Id "LF-FlightSheet_Q5_1"
+     Target_en_us "Lift off, hover at the first marker, cross the second, land on the pad"
+     Comment "Written sheet question 5, choice 1 (right)."
+    }
+    CustomStringTableItem "{B5A1192FC8C5EA15}" {
+     Id "LF-FlightSheet_Q5_2"
+     Target_en_us "Land on the pad first, then lift off and hover"
+     Comment "Written sheet question 5, choice 2."
+    }
+    CustomStringTableItem "{E0277417FD12659D}" {
+     Id "LF-FlightSheet_Q5_3"
+     Target_en_us "Cross the second marker before you lift off"
+     Comment "Written sheet question 5, choice 3."
+    }
+    CustomStringTableItem "{655E153E73594905}" {
+     Id "LF-FlightSheet_Title"
+     Target_en_us "Pilot license: written sheet"
+     Comment "Written sheet heading (#5341)."
+    }
+    CustomStringTableItem "{2367D8CA65C83F4C}" {
+     Id "LF-FlightTrainer_Action"
+     Target_en_us "Take the trainer out"
+     Comment "Flight desk scroll row: put the school helicopter on the hangar pad for the check flight (#5295)."
+    }
+    CustomStringTableItem "{6C6D40EA34239F34}" {
+     Id "LF-FlightTrainer_AlreadyOut"
+     Target_en_us "Your trainer is already out on the hangar pad."
+     Comment "Flight desk refusal: the student has a trainer out (#5295)."
+    }
+    CustomStringTableItem "{B6983EF6676012D2}" {
+     Id "LF-FlightTrainer_EndAway"
+     Target_en_us "You flew the trainer off the course. The check flight failed."
+     Comment "The trainer flew too far from the airfield; the check fails (#5295)."
+    }
+    CustomStringTableItem "{5F9CC8A5C20E71F7}" {
+     Id "LF-FlightTrainer_EndFailed"
+     Target_en_us "Check flight failed at gate %1. The trainer goes back to the school."
+     Comment "The check flight failed; %1 = the gate number that was due (#5295)."
+    }
+    CustomStringTableItem "{A5E97429D16868DB}" {
+     Id "LF-FlightTrainer_EndGone"
+     Target_en_us "The trainer went back to the school. Take it out again at the desk."
+     Comment "The student disconnected or died; the trainer is taken back, the check stays open (#5295)."
+    }
+    CustomStringTableItem "{BC704B2362741515}" {
+     Id "LF-FlightTrainer_EndLeft"
+     Target_en_us "You left the trainer for %1 minutes. It went back; take it out again at the desk."
+     Comment "The trainer stood empty too long; the check stays open. %1 = minutes (#5295)."
+    }
+    CustomStringTableItem "{60415B982F2476C7}" {
+     Id "LF-FlightTrainer_EndPassed"
+     Target_en_us "Check flight passed. The trainer goes back to the school."
+     Comment "The check flight passed; the trainer is taken back (#5295)."
+    }
+    CustomStringTableItem "{976323880DD71A68}" {
+     Id "LF-FlightTrainer_EndTimeout"
+     Target_en_us "The check flight ran past %1 minutes and failed. The trainer goes back to the school."
+     Comment "The trainer was out longer than the lend allows; the check fails. %1 = minutes (#5295)."
+    }
+    CustomStringTableItem "{66BF8FA8EEEFC996}" {
+     Id "LF-FlightTrainer_EndWrecked"
+     Target_en_us "The trainer was wrecked. The check flight failed."
+     Comment "The trainer was destroyed; the check fails (#5295)."
+    }
+    CustomStringTableItem "{3AC3ED3879C88BDA}" {
+     Id "LF-FlightTrainer_NoFlight"
+     Target_en_us "Book the pilot check and pass the written sheet first."
+     Comment "Flight desk refusal: no check flight is open (#5295)."
+    }
+    CustomStringTableItem "{4E3EB3C6E5B88826}" {
+     Id "LF-FlightTrainer_Out"
+     Target_en_us "The trainer is on the hangar pad. Only you can fly it. Fly the four gates in order."
+     Comment "Flight desk: the school trainer is out for this student (#5295)."
+    }
+    CustomStringTableItem "{B9195850690C7E07}" {
+     Id "LF-FlightTrainer_PadBusy"
+     Target_en_us "The hangar pad is taken. Wait for it to clear."
+     Comment "Flight desk refusal: something stands on the hangar pad (#5295)."
+    }
+    CustomStringTableItem "{633FFA39A1FC71DB}" {
+     Id "LF-FlightTrainer_Unavailable"
+     Target_en_us "No trainer can fly from here right now."
+     Comment "Flight desk refusal: no hangar, no hangar helicopter, or it did not spawn (#5295)."
     }
     CustomStringTableItem "{FA4E9EE301A756F1}" {
      Id "LF-Fruit_Apples"
@@ -4512,6 +7337,91 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-FuelClerk_Talk"
      Target_en_us "Talk to the attendant"
      Comment "Action on the fuel station attendant: opens the conversation."
+    }
+    CustomStringTableItem "{3330B0000000F004}" {
+     Id "LF-FuelHaul_Delivered"
+     Target_en_us "Delivered: %1."
+     Comment "Toast after a pump-in. %1 = litres that arrived and the cash paid, for example 300 L, $300."
+    }
+    CustomStringTableItem "{3330B0000000F001}" {
+     Id "LF-FuelHaul_Load"
+     Target_en_us "Load the tanker"
+     Comment "Action at the fuel depot: buys a tanker load at the wholesale price into the tanker parked beside it."
+    }
+    CustomStringTableItem "{3330B0000000F003}" {
+     Id "LF-FuelHaul_Loaded"
+     Target_en_us "Tanker loaded: %1."
+     Comment "Toast after a depot load. %1 = litres and the cash charged, for example 500 L, $300."
+    }
+    CustomStringTableItem "{3330B0000000F005}" {
+     Id "LF-FuelHaul_NoTanker"
+     Target_en_us "Park the tanker next to the point."
+     Comment "Toast: no vehicle with a cargo tank is within reach of the depot or the pump."
+    }
+    CustomStringTableItem "{3330B0000000F009}" {
+     Id "LF-FuelHaul_NotBought"
+     Target_en_us "That fuel was not bought at the depot."
+     Comment "Toast: the tanker holds fuel, but none of it is a load bought at the depot, so the station takes nothing and pays nothing."
+    }
+    CustomStringTableItem "{3330B0000000F002}" {
+     Id "LF-FuelHaul_PumpIn"
+     Target_en_us "Pump into the station tanks"
+     Comment "Action at a fuel pump: moves the tanker's load into the station stock and pays for the litres that arrived."
+    }
+    CustomStringTableItem "{3330B0000000F008}" {
+     Id "LF-FuelHaul_StationFull"
+     Target_en_us "The station tanks are full."
+     Comment "Toast: the station has no room, so nothing was pumped and nothing is paid."
+    }
+    CustomStringTableItem "{3330B0000000F007}" {
+     Id "LF-FuelHaul_TankerEmpty"
+     Target_en_us "The tanker is empty."
+     Comment "Toast: the tanker holds no fuel to pump into the station."
+    }
+    CustomStringTableItem "{3330B0000000F006}" {
+     Id "LF-FuelHaul_TankerFull"
+     Target_en_us "The tanker is already full."
+     Comment "Toast: the tanker has no room for a litre at the depot."
+    }
+    CustomStringTableItem "{3328B0000000F001}" {
+     Id "LF-Fuel_Buy"
+     Target_en_us "Fill the tank"
+     Comment "Action on a fuel pump that sells from stock: fills the nearest vehicle and charges cash."
+    }
+    CustomStringTableItem "{3328B0000000F004}" {
+     Id "LF-Fuel_Dry"
+     Target_en_us "The tanks are dry. The depot truck is due."
+     Comment "Toast: the station has no fuel to sell until a delivery arrives."
+    }
+    CustomStringTableItem "{3328B0000000F008}" {
+     Id "LF-Fuel_Failed"
+     Target_en_us "The pump jams. Try again."
+     Comment "Toast: the sale could not be completed (a logged fault)."
+    }
+    CustomStringTableItem "{3328B0000000F003}" {
+     Id "LF-Fuel_Filled"
+     Target_en_us "Tank filled: %1."
+     Comment "Toast after a fill. %1 = litres and the cash charged, for example 30 L, $60."
+    }
+    CustomStringTableItem "{3328B0000000F005}" {
+     Id "LF-Fuel_NoMoney"
+     Target_en_us "You do not have the cash for a liter."
+     Comment "Toast: the buyer cannot pay for one litre."
+    }
+    CustomStringTableItem "{3328B0000000F007}" {
+     Id "LF-Fuel_NoVehicle"
+     Target_en_us "Park a vehicle next to the pump."
+     Comment "Toast: no vehicle is within reach of the pump."
+    }
+    CustomStringTableItem "{3328B0000000F006}" {
+     Id "LF-Fuel_TankFull"
+     Target_en_us "This tank is already full."
+     Comment "Toast: the vehicle at the pump has no room for fuel."
+    }
+    CustomStringTableItem "{3328B0000000F002}" {
+     Id "LF-Fuel_Title"
+     Target_en_us "Fuel station"
+     Comment "Toast title for a pump sale or refusal."
     }
     CustomStringTableItem "{251C7BC1C7871641}" {
      Id "LF-FurnitureStorage_Open"
@@ -4618,6 +7528,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Sofa"
      Comment "Inventory name of the carried sofa a player places in their own house."
     }
+    CustomStringTableItem "{D3D2D71766E3DB37}" {
+     Id "LF-Furniture_Stool_Name"
+     Target_en_us "Stool"
+     Comment "Inventory name of the carried stool a player places in their own house."
+    }
     CustomStringTableItem "{82829910DC892680}" {
      Id "LF-Furniture_Stove_Name"
      Target_en_us "Stove"
@@ -4642,6 +7557,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Furniture_Workbench_Name"
      Target_en_us "Workbench"
      Comment "Inventory name of the carried workbench a player places in their own house."
+    }
+    CustomStringTableItem "{A169C7AC3174CE3D}" {
+     Id "LF-GangRadioTurf_Lost"
+     Target_en_us "We lost our pole to a rival crew."
+     Comment "Gang radio line to the old holder when a rival raised its turf pole. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{39074DC0CEA9BC8B}" {
+     Id "LF-GangRadioTurf_Raised"
+     Target_en_us "Pole raised. The village is ours."
+     Comment "Gang radio line to the gang that raised a turf pole. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{E2C626C8F60999C4}" {
+     Id "LF-GangRadioTurf_Raising"
+     Target_en_us "A rival crew is raising our pole. We have %1 minutes to answer."
+     Comment "Gang radio line to the holder when a rival starts raising at its turf pole. %1 = minutes. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{2CEE0ECA1C3967FD}" {
+     Id "LF-GangRadioTurf_Tax"
+     Target_en_us "Street tax: {currency:sym}%1 in the fund today."
+     Comment "Gang radio line to the holder when the day's street tax lands in its fund. %1 = dollars. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{7B1D0C44A95E3F28}" {
+     Id "LF-GangRadioTurf_Title"
+     Target_en_us "Gang radio"
+     Comment "Toast title of the gang radio turf lines. (Feature/Comms/LF_GangRadioTurf.c)"
+    }
+    CustomStringTableItem "{D4DD0BA4533222B8}" {
+     Id "LF-GangRadio_NotMember"
+     Target_en_us "Gang members only"
+     Comment "Reason the gang radio cannot be tuned: the carrier is in no gang (#4221)."
+    }
+    CustomStringTableItem "{7C98C20B33E1A120}" {
+     Id "LF-GangRadio_Tune"
+     Target_en_us "Tune to gang channel"
+     Comment "Action on a carried gang radio: puts it on the gang band (#4221)."
+    }
+    CustomStringTableItem "{BFD6A10F41ADB81F}" {
+     Id "LF-Garage_Aircraft"
+     Target_en_us "Garages do not keep helicopters. Fly it back to the hangar pad."
+     Comment "Town garage store refused: the vehicle is a hangar helicopter (#5384)."
     }
     CustomStringTableItem "{3CEA2232FA244C93}" {
      Id "LF-Garage_Blue"
@@ -4773,6 +7728,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "%1 is waiting on the pad in front of the garage."
      Comment "Retrieve succeeded. %1 is the plate"
     }
+    CustomStringTableItem "{7D2E5B91A4C86F13}" {
+     Id "LF-Garage_RetrievedBay"
+     Target_en_us "The pad was taken. %1 is waiting on the next free bay of the car lot beside the garage."
+     Comment "Retrieve succeeded on a car lot bay because the garage pad held another car (0.4.0 rounds #5255/#5258). %1 is the plate"
+    }
     CustomStringTableItem "{51F194E2FE80AEC0}" {
      Id "LF-Garage_SlotBought"
      Target_en_us "Slot bought. Your garage now holds %1 vehicles."
@@ -4833,6 +7793,91 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Bring the vehicle to the garage first"
      Comment "Garage store refused because the owned vehicle is not parked at the garage the player is using"
     }
+    CustomStringTableItem "{F91197344A75BE03}" {
+     Id "LF-Garbage_EmptyBin"
+     Target_en_us "Empty trash can"
+     Comment "Action on a street bin during a garbage round."
+    }
+    CustomStringTableItem "{D036ADB55B9871A1}" {
+     Id "LF-Garbage_EmptyBinDesc"
+     Target_en_us "Bag the trash onto the truck."
+     Comment "Description of the empty-bin action."
+    }
+    CustomStringTableItem "{A9C0133F738C8E8F}" {
+     Id "LF-Garbage_NoBins"
+     Target_en_us "There are no bins to collect today."
+     Comment "Toast: the world has no bin to build a route from."
+    }
+    CustomStringTableItem "{0CF2638908349C68}" {
+     Id "LF-Garbage_NoRound"
+     Target_en_us "You are not on a garbage round. Take one at the depot."
+     Comment "Toast: a bin or dump action with no round open."
+    }
+    CustomStringTableItem "{2F0D378D85A3F2CB}" {
+     Id "LF-Garbage_NoTruck"
+     Target_en_us "The company truck is not available."
+     Comment "Toast: the truck did not spawn."
+    }
+    CustomStringTableItem "{D7C496F1D48B0E59}" {
+     Id "LF-Garbage_NotEnough"
+     Target_en_us "There are still bins to empty before you can tip."
+     Comment "Toast: tip asked before every bin is done."
+    }
+    CustomStringTableItem "{A93E6E6C5E0A44F8}" {
+     Id "LF-Garbage_NotOnRoute"
+     Target_en_us "That trash can is not on your route."
+     Comment "Toast: a bin that is not one of the round bins."
+    }
+    CustomStringTableItem "{E1CB7F2381C5C2E1}" {
+     Id "LF-Garbage_OutOfOrder"
+     Target_en_us "Not that one yet: empty the bins in order."
+     Comment "Toast: a route bin emptied out of order."
+    }
+    CustomStringTableItem "{27AEAA0E0829E94D}" {
+     Id "LF-Garbage_Paid"
+     Target_en_us "Round done. You were paid {currency:sym}%1."
+     Comment "Toast: the garbage round paid. %1 = the cash."
+    }
+    CustomStringTableItem "{22366B508087A675}" {
+     Id "LF-Garbage_Start"
+     Target_en_us "Take the garbage round"
+     Comment "Action at the depot desk: start the round and take the company truck."
+    }
+    CustomStringTableItem "{AF715C965D4C2353}" {
+     Id "LF-Garbage_StartDesc"
+     Target_en_us "Empty the bins on your route, then tip at the dump."
+     Comment "Description of the depot action."
+    }
+    CustomStringTableItem "{00D9E7AED62B6134}" {
+     Id "LF-Garbage_Started"
+     Target_en_us "The truck is outside. Empty the bins nearest the depot in order, then tip the load at the dump."
+     Comment "Toast: the round began."
+    }
+    CustomStringTableItem "{CC20960FA42008DF}" {
+     Id "LF-Garbage_Tip"
+     Target_en_us "Tip the load"
+     Comment "Action at the dump: end the round and get paid."
+    }
+    CustomStringTableItem "{D3D5F43917D0BCAB}" {
+     Id "LF-Garbage_TipDesc"
+     Target_en_us "Tip the trash and collect your pay."
+     Comment "Description of the tip action."
+    }
+    CustomStringTableItem "{1240A91D844B207D}" {
+     Id "LF-Garbage_Title"
+     Target_en_us "Garbage round"
+     Comment "Toast title for every garbage-round message."
+    }
+    CustomStringTableItem "{4B7E1A90C3D5F268}" {
+     Id "LF-Garbage_TooFast"
+     Target_en_us "You are done too quickly. Take a breather, then tip the load."
+     Comment "Toast: tip asked before the round's minimum time has passed."
+    }
+    CustomStringTableItem "{4D1D1033459A6CDB}" {
+     Id "LF-Garbage_TruckFar"
+     Target_en_us "Bring the truck to the dump first."
+     Comment "Toast: tip asked with the truck away from the dump."
+    }
     CustomStringTableItem "{DDFD7A1F8207F359}" {
      Id "LF-Gather_Action"
      Target_en_us "Gather %1"
@@ -4892,6 +7937,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Gather_Wait"
      Target_en_us "Wait %1 seconds"
      Comment "Gather refused: the resource is restocking. %1 = seconds"
+    }
+    CustomStringTableItem "{D83A61F4B05C92E7}" {
+     Id "LF-Gossip_Overheard"
+     Target_en_us "You overhear the gossips. A new place is marked on your map."
+     Comment "Toast: a rumor overheard on the gossip bench; its place is now heard of (#4462)."
+    }
+    CustomStringTableItem "{7C1E0B5A92D4F3A6}" {
+     Id "LF-Gossip_Title"
+     Target_en_us "Overheard"
+     Comment "Toast title when a player sitting on the gossip bench overhears a rumor (#4462)."
     }
     CustomStringTableItem "{73D0C4773B5E967E}" {
      Id "LF-Grace_Refused"
@@ -4963,6 +8018,26 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "HANDBOOK"
      Comment "Printed heading of the handbook screen (#1773)."
     }
+    CustomStringTableItem "{7B4E0C91A2D63F71}" {
+     Id "LF-HandsUp_Hint"
+     Target_en_us "Press F7 to raise your hands. Ignore this and nothing changes."
+     Comment "HUD prompt: the key hint (default key F7)."
+    }
+    CustomStringTableItem "{7B4E0C91A2D63F72}" {
+     Id "LF-HandsUp_Keybind"
+     Target_en_us "Hands up (answer the prompt, or lower them)"
+     Comment "Keybind menu entry for the hands-up action."
+    }
+    CustomStringTableItem "{339D1913E2EBFE37}" {
+     Id "LF-HandsUp_NotGivenUp"
+     Target_en_us "They haven't given up."
+     Comment "Search or robbery of a player refused: the target has neither hands up nor cuffs on (#3399)."
+    }
+    CustomStringTableItem "{7B4E0C91A2D63F70}" {
+     Id "LF-HandsUp_Title"
+     Target_en_us "Put your hands up?"
+     Comment "HUD prompt to a player held up or aimed at: the title."
+    }
     CustomStringTableItem "{57403D2F7D7CFD8A}" {
      Id "LF-Handset_CallMedic"
      Target_en_us "Radio for a doctor"
@@ -4970,8 +8045,8 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{544D193A3E8A461A}" {
      Id "LF-Handset_CallPolice"
-     Target_en_us "Radio the {police}"
-     Comment "Radio set action: call the police."
+     Target_en_us "Radio for an officer"
+     Comment "Radio set action: call the police. The engine renders a prefab action name itself, so the text holds no term placeholder (validate-term-sinks)."
     }
     CustomStringTableItem "{0350E5CBCEDFF757}" {
      Id "LF-Handset_CallTaxi"
@@ -5003,15 +8078,375 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Radio set"
      Comment "Toast title for calls placed on a carried radio set."
     }
+    CustomStringTableItem "{1B5C472200846F73}" {
+     Id "LF-Hangar_Bought"
+     Target_en_us "Your helicopter is in the hangar. Take it out at the pad when you are ready to fly."
+     Comment "Hangar buy done."
+    }
+    CustomStringTableItem "{1495499239FF69A1}" {
+     Id "LF-Hangar_Busy"
+     Target_en_us "Your purchase is already going through."
+     Comment "Hangar buy refused: a second press of the same purchase."
+    }
+    CustomStringTableItem "{8A210554F81E121A}" {
+     Id "LF-Hangar_NeedsPilot"
+     Target_en_us "You need a pilot license to buy a helicopter. Take the check at the flight school."
+     Comment "Hangar buy refused: no pilot license."
+    }
+    CustomStringTableItem "{E39453AE08F893AD}" {
+     Id "LF-Hangar_NoneOnPad"
+     Target_en_us "Your helicopter is not on the pad."
+     Comment "Hangar put away refused: no helicopter of theirs by the pad."
+    }
+    CustomStringTableItem "{626CAC4127431637}" {
+     Id "LF-Hangar_NotSold"
+     Target_en_us "This hangar sells no helicopter."
+     Comment "Hangar buy refused: no catalogue row."
+    }
+    CustomStringTableItem "{C62A56D567CED7A5}" {
+     Id "LF-Hangar_NothingStored"
+     Target_en_us "You have no helicopter in this hangar."
+     Comment "Hangar take out refused: nothing stored here."
+    }
+    CustomStringTableItem "{EE50C4818F07306A}" {
+     Id "LF-Hangar_PadBusy"
+     Target_en_us "The pad is not clear."
+     Comment "Hangar take out or buy refused: something stands on the pad."
+    }
+    CustomStringTableItem "{AECF4FD3EC120744}" {
+     Id "LF-Hangar_PutAway"
+     Target_en_us "Your helicopter is in the hangar."
+     Comment "Hangar put away done."
+    }
+    CustomStringTableItem "{5A64B918784D9241}" {
+     Id "LF-Hangar_RowBuy"
+     Target_en_us "Buy: %1 (%2)"
+     Comment "Hangar action row: the helicopter name and price."
+    }
+    CustomStringTableItem "{665A4EFB0722CB1E}" {
+     Id "LF-Hangar_RowBuyNone"
+     Target_en_us "This hangar sells no helicopter"
+     Comment "Hangar action row when no catalogue row names the hangar."
+    }
+    CustomStringTableItem "{1C1D09CEB7CEB31E}" {
+     Id "LF-Hangar_RowPutAway"
+     Target_en_us "Put away the helicopter"
+     Comment "Hangar action row: store the helicopter standing on the pad."
+    }
+    CustomStringTableItem "{0CAAEB57E9C18507}" {
+     Id "LF-Hangar_RowTakeOut"
+     Target_en_us "Take out the helicopter"
+     Comment "Hangar action row: put the stored helicopter on the pad."
+    }
+    CustomStringTableItem "{D11E7570D5CA4A09}" {
+     Id "LF-Hangar_StoreRefused"
+     Target_en_us "Someone is still aboard. The helicopter stays on the pad."
+     Comment "Hangar put away refused: an occupant."
+    }
+    CustomStringTableItem "{A0E096A4B4CEF2D8}" {
+     Id "LF-Hangar_Title"
+     Target_en_us "Hangar"
+     Comment "Toast title at the hangar."
+    }
+    CustomStringTableItem "{1076DD04992BB1FB}" {
+     Id "LF-Hangar_TookOut"
+     Target_en_us "Your helicopter is on the pad."
+     Comment "Hangar take out done."
+    }
+    CustomStringTableItem "{3656A1B2C3D4000B}" {
+     Id "LF-Harvest_BoardAlreadyPosted"
+     Target_en_us "This field already has its contract"
+     Comment "Toast (#3656): one contract per field."
+    }
+    CustomStringTableItem "{3656A1B2C3D4000E}" {
+     Id "LF-Harvest_BoardKitFailed"
+     Target_en_us "The rental kit did not come out. Your deposit is back"
+     Comment "Toast (#3656): the vehicle did not spawn."
+    }
+    CustomStringTableItem "{3656A1B2C3D40008}" {
+     Id "LF-Harvest_BoardNoField"
+     Target_en_us "No wheat field belongs to this board"
+     Comment "Toast (#3656): no field near the board."
+    }
+    CustomStringTableItem "{3656A1B2C3D4000D}" {
+     Id "LF-Harvest_BoardNoKit"
+     Target_en_us "You have no rental kit to return"
+     Comment "Toast (#3656): no rental kit out."
+    }
+    CustomStringTableItem "{3656A1B2C3D40009}" {
+     Id "LF-Harvest_BoardNotPosted"
+     Target_en_us "Post the contract first"
+     Comment "Toast (#3656): take or return with no contract on the field."
+    }
+    CustomStringTableItem "{3656A1B2C3D4000A}" {
+     Id "LF-Harvest_BoardNotRipe"
+     Target_en_us "This field is already cut"
+     Comment "Toast (#3656): nothing left to harvest."
+    }
+    CustomStringTableItem "{3656A1B2C3D4000C}" {
+     Id "LF-Harvest_BoardNotTaker"
+     Target_en_us "Only whoever took the contract can return the kit"
+     Comment "Toast (#3656): a stranger tried to return the kit."
+    }
+    CustomStringTableItem "{3656A1B2C3D40001}" {
+     Id "LF-Harvest_BoardPost"
+     Target_en_us "Post contract"
+     Comment "Prompt (#3656): the farm board posts the field's contract."
+    }
+    CustomStringTableItem "{3656A1B2C3D40005}" {
+     Id "LF-Harvest_BoardPosted"
+     Target_en_us "Contract posted for this field"
+     Comment "Toast (#3656): the field now has its contract."
+    }
+    CustomStringTableItem "{3656A1B2C3D40004}" {
+     Id "LF-Harvest_BoardReturn"
+     Target_en_us "Return kit"
+     Comment "Prompt (#3656): bring the rental kit back for the deposit."
+    }
+    CustomStringTableItem "{3656A1B2C3D40002}" {
+     Id "LF-Harvest_BoardTakeOwn"
+     Target_en_us "Take with own reaper"
+     Comment "Prompt (#3656): take the contract with the reaper from the owned list."
+    }
+    CustomStringTableItem "{3656A1B2C3D40003}" {
+     Id "LF-Harvest_BoardTakeRental"
+     Target_en_us "Take with rental kit"
+     Comment "Prompt (#3656): take the contract with a rented tractor and reaper."
+    }
+    CustomStringTableItem "{3656A1B2C3D40006}" {
+     Id "LF-Harvest_BoardTakenOwn"
+     Target_en_us "Contract taken. Hitch your reaper at the rack and cut the field"
+     Comment "Toast (#3656): the own-reaper route started."
+    }
+    CustomStringTableItem "{3656A1B2C3D40007}" {
+     Id "LF-Harvest_BoardTakenRental"
+     Target_en_us "Contract taken. The rental kit stands by the board"
+     Comment "Toast (#3656): the rental kit spawned."
+    }
+    CustomStringTableItem "{3297A1B2C3D40008}" {
+     Id "LF-Harvest_ContractKitFar"
+     Target_en_us "Bring the kit back to the board first"
+     Comment "Toast (#3297): the rental kit is not at the board."
+    }
+    CustomStringTableItem "{3297A1B2C3D40004}" {
+     Id "LF-Harvest_ContractLapsed"
+     Target_en_us "The contract lapsed. The kit is taken away and the deposit is kept"
+     Comment "Toast (#3297): the timeout passed with the kit still out."
+    }
+    CustomStringTableItem "{3297A1B2C3D40007}" {
+     Id "LF-Harvest_ContractNoCash"
+     Target_en_us "The kit deposit is {currency:sym}300. You do not have it"
+     Comment "Toast (#3297): the rental deposit could not be paid."
+    }
+    CustomStringTableItem "{3297A1B2C3D40006}" {
+     Id "LF-Harvest_ContractNoReaper"
+     Target_en_us "You own no reaper. Rent a kit or buy one at the farm supply"
+     Comment "Toast (#3297): the own-reaper route without a reaper."
+    }
+    CustomStringTableItem "{3297A1B2C3D40002}" {
+     Id "LF-Harvest_ContractPaid"
+     Target_en_us "Contract done: {currency:sym}%1 bonus and farming experience"
+     Comment "Toast (#3297): the field is cut to the line. %1 = the bonus paid."
+    }
+    CustomStringTableItem "{3297A1B2C3D40003}" {
+     Id "LF-Harvest_ContractRefund"
+     Target_en_us "Kit returned, {currency:sym}%1 deposit back"
+     Comment "Toast (#3297): the rental kit is back at the board. %1 = the deposit refunded."
+    }
+    CustomStringTableItem "{3297A1B2C3D40005}" {
+     Id "LF-Harvest_ContractTaken"
+     Target_en_us "Someone already holds this contract"
+     Comment "Toast (#3297): one taker per field."
+    }
+    CustomStringTableItem "{3297A1B2C3D40001}" {
+     Id "LF-Harvest_ContractTitle"
+     Target_en_us "Harvest contract"
+     Comment "Toast title (#3297)."
+    }
     CustomStringTableItem "{1C50A1F8B0E1940A}" {
      Id "LF-Harvest_HopperFull"
      Target_en_us "Hopper full, unload at the granary"
      Comment "Hint when the reaper's hopper is at its cap and cutting stops (#3285)."
     }
+    CustomStringTableItem "{BF338F251412CB57}" {
+     Id "LF-Harvest_RackAlreadyOut"
+     Target_en_us "Your reaper is already out"
+     Comment "Toast (#3295): take-out while the player's reaper is hitched somewhere."
+    }
+    CustomStringTableItem "{B22321ACD509B257}" {
+     Id "LF-Harvest_RackDumped"
+     Target_en_us "Reaper put back. The hopper was dumped: %1 kg of grain lost"
+     Comment "Warning toast (#3295): put back with grain in the hopper. %1 = kilograms dumped."
+    }
+    CustomStringTableItem "{3355FF558340E68F}" {
+     Id "LF-Harvest_RackFailed"
+     Target_en_us "The reaper would not hitch"
+     Comment "Toast (#3295): the hitch failed; the server log says why."
+    }
+    CustomStringTableItem "{DB422FE9426E93B2}" {
+     Id "LF-Harvest_RackNoVehicle"
+     Target_en_us "Park a UAZ469 or a Z7211 beside the rack first"
+     Comment "Toast (#3295): no free hitch-list vehicle within reach of the rack."
+    }
+    CustomStringTableItem "{76DD952E4AE4819E}" {
+     Id "LF-Harvest_RackNotOut"
+     Target_en_us "You have no reaper out"
+     Comment "Toast (#3295): put-back with nothing out."
+    }
+    CustomStringTableItem "{008EA7B9C6EDB74C}" {
+     Id "LF-Harvest_RackNotOwned"
+     Target_en_us "You do not own a reaper. The farm supply counter sells one"
+     Comment "Toast (#3295): take-out by a player with no reaper."
+    }
+    CustomStringTableItem "{DBBAC35BF4F45EDA}" {
+     Id "LF-Harvest_RackPutBack"
+     Target_en_us "Put back reaper"
+     Comment "Implement rack prompt (#3295): unhitch your reaper and return it to the rack. Also the toast title."
+    }
+    CustomStringTableItem "{8139653E1150737F}" {
+     Id "LF-Harvest_RackPutBackDone"
+     Target_en_us "Your reaper is back on the rack"
+     Comment "Toast (#3295): put back with an empty hopper."
+    }
+    CustomStringTableItem "{5693A725630DADEF}" {
+     Id "LF-Harvest_RackTakeOut"
+     Target_en_us "Take out reaper"
+     Comment "Implement rack prompt (#3295): hitch your reaper to a vehicle beside the rack. Also the toast title."
+    }
+    CustomStringTableItem "{DF31D8D79C5EF941}" {
+     Id "LF-Harvest_RackTakenOut"
+     Target_en_us "Your reaper is hitched on"
+     Comment "Toast (#3295): the reaper is now behind the vehicle."
+    }
+    CustomStringTableItem "{CED0297A3041F904}" {
+     Id "LF-Harvest_RackVehicleFar"
+     Target_en_us "Bring the vehicle that tows your reaper to the rack"
+     Comment "Toast (#3295): put-back with the towing vehicle out of reach."
+    }
     CustomStringTableItem "{3E7A1E93CB13CBFC}" {
      Id "LF-Harvest_TooFast"
      Target_en_us "Too fast to cut, slow down"
      Comment "Hint when the hitched reaper is driven above its cutting speed (#3285)."
+    }
+    CustomStringTableItem "{75ADFCA12F6308D2}" {
+     Id "LF-Harvest_UnloadBag"
+     Target_en_us "Bag grain"
+     Comment "Weighbridge prompt (#3294): fill grain sacks into the vehicle from the hopper. Also the toast title."
+    }
+    CustomStringTableItem "{43CAC0C011BC3F37}" {
+     Id "LF-Harvest_UnloadBagged"
+     Target_en_us "Bagged %1 kg of grain into the vehicle"
+     Comment "Toast (#3294): sacks went into the vehicle storage. %1 = kilograms bagged."
+    }
+    CustomStringTableItem "{C79F60A8AF8029DF}" {
+     Id "LF-Harvest_UnloadBelowLot"
+     Target_en_us "The granary buys whole lots of %1 kg. Cut more, or bag it"
+     Comment "Toast (#3294): the hopper holds less than one lot. %1 = kilograms in a lot."
+    }
+    CustomStringTableItem "{B7D75EE9BC51A3BA}" {
+     Id "LF-Harvest_UnloadEmpty"
+     Target_en_us "The hopper is empty"
+     Comment "Toast (#3294): nothing to unload."
+    }
+    CustomStringTableItem "{78F9B96C35EFB762}" {
+     Id "LF-Harvest_UnloadFailed"
+     Target_en_us "The sale did not go through, the grain stays in the hopper"
+     Comment "Toast (#3294): the payout failed and was rolled back."
+    }
+    CustomStringTableItem "{5E44FCFE9C91F4F6}" {
+     Id "LF-Harvest_UnloadNoPrice"
+     Target_en_us "The granary pays nothing for grain right now"
+     Comment "Toast (#3294): the market does not price grain."
+    }
+    CustomStringTableItem "{CF02DAF30144B9D7}" {
+     Id "LF-Harvest_UnloadNoReaper"
+     Target_en_us "Hitch a reaper to unload grain"
+     Comment "Toast (#3294): the vehicle tows no reaper."
+    }
+    CustomStringTableItem "{C435B184BB196816}" {
+     Id "LF-Harvest_UnloadNoRoom"
+     Target_en_us "No room in the vehicle for grain sacks"
+     Comment "Toast (#3294): the vehicle storage took no sack."
+    }
+    CustomStringTableItem "{2651785AF83988E5}" {
+     Id "LF-Harvest_UnloadNoVehicle"
+     Target_en_us "Drive your reaper onto the weighbridge"
+     Comment "Toast (#3294): the user is not in a vehicle."
+    }
+    CustomStringTableItem "{C831FED3CB2B1ABE}" {
+     Id "LF-Harvest_UnloadNotDriver"
+     Target_en_us "Only the driver can unload the reaper"
+     Comment "Toast (#3294): a passenger used the prompt."
+    }
+    CustomStringTableItem "{DC9F11F308A8512A}" {
+     Id "LF-Harvest_UnloadOutside"
+     Target_en_us "Drive onto the weighbridge to unload"
+     Comment "Toast (#3294): the vehicle is outside the unload box."
+    }
+    CustomStringTableItem "{916A8158813D3E43}" {
+     Id "LF-Harvest_UnloadSell"
+     Target_en_us "Sell grain"
+     Comment "Weighbridge prompt (#3294): sell the reaper's hopper at the wholesale price. Also the toast title."
+    }
+    CustomStringTableItem "{FF63B481C8E5AA1E}" {
+     Id "LF-Harvest_UnloadSold"
+     Target_en_us "Sold the grain for {currency:sym}%1"
+     Comment "Toast (#3294): the hopper was sold. %1 = cash paid."
+    }
+    CustomStringTableItem "{31C736FAF616D8AD}" {
+     Id "LF-HaulSack_Carrying"
+     Target_en_us "Your shoulder already carries a load."
+     Comment "Toast and reason: a sack cannot be filled or taken while something rides the shoulder (#5397)."
+    }
+    CustomStringTableItem "{7009154646579848}" {
+     Id "LF-HaulSack_Failed"
+     Target_en_us "The sack could not be moved. Nothing changed."
+     Comment "Toast: the inventory refused the sack; the pieces stay where they were (#5397)."
+    }
+    CustomStringTableItem "{D19E8583CDA5EA0F}" {
+     Id "LF-HaulSack_Fill"
+     Target_en_us "Fill a sack with %1 %2"
+     Comment "Action on an iron or coal rock: put %1 (10) loose %2 (Iron Ore, Coal) into a sack carried on the shoulder (#5397)."
+    }
+    CustomStringTableItem "{CD1D472120190087}" {
+     Id "LF-HaulSack_FillCrate"
+     Target_en_us "Pack a crate with %1 %2"
+     Comment "Action on a furnace, smelter, sawmill or juicer: %1 (10) of its product %2 (Iron Bar), held or lying at the station, go into a crate carried on the shoulder (#5397)."
+    }
+    CustomStringTableItem "{4B50F96AEC32B97E}" {
+     Id "LF-HaulSack_NoRoom"
+     Target_en_us "No room for what is inside. Make room first; the load stays closed."
+     Comment "Toast: a sack or crate would open into a full inventory, so it stays closed and nothing drops (#5397)."
+    }
+    CustomStringTableItem "{F98406F8BC798D72}" {
+     Id "LF-HaulSack_Short"
+     Target_en_us "You need %1 %2 to fill a sack."
+     Comment "Reason on the fill action: fewer loose pieces than a sack holds; %1 is the count, %2 the piece (#5397)."
+    }
+    CustomStringTableItem "{24A6DF0B87623876}" {
+     Id "LF-HaulSack_ShortCrate"
+     Target_en_us "You need %1 %2 to pack a crate."
+     Comment "Reason on the crate action: fewer pieces held or lying at the station than a crate holds; %1 is the count, %2 the piece (#5397)."
+    }
+    CustomStringTableItem "{176CD3A845B5C2EB}" {
+     Id "LF-HaulSack_Take"
+     Target_en_us "Take a sack from the trunk"
+     Comment "Action on a vehicle: the first ore or coal sack in the trunk goes on the shoulder (#5397)."
+    }
+    CustomStringTableItem "{20BF70E4EC31AE71}" {
+     Id "LF-HaulSack_Title"
+     Target_en_us "Sack"
+     Comment "Toast title for filling or taking a chain sack (#5397)."
+    }
+    CustomStringTableItem "{C22DD70A8CC5706C}" {
+     Id "LF-HaulSack_TooFarStation"
+     Target_en_us "Step up to the workshop first."
+     Comment "Toast: a crate is packed only by someone standing at the furnace, sawmill or press (#5397)."
+    }
+    CustomStringTableItem "{8E7F9FEC4361DC5D}" {
+     Id "LF-HaulSack_TrunkEmpty"
+     Target_en_us "The trunk holds no sacks."
+     Comment "Toast and reason: the vehicle has no ore, coal or crate sack to take (#5397)."
     }
     CustomStringTableItem "{9306F928F7A81EBC}" {
      Id "LF-Heist_Armory_Open"
@@ -5023,10 +8458,235 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Nothing left in there"
      Comment "Offer: the heist target is out of stock until it refills (#275)."
     }
+    CustomStringTableItem "{74FC6692B4E31FCD}" {
+     Id "LF-Heist_NeedCrew"
+     Target_en_us "This job needs a crew of %1 from your {org}, here with you, weapons drawn."
+     Comment "Breach charge or vault drill refused at the start of a heist job (Feature/Crime/LF_HeistRun.c, #5504): fewer members of the starter's organization stand armed nearby than the job's crew minimum. %1 is that minimum."
+    }
+    CustomStringTableItem "{C3E7A15B90D24F68}" {
+     Id "LF-Heist_NeedPolice"
+     Target_en_us "Not enough {police} on duty for this job"
+     Comment "Breach charge refused on a heist job's door because fewer police are on duty than the job needs"
+    }
     CustomStringTableItem "{287FBFE0C09D4B2C}" {
      Id "LF-Heist_Van_Open"
      Target_en_us "Break open the cash box"
      Comment "Action: the cash van rear box (#274)."
+    }
+    CustomStringTableItem "{889F4CA5FFF17B50}" {
+     Id "LF-HideoutGarage_Empty"
+     Target_en_us "Nothing is parked here."
+     Comment "Hidden garage take out refused: the slot is empty."
+    }
+    CustomStringTableItem "{28B1B8FB6EF97075}" {
+     Id "LF-HideoutGarage_Full"
+     Target_en_us "The hidden garage already holds a vehicle."
+     Comment "Hidden garage park refused: the one slot is taken."
+    }
+    CustomStringTableItem "{A9CB056E2393033A}" {
+     Id "LF-HideoutGarage_NoCar"
+     Target_en_us "Pull your own vehicle up to the shed first."
+     Comment "Hidden garage park refused: no car of the player's near the shed."
+    }
+    CustomStringTableItem "{80DF5BC3182DEBD0}" {
+     Id "LF-HideoutGarage_NoPerk"
+     Target_en_us "This place has no hidden garage."
+     Comment "Hidden garage refused: the hideout's perk is not the garage."
+    }
+    CustomStringTableItem "{8EEA54AB3EFF8C7C}" {
+     Id "LF-HideoutGarage_NotYours"
+     Target_en_us "Only the owner can take this vehicle out."
+     Comment "Hidden garage take out refused: the taker does not own the parked vehicle."
+    }
+    CustomStringTableItem "{3C51D0A2E7F94B68}" {
+     Id "LF-HideoutGarage_PadBusy"
+     Target_en_us "Clear the spot by the shed first."
+     Comment "Hidden garage take out refused: the shed pad is blocked or missing."
+    }
+    CustomStringTableItem "{44852D6447E29023}" {
+     Id "LF-HideoutGarage_Parked"
+     Target_en_us "Parked out of sight. Nobody finds it here."
+     Comment "Hidden garage park done."
+    }
+    CustomStringTableItem "{FAEEF4991F76D545}" {
+     Id "LF-HideoutGarage_Refused"
+     Target_en_us "You can't use this garage."
+     Comment "Hidden garage refused: generic."
+    }
+    CustomStringTableItem "{F7CF972AE2C644F0}" {
+     Id "LF-HideoutGarage_RowPark"
+     Target_en_us "Park in the hidden garage"
+     Comment "Action row on the hideout shed: store the gang vehicle."
+    }
+    CustomStringTableItem "{062A306234F79FE0}" {
+     Id "LF-HideoutGarage_RowTakeOut"
+     Target_en_us "Take out"
+     Comment "Action row on the hideout shed: bring the parked vehicle out."
+    }
+    CustomStringTableItem "{88D755E18F0D28B3}" {
+     Id "LF-HideoutGarage_StoreRefused"
+     Target_en_us "Get everyone out of the vehicle first."
+     Comment "Hidden garage park refused: the store was refused (someone aboard)."
+    }
+    CustomStringTableItem "{4A916F207D0183B5}" {
+     Id "LF-HideoutGarage_Title"
+     Target_en_us "Hidden garage"
+     Comment "Toast title at a hideout's hidden garage (HO-5)."
+    }
+    CustomStringTableItem "{F974C0118D6118B9}" {
+     Id "LF-HideoutGarage_TookOut"
+     Target_en_us "The vehicle is out by the shed."
+     Comment "Hidden garage take out done."
+    }
+    CustomStringTableItem "{5C1E7A93B4D208F6}" {
+     Id "LF-HideoutLease_AtCap"
+     Target_en_us "No lease. Your gang already holds %1 hideouts, the most it can. Give one up first."
+     Comment "Lease board toast when the gang already holds the most hideouts; %1 is that number."
+    }
+    CustomStringTableItem "{04644BCE9E374378}" {
+     Id "LF-HideoutLease_Free"
+     Target_en_us "Nobody holds this lease. Rent is {currency:sym}%1 a day from the gang fund."
+     Comment "Lease board read: no holder; %1 is the daily rent."
+    }
+    CustomStringTableItem "{F6C63F954574D5CE}" {
+     Id "LF-HideoutLease_GiveUp"
+     Target_en_us "Give up the lease"
+     Comment "Lease board action row."
+    }
+    CustomStringTableItem "{A84D94B72B4EE7E3}" {
+     Id "LF-HideoutLease_GiveUpConfirm"
+     Target_en_us "Use Give up the lease again within %1 seconds to end the lease. Rent already paid is not returned."
+     Comment "Lease board toast (#5408): the first Give up press asks to confirm; %1 is the seconds to press again."
+    }
+    CustomStringTableItem "{F194690771ACFFCB}" {
+     Id "LF-HideoutLease_GiveUpRefused"
+     Target_en_us "Only your gang can give up its own lease, and only a rank that can buy."
+     Comment "Lease board toast when giving up is refused."
+    }
+    CustomStringTableItem "{73C1063E2D7E5C4C}" {
+     Id "LF-HideoutLease_GivenUp"
+     Target_en_us "You gave up the lease. The door is locked."
+     Comment "Lease board toast after giving the lease up."
+    }
+    CustomStringTableItem "{650FDC75FBCC11B5}" {
+     Id "LF-HideoutLease_Holder"
+     Target_en_us "Leased to %1."
+     Comment "Lease board read: the gang that holds the lease."
+    }
+    CustomStringTableItem "{D39BF59B188E01AC}" {
+     Id "LF-HideoutLease_Lease"
+     Target_en_us "Lease for {currency:sym}%1 a day"
+     Comment "Lease board action row; %1 is the daily rent."
+    }
+    CustomStringTableItem "{37EC08CC3D7988F5}" {
+     Id "LF-HideoutLease_LeaseRefused"
+     Target_en_us "No lease. You need the rank to buy, a free hideout and {currency:sym}%1 in the gang fund."
+     Comment "Lease board toast when the lease is refused; %1 is the daily rent."
+    }
+    CustomStringTableItem "{9B139BE46B67C78A}" {
+     Id "LF-HideoutLease_Leased"
+     Target_en_us "The hideout is yours. {currency:sym}%1 came out of the gang fund for the first day."
+     Comment "Lease board toast after a lease; %1 is the daily rent."
+    }
+    CustomStringTableItem "{3E899C6FA079ADE6}" {
+     Id "LF-HideoutLease_PaidFor"
+     Target_en_us "Rent is paid for %1 more hours."
+     Comment "Lease board read: hours left of paid rent."
+    }
+    CustomStringTableItem "{4179EC4786C06407}" {
+     Id "LF-HideoutLease_PaperClose"
+     Target_en_us "Put the lease down"
+     Comment "Lease paper close button."
+    }
+    CustomStringTableItem "{758793AECCF0F8DE}" {
+     Id "LF-HideoutLease_PaperDebt"
+     Target_en_us "A day the fund cannot pay is owed and taken at the next sweep that can pay it. When %1 days are owed, the lease ends."
+     Comment "Lease paper term (#5408): unpaid rent is a debt; %1 is the owed days that end the lease."
+    }
+    CustomStringTableItem "{AE60B517102C3597}" {
+     Id "LF-HideoutLease_PaperFree"
+     Target_en_us "Nobody holds this lease. A gang leases it at this board and pays the first day from its fund."
+     Comment "Lease paper: no holder."
+    }
+    CustomStringTableItem "{789397BC8951C455}" {
+     Id "LF-HideoutLease_PaperGiveUp"
+     Target_en_us "The holder may give up the lease at this board. Rent already paid is not returned, and rent still owed is taken with the gang's next lease."
+     Comment "Lease paper term: giving up."
+    }
+    CustomStringTableItem "{00270074DCA63720}" {
+     Id "LF-HideoutLease_PaperHolder"
+     Target_en_us "Held by: %1"
+     Comment "Lease paper: %1 is the holding gang's name."
+    }
+    CustomStringTableItem "{948BB6D493F82293}" {
+     Id "LF-HideoutLease_PaperNextCharge"
+     Target_en_us "The next charge is in %1 hours."
+     Comment "Lease paper while rent is owed: %1 whole hours to the next rent charge."
+    }
+    CustomStringTableItem "{474F78F4C303B2E4}" {
+     Id "LF-HideoutLease_PaperNothingOwed"
+     Target_en_us "No rent owed."
+     Comment "Lease paper: the holder owes nothing."
+    }
+    CustomStringTableItem "{D44DA9AF221FEF30}" {
+     Id "LF-HideoutLease_PaperOwed"
+     Target_en_us "Rent owed: %1 (%2 of %3 days). The next sweep takes it from the gang fund."
+     Comment "Lease paper: %1 the money owed, %2 the days owed, %3 the days owed that end the lease."
+    }
+    CustomStringTableItem "{828FC1D5CD0E12BF}" {
+     Id "LF-HideoutLease_PaperPaid"
+     Target_en_us "Rent paid for the next %1 hours."
+     Comment "Lease paper: %1 is the whole hours of rent left."
+    }
+    CustomStringTableItem "{59B4D26B128DAC11}" {
+     Id "LF-HideoutLease_PaperRent"
+     Target_en_us "Rent is %1 a day, taken from the gang fund once a day."
+     Comment "Lease paper term: %1 is the daily rent with its currency symbol."
+    }
+    CustomStringTableItem "{B281CC1D90A6D52E}" {
+     Id "LF-HideoutLease_PaperTerms"
+     Target_en_us "Terms"
+     Comment "Lease paper: heading above the terms."
+    }
+    CustomStringTableItem "{59087ABD020B17EE}" {
+     Id "LF-HideoutLease_PaperTitle"
+     Target_en_us "Lease of Premises"
+     Comment "Lease paper title (#5408), read at a hideout lease board."
+    }
+    CustomStringTableItem "{A341C75974150DC5}" {
+     Id "LF-HideoutLease_Read"
+     Target_en_us "Read the lease"
+     Comment "Lease board action row."
+    }
+    CustomStringTableItem "{7518B8A11ED2598D}" {
+     Id "LF-HideoutLease_Title"
+     Target_en_us "Lease"
+     Comment "Toast title of the hideout lease board."
+    }
+    CustomStringTableItem "{97BB60BA4DFCA0BB}" {
+     Id "LF-HideoutLease_Unpaid"
+     Target_en_us "Unpaid rent days in a row: %1."
+     Comment "Lease board read: unpaid rent days in a row."
+    }
+    CustomStringTableItem "{2ED2CDE702C765BD}" {
+     Id "LF-HideoutRent_Evicted"
+     Target_en_us "Hideout lease ended: the rent went unpaid. The hideout is free to lease again."
+     Comment "Toast to online gang members (#5408): unpaid rent released the hideout."
+    }
+    CustomStringTableItem "{BCAEF7CF1AA77984}" {
+     Id "LF-HideoutRent_Paid"
+     Target_en_us "Hideout rent paid: %1 from the gang fund. The fund now holds %2."
+     Comment "Toast to online gang members (#5408): %1 the rent taken, %2 the fund after it."
+    }
+    CustomStringTableItem "{2B0DA4A1705B9646}" {
+     Id "LF-HideoutRent_Unpaid"
+     Target_en_us "Hideout rent unpaid: the gang owes %1 (%2 of %3 days). The next charge takes it from the fund; at %3 days owed the lease ends."
+     Comment "Toast to online gang members (#5408): %1 the money owed, %2 the days owed, %3 the days that end the lease."
+    }
+    CustomStringTableItem "{5D4B7257417D7B28}" {
+     Id "LF-HideoutRent_UnpaidPart"
+     Target_en_us "Hideout rent short: %4 taken from the gang fund, %1 still owed (%2 of %3 days). At %3 days owed the lease ends."
+     Comment "Toast to online gang members (#5408): the fund paid part; %1 still owed, %2 days owed, %3 the days that end the lease, %4 taken."
     }
     CustomStringTableItem "{E33FDD3D631C2068}" {
      Id "LF-HideoutStash_Desc"
@@ -5078,6 +8738,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Open"
      Comment "Prompt on a locked hideout door for a member of the owning organisation (#934)."
     }
+    CustomStringTableItem "{8D01D95FB788FBC2}" {
+     Id "LF-Hideout_PressHoldersOnly"
+     Target_en_us "Only the hideout's holders can use the press."
+     Comment "Chain station reason: a hideout press refuses anyone who is not in the organization that holds the hideout."
+    }
     CustomStringTableItem "{2C929FC1D06CD839}" {
      Id "LF-Hideout_Unowned"
      Target_en_us "Locked (no owner)"
@@ -5085,12 +8750,22 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{C252650C7A89CED7}" {
      Id "LF-Hideout_UnownedReason"
-     Target_en_us "Nobody holds this yard. Found an organisation and take the lease at the registry desk."
+     Target_en_us "Nobody holds this yard. Found an organization and take the lease at the registry desk."
      Comment "Refusal under the hideout door prompt when no organisation holds the yard (#934)."
+    }
+    CustomStringTableItem "{365677AB07466EB7}" {
+     Id "LF-Hive_Empty"
+     Target_en_us "The hive has no comb to take yet."
+     Comment "Toast: the beehive is empty (#3447)."
+    }
+    CustomStringTableItem "{5D9EA11919FB2F2E}" {
+     Id "LF-Hive_Take"
+     Target_en_us "Take honeycomb (%1)"
+     Comment "Action at a beehive with combs; %1 is how many combs it holds (#3447)."
     }
     CustomStringTableItem "{51B7F3A9C8D20E64}" {
      Id "LF-HockeyMask_Description"
-     Target_en_us "A yellowed, cracked fibreglass hockey mask with eye slits and drilled vent holes. Anyone wearing it can't be recognised by their face."
+     Target_en_us "A yellowed, cracked fiberglass hockey mask with eye slits and drilled vent holes. Anyone wearing it can't be recognized by their face."
      Comment "Headgear item description (tools/assets/hockey-mask)"
     }
     CustomStringTableItem "{C60A94E7D1F3B825}" {
@@ -5127,6 +8802,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-HoldUp_TooFar"
      Target_en_us "Too far away to hold them up."
      Comment "Toast when a hold-up is refused by range."
+    }
+    CustomStringTableItem "{C7E29B03FDF73DA5}" {
+     Id "LF-HospitalPresence_TooFew"
+     Target_en_us "The cabinet stays shut unless a {medic} or two {police} are on duty."
+     Comment "Pharmacy cabinet refusal (Feature/Crime/LF_HospitalPresence.c): the robbery needs one medic or two police on duty (pack config numbers)."
     }
     CustomStringTableItem "{DB6C9E5F09D39D13}" {
      Id "LF-Hospital_BillAmount"
@@ -5278,6 +8958,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Hotwire"
      Comment "Toast title for hotwiring (#412)."
     }
+    CustomStringTableItem "{747E2492D28BBC6E}" {
+     Id "LF-HoursPlate_Open"
+     Target_en_us "OPEN"
+     Comment "Hours plate row label on a shop door; the value is the keeper's hours written from the resident timetable."
+    }
     CustomStringTableItem "{7B1E4C90A2D35F68}" {
      Id "LF-HouseLock_Lock"
      Target_en_us "Lock house"
@@ -5287,6 +8972,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-HouseLock_Unlock"
      Target_en_us "Unlock house"
      Comment "House door action: the owner or a key holder unlocks the house"
+    }
+    CustomStringTableItem "{532DF3B04DBAC43C}" {
+     Id "LF-Hud_Bank"
+     Target_en_us "Bank %1"
+     Comment "HUD: the bank balance under the cash. %1 = amount, e.g. $18,900."
+    }
+    CustomStringTableItem "{D1557FBF0A771ACC}" {
+     Id "LF-Hud_BrandWord"
+     Target_en_us "LIFE FRAMEWORK"
+     Comment "HUD: the small brand mark top-left. Kept short, upper case."
+    }
+    CustomStringTableItem "{ADC58C75A825A803}" {
+     Id "LF-Hud_CommandDone"
+     Target_en_us "HUD: %1"
+     Comment "Chat reply after /hud. %1 = current parts, e.g. brand off, money on."
+    }
+    CustomStringTableItem "{9945A1F5FD9F4B3C}" {
+     Id "LF-Hud_CommandUsage"
+     Target_en_us "Usage: /hud <brand|money|wanted|needs|all> <on|off>. Now: %1"
+     Comment "Chat reply to a wrong /hud command. %1 = current parts, e.g. brand on, money on."
+    }
+    CustomStringTableItem "{4D79E915332DE722}" {
+     Id "LF-Hud_Drink"
+     Target_en_us "Drink"
+     Comment "HUD: label before the drink number at the bottom of the screen."
+    }
+    CustomStringTableItem "{E2C3D891635ADE21}" {
+     Id "LF-Hud_Food"
+     Target_en_us "Food"
+     Comment "HUD: label before the food number at the bottom of the screen."
+    }
+    CustomStringTableItem "{6B84F81BC7DE9FB2}" {
+     Id "LF-Hud_Objective"
+     Target_en_us "Next: %1"
+     Comment "HUD objective line under the money: the step the waypoint follows. %1 = the step title."
+    }
+    CustomStringTableItem "{3F5C4F04B95FDD98}" {
+     Id "LF-Hud_WantedCaption"
+     Target_en_us "Wanted"
+     Comment "HUD: brief caption beside the wanted badges when the level rises."
     }
     CustomStringTableItem "{57AECD3805F0082C}" {
      Id "LF-ID_CardAge"
@@ -5337,6 +9062,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-IdCard_ClerkStillCarried"
      Target_en_us "You have your card with you. I cannot issue a second one."
      Comment "Clerk's answer: the player still carries their valid card (#902)."
+    }
+    CustomStringTableItem "{7B574AA29FC77936}" {
+     Id "LF-IdCard_DroppedToast"
+     Target_en_us "Your pockets are full. Your identity card is on the ground at your feet."
+     Comment "Toast when a new identity card is handed over and there is no room to carry it."
     }
     CustomStringTableItem "{5D9A5929885AD937}" {
      Id "LF-IdCard_FeeToast"
@@ -5442,6 +9172,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-IdCard_VoidLabel"
      Target_en_us "STATUS"
      Comment "Identity card sheet, label of the line shown on a replaced card (#902)."
+    }
+    CustomStringTableItem "{E63D0346F75E0C48}" {
+     Id "LF-Impound_Aircraft"
+     Target_en_us "The impound does not take helicopters. Collect yours at the hangar."
+     Comment "Impound collect refused: the vehicle is a hangar helicopter (#5384)."
     }
     CustomStringTableItem "{1736103CC4077F8B}" {
      Id "LF-Impound_CannotAfford"
@@ -5608,6 +9343,51 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Heard he is buying today. I marked it on your map; the spot will not hold past this shift."
      Comment "Informant answer (#2921): the fee was paid and the buyer's spot is on the map; also the toast."
     }
+    CustomStringTableItem "{B1A4C6D2E8F03955}" {
+     Id "LF-Inspection_CannotInspect"
+     Target_en_us "This car cannot be inspected right now."
+     Comment "Inspection toast (#3433): the car has no id or the world has no clock."
+    }
+    CustomStringTableItem "{B1A4C6D2E8F03952}" {
+     Id "LF-Inspection_Check"
+     Target_en_us "Check the sticker"
+     Comment "Action on the inspection desk (#3433): read the sticker of the car beside the desk."
+    }
+    CustomStringTableItem "{B1A4C6D2E8F03958}" {
+     Id "LF-Inspection_Expired"
+     Target_en_us "The sticker has expired."
+     Comment "Sticker check result (#3433): inspected, expiry day passed."
+    }
+    CustomStringTableItem "{B1A4C6D2E8F03951}" {
+     Id "LF-Inspection_Inspect"
+     Target_en_us "Inspect vehicle"
+     Comment "Action on the inspection desk (#3433): stamp the car beside the desk with a sticker."
+    }
+    CustomStringTableItem "{B1A4C6D2E8F03954}" {
+     Id "LF-Inspection_NoCar"
+     Target_en_us "No car beside the desk."
+     Comment "Inspection toast (#3433): no vehicle within reach."
+    }
+    CustomStringTableItem "{B1A4C6D2E8F03959}" {
+     Id "LF-Inspection_None"
+     Target_en_us "This car has no inspection sticker."
+     Comment "Sticker check result (#3433): never inspected."
+    }
+    CustomStringTableItem "{B1A4C6D2E8F03953}" {
+     Id "LF-Inspection_OnDutyOnly"
+     Target_en_us "Only an on-duty officer can do this."
+     Comment "Inspection action refused (#3433): the user is not on-duty police."
+    }
+    CustomStringTableItem "{B1A4C6D2E8F03956}" {
+     Id "LF-Inspection_Stamped"
+     Target_en_us "Inspection passed. The sticker is valid for %1 days."
+     Comment "Inspection toast (#3433). %1 = the sticker's validity in game days."
+    }
+    CustomStringTableItem "{B1A4C6D2E8F03957}" {
+     Id "LF-Inspection_Valid"
+     Target_en_us "The sticker is valid."
+     Comment "Sticker check result (#3433): inspected and not yet expired."
+    }
     CustomStringTableItem "{00B6F39DAD843E76}" {
      Id "LF-Interact_AlreadyKnown"
      Target_en_us "They already know your name."
@@ -5738,6 +9518,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Step closer to them."
      Comment "Player interaction refused: the other person is out of reach."
     }
+    CustomStringTableItem "{218E14C1F987A256}" {
+     Id "LF-Inventory_DroppedAtFeet"
+     Target_en_us "No room on you: %1 x%2 is on the ground at your feet."
+     Comment "Toast when a given item (a press output, a catch, a harvest) did not fit the inventory and was dropped beside the player. %1 = item name, %2 = amount"
+    }
     CustomStringTableItem "{7C1E4A92B05D3F18}" {
      Id "LF-ItemName_HouseKeyOf"
      Target_en_us "House Key [%1]"
@@ -5758,15 +9543,30 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Acid carboy"
      Comment "Item name of the acid carboy."
     }
+    CustomStringTableItem "{106871628C24F2E1}" {
+     Id "LF-Item_AspirinBottle_Name"
+     Target_en_us "Aspirin"
+     Comment "Pharmacy row name of the base-game aspirin bottle, which has no inventory name (#5080)."
+    }
     CustomStringTableItem "{AC88D3331A83BBB1}" {
      Id "LF-Item_BaitTin_Description"
-     Target_en_us "A green enamelled tin with a snap lid. Worms and dough balls, mostly."
+     Target_en_us "A green enameled can with a snap lid. Worms and dough balls, mostly."
      Comment "Item description: the bait tin (#2928)."
     }
     CustomStringTableItem "{27D7F2EA4C764F06}" {
      Id "LF-Item_BaitTin_Name"
-     Target_en_us "Bait tin"
+     Target_en_us "Bait can"
      Comment "Item name: the bait tin (#2928)."
+    }
+    CustomStringTableItem "{5FAF17A9D2358E1C}" {
+     Id "LF-Item_BeehiveKit"
+     Target_en_us "Beehive"
+     Comment "Item name: a beehive kit that is placed outdoors to keep bees (#3448)."
+    }
+    CustomStringTableItem "{9BDC6A38FFE77DE8}" {
+     Id "LF-Item_BeehiveKitDesc"
+     Target_en_us "A beehive to set up outdoors. Bees work it by day in fair weather; take the honeycomb when it is full."
+     Comment "Item description: beehive kit (#3448)."
     }
     CustomStringTableItem "{39E8DFFDB0869E08}" {
      Id "LF-Item_CarParts_Description"
@@ -5790,13 +9590,23 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{7AD691E65BE531F0}" {
      Id "LF-Item_CoalLump_Description"
-     Target_en_us "A lump of coal. Smelters burn it to turn iron ore into bars."
+     Target_en_us "A lump of coal. Smelters burn it to turn iron nuggets into bars."
      Comment "Item description of the coal lump (#3230)."
     }
     CustomStringTableItem "{E90681E4967BF028}" {
      Id "LF-Item_CoalLump_Name"
      Target_en_us "Coal"
      Comment "Item name of the coal lump."
+    }
+    CustomStringTableItem "{5FAE526B50FC809B}" {
+     Id "LF-Item_CoalSack_Description"
+     Target_en_us "A heavy sack of coal. Carry it on your shoulder or load it into a vehicle's trunk."
+     Comment "Item description of the coal sack (#5392)."
+    }
+    CustomStringTableItem "{5E9B309E1D885E25}" {
+     Id "LF-Item_CoalSack_Name"
+     Target_en_us "Coal sack"
+     Comment "Item name: a heavy sack of coal carried on the shoulder (#5392)."
     }
     CustomStringTableItem "{DAB831471E8878CE}" {
      Id "LF-Item_Crackers"
@@ -5807,6 +9617,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Item_CrackersDesc"
      Target_en_us "A packet of dry crackers. Keeps for months."
      Comment "Item description: crackers (#1143)."
+    }
+    CustomStringTableItem "{B94E7A21D5C03F68}" {
+     Id "LF-Item_DoorKit_Description"
+     Target_en_us "A boxed house door with its hinges and lock. The last stage of a cottage asks for one."
+     Comment "Item description (#3172)."
+    }
+    CustomStringTableItem "{A17C60E9F3B2D845}" {
+     Id "LF-Item_DoorKit_Name"
+     Target_en_us "Door kit"
+     Comment "Item name: boxed door for the cottage's door stage (#3172)."
     }
     CustomStringTableItem "{8D5931803863C15C}" {
      Id "LF-Item_DriedMeat"
@@ -5827,6 +9647,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Item_Drill_Name"
      Target_en_us "Drill"
      Comment "Item name of the fence drill."
+    }
+    CustomStringTableItem "{B5EBEF52E13CDECE}" {
+     Id "LF-Item_EntrenchingTool_Name"
+     Target_en_us "Entrenching tool"
+     Comment "Shop row name of the folding shovel the hardware store sells (#5080); the base-game prefab has no inventory name."
     }
     CustomStringTableItem "{E2784D1F4353D38F}" {
      Id "LF-Item_FishBass_Description"
@@ -6010,13 +9835,33 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{377E1717041FCC31}" {
      Id "LF-Item_FishingRod_Description"
-     Target_en_us "A cork-handled fibreglass rod with a fixed-spool reel. Take it into your hands from a quick slot."
+     Target_en_us "A cork-handled fiberglass rod with a fixed-spool reel. Take it into your hands from a quick slot."
      Comment "Item description: the fishing rod (#2928)."
     }
     CustomStringTableItem "{2039700C106A3719}" {
      Id "LF-Item_FishingRod_Name"
      Target_en_us "Fishing rod"
      Comment "Item name: the fishing rod (#2928)."
+    }
+    CustomStringTableItem "{4D123BBBA06D16BA}" {
+     Id "LF-Item_GangRadio_Description"
+     Target_en_us "A handheld set. Tune it to your gang channel and only your crew hears you."
+     Comment "Item description of the gang radio (#4221)."
+    }
+    CustomStringTableItem "{3337BFB02E6A4A9F}" {
+     Id "LF-Item_GangRadio_Name"
+     Target_en_us "Gang radio"
+     Comment "Item name: a handheld radio a gang tunes to its own hidden channel (#4221)."
+    }
+    CustomStringTableItem "{34983CD86DAF76C5}" {
+     Id "LF-Item_GoodsCrate_Description"
+     Target_en_us "A heavy wooden crate. Carry it on your shoulder or load it into a vehicle's trunk."
+     Comment "Item description of the goods crate (#5392)."
+    }
+    CustomStringTableItem "{EA4C9ADAA6044A80}" {
+     Id "LF-Item_GoodsCrate_Name"
+     Target_en_us "Goods crate"
+     Comment "Item name: a wooden crate of goods carried on the shoulder (#5392)."
     }
     CustomStringTableItem "{E0C70F7F81117F7D}" {
      Id "LF-Item_Handcuffs_Description"
@@ -6030,13 +9875,53 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{B343B39B5EC2F09D}" {
      Id "LF-Item_HandsetRadio_Description"
-     Target_en_us "A handheld set. Calls a cab, a doctor or the {police} from wherever you stand, for a small fee."
-     Comment "Item description of the radio set."
+     Target_en_us "A handheld set. Calls a cab, a doctor or an officer from wherever you stand, for a small fee."
+     Comment "Item description of the radio set. The engine renders a prefab description itself, so the text holds no term placeholder (validate-term-sinks)."
     }
     CustomStringTableItem "{3A87AA0CD67A55F9}" {
      Id "LF-Item_HandsetRadio_Name"
      Target_en_us "Radio set"
      Comment "Item name: a civilian handheld radio set that calls services."
+    }
+    CustomStringTableItem "{8927D8A09220929D}" {
+     Id "LF-Item_HoneyJar"
+     Target_en_us "Honey jar"
+     Comment "Item name: a jar of honey made from two honeycombs at a kitchen (#3448)."
+    }
+    CustomStringTableItem "{9A31E991372C98FD}" {
+     Id "LF-Item_HoneyJarDesc"
+     Target_en_us "A jar of local honey. Sells slowly but steadily."
+     Comment "Item description: honey jar (#3448)."
+    }
+    CustomStringTableItem "{3F0A5624D409C535}" {
+     Id "LF-Item_Honeycomb"
+     Target_en_us "Honeycomb"
+     Comment "Item name: a frame of honeycomb taken from a beehive (#3447)."
+    }
+    CustomStringTableItem "{29701E64E31CE659}" {
+     Id "LF-Item_HoneycombDesc"
+     Target_en_us "A frame of honeycomb, heavy with honey."
+     Comment "Item description: honeycomb (#3447)."
+    }
+    CustomStringTableItem "{F445E9F52D0BEABF}" {
+     Id "LF-Item_IronBarCrate_Description"
+     Target_en_us "Ten iron bars packed at the furnace. Buyers of iron bars take the crate as its ten bars."
+     Comment "Item description of the iron bar crate (#5397)."
+    }
+    CustomStringTableItem "{298EDF25C447E631}" {
+     Id "LF-Item_IronBarCrate_Name"
+     Target_en_us "Crate of iron bars"
+     Comment "Item name: a wooden crate holding 10 iron bars, carried on the shoulder or in a trunk (#5397)."
+    }
+    CustomStringTableItem "{5A95B5A60F8937CF}" {
+     Id "LF-Item_JuiceCrate_Description"
+     Target_en_us "Ten bottles of apple juice packed at the press. Buyers of juice take the crate as its ten bottles."
+     Comment "Item description of the apple juice crate (#5397)."
+    }
+    CustomStringTableItem "{C1F8C93C21AF84E0}" {
+     Id "LF-Item_JuiceCrate_Name"
+     Target_en_us "Crate of apple juice"
+     Comment "Item name: a wooden crate holding 10 bottles of apple juice (#5397)."
     }
     CustomStringTableItem "{D905B60D78F7B540}" {
      Id "LF-Item_Keycard_Description"
@@ -6088,6 +9973,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "A heavy sack of banknotes from the vault, carried by the neck."
      Comment "Bank money bag item description"
     }
+    CustomStringTableItem "{5A3C2F8795B49CBE}" {
+     Id "LF-Item_OreSack_Description"
+     Target_en_us "A heavy sack of ore. Carry it on your shoulder or load it into a vehicle's trunk."
+     Comment "Item description of the ore sack (#5392)."
+    }
+    CustomStringTableItem "{EF6E07DDD7D63563}" {
+     Id "LF-Item_OreSack_Name"
+     Target_en_us "Ore sack"
+     Comment "Item name: a heavy sack of ore carried on the shoulder (#5392)."
+    }
     CustomStringTableItem "{798CD609229F3E62}" {
      Id "LF-Item_Pager_Description"
      Target_en_us "Beeps when a call comes in for your service while you are on duty. Look at it to read the last calls."
@@ -6113,6 +10008,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "A taped cardboard parcel for the drop-off address."
      Comment "Courier parcel item description"
     }
+    CustomStringTableItem "{D0BE96FC8FD2FFE9}" {
+     Id "LF-Item_PlankCrate_Description"
+     Target_en_us "Eight planks packed at the sawmill. Buyers of planks take the crate as its eight planks."
+     Comment "Item description of the plank crate (#5397)."
+    }
+    CustomStringTableItem "{62DEBFCBAC321F5C}" {
+     Id "LF-Item_PlankCrate_Name"
+     Target_en_us "Crate of planks"
+     Comment "Item name: a wooden crate holding 8 sawn planks (#5397)."
+    }
+    CustomStringTableItem "{A342651F913CD658}" {
+     Id "LF-Item_RadarGun_Description"
+     Target_en_us "Hand-held speed radar. Aim at a car and use Measure speed. On-duty officers only."
+     Comment "Inventory description of the police radar gun."
+    }
+    CustomStringTableItem "{3A0DC1946B0A4795}" {
+     Id "LF-Item_RadarGun_Name"
+     Target_en_us "Radar gun"
+     Comment "Inventory name of the police radar gun."
+    }
+    CustomStringTableItem "{9195B0483F2D0148}" {
+     Id "LF-Item_RepairKit_Description"
+     Target_en_us "A toolbox of wrenches and patches. Holds one repair on a damaged vehicle."
+     Comment "Item description (#3332)."
+    }
+    CustomStringTableItem "{1B57B817BF5340F0}" {
+     Id "LF-Item_RepairKit_Name"
+     Target_en_us "Repair kit"
+     Comment "Item name (#3332)."
+    }
     CustomStringTableItem "{C387085823DBA47D}" {
      Id "LF-Item_Scanner_Description"
      Target_en_us "Listens in on police and medic calls. Receives only. Illegal: an officer who finds it takes it and files a charge."
@@ -6122,6 +10047,166 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Item_Scanner_Name"
      Target_en_us "Police scanner"
      Comment "Item name of the fence police scanner (#253)."
+    }
+    CustomStringTableItem "{8E63383FBBBFBE83}" {
+     Id "LF-JailBail_Action"
+     Target_en_us "Pay bail"
+     Comment "Action on the jail bail phone."
+    }
+    CustomStringTableItem "{0D1924F8D487CAE9}" {
+     Id "LF-JailBail_Desc"
+     Target_en_us "Pay your bail from the bank and walk out"
+     Comment "Action description on the jail bail phone."
+    }
+    CustomStringTableItem "{5E7B829175406CAC}" {
+     Id "LF-JailBail_NoAccount"
+     Target_en_us "There is no bank account to pay bail from."
+     Comment "Toast: the prisoner has no bank account."
+    }
+    CustomStringTableItem "{83D41EBE07474BB4}" {
+     Id "LF-JailBail_NotServing"
+     Target_en_us "You are not serving a sentence."
+     Comment "Toast: someone not in custody used the bail phone."
+    }
+    CustomStringTableItem "{C9FBAB97BE1A14A2}" {
+     Id "LF-JailBail_Off"
+     Target_en_us "Bail is not offered here."
+     Comment "Toast and offer reason: the owner switched bail off."
+    }
+    CustomStringTableItem "{4C2DDD8EF971F0BA}" {
+     Id "LF-JailBail_Paid"
+     Target_en_us "Bail of %1 paid from your bank. You are free to go."
+     Comment "Toast: bail paid. %1 = the bail."
+    }
+    CustomStringTableItem "{65A1EF059B6C37A4}" {
+     Id "LF-JailBail_TooPoor"
+     Target_en_us "Bail is %1. Your bank cannot cover it."
+     Comment "Toast: the bank holds less than the bail. %1 = the bail."
+    }
+    CustomStringTableItem "{B0C471156E9A5AB6}" {
+     Id "LF-JailBook_AtStation"
+     Target_en_us "At the jail. Walk the suspect to the cell and book them from the action list."
+     Comment "Toast to an officer who took a suspect out of the car at the jail."
+    }
+    CustomStringTableItem "{7B1CB5C7C37EE4F4}" {
+     Id "LF-JailBook_Booked"
+     Target_en_us "Booked. The prisoner is in the cell and can see their time."
+     Comment "Toast to the officer after a booking."
+    }
+    CustomStringTableItem "{4EA07E3FC70C2632}" {
+     Id "LF-JailBook_CuffFirst"
+     Target_en_us "Cuff the suspect first: hands up and unarmed, or downed."
+     Comment "Toast or reason: escort and booking need the suspect cuffed."
+    }
+    CustomStringTableItem "{D3DE7C61E0707EFF}" {
+     Id "LF-JailBook_Failed"
+     Target_en_us "The booking did not go through. The suspect may not be wanted any more."
+     Comment "Toast to the officer when the jail refused the booking."
+    }
+    CustomStringTableItem "{5EEAFA2D61673F01}" {
+     Id "LF-JailBook_FirstArrest"
+     Target_en_us "Bring the suspect to the jail booking point (waypoint set). Escort them, or put them in your car, then book them there."
+     Comment "First-arrest note to an officer, once per session."
+    }
+    CustomStringTableItem "{570E5C4A7E0D9CF9}" {
+     Id "LF-JailBook_Full"
+     Target_en_us "Book into jail: full sentence"
+     Comment "Officer action on a cuffed suspect at the jail cell."
+    }
+    CustomStringTableItem "{A8913ACFC05D09B8}" {
+     Id "LF-JailBook_NotHere"
+     Target_en_us "Book the suspect at the jail. Follow the waypoint."
+     Comment "Toast to an officer who tried to book away from the cell."
+    }
+    CustomStringTableItem "{93DF63C0D0C1819E}" {
+     Id "LF-JailBook_Reduced"
+     Target_en_us "Book into jail: reduced (cooperated)"
+     Comment "Officer action on a cuffed suspect at the jail cell: half the sentence."
+    }
+    CustomStringTableItem "{C3E13CE15439D1F5}" {
+     Id "LF-JailBook_Waypoint"
+     Target_en_us "Suspect cuffed. Waypoint set to the jail."
+     Comment "Toast to the officer after a cuff of a wanted suspect."
+    }
+    CustomStringTableItem "{D75A5C9E7EA2F993}" {
+     Id "LF-JailBook_WaypointLabel"
+     Target_en_us "Jail booking"
+     Comment "Waypoint label for the jail booking point."
+    }
+    CustomStringTableItem "{7DAABAD2EC8E0E3D}" {
+     Id "LF-JailBreak_Cooldown"
+     Target_en_us "The jail was broken open not long ago. Wait before you try again."
+     Comment "Toast: the jail doors are inside the cooldown after a break."
+    }
+    CustomStringTableItem "{0AE487F4A2029D85}" {
+     Id "LF-JailBreak_FromInside"
+     Target_en_us "You can't set a charge from inside the cell."
+     Comment "Toast: a serving prisoner tried to charge a jail door."
+    }
+    CustomStringTableItem "{3C91A7E05B2D4F68}" {
+     Id "LF-JailBreak_NotNow"
+     Target_en_us "Not now. The plan is not set."
+     Comment "Toast and offer reason: a jail door can only be charged in the escape phase of a prison break."
+    }
+    CustomStringTableItem "{A5E0EB1EBEB9C3DF}" {
+     Id "LF-JailBreak_OuterFirst"
+     Target_en_us "Blow the outer door first."
+     Comment "Toast and offer reason: the cell door waits until the jail's outer door is open."
+    }
+    CustomStringTableItem "{A1B5FC00D0F20B9C}" {
+     Id "LF-JailCall_Action"
+     Target_en_us "Call my crew"
+     Comment "Action row on the wall phone in the cell (#5309)."
+    }
+    CustomStringTableItem "{B0762539BEAFC468}" {
+     Id "LF-JailCall_Cooldown"
+     Target_en_us "You already made a call. Try again in a few minutes."
+     Comment "Toast to the prisoner: one call per 5 minutes (#5309)."
+    }
+    CustomStringTableItem "{AF651428AD9EB357}" {
+     Id "LF-JailCall_HelpComing"
+     Target_en_us "Help is already coming."
+     Comment "Toast to the prisoner: a prison break is already in prep or running (#5309)."
+    }
+    CustomStringTableItem "{9E540317FC8DA246}" {
+     Id "LF-JailCall_NoAnswer"
+     Target_en_us "Nobody picks up."
+     Comment "Toast to the prisoner: no organization, or no free member online (#5309)."
+    }
+    CustomStringTableItem "{C1873640CFB0D579}" {
+     Id "LF-JailCall_NotInCell"
+     Target_en_us "You can only use this phone from inside the cell."
+     Comment "Toast: the caller is outside the cell volume (#5309)."
+    }
+    CustomStringTableItem "{D2984751D0C1E68A}" {
+     Id "LF-JailCall_NotServing"
+     Target_en_us "The line is for prisoners only."
+     Comment "Toast: the caller is not serving a sentence (#5309)."
+    }
+    CustomStringTableItem "{6B21D0E4C95A7F13}" {
+     Id "LF-JailCall_Page"
+     Target_en_us "%1 is in the cell at the station jail and wants out."
+     Comment "Page to a free crew member. %1 is the prisoner's name (#5309)."
+    }
+    CustomStringTableItem "{7C32E1F5DA6B8024}" {
+     Id "LF-JailCall_PagerLine"
+     Target_en_us "In the cell at the station jail, wants out"
+     Comment "Pager entry summary for the same page; the place field carries the prisoner's name (#5309)."
+    }
+    CustomStringTableItem "{8D43F206EB7C9135}" {
+     Id "LF-JailCall_Sent"
+     Target_en_us "Your crew has been paged."
+     Comment "Toast to the prisoner: the call went out to at least one free member (#5309)."
+    }
+    CustomStringTableItem "{53C4727A1714310A}" {
+     Id "LF-JailCall_Title"
+     Target_en_us "Cell phone"
+     Comment "Toast title for the cell phone and the page it sends (#5309)."
+    }
+    CustomStringTableItem "{E723DD95A9CA332C}" {
+     Id "LF-JailClock_Line"
+     Target_en_us "Jail: %1 left"
+     Comment "Prisoner HUD line; %1 is m:ss."
     }
     CustomStringTableItem "{B248F0FEF12E26A8}" {
      Id "LF-JailSlip_Blank"
@@ -6140,7 +10225,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{FD775A4BC17E874E}" {
      Id "LF-JailSlip_Offence"
-     Target_en_us "Offence: wanted level %1"
+     Target_en_us "Offense: wanted level %1"
      Comment "Sentence slip line. %1 is the wanted level at sentencing."
     }
     CustomStringTableItem "{37A65DC6C4FED493}" {
@@ -6178,10 +10263,20 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Job done. Time left: %1"
      Comment "Toast after a jail job. %1 is the remaining sentence as m:ss."
     }
+    CustomStringTableItem "{0B188B4AD2B2F068}" {
+     Id "LF-JailWork_Kitchen"
+     Target_en_us "Wash the dishes"
+     Comment "Action at the jail kitchen sink: wash dishes to shorten the sentence."
+    }
     CustomStringTableItem "{B2F316158144F2CB}" {
      Id "LF-JailWork_Laundry"
      Target_en_us "Sort the laundry"
      Comment "Action in the cell: sort laundry to shorten the sentence."
+    }
+    CustomStringTableItem "{9149AEEB14C38188}" {
+     Id "LF-JailWork_LaundryTub"
+     Target_en_us "Scrub the laundry"
+     Comment "Action at the jail laundry tub: scrub laundry to shorten the sentence."
     }
     CustomStringTableItem "{7AB47127A2E6C90C}" {
      Id "LF-JailWork_NotPrisoner"
@@ -6193,6 +10288,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Scrub the floor"
      Comment "Action in the cell: scrub the floor to shorten the sentence."
     }
+    CustomStringTableItem "{D5FF62032D49E07F}" {
+     Id "LF-JailWork_Yard"
+     Target_en_us "Sweep the yard"
+     Comment "Action at the jail yard broom: sweep the yard to shorten the sentence."
+    }
     CustomStringTableItem "{6C2C86A5611DFD9A}" {
      Id "LF-Jail_SlipHanded"
      Target_en_us "You were handed a sentence slip. Check your inventory."
@@ -6202,6 +10302,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-JobMap_Fare"
      Target_en_us "Fare"
      Comment "Map mark and waypoint label: the destination of an accepted taxi fare (driver and passenger)."
+    }
+    CustomStringTableItem "{6B2C5C7E28A957E6}" {
+     Id "LF-JobMap_PostLoad"
+     Target_en_us "Post office"
+     Comment "Map mark and waypoint label: the office a postal run starts at (the pack names it)."
+    }
+    CustomStringTableItem "{74032FC49746CAB7}" {
+     Id "LF-JobMap_PostReturn"
+     Target_en_us "Post office"
+     Comment "Map mark and waypoint label: the office a postal run returns the van to (the pack names it)."
+    }
+    CustomStringTableItem "{78DC7678389C4C63}" {
+     Id "LF-JobMap_PostUnload"
+     Target_en_us "Post office"
+     Comment "Map mark and waypoint label: the office a postal run delivers to (the pack names it)."
     }
     CustomStringTableItem "{8C41F6B2A09D3E75}" {
      Id "LF-JobMap_Stop"
@@ -6235,6 +10350,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Sworn police officer. Requires an approved appointment."
      Target_es_es "Oficial de policía. Requiere un nombramiento aprobado."
      Comment "Description of the police job (appointment = whitelist)"
+    }
+    CustomStringTableItem "{4AD1BED424C85624}" {
+     Id "LF-Job_DeskQuit"
+     Target_en_us "Quit the job: %1"
+     Comment "Workplace desk action when the player already holds the job. %1 is the job name."
+    }
+    CustomStringTableItem "{0253B3296037A056}" {
+     Id "LF-Job_DeskTake"
+     Target_en_us "Take the job: %1"
+     Comment "Workplace desk action. %1 is the job name (Miner, Lumberjack, Farmer)."
+    }
+    CustomStringTableItem "{CD5B6F2CE37D13FD}" {
+     Id "LF-Job_DeskTakeName"
+     Target_en_us "Take the job"
+     Comment "Workplace desk action name in the prefab (the script prints the job name)."
     }
     CustomStringTableItem "{2FFBFD36EA8DB8AE}" {
      Id "LF-Job_FruitHarvest"
@@ -6323,9 +10453,9 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{A6F0C19B47735D9E}" {
      Id "LF-Job_NeedMedicCard"
-     Target_en_us "You need your ambulance service ID to go on duty. It is issued at the hospital."
-     Target_es_es "Necesitas la credencial del servicio de ambulancias para entrar de servicio. Se expide en el hospital."
-     Comment "Ambulance job refused: the player lacks the ambulance credential licence"
+     Target_en_us "You need the ambulance service ID to take this job. Ambulance crew clock in at the duty desk in the clinic instead."
+     Target_es_es "Necesitas la credencial del servicio de ambulancias para este trabajo. El personal de ambulancias ficha en el mostrador de servicio de la clínica."
+     Comment "Ambulance job refused: the player lacks the ambulance credential licence. Nothing issues that card; the crew goes on duty at the clinic desk (#5065)"
     }
     CustomStringTableItem "{0F3FC6994B2A56D8}" {
      Id "LF-Job_NeedPoliceBadge"
@@ -6400,9 +10530,24 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_es_es "{Police} de servicio"
      Comment "Hint title when a police officer starts a shift"
     }
+    CustomStringTableItem "{3148B2D8F16CAE32}" {
+     Id "LF-Job_Paid_Bonus"
+     Target_en_us "Paid {currency:sym}%1: run {currency:sym}%2, bonus +{currency:sym}%3"
+     Comment "Toast: a delivery run with a contract or standing bonus (#3148). %1 = all of it, %2 = the run's pay, %3 = the bonus."
+    }
+    CustomStringTableItem "{3148A1C7E05B9D21}" {
+     Id "LF-Job_Paid_Night"
+     Target_en_us "Paid {currency:sym}%1: run {currency:sym}%2, night +{currency:sym}%3"
+     Comment "Toast: a delivery run finished at night (#3148). %1 = all of it, %2 = the run's pay, %3 = the night rate's extra."
+    }
+    CustomStringTableItem "{3148C3E90A27BF43}" {
+     Id "LF-Job_Paid_NightBonus"
+     Target_en_us "Paid {currency:sym}%1: run {currency:sym}%2, night +{currency:sym}%3, bonus +{currency:sym}%4"
+     Comment "Toast: a delivery run finished at night with a bonus (#3148). %1 = all of it, %2 = the run's pay, %3 = the night extra, %4 = the bonus."
+    }
     CustomStringTableItem "{4A1C9E27B05D3F19}" {
      Id "LF-Job_ParcelDest"
-     Target_en_us "the porch past the brick-walled lock-up, east end of the street"
+     Target_en_us "the delivery stop marked on your map"
      Comment "Where a courier parcel goes. Shown in the parcel description."
     }
     CustomStringTableItem "{967C561794E4E4EC}" {
@@ -6424,9 +10569,9 @@ CustomStringTableItem "{44869271883D0402}" {
      Comment "Hint title when the player's job grade rises (employment fiction, not an arcade level-up)"
     }
     CustomStringTableItem "{B72D78719E88C276}" {
-     Id "LF-Job_RunStarted_Courier"
-     Target_en_us "Carry the parcel east along the street to the porch past the brick-walled lock-up, then Complete the run."
-     Comment "Toast when a courier picks up a parcel: where the drop is. Capitalized phrase is the drop-off action name."
+     Id "LF-Job_RunStarted_CourierDeposit"
+     Target_en_us "Carry the parcel to the delivery stop marked on your map, then Complete the run. Your {currency:sym}%1 deposit comes back on delivery."
+     Comment "Toast when a courier picks up a parcel: where the drop is and the cash deposit taken at the counter (%1). Capitalized phrase is the drop-off action name."
     }
     CustomStringTableItem "{958D10C1086B7C3E}" {
      Id "LF-Job_SignedUp"
@@ -6469,6 +10614,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_es_es "Trabajo"
      Comment "Hint title for work results"
     }
+    CustomStringTableItem "{35AF0FE5D6C58F4F}" {
+     Id "LF-Keybind_MapHelpToggle"
+     Target_en_us "Map: show or hide the help card"
+     Comment "Key binding menu entry for folding the map help card."
+    }
+    CustomStringTableItem "{59804671C301B6FE}" {
+     Id "LF-Keybind_MapWaypointClear"
+     Target_en_us "Map: clear waypoint"
+     Comment "Keybinding menu: clears the personal waypoint while the map is open (Backspace, gamepad Y twice)."
+    }
+    CustomStringTableItem "{76177DC570F67928}" {
+     Id "LF-Keybind_MapWaypointModifier"
+     Target_en_us "Map: set waypoint (hold, then left click)"
+     Comment "Keybinding menu: the modifier held with a map click to set the waypoint (keyboard Shift, gamepad Y)."
+    }
     CustomStringTableItem "{280FC8E5DDE60C95}" {
      Id "LF-Keybind_OpenEmote"
      Target_en_us "Open emote menu"
@@ -6488,6 +10648,26 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Keybind_VehicleLock"
      Target_en_us "Lock or unlock vehicle"
      Comment "Key binding menu label for the U key."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F1}" {
+     Id "LF-LandingRule_NoExit"
+     Target_en_us "Lift off and land on a marked pad first."
+     Comment "Get-out row refused after an off-pad helicopter landing in a town (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F2}" {
+     Id "LF-LandingRule_Refused"
+     Target_en_us "You landed off the pad. Lift off and land on a marked pad or outside the zone."
+     Comment "Toast to the pilot after an off-pad touchdown in a town (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F3}" {
+     Id "LF-LandingRule_Title"
+     Target_en_us "Landing"
+     Comment "Toast title of the landing rule (WW-13)."
+    }
+    CustomStringTableItem "{4D81C07A92E5B3F4}" {
+     Id "LF-LandingRule_Warn"
+     Target_en_us "Land only on a marked pad."
+     Comment "Toast to a pilot low over a town with no pad within 20 m (WW-13)."
     }
     CustomStringTableItem "{A81D7E3C7F1A56FE}" {
      Id "LF-Launder_Busy"
@@ -6554,6 +10734,56 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Check the wash"
      Comment "Laundering station action while the batch is still washing (#2853)."
     }
+    CustomStringTableItem "{27381134AAEF8E1F}" {
+     Id "LF-LawBook_Empty"
+     Target_en_us "No codes in this section."
+     Comment "Law-book page line when a section lists no codes."
+    }
+    CustomStringTableItem "{9DDDB9A7239FF396}" {
+     Id "LF-LawBook_LineFine"
+     Target_en_us "%1  {currency:sym}%2"
+     Comment "Law-book page line for a code with a fine and no time: %1 code name, %2 fine in dollars."
+    }
+    CustomStringTableItem "{81090FA397167E8F}" {
+     Id "LF-LawBook_LineFineTime"
+     Target_en_us "%1  {currency:sym}%2, %3 min"
+     Comment "Law-book page line: %1 code name, %2 fine in dollars, %3 time in minutes."
+    }
+    CustomStringTableItem "{F8582E4A8E0A84F1}" {
+     Id "LF-LawBook_LineJail"
+     Target_en_us "%1  jail only, %2 min"
+     Comment "Law-book page line for a jail-only code (no fine): %1 code name, %2 time in minutes."
+    }
+    CustomStringTableItem "{19E1E2EEA95E7990}" {
+     Id "LF-LawBook_Read"
+     Target_en_us "Read: %1"
+     Comment "Action on the law-book lectern, one per section. %1 = the section name."
+    }
+    CustomStringTableItem "{C9966D6AE8C46169}" {
+     Id "LF-LawBook_Section_criminal"
+     Target_en_us "Criminal"
+     Comment "Law-book section name: criminal codes."
+    }
+    CustomStringTableItem "{79D1B91FDF7A5E37}" {
+     Id "LF-LawBook_Section_narcotics"
+     Target_en_us "Narcotics"
+     Comment "Law-book section name: narcotics codes."
+    }
+    CustomStringTableItem "{A0D0B472BFD72AF7}" {
+     Id "LF-LawBook_Section_road"
+     Target_en_us "Traffic"
+     Comment "Law-book section name: road and traffic codes."
+    }
+    CustomStringTableItem "{36C97D557BFD5D82}" {
+     Id "LF-LawBook_Section_weapons"
+     Target_en_us "Weapons"
+     Comment "Law-book section name: weapons codes."
+    }
+    CustomStringTableItem "{519671401E89B54B}" {
+     Id "LF-LawBook_Title"
+     Target_en_us "Law book: %1"
+     Comment "Title of a law-book page. %1 = the section name."
+    }
     CustomStringTableItem "{59EE09E1B7435797}" {
      Id "LF-LawlessHud_Enter"
      Target_en_us "You entered a lawless area. Server rules are relaxed here. Watch your back."
@@ -6574,6 +10804,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Lawless area"
      Comment "Toast title when the player enters or leaves a lawless zone."
     }
+    CustomStringTableItem "{3A7C91E5D2B40F68}" {
+     Id "LF-LevelUpCard_Opens"
+     Target_en_us "Opens: %1"
+     Comment "Level-up HUD card (#4404). %1 = what the new level opens, the trade unlock text."
+    }
     CustomStringTableItem "{AFDD3C3A428C4C18}" {
      Id "LF-Level_Bonus"
      Target_en_us "Yield +%1% | Sale price +%2%"
@@ -6585,11 +10820,6 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "No standing bonuses yet"
      Target_es_es "Sin bonos activos"
      Comment "Character standing summary when there are no bonuses"
-    }
-    CustomStringTableItem "{502AD651193AD12E}" {
-     Id "LF-Level_Far_Any"
-     Target_en_us "You are not experienced enough for this yet."
-     Comment "Job-level gate refusal in words, never a number (#2700)."
     }
     CustomStringTableItem "{3AF129B888C991B7}" {
      Id "LF-Level_Far_Delivery"
@@ -6619,11 +10849,6 @@ CustomStringTableItem "{44869271883D0402}" {
     CustomStringTableItem "{41FE6820DDF1221C}" {
      Id "LF-Level_Far_Police"
      Target_en_us "You are not experienced enough in the force for this yet."
-     Comment "Job-level gate refusal in words, never a number (#2700)."
-    }
-    CustomStringTableItem "{21C91A1344B91226}" {
-     Id "LF-Level_Near_Any"
-     Target_en_us "You are almost experienced enough for this. A little more practice first."
      Comment "Job-level gate refusal in words, never a number (#2700)."
     }
     CustomStringTableItem "{83D47B50E56450B1}" {
@@ -6656,6 +10881,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Nearly there. A little more time on duty first."
      Comment "Job-level gate refusal in words, never a number (#2700)."
     }
+    CustomStringTableItem "{50B4954BCAFEE2D0}" {
+     Id "LF-Level_Needs"
+     Target_en_us "Needs %1 %2"
+     Comment "Level gate refusal for a trade with no words of its own (#4856). %1 = the trade, e.g. Smelting; %2 = the level, e.g. 8."
+    }
+    CustomStringTableItem "{D73232FD8F9ACA91}" {
+     Id "LF-Level_NeedsAny"
+     Target_en_us "Needs level %1"
+     Comment "Level gate refusal when the gate names no trade (#4856). %1 = the level."
+    }
     CustomStringTableItem "{2024E806595907BF}" {
      Id "LF-Level_Promoted"
      Target_en_us "Your record now reads grade %1. Your supervisor has put you down for further training."
@@ -6673,6 +10908,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Standing improved"
      Target_es_es "Mejora de categoría"
      Comment "Hint title when the character's overall standing rises (replaces an arcade LEVEL UP)"
+    }
+    CustomStringTableItem "{9D8FF04C43EF328F}" {
+     Id "LF-Level_TradeTier_1"
+     Target_en_us "Apprentice"
+     Comment "Trade tier word for levels 1 to 5, shown beside the trade on the F2 skill card (#4414). The pack may override it."
+    }
+    CustomStringTableItem "{F4ECAB69CD47C063}" {
+     Id "LF-Level_TradeTier_2"
+     Target_en_us "Hand"
+     Comment "Trade tier word for levels 6 to 11 (#4414)."
+    }
+    CustomStringTableItem "{5F256D6141465559}" {
+     Id "LF-Level_TradeTier_3"
+     Target_en_us "Journeyman"
+     Comment "Trade tier word for levels 12 to 19 (#4414)."
+    }
+    CustomStringTableItem "{50ED2B8D81EFB19E}" {
+     Id "LF-Level_TradeTier_4"
+     Target_en_us "Foreman"
+     Comment "Trade tier word for levels 20 to 27 (#4414)."
+    }
+    CustomStringTableItem "{D9282509B6BB1C35}" {
+     Id "LF-Level_TradeTier_5"
+     Target_en_us "Master"
+     Comment "Trade tier word for levels 28 to 30 (#4414)."
+    }
+    CustomStringTableItem "{FEB731F46AC70C21}" {
+     Id "LF-LicenceBarred_Driving"
+     Target_en_us "You cannot get a driver's license for %1 days."
+     Comment "Toast to the arrested player who held no driver's license: the conviction bars them from one. %1 = in-game days."
+    }
+    CustomStringTableItem "{ACF2B58E9F84E064}" {
+     Id "LF-LicenceBarred_Firearm"
+     Target_en_us "You cannot get a firearm permit for %1 days."
+     Comment "Toast to the arrested player who held no firearm permit: the conviction bars them from one. %1 = in-game days (agent playtest 2026-11-27)."
+    }
+    CustomStringTableItem "{709C605E471A9159}" {
+     Id "LF-LicenceBarred_Generic"
+     Target_en_us "You cannot get this license for %1 days."
+     Comment "Toast to the arrested player who did not hold the licence the conviction bars. %1 = in-game days."
     }
     CustomStringTableItem "{7782A81CDE1A5199}" {
      Id "LF-LicenceCounter_Applied"
@@ -6704,9 +10979,14 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Application taken. Your permit will be ready in about %1 hours. Come back to this desk to collect it."
      Comment "Licence desk: the fee was paid and the application filed. %1 = in-game hours until collection."
     }
+    CustomStringTableItem "{95873A41DBCA4881}" {
+     Id "LF-LicenceDesk_Banned"
+     Target_en_us "Refused: your firearm permit was seized. Come back in %1 days."
+     Comment "Licence desk refusal: a conviction seized the permit and its ban has not ended (#3432). %1 = in-game days left."
+    }
     CustomStringTableItem "{F6A22E21A8F71D11}" {
      Id "LF-LicenceDesk_Closed"
-     Target_en_us "The licence desk cannot help you right now."
+     Target_en_us "The license desk cannot help you right now."
      Comment "Licence desk: an internal failure; the server log names it."
     }
     CustomStringTableItem "{7E1C4A90D35B28F6}" {
@@ -6716,22 +10996,27 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{04D482BE05C4CD10}" {
      Id "LF-LicenceDesk_DrivingAction"
-     Target_en_us "Buy a driving licence"
+     Target_en_us "Buy a driver's license"
      Comment "Action on the licence desk: buy the driving licence at once for the fee in cash (#3128)."
     }
     CustomStringTableItem "{DB194A67205192B5}" {
      Id "LF-LicenceDesk_DrivingAlreadyHeld"
-     Target_en_us "You already hold a driving licence."
+     Target_en_us "You already hold a driver's license."
      Comment "Licence desk: the player already has the driving licence (#3128)."
+    }
+    CustomStringTableItem "{4A9DFB45430F1EEF}" {
+     Id "LF-LicenceDesk_DrivingBanned"
+     Target_en_us "Refused: your driver's license was seized. Come back in %1 days."
+     Comment "Licence desk refusal: a conviction seized the driving licence and its ban has not ended (#3432). %1 = in-game days left."
     }
     CustomStringTableItem "{34BBF90BAF789D18}" {
      Id "LF-LicenceDesk_DrivingIssued"
-     Target_en_us "Here is your driving licence."
+     Target_en_us "Here is your driver's license."
      Comment "Licence desk: the driving licence is handed over (#3128)."
     }
     CustomStringTableItem "{BD0E7DC7F5624449}" {
      Id "LF-LicenceDesk_DrivingNotAllowed"
-     Target_en_us "Refused: you do not meet the driving licence requirements."
+     Target_en_us "Refused: you do not meet the driver's license requirements."
      Comment "Licence desk refusal for the driving licence: the licence gate (system off, whitelist or job level) (#3128)."
     }
     CustomStringTableItem "{A23456CB32ABE45B}" {
@@ -6741,8 +11026,8 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{CA534EEB7372271B}" {
      Id "LF-LicenceDesk_NoCash"
-     Target_en_us "Refused: the fee is %1 in cash."
-     Comment "Licence desk refusal: not enough carried cash. %1 = the fee, formatted."
+     Target_en_us "Refused: the fee is %1, and your bank account and pockets hold less."
+     Comment "Licence desk refusal: the bank account plus carried cash is short of the fee. %1 = the fee, formatted."
     }
     CustomStringTableItem "{4CCA58108F1D9635}" {
      Id "LF-LicenceDesk_NotAllowed"
@@ -6771,7 +11056,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{7F3E30C72AFD4269}" {
      Id "LF-LicenceDesk_Title"
-     Target_en_us "Licence desk"
+     Target_en_us "License desk"
      Comment "Notification title for every licence desk answer (#1766)."
     }
     CustomStringTableItem "{CAE386363D4BEF98}" {
@@ -6781,22 +11066,42 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{9BA33F2D2CD65A73}" {
      Id "LF-LicenceDesk_Wanted"
-     Target_en_us "Refused: you are wanted by the {police}."
+     Target_en_us "Refused: you're wanted by the {police}."
      Comment "Licence desk refusal: the player's wanted level is above zero."
+    }
+    CustomStringTableItem "{A642D5DB4145E7D9}" {
+     Id "LF-LicenceSeized_Driving"
+     Target_en_us "Your driver's license has been seized for %1 days."
+     Comment "Toast to the arrested player: a conviction took the driving licence (#3432). %1 = ban in in-game days."
+    }
+    CustomStringTableItem "{D92AB6624E66E7E3}" {
+     Id "LF-LicenceSeized_Firearm"
+     Target_en_us "Your firearm permit has been seized for %1 days."
+     Comment "Toast to the arrested player: a conviction took the firearm permit (#3432). %1 = ban in in-game days."
+    }
+    CustomStringTableItem "{B409C651C883E235}" {
+     Id "LF-LicenceSeized_Generic"
+     Target_en_us "A license of yours has been seized for %1 days."
+     Comment "Toast to the arrested player: a conviction took a licence with no line of its own (#3432). %1 = ban in in-game days."
+    }
+    CustomStringTableItem "{190BA98B192ED320}" {
+     Id "LF-LicenceSeized_Plain"
+     Target_en_us "A license of yours has been seized."
+     Comment "Toast to the arrested player: a conviction took a licence with no ban period (#3432)."
     }
     CustomStringTableItem "{AA51A5C85F69418F}" {
      Id "LF-LicenceWhere_DRIVING_LICENCE"
-     Target_en_us "The licence desk"
+     Target_en_us "The license desk"
      Comment "Where the driving licence is sold, for a refusal (#3150). Neutral core text; a pack row with the same Id names the place."
     }
     CustomStringTableItem "{385688993BAD1A12}" {
      Id "LF-LicenceWhere_Default"
-     Target_en_us "Ask at the licence desk."
+     Target_en_us "Ask at the license desk."
      Comment "Refusal tail for a licence with no where text of its own (#3150)."
     }
     CustomStringTableItem "{3B2EC279E93EE312}" {
      Id "LF-LicenceWhere_FIREARM_PERMIT"
-     Target_en_us "The licence desk"
+     Target_en_us "The license desk"
      Comment "Where the firearm permit is sold, for a refusal (#3150). Neutral core text; the pack's row with the same Id names the place."
     }
     CustomStringTableItem "{4F0F698E82FCFE93}" {
@@ -6888,7 +11193,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{B45A8C5B2A8A570E}" {
      Id "LF-License_Driving_Name"
-     Target_en_us "Driving licence"
+     Target_en_us "Driver's license"
      Comment "Licence name: the driving licence sold at the licence desk (#3128)."
     }
     CustomStringTableItem "{C8B554017BA55A32}" {
@@ -6969,7 +11274,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{72CC7BD2B9986C3B}" {
      Id "LF-License_Granted_Title"
-     Target_en_us "Licence issued"
+     Target_en_us "License issued"
      Target_es_es "Licencia expedida"
      Comment "Hint title when a licence is granted"
     }
@@ -7011,8 +11316,8 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{3D7CB03E481166E3}" {
      Id "LF-License_MedicAccess_Desc"
-     Target_en_us "Official ambulance service credential. Required to go on duty."
-     Target_es_es "Acreditación oficial del servicio de ambulancias. Necesaria para entrar de servicio."
+     Target_en_us "Official ambulance service credential. Ambulance crew on duty at the clinic count as holding it."
+     Target_es_es "Acreditación oficial del servicio de ambulancias. El personal de ambulancias de servicio en la clínica cuenta como titular."
      Comment "Licence description"
     }
     CustomStringTableItem "{8E937DCF7ED8F47C}" {
@@ -7095,7 +11400,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{344D05FF039E5DB8}" {
      Id "LF-License_MinerIron_Desc"
-     Target_en_us "Permits cutting iron ore with a pick. Mine work only."
+     Target_en_us "Permits mining iron with a pick. Mine work only."
      Target_es_es "Permite extraer hierro con pico. Solo para trabajo de mina."
      Comment "Licence description"
     }
@@ -7131,7 +11436,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{D4F41D86072924D4}" {
      Id "LF-License_PoliceArrest_Desc"
-     Target_en_us "Authorises arrests. Police officers on the roster only."
+     Target_en_us "Authorizes arrests. Police officers on the roster only."
      Target_es_es "Autoriza a realizar arrestos. Solo para policías en plantilla."
      Comment "Licence description"
     }
@@ -7143,7 +11448,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{C5AA33FDAE156EF8}" {
      Id "LF-License_PoliceFine_Desc"
-     Target_en_us "Authorises issuing fines. Police officers on the roster only."
+     Target_en_us "Authorizes issuing fines. Police officers on the roster only."
      Target_es_es "Autoriza a imponer multas. Solo para policías en plantilla."
      Comment "Licence description"
     }
@@ -7155,7 +11460,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{8D66BEC61FE33397}" {
      Id "LF-License_PoliceSearch_Desc"
-     Target_en_us "Authorises searching suspects. Police officers on the roster only."
+     Target_en_us "Authorizes searching suspects. Police officers on the roster only."
      Target_es_es "Autoriza a registrar a sospechosos. Solo para policías en plantilla."
      Comment "Licence description"
     }
@@ -7181,6 +11486,56 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Unemployed"
      Target_es_es "Desempleado"
      Comment "Licence name: no employment"
+    }
+    CustomStringTableItem "{3D9A51E07C2B4F62}" {
+     Id "LF-LiveryShop_Camo"
+     Target_en_us "Camouflage paint"
+     Comment "Bay paint job: a drab green camouflage repaint."
+    }
+    CustomStringTableItem "{B605EF2446246A47}" {
+     Id "LF-LiveryShop_Done"
+     Target_en_us "Fresh paint. Your car is waiting on the pad."
+     Comment "The respray or livery was paid for and the car came back in the new paint."
+    }
+    CustomStringTableItem "{9EA5DE59135EED28}" {
+     Id "LF-LiveryShop_Hint"
+     Target_en_us "Paint bay: park your own car on the pad"
+     Comment "Action row beside the paint bay pad while the reader has no car of theirs on it."
+    }
+    CustomStringTableItem "{4B4F10AFC83A6950}" {
+     Id "LF-LiveryShop_NoCash"
+     Target_en_us "You do not have enough cash on you for this paint job."
+     Comment "Respray refused: the owner carries less cash than the price."
+    }
+    CustomStringTableItem "{216DFEE917592D1F}" {
+     Id "LF-LiveryShop_NoOption"
+     Target_en_us "That paint job is not offered for this car."
+     Comment "Respray refused: the chosen paint or livery does not fit this model."
+    }
+    CustomStringTableItem "{99F69992AB7041A6}" {
+     Id "LF-LiveryShop_NotInBay"
+     Target_en_us "Drive the car into the paint bay first."
+     Comment "Respray refused: the owner's car is not standing in the mechanic's bay."
+    }
+    CustomStringTableItem "{3D9A51E07C2B4F61}" {
+     Id "LF-LiveryShop_Police"
+     Target_en_us "{police} livery"
+     Comment "Bay paint job: the department's white-and-navy repaint, sold to police only."
+    }
+    CustomStringTableItem "{669C1BF76FE6381B}" {
+     Id "LF-LiveryShop_Row"
+     Target_en_us "Paint: %1 ({currency:sym}%2)"
+     Comment "Action row on the paint bay: %1 is the paint or livery name, %2 the price."
+    }
+    CustomStringTableItem "{B1DCC57A7522779C}" {
+     Id "LF-LiveryShop_Title"
+     Target_en_us "Paint bay"
+     Comment "Toast title for the respray bay."
+    }
+    CustomStringTableItem "{C4C7B2C8203E90BD}" {
+     Id "LF-LiveryShop_WrongJob"
+     Target_en_us "That is a service livery. Only that department can order it."
+     Comment "Respray refused: a police or ambulance livery for someone without the job."
     }
     CustomStringTableItem "{E767EB7F650628AD}" {
      Id "LF-LockerBank_AlreadyRented"
@@ -7221,6 +11576,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-LockerBank_Rented"
      Target_en_us "You rented a locker here."
      Comment "Toast: the rent was paid and the locker at this bank is the player's."
+    }
+    CustomStringTableItem "{5201A1D7C3E94B10}" {
+     Id "LF-LockerBank_RentedOnce"
+     Target_en_us "You rented a locker here for %1. It never runs out."
+     Comment "Toast: the rent was paid and the rent never lapses (rentPeriodDays 0). %1 is the price (#5201)."
+    }
+    CustomStringTableItem "{5201A1D7C3E94B11}" {
+     Id "LF-LockerBank_RentedPeriod"
+     Target_en_us "You rented a locker here for %1. The rent runs out, so renew it at the locker bank."
+     Comment "Toast: the rent was paid and one payment covers a limited time. %1 is the price (#5201)."
     }
     CustomStringTableItem "{6A90D3BA614FE639}" {
      Id "LF-LockerBank_Title"
@@ -7337,6 +11702,71 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Logged out"
      Comment "World-space tag over a logged-out player's body (#1974)."
     }
+    CustomStringTableItem "{C2059960A9DF4550}" {
+     Id "LF-Loot_Cooldown"
+     Target_en_us "Nothing new here yet. Try again in about %1 min."
+     Comment "Toast: an emptied container has not refilled yet. %1 = minutes."
+    }
+    CustomStringTableItem "{0EFBD383AE6DFA08}" {
+     Id "LF-Loot_CrateName"
+     Target_en_us "Crate"
+     Comment "Name of a searchable loot crate in the inventory."
+    }
+    CustomStringTableItem "{9304B5DAB88FF982}" {
+     Id "LF-Loot_Found"
+     Target_en_us "You search the crate and find something."
+     Comment "Toast after a search filled the container."
+    }
+    CustomStringTableItem "{D21D64729C6E9008}" {
+     Id "LF-Loot_Open"
+     Target_en_us "Open crate"
+     Comment "Action on a loot container: opens it as normal storage."
+    }
+    CustomStringTableItem "{A9AB3A8A23789166}" {
+     Id "LF-Loot_Search"
+     Target_en_us "Search"
+     Comment "Action on a loot container: a short hold that fills it from its loot table (#3343)."
+    }
+    CustomStringTableItem "{292DEA0C67C02DD6}" {
+     Id "LF-Loot_StillStocked"
+     Target_en_us "There is still something in here."
+     Comment "Toast: a search added nothing because the container still holds items."
+    }
+    CustomStringTableItem "{F4126E9A5B38D07C}" {
+     Id "LF-LostAndFound_CannotAfford"
+     Target_en_us "You do not have the fee in cash."
+     Comment "Toast: the reclaim fee is not in hand; nothing was taken and nothing moved."
+    }
+    CustomStringTableItem "{0D58B6F3C7A1924E}" {
+     Id "LF-LostAndFound_Nothing"
+     Target_en_us "Nothing of yours is waiting here."
+     Comment "Toast: nothing waits at this site's lost-and-found for the player (a stranger, or already taken)."
+    }
+    CustomStringTableItem "{67B3D08E2C915FA4}" {
+     Id "LF-LostAndFound_OutOfReach"
+     Target_en_us "Step closer to the lost-and-found box."
+     Comment "Toast: no lost-and-found box within reach."
+    }
+    CustomStringTableItem "{3E71A5C08D294B6F}" {
+     Id "LF-LostAndFound_Reclaim"
+     Target_en_us "Reclaim your things (fee)"
+     Comment "Action on the lost-and-found box: pay the reclaim fee and take back what a lapsed locker held."
+    }
+    CustomStringTableItem "{A90C42E7165DB83F}" {
+     Id "LF-LostAndFound_Reclaimed"
+     Target_en_us "You paid the fee and took your things back."
+     Comment "Toast: the reclaim fee was taken and every waiting item moved to the player."
+    }
+    CustomStringTableItem "{C28E5A1F90D64B37}" {
+     Id "LF-LostAndFound_Refused"
+     Target_en_us "The lost-and-found could not hand your things over."
+     Comment "Toast: the reclaim was refused for another reason; see the log."
+    }
+    CustomStringTableItem "{19F7C4B6E3A85D02}" {
+     Id "LF-LostAndFound_Title"
+     Target_en_us "Lost and found"
+     Comment "Title of the lost-and-found box prompt and toast."
+    }
     CustomStringTableItem "{EBA0820132F44791}" {
      Id "LF-Lot_Browse"
      Target_en_us "Look at the cars"
@@ -7359,7 +11789,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{F332871C9531979A}" {
      Id "LF-Lot_ChangeLocksRow"
-     Target_en_us "Change the locks: %1"
+     Target_en_us "Locks: %1"
      Comment "Car lot sheet row: re-key the car with this plate. %1 = the plate."
     }
     CustomStringTableItem "{EEBDBD6504C8B4FF}" {
@@ -7387,6 +11817,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "needs %1"
      Comment "Car lot row for a cheap car the reader cannot afford in cash. %1 is the price."
     }
+    CustomStringTableItem "{875D23933B55810A}" {
+     Id "LF-Lot_NeedsDrivingLicence"
+     Target_en_us "Not without a driver's license. The license desk issues it for %1."
+     Comment "Car lot refusal when the server asks for a driving licence (#3151). %1 is the fee. Neutral core text; a pack row with the same Id names the place."
+    }
+    CustomStringTableItem "{B7C2E4F1A93D5680}" {
+     Id "LF-Lot_NeedsTruckLicence"
+     Target_en_us "Trucks need the truck license first. The license desk runs the truck check for %1."
+     Comment "Vehicle lot refusal for a truck without the truck license (#4417). %1 is the truck check fee. Neutral core text."
+    }
+    CustomStringTableItem "{5C1E7A94D2B03F68}" {
+     Id "LF-Lot_RowNeedsTruck"
+     Target_en_us "%1 (needs truck license)"
+     Comment "Vehicle lot sheet: a truck row says it needs the truck license before Buy (#4417). %1 is the truck's name."
+    }
     CustomStringTableItem "{B58D71B1650E8EBB}" {
      Id "LF-Lot_Rule"
      Target_en_us "Cars up to %1 are paid in cash. Dearer cars are paid from your bank: deposit cash at the ATM first."
@@ -7401,6 +11846,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Lumber_AlreadyFelled"
      Target_en_us "This tree is already down."
      Comment "Toast: felling refused, the tree is felled and has not regrown (#3259)."
+    }
+    CustomStringTableItem "{C80E5A37B2F94D16}" {
+     Id "LF-Lumber_ClassHardwood"
+     Target_en_us "hardwood"
+     Comment "Wood class word in the fell prompt (#3260)."
+    }
+    CustomStringTableItem "{2D94B6F8C1A07E53}" {
+     Id "LF-Lumber_ClassSoftwood"
+     Target_en_us "softwood"
+     Comment "Wood class word in the fell prompt (#3260)."
+    }
+    CustomStringTableItem "{91B7D2E4A6F30C58}" {
+     Id "LF-Lumber_ClassTree"
+     Target_en_us "tree"
+     Comment "Wood class word in the fell prompt when the class is unknown (#3260)."
+    }
+    CustomStringTableItem "{5F2A8C41D7E36B90}" {
+     Id "LF-Lumber_Fell"
+     Target_en_us "Fell tree (%1, %2 s)"
+     Comment "Prompt of the axe hold action on a map tree (#3260). %1 = wood class, %2 = hold seconds."
+    }
+    CustomStringTableItem "{A7C3E19B50D84F26}" {
+     Id "LF-Lumber_Felled"
+     Target_en_us "Tree down. %1 log(s) on the ground."
+     Comment "Toast: a map tree was felled (#3260). %1 = logs dropped."
     }
     CustomStringTableItem "{994FBED5D9F12308}" {
      Id "LF-Lumber_NearBuilding"
@@ -7452,6 +11922,176 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Taser cartridge"
      Comment "Inventory name of the taser's single-shot cartridge."
     }
+    CustomStringTableItem "{69DF48978FFA6832}" {
+     Id "LF-Mannequin_Bought"
+     Target_en_us "Bought for %1."
+     Comment "Toast after buying a piece off a mannequin. %1 price paid."
+    }
+    CustomStringTableItem "{D88719E262E2BBFE}" {
+     Id "LF-Mannequin_BoughtDropped"
+     Target_en_us "Bought for %1. Your pockets are full, so it is at your feet."
+     Comment "Toast: bought a piece, no room in the inventory, it was dropped at the buyer. %1 price paid."
+    }
+    CustomStringTableItem "{E3C98F280138BB07}" {
+     Id "LF-Mannequin_BoughtOutfit"
+     Target_en_us "Bought the whole outfit for %1."
+     Comment "Toast after buying a whole mannequin outfit. %1 price paid."
+    }
+    CustomStringTableItem "{E9FC2C3F7CA0EF0D}" {
+     Id "LF-Mannequin_BoughtOutfitDropped"
+     Target_en_us "Bought the whole outfit for %1. What did not fit is at your feet."
+     Comment "Toast: bought the outfit, some pieces were dropped at the buyer. %1 price paid."
+    }
+    CustomStringTableItem "{023966184146C94F}" {
+     Id "LF-Mannequin_BoughtPart"
+     Target_en_us "Bought part of the outfit for %1; the rest was refused."
+     Comment "Toast: the outfit sale stopped part way (a gate refused one piece). %1 price paid."
+    }
+    CustomStringTableItem "{1525CDCF4C868B0B}" {
+     Id "LF-Mannequin_BuyOutfit"
+     Target_en_us "Buy whole outfit: %1"
+     Comment "Mannequin action: buy every worn piece. %1 total price."
+    }
+    CustomStringTableItem "{749A44898F468261}" {
+     Id "LF-Mannequin_BuyPiece"
+     Target_en_us "Buy %1: %2"
+     Comment "Mannequin action: buy one worn piece. %1 item name, %2 price."
+    }
+    CustomStringTableItem "{097B35901C0BFF32}" {
+     Id "LF-Mannequin_NoCash"
+     Target_en_us "Not enough cash"
+     Comment "Mannequin action greyed: the player carries less cash than the price."
+    }
+    CustomStringTableItem "{F224EE96F400AC18}" {
+     Id "LF-Mannequin_OutfitSoldOut"
+     Target_en_us "A piece is sold out"
+     Comment "Mannequin outfit action greyed: one worn piece is sold out."
+    }
+    CustomStringTableItem "{CFF4E53D12DE196D}" {
+     Id "LF-Mannequin_SoldOut"
+     Target_en_us "Sold out"
+     Comment "Mannequin action greyed: the store has none of this piece left."
+    }
+    CustomStringTableItem "{95C19D11A4510149}" {
+     Id "LF-Mannequin_Title"
+     Target_en_us "Mannequin"
+     Comment "Toast title for a purchase off a dressed mannequin."
+    }
+    CustomStringTableItem "{8E30B6C33C6FD605}" {
+     Id "LF-MapAlarm_InProgress"
+     Target_en_us "Robbery in progress (alarm raised %1 min ago)"
+     Comment "Map place card: this place is being robbed now. %1 = whole minutes since its alarm went off."
+    }
+    CustomStringTableItem "{DB6032E5F040F5BA}" {
+     Id "LF-MapAlarm_InProgressNow"
+     Target_en_us "Robbery in progress (alarm just raised)"
+     Comment "Map place card: this place is being robbed now; the alarm went off under a minute ago."
+    }
+    CustomStringTableItem "{C2A51B918A2C343E}" {
+     Id "LF-MapAlarm_Key"
+     Target_en_us "Alarm: a red ring is a robbery in progress, a gray badge was robbed recently"
+     Comment "Map key entry explaining the alarm ring on place badges."
+    }
+    CustomStringTableItem "{E45E29B5B3493411}" {
+     Id "LF-MapAlarm_Recent"
+     Target_en_us "Robbed recently"
+     Comment "Map place card: this place was robbed a few minutes ago and its alarm has stopped."
+    }
+    CustomStringTableItem "{CA6AAA75BD284BC8}" {
+     Id "LF-MapHelp_Clear"
+     Target_en_us "Shift + Left click on the waypoint, or Backspace: clear it"
+     Comment "Map help card line, mouse and keyboard."
+    }
+    CustomStringTableItem "{E2D39593E3B44FE8}" {
+     Id "LF-MapHelp_ClearPad"
+     Target_en_us "Hold Y + A on the waypoint, or double-tap Y: clear it"
+     Comment "Map help card line, gamepad."
+    }
+    CustomStringTableItem "{E01B227758134106}" {
+     Id "LF-MapHelp_Folded"
+     Target_en_us "Map help: press F1"
+     Comment "Map help card folded to one line, mouse and keyboard."
+    }
+    CustomStringTableItem "{9BC7965FB084E408}" {
+     Id "LF-MapHelp_FoldedPad"
+     Target_en_us "Map help: click the left stick"
+     Comment "Map help card folded to one line, gamepad."
+    }
+    CustomStringTableItem "{005BC80EFBA87F74}" {
+     Id "LF-MapHelp_Hover"
+     Target_en_us "Hover an icon: see its name"
+     Comment "Map help card line, mouse and keyboard."
+    }
+    CustomStringTableItem "{3BBBDEAB72CC5988}" {
+     Id "LF-MapHelp_HoverPad"
+     Target_en_us "Move the cursor onto an icon: see its name"
+     Comment "Map help card line, gamepad (the right stick moves the map cursor)."
+    }
+    CustomStringTableItem "{7338A2A8E11FC065}" {
+     Id "LF-MapHelp_Legend"
+     Target_en_us "Key (right edge): what each icon is; hover a row to find them"
+     Comment "Map help card line: the Legend tab under Map key on the left edge."
+    }
+    CustomStringTableItem "{3B4BC9DDE46EB600}" {
+     Id "LF-MapHelp_NoWaypoint"
+     Target_en_us "No waypoint set"
+     Comment "Map help card, waypoint row when none is set."
+    }
+    CustomStringTableItem "{168BC3FE7884D09D}" {
+     Id "LF-MapHelp_Place"
+     Target_en_us "Click a place: set a waypoint there"
+     Comment "Map help card line, mouse and keyboard."
+    }
+    CustomStringTableItem "{E482C52EEABBD3E9}" {
+     Id "LF-MapHelp_PlacePad"
+     Target_en_us "A on a place: set a waypoint there"
+     Comment "Map help card line, gamepad."
+    }
+    CustomStringTableItem "{C34246D97B2CFB82}" {
+     Id "LF-MapHelp_Set"
+     Target_en_us "Shift + Left click: set a waypoint"
+     Comment "Map help card line, mouse and keyboard."
+    }
+    CustomStringTableItem "{1D544AF20A9433FB}" {
+     Id "LF-MapHelp_SetPad"
+     Target_en_us "Hold Y + A: set a waypoint"
+     Comment "Map help card line, gamepad."
+    }
+    CustomStringTableItem "{C517F4FC333CBD2E}" {
+     Id "LF-MapHelp_Title"
+     Target_en_us "How to use the map (F1 hides this)"
+     Comment "Map help card title, mouse and keyboard."
+    }
+    CustomStringTableItem "{A79B20C2E5C018E5}" {
+     Id "LF-MapHelp_TitlePad"
+     Target_en_us "How to use the map (left stick click hides this)"
+     Comment "Map help card title, gamepad."
+    }
+    CustomStringTableItem "{1AA71BD54941ADF6}" {
+     Id "LF-MapHelp_Waypoint"
+     Target_en_us "Waypoint: %1"
+     Comment "Map help card, waypoint row. %1 = the distance (340 m) or the place and the distance (Cafe, 340 m)."
+    }
+    CustomStringTableItem "{441F95A67FA9CF85}" {
+     Id "LF-MapKey_Alarm"
+     Target_en_us "Alarm: robbery"
+     Comment "Map key line: a red ring on a badge means a robbery is in progress there (grey badge: robbed recently)."
+    }
+    CustomStringTableItem "{203B7958738CC593}" {
+     Id "LF-MapKey_Run"
+     Target_en_us "Job run: hover a stop"
+     Comment "Map key line: hovering a badge on a job run draws its stops joined by a dashed line, numbered in order."
+    }
+    CustomStringTableItem "{4FDA78D6942096A2}" {
+     Id "LF-MapKey_Tab"
+     Target_en_us "Key: hide"
+     Comment "Map key column tab while the column is open: a click folds it."
+    }
+    CustomStringTableItem "{2D2A708C6C0BDC7C}" {
+     Id "LF-MapKey_TabFolded"
+     Target_en_us "Key"
+     Comment "Map key column tab while folded: a click opens the column of icons."
+    }
     CustomStringTableItem "{D920AB80A60A3625}" {
      Id "LF-MapKnown_ArrivalMarked"
      Target_en_us "The clerk pencils %1 places on the square onto your map."
@@ -7494,7 +12134,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{AA8F815614FBCA7B}" {
      Id "LF-MapLegend_Cat_underworld"
-     Target_en_us "Pencilled places"
+     Target_en_us "Penciled places"
      Comment "Map legend (#2244): category line, places the player only met and marked."
     }
     CustomStringTableItem "{532D924D534C72E5}" {
@@ -7554,13 +12194,43 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{EC872DF7663D8669}" {
      Id "LF-MapLegend_Tab"
-     Target_en_us "Map key"
+     Target_en_us "Find a place"
      Comment "Map legend (#2244): the tab on the map edge that opens the key."
     }
     CustomStringTableItem "{9188A58C330DB074}" {
      Id "LF-MapLegend_Title"
      Target_en_us "Map key"
      Comment "Map legend sheet (#2244): the sheet title."
+    }
+    CustomStringTableItem "{3B7E5C19A2D40F68}" {
+     Id "LF-MapMarkWaypoint_Label"
+     Target_en_us "Map marker"
+     Comment "Map: name under the HUD marker of the waypoint a player's own map marker sets, when the marker has no text of its own."
+    }
+    CustomStringTableItem "{A903D8336DDE33B0}" {
+     Id "LF-MapPlaces_CardClear"
+     Target_en_us "Your waypoint. Click again to clear."
+     Comment "Map place card, mouse: the waypoint is on this place."
+    }
+    CustomStringTableItem "{A4B75C962C2E3FDD}" {
+     Id "LF-MapPlaces_CardClearPad"
+     Target_en_us "Your waypoint. A again to clear."
+     Comment "Map place card, gamepad: the waypoint is on this place."
+    }
+    CustomStringTableItem "{26B1FA3CD62AF095}" {
+     Id "LF-MapPlaces_CardCrowded"
+     Target_en_us "Also here: %1. Click to zoom in."
+     Comment "Map place card for places that share one spot on the map. %1 = the other places, comma separated."
+    }
+    CustomStringTableItem "{BA2C603B8BA2DEAA}" {
+     Id "LF-MapPlaces_CardSet"
+     Target_en_us "Click: set waypoint"
+     Comment "Map place card under the cursor, mouse: what a click on the place does."
+    }
+    CustomStringTableItem "{A752450458ACD025}" {
+     Id "LF-MapPlaces_CardSetPad"
+     Target_en_us "A: set waypoint"
+     Comment "Map place card under the cursor, gamepad: what A on the place does."
     }
     CustomStringTableItem "{DE2AC99F6166AB0D}" {
      Id "LF-MapPlaces_ClusterNote"
@@ -7587,6 +12257,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Bank"
      Comment "Map POI kind name (#2230): the bank."
     }
+    CustomStringTableItem "{963CABB6216B6480}" {
+     Id "LF-MapPoi_BusStop"
+     Target_en_us "Bus stop"
+     Comment "Map place name: a bus stop."
+    }
     CustomStringTableItem "{9FA312C17AB06C17}" {
      Id "LF-MapPoi_Hospital"
      Target_en_us "Clinic"
@@ -7599,7 +12274,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{83D5FBD46034ADAD}" {
      Id "LF-MapPoi_PoliceArmoury"
-     Target_en_us "{Police} armoury"
+     Target_en_us "{Police} armory"
      Comment "Map POI kind name (#2230): the police armoury, shown to officers only."
     }
     CustomStringTableItem "{02A346FCF31764FE}" {
@@ -7611,6 +12286,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-MapPoi_Workplace"
      Target_en_us "Workplace"
      Comment "Map POI kind name (#2230): a job site."
+    }
+    CustomStringTableItem "{74C9103828270975}" {
+     Id "LF-MapRun_Card"
+     Target_en_us "%1: step %2 of %3, next: %4"
+     Comment "Map place card on a stop of a job run. %1 = run name (Mining run), %2 = this step, %3 = steps in the run, %4 = the next stop (furnace)."
+    }
+    CustomStringTableItem "{8E0453D4FDB992D1}" {
+     Id "LF-MapRun_CardLast"
+     Target_en_us "%1: step %2 of %3, last stop"
+     Comment "Map place card on the last stop of a job run. %1 = run name, %2 = this step, %3 = steps in the run."
     }
     CustomStringTableItem "{DC7EEF1A69D6A983}" {
      Id "LF-MapWaypoint_Label"
@@ -7632,6 +12317,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Safe zone"
      Comment "Map label of a safe zone at the closest zoom."
     }
+    CustomStringTableItem "{7C3A91D5E208B4F6}" {
+     Id "LF-Market_BelowLot"
+     Target_en_us "This buyer takes whole lots of %1. Bring at least one full lot."
+     Comment "Toast to the seller (#3622): the stack is smaller than one lot of a good priced per lot, so nothing was sold. %1 = the units in one lot."
+    }
     CustomStringTableItem "{5E8B1D70A3C94F26}" {
      Id "LF-Market_BoardNext"
      Target_en_us "Sell your goods to the trader at the price on the board."
@@ -7646,6 +12336,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Market_BoardWhat"
      Target_en_us "What the trader pays today for each good, chalked on the board."
      Comment "Sign catalog 'what' text of the trader price board face (never shown: the board's own Read action opens the prices card)."
+    }
+    CustomStringTableItem "{3B7C9A10E4D25F81}" {
+     Id "LF-Market_BuyerFull"
+     Target_en_us "They have enough for now. Try again in about %1 min."
+     Comment "Toast to the seller: a premium buyer's demand is spent. %1 = minutes until it takes one more unit (#3599). A pack row with the same Id adds where else to sell."
+    }
+    CustomStringTableItem "{3B7C9A10E4D25F83}" {
+     Id "LF-Market_BuyerFull_Title"
+     Target_en_us "Enough for now"
+     Comment "Title of the buyer-full toast (#3599)."
+    }
+    CustomStringTableItem "{3B7C9A10E4D25F82}" {
+     Id "LF-Market_BuyerNever"
+     Target_en_us "They have all they need of that."
+     Comment "Toast to the seller: a premium buyer's demand is spent and never refills (#3599)."
     }
     CustomStringTableItem "{E3A1B2C4D5F60719}" {
      Id "LF-Market_NoPrices"
@@ -7682,6 +12387,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "I'm paying full price for %1 again."
      Comment "Toast from the trader to the next seller once a good recovered a price band. %1 = good name (#2923)."
     }
+    CustomStringTableItem "{66656BD872EA3814}" {
+     Id "LF-MedicFleet_Take"
+     Target_en_us "Take the %1 ambulance"
+     Comment "Action on the medic car pool board (#4432). %1 = the title of the lowest medic rank that draws this ambulance (Orderly, Paramedic)."
+    }
+    CustomStringTableItem "{ADD3EECB7BFA4D40}" {
+     Id "LF-MedicFleet_Title"
+     Target_en_us "Ambulance pool"
+     Comment "Toast title (#4432): the medic car pool board."
+    }
     CustomStringTableItem "{DF4F6E621FD608FA}" {
      Id "LF-MedicRank_Doctor"
      Target_en_us "Doctor"
@@ -7704,13 +12419,13 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{3C71B0A2D4E5F612}" {
      Id "LF-Medic_Downed"
-     Target_en_us "You are down and bleeding out. You can give up (hold X) in %1 seconds."
+     Target_en_us "You are down and bleeding out. Wait for help, or give up (hold X) after %1 seconds."
      Comment "Toast: shown to a player who goes down."
     }
     CustomStringTableItem "{3C71B0A2D4E5F611}" {
      Id "LF-Medic_GiveUpTooEarly"
-     Target_en_us "You can give up in %1 seconds from going down."
-     Comment "Toast: give up asked too early."
+     Target_en_us "You can give up in %1 seconds."
+     Comment "Toast: give up asked too early. %1 is the seconds still to wait."
     }
     CustomStringTableItem "{3C71B0A2D4E5F610}" {
      Id "LF-Medic_Keybind_GiveUp"
@@ -7721,6 +12436,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Menu_Close"
      Target_en_us "Close"
      Comment "Generic button that closes a menu"
+    }
+    CustomStringTableItem "{F0FD6E2EE0E11D73}" {
+     Id "LF-Mining_NotOre"
+     Target_en_us "That is plain rock. Ore rocks are streaked rust red: swing at those."
+     Comment "Toast (first-2h review B8): a pickaxe hit a plain rock, not an ore rock."
     }
     CustomStringTableItem "{93B24FC92EC107AF}" {
      Id "LF-Mission_PlaytestTown_Details"
@@ -7747,104 +12467,339 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "You wear a New Life wristband. Stay away from where you died for %1 minutes."
      Comment "Toast on waking in hospital after a real death. %1 is the minutes."
     }
+    CustomStringTableItem "{3D9D0114019FA819}" {
+     Id "LF-NewspaperEdition_ArrestLine"
+     Target_en_us "%1 was jailed for %3 minutes."
+     Comment "Courier arrest line. %1 name, %3 minutes."
+    }
+    CustomStringTableItem "{A94FDE8D9CF2A01F}" {
+     Id "LF-NewspaperEdition_ArrestLineNoName"
+     Target_en_us "A resident was jailed for %3 minutes."
+     Comment "Courier arrest line with no name. %3 minutes."
+    }
+    CustomStringTableItem "{894E6ED818297742}" {
+     Id "LF-NewspaperEdition_ArrestsHeadline"
+     Target_en_us "Arrests this week"
+     Comment "Courier section headline."
+    }
+    CustomStringTableItem "{31C3FFDEC5C100E6}" {
+     Id "LF-NewspaperEdition_BreakHeadline"
+     Target_en_us "Break at the station"
+     Comment "Courier section headline for a prison break (#5245). Counts only."
+    }
+    CustomStringTableItem "{F78416D46659531B}" {
+     Id "LF-NewspaperEdition_BreakLine"
+     Target_en_us "%3 walked out of the cells; %4 taken back inside."
+     Comment "Courier prison break line (#5245). %3 got away, %4 taken back. Never names a prisoner. The pack names the town."
+    }
+    CustomStringTableItem "{C3E2924929C08D62}" {
+     Id "LF-NewspaperEdition_ContrabandHeadline"
+     Target_en_us "Contraband found"
+     Comment "Courier section headline for contraband found in a stop search (#5245)."
+    }
+    CustomStringTableItem "{A23D29C97329F4D3}" {
+     Id "LF-NewspaperEdition_ContrabandLine"
+     Target_en_us "Officers found %2 in a car search."
+     Comment "Courier contraband line (#5245). %2 the goods by class, e.g. 2 tobacco. No driver, no place."
+    }
+    CustomStringTableItem "{22BD063C26FD5B70}" {
+     Id "LF-NewspaperEdition_CrimeHeadline"
+     Target_en_us "Crimes reported"
+     Comment "Courier section headline for crimes reported, never with names."
+    }
+    CustomStringTableItem "{016F88C3A5AC3DB0}" {
+     Id "LF-NewspaperEdition_CrimeLine"
+     Target_en_us "%2: %3 reported this week."
+     Comment "Courier crime line. %2 offence, %3 count. No names."
+    }
+    CustomStringTableItem "{806AAD6D47CB71A9}" {
+     Id "LF-NewspaperEdition_Dateline"
+     Target_en_us "Week %1 edition"
+     Comment "Courier dateline: the week of the year."
+    }
+    CustomStringTableItem "{4B7E2D90A1C35F68}" {
+     Id "LF-NewspaperEdition_HiringHeadline"
+     Target_en_us "Now hiring"
+     Comment "Courier first-edition section: jobs a newcomer can start."
+    }
+    CustomStringTableItem "{D2158A6C3E9B07F4}" {
+     Id "LF-NewspaperEdition_HiringLine"
+     Target_en_us "%2 work is open to newcomers."
+     Comment "Courier first-edition line. %2 job name."
+    }
+    CustomStringTableItem "{C3B90415643DD861}" {
+     Id "LF-NewspaperEdition_LeaseHeadline"
+     Target_en_us "New tenants"
+     Comment "Courier section headline for hideout leases (#5245). Never says which building or who."
+    }
+    CustomStringTableItem "{2FBCED1C71D43B83}" {
+     Id "LF-NewspaperEdition_LeaseLine"
+     Target_en_us "Buildings with new tenants this week: %3."
+     Comment "Courier lease line (#5245). %3 leases signed. Never names the building or the tenants."
+    }
+    CustomStringTableItem "{6A025FF8D8D24473}" {
+     Id "LF-NewspaperEdition_MarketHeadline"
+     Target_en_us "Market prices"
+     Comment "Courier section headline."
+    }
+    CustomStringTableItem "{3CDD917F8D234034}" {
+     Id "LF-NewspaperEdition_MarketLine"
+     Target_en_us "%2: was %3, now %4."
+     Comment "Courier market line. %2 good, %3 old price, %4 new price."
+    }
+    CustomStringTableItem "{97C0E4B5F1A82D36}" {
+     Id "LF-NewspaperEdition_MarketLineFlat"
+     Target_en_us "%2: %3 this week."
+     Comment "Courier first-edition market line, no move yet. %2 good, %3 price."
+    }
+    CustomStringTableItem "{1B319DCEBD1A3319}" {
+     Id "LF-NewspaperEdition_OpeningLine"
+     Target_en_us "%1 bought a building plot for %3."
+     Comment "Courier plot sale line with a name; the core section prints no names (a plot is a home). %1 name, %3 price."
+    }
+    CustomStringTableItem "{1C6E4500C2E5F6C7}" {
+     Id "LF-NewspaperEdition_OpeningLineNoName"
+     Target_en_us "A building plot sold for %3."
+     Comment "Courier plot sale line, no name. %3 price."
+    }
+    CustomStringTableItem "{91D7413A2A1494B4}" {
+     Id "LF-NewspaperEdition_OpeningsHeadline"
+     Target_en_us "Land sales"
+     Comment "Courier section headline: building plots sold this week."
+    }
+    CustomStringTableItem "{FA7303F7E07F54FE}" {
+     Id "LF-NewspaperEdition_RewardLine"
+     Target_en_us "%1 collected %3 in call rewards."
+     Comment "Courier reward line. %1 name, %3 money."
+    }
+    CustomStringTableItem "{B70BC567343C4313}" {
+     Id "LF-NewspaperEdition_RewardLineNoName"
+     Target_en_us "An officer collected %3 in call rewards."
+     Comment "Courier reward line with no name. %3 money."
+    }
+    CustomStringTableItem "{874A06AA2DC6D702}" {
+     Id "LF-NewspaperEdition_RewardsHeadline"
+     Target_en_us "Rewards paid"
+     Comment "Courier section headline."
+    }
+    CustomStringTableItem "{608B18226D7FB220}" {
+     Id "LF-NewspaperEdition_RobPlace_Bank"
+     Target_en_us "bank"
+     Comment "Courier: the place a crew robbery hit (#5245)."
+    }
+    CustomStringTableItem "{99F9BB5E52018E7D}" {
+     Id "LF-NewspaperEdition_RobPlace_Fuel"
+     Target_en_us "fuel station"
+     Comment "Courier: the place a crew robbery hit (#5245)."
+    }
+    CustomStringTableItem "{2F3B670E548EEF0B}" {
+     Id "LF-NewspaperEdition_RobPlace_Shop"
+     Target_en_us "shop"
+     Comment "Courier: the place a crew robbery hit (#5245)."
+    }
+    CustomStringTableItem "{C1666FB6D7CC226E}" {
+     Id "LF-NewspaperEdition_RobPlace_Till"
+     Target_en_us "till"
+     Comment "Courier: the place a crew robbery hit when the till has no alarm kind (#5245)."
+    }
+    CustomStringTableItem "{2A72B957D15B07A2}" {
+     Id "LF-NewspaperEdition_RobberyHeadline"
+     Target_en_us "Hold-ups"
+     Comment "Courier section headline for crew robberies (#5245)."
+    }
+    CustomStringTableItem "{044610CA797266E0}" {
+     Id "LF-NewspaperEdition_RobberyLine"
+     Target_en_us "A crew of %3 held up a %2."
+     Comment "Courier crew robbery line (#5245). %2 the kind of place (RobPlace keys), %3 crew size. Never names a robber."
+    }
+    CustomStringTableItem "{A5C3E91D7B4F2068}" {
+     Id "LF-NewspaperEdition_ShopsHeadline"
+     Target_en_us "Shops open to newcomers"
+     Comment "Courier first-edition section: shops a fresh player can use."
+    }
+    CustomStringTableItem "{E81B46A2D09C735F}" {
+     Id "LF-NewspaperEdition_ShopsLine"
+     Target_en_us "%2 in %1: no license needed."
+     Comment "Courier first-edition shop line. %1 town, %2 shop name."
+    }
+    CustomStringTableItem "{3F7D20B9C6E1A584}" {
+     Id "LF-NewspaperEdition_ShopsLineNoTown"
+     Target_en_us "%2: no license needed."
+     Comment "Courier first-edition shop line outside any town. %2 shop name."
+    }
+    CustomStringTableItem "{4DD4F07F0C812A8E}" {
+     Id "LF-NewspaperEdition_Someone"
+     Target_en_us "A resident"
+     Comment "Courier: stands in for a name that is not known."
+    }
+    CustomStringTableItem "{9C41D7A2B35E6F08}" {
+     Id "LF-NewspaperPrison_Headline"
+     Target_en_us "Sent to the Correctional Center"
+     Comment "Courier headline (#5741): the week's prison transfers. A head count, never a name."
+    }
+    CustomStringTableItem "{D3A86E1F70B24C59}" {
+     Id "LF-NewspaperPrison_LineMany"
+     Target_en_us "%1 prisoners were moved to the Correctional Center this week."
+     Comment "Courier line (#5741) under the prison headline. %1 the number of prisoners transferred this week (two or more)."
+    }
+    CustomStringTableItem "{2E7B05F8A41C93D6}" {
+     Id "LF-NewspaperPrison_LineOne"
+     Target_en_us "One prisoner was moved to the Correctional Center this week."
+     Comment "Courier line (#5741) under the prison headline, when exactly one prisoner was transferred."
+    }
+    CustomStringTableItem "{A85489A0EF288609}" {
+     Id "LF-NewspaperReserve_Count_1"
+     Target_en_us "one"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{5FA6381D73E96FE4}" {
+     Id "LF-NewspaperReserve_Count_2"
+     Target_en_us "two"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{5CE24A60CD6D6B8E}" {
+     Id "LF-NewspaperReserve_Count_3"
+     Target_en_us "three"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{1B56BE331BC072E6}" {
+     Id "LF-NewspaperReserve_Count_4"
+     Target_en_us "four"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{A46625E62625314A}" {
+     Id "LF-NewspaperReserve_Count_5"
+     Target_en_us "five"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{784ABB1D30E6F90E}" {
+     Id "LF-NewspaperReserve_Count_6"
+     Target_en_us "six"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{2B281EE86D112A38}" {
+     Id "LF-NewspaperReserve_Count_7"
+     Target_en_us "seven"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{0505F473D4FBBF00}" {
+     Id "LF-NewspaperReserve_Count_8"
+     Target_en_us "eight"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{7DDF71DBD63A1407}" {
+     Id "LF-NewspaperReserve_Count_9"
+     Target_en_us "nine"
+     Comment "Courier (RV-13): a crew size printed as a word."
+    }
+    CustomStringTableItem "{0BA6D7B87D60D1EB}" {
+     Id "LF-NewspaperReserve_HitHeadline"
+     Target_en_us "Reserve depot hit; {police} seek %1"
+     Comment "Courier headline (RV-13): the reserve run escaped. %1 the crew size as a word (Count keys). Never names a robber."
+    }
+    CustomStringTableItem "{305BBD4AC8A0C32B}" {
+     Id "LF-NewspaperReserve_HitLine"
+     Target_en_us "The reserve depot was robbed in the night. {Police} are looking for a crew of %1."
+     Comment "Courier line (RV-13) under the hit headline. %1 the crew size as a word."
+    }
+    CustomStringTableItem "{B926ACE2335C8819}" {
+     Id "LF-NewspaperReserve_TakenHeadline"
+     Target_en_us "Robbers taken at the reserve depot"
+     Comment "Courier headline (RV-13): the reserve crew was stopped."
+    }
+    CustomStringTableItem "{E73248C69C3AFE86}" {
+     Id "LF-NewspaperReserve_TakenLine"
+     Target_en_us "{Police} stopped a crew of %1 at the reserve depot."
+     Comment "Courier line (RV-13) under the taken headline. %1 the crew size as a word."
+    }
+    CustomStringTableItem "{6F18C4B9E0D57A23}" {
+     Id "LF-NewspaperTurf_Headline"
+     Target_en_us "Who holds the villages"
+     Comment "Courier headline (#5741): the week's turf holders."
+    }
+    CustomStringTableItem "{B05E92D4C7A16F38}" {
+     Id "LF-NewspaperTurf_Line"
+     Target_en_us "%1 holds %2."
+     Comment "Courier line (#5741) under the turf headline, one per held village. %1 the gang's name, %2 the village. Never names a member."
+    }
+    CustomStringTableItem "{47D3A1E65B9C0F82}" {
+     Id "LF-NewspaperTurf_UnknownGang"
+     Target_en_us "A gang"
+     Comment "Courier (#5741): stands in for a gang that no longer exists."
+    }
+    CustomStringTableItem "{60ED2D502AEE4A5F}" {
+     Id "LF-Newspaper_BoardsBody"
+     Target_en_us "The notice boards carry the latest notices, job offers and prices. Read them before you head out."
+     Comment "Placeholder story text."
+    }
+    CustomStringTableItem "{A66899FB35600F3C}" {
+     Id "LF-Newspaper_BoardsHeadline"
+     Target_en_us "Notices on the boards"
+     Comment "Placeholder story headline: pointer to the town boards."
+    }
+    CustomStringTableItem "{A8404CF269808C13}" {
+     Id "LF-Newspaper_Dateline"
+     Target_en_us "This week's edition"
+     Comment "Newspaper dateline under the masthead, until the edition builder prints one."
+    }
+    CustomStringTableItem "{969E4E2B63561263}" {
+     Id "LF-Newspaper_ItemDesc"
+     Target_en_us "This week's edition, folded to a quarter. Read it for the news."
+     Comment "Item description: the weekly newspaper (WO-W2.1)."
+    }
+    CustomStringTableItem "{46E2290C5213FC5C}" {
+     Id "LF-Newspaper_ItemName"
+     Target_en_us "Newspaper"
+     Comment "Item name: the weekly newspaper (WO-W2.1)."
+    }
+    CustomStringTableItem "{4E0E41414B63DFEF}" {
+     Id "LF-Newspaper_Masthead"
+     Target_en_us "The Courier"
+     Comment "Newspaper masthead. Neutral core text; a pack overrides it with the island name."
+    }
+    CustomStringTableItem "{BBC844EEF191940C}" {
+     Id "LF-Newspaper_QuietBody"
+     Target_en_us "Nothing worth printing has happened yet. The next edition will tell you what people did this week."
+     Comment "Placeholder story text."
+    }
+    CustomStringTableItem "{236EB90A4E23A5EB}" {
+     Id "LF-Newspaper_QuietHeadline"
+     Target_en_us "A quiet week"
+     Comment "Placeholder story headline printed before the first edition exists."
+    }
+    CustomStringTableItem "{0CF5983D9127E9D1}" {
+     Id "LF-Newspaper_Read"
+     Target_en_us "Read the newspaper"
+     Comment "Item action: open the newspaper page (WO-W2.1)."
+    }
     CustomStringTableItem "{CA9A4B5596B7F647}" {
      Id "LF-Notify_TitleEms"
-     Target_en_us "[EMS] EMERGENCY"
+     Target_en_us "Emergency"
      Comment "Fallback toast title for an EMS alert with no title of its own."
-    }
-    CustomStringTableItem "{10C684BAFB8726FC}" {
-     Id "LF-Notify_TitleError"
-     Target_en_us "[ERROR]"
-     Comment "Fallback toast title for an error toast with no title of its own."
-    }
-    CustomStringTableItem "{935DFAAFB015C5B0}" {
-     Id "LF-Notify_TitleInfo"
-     Target_en_us "[INFO]"
-     Comment "Fallback toast title for an info toast with no title of its own."
     }
     CustomStringTableItem "{0EDECFCE6CD087EF}" {
      Id "LF-Notify_TitlePolice"
-     Target_en_us "[{POLICE}] ALERT"
+     Target_en_us "{Police} alert"
      Comment "Fallback toast title for a police alert with no title of its own."
     }
     CustomStringTableItem "{47BF95CEC2D7EE59}" {
      Id "LF-Notify_TitleRobbery"
-     Target_en_us "[ALARM] ROBBERY"
+     Target_en_us "Robbery alarm"
      Comment "Fallback toast title for a robbery alarm with no title of its own."
     }
     CustomStringTableItem "{134C8AE505DFAE31}" {
      Id "LF-Notify_TitleSms"
-     Target_en_us "[SMS] MESSAGE"
+     Target_en_us "New message"
      Comment "Fallback toast title for a received text message with no title of its own."
-    }
-    CustomStringTableItem "{AAE5379432E08885}" {
-     Id "LF-Notify_TitleSuccess"
-     Target_en_us "[SUCCESS]"
-     Comment "Fallback toast title for a success toast with no title of its own."
-    }
-    CustomStringTableItem "{EEDE8B6F5C239B08}" {
-     Id "LF-Notify_TitleWarning"
-     Target_en_us "[WARNING]"
-     Comment "Fallback toast title for a warning toast with no title of its own."
-    }
-    CustomStringTableItem "{B687CB4145329863}" {
-     Id "LF-NpcRole_farmer_Bye"
-     Target_en_us "Good luck."
-     Comment "NPC role talk (farmer), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{4B47713A4CD9AE59}" {
-     Id "LF-NpcRole_farmer_Greet"
-     Target_en_us "Afternoon. Mind the beds, I just planted."
-     Comment "NPC role talk (farmer), from tools/assets/outfits/roles.json."
     }
     CustomStringTableItem "{60C4E4355479468B}" {
      Id "LF-NpcRole_farmer_Name"
      Target_en_us "Farmer"
      Comment "NPC role talk (farmer), from tools/assets/outfits/roles.json."
     }
-    CustomStringTableItem "{6D8C2DC519E0E77B}" {
-     Id "LF-NpcRole_farmer_Rumour"
-     Target_en_us "Somebody has been pulling cabbages at night. I have started to sleep with the window open."
-     Comment "NPC role talk (farmer), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{D56BCCA730C6896B}" {
-     Id "LF-NpcRole_farmer_What"
-     Target_en_us "Cabbages, mostly. Plant them, water them, pull them. They sell at the market square when they are ready."
-     Comment "NPC role talk (farmer), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{1430364B918FE31C}" {
-     Id "LF-NpcRole_farmer_Where"
-     Target_en_us "The market square is down the main street. The traders there pay fair for a good cabbage."
-     Comment "NPC role talk (farmer), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{37198FB9F87D5EA3}" {
-     Id "LF-NpcRole_fence_Bye"
-     Target_en_us "We never spoke."
-     Comment "NPC role talk (fence), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{0B506A4143FB4C98}" {
-     Id "LF-NpcRole_fence_Greet"
-     Target_en_us "You did not see me. Now, what are you after?"
-     Comment "NPC role talk (fence), from tools/assets/outfits/roles.json."
-    }
     CustomStringTableItem "{7DDE7D6CEDCBC982}" {
      Id "LF-NpcRole_fence_Name"
      Target_en_us "Fence"
-     Comment "NPC role talk (fence), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{B9DD707B081D614A}" {
-     Id "LF-NpcRole_fence_Rumour"
-     Target_en_us "Somebody sold a drill and a charge to the wrong customer. The wrong customer was the {police}."
-     Comment "NPC role talk (fence), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{BD9E1AD26E9C116D}" {
-     Id "LF-NpcRole_fence_What"
-     Target_en_us "I sell tools to people who do not ask what they are for. Locks are hard and the {police} are harder. Choose the right tool."
-     Comment "NPC role talk (fence), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{083AD49A99ED768C}" {
-     Id "LF-NpcRole_fence_Where"
-     Target_en_us "Ask nobody about me. Keep to the back streets."
      Comment "NPC role talk (fence), from tools/assets/outfits/roles.json."
     }
     CustomStringTableItem "{3AEC9098FBC89EDC}" {
@@ -7877,64 +12832,14 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "The sawmill is where the road meets the woods. Follow the sound of the saws."
      Comment "NPC role talk (logger), from tools/assets/outfits/roles.json."
     }
-    CustomStringTableItem "{33B9466C347C4FE8}" {
-     Id "LF-NpcRole_mechanic_Bye"
-     Target_en_us "Drive safe."
-     Comment "NPC role talk (mechanic), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{4FC1E66A54CD5A66}" {
-     Id "LF-NpcRole_mechanic_Greet"
-     Target_en_us "Mind the oil. What is wrong with it?"
-     Comment "NPC role talk (mechanic), from tools/assets/outfits/roles.json."
-    }
     CustomStringTableItem "{53BFD39FAA73A5B0}" {
      Id "LF-NpcRole_mechanic_Name"
      Target_en_us "Mechanic"
      Comment "NPC role talk (mechanic), from tools/assets/outfits/roles.json."
     }
-    CustomStringTableItem "{3D7008D6A13D7B0D}" {
-     Id "LF-NpcRole_mechanic_Rumour"
-     Target_en_us "Somebody keeps asking me how to start a car without the key. I tell them to buy the key."
-     Comment "NPC role talk (mechanic), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{4E54D980F3E779E4}" {
-     Id "LF-NpcRole_mechanic_What"
-     Target_en_us "I fix cars. A new battery, a repair kit, the right fuel, and it runs. Most breakdowns are a flat battery."
-     Comment "NPC role talk (mechanic), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{19D46DA161EE5EB6}" {
-     Id "LF-NpcRole_mechanic_Where"
-     Target_en_us "The car lot is on the east side, and the fuel station is down the road. Fill up before you go far."
-     Comment "NPC role talk (mechanic), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{A64A2A62793D9F93}" {
-     Id "LF-NpcRole_medic_Bye"
-     Target_en_us "Look after yourself."
-     Comment "NPC role talk (medic), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{B7490A2D5A53DF2D}" {
-     Id "LF-NpcRole_medic_Greet"
-     Target_en_us "Come in. Are you hurt?"
-     Comment "NPC role talk (medic), from tools/assets/outfits/roles.json."
-    }
     CustomStringTableItem "{BD15D2974F55B43B}" {
      Id "LF-NpcRole_medic_Name"
      Target_en_us "Doctor"
-     Comment "NPC role talk (medic), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{30E2FD4036299CEF}" {
-     Id "LF-NpcRole_medic_Rumour"
-     Target_en_us "A lot of cuts from the sawmill this month. The men will not wear gloves."
-     Comment "NPC role talk (medic), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{887D2F527EDAA1C9}" {
-     Id "LF-NpcRole_medic_What"
-     Target_en_us "I patch people up. A bandage stops bleeding. Anything worse, come to me before it gets worse."
-     Comment "NPC role talk (medic), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{E27C1F1314F8CDF5}" {
-     Id "LF-NpcRole_medic_Where"
-     Target_en_us "If you need a bandage and I am not here, the general store keeps dressings by the counter."
      Comment "NPC role talk (medic), from tools/assets/outfits/roles.json."
     }
     CustomStringTableItem "{3D5F374C14CE715C}" {
@@ -7997,34 +12902,9 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "The {town} board on the square lists every office and who is hiring. The post office is next to the bank."
      Comment "NPC role talk (office), from tools/assets/outfits/roles.json."
     }
-    CustomStringTableItem "{83E5CC4E5D51B782}" {
-     Id "LF-NpcRole_police_Bye"
-     Target_en_us "Stay out of trouble."
-     Comment "NPC role talk (police), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{A046683357332A30}" {
-     Id "LF-NpcRole_police_Greet"
-     Target_en_us "Officer on duty. Keep your hands where I can see them, and we will get along."
-     Comment "NPC role talk (police), from tools/assets/outfits/roles.json."
-    }
     CustomStringTableItem "{01F9E92E5799351C}" {
      Id "LF-NpcRole_police_Name"
      Target_en_us "{Police} officer"
-     Comment "NPC role talk (police), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{49A24B144B6B7371}" {
-     Id "LF-NpcRole_police_Rumour"
-     Target_en_us "We have had burglaries along the main street. If you saw anything, tell us. People here remember faces."
-     Comment "NPC role talk (police), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{07A956FA5D2485F7}" {
-     Id "LF-NpcRole_police_What"
-     Target_en_us "I keep the peace and take the reports. Break into a shop or hurt someone and you will see me again."
-     Comment "NPC role talk (police), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{62757641F715D6E6}" {
-     Id "LF-NpcRole_police_Where"
-     Target_en_us "The station is the building behind me. The {town} board on the square lists everything else."
      Comment "NPC role talk (police), from tools/assets/outfits/roles.json."
     }
     CustomStringTableItem "{168CC753E6805BE1}" {
@@ -8057,94 +12937,19 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Walk the road, not the woods, until you know them. The coast is east and the farms are north."
      Comment "NPC role talk (ranger), from tools/assets/outfits/roles.json."
     }
-    CustomStringTableItem "{7FB5E557B32CDAA8}" {
-     Id "LF-NpcRole_store_clerk_Bye"
-     Target_en_us "Take care out there."
-     Comment "NPC role talk (store_clerk), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{E166A5A4DF548C9A}" {
-     Id "LF-NpcRole_store_clerk_Greet"
-     Target_en_us "Morning. Looking for something in particular?"
-     Comment "NPC role talk (store_clerk), from tools/assets/outfits/roles.json."
-    }
     CustomStringTableItem "{85F76A512682F9A4}" {
      Id "LF-NpcRole_store_clerk_Name"
      Target_en_us "Store clerk"
      Comment "NPC role talk (store_clerk), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{9B5EE0182A575409}" {
-     Id "LF-NpcRole_store_clerk_Rumour"
-     Target_en_us "Somebody has been asking whether I keep a safe under the counter. I do not, and I do not keep much cash either."
-     Comment "NPC role talk (store_clerk), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{CC45BA0D974D99A0}" {
-     Id "LF-NpcRole_store_clerk_What"
-     Target_en_us "I run the till and keep the shelves full. Bread, water, apples, dressings. If we do not have it, nobody in {town} does."
-     Comment "NPC role talk (store_clerk), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{F504491DC9865F5A}" {
-     Id "LF-NpcRole_store_clerk_Where"
-     Target_en_us "The market square is south of the main street if you want fruit and vegetables. Cars are sold at the lot on the east side."
-     Comment "NPC role talk (store_clerk), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{B177445AD966E34E}" {
-     Id "LF-NpcRole_teller_Bye"
-     Target_en_us "Good day. Mind your money."
-     Comment "NPC role talk (teller), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{1428CD8599FA8A99}" {
-     Id "LF-NpcRole_teller_Greet"
-     Target_en_us "Good day. Welcome to the bank. How can I help?"
-     Comment "NPC role talk (teller), from tools/assets/outfits/roles.json."
     }
     CustomStringTableItem "{F3F6D2AFCE92D2D0}" {
      Id "LF-NpcRole_teller_Name"
      Target_en_us "Bank teller"
      Comment "NPC role talk (teller), from tools/assets/outfits/roles.json."
     }
-    CustomStringTableItem "{00471DBB1C9CD1F1}" {
-     Id "LF-NpcRole_teller_Rumour"
-     Target_en_us "A man with no work and a drill in his bag asked me about the vault. I told him the vault is none of my business."
-     Comment "NPC role talk (teller), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{9455B6D150E0DCFF}" {
-     Id "LF-NpcRole_teller_What"
-     Target_en_us "I keep the counter and the accounts. Cash in your pocket is gone when you die. Money in the bank is not. The cash machine on the wall does deposits and withdrawals."
-     Comment "NPC role talk (teller), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{F73D61D21FC86CE9}" {
-     Id "LF-NpcRole_teller_Where"
-     Target_en_us "The post office is right beside us. The {town} board on the square lists the rest, and the {police} station is a short walk up the street."
-     Comment "NPC role talk (teller), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{8A817B1EEF80D979}" {
-     Id "LF-NpcRole_townsfolk_Bye"
-     Target_en_us "Take care."
-     Comment "NPC role talk (townsfolk), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{71D2F38275FD0E1F}" {
-     Id "LF-NpcRole_townsfolk_Greet"
-     Target_en_us "Hello. New in {town}?"
-     Comment "NPC role talk (townsfolk), from tools/assets/outfits/roles.json."
-    }
     CustomStringTableItem "{0093D099EE56193C}" {
      Id "LF-NpcRole_townsfolk_Name"
      Target_en_us "Resident"
-     Comment "NPC role talk (townsfolk), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{3A755020504E7116}" {
-     Id "LF-NpcRole_townsfolk_Rumour"
-     Target_en_us "People say the {police} are watching the main street. Burglars are about. Keep your doors locked."
-     Comment "NPC role talk (townsfolk), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{9E04F675DD356F60}" {
-     Id "LF-NpcRole_townsfolk_What"
-     Target_en_us "I live here. I get by, as everyone does. The work is simple and the people are decent."
-     Comment "NPC role talk (townsfolk), from tools/assets/outfits/roles.json."
-    }
-    CustomStringTableItem "{276C699503CB062D}" {
-     Id "LF-NpcRole_townsfolk_Where"
-     Target_en_us "The {town} board on the square shows everything. The post office hires couriers, and the bank is beside it."
      Comment "NPC role talk (townsfolk), from tools/assets/outfits/roles.json."
     }
     CustomStringTableItem "{0956000C64F43D0E}" {
@@ -8237,6 +13042,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Chop shop dismantling"
      Comment "Offence on a wanted poster: a stolen car was chopped (#415)."
     }
+    CustomStringTableItem "{6860E84495F88846}" {
+     Id "LF-Offence_DrunkDriving"
+     Target_en_us "Drunk driving"
+     Comment "Offence a licence seizure rule names (#3428): driving while impaired. Not in the crime catalog yet."
+    }
+    CustomStringTableItem "{3B7D5E1A94C2F608}" {
+     Id "LF-Offence_EscapedCustody"
+     Target_en_us "Escaped custody"
+     Comment "Offence on a wanted poster: a prisoner walked out of the jail in a break window (#3422)."
+    }
     CustomStringTableItem "{6E4CC71CE2AF3D51}" {
      Id "LF-Offence_HospitalRobbery"
      Target_en_us "Hospital robbery"
@@ -8262,6 +13077,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Murder"
      Comment "Offence on a wanted poster: the suspect killed a person (M1-27)."
     }
+    CustomStringTableItem "{E95567BA027671E4}" {
+     Id "LF-Offence_PrisonBreach"
+     Target_en_us "Breaking prisoners out"
+     Comment "Offence: blew the jail cells open to free the prisoners (two-layer jailbreak)."
+    }
     CustomStringTableItem "{467D009B1D72E627}" {
      Id "LF-Offence_RestrictedItem"
      Target_en_us "Carrying restricted equipment"
@@ -8284,7 +13104,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{02730936057A3FB7}" {
      Id "LF-Offence_UnlicensedItem"
-     Target_en_us "Carrying without a licence"
+     Target_en_us "Carrying without a license"
      Comment "Offence: carrying an item that needs a licence (a handgun without a firearm permit) (#988)."
     }
     CustomStringTableItem "{1FEDD190A93DC8BE}" {
@@ -8311,6 +13131,166 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Ops_RestartToast"
      Target_en_us "The server restarts in %1 minute(s)."
      Comment "Toast to every player at each restart warning step (Ops O6, #1265). %1 = minutes left."
+    }
+    CustomStringTableItem "{5D17A30C9E4B8F21}" {
+     Id "LF-OreGate_Title"
+     Target_en_us "Too hard for you yet"
+     Comment "Toast title when a pickaxe swing at an ore rock is refused for a low job level (a gated node row, #3243); the body is the job-level refusal in words."
+    }
+    CustomStringTableItem "{7D34417334CA2E12}" {
+     Id "LF-OrgFlagWall_Done"
+     Target_en_us "Your gang now flies the new flag."
+     Comment "Toast to the gang leader after picking a flag at the wall."
+    }
+    CustomStringTableItem "{0DD2469217004277}" {
+     Id "LF-OrgFlagWall_Fly"
+     Target_en_us "Fly the %1 flag"
+     Comment "Action on a sample flag at the registry flag wall. %1 is the flag name."
+    }
+    CustomStringTableItem "{5835D1DD383908D7}" {
+     Id "LF-OrgFlagWall_Held"
+     Target_en_us "That flag belongs to %1, and they are around. Pick another."
+     Comment "Toast when a flag is held by a gang with a member online. %1 is the holding gang."
+    }
+    CustomStringTableItem "{B717A91F51503F78}" {
+     Id "LF-OrgFlagWall_NoGang"
+     Target_en_us "You need a gang to fly a flag."
+     Comment "Toast to a player with no organization."
+    }
+    CustomStringTableItem "{5592F38460C60DB0}" {
+     Id "LF-OrgFlagWall_NotLeader"
+     Target_en_us "Only a gang leader can pick the gang flag."
+     Comment "Toast to a gang member who is not a leader."
+    }
+    CustomStringTableItem "{BDE4CC259DADC42D}" {
+     Id "LF-OrgFlagWall_Refused"
+     Target_en_us "That flag cannot be picked."
+     Comment "Toast when the pick is not one of the preset flags."
+    }
+    CustomStringTableItem "{2317577E1FF2C9F2}" {
+     Id "LF-OrgFlagWall_Same"
+     Target_en_us "Your gang already flies that flag."
+     Comment "Toast when the leader picks the flag the gang already has."
+    }
+    CustomStringTableItem "{6DD4905328743C3C}" {
+     Id "LF-OrgFlag_Name_01"
+     Target_en_us "Flag 1"
+     Comment "Neutral name of preset gang flag 1; a pack gives the real name."
+    }
+    CustomStringTableItem "{C7E4384645F27400}" {
+     Id "LF-OrgFlag_Name_02"
+     Target_en_us "Flag 2"
+     Comment "Neutral name of preset gang flag 2; a pack gives the real name."
+    }
+    CustomStringTableItem "{06CB274D16F5D514}" {
+     Id "LF-OrgFlag_Name_03"
+     Target_en_us "Flag 3"
+     Comment "Neutral name of preset gang flag 3; a pack gives the real name."
+    }
+    CustomStringTableItem "{4BBB49F3186E9C91}" {
+     Id "LF-OrgFlag_Name_04"
+     Target_en_us "Flag 4"
+     Comment "Neutral name of preset gang flag 4; a pack gives the real name."
+    }
+    CustomStringTableItem "{80848B99F9327F1F}" {
+     Id "LF-OrgFlag_Name_05"
+     Target_en_us "Flag 5"
+     Comment "Neutral name of preset gang flag 5; a pack gives the real name."
+    }
+    CustomStringTableItem "{41BB2518650EC259}" {
+     Id "LF-OrgFlag_Name_06"
+     Target_en_us "Flag 6"
+     Comment "Neutral name of preset gang flag 6; a pack gives the real name."
+    }
+    CustomStringTableItem "{3BFCE726AB706918}" {
+     Id "LF-OrgFlag_Name_07"
+     Target_en_us "Flag 7"
+     Comment "Neutral name of preset gang flag 7; a pack gives the real name."
+    }
+    CustomStringTableItem "{D549594C3E7CA88D}" {
+     Id "LF-OrgFlag_Name_08"
+     Target_en_us "Flag 8"
+     Comment "Neutral name of preset gang flag 8; a pack gives the real name."
+    }
+    CustomStringTableItem "{CD1F50FA7D06680B}" {
+     Id "LF-OrgFlag_Name_09"
+     Target_en_us "Flag 9"
+     Comment "Neutral name of preset gang flag 9; a pack gives the real name."
+    }
+    CustomStringTableItem "{F2D8608EB4BADFA2}" {
+     Id "LF-OrgFlag_Name_10"
+     Target_en_us "Flag 10"
+     Comment "Neutral name of preset gang flag 10; a pack gives the real name."
+    }
+    CustomStringTableItem "{1F4EC0E2CC8A7E46}" {
+     Id "LF-OrgFlag_Name_11"
+     Target_en_us "Flag 11"
+     Comment "Neutral name of preset gang flag 11; a pack gives the real name."
+    }
+    CustomStringTableItem "{9896D7B92896EC0A}" {
+     Id "LF-OrgFlag_Name_12"
+     Target_en_us "Flag 12"
+     Comment "Neutral name of preset gang flag 12; a pack gives the real name."
+    }
+    CustomStringTableItem "{82527DEB453A9885}" {
+     Id "LF-OrgFlag_Name_13"
+     Target_en_us "Flag 13"
+     Comment "Neutral name of preset gang flag 13; a pack gives the real name."
+    }
+    CustomStringTableItem "{914669FAB5989DD9}" {
+     Id "LF-OrgFlag_Name_14"
+     Target_en_us "Flag 14"
+     Comment "Neutral name of preset gang flag 14; a pack gives the real name."
+    }
+    CustomStringTableItem "{71BE884AF0AC76CD}" {
+     Id "LF-OrgFlag_Name_15"
+     Target_en_us "Flag 15"
+     Comment "Neutral name of preset gang flag 15; a pack gives the real name."
+    }
+    CustomStringTableItem "{1625AAF66BB314BA}" {
+     Id "LF-OrgFlag_Name_16"
+     Target_en_us "Flag 16"
+     Comment "Neutral name of preset gang flag 16; a pack gives the real name."
+    }
+    CustomStringTableItem "{1CB2F49578C1F055}" {
+     Id "LF-OrgFlag_Name_17"
+     Target_en_us "Flag 17"
+     Comment "Neutral name of preset gang flag 17; a pack gives the real name."
+    }
+    CustomStringTableItem "{57C899AC492EF9AC}" {
+     Id "LF-OrgFlag_Name_18"
+     Target_en_us "Flag 18"
+     Comment "Neutral name of preset gang flag 18; a pack gives the real name."
+    }
+    CustomStringTableItem "{0A2B3522F3279827}" {
+     Id "LF-OrgFlag_Name_19"
+     Target_en_us "Flag 19"
+     Comment "Neutral name of preset gang flag 19; a pack gives the real name."
+    }
+    CustomStringTableItem "{2323BD897B6C077E}" {
+     Id "LF-OrgFlag_Name_20"
+     Target_en_us "Flag 20"
+     Comment "Neutral name of preset gang flag 20; a pack gives the real name."
+    }
+    CustomStringTableItem "{0D9E9A7B4DE3D796}" {
+     Id "LF-OrgInactivity_Lapsed"
+     Target_en_us "No member came by in %1 days: the gang lost %2 turf pole(s) and %3 hideout lease(s)."
+     Comment "Toast to the first gang members back online (#5683): %1 the days, %2 poles lost, %3 hideout leases lost."
+    }
+    CustomStringTableItem "{6284D4D83295BBAD}" {
+     Id "LF-OrgInactivity_Title"
+     Target_en_us "Gang"
+     Comment "Toast title of the gang inactivity lapse (#5683)."
+    }
+    CustomStringTableItem "{D1325EB69512F8BF}" {
+     Id "LF-OrgProspect_Rank"
+     Target_en_us "Prospect"
+     Comment "Rank shown for a gang member who joined by invite less than 48 hours ago (#4455). No countdown."
+    }
+    CustomStringTableItem "{A033D8712C95A9F9}" {
+     Id "LF-OrgProspect_Refused"
+     Target_en_us "Prospects can't touch the gang fund or the stash yet."
+     Comment "Refusal for a gang prospect at the fund or the stash (#4455)."
     }
     CustomStringTableItem "{5AB8DC50BD7DC910}" {
      Id "LF-OrgRight_BUY_UPGRADE"
@@ -8574,7 +13554,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{CB90D6E283C0FEB5}" {
      Id "LF-OrgWarSheet_Title"
-     Target_en_us "Organisation wars"
+     Target_en_us "Organization wars"
      Comment "War sheet title (#2675)."
     }
     CustomStringTableItem "{7E0E46C2E4A95435}" {
@@ -8682,6 +13662,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Close the ledger"
      Comment "Ledger close button."
     }
+    CustomStringTableItem "{D2628F8C9104150A}" {
+     Id "LF-Org_Decline"
+     Target_en_us "Decline %1"
+     Comment "Interaction entry: turn down the offer of the person faced. %1 is the organization."
+    }
+    CustomStringTableItem "{1686AD303E7B2F40}" {
+     Id "LF-Org_DeclineGeneric"
+     Target_en_us "Decline"
+     Comment "Fallback name of the decline entry; the handler names the organization."
+    }
+    CustomStringTableItem "{E7F11EA621C1BA74}" {
+     Id "LF-Org_Declined"
+     Target_en_us "You turned down %1."
+     Comment "Toast to the invitee after Decline. %1 is the organization."
+    }
     CustomStringTableItem "{BA50E8C027423E0C}" {
      Id "LF-Org_DemoteGeneric"
      Target_en_us "Demote"
@@ -8724,12 +13719,12 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{15CA4CCA7E9E4914}" {
      Id "LF-Org_GiveUpLease"
-     Target_en_us "Give up the lease"
+     Target_en_us "Give up"
      Comment "Ledger row action: the holder gives the hideout yard lease back (#2572)."
     }
     CustomStringTableItem "{6D53E58AC9FADED3}" {
      Id "LF-Org_Hideout"
-     Target_en_us "Alley yard lease"
+     Target_en_us "Yard lease"
      Comment "Ledger row label: the hideout yard off the registry alley."
     }
     CustomStringTableItem "{CF1AB48D810C8C66}" {
@@ -8769,12 +13764,12 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{FAF2A876ADF64AE5}" {
      Id "LF-Org_LeaseGivenUp"
-     Target_en_us "You gave the alley yard back. Its gate is shut."
+     Target_en_us "You gave the yard back. Its gate is shut."
      Comment "Ledger notice after the lease is given up (#2572)."
     }
     CustomStringTableItem "{22205B2B89D3D298}" {
      Id "LF-Org_LeaseOurs"
-     Target_en_us "Yours - members enter"
+     Target_en_us "Yours"
      Comment "Hideout lease status: this organization holds it."
     }
     CustomStringTableItem "{376956E573282A68}" {
@@ -8794,7 +13789,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{BD09FA58337E3B9B}" {
      Id "LF-Org_Leased"
-     Target_en_us "The alley yard is yours. Members open its gate."
+     Target_en_us "The yard is yours. Members open its gate."
      Comment "Ledger notice after the lease."
     }
     CustomStringTableItem "{7B6C0A4DF16E499F}" {
@@ -8881,6 +13876,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Org_NotOwned"
      Target_en_us "Not owned"
      Comment "Ledger row status: upgrade not owned."
+    }
+    CustomStringTableItem "{6361E95B1AFC26BD}" {
+     Id "LF-Org_OfferDeclined"
+     Target_en_us "Your offer was turned down."
+     Comment "Toast to the inviter: the invitee chose Decline."
     }
     CustomStringTableItem "{3E111C0C61E4B594}" {
      Id "LF-Org_OfferMade"
@@ -9002,6 +14002,166 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Your rank is now %1."
      Comment "Toast to the promoted or demoted member. %1 is the new rank."
     }
+    CustomStringTableItem "{56655C954626CD1D}" {
+     Id "LF-OutpostBoard_Hint"
+     Target_en_us "Better pieces for friends of the camp"
+     Comment "Last chalk line of the outpost board for a reader below the crate top tier. Never a tier or a number (N1)."
+    }
+    CustomStringTableItem "{5BD9E4FA0AF8FA6C}" {
+     Id "LF-OutpostBoard_Next"
+     Target_en_us "Ask at the crate beside the board."
+     Comment "Sign catalog next text of the outpost stock board."
+    }
+    CustomStringTableItem "{7905DE54080B09B0}" {
+     Id "LF-OutpostBoard_None"
+     Target_en_us "Nothing on the shelf today"
+     Comment "Chalk line of the outpost board when the crate has no stock rows."
+    }
+    CustomStringTableItem "{E4EC46DA39DBA91A}" {
+     Id "LF-OutpostBoard_Read"
+     Target_en_us "Read the board"
+     Comment "Read row on the outpost chalk board: refreshes the lines painted on its face. No window opens."
+    }
+    CustomStringTableItem "{A7D148B678DA6EA2}" {
+     Id "LF-OutpostBoard_Title"
+     Target_en_us "Today's stock"
+     Comment "Sign title of the chalk board beside the outpost crate (#4452)."
+    }
+    CustomStringTableItem "{ACDAC44B906974C2}" {
+     Id "LF-OutpostBoard_What"
+     Target_en_us "What the quartermaster has on hand today, with the price of each."
+     Comment "Sign catalog what text of the outpost stock board (the face prints the live rows)."
+    }
+    CustomStringTableItem "{520C10CDD07CEBC1}" {
+     Id "LF-OutpostBuyer_Full"
+     Target_en_us "I have enough for now. Come back in about %1 minutes."
+     Comment "Toast: the outpost buyer is at its demand cap (#4225). %1 = minutes until it takes another crate."
+    }
+    CustomStringTableItem "{52AFBF7DB477710B}" {
+     Id "LF-OutpostBuyer_FullNever"
+     Target_en_us "I have all the crates I need."
+     Comment "Toast: the outpost buyer is full and never refills (#4225)."
+    }
+    CustomStringTableItem "{BC8A7CE6BEE6A4A4}" {
+     Id "LF-OutpostBuyer_NoCrate"
+     Target_en_us "You have nothing I want."
+     Comment "Toast: the seller carries no contraband crate (#4225)."
+    }
+    CustomStringTableItem "{F87785E45E6D35AE}" {
+     Id "LF-OutpostBuyer_NoRun"
+     Target_en_us "Where did this come from? I only take crates that came up the road on a run."
+     Comment "Toast: the seller has no running, driven convoy run to close (#4225)."
+    }
+    CustomStringTableItem "{68EABF9028240138}" {
+     Id "LF-OutpostBuyer_NotTrusted"
+     Target_en_us "I don't buy that from strangers. Do more business with us first."
+     Comment "Toast: the outpost buyer refuses a carton from a seller below underworld tier 2 (#5272)."
+    }
+    CustomStringTableItem "{42236C5858B2F6DA}" {
+     Id "LF-OutpostBuyer_Sell"
+     Target_en_us "Sell contraband crate (%1)"
+     Comment "Action on the outpost buyer table (#4225). %1 = the price for the crate."
+    }
+    CustomStringTableItem "{1F7A3C9D52E84B06}" {
+     Id "LF-OutpostBuyer_SellAny"
+     Target_en_us "Sell contraband"
+     Comment "Action on the outpost buyer table when the user carries both a convoy crate and a good such as a carton (#5272): the crate sells on a run, else the good."
+    }
+    CustomStringTableItem "{CC29B6167002FC20}" {
+     Id "LF-OutpostBuyer_SellGood"
+     Target_en_us "Sell %1 (%2)"
+     Comment "Action on the outpost buyer table for a good that needs no convoy run, such as a cigarette carton (#5272). %1 = the item name, %2 = the price for one."
+    }
+    CustomStringTableItem "{FB3E7B610211031D}" {
+     Id "LF-OutpostBuyer_Sold"
+     Target_en_us "Good. Bring me more when you have it. You were paid %1."
+     Comment "Toast after the outpost buyer takes crates (#4225). %1 = the cash paid."
+    }
+    CustomStringTableItem "{C615BD9428C48A36}" {
+     Id "LF-OutpostBuyer_Title"
+     Target_en_us "Rebel Buyer"
+     Comment "Title of the outpost contraband buyer toasts (#4225)."
+    }
+    CustomStringTableItem "{87240FE872DFA583}" {
+     Id "LF-OutpostBuyer_Unavailable"
+     Target_en_us "Not now. Come back later."
+     Comment "Toast: the outpost buyer could not complete the sale (#4225)."
+    }
+    CustomStringTableItem "{D52F08A3E91B7C46}" {
+     Id "LF-OutpostStock_Bought"
+     Target_en_us "Take it. Don't tell anyone where you got it. You paid %1."
+     Comment "Toast after an outpost crate sale (#4223). %1 = the price paid."
+    }
+    CustomStringTableItem "{9B41E6D07C2A3F85}" {
+     Id "LF-OutpostStock_Buy"
+     Target_en_us "Buy %1 (%2)"
+     Comment "Action on the quartermaster's crate (#4223). %1 = the item name, %2 = the price."
+    }
+    CustomStringTableItem "{F09A6E3C2D5B4718}" {
+     Id "LF-OutpostStock_GangRadio"
+     Target_en_us "gang radio"
+     Comment "Item name on the outpost crate's Buy action (#4223)."
+    }
+    CustomStringTableItem "{E83B5D17A42C9F60}" {
+     Id "LF-OutpostStock_NoCash"
+     Target_en_us "Cash first. Come back when you have it."
+     Comment "Toast: the buyer carries less cash than the outpost crate's price (#4223)."
+    }
+    CustomStringTableItem "{61C9A4F2B07E3D58}" {
+     Id "LF-OutpostStock_NotKnown"
+     Target_en_us "I don't know you well enough for that one. Come back when people talk about you."
+     Comment "Toast: the buyer's underworld standing is below the item's (#4223). Never a number (decision N1)."
+    }
+    CustomStringTableItem "{B7D43E1A95C06F28}" {
+     Id "LF-OutpostStock_Pistol"
+     Target_en_us "pistol"
+     Comment "Item name on the outpost crate's Buy action (#4223)."
+    }
+    CustomStringTableItem "{6ACB0A39142E7ED3}" {
+     Id "LF-OutpostStock_PistolM9"
+     Target_en_us "M9 pistol"
+     Comment "Item name on an outpost crate's Buy action: the pack's stock tables (#4453)."
+    }
+    CustomStringTableItem "{4C1F8B29E6A37D05}" {
+     Id "LF-OutpostStock_Rifle"
+     Target_en_us "rifle"
+     Comment "Item name on the outpost crate's Buy action (#4223)."
+    }
+    CustomStringTableItem "{9ACE1AA6CCD697C1}" {
+     Id "LF-OutpostStock_RifleAks74u"
+     Target_en_us "AKS-74U carbine"
+     Comment "Item name on an outpost crate's Buy action: the pack's stock tables (#4453)."
+    }
+    CustomStringTableItem "{6D844291A8E12BEB}" {
+     Id "LF-OutpostStock_RifleM16"
+     Target_en_us "M16A2 rifle"
+     Comment "Item name on an outpost crate's Buy action: the pack's stock tables (#4453)."
+    }
+    CustomStringTableItem "{3F7A2C91B4E05D18}" {
+     Id "LF-OutpostStock_Title"
+     Target_en_us "Quartermaster"
+     Comment "Title of the outpost crate's toasts (#4223)."
+    }
+    CustomStringTableItem "{2A96F0C4D3B18E75}" {
+     Id "LF-OutpostStock_Unavailable"
+     Target_en_us "Not today."
+     Comment "Toast: the outpost crate sale failed for another reason (no room, no item) (#4223)."
+    }
+    CustomStringTableItem "{6D41A0F3C8B2957E}" {
+     Id "LF-Outpost_TraderRefusesOfficer"
+     Target_en_us "We don't deal with the law here. Take the badge off and come back."
+     Comment "Toast to an on-duty officer: a trader inside a rebel outpost refuses to serve them (#4217)."
+    }
+    CustomStringTableItem "{A3F59E1B7C402D86}" {
+     Id "LF-Outpost_TraderRefusesOfficer_Title"
+     Target_en_us "Not serving you"
+     Comment "Title of the outpost trader's refusal toast to an on-duty officer (#4217)."
+    }
+    CustomStringTableItem "{5A9C30E7D1B84F62}" {
+     Id "LF-Pager_NoPlate"
+     Target_en_us "no plate"
+     Comment "Pager stolen-car line when the car carries no plate (#4212)."
+    }
     CustomStringTableItem "{4EF600B18D7A2C1B}" {
      Id "LF-Pager_None"
      Target_en_us "No calls paged."
@@ -9012,10 +14172,70 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Read the pager"
      Comment "Action on a pager item (#249)."
     }
+    CustomStringTableItem "{B7E1D4A92C06F385}" {
+     Id "LF-Pager_StolenLine"
+     Target_en_us "%1  Stolen car, plate %2: %3, reported at %4"
+     Comment "Pager card line: an owner reported a car stolen (#4212). %1 = clock time HH:MM, %2 = plate, %3 = car name, %4 = place."
+    }
     CustomStringTableItem "{CA566A486AE9A98D}" {
      Id "LF-Pager_Title"
      Target_en_us "Pager"
      Comment "Title of the pager card."
+    }
+    CustomStringTableItem "{117B8E27179EDAD3}" {
+     Id "LF-Paper_DateLine"
+     Target_en_us "Date %1"
+     Comment "Date line of a printed slip. %1 is the in-game date and time."
+    }
+    CustomStringTableItem "{D625B9E68D445A88}" {
+     Id "LF-Paper_DeliveryLine"
+     Target_en_us "%1: %2 parcel(s), paid {currency:sym}%3"
+     Comment "Delivery note line. %1 item, %2 amount, %3 pay."
+    }
+    CustomStringTableItem "{3D2C43C802AE9DE9}" {
+     Id "LF-Paper_DeliveryTitle"
+     Target_en_us "DELIVERY NOTE"
+     Comment "Title line of a delivery note printed at a parcel hand-in (#4465)."
+    }
+    CustomStringTableItem "{0D96A126A3D70115}" {
+     Id "LF-Paper_ItemGoods"
+     Target_en_us "Goods"
+     Comment "Item name on a weigh slip for a sale at a buyer."
+    }
+    CustomStringTableItem "{391EC1A04E968AA5}" {
+     Id "LF-Paper_ItemGrain"
+     Target_en_us "Grain"
+     Comment "Item name on a weigh slip for a granary unload."
+    }
+    CustomStringTableItem "{597C99C21FB0FA59}" {
+     Id "LF-Paper_ItemParcel"
+     Target_en_us "Parcel"
+     Comment "Item name on a delivery note."
+    }
+    CustomStringTableItem "{49A5BE10D89F3532}" {
+     Id "LF-Paper_ItemShift"
+     Target_en_us "Shift pay"
+     Comment "Item name on a payslip."
+    }
+    CustomStringTableItem "{8F548416892E58B9}" {
+     Id "LF-Paper_PayLine"
+     Target_en_us "%1: %2 shift(s), paid {currency:sym}%3"
+     Comment "Payslip line. %1 item, %2 amount, %3 pay."
+    }
+    CustomStringTableItem "{B026936CA93FA973}" {
+     Id "LF-Paper_PayTitle"
+     Target_en_us "PAYSLIP"
+     Comment "Title line of a payslip printed after a paid shift (#4465)."
+    }
+    CustomStringTableItem "{D4F6FD7E91CBCA75}" {
+     Id "LF-Paper_WeighLine"
+     Target_en_us "%1: %2 lot(s), paid {currency:sym}%3"
+     Comment "Weigh slip line. %1 item, %2 amount, %3 price paid."
+    }
+    CustomStringTableItem "{2C680CA6A955A645}" {
+     Id "LF-Paper_WeighTitle"
+     Target_en_us "WEIGH SLIP"
+     Comment "Title line of a weigh slip printed at a buyer (#4465)."
     }
     CustomStringTableItem "{7D3A91E4C2B8F651}" {
      Id "LF-Parcel_DroppedNearby"
@@ -9121,6 +14341,116 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Payphone_Title"
      Target_en_us "Payphone"
      Comment "Title of the payphone toast."
+    }
+    CustomStringTableItem "{7C9ACFE2F607ADE4}" {
+     Id "LF-PerkPick_Change"
+     Target_en_us "Change to %1 (%2), %3"
+     Comment "Counter row: paid perk change. %1 = perk, %2 = trade, %3 = fee (#4416)"
+    }
+    CustomStringTableItem "{CE43CE20BD57EFD8}" {
+     Id "LF-PerkPick_ChangeAny"
+     Target_en_us "Change to %1, %2"
+     Comment "Counter row before the client knows the trade: paid change. %1 = perk, %2 = fee (#4416)"
+    }
+    CustomStringTableItem "{9E6751E5C4E11EAB}" {
+     Id "LF-PerkPick_Changed"
+     Target_en_us "Perk changed. %1 paid."
+     Comment "Toast: paid perk change done. %1 = fee (#4416)"
+    }
+    CustomStringTableItem "{E84CEFF083318DA3}" {
+     Id "LF-PerkPick_Failed"
+     Target_en_us "The clerk could not record that. Try again."
+     Comment "Toast: pick failed (#4416)"
+    }
+    CustomStringTableItem "{1632EF2B9AA45FCB}" {
+     Id "LF-PerkPick_NoMoney"
+     Target_en_us "A perk change costs %1 in cash. You do not have enough."
+     Comment "Toast: refused change, short of cash. %1 = fee (#4416)"
+    }
+    CustomStringTableItem "{534418E6E7F31E1B}" {
+     Id "LF-PerkPick_NotOffered"
+     Target_en_us "That perk is not open to you yet. Picks open at trade levels 10 and 20."
+     Comment "Toast: refused pick (#4416)"
+    }
+    CustomStringTableItem "{604C99102F4E69D2}" {
+     Id "LF-PerkPick_Perk_DoubleYield"
+     Target_en_us "Double yield"
+     Comment "Perk name (#4416)"
+    }
+  CustomStringTableItem "{F2E79F963D70D375}" {
+   Id "LF-PerkPick_Perk_FastCuff"
+   Target_en_us "Fast cuff"
+   Comment "Police perk name: shorter cuff hold (#4573)"
+  }
+  CustomStringTableItem "{9D7CBBFEEB7AA1C6}" {
+   Id "LF-PerkPick_Perk_GoodWord"
+   Target_en_us "Good word"
+   Comment "Perk name: traders pay 10% more for the trade's goods (#4573)"
+  }
+    CustomStringTableItem "{61E90E5710E9F92B}" {
+     Id "LF-PerkPick_Perk_LightTouch"
+     Target_en_us "Light touch"
+     Comment "Perk name (#4416)"
+    }
+  CustomStringTableItem "{287C6C5C69D1FD5F}" {
+   Id "LF-PerkPick_Perk_LongRadar"
+   Target_en_us "Long radar"
+   Comment "Police perk name: longer radar gun range (#4573)"
+  }
+  CustomStringTableItem "{0B655457D863937F}" {
+   Id "LF-PerkPick_Perk_QuickAid"
+   Target_en_us "Quick aid"
+   Comment "Medic perk name: a dressing buys more time (#4573)"
+  }
+  CustomStringTableItem "{CC5C32C2C44180C2}" {
+   Id "LF-PerkPick_Perk_QuickRevive"
+   Target_en_us "Quick revive"
+   Comment "Medic perk name: shorter revive hold (#4573)"
+  }
+  CustomStringTableItem "{E6943718899C1488}" {
+   Id "LF-PerkPick_Perk_SteadyCarry"
+   Target_en_us "Steady carry"
+   Comment "Medic perk name: a carried patient bleeds slower (#4573)"
+  }
+    CustomStringTableItem "{3A444754F3E9577A}" {
+     Id "LF-PerkPick_Perk_SwiftHands"
+     Target_en_us "Swift hands"
+     Comment "Perk name (#4416)"
+    }
+    CustomStringTableItem "{EF810CC51A4FD0EC}" {
+     Id "LF-PerkPick_Take"
+     Target_en_us "Take %1 (%2)"
+     Comment "Counter row: free perk pick. %1 = perk, %2 = trade (#4416)"
+    }
+    CustomStringTableItem "{761DBAD47C3A4607}" {
+     Id "LF-PerkPick_TakeAny"
+     Target_en_us "Take %1"
+     Comment "Counter row before the client knows the trade. %1 = perk (#4416)"
+    }
+    CustomStringTableItem "{C44E243F17A27F8E}" {
+     Id "LF-PerkPick_Taken"
+     Target_en_us "Perk taken. It works from your next shift."
+     Comment "Toast: first perk pick done (#4416)"
+    }
+    CustomStringTableItem "{E670AFD3FEE77EB8}" {
+     Id "LF-PerkPick_Title"
+     Target_en_us "Labor office"
+     Comment "Toast title at the labour office counter (#4416)"
+    }
+  CustomStringTableItem "{F15221208DB39DB9}" {
+   Id "LF-PerkPick_TitleClinic"
+   Target_en_us "Clinic"
+   Comment "Toast title at the clinic dispatch board perk rows (#4573)"
+  }
+  CustomStringTableItem "{67F56523A9EC5CDA}" {
+   Id "LF-PerkPick_TitlePolice"
+   Target_en_us "{Police} station"
+   Comment "Toast title at the police dispatch board perk rows (#4573)"
+  }
+    CustomStringTableItem "{3149C2DAEBE9569F}" {
+     Id "LF-PerkPick_WeekLock"
+     Target_en_us "You already changed this perk this week. Come back next week."
+     Comment "Toast: refused change inside the week (#4416)"
     }
     CustomStringTableItem "{3CD776C95F970C59}" {
      Id "LF-Phone_Connected"
@@ -9381,6 +14711,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Phone_WalkedAway"
      Target_en_us "You walked away from the telephone. The call is over."
      Comment "Toast to a talker who went further than the receiver cord."
+    }
+    CustomStringTableItem "{7149C6F4899E6F26}" {
+     Id "LF-PirateRadio_ToastTitle"
+     Target_en_us "Shortwave radio"
+     Comment "Title of the caption toast while a radio tuned to the pirate station plays its line (#5288); the line itself is the pack's."
     }
     CustomStringTableItem "{42A73AE4842C1045}" {
      Id "LF-Placement_Aim"
@@ -9652,6 +14987,676 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "The soil is dry. It needs water."
      Comment "Inspect toast: the plant can be watered now (#2664)."
     }
+    CustomStringTableItem "{570FA0D843201D55}" {
+     Id "LF-PlayerMenuFile_BackInDays"
+     Target_en_us "Back in %1 days"
+     Comment "Personal file My file tab: days left before you can get a seized license again. %1 = in-game days."
+    }
+    CustomStringTableItem "{7A5439052B9C5DB6}" {
+     Id "LF-PlayerMenuFile_BookedDaysAgo"
+     Target_en_us "%1 days ago"
+     Comment "Personal file My file tab: the latest booking was %1 in-game days ago (2 or more)."
+    }
+    CustomStringTableItem "{856FE81A052274CE}" {
+     Id "LF-PlayerMenuFile_BookedToday"
+     Target_en_us "Today"
+     Comment "Personal file My file tab: the latest booking was today."
+    }
+    CustomStringTableItem "{C34A076E3328C276}" {
+     Id "LF-PlayerMenuFile_BookedYesterday"
+     Target_en_us "Yesterday"
+     Comment "Personal file My file tab: the latest booking was yesterday."
+    }
+    CustomStringTableItem "{B55AA2D7B6581EFC}" {
+     Id "LF-PlayerMenuFile_BookingLatest"
+     Target_en_us "Latest"
+     Comment "Personal file My file tab: label of when the latest booking was."
+    }
+    CustomStringTableItem "{F481BAAD9F51B93E}" {
+     Id "LF-PlayerMenuFile_BookingsNone"
+     Target_en_us "No bookings on your record."
+     Comment "Personal file My file tab: you were never booked."
+    }
+    CustomStringTableItem "{37813A89028CFD07}" {
+     Id "LF-PlayerMenuFile_BookingsOnRecord"
+     Target_en_us "On your record"
+     Comment "Personal file My file tab: label of the count of bookings."
+    }
+    CustomStringTableItem "{2E215005E56BCC7F}" {
+     Id "LF-PlayerMenuFile_HeadBookings"
+     Target_en_us "BOOKINGS"
+     Comment "Personal file My file tab: card heading, times you were booked at the station."
+    }
+    CustomStringTableItem "{5CECE9A37CD53994}" {
+     Id "LF-PlayerMenuFile_HeadLicences"
+     Target_en_us "SEIZED LICENSES"
+     Comment "Personal file My file tab: card heading, licenses taken from you."
+    }
+    CustomStringTableItem "{4B7202437ACFD27E}" {
+     Id "LF-PlayerMenuFile_HeadTickets"
+     Target_en_us "OPEN TICKETS"
+     Comment "Personal file My file tab: card heading, tickets you have not paid."
+    }
+    CustomStringTableItem "{1B6D7F751FDA116C}" {
+     Id "LF-PlayerMenuFile_LicenceDriving"
+     Target_en_us "Driver license"
+     Comment "Personal file My file tab: name of the seized driving license."
+    }
+    CustomStringTableItem "{6EB166187A523AF2}" {
+     Id "LF-PlayerMenuFile_LicenceFirearm"
+     Target_en_us "Firearm permit"
+     Comment "Personal file My file tab: name of the seized firearm permit."
+    }
+    CustomStringTableItem "{57DD9D56B0F920CF}" {
+     Id "LF-PlayerMenuFile_LicenceOther"
+     Target_en_us "License"
+     Comment "Personal file My file tab: name of any other seized license."
+    }
+    CustomStringTableItem "{777ED663245DE584}" {
+     Id "LF-PlayerMenuFile_LicencesNone"
+     Target_en_us "No license has been seized."
+     Comment "Personal file My file tab: nothing was taken from you."
+    }
+    CustomStringTableItem "{D5ABF2EC95BB65EE}" {
+     Id "LF-PlayerMenuFile_RecordBookedBy"
+     Target_en_us "Booked by %1"
+     Comment "Personal file My file tab: the officer who booked you. %1 = the officer's character name."
+    }
+    CustomStringTableItem "{2A06F14E3034979E}" {
+     Id "LF-PlayerMenuFile_RecordLabel"
+     Target_en_us "%1: %2"
+     Comment "Personal file My file tab: one past booking. %1 = when (Today, Yesterday, N days ago), %2 = the charges, comma separated."
+    }
+    CustomStringTableItem "{80D3060B42A68C40}" {
+     Id "LF-PlayerMenuFile_RecordNoCharge"
+     Target_en_us "No charge listed"
+     Comment "Personal file My file tab: a past booking whose sheet named no charge."
+    }
+    CustomStringTableItem "{00258895E7B9005A}" {
+     Id "LF-PlayerMenuFile_RecordPaid"
+     Target_en_us "%1 paid"
+     Comment "Personal file My file tab: the booking was settled by paying the fine at the desk. %1 = the amount, e.g. $400."
+    }
+    CustomStringTableItem "{245FFCAB2E8E8F7E}" {
+     Id "LF-PlayerMenuFile_RecordSeized"
+     Target_en_us "%1 seized"
+     Comment "Personal file My file tab: a license the booking took. %1 = the license name, e.g. Driver license."
+    }
+    CustomStringTableItem "{EAAC6BFC80D08683}" {
+     Id "LF-PlayerMenuFile_RecordServed"
+     Target_en_us "%1 min served"
+     Comment "Personal file My file tab: the booking was settled in the cell. %1 = minutes."
+    }
+    CustomStringTableItem "{573CBFF3D455E78C}" {
+     Id "LF-PlayerMenuFile_TicketLabel"
+     Target_en_us "Ticket %1: %2"
+     Comment "Personal file My file tab: one ticket row. %1 = ticket number, %2 = the offence."
+    }
+    CustomStringTableItem "{72B70C6B7BC67C28}" {
+     Id "LF-PlayerMenuFile_TicketsNone"
+     Target_en_us "No open tickets."
+     Comment "Personal file My file tab: you owe nothing on a ticket."
+    }
+    CustomStringTableItem "{7C1CE1BF9B26CB5A}" {
+     Id "LF-PlayerMenuFile_TimeServed"
+     Target_en_us "Time served at the Correctional Center"
+     Comment "Personal file My file tab: label of the total cell time across your booking records."
+    }
+    CustomStringTableItem "{07917679DCD5AE5D}" {
+     Id "LF-PlayerMenuFile_TimeServedMinutes"
+     Target_en_us "%1 min"
+     Comment "Personal file My file tab: total time served. %1 = whole minutes."
+    }
+    CustomStringTableItem "{57AE57E8110690FF}" {
+     Id "LF-PlayerMenuFile_TimeServedNone"
+     Target_en_us "none"
+     Comment "Personal file My file tab: no time served at the Correctional Center."
+    }
+    CustomStringTableItem "{450FC8E2C44F3CBF}" {
+     Id "LF-PlayerMenuFile_Waiting"
+     Target_en_us "Pulling your file..."
+     Comment "Personal file My file tab: shown until the server answers."
+    }
+    CustomStringTableItem "{913159AB574CA2A1}" {
+     Id "LF-PlayerMenuGang_Flag"
+     Target_en_us "Flag"
+     Comment "Personal file Gang tab: label of the gang's flag; the value is the flag's name."
+    }
+    CustomStringTableItem "{234FCA6DAAD47422}" {
+     Id "LF-PlayerMenuGang_HeadCrew"
+     Target_en_us "YOUR CREW"
+     Comment "Personal file Gang tab: card heading, the gang's name, flag, your rank and radio."
+    }
+    CustomStringTableItem "{EB3CACE7C34B7736}" {
+     Id "LF-PlayerMenuGang_HeadOnline"
+     Target_en_us "ONLINE NOW"
+     Comment "Personal file Gang tab: card heading, the gang's members online."
+    }
+    CustomStringTableItem "{0345AA03F2A3446B}" {
+     Id "LF-PlayerMenuGang_HeadSites"
+     Target_en_us "SITES HELD"
+     Comment "Personal file Gang tab: card heading, the sites the gang holds."
+    }
+    CustomStringTableItem "{7B5972DECE2933EB}" {
+     Id "LF-PlayerMenuGang_Name"
+     Target_en_us "Gang"
+     Comment "Personal file Gang tab: label of the gang's name."
+    }
+    CustomStringTableItem "{A5BAEB0ED177CCF0}" {
+     Id "LF-PlayerMenuGang_NoFlag"
+     Target_en_us "No flag"
+     Comment "Personal file Gang tab: the gang flies no flag."
+    }
+    CustomStringTableItem "{103BF10661BA7414}" {
+     Id "LF-PlayerMenuGang_OnlineNone"
+     Target_en_us "Nobody is online."
+     Comment "Personal file Gang tab: no member of the gang is online."
+    }
+    CustomStringTableItem "{B1BF19836FF7ED42}" {
+     Id "LF-PlayerMenuGang_Radio"
+     Target_en_us "Radio"
+     Comment "Personal file Gang tab: label of the radio line."
+    }
+    CustomStringTableItem "{079B74DA2C54DDA2}" {
+     Id "LF-PlayerMenuGang_RadioNone"
+     Target_en_us "No radio carried"
+     Comment "Personal file Gang tab: the member carries no radio."
+    }
+    CustomStringTableItem "{24B4149B9DCB481E}" {
+     Id "LF-PlayerMenuGang_RadioOff"
+     Target_en_us "Not on the gang channel"
+     Comment "Personal file Gang tab: the member carries a radio that is not on the gang channel."
+    }
+    CustomStringTableItem "{677C3AE5B1C69820}" {
+     Id "LF-PlayerMenuGang_RadioOn"
+     Target_en_us "On the gang channel"
+     Comment "Personal file Gang tab: a radio the member carries is tuned to the gang channel."
+    }
+    CustomStringTableItem "{38497A994749DBCA}" {
+     Id "LF-PlayerMenuGang_Rank"
+     Target_en_us "Your rank"
+     Comment "Personal file Gang tab: label of the member's own rank."
+    }
+    CustomStringTableItem "{03473A66F3C4EECF}" {
+     Id "LF-PlayerMenuGang_SitesNone"
+     Target_en_us "No sites held yet."
+     Comment "Personal file Gang tab: the gang holds no site."
+    }
+    CustomStringTableItem "{D7E1304018F6F1B9}" {
+     Id "LF-PlayerMenuGang_Waiting"
+     Target_en_us "Asking your crew..."
+     Comment "Personal file Gang tab: shown until the server's answer arrives."
+    }
+    CustomStringTableItem "{A839CFC87CD97E94}" {
+     Id "LF-PlayerMenu_Bank"
+     Target_en_us "Bank account"
+     Comment "Personal file row: bank balance."
+    }
+    CustomStringTableItem "{11942C989F3F511F}" {
+     Id "LF-PlayerMenu_CapClose"
+     Target_en_us "Esc"
+     Comment "Personal file footer: the key-cap printed before Close (the keyboard key that closes the file)."
+    }
+    CustomStringTableItem "{25A301633A5E7DD6}" {
+     Id "LF-PlayerMenu_CapGuide"
+     Target_en_us "F3"
+     Comment "Personal file footer: the key-cap printed before Welcome guide (the guide key)."
+    }
+    CustomStringTableItem "{4F95A449245E1929}" {
+     Id "LF-PlayerMenu_Cash"
+     Target_en_us "Cash in hand"
+     Comment "Personal file row: cash the character carries."
+    }
+    CustomStringTableItem "{247837F8339492C7}" {
+     Id "LF-PlayerMenu_Close"
+     Target_en_us "Close"
+     Comment "Personal file close button."
+    }
+    CustomStringTableItem "{A7295323E17AA4ED}" {
+     Id "LF-PlayerMenu_Days"
+     Target_en_us "Island day"
+     Comment "Personal file row: which day on the island the character is on (playtime counted in island days)."
+    }
+    CustomStringTableItem "{6F0562734D35720E}" {
+     Id "LF-PlayerMenu_ErrandsDone"
+     Target_en_us "Errands done"
+     Comment "Personal file row label over the errand list. Value: done / on file."
+    }
+    CustomStringTableItem "{C42AE3E161B80F72}" {
+     Id "LF-PlayerMenu_Garage"
+     Target_en_us "Garage slots"
+     Comment "Personal file row: vehicles stored over slots held."
+    }
+    CustomStringTableItem "{6FC41C4D1BFFDA61}" {
+     Id "LF-PlayerMenu_GarageValue"
+     Target_en_us "%1 of %2 used"
+     Comment "Personal file garage value. %1 = vehicles stored, %2 = slots held."
+    }
+    CustomStringTableItem "{ED18878B54F73D5D}" {
+     Id "LF-PlayerMenu_GroupArrival"
+     Target_en_us "FIRST ERRANDS"
+     Comment "Personal file Progress list group: the guided arrival chain."
+    }
+    CustomStringTableItem "{40343406B6555732}" {
+     Id "LF-PlayerMenu_GroupCount"
+     Target_en_us "%1 / %2"
+     Comment "Personal file group row count. %1 = done, %2 = total."
+    }
+    CustomStringTableItem "{6966BAA81E2F635C}" {
+     Id "LF-PlayerMenu_GroupErrands"
+     Target_en_us "OTHER ERRANDS"
+     Comment "Personal file Progress list group: every other errand taken."
+    }
+    CustomStringTableItem "{0F90061B8CB63527}" {
+     Id "LF-PlayerMenu_Guide"
+     Target_en_us "Welcome guide"
+     Comment "Personal file footer button: opens the welcome guide."
+    }
+    CustomStringTableItem "{471B72A1D2FADFF6}" {
+     Id "LF-PlayerMenu_HeadErrand"
+     Target_en_us "THE ERRAND"
+     Comment "Personal file card heading: the picked errand, read in full."
+    }
+    CustomStringTableItem "{F54BF1FEAB472DD9}" {
+     Id "LF-PlayerMenu_HeadErrands"
+     Target_en_us "ERRANDS"
+     Comment "Personal file card heading: the list of errands."
+    }
+    CustomStringTableItem "{CF4EAC3232E8D545}" {
+     Id "LF-PlayerMenu_HeadIdentity"
+     Target_en_us "PERSON"
+     Comment "Personal file card heading over the character preview, trade and standing."
+    }
+    CustomStringTableItem "{3CF77D0FEE9B529D}" {
+     Id "LF-PlayerMenu_HeadLicences"
+     Target_en_us "Licenses and permits"
+     Comment "Personal file row label: the licences and permits held."
+    }
+    CustomStringTableItem "{41E30B4EE0E7DEE6}" {
+     Id "LF-PlayerMenu_HeadMoney"
+     Target_en_us "FINANCES"
+     Comment "Personal file section heading."
+    }
+    CustomStringTableItem "{5EDB5A057FBC4AA3}" {
+     Id "LF-PlayerMenu_HeadSkills"
+     Target_en_us "SKILLS"
+     Comment "Personal file section heading: one row per job skill."
+    }
+    CustomStringTableItem "{BA6834643BAE7C6D}" {
+     Id "LF-PlayerMenu_HeadStatus"
+     Target_en_us "STATUS"
+     Comment "Personal file section heading."
+    }
+    CustomStringTableItem "{660D6443F35395AD}" {
+     Id "LF-PlayerMenu_Houses"
+     Target_en_us "Houses owned"
+     Comment "Personal file row."
+    }
+    CustomStringTableItem "{16B38ECB1917D1B4}" {
+     Id "LF-PlayerMenu_Identity"
+     Target_en_us "%1 · %2"
+     Comment "Personal file identity line. %1 = character name, %2 = role (Civilian, Police officer, on duty, ...)."
+    }
+    CustomStringTableItem "{134ECD8AD294067B}" {
+     Id "LF-PlayerMenu_Job"
+     Target_en_us "Profession"
+     Comment "Personal file row: the current job of the character."
+    }
+    CustomStringTableItem "{5D2600F1785F6C69}" {
+     Id "LF-PlayerMenu_JobNone"
+     Target_en_us "No trade yet"
+     Comment "Personal file row value: the character has not taken a job."
+    }
+    CustomStringTableItem "{82C56C8427A68BE7}" {
+     Id "LF-PlayerMenu_Key"
+     Target_en_us "Personal file"
+     Comment "Settings > Controls: the key that opens the personal file (J)."
+    }
+    CustomStringTableItem "{3F1C9A7E2B5D8064}" {
+     Id "LF-PlayerMenu_Ledger"
+     Target_en_us "%1 ........ %2"
+     Comment "Personal file ledger line, printed matter. %1 = what (Cash in hand, Houses owned), %2 = the figure."
+    }
+    CustomStringTableItem "{D2B263A13534625E}" {
+     Id "LF-PlayerMenu_LicenceItem"
+     Target_en_us "· %1"
+     Comment "Personal file: one licence under the licences row. %1 = licence name."
+    }
+    CustomStringTableItem "{7CE8B3A156C169C1}" {
+     Id "LF-PlayerMenu_Licences"
+     Target_en_us "Licenses and permits: %1"
+     Comment "Personal file line. %1 = the licence names, comma separated."
+    }
+    CustomStringTableItem "{D74A7FE19FEC6AD6}" {
+     Id "LF-PlayerMenu_LicencesHeld"
+     Target_en_us "%1 held"
+     Comment "Personal file row value: how many licences and permits the character holds. %1 = count."
+    }
+    CustomStringTableItem "{88EE192FCE8AC4CC}" {
+     Id "LF-PlayerMenu_LicencesNone"
+     Target_en_us "Licenses and permits: none held"
+     Comment "Personal file line when no licence is held."
+    }
+    CustomStringTableItem "{CC5DA475963D07AD}" {
+     Id "LF-PlayerMenu_LicencesNoneShort"
+     Target_en_us "None"
+     Comment "Personal file licences row value when the character holds none."
+    }
+    CustomStringTableItem "{48A10D9CC6860A9F}" {
+     Id "LF-PlayerMenu_NoName"
+     Target_en_us "Name not on file"
+     Comment "Personal file: the character has no registered name yet."
+    }
+    CustomStringTableItem "{CFF02279F95EF05A}" {
+     Id "LF-PlayerMenu_NoQuests"
+     Target_en_us "No errands on file yet."
+     Comment "Personal file Progress tab with no errand listed."
+    }
+    CustomStringTableItem "{7377D423F2E9B5D3}" {
+     Id "LF-PlayerMenu_OffDuty"
+     Target_en_us "off duty"
+     Comment "Personal file duty state."
+    }
+    CustomStringTableItem "{B6671A27755B9697}" {
+     Id "LF-PlayerMenu_OnDuty"
+     Target_en_us "on duty"
+     Comment "Personal file duty state."
+    }
+    CustomStringTableItem "{4D5F797963FE8D97}" {
+     Id "LF-PlayerMenu_Playtime"
+     Target_en_us "Time on the island"
+     Comment "Personal file row: total playtime of the account."
+    }
+    CustomStringTableItem "{8FB8F9587FA93741}" {
+     Id "LF-PlayerMenu_PlaytimeValue"
+     Target_en_us "%1 h %2 min"
+     Comment "Personal file playtime value. %1 = hours, %2 = minutes."
+    }
+    CustomStringTableItem "{114E0805DE8D52D3}" {
+     Id "LF-PlayerMenu_QuestHint"
+     Target_en_us "Pick an errand to read it."
+     Comment "Personal file: shown under the errands list before one is picked."
+    }
+    CustomStringTableItem "{08BD4D6C3BFA68E9}" {
+     Id "LF-PlayerMenu_QuestProgress"
+     Target_en_us "%1 · progress %2 / %3"
+     Comment "Personal file errand numbers. %1 = badge (DONE, CURRENT, LATER), %2 = done, %3 = needed."
+    }
+    CustomStringTableItem "{E9FC44CB85111207}" {
+     Id "LF-PlayerMenu_Read"
+     Target_en_us "Read"
+     Comment "Personal file list row button: show this skill or errand below the list."
+    }
+    CustomStringTableItem "{388649A98D7CA096}" {
+     Id "LF-PlayerMenu_RoleCivilian"
+     Target_en_us "Civilian"
+     Comment "Personal file role."
+    }
+    CustomStringTableItem "{11AE87042B721A46}" {
+     Id "LF-PlayerMenu_RoleDuty"
+     Target_en_us "%1, %2"
+     Comment "Personal file role with duty. %1 = role, %2 = on duty / off duty."
+    }
+    CustomStringTableItem "{DC5E7B83D1F8D08A}" {
+     Id "LF-PlayerMenu_RoleMedic"
+     Target_en_us "{Medic}"
+     Comment "Personal file role."
+    }
+    CustomStringTableItem "{78EEA7E96D6E202A}" {
+     Id "LF-PlayerMenu_RolePolice"
+     Target_en_us "{Police} officer"
+     Comment "Personal file role."
+    }
+    CustomStringTableItem "{E65F9D1445B42A9C}" {
+     Id "LF-PlayerMenu_Settings"
+     Target_en_us "Settings"
+     Comment "Personal file footer button: opens the game settings."
+    }
+    CustomStringTableItem "{643BE60ED6996276}" {
+     Id "LF-PlayerMenu_SkillDescOther"
+     Target_en_us "Work on the island that earns experience as you do it."
+     Comment "Skill description for a job the table has no row for."
+    }
+    CustomStringTableItem "{C852478B4B20E8CC}" {
+     Id "LF-PlayerMenu_SkillDesc_CIVILIAN"
+     Target_en_us "Odd jobs and errands for the locals. Some tools, a lockpick among them, want a steady hand first."
+     Comment "Skill description, CIVILIAN."
+    }
+    CustomStringTableItem "{6108599220E495F4}" {
+     Id "LF-PlayerMenu_SkillDesc_DELIVERY"
+     Target_en_us "Parcel rounds, fuel runs and taxi fares. More runs open the better-paid routes."
+     Comment "Skill description, DELIVERY."
+    }
+    CustomStringTableItem "{DDE9E42AD35085BB}" {
+     Id "LF-PlayerMenu_SkillDesc_FARMER"
+     Target_en_us "Picking fruit and drawing water in the fields. Experience opens the orchards and the faster harvest."
+     Comment "Skill description, FARMER."
+    }
+    CustomStringTableItem "{16237A864952C049}" {
+     Id "LF-PlayerMenu_SkillDesc_FISHER"
+     Target_en_us "Rod and line off the jetty and the shore. Patience brings the bigger catch."
+     Comment "Skill description, FISHER."
+    }
+    CustomStringTableItem "{69D82ADBBCD2826F}" {
+     Id "LF-PlayerMenu_SkillDesc_LUMBERJACK"
+     Target_en_us "Felling trees and working logs into planks at the mill."
+     Comment "Skill description, LUMBERJACK."
+    }
+    CustomStringTableItem "{3BC0577878C0CAC0}" {
+     Id "LF-PlayerMenu_SkillDesc_MEDIC"
+     Target_en_us "Treating the hurt and bringing the fallen back, on duty as a {medic}."
+     Comment "Skill description, MEDIC."
+    }
+    CustomStringTableItem "{DF98D27817C11D9F}" {
+     Id "LF-PlayerMenu_SkillDesc_MINER"
+     Target_en_us "Coal, copper, iron and gold from the pits. The richer ores want more experience first."
+     Comment "Skill description, MINER."
+    }
+    CustomStringTableItem "{5C7860BF6542679D}" {
+     Id "LF-PlayerMenu_SkillDesc_POLICE"
+     Target_en_us "Patrols, stops, fines and arrests on duty with the {police}."
+     Comment "Skill description, POLICE."
+    }
+    CustomStringTableItem "{9D5AC9F2C514EA69}" {
+     Id "LF-PlayerMenu_SkillDesc_SALVAGE"
+     Target_en_us "Sorting scrap and salvage into metal worth selling."
+     Comment "Skill description, SALVAGE."
+    }
+    CustomStringTableItem "{1ED61C734E42F8A5}" {
+     Id "LF-PlayerMenu_SkillDesc_SMELTING"
+     Target_en_us "Furnaces, smelters, refineries and the cement works. Every finished batch earns experience here, never in Mining."
+     Comment "Skill description, SMELTING."
+    }
+    CustomStringTableItem "{58F153B6D5B351ED}" {
+     Id "LF-PlayerMenu_SkillHint"
+     Target_en_us "Pick a skill to read its record."
+     Comment "Personal file: shown under the skills list before one is picked."
+    }
+    CustomStringTableItem "{DE03E6E8DDB00C73}" {
+     Id "LF-PlayerMenu_SkillLevel"
+     Target_en_us "Level %1"
+     Comment "Personal file skill row status. %1 = level."
+    }
+    CustomStringTableItem "{CDCA9B71CC6A413D}" {
+     Id "LF-PlayerMenu_SkillNext"
+     Target_en_us "Next level opens: %1"
+     Comment "Personal file skill record: what the next level of this job unlocks. %1 = names of the work it opens, comma separated."
+    }
+    CustomStringTableItem "{6E14D128F51C49C6}" {
+     Id "LF-PlayerMenu_SkillOpens"
+     Target_en_us "Level %1 opens: %2"
+     Comment "F2 skill card (#4414). %1 = the next level, %2 = what it opens."
+    }
+    CustomStringTableItem "{92CE57A0169506BD}" {
+     Id "LF-PlayerMenu_SkillPerks"
+     Target_en_us "Perks: %1"
+     Comment "F2 skill card (#4414). %1 = the perks picked in this trade."
+    }
+    CustomStringTableItem "{710EB402141348F5}" {
+     Id "LF-PlayerMenu_SkillRank"
+     Target_en_us "Ranked %1 in %2 this week"
+     Comment "F2 skill card weekly rank slot (#4414). %1 = the rank as an ordinal, like 6th, %2 = the trade."
+    }
+    CustomStringTableItem "{B0E52A4594D5C18F}" {
+     Id "LF-PlayerMenu_SkillTitle"
+     Target_en_us "%1, %2"
+     Comment "F2 skill card title (#4414). %1 = the trade, %2 = its tier word."
+    }
+    CustomStringTableItem "{F52EBB28BA797478}" {
+     Id "LF-PlayerMenu_SkillTop"
+     Target_en_us "Level %1 · %2 XP, the top of the ladder"
+     Comment "Personal file skill numbers at the highest level. %1 = level, %2 = total XP."
+    }
+    CustomStringTableItem "{FC2FB5AAEA09C862}" {
+     Id "LF-PlayerMenu_SkillUnranked"
+     Target_en_us "Not ranked yet this week"
+     Comment "F2 skill card weekly rank slot (#4414) when the player is not on the shift board."
+    }
+    CustomStringTableItem "{48BCC2D5ADF101A4}" {
+     Id "LF-PlayerMenu_SkillXp"
+     Target_en_us "Level %1 · %2 / %3 XP"
+     Comment "Personal file skill numbers. %1 = level, %2 = total XP, %3 = total XP of the next level."
+    }
+    CustomStringTableItem "{4DF107179334698F}" {
+     Id "LF-PlayerMenu_Skill_CIVILIAN"
+     Target_en_us "General work"
+     Comment "Skill name of the CIVILIAN job track."
+    }
+    CustomStringTableItem "{44BD63FF4A688896}" {
+     Id "LF-PlayerMenu_Skill_DELIVERY"
+     Target_en_us "Delivery"
+     Comment "Skill name of the DELIVERY job track (parcels, fuel, taxi)."
+    }
+    CustomStringTableItem "{CEB3C601BA6C13EC}" {
+     Id "LF-PlayerMenu_Skill_FARMER"
+     Target_en_us "Farming"
+     Comment "Skill name of the FARMER job track."
+    }
+    CustomStringTableItem "{70C89C58806C0943}" {
+     Id "LF-PlayerMenu_Skill_FISHER"
+     Target_en_us "Fishing"
+     Comment "Skill name of the FISHER job track."
+    }
+    CustomStringTableItem "{F79EF93C19B94D30}" {
+     Id "LF-PlayerMenu_Skill_LUMBERJACK"
+     Target_en_us "Lumber"
+     Comment "Skill name of the LUMBERJACK job track."
+    }
+    CustomStringTableItem "{B18415A4FB204825}" {
+     Id "LF-PlayerMenu_Skill_MEDIC"
+     Target_en_us "{Medic}"
+     Comment "Skill name of the MEDIC job track."
+    }
+    CustomStringTableItem "{AA52CF5828EE256B}" {
+     Id "LF-PlayerMenu_Skill_MINER"
+     Target_en_us "Mining"
+     Comment "Skill name of the MINER job track."
+    }
+    CustomStringTableItem "{17460BB5F62B70AB}" {
+     Id "LF-PlayerMenu_Skill_POLICE"
+     Target_en_us "{Police}"
+     Comment "Skill name of the POLICE job track."
+    }
+    CustomStringTableItem "{8D00FDBAFF6AEDED}" {
+     Id "LF-PlayerMenu_Skill_SALVAGE"
+     Target_en_us "Salvage"
+     Comment "Skill name of the SALVAGE job track."
+    }
+    CustomStringTableItem "{AD86C48B222D1B97}" {
+     Id "LF-PlayerMenu_Skill_SMELTING"
+     Target_en_us "Smelting"
+     Comment "Skill name of the SMELTING job track."
+    }
+    CustomStringTableItem "{D9EFF6F38B9466F2}" {
+     Id "LF-PlayerMenu_StateCurrent"
+     Target_en_us "CURRENT"
+     Comment "Personal file errand badge."
+    }
+    CustomStringTableItem "{921FF4306C06E7BA}" {
+     Id "LF-PlayerMenu_StateDone"
+     Target_en_us "DONE"
+     Comment "Personal file errand badge."
+    }
+    CustomStringTableItem "{6BE78DD852AA5B2B}" {
+     Id "LF-PlayerMenu_StateLater"
+     Target_en_us "LATER"
+     Comment "Personal file errand badge."
+    }
+    CustomStringTableItem "{2C76F51CE39A8441}" {
+     Id "LF-PlayerMenu_Subtitle"
+     Target_en_us "Day %1 on the island · %2 played"
+     Comment "Personal file header, right of the name. %1 = island day number, %2 = time played (3 h 20 min)."
+    }
+    CustomStringTableItem "{72DBFE782ACC8113}" {
+     Id "LF-PlayerMenu_Summary"
+     Target_en_us "Errands on file: %1 of %2 done"
+     Comment "Personal file Progress tab summary. %1 = done, %2 = listed."
+    }
+    CustomStringTableItem "{30031590BAD269AF}" {
+     Id "LF-PlayerMenu_TabFile"
+     Target_en_us "My file"
+     Comment "Personal file tab button: your tickets, bookings and seized licences."
+    }
+    CustomStringTableItem "{E6EFC108394AC7CF}" {
+     Id "LF-PlayerMenu_TabGang"
+     Target_en_us "Gang"
+     Comment "Personal file tab button: your gang at a glance. Shown only to a gang member."
+    }
+    CustomStringTableItem "{564984191E6AC0B6}" {
+     Id "LF-PlayerMenu_TabNext"
+     Target_en_us "What to do next"
+     Comment "Personal file tab: suggested next steps. Shown only when there is something to suggest."
+    }
+    CustomStringTableItem "{8D2E6B1F4A7C9035}" {
+     Id "LF-PlayerMenu_TabOpen"
+     Target_en_us "· %1 ·"
+     Comment "Personal file: the open tab's button text. %1 = the tab name."
+    }
+    CustomStringTableItem "{8168FBFAAC62E4EB}" {
+     Id "LF-PlayerMenu_TabPerson"
+     Target_en_us "Person"
+     Comment "Personal file tab button: name, money, status, skills."
+    }
+    CustomStringTableItem "{E46FF8E8480EFC07}" {
+     Id "LF-PlayerMenu_TabProgress"
+     Target_en_us "Progress"
+     Comment "Personal file tab button: errands done, current and later."
+    }
+    CustomStringTableItem "{7ECEC4376AD1B4E5}" {
+     Id "LF-PlayerMenu_TitlePerson"
+     Target_en_us "PERSONAL FILE · PERSON"
+     Comment "Personal file sheet title on the Person tab."
+    }
+    CustomStringTableItem "{815D3A532245CE9D}" {
+     Id "LF-PlayerMenu_TitleProgress"
+     Target_en_us "PERSONAL FILE · PROGRESS"
+     Comment "Personal file sheet title on the Progress tab."
+    }
+    CustomStringTableItem "{D0846B46055E22FE}" {
+     Id "LF-PlayerMenu_Waiting"
+     Target_en_us "Fetching the file from the records office..."
+     Comment "Personal file: shown until the server's answer arrives."
+    }
+    CustomStringTableItem "{E10944E60E19C2E2}" {
+     Id "LF-PlayerMenu_Wanted"
+     Target_en_us "Wanted"
+     Comment "Personal file row: the police wanted state."
+    }
+    CustomStringTableItem "{0EBAA8CE0E18B34C}" {
+     Id "LF-PlayerMenu_WantedLevel"
+     Target_en_us "Level %1"
+     Comment "Personal file wanted value. %1 = wanted level."
+    }
+    CustomStringTableItem "{402E66AC2C233712}" {
+     Id "LF-PlayerMenu_WantedNo"
+     Target_en_us "No"
+     Comment "Personal file wanted value: not wanted."
+    }
+    CustomStringTableItem "{38FCAD58BB2A2C60}" {
+     Id "LF-PlayerMenu_Waypoint"
+     Target_en_us "Set waypoint to the current errand"
+     Comment "Personal file button: puts the current first errand on the map and screen."
+    }
     CustomStringTableItem "{F875CB040C3C2526}" {
      Id "LF-PoliceAppGm_Approve"
      Target_en_us "Approve"
@@ -9847,6 +15852,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Why you want to serve"
      Comment "Police application blank: reason."
     }
+    CustomStringTableItem "{F5DFC610C9A4C8D8}" {
+     Id "LF-PoliceCall_Bonus"
+     Target_en_us "Call closed: resolved. +{currency:sym}%1 bonus, paid when you clock out."
+     Comment "Toast to the officer when fining the call's suspect at the site completes their police call; %1 is the duty bonus added (#4319)"
+    }
     CustomStringTableItem "{95E584A32913873F}" {
      Id "LF-PoliceCall_Paid"
      Target_en_us "Call closed: {currency:sym}%1 cash"
@@ -9856,6 +15866,56 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-PoliceCall_Title"
      Target_en_us "Call for {police}"
      Comment "Toast title for a police call event"
+    }
+    CustomStringTableItem "{D38CA06B7DEA2E7D}" {
+     Id "LF-PoliceHeli_Drawn"
+     Target_en_us "The {police} helicopter is on the pad."
+     Comment "Toast (#5734): the officer drew the {police} helicopter."
+    }
+    CustomStringTableItem "{43181251BB8AE013}" {
+     Id "LF-PoliceHeli_NeedsPilot"
+     Target_en_us "You need a pilot license to fly the {police} helicopter. Take the check at the flight school."
+     Comment "Toast (#5734): the officer has the rank but not the pilot license."
+    }
+    CustomStringTableItem "{9C08328D49E2F2C0}" {
+     Id "LF-PoliceHeli_NeedsRank"
+     Target_en_us "The {police} helicopter is for the rank of %1 and up."
+     Comment "Toast and greyed-row reason (#5734): the officer's rank is below the helicopter's. %1 = the title of the lowest rank that draws it."
+    }
+    CustomStringTableItem "{2672C44B9EA86EA1}" {
+     Id "LF-PoliceHeli_NotIssued"
+     Target_en_us "The force has no helicopter to draw here."
+     Comment "Toast (#5734): the pack names no police helicopter, or its rank is not on the ladder."
+    }
+    CustomStringTableItem "{344AA6C98D010EB2}" {
+     Id "LF-PoliceHeli_OffDuty"
+     Target_en_us "Clock in before you draw the {police} helicopter."
+     Comment "Toast (#5734): the officer is not on duty."
+    }
+    CustomStringTableItem "{D48E0B5122DACB81}" {
+     Id "LF-PoliceHeli_Out"
+     Target_en_us "The {police} helicopter is already out."
+     Comment "Toast (#5734): the force has one helicopter and an officer has it."
+    }
+    CustomStringTableItem "{E2DC99463B215DBD}" {
+     Id "LF-PoliceHeli_PadBusy"
+     Target_en_us "The hangar pad is not clear. Move the helicopter standing on it."
+     Comment "Toast (#5734): another helicopter holds the hangar pad."
+    }
+    CustomStringTableItem "{0BDD10DAD67C7B1A}" {
+     Id "LF-PoliceHeli_Returned"
+     Target_en_us "The {police} helicopter went back to the hangar."
+     Comment "Spare toast text (#5734): the helicopter returned at the end of a shift."
+    }
+    CustomStringTableItem "{F02ACF1DD7A1AB8E}" {
+     Id "LF-PoliceHeli_RowDraw"
+     Target_en_us "Draw the {police} helicopter"
+     Comment "Action on the hangar pad (#5734): an officer on duty draws the {police} helicopter."
+    }
+    CustomStringTableItem "{662566C75017F80E}" {
+     Id "LF-PoliceHeli_TooFar"
+     Target_en_us "Stand at the hangar to draw the {police} helicopter."
+     Comment "Toast (#5734): the officer is too far from the hangar."
     }
     CustomStringTableItem "{622F0801A7A7F9E1}" {
      Id "LF-PoliceRankSet_BadRank"
@@ -9891,6 +15951,71 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-PoliceRoster_Expired"
      Target_en_us "Your {Police} trial ran out and you are off the roster."
      Comment "Toast at the first spawn after a trial ended unpromoted (#1447)."
+    }
+    CustomStringTableItem "{021E19421F9DBEAF}" {
+     Id "LF-PoliceTow_Empty"
+     Target_en_us "The truck carries no car."
+     Comment "Toast: unhook with nothing hooked (#5730)."
+    }
+    CustomStringTableItem "{FBC9444A6CCCF466}" {
+     Id "LF-PoliceTow_Hook"
+     Target_en_us "Hook car"
+     Comment "Action row on the police tow truck (#5730): hook the nearest civilian car beside it."
+    }
+    CustomStringTableItem "{C2C38A5FF76AEC65}" {
+     Id "LF-PoliceTow_Hooked"
+     Target_en_us "Car %1 hooked. Drive to the impound lot to drop it."
+     Comment "Toast to the officer: the car is hooked to the tow truck (#5730). %1 is the plate"
+    }
+    CustomStringTableItem "{5880EE749B92C394}" {
+     Id "LF-PoliceTow_InYard"
+     Target_en_us "Drive out of the impound lot before you hook a car."
+     Comment "Toast: tow hook refused, the truck stands in the impound yard (#5730)."
+    }
+    CustomStringTableItem "{8C2F4E6A1D3B5097}" {
+     Id "LF-PoliceTow_Loaded"
+     Target_en_us "The truck already carries a car."
+     Comment "Toast: tow hook refused, the truck already has a hooked car (#5730)."
+    }
+    CustomStringTableItem "{4F63260F88564CD9}" {
+     Id "LF-PoliceTow_NoCar"
+     Target_en_us "No civilian car beside the truck."
+     Comment "Toast: tow hook refused, no owned civilian car within reach of the truck (#5730)."
+    }
+    CustomStringTableItem "{5E1D7A2C9B4F6038}" {
+     Id "LF-PoliceTow_Occupied"
+     Target_en_us "Someone is in that car."
+     Comment "Toast: tow hook refused, somebody sits in the car (#5730)."
+    }
+    CustomStringTableItem "{A144A8C799AA70B5}" {
+     Id "LF-PoliceTow_OnDutyOnly"
+     Target_en_us "Only an on-duty officer can hook a car."
+     Comment "Toast: tow hook refused, the player is not on duty police (#5730)."
+    }
+    CustomStringTableItem "{3FB22DAA3FF08307}" {
+     Id "LF-PoliceTow_PoliceCar"
+     Target_en_us "No towing {police} cars."
+     Comment "Toast: tow hook refused, the nearest car is a police car (#5730)."
+    }
+    CustomStringTableItem "{724E9620B2CE47B4}" {
+     Id "LF-PoliceTow_Stolen"
+     Target_en_us "That car is reported stolen. Return it to its owner."
+     Comment "Toast: tow hook refused, the car is flagged stolen (#5730)."
+    }
+    CustomStringTableItem "{9BF00D5A06796C06}" {
+     Id "LF-PoliceTow_Title"
+     Target_en_us "Tow truck"
+     Comment "Toast title for the police tow truck (#5730)."
+    }
+    CustomStringTableItem "{5997415E4C282F03}" {
+     Id "LF-PoliceTow_Unhook"
+     Target_en_us "Unhook car"
+     Comment "Action row on the police tow truck (#5730): let go of the hooked car."
+    }
+    CustomStringTableItem "{6DF2714AA58FE4D4}" {
+     Id "LF-PoliceTow_Unhooked"
+     Target_en_us "Car %1 unhooked."
+     Comment "Toast to the officer: the tow truck let go of the car (#5730). %1 is the plate"
     }
     CustomStringTableItem "{4781500A4B2C8282}" {
      Id "LF-Police_Alert_Murder"
@@ -9945,8 +16070,383 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{EC25FEE290BAEB26}" {
      Id "LF-Police_Trousers_Name"
-     Target_en_us "Officer's trousers"
+     Target_en_us "Officer's pants"
      Comment "Role uniform item name (tools/assets/police-*, doctor-coat)"
+    }
+    CustomStringTableItem "{84084E0D0740DE17}" {
+     Id "LF-Postal_AllDone"
+     Target_en_us "Every sack here is already moved."
+     Comment "Toast of the postal van run: nothing left to move here."
+    }
+    CustomStringTableItem "{6B1DF13F6E2D277F}" {
+     Id "LF-Postal_Already"
+     Target_en_us "You already have a postal run. Finish it or give it up first."
+     Comment "Toast of the postal van run: one van per player."
+    }
+    CustomStringTableItem "{F06A8F159B8AD102}" {
+     Id "LF-Postal_Cooldown"
+     Target_en_us "The office has no van ready yet. Try again in a minute."
+     Comment "Toast of the postal van run: a run ended a moment ago."
+    }
+    CustomStringTableItem "{F5F34AAAE6DA71E3}" {
+     Id "LF-Postal_GiveUp"
+     Target_en_us "Give up the postal run"
+     Comment "Action at a post office stand: give the postal van run up, no pay."
+    }
+    CustomStringTableItem "{523DDFCCCF73873D}" {
+     Id "LF-Postal_GivenUp"
+     Target_en_us "Run given up. The van goes back to the office and nothing is paid."
+     Comment "Toast of the postal van run: the player gave the run up."
+    }
+    CustomStringTableItem "{4B1E14F4EE7DFF88}" {
+     Id "LF-Postal_HandIn"
+     Target_en_us "Hand in the postal run"
+     Comment "Action at the home post office: finish the postal van run and get paid."
+    }
+    CustomStringTableItem "{55F3AA4CDF15942D}" {
+     Id "LF-Postal_Loaded"
+     Target_en_us "Sack loaded (%1). When all are in, drive to the post office marked on your map."
+     Comment "Toast of the postal van run: one sack loaded. %1 = sacks loaded/needed."
+    }
+    CustomStringTableItem "{018A555EA19D0BE2}" {
+     Id "LF-Postal_Lost_abandoned"
+     Target_en_us "You left the post van too long. The run is off and nothing is paid."
+     Comment "Toast of the postal van run: the run ended because the driver abandoned the van."
+    }
+    CustomStringTableItem "{0573B052DDDC99B2}" {
+     Id "LF-Postal_Lost_late"
+     Target_en_us "The postal run took too long. The van went back and nothing is paid."
+     Comment "Toast of the postal van run: the run ended past its time limit."
+    }
+    CustomStringTableItem "{D3E4B1F64D940F43}" {
+     Id "LF-Postal_Lost_van"
+     Target_en_us "The post van was wrecked or lost. The run is off and nothing is paid."
+     Comment "Toast of the postal van run: the run ended because the van was destroyed."
+    }
+    CustomStringTableItem "{61FA7D09A2DDB08F}" {
+     Id "LF-Postal_NoLicence"
+     Target_en_us "You need a driver's license to drive the post van."
+     Comment "Toast of the postal van run: refused, no driving licence."
+    }
+    CustomStringTableItem "{77EAF4A73900DC15}" {
+     Id "LF-Postal_NoOffice"
+     Target_en_us "There is no other post office far enough away to send mail to."
+     Comment "Toast of the postal van run: the map has no destination office."
+    }
+    CustomStringTableItem "{1913FC9C39B45520}" {
+     Id "LF-Postal_NoRun"
+     Target_en_us "You have no postal run open."
+     Comment "Toast of the postal van run: a step with no run."
+    }
+    CustomStringTableItem "{BE0D61A0250B0B0D}" {
+     Id "LF-Postal_NoSpot"
+     Target_en_us "There is no clear space to bring the van round. Try again shortly."
+     Comment "Toast of the postal van run: no clear spot for the van."
+    }
+    CustomStringTableItem "{82D1E71BB544C4CC}" {
+     Id "LF-Postal_NotLoaded"
+     Target_en_us "Some mail sacks are still to move."
+     Comment "Toast of the postal van run: a sack is still to load or unload."
+    }
+    CustomStringTableItem "{238A53B626C53408}" {
+     Id "LF-Postal_Paid"
+     Target_en_us "Postal run done. You were paid {currency:sym}%1."
+     Comment "Toast of the postal van run: the run paid. %1 = the cash."
+    }
+    CustomStringTableItem "{837C9153DC3D1FAA}" {
+     Id "LF-Postal_Sack"
+     Target_en_us "Load or unload a mail sack"
+     Comment "Action at a post office stand: move one mail sack into or out of the post van."
+    }
+    CustomStringTableItem "{96B1622BBCAD89C3}" {
+     Id "LF-Postal_Start"
+     Target_en_us "Take the postal van run"
+     Comment "Action at a post office stand: start the postal van run."
+    }
+    CustomStringTableItem "{3C66967567AE5B29}" {
+     Id "LF-Postal_StartDesc"
+     Target_en_us "Borrow the post van, carry the mail sacks to the next post office and bring the van back. A run handed in too fast pays nothing."
+     Comment "Description of the action that starts the postal van run."
+    }
+    CustomStringTableItem "{5B2665B387B8B998}" {
+     Id "LF-Postal_Started"
+     Target_en_us "The post van is parked by the office and its key is in your pocket. Load the mail sacks into it here. Hand the run in after at least %1 minutes, or nothing is paid."
+     Comment "Toast of the postal van run: the run began."
+    }
+    CustomStringTableItem "{108D5BC1F68C84DF}" {
+     Id "LF-Postal_Title"
+     Target_en_us "Postal run"
+     Comment "Title of the postal van run's toasts."
+    }
+    CustomStringTableItem "{1A0210D5BCC4C762}" {
+     Id "LF-Postal_TooFast"
+     Target_en_us "Too fast: a postal run pays only after %1 minutes on the road. Nothing is paid yet. Hand it in again later."
+     Comment "Toast of the postal van run: handed in faster than the run's least time."
+    }
+    CustomStringTableItem "{EA1D8BDBDABE7D01}" {
+     Id "LF-Postal_Unloaded"
+     Target_en_us "Sack unloaded (%1). When all are out, drive the van back and hand in the run."
+     Comment "Toast of the postal van run: one sack unloaded. %1 = sacks unloaded/needed."
+    }
+    CustomStringTableItem "{D73DA4B641DC454E}" {
+     Id "LF-Postal_VanFar"
+     Target_en_us "Bring the van closer to the office first."
+     Comment "Toast of the postal van run: the van is not at the office."
+    }
+    CustomStringTableItem "{CBCD8E065CD8DCBC}" {
+     Id "LF-Postal_Warn"
+     Target_en_us "Get back to the post van within %1 seconds or the run is called off and nothing is paid."
+     Comment "Toast to a postal driver who has walked away from the van, before the run is called off."
+    }
+    CustomStringTableItem "{3243A56EDB316D6E}" {
+     Id "LF-Postal_WrongOffice"
+     Target_en_us "This is not where this run's mail goes."
+     Comment "Toast of the postal van run: wrong office for this step."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F21}" {
+     Id "LF-PrisonBreakExtract_Action"
+     Target_en_us "Escape"
+     Comment "Hold action on the prison break extraction point: get in the car."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F26}" {
+     Id "LF-PrisonBreakExtract_Done"
+     Target_en_us "You got away. Your sentence is cleared."
+     Comment "Toast: the escapee got in the car and is out for good."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F23}" {
+     Id "LF-PrisonBreakExtract_NoCar"
+     Target_en_us "No car yet."
+     Comment "Toast: the hold was refused because the driver is not at the extraction point yet."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F24}" {
+     Id "LF-PrisonBreakExtract_NotEscapee"
+     Target_en_us "Only an escapee can get in."
+     Comment "Toast: the hold was refused because the player is not an escapee of the break."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F22}" {
+     Id "LF-PrisonBreakExtract_Title"
+     Target_en_us "Getaway"
+     Comment "Toast title for the prison break extraction hold."
+    }
+    CustomStringTableItem "{7B3E91D40A5C6F25}" {
+     Id "LF-PrisonBreakExtract_TooFar"
+     Target_en_us "Get closer to the car."
+     Comment "Toast: the hold was refused because the escapee stood too far from the car."
+    }
+    CustomStringTableItem "{C4A82E1F7D305B96}" {
+     Id "LF-PrisonBreakNotice_Help"
+     Target_en_us "Hold tight. Help is coming."
+     Comment "Toast to each prisoner a prison break is for, when it enters prep (#5313)."
+    }
+    CustomStringTableItem "{19F6D3B08E5A4C72}" {
+     Id "LF-PrisonBreakNotice_Inmate"
+     Target_en_us "an inmate"
+     Comment "Stand-in for a prisoner's name in the tip-off when the name is not known (#5313)."
+    }
+    CustomStringTableItem "{7B3E0C51A94D6F28}" {
+     Id "LF-PrisonBreakNotice_Tip"
+     Target_en_us "Tip-off: a crew is moving on the station jail for %1."
+     Comment "Dispatch toast to every on-duty officer when a prison break enters prep (#5313). %1 = the prisoners' names."
+    }
+    CustomStringTableItem "{C0729E7D38B661E0}" {
+     Id "LF-PrisonBreakOutcome_Summary"
+     Target_en_us "Break over. Out / back inside: %1"
+     Comment "Server-wide notice when a prison break is over (#5321). %1 is two counts, e.g. '1 / 2': escapees still out or away, then those back in the cell."
+    }
+    CustomStringTableItem "{90FFE05450B5576D}" {
+     Id "LF-PrisonBreakOutcome_Title"
+     Target_en_us "Jail"
+     Comment "Title of the server-wide notice when a prison break is over (#5321). The pack names its jail."
+    }
+    CustomStringTableItem "{17B5044F1405B4AA}" {
+     Id "LF-PrisonBreakSave_Settled"
+     Target_en_us "The prison break is over: everyone is back in the cell"
+     Comment "Toast to everyone: a prison break from before the restart was too old to resume; escapees are back in jail."
+    }
+    CustomStringTableItem "{FC10BC5B907EDD65}" {
+     Id "LF-PrisonBreakSave_Title"
+     Target_en_us "Prison break"
+     Comment "Toast title when a prison break saved before a restart cannot resume."
+    }
+    CustomStringTableItem "{37561E112D24AE33}" {
+     Id "LF-PrisonBreak_ActionAsk"
+     Target_en_us "Ask about the cell"
+     Comment "Prison break contact row (Feature/Police/LF_PrisonBreakContactActions.c): says what the break is still missing."
+    }
+    CustomStringTableItem "{5C2EEA37D5C99134}" {
+     Id "LF-PrisonBreak_ActionStart"
+     Target_en_us "Start the job"
+     Comment "Prison break contact row: begins the break's prep. Shown to a free member of an organisation with a member inside."
+    }
+    CustomStringTableItem "{C4A7E19B12FD09F7}" {
+     Id "LF-PrisonBreak_BigJob"
+     Target_en_us "Somebody else is on a big job tonight."
+     Comment "Contact line, refusal big-job-busy: another big job holds the lock."
+    }
+    CustomStringTableItem "{38708A753B8EA7F8}" {
+     Id "LF-PrisonBreak_Contact"
+     Target_en_us "Contact"
+     Comment "Toast title for the prison break contact's lines. The pack names the man."
+    }
+    CustomStringTableItem "{E4D0B2D4434676E2}" {
+     Id "LF-PrisonBreak_Cooldown"
+     Target_en_us "Too hot. Come back in %1 minutes."
+     Comment "Contact line, refusal cooldown. %1 is the minutes left."
+    }
+    CustomStringTableItem "{6D85917A05C19188}" {
+     Id "LF-PrisonBreak_EscapeeMark"
+     Target_en_us "Escapee, last seen"
+     Comment "Police map mark at an escaped prisoner's last sampled position during a prison break (#5319). Max 32 characters."
+    }
+    CustomStringTableItem "{5971EE84B1CE979B}" {
+     Id "LF-PrisonBreak_NeedOfficers"
+     Target_en_us "Too many badges around, or too few: I need two on duty."
+     Comment "Contact line, refusal too-few-officers: the police weight on duty is under LF_PrisonBreakConfig m_iMinOfficersOnDuty."
+    }
+    CustomStringTableItem "{F1E731000E81C1C5}" {
+     Id "LF-PrisonBreak_NoneInside"
+     Target_en_us "None of yours is inside."
+     Comment "Contact line, refusal no-member-inside: nobody of the starter's organisation serves a sentence."
+    }
+    CustomStringTableItem "{0144141B8647F9C3}" {
+     Id "LF-PrisonBreak_NotFree"
+     Target_en_us "Not like this. Get yourself free first."
+     Comment "Contact line, refusal starter-not-free: the player is cuffed, jailed or downed."
+    }
+    CustomStringTableItem "{7DCFB6FAF382FBD1}" {
+     Id "LF-PrisonBreak_NotMember"
+     Target_en_us "I only deal with crews. Come back with one."
+     Comment "Contact line, refusal starter-not-member: the player belongs to no organisation."
+    }
+    CustomStringTableItem "{0A62D46D6930FB07}" {
+     Id "LF-PrisonBreak_Off"
+     Target_en_us "Not tonight. Nobody is doing that job."
+     Comment "Contact line, refusal off: prison breaks are switched off on this server."
+    }
+    CustomStringTableItem "{C2033B07CAD336A6}" {
+     Id "LF-PrisonBreak_Plan"
+     Target_en_us "You have %1 minutes to get ready. When the door opens, move fast."
+     Comment "Contact line after 'Start the job': the plan in one line. %1 is the prep minutes."
+    }
+    CustomStringTableItem "{10DC928EE88D9CBD}" {
+     Id "LF-PrisonBreak_Ready"
+     Target_en_us "Nothing is missing. Say the word and we start."
+     Comment "Contact line for 'Ask about the cell' when every rule is met."
+    }
+    CustomStringTableItem "{693048B942D671E8}" {
+     Id "LF-PrisonBreak_Running"
+     Target_en_us "It is already under way."
+     Comment "Contact line, refusal running: a break is in progress."
+    }
+    CustomStringTableItem "{34A08FCE0A6BFF12}" {
+     Id "LF-PrisonBreak_SentenceShort"
+     Target_en_us "Your man gets out in under five minutes anyway."
+     Comment "Contact line, refusal no-member-inside: a member serves but has under LF_PrisonBreakConfig m_iMinSecondsLeft left."
+    }
+    CustomStringTableItem "{9DF9BE1C5D3296C6}" {
+     Id "LF-PrisonBreak_TakeBack"
+     Target_en_us "Take back to cell"
+     Comment "Officer action row on a cuffed escaped prisoner: back in the cell at once (#5319)."
+    }
+    CustomStringTableItem "{08A5CC579C393DBC}" {
+     Id "LF-PrisonBreak_Unavailable"
+     Target_en_us "Not now."
+     Comment "Contact line for a broken request (bad-input, not-server, an unknown code)."
+    }
+    CustomStringTableItem "{B1C7A5E2D4F60931}" {
+     Id "LF-PrisonPhone_Call"
+     Target_en_us "Call %1's pager (one call per stay)"
+     Comment "Action at the prison visitor phone, one row per free player. %1 is the player's name (#5665)."
+    }
+    CustomStringTableItem "{C2D8B6F3E5A71A42}" {
+     Id "LF-PrisonPhone_NoFriend"
+     Target_en_us "Nobody is free to take your call. Try again later."
+     Comment "Prison phone refusal: no free player online to call. The call is not spent (#5665)."
+    }
+    CustomStringTableItem "{D3E9C7A4F6B82B53}" {
+     Id "LF-PrisonPhone_NotPrisoner"
+     Target_en_us "The visitor phone is for prisoners serving their term here."
+     Comment "Prison phone refusal: the caller is not a prisoner at the Correctional Center (#5665)."
+    }
+    CustomStringTableItem "{E4FAD8B5A7C93C64}" {
+     Id "LF-PrisonPhone_Page"
+     Target_en_us "%1 is calling you from the Correctional Center."
+     Comment "Page to the friend. %1 is the prisoner's name (#5665)."
+    }
+    CustomStringTableItem "{F50BE9C6B8DA4D75}" {
+     Id "LF-PrisonPhone_PagerLine"
+     Target_en_us "Call from the Correctional Center"
+     Comment "Pager entry summary for the same page; the place field carries the prisoner's name (#5665)."
+    }
+    CustomStringTableItem "{06C1FAD7C9EB5E86}" {
+     Id "LF-PrisonPhone_Sent"
+     Target_en_us "Your call went through to %1's pager. That was your call for this stay."
+     Comment "Toast to the prisoner after the one call. %1 is the friend's name (#5665)."
+    }
+    CustomStringTableItem "{17D20BE8DAFC6F97}" {
+     Id "LF-PrisonPhone_Title"
+     Target_en_us "Visitor phone"
+     Comment "Toast title for the prison visitor phone and the page it sends (#5665)."
+    }
+    CustomStringTableItem "{28E31CF9EB0D70A8}" {
+     Id "LF-PrisonPhone_Used"
+     Target_en_us "You have already made your call for this stay."
+     Comment "Prison phone refusal: one call per stay, already spent (#5665)."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A05}" {
+     Id "LF-PrisonWork_BadStation"
+     Target_en_us "This station is not set up."
+     Comment "Prison work refused: unknown station id."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A02}" {
+     Id "LF-PrisonWork_Busy"
+     Target_en_us "You are already on a shift."
+     Comment "Prison work refused: a shift is already running."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A04}" {
+     Id "LF-PrisonWork_CapReached"
+     Target_en_us "You have worked off all the time you can. No more comes off."
+     Comment "Prison work refused: the 40% work-off cap is reached."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A03}" {
+     Id "LF-PrisonWork_Cooldown"
+     Target_en_us "You need a break. This station is free again in %1."
+     Comment "Prison work refused: station cooldown. %1 is m:ss."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A06}" {
+     Id "LF-PrisonWork_Done"
+     Target_en_us "Shift done. One minute off. Time left: %1"
+     Comment "Toast after a prison shift. %1 is the remaining term as m:ss."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A08}" {
+     Id "LF-PrisonWork_Kitchen"
+     Target_en_us "Work the kitchen"
+     Comment "Action at the prison kitchen: a shift takes one minute off the term."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A07}" {
+     Id "LF-PrisonWork_Laundry"
+     Target_en_us "Work the laundry"
+     Comment "Action at the prison laundry: a shift takes one minute off the term."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A01}" {
+     Id "LF-PrisonWork_NotPrisoner"
+     Target_en_us "Only a prisoner at the Correctional Center can work here."
+     Comment "Prison work refused: the player is not at the Correctional Center."
+    }
+    CustomStringTableItem "{5A1C0E3B7D2F4A09}" {
+     Id "LF-PrisonWork_Workshop"
+     Target_en_us "Work the workshop"
+     Comment "Action at the prison workshop bench: a shift takes one minute off the term."
+    }
+    CustomStringTableItem "{3A7C91E05B2D4F68}" {
+     Id "LF-Process_Busy"
+     Target_en_us "Still running. Wait for it to finish."
+     Comment "Processing refused (#3229): a timed machine already has a run under way."
+    }
+    CustomStringTableItem "{52D02C80CEB2B855}" {
+     Id "LF-Process_FeedFromTruck"
+     Target_en_us "Feed from the truck"
+     Comment "Action at a processing station (#4191): take the inputs from the van or truck backed up to it."
     }
     CustomStringTableItem "{4140D26F74D7F5F3}" {
      Id "LF-Process_Needs"
@@ -9957,6 +16457,21 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Process_NoItems"
      Target_en_us "Missing the input materials"
      Comment "Processing refused: the player does not carry the input items"
+    }
+    CustomStringTableItem "{0A0EEB9828847F4A}" {
+     Id "LF-Process_RunningLeft"
+     Target_en_us "%1: %2 left"
+     Comment "Action row on a timed machine while it runs (first-2h review B10). %1 = the machine action (Smelt iron nuggets), %2 = time left as m:ss."
+    }
+    CustomStringTableItem "{9D4E21B7C0A35F86}" {
+     Id "LF-Process_Started"
+     Target_en_us "Running. The finished goods come out here in %1 seconds; the time left shows on the machine, so get on with something else meanwhile."
+     Comment "Toast (#3229): a timed machine took the inputs. %1 = seconds the run takes."
+    }
+    CustomStringTableItem "{11D3E9515907FBC7}" {
+     Id "LF-Process_TruckLocked"
+     Target_en_us "The truck is locked"
+     Comment "Feed from the truck refused (#4191): the vehicle backed up to the station is locked."
     }
     CustomStringTableItem "{C1E9F68FC02150FF}" {
      Id "LF-Property_Bought"
@@ -9993,6 +16508,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Buy plot (%1)"
      Comment "Action on a for-sale plot sign (#2649). %1 = the formatted price (LF_MoneyFormat)."
     }
+    CustomStringTableItem "{4263DB02B36FDA37}" {
+     Id "LF-Property_HouseBought"
+     Target_en_us "You bought the house. The key is in your inventory."
+     Comment "Toast: the house purchase went through (#3207). %1 = the house id."
+    }
+    CustomStringTableItem "{D44434DE82747CDF}" {
+     Id "LF-Property_HouseBuy"
+     Target_en_us "Buy house (%1, %2)"
+     Comment "Action on a house for-sale sign (#3207). %1 = the tier label, %2 = the formatted price (LF_MoneyFormat)."
+    }
+    CustomStringTableItem "{E8139375F9985FE0}" {
+     Id "LF-Property_HouseNoCash"
+     Target_en_us "You do not carry enough cash for this house. Take the price out of the bank at an ATM, then try the sign again."
+     Comment "Toast: house purchase refused, short of cash; nothing was taken (#3207)."
+    }
+    CustomStringTableItem "{32F7CFE0FED0514B}" {
+     Id "LF-Property_HouseNotHere"
+     Target_en_us "There is no house for sale here."
+     Comment "Toast: house purchase refused, no for-sale house sign in reach (#3207)."
+    }
+    CustomStringTableItem "{1DD4EE13D4F89E6A}" {
+     Id "LF-Property_HouseOwned"
+     Target_en_us "This house is already sold."
+     Comment "Toast: house purchase refused, somebody owns it (#3207)."
+    }
+    CustomStringTableItem "{913DC2A62580BE71}" {
+     Id "LF-Property_HouseSold"
+     Target_en_us "Sold"
+     Comment "Action label on a house sign once somebody owns the house (#3207); it cannot be used."
+    }
     CustomStringTableItem "{2E4ED8FC8172E6AA}" {
      Id "LF-Property_NoCash"
      Target_en_us "You do not carry enough cash for this plot."
@@ -10017,6 +16562,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Property_Title"
      Target_en_us "Property"
      Comment "Toast title for a plot purchase answer (#2649)."
+    }
+    CustomStringTableItem "{3427A1D0C9E84B17}" {
+     Id "LF-Qual_DetectiveWork"
+     Target_en_us "That's detective work. The training desk runs the course."
+     Comment "Toast to an officer without the detective qualification who tried the full vehicle search or to open a case on the case board (#3427)."
+    }
+    CustomStringTableItem "{2E48875B943A483E}" {
+     Id "LF-Qual_Held"
+     Target_en_us "You already hold this qualification."
+     Comment "Qualifications: the course is already held."
+    }
+    CustomStringTableItem "{8BF9C67BE39BDC9F}" {
+     Id "LF-Qual_RankTooLow"
+     Target_en_us "You need rank %1 to take this course."
+     Comment "Qualifications: %1 is the minimum rank."
+    }
+    CustomStringTableItem "{3F57A312C35253F9}" {
+     Id "LF-Qual_ShortPurse"
+     Target_en_us "You need %1 in cash to take this course."
+     Comment "Qualifications: %1 is the fee."
+    }
+    CustomStringTableItem "{4FC9952C71D9E1F0}" {
+     Id "LF-Qual_Unknown"
+     Target_en_us "There is no such course."
+     Comment "Qualifications: the course id is not in the table."
+    }
+    CustomStringTableItem "{EB5A73F654E37D13}" {
+     Id "LF-Qual_WrongFaction"
+     Target_en_us "This course is not open to your service."
+     Comment "Qualifications: the character is of the wrong faction."
     }
    CustomStringTableItem "{468EF5CBF215416A}" {
     Id "LF-Quest_Accept"
@@ -10056,6 +16631,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Talk to the clerk"
      Comment "Interaction on the town clerk NPC."
     }
+    CustomStringTableItem "{3768F00000000011}" {
+     Id "LF-Quest_Action_PoliceDesk"
+     Target_en_us "Speak to the desk"
+     Comment "Action on the duty desk: talk about a report or hand something in (#3768)."
+    }
     CustomStringTableItem "{D85E266C2ACFBDC1}" {
      Id "LF-Quest_ArrivalBank_Desc"
      Target_en_us "Paid in cash. Cash in a pocket is lost if you die, money in the bank is not. Deposit some at an ATM."
@@ -10093,7 +16673,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{8D29DF46F50BC183}" {
      Id "LF-Quest_ArrivalRegister_Desc"
-     Target_en_us "You are new in town and carry no papers. The registry clerk keeps the register: talk to them and they hand you your ID card."
+     Target_en_us "You are new in {town} and carry no papers. The registry clerk keeps the register: talk to them and they hand you your ID card."
      Comment "Arrival chain step 1: talk to the clerk, receive the ID card."
     }
     CustomStringTableItem "{002662BFCD8D20B3}" {
@@ -10136,6 +16716,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Quest_Giver_Clerk"
      Target_en_us "Town clerk"
      Comment "Quest menu title for the town clerk on the square (arrival chain)."
+    }
+    CustomStringTableItem "{3768F00000000012}" {
+     Id "LF-Quest_Giver_PoliceDesk"
+     Target_en_us "Duty desk"
+     Comment "Name of the duty desk as a quest giver (#3768)."
     }
     CustomStringTableItem "{028FE3699291F64C}" {
      Id "LF-Quest_Giver_Start"
@@ -10313,6 +16898,11 @@ CustomStringTableItem "{44869271883D0402}" {
     Target_pt_br "Missão ainda não concluída"
     Comment "Turn-in refused, quest not complete"
    }
+    CustomStringTableItem "{3768F00000000013}" {
+     Id "LF-Quest_PoliceDesk_Idle"
+     Target_en_us "Nothing for the desk right now."
+     Comment "The duty desk when there is nothing to hand in or report (#3768)."
+    }
    CustomStringTableItem "{C62FE3743E00B28C}" {
     Id "LF-Quest_Rejected"
     Target_en_us "Quest not available"
@@ -10421,6 +17011,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "You answered %1 of %2 correctly. %3 are needed. Read the rules below and try again."
      Comment "Rules quiz fail page; %1 = right, %2 = questions, %3 = needed (#915)."
     }
+    CustomStringTableItem "{2F605F4A96D729D6}" {
+     Id "LF-Quiz_Next"
+     Target_en_us "Next question"
+     Comment "Button on the rules quiz feedback page."
+    }
     CustomStringTableItem "{0D01FDAE07097973}" {
      Id "LF-Quiz_NoAttempts"
      Target_en_us "That was your last attempt. Read the server rules and join again."
@@ -10441,15 +17036,30 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Try again"
      Comment "Button on the rules quiz fail page (#915)."
     }
+    CustomStringTableItem "{34A7F3239AB0E500}" {
+     Id "LF-Quiz_Right"
+     Target_en_us "Right."
+     Comment "Heading on the rules quiz feedback page after a correct answer."
+    }
     CustomStringTableItem "{17745EEB536A35A9}" {
      Id "LF-Quiz_Rules"
      Target_en_us "THE RULES YOU MISSED"
      Comment "Heading over the explanations on the rules quiz fail page (#915)."
     }
+    CustomStringTableItem "{3599C8D083954456}" {
+     Id "LF-Quiz_SeeResult"
+     Target_en_us "See my result"
+     Comment "Button on the rules quiz feedback page after the last question."
+    }
     CustomStringTableItem "{1682AE4AD3653A8D}" {
      Id "LF-Quiz_Title"
      Target_en_us "RULES ORIENTATION"
      Comment "Printed heading of the rules quiz sheet (#915)."
+    }
+    CustomStringTableItem "{5CD3CA45AE1C3A5D}" {
+     Id "LF-Quiz_Wrong"
+     Target_en_us "Not quite. This is the rule:"
+     Comment "Heading on the rules quiz feedback page after a wrong answer; the rule line follows."
     }
     CustomStringTableItem "{6DCFAEB06DBB55B8}" {
      Id "LF-RaceBoard_None"
@@ -10581,6 +17191,101 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "This race is not available."
      Comment "Toast: the sign's course is missing or broken (#1923)."
     }
+    CustomStringTableItem "{48CF0958A82A784B}" {
+     Id "LF-Radar_Clear"
+     Target_en_us "Radar: %1 km/h (reading/limit). Within the limit."
+     Comment "Toast: radar reading at or under the limit. %1 = speed/limit."
+    }
+    CustomStringTableItem "{BE2708A0DE110C62}" {
+     Id "LF-Radar_Measure"
+     Target_en_us "Measure speed"
+     Comment "Action on the radar gun: read the speed of the car in the sights."
+    }
+    CustomStringTableItem "{348DA0DF7BECE3C8}" {
+     Id "LF-Radar_Minor"
+     Target_en_us "Radar: %1 km/h (reading/limit). Minor speeding."
+     Comment "Toast: radar reading 1 to 15 over. %1 = speed/limit."
+    }
+    CustomStringTableItem "{C74B168D6DFC30CF}" {
+     Id "LF-Radar_NoCar"
+     Target_en_us "Radar: no vehicle in your sights."
+     Comment "Toast: the radar gun was used with no car on the aim line."
+    }
+    CustomStringTableItem "{089DC48EF9D25C17}" {
+     Id "LF-Radar_Road"
+     Target_en_us "Radar: %1 km/h (reading/limit). Road speeding."
+     Comment "Toast: radar reading 16 to 30 over. %1 = speed/limit."
+    }
+    CustomStringTableItem "{6BB8EC9E16D2E478}" {
+     Id "LF-Radar_Serious"
+     Target_en_us "Radar: %1 km/h (reading/limit). Serious speeding."
+     Comment "Toast: radar reading over 30 over. %1 = speed/limit."
+    }
+    CustomStringTableItem "{C5ADAB68CA19613F}" {
+     Id "LF-Range_Busy"
+     Target_en_us "A round is already running on this lane."
+     Comment "Toast refusing a second start while a round runs."
+    }
+    CustomStringTableItem "{2363ADEA13DC1C23}" {
+     Id "LF-Range_NoShooter"
+     Target_en_us "Your character is not ready for a round yet."
+     Comment "Toast when the shooter has no record key yet."
+    }
+    CustomStringTableItem "{E473247834E47101}" {
+     Id "LF-Range_NoTargets"
+     Target_en_us "This lane has no targets."
+     Comment "Toast when the lane has no live target."
+    }
+    CustomStringTableItem "{2B4E8D9FF1DEF7AD}" {
+     Id "LF-Range_Result"
+     Target_en_us "%1/%2 in %3 s, your best %4 s"
+     Comment "Toast when a round clears the lane. %1 hits, %2 targets, %3 seconds, %4 best seconds."
+    }
+    CustomStringTableItem "{1A71F0442F4EF714}" {
+     Id "LF-Range_StartRound"
+     Target_en_us "Start a round"
+     Comment "Action on a range target: starts the timed round on its lane."
+    }
+    CustomStringTableItem "{121111F8BA6810D0}" {
+     Id "LF-Range_Started"
+     Target_en_us "Round on: %1 targets, %2 s"
+     Comment "Toast when a round starts. %1 targets in the lane, %2 seconds."
+    }
+    CustomStringTableItem "{BB662DD733C9F321}" {
+     Id "LF-Range_TimeUp"
+     Target_en_us "Time up: %1/%2 in %3 s"
+     Comment "Toast when the 60 s run out. %1 hits, %2 targets, %3 seconds."
+    }
+    CustomStringTableItem "{9B59E79F970EA709}" {
+     Id "LF-Range_Title"
+     Target_en_us "Range"
+     Comment "Title of the range toasts (Feature/Range)."
+    }
+    CustomStringTableItem "{D8D23856A51B44A4}" {
+     Id "LF-RankBoard_None"
+     Target_en_us "Nobody is on the roster yet."
+     Comment "Rank board line when no officer is on the police roster (#4206)."
+    }
+    CustomStringTableItem "{1789A3ABA9FAD36B}" {
+     Id "LF-RankBoard_Read"
+     Target_en_us "Read the rank board"
+     Comment "Action on the printed rank board by the duty desk (#4206)."
+    }
+    CustomStringTableItem "{45FB47B34F55289D}" {
+     Id "LF-RankBoard_Title"
+     Target_en_us "Rank board"
+     Comment "Title of the printed rank board at the police station (#4206)."
+    }
+    CustomStringTableItem "{8B1F4E70C2A9D356}" {
+     Id "LF-RankFleet_NeedsRank"
+     Target_en_us "That car is for the rank of %1 and up."
+     Comment "Toast (PO-R1, #4205): the police car pool refused a car above the officer's rank. %1 = the title of the lowest rank that draws it."
+    }
+    CustomStringTableItem "{D3A6075E19F482CB}" {
+     Id "LF-RankFleet_NotIssued"
+     Target_en_us "The car pool has no car for you."
+     Comment "Toast (PO-R1, #4205): the police car pool has no car on its table for this rank, or the car is not one it issues."
+    }
     CustomStringTableItem "{5985DB962913E1DE}" {
      Id "LF-Rank_EscortDenied"
      Target_en_us "Your rank cannot escort"
@@ -10600,6 +17305,56 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-RateLimit_Title"
      Target_en_us "Slow down"
      Comment "Toast title when the server refuses a request sent too fast (#693b)."
+    }
+    CustomStringTableItem "{A0F831CF41BB55DC}" {
+     Id "LF-Recycler_Busy"
+     Target_en_us "The bench is busy."
+     Comment "Toast: an item is already on the recycler bench (#3349)."
+    }
+    CustomStringTableItem "{55C12BD2712F8C61}" {
+     Id "LF-Recycler_Collect"
+     Target_en_us "Collect the parts"
+     Comment "Action: take the parts off the recycler bench (#3349)."
+    }
+    CustomStringTableItem "{B238E182E0A35393}" {
+     Id "LF-Recycler_Collected"
+     Target_en_us "You take the parts."
+     Comment "Toast: the recycler parts were handed over (#3349)."
+    }
+    CustomStringTableItem "{C2F19F3AFF4BDE7A}" {
+     Id "LF-Recycler_Load"
+     Target_en_us "Load the recycler"
+     Comment "Action: put an item on the recycler bench (#3349)."
+    }
+    CustomStringTableItem "{1EA41B7B70469311}" {
+     Id "LF-Recycler_NoItem"
+     Target_en_us "You do not have that item."
+     Comment "Toast: the item to recycle is not in the inventory (#3349)."
+    }
+    CustomStringTableItem "{ED78E758588DF841}" {
+     Id "LF-Recycler_NoRecipe"
+     Target_en_us "Nothing you carry can be broken down here."
+     Comment "Toast: no carried item has a recycle recipe (#3349)."
+    }
+    CustomStringTableItem "{E4540181784B2876}" {
+     Id "LF-Recycler_Title"
+     Target_en_us "Recycler"
+     Comment "Toast title for the recycler bench (#3349)."
+    }
+    CustomStringTableItem "{55F29754BA4C5F7D}" {
+     Id "LF-Recycler_TooFar"
+     Target_en_us "Stand at the bench first."
+     Comment "Toast: the worker is out of reach of the recycler (#3349)."
+    }
+    CustomStringTableItem "{CAFDBC0B153EF566}" {
+     Id "LF-Recycler_Work"
+     Target_en_us "Break it down"
+     Comment "Action, held: work the recycler bench (#3349)."
+    }
+    CustomStringTableItem "{8810DCBD5B449AC8}" {
+     Id "LF-Recycler_WrongState"
+     Target_en_us "The bench has nothing to do right now."
+     Comment "Toast: the recycler bench has no job to work or collect (#3349)."
     }
     CustomStringTableItem "{A45A061D749A854A}" {
      Id "LF-Reg_Age"
@@ -10631,6 +17386,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Sign the form before you go into town."
      Comment "Written on the registration form when the player put it away unsigned and it came back."
     }
+    CustomStringTableItem "{DDF698E219828CF0}" {
+     Id "LF-Reg_Outfit"
+     Target_en_us "Your clothes are your own to change: visit a clothing store once you have the money."
+     Comment "Registration form hint: the look is chosen at a clothing store, not on this form."
+    }
     CustomStringTableItem "{DE4D23E044F55A7E}" {
      Id "LF-Reg_Sign"
      Target_en_us "Sign the form"
@@ -10640,6 +17400,66 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Reg_Title"
      Target_en_us "Civil Registry, Form R-89"
      Comment "Registration form title on first arrival. A 1989 paper form."
+    }
+    CustomStringTableItem "{A422076F6E2911FE}" {
+     Id "LF-Reg_Welcome"
+     Target_en_us "Welcome. You are about to start a new life here: get a job, earn a living and keep to the rules you just read."
+     Comment "Registration form welcome line, above the instruction. Core text is neutral; the pack overrides it."
+    }
+    CustomStringTableItem "{FC5B69E6943AB0F2}" {
+     Id "LF-RepairKit_Action"
+     Target_en_us "Repair with kit"
+     Comment "Action name on a damaged vehicle (#3332)."
+    }
+    CustomStringTableItem "{D8DBAE73FEF4E915}" {
+     Id "LF-RepairKit_Busy"
+     Target_en_us "Someone is already working on this vehicle."
+     Comment "Refusal (#3332)."
+    }
+    CustomStringTableItem "{A5624E1FC287F5D3}" {
+     Id "LF-RepairKit_Cooldown"
+     Target_en_us "This vehicle was only just repaired. Give it a moment."
+     Comment "Refusal while the car cools down (#3332)."
+    }
+    CustomStringTableItem "{BA771C4080B358CC}" {
+     Id "LF-RepairKit_Done"
+     Target_en_us "Repaired. The kit is used up."
+     Comment "Toast when the repair applies (#3332)."
+    }
+    CustomStringTableItem "{E2EBFA0CCD41EE95}" {
+     Id "LF-RepairKit_Interrupted"
+     Target_en_us "You stopped before the repair was done. The kit is kept."
+     Comment "Toast when the job is dropped (#3332)."
+    }
+    CustomStringTableItem "{12A97ADFF80A9AB4}" {
+     Id "LF-RepairKit_NeedKit"
+     Target_en_us "You need a repair kit."
+     Comment "Refusal (#3332)."
+    }
+    CustomStringTableItem "{B6A1FD9D408C30D7}" {
+     Id "LF-RepairKit_NotDamaged"
+     Target_en_us "This vehicle needs no repair."
+     Comment "Refusal (#3332)."
+    }
+    CustomStringTableItem "{FBEC31E712CFA92E}" {
+     Id "LF-RepairKit_Started"
+     Target_en_us "You start working on the vehicle."
+     Comment "Toast when the repair starts (#3332)."
+    }
+    CustomStringTableItem "{45F52AF20227E07B}" {
+     Id "LF-RepairKit_Title"
+     Target_en_us "Repair kit"
+     Comment "Toast title (#3332)."
+    }
+    CustomStringTableItem "{87D8723475C6D323}" {
+     Id "LF-RepairKit_TooFar"
+     Target_en_us "Stand closer to the vehicle."
+     Comment "Refusal (#3332)."
+    }
+    CustomStringTableItem "{5CAA2E7A7672C8C9}" {
+     Id "LF-RepairKit_Wrecked"
+     Target_en_us "This vehicle is wrecked beyond a kit."
+     Comment "Refusal (#3332)."
     }
     CustomStringTableItem "{C80275F691522CBC}" {
      Id "LF-Reputation_Faction_Police"
@@ -10736,6 +17556,191 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "People in {town} have started to trust you"
      Comment "Standing toast: the town tier went up. Words only, never a number."
     }
+    CustomStringTableItem "{87D1E0A20463FB10}" {
+     Id "LF-ReserveCashBox_AtVault"
+     Target_en_us "Too close to the depot. Get it somewhere safe first."
+     Comment "Action refusal: the box is opened within 300 m of the vault it came from (#5703)."
+    }
+    CustomStringTableItem "{399B24A024120491}" {
+     Id "LF-ReserveCashBox_Cannot"
+     Target_en_us "You cannot open this box now"
+     Comment "Action refusal: any other reason the cash box will not open (#5703)."
+    }
+    CustomStringTableItem "{993921ECC028174E}" {
+     Id "LF-ReserveCashBox_Description"
+     Target_en_us "A heavy steel box of banknotes from the reserve depot. Carry it on the shoulder; open it somewhere safe."
+     Comment "Item description of the reserve cash box (#5703)."
+    }
+    CustomStringTableItem "{447CC1E0EC4F8423}" {
+     Id "LF-ReserveCashBox_Name"
+     Target_en_us "Armored cash box"
+     Comment "Item name: a reserve depot cash box carried two-handed (#5703)."
+    }
+    CustomStringTableItem "{7D0DCFC5480A7CAC}" {
+     Id "LF-ReserveCashBox_Open"
+     Target_en_us "Open the cash box"
+     Comment "Action on a reserve cash box set down on the ground: pays its marked notes (#5703)."
+    }
+    CustomStringTableItem "{ADDA849E8DB1E6EE}" {
+     Id "LF-ReserveCashBox_Opened"
+     Target_en_us "This box is already empty"
+     Comment "Action refusal: the cash box was already opened (#5703)."
+    }
+    CustomStringTableItem "{A608EEAA5779FD7E}" {
+     Id "LF-ReserveCashBox_SetDown"
+     Target_en_us "Set the box down first"
+     Comment "Action refusal: the cash box is carried or in a trunk (#5703)."
+    }
+    CustomStringTableItem "{140B98C2A5F10B9C}" {
+     Id "LF-ReserveRota_Bought"
+     Target_en_us "You paid %1 for the depot rota. It is good for a week."
+     Comment "Toast after buying the reserve rota papers. %1 = price paid."
+    }
+    CustomStringTableItem "{7CFB5AAE9189A9D8}" {
+     Id "LF-ReserveRota_Buy"
+     Target_en_us "Ask about the depot rota (%1)"
+     Comment "Quartermaster action row: buy (or reread) the reserve depot guard rota. %1 = price."
+    }
+    CustomStringTableItem "{2B507B9D7D90B32B}" {
+     Id "LF-ReserveRota_Held"
+     Target_en_us "Your gang already has this week's rota. Here it is again."
+     Comment "Toast when a gang with valid rota papers asks again; nothing is charged."
+    }
+    CustomStringTableItem "{E1CF61F18FEBDF2A}" {
+     Id "LF-ReserveRota_PaperClose"
+     Target_en_us "Put it away"
+     Comment "Close button on the rota papers sheet."
+    }
+    CustomStringTableItem "{01212C30FD5A93B2}" {
+     Id "LF-ReserveRota_PaperIntro"
+     Target_en_us "A copy of the depot's duty sheet. Don't ask where it came from."
+     Comment "Intro line on the rota papers sheet."
+    }
+    CustomStringTableItem "{D99577B3C7B03FA7}" {
+     Id "LF-ReserveRota_PaperNoShifts"
+     Target_en_us "No shifts are posted this week."
+     Comment "Rota papers line when the server has no shifts configured."
+    }
+    CustomStringTableItem "{13656E9E11A4597C}" {
+     Id "LF-ReserveRota_PaperShifts"
+     Target_en_us "Guard shifts"
+     Comment "Heading above the shift lines on the rota papers."
+    }
+    CustomStringTableItem "{BB59DCFE0FFE77DC}" {
+     Id "LF-ReserveRota_PaperTitle"
+     Target_en_us "Reserve depot: guard rota"
+     Comment "Title of the rota papers sheet."
+    }
+    CustomStringTableItem "{141355582F7E5CE0}" {
+     Id "LF-ReserveRota_PaperValid"
+     Target_en_us "Good for %1 more day(s)."
+     Comment "Rota papers line: whole days the papers stay valid. %1 = days."
+    }
+    CustomStringTableItem "{E468329B6966514B}" {
+     Id "LF-ReserveRota_Shift"
+     Target_en_us "%1 to %2, %3 guards"
+     Comment "One shift line on the rota papers. %1 start time, %2 end time, %3 guard count."
+    }
+    CustomStringTableItem "{F585D358DD3A8909}" {
+     Id "LF-ReserveRota_Title"
+     Target_en_us "Depot rota"
+     Comment "Toast title for the reserve depot rota papers (Feature/Crime/LF_ReserveRota.c)."
+    }
+    CustomStringTableItem "{3C5A9E1B7D204F68}" {
+     Id "LF-ReserveSubstation_Action"
+     Target_en_us "Pull the breakers"
+     Comment "Action row on the substation switch cabinet (Feature/Crime/LF_ReserveSubstationAction.c)."
+    }
+    CustomStringTableItem "{8B1E47C2A93D5F06}" {
+     Id "LF-ReserveSubstation_AlreadyCut"
+     Target_en_us "The breakers are already off."
+     Comment "Toast: the substation was already cut in this run."
+    }
+    CustomStringTableItem "{D6F03A58B1C92E74}" {
+     Id "LF-ReserveSubstation_Cut"
+     Target_en_us "The breakers go. The depot is dark and its alarm will be slow."
+     Comment "Toast: the crew cut the substation in prep."
+    }
+    CustomStringTableItem "{47A8D2E1930B6C5F}" {
+     Id "LF-ReserveSubstation_NotPrep"
+     Target_en_us "Nothing to cut the power for right now."
+     Comment "Toast: the switch was pressed outside the prep of a reserve run."
+    }
+    CustomStringTableItem "{E2B95C07A4D1836F}" {
+     Id "LF-ReserveSubstation_Title"
+     Target_en_us "Substation"
+     Comment "Toast title for the substation switch."
+    }
+    CustomStringTableItem "{5C1E7A3D90B4F286}" {
+     Id "LF-Reserve_AlarmCall"
+     Target_en_us "Alarm at the reserve depot"
+     Comment "Dispatch call summary (Feature/Crime/LF_ReserveAlarm.c): the depot alarm went. It names the depot, never a route."
+    }
+    CustomStringTableItem "{34AA0904B6008C29}" {
+     Id "LF-Reserve_CiviliansOnly"
+     Target_en_us "Only civilians can hit the reserve depot."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is an officer or a medic."
+    }
+    CustomStringTableItem "{B2096E7C15D4A83F}" {
+     Id "LF-Reserve_DoorFirst"
+     Target_en_us "The vault is behind the outer door. Blow the door first."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveVault.c): the inner vault is asked for while the outer door is shut."
+    }
+    CustomStringTableItem "{FB673AA46903B7EF}" {
+     Id "LF-Reserve_NeedCrew"
+     Target_en_us "You need a crew of %1 from your gang here with you."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): too few armed gang members nearby. %1 is the crew size."
+    }
+    CustomStringTableItem "{3B763183E505F6D5}" {
+     Id "LF-Reserve_NeedGang"
+     Target_en_us "The reserve depot is a gang job. Join a gang first."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the starter is in no gang."
+    }
+    CustomStringTableItem "{3042990608D7D6D3}" {
+     Id "LF-Reserve_NeedPolice"
+     Target_en_us "Not enough {police} are on duty for a job this size."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): police weight on duty under the minimum."
+    }
+    CustomStringTableItem "{26B605194C28D5D3}" {
+     Id "LF-Reserve_NeedRota"
+     Target_en_us "Your gang has no valid rota for the depot. Buy the rota papers first."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): the gang holds no valid guard rota."
+    }
+    CustomStringTableItem "{7D41A9C03E5B8F26}" {
+     Id "LF-Reserve_NotYet"
+     Target_en_us "The depot's door and vault are not ready to be breached yet."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveVault.c): the run is not in its breach phase, or no run is under way."
+    }
+    CustomStringTableItem "{6086C41D7800DDC4}" {
+     Id "LF-Reserve_RanToday"
+     Target_en_us "The reserve depot was already hit today. Come back tomorrow."
+     Comment "Reserve refusal (Feature/Crime/LF_ReserveJob.c): one run per real day server-wide."
+    }
+    CustomStringTableItem "{1962A84843183EB3}" {
+     Id "LF-Reserve_RestartFailed"
+     Target_en_us "The server restarted during a reserve depot run. The run failed and the cash boxes are back in the vault."
+     Comment "Notification to everyone after a restart (Feature/Crime/LF_ReserveSavePayload.c): the run in progress ended as failed."
+    }
+    CustomStringTableItem "{79684273817BD86C}" {
+     Id "LF-Reserve_RestartTitle"
+     Target_en_us "Reserve depot"
+     Comment "Notification title (Feature/Crime/LF_ReserveSavePayload.c): a reserve run was cut off by a server restart."
+    }
+    CustomStringTableItem "{57C9949C469C5F9D}" {
+     Id "LF-Reserve_StartAction"
+     Target_en_us "Start the reserve job"
+     Comment "Action row on the reserve depot's outer door (Feature/Crime/LF_ReserveRun.c): the gang's crew starts the run."
+    }
+    CustomStringTableItem "{6BF37FBF7E79EF21}" {
+     Id "LF-Reserve_Started"
+     Target_en_us "The job is on. Cut the power if you want the dark, then blow the outer door."
+     Comment "Toast (Feature/Crime/LF_ReserveRun.c): the reserve run started."
+    }
+    CustomStringTableItem "{BEE930184B75AF9A}" {
+     Id "LF-Reserve_Title"
+     Target_en_us "Reserve depot"
+     Comment "Toast title for the reserve run's start and refusals (Feature/Crime/LF_ReserveRun.c)."
+    }
     CustomStringTableItem "{51C3BFFF112B62A7}" {
      Id "LF-ResidentNeed_Chain_Desc"
      Target_en_us "Stock is low. Bring me three apples from the orchards."
@@ -10770,6 +17775,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-ResidentNeed_Refused"
      Target_en_us "I have nothing for you. Not after what I have heard."
      Comment "Toast: a resident who refuses the player offers no errand"
+    }
+    CustomStringTableItem "{B0874DD8EA66A066}" {
+     Id "LF-RestartHold_Held"
+     Target_en_us "Restart held: an event is running"
+     Comment "Toast to everyone: the scheduled restart waits until the running event ends (at most 30 minutes)."
+    }
+    CustomStringTableItem "{3205096795A95859}" {
+     Id "LF-RestartHold_Title"
+     Target_en_us "Server restart"
+     Comment "Toast title when a scheduled restart waits for a running server event."
     }
     CustomStringTableItem "{C96808FBA0407AFE}" {
      Id "LF-Restrain_Action"
@@ -10876,6 +17891,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Too far away to revive them."
      Comment "Revive refusal: out of range."
     }
+    CustomStringTableItem "{4E1B7A92C60D3F58}" {
+     Id "LF-RoadMap_ItemDesc"
+     Target_en_us "A folded road map of the island. Study it to pencil every settlement onto your own map."
+     Comment "Road map item (#4474): the item description."
+    }
+    CustomStringTableItem "{9D3C05E2B8A41F76}" {
+     Id "LF-RoadMap_ItemName"
+     Target_en_us "Road map"
+     Comment "Road map item (#4474): the item name."
+    }
+    CustomStringTableItem "{2F86B14D7C0A59E3}" {
+     Id "LF-RoadMap_Marked"
+     Target_en_us "You pencil %1 new settlements onto your map."
+     Comment "Road map item (#4474): toast after studying it. %1 = towns new to the player's map."
+    }
+    CustomStringTableItem "{B7054E3A91D2C86F}" {
+     Id "LF-RoadMap_Nothing"
+     Target_en_us "Your map already shows every settlement this one lists."
+     Comment "Road map item (#4474): toast when it adds nothing."
+    }
+    CustomStringTableItem "{51C9A07E3B6D2F84}" {
+     Id "LF-RoadMap_Title"
+     Target_en_us "Road map"
+     Comment "Road map item (#4474): the toast title."
+    }
+    CustomStringTableItem "{C60E83B52A7D194F}" {
+     Id "LF-RoadMap_Use"
+     Target_en_us "Study the road map"
+     Comment "Road map item (#4474): the action that pencils every live town onto the player's map."
+    }
   CustomStringTableItem "{BABA49E2440A6362}" {
    Id "LF-Roadblock_Deploy"
    Target_en_us "Deploy roadblock"
@@ -10883,8 +17928,8 @@ CustomStringTableItem "{44869271883D0402}" {
   }
   CustomStringTableItem "{3655F9540576258C}" {
    Id "LF-Roadblock_Description"
-   Target_en_us "Folding roadblock kit: a barrier and four cones. Drop it at the roadside and deploy it across the road; pick any piece up to fold the set away. On-duty {police} only."
-   Comment "Inventory description of the police roadblock kit."
+   Target_en_us "Folding roadblock kit: a barrier and four cones. Drop it at the roadside and deploy it across the road; pick any piece up to fold the set away. On-duty officers only."
+   Comment "Inventory description of the police roadblock kit. The engine renders a prefab description itself, so the text holds no term placeholder (validate-term-sinks)."
   }
   CustomStringTableItem "{986CA09EB5046245}" {
    Id "LF-Roadblock_Name"
@@ -11041,6 +18086,66 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "No room for the cash. The till stays shut."
      Comment "Toast: the robber's inventory cannot take the till cash, so nothing is taken and nobody is alerted (crime review 2026-11-17)."
     }
+    CustomStringTableItem "{4461B0C3D5E70005}" {
+     Id "LF-RumorTalk_AskedToday"
+     Target_en_us "I have told you what I know today. Ask again tomorrow."
+     Comment "Spoken caption when you ask the same giver twice in one game day (#4461)."
+    }
+    CustomStringTableItem "{4461B0C3D5E70004}" {
+     Id "LF-RumorTalk_NothingNew"
+     Target_en_us "Nothing new. Ask me tomorrow."
+     Comment "Spoken caption when the giver has no rumor you do not already know (#4461)."
+    }
+    CustomStringTableItem "{4461B0C3D5E70002}" {
+     Id "LF-RumorTalk_Title"
+     Target_en_us "Word on the street"
+     Comment "Toast title when a resident tells a rumor (#4461)."
+    }
+    CustomStringTableItem "{4461B0C3D5E70003}" {
+     Id "LF-RumorTalk_Told"
+     Target_en_us "They told you about a place. It is on your map now."
+     Comment "Toast body for a told rumor whose row has no caption of its own (#4461)."
+    }
+    CustomStringTableItem "{98F59847428914BF}" {
+     Id "LF-RunPlate_Action"
+     Target_en_us "Run plate"
+     Comment "Action row on a police car (#4425): read the plate of the car ahead."
+    }
+    CustomStringTableItem "{C945EFD33C6582C6}" {
+     Id "LF-RunPlate_Clear"
+     Target_en_us "CLEAR"
+     Comment "Pager word: registered, no report (#4425)."
+    }
+    CustomStringTableItem "{FF039827A68F2E8B}" {
+     Id "LF-RunPlate_Line"
+     Target_en_us "Plate %1: %2"
+     Comment "Pager line after Run plate (#4425). %1 = plate, %2 = STOLEN, CLEAR or UNKNOWN."
+    }
+    CustomStringTableItem "{2DDB8B7DB753748B}" {
+     Id "LF-RunPlate_NoCar"
+     Target_en_us "No car ahead within 30 meters."
+     Comment "Toast: run plate found no car in front (#4425)."
+    }
+    CustomStringTableItem "{07ED6567EF4AD283}" {
+     Id "LF-RunPlate_NotDriving"
+     Target_en_us "Run a plate from the driver seat of a patrol car."
+     Comment "Toast: run plate refused, the officer is not at the wheel (#4425)."
+    }
+    CustomStringTableItem "{AE1F8B3239967066}" {
+     Id "LF-RunPlate_OffDuty"
+     Target_en_us "Only an on-duty officer can run a plate."
+     Comment "Toast: run plate refused, the officer is not on duty (#4425)."
+    }
+    CustomStringTableItem "{2F32BB51C0269D79}" {
+     Id "LF-RunPlate_Stolen"
+     Target_en_us "STOLEN"
+     Comment "Pager word: the plate is on the stolen-car hotlist (#4425)."
+    }
+    CustomStringTableItem "{F27DCCD7B370563F}" {
+     Id "LF-RunPlate_Unknown"
+     Target_en_us "UNKNOWN"
+     Comment "Pager word: the plate is on no register (#4425)."
+    }
     CustomStringTableItem "{4AA0194A741E081B}" {
      Id "LF-SafeZone_ShotRefused"
      Target_en_us "The {town} square is a safe zone. Your shot hurt nobody."
@@ -11081,6 +18186,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Contraband found and seized"
      Comment "Officer search found chain goods (#419)."
     }
+    CustomStringTableItem "{3427B2E1D0F95C28}" {
+     Id "LF-Search_Full_Action"
+     Target_en_us "Full search"
+     Comment "Vehicle action: the detective's full search, hidden compartment included (#3427)."
+    }
     CustomStringTableItem "{2154A1C0B7D34E01}" {
      Id "LF-Search_SeizedCount"
      Target_en_us "%1x %2"
@@ -11096,10 +18206,50 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "%1 and %2 more"
      Comment "Seized list cut to three kinds; %1 is the named kinds, %2 how many more (#2154)."
     }
+    CustomStringTableItem "{FE96F6E326947DD1}" {
+     Id "LF-Search_TakenFromYou"
+     Target_en_us "The {police} took: %1"
+     Comment "Toast to the searched player: what the police search seized. %1 = the item list, \"A, B and 2 more\" (agent playtest 2026-11-27)."
+    }
+    CustomStringTableItem "{31401FB7D80A1637}" {
+     Id "LF-Search_TakenPlain"
+     Target_en_us "The {police} took goods you may not carry."
+     Comment "Toast to the searched player when the search took only chain goods, which have no item names."
+    }
+    CustomStringTableItem "{6B2AEFE8DB63D32F}" {
+     Id "LF-Search_UnknownSuspect"
+     Target_en_us "an unknown person"
+     Comment "Inserted as %1 in LF-Search_SeizedFrom (Seized from %1: %2) when the suspect never introduced themselves to the officer (#5145)."
+    }
     CustomStringTableItem "{5EA2C4A000000004}" {
      Id "LF-Search_Vehicle_Action"
      Target_en_us "Search vehicle"
      Comment "Vehicle action: officer searches the storage for chain goods (#419)."
+    }
+    CustomStringTableItem "{923D8C3962875340}" {
+     Id "LF-SellPartial_Half"
+     Target_en_us "Sell half the %1 (%2 of %3): {currency:sym}%4"
+     Comment "Buyer row: sell half the pieces of a carried crate or sack and keep the rest. %1 = crate or sack, %2 = pieces sold, %3 = pieces in the load, %4 = the price."
+    }
+    CustomStringTableItem "{20DD88452A3A5EB2}" {
+     Id "LF-SellPartial_HalfAsk"
+     Target_en_us "Sell half the %1 (%2 of %3)"
+     Comment "Half part-sale row before the price arrived. %1 = crate or sack, %2 = pieces sold, %3 = pieces in the load."
+    }
+    CustomStringTableItem "{689CCB7F44782648}" {
+     Id "LF-SellPartial_One"
+     Target_en_us "Sell 1 %1 from the %2: {currency:sym}%3"
+     Comment "Buyer row: sell one piece out of a carried crate or sack and keep the rest. %1 = the piece, %2 = crate or sack, %3 = the price."
+    }
+    CustomStringTableItem "{BB1D1C2853FC59FC}" {
+     Id "LF-SellPartial_OneAsk"
+     Target_en_us "Sell 1 %1 from the %2"
+     Comment "One-piece part-sale row before the price arrived. %1 = the piece, %2 = crate or sack."
+    }
+    CustomStringTableItem "{C6816E6C4C55017E}" {
+     Id "LF-SellPartial_RowName"
+     Target_en_us "Sell part of the load"
+     Comment "Fallback name of a buyer's part-sale row (sell some pieces of a carried crate or sack, keep the rest)."
     }
     CustomStringTableItem "{15EDE2A4CCF09558}" {
      Id "LF-Serial_Read"
@@ -11145,6 +18295,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Service_UnitTitle"
      Target_en_us "Dispatch"
      Comment "Title of dispatch toasts."
+    }
+    CustomStringTableItem "{83D3279735869111}" {
+     Id "LF-ShiftBoard_NoSite"
+     Target_en_us "This board belongs to no work site."
+     Comment "Shift board line when the board stands at no workplace (#4712)."
+    }
+    CustomStringTableItem "{36443057824AB08E}" {
+     Id "LF-ShiftBoard_None"
+     Target_en_us "Nobody has worked here this week yet."
+     Comment "Shift board line when no XP was earned at the site this week (#4712)."
+    }
+    CustomStringTableItem "{6765440F09DD00A1}" {
+     Id "LF-ShiftBoard_Read"
+     Target_en_us "Read the shift board"
+     Comment "Action on a work site's printed shift board (#4712)."
+    }
+    CustomStringTableItem "{89B6F4DEDEDE2542}" {
+     Id "LF-ShiftBoard_Row"
+     Target_en_us "%1. %2, %3 %4, %5 XP"
+     Comment "One row of the shift board (#4712). %1 = place, %2 = worker name, %3 = trade, %4 = trade level, %5 = XP earned at this site this week. Example: 1. Ada Newcomer, Mining 7, 1,240 XP"
+    }
+    CustomStringTableItem "{F6462EE479F213FD}" {
+     Id "LF-ShiftBoard_Title"
+     Target_en_us "This week's shift board"
+     Comment "Title of a work site's printed shift board (WK-W22, #4712)."
+    }
+    CustomStringTableItem "{BFADD852A420193D}" {
+     Id "LF-ShiftBoard_Unnamed"
+     Target_en_us "A worker"
+     Comment "Shift board name when the server knows no name for a worker (#4712)."
     }
     CustomStringTableItem "{5B17BCD5B61026B6}" {
      Id "LF-Shop_Browse"
@@ -11364,6 +18544,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Pick a line from the list first."
      Comment "Shop refusal on the client: Pay or Sell with no item on the slip."
     }
+    CustomStringTableItem "{7788EC6B8586AE96}" {
+     Id "LF-Shop_RefuseAlreadyOwned"
+     Target_en_us "You already own one of these"
+     Comment "Order slip line (#3295): an implement is bought once."
+    }
     CustomStringTableItem "{601C97E84CB077AF}" {
      Id "LF-Shop_RefuseCash"
      Target_en_us "Not enough cash on you for that."
@@ -11391,7 +18576,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{A2CCDA69FAA56F18}" {
      Id "LF-Shop_RefuseNeedsOrgRight"
-     Target_en_us "Your organisation rank lacks: %1."
+     Target_en_us "Your organization rank lacks: %1."
      Comment "Order slip refusal at a gated outlet: %1 is the organisation right the buyer's rank must carry (#988)."
     }
     CustomStringTableItem "{739357983E4CECD0}" {
@@ -11444,10 +18629,20 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "One order at a time. Give the till a moment."
      Comment "Shop refusal: too many orders in a short time (#693b rate limit)."
     }
+    CustomStringTableItem "{9B4E445A7689D74C}" {
+     Id "LF-Shop_RefuseUnfit"
+     Target_en_us "The clerk won't hand that over to you in this state."
+     Comment "Order slip line: a licensed line is not sold to a dead, downed or cuffed buyer."
+    }
     CustomStringTableItem "{CD2FED1EA8EFF86B}" {
      Id "LF-Shop_RefuseUnpriced"
      Target_en_us "That item has no price here."
      Comment "Shop refusal: the item has no price."
+    }
+    CustomStringTableItem "{1CFEA3E02996B1FC}" {
+     Id "LF-Shop_RefuseWanted"
+     Target_en_us "You're wanted by the {police}. The counter won't sell you that."
+     Comment "Order slip line: a licensed line (a firearm) is not sold to a wanted buyer."
     }
     CustomStringTableItem "{F612D2192DFC33C8}" {
      Id "LF-Shop_SaleFailed_Title"
@@ -11510,6 +18705,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Talk to the shopkeeper"
      Comment "Action on a store's shopkeeper: opens the conversation (#1143)."
     }
+    CustomStringTableItem "{126190E6CA344F29}" {
+     Id "LF-ShoulderCarry_Action"
+     Target_en_us "Hoist onto shoulder"
+     Comment "F-key action name for shoulder carry (#3263)."
+    }
+    CustomStringTableItem "{4C9A65177C3AA068}" {
+     Id "LF-ShoulderCarry_Denied"
+     Target_en_us "Your hands are full."
+     Comment "Greyed-out reason and toast when shoulder carry is refused (#3263)."
+    }
     CustomStringTableItem "{6511ED0DDAE0AF1B}" {
      Id "LF-Sign_ChalkSample_Bait"
      Target_en_us "Fishing bait"
@@ -11545,6 +18750,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "A chalk board with a title and a short price list."
      Comment "Read card of the sample chalk board."
     }
+    CustomStringTableItem "{9E48B81765BAFEC3}" {
+     Id "LF-Sign_ClinicShortage_Title"
+     Target_en_us "Pharmacy closed"
+     Comment "Sign title: the paper notice on the clinic door while the clinic is short (#4448)."
+    }
     CustomStringTableItem "{62312EEA2BF57769}" {
      Id "LF-Sign_Close"
      Target_en_us "Put it back"
@@ -11555,6 +18765,36 @@ CustomStringTableItem "{44869271883D0402}" {
    Target_en_us "Notice"
    Comment "Title of a sign card whose own text is not available (its pack is not loaded). Shown in the prompt as Read: Notice."
   }
+    CustomStringTableItem "{116893FFB2C8AD3B}" {
+     Id "LF-Sign_HouseForSale_Next"
+     Target_en_us "Stand at the sign with the price in carried cash and choose Buy house."
+     Comment "Read card of the house sale sign: what to do next (#3207)."
+    }
+    CustomStringTableItem "{BAEE50039356D187}" {
+     Id "LF-Sign_HouseForSale_Title"
+     Target_en_us "For sale"
+     Comment "Core house sale sign face and Read title (#3207): a house nobody owns yet."
+    }
+    CustomStringTableItem "{8D334B4254D966D0}" {
+     Id "LF-Sign_HouseForSale_What"
+     Target_en_us "A house nobody owns yet. Use the sign to buy it with cash and get its key."
+     Comment "Read card of the house sale sign (#3207)."
+    }
+    CustomStringTableItem "{7D1A3C95E2B84F06}" {
+     Id "LF-Sign_HouseSold_Next"
+     Target_en_us "Look for another house with a For sale sign."
+     Comment "Read card of the house sale sign once the house is owned: what to do next (sold-sign-board)."
+    }
+    CustomStringTableItem "{4B91C7E2A05D3F18}" {
+     Id "LF-Sign_HouseSold_Title"
+     Target_en_us "Sold"
+     Comment "Face and Read title of the house sale sign once somebody owns the house (sold-sign-board)."
+    }
+    CustomStringTableItem "{D3F60A8B1E742C95}" {
+     Id "LF-Sign_HouseSold_What"
+     Target_en_us "This house has an owner. It is no longer for sale."
+     Comment "Read card of the house sale sign once the house is owned (sold-sign-board)."
+    }
     CustomStringTableItem "{6A32B827033280BE}" {
      Id "LF-Sign_How"
      Target_en_us "How"
@@ -11585,15 +18825,85 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "A plot of land nobody owns yet. Use the sign to buy it with cash."
      Comment "Read card of the plot sign (#2780)."
     }
+    CustomStringTableItem "{A04E8B27C6D15F39}" {
+     Id "LF-Sign_PlotSold_Next"
+     Target_en_us "Look for another plot with a For sale sign."
+     Comment "Read card of the plot sign once the plot is owned: what to do next (sold-sign-board)."
+    }
+    CustomStringTableItem "{2A7E5C19F8B04D63}" {
+     Id "LF-Sign_PlotSold_Title"
+     Target_en_us "Sold"
+     Comment "Face and Read title of the plot sign once somebody owns the plot (sold-sign-board)."
+    }
+    CustomStringTableItem "{86C1F2D40B9A7E35}" {
+     Id "LF-Sign_PlotSold_What"
+     Target_en_us "This plot of land has an owner. It is no longer for sale."
+     Comment "Read card of the plot sign once the plot is owned (sold-sign-board)."
+    }
     CustomStringTableItem "{C71FE54AE5989467}" {
      Id "LF-Sign_Read"
      Target_en_us "Read: %1"
      Comment "Interaction prompt on a sign, board, or notice. %1 is the sign title, e.g. Read: Mining area."
     }
+    CustomStringTableItem "{BC36A9497ECDBF29}" {
+     Id "LF-Sign_ReserveDepot_Title"
+     Target_en_us "Reserve Depot"
+     Comment "Plate over the reserve depot's outer door (the depot kit, #5710)."
+    }
+    CustomStringTableItem "{E84875CB84E042BD}" {
+     Id "LF-Sign_ReserveDepot_What"
+     Target_en_us "State cash depot. Guarded around the clock. Staff only."
+     Comment "Reserve depot plate: what the building is."
+    }
     CustomStringTableItem "{B4AC01A970C24DB6}" {
      Id "LF-Sign_Rules"
      Target_en_us "Rules"
      Comment "Sign card section heading: cooldowns, wanted level, other rules."
+    }
+    CustomStringTableItem "{F5CEEA586CBB4B8F}" {
+     Id "LF-Sign_ShiftBoard_Next"
+     Target_en_us "Keep working this site to climb the board."
+     Comment "Sign catalog next text of the posted shift board's Read card (sign id shift_board): what to do after reading it."
+    }
+    CustomStringTableItem "{3EFD6AD0426C7BB2}" {
+     Id "LF-Sign_ShiftBoard_Title"
+     Target_en_us "Shift board"
+     Comment "Title painted on the posted shift board at a work site (polish of #4713) and shown in the prompt as Read: Shift board."
+    }
+    CustomStringTableItem "{BF1EE8DF0BD254A0}" {
+     Id "LF-Sign_ShiftBoard_What"
+     Target_en_us "The week's top five workers at this site by the trade XP they earned here. Read the board to see where you stand."
+     Comment "Sign card for the posted shift board, What section (polish of #4713)."
+    }
+    CustomStringTableItem "{EED828C81352FFEA}" {
+     Id "LF-Sign_SupplyBoard_How"
+     Target_en_us "Hauling level 15. Take a crate at the depot and hand it in at a posted drop. A run you finished today is grayed out."
+     Comment "How line of the supply board card."
+    }
+    CustomStringTableItem "{86364FDCED788D0E}" {
+     Id "LF-Sign_SupplyBoard_Title"
+     Target_en_us "Supply Board"
+     Comment "Title of the supply board."
+    }
+    CustomStringTableItem "{999C5BD3DDA5F2D1}" {
+     Id "LF-Sign_SupplyBoard_What"
+     Target_en_us "Three supply runs are posted each day, the same for every hauler."
+     Comment "What line of the supply board card."
+    }
+    CustomStringTableItem "{B71E5C09A4D23F68}" {
+     Id "LF-Sign_TaxiStand_Next"
+     Target_en_us "Take taxi work here, then drive each fare where it wants to go."
+     Comment "Sign catalog 'next' text of the taxi stand's Read card (sign id taxi_stand): what to do after reading it."
+    }
+    CustomStringTableItem "{6EAD44E4FC5E58E9}" {
+     Id "LF-Sign_TaxiStand_Title"
+     Target_en_us "Taxi stand"
+     Comment "Title printed on the taxi stand's pole plate (LF_TaxiStand prefab, sign id taxi_stand); the Read card shows it."
+    }
+    CustomStringTableItem "{C893332322755556}" {
+     Id "LF-Sign_TaxiStand_What"
+     Target_en_us "The taxi stand: sign on for taxi work and pick up fares who need a ride."
+     Comment "Sign catalog 'what' text of the taxi stand's Read card (sign id taxi_stand)."
     }
     CustomStringTableItem "{84F64B2018E1B414}" {
      Id "LF-Sign_What"
@@ -11642,7 +18952,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{0008CC6249A5CFEE}" {
      Id "LF-SiteAlert_Captured"
-     Target_en_us "Your organisation captured a contested site."
+     Target_en_us "Your organization captured a contested site."
      Comment "Toast to the capturing organisation's members when a site changes hands (#2686)."
     }
     CustomStringTableItem "{C4975E59132BD691}" {
@@ -11652,7 +18962,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{4A0872A212CC8663}" {
      Id "LF-SiteAlert_Lost"
-     Target_en_us "Your organisation lost a contested site."
+     Target_en_us "Your organization lost a contested site."
      Comment "Toast to the old holder's members when a site is captured (#2686)."
     }
     CustomStringTableItem "{238A8F0864906DC7}" {
@@ -11707,7 +19017,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{B6BB27B3E34F8BD4}" {
      Id "LF-SiteStrongbox_NotHolder"
-     Target_en_us "Only the organisation that holds this site can open the strongbox."
+     Target_en_us "Only the organization that holds this site can open the strongbox."
      Comment "Toast: a non-member or another organisation tries the site strongbox (#2684)."
     }
     CustomStringTableItem "{15D45ACB87B1F80A}" {
@@ -11724,6 +19034,46 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-SiteStrongbox_Title"
      Target_en_us "Strongbox"
      Comment "Toast title for the site strongbox (#2684)."
+    }
+    CustomStringTableItem "{C61A08F4E39B275D}" {
+     Id "LF-SpareKey_ChangeLocks"
+     Target_en_us "Change the locks"
+     Comment "House sign action for the owner: re-key the house so every earlier key stops working"
+    }
+    CustomStringTableItem "{5B0E93C7A2F14D68}" {
+     Id "LF-SpareKey_Cut"
+     Target_en_us "Cut a spare key ({currency:sym}%1, %2 of %3 out)"
+     Comment "House sign action for the owner: pay %1 dollars for a spare key; %2 spares are out of at most %3"
+    }
+    CustomStringTableItem "{2E7D45B1F0C8A396}" {
+     Id "LF-SpareKey_Full"
+     Target_en_us "%1 of %2 spare keys out"
+     Comment "Why the spare key action is greyed: the owner already has the most spares out"
+    }
+    CustomStringTableItem "{0D48B6F2E7A1C953}" {
+     Id "LF-SpareKey_RefuseHouse"
+     Target_en_us "No house behind this sign"
+     Comment "Spare key refusal: the sign has no house"
+    }
+    CustomStringTableItem "{B8D6E4239A07F15C}" {
+     Id "LF-SpareKey_RefuseKey"
+     Target_en_us "The key could not be made"
+     Comment "Spare key or lock change refusal: the key item failed to spawn"
+    }
+    CustomStringTableItem "{4AC7105E9B3DF862}" {
+     Id "LF-SpareKey_RefuseMoney"
+     Target_en_us "Not enough money for a spare key"
+     Comment "Spare key refusal: the owner cannot pay the fee from bank or cash"
+    }
+    CustomStringTableItem "{E3B92C057F416AD8}" {
+     Id "LF-SpareKey_RefuseOwner"
+     Target_en_us "Only the owner can do that"
+     Comment "Spare key or lock change refusal: the user does not own the house"
+    }
+    CustomStringTableItem "{97F3A1E6045DBC28}" {
+     Id "LF-SpareKey_RefuseServer"
+     Target_en_us "Only the server cuts keys"
+     Comment "Internal refusal: a spare key request ran off the server"
     }
     CustomStringTableItem "{134044FE4B970260}" {
      Id "LF-SpawnHub_Close"
@@ -11897,7 +19247,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{633CC534006B5907}" {
      Id "LF-SpikeStrip_Description"
-     Target_en_us "Folding tyre-deflation strip. Drop it at the roadside and deploy it across the road; a tyre that crosses it goes flat. On-duty police only."
+     Target_en_us "Folding tire-deflation strip. Drop it at the roadside and deploy it across the road; a tire that crosses it goes flat. On-duty police only."
      Comment "Inventory description of the folded police stinger."
     }
     CustomStringTableItem "{70EF9362784F2066}" {
@@ -12009,6 +19359,26 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Stall_Unnamed"
      Target_en_us "a trader"
      Comment "Holder label on a rented stall whose holder has no name (#2925)."
+    }
+    CustomStringTableItem "{044EF7358D99C82D}" {
+     Id "LF-StashContainer_Closed"
+     Target_en_us "The container won't open"
+     Comment "Refusal on the short container: misconfigured or no player (#4195)."
+    }
+    CustomStringTableItem "{DC4609ADE4E93025}" {
+     Id "LF-StashContainer_Empty"
+     Target_en_us "Empty. Come back later"
+     Comment "Refusal on the short container: already taken, the refill timer is running (#4195)."
+    }
+    CustomStringTableItem "{DA310007BD3F516C}" {
+     Id "LF-StashContainer_NeedKey"
+     Target_en_us "Locked. You need the clerk's key"
+     Comment "Refusal on the short container: the player carries no key from the tally clerk (#4195)."
+    }
+    CustomStringTableItem "{BA110B9CEFF14792}" {
+     Id "LF-StashContainer_Open"
+     Target_en_us "Open the container"
+     Comment "Action: open the short container with the tally clerk's key and take the stock (#4195)."
     }
     CustomStringTableItem "{C6CD1F2F0A61F3B5}" {
      Id "LF-Stolen_Already"
@@ -12175,6 +19545,76 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "You still carry goods you have not paid for. Go back to the store and pay within %1 minute(s), or it counts as shoplifting."
      Comment "Toast at spawn: unpaid store goods came back after a restart or a logout (#479). %1 = minutes left."
     }
+    CustomStringTableItem "{F3787FDE5D3C6CE4}" {
+     Id "LF-SupplyBoard_DoneToday"
+     Target_en_us "Done today. Back tomorrow."
+     Comment "Supply board row: this run was already handed in today; shown in place of the pay."
+    }
+    CustomStringTableItem "{8864A214952C969F}" {
+     Id "LF-SupplyBoard_None"
+     Target_en_us "No runs posted today"
+     Comment "Supply board row when no drop spot stands, so no run is on offer."
+    }
+    CustomStringTableItem "{5CB6692D3A947CB0}" {
+     Id "LF-SupplyBoard_Read"
+     Target_en_us "Read the supply board"
+     Comment "Action row on the supply board: refresh today's three runs on its face."
+    }
+    CustomStringTableItem "{5299A0C000000002}" {
+     Id "LF-SupplyRun_Deliver"
+     Target_en_us "Hand in the supply crate"
+     Comment "Action row at a lighthouse drop spot: hand in the supply crate you carry."
+    }
+    CustomStringTableItem "{5299A0C000000004}" {
+     Id "LF-SupplyRun_Paid"
+     Target_en_us "The keeper takes the crate and pays you {currency:sym}%1."
+     Comment "Toast after a supply crate is handed in at a lighthouse. %1 = the cash paid."
+    }
+    CustomStringTableItem "{5299A0C000000007}" {
+     Id "LF-SupplyRun_RefuseCarrying"
+     Target_en_us "Your hands are full. Set down what you carry first."
+     Comment "Supply run refusal at the depot: the hauler already carries a load or the hoist was refused."
+    }
+    CustomStringTableItem "{5299A0C000000006}" {
+     Id "LF-SupplyRun_RefuseClosed"
+     Target_en_us "The lighthouse supply run is not open right now."
+     Comment "Supply run refusal: no lighthouses configured, the jobs system is off or the spot is not set up."
+    }
+    CustomStringTableItem "{5299A0C00000000A}" {
+     Id "LF-SupplyRun_RefuseFar"
+     Target_en_us "You are too far from the spot."
+     Comment "Supply run refusal: the hauler stands more than a few metres from the depot or drop spot."
+    }
+    CustomStringTableItem "{5299A0C000000005}" {
+     Id "LF-SupplyRun_RefuseLevel"
+     Target_en_us "The depot only hands crates to experienced haulers. Keep hauling."
+     Comment "Supply run refusal: the hauler's Hauling level is under the gate."
+    }
+    CustomStringTableItem "{5299A0C000000008}" {
+     Id "LF-SupplyRun_RefuseNoCrate"
+     Target_en_us "You have no supply crate to hand in. Carry one from the depot."
+     Comment "Supply run refusal at a drop spot: no crate on the shoulder or in a trunk at the spot."
+    }
+    CustomStringTableItem "{7D43A492BB38317B}" {
+     Id "LF-SupplyRun_RefuseNotToday"
+     Target_en_us "That drop is not on today's supply board. Read the board for today's three runs."
+     Comment "Supply run refusal at a drop spot: the site is not one of the day's three runs. The crate stays with the hauler."
+    }
+    CustomStringTableItem "{5299A0C000000009}" {
+     Id "LF-SupplyRun_RefuseServed"
+     Target_en_us "The keeper already has today's crate. Come back tomorrow, or try another lighthouse."
+     Comment "Supply run refusal at a drop spot: the lighthouse was served on this real day. The crate stays with the hauler."
+    }
+    CustomStringTableItem "{5299A0C000000001}" {
+     Id "LF-SupplyRun_Take"
+     Target_en_us "Take a supply crate"
+     Comment "Action row at the supply depot: take the day's lighthouse supply crate onto your shoulder."
+    }
+    CustomStringTableItem "{5299A0C000000003}" {
+     Id "LF-SupplyRun_Took"
+     Target_en_us "You hoist a supply crate. Take it to a lighthouse by truck or helicopter."
+     Comment "Toast after taking a supply crate at the depot."
+    }
     CustomStringTableItem "{64BA75A2F63B70CD}" {
      Id "LF-Systems_Off"
      Target_en_us "That is turned off on this server."
@@ -12325,7 +19765,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{D09E099C90D56448}" {
      Id "LF-TestOrgSign_AlreadyIn"
-     Target_en_us "You already belong to an organisation. Leave it first."
+     Target_en_us "You already belong to an organization. Leave it first."
      Comment "Greyed-out reason and toast: Join while already in an organisation (#934)."
     }
     CustomStringTableItem "{20EB5D2AA9C99C49}" {
@@ -12335,22 +19775,22 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{B249F0D4F960A3F9}" {
      Id "LF-TestOrgSign_Join"
-     Target_en_us "Join test organisation"
+     Target_en_us "Join test organization"
      Comment "F-key action on the playtest sign: join the shared Test Organisation (#934)."
     }
     CustomStringTableItem "{8E9D6E84A80978B5}" {
      Id "LF-TestOrgSign_Joined"
-     Target_en_us "You are in the Test organisation. The hideout door in the alley opens for you."
+     Target_en_us "You are in the Test organization. The hideout door in the alley opens for you."
      Comment "Toast after joining the Test Organisation (#934)."
     }
     CustomStringTableItem "{920FCADF747D40B0}" {
      Id "LF-TestOrgSign_Leave"
-     Target_en_us "Leave organisation"
+     Target_en_us "Leave organization"
      Comment "F-key action on the playtest sign: leave your organisation, founder included (#934)."
     }
     CustomStringTableItem "{88BA7C53158F4683}" {
      Id "LF-TestOrgSign_Left"
-     Target_en_us "You left the organisation. Its door is shut to you now."
+     Target_en_us "You left the organization. Its door is shut to you now."
      Comment "Toast after leaving the organisation (#934)."
     }
     CustomStringTableItem "{50FAC5EDA66028A3}" {
@@ -12360,17 +19800,17 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{4EA24B0F715B7041}" {
      Id "LF-TestOrgSign_NotIn"
-     Target_en_us "You are not in an organisation."
+     Target_en_us "You are not in an organization."
      Comment "Greyed-out reason and toast: Leave with no organisation (#934)."
     }
     CustomStringTableItem "{7581DEC7A2972FB8}" {
      Id "LF-TestOrgSign_OtherOrg"
-     Target_en_us "The test sign only takes you out of the test organisation."
+     Target_en_us "The test sign only takes you out of the test organization."
      Comment "Toast: the test org sign's Leave refused because the player belongs to a different organisation (#2536)."
     }
     CustomStringTableItem "{C3D98F355E87E01F}" {
      Id "LF-TestOrgSign_Title"
-     Target_en_us "Test organisation"
+     Target_en_us "Test organization"
      Comment "Toast title of the playtest organisation sign (#934)."
     }
     CustomStringTableItem "{213816480AB942FE}" {
@@ -12380,7 +19820,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{92F24781D1DE033B}" {
      Id "LF-TestOrgSign_YardTaken"
-     Target_en_us "You are in the Test organisation, but another organisation holds the hideout yard."
+     Target_en_us "You are in the Test organization, but another organization holds the hideout yard."
      Comment "Toast after joining when the hideout lease belongs to someone else (#934)."
     }
     CustomStringTableItem "{A904CA1B8DB84484}" {
@@ -12460,7 +19900,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{3113A99FF057AF65}" {
      Id "LF-Ticket_Offence"
-     Target_en_us "Offence: %1"
+     Target_en_us "Offense: %1"
      Comment "Ticket line. %1 is the offence name."
     }
     CustomStringTableItem "{C5F76D31210D2903}" {
@@ -12515,7 +19955,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{8E6D57F980FC5B64}" {
      Id "LF-Ticket_PadPick"
-     Target_en_us "Tick one offence. Each has a fixed {fine}."
+     Target_en_us "Check one offense. Each has a fixed {fine}."
      Comment "Ticket pad instruction."
     }
     CustomStringTableItem "{DC2428C790D45A2D}" {
@@ -12592,6 +20032,106 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Ticket_Written"
      Target_en_us "Ticket handed over: %1"
      Comment "Toast to the officer. %1 is the amount."
+    }
+    CustomStringTableItem "{18DFC167284D07E8}" {
+     Id "LF-ToolBench_Done"
+     Target_en_us "Good as new. That came to %1 and one scrap metal."
+     Comment "Bench repair done (#4187). %1 = fee"
+    }
+    CustomStringTableItem "{3E45956C16155502}" {
+     Id "LF-ToolBench_Failed"
+     Target_en_us "The bench cannot do repairs right now."
+     Comment "Bench refusal on a broken setup (#4187)"
+    }
+    CustomStringTableItem "{8F6C7F1D0C427B09}" {
+     Id "LF-ToolBench_Full"
+     Target_en_us "That tool is already in top shape."
+     Comment "Bench refusal (#4187)"
+    }
+    CustomStringTableItem "{25BBCAE014F0D78D}" {
+     Id "LF-ToolBench_NoMoney"
+     Target_en_us "You do not have enough cash for the repair."
+     Comment "Bench refusal (#4187)"
+    }
+    CustomStringTableItem "{3088D8D49AFC71C9}" {
+     Id "LF-ToolBench_NoScrap"
+     Target_en_us "You need one piece of scrap metal for the repair."
+     Comment "Bench refusal (#4187)"
+    }
+    CustomStringTableItem "{C6145C357DAD1FAB}" {
+     Id "LF-ToolBench_NoTool"
+     Target_en_us "Hold the tool you want worked on in your hands."
+     Comment "Bench refusal (#4187)"
+    }
+    CustomStringTableItem "{6F3046628BDFDFCF}" {
+     Id "LF-ToolBench_RepairPickaxe"
+     Target_en_us "Repair the pickaxe"
+     Comment "Hardware bench action (#4187)"
+    }
+    CustomStringTableItem "{C16B93140B289B82}" {
+     Id "LF-ToolBench_RestringRod"
+     Target_en_us "Re-string the rod"
+     Comment "Hardware bench action (#4187)"
+    }
+    CustomStringTableItem "{1188B7A6ADC3C8C7}" {
+     Id "LF-ToolBench_SharpenAxe"
+     Target_en_us "Sharpen the axe"
+     Comment "Hardware bench action (#4187)"
+    }
+    CustomStringTableItem "{62BCE351AF0CBFB2}" {
+     Id "LF-ToolBench_Title"
+     Target_en_us "Hardware bench"
+     Comment "Notification title (#4187)"
+    }
+    CustomStringTableItem "{3723AB61E29CDCE1}" {
+     Id "LF-ToolCondition_Good"
+     Target_en_us "%1 is in good shape"
+     Comment "Action text: tool condition at or above the good threshold (#4182). %1 = tool name"
+    }
+    CustomStringTableItem "{2E6DE213CABD02C9}" {
+     Id "LF-ToolCondition_Poor"
+     Target_en_us "%1 is badly worn and slow"
+     Comment "Action text: tool condition in the poor band, working slower (#4182). %1 = tool name"
+    }
+    CustomStringTableItem "{C23C3D6D9E4BDB06}" {
+     Id "LF-ToolCondition_Worn"
+     Target_en_us "%1 is getting worn"
+     Comment "Action text: tool condition in the worn band (#4182). %1 = tool name"
+    }
+    CustomStringTableItem "{DE472F7EE6D1E8FD}" {
+     Id "LF-ToolCondition_WornOut"
+     Target_en_us "%1 is worn out but still works, slowly"
+     Comment "Action text: tool at zero condition; it still works at half speed (#4182). %1 = tool name"
+    }
+    CustomStringTableItem "{0B593FFD66EB831C}" {
+     Id "LF-ToolKind_Axe"
+     Target_en_us "Your axe"
+     Comment "Tool kind name that fills %1 of the tool condition sentence (#4300)"
+    }
+    CustomStringTableItem "{DFCB9DADDFCEE73E}" {
+     Id "LF-ToolKind_Pickaxe"
+     Target_en_us "Your pickaxe"
+     Comment "Tool kind name that fills %1 of the tool condition sentence (#4300)"
+    }
+    CustomStringTableItem "{80FF3472F8A2800D}" {
+     Id "LF-ToolKind_Rod"
+     Target_en_us "Your fishing rod"
+     Comment "Tool kind name that fills %1 of the tool condition sentence (#4300)"
+    }
+    CustomStringTableItem "{75960D0103B97E17}" {
+     Id "LF-ToolTier_Fine"
+     Target_en_us "Fine"
+     Comment "Tool tier name (#4182)"
+    }
+    CustomStringTableItem "{72AC08B33DD29667}" {
+     Id "LF-ToolTier_Standard"
+     Target_en_us "Standard"
+     Comment "Tool tier name (#4182)"
+    }
+    CustomStringTableItem "{10F79179EEA9F6E8}" {
+     Id "LF-ToolTier_Worn"
+     Target_en_us "Worn"
+     Comment "Tool tier name (#4182)"
     }
     CustomStringTableItem "{7038FBC3DB7D537B}" {
      Id "LF-TouristMap_Marked"
@@ -12693,6 +20233,31 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "%1, right here"
      Comment "Where a town board card's place is when it stands beside the board. %1 place name."
     }
+    CustomStringTableItem "{5B1E7A40C93D2F86}" {
+     Id "LF-Trader_LoadCrate"
+     Target_en_us "crate"
+     Comment "Noun in the trader's whole-load row for a goods crate: 'Sell the whole crate'."
+    }
+    CustomStringTableItem "{A3D84F1B7E026C95}" {
+     Id "LF-Trader_LoadSack"
+     Target_en_us "sack"
+     Comment "Noun in the trader's whole-load row for an ore or coal sack: 'Sell the whole sack'."
+    }
+    CustomStringTableItem "{C70D92E4B58A1F63}" {
+     Id "LF-Trader_NotBuyingLoad"
+     Target_en_us "Not buying this load right now"
+     Comment "Why a whole-load sell row (a sack or crate) is greyed: the buyer is full for it, or sells only by the lot."
+    }
+    CustomStringTableItem "{527C8125A5DCF53B}" {
+     Id "LF-Trader_NotBuyingNow"
+     Target_en_us "Not buying a single one right now"
+     Comment "Why a Sell 1 row is greyed: the buyer is full, or sells only by the lot (Sell all still works)."
+    }
+    CustomStringTableItem "{308E50CB824EB64C}" {
+     Id "LF-Trader_NothingToSell"
+     Target_en_us "You carry nothing this buyer takes"
+     Comment "Why the sell-all row is greyed: no carried good is on this buyer's list."
+    }
     CustomStringTableItem "{3C7E19B2D54A806F}" {
      Id "LF-Trader_SaleRefused"
      Target_en_us "The trader won't take that."
@@ -12702,6 +20267,296 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Trader_SaleRefused_Title"
      Target_en_us "No sale"
      Comment "Title of the refused-sale toast."
+    }
+    CustomStringTableItem "{683D10EE9EDCCDF2}" {
+     Id "LF-Trader_SellAll"
+     Target_en_us "Sell all goods (%1): {currency:sym}%2"
+     Comment "Trader row that sells everything the buyer takes. %1 = units, %2 = the total price."
+    }
+    CustomStringTableItem "{73CDC5E30D79E666}" {
+     Id "LF-Trader_SellAllAsk"
+     Target_en_us "Sell all goods (%1)"
+     Comment "Sell-all row before the prices arrived. %1 = units."
+    }
+    CustomStringTableItem "{E92C60B7D41A583F}" {
+     Id "LF-Trader_SellLoad"
+     Target_en_us "Sell the whole %1: {currency:sym}%2"
+     Comment "Trader row on a carried sack or crate: it sells the whole load, since the rest rarely fits in pockets. %1 = crate or sack, %2 = the price of the whole load."
+    }
+    CustomStringTableItem "{4F7B0D2E86C913A5}" {
+     Id "LF-Trader_SellLoadAsk"
+     Target_en_us "Sell the whole %1"
+     Comment "Whole-load sell row before the price arrived. %1 = crate or sack."
+    }
+    CustomStringTableItem "{544BAF6FFDCEE018}" {
+     Id "LF-Trader_SellNothing"
+     Target_en_us "Nothing to sell"
+     Comment "Sell-all row when the player carries nothing this buyer takes (greyed); it says why it is greyed (#5201)."
+    }
+    CustomStringTableItem "{114E334DB022DD7C}" {
+     Id "LF-Trader_SellOne"
+     Target_en_us "Sell 1 %1: {currency:sym}%2"
+     Comment "Trader sell row for one item. %1 = the good, %2 = the price the buyer pays now."
+    }
+    CustomStringTableItem "{C5D743750A8BBD92}" {
+     Id "LF-Trader_SellOneAsk"
+     Target_en_us "Sell 1 %1"
+     Comment "Trader sell row for one item before the price arrived. %1 = the good."
+    }
+    CustomStringTableItem "{0C4F96543148B6FF}" {
+     Id "LF-Trader_SellRowName"
+     Target_en_us "Sell"
+     Comment "Fallback name of a trader sell row; the row shows its own good and price."
+    }
+    CustomStringTableItem "{B976D15E0E9B0B4B}" {
+     Id "LF-Training_Course_detective_course"
+     Target_en_us "Detective"
+     Comment "Training desk: course display name."
+    }
+    CustomStringTableItem "{78F252053EA90564}" {
+     Id "LF-Training_Course_first_aid_course"
+     Target_en_us "First Aid"
+     Comment "Training desk: course display name."
+    }
+    CustomStringTableItem "{B100F982AE5EF187}" {
+     Id "LF-Training_Course_paramedic_course"
+     Target_en_us "Paramedic"
+     Comment "Training desk: course display name."
+    }
+    CustomStringTableItem "{2616F2C90F266CD7}" {
+     Id "LF-Training_Course_traffic_course"
+     Target_en_us "Traffic"
+     Comment "Training desk: course display name."
+    }
+    CustomStringTableItem "{86202AB25CDA24C1}" {
+     Id "LF-Training_Desc"
+     Target_en_us "Hold to study. The fee is paid when you finish."
+     Comment "Training desk: action description."
+    }
+    CustomStringTableItem "{90AE055011CAE1B5}" {
+     Id "LF-Training_NotOnDuty"
+     Target_en_us "Clock in at the duty desk before you take a course."
+     Comment "Training desk: refused while off duty."
+    }
+    CustomStringTableItem "{7C378EF666F77691}" {
+     Id "LF-Training_Qualified"
+     Target_en_us "You've qualified: %1"
+     Comment "Training desk: %1 is the course name, e.g. Detective."
+    }
+    CustomStringTableItem "{45E04447DEFE233C}" {
+     Id "LF-Training_Take_detective_course"
+     Target_en_us "Take the Detective course"
+     Comment "Training desk action."
+    }
+    CustomStringTableItem "{F77B74BC9E316996}" {
+     Id "LF-Training_Take_first_aid_course"
+     Target_en_us "Take the First Aid course"
+     Comment "Training desk action."
+    }
+    CustomStringTableItem "{0AED5736C8FBD7FB}" {
+     Id "LF-Training_Take_paramedic_course"
+     Target_en_us "Take the Paramedic course"
+     Comment "Training desk action."
+    }
+    CustomStringTableItem "{735DD85BF3F2A589}" {
+     Id "LF-Training_Take_traffic_course"
+     Target_en_us "Take the Traffic course"
+     Comment "Training desk action."
+    }
+    CustomStringTableItem "{F3F6CF6F64F0E4DA}" {
+     Id "LF-Training_Title"
+     Target_en_us "Training desk"
+     Comment "Training desk: toast title."
+    }
+    CustomStringTableItem "{80238566E36DDF66}" {
+     Id "LF-TransferLog_Abandoned"
+     Target_en_us "Transfer abandoned. The prisoner goes back to the station cell."
+     Comment "Toast to the officer when the run is abandoned."
+    }
+    CustomStringTableItem "{1D4A4793C6B8A170}" {
+     Id "LF-TransferLog_Action"
+     Target_en_us "Transfer log"
+     Comment "Duty desk action: sign a prisoner over to the Correctional Center."
+    }
+    CustomStringTableItem "{4DA8DC48A7FD8CF7}" {
+     Id "LF-TransferLog_ActionDesc"
+     Target_en_us "Sign a prisoner over to the Correctional Center."
+     Comment "Duty desk action description."
+    }
+    CustomStringTableItem "{0F69A761B7D1AC0E}" {
+     Id "LF-TransferLog_AlreadySigned"
+     Target_en_us "That transfer is already signed."
+     Comment "Toast: another run is on for this prisoner."
+    }
+    CustomStringTableItem "{20EFE17E2B8FBDF5}" {
+     Id "LF-TransferLog_Close"
+     Target_en_us "Close"
+     Comment "Transfer log close button."
+    }
+    CustomStringTableItem "{A9EC937A3F37F124}" {
+     Id "LF-TransferLog_Complete"
+     Target_en_us "Prisoner handed over at the Correctional Center gate."
+     Comment "Toast to the officer when the run completes."
+    }
+    CustomStringTableItem "{0F1E2CC46D47776A}" {
+     Id "LF-TransferLog_Intro"
+     Target_en_us "Sign for the prisoner you will drive to the Correctional Center gate."
+     Comment "Transfer log instruction above the prisoner buttons."
+    }
+    CustomStringTableItem "{4868435FE97870F1}" {
+     Id "LF-TransferLog_None"
+     Target_en_us "No prisoner is waiting for a transfer."
+     Comment "Transfer log with nobody to sign for."
+    }
+    CustomStringTableItem "{F841AC576A0758AD}" {
+     Id "LF-TransferLog_NotAwaiting"
+     Target_en_us "That prisoner is not waiting for a transfer."
+     Comment "Toast: the prisoner cannot be transferred now."
+    }
+    CustomStringTableItem "{58B422FEC02ABC54}" {
+     Id "LF-TransferLog_NotOnDuty"
+     Target_en_us "Only an on-duty officer signs the transfer log."
+     Comment "Toast: the signer is not an on-duty officer."
+    }
+    CustomStringTableItem "{7F13102DF7B62CB0}" {
+     Id "LF-TransferLog_Signed"
+     Target_en_us "Transfer signed. Put the prisoner in a vehicle and drive to the Correctional Center gate."
+     Comment "Toast to the officer after signing."
+    }
+    CustomStringTableItem "{866F215C790E7A62}" {
+     Id "LF-TransferLog_Title"
+     Target_en_us "Transfer log"
+     Comment "Transfer log screen title and toast title."
+    }
+    CustomStringTableItem "{60A9BDB3CFCA73FA}" {
+     Id "LF-TruckCheck_Action"
+     Target_en_us "Take the truck check ({currency:sym}300)"
+     Comment "Action on the examiner: pay the fee and take the lent truck for the licence check (#4696)."
+    }
+    CustomStringTableItem "{F0C30EB379F299C1}" {
+     Id "LF-TruckCheck_ActionPlain"
+     Target_en_us "Take the truck check"
+     Comment "Prefab name of the examiner action; the script shows LF-TruckCheck_Action with the fee (#4696)."
+    }
+    CustomStringTableItem "{AFE6468581F2B50C}" {
+     Id "LF-TruckCheck_FailedAway"
+     Target_en_us "You walked away from the truck. Check failed. Retake in about %1 minutes."
+     Comment "Toast: 300 m from the lent truck. %1 = retake wait in in-game minutes."
+    }
+    CustomStringTableItem "{B23BECAA67E06B1C}" {
+     Id "LF-TruckCheck_FailedCourse"
+     Target_en_us "Wrong gate. Check failed. Retake in about %1 minutes."
+     Comment "Toast: the truck drove through a gate out of order. %1 = retake wait in in-game minutes."
+    }
+    CustomStringTableItem "{D6AC02B80EEAA64F}" {
+     Id "LF-TruckCheck_FailedLeft"
+     Target_en_us "You left the truck too long. Check failed. Retake in about %1 minutes."
+     Comment "Toast: out of the lent truck for 60 s. %1 = retake wait in in-game minutes."
+    }
+    CustomStringTableItem "{87A36948E99E3AA1}" {
+     Id "LF-TruckCheck_FailedWreck"
+     Target_en_us "The truck is wrecked. Check failed. Retake in about %1 minutes."
+     Comment "Toast: the lent truck was destroyed or is gone. %1 = retake wait in in-game minutes."
+    }
+    CustomStringTableItem "{44D0650A3100C463}" {
+     Id "LF-TruckCheck_Gate"
+     Target_en_us "Gate %1 of 4. Drive on to the next one."
+     Comment "Toast: the lent truck cleared a gate in order. %1 = the gate number, 1 to 4."
+    }
+    CustomStringTableItem "{13750B36D26E7656}" {
+     Id "LF-TruckCheck_Held"
+     Target_en_us "You already hold the truck license."
+     Comment "Examiner: the player has the truck license."
+    }
+    CustomStringTableItem "{822EE47BBD34375A}" {
+     Id "LF-TruckCheck_NoCash"
+     Target_en_us "The truck check costs {currency:sym}%1. Bring the cash."
+     Comment "Examiner: the player carries less than the fee. %1 = the fee."
+    }
+    CustomStringTableItem "{EAF52394C7253DE0}" {
+     Id "LF-TruckCheck_Passed"
+     Target_en_us "You passed the truck check. The truck license is yours."
+     Comment "Toast: the fourth gate was cleared; the truck license is granted."
+    }
+    CustomStringTableItem "{380BE3A3C6FE2658}" {
+     Id "LF-TruckCheck_RetakeWait"
+     Target_en_us "You failed the last check. Come back in about %1 minutes."
+     Comment "Examiner: the retake wait has not ended. %1 = in-game minutes left."
+    }
+    CustomStringTableItem "{A91A792F66DB0BA1}" {
+     Id "LF-TruckCheck_Running"
+     Target_en_us "You are already on a truck check."
+     Comment "Examiner: a check run is already open for the player."
+    }
+    CustomStringTableItem "{918ADAB133D71046}" {
+     Id "LF-TruckCheck_Started"
+     Target_en_us "The truck is yours for the check. Climb in and drive the gates in order."
+     Comment "Examiner: the fee is paid, the truck is lent and the run is open."
+    }
+    CustomStringTableItem "{54F1741326492E7E}" {
+     Id "LF-TruckCheck_Title"
+     Target_en_us "Truck check"
+     Comment "Toast title for every truck check answer (#4696)."
+    }
+    CustomStringTableItem "{1BD47FB3CC76FC81}" {
+     Id "LF-TruckCheck_Unavailable"
+     Target_en_us "The examiner cannot lend a truck right now."
+     Comment "Examiner: the truck could not be lent (no truck prefab or the gates refused)."
+    }
+    CustomStringTableItem "{22F5AD5C74B69681}" {
+     Id "LF-TurfPole_HowTo"
+     Target_en_us "Stay at the pole with your gang for 30 minutes to raise your flag. A rival gang at the pole stops the raise; on-duty {police} can take a flag down."
+     Comment "Toast when a player presses the turf pole status row."
+    }
+    CustomStringTableItem "{5892583AA9D42F53}" {
+     Id "LF-TurfPole_StatusHeld"
+     Target_en_us "Turf: held by %1"
+     Comment "Status row on a turf pole; %1 is the holding gang's name."
+    }
+    CustomStringTableItem "{42541A9CF13DE6B6}" {
+     Id "LF-TurfPole_StatusRaising"
+     Target_en_us "Turf: raising, %1"
+     Comment "Status row on a turf pole while a gang raises it; %1 is the progress, such as 40%."
+    }
+    CustomStringTableItem "{67AF21A1090C6929}" {
+     Id "LF-TurfPole_StatusUnclaimed"
+     Target_en_us "Turf: unclaimed"
+     Comment "Status row on a turf pole that nobody holds."
+    }
+    CustomStringTableItem "{B83E4C71D2A95F06}" {
+     Id "LF-TurfPole_Title"
+     Target_en_us "Turf"
+     Comment "Toast title for the turf pole."
+    }
+    CustomStringTableItem "{6B1D0ACB5C366368}" {
+     Id "LF-TurfTakeDown_Action"
+     Target_en_us "Take the flag down"
+     Comment "Held action on a turf pole for an on-duty officer when a gang holds the pole (#5682)."
+    }
+    CustomStringTableItem "{1F9450F5BF2CB2BB}" {
+     Id "LF-TurfTakeDown_Done"
+     Target_en_us "You took the gang's flag down. {currency:sym}%1 added to your duty pay."
+     Comment "Toast to the officer: the turf pole is neutral again; %1 is the bonus added (0 when the hourly cap is full)."
+    }
+    CustomStringTableItem "{D0B542E27945F2EE}" {
+     Id "LF-TurfTakeDown_NotHeld"
+     Target_en_us "No gang flies a flag on this pole."
+     Comment "Toast to the officer: the pole is neutral, nothing to take down."
+    }
+    CustomStringTableItem "{9192E3FB8A9F1FD0}" {
+     Id "LF-TurfTakeDown_NotOfficer"
+     Target_en_us "Only an officer on duty can take the flag down."
+     Comment "Toast: the player is not an on-duty officer."
+    }
+    CustomStringTableItem "{D1C79E5B47E8E8F5}" {
+     Id "LF-TurfTakeDown_OutOfRange"
+     Target_en_us "Get closer to the pole."
+     Comment "Toast to the officer: they are outside the pole's radius."
+    }
+    CustomStringTableItem "{E1BF74A0A87971C1}" {
+     Id "LF-TurfTakeDown_OwnGang"
+     Target_en_us "That's your own gang's flag."
+     Comment "Toast to the officer: their own organisation holds the pole, so the take-down is refused."
     }
     CustomStringTableItem "{D820B2BCD7FC410A}" {
      Id "LF-UIKit_Keep"
@@ -12768,10 +20623,175 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Take %1"
      Comment "UI kit quantity face for the amount that leaves. %1 is the count."
     }
+    CustomStringTableItem "{3333A1C0E5D70001}" {
+     Id "LF-Unflip_Action"
+     Target_en_us "Push it back over"
+     Comment "Action name on an overturned empty vehicle (#3333)."
+    }
+    CustomStringTableItem "{3333A1C0E5D70003}" {
+     Id "LF-Unflip_Cooldown"
+     Target_en_us "It was only just pushed over. Give it a moment."
+     Comment "Unflip refusal toast (#3333): inside the cooldown."
+    }
+    CustomStringTableItem "{3333A1C0E5D70005}" {
+     Id "LF-Unflip_NotOverturned"
+     Target_en_us "It is already on its wheels."
+     Comment "Unflip refusal toast (#3333): the vehicle is not overturned."
+    }
+    CustomStringTableItem "{3333A1C0E5D70002}" {
+     Id "LF-Unflip_Occupied"
+     Target_en_us "Someone is still inside."
+     Comment "Unflip refusal toast (#3333): the vehicle has an occupant."
+    }
+    CustomStringTableItem "{3333A1C0E5D70004}" {
+     Id "LF-Unflip_TooFar"
+     Target_en_us "Get closer to push it over."
+     Comment "Unflip refusal toast (#3333): the player is out of reach."
+    }
+    CustomStringTableItem "{64FAA43ACB2D5BCD}" {
+     Id "LF-UnitStatus_ActionAvailable"
+     Target_en_us "Radio: available"
+     Comment "Police car action row: tell dispatch this unit is free for calls."
+    }
+    CustomStringTableItem "{8F7C7A324959094B}" {
+     Id "LF-UnitStatus_ActionBusy"
+     Target_en_us "Radio: busy"
+     Comment "Police car action row: tell dispatch this unit is tied up."
+    }
+    CustomStringTableItem "{6735AE870F08B8D7}" {
+     Id "LF-UnitStatus_Available"
+     Target_en_us "available"
+     Comment "Unit status word on the dispatch board."
+    }
+    CustomStringTableItem "{E4EDC2B539CB3C85}" {
+     Id "LF-UnitStatus_BoardHeading"
+     Target_en_us "UNITS ON THE RADIO"
+     Comment "Wanted board, police view: heading above the unit status rows."
+    }
+    CustomStringTableItem "{82942B511449462F}" {
+     Id "LF-UnitStatus_BoardLine"
+     Target_en_us "Unit %1: %2"
+     Comment "Dispatch board unit row. %1 = officer name, %2 = available or busy."
+    }
+    CustomStringTableItem "{A403887D50552271}" {
+     Id "LF-UnitStatus_Busy"
+     Target_en_us "busy"
+     Comment "Unit status word on the dispatch board."
+    }
+    CustomStringTableItem "{0877B5083A43C81C}" {
+     Id "LF-UnitStatus_NoName"
+     Target_en_us "unnamed officer"
+     Comment "Dispatch board unit row when the officer has no name."
+    }
+    CustomStringTableItem "{C5AB110336544DB4}" {
+     Id "LF-UnitStatus_SetAvailable"
+     Target_en_us "Dispatch has you as available."
+     Comment "Toast after the officer radios available."
+    }
+    CustomStringTableItem "{0A69E149174D2D14}" {
+     Id "LF-UnitStatus_SetBusy"
+     Target_en_us "Dispatch has you as busy."
+     Comment "Toast after the officer radios busy."
+    }
+    CustomStringTableItem "{296F37B4C207EAD9}" {
+     Id "LF-UnitStatus_Title"
+     Target_en_us "Radio"
+     Comment "Toast title for unit status radio messages."
+    }
+    CustomStringTableItem "{7B2D91E4A0C358F6}" {
+     Id "LF-VehicleCompartment_Open"
+     Target_en_us "Open the panel"
+     Comment "Action on a fitted car, shown to its owner only: opens the hidden compartment (#3434)."
+    }
+    CustomStringTableItem "{2E84C0B7D1596A3F}" {
+     Id "LF-VehicleCompartment_Title"
+     Target_en_us "Hidden compartment"
+     Comment "Title of a car's hidden compartment storage (#3434)."
+    }
+    CustomStringTableItem "{BE28C040C71C82FF}" {
+     Id "LF-VehicleLoad_Full"
+     Target_en_us "The trunk is full: %1"
+     Comment "Toast and reason: no room for another sack; %1 is the count, such as 4 of 4 (#5268)."
+    }
+    CustomStringTableItem "{A236236365360C86}" {
+     Id "LF-VehicleLoad_Load"
+     Target_en_us "Load into the trunk"
+     Comment "Action on a vehicle while a chain good (ore, coal, crate) is on the shoulder (#5268)."
+    }
+    CustomStringTableItem "{51F616D07B3A99BE}" {
+     Id "LF-VehicleLoad_Locked"
+     Target_en_us "The vehicle is locked."
+     Comment "Toast and reason: a locked vehicle takes no load (#5268)."
+    }
+    CustomStringTableItem "{4E34877A581D5847}" {
+     Id "LF-VehicleLoad_NoLoad"
+     Target_en_us "You are not carrying anything."
+     Comment "Toast and reason: nothing on the shoulder to load (#5268)."
+    }
+    CustomStringTableItem "{83AACB38B9D56A4F}" {
+     Id "LF-VehicleLoad_NoRoom"
+     Target_en_us "It does not fit in the trunk."
+     Comment "Toast and reason: the native storage refused the sack (#5268)."
+    }
+    CustomStringTableItem "{1627DE3987102783}" {
+     Id "LF-VehicleLoad_NoTrunk"
+     Target_en_us "This vehicle has no trunk for cargo."
+     Comment "Toast and reason: the vehicle has no rung on the capacity ladder (#5268)."
+    }
+    CustomStringTableItem "{3882519998C5EF1F}" {
+     Id "LF-VehicleLoad_NotChainGood"
+     Target_en_us "Logs go on a truck bed."
+     Comment "Toast and reason: a log rides the cargo bed, not a trunk (#5268)."
+    }
+    CustomStringTableItem "{B8A28A4FBAC3D37F}" {
+     Id "LF-VehicleLoad_Title"
+     Target_en_us "Trunk"
+     Comment "Toast title for a refused trunk load (#5268)."
+    }
+    CustomStringTableItem "{096A9EC9745E8FE5}" {
+     Id "LF-VehicleLoad_TooFar"
+     Target_en_us "Step up to the vehicle first."
+     Comment "Toast and reason: the hauler is out of reach of the vehicle (#5268)."
+    }
     CustomStringTableItem "{C470CD4C9E58C70D}" {
      Id "LF-VehicleLock_NoTarget"
      Target_en_us "No vehicle of yours in reach"
      Comment "Toast when U is pressed with no keyed vehicle near."
+    }
+    CustomStringTableItem "{4466EFBBF7C1275F}" {
+     Id "LF-VehicleSearch_ClassAlcohol"
+     Target_en_us "alcohol"
+     Comment "Contraband class in a stop search (#4196): untaxed vodka and spirits."
+    }
+    CustomStringTableItem "{1C42F4FE39BCD2FB}" {
+     Id "LF-VehicleSearch_ClassLine"
+     Target_en_us "%1 %2"
+     Comment "One class in a stop-search find (#4196). %1 = units, %2 = the class name."
+    }
+    CustomStringTableItem "{360DF5FF0A09FDAB}" {
+     Id "LF-VehicleSearch_ClassNarcotics"
+     Target_en_us "narcotics"
+     Comment "Contraband class in a stop search (#4196): drugs."
+    }
+    CustomStringTableItem "{A7EBBB8DE2636103}" {
+     Id "LF-VehicleSearch_ClassTobacco"
+     Target_en_us "tobacco"
+     Comment "Contraband class in a stop search (#4196): cigarette cartons."
+    }
+    CustomStringTableItem "{9F64D10C6C809AF4}" {
+     Id "LF-VehicleSearch_ClassUntaxed"
+     Target_en_us "untaxed goods"
+     Comment "Contraband class in a stop search (#4196): other goods with no tax stamp."
+    }
+    CustomStringTableItem "{8000AB7071970A0B}" {
+     Id "LF-VehicleSearch_Found"
+     Target_en_us "Found in the trunk: %1. Search again to seize it."
+     Comment "Toast to the officer: a stop search found contraband (#4196). %1 = units by class, e.g. '2 tobacco, 1 alcohol'."
+    }
+    CustomStringTableItem "{1757B26C4D55D5D3}" {
+     Id "LF-VehicleSearch_Seized"
+     Target_en_us "Seized %1 contraband item(s) from the car"
+     Comment "Toast to the officer: the second search seized the goods it found (#4196). %1 = units seized."
     }
     CustomStringTableItem "{2606D4AE3E7A4FE0}" {
      Id "LF-Vehicle_BankShort"
@@ -12782,6 +20802,36 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Vehicle_NeedsRallyDlc"
      Target_en_us "This tractor needs the Rally DLC."
      Comment "Vehicle purchase refused: the lot does not sell the Rally tractor to a player without the DLC (#3304)"
+    }
+    CustomStringTableItem "{A13F2CC58EFA7C05}" {
+     Id "LF-Vehicle_OutOnLot"
+     Target_en_us "Your car, plate %1, is out on the lot. Its hazard lights are blinking and a marker sits over it for 30 seconds."
+     Comment "Toast when the garage hands a car out. %1 = the plate."
+    }
+    CustomStringTableItem "{D453CA5B325AB1E5}" {
+     Id "LF-Vehicle_OutOnLotNoPlate"
+     Target_en_us "Your car is out on the lot. Its hazard lights are blinking and a marker sits over it for 30 seconds."
+     Comment "Toast when the garage hands out a car that has no plate."
+    }
+    CustomStringTableItem "{FB09B2B3594C991F}" {
+     Id "LF-Vehicle_OutOnLotTitle"
+     Target_en_us "Your car"
+     Comment "Toast title when the garage hands a car out to its owner."
+    }
+    CustomStringTableItem "{334A7F089FC1F3BD}" {
+     Id "LF-Vehicle_UH1HCivil"
+     Target_en_us "UH-1H (civil)"
+     Comment "Vehicle name: the civil UH-1H helicopter."
+    }
+    CustomStringTableItem "{6D1F8A3E2C94B057}" {
+     Id "LF-Vehicle_Ural"
+     Target_en_us "Ural 4320 cargo truck"
+     Comment "Lot catalog row for the Ural cargo truck (#4417)."
+    }
+    CustomStringTableItem "{5527F4187C4874BD}" {
+     Id "LF-Vehicle_YourCarMark"
+     Target_en_us "Your car"
+     Comment "Waypoint label over the car the garage just handed out."
     }
     CustomStringTableItem "{5E0B7D31C9A24F86}" {
      Id "LF-Wanted_BuildHidden"
@@ -12817,6 +20867,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Wanted_OnFoot"
      Target_en_us "on foot"
      Comment "Wanted poster: the suspect was not in a vehicle."
+    }
+    CustomStringTableItem "{7D1E5B0A94C2F368}" {
+     Id "LF-Wanted_PlaceAt"
+     Target_en_us "%1, %2"
+     Comment "A crime place inside a town (#5147): %1 is the site's own name (a sign title), %2 the town. e.g. Fuel Station, Saint Philippe."
     }
     CustomStringTableItem "{35F30778D3B26361}" {
      Id "LF-Wanted_PlaceGrid"
@@ -12883,6 +20938,16 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "Wearing %1"
      Comment "Wanted poster description. %1 is a list of clothing names."
     }
+    CustomStringTableItem "{7E2A52890000A0D2}" {
+     Id "LF-Watcher_AreaUnknown"
+     Target_en_us "the countryside"
+     Comment "The area a watchdog farmer's lead names when no settlement lies near his clearing (#5289)."
+    }
+    CustomStringTableItem "{7E2A52890000A0D1}" {
+     Id "LF-Watcher_Lead"
+     Target_en_us "A farmer saw someone tending a forbidden crop"
+     Comment "Dispatch summary of the police lead a watchdog farmer files when he sees an illegal crop planted, watered or harvested within 30 m (#5289)."
+    }
     CustomStringTableItem "{79517D819FE7FE2B}" {
      Id "LF-Waypoint_Distance"
      Target_en_us "%1 m"
@@ -12890,13 +20955,223 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{7AF5414FC3686A70}" {
      Id "LF-Weapon_Taser_Description"
-     Target_en_us "Police stun pistol. One cartridge. A hit within ten metres puts a person down for a few seconds and does not wound."
+     Target_en_us "Police stun pistol. One cartridge. A hit within ten meters puts a person down for a few seconds and does not wound."
      Comment "Inventory description of the police stun pistol."
     }
     CustomStringTableItem "{963D39B8BF62B9C8}" {
      Id "LF-Weapon_Taser_Name"
      Target_en_us "Taser"
      Comment "Inventory name of the police stun pistol."
+    }
+    CustomStringTableItem "{092A6842A1A3E19E}" {
+     Id "LF-WelcomeGuide_Body1a"
+     Target_en_us "You are new in {town} and carry no papers. Your first stop is the registry clerk: he files your papers, hands you your ID card and gives you your first errands."
+     Comment "Welcome guide page 1, first paragraph: get the ID card at the clerk. Core text, no place names (the pack overrides it)."
+    }
+    CustomStringTableItem "{0C5F82D29C7B928C}" {
+     Id "LF-WelcomeGuide_Body1b"
+     Target_en_us "The quest panel says what to do next, and a waypoint with the distance shows the way to each errand. For your first minutes nobody can rob you."
+     Comment "Welcome guide page 1, second paragraph: the arrival quest marks and the grace period."
+    }
+    CustomStringTableItem "{74258C62AD985DC2}" {
+     Id "LF-WelcomeGuide_Body2a"
+     Target_en_us "Cash in your pocket is lost when you die; money in the bank is not. Put cash in or take it out at any ATM or at the bank teller."
+     Comment "Welcome guide page 2, first paragraph: cash and the bank."
+    }
+    CustomStringTableItem "{6C722FC34D331592}" {
+     Id "LF-WelcomeGuide_Body2b"
+     Target_en_us "Starter jobs pay at once. A courier run from the post office pays for every parcel you deliver, and the notice board lists every place in {town} that hires, each with a waypoint button."
+     Comment "Welcome guide page 2, second paragraph: starter jobs. Core text, no place names (the pack overrides it)."
+    }
+    CustomStringTableItem "{96A07E407C8D2B73}" {
+     Id "LF-WelcomeGuide_Body3a"
+     Target_en_us "Press M to open the map. If nothing opens, take the folded paper map out of your pack and hold it."
+     Comment "Welcome guide page 3, first paragraph: opening the map."
+    }
+    CustomStringTableItem "{B73B6D99D63DC09B}" {
+     Id "LF-WelcomeGuide_Body3b"
+     Target_en_us "Shift + Left click on the map (gamepad: hold Y, press A) sets your own waypoint; it stands in the world with the distance to it. There is one at a time. Backspace (gamepad: double-tap Y) clears it."
+     Comment "Welcome guide page 3, second paragraph: setting a waypoint on the map."
+    }
+    CustomStringTableItem "{F5C02DE4953A73B3}" {
+     Id "LF-WelcomeGuide_Body4a"
+     Target_en_us "{Police} officers and {medic:plural} are players. Anyone can sign on: press F at the duty desk in the {police} station or the clinic and clock in. Pay is handed over in cash when you clock out."
+     Comment "Welcome guide page 4, first paragraph: going on duty. Core text, no place names (the pack overrides it)."
+    }
+    CustomStringTableItem "{1C067E60B6FF0E64}" {
+     Id "LF-WelcomeGuide_Body4b"
+     Target_en_us "If you are shot you go down, not dead. A {medic} on duty can revive you; otherwise you wake in the hospital with a bill to pay at its till."
+     Comment "Welcome guide page 4, second paragraph: downed, revive, hospital bill."
+    }
+    CustomStringTableItem "{DE7156D698BB43DD}" {
+     Id "LF-WelcomeGuide_Body5a"
+     Target_en_us "The player manual explains jobs, homes, shops, the {police} and the {medic:plural} in full: life-framework.org/manual/. The server rules are in the Handbook in the pause menu (Escape)."
+     Comment "Welcome guide page 5, first paragraph: the manual link and the handbook."
+    }
+    CustomStringTableItem "{A2958ED54A2031BF}" {
+     Id "LF-WelcomeGuide_Body5b"
+     Target_en_us "Press F3 (gamepad: right bumper and Y) to open this guide again at any time. You can change the key in Settings, Controls."
+     Comment "Welcome guide page 5, second paragraph: the reopen key (LF_WelcomeGuide, chimeraInputCommon.conf)."
+    }
+    CustomStringTableItem "{B6132A753F1BF8B9}" {
+     Id "LF-WelcomeGuide_Close"
+     Target_en_us "Close"
+     Comment "Welcome guide: close button; the guide opens by itself again at the next join until Don't show again."
+    }
+    CustomStringTableItem "{AABF7919DBA9BDBB}" {
+     Id "LF-WelcomeGuide_Dismiss"
+     Target_en_us "Don't show again"
+     Comment "Welcome guide: button that stops the guide opening by itself at join; the key still opens it."
+    }
+    CustomStringTableItem "{31AE6F2A1A2047DC}" {
+     Id "LF-WelcomeGuide_Dismissed"
+     Target_en_us "The guide will not open by itself again. Press F3 to read it."
+     Comment "Toast after Don't show again."
+    }
+    CustomStringTableItem "{3D6B90E2A41C85F7}" {
+     Id "LF-WelcomeGuide_DoneBody1a"
+     Target_en_us "Your arrival errands are done and your papers are in order. Open your personal file (F2) and pick What to do next: it lists ways to earn a living and first steps around {town}. Press Start on one and it puts a waypoint on the first step; Resume puts the waypoint back on one you already started."
+     Comment "Welcome guide page 1, first paragraph once every arrival errand is turned in. Core text, no place names."
+    }
+    CustomStringTableItem "{A92F17D3586E04BC}" {
+     Id "LF-WelcomeGuide_DoneBody1b"
+     Target_en_us "Press M for the map. The next pages cover money, the map, the {police} and the {medic:plural}, and where to read more."
+     Comment "Welcome guide page 1, second paragraph once every arrival errand is turned in."
+    }
+    CustomStringTableItem "{F4C80B6195DA3E27}" {
+     Id "LF-WelcomeGuide_DoneHead1"
+     Target_en_us "WHAT NEXT"
+     Comment "Welcome guide page 1 heading once every arrival errand is turned in."
+    }
+    CustomStringTableItem "{08C7D7374201626B}" {
+     Id "LF-WelcomeGuide_Head1"
+     Target_en_us "FIRST STEPS"
+     Comment "Welcome guide page 1 heading."
+    }
+    CustomStringTableItem "{67E6BE787D1A987F}" {
+     Id "LF-WelcomeGuide_Head2"
+     Target_en_us "MONEY"
+     Comment "Welcome guide page 2 heading."
+    }
+    CustomStringTableItem "{8CBEE5B95BE40EC0}" {
+     Id "LF-WelcomeGuide_Head3"
+     Target_en_us "THE MAP"
+     Comment "Welcome guide page 3 heading."
+    }
+    CustomStringTableItem "{17589246A8C8CBDB}" {
+     Id "LF-WelcomeGuide_Head4"
+     Target_en_us "ON DUTY"
+     Comment "Welcome guide page 4 heading."
+    }
+    CustomStringTableItem "{B533A055F306522E}" {
+     Id "LF-WelcomeGuide_Head5"
+     Target_en_us "MORE HELP"
+     Comment "Welcome guide page 5 heading."
+    }
+    CustomStringTableItem "{B591033A5B47E1C2}" {
+     Id "LF-WelcomeGuide_Key"
+     Target_en_us "Open the welcome guide"
+     Comment "Key binding name in Settings, Controls (LF_WelcomeGuide)."
+    }
+    CustomStringTableItem "{BE1FAB450ACD3FB1}" {
+     Id "LF-WelcomeGuide_Next"
+     Target_en_us "NEXT"
+     Comment "Welcome guide: button to the next page."
+    }
+    CustomStringTableItem "{D6F6871887DCCEC0}" {
+     Id "LF-WelcomeGuide_Page"
+     Target_en_us "Page %1 of %2"
+     Comment "Welcome guide: page counter under the title; %1 is this page, %2 the number of pages."
+    }
+    CustomStringTableItem "{5393776CBA6F0043}" {
+     Id "LF-WelcomeGuide_Prev"
+     Target_en_us "PREVIOUS"
+     Comment "Welcome guide: button to the page before."
+    }
+    CustomStringTableItem "{62B951C2BBCA8232}" {
+     Id "LF-WelcomeGuide_PrisonBody1"
+     Target_en_us "A sentence over 10 minutes is served at the Correctional Center, and an officer has to drive you there; until then you wait in the cell. If nobody comes within 5 minutes, the cell keeps you on a 15 minute cap. At the compound the term is at most 30 minutes online, and a shift in the laundry, kitchen or workshop takes 1 minute off it, up to 40 percent. Walk out of the Restricted fence and you are an escapee."
+     Comment "Welcome guide prison page, first paragraph: cell or compound, the term, work shifts, the fence. Numbers are pinned to LF_CustodyRules and LF_PrisonWork by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{BDECC02BFF5F9FFB}" {
+     Id "LF-WelcomeGuide_PrisonBody2"
+     Target_en_us "Officers: pick Transfer log at the station duty desk, sign for a prisoner and drive them to the gate in your vehicle. A finished run pays a {currency:sym}25 bonus, inside your hourly cap. Shifts also pay tokens for coffee and cigarettes at the hatch, and the visitor phone gives a prisoner one call to a friend's pager per stay."
+     Comment "Welcome guide prison page, second paragraph: the officer's transfer run, the tokens and the one call. Numbers pinned by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{01AFCFDBC5743AB4}" {
+     Id "LF-WelcomeGuide_PrisonHead"
+     Target_en_us "PRISON"
+     Comment "Welcome guide page 5 heading (0.5.0, #5742): the Correctional Center."
+    }
+    CustomStringTableItem "{BA83F646997FA164}" {
+     Id "LF-WelcomeGuide_ReserveBody1"
+     Target_en_us "The biggest job on the island: a crew of 4 from one gang robs the reserve depot. Only civilians can start it, once a real day for the whole server, and only while the officers on duty add up to a weight of 3 (a Sergeant or higher counts double). Buy your gang's rota papers from the quartermaster at the outpost: {currency:sym}1,500, good for 7 days, and only for a member with the top underworld standing."
+     Comment "Welcome guide reserve page, first paragraph: who can start a run and the rota papers. Numbers pinned to LF_ReserveJobSettings and LF_ReserveRota by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{7E0BB622C04353BD}" {
+     Id "LF-WelcomeGuide_ReserveBody2"
+     Target_en_us "Pull the breakers at the substation to delay the alarm by 60 seconds, blow the outer door, drill the vault and carry out 4 armored cash boxes. Set a box down away from the depot and open it for {currency:sym}10,000 in marked notes. When the door opens, every officer on duty gets the call and a 10 minute alarm timer starts. A server restart ends a run as failed."
+     Comment "Welcome guide reserve page, second paragraph: the run, the cash boxes and the alarm. Numbers pinned by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{0BC0D31199AB07F4}" {
+     Id "LF-WelcomeGuide_ReserveHead"
+     Target_en_us "THE RESERVE"
+     Comment "Welcome guide page 7 heading (0.5.0, #5742): the reserve depot."
+    }
+    CustomStringTableItem "{F15FD8A39C7470A1}" {
+     Id "LF-WelcomeGuide_Title"
+     Target_en_us "WELCOME"
+     Comment "Welcome guide (new players): printed title of the sheet and the title of its toasts."
+    }
+    CustomStringTableItem "{59E7194240C4DB66}" {
+     Id "LF-WelcomeGuide_TowBody1"
+     Target_en_us "{Police} officers on duty can draw the tow truck from the motor pool board. Pick Hook car beside a player's car (within 15 m; never a {police} car, a stolen car or one with somebody in it), then drive to the impound lot. Within 40 m of the impound desk the car is towed, and its owner owes the tow fee there. Unhook car lets it go."
+     Comment "Welcome guide towing page, first paragraph: hook, drive, drop at the lot. Numbers pinned to LF_PoliceTow by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{C28BBAAB2331EC7F}" {
+     Id "LF-WelcomeGuide_TowBody2"
+     Target_en_us "A tow call on the {police} dispatch board points to a car left standing with nobody near it, and each completed tow pays the officer a {currency:sym}50 bonus, inside the hourly cap. If your car was towed, pick it up at the impound desk by the car lot and pay the release fee. A car abandoned for long enough is also towed, with no officer needed."
+     Comment "Welcome guide towing page, second paragraph: tow calls, the bonus, getting your car back. Numbers pinned by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{54BC65A033D666E8}" {
+     Id "LF-WelcomeGuide_TowHead"
+     Target_en_us "TOWING"
+     Comment "Welcome guide page 8 heading (0.5.0, #5742): the police tow truck."
+    }
+    CustomStringTableItem "{3A9EA229C0ABE213}" {
+     Id "LF-WelcomeGuide_TurfBody1"
+     Target_en_us "A gang raises the flag pole in a village square by standing within 30 m of it for 30 minutes; one member is enough. Two gangs at one pole freeze it, and the holder standing alone wipes a rival's progress. A held village taxes illicit sales made within 200 m of its pole: 10 percent into the gang fund, up to {currency:sym}1,500 per pole per real day. The seller keeps 90 percent."
+     Comment "Welcome guide turf page, first paragraph: raising a pole and the street tax. Numbers pinned to LF_TurfPoles and LF_StreetTax by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{96EB1E0AF6A32885}" {
+     Id "LF-WelcomeGuide_TurfBody2"
+     Target_en_us "You lose a pole to a rival who raises it, to a war declaration the target leaves unanswered (the target's newest pole goes to the declarer), or when no member logs in for 7 days, which also ends your hideout leases. {Police} officers on duty can take the flag down at a held pole for a {currency:sym}100 bonus, inside the hourly cap. A gang radio tuned to your band tells you when a rival starts to raise."
+     Comment "Welcome guide turf page, second paragraph: how a pole is lost, the police take-down, the radio notice. Numbers pinned by quests/welcome-guide-pages."
+    }
+    CustomStringTableItem "{B3963DB812640E73}" {
+     Id "LF-WelcomeGuide_TurfHead"
+     Target_en_us "TURF"
+     Comment "Welcome guide page 6 heading (0.5.0, #5742): poles and street tax."
+    }
+    CustomStringTableItem "{5729CB5D596F7564}" {
+     Id "LF-WelcomeGuide_Waypoint"
+     Target_en_us "Set waypoint to the clerk"
+     Comment "Welcome guide page 1 button: puts the current arrival errand (the clerk, for a new character) on the map and screen."
+    }
+    CustomStringTableItem "{B63C6D3F62307294}" {
+     Id "LF-WelcomeGuide_WaypointNoStep"
+     Target_en_us "Your arrival errands are done. Open the map (M) to set your own waypoint."
+     Comment "Toast after Set waypoint when the arrival chain is finished."
+    }
+    CustomStringTableItem "{554234D75E7B1A34}" {
+     Id "LF-WelcomeGuide_WaypointRefused"
+     Target_en_us "No waypoint now. Try again in a moment."
+     Comment "Toast after Set waypoint when the server could not set it (no body, rate limit)."
+    }
+    CustomStringTableItem "{773A3E90266AFD18}" {
+     Id "LF-WelcomeGuide_WaypointSet"
+     Target_en_us "Waypoint set: %1."
+     Comment "Toast after Set waypoint; %1 is the name of the errand's place (the clerk, for a new character)."
     }
     CustomStringTableItem "{C37C0A98B9E81B46}" {
      Id "LF-Witness_AlreadyGiven"
@@ -12988,6 +21263,5 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "They can't recall anything useful."
      Comment "Toast to the officer: the witness remembered nothing they could describe."
     }
-  }
  }
 }

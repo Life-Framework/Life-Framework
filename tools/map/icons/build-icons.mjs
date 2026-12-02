@@ -16,7 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomBytes } from "node:crypto";
 import {
-  ATLAS, CELL, CATEGORIES, CORE_HATCH, PACK_HATCH, FILES, PACK_KINDS, SHARED,
+  ATLAS_SIZE, CELL, CATEGORIES, CORE_HATCH, PACK_HATCH, FILES, PACK_KINDS, SHARED,
   catQuad, coreQuadNames, packQuadNames, poiQuad, layout,
 } from "../lib/icons.mjs";
 
@@ -26,13 +26,7 @@ const sharp = createRequire(join(process.env.LF_SHARP_FROM || join(ROOT, "websit
 // ---- the 1989 inks -----------------------------------------------------------------------
 export const INK = {
   black: "#1d1a17", red: "#b3261e", blue: "#1f4e8c", green: "#2f6b34", brown: "#6b4423",
-  graphite: "#46464e", grey: "#555555", core: "#3d3d3d", paper: "#efe6d0",
-};
-const CAT_INK = { civic: "black", shop: "black", work: "green", law: "red", health: "red", travel: "blue", story: "red", underworld: "graphite" };
-const KIND_INK = {
-  Bank: "black", PoliceStation: "red", PoliceArmoury: "red", HospitalSite: "red", Workplace: "green", Fence: "graphite",
-  Fuel: "black", Payphone: "black", Quarry: "brown", Fish: "blue", Story: "red", Taxi: "blue", Harbour: "blue",
-  Farm: "green", Shop: "black", TownHall: "black", Church: "black", Pub: "black", Fire: "red", Depot: "brown",
+  graphite: "#46464e", grey: "#555555", core: "#3d3d3d", paper: "#efe6d0", badge: "#fffaf0",
 };
 
 // ---- shapes (64x64 viewBox) ----------------------------------------------------------------
@@ -41,7 +35,10 @@ const star = (cx, cy, R, r) => Array.from({ length: 10 }, (_, i) => {
   const d = i % 2 ? r : R;
   return `${(cx + d * Math.cos(a)).toFixed(1)},${(cy + d * Math.sin(a)).toFixed(1)}`;
 }).join(" ");
-const S = (ink, w = 4) => `stroke="${ink}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+// Stroke weight factor: 1 for the core glyphs and the hand marks, BADGE_STROKE inside a pack badge, where the
+// glyph is drawn smaller and needs a heavier line to read at 22 px.
+let STROKE = 1;
+const S = (ink, w = 4) => `stroke="${ink}" stroke-width="${(w * STROKE).toFixed(2)}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
 
 const SHAPES = {
   coin: (k) => `<circle cx="32" cy="32" r="24" ${S(k)}/><circle cx="32" cy="32" r="15" ${S(k, 3)}/><path d="M32 23v18" ${S(k, 3)}/>`,
@@ -62,14 +59,93 @@ const SHAPES = {
   church: (k) => `<path d="M12 56V32L32 22L52 32V56Z" ${S(k)}/><path d="M32 4V24M24 11H40" ${S(k)}/>`,
   mug: (k) => `<path d="M14 14H44V50Q44 56 38 56H20Q14 56 14 50Z" ${S(k)}/><path d="M44 22H52Q56 22 56 28V34Q56 40 50 40H44" ${S(k)}/><path d="M22 24V46M30 24V46" ${S(k, 3)}/>`,
   flame: (k) => `<path d="M32 4Q42 20 48 30Q54 42 44 54Q38 60 32 60Q22 60 16 52Q10 42 20 30Q22 38 28 38Q24 22 32 4Z" fill="${k}"/>`,
+  idcard: (k) => `<rect x="6" y="14" width="52" height="36" rx="4" ${S(k)}/><circle cx="21" cy="27" r="5" ${S(k, 3)}/><path d="M13 42Q21 33 29 42" ${S(k, 3)}/><path d="M37 25H52M37 33H52M37 41H47" ${S(k, 3)}/>`,
+  atm: (k) => `<rect x="10" y="8" width="44" height="30" rx="3" ${S(k)}/><rect x="16" y="14" width="32" height="12" fill="${k}"/><path d="M8 46H56" ${S(k, 5)}/><path d="M26 38V56H38V38" ${S(k, 3)}/>`,
+  garage: (k) => `<path d="M8 54V24L32 8L56 24V54" ${S(k)}/><path d="M18 54V32H46V54M18 40H46M18 47H46" ${S(k, 3)}/>`,
+  bed: (k) => `<path d="M8 18V54M8 44H56V54M8 34H56V44" ${S(k)}/><rect x="14" y="25" width="14" height="9" fill="${k}"/>`,
+  sawmill: (k) => `<path d="M8 22L13 12L18 22L23 12L28 22L33 12L38 22L43 12L48 22L53 12L56 22" ${S(k, 3)}/><path d="M8 42Q8 30 20 30H46Q56 30 56 42Q56 54 46 54H20Q8 54 8 42Z" ${S(k)}/><circle cx="46" cy="42" r="6" ${S(k, 3)}/>`,
+  scrap: (k) => `<path d="M12 22H52L48 56H16Z" ${S(k)}/><path d="M8 22H56M26 22V12H38V22M24 32V48M32 32V48M40 32V48" ${S(k, 3)}/>`,
+  // One glyph per place type (2026-11-22), drawn inside the pack badge.
+  basket: (k) => `<path d="M8 28H56L50 54H14Z" ${S(k)}/><path d="M20 28L28 12M44 28L36 12" ${S(k)}/><path d="M24 36V46M32 36V46M40 36V46" ${S(k, 3)}/>`,
+  bread: (k) => `<path d="M8 46V38Q8 20 32 20Q56 20 56 38V46Z" ${S(k)}/><path d="M22 28L26 38M32 27V38M42 28L38 38" ${S(k, 3)}/>`,
+  cleaver: (k) => `<path d="M6 14H40V44H6Z" fill="${k}"/><path d="M40 22H58" ${S(k, 8)}/>`,
+  cup: (k) => `<path d="M10 24H46V38Q46 52 28 52Q10 52 10 38Z" ${S(k)}/><path d="M46 28H51Q57 28 57 34Q57 41 50 41H45" ${S(k)}/><path d="M20 8Q25 13 20 18M32 8Q37 13 32 18" ${S(k, 3)}/><path d="M8 58H48" ${S(k)}/>`,
+  stall: (k) => `<path d="M6 24L12 10H52L58 24Z" fill="${k}"/><path d="M12 28V56M52 28V56M6 56H58M16 42H48" ${S(k)}/>`,
+  paper: (k) => `<rect x="12" y="8" width="40" height="48" rx="2" ${S(k)}/><path d="M19 18H45" ${S(k, 6)}/><path d="M19 30H29M19 38H29M19 46H29" ${S(k, 3)}/><rect x="35" y="29" width="10" height="18" fill="${k}"/>`,
+  shirt: (k) => `<path d="M22 8L8 16L4 30L15 33L16 28V56H48V28L49 33L60 30L56 16L42 8Q32 18 22 8Z" ${S(k)}/>`,
+  hammer: (k) => `<path d="M12 10H38L48 18V26H12Z" fill="${k}"/><path d="M28 26V58" ${S(k, 8)}/>`,
+  rifle: (k) => `<path d="M4 30H40L46 26H60V34L50 38H34L28 52H18L22 38H4Z" fill="${k}"/>`,
+  target: (k) => `<circle cx="32" cy="32" r="25" ${S(k)}/><circle cx="32" cy="32" r="15" ${S(k)}/><circle cx="32" cy="32" r="5.5" fill="${k}"/>`,
+  capsule: (k) => `<g transform="rotate(-45 32 32)"><rect x="8" y="21" width="48" height="22" rx="11" ${S(k)}/><path d="M12 32Q12 25 19 25H32V39H19Q12 39 12 32Z" fill="${k}"/></g>`,
+  scissors: (k) => `<circle cx="18" cy="47" r="8" ${S(k)}/><circle cx="46" cy="47" r="8" ${S(k)}/><path d="M23 41L50 6M41 41L14 6" ${S(k)}/>`,
+  chair: (k) => `<path d="M18 6V58M18 34H46V58M18 22H34" ${S(k)}/>`,
+  wheat: (k) => `<path d="M32 60V8" ${S(k)}/><ellipse cx="24" cy="14" rx="4.5" ry="8" transform="rotate(-35 24 14)" fill="${k}"/><ellipse cx="40" cy="14" rx="4.5" ry="8" transform="rotate(35 40 14)" fill="${k}"/><ellipse cx="24" cy="26" rx="4.5" ry="8" transform="rotate(-35 24 26)" fill="${k}"/><ellipse cx="40" cy="26" rx="4.5" ry="8" transform="rotate(35 40 26)" fill="${k}"/><ellipse cx="24" cy="38" rx="4.5" ry="8" transform="rotate(-35 24 38)" fill="${k}"/><ellipse cx="40" cy="38" rx="4.5" ry="8" transform="rotate(35 40 38)" fill="${k}"/>`,
+  boxes: (k) => `<rect x="6" y="34" width="24" height="22" ${S(k)}/><rect x="34" y="34" width="24" height="22" ${S(k)}/><rect x="20" y="10" width="24" height="22" ${S(k)}/>`,
+  appletree: (k) => `<path d="M32 18Q20 10 12 22Q4 38 18 54Q26 60 32 54Q38 60 46 54Q60 38 52 22Q44 10 32 18Z" fill="${k}"/><path d="M32 18Q31 10 36 5" ${S(k, 4)}/><path d="M36 12Q46 4 52 10Q44 16 36 12Z" fill="${k}"/>`,
+  pine: (k) => `<path d="M32 4L50 30H41L56 50H8L23 30H14Z" fill="${k}"/><path d="M32 50V61" ${S(k, 7)}/>`,
+  pickaxe: (k) => `<g transform="rotate(-35 32 32)"><path d="M6 22Q32 6 58 22" ${S(k, 7)}/><path d="M32 14V62" ${S(k, 6)}/></g>`,
+  factory: (k) => `<path d="M6 58V30L20 38V30L34 38V30L46 38V8H56V58Z" ${S(k)}/><path d="M14 48H20M28 48H34M42 48H48" ${S(k)}/>`,
+  smoked: (k) => `<path d="M8 44Q30 30 48 44Q30 58 8 44Z" fill="${k}"/><path d="M48 44L58 37V51Z" fill="${k}"/><path d="M20 28Q15 22 20 16M32 26Q27 19 32 10M44 28Q39 22 44 16" ${S(k, 3)}/>`,
+  tractor: (k) => `<circle cx="20" cy="44" r="12" ${S(k)}/><circle cx="20" cy="44" r="3" fill="${k}"/><circle cx="50" cy="50" r="6" ${S(k)}/><path d="M12 30V12H30L34 30H56V44H40" ${S(k)}/><path d="M46 30V20" ${S(k, 5)}/>`,
+  sack: (k) => `<path d="M18 18Q12 36 14 48Q16 58 32 58Q48 58 50 48Q52 36 46 18Z" ${S(k)}/><path d="M18 18Q32 10 46 18" ${S(k)}/><path d="M25 8L32 15L39 8" ${S(k, 3)}/><path d="M22 38H42M24 46H40" ${S(k, 3)}/>`,
+  fork: (k) => `<path d="M32 60V28" ${S(k, 5)}/><path d="M16 6V20Q16 28 32 28Q48 28 48 20V6M32 6V28" ${S(k)}/>`,
+  drum: (k) => `<path d="M16 12Q16 8 32 8Q48 8 48 12V52Q48 56 32 56Q16 56 16 52Z" ${S(k)}/><path d="M16 24Q32 28 48 24M16 40Q32 44 48 40" ${S(k, 3)}/><circle cx="40" cy="14" r="2.6" fill="${k}"/>`,
+  trolley: (k) => `<path d="M4 12H14L20 42H50L57 20H16" ${S(k)}/><path d="M24 26V36M34 26V36M44 26V36" ${S(k, 3)}/><circle cx="24" cy="53" r="5" fill="${k}"/><circle cx="46" cy="53" r="5" fill="${k}"/>`,
+  planks: (k) => `<rect x="6" y="12" width="52" height="11" rx="2" ${S(k, 3.4)}/><rect x="6" y="27" width="52" height="11" rx="2" ${S(k, 3.4)}/><rect x="6" y="42" width="52" height="11" rx="2" ${S(k, 3.4)}/><circle cx="12" cy="17.5" r="2" fill="${k}"/><circle cx="12" cy="32.5" r="2" fill="${k}"/><circle cx="12" cy="47.5" r="2" fill="${k}"/>`,
+  axe: (k) => `<rect x="6" y="44" width="40" height="12" rx="6" ${S(k, 3.4)}/><path d="M24 40L50 10" ${S(k, 5)}/><path d="M42 6L58 4Q60 18 52 24L44 16Z" fill="${k}"/>`,
+  envelope: (k) => `<rect x="6" y="14" width="52" height="36" rx="3" ${S(k)}/><path d="M6 16L32 36L58 16" ${S(k)}/>`,
+  bus: (k) => `<rect x="8" y="10" width="48" height="38" rx="6" ${S(k)}/><path d="M8 30H56M22 10V30M42 10V30" ${S(k, 3)}/><circle cx="20" cy="54" r="5" fill="${k}"/><circle cx="44" cy="54" r="5" fill="${k}"/>`,
+  rocks: (k) => `<path d="M4 56L16 34L28 42L40 18L60 56Z" ${S(k)}/><path d="M16 34L22 56M40 18L36 56" ${S(k, 3)}/>`,
+  board: (k) => `<rect x="6" y="8" width="52" height="36" rx="2" ${S(k)}/><path d="M16 44V60M48 44V60" ${S(k)}/><path d="M14 18H36M14 26H44M14 34H30" ${S(k, 3)}/>`,
+  house: (k) => `<path d="M6 30L32 8L58 30" ${S(k)}/><path d="M14 25V56H50V25" ${S(k)}/><rect x="25" y="36" width="14" height="20" fill="${k}"/>`,
+  truck: (k) => `<rect x="4" y="14" width="34" height="28" rx="2" ${S(k, 3.4)}/><path d="M38 22H50L60 32V42H38Z" fill="${k}"/><circle cx="15" cy="47" r="6" fill="${k}"/><circle cx="30" cy="47" r="6" fill="${k}"/><circle cx="51" cy="47" r="6" fill="${k}"/>`,
+  car: (k) => `<path d="M6 42V34L16 22H44L56 34H58V42Z" fill="${k}"/><circle cx="18" cy="46" r="7" fill="${k}"/><circle cx="46" cy="46" r="7" fill="${k}"/>`,
   crate: (k) => `<rect x="10" y="14" width="44" height="40" ${S(k)}/><path d="M10 14L54 54M54 14L10 54" ${S(k, 3)}/>`,
+  // Gang registry: an open ledger, the registrar's book. Labor office: a cog, the working trades (#4748).
+  ledger: (k) => `<path d="M32 16Q20 8 6 12V52Q20 48 32 56Q44 48 58 52V12Q44 8 32 16Z" ${S(k)}/><path d="M32 16V56" ${S(k, 3)}/><path d="M12 22Q18 21 25 24M12 31Q18 30 25 33M39 24Q46 21 52 22M39 33Q46 30 52 31" ${S(k, 3)}/>`,
+  cog: (k) => `<circle cx="32" cy="32" r="17" ${S(k, 6)}/><circle cx="32" cy="32" r="5" fill="${k}"/><g stroke="${k}" stroke-width="${(9 * STROKE).toFixed(2)}" stroke-linecap="butt" fill="none"><path d="M32 4V15" transform="rotate(0 32 32)"/><path d="M32 4V15" transform="rotate(45 32 32)"/><path d="M32 4V15" transform="rotate(90 32 32)"/><path d="M32 4V15" transform="rotate(135 32 32)"/><path d="M32 4V15" transform="rotate(180 32 32)"/><path d="M32 4V15" transform="rotate(225 32 32)"/><path d="M32 4V15" transform="rotate(270 32 32)"/><path d="M32 4V15" transform="rotate(315 32 32)"/></g>`,
 };
+// ---- the badge: every pack pictogram is the same disc, rim and line weight; the group says the colour -----
+// (map rework 2026-11-22, "clean nice designed icons for each type of place"). Muted print inks, no neon.
+const GROUP_FILL = {
+  civic: "#1f9d9a", money: "#e0a00c", shop: "#2fa04a", food: "#ec7a1f", law: "#2d4fd0", health: "#e0352f",
+  travel: "#3a9bd9", work: "#b87a34", home: "#8a5fd0", story: "#d0388c", underworld: "#6b5b8a",
+};
+const BADGE_STROKE = 1.4;
+const BADGE_SCALE = 0.72;
+// Kind -> [glyph, group]. Every kind has its own glyph (2026-11-22: "each thing needs a different icon");
+// validate-map-icon-unique fails a glyph two kinds share or a public type without its own badge.
+const KIND_BADGE = {
+  Bank: ["coin", "money"], Atm: ["atm", "money"], PoliceStation: ["star", "law"], PoliceArmoury: ["shield", "law"], Range: ["target", "law"],
+  HospitalSite: ["clinic", "health"], Pharmacy: ["capsule", "health"], Fire: ["flame", "health"],
+  TownHall: ["hall", "civic"], IdCard: ["idcard", "civic"], Church: ["church", "civic"], Payphone: ["handset", "civic"],
+  Depot: ["crate", "civic"], Board: ["board", "civic"], PostOffice: ["envelope", "civic"],
+  Shop: ["bag", "shop"], News: ["paper", "shop"], Clothing: ["shirt", "shop"], Hardware: ["hammer", "shop"], Guns: ["rifle", "shop"],
+  Barber: ["scissors", "shop"], Furniture: ["chair", "shop"], FarmSupply: ["fork", "shop"], Wholesale: ["boxes", "shop"],
+  SeedFeed: ["sack", "shop"], TimberMerchant: ["planks", "shop"],
+  Grocer: ["basket", "food"], Bakery: ["bread", "food"], Butcher: ["cleaver", "food"], Cafe: ["cup", "food"], Pub: ["mug", "food"], Market: ["stall", "food"],
+  Supermarket: ["trolley", "food"],
+  Fuel: ["pump", "travel"], Garage: ["garage", "travel"], CarLot: ["car", "travel"], TruckLot: ["truck", "travel"], Taxi: ["taxi", "travel"], Harbour: ["anchor", "travel"], Bed: ["bed", "travel"],
+  FuelDepot: ["drum", "travel"], BusStop: ["bus", "travel"],
+  Workplace: ["hammerpick", "work"], Quarry: ["rocks", "work"], Mine: ["pickaxe", "work"], Plant: ["factory", "work"], Farm: ["barn", "work"],
+  FarmYard: ["tractor", "work"], LoggingYard: ["axe", "work"],
+  Orchard: ["appletree", "work"], Wheat: ["wheat", "work"], Woodlot: ["pine", "work"], Sawmill: ["sawmill", "work"], Scrap: ["scrap", "work"],
+  Fish: ["fish", "work"], Smokehouse: ["smoked", "work"],
+  OrgDesk: ["ledger", "civic"], LabourOffice: ["cog", "civic"],
+  PlotForSale: ["house", "home"], Story: ["flag", "story"], Fence: ["diamond", "underworld"],
+};
+function badge(glyph, group) {
+  STROKE = BADGE_STROKE;
+  const inner = SHAPES[glyph](INK.badge);
+  STROKE = 1;
+  // A light halo outside a dark rim: the disc pops on the grey map and on the yellow roads (2026-11-22, "near-black dots").
+  return `<circle cx="32" cy="32" r="31" fill="#fffaf0"/>`
+    + `<circle cx="32" cy="32" r="28.6" fill="${INK.black}"/>`
+    + `<circle cx="32" cy="32" r="26.4" fill="${GROUP_FILL[group]}"/>`
+    + `<g transform="translate(32 32) scale(${BADGE_SCALE}) translate(-32 -32)">${inner}</g>`;
+}
+
 const CAT_SHAPE = { civic: "hall", shop: "bag", work: "hammerpick", law: "star", health: "clinic", travel: "taxi", story: "flag", underworld: "diamond" };
-const KIND_SHAPE = {
-  Bank: "coin", PoliceStation: "star", PoliceArmoury: "shield", HospitalSite: "clinic", Workplace: "hammerpick", Fence: "diamond",
-  Fuel: "pump", Payphone: "handset", Quarry: "hammerpick", Fish: "fish", Story: "flag", Taxi: "taxi", Harbour: "anchor",
-  Farm: "barn", Shop: "bag", TownHall: "hall", Church: "church", Pub: "mug", Fire: "flame", Depot: "crate",
-};
 
 // Hand marks: graphite wobble, no fill. Pins: a coloured teardrop with an ink outline.
 const pencil = (d, extra = "") => `<g ${S(INK.graphite, 3.6)}>${d}${extra}</g>`;
@@ -92,18 +168,31 @@ const STAMP_SHAPES = {
 };
 const FIXED = { ...PENCIL_SHAPES, ...PIN_SHAPES, ...STAMP_SHAPES };
 
+// The pack's cluster stamp is a badge too (map clean-up 2026-11-22: "at wide zoom the clusters are still black-ring
+// stamps"): the same halo and rim, a slate disc, three paper discs for "several places here"; the layer writes the count.
+function clusterBadge() {
+  const dot = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="7.2" fill="${INK.badge}" stroke="#3b4550" stroke-width="2"/>`;
+  return `<circle cx="32" cy="32" r="31" fill="#fffaf0"/>`
+    + `<circle cx="32" cy="32" r="28.6" fill="${INK.black}"/>`
+    + `<circle cx="32" cy="32" r="26.4" fill="#4f5d6b"/>`
+    + dot(32, 22) + dot(22, 38) + dot(42, 38);
+}
+
 function svgFor(side, name) {
   let body;
-  if (FIXED[name]) body = FIXED[name]();
+  if (side === "pack" && name === "stamp_town") body = clusterBadge();
+  else if (FIXED[name]) body = FIXED[name]();
   else {
     const cat = CATEGORIES.find((c) => catQuad(c) === name);
     const kind = PACK_KINDS.find((k) => poiQuad(k) === name);
-    const shape = SHAPES[cat ? CAT_SHAPE[cat] : KIND_SHAPE[kind]];
-    if (!shape) throw new Error(`no shape for ${name}`);
-    const inkName = side === "core" ? "core" : cat ? CAT_INK[cat] : KIND_INK[kind];
-    body = shape(INK[inkName]);
-    // Cheap offset print: the red plate sits a pixel off its black neighbour.
-    if (side === "pack" && inkName === "red") body = `<g transform="translate(1.6 1.3)" opacity="0.3">${shape(INK.red)}</g>${body}`;
+    if (side === "pack") {
+      const spec = cat ? [CAT_SHAPE[cat], cat] : KIND_BADGE[kind];
+      if (!spec || !SHAPES[spec[0]] || !GROUP_FILL[spec[1]]) throw new Error(`no badge for ${name}`);
+      body = badge(spec[0], spec[1]);
+    } else {
+      if (!cat) throw new Error(`no core shape for ${name}`);
+      body = SHAPES[CAT_SHAPE[cat]](INK.core);
+    }
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CELL}" height="${CELL}" viewBox="0 0 64 64">${body}</svg>`;
 }
@@ -136,17 +225,19 @@ async function tif(file, buf, w, h) {
 
 async function atlas(side) {
   const names = side === "core" ? coreQuadNames() : packQuadNames();
-  const pos = layout(names);
+  const size = ATLAS_SIZE[side];
+  const pos = layout(names, size);
   const layers = [];
   for (const n of names) {
     const input = await sharp(Buffer.from(svgFor(side, n)), { density: 144 }).resize(CELL, CELL).png().toBuffer();
     const p = pos.get(n);
     layers.push({ input, left: p.x, top: p.y });
   }
-  const base = sharp({ create: { width: ATLAS, height: ATLAS, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } });
+  const base = sharp({ create: { width: size, height: size, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } });
   const { data } = await base.composite(layers).raw().toBuffer({ resolveWithObject: true });
-  stamp(data, ATLAS, ATLAS, side === "core" ? 1 : 2);
-  return { names, pos, data };
+  // The core placeholders keep their stamped print edge; the pack badges stay clean.
+  if (side === "core") stamp(data, size, size, 1);
+  return { names, pos, data, size };
 }
 
 // White-ink tiles the draw command tints (core), inked tiles (pack). 64x64, seamless: the period divides 64.
@@ -197,20 +288,20 @@ function imagesetMeta(addon, imageset) {
   writeFileSync(file, `MetaFileClass {\n Name "{${guid()}}${rel}"\n Configurations {\n  ImageSetResourceClass PC {\n  }\n  ImageSetResourceClass XBOX_ONE : PC {\n  }\n  ImageSetResourceClass XBOX_SERIES : PC {\n  }\n  ImageSetResourceClass PS4 : PC {\n  }\n  ImageSetResourceClass HEADLESS : PC {\n  }\n }\n}\n`);
 }
 
-function imagesetText(tex, names, pos) {
+function imagesetText(tex, names, pos, size) {
   const defs = names.map((n) => {
     const p = pos.get(n);
     return `  ImageSetDefClass ${n} {\n   Name "${n}"\n   Pos ${p.x} ${p.y}\n   Size ${p.w} ${p.h}\n   Flags 0\n  }\n`;
   }).join("");
-  return `ImageSetClass {\n RefSize ${ATLAS} ${ATLAS}\n Textures {\n  ImageSetTextureClass {\n   mpix 1\n   path "{${tex.guid}}${tex.rel}"\n  }\n }\n Images {\n${defs} }\n}`;
+  return `ImageSetClass {\n RefSize ${size} ${size}\n Textures {\n  ImageSetTextureClass {\n   mpix 1\n   path "{${tex.guid}}${tex.rel}"\n  }\n }\n Images {\n${defs} }\n}`;
 }
 
 async function contact(side, a) {
   const out = join(ROOT, "tmp", "map", `icons-${side}.png`);
   mkdirSync(dirname(out), { recursive: true });
-  const art = await sharp(a.data, { raw: { width: ATLAS, height: ATLAS, channels: 4 } }).png().toBuffer();
-  const flat = await sharp({ create: { width: ATLAS, height: ATLAS, channels: 4, background: INK.paper } }).composite([{ input: art }]).png().toBuffer();
-  await sharp(flat).resize(ATLAS * 2, ATLAS * 2, { kernel: "nearest" }).png().toFile(out);
+  const art = await sharp(a.data, { raw: { width: a.size, height: a.size, channels: 4 } }).png().toBuffer();
+  const flat = await sharp({ create: { width: a.size, height: a.size, channels: 4, background: "#9a9a9a" } }).composite([{ input: art }]).png().toBuffer();
+  await sharp(flat).resize(a.size * 2, a.size * 2, { kernel: "nearest" }).png().toFile(out);
   return out;
 }
 
@@ -223,9 +314,9 @@ async function main() {
     const png = await contact(side, a);
     console.log(`${side}: ${a.names.length} quads, contact sheet ${png}`);
     if (previewOnly) continue;
-    await tif(join(ROOT, f.atlas.replace(/\.edds$/, ".tif")), a.data, ATLAS, ATLAS);
+    await tif(join(ROOT, f.atlas.replace(/\.edds$/, ".tif")), a.data, a.size, a.size);
     const tex = textureMeta(f.addon, f.atlas);
-    writeFileSync(join(ROOT, f.imageset), imagesetText(tex, a.names, a.pos));
+    writeFileSync(join(ROOT, f.imageset), imagesetText(tex, a.names, a.pos, a.size));
     imagesetMeta(f.addon, f.imageset);
     batch.push(f.atlas.replace(/\.edds$/, ".tif"));
     const kinds = side === "core" ? CORE_HATCH : PACK_HATCH;

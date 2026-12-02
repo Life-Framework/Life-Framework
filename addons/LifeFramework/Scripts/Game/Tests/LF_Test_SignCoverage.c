@@ -73,7 +73,14 @@ class LF_Test_SignCoverage : LF_Test
 		// plot_for_sale: the face of the LF_PlotSign prefab (#2780), placed one per plot by a pack or the grid; the core world has no plot.
 		// chalk_sample: the chalk style's sample board (docs/architecture/sign-system.md), placed in its GridWorld cell only.
 		// price_board: the trader price board (#3299, LF_PriceBoard), placed in its GridWorld cell until a town pass puts it on Saint-Philippe.
-		return id == "mining" || id == "plot_for_sale" || id == "chalk_sample" || id == "price_board";
+		// house_for_sale: the face of the LF_HouseSaleSign prefab (#3207), placed one per house by a pack or the grid.
+		// taxi_stand: the plate on the LF_TaxiStand prefab, placed in its GridWorld cell (Grid_taxi_stand.layer) only.
+		// bus_timetable: the board on the LF_BusStop prefab, placed with each stop (GridWorld cell bus-stops, the pack island).
+		// export_orders: the dock export order board (#4411, LF_ExportOrderBoard), placed in its GridWorld cell until WK-W24_3 puts it on the dock.
+		// outpost_stock: the chalkboard of the LF_OutpostBoard prefab (#4452), placed at the island outposts and on the playtest town square (Village_Places.layer, pack world).
+		// house_sold, plot_sold: the faces the two sale signs switch to once the house or plot is owned (LF_SignComponent.m_sSoldSignId); no prop names them as its own id.
+		// shift_board: the post of the mine shift board (#4180), placed at Coalman's Brow in the pack world only since the town pass moved it out of DebugWorld.
+		return id == "shift_board" || id == "house_sold" || id == "plot_sold" || id == "outpost_stock" || id == "export_orders" || id == "mining" || id == "plot_for_sale" || id == "house_for_sale" || id == "chalk_sample" || id == "price_board" || id == "bus_timetable" || id == "taxi_stand";
 	}
 
 	//------------------------------------------------------------------------------------------------

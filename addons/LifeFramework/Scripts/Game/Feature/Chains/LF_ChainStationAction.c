@@ -49,12 +49,37 @@ class LF_ChainStationAction : ScriptedUserAction
 	//! A client check for the offer. The server checks everything again.
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (!m_Station || m_eMode != LF_EChainMode.LOAD)
+		if (!m_Station)
 			return true;
+
+		// A timed batch (#5519) cures on its own: the WORK row only shows the time left, greyed.
+		if (m_eMode == LF_EChainMode.WORK && m_Station.IsTimedStep())
+		{
+			SetCannotPerformReason("#LF-Chain_Curing");
+			return false;
+		}
+
+		if (m_eMode != LF_EChainMode.LOAD)
+			return true;
+
+		SetCannotPerformReason("#LF-Chain_MissingInputs");
 
 		LF_ChainStepDef step = LF_ChainCatalog.FindStep(m_Station.GetChainId(), m_Station.GetStepId());
 		if (!step)
 			return false;
+
+		// An aging step counts crates and a vehicle backed up to the station (#5726 follow-up, LF_ChainLoad).
+		if (step.IsAging())
+		{
+			if (LF_ChainLoad.Covers(GetOwner(), user, step.m_aInputs, true))
+				return true;
+
+			// Only when the locked vehicle would have covered it, as the server says (VEHICLE_LOCKED).
+			if (LF_ChainLoad.Covers(GetOwner(), user, step.m_aInputs, true, true))
+				SetCannotPerformReason("#LF-Process_TruckLocked");
+
+			return false;
+		}
 
 		InventoryStorageManagerComponent inventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
 		foreach (LF_ProcessingInput input : step.m_aInputs)
@@ -133,6 +158,12 @@ class LF_ChainStationAction : ScriptedUserAction
 	{
 		if (m_eMode != LF_EChainMode.WORK || !m_Station)
 			return false;
+
+		if (m_Station.IsTimedStep())
+		{
+			outName = WidgetManager.Translate("#LF-Chain_Cure_Left", m_Station.CureMinutesLeft());
+			return true;
+		}
 
 		int percent = m_Station.GetPercent();
 		if (percent < 33)

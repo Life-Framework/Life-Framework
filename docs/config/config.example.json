@@ -55,7 +55,8 @@
     "minutes": 0
   },
   "houses": {
-    "doorCloseDelaySeconds": 20
+    "doorCloseDelaySeconds": 20,
+    "salePercent": 100
   },
   "idCard": {
     "replacementFee": 50,
@@ -71,6 +72,8 @@
     "runMinDistance": 300,
     "runMinTimeFraction": 0.6,
     "runRoadSpeed": 10,
+    "nightRunStartHour": 21,
+    "nightRunEndHour": 5,
     "cargoDepositPercent": 100,
     "cargoDepositFallback": 50,
     "jobXpFirstLevel": 500,
@@ -139,6 +142,8 @@
     "deskRange": 5,
     "heldGroundMaxPoints": 1000,
     "hideoutLeaseIdleDays": 14,
+    "hideoutRentPerDay": 300,
+    "hideoutRentUnpaidDays": 2,
     "rankDefaults": {
       "officer": {
         "withdraw": true
@@ -189,6 +194,7 @@
     "ticketSecondDeadline": 1800,
     "ticketLateMultiplier": 2,
     "officerKillOfWantedExempt": true,
+    "alphaInstantApproval": false,
     "searchCooldownSeconds": 120,
     "ticketMaxOpen": 5,
     "ticketKeepPaid": 3,
@@ -206,7 +212,6 @@
     "ticketRateWindowSeconds": 10,
     "ticketRateBurst": 3,
     "spikeStripMaxPerOfficer": 2,
-    "callReward": 150,
     "callRadius": 50
   },
   "respawn": {
@@ -266,6 +271,9 @@
     "cap": 300,
     "shortHopMetres": 100
   },
+  "tradeUnlocks": {
+    "rows": {}
+  },
   "vehicles": {
     "buyPercent": 100,
     "sellBackPercent": 50,
@@ -273,6 +281,7 @@
     "chopValueCap": 3000,
     "impoundPercent": 10,
     "garagePercent": 0,
+    "lotNeedsDrivingLicence": false,
     "vehicles": {
       "54C3CC22DEBD57BE": {
         "basePrice": 1200,

@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "kit": "bunker",
+  "system": "hideouts",
+  "source": {
+    "file": "tools/town/kits/sources/bunker.layer",
+    "group": "*",
+    "origin": "Source_Bunker_Origin",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -0.7,
+        -2.3
+      ],
+      "max": [
+        1.3,
+        2.5
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The ground floor of a small military bunker (about 2.4 x 4.5 m usable): the door on the +z wall, the lease board and the members stash side by side on the back wall (-z), a Mars box with a kerosene lamp on it by the door. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "source-bunker-door",
+      "name": "Source_Bunker_Door",
+      "prefab": "{99D61E9EDBDF3CC8}Prefabs/Structures/BuildingParts/Doors/EL_Door_Base.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        0,
+        0,
+        2.5
+      ],
+      "yaw": 180,
+      "config": [
+        {
+          "component": "LF_LockComponent",
+          "guid": "5AC29970429B33BB",
+          "set": {
+            "m_bDebugLocked": "1"
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_HideoutDoorComponent",
+          "guid": "205C142A05C4A6B3",
+          "set": {
+            "m_sHideoutId": "\"bunker\"",
+            "m_bOrganizationHideout": "1",
+            "m_ePerk": "3"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0"
+    },
+    {
+      "id": "source-bunker-stash",
+      "name": "Source_Bunker_Stash",
+      "prefab": "{FD1CCD705B12BBCB}Prefabs/Props/Hideouts/LF_HideoutStash.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        0.9,
+        0,
+        -2.3
+      ],
+      "yaw": 0,
+      "wall": "-z",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_HideoutStashStorageManagerComponent",
+          "guid": "E7B14A09000C5EB1",
+          "set": {
+            "m_sHideoutId": "\"bunker\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "source-bunker-lamp",
+      "name": "Source_Bunker_Lamp",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.2,
+        0,
+        0.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "floor": "f0",
+      "wall": "free"
+    },
+    {
+      "id": "source-bunker-lamp-glow",
+      "name": "Source_Bunker_LampGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on source-bunker-lamp",
+      "offset": [
+        1.2,
+        0.28,
+        0.4
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "source-bunker-mars-box",
+      "name": "Source_Bunker_MarsBox",
+      "prefab": "{88A1A9164B53E2E5}Prefabs/Props/Industrial/Pallets/MarsBox_01_green.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        1.3,
+        0,
+        1.6
+      ],
+      "yaw": -90,
+      "wall": "+x",
+      "floor": "f0"
+    },
+    {
+      "id": "source-bunker-board",
+      "name": "Source_Bunker_Board",
+      "prefab": "{E006370F901A09E2}Prefabs/Hideouts/BunkerLeaseBoard.et",
+      "role": "board",
+      "verb": "against wall",
+      "offset": [
+        -0.7,
+        0,
+        -2.3
+      ],
+      "yaw": 0,
+      "wall": "-z",
+      "floor": "f0"
+    },
+    {
+      "id": "bunker-bed-generator",
+      "name": "Hideout_Bed_generator",
+      "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0.2,
+        0,
+        -1.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_AmbientEmitterComponent",
+          "guid": "54EF977E52CFEF83",
+          "set": {
+            "m_sSoundProject": "\"{63E9B1930C3C606A}Sounds/Ambience/Hideouts/Atmosphere_HideoutBunkerGenerator.acp\"",
+            "m_fRadius": "26",
+            "m_fHourFrom": "5",
+            "m_fHourTo": "23",
+            "m_sGroup": "\"hideout_bunker_generator\"",
+            "m_iPriority": "1"
+          },
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}

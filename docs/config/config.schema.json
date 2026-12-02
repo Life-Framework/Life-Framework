@@ -283,6 +283,21 @@
                 "default": 0,
                 "minimum": 0,
                 "maximum": 5
+              },
+              "lawSection": {
+                "type": "integer",
+                "description": "Law-book section this code is read under: criminal, road, narcotics or weapons (#4202)",
+                "default": 0
+              },
+              "stackGroup": {
+                "type": "string",
+                "description": "Stacking group (#4202). Codes of one group on a charge sheet do not add: the higher counts. Empty stacks with nothing, so the code always adds",
+                "default": ""
+              },
+              "jailOnly": {
+                "type": "boolean",
+                "description": "Jail only (#4202). The code refuses a fine: the officer cannot offer to pay it, and it adds nothing to the fine total",
+                "default": false
               }
             },
             "additionalProperties": false
@@ -426,6 +441,13 @@
           "default": 20,
           "minimum": 0,
           "maximum": 600
+        },
+        "salePercent": {
+          "type": "integer",
+          "description": "Percent of the listed price a house or a plot sells for at its For sale sign. Below 100 is a pacing discount (the alpha sets it), 100 is the shipped price",
+          "default": 100,
+          "minimum": 10,
+          "maximum": 100
         }
       },
       "additionalProperties": false,
@@ -519,6 +541,20 @@
           "default": 10,
           "minimum": 1,
           "maximum": 100
+        },
+        "nightRunStartHour": {
+          "type": "integer",
+          "description": "Night window (#3148): the hour of the world clock the night rate starts at. Both hours 0 reads as the shipped 21 to 5",
+          "default": 21,
+          "minimum": 0,
+          "maximum": 24
+        },
+        "nightRunEndHour": {
+          "type": "integer",
+          "description": "Night window (#3148): the hour of the world clock the night rate ends at (the window may wrap midnight). Equal non-zero hours make a day with no night",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 24
         },
         "cargoDepositPercent": {
           "type": "integer",
@@ -689,6 +725,13 @@
                 "default": 40,
                 "minimum": 1,
                 "maximum": 1000000
+              },
+              "nightRate": {
+                "type": "number",
+                "description": "Night rate (#3148): a run finished inside the night window pays this times the pay, the extra shown as its own part of the pay toast. 1 (or below) pays no night rate. The core ships 1; a pack raises it",
+                "default": 1,
+                "minimum": 0,
+                "maximum": 10
               }
             },
             "additionalProperties": false
@@ -786,7 +829,7 @@
     },
     "lockers": {
       "type": "object",
-      "description": "The lockers owner-config section: Configs/Lockers/LF_Lockers.conf with the owner's `lockers` section layered over it.",
+      "description": "The lockers owner-config section: Configs/Lockers/LF_Lockers.conf with each pack overlay (the mission header's m_aLF_ConfigOverlays, #3192) and then the owner's `lockers` section layered over it.",
       "properties": {
         "rentPrice": {
           "type": "integer",
@@ -929,6 +972,20 @@
           "default": 14,
           "minimum": 0,
           "maximum": 3650
+        },
+        "hideoutRentPerDay": {
+          "type": "integer",
+          "description": "Gang fund dollars a base hideout lease costs per real day (#5293): the first day when the lease is signed, then one day every 24 hours; 0 = leases are free",
+          "default": 300,
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "hideoutRentUnpaidDays": {
+          "type": "integer",
+          "description": "Unpaid rent days in a row that release a hideout (#5293): a day the fund cannot pay counts one, a paid day clears the count; 0 = never released for rent",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 365
         },
         "rankDefaults": {
           "type": "object",
@@ -1308,6 +1365,11 @@
           "description": "An on-duty officer who kills a suspect with wanted above 0 is not charged with murder",
           "default": true
         },
+        "alphaInstantApproval": {
+          "type": "boolean",
+          "description": "ALPHA ONLY: a police application filed at the station desk is approved at once, with no playtime gate, cooldown or trial, so testers can clock in without an administrator. Off on a live server",
+          "default": false
+        },
         "searchCooldownSeconds": {
           "type": "integer",
           "description": "Seconds before the same player or vehicle can be searched for chain goods again. A repeat inside it is not rolled again. 0 disables",
@@ -1426,13 +1488,6 @@
           "default": 2,
           "minimum": 1,
           "maximum": 20
-        },
-        "callReward": {
-          "type": "integer",
-          "description": "Cash an officer is paid, once, when their fine of a taken police call suspect at the call site completes the call",
-          "default": 150,
-          "minimum": 0,
-          "maximum": 100000
         },
         "callRadius": {
           "type": "number",
@@ -1793,6 +1848,49 @@
       "additionalProperties": false,
       "x-class": "LF_TaxiFareConfig"
     },
+    "tradeUnlocks": {
+      "type": "object",
+      "description": "The unlock table: one row per trade per level 2 to 30.",
+      "properties": {
+        "rows": {
+          "type": "object",
+          "description": "Unlock rows: trade, level, text key. ",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "job": {
+                "type": "string",
+                "description": "Trade track id, e.g. FARMER, MINER, SMELTING, DELIVERY",
+                "default": ""
+              },
+              "level": {
+                "type": "integer",
+                "description": "The level that opens this, 2 to 30",
+                "default": 2
+              },
+              "textKey": {
+                "type": "string",
+                "description": "Localization key naming what the level opens, the unlock text row",
+                "default": ""
+              },
+              "kind": {
+                "type": "integer",
+                "description": "What backs the row: a real gate, or MILESTONE for an honest marker with no promise (#4869)",
+                "default": 0
+              },
+              "ref": {
+                "type": "string",
+                "description": "The gate the row names, by its kind: a licence, machine, species, activity or job id. Empty for a milestone, a perk pick and the export board",
+                "default": ""
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-class": "LF_TradeUnlocksConfig"
+    },
     "vehicles": {
       "type": "object",
       "description": "Vehicle prices.",
@@ -1838,6 +1936,11 @@
           "default": 0,
           "minimum": 0,
           "maximum": 1000
+        },
+        "lotNeedsDrivingLicence": {
+          "type": "boolean",
+          "description": "The car lot sells only to a buyer who holds the driving licence",
+          "default": false
         },
         "vehicles": {
           "type": "object",
@@ -1903,6 +2006,21 @@
                 "default": -1,
                 "minimum": -1,
                 "maximum": 1000000
+              },
+              "lotId": {
+                "type": "string",
+                "description": "Lot id that sells this row (LF_VehicleLotComponent lot id). Empty: every lot",
+                "default": ""
+              },
+              "capacityClass": {
+                "type": "string",
+                "description": "Capacity class from LF_Capacity (car, pickup, van, truck). Empty: unclassed",
+                "default": ""
+              },
+              "nameKey": {
+                "type": "string",
+                "description": "Localization key of the catalogue row, for a lot that lists this row itself",
+                "default": ""
               }
             },
             "additionalProperties": false
@@ -2031,8 +2149,8 @@
         },
         "harbourName": {
           "type": "string",
-          "default": "Saint Philippe",
-          "description": "The harbour town name the pack uses in announcements."
+          "default": "Saint-Philippe",
+          "description": "The harbor town name the pack uses in announcements."
         },
         "chainsEnabled": {
           "type": "boolean",

@@ -156,6 +156,10 @@ class LF_ConfigOverlay
 	static const string OP_PATCH = "patch";
 	static const string OP_REMOVE = "remove";
 
+	//! Folder -> the rows FolderRows found there. Dropped at world end: a dedicated server's database
+	//! is fixed for the process, but Workbench adds a `.conf` created between two plays.
+	protected static ref map<string, ref array<string>> s_mFolderRows;
+
 	//------------------------------------------------------------------------------------------------
 	//! The pack overlays of one core file whose root class is `type`, loaded, in load order. A file
 	//! that does not resolve, or the core file listed as its own overlay, is logged and skipped; a
@@ -187,6 +191,87 @@ class LF_ConfigOverlay
 				LF_Debug.Error(LF_ConfigService.FEATURE, string.Format("%1: the pack lists the core file as an overlay, skipped: %2", section, overlay));
 				continue;
 			}
+
+			resources.Insert(resource);
+			names.Insert(overlay);
+			LoadFolderOverlays(overlay, type, section, resources, names);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The `.conf` rows ("path|{GUID}path", ordered by path) under one folder. A search walks every `.conf` of every
+	//! loaded addon (~19 ms) and every overlay load asked it once per listed overlay, ~15 times per config load, so a
+	//! dialogue or catalogue test spent a quarter second per config in the search (suite speed, 2026-11-27). Every addon is
+	//! mounted before any script runs, so a folder is searched once per world (the world-end hook drops the cache: in
+	//! Workbench a file made between two plays joins the database while the script module lives on).
+	protected static array<string> FolderRows(string folder)
+	{
+		if (!s_mFolderRows)
+			s_mFolderRows = new map<string, ref array<string>>();
+
+		array<string> rows;
+		if (s_mFolderRows.Find(folder, rows))
+			return rows;
+
+		LF_PackFolderCollector collector = new LF_PackFolderCollector(folder);
+		SearchResourcesFilter filter = new SearchResourcesFilter();
+		filter.fileExtensions = { "conf" };
+		filter.recursive = true;
+		ResourceDatabase.SearchResources(filter, collector.OnFound);
+		rows = collector.GetSorted();
+		s_mFolderRows.Set(folder, rows);
+		return rows;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return How many folders the search cache holds (tests).
+	static int CachedFolderCount()
+	{
+		if (!s_mFolderRows)
+			return 0;
+		return s_mFolderRows.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Drops the folder search cache; the next load searches again.
+	static void ResetStatics()
+	{
+		s_mFolderRows = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The folder beside a listed overlay: `Configs/Signs/LF_Signs_X.conf` owns every `.conf` under
+	//! `Configs/Signs/LF_Signs_X/`. Each file is one more overlay of the same class, loaded right
+	//! after its parent in path order, so a feature adds its own file instead of appending to a
+	//! shared one (parallel PRs merge; the mission header is not touched). A file already loaded (the header lists it above its parent) loads
+	//! once. Files of another class are skipped quietly.
+	static void LoadFolderOverlays(ResourceName parent, typename type, string section, notnull array<ref Resource> resources, notnull array<ResourceName> names)
+	{
+		string path = parent.GetPath();
+		if (!path.EndsWith(".conf"))
+			return;
+
+		string folder = path.Substring(0, path.Length() - 5) + "/"; // lf-bounded: a resource path
+		array<string> sorted = FolderRows(folder);
+		foreach (string entry : sorted)
+		{
+			ResourceName overlay = entry.Substring(entry.IndexOf("|") + 1, entry.Length() - entry.IndexOf("|") - 1);
+			if (names.Contains(overlay))
+				continue;
+
+			Resource resource = BaseContainerTools.LoadContainer(overlay);
+			if (!resource || !resource.IsValid() || !resource.GetResource())
+			{
+				LF_Debug.Error(LF_ConfigService.FEATURE, string.Format("%1: pack folder overlay does not resolve, skipped: %2", section, overlay));
+				continue;
+			}
+
+			BaseContainer container = resource.GetResource().ToBaseContainer();
+			typename overlayType;
+			if (container)
+				overlayType = container.GetClassName().ToType();
+			if (!overlayType || !overlayType.IsInherited(type))
+				continue;
 
 			resources.Insert(resource);
 			names.Insert(overlay);
@@ -351,5 +436,52 @@ class LF_ConfigOverlay
 
 		LF_Debug.Error(LF_ConfigService.FEATURE, string.Format("%1: %2 %3: %4; entry skipped", source, list.GetName(), id, reason));
 		return false;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! SearchResources callback for LF_ConfigOverlay.LoadFolderOverlays: keeps the `.conf` files whose
+//! path holds the folder, as "path|resourceName" rows so a sort orders them by path.
+class LF_PackFolderCollector
+{
+	protected string m_sFolder;
+	protected ref array<string> m_aRows = {};
+
+	void LF_PackFolderCollector(string folder)
+	{
+		m_sFolder = folder;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void OnFound(ResourceName resourceName, string exactPath = "")
+	{
+		string path = resourceName.GetPath();
+		if (path.IndexOf(m_sFolder) < 0)
+			return;
+
+		m_aRows.Insert(path + "|" + resourceName);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The rows ordered by path.
+	array<string> GetSorted()
+	{
+		m_aRows.Sort();
+		return m_aRows;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! World-end reset of LF_ConfigOverlay's folder search cache (LF_StaticReset finds it by reflection).
+class LF_ConfigOverlay_StaticResetHook : LF_StaticResetHook
+{
+	override string Owner()
+	{
+		return "LF_ConfigOverlay";
+	}
+
+	override void Apply()
+	{
+		LF_ConfigOverlay.ResetStatics();
 	}
 }

@@ -1,3 +1,4 @@
+// red-proof (static body, 2026-12-02): `tools\cli test --no-build --red LF_Test_NpcLoiter`: RED PROOF OK; with Settle skipped for the static NPC body `the skip is counted once (expected 1, got 0)` fails. Before the fix Settle reached Stand and logged `SCRIPT (E) npc loiter: ... has no character controller` (0grind 0.2.0 boot).
 // red-proof: observed 2026-11-18 with `tools\cli test --no-build --red LF_Test_NpcLoiter`: with Release skipped it failed `releasing stands the NPC up`, `releasing frees the seat` and `the freed seat is found again`; RED PROOF OK. Green without the hook.
 //! npc/loiter (#1928): an NPC of a loiter role takes a free seat near it (the same LF_SitAction a player
 //! sits on), the seat reads taken, a second NPC finds no free place, and releasing frees it. The role and
@@ -6,6 +7,7 @@
 class LF_Test_NpcLoiter : LF_Test
 {
 	protected static const ResourceName CHAIR = "{69D6D9BFDFEC3225}Prefabs/Props/Seats/LF_Seat_Chair_02_green.et";
+	protected static const ResourceName MANNEQUIN = "{6E8EF026940F3841}Prefabs/Characters/Npcs/Npc_Civilian_01.et";
 
 	override string GetName()
 	{
@@ -32,8 +34,54 @@ class LF_Test_NpcLoiter : LF_Test
 			RunSeat(ctx, npc, other);
 
 		LF_NpcLoiter.ResetStatics();
+		if (npc)
+			RunStatic(ctx, npc.GetOrigin() + "0 0 6");
+
+		LF_NpcLoiter.ResetStatics();
 		LF_TestCharacterFixture.Delete(npc);
 		LF_TestCharacterFixture.Delete(other);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A static NPC body (LF_NpcBaseEntity: no character controller) stays on its feet: Settle leaves it
+	//! standing with one skip and no error, even with a free seat beside it. It used to reach Stand and log
+	//! an Error that failed server-doctor on the 0grind boot (2026-12-02).
+	protected void RunStatic(LF_TestContext ctx, vector at)
+	{
+		ctx.False(LF_NpcLoiter.IsStaticBody(null), "no body is not a static body");
+
+		IEntity mannequin = LF_Utils.SpawnEntityPrefab(MANNEQUIN, at, "0 0 0", false);
+		ctx.NotNull(mannequin, "a static NPC body spawns");
+		if (!mannequin)
+			return;
+
+		ctx.True(LF_NpcLoiter.IsStaticBody(mannequin), "a mannequin has no character controller");
+
+		Resource res = Resource.Load(CHAIR);
+		EntitySpawnParams params();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[0] = "1 0 0";
+		params.Transform[1] = "0 1 0";
+		params.Transform[2] = "0 0 1";
+		params.Transform[3] = at + "1.5 0 0";
+		IEntity chair;
+		if (res.IsValid())
+			chair = GetGame().SpawnEntityPrefab(res, GetGame().GetWorld(), params);
+
+		ctx.NotNull(chair, "a free chair stands beside the static body");
+
+		int before = LF_NpcLoiter.StaticSkipCount();
+		LF_ENpcLoiter result = LF_ENpcLoiter.NONE;
+		if (!RedProof())
+			result = LF_NpcLoiter.Settle(mannequin);
+
+		ctx.Equal(LF_ENpcLoiter.NONE, result, "a static body is left standing");
+		ctx.Equal(before + 1, LF_NpcLoiter.StaticSkipCount(), "the skip is counted once");
+		ctx.False(LF_NpcLoiter.IsSeated(mannequin), "a static body does not take the free seat");
+
+		SCR_EntityHelper.DeleteEntityAndChildren(mannequin);
+		if (chair)
+			SCR_EntityHelper.DeleteEntityAndChildren(chair);
 	}
 
 	//------------------------------------------------------------------------------------------------

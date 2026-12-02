@@ -66,6 +66,32 @@
   plot still for sale and "Set waypoint" marks it. Reading it records no single plot as heard of. Proof:
   `property/plot-for-sale-marks` (owned vs unowned map marks, the card's nearest plot, a cleared owner).
 
+### Sale percent (alpha pacing) — `Feature/Houses/LF_HousesConfig.c` (rc 0.2.0)
+- 🧪 Owner key `houses.salePercent` (10 to 100, default 100) sells every house and plot at that percent of its listed price: `LF_PropertyConfig.HousePrice` and `PlotPrice` return `LF_HousesConfig.SalePrice` (int math, rounded down). The config stream carries it (`LF_ConfigStream.BuildPayload` houses section), so the client's "Buy house ($price)" and "Buy plot" labels show what the server charges. The flagship alpha sets 50: the cheapest Saint-Philippe cottage is $2000 (listed 4000) and plot p4 $1400 (listed 2800). No sell-back exists, so no loop. LOGIC `property/house-sale-percent`.
+
+### Buy a house at its "For sale" sign — `Feature/Property/LF_HouseSaleComponent.c` (2026-11-19, #3207, chapter #3201)
+- 🟡 `Prefabs/Props/Property/LF_HouseSaleSign.et` (face: core sign `house_for_sale`) names a house identifier. The house's
+  price and tier label are `LF_PropertyHouseDef` rows in the property config's `m_aHouses` (`LF_Property.conf`: `sale-house-a`,
+  `sale-house-b` as neutral examples); a pack prices its houses through its overlay, patching price and label by house id
+  like plots. A house id equal to a plot key is refused (`RefuseHouseCollisions` works both ways).
+- 🟡 "Buy house (tier, $price)" sends the used sign's house id; the server sells only when a sign of that id is within 5 m
+  of a free (not cuffed), conscious buyer who carries the price (rate-limited as a purchase). Exactly the price leaves carried
+  cash (ledger reason `property_buy_house`), the buyer becomes the owner (`LF_Properties.SetOwner` sets it on the live house,
+  saved in `houses`; the `properties` row records the purchase time), a `HouseKeyItem` bound to the identifier goes into their
+  inventory and a toast says so. Refused with nothing taken: an owned house, short cash, no sign in reach, a cuffed or downed
+  buyer, a house with no price. If the owner cannot be set the cash is refunded.
+- 🟡 The sign replicates one bool, `m_bOwned` (the #2780 plot-sign pattern), refreshed from `LF_Properties.SetOwner` / `ApplyAll`
+  and from every `LF_HouseManagerComponent.SetOwner`; the action reads only that flag: "Buy house" while for sale, "Sold"
+  (not usable) after. The owner key is never sent. Proof: `property/house-sale-buy`; the dedicated-client view of the Sold flip
+  is a manual step.
+- 🟡 (sold-sign-board) The board's printed face follows the same flag. It printed "FOR SALE" once and never again, so a bought
+  cottage still read for sale to a passer-by while the action said Sold (playtest round 5). `LF_SignComponent.m_sSoldSignId`
+  (`house_sold` on the house sign, `plot_sold` on the plot sign) makes `GetSign()` return the sold sign while the sale
+  component is owned, so the face and the Read card say "Sold"; the sign's own id (`house_for_sale`) stays the place and quest
+  id. The owned flag now has an `onRplName` callback that reprints the face on every client, a listen host reprints from the
+  server's `RefreshOwned`, a late joiner prints from the flag it receives, and a restart's `ApplyAll` refreshes every sign.
+  Proof: `property/sold-sign-face`; the pictures from a two-client island session are in the PR.
+
 ### Build site — `Feature/Property/LF_BuildSiteComponent.c` (2026-11-18, #2650, spec #756)
 - 🟡 The plot sign also carries an `LF_BuildSiteComponent` and two actions. "Need N more <item>" deposits
   everything the caller carries of what the stage being built still lacks, up to what it lacks: the items leave
@@ -100,6 +126,10 @@
   owner who set it still owns the house; a sold house is never the buyer's spawn, in session or after a save. Any owner change
   (`LF_HouseManagerComponent.SetOwner`, whatever calls it) clears the flag, so buying the house back does not restore it.
 - 🟡 Applies at login only (the spawn flow reads `SpawnHouseOf`); deaths still wake at hospital. Proof: `property/set-home`.
+- 🟡 A dedicated client sees the offer too (#3375): the property book and `LF_Houses.Find` are server-only, so the client
+  compares its key with the house's replicated `GetOwnerKey()` and skips the `SpawnHouseOf` check (`LF_SetHomeAction.OfferSet`,
+  shared with the house sign, #3208). The server re-checks in `SetSpawnHouse`. Proof: `property/set-home-client-offer`
+  (host test of the client branch; dedicated-client session is a manual step).
 
 ### Spawn order at login — `Feature/Character/Spawning/LF_SpawnPriority.c`, `Feature/Property/LF_HouseSpawnComponent.c` (2026-11-18, #2652, spec #747)
 - 🟡 Login order: jail (the body is moved to the cell after it spawns), the hospital wake after a death, a rejoin
@@ -122,14 +152,50 @@
 - 🟡 Sign keys: `#LF-BuildingLock_Private`, `_StaffOnly`, `_ForSaleSoon`, `_OpeningSoon`, `_Closed` (neutral core text;
   a pack rewords them by overriding the same Ids). An unmarked or unfound building stays open; no building within the
   radius logs `LF_Debug.Error("BuildingLock", ...)`.
-- 🟡 Precedence: a building that also holds an open marker (a fitted place's `LF_FittedBuildingComponent`; a house
-  marker will call `LF_BuildingLocks.RegisterOpenAt`) ignores the private lock, so later cards never edit the lock
-  layer. Proof: `houses/building-lock-private`.
+- 🟡 Precedence: a building that also holds an open marker (a fitted place's `LF_FittedBuildingComponent`) ignores a
+  plain private lock, so later shop cards never edit the lock layer. Proof: `houses/building-lock-private`.
+- 🟡 (2026-11-30, #5318) A home for sale or owned always wins: a building with a house marker (`LF_HouseMarker.et`)
+  keeps its house lock even when a fitted place's open marker stands in it, so its owner and key decide its doors.
+  The overlap logs one `[LFDebug:BuildingLock]` warning per building ("holds a house and an open marker"). On the
+  island only `saint-philippe.home.sp-b01` overlaps (the market's fitted marker). Proof:
+  `houses/house-lock-beats-open-marker`.
 - 🟡 Saint-Philippe lock layer (#3204): `node tools/town/locks.mjs saint-philippe` writes
   `LF_Everon1989/.../MainWorld_Layers/Locks_saint-philippe.layer` from `purpose.json` (never hand-edited): one marker per
-  enterable building no fitted slot carries, at the footprint centre, with a pack sign key (`LF-Everon-Lock_*`: Propriété
-  privée for homes of residents, barns, lock-ups and outbuildings; Réservé au personnel; À vendre bientôt for the homes
-  for sale; Ouverture prochaine for planned shops; Zone militaire; École : vacances d'été; À louer bientôt; Fermé).
+  enterable building no fitted slot carries, at the footprint centre, with a pack sign key (`LF-Everon-Lock_*`, US English since 2026-11-22: Private
+  property for homes of residents, barns, lock-ups and outbuildings; Staff only; For sale soon for the homes
+  for sale; Opening soon for planned shops; Military zone; School: closed for summer; For rent soon; Closed).
   Left out: fitted or in-flight rows, the churches and chapels (D1), `sp:b49` (org registry) and side buildings of a
   fitted business. `tools\cli town doors saint-philippe --planned` shows the carriers; a shop or home card that fits
   its building needs no edit here (the open marker wins). Selftest: `node tools/town/locks.selftest.mjs`.
+
+### Homes for sale in the real town — `LF_HouseMarker.et`, `tools/town/homes.mjs` (2026-11-19, #3584, chapter #3201)
+- 🟡 `Prefabs/Systems/Houses/LF_HouseMarker.et` is the lock marker plus an `LF_HouseManagerComponent` (and an `RplComponent`): dropped inside a
+  vanilla building with a `m_sDebugIdentifier`, it makes that building a house. Its doors refuse a stranger; the owner (their character
+  key against the replicated owner key) and anyone holding a key bound to the house id pass, on the client prompt and on the server. An
+  unowned house shows the marker's `m_sSignKey`; once it has an owner a stranger sees `m_sOwnedSignKey`. A plain lock marker is unchanged.
+- 🟡 `tools\cli town homes saint-philippe` (from `ws/town-draft-saint-philippe-homes`) does it for every purpose row with purpose `a`, a
+  `houseId` and a tier: a house marker at the footprint centre, `LF_HouseSaleSign.et` with the same house id on the entrance wall (the
+  drop planner's wall seat; a building whose entrance wall takes no sign uses another side), one `m_aHouses` row per home in
+  `addons/LF_Everon1989/Configs/Property/LF_Property_Everon1989/LF_Property_Homes_SaintPhilippe.conf`, and `docs/everon/places/<place>/homes.json`,
+  which `town locks` reads to drop those homes' ForSaleSoon markers. Layer `Homes_saint-philippe.layer`; a generated file, rerun the script.
+  Each row also carries `m_sDisplayName` from the purpose row's `homeName` (#5335), the name the house key shows.
+- 🟡 A sale sign stands beside the door frame (#3886): `town homes` takes a wall spot only when the sign is out of every door leaf's swing
+  (1 m) and ground walk-up (3 m), by 0.2 m, using the door leaves in `tools/town/probes/doors-saint-philippe.json` (the audit's runtime
+  dump); the planner slides the sign along the wall and tries the other sides. Selftest cases: a fixture sign beside, in front of and
+  in the walk-up of a door, and every committed sign against the probe.
+- 🟡 Prices by tier (a courier earns about $600 an hour, `tools\cli economy`): cottage 4000, village house 6000, family house 8000,
+  town house 10000, farmhouse 13000, villa 20000. Selftest `node tools/town/homes.selftest.mjs`; in-game `houses/house-marker`.
+- 🟡 The cottage's door stage asks for a door kit (`Prefabs/Items/Resources/LF_DoorKit.et`, #3172), not the structure door
+  prefab (a building part nobody can pick up, so no house could be finished). The kit is a boxed item ($250 at the Everon
+  1989 hardware store, `hardware` stock and `LF_ShopPrices_GeneralStore.conf`). A save that holds a half-deposited door stage
+  loses that one count (deposits are counts by prefab). Proof: `property/build-door-kit` (every stage requirement loads and
+  fits a character's inventory, the kit counts at a build site) and `everon/door-kit-stock` (pack leg).
+
+- 🔧 (2026-11-27, playtest-1127-r4) **The house purchase toast no longer prints the internal house id.** `LF-Property_HouseBought` read "You bought house saint-philippe.home.sp-b83. The key is in your inventory."; the en_us text is now "You bought the house. The key is in your inventory." (the key is unchanged and the id is still passed, unused). Pictures: `website/public/docs-images/playtest-1127-r4/house-bought-raw-id-before.png`, `house-bought-fixed-after.png`. Merged, in-dev.
+
+- (2026-11-29, #5312) **Owner actions at the house sign.** A bought vanilla house has no door actions, so its sale sign (LF_HouseSignOwner.c) gives the owner and key holders *Lock house* / *Unlock house* and the owner alone *Make this my spawn* (LF_Properties.SetSpawnHouse). A sale locks a house-marker building; unlock sets the house's replicated lock flag false and LF_BuildingLocks.HouseReason lets strangers through. A house with no LF_HouseSpawnComponent wakes its player at the sign. Strangers see only Buy/Sold. Merged, in-dev.
+- (2026-11-29, #5369) **An unlocked house stays unlocked across a restart.** The lock flag already rides in the "houses" payload; the load re-applies the owner before the lock, so the sale lock that owner triggers is overridden by the saved state. `LF_Test_HouseUnlockPersist` proves it in session (both load orders) and across a real save, restart and load (`wt e2e`, restart line in `tools/test/e2e-shutdown.mjs`). Merged, in-dev.
+- (2026-11-30, #5316) **Spare keys and "Change the locks" at the house sign.** The owner's *Cut a spare key ($50, n of 3 out)* (LF_HouseSpareKeys.c) takes the fee bank first, then cash (LF_LicenceFeeWallet), makes the key before any money moves and puts it in their pockets; a fourth spare is greyed with the count and refused on the server. *Change the locks* (free in 0.4.0) raises the house's lock generation: a key's identifier is the house id at generation 0 and `<house id>#k<n>` after, and one rule, `LF_LockComponent.KeyOpens`, matches doors, the house-marker gate (`LF_BuildSiteComponent.UserHoldsKey`) and the sign's lock gate, so every older key stops opening the house; the owner gets one fresh key and the spare count goes back to 0. Generation and spare count replicate on the house manager and are saved in section `housekeys`. `LF_Test_HouseSpareKey`. Merged, in-dev.
+- (2026-11-30, #5316 follow-up) **A change of owner changes the locks.** When an owner gives a house up or it passes to another owner, `LF_HouseSpareKeys.OnOwnerChanged` raises its lock generation and zeroes the spares, so the previous owner's keys and spares stop opening it; restoring a saved owner on load (`ApplyLockState`) does not re-key. A buyer at the sign gets a key cut for the current lock (`LF_HouseSaleComponent.Buy`), so a house bought after a lock change opens with its purchase key. Furniture placement (`LF_PlacementPolicy.FillHouse`) and the marker gate (`LF_BuildSiteComponent.IsKeyFor`) match keys through `LF_LockComponent.KeyOpens`: a friend's fresh key may place furniture, a revoked spare may not. `LF_Test_HouseKeyOwnerChange`, `LF_Test_PlacementKeyGeneration`, restart proof `LF_Test_HouseLockChangeRestart` (`wt e2e`). Merged, in-dev.
+- (2026-11-30, #5285) **The playtest town has a house for the key rows.** Grid cell `houses-keys` (GridWorld, `Grid_houses_keys.layer`) now holds a closed vanilla shed (`HouseKeys_House`), a `LF_HouseMarker` (`debug-house-keys`) inside it and a `LF_HouseSaleSign` beside it, so a player in the debug world gets the island's sign rows: Buy, then Lock / Unlock house, Make this my spawn, spare key and Change the locks, and the named giveable house key. The id is priced by a new core `LF_PropertyHouseDef` (`debug-house-keys`, $12,000) so it never meets the ids the tests own (`sale-house-a`, `-b`). Merged, in-dev.
+- (2026-12-02, #6308) **Furniture items read as furniture in the inventory slot.** The house furniture items were vanilla textured meshes drawn with the camera inside them (flat pink bed, ochre cupboard block, cropped sofa). `tools/furniture/gen.mjs` now sets `CameraDistanceToItem` to 4.5x the model span (`previewFactor` per row in `items.json`), the four hand-written items (table, shelf, chair, lamp) got their own distance, and the potted plant, which drew nothing, uses the vanilla `PlantRoom_03` mesh. `shots previews` lists no CLIPPED or TINY/EMPTY furniture item. Merged, in-dev.

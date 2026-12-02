@@ -52,6 +52,11 @@ class LF_SignStyledFace
 		}
 
 		m_wTexture = RTTextureWidget.Cast(m_wRoot.FindAnyWidget("RTTexture0"));
+		// A carrier quad samples its whole render target (UV 0..1), so the target takes the size row's shape: the
+		// layout authors a 1920 x 1080 one, and a portrait quad on it showed only the strip the style paints (#3547).
+		if (m_wTexture && m_bOwnCarrier && size.m_vTarget[0] > 0 && size.m_vTarget[1] > 0)
+			FrameSlot.SetSize(m_wTexture, size.m_vTarget[0], size.m_vTarget[1]);
+
 		TextWidget title = TextWidget.Cast(m_wRoot.FindAnyWidget("Title"));
 		ImageWidget ground = ImageWidget.Cast(m_wRoot.FindAnyWidget("Ground"));
 		Widget rows = m_wRoot.FindAnyWidget("Rows");
@@ -67,12 +72,13 @@ class LF_SignStyledFace
 		ResolveRows(sign, labels, values);
 		LF_SignFacePlan plan = LF_SignFacePlan.Compose(size.m_vShown, style, LF_SignCatalog.ResolveTitle(sign.m_sTitle), labels, values);
 		if (plan.m_iDropped > 0)
-			LF_Debug.Warn("Signs", string.Format("sign %1: %2 rows over the %3 a face holds are left off", sign.m_sId, plan.m_iDropped, LF_SignFacePlan.MAX_ROWS));
+			LF_Debug.Warn("Signs", string.Format("sign %1: %2 rows over the %3 a face holds are left off", sign.m_sId, plan.m_iDropped, LF_SignFacePlan.MaxRowsOf(style)));
 
 		vector groundColor;
 		vector inkColor;
 		FaceColors(style, painted, paint, text, groundColor, inkColor);
 		PaintGround(ground, style, size, groundColor);
+		PaintFinish(style, size);
 		Color ink = new Color(inkColor[0], inkColor[1], inkColor[2], style.m_fInkAlpha);
 		PlaceText(title, plan.m_sTitle, plan.m_vTitlePos, plan.m_vTitleSize, plan.m_iTitleFont, plan.m_fTitleTilt, ink);
 
@@ -172,6 +178,42 @@ class LF_SignStyledFace
 		ground.SetColor(Color.FromVector(color));
 		if (!style.m_sGroundTexture.IsEmpty() && !ground.LoadImageTexture(0, style.m_sGroundTexture, true))
 			LF_Debug.Warn("Signs", "style " + style.m_sId + ": ground texture does not load, the ground is plain: " + style.m_sGroundTexture);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The style's finish (worn edges, tape): the layout's Finish image over the shown area. A style with
+	//! no finish hides the widget; a layout without one, or an imageset that does not load, logs and
+	//! prints the face without wear.
+	protected void PaintFinish(LF_SignStyleDef style, LF_SignSizeDef size)
+	{
+		ImageWidget finish = ImageWidget.Cast(m_wRoot.FindAnyWidget("Finish"));
+		if (style.m_sFinishImage.IsEmpty())
+		{
+			if (finish)
+				finish.SetVisible(false);
+
+			return;
+		}
+
+		if (!finish)
+		{
+			LF_Debug.Warn("Signs", "style " + style.m_sId + ": its layout has no Finish image widget, printed without wear");
+			return;
+		}
+
+		FrameSlot.SetAnchorMin(finish, 0, 0);
+		FrameSlot.SetAnchorMax(finish, 0, 0);
+		FrameSlot.SetPos(finish, 0, 0);
+		FrameSlot.SetSize(finish, size.m_vShown[0], size.m_vShown[1]);
+		string name = style.m_sFinishName;
+		if (name.IsEmpty())
+			name = "full";
+
+		if (!finish.LoadImageFromSet(0, style.m_sFinishImage, name))
+		{
+			LF_Debug.Warn("Signs", string.Format("style %1: finish image '%2' does not load from %3, printed without wear", style.m_sId, name, style.m_sFinishImage));
+			finish.SetVisible(false);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------

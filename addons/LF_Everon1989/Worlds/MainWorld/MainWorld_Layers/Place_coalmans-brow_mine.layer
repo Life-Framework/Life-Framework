@@ -1,0 +1,391 @@
+GenericEntity Fit_coalmans_brow_mine_Place {
+ components {
+  LF_PlaceComponent "{430164A776666736}" {
+   m_sKind "Workplace"
+   m_sId "coalmans-brow.mine"
+  }
+ }
+ coords 4330 35 10404
+}
+GenericEntity Fit_coalmans_brow_mine_Place_Processor {
+ components {
+  LF_PlaceComponent "{D52577FEDE3D2064}" {
+   m_sKind "Processor"
+   m_sId "coalmans-brow.mine"
+  }
+ }
+ coords 4330 35 10404
+}
+DecalEntity Fit_coalmans_brow_mine_mine_pad_a : "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et" {
+ coords 4340 0 10408.6
+ angleX -90
+ scale 8
+}
+DecalEntity Fit_coalmans_brow_mine_mine_pad_b : "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et" {
+ coords 4339 0 10399
+ angleX -90
+ angleY 90
+ scale 8
+}
+DecalEntity Fit_coalmans_brow_mine_mine_pad_c : "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et" {
+ coords 4334 0 10400.8
+ angleX -90
+ angleY -160
+ scale 8
+}
+DecalEntity Fit_coalmans_brow_mine_mine_pad_d : "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et" {
+ coords 4329.5 0 10406.5
+ angleX -90
+ angleY -60
+ scale 7
+}
+DecalEntity Fit_coalmans_brow_mine_mine_pad_e : "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et" {
+ coords 4336.5 0 10404.5
+ angleX -90
+ angleY 140
+ scale 6
+}
+DecalEntity Fit_coalmans_brow_mine_mine_pad_f : "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et" {
+ coords 4334 0 10409.4
+ angleX -90
+ angleY 20
+ scale 8
+}
+GenericEntity Fit_coalmans_brow_mine_mine_heap_l : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 4324 35.094 10410
+ angleY 180
+}
+GenericEntity Fit_coalmans_brow_mine_mine_heap_r : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords 4324 35.594 10398
+ angleY 180
+}
+GenericEntity Fit_coalmans_brow_mine_mine_picks : "{C1686BEC82BCE823}Prefabs/Props/Industrial/Mine/MiningPick_01/MiningPick_01_Pile.et" {
+ coords 4327.2 35.006 10401.4
+ angleY 90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_lantern : "{53B76331BB3E6024}Prefabs/Props/Industrial/Mine/MiningLantern_01/MiningLantern_01.et" {
+ coords 4326 35.069 10405.6
+ angleY 90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_ore_1 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ components {
+  LF_OreNodeComponent "{A8F5AC7296FF2BF9}" {
+   m_fBaseScale 1.6
+  }
+ }
+ coords 4327.6 35.136 10411.7
+ angleY 110
+}
+GenericEntity Fit_coalmans_brow_mine_mine_ore_2 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ components {
+  LF_OreNodeComponent "{A8F5AC7296FF2BF9}" {
+   m_fBaseScale 1.6
+  }
+ }
+ coords 4330.3 35.134 10412.6
+ angleY -130
+}
+GenericEntity Fit_coalmans_brow_mine_mine_ore_3 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ components {
+  LF_OreNodeComponent "{A8F5AC7296FF2BF9}" {
+   m_fBaseScale 1.6
+  }
+ }
+ coords 4333.3 34.988 10411.7
+ angleY 165
+}
+GenericEntity Fit_coalmans_brow_mine_mine_ore_4 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ components {
+  LF_OreNodeComponent "{A8F5AC7296FF2BF9}" {
+   m_fBaseScale 1.6
+  }
+ }
+ coords 4336 34.863 10412.6
+ angleY -20
+}
+GenericEntity Fit_coalmans_brow_mine_mine_ore_5 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ components {
+  LF_OreNodeComponent "{A8F5AC7296FF2BF9}" {
+   m_fBaseScale 1.6
+  }
+ }
+ coords 4338.7 34.561 10411.7
+ angleY 40
+}
+GenericEntity Fit_coalmans_brow_mine_mine_ore_6 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ components {
+  LF_OreNodeComponent "{A8F5AC7296FF2BF9}" {
+   m_fBaseScale 1.6
+  }
+ }
+ coords 4341.4 34.163 10412.6
+ angleY -70
+}
+GenericEntity Fit_coalmans_brow_mine_mine_furnace : "{CF27D083C01F1C36}Prefabs/Processor/LF_MineFurnace.et" {
+ coords 4340 33.094 10398
+ angleY -90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_flood : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4339 33.219 10396
+ angleY -70
+}
+GenericEntity Fit_coalmans_brow_mine_mine_desk : "{F2DA01057E99744B}Prefabs/Jobs/LF_Workplace.et" {
+ components {
+  LF_WorkplaceComponent "{BB227AA77D72A6F6}" {
+   m_sJob "MINER"
+   m_sPlaceId "coalmans_brow_mine"
+  }
+ }
+ coords 4340 34.313 10410
+ angleY -90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_supply_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 4340 34.119 10407.4
+ angleY -90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_supply_till : "{E3FCCFB7C6EA8356}Prefabs/Props/Commercial/LF_MinersSupplyTill_Mine.et" {
+ coords 4340 35.158 10407.4
+ angleY -90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "coalmans-brow-mine"
+   m_vRimColor 0.12 0.1 0.08
+   m_vPaintColor 0.9 0.86 0.74
+   m_vTextColor 0.12 0.1 0.08
+  }
+ }
+ coords 4343 33.797 10413
+ angleY -90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_board : "{B747EFA4D94F3C2F}Prefabs/Props/LF_ShiftBoardPost.et" {
+ components {
+  LF_SignComponent "{C8DC6C24E38F2C19}" {
+   m_vRimColor 0.12 0.1 0.08
+   m_vPaintColor 0.9 0.86 0.74
+   m_vTextColor 0.12 0.1 0.08
+  }
+ }
+ coords 4326.8 35.025 10403
+ angleY -120
+}
+GenericEntity Fit_coalmans_brow_mine_mine_hut : "{B9F18808252E22C3}Prefabs/Structures/Industrial/Houses/PortableCabin_E_01/PortableCabin_E_01_yellow.et" {
+ coords 4332 0 10398.8
+}
+GenericEntity Fit_coalmans_brow_mine_mine_rack : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
+ coords 4334.4 33.991 10399.8
+ angleY 90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_bench : "{090B9013CF776866}Prefabs/Props/Furniture/TableLong_01/TableLong_01_base.et" {
+ coords 4336.6 33.734 10399.8
+ angleY 90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_bench_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4336.63 34.634 10400.1
+ angleY 180
+}
+GenericEntity Fit_coalmans_brow_mine_mine_bench_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 4336.6 34.634 10399.4
+ angleY 90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_bench_vice : "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et" {
+ coords 4336.6 34.734 10398.75
+ angleY 90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_barrel_1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4329.3 34.752 10397.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_barrel_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4329.3 34.788 10396.4
+ angleY 40
+}
+GenericEntity Fit_coalmans_brow_mine_mine_barrel_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4329.3 35.842 10397.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_barrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords 4337.6 33.759 10402.6
+ angleY 25
+}
+GenericEntity Fit_coalmans_brow_mine_mine_cart_1 : "{5F178E159D8DA763}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_cargo.et" {
+ coords 4329.2 34.594 10406.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_cart_2 : "{852265665B92CD53}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_wheelbase_cargo_rusty.et" {
+ coords 4329.2 34.95 10408.2
+}
+GenericEntity Fit_coalmans_brow_mine_mine_timber_l : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
+ coords 4332 34.588 10404.4
+ angleY 90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_logs : "{4D1517866E9C2362}Prefabs/Props/Forest/WoodPile/WoodPile_02_A.et" {
+ coords 4329.1 34.73 10399.7
+ angleY 90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_fence_s1 : "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et" {
+ coords 4326 0 10394.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_fence_s2 : "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et" {
+ coords 4330 0 10394.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_fence_s3 : "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et" {
+ coords 4338 0 10394.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_fence_s4 : "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et" {
+ coords 4342 0 10394.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_anchor_counter {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "counter"
+  }
+ }
+ coords 4341.1 33.794 10407.4
+ angleY -90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_anchor_door {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4341.6 33.403 10405.4
+ angleY -90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_ore_field {
+ components {
+  LF_PlaceComponent "{5E0B7A3D91C4F268}" {
+   m_sKind "Workplace"
+   m_sId "coalmans-brow.mine-ore"
+  }
+ }
+ coords 4334.5 34.944 10412.2
+}
+GenericEntity Fit_coalmans_brow_mine_mine_bus_stop : "{D3B1C7A4E2F05986}Prefabs/Travel/LF_BusStop.et" {
+ components {
+  LF_BusStopComponent "{9900D66B63362F47}" {
+   m_sStopId "bus.coalmans-brow.mine"
+   m_sLabel "#LF-BusStop_Everon_Mine"
+  }
+ }
+ coords 4320 36.438 10394
+ angleY -90
+}
+GenericEntity Fit_coalmans_brow_mine_mine_rock_1 : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ coords 4327.8 0 10416.9
+ angleY 20
+}
+GenericEntity Fit_coalmans_brow_mine_mine_rock_2 : "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et" {
+ coords 4331.2 0 10417.3
+ angleY 150
+}
+GenericEntity Fit_coalmans_brow_mine_mine_rock_3 : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ coords 4334.4 0 10416.8
+ angleY 80
+}
+GenericEntity Fit_coalmans_brow_mine_mine_rock_4 : "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et" {
+ coords 4337.6 0 10417.2
+ angleY -160
+}
+GenericEntity Fit_coalmans_brow_mine_mine_rock_5 : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ coords 4340.6 0 10416.9
+ angleY -50
+}
+GenericEntity Fit_coalmans_brow_mine_mine_rock_6 : "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et" {
+ coords 4329.2 0 10419.7
+ angleY 40
+}
+GenericEntity Fit_coalmans_brow_mine_mine_rock_7 : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ coords 4332.9 0 10420
+ angleY -100
+}
+GenericEntity Fit_coalmans_brow_mine_mine_rock_8 : "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et" {
+ coords 4336.4 0 10419.6
+ angleY 120
+}
+GenericEntity Fit_coalmans_brow_mine_mine_rock_9 : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ coords 4339.8 0 10419.9
+ angleY 10
+}
+GenericEntity Fit_coalmans_brow_mine_whistle_morning : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
+ components {
+  LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
+   m_sSoundProject "{8B272C3A6A0053BF}Sounds/Work/Work_ShiftWhistle.acp"
+   m_fRadius 105
+   m_fHourFrom 6
+   m_fHourTo 6.02
+   m_sGroup "coalmans_brow_whistle"
+   m_iPriority 3
+  }
+ }
+ coords 4339.5 36.4 10402
+}
+GenericEntity Fit_coalmans_brow_mine_whistle_evening : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
+ components {
+  LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
+   m_sSoundProject "{8B272C3A6A0053BF}Sounds/Work/Work_ShiftWhistle.acp"
+   m_fRadius 105
+   m_fHourFrom 18
+   m_fHourTo 18.02
+   m_sGroup "coalmans_brow_whistle"
+   m_iPriority 3
+  }
+ }
+ coords 4339.5 36.4 10400.8
+}
+GenericEntity Fit_coalmans_brow_mine_bed_shift : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
+ components {
+  LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
+   m_sSoundProject "{10122AD07F4FE502}Sounds/Work/Work_MineBed.acp"
+   m_fRadius 36
+   m_fHourFrom 6
+   m_fHourTo 18
+   m_sGroup "coalmans_brow_bed"
+   m_iPriority 1
+  }
+ }
+ coords 4334.5 35.6 10408
+}
+GenericEntity Fit_coalmans_brow_mine_siren : "{7CEDFBCC105CECFF}Prefabs/Atmosphere/LF_SirenShift.et" {
+ coords 4339.5 36.4 10403
+}
+GenericEntity Fit_coalmans_brow_mine_mine_glow_lantern : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4326 35.3 10405.6
+}
+GenericEntity Fit_coalmans_brow_mine_mine_glow_flood : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4339 33.5 10396
+}
+GenericEntity Fit_coalmans_brow_mine_mine_glow_bench : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4336.63 34.88 10400.1
+}
+GenericEntity Fit_coalmans_brow_mine_mine_glow_barrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4329.3 36.09 10397.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_stool_ore : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4334.4 34.873 10410.4
+ angleY 30
+}
+GameEntity Fit_coalmans_brow_mine_mine_lamp_ore : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4334.4 35.373 10410.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_glow_ore : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4334.4 35.623 10410.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_stool_sign : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4343 33.95 10410.6
+ angleY -60
+}
+GameEntity Fit_coalmans_brow_mine_mine_lamp_sign : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4343 34.45 10410.6
+}
+GenericEntity Fit_coalmans_brow_mine_mine_glow_sign : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4343 34.7 10410.6
+}
+GenericEntity Fit_coalmans_brow_mine_mine_stool_shop : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4338.6 34.195 10407.4
+}
+GameEntity Fit_coalmans_brow_mine_mine_lamp_shop : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4338.6 34.695 10407.4
+}
+GenericEntity Fit_coalmans_brow_mine_mine_glow_shop : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4338.6 34.945 10407.4
+}

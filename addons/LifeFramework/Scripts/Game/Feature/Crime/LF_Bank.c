@@ -119,6 +119,13 @@ class LF_Bank
 	static const string TOOL_KEYCARD = "keycard";
 
 	protected static ref map<string, ref LF_BankVaultState> s_mVaults;
+	//! How far from the vault a placed money bag may lie and still be filled: the vault room (#5505).
+	//! The island bag lies about 3 m from the vault room door, the annex bag 5 m from its vault.
+	static const float VAULT_ROOM_M = 6.0;
+	//! How far a bag may have been nudged from where it was placed and still be filled.
+	static const float BAG_HOME_M = 2.5;
+	//! Vault id -> where its placed bag lay when a haul first found it in the room; a fresh bag goes there.
+	protected static ref map<string, vector> s_mBagHome;
 
 	//------------------------------------------------------------------------------------------------
 	//------------------------------------------------------------------------------------------------
@@ -127,6 +134,7 @@ class LF_Bank
 	static void ResetStatics()
 	{
 		s_mVaults = null;
+		s_mBagHome = null;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -232,6 +240,10 @@ class LF_Bank
 		vault.m_fCooldownSeconds = cooldownSeconds;
 		vault.m_iMinPolice = minPolice;
 		LF_Breach.Configure(vaultId, fuseSeconds, "");
+		// The bag may register after the vault in the same frame: note its home on the next one.
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().CallLater(LF_Bank.RememberBagHome, 0, false, vaultId);
+
 		LF_Debug.Log("Bank", string.Format("configured %1 bags=%2 cash=%3 cooldown=%4 police=%5", vaultId, bagCount, cashPerBag, cooldownSeconds, minPolice));
 	}
 
@@ -718,6 +730,27 @@ class LF_Bank
 		if (!refusal.IsEmpty())
 		{
 			LF_Utils.NotifyEntity(robber, refusal, "#EL-Bank_Rob", 4.0);
+			return false;
+		}
+
+		// The reserve depot's vault (RV-5): breach phase only, and only behind the open outer door. Asked
+		// here so a drill never starts out of phase; FinishDrill's Arm asks it again.
+		string reserveRefusal = LF_ReserveVault.ArmRefusal(vaultId);
+		if (!reserveRefusal.IsEmpty())
+		{
+			LF_Utils.NotifyEntity(robber, reserveRefusal, "#EL-Bank_Rob", 4.0);
+			return false;
+		}
+
+		// A heist job's vault with a crew minimum (#5504), started with no run underway: the crew is
+		// counted here, once. Not in GateRefusal: FinishDrill re-reads those, and a crew member stepping
+		// away mid-drill must not cancel the job.
+		string crewWhy;
+		string crewRefusal = LF_HeistRun.VaultCrewRefusal(vaultId, robber, crewWhy);
+		if (!crewRefusal.IsEmpty())
+		{
+			LF_Debug.Info("Bank", string.Format("rob of %1 refused for %2: %3", vaultId, playerUid, crewWhy));
+			LF_Utils.NotifyEntity(robber, crewRefusal, "#EL-Bank_Rob", 4.0);
 			return false;
 		}
 
@@ -1266,16 +1299,132 @@ class LF_Bank
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Fills the vault's placed money bag (LF_Places kind BAG_PLACE_KIND under the vault id). A vault
-	//! with no bag placed has none to fill and that is fine: the haul spills as loose bags.
+	//! Fills the vault's placed money bag (LF_Places kind BAG_PLACE_KIND under the vault id), but only
+	//! while it lies in the vault room: within VAULT_ROOM_M of the vault (#5505). A bag carried out is
+	//! left as it is and a fresh bag is put where the placed one first lay, so a crew cannot keep the
+	//! empty bag and have the next haul land in it anywhere. A vault whose bag is gone (a world reset
+	//! deletes a fresh bag) gets a fresh one too. A vault that never had a bag placed has none to fill
+	//! and that is fine: the haul spills as loose bags.
 	static void FillVaultBag(string vaultId, int cash)
 	{
 		IEntity bag = LF_Places.Find(BAG_PLACE_KIND, vaultId);
-		if (!bag)
+		if (!s_mBagHome)
+			s_mBagHome = new map<string, vector>();
+
+		if (!bag && !s_mBagHome.Contains(vaultId))
 			return;
 
-		if (!WriteWorldBagCash(bag, cash))
-			LF_Debug.Error("Bank", string.Format("money bag fill failed for %1", vaultId));
+		IEntity vault = LF_Places.Find(PLACE_KIND, vaultId);
+		if (!vault)
+		{
+			LF_Debug.Error("Bank", string.Format("money bag fill refused: vault %1 is not placed, so its room is unknown", vaultId));
+			return;
+		}
+
+		if (bag)
+		{
+			float distance = vector.Distance(WorldPos(bag), WorldPos(vault));
+			bool inRoom = distance <= VAULT_ROOM_M;
+			vector known;
+			// Once the bag's home is known it must also lie near it: the 6 m sphere reaches the lobby
+			// and past the outer wall, a car parked there must not take the haul.
+			if (inRoom && s_mBagHome.Find(vaultId, known))
+				inRoom = vector.Distance(WorldPos(bag), known) <= BAG_HOME_M;
+
+			if (inRoom)
+			{
+				if (!s_mBagHome.Contains(vaultId))
+					s_mBagHome.Set(vaultId, WorldPos(bag));
+
+				if (!WriteWorldBagCash(bag, cash))
+					LF_Debug.Error("Bank", string.Format("money bag fill failed for %1", vaultId));
+
+				return;
+			}
+
+			LF_Debug.Warn("Bank", string.Format("money bag of %1 is %2 m from the vault, out of its room: not filled, a fresh bag goes in the vault", vaultId, distance));
+			LF_Places.Unregister(BAG_PLACE_KIND, vaultId);
+		}
+
+		vector home;
+		if (!s_mBagHome.Find(vaultId, home))
+		{
+			// The placed bag was carried out before any haul: it never lay where the vault fills it.
+			home = LF_BankLoot.Spot(vault, WorldPos(vault), 0, LF_BankLoot.BAG_FIRST_RIGHT, 0);
+			s_mBagHome.Set(vaultId, home);
+		}
+
+		IEntity fresh = SpawnVaultBag(vaultId, vault, home);
+		if (!fresh)
+		{
+			LF_Debug.Error("Bank", string.Format("money bag fill failed for %1: no bag in the vault and a fresh one did not spawn", vaultId));
+			return;
+		}
+
+		if (!WriteWorldBagCash(fresh, cash))
+		{
+			LF_Places.Unregister(BAG_PLACE_KIND, vaultId);
+			SCR_EntityHelper.DeleteEntityAndChildren(fresh);
+			LF_Debug.Error("Bank", string.Format("money bag fill failed for %1: the fresh bag would not fill", vaultId));
+			return;
+		}
+
+		LF_Debug.Info("Bank", string.Format("fresh money bag of %1 placed in the vault with %2", vaultId, cash));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Notes where the vault's placed bag lies when the world starts (queued by Configure), so a bag
+	//! carried off or deleted before the first haul still has a home a fresh bag goes to (#5505).
+	static void RememberBagHome(string vaultId)
+	{
+		if (!s_mBagHome)
+			s_mBagHome = new map<string, vector>();
+
+		if (s_mBagHome.Contains(vaultId))
+			return;
+
+		IEntity bag = LF_Places.Find(BAG_PLACE_KIND, vaultId);
+		IEntity vault = LF_Places.Find(PLACE_KIND, vaultId);
+		if (!bag || !vault)
+			return;
+
+		if (vector.Distance(WorldPos(bag), WorldPos(vault)) > VAULT_ROOM_M)
+		{
+			LF_Debug.Error("Bank", string.Format("money bag of %1 is placed out of the vault room (over %2 m)", vaultId, VAULT_ROOM_M));
+			return;
+		}
+
+		s_mBagHome.Set(vaultId, WorldPos(bag));
+		LF_Debug.Log("Bank", string.Format("money bag home of %1 noted", vaultId));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static IEntity SpawnVaultBag(string vaultId, IEntity vault, vector home)
+	{
+		vector at = home;
+		if (GetGame() && GetGame().GetWorld())
+			at = LF_Dispatch.RestingSpot(home + "0 0.3 0");
+
+		IEntity bag = LF_Utils.SpawnEntityPrefab(BagPrefab(), at, Vector(vault.GetYawPitchRoll()[0], 0, 0));
+		if (!bag)
+			return null;
+
+		if (!LF_Places.Register(BAG_PLACE_KIND, vaultId, bag))
+		{
+			SCR_EntityHelper.DeleteEntityAndChildren(bag);
+			return null;
+		}
+
+		return bag;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! World position, also for a bag carried as a child of a character or a kit.
+	protected static vector WorldPos(IEntity entity)
+	{
+		vector transform[4];
+		entity.GetWorldTransform(transform);
+		return transform[3];
 	}
 
 	//------------------------------------------------------------------------------------------------

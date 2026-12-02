@@ -9,12 +9,16 @@ class LF_DialogueCamera
 {
 	static const ResourceName CAMERA_PREFAB = "{D6DE32D1C0FCC1C7}Prefabs/Editor/Camera/ManualCameraBase.et";
 	static const float EASE_SECONDS = 0.8; // lf-fixed: camera feel, the same for every NPC
-	//! The one framing of the whole conversation: the camera stands this far behind, aside of and above
-	//! the player's head, looks at the NPC's head, and uses this field of view.
+	//! The one framing of the whole conversation: the camera stands to the side of the two heads, looks
+	//! at the middle between them, and uses this field of view.
 	static const float FOV = 42;
-	static const float SHOT_BEHIND = 0.75;
-	static const float SHOT_ASIDE = 0.5;
-	static const float SHOT_UP = 0.22;
+	//! The two-shot stands (head separation + margin) / span metres to the side, within min..max, so a
+	//! 42 degree lens holds both heads and a little room round them.
+	static const float TWO_SHOT_MARGIN = 0.8; // lf-fixed: camera feel, the same for every NPC
+	static const float TWO_SHOT_SPAN = 1.25; // lf-fixed: camera feel, the same for every NPC
+	static const float TWO_SHOT_MIN = 1.3; // lf-fixed: camera feel, the same for every NPC
+	static const float TWO_SHOT_MAX = 2.6; // lf-fixed: camera feel, the same for every NPC
+	static const float SHOT_UP = 0.1;
 	//! The camera keeps this far off anything between it and its subject.
 	static const float COLLISION_MARGIN = 0.85;
 
@@ -22,7 +26,15 @@ class LF_DialogueCamera
 	//! covers the head, hair and the neck, so no mesh is cut by the near plane.
 	static const float HEAD_KEEP_OUT = 0.85;
 
+	//! The side spots tried, best first: how far along the line from the NPC to the player the camera stands
+	//! (0.5 is the middle) and which side of the line. The middle is the shot; a spot nearer the NPC is for a
+	//! counter with a glass partition at the middle, where the middle spot sits inside the glass and sees a door
+	//! frame instead of the clerk (re-review A8).
+	static const int SPOT_COUNT = 6;
+
 	protected static bool s_bProofCloseUp;
+	protected static int s_iSpot = -1;
+	protected static bool s_bSpotClear;
 	protected static float s_fKeepFrom;
 	protected static EntityID s_CameraId = EntityID.INVALID;
 	protected static EntityID s_PreviousId = EntityID.INVALID;
@@ -45,6 +57,8 @@ class LF_DialogueCamera
 		s_NpcId = EntityID.INVALID;
 		s_bClosing = false;
 		s_bProofCloseUp = false;
+		s_iSpot = -1;
+		s_bSpotClear = false;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -62,20 +76,68 @@ class LF_DialogueCamera
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Pure: where the camera stands and looks, from the two heads: behind and beside the player's
-	//! head, looking past it at the NPC. The only shot of the conversation.
+	//! Pure: where the camera stands and looks, from the two heads: to the player's right of the line
+	//! between them, at its middle, so both faces are in profile and in frame (the old shot over the
+	//! player's shoulder showed the back of the player's cap). The only shot of the conversation.
 	static void Frame(vector npcHead, vector playerHead, out vector position, out vector lookAt, out float fov)
 	{
+		FrameAt(npcHead, playerHead, 0.5, 1, position, lookAt, fov);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: how far along the line from the NPC (0) to the player (1) side spot `index` stands.
+	static float SpotAlong(int index)
+	{
+		if (index >= 4)
+			return 0.15;
+
+		if (index >= 2)
+			return 0.3;
+
+		return 0.5;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: which side of the line (1 the player's right, -1 the left) side spot `index` stands.
+	static float SpotSide(int index)
+	{
+		if (index % 2 == 1)
+			return -1;
+
+		return 1;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: Frame for a spot: `along` the line from the NPC to the player, `side` 1 or -1. The camera
+	//! always looks at the middle between the two heads.
+	static void FrameAt(vector npcHead, vector playerHead, float along, float side, out vector position, out vector lookAt, out float fov)
+	{
 		vector toPlayer = playerHead - npcHead;
+		float separation = toPlayer.Length();
 		toPlayer[1] = 0;
 		if (toPlayer.LengthSq() < 0.01)
 			toPlayer = "0 0 1";
 
 		toPlayer.Normalize();
 		vector right = Vector(toPlayer[2], 0, -toPlayer[0]);
-		position = playerHead + toPlayer * SHOT_BEHIND + right * SHOT_ASIDE + Vector(0, SHOT_UP, 0);
-		lookAt = npcHead;
+		vector middle = (npcHead + playerHead) * 0.5;
+		float distance = Math.Clamp((separation + TWO_SHOT_MARGIN) / TWO_SHOT_SPAN, TWO_SHOT_MIN, TWO_SHOT_MAX);
+		vector spot = npcHead + (playerHead - npcHead) * along;
+		position = spot + right * (distance * side) + Vector(0, SHOT_UP, 0);
+		lookAt = middle;
 		fov = FOV;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: the yaw in degrees (Enfusion: 0 looks along +Z) that turns a body at `from` to look at `to`.
+	static float FaceYaw(vector from, vector to)
+	{
+		vector direction = to - from;
+		direction[1] = 0;
+		if (direction.LengthSq() < 0.0001)
+			return 0;
+
+		return Math.Atan2(direction[0], direction[2]) * Math.RAD2DEG;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -134,6 +196,64 @@ class LF_DialogueCamera
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! True when nothing but `exclude` stands between the two points.
+	protected static bool SightClear(vector from, vector to, IEntity exclude)
+	{
+		BaseWorld world = GetGame().GetWorld();
+		if (!world)
+			return true;
+
+		TraceParam trace = new TraceParam();
+		trace.Start = from;
+		trace.End = to;
+		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+		trace.Exclude = exclude;
+		trace.LayerMask = EPhysicsLayerPresets.Projectile;
+		return world.TraceMove(trace, null) >= 1;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Picks the side spot once per conversation: the first with a clear line to the NPC's head and to the
+	//! player's, else the first with a clear line to the NPC's head (the player is then seen through glass),
+	//! else none (the old shot, pulled in by collision).
+	protected static void ChooseSpot(IEntity npc, IEntity player, vector npcHead, vector playerHead)
+	{
+		s_iSpot = 0;
+		s_bSpotClear = false;
+		int npcOnly = -1;
+		for (int i = 0; i < SPOT_COUNT; i++)
+		{
+			vector position;
+			vector lookAt;
+			float fov;
+			FrameAt(npcHead, playerHead, SpotAlong(i), SpotSide(i), position, lookAt, fov);
+			if (!SightClear(npcHead, position, npc))
+				continue;
+
+			if (npcOnly < 0)
+				npcOnly = i;
+
+			if (SightClear(playerHead, position, player))
+			{
+				s_iSpot = i;
+				s_bSpotClear = true;
+				LF_Debug.Info(LF_Dialogue.FEATURE, string.Format("camera spot %1: both heads in clear sight", i));
+				return;
+			}
+		}
+
+		if (npcOnly >= 0)
+		{
+			s_iSpot = npcOnly;
+			s_bSpotClear = true;
+			LF_Debug.Info(LF_Dialogue.FEATURE, string.Format("camera spot %1: the NPC in clear sight, the player behind glass or a wall", npcOnly));
+			return;
+		}
+
+		LF_Debug.Warn(LF_Dialogue.FEATURE, "camera spot: no side spot sees the NPC, using the middle shot pulled in by collision");
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The shot, with collision.
 	protected static bool Target(out vector position, out vector lookAt, out float fov)
 	{
@@ -148,7 +268,10 @@ class LF_DialogueCamera
 
 		vector npcHead = LF_DialogueVoice.HeadOf(npc);
 		vector playerHead = LF_DialogueVoice.HeadOf(player);
-		Frame(npcHead, playerHead, position, lookAt, fov);
+		if (s_iSpot < 0)
+			ChooseSpot(npc, player, npcHead, playerHead);
+
+		FrameAt(npcHead, playerHead, SpotAlong(s_iSpot), SpotSide(s_iSpot), position, lookAt, fov);
 		if (s_bProofCloseUp)
 		{
 			// Harness only (`dialogue closeup 1`): a face close-up so a proof can film the mouth. The
@@ -165,7 +288,9 @@ class LF_DialogueCamera
 			return true;
 		}
 
-		position = Unblocked(playerHead, position, player);
+		if (!s_bSpotClear)
+			position = Unblocked(lookAt, position, player);
+
 		return true;
 	}
 
@@ -207,6 +332,8 @@ class LF_DialogueCamera
 			manual.SetInputEnabled(false);
 
 		s_NpcId = npc.GetID();
+		s_iSpot = -1;
+		s_bSpotClear = false;
 		s_PreviousId = previous.GetID();
 		s_CameraId = camera.GetID();
 		s_bClosing = false;

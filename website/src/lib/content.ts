@@ -151,7 +151,11 @@ export const siteData = site as SiteData;
 export const support = supportJson as SupportData;
 // True once a way to give is live; the footer link and the page's methods follow it.
 export const supportOpen = support.enabled && (support.card !== null || support.crypto.length > 0);
-export const githubData = github as GithubData;
+// M6 to M8 are the later milestones that no work has started on. The plan for them was dropped in favor of making the
+// whole island playable and polished, so the roadmap does not show them. Their issues stay on GitHub.
+const PARKED_MILESTONES = new Set(["M6", "M7", "M8"]);
+const allGithub = github as GithubData;
+export const githubData: GithubData = { ...allGithub, milestones: allGithub.milestones.filter((m) => !PARKED_MILESTONES.has(m.id)) };
 export const docs = docsIndex as DocMeta[];
 
 export const milestone = (id: string) => githubData.milestones.find((m) => m.id === id) ?? null;
@@ -184,7 +188,7 @@ export const MILESTONE_PLAN: Record<string, { goal: string; plan: { label: strin
   M3: {
     goal: "The mod splits into the LifeFramework core and the LF_Everon1989 pack, and an owner configures it from one config.json. No new gameplay.",
     plan: { label: "M3 outline", to: "/docs/roadmap-m3-outline" },
-    status: "Published 0.1.2, Public on the Workshop",
+    status: "Published, public on the Workshop",
   },
   "M2.5": {
     goal: "Get new players and testers: weekly alpha playtests, a landing page, Discord onboarding and an outreach kit the maintainer posts from.",
@@ -200,18 +204,6 @@ export const MILESTONE_PLAN: Record<string, { goal: string; plan: { label: strin
     goal: "The first update after launch, for the weeks when every player is new: gear that fits 1989, evenings in the village, police tools, the arrival and the relocation story.",
     plan: { label: "M5 outline", to: "/docs/roadmap-m5-outline" },
     status: "In development",
-  },
-  M6: {
-    goal: "Making a living: prices that react to selling, job levels, route jobs, salvage and a real bank.",
-    plan: { label: "Roadmap", to: "/docs/roadmap" },
-  },
-  M7: {
-    goal: "Power and turf: declared gang wars, the convoy job, heists, dirty money, jail and detective work.",
-    plan: { label: "Roadmap", to: "/docs/roadmap" },
-  },
-  M8: {
-    goal: "Roots: homes and land, farming, garages and lockers, and neighbours who remember you.",
-    plan: { label: "Roadmap", to: "/docs/roadmap" },
   },
 };
 
@@ -232,16 +224,13 @@ export function milestoneStatus(m: Milestone): { label: string; tone: "green" | 
 export type Layer = "Core" | "Flagship";
 // The site page once the doc is on main, the file on GitHub until then.
 export const CORE_VS_PACK_URL = (docsIndex as { slug: string }[]).some((d) => d.slug === "core-vs-pack") ? "/docs/core-vs-pack" : blob("docs/architecture/core-vs-pack.md");
-const FLAGSHIP_MILESTONES = new Set(["M4", "M5", "M6", "M7", "M8"]);
+const FLAGSHIP_MILESTONES = new Set(["M4", "M5"]);
 export const MILESTONE_LAYER: Record<string, string> = {
   M1: "Core systems, placed in the test village",
   M2: "Core systems, with flagship content",
   M3: "Core",
   M4: "Flagship",
   M5: "Core systems, with flagship content",
-  M6: "Core systems, with flagship content",
-  M7: "Core systems, with flagship content",
-  M8: "Core systems, with flagship content",
 };
 // Issue states (docs/worktrees.md "Release gates"): `verified` is done and closes the issue;
 // `in-dev` and `needs-playtest` mean merged to main but not yet signed off by a human.

@@ -4,10 +4,11 @@
   "addon": "LF_Everon1989",
   "speaker_key": "#LF-Townsfolk_CafeOwner_Name",
   "voice": {
-    "id": "1hIScOW98xkqE5ttC10C",
-    "name": "Mariva Viva Muse - Warm and Energetic",
-    "public_owner_id": "157c9fb2dca64bb35f10d679f1285f7682eae13c6edbaa42d414a6dc49ec1477",
-    "why": "Odile Marchand is a woman in her fifties with a light French accent. Mariva is a warm, confident, soft-spoken middle-aged woman with a French accent: it welcomes the newcomer and still says hard things plainly. Settings tuned calm (stability 0.55) so 'energetic' stays out of it.",
+    "id": "I1T6PEfqPxl45yKRN4aS",
+    "sex": "male",
+    "name": "Marcel - Charming Native Accent",
+    "public_owner_id": "62f39f065c89fa538eaac4d03850a03a9d08432157c6e1e44cba858b9de3a697",
+    "why": "Odilon Marchand is a man in his fifties with a light French accent. The game has male bodies only (every Reforger head is male), so a woman's voice on his body was the maintainer's report of 2026-11-19 (\"a woman's voice comes from a man\"); he was Odile with the voice of Mariva. Marcel is a warm, nice, charming middle-aged man with a native French accent for narration and conversation: it welcomes the newcomer and still says hard things plainly. A different voice from the clerk (Julien), the mayor (Henri), the go-between (Cyril) and the harbour master (LaRauque). Settings tuned calm (stability 0.55) so the charm stays gentle.",
     "model": "eleven_multilingual_v2",
     "settings": {
       "stability": 0.55,
@@ -16,40 +17,138 @@
       "speed": 0.95
     }
   },
-  "budget_chars": 1300,
+  "budget_chars": 2600,
   "hear_range_m": 8,
   "start": "greet",
   "nodes": [
-    { "id": "greet_refuses", "line": "greet_refuses" },
-    { "id": "greet_wary", "line": "greet_wary", "options": [{ "text": "bye", "next": "bye" }] },
-    { "id": "greet_friendly", "line": "greet_friendly", "options_from": "greet" },
-    { "id": "greet_regular", "line": "greet_regular", "options_from": "greet" },
-    { "id": "greet", "line": "greet", "options": [
-      { "text": "ask_zone", "next": "zone" },
-      { "text": "ask_help", "next": "help" },
-      { "text": "bye", "next": "bye" } ] },
-    { "id": "zone", "line": "zone", "options": [
-      { "text": "ask_move", "next": "move" },
-      { "text": "ask_help", "next": "help" },
-      { "text": "bye", "next": "bye" } ] },
-    { "id": "move", "line": "move", "options": [
-      { "text": "ask_help", "next": "help" },
-      { "text": "bye", "next": "bye" } ] },
-    { "id": "help", "options": [
-      { "text": "ask_work", "next": "work" },
-      { "text": "ask_clerk", "next": "clerk" },
-      { "text": "ask_handbook", "next": "handbook" },
-      { "text": "bye", "next": "bye" } ] },
-    { "id": "work", "line": "work", "options_from": "help" },
-    { "id": "clerk", "line": "clerk", "options_from": "help" },
-    { "id": "handbook", "line": "handbook", "options_from": "help" },
-    { "id": "bye", "line": "bye" }
+    {
+      "id": "greet_refuses",
+      "line": "greet_refuses"
+    },
+    {
+      "id": "greet_wary",
+      "line": "greet_wary",
+      "options": [
+        {
+          "text": "bye",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "greet_friendly",
+      "line": "greet_friendly",
+      "options_from": "greet"
+    },
+    {
+      "id": "greet_regular",
+      "line": "greet_regular",
+      "options_from": "greet"
+    },
+    {
+      "id": "greet",
+      "line": "greet",
+      "options": [
+        {
+          "text": "ask_zone",
+          "next": "zone"
+        },
+        {
+          "text": "ask_help",
+          "next": "help"
+        },
+        {
+          "text": "bye",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "zone",
+      "line": "zone",
+      "options": [
+        {
+          "text": "ask_move",
+          "next": "move"
+        },
+        {
+          "text": "ask_help",
+          "next": "help"
+        },
+        {
+          "text": "bye",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "line": "move",
+      "options": [
+        {
+          "text": "ask_help",
+          "next": "help"
+        },
+        {
+          "text": "bye",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "options": [
+        {
+          "text": "ask_work",
+          "next": "work"
+        },
+        {
+          "text": "ask_clerk",
+          "next": "clerk"
+        },
+        {
+          "text": "ask_handbook",
+          "next": "handbook"
+        },
+        {
+          "text": "bye",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "line": "work",
+      "options_from": "help"
+    },
+    {
+      "id": "clerk",
+      "line": "clerk",
+      "options_from": "help"
+    },
+    {
+      "id": "handbook",
+      "line": "handbook",
+      "options_from": "help"
+    },
+    {
+      "id": "bye",
+      "line": "bye"
+    }
   ],
   "lines": {
-    "greet_refuses": { "text": "I have nothing to say to you. Please leave my cafe." },
-    "greet_wary": { "text": "Oh. It is you. What do you need?" },
-    "greet_friendly": { "text": "Welcome back! You always bring a smile in with you. What can I do for you?" },
-    "greet_regular": { "text": "There is my favourite customer! Sit, sit. Ask me anything." },
+    "greet_refuses": {
+      "text": "I have nothing to say to you. Please leave my cafe."
+    },
+    "greet_wary": {
+      "text": "Oh. It is you. What do you need?"
+    },
+    "greet_friendly": {
+      "text": "Welcome back! You always bring a smile in with you. What can I do for you?"
+    },
+    "greet_regular": {
+      "text": "There is my favorite customer! Sit, sit. Ask me anything."
+    },
     "greet": {
       "text": "Come in, come in. The coffee is hot. You are new here, I can tell. Nobody walks that slowly who has lived here long."
     },
@@ -57,7 +156,7 @@
       "text": "I came out of the zone. They told us three days. Pack what you can carry, they said, and you will be back by Friday. I took the kettle and my mother's cups. That was three years ago."
     },
     "move": {
-      "text": "When they brought us here, the town did not know what to say. So a neighbour brought bread, and nobody asked a single question. I still use the cups. Every day. Someone has to."
+      "text": "When they brought us here, the town did not know what to say. So a neighbor brought bread, and nobody asked a single question. I still use the cups. Every day. Someone has to."
     },
     "work": {
       "text": "If you need work, ask at the post office. They always need couriers. Walk fast, keep the parcels dry, and you will be paid by the end of the day."
@@ -70,6 +169,14 @@
     },
     "bye": {
       "text": "Come back when you are hungry. Or lonely. It is the same to me."
+    },
+    "rumour_reported": {
+      "for_key": "#LF-Rumour_Shipment_CafeOwner_Reported", "key_pin": "96537af1",
+      "text": "They say someone carried a crate off the quay straight to the gendarmes. The dockers have not touched a drink here all week. Whoever it was, keep your head down."
+    },
+    "rumour_sold": {
+      "for_key": "#LF-Rumour_Shipment_CafeOwner_Sold", "key_pin": "f4dca675",
+      "text": "They say a crate went missing off the quay and somebody in town is richer for it. Nobody asks who. The man at the corner table has stopped counting his change."
     }
   },
   "replies": {

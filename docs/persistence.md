@@ -307,6 +307,13 @@ a scratch repo; two legacy appends conflict there).
 `ReadSection`, run `--update`. The record-shapes check fails a locked section whose record
 changed without the raise. A save whose section is newer than the build is not read.
 
+**Size.** `perf/budget-128` (`tools\cli test --no-build --tier perf`) holds the save under 1000
+bytes per player with the shared logs empty and prints `section-bytes-<name>` for every section
+(the store minus the store written without it), so a budget miss names the section that grew. A
+section that keeps a server-wide log capped whatever the player count (the Courier's facts and
+back issues) is emptied for the per-player measure, like the ledger and incident log; its size is
+bounded by its cap, not by the player count. A section that grows per player counts in the per-player figure.
+
 **Loads.**
 
 | Save | This build |
@@ -397,6 +404,17 @@ tunes it per server.
   arrives false and nothing is written). The manager marks the session as
   ending, reports the engine's outcome through `OnAfterSave`, and logs an
   `LF_Debug.Error` if the session ends without a shutdown save.
+- **Same-second saves (#5211)**: the engine stamps a save point in whole seconds and
+  `-loadSessionSave` continues the newest by that stamp, so two saves of one playthrough in the
+  same second (a manual or autosave, then the SHUTDOWN save) tied and a reload sometimes took the
+  older one. On `SaveGameManager.OnSaveCreated` (every new save point, the engine's SHUTDOWN save
+  and admin saves too) the manager deletes the other saves of that playthrough with the same
+  stamp and a lower save point number (`LF_SaveSelection.FindTiedOlderSaves`), logging
+  `deleting save point N ... shares second`. That covers mid-session ties only: after the
+  SHUTDOWN save the engine runs no more async save callbacks before exit. So the closes we own
+  (`LF_HostStop` for `host stop`, `LF_RestartClose` for scheduled restarts) wait until the second
+  after the last save (`LF_SaveTie.StopMustWait`, log `stop waits one poll`). A close we do not
+  own (a panel kill, Ctrl+C) can still tie. The engine still picks the save. No save format change.
 - **Save cache**: `HasSaveGame()` / `IsSaveCacheSeeded()`, kept current by
   `OnAfterSave` (fires for engine-initiated saves too).
 - **Load / continue**: `LoadLatestSave()` (engine transition into the save),
@@ -427,7 +445,7 @@ server. A missing save under the flag is engine-handled and starts fresh; an
 EL payload that fails to read logs a `Persistence` warning and leaves that
 feature's live state untouched.
 
-`toolscli host start` passes the flag whenever the host profile has a save, and
+`tools\cli host start` passes the flag whenever the host profile has a save, and
 `host stop` closes the server through `$profile:lf-host-stop` so the engine
 writes the SHUTDOWN save (see `docs/playtest.md`).
 
@@ -532,6 +550,13 @@ before the save code, then the `store` line's slowest parts.
   cleared before rebuild.
 - `SelfSpawn` is the only mechanism that crosses a restart boundary for
   entities.
+- The vanilla `Common.conf` we inherit saves every `Character_Base`
+  character, `AIGroup` and `AIWaypoint`, and every plain vehicle and item.
+  Anything a system spawns again at each boot must leave the world save, or
+  a restart puts back a second copy (and a saved `AIGroup` VMEs on load:
+  our game mode has no faction manager). NPCs and AI:
+  `LF_WorldSaveHold.Hold`; session cars: `LF_VehicleWorldSave.Hold`; shelf
+  copies: `LF_StoreShelfSave.Hold` (walker-group-restart, 2026-11-27).
 - No console guards. `ESaveGameType` is a bitmask. `GetSaves()` is async.
 - GUID-matched `.conf` overrides replace list entries: never write partial
   lists.
@@ -589,7 +614,11 @@ before the save code, then the `store` line's slowest parts.
   fails it. `e2e/shutdown-save-loaded` opens a marker account only after the
   manual save finished, so pass 2 finds it (77 and its ledger line) only when
   it loaded the shutdown save and that save was written before the statics
-  reset.
+  reset. Pass 2 keeps the profile, so pass 1's log folder (with its SUMMARY)
+  is still in it: the harness skips every `logs_*` folder that existed before
+  its launch, and `e2e` fails pass 2 unless a folder of its own boot holds a
+  `session continued from a save point` line (#3569; before it, pass 2 could
+  report green in about 1 s from the previous boot's SUMMARY).
 - `persist/carried-roundtrip` (PERSISTENCE) and `persist/carried-death-no-dupe`
   (WORLD) drive the carried payload through the real serializer and the death rule.
 - `persist/save-aliases` (WORLD): the alias file read through the pack-source seam, chains, the
@@ -623,6 +652,8 @@ after it. That is a standing guarantee, not a one-off check of #323:
   `validate-addon-boundary.mjs`) or the e2e harness. Other diffs skip it with one line. The trigger
   is `tools/validation/pre-move-gate-selftest.mjs`, offline.
 - **Newer-than-ref assertions:** pass 2 compiles with `LF_E2E_PRE_MOVE`. An e2e assertion about state the ref build never wrote (a record, flag or owner file added after `PRE_MOVE_REF`) goes inside `#ifndef LF_E2E_PRE_MOVE`; without that the gate fails on the test, not on the save. Today: the rules quiz flag (`LF_Test_E2E_SaveState`), the switches reload boot (`LF_Test_PersistSwitchesRestart`) and the saved 03:00 clock (`LF_Test_DayCycleSave`, #1302).
+- **A skipped seed is not a pass (#3630):** a restart proof that seeds in pass 1 and verifies in pass 2 behind `LF_E2E.RequiresSeed` skips quietly when the seed never ran, and a skip is green. `RESTART_PROOFS` in `tools/test/e2e-shutdown.mjs` lists each such test (today `LF_Test_CargoBedPersist`, the #3266 truck bed) with the one line its verify prints when it reached the end; a leg that holds the test fails in pass 2 without that line (`missingRestartProofs`, `e2e-shutdown-selftest`). Not asked on `--legacy-save` or `--pre-move`, whose saves predate the data. A seed that must not stand in a plain suite run goes behind `#ifdef LF_E2E_HOST_STOP` (pass 1 defines it).
+- **A skipped seed is not a pass (#3630):** a restart proof that seeds in pass 1 and verifies in pass 2 behind `LF_E2E.RequiresSeed` skips quietly when the seed never ran, and a skip is green. `RESTART_PROOFS` in `tools/test/e2e-shutdown.mjs` lists each such test (today `LF_Test_CargoBedPersist`, the #3266 truck bed) with the one line its verify prints when it reached the end; a leg that holds the test fails in pass 2 without that line (`missingRestartProofs`, `e2e-shutdown-selftest`). Not asked on `--legacy-save` or `--pre-move`, whose saves predate the data. A seed that must not stand in a plain suite run goes behind `#ifdef LF_E2E_HOST_STOP` (pass 1 defines it).
 - **Newer-than-ref payloads (#2812):** an assertion about a payload the ref build's save cannot hold (added to `RegisterPersistencePayloads` after the ref, or a `--legacy-save`) asks `LF_E2E` first (`Scripts/Game/Tests/LF_E2E.c`): `if (LF_E2E.RequiresPayload("<payload>"))` runs the check and logs `[LFDebug:E2E] e2e check skipped ...` otherwise; `LF_E2E.SaveHas("<payload>")` picks between a positive and an "older save" assertion; `LF_E2E.RequiresSeed(what, seeded)` covers data with no payload of its own. That helper is the only place that turns a payload name into a save version, so a change to how payload versions are counted (per-payload sections, #2841) touches it alone. `validate-e2e-payload-guard` fails a hand-rolled `BootSaveVersion()` against `PayloadSinceVersion()` compare, a guard naming an unregistered payload and an `Owner.VerifyE2E(` call with no guard (`tools/validation/e2e-payload-guard-selftest.mjs`). The main guard backs it up: a pre-move red that reproduces while the plain `e2e` passes gets a fix card and a PR comment, never a revert.
 - **Not a save failure:** pass 2 logs `save load damaged: 34 payload(s) failed to read (save version 32 ...)` once, from `persist/save-build-stamp` loading a deliberately empty version 32 save. The real load is the `save loaded: version 32` line before `session continued from a save point`.
 - **Failure reading:** a load that resolves a prefab by path instead of GUID shows as a missing

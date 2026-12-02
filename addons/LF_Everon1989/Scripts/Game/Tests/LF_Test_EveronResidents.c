@@ -6,9 +6,13 @@
 //! merges, the core's two neutral examples are gone, Saint-Philippe has six to eight named residents, every
 //! resident's prefab loads, every home and work kind is a kind this pack's places register or its place
 //! templates name, every timetable parses and covers the whole 24 h, and the names are pack `#` keys.
+//! A site resident (a work-site foreman, #4237: home kind `Workplace`, a place id, no anchor) stands at the
+//! site's place origin, so it needs no anchor and does not count toward the Saint-Philippe cast of six to twenty (the shop cast of #4475 and #4560 grew it).
 [LF_TestInfo(LF_TestTier.WORLD, pack: true)]
 class LF_Test_EveronResidents : LF_Test
 {
+	//! The home kind of a site resident: a foreman who stands at one work site all day.
+	static const string SITE_KIND = "Workplace";
 	static const ResourceName OVERLAY = "{742981AD457A5EDC}Configs/Residents/LF_Residents_Everon1989.conf";
 
 	//! The place kinds of the 1989 pack: the ones its place layers register plus the ones its town and
@@ -18,7 +22,8 @@ class LF_Test_EveronResidents : LF_Test
 		array<string> kinds = {
 			"Spawn", "Clerk", "LicenceDesk", "Bank", "BankVault", "BankCounter", "TownBoard", "MapBoard",
 			"ClothingCounter", "GunCounter", "StoreCounter", "CafeTable", "HostelBed", "House", "FuelTill",
-			"ParcelDepot", "PubBar", "Hall", "Dock", "FishCounter", "Garage"
+			"ParcelDepot", "PubBar", "Hall", "Dock", "FishCounter", "Garage", "BarberChair", SITE_KIND,
+			"HarbourMaster", "Warehouse", "MarketTrader", "WholesaleCounter"
 		};
 		return kinds.Find(kind) != -1;
 	}
@@ -66,7 +71,14 @@ class LF_Test_EveronResidents : LF_Test
 
 		ctx.True(Find(config, "example_shopkeeper") == null, "the core example shopkeeper is removed");
 		ctx.True(Find(config, "example_neighbour") == null, "the core example neighbour is removed");
-		ctx.True(config.Count() >= 6 && config.Count() <= 8, string.Format("Saint-Philippe has six to eight residents (has %1)", config.Count()));
+		int townCast = 0;
+		foreach (LF_ResidentDef counted : config.m_aResidents)
+		{
+			if (counted && counted.m_sHomeKind != SITE_KIND && counted.m_sId.IndexOf("dock_") != 0)
+				townCast++;
+		}
+
+		ctx.True(townCast >= 6 && townCast <= 20, string.Format("Saint-Philippe has six to twenty town residents, site foremen apart (has %1)", townCast));
 
 		// The named cast the card asks for.
 		array<string> cast = { "cafe_owner", "old_man", "night_shift", "teller", "store_clerk", "neighbour_anselme", "neighbour_mireille" };
@@ -125,8 +137,10 @@ class LF_Test_EveronResidents : LF_Test
 
 			foreach (LF_ResidentEntryDef entry : def.m_aTimetable)
 			{
-				ctx.True(entry.m_sAnchor == "counter" || entry.m_sAnchor == "bench" || entry.m_sAnchor == "door", string.Format("%1 line %2 stands on a known anchor ('%3')", id, entry.m_sTime, entry.m_sAnchor));
-				ctx.True(entry.m_sActivity == "serve" || entry.m_sActivity == "sit" || entry.m_sActivity == "loiter" || entry.m_sActivity == "idle", string.Format("%1 line %2 does a known activity ('%3')", id, entry.m_sTime, entry.m_sActivity));
+				// An empty anchor is the place origin: a site foreman stands there all day, a shop keeper at home when every anchor of the house is taken (#4560).
+				bool siteStand = entry.m_sAnchor.IsEmpty();
+				ctx.True(siteStand || entry.m_sAnchor == "counter" || entry.m_sAnchor == "bench" || entry.m_sAnchor.IndexOf("door") == 0, string.Format("%1 line %2 stands on a known anchor ('%3')", id, entry.m_sTime, entry.m_sAnchor));
+				ctx.True(LF_ResidentWorkLoop.IsWork(entry.m_sActivity) || entry.m_sActivity == "serve" || entry.m_sActivity == "sit" || entry.m_sActivity == "loiter" || entry.m_sActivity == "idle", string.Format("%1 line %2 does a known activity ('%3')", id, entry.m_sTime, entry.m_sActivity));
 			}
 
 			// The name is a pack `#` key that resolves to words.

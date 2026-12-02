@@ -14,8 +14,6 @@ class LF_PoliceConfig
 	//! The owner config.json section this class reads (LF_ConfigService).
 	static const string SECTION = "police";
 
-	static const int CALL_REWARD_MIN = 0;	// lf-fixed: the schema limit, mirrors the attribute params
-	static const int CALL_REWARD_MAX = 100000;	// lf-fixed: the schema limit, mirrors the attribute params
 	static const float CALL_RADIUS_MIN = 1;	// lf-fixed: the schema limit, mirrors the attribute params
 	static const float CALL_RADIUS_MAX = 2000;	// lf-fixed: the schema limit, mirrors the attribute params
 	static const int RANK_MIN = 0;	// lf-fixed: the schema limit, mirrors the attribute params
@@ -166,6 +164,9 @@ class LF_PoliceConfig
 	[Attribute("1", UIWidgets.Auto, "An on-duty officer who kills a suspect with wanted above 0 is not charged with murder")]
 	bool m_bOfficerKillOfWantedExempt;
 
+	[Attribute("0", UIWidgets.Auto, "ALPHA ONLY: a police application filed at the station desk is approved at once, with no playtime gate, cooldown or trial, so testers can clock in without an administrator. Off on a live server")]
+	bool m_bAlphaInstantApproval;
+
 	[Attribute("120", UIWidgets.Auto, "Seconds before the same player or vehicle can be searched for chain goods again. A repeat inside it is not rolled again. 0 disables", params: "0 3600")]
 	int m_iSearchCooldownSeconds;
 
@@ -215,9 +216,6 @@ class LF_PoliceConfig
 
 	[Attribute("2", UIWidgets.Auto, "Spike strips one officer may have deployed at once. Each deployed strip checks for wheels 20 times a second", params: "1 20")]
 	int m_iSpikeStripMaxPerOfficer;
-
-	[Attribute("150", UIWidgets.Auto, "Cash an officer is paid, once, when their fine of a taken police call suspect at the call site completes the call", params: "0 100000")]
-	int m_iCallReward;
 
 	[Attribute("50", UIWidgets.Auto, "Metres from a police call site within which the fine by the officer holding the call completes it", params: "1 2000")]
 	float m_fCallRadius;
@@ -339,7 +337,7 @@ class LF_PoliceConfig
 	//! \param[in] reader A reader on the section.
 	void ApplyOwner(notnull LF_ConfigReader reader)
 	{
-		array<string> ownerKeys = {"arrestMinRank", "escortMinRank", "ranks", "alarmKinds", "catchInActRadius", "placeRadius", "boardReadDistance", "boardMaxPosters", "alarmSeconds", "loudAlarmSeconds", "alarmPrefab", "loudAlarmPrefab", "radioSoundProject", "radioSoundEvent", "dispatchLogLines", "ticketFirstDeadline", "ticketSecondDeadline", "ticketLateMultiplier", "officerKillOfWantedExempt", "searchCooldownSeconds", "ticketMaxOpen", "ticketKeepPaid", "arrestReach", "jailArrivalRadius", "applyDeskRange", "compliantSeconds", "spikeStripLifetimeSeconds", "applyMinPlaytimeHours", "applyRejectCooldownHours", "trialHours", "armoryCooldownMinutes", "dutyShiftMaxSeconds", "trialSweepSeconds", "ticketRateWindowSeconds", "ticketRateBurst", "spikeStripMaxPerOfficer", "callReward", "callRadius"};
+		array<string> ownerKeys = {"arrestMinRank", "escortMinRank", "ranks", "alarmKinds", "catchInActRadius", "placeRadius", "boardReadDistance", "boardMaxPosters", "alarmSeconds", "loudAlarmSeconds", "alarmPrefab", "loudAlarmPrefab", "radioSoundProject", "radioSoundEvent", "dispatchLogLines", "ticketFirstDeadline", "ticketSecondDeadline", "ticketLateMultiplier", "officerKillOfWantedExempt", "searchCooldownSeconds", "ticketMaxOpen", "ticketKeepPaid", "arrestReach", "jailArrivalRadius", "applyDeskRange", "compliantSeconds", "spikeStripLifetimeSeconds", "applyMinPlaytimeHours", "applyRejectCooldownHours", "trialHours", "armoryCooldownMinutes", "dutyShiftMaxSeconds", "trialSweepSeconds", "ticketRateWindowSeconds", "ticketRateBurst", "spikeStripMaxPerOfficer", "callRadius", "alphaInstantApproval"};
 		reader.WarnUnknownKeys(ownerKeys);
 		reader.ReadInt("arrestMinRank", m_iArrestMinRank, RANK_MIN, RANK_MAX);
 		reader.ReadInt("escortMinRank", m_iEscortMinRank, RANK_MIN, RANK_MAX);
@@ -358,6 +356,7 @@ class LF_PoliceConfig
 		reader.ReadInt("ticketSecondDeadline", m_iTicketSecondDeadline, DEADLINE_MIN, DEADLINE_MAX);
 		reader.ReadFloat("ticketLateMultiplier", m_fTicketLateMultiplier, LATE_MULTIPLIER_MIN, LATE_MULTIPLIER_MAX);
 		reader.ReadBool("officerKillOfWantedExempt", m_bOfficerKillOfWantedExempt);
+		reader.ReadBool("alphaInstantApproval", m_bAlphaInstantApproval);
 		reader.ReadInt("searchCooldownSeconds", m_iSearchCooldownSeconds, SEARCH_COOLDOWN_MIN, SEARCH_COOLDOWN_MAX);
 		reader.ReadInt("ticketMaxOpen", m_iTicketMaxOpen, TICKET_OPEN_MIN, TICKET_OPEN_MAX);
 		reader.ReadInt("ticketKeepPaid", m_iTicketKeepPaid, TICKET_PAID_MIN, TICKET_PAID_MAX);
@@ -375,7 +374,6 @@ class LF_PoliceConfig
 		reader.ReadInt("ticketRateWindowSeconds", m_iTicketRateWindowSeconds, TICKET_RATE_WINDOW_MIN, TICKET_RATE_WINDOW_MAX);
 		reader.ReadInt("ticketRateBurst", m_iTicketRateBurst, TICKET_RATE_BURST_MIN, TICKET_RATE_BURST_MAX);
 		reader.ReadInt("spikeStripMaxPerOfficer", m_iSpikeStripMaxPerOfficer, SPIKE_STRIP_MAX_MIN, SPIKE_STRIP_MAX_MAX);
-		reader.ReadInt("callReward", m_iCallReward, CALL_REWARD_MIN, CALL_REWARD_MAX);
 		reader.ReadFloat("callRadius", m_fCallRadius, CALL_RADIUS_MIN, CALL_RADIUS_MAX);
 
 		if (!m_aRanks)
@@ -472,7 +470,7 @@ class LF_PoliceConfig
 	//! section's own keys so the client applies them with ApplyOwner. Left out: the alarm prefabs
 	//! (the server spawns them) and each rank's kit (the armory draws on the server).
 	//! \param[in] ctx A save context with this section's object open.
-	void WriteStream(notnull SCR_JsonSaveContext ctx)
+	void WriteStream(notnull JsonSaveContext ctx)
 	{
 		ctx.WriteValue("arrestMinRank", m_iArrestMinRank);
 		ctx.WriteValue("escortMinRank", m_iEscortMinRank);
@@ -490,6 +488,7 @@ class LF_PoliceConfig
 		ctx.WriteValue("ticketSecondDeadline", m_iTicketSecondDeadline);
 		ctx.WriteValue("ticketLateMultiplier", m_fTicketLateMultiplier);
 		ctx.WriteValue("officerKillOfWantedExempt", m_bOfficerKillOfWantedExempt);
+		ctx.WriteValue("alphaInstantApproval", m_bAlphaInstantApproval);
 		ctx.WriteValue("searchCooldownSeconds", m_iSearchCooldownSeconds);
 		ctx.WriteValue("ticketMaxOpen", m_iTicketMaxOpen);
 		ctx.WriteValue("ticketKeepPaid", m_iTicketKeepPaid);
@@ -565,6 +564,17 @@ class LF_PoliceConfig
 			return DEFAULT_JAIL_ARRIVAL_RADIUS;
 
 		return config.m_fJailArrivalRadius;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! ALPHA ONLY (owner config police.alphaInstantApproval): the station desk approves an application on submit.
+	static bool AlphaInstantApproval()
+	{
+		LF_PoliceConfig config = Get();
+		if (!config)
+			return false;
+
+		return config.m_bAlphaInstantApproval;
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -336,6 +336,9 @@ class LF_AgentCommand
 		{
 			if (parts.Count() > 2)
 				cmd.PosX = parts[2].ToFloat();
+			// seen <radius> <item>: also count the loose copies of that prefab file name (the shelf read).
+			if (parts.Count() > 3)
+				cmd.Arg1 = parts[3];
 			return true;
 		}
 		if (cmd.Verb == "perf")
@@ -559,7 +562,7 @@ class LF_AgentCommand
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! type <PartName> <Text>: both tokens are letters, digits, or underscore.
+	//! type <PartName> <Text>: both tokens are letters, digits, or underscore (the text may also hold dashes).
 	protected static bool ParseType(array<string> parts, LF_AgentCommand cmd)
 	{
 		if (parts.Count() < 4)
@@ -570,7 +573,10 @@ class LF_AgentCommand
 
 		cmd.Arg1 = parts[2];
 		cmd.Arg2 = parts[3];
-		if (!IsClassToken(cmd.Arg1) || !IsClassToken(cmd.Arg2))
+		// The text may carry dashes: an account number is a uid such as 00bbbddd-5e55-0000-0000-000000000002 (#3320).
+		string dashless = cmd.Arg2;
+		dashless.Replace("-", "_");
+		if (!IsClassToken(cmd.Arg1) || !IsClassToken(dashless))
 		{
 			cmd.Error = "bad_field_or_text";
 			return false;
@@ -1097,6 +1103,15 @@ class LF_AgentCommand
 	//------------------------------------------------------------------------------------------------
 	//! Menu navigation plus the debug-menu key. Movement keys are refused:
 	//! the harness must not drive the character by injecting WASD.
+	static bool IsKeypadDigit(string actionName)
+	{
+		if (actionName.Length() != 10 || !actionName.StartsWith("LF_Keypad"))
+			return false;
+
+		return "0123456789".IndexOf(actionName.Substring(9, 1)) >= 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static bool IsMenuAction(string actionName)
 	{
 		// The clip stamp key (#1173): the proof presses the real binding.
@@ -1116,6 +1131,9 @@ class LF_AgentCommand
 			return true;
 		if (actionName == "LF_OpenDebugMenu")
 			return true;
+		// The digit keys of the menus (the dialogue's reply numbers, the ATM keypad): what a player presses.
+		if (IsKeypadDigit(actionName))
+			return true;
 		// The melee swing: what a player presses to hit a rock or a tree with the held tool.
 		if (actionName == "CharacterMelee")
 			return true;
@@ -1129,6 +1147,9 @@ class LF_AgentCommand
 			return true;
 		// Look up or down (mouse pitch), so a swing can reach a low rock.
 		if (actionName == "CharacterTurnUp")
+			return true;
+		// Set the pitch outright (#4803): a lost relative turn cannot leave the view tilted.
+		if (actionName == "CharacterPitch")
 			return true;
 		// Vehicle lights and high beams, to light the dashboard indicators for the vehicle HUD proof (#921).
 		if (actionName == "VehicleLightsToggle" || actionName == "CarLightsHiBeamToggle")
@@ -1146,6 +1167,7 @@ class LF_AgentHarness
 	protected static const string RESULT_PATH = "$profile:agent-box/result.txt";
 	//! Root widget name of LF_UITheme.FRAME_LAYOUT: everything a UI kit sheet draws sits under it.
 	protected static const string KIT_FRAME = "LF_UIFrame";
+	// lf-fixed: agent harness only, never a player-facing value
 	protected static const int UI_TEXT_MAX = 80;
 	//! stand puts the character this far along +X from the entity, facing it.
 	static const float STAND_SIDE = 1.2;
@@ -1160,6 +1182,7 @@ class LF_AgentHarness
 	//! Metres in front of a sign's face (its local +Z) where stand puts the reader.
 	static const float SIGN_STAND_FRONT = 1.4;
 	//! How far an unnamed part may sit from the named prop it belongs to (CollectActionEntity).
+	// lf-fixed: agent harness only, never a player-facing value
 	static const float PART_REACH = 1.5;
 
 	protected static bool s_bLoop;
@@ -1168,19 +1191,42 @@ class LF_AgentHarness
 	protected static int s_iCaptureId;
 	protected static vector s_vShotStand;
 	protected static float s_fStandYaw;
+	protected static RplId s_StandTarget = RplId.Invalid();
 	protected static IEntity s_StandSelf;
 	protected static vector s_vStandCentre;
 	protected static bool s_bStandBlocked;
 	// Characters the harness already stood, with the spot and when. The spatial query and the traces
 	// do not see a body moved this frame (or one whose owner has not applied the teleport yet), so
 	// a second stand in a burst would otherwise pick the same spot.
-	protected static ref array<EntityID> s_aStoodIds = {};
-	protected static ref array<vector> s_aStoodSpots = {};
-	protected static ref array<int> s_aStoodTicks = {};
+	protected static ref array<EntityID> s_aStoodIds;
+	protected static array<EntityID> LzStoodIds()
+	{
+		if (!s_aStoodIds)
+			s_aStoodIds = new array<EntityID>();
+		return s_aStoodIds;
+	}
+	protected static ref array<vector> s_aStoodSpots;
+	protected static array<vector> LzStoodSpots()
+	{
+		if (!s_aStoodSpots)
+			s_aStoodSpots = new array<vector>();
+		return s_aStoodSpots;
+	}
+	protected static ref array<int> s_aStoodTicks;
+	protected static array<int> LzStoodTicks()
+	{
+		if (!s_aStoodTicks)
+			s_aStoodTicks = new array<int>();
+		return s_aStoodTicks;
+	}
 	// lf-fixed: dev-harness bookkeeping, how long a stood spot counts as occupied
 	protected static const int STAND_REMEMBER_MS = 15000;
 	protected static vector s_vShotAngles;
 	protected static bool s_bShotPose;
+	//! An injected input is held this long and for at least HOLD_FRAMES frames, whichever is longer.
+	static const int HOLD_MS = 300; // lf-fixed: dev-harness input hold
+	static const int HOLD_FRAMES = 3; // lf-fixed: dev-harness input hold
+	protected static int s_iHeldFrames;
 	protected static string s_sHeldAction;
 	protected static float s_fHeldValue;
 	protected static int s_iHeldUntil;
@@ -1215,6 +1261,7 @@ class LF_AgentHarness
 		if (s_bLoop)
 		{
 			s_bLoop = false;
+			GetGame().GetCallqueue().Remove(Poll);
 			GetGame().GetCallqueue().Remove(HoldInput);
 			s_iEnsureTries = 0;
 			s_iCaptureId = 0;
@@ -1246,6 +1293,7 @@ class LF_AgentHarness
 
 		s_bLoop = true;
 		s_pLoopMode = mode;
+		LF_HarnessPerf.ResetPollGap();
 		GetGame().GetCallqueue().CallLater(Poll, 400, true);
 		// Registered before any screen's own per-frame poll, so it runs first each frame (#199).
 		GetGame().GetCallqueue().CallLater(HoldInput, 0, true);
@@ -1255,6 +1303,7 @@ class LF_AgentHarness
 	//------------------------------------------------------------------------------------------------
 	static void Poll()
 	{
+		LF_HarnessPerf.NotePoll();
 		FinishCapture();
 		string perfDetail;
 		int perfId = LF_HarnessPerf.TakeResult(perfDetail);
@@ -1315,6 +1364,15 @@ class LF_AgentHarness
 		if (!System.GetCLIParam("lfSession", value))
 			return "";
 		return value;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True on a client an agent drives (started with -lfSession by agent-box/session.mjs up). A real
+	//! player's client never carries it, so a feature can keep a first-join sheet off an agent's pictures
+	//! without changing what a player sees (the welcome guide's auto open, #4645).
+	static bool IsSessionClient()
+	{
+		return !OwnSession().IsEmpty();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1585,7 +1643,7 @@ class LF_AgentHarness
 		}
 		if (cmd.Verb == "seen")
 		{
-			WriteResult(cmd.Id, "ok", LF_HarnessSeen.Read(cmd.PosX));
+			WriteResult(cmd.Id, "ok", LF_HarnessSeen.Read(cmd.PosX, cmd.Arg1));
 			return;
 		}
 		if (cmd.Verb == "perf")
@@ -1802,8 +1860,17 @@ class LF_AgentHarness
 			s_fStandYaw = StandYaw(side);
 		}
 
+		s_StandTarget = LF_NetworkUtils.GetRplId(target);
 		LF_Debug.Log(FEATURE, string.Format("stand beside %1 at %2", entityName, destination));
 		return "";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Replication id of the entity the last ServerStand stood beside; invalid for a prop that is not
+	//! replicated (the client loads it with the world, so it is always there).
+	static RplId LastStandTarget()
+	{
+		return s_StandTarget;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1875,20 +1942,25 @@ class LF_AgentHarness
 	protected static bool StandSpotRemembered(IEntity self, vector spot)
 	{
 		int now = System.GetTickCount();
+		LzStoodIds();
 		for (int i = s_aStoodIds.Count() - 1; i >= 0; i--)
 		{
-			if (now - s_aStoodTicks[i] > STAND_REMEMBER_MS)
+			if (now - LzStoodTicks()[i] > STAND_REMEMBER_MS)
 			{
+				LzStoodIds();
 				s_aStoodIds.Remove(i);
+				LzStoodSpots();
 				s_aStoodSpots.Remove(i);
+				LzStoodTicks();
 				s_aStoodTicks.Remove(i);
 				continue;
 			}
 
+			LzStoodIds();
 			if (s_aStoodIds[i] == self.GetID())
 				continue;
 
-			vector delta = s_aStoodSpots[i] - spot;
+			vector delta = LzStoodSpots()[i] - spot;
 			delta[1] = 0;
 			if (delta.Length() < STAND_CAPSULE_RADIUS * 2)
 				return true;
@@ -1900,18 +1972,26 @@ class LF_AgentHarness
 	//------------------------------------------------------------------------------------------------
 	protected static void RememberStand(IEntity character, vector spot)
 	{
+		LzStoodIds();
 		for (int i = s_aStoodIds.Count() - 1; i >= 0; i--)
 		{
+			LzStoodIds();
 			if (s_aStoodIds[i] != character.GetID())
 				continue;
 
+			LzStoodIds();
 			s_aStoodIds.Remove(i);
+			LzStoodSpots();
 			s_aStoodSpots.Remove(i);
+			LzStoodTicks();
 			s_aStoodTicks.Remove(i);
 		}
 
+		LzStoodIds();
 		s_aStoodIds.Insert(character.GetID());
+		LzStoodSpots();
 		s_aStoodSpots.Insert(spot);
+		LzStoodTicks();
 		s_aStoodTicks.Insert(System.GetTickCount());
 	}
 
@@ -1930,51 +2010,98 @@ class LF_AgentHarness
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! True when a ring spot at spotY is a floor a player could stand on beside a target. A prop's ring skips any spot
+	//! higher than the lowest floor of the ring (a counter top). A character target stands on the floor, so its own
+	//! height is the reference: a teller inside a bank on a raised floor must not lose every inside spot to the lower
+	//! street outside (the island bank lobby, 1.1 m above the pavement: every side landed on the outer wall, #4180).
+	static bool StandSpotOnFloor(float spotY, float lowest, float targetY, bool targetStands)
+	{
+		if (targetStands)
+			return Math.AbsFloat(spotY - targetY) <= STAND_MAX_STEP;
+
+		return spotY <= lowest + STAND_MAX_STEP;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True when a spot is on the side a character at origin faces (its yaw in degrees, 0 faces +Z).
+	static bool StandSpotInFront(vector origin, float yawDeg, vector spot)
+	{
+		float yaw = yawDeg * Math.DEG2RAD;
+		float forward = (spot[0] - origin[0]) * Math.Sin(yaw) + (spot[2] - origin[2]) * Math.Cos(yaw);
+		return forward > 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The spot stand uses: the requested side first, then the other seven directions around the
 	//! target, then wider rings. Each spot is snapped down to the floor; a spot on a counter top
 	//! (higher than the lowest floor of its ring) is passed over. Falls back to the plain side offset.
 	protected static vector ClearStandSpot(IEntity character, IEntity target, string side)
 	{
+		// A resident marker (LF_NpcBaseEntity: the teller, a clerk) stands on the floor like the character it stands for.
+		bool targetStands = ChimeraCharacter.Cast(target) != null || LF_NpcBaseEntity.Cast(target) != null;
 		vector origin = target.GetOrigin();
 		vector plain = origin + StandOffset(side);
 		s_fStandYaw = StandYaw(side);
 
 		float startRad = Math.Atan2(plain[2] - origin[2], plain[0] - origin[0]);
-		for (int ring = 0; ring < 3; ring++)
+		float targetYaw = target.GetYawPitchRoll()[0];
+		// A character target (a teller, a clerk) is talked to from the side it faces: the first pass takes the requested
+		// spot when it is clear, else only a spot in front of it; the second pass is every spot, as for a prop.
+		for (int pass = 0; pass < 2; pass++)
 		{
-			float radius = StandDistance(side) + ring * 0.6;
-			array<vector> spots = {};
-			array<float> yaws = {};
-			float lowest = 1000;
-			for (int a = 0; a < 8; a++)
+			if (pass == 0 && !targetStands)
+				continue;
+
+			// The front pass also tries nearer rings (a 2 m spot is often a plant or a counter end, 1.4 m is clear).
+			array<int> rings = {0, 1, 2};
+			if (pass == 0)
+				rings = {0, -1, 1, 2, -2};
+
+			foreach (int ring : rings)
 			{
-				float rad = startRad + a * Math.PI / 4;
-				float x = origin[0] + Math.Cos(rad) * radius;
-				float z = origin[2] + Math.Sin(rad) * radius;
-				float groundY;
-				if (!StandGround(character, x, z, origin[1] + 0.3, groundY))
+				float radius = StandDistance(side) + ring * 0.6;
+				if (radius < 1.0)
 					continue;
 
-				spots.Insert(Vector(x, groundY, z));
-				yaws.Insert(Math.Atan2(origin[0] - x, origin[2] - z) * Math.RAD2DEG);
-				if (groundY < lowest)
-					lowest = groundY;
-			}
+				array<vector> spots = {};
+				array<float> yaws = {};
+				array<int> steps = {};
+				float lowest = 1000;
+				for (int a = 0; a < 8; a++)
+				{
+					float rad = startRad + a * Math.PI / 4;
+					float x = origin[0] + Math.Cos(rad) * radius;
+					float z = origin[2] + Math.Sin(rad) * radius;
+					float groundY;
+					if (!StandGround(character, x, z, origin[1] + 0.3, groundY))
+						continue;
 
-			for (int i = 0; i < spots.Count(); i++)
-			{
-				if (spots[i][1] > lowest + STAND_MAX_STEP)
-					continue;
+					spots.Insert(Vector(x, groundY, z));
+					yaws.Insert(Math.Atan2(origin[0] - x, origin[2] - z) * Math.RAD2DEG);
+					steps.Insert(a);
+					if (groundY < lowest)
+						lowest = groundY;
+				}
 
-				if (!StandSpotClear(character, spots[i]))
-					continue;
+				for (int i = 0; i < spots.Count(); i++)
+				{
+					if (!StandSpotOnFloor(spots[i][1], lowest, origin[1], targetStands))
+						continue;
 
-				s_fStandYaw = yaws[i];
-				if (i != 0 || ring != 0)
-					LF_Debug.Log(FEATURE, string.Format("stand spot beside %1 was taken or blocked; using ring %2 step %3 at %4", origin, ring, i, spots[i]));
+					bool requested = steps[i] == 0 && ring == 0;
+					if (pass == 0 && !requested && !StandSpotInFront(origin, targetYaw, spots[i]))
+						continue;
 
-				RememberStand(character, spots[i]);
-				return spots[i];
+					if (!StandSpotClear(character, spots[i]))
+						continue;
+
+					s_fStandYaw = yaws[i];
+					if (!requested)
+						LF_Debug.Log(FEATURE, string.Format("stand spot beside %1 was taken or blocked; using ring %2 step %3 at %4", origin, ring, steps[i], spots[i]));
+
+					RememberStand(character, spots[i]);
+					return spots[i];
+				}
 			}
 		}
 
@@ -2351,17 +2478,20 @@ class LF_AgentHarness
 		line += " " + BodyToken(character);
 		line += " " + VitalsToken(character);
 		line += string.Format(" idcard=%1 quests=%2", IdCardToken(character, account), QuestToken(character));
-		return line + " " + KeepsToken(uid);
+		return line + " " + KeepsToken(uid, LF_Hideout.CharacterIdOf(character));
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! What the restart judge reads besides money (#348): seconds left on a sentence, the stash's item
 	//! count (-1 with no stash placed), cars stored in the garage, and the plate of the car in the world.
-	protected static string KeepsToken(string uid)
+	//! parkedat is that car's origin (x,y,z, "none" without one): a proof finds it there after a restart,
+	//! when the purchase is in an older server log (#4954).
+	protected static string KeepsToken(string uid, string characterId = "")
 	{
 		int jail = 0;
 		int stored = 0;
 		string parked = "none";
+		string parkedAt = "none";
 		if (!uid.IsEmpty())
 		{
 			if (LF_Jail.IsServing(uid))
@@ -2370,11 +2500,19 @@ class LF_AgentHarness
 			stored = LF_VehicleOwnership.StoredFor(uid).Count();
 			string worldId = LF_VehicleOwnership.LatestInWorld(uid);
 			if (!worldId.IsEmpty())
+			{
 				parked = Token(LF_VehicleOwnership.GetPlate(worldId));
+				IEntity car = LF_VehicleOwnership.GetVehicle(worldId);
+				if (car)
+				{
+					vector at = car.GetOrigin();
+					parkedAt = string.Format("%1,%2,%3", at[0], at[1], at[2]);
+				}
+			}
 		}
 
 		int stash = -1;
-		IEntity stashEntity = LF_HideoutStashStorageManagerComponent.FindOwnedStash();
+		IEntity stashEntity = LF_HideoutStashStorageManagerComponent.FindOwnedStash(characterId);
 		if (stashEntity)
 		{
 			BaseInventoryStorageComponent storage = LF_Component<LF_HideoutStashStorageComponent>.Find(stashEntity);
@@ -2386,7 +2524,7 @@ class LF_AgentHarness
 			}
 		}
 
-		return string.Format("jail=%1 garage=%2 parked=%3 stash=%4", jail, stored, parked, stash);
+		return string.Format("jail=%1 garage=%2 parked=%3 stash=%4 parkedat=%5", jail, stored, parked, stash, parkedAt);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -2489,11 +2627,24 @@ class LF_AgentHarness
 		// An entity name seats this character at the wheel of that vehicle first (a teleport into the seat).
 		if (!vehicle && cmd.Arg1 != "")
 		{
-			// Names do not exist on a client: take the nearest vehicle within 6 m.
+			// Names do not exist on a client: take the nearest vehicle within 6 m. "veh_<text>" narrows it to the
+			// nearest vehicle whose prefab path contains <text> (round 7: the nearest car was the starter car, not the
+			// police car the proof meant); no such vehicle is seat_no_entity, never another car.
 			IEntity named;
 			array<IEntity> nearby = LF_Utils.GetNearbyVehicles(character.GetOrigin(), 6);
-			if (!nearby.IsEmpty())
-				named = nearby[0];
+			string prefabText;
+			if (cmd.Arg1.StartsWith("veh_"))
+				prefabText = cmd.Arg1.Substring(4, cmd.Arg1.Length() - 4);
+
+			foreach (IEntity candidate : nearby)
+			{
+				// lf-path-ok: harness substring filter typed by the tester
+				if (!prefabText.IsEmpty() && !LF_Utils.GetPrefabName(candidate).Contains(prefabText))
+					continue;
+
+				named = candidate;
+				break;
+			}
 			SCR_CompartmentAccessComponent seatAccess = SCR_CompartmentAccessComponent.Cast(access);
 			if (!named)
 			{
@@ -2675,7 +2826,12 @@ class LF_AgentHarness
 			int peerCuffed = 0;
 			if (LF_Restraint.IsRestrained(body))
 				peerCuffed = 1;
-			joined += string.Format(" cuffed=%1", peerCuffed);
+			// The handcuffs model this client draws on that wrist (a late joiner's copy, 2026-11-27 sweep).
+			int peerWorn = 0;
+			SCR_ChimeraCharacter peerChimera = SCR_ChimeraCharacter.Cast(body);
+			if (peerChimera && peerChimera.LF_IsWornCuffsShown())
+				peerWorn = 1;
+			joined += string.Format(" cuffed=%1 worn=%2", peerCuffed, peerWorn);
 			joined += " " + BodyToken(body);
 		}
 
@@ -2747,6 +2903,20 @@ class LF_AgentHarness
 		{
 			// `hold weapon`: draw the first weapon in a weapon slot, as the vanilla equip does (#936).
 			WriteResult(cmd.Id, "ok", DrawWeapon(character));
+			return;
+		}
+
+		if (cmd.Arg1 == "none")
+		{
+			// `hold none`: put the weapon in hand away, as the vanilla holster does (the island cop proof unarms a robber).
+			if (!character || !character.GetCharacterController())
+			{
+				WriteResult(cmd.Id, "error", "no_character");
+				return;
+			}
+
+			character.GetCharacterController().SelectWeapon(null);
+			WriteResult(cmd.Id, "ok", "holstered");
 			return;
 		}
 
@@ -3088,23 +3258,34 @@ class LF_AgentHarness
 	//! widget handler the engine would call (shop row, ATM menu).
 	protected static void DoClick(LF_AgentCommand cmd)
 	{
+		string error = PressWidget(cmd.Arg1, cmd.Arg2.ToInt());
+		if (error.IsEmpty())
+			WriteResult(cmd.Id, "ok", cmd.Arg1);
+		else
+			WriteResult(cmd.Id, "error", error);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Presses the index-th visible, clickable widget named `name`, as a mouse click does. "" when it
+	//! was pressed, else the reason: `widget_not_found <name>` (no such visible button: the dead
+	//! button a proof exists to catch), `click_unhandled`, `no_workspace`. The verbs that drive a
+	//! sheet (`activities`, `playermenu`) press their rows through this, so a row with no widget fails.
+	static string PressWidget(string name, int index)
+	{
 		WorkspaceWidget workspace = GetGame().GetWorkspace();
 		if (!workspace)
-		{
-			WriteResult(cmd.Id, "error", "no_workspace");
-			return;
-		}
+			return "no_workspace";
 
-		s_sClickName = cmd.Arg1;
-		s_iClickIndex = cmd.Arg2.ToInt();
+		s_sClickName = name;
+		s_iClickIndex = index;
 		s_iClickSeen = 0;
 		s_wClickTarget = null;
 		FindClickTarget(workspace);
 
 		if (!s_wClickTarget)
 		{
-			WriteResult(cmd.Id, "error", "widget_not_found");
-			return;
+			LF_Debug.Warn(FEATURE, string.Format("click %1: no visible clickable widget by that name (index %2)", name, index));
+			return "widget_not_found " + name;
 		}
 
 		SCR_ButtonTextComponent textButton = SCR_ButtonTextComponent.Cast(s_wClickTarget.FindHandler(SCR_ButtonTextComponent));
@@ -3114,8 +3295,7 @@ class LF_AgentHarness
 		{
 			textButton.m_OnClicked.Invoke();
 			LF_Debug.Log(FEATURE, string.Format("click %1", s_sClickName));
-			WriteResult(cmd.Id, "ok", s_sClickName);
-			return;
+			return "";
 		}
 
 		// Debug menu buttons are plain ButtonWidgets. The menu class is not a
@@ -3127,8 +3307,7 @@ class LF_AgentHarness
 			if (debugMenu && debugMenu.OnClick(s_wClickTarget, 0, 0, 0))
 			{
 				LF_Debug.Log(FEATURE, string.Format("click %1", s_sClickName));
-				WriteResult(cmd.Id, "ok", s_sClickName);
-				return;
+				return "";
 			}
 		}
 
@@ -3139,14 +3318,13 @@ class LF_AgentHarness
 			if (handler && handler.OnClick(s_wClickTarget, 0, 0, 0))
 			{
 				LF_Debug.Log(FEATURE, string.Format("click %1", s_sClickName));
-				WriteResult(cmd.Id, "ok", s_sClickName);
-				return;
+				return "";
 			}
 
 			cursor = cursor.GetParent();
 		}
 
-		WriteResult(cmd.Id, "error", "click_unhandled");
+		return "click_unhandled";
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -3278,6 +3456,21 @@ class LF_AgentHarness
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! What an inventory action's refusal may hang on: the left-hand gadget, the shoulder load and whether the
+	//! inventory animation is free (#5950).
+	protected static string HandsState(IEntity character)
+	{
+		CharacterControllerComponent controller = LF_Component<CharacterControllerComponent>.Find(character);
+		IEntity gadget;
+		if (controller)
+			gadget = controller.GetAttachedGadgetAtLeftHandSlot();
+
+		SCR_InventoryStorageManagerComponent manager = LF_Component<SCR_InventoryStorageManagerComponent>.Find(character);
+		bool animReady = manager && manager.IsAnimationReady();
+		return string.Format("gadget=%1 carried=%2 animReady=%3", gadget, LF_ShoulderCarry.Carried(character), animReady);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected static void DoUse(LF_AgentCommand cmd)
 	{
 		SCR_ChimeraCharacter character = LF_Utils.GetLocalCharacter();
@@ -3340,13 +3533,19 @@ class LF_AgentHarness
 				localClass = localClass.Substring(0, localIndexAt);
 			}
 
-			IEntity target = FindTarget(character, localClass, cmd.Arg2);
+			// A Resident_<id> lives in the server's table only (#3650): a client takes the nearest host of the
+			// action, which is the resident the proof just stood beside; the server never sees this local use.
+			string localName = cmd.Arg2;
+			if (LF_ResidentHarness.IdOf(localName) != "")
+				localName = "";
+
+			IEntity target = FindTarget(character, localClass, localName);
 			// A replicated NPC has no layer name on a client: take the nearest host of the action.
-			if (!target && cmd.Arg2 != "")
+			if (!target && localName != "")
 			{
 				target = FindTarget(character, localClass, "");
 				// #2935: a named use that lands on a different named prop is a miss, not a pass.
-				string refusal = FallbackRefusal(cmd.Arg2, NameOfHit(target));
+				string refusal = FallbackRefusal(localName, NameOfHit(target));
 				if (refusal != "")
 				{
 					WriteResult(cmd.Id, "error", refusal);
@@ -3369,6 +3568,8 @@ class LF_AgentHarness
 
 				if (!localAction.CanBePerformedScript(character))
 				{
+					// The reply stays the bare token; which host the nearest-match took and why it refused go to this client's log.
+					LF_Debug.Info("AgentHarness", string.Format("use %1 on %2 at %3 (%4 m from the user): cannot_perform reason=%5 %6", cmd.Arg1, target, target.GetOrigin(), vector.Distance(target.GetOrigin(), character.GetOrigin()), localAction.GetCannotPerformReason(), HandsState(character)));
 					WriteResult(cmd.Id, "error", "cannot_perform");
 					return;
 				}
@@ -3439,6 +3640,16 @@ class LF_AgentHarness
 			return;
 		}
 
+		// A local-effect action (Talk opens this player's scene) runs on the player's own machine. The
+		// client sends it here only when it did not find the action itself (the host not streamed in
+		// yet, #4611); performing it on a dedicated server fails with a misleading error, so name the miss.
+		if (action.HasLocalEffectOnlyScript() && user != LF_Utils.GetLocalCharacter())
+		{
+			LF_Debug.Warn(FEATURE, string.Format("use %1 on %2: a local-effect action the client did not find on its side; not performed on the server", className, target.GetName()));
+			UseReply(user, commandId, "error", "not_found_on_client");
+			return;
+		}
+
 		action.PerformAction(target, user);
 		LF_Debug.Log(FEATURE, string.Format("performed %1", className));
 		UseReply(user, commandId, "ok", className);
@@ -3460,7 +3671,7 @@ class LF_AgentHarness
 
 		// The melee key and the mouse pitch reach the character through its input
 		// context, the same flags the command handler reads (SCR_CharacterCommandHandler.HandleMelee).
-		if (cmd.Arg1 == "CharacterMelee" || cmd.Arg1 == "CharacterTurnUp")
+		if (cmd.Arg1 == "CharacterMelee" || cmd.Arg1 == "CharacterTurnUp" || cmd.Arg1 == "CharacterPitch")
 		{
 			SCR_ChimeraCharacter character = LF_Utils.GetLocalCharacter();
 			CharacterControllerComponent controller;
@@ -3479,6 +3690,11 @@ class LF_AgentHarness
 				vector aimNow = context.GetAimingAngles();
 				character.LF_AskHarnessMelee(aimNow[0], aimNow[1]);
 			}
+			else if (cmd.Arg1 == "CharacterPitch")
+			{
+				// Absolute: a late or lost command cannot leave the view tilted (#4803).
+				context.SetAimingAngles(LF_AimHarness.PitchTo(context.GetAimingAngles(), value));
+			}
 			else
 			{
 				vector aim = context.GetAimingAngles();
@@ -3493,10 +3709,19 @@ class LF_AgentHarness
 
 		s_sHeldAction = cmd.Arg1;
 		s_fHeldValue = value;
-		s_iHeldUntil = System.GetTickCount() + 300;
+		s_iHeldUntil = System.GetTickCount() + HOLD_MS;
+		s_iHeldFrames = 0;
 		input.SetActionValue(cmd.Arg1, value);
 		LF_Debug.Log(FEATURE, string.Format("input %1", cmd.Arg1));
 		WriteResult(cmd.Id, "ok", cmd.Arg1);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True while an injected input is still held: its time has not run out, or fewer than HOLD_FRAMES
+	//! frames have seen it.
+	static bool HoldActive(int nowMs, int untilMs, int framesHeld)
+	{
+		return nowMs < untilMs || framesHeld < HOLD_FRAMES;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -3511,10 +3736,14 @@ class LF_AgentHarness
 
 		// The engine resets an injected value at the start of each frame, so a single
 		// SetActionValue never reaches a screen that polls later in the frame. Re-assert it
-		// ahead of every poll until the hold ends, as a real key held a few frames would be.
-		if (System.GetTickCount() < s_iHeldUntil)
+		// ahead of every poll until the hold ends, as a real key held a few frames would be. The hold
+		// lasts HOLD_MS and at least HOLD_FRAMES frames: on a starved client (a frame of 400 ms or more,
+		// a two-client session on a loaded pool) the time alone ran out before the first poll saw the
+		// key, and a dialogue reply was never picked (#4720, #4725, #4683).
+		if (HoldActive(System.GetTickCount(), s_iHeldUntil, s_iHeldFrames))
 		{
 			input.SetActionValue(s_sHeldAction, s_fHeldValue);
+			s_iHeldFrames++;
 			return;
 		}
 
@@ -4197,9 +4426,24 @@ class LF_AgentHarness
 		if (player)
 			return player;
 
+		// The door a house lock gates beside a named marker: LockDoor_<EntityName> (#5318).
+		IEntity lockDoor = LF_LockDoorHarness.Named(entityName);
+		if (lockDoor)
+			return lockDoor;
+
 		IEntity patient = PatientNamed(entityName);
 		if (patient)
 			return patient;
+
+		// A spawned resident has no layer name: Resident_<id> (#3650).
+		IEntity resident = LF_ResidentHarness.Named(entityName);
+		if (resident)
+			return resident;
+
+		// A casualty the medic generator spawned has no layer name either: Casualty or casualty:<n> (#4853).
+		IEntity casualty = LF_CasualtyHarness.Named(entityName);
+		if (casualty)
+			return casualty;
 
 		BaseWorld world = GetGame().GetWorld();
 		if (!world)
@@ -4286,7 +4530,11 @@ class LF_AgentHarness
 		s_sWantedName = entityName;
 		s_pFoundEntity = null;
 		s_fBestDist = 999999;
-		s_vOrigin = user.GetOrigin();
+		// A character in a seat is a child of the vehicle: GetOrigin is then the seat offset, not a place in
+		// the world, so the search would run around the world's origin (the grain prompts need a driver).
+		vector userTransform[4];
+		user.GetWorldTransform(userTransform);
+		s_vOrigin = userTransform[3];
 
 		// Another player is named Player<id>: their character, if it carries the action.
 		IEntity player = PlayerNamed(entityName);
@@ -4308,9 +4556,38 @@ class LF_AgentHarness
 			return null;
 		}
 
+		// A casualty the medic generator spawned (#4853): Casualty or casualty:<n>, the server's open list.
+		IEntity casualty = LF_CasualtyHarness.Named(entityName);
+		if (casualty)
+		{
+			if (FindOnEntity(casualty, className))
+				return casualty;
+
+			return null;
+		}
+
+		// A spawned resident by id (#3650): the server's live table; null on a client or when not live.
+		if (LF_ResidentHarness.IdOf(entityName) != "")
+		{
+			IEntity resident = LF_ResidentHarness.Named(entityName);
+			if (resident && FindOnEntity(resident, className))
+				return resident;
+
+			return null;
+		}
+
 		float radius = 5;
 		if (entityName != "")
 			radius = 80;
+
+		// A named entity with no mesh (the weighbridge's invisible prompt) is missed by the sphere query beyond a
+		// metre or two, and a driver sits metres from it: look the layer name up directly first.
+		if (entityName != "")
+		{
+			IEntity byName = world.FindEntityByName(entityName);
+			if (byName && vector.Distance(byName.GetOrigin(), s_vOrigin) <= radius && FindOnEntity(byName, className))
+				return byName;
+		}
 
 		world.QueryEntitiesBySphere(s_vOrigin, radius, CollectActionEntity, null, EQueryEntitiesFlags.ALL);
 		return s_pFoundEntity;

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "place": "outpost-north",
+  "slot": "supply-drop",
+  "probed": "2026-12-01",
+  "points": {
+    "7732,8238": 16.875,
+    "7734.2,8238.4": 16.931
+  }
+}

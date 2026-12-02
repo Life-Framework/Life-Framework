@@ -1,0 +1,882 @@
+{
+  "schema": 1,
+  "kit": "iron-face",
+  "system": "mining",
+  "source": {
+    "file": "tools/town/kits/sources/iron-face.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -8,
+        -8
+      ],
+      "max": [
+        13,
+        16
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "A hostless plot on the Highstone hill flank: no building, so the kit never turns. Every row rests on the probed ground (`--terrain`). The iron ore face of Coalman's Brow without its office: nine granite boulders in two tiers close the uphill side and four iron rocks lie at their foot (two spots are trees); a loaded ore cart, a pick pile and a lantern stand on the apron, sawn timber stacks flank the face, two flood lamps light the row, a wooden fence closes both sides and the sign stands on the road side. Mining level 12 opens it; there is no job desk, furnace or buyer here (the iron chain goes on to the smelter and the dock). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "mine-picks",
+      "name": "Mine_Picks",
+      "prefab": "{C1686BEC82BCE823}Prefabs/Props/Industrial/Mine/MiningPick_01/MiningPick_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.8,
+        0,
+        -2.6
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mine-lantern",
+      "name": "Mine_Lantern",
+      "prefab": "{53B76331BB3E6024}Prefabs/Props/Industrial/Mine/MiningLantern_01/MiningLantern_01.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4,
+        0,
+        1.6
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mine-ore-1",
+      "name": "Mine_Ore_1",
+      "prefab": "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4.5,
+        0,
+        6.6
+      ],
+      "yaw": 110,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_OreNodeComponent",
+          "set": {
+            "m_fBaseScale": "1.6"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "mine-ore-2",
+      "name": "Mine_Ore_2",
+      "prefab": "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        0.3,
+        0,
+        8.6
+      ],
+      "yaw": -130,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_OreNodeComponent",
+          "set": {
+            "m_fBaseScale": "1.6"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "mine-ore-3",
+      "name": "Mine_Ore_3",
+      "prefab": "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.3,
+        0,
+        7.7
+      ],
+      "yaw": 165,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_OreNodeComponent",
+          "set": {
+            "m_fBaseScale": "1.6"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "mine-ore-4",
+      "name": "Mine_Ore_4",
+      "prefab": "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        5.8,
+        0,
+        6
+      ],
+      "yaw": -20,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_OreNodeComponent",
+          "set": {
+            "m_fBaseScale": "1.6"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "mine-ore-5",
+      "name": "Mine_Ore_5",
+      "prefab": "{8406DCAC1238E2A3}Prefabs/Resources/Mining/LF_IronOreRich_Everon1989.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        8.7,
+        0,
+        7.7
+      ],
+      "yaw": 40,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_OreNodeComponent",
+          "set": {
+            "m_fBaseScale": "1.6"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "mine-ore-6",
+      "name": "Mine_Ore_6",
+      "prefab": "{8406DCAC1238E2A3}Prefabs/Resources/Mining/LF_IronOreRich_Everon1989.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        11.4,
+        0,
+        8.6
+      ],
+      "yaw": -70,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_OreNodeComponent",
+          "set": {
+            "m_fBaseScale": "1.6"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "mine-rock-1",
+      "name": "Mine_Rock1",
+      "prefab": "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.2,
+        0.6,
+        12.9
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mine-rock-2",
+      "name": "Mine_Rock2",
+      "prefab": "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        1.2,
+        1.5,
+        13.3
+      ],
+      "yaw": 150,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mine-rock-3",
+      "name": "Mine_Rock3",
+      "prefab": "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4.4,
+        0.6,
+        12.8
+      ],
+      "yaw": 80,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mine-rock-4",
+      "name": "Mine_Rock4",
+      "prefab": "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        7.6,
+        1.5,
+        13.2
+      ],
+      "yaw": 200,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mine-rock-5",
+      "name": "Mine_Rock5",
+      "prefab": "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        10.6,
+        0.6,
+        12.9
+      ],
+      "yaw": 310,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mine-rock-6",
+      "name": "Mine_Rock6",
+      "prefab": "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -0.8,
+        1.3,
+        15.7
+      ],
+      "yaw": 40,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mine-rock-7",
+      "name": "Mine_Rock7",
+      "prefab": "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        2.9,
+        0.4,
+        16
+      ],
+      "yaw": 260,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mine-rock-8",
+      "name": "Mine_Rock8",
+      "prefab": "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        6.4,
+        1.3,
+        15.6
+      ],
+      "yaw": 120,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mine-rock-9",
+      "name": "Mine_Rock9",
+      "prefab": "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        9.8,
+        0.4,
+        15.9
+      ],
+      "yaw": 10,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-cart",
+      "name": "Mine_Cart",
+      "prefab": "{5F178E159D8DA763}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_cargo.et",
+      "offset": [
+        -3.5,
+        0,
+        3.8
+      ],
+      "yaw": 90,
+      "lift": -0.3
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-timber-l",
+      "name": "Mine_TimberL",
+      "prefab": "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et",
+      "offset": [
+        -5.4,
+        0,
+        9.6
+      ],
+      "yaw": 90
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-timber-r",
+      "name": "Mine_TimberR",
+      "prefab": "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et",
+      "offset": [
+        12.6,
+        0,
+        9.6
+      ],
+      "yaw": 90
+    },
+    {
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-flood-l",
+      "name": "Mine_FloodL",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "offset": [
+        -1.2,
+        0,
+        5.4
+      ],
+      "yaw": 180,
+      "lift": 0.52
+    },
+    {
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-flood-r",
+      "name": "Mine_FloodR",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "offset": [
+        9.8,
+        0,
+        5.4
+      ],
+      "yaw": 180,
+      "lift": 0.52
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-fence-w1",
+      "name": "Mine_FenceW1",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "offset": [
+        -7.2,
+        0,
+        -4
+      ],
+      "yaw": 90
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-fence-w2",
+      "name": "Mine_FenceW2",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "offset": [
+        -7.2,
+        0,
+        0
+      ],
+      "yaw": 90
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-fence-w3",
+      "name": "Mine_FenceW3",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "offset": [
+        -7.2,
+        0,
+        4
+      ],
+      "yaw": 90
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-fence-e1",
+      "name": "Mine_FenceE1",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "offset": [
+        12.6,
+        0,
+        -4
+      ],
+      "yaw": 90
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-fence-e2",
+      "name": "Mine_FenceE2",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "offset": [
+        12.6,
+        0,
+        0
+      ],
+      "yaw": 90
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-fence-e3",
+      "name": "Mine_FenceE3",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "offset": [
+        12.6,
+        0,
+        4
+      ],
+      "yaw": 90
+    },
+    {
+      "role": "sign",
+      "verb": "against wall",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-sign",
+      "name": "Mine_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "offset": [
+        3,
+        0,
+        -6
+      ],
+      "yaw": 180,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"highstone-mine\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "mine-supply-counter",
+      "name": "Mine_SupplyCounter",
+      "prefab": "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        7.5,
+        0,
+        -5.5
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.11
+    },
+    {
+      "id": "mine-supply-till",
+      "name": "Mine_SupplyTill",
+      "prefab": "{E3FCCFB7C6EA8356}Prefabs/Props/Commercial/LF_MinersSupplyTill_Mine.et",
+      "role": "till",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        7.5,
+        0,
+        -5.5
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 1.149,
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"highstone.mine-supply\""
+          },
+          "blocks": [],
+          "guid": "4FEB877C9AB64DA5"
+        },
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sOutletId": "\"miners_supply_mine\""
+          },
+          "blocks": [],
+          "guid": "4A229B0563651D3D"
+        }
+      ]
+    },
+    {
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "id": "mine-ore-field",
+      "name": "Mine_OreField",
+      "prefab": null,
+      "free": true,
+      "offset": [
+        4.5,
+        0,
+        8.2
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sKind": "\"Workplace\"",
+            "m_sId": "\"highstone.mine-ore\""
+          },
+          "blocks": [],
+          "guid": "7D3E2A91C05B48F6"
+        }
+      ]
+    },
+    {
+      "id": "mine-stool-fl",
+      "name": "Mine_Stool_FL",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.2,
+        0,
+        5.4
+      ],
+      "yaw": 20,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.02
+    },
+    {
+      "id": "mine-glow-fl",
+      "name": "Mine_Glow_FL",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.2,
+        0,
+        5.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
+    },
+    {
+      "id": "mine-stool-fr",
+      "name": "Mine_Stool_FR",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.8,
+        0,
+        5.4
+      ],
+      "yaw": -30,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.02
+    },
+    {
+      "id": "mine-glow-fr",
+      "name": "Mine_Glow_FR",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        9.8,
+        0,
+        5.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
+    },
+    {
+      "id": "mine-stool-ore",
+      "name": "Mine_Stool_Ore",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.5,
+        0,
+        5.4
+      ],
+      "yaw": 70,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.02
+    },
+    {
+      "id": "mine-lamp-ore",
+      "name": "Mine_Lamp_Ore",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.5,
+        0,
+        5.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.52
+    },
+    {
+      "id": "mine-glow-ore",
+      "name": "Mine_Glow_Ore",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.5,
+        0,
+        5.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
+    },
+    {
+      "id": "mine-stool-sign",
+      "name": "Mine_Stool_Sign",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.4,
+        0,
+        -7.4
+      ],
+      "yaw": -40,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.035
+    },
+    {
+      "id": "mine-lamp-sign",
+      "name": "Mine_Lamp_Sign",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.4,
+        0,
+        -7.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.535
+    },
+    {
+      "id": "mine-glow-sign",
+      "name": "Mine_Glow_Sign",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.4,
+        0,
+        -7.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.785
+    },
+    {
+      "id": "mine-beacon-turn",
+      "name": "Mine_Beacon_Turn",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        36,
+        0,
+        -17
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "mine-fire-turn",
+      "name": "Mine_Fire_Turn",
+      "prefab": "{670141A8D29E85F2}Prefabs/Props/Lights/LF_CampFlame.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        33,
+        0,
+        -15
+      ],
+      "yaw": 0,
+      "class": "ParticleEffectEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.15
+    },
+    {
+      "id": "mine-beacon-bend",
+      "name": "Mine_Beacon_Bend",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        57,
+        0,
+        34
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}

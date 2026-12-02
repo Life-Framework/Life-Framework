@@ -107,14 +107,19 @@
       "places": ["StoreCounter"]
     },
     {
-      "id": "woodlot", "required": false, "kit": "woodlot", "host": "building", "poi": "none", "margin": 14,
+      "id": "woodlot", "required": false, "kit": "lumber-yard", "host": "building", "poi": "Workplace", "margin": 14,
       "needs": { "interior": "optional", "minArea": 80, "prefer": "far", "types": ["industrial", "shed", "farm", "garage"] },
-      "places": ["LogPile", "Processor"]
+      "places": ["LogPile", "Processor", "Workplace"]
     },
     {
       "id": "farm", "required": false, "kit": "farm", "host": "building", "poi": "none", "margin": 20,
       "needs": { "interior": "optional", "minArea": 60, "prefer": "far", "types": ["farm"] },
       "places": ["FarmPlot", "SeedCrate"]
+    },
+    {
+      "id": "farm-supply", "required": false, "kit": "farm-supply", "host": "street", "poi": "StoreCounter", "margin": 20,
+      "needs": { "interior": "optional", "prefer": "far", "types": ["farm"] },
+      "places": ["StoreCounter"]
     },
     {
       "id": "merchant-timber", "required": false, "kit": "merchant-timber", "host": "street", "poi": "none",
@@ -127,7 +132,7 @@
       "places": ["GunCounter"]
     },
     {
-      "id": "fuel", "required": true, "kit": "fuel", "host": "building", "poi": "none",
+      "id": "fuel", "required": true, "kit": "fuel", "host": "building", "poi": "none", "margin": 8,
       "needs": { "interior": "optional", "minArea": 40, "prefer": "far", "types": ["fuel"] },
       "plot": { "minWidth": 16, "minDepth": 14, "prefabs": [{ "type": "fuel", "stem": "FuelStation_E_01_building" }] },
       "places": ["FuelTill"]
@@ -149,14 +154,34 @@
       "places": ["VehicleLot"]
     },
     {
+      "id": "square-life", "required": false, "kit": "square-life", "host": "street", "poi": "none", "margin": 20,
+      "needs": { "interior": "optional", "prefer": "near", "maxDistance": 70 },
+      "places": []
+    },
+    {
+      "id": "bank-beat", "required": false, "kit": "bank-beat", "host": "street", "poi": "none", "margin": 20,
+      "needs": { "interior": "optional", "prefer": "near", "maxDistance": 70 },
+      "places": []
+    },
+    {
       "id": "board", "required": true, "kit": "board", "host": "street", "poi": "none",
       "needs": { "interior": "optional", "prefer": "near", "maxDistance": 60 },
       "places": ["TownBoard", "MapBoard"]
     },
     {
+      "id": "labour", "required": false, "kit": "labour", "host": "street", "with": "arrival", "poi": "none",
+      "needs": { "interior": "optional", "prefer": "near", "maxDistance": 110 },
+      "places": ["LabourOffice"]
+    },
+    {
       "id": "jail", "required": false, "kit": "jail", "host": "street", "with": "police", "poi": "none",
       "needs": { "interior": "optional", "prefer": "near", "maxDistance": 110 },
       "places": ["JailCell"]
+    },
+    {
+      "id": "bar", "required": false, "kit": "bar", "host": "street", "with": "cafe", "poi": "none",
+      "needs": { "interior": "optional", "prefer": "near", "maxDistance": 90 },
+      "places": []
     },
     {
       "id": "taxi", "required": false, "kit": "taxi", "host": "street", "poi": "none",
@@ -194,6 +219,21 @@
       "places": ["Memorial"]
     },
     {
+      "id": "church", "required": false, "kit": "church", "host": "building", "poi": "none",
+      "needs": { "interior": "required", "minArea": 100, "prefer": "near", "maxDistance": 80, "types": ["church"] },
+      "places": ["Church"]
+    },
+    {
+      "id": "chapel", "required": false, "kit": "chapel", "host": "building", "poi": "none",
+      "needs": { "interior": "required", "prefer": "far", "types": ["chapel"] },
+      "places": ["Church"]
+    },
+    {
+      "id": "chapel-pink", "required": false, "kit": "chapel", "host": "building", "poi": "none",
+      "needs": { "interior": "required", "prefer": "far", "types": ["chapel"] },
+      "places": ["Church"]
+    },
+    {
       "id": "safe-zone", "required": false, "kit": "safe-zone", "host": "street", "poi": "none", "margin": 120,
       "needs": { "interior": "optional", "prefer": "near", "maxDistance": 60 },
       "places": ["SafeZone"]
@@ -209,7 +249,22 @@
       "places": []
     },
     {
+      "id": "hours-plates", "required": false, "kit": "hours-plates", "host": "outposts", "poi": "none", "margin": 4,
+      "needs": { "interior": "optional" },
+      "places": []
+    },
+    {
+      "id": "bus-stops", "required": false, "kit": "bus-stops", "host": "outposts", "poi": "none", "margin": 6,
+      "needs": { "interior": "optional" },
+      "places": []
+    },
+    {
       "id": "street-life", "required": false, "kit": "street-life", "host": "outposts", "poi": "none", "margin": 10,
+      "needs": { "interior": "optional" },
+      "places": []
+    },
+    {
+      "id": "police-cars", "required": false, "kit": "parked-cars", "host": "outposts", "poi": "none", "margin": 14,
       "needs": { "interior": "optional" },
       "places": []
     },
@@ -224,6 +279,11 @@
       "places": ["FuelPickup"]
     },
     {
+      "id": "postal-drops", "required": false, "kit": "postal-drops", "host": "outposts", "poi": "none", "margin": 12,
+      "needs": { "interior": "optional" },
+      "places": []
+    },
+    {
       "id": "fuel-drops", "required": false, "kit": "fuel-drops", "host": "outposts", "poi": "none", "margin": 12,
       "needs": { "interior": "optional" },
       "places": []
@@ -236,7 +296,12 @@
     {
       "id": "orchard", "required": false, "kit": "orchard", "host": "building", "poi": "none", "margin": 25,
       "needs": { "interior": "optional", "minArea": 60, "prefer": "far", "types": ["farm"] },
-      "places": ["Orchard"]
+      "places": ["Orchard", "OrchardTrees"]
+    },
+    {
+      "id": "wheatfield", "required": false, "kit": "wheatfield", "host": "building", "poi": "none", "margin": 85,
+      "needs": { "interior": "optional", "minArea": 60, "prefer": "far", "types": ["farm"] },
+      "places": ["WheatField"]
     },
     {
       "id": "night-lights", "required": false, "kit": "night-lights", "host": "outposts", "poi": "none", "margin": 6,
@@ -249,7 +314,22 @@
       "places": []
     },
     {
+      "id": "anniversary", "required": false, "kit": "anniversary", "host": "outposts", "poi": "none", "margin": 25,
+      "needs": { "interior": "optional" },
+      "places": []
+    },
+    {
       "id": "cashvan", "required": false, "kit": "cashvan", "host": "outposts", "poi": "none", "margin": 20,
+      "needs": { "interior": "optional" },
+      "places": []
+    },
+    {
+      "id": "czech-signs", "required": false, "kit": "czech-signs", "host": "outposts", "poi": "none", "margin": 80,
+      "needs": { "interior": "optional" },
+      "places": []
+    },
+    {
+      "id": "road-signs", "required": false, "kit": "road-signs", "host": "outposts", "poi": "none", "margin": 40,
       "needs": { "interior": "optional" },
       "places": []
     },
@@ -268,6 +348,11 @@
       "id": "residents", "required": false, "kit": "residents", "host": "building", "poi": "none",
       "needs": { "interior": "optional", "minArea": 60, "prefer": "near", "maxDistance": 130, "types": ["townhouse", "house", "villa"] },
       "places": ["House"]
+    },
+    {
+      "id": "helipads", "required": false, "kit": "helipads", "host": "street", "with": "cafe", "poi": "none", "margin": 130,
+      "needs": { "interior": "optional", "prefer": "near", "maxDistance": 90 },
+      "places": []
     }
   ]
 }

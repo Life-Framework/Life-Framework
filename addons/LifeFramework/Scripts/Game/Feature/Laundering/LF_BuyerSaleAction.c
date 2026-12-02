@@ -27,7 +27,13 @@ class LF_BuyerSale
 	static const string REASON_REFUND = "buyer-sale-refund";
 
 	//! Server: world seconds of each seller's last sale attempt, for the rate limit.
-	protected static ref map<string, float> s_mLastSale = new map<string, float>();
+	protected static ref map<string, float> s_mLastSale;
+	protected static map<string, float> LzLastSale()
+	{
+		if (!s_mLastSale)
+			s_mLastSale = new map<string, float>();
+		return s_mLastSale;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Chain goods `user` carries that the price list names: `prefabs[i]` x `counts[i]` at `prices[i]`.
@@ -105,12 +111,14 @@ class LF_BuyerSale
 
 		// Find leaves `last` at 0 on a miss, so a first sale early in the world must not read as a repeat.
 		float last;
+		LzLastSale();
 		if (s_mLastSale.Find(key, last) && (nowSeconds - last) * 1000 < config.m_iMinActionMs)
 		{
 			LF_Debug.Warn(FEATURE, string.Format("buyer sale by %1 refused: asked again faster than %2 ms", key, config.m_iMinActionMs));
 			return LF_EBuyerSale.TOO_FAST;
 		}
 
+		LzLastSale();
 		s_mLastSale.Set(key, nowSeconds);
 
 		array<ResourceName> prefabs = {};
@@ -141,14 +149,17 @@ class LF_BuyerSale
 			return LF_EBuyerSale.FAILED;
 		}
 
+		// A held village's street tax is held back from the payout, once (#5680).
+		int tax = LF_StreetTax.Quote(user, total, unixNow);
+		int net = total - tax;
 		bool marked = LF_LaunderConfig.CrimePaysMarked();
 		int got;
 		if (marked)
-			got = LF_MarkedCash.Add(user, total, REASON_SALE, true);
+			got = LF_MarkedCash.Add(user, net, REASON_SALE, true);
 		else
-			got = LF_MoneyUtils.AddCash(user, total, REASON_SALE, "", true);
+			got = LF_MoneyUtils.AddCash(user, net, REASON_SALE, "", true);
 
-		if (got != total)
+		if (got != net)
 		{
 			// A payout that did not land: take back what did, return every unit.
 			if (got > 0)
@@ -160,16 +171,19 @@ class LF_BuyerSale
 			}
 
 			GiveBack(user, prefabs, taken);
-			LF_Debug.Error(FEATURE, string.Format("buyer sale by %1 failed: paid %2 of %3 (%4); goods returned", key, got, total, marked));
+			LF_Debug.Error(FEATURE, string.Format("buyer sale by %1 failed: paid %2 of %3 (%4); goods returned", key, got, net, marked));
 			return LF_EBuyerSale.FAILED;
 		}
 
 		// Cash is on the ledger already (AddCash); marked notes get their own trail line, like the station's.
 		if (marked)
-			LF_EventBus.Publish(LF_OnMoneyMoved.CreateFull(key, LF_Ledger.ACCOUNT_MARKED, total, true, REASON_SALE, LF_MarkedCash.Count(user), ""));
+			LF_EventBus.Publish(LF_OnMoneyMoved.CreateFull(key, LF_Ledger.ACCOUNT_MARKED, net, true, REASON_SALE, LF_MarkedCash.Count(user), ""));
 
-		paid = total;
+		paid = total - LF_StreetTax.Collect(user, tax, marked, unixNow);
 		LF_Debug.Info(FEATURE, string.Format("buyer sale by %1: %2 line(s) for %3 (%4)", key, prefabs.Count(), total, LF_BuyerSale.Currency(marked)));
+
+		// A sale can close a quest ("sell the sample"): the quests hear which goods were paid for (#3768).
+		LF_QuestSignals.ReportBuyerSale(user, prefabs);
 		return LF_EBuyerSale.OK;
 	}
 
@@ -212,6 +226,7 @@ class LF_BuyerSale
 	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
+		LzLastSale();
 		s_mLastSale.Clear();
 	}
 }
@@ -275,7 +290,7 @@ class LF_BuyerSaleAction : ScriptedUserAction
 		LF_EBuyerSale result = LF_BuyerSale.ServerSell(pUserEntity, pOwnerEntity, System.GetUnixTime(), now, paid);
 		if (result == LF_EBuyerSale.OK)
 		{
-			LF_Utils.NotifyEntity(pUserEntity, "#LF-BuyerSale_Sold", "#LF-BuyerSale_Title", 4.0, paid.ToString());
+			LF_Utils.NotifyEntity(pUserEntity, "#LF-BuyerSale_Sold", "#LF-BuyerSale_Title", 4.0, LF_MoneyFormat.FormatMoney(paid));
 			return;
 		}
 

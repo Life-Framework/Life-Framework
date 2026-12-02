@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kit": "lighthouse-drop",
+  "system": "supply-run",
+  "source": {
+    "file": "tools/town/kits/sources/lighthouse-drop.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -0.8,
+        -0.8
+      ],
+      "max": [
+        2.7,
+        1.2
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "A lighthouse's drop spot (#5301, #5299): hostless on a free plot by the keeper's cottage, no building, so the kit never turns past the dossier yaw, and every row rests on the probed ground (`--terrain`). The pallet carries the crate stack and the Hand-in row and registers as place kind lighthouse_drop under `{place}_{slot}` (`lighthouse_east`, `highstone_supply-drop`), the site id the pack's LF_SupplyRun_Everon1989.conf lists (`town fit` writes the place id into `{place}` and the slot id into `{slot}`). The board stands 2.2 m east of the pallet facing it. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "drop-pallet",
+      "name": "Drop_Pallet",
+      "prefab": "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SupplyDropComponent",
+          "set": {
+            "m_sPlaceId": "\"{place}_{slot}\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "drop-board",
+      "name": "Drop_Board",
+      "prefab": "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        2.2,
+        0,
+        0.4
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"supply_drop\""
+          },
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}

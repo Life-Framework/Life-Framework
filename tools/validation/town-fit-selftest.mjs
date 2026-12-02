@@ -21,7 +21,12 @@
 // red-proof: before verifySteps existed (audit and look steps inline in main, the audit on no world, `look` on a bare x,z) this threw "fitMod.verifySteps is not a function" (2026-11-17).
 // red-proof: with claimOfBase() and isIntegrationBranch() not applied in planFit()/worktreeTownClaims() the stacked -suffix and integration-worktree cases printed "FAIL a -suffix branch was refused its base draft's own slot" and "FAIL an integration worktree's claim copy blocked a fit" (2026-11-18, #3101).
 // red-proof: with the source-name preference removed from sourceComponent() the prefab-less taxi pad took the drop pad's guid and this printed "FAIL a prefab-less row took the wrong source entity" (2026-11-18, #2318).
+// red-proof: before the sameAsMain filter, `town fit saint-philippe supermarket --refit` printed "town-fit fail ... 16 problem(s)" (REFUSE ... already claimed on worktree ...), one per sibling worktree holding main's own claim file (2026-11-19, #3516, observed on the real repo).
+// red-proof: 2026-11-23 (#4444) with kitNameOf() returning the template slot's kit only this printed "FAIL kitNameOf ignored the mapping entry's kit", "FAIL a mapping entry's kit was not used" and "FAIL a mapping kit with no file was not refused by name".
+// red-proof: 2026-11-30 (#5328) with the `{slot}` substitution removed from planFit() this printed "FAIL a {slot} set value did not become the slot id" (observed below).
+// red-proof: 2026-12-01 (#5720) with the `{place}` substitution absent from planFit() this printed "FAIL a {place} set value did not become the place id" (observed below).
 // red-proof: with the kit rows' yaw ignored (anchor yaw 0) this printed "FAIL shop row fit-display is not where kit apply puts it" (2026-11-16).
+// red-proof: 2026-11-19 (#3666) with the hostless branch of planFit()/planFitSeated() and the map check left out this printed 7 FAILs: "a hostless plot slot did not plan: mapping: slot shop: a plot needs a prefab to place on it", "the hostless claim is undefined", "a hostless plot on a lake was not refused", "a hostless terrain row did not take the probed height".
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -286,6 +291,86 @@ try {
   check(!claimOfBase(claim("origin/main"), stacked), "a claim on origin/main was let through (that is --refit's job)");
   check(!claimOfBase(claim("open PR #3016 (ws/town-draft-saint-philippe-cafe)", "bank"), { ...stacked, slot: "bank" }), "a branch with no '-<word>' tail counted as stacked");
   check(!claimOfBase(claim("open PR #3016 (ws/town-draft-saint-philippe-cafe)"), { ...stacked, branch: "ws/town-draft-saint-philippe-cafe" }), "the draft's own branch counted as stacked on itself");
+}
+
+// A sibling worktree's untouched copy of main's claim file is not a rival under --refit (#3516); an edited copy still is.
+{
+  const { claimBody } = fitMod;
+  const main = { place: "saint-philippe", slot: "supermarket", rows: 4, where: "origin/main", file: "tools/town/claims/saint-philippe-supermarket.json" };
+  const copy = { rows: 4, slot: "supermarket", place: "saint-philippe", where: "worktree Life-Framework-ws-other", file: "tools/town/claims/saint-philippe-supermarket.json" };
+  check(claimBody(main) === claimBody(copy), "a worktree's copy of main's claim, keys in another order, did not compare equal");
+  check(claimBody(main) !== claimBody({ ...copy, rows: 5 }), "a worktree's edited claim compared equal to main's");
+}
+
+// A worktree cut from an older main holds an older version of main's claim file: its blob is in main's history for that file (#3566).
+// red-proof: 2026-11-19, `town fit saint-philippe police --refit` printed "town-fit fail ... 96 problem(s)", one REFUSE per sibling worktree whose claim had 56 rows where main's has 57.
+{
+  const fakeExec = (cmd, args) => {
+    if (args[0] === "log") return { status: 0, stdout: "c2\nc1\n" };
+    if (args[0] === "rev-parse") return { status: 0, stdout: args[1].startsWith("c2") ? "blobNew\n" : "blobOld\n" };
+    return { status: 1, stdout: "" };
+  };
+  const blobs = fitMod.mainClaimBlobs(fakeExec, "tools/town/claims/x.json");
+  check(blobs.has("blobOld") && blobs.has("blobNew") && !blobs.has("blobEdited"), "main's claim-file history was not read as a set of blobs");
+  check(fitMod.mainClaimBlobs(() => ({ status: 1, stdout: "" }), "x").size === 0, "a failed git log did not give an empty set");
+}
+
+// ---- a hostless plot (#3666): a lake, a pond or a field has no building; the kit stands on a dossier plot's open ground
+{
+  const p1 = dossier.freePlots.plots.find((p) => p.id === "p1");
+  const hostless = { ...mapping, slots: { ...mapping.slots, shop: { plot: "p1", hostless: true, why: ["fixture"] } } };
+  const hp = fitMod.planFit({ ...base, mapping: hostless }, ctx());
+  check(hp.ok, `a hostless plot slot did not plan: ${(hp.errors || []).join("; ")}`);
+  check(hp.claim?.plot === "p1" && hp.claim.hostless === true && !hp.claim.building && hp.claim.destruction?.mode === "none", `the hostless claim is ${JSON.stringify(hp.claim)}`);
+  check(!/LF_FittedBuildingComponent|SCR_DestructionMultiPhaseComponent/.test(hp.layerText || ""), "a hostless slot wrote a building hook or a building");
+  check(hp.anchor?.x === p1.x && hp.anchor?.z === p1.z && hp.anchor?.yaw === 0, `the hostless anchor is ${JSON.stringify(hp.anchor)}: it must be the plot's own centre, unturned`);
+  check(/m_sKind "StoreCounter"/.test(hp.layerText || ""), "a hostless slot lost its place marker");
+  // On a lake: refused. Off it: planned.
+  const wetDossier = { ...dossier, water: { bodies: [{ id: "w1", name: "Lake_Fixture", outline: [[p1.x - 10, p1.z - 10], [p1.x + 10, p1.z - 10], [p1.x + 10, p1.z + 10], [p1.x - 10, p1.z + 10]] }] } };
+  const wet = fitMod.planFit({ ...base, dossier: wetDossier, mapping: hostless }, ctx());
+  check(!wet.ok && /lies on the water w1/.test((wet.errors || []).join(" ")), "a hostless plot on a lake was not refused");
+  // The same plot needs no prefab in the mapping check; an ordinary plot entry still does.
+  const mapMod = await import(pathToFileURL(join(ROOT, "tools", "town", "map.mjs")).href);
+  const probs = mapMod.checkMapping(hostless, dossier, template);
+  check(!probs.some((p) => /needs a prefab/.test(p)), `a hostless plot was asked for a prefab: ${probs.join("; ")}`);
+  const noPre = mapMod.checkMapping({ ...mapping, slots: { ...mapping.slots, shop: { plot: "p1", why: ["fixture"] } } }, dossier, template);
+  check(noPre.some((p) => /needs a prefab/.test(p)), "a plain plot entry with no prefab was accepted");
+  // An open-ground row rests on the probed terrain, with no host shell to seat on.
+  const tk = JSON.parse(JSON.stringify(kit));
+  tk.rows[0].mount = "terrain";
+  const seated = await fitMod.planFitSeated({ ...base, kits: { "fit-kit": tk }, mapping: hostless }, { ...ctx(), shell: { shell: async () => null }, terrain: { at: () => 77.5 } });
+  check(seated.ok && seated.terrainPoints.length === 1 && seated.rows[0].coords[1] === 77.5, `a hostless terrain row did not take the probed height (${JSON.stringify(seated.rows?.[0]?.coords)})`);
+}
+
+// ---- `{slot}` in a kit row's set value is the slot's id (BB-13 #5328: the extraction marker's place id is the slot id)
+{
+  const tk = JSON.parse(JSON.stringify(kit));
+  tk.rows[0].config = [...(tk.rows[0].config ?? []), { component: "LF_PlaceComponent", guid: "5C17B3A1E4D8F20A", set: { m_sId: '"{slot}"' }, blocks: [] }];
+  const sp = fitMod.planFit({ ...base, kits: { "fit-kit": tk } }, ctx());
+  check(sp.ok && /m_sId "shop"/.test(sp.layerText || "") && !/\{slot\}/.test(sp.layerText || ""), `a {slot} set value did not become the slot id (${(sp.errors || []).join("; ")})`);
+}
+
+// ---- `{place}` in a set value is the place id (#5720: the supply-drop pallet's id is `<place>_<slot>`, one kit for lighthouse, highstone, ...)
+{
+  const tk = JSON.parse(JSON.stringify(kit));
+  tk.rows[0].config = [...(tk.rows[0].config ?? []), { component: "LF_PlaceComponent", guid: "5C17B3A1E4D8F20A", set: { m_sId: '"{place}_{slot}"' }, blocks: [] }];
+  const sp = fitMod.planFit({ ...base, kits: { "fit-kit": tk } }, ctx());
+  check(sp.ok && /m_sId "sample-square_shop"/.test(sp.layerText || "") && !/\{place\}/.test(sp.layerText || ""), `a {place} set value did not become the place id (${(sp.errors || []).join("; ")})`);
+}
+
+// ---- a per-host kit: the mapping entry's `kit` replaces the template's (#4444, the Levie bar's house is not Chotain's)
+{
+  const mapMod = await import(pathToFileURL(join(ROOT, "tools", "town", "map.mjs")).href);
+  const variant = { ...kit, kit: "fit-kit-variant" };
+  const withKit = { ...mapping, slots: { ...mapping.slots, shop: { ...mapping.slots.shop, kit: "fit-kit-variant" } } };
+  check(fitMod.kitNameOf({ id: "shop", kit: "fit-kit" }, withKit.slots.shop) === "fit-kit-variant" && fitMod.kitNameOf({ id: "shop", kit: "fit-kit" }, mapping.slots.shop) === "fit-kit", "kitNameOf ignored the mapping entry's kit, or changed an entry with none");
+  const pv = fitMod.planFit({ ...base, mapping: withKit, kits: { "fit-kit": kit, "fit-kit-variant": variant } }, ctx());
+  check(pv.ok && pv.claim.kit === "fit-kit-variant", `a mapping entry's kit was not used (${(pv.errors || []).join("; ")} / claim kit ${pv.claim?.kit})`);
+  const miss = fitMod.planFit({ ...base, mapping: withKit, kits: { "fit-kit": kit } }, ctx());
+  check(!miss.ok && (miss.errors || []).some((e) => /kit 'fit-kit-variant'/.test(e)), "a mapping kit with no file was not refused by name");
+  check(!mapMod.checkMapping(withKit, dossier, template).some((p) => /"kit"/.test(p)), "a plain mapping kit name was refused");
+  const badKit = { ...mapping, slots: { ...mapping.slots, shop: { ...mapping.slots.shop, kit: "../x" } } };
+  check(mapMod.checkMapping(badKit, dossier, template).some((p) => /"kit" must be a plain kit name/.test(p)), "a kit name with a path was accepted");
 }
 
 console.log(failed ? `SUMMARY town-fit-selftest fail ${failed}` : "SUMMARY town-fit-selftest ok");

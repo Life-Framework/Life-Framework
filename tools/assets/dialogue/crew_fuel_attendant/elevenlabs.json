@@ -1,0 +1,67 @@
+{
+  "id": "crew_fuel_attendant",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "hands_up": {
+      "hash": "986ad55e6deef4da",
+      "date": "2026-11-30",
+      "voice_id": "en_US-ljspeech-high",
+      "voice_name": "en_US-ljspeech-high",
+      "model": "piper",
+      "engine": "piper",
+      "text": "Hands where I can see them!",
+      "chars": 27,
+      "chars_total": 0,
+      "request_id": "",
+      "seconds": 1.47,
+      "mouth": "299655498788425378687597441000"
+    },
+    "okay": {
+      "hash": "ce4118adf315146a",
+      "date": "2026-11-30",
+      "voice_id": "en_US-ljspeech-high",
+      "voice_name": "Piper en_US-ljspeech (high)",
+      "model": "piper",
+      "engine": "piper",
+      "text": "Okay, okay, take it!",
+      "chars": 20,
+      "chars_total": 0,
+      "request_id": "",
+      "seconds": 1.95,
+      "mouth": "8922259971587112898510005498168214200000"
+    },
+    "register": {
+      "hash": "65a6544fd2cd5c4d",
+      "date": "2026-11-30",
+      "voice_id": "en_US-ljspeech-high",
+      "voice_name": "Piper en_US-ljspeech (high)",
+      "model": "piper",
+      "engine": "piper",
+      "text": "The register's open, don't shoot!",
+      "chars": 33,
+      "chars_total": 0,
+      "request_id": "",
+      "seconds": 2.09,
+      "mouth": "673996375835644119914844259735776952031000"
+    },
+    "gone": {
+      "hash": "d8bde1407fc827c2",
+      "date": "2026-11-30",
+      "voice_id": "en_US-ljspeech-high",
+      "voice_name": "Piper en_US-ljspeech (high)",
+      "model": "piper",
+      "engine": "piper",
+      "text": "They're gone, call the gendarmes!",
+      "chars": 33,
+      "chars_total": 0,
+      "request_id": "",
+      "seconds": 2.27,
+      "mouth": "6998523996543310000259946414885366532113511000"
+    }
+  },
+  "voice": {
+    "id": "en_US-ljspeech-high",
+    "name": "Piper en_US-ljspeech (high)",
+    "source": "piper"
+  }
+}

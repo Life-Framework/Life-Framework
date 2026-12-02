@@ -18,7 +18,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CLAIMS_DIR, LAYER_DIR, claimNameOf, layerNameOf } from "./check.mjs";
-import { anchorFor, planFitSeated } from "./fit.mjs";
+import { anchorFor, framedRows, planFitSeated } from "./fit.mjs";
 import { toLocal, toWorld } from "./kit.mjs";
 import { checkMapping, loadTemplate } from "./map.mjs";
 import { shellReader } from "./seat.mjs";
@@ -29,6 +29,43 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SLUG_RX = /^[a-z0-9][a-z0-9-]*$/;
 export const DROP_PREFAB = "{CF8596F431D9EE52}Prefabs/Props/Roleplay/LF_ParcelDrop.et";
 export const DROP_SOURCE = "addons/LF_Everon1989/Prefabs/Props/Roleplay/LF_ParcelDrop.et";
+// The slot's kit picks the prop: the parcel run's mailbox, the fuel run's drum (LF_FuelDrop, #3370) or the illicit buyer's spot marker (core LF_BuyerSpot, #3416).
+export const DROP_KITS = {
+  "parcel-drops": { prefab: DROP_PREFAB, source: DROP_SOURCE },
+  // The postal van run (LF_PostalRun): a post office stand where the run starts, unloads and hands in, one per office.
+  "postal-drops": { prefab: "{BEEEAB7F4544E89C}Prefabs/Props/Roleplay/LF_PostalPoint_Everon.et", source: "addons/LF_Everon1989/Prefabs/Props/Roleplay/LF_PostalPoint_Everon.et" },
+  "fuel-drops": { prefab: "{3E8B5A27C94D61F0}Prefabs/Props/Roleplay/LF_FuelDrop.et", source: "addons/LF_Everon1989/Prefabs/Props/Roleplay/LF_FuelDrop.et" },
+  "buyer-spots": { prefab: "{208688EDE535B6A4}Prefabs/Systems/Laundering/LF_BuyerSpot.et", source: "addons/LifeFramework/Prefabs/Systems/Laundering/LF_BuyerSpot.et" },
+  // The placeable ATM (#3352, #3355): each machine overrides the prefab's place id (`placeComp` is the prefab's own LF_PlaceComponent GUID) so the ATMs are told apart in LF_Places.
+  atms: { prefab: "{7070D89FFB6DC880}Prefabs/Props/Money/LF_ATM.et", source: "addons/LifeFramework/Prefabs/Props/Money/LF_ATM.et", placeComp: "{7070D89FFB6DC889}", placeId: (dr) => `atm.${dr.place}.${dr.building}` },
+  // A payphone booth at a kerb beside a building (#3358): back to the wall, front to the street, like a mailbox.
+  payphones: { prefab: "{8F2C6E1D4B7A5093}Prefabs/Comms/LF_Payphone.et", source: "addons/LifeFramework/Prefabs/Comms/LF_Payphone.et" },
+  // A bus stop sign at a kerb beside a building, like a payphone: each overrides its LF_BusStopComponent stop id, and its
+  // name when the mapping entry gives a `label` (a pack string key), so the timetable tells the stops apart.
+  "bus-stops": {
+    prefab: "{D3B1C7A4E2F05986}Prefabs/Travel/LF_BusStop.et", source: "addons/LifeFramework/Prefabs/Travel/LF_BusStop.et",
+    placeComp: "{9900D66B63362F47}", placeClass: "LF_BusStopComponent", placeIdField: "m_sStopId",
+    placeId: (dr) => `bus.${dr.place}.${dr.building}`, placeFields: (dr) => (dr.label ? { m_sLabel: dr.label } : {}),
+  },
+  // A home's "For sale" sign (#3584, `town homes`): placed with the same entrance-wall seat as a drop.
+  // A resident home's brass name plate (#3233, `town residenthomes`): the small vanilla wall plate, seated like a drop.
+  "resident-plate": { prefab: "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et", source: "addons/LifeFramework/Prefabs/Props/Signs/LF_Sign_PlateSmall.et" },
+  // The police car pool board (#4352): a cork board on the station wall, its bay 6 m in front. No slot kit names it; the station card seats its one board with this entry.
+  "police-car-board": { prefab: "{AEFD4F9B8A69C66E}Prefabs/Props/Police/LF_PoliceCarPoolBoard.et", source: "addons/LifeFramework/Prefabs/Props/Police/LF_PoliceCarPoolBoard.et" },
+  // The respray bay's bench (#4589, WO-L9b): on the mechanic's garage wall. Its pad offset is world-axis, so the placed bay overrides
+  // it, and its place id and pad id too; the seated line carries those by hand, so no slot kit names it.
+  "livery-bay": { prefab: "{837750C2B0CBF9D9}Prefabs/Props/LF_LiveryBay.et", source: "addons/LifeFramework/Prefabs/Props/LF_LiveryBay.et" },
+  // The medic fleet board (#4432, #4566): a cork board on the clinic wall, its bay 6 m in front. No slot kit names it; the clinic board card seats its one board with this entry.
+  "medic-fleet-board": { prefab: "{7626F19FBE72C466}Prefabs/Props/Medic/LF_MedicCarPoolBoard.et", source: "addons/LifeFramework/Prefabs/Props/Medic/LF_MedicCarPoolBoard.et" },
+  // The opening-hours plate beside a shop door (#4834): LF_Sign_HoursPlate (enamel style, prints the keeper's hours), flush on the customer-side wall
+  // at eye height (pivot 1.5 m over the ground: `lift` stands its base over the ground for the wall seat, `dy` raises it after), out of every
+  // door's swing and walk-up (`bounds` is the body's box from `place bounds`, for the door test).
+  "hours-plates": {
+    prefab: "{379F4E8692F36269}Prefabs/Props/Signs/LF_Sign_HoursPlate.et", source: "addons/LifeFramework/Prefabs/Props/Signs/LF_Sign_HoursPlate.et",
+    lift: 0.25, dy: 1.25, scale: 0.8, bounds: { min: [-0.467, -0.225, -0.002], max: [0.433, 0.225, 0.034] },
+  },
+  "house-sale": { prefab: "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et", source: "addons/LifeFramework/Prefabs/Props/Property/LF_HouseSaleSign.et" },
+};
 const OUTSIDE = 1.0; // the mailbox starts this far outside the footprint; the wall seat slides it the rest of the way
 const GROUND_LIFT = 0.03; // the mailbox's foot stands this far above the dossier's floor height: a hairline over the ground, never in it
 const WALL_AIR = 0.05; // the seat puts the back on the wall plane; a corrugated or ribbed wall still clips it, so it stands this far off
@@ -62,7 +99,8 @@ export function exitDistance(poly, x, z, dx, dz) {
 // (metres) off the dossier's floor height, for a drop on sloping ground.
 // `turn` (0 to 3, quarter turns) puts the mailbox on another side than the entrance side (0), for a building whose entrance
 // side is a loading dock or a canopy.
-export function dropKit(building, slotId, sideways = null, lift = GROUND_LIFT, turn = 0) {
+export function dropKit(building, slotId, sideways = null, lift = GROUND_LIFT, turn = 0, kitName = "parcel-drops", alongAt = null) {
+  const prop = DROP_KITS[kitName] ?? DROP_KITS["parcel-drops"];
   const front = "+z";
   const a = anchorFor(building, { anchoring: { front, floorY: building.firstFloor ?? 0 } });
   const [lx, lz] = [[0, 1], [1, 0], [0, -1], [-1, 0]][((turn % 4) + 4) % 4];
@@ -83,6 +121,8 @@ export function dropKit(building, slotId, sideways = null, lift = GROUND_LIFT, t
     ox = r3(Math.max(-(half - 0.6), Math.min(half - 0.6, ox)));
   }
   if (sideways !== null) ox = r3(half * sideways);
+  // `along` (metres, from the kit's centre line, + toward the kit's +x): an exact spot on the wall, for a plate on a pier between a window and a door.
+  if (alongAt !== null && Number.isFinite(alongAt)) ox = r3(alongAt);
   const reachOut = r3(reach + OUTSIDE);
   const offset = [r3(lx * reachOut + lz * ox), lift, r3(lz * reachOut - lx * ox)];
   const yaw = r3((Math.atan2(lx, lz) * 180) / Math.PI);
@@ -91,12 +131,12 @@ export function dropKit(building, slotId, sideways = null, lift = GROUND_LIFT, t
     id,
     kit: {
       schema: 1,
-      kit: "parcel-drops",
+      kit: kitName,
       system: "jobs",
-      source: { file: DROP_SOURCE, group: "*", origin: "prefab", frame: "building-local" },
+      source: { file: prop.source, group: "*", origin: "prefab", frame: "building-local" },
       scope: "room",
       anchoring: { floorY: building.firstFloor ?? 0, floors: [{ id: "f0", y: building.firstFloor ?? 0 }], footprint: { source: "rows", min: [offset[0], offset[2]], max: [offset[0], offset[2]] }, front, counters: [], adapt: "One mailbox outside the entrance wall; the offset is the footprint's own reach, then the host's wall seat slides it to the wall." },
-      rows: [{ id, prefab: DROP_PREFAB, role: "interactable", verb: "against wall", tags: ["wall"], offset, yaw, config: [], wall: "+z", floor: "f0" }],
+      rows: [{ id, prefab: prop.prefab, role: "interactable", verb: "against wall", tags: ["wall"], offset, yaw, config: [], wall: "+z", floor: "f0" }],
     },
   };
 }
@@ -111,33 +151,82 @@ async function gameReader() {
   }
 }
 
-const entityLine = (e) => `GenericEntity ${e.name} : "${e.ref}" {
+const entityLine = (e) => `GenericEntity ${e.name} : "${e.ref}" {${e.placeId ? `
+ components {
+  ${e.placeClass ?? "LF_PlaceComponent"} "${e.placeComp}" {
+   ${e.placeIdField ?? "m_sId"} "${e.placeId}"${Object.entries(e.placeFields ?? {}).map(([k, v]) => `
+   ${k} "${v}"`).join("")}
+  }
+ }` : ""}
  coords ${e.coords.join(" ")}
- angleY ${e.yaw}
+ angleY ${e.yaw}${e.scale ? `
+ scale ${e.scale}` : ""}
 }`;
 
+// Pure: the prop's oriented box in the audit's shape ({ c, h, a }) at its final spot: the seated row `ent` (coords, yaw), a hair off the wall
+// (WALL_AIR along its facing) and raised by `dy`.
+export function boxAt(bounds, ent, dy, scale = 1) {
+  const k = (ent.yaw * Math.PI) / 180;
+  const at = [ent.coords[0] + Math.sin(k) * WALL_AIR, ent.coords[1] + dy, ent.coords[2] + Math.cos(k) * WALL_AIR];
+  const mid = [0, 1, 2].map((i) => ((bounds.min[i] + bounds.max[i]) / 2) * scale);
+  const [ox, oz] = toWorld(mid[0], mid[2], ent.yaw);
+  return {
+    c: [at[0] + ox, at[1] + mid[1], at[2] + oz],
+    h: [0, 1, 2].map((i) => ((bounds.max[i] - bounds.min[i]) / 2) * scale),
+    a: [[Math.cos(k), 0, -Math.sin(k)], [0, 1, 0], [Math.sin(k), 0, Math.cos(k)]],
+  };
+}
+
 // One drop's plan: the shared town-fit planner, with an in-memory mapping and template for the drop's own place.
-export async function planDrop({ drop, slotId, dossier, root, shell, readGame }) {
+export async function planDrop({ drop, slotId, dossier, root, shell, readGame, kitName = "parcel-drops", accept = null }) {
   const building = dossier.buildings.find((b) => b.id === drop.building);
   if (!building) return { ok: false, errors: [`${drop.place}: building ${drop.building} is not in its dossier`], warnings: [] };
-  const template = { schema: 1, kind: "drops", slots: [{ id: slotId, required: false, kit: "parcel-drops", host: "building", needs: { interior: "optional" }, places: [] }] };
+  const template = { schema: 1, kind: "drops", slots: [{ id: slotId, required: false, kit: kitName, host: "building", needs: { interior: "optional" }, places: [] }] };
   const mapping = { schema: 1, template: template.kind, place: dossier.place.slug, slots: { [slotId]: { building: building.id } } };
   // The wall in front of a doorway or window is no wall to sit on: try the door side, then the middle and both thirds of the wall.
   let plan = null;
   // A mapping entry's own `sideways` and `lift` (set after a look or the audit shows the default spot clips) skip the search.
-  const tries = drop.sideways !== undefined ? [drop.sideways] : [null, 0, 0.45, -0.45, 0.8, -0.8];
+  // `accept(entity)` (optional, #3886): a seat on the wall is only taken when it returns true, so a caller that knows the doors
+  // slides the prop along the wall to the next spot; a wall with no accepted spot is a refused plan.
+  // A prop with `bounds` (a wall plate at eye height) is taken only out of every door's swing and walk-up, as `town homes` does for its sign.
+  const prop = DROP_KITS[kitName];
+  if (!accept && prop?.bounds) {
+    const { doorHit, loadDoors } = await import("./homes.mjs");
+    const doors = loadDoors(root, dossier.place.slug);
+    accept = (ent) => !doorHit(boxAt(prop.bounds, ent, drop.dy ?? prop.dy ?? 0, prop.scale ?? 1), doors);
+  }
+  const tries = drop.sideways !== undefined || drop.along !== undefined ? [drop.sideways ?? null] : accept ? [null, 0, 0.45, -0.45, 0.8, -0.8, 0.25, -0.25, 0.65, -0.65, 0.95, -0.95] : [null, 0, 0.45, -0.45, 0.8, -0.8];
+  let accepted = false;
   for (const sideways of tries) {
-    const { id, kit } = dropKit(building, slotId, sideways, drop.lift ?? GROUND_LIFT, drop.turn ?? 0);
+    const { id, kit } = dropKit(building, slotId, sideways, drop.lift ?? prop?.lift ?? GROUND_LIFT, drop.turn ?? 0, kitName, drop.along ?? null);
     const opts = { place: drop.place, slot: slotId, dossier, mapping, template, kits: { [kit.kit]: kit }, skipClaims: true, fetch: false };
     plan = { ...(await planFitSeated(opts, { root, readGame, shell })), rowId: id, building };
-    if (!plan.ok || plan.seat?.rows?.[0]?.wall) break;
+    if (!plan.ok) break;
+    if (plan.seat?.rows?.[0]?.wall && (!accept || accept(plan.ents.rowEnts[0]))) {
+      accepted = true;
+      break;
+    }
   }
+  if (accept && plan?.ok && !accepted) plan = { ...plan, ok: false, errors: [...(plan.errors ?? []), "no spot on this wall clears the doors"] };
   // Off the wall by WALL_AIR along the mailbox's facing (the wall it was seated on is behind it).
   const e = plan?.ok ? plan.ents.rowEnts[0] : null;
-  if (e && plan.seat?.rows?.[0]?.wall) {
+  if (e && prop?.scale) e.scale = prop.scale;
+  if (e && prop?.placeId) Object.assign(e, { placeId: prop.placeId(drop), placeComp: prop.placeComp, placeClass: prop.placeClass, placeIdField: prop.placeIdField, placeFields: prop.placeFields?.(drop) });
+  const onWall = !!plan?.seat?.rows?.[0]?.wall;
+  // A mapping entry's `dy` (metres, after the wall seat): the ground at the seated spot is higher or lower than the dossier's
+  // floor height of the host, as the contact sheet (`look contact`) reads it. Unlike `lift` it never moves the wall seat (#3880).
+  const dy = Number.isFinite(drop.dy) ? drop.dy : prop?.dy;
+  if (e && Number.isFinite(dy)) e.coords = [e.coords[0], r3(e.coords[1] + dy), e.coords[2]];
+  if (e && onWall) {
     const a = (e.yaw * Math.PI) / 180;
     e.coords = [r3(e.coords[0] + Math.sin(a) * WALL_AIR), e.coords[1], r3(e.coords[2] + Math.cos(a) * WALL_AIR)];
-    plan.layerText = `${entityLine(e)}
+  }
+  if (e && (onWall || prop?.placeId)) {
+    // Written in its prefab's frame like every fitted row (tools/lib/height-frame.mjs); a drop prop that reads y over the
+    // terrain has no probed ground here and is refused rather than written in the wrong frame.
+    const f = framedRows([e], { root, frameOfRef: shell?.frameOf ?? null });
+    if (f.pending.length) plan = { ...plan, ok: false, errors: [...(plan.errors ?? []), `${e.ref} reads y over the terrain (RELATIVE_Y): a wall drop is planned in world heights`] };
+    else plan.layerText = `${entityLine(f.rowEnts[0])}
 `;
   }
   return plan;
@@ -174,13 +263,14 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     const r = spawnSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], { cwd: root, encoding: "utf8", windowsHide: true });
     return r.status === 0 ? String(r.stdout).trim() : null;
   })();
-  if (!flags.dry && !flags["out-dir"] && !new RegExp(`^ws/town-draft-${place}-${slotId}$`).test(branch ?? "")) {
-    console.log(`REFUSE  town drops writes an island layer only from the worktree ws/town-draft-${place}-${slotId} (this is ${branch ?? "unknown"}); or pass --dry`);
+  if (!flags.dry && !flags["out-dir"] && !new RegExp(`^ws/town-draft-${place}-${slotId}(-[a-z0-9-]+)?$`).test(branch ?? "")) {
+    console.log(`REFUSE  town drops writes an island layer only from the worktree ws/town-draft-${place}-${slotId}[-word] (this is ${branch ?? "unknown"}); or pass --dry`);
     return 1;
   }
 
   let plans;
   let mapping;
+  let slotKit = "parcel-drops";
   try {
     const placeDir = join(root, "docs", "everon", "places", place);
     const dossier = readJson(join(placeDir, "dossier.json"), "dossier");
@@ -188,6 +278,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     const template = loadTemplate(mapping.template, root);
     const slot = template.slots.find((s) => s.id === slotId);
     if (!slot || slot.host !== "outposts") throw new Error(`the ${template.kind} template has no outposts slot '${slotId}'`);
+    slotKit = slot.kit;
     const entry = mapping.slots?.[slotId];
     if (!entry || entry.none) throw new Error(`slot ${slotId} is not mapped (an entry with "drops": [{ place, building }])`);
     const outposts = {};
@@ -197,7 +288,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     const shell = ctxShell ?? shellReader(root);
     const readGame = await gameReader();
     plans = [];
-    for (const drop of entry.drops) plans.push({ drop, plan: await planDrop({ drop, slotId, dossier: outposts[drop.place], root, shell, readGame }) });
+    for (const drop of entry.drops) plans.push({ drop, plan: await planDrop({ drop, slotId, dossier: outposts[drop.place], root, shell, readGame, kitName: slotKit }) });
   } catch (e) {
     console.log(`REFUSE  ${e.message}`);
     return 1;
@@ -228,8 +319,9 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     place,
     slot: slotId,
     drops: mapping.slots[slotId].drops.map((d) => ({ place: d.place, building: d.building })),
-    kit: "parcel-drops",
-    size: "small",
+    kit: slotKit,
+    // Five lit booths are five lights: the small budget allows three (#3358), so a payphones slot is medium.
+    size: slotKit === "payphones" ? "medium" : "small",
     layer: `${LAYER_DIR}/${layerName}`,
     kinds: [],
     rows: plans.length,

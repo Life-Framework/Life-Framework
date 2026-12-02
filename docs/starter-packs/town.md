@@ -19,10 +19,13 @@ tools\cli town fit <place> <slot> --no-look  # iterate with this: writes MainWor
 tools\cli town fit <place> <slot>            # the same, then TWO island looks (outside and --interior auto): once, at the end
 tools\cli town fit <place> <slot> --refit   # re-fit a slot already claimed on main (its own claim); another PR's or slot's claim still refuses
 tools\cli town fit <place> <slot> --check    # per-row seat corrections (floor, wall, clip) against the layer on disk; writes nothing
+tools\cli town fit <place> <slot> --refit --terrain --no-look   # open-ground site (kit rows `"mount": "terrain"`): the server probes the ground under each row into tools/town/terrain/<place>-<slot>.json; a plain fit and --check read that file. A SCR_DestructibleEntity row (a net fence) counts its y over the ground: no probe, y about 0
+tools\cli town vegetation <place> <slot> [--write|--verify]   # open-ground slot only: the island's trees and bushes in its clearing -> the kit's boxed clear entries, hidden by the carrier (#4724; docs/architecture/base-world-clear.md)
 tools\cli town check <place>                 # static kinds and claims; then audit placement --world MainWorld
 tools\cli town ready <state>                 # every place of the state passes, systems present, arrival route walks
 tools\cli look place:<place>/<slot>          # the slot on the island (MainWorld): wide, obliques, top, kit close-ups
-tools\cli look place:<place>/<slot> --interior auto   # its ground floor from inside
+tools\cli look place:<place>/<slot> --interior auto   # its ground floor from inside, at the slot's counter/desk/clerk row
+tools\cli look place:<place>/<slot> --interior <row>  # at one kit row (Fit_ name or suffix: lf_medic_duty_desk), any floor
 ```
 - **Pictures come from `look place:<place>/<slot>`** (docs/visual-testing.md "look place:"): it opens the pack's MainWorld
   and reads the viewpoint from the dossier and mapping. A plain area, `town:<area>` or `x,z` opens DebugWorld, where an
@@ -38,6 +41,7 @@ tools\cli look place:<place>/<slot> --interior auto   # its ground floor from in
 - Ship it like any card: `tools\cli wt ship <slug> --refs <N> --body-file tmp\pr-body-<slug>.md --commit "<subject>"`
   opens the PR and turns on auto-merge. No maintainer approval is needed (since 2026-11-18). One island slot per card.
   The PR body embeds the before and after `look place:` pictures and a contact sheet (docs/visual-testing.md).
+- **A kit is cut for one building prefab.** Where the template's kit was cut for another house (Levie's bar is in `House_Village_E_1I04sf_green`, the `village-bar` kit in `House_Village_E_1L02`), cut a variant (`tools/town/kits/village-bar-1i04.json`: that house's floor, offsets and a `clear` list of its own furniture) and name it on the mapping entry, `"kit": "village-bar-1i04"`; `town fit`, `town stamp` and `town author --from` read it in place of the template's.
 - Claims live in `tools/town/claims/<place>-<slot>.json`; a claim `origin/main` or an open PR holds is refused.
   `--refit` ignores this slot's own claim on `origin/main` (re-fitting a slot already merged) and still refuses an open PR, a sibling worktree or another slot holding it.
 
@@ -52,13 +56,21 @@ tools\cli look place:<place>/<slot> --interior auto   # its ground floor from in
 - A fitted vanilla building gets its destruction override (D15), or a fitted floor falls in.
 - Towns are checked by audit and pictures, never by layout tests.
 - A place waiting for its state stays `dark`: no spawn, interactable or NPC.
-- Use Workbench `look`, not sessions: two island sessions do not fit the pool's RAM.
+- Use Workbench `look`, not sessions: two island sessions do not fit the pool's RAM. The exceptions are sign text and
+  the 22:00 check, one session each (below). `look` draws sign faces blank (it prints a `NOTE`): not a defect.
+  `session down` deletes the client screenshots: `session.mjs pull <dir>` (or `evidence`) before it.
+- **Every slot a player uses is graded at 22:00 too** (`polish` skill "Night"): a work site, counter, sign plate or door
+  that cannot be found in the dark is BELOW. A lamp mesh with no light gets `LF_LanternGlow` (stood on a `Stool_01` if it
+  lay in grass), a fire `LF_CampFlame`, a front or window `node tools/town/nightlights.mjs <place>`; a shop fascia lights itself.
+  Kit rows and layer change together, in that slot's own `town-draft-<place>-<slot>-night` worktree.
+- One slot per branch. Two PRs that both append `docs/features/<area>.md` go CONFLICTING on GitHub; `prs heal` merges them.
 - `validate` checks only your slot (layer and claim agree, footprint, branch guard). The other slots of the place being
   unfitted is fine; `town check <place>` lists them as "not fitted yet". `town check <place> --complete` (and
   `town ready`) is the completeness gate, for the lead, not for a card's PR.
 - Building interiors: `brief building` is the fit-out recipe, run in the debug grid first.
+- A shop fit's sign def is its own file `addons/LF_Everon1989/Configs/Signs/LF_Signs_Everon1989/LF_Signs_<Shop>.conf` plus `.meta` (fresh GUID); never append to `LF_Signs_Everon1989.conf` or the mission header (`docs/architecture/sign-system.md`).
 
 ## Environment
-No Workbench on the maintainer's PC (Gaming-Box); on lf-testbox (PC1) it is allowed through the pool (`toolscli status` says which you are on). Never pin a machine. Run in the foreground (timeout up to 600000 ms) or
+No Workbench on the maintainer's PC (Gaming-Box); on lf-testbox (PC1) it is allowed through the pool (`tools\cli status` says which you are on). Never pin a machine. Run in the foreground (timeout up to 600000 ms) or
 `t3_background_wait`; never end the turn with a run pending. Never `--force`, `rm -rf` or `Remove-Item -Recurse` a
 worktree (`wt prune`). Never admin-merge.

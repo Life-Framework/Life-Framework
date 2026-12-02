@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kit": "prison-visit",
+  "system": "jail",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/GridWorld/GridWorld_Layers/Grid_slice_dt_18.layer",
+    "origin": "Workshop_01_Main",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{CFF7F6F7042AFFEF}Prefabs/Structures/Industrial/Houses/Workshop_01/Workshop_01_Main.et"
+  },
+  "anchoring": {
+    "floorY": 0.2,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.2
+      }
+    ],
+    "footprint": {
+      "source": "catalog",
+      "min": [
+        -6.2,
+        -3.7
+      ],
+      "max": [
+        5.95,
+        3.87
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The visitor phone room (D6): b14 Workshop_01_Main on the Correctional Center yard (docs/everon/places/prison/mapping.json, slot visit); b13 Workshop_01_Side is the fallback and takes the same row. Frame: the workshop's own origin, yaw 0 = the building's front. The kit adds one wall phone (LF_PrisonPhoneWall: one 'Call <name>'s pager' row per other connected player, #5665) and nothing else: the workshop shell already has its own table and two chairs, so the visit side sits at those. The phone hangs on the inside of the +x end wall 1.4 m up, 2 m clear of the cement mixer that stands at the wall's middle (the +z wall seats on its outer yard face: the host shell has no inner collider there). A LF_LanternGlow 2.5 m up beside it lights the corner from 18:00 to 06:00 (#5675). Rows are rigid: shift, never stretch. b14's entrances (4 doors, none read by the survey) are verified in the fit pictures: a door and a window on the +z yard wall, a metal door on the -x end, so b13 stays unused."
+  },
+  "rows": [
+    {
+      "id": "visit-phone",
+      "prefab": "{4F1C7A2D9B3E8056}Prefabs/Comms/LF_PrisonPhoneWall.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        5.5,
+        1.4,
+        2
+      ],
+      "yaw": -90,
+      "floor": "f0",
+      "wall": "+x"
+    },
+    {
+      "id": "visit-lamp-glow",
+      "name": "Visit_LampGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        5.1,
+        2.5,
+        2
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "free"
+    }
+  ]
+}

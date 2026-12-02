@@ -9,6 +9,9 @@ class LF_TraderItem
 
 	[Attribute(defvalue: "false", uiwidget: UIWidgets.CheckBox, desc: "Is this item illegal?")]
 	bool m_bIllegal;
+
+	[Attribute(defvalue: "false", uiwidget: UIWidgets.CheckBox, desc: "Posted on the chalk price board beside this trader. When any row of a trader is posted, the board lists those rows at this trader's own prices; with none posted it shows the market's goods")]
+	bool m_bPosted;
 }
 
 class LF_TraderManagerComponentClass: GameComponentClass
@@ -23,6 +26,9 @@ class LF_TraderManagerComponent : GameComponent
 
 	[Attribute(defvalue: "false", uiwidget: UIWidgets.CheckBox, desc: "Is this a black market trader?")]
 	bool m_bBlackMarket;
+
+	[Attribute("", UIWidgets.EditBox, "Premium buyer id (#3599). When a LF_BuyerDemand row names this buyer and the good, the sale pays the row's price up to its demand instead of the list value above. Empty is an ordinary trader")]
+	string m_sBuyerId;
 
 	//------------------------------------------------------------------------------------------------
 	//! Sell seam: the unit value a trader pays for one prefab. An unlisted prefab, a missing list,

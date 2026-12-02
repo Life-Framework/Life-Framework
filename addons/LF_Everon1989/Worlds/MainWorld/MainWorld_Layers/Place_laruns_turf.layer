@@ -1,0 +1,17 @@
+GenericEntity Fit_laruns_turf_Place {
+ components {
+  LF_PlaceComponent "{59EA1A45E62F9169}" {
+   m_sKind "turf-pole"
+   m_sId "laruns.turf"
+  }
+ }
+ coords 7580 81.6 5523
+}
+GenericEntity Fit_laruns_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "laruns"
+  }
+ }
+ coords 7580 81.813 5523
+}

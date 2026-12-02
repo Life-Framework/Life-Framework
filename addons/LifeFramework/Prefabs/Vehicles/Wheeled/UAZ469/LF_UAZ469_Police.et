@@ -23,6 +23,16 @@ Vehicle : "{C8B16ABCA57679A2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_
   }
   ActionsManagerComponent "{C97BE5489221AE18}" {
    additionalActions + {
+    LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
+     ParentContextList {
+      "default"
+     }
+    }
+    LF_RepairKitAction "{3332A1C0E5D70011}" {
+     ParentContextList {
+      "default"
+     }
+    }
     LF_VehicleLockAction "{E8BD9E1428464528}" {
      ParentContextList {
       "door_l01"
@@ -49,6 +59,95 @@ Vehicle : "{C8B16ABCA57679A2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_
      UIInfo UIInfo "{5EA2C40200000002}" {
       Name "#LF-Search_Vehicle_Action"
      }
+    }
+    LF_VehicleSearchFullAction "{5EA2C50200000001}" {
+     ParentContextList {
+      "door_l01"
+     }
+     UIInfo UIInfo "{5EA2C50200000002}" {
+      Name "#LF-Search_Full_Action"
+     }
+    }
+    LF_JailPutInVehicleAction "{B2E1080B00000001}" {
+     ParentContextList {
+      "door_l01"
+     }
+     UIInfo UIInfo "{B2E1080B00000002}" {
+      Name "#EL-Escort_PutIn"
+     }
+     "Sort Priority" 7
+    }
+    LF_JailTakeOutOfVehicleAction "{3431A0E100000003}" {
+     ParentContextList {
+      "door_l01"
+     }
+     UIInfo UIInfo "{3431A0E100000004}" {
+      Name "#EL-Escort_TakeOut"
+     }
+     "Sort Priority" 8
+    }
+    LF_UnitStatusAction "{4204A1C000000001}" {
+     ParentContextList {
+      "door_l01"
+      "door_l01_int"
+     }
+     UIInfo UIInfo "{4204A1C000000002}" {
+      Name "#LF-UnitStatus_ActionAvailable"
+     }
+     "Sort Priority" 9
+    }
+    LF_UnitStatusAction "{4204A1C000000003}" {
+     ParentContextList {
+      "door_l01"
+      "door_l01_int"
+     }
+     UIInfo UIInfo "{4204A1C000000004}" {
+      Name "#LF-UnitStatus_ActionBusy"
+     }
+     "Sort Priority" 10
+     m_bBusy 1
+    }
+    LF_CallCloseAction "{4585C10000000001}" {
+     ParentContextList {
+      "door_l01"
+      "door_l01_int"
+     }
+     UIInfo UIInfo "{4585C10000000002}" {
+      Name "#LF-CallOutcome_ActionResolved"
+     }
+     "Sort Priority" 11
+     m_eOutcome 1
+    }
+    LF_CallCloseAction "{4585C10000000003}" {
+     ParentContextList {
+      "door_l01"
+      "door_l01_int"
+     }
+     UIInfo UIInfo "{4585C10000000004}" {
+      Name "#LF-CallOutcome_ActionNoOneFound"
+     }
+     "Sort Priority" 12
+     m_eOutcome 2
+    }
+    LF_CallCloseAction "{4585C10000000005}" {
+     ParentContextList {
+      "door_l01"
+      "door_l01_int"
+     }
+     UIInfo UIInfo "{4585C10000000006}" {
+      Name "#LF-CallOutcome_ActionUnfounded"
+     }
+     "Sort Priority" 13
+     m_eOutcome 3
+    }
+    LF_RunPlateAction "{4204A1C000000005}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{4204A1C000000006}" {
+      Name "#LF-RunPlate_Action"
+     }
+     "Sort Priority" 14
     }
    }
   }

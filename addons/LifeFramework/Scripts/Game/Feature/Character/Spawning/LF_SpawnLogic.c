@@ -23,9 +23,10 @@ class LF_SpawnLogic : SCR_SpawnLogic
 	protected bool m_bReplacedBody;
 
 	//------------------------------------------------------------------------------------------------
+	//! A pack's LF_CharacterConfig.m_iStartingBank (Everon: $2,000) wins over m_iStartingBank when it sets one.
 	int GetStartingBank()
 	{
-		return LF_DebugMoneyTopUp.StartingBank(IsDebugMoneyTopUp(), Math.Max(0, m_iStartingBank), m_iTopUpBankTarget);
+		return LF_DebugMoneyTopUp.StartingBank(IsMoneyTopUpOn(), LF_Utils.MaxInt(0, LF_CharacterConfig.StartingBank(m_iStartingBank)), m_iTopUpBankTarget);
 	}
 
 	//! Playtest only: nobody runs out of money. On spawn and every 60 s a bank under the low mark is
@@ -71,6 +72,14 @@ class LF_SpawnLogic : SCR_SpawnLogic
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Whether the bank and cash top-up runs: the helper flag, less a header that closes only the
+	//! top-up (m_bLF_MoneyTopUpOff, the playtest town). The bank rob kit still reads IsDebugMoneyTopUp.
+	bool IsMoneyTopUpOn()
+	{
+		return LF_MissionHeader.MoneyTopUp(IsDebugMoneyTopUp());
+	}
+
+	//------------------------------------------------------------------------------------------------
 	bool IsPlaytestHub()
 	{
 		return LF_MissionHeader.PlaytestHelper(m_bPlaytestHub);
@@ -80,7 +89,7 @@ class LF_SpawnLogic : SCR_SpawnLogic
 	//! Tops up one player now and arms the 60 s server timer (once).
 	protected void TopUpPlayer(int playerId, IEntity character)
 	{
-		if (!IsDebugMoneyTopUp())
+		if (!IsMoneyTopUpOn())
 			return;
 
 		LF_DebugMoneyTopUp.Apply(LF_Utils.GetPlayerUID(playerId), character, m_iTopUpBankLow, m_iTopUpBankTarget, m_iTopUpCashLow, m_iTopUpCashTarget);
@@ -135,6 +144,7 @@ class LF_SpawnLogic : SCR_SpawnLogic
 	//! Registration retries per player. Capped so a player whose UID or account never resolves
 	//! (or who left) does not keep a ~1 s retry alive for the whole session.
 	protected static ref map<int, int> s_mRegisterRetries;
+	// lf-fixed: retry bound or retry delay of an engine-readiness wait, not a balance value
 	static const int MAX_REGISTER_RETRIES = 60;
 
 	//------------------------------------------------------------------------------------------------
@@ -368,12 +378,8 @@ class LF_SpawnLogic : SCR_SpawnLogic
 			return;
 		}
 
-		EntitySpawnParams spawnParams();
-		spawnParams.TransformMode = ETransformMode.WORLD;
-		Math3D.AnglesToMatrix(yawPitchRoll, spawnParams.Transform);
-		spawnParams.Transform[3] = position + "0 0.1 0"; // Anti lethal terrain clipping
-
-		IEntity character = GetGame().SpawnEntityPrefab(Resource.Load(prefab), GetGame().GetWorld(), spawnParams);
+		// Anti lethal terrain clipping: spawn a little above the ground.
+		IEntity character = LF_Utils.SpawnEntityPrefab(prefab, position + "0 0.1 0", yawPitchRoll);
 		if (!character)
 		{
 			LF_Debug.Error("Spawn", "failed to spawn player character from prefab: " + prefab);
@@ -392,6 +398,8 @@ class LF_SpawnLogic : SCR_SpawnLogic
 		// The signed-up delivery job (kept across death and restarts) goes on the new body. After the
 		// hand-over: the job component reads the player id from the body its player controls.
 		LF_CivilianJob.ApplySignUpToCharacter(LF_Utils.GetPlayerUID(playerId), character);
+		// A gathering job taken at a desk after the sign-up is the newer one (#4959).
+		LF_WorkplaceJobs.ApplyToCharacter(LF_Utils.GetPlayerUID(playerId), character);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -417,6 +425,8 @@ class LF_SpawnLogic : SCR_SpawnLogic
 		// The saved delivery sign-up loads while nobody is connected, so it found no body then (#3353).
 		// Put the job and the career level on this one, as a fresh spawn does; both are idempotent.
 		LF_CivilianJob.ApplySignUpToCharacter(uid, body);
+		// Then the gathering job the player took at a desk, the newer one (#4959): a miner stays a miner.
+		LF_WorkplaceJobs.ApplyToCharacter(uid, body);
 		LF_PlayerJobComponent jobs = LF_Component<LF_PlayerJobComponent>.Find(body);
 		if (jobs)
 			jobs.PullCareerFor(uid);
@@ -456,6 +466,11 @@ class LF_SpawnLogic : SCR_SpawnLogic
 			return true;
 		}
 
+		// Jail time wins (LF_SpawnPriority): the body is created in the cell or the compound, never moved
+		// there after the spawn (#5938). A dead prisoner is still billed (OnBodyCreated) but wakes in the cell.
+		if (LF_Jail.ResolveSpawn(LF_Utils.GetPlayerUID(playerId), position))
+			return true;
+
 		if (LF_HospitalRespawn.ResolveWake(playerId, LF_Utils.GetPlayerUID(playerId), position, yawPitchRoll))
 			return true;
 
@@ -464,8 +479,7 @@ class LF_SpawnLogic : SCR_SpawnLogic
 		if (LF_FirstSpawnBeds.Resolve(playerId, characterPersistenceId, position, yawPitchRoll))
 			return true;
 
-		// Order (LF_SpawnPriority): the jail return (after the spawn, LF_Jail.OnPlayerSpawned), the
-		// hospital wake, the first-spawn bed, then the saved spot (off by default, #1778), the player's
+		// Order (LF_SpawnPriority): the jail return (LF_Jail.ResolveSpawn above), the hospital wake, the first-spawn bed, then the saved spot (off by default, #1778), the player's
 		// own house (#2652), then the role's spawn point below.
 		if (LF_RejoinSpot.Resolve(playerId, LF_Utils.GetPlayerUID(playerId), characterPersistenceId, position, yawPitchRoll))
 			return true;
@@ -526,6 +540,7 @@ class LF_SpawnLogic : SCR_SpawnLogic
 	{
 		LF_Debug.Info("Spawn", "player " + playerId + " spawned " + characterPersistenceId + " for the first time");
 		LF_FirstSpawnBeds.OnFirstSpawn(playerId, character);
+		LF_WelcomeGuide.OnFirstSpawn(playerId, characterPersistenceId);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -549,6 +564,7 @@ class LF_SpawnLogic : SCR_SpawnLogic
 		LF_Stores.ReattachUnpaid(LF_Utils.GetPlayerUID(playerId), character);
 
 		LF_ServiceRadio.TuneForAccount(LF_PlayerAccountManager.GetInstance().GetFromCache(playerId), character);
+		LF_GangRadioRelay.SyncCharacter(character);	// the relay range is derived from the saved hold, never saved
 		BindAccountComponents(playerId, characterPersistenceId, character);
 
 		// After the inventory so the printed bill has a pocket to land in.

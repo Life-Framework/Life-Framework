@@ -30,6 +30,21 @@ class LF_StorageItemRecord : Managed
 	[NonSerialized()]
 	string m_sHouseKey;
 
+	//! Condition of a gathering tool (LF_ToolConditionComponent, #4821), -1 for anything that is not
+	//! one. Travels in the separate "toolcondition" save section, like the house key.
+	[NonSerialized()]
+	float m_fToolCondition = -1;
+
+	//! A crate the weekly boat landed (LF_BoatContact, #5581). Travels in the separate "boatcrate"
+	//! save section, like the stolen flag.
+	[NonSerialized()]
+	bool m_bBoatCrate;
+
+	//! The UTC day key of the reserve run a cash box was taken in (LF_ReserveCashBoxComponent), 0 for
+	//! anything else. Travels in the "reserve" save section, like the boat crate mark.
+	[NonSerialized()]
+	int m_iReserveRun;
+
 	//------------------------------------------------------------------------------------------------
 	static LF_StorageItemRecord Create(string prefab, int quantity, int parent, int storage, int slot)
 	{
@@ -152,6 +167,17 @@ class LF_StorageSnapshot
 	static const string FEATURE = "CarriedInventory";
 
 	protected static ref map<string, ref LF_StorageSnapshotRecord> s_mSnapshots;
+	//! Depth of Apply calls running: a restore puts saved items back and no count cap refuses them.
+	protected static int s_iApplying;
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: whether a saved snapshot is being put back right now. A storage that caps how many
+	//! items it takes lets these through: a refused restore insert is deleted and the next capture
+	//! saves the cut (#5298). The cap refuses only what a player adds next.
+	static bool IsApplying()
+	{
+		return s_iApplying > 0;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	protected static map<string, ref LF_StorageSnapshotRecord> Snapshots()
@@ -271,6 +297,9 @@ class LF_StorageSnapshot
 			copy.m_sSerial = source.m_sSerial;
 			copy.m_bStolen = source.m_bStolen;
 			copy.m_sHouseKey = source.m_sHouseKey;
+			copy.m_fToolCondition = source.m_fToolCondition;
+			copy.m_bBoatCrate = source.m_bBoatCrate;
+			copy.m_iReserveRun = source.m_iReserveRun;
 			int parent = source.m_iParent;
 			if (parent >= 0 && parent < heldIndex && held[parent])
 			{
@@ -459,6 +488,52 @@ class LF_StorageSnapshot
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Removes the items whose \p drop entry is true from one record, keeping each kept item's parent.
+	//! An item something sits in stays. \p drop is indexed like the record's items.
+	//! \return The quantity removed.
+	static int StripAt(notnull LF_StorageSnapshotRecord record, notnull array<bool> drop)
+	{
+		int count = record.m_aItems.Count();
+		array<bool> holds = {};
+		holds.Resize(count);
+		foreach (LF_StorageItemRecord held : record.m_aItems)
+		{
+			if (held && held.m_iParent >= 0 && held.m_iParent < count)
+				holds[held.m_iParent] = true;
+		}
+
+		int removed;
+		array<int> newIndex = {};
+		newIndex.Resize(count);
+		array<ref LF_StorageItemRecord> kept = {};
+		for (int index = 0; index < count; index++)
+		{
+			LF_StorageItemRecord entry = record.m_aItems[index];
+			if (entry && !holds[index] && index < drop.Count() && drop[index])
+			{
+				removed += entry.m_iQuantity;
+				newIndex[index] = -1;
+				continue;
+			}
+
+			newIndex[index] = kept.Count();
+			kept.Insert(entry);
+		}
+
+		if (kept.Count() == count)
+			return removed;
+
+		foreach (LF_StorageItemRecord moved : kept)
+		{
+			if (moved && moved.m_iParent >= 0 && moved.m_iParent < count)
+				moved.m_iParent = newIndex[moved.m_iParent];
+		}
+
+		record.m_aItems = kept;
+		return removed;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Removes one item of the prefab from one stored snapshot (a held cargo the restart refunds, #2481).
 	//! \return How many were removed (0 or 1); 0 when the snapshot is not stored or holds none.
 	static int StripOne(string ownerKey, string slot, ResourceName prefab)
@@ -530,6 +605,7 @@ class LF_StorageSnapshot
 	static void ResetStatics()
 	{
 		s_mSnapshots = null;
+		s_iApplying = 0;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -691,10 +767,16 @@ class LF_StorageSnapshot
 					record.m_sSerial = serialComponent.GetSerial();
 
 				record.m_bStolen = LF_StolenGoods.IsStolen(item);
+				record.m_bBoatCrate = LF_BoatContact.IsBoatCrate(item);
+				record.m_iReserveRun = LF_ReserveCashBox.RunOf(item);
 
 				LF_KeyComponent houseKey = LF_KeyComponent.Cast(item.FindComponent(LF_KeyComponent));
 				if (houseKey)
 					record.m_sHouseKey = houseKey.GetHouseIdentifier();
+
+				LF_ToolConditionComponent toolCondition = LF_ToolConditionComponent.Of(item);
+				if (toolCondition)
+					record.m_fToolCondition = toolCondition.GetCondition();
 
 				items.Insert(record);
 				CaptureChildren(item, items.Count() - 1, items, visited);
@@ -722,7 +804,9 @@ class LF_StorageSnapshot
 
 		array<IEntity> resolved = {};
 		resolved.Resize(record.m_aItems.Count());
+		s_iApplying++;
 		int spawned = ApplyChildren(manager, root, -1, record.m_aItems, resolved);
+		s_iApplying--;
 		LF_Debug.Info(FEATURE, string.Format("applied %1/%2: %3 record(s), %4 spawned", record.m_sOwnerKey, record.m_sSlot, record.m_aItems.Count(), spawned));
 		return spawned;
 	}
@@ -781,6 +865,9 @@ class LF_StorageSnapshot
 			SetSerial(occupants[match], item);
 			SetStolen(occupants[match], item);
 			SetHouseKey(occupants[match], item);
+			SetToolCondition(occupants[match], item);
+			SetBoatCrate(occupants[match], item);
+			LF_ReserveCashBox.RestoreRun(occupants[match], item.m_iReserveRun);
 		}
 
 		// What the snapshot does not list is not carried: default prefab contents included.
@@ -885,6 +972,96 @@ class LF_StorageSnapshot
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: a gathering tool gets back its condition (#4821). A record without one (-1) leaves the
+	//! tool as it is; an item without the component is skipped.
+	protected static void SetToolCondition(IEntity entity, LF_StorageItemRecord item)
+	{
+		if (item.m_fToolCondition < 0)
+			return;
+
+		LF_ToolConditionComponent tool = LF_ToolConditionComponent.Of(entity);
+		if (!tool)
+		{
+			LF_Debug.Warn(FEATURE, string.Format("tool condition %1 not restored: %2 has no tool condition component", item.m_fToolCondition, item.m_sPrefab));
+			return;
+		}
+
+		tool.SetCondition(item.m_fToolCondition);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The "toolcondition" section (#4821): one row per stored snapshot that holds a gathering tool,
+	//! its conditions parallel to the item list (-1 = not a tool).
+	static array<ref LF_StorageToolConditionRecord> ExportToolConditions()
+	{
+		array<ref LF_StorageToolConditionRecord> rows = new array<ref LF_StorageToolConditionRecord>();
+		if (!s_mSnapshots)
+			return rows;
+
+		foreach (string key, LF_StorageSnapshotRecord record : s_mSnapshots)
+		{
+			if (!record || !record.m_aItems)
+				continue;
+
+			LF_StorageToolConditionRecord row = new LF_StorageToolConditionRecord();
+			row.m_sOwnerKey = record.m_sOwnerKey;
+			row.m_sSlot = record.m_sSlot;
+			bool any;
+			foreach (LF_StorageItemRecord item : record.m_aItems)
+			{
+				float condition = -1;
+				if (item)
+					condition = item.m_fToolCondition;
+
+				if (condition >= 0)
+					any = true;
+
+				row.m_aConditions.Insert(condition);
+			}
+
+			if (any)
+				rows.Insert(row);
+		}
+
+		return rows;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Runs after the carried payload loaded the snapshots. Replacement: every item of a matched
+	//! snapshot takes the row's value. A row whose snapshot is gone or whose item count differs is
+	//! skipped with a warning (those tools come back at full).
+	//! \return Number of snapshots that took their tool conditions.
+	static int ApplyToolConditions(array<ref LF_StorageToolConditionRecord> rows)
+	{
+		if (!rows)
+			return 0;
+
+		int matched;
+		foreach (LF_StorageToolConditionRecord row : rows)
+		{
+			if (!row || !row.m_aConditions)
+				continue;
+
+			LF_StorageSnapshotRecord record = Get(row.m_sOwnerKey, row.m_sSlot);
+			if (!record || !record.m_aItems || record.m_aItems.Count() != row.m_aConditions.Count())
+			{
+				LF_Debug.Warn(FEATURE, string.Format("tool conditions for %1/%2 skipped: no matching snapshot", row.m_sOwnerKey, row.m_sSlot));
+				continue;
+			}
+
+			for (int index = 0; index < record.m_aItems.Count(); index++)
+			{
+				if (record.m_aItems[index])
+					record.m_aItems[index].m_fToolCondition = row.m_aConditions[index];
+			}
+
+			matched++;
+		}
+
+		return matched;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server: a stamped item gets its serial back. An item without the component is skipped.
 	protected static void SetSerial(IEntity entity, LF_StorageItemRecord item)
 	{
@@ -909,6 +1086,18 @@ class LF_StorageSnapshot
 	{
 		if (item.m_bStolen && !LF_StolenGoods.IsStolen(entity))
 			LF_StolenGoods.Mark(entity);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a restored boat crate is a boat crate again (#5581), so a relog or a restart does not turn
+	//! it into a plain crate the outpost buyer refuses. The record decides: a live crate a plain record
+	//! claims (matched by prefab) loses its mark, so a mark is never copied onto a second crate.
+	protected static void SetBoatCrate(IEntity entity, LF_StorageItemRecord item)
+	{
+		if (item.m_bBoatCrate)
+			LF_BoatContact.MarkBoatCrate(entity);
+		else
+			LF_BoatContact.UnmarkBoatCrate(entity);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1191,6 +1380,29 @@ class LF_StorageSnapshot
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! A restored stack no storage could take: its units go onto a carried stack of the same prefab (uncapped).
+	//! \return That stack, or null when there is none (the caller then deletes the item as before).
+	protected static LF_QuantityComponent JoinCarriedStack(InventoryStorageManagerComponent manager, LF_StorageItemRecord item)
+	{
+		if (item.m_iQuantity < 1)
+			return null;
+
+		array<IEntity> carried = LF_InventoryUtils.FindItemsByPrefab(manager, item.m_sPrefab);
+		foreach (IEntity other : carried)
+		{
+			LF_QuantityComponent stack = LF_Component<LF_QuantityComponent>.Find(other);
+			if (!stack || stack.GetRemainingCapacity() < item.m_iQuantity)
+				continue;
+
+			stack.AddQuantity(item.m_iQuantity);
+			LF_Debug.Warn(FEATURE, string.Format("restore: no storage took %1 x%2 under its weight cap; joined a carried stack", item.m_sPrefab, item.m_iQuantity));
+			return stack;
+		}
+
+		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected static IEntity SpawnInto(InventoryStorageManagerComponent manager, IEntity owner, array<BaseInventoryStorageComponent> storages, LF_StorageItemRecord item)
 	{
 		Resource resource = Resource.Load(item.m_sPrefab);
@@ -1211,16 +1423,26 @@ class LF_StorageSnapshot
 			return null;
 		}
 
-		SetQuantity(entity, item);
 		SetAmmo(entity, item);
 		SetSerial(entity, item);
 		SetStolen(entity, item);
 		SetHouseKey(entity, item);
+		SetToolCondition(entity, item);
+		SetBoatCrate(entity, item);
+		LF_ReserveCashBox.RestoreRun(entity, item.m_iReserveRun);
 
-		// A restored stack keeps its own slot instead of merging into a neighbour.
-		bool isStack = entity.FindComponent(LF_QuantityComponent) != null;
+		// A restored stack keeps its own slot instead of merging into a neighbour. It goes in as one unit and takes its
+		// saved quantity after the insert: a stack weighs what it holds (#5401), and a save from before that must
+		// come back whole, never refused by a weight cap and deleted.
+		LF_QuantityComponent stack = LF_QuantityComponent.Cast(entity.FindComponent(LF_QuantityComponent));
+		bool isStack = stack != null;
 		if (isStack)
+		{
 			LF_QuantityComponent.SetTransferIntent(entity, true);
+			// A record with no quantity keeps the spawn's own (SetQuantity below ignores it), as before.
+			if (item.m_iQuantity >= 1)
+				stack.SetQuantity(1);
+		}
 
 		// The server's own insert: a restricted storage (hideout stash) takes this carrier-less item (#2584).
 		EntityID scope = LF_ServerInsertScope.Begin(entity);
@@ -1241,13 +1463,25 @@ class LF_StorageSnapshot
 		if (!inserted)
 		{
 			if (isStack)
+			{
 				LF_QuantityComponent.RemoveTransferIntent(entity);
+
+				// Every storage is at its weight cap (a save from before stacks weighed their quantity, #5401): join
+				// a carried stack of the same item rather than lose the units. The cap only refuses what comes next.
+				LF_QuantityComponent joined = JoinCarriedStack(manager, item);
+				if (joined)
+				{
+					SCR_EntityHelper.DeleteEntityAndChildren(entity);
+					return joined.GetOwner();
+				}
+			}
 
 			LF_Debug.Warn(FEATURE, string.Format("restore could not insert '%1' into %2 - deleting", item.m_sPrefab, LF_Utils.GetPrefabName(owner)));
 			SCR_EntityHelper.DeleteEntityAndChildren(entity);
 			return null;
 		}
 
+		SetQuantity(entity, item);
 		return entity;
 	}
 }

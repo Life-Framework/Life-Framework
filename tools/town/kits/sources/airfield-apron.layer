@@ -1,0 +1,51 @@
+// Kit source for the airfield apron (#5294): the hangar pad (the sale desk, the helicopter appears 14 m out in front of it), a marked
+// landing pad, the four check-flight gate markers (#5342) and the windsock. The frame is the apron plot's centre (extract with
+// `--origin 0,0,0`); +x east, +z north. The desk stands in front of the hangar mouth facing west, its pad 14 m out; gate 0 (lift off)
+// stands 12 m south of that pad, gate 1 (hover) 30 m north of it, gate 2 (cross) west of gate 1, and gate 3 (land) at the landing pad,
+// 9 m north of its centre so the pole is not in the landing circle (the gate counts a landing inside 15 m of it). The windsock stands
+// on the grass island by the tower. No world coordinates.
+GenericEntity AirfieldApron_HangarPad : "{5E8B2A9D4C71F036}Prefabs/Props/LF_HangarPad.et" {
+ coords 13 0 -13
+ angleY -90
+}
+StaticModelEntity AirfieldApron_HangarMark : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
+ coords -1 0 -13
+}
+StaticModelEntity AirfieldApron_LandingPad : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
+ coords -25 0 -15
+}
+GenericEntity AirfieldApron_Gate0 : "{ABD59ED9FF9F2BEC}Prefabs/Props/License/LF_FlightCheckGate.et" {
+ components {
+  LF_FlightCheckGateComponent "{0AC0BD2F782C660D}" {
+   m_iOrder 0
+  }
+ }
+ coords -1 0 -25
+}
+GenericEntity AirfieldApron_Gate1 : "{ABD59ED9FF9F2BEC}Prefabs/Props/License/LF_FlightCheckGate.et" {
+ components {
+  LF_FlightCheckGateComponent "{0AC0BD2F782C660D}" {
+   m_iOrder 1
+  }
+ }
+ coords -1 0 17
+}
+GenericEntity AirfieldApron_Gate2 : "{ABD59ED9FF9F2BEC}Prefabs/Props/License/LF_FlightCheckGate.et" {
+ components {
+  LF_FlightCheckGateComponent "{0AC0BD2F782C660D}" {
+   m_iOrder 2
+  }
+ }
+ coords -25 0 17
+}
+GenericEntity AirfieldApron_Gate3 : "{ABD59ED9FF9F2BEC}Prefabs/Props/License/LF_FlightCheckGate.et" {
+ components {
+  LF_FlightCheckGateComponent "{0AC0BD2F782C660D}" {
+   m_iOrder 3
+  }
+ }
+ coords -25 0 -6
+}
+GenericEntity AirfieldApron_Windsock : "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et" {
+ coords 31.5 0 28
+}

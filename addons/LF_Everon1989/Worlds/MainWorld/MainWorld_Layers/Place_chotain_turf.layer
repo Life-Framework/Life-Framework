@@ -1,0 +1,17 @@
+GenericEntity Fit_chotain_turf_Place {
+ components {
+  LF_PlaceComponent "{A7A162A7326B9202}" {
+   m_sKind "turf-pole"
+   m_sId "chotain.turf"
+  }
+ }
+ coords 7144.1 117.95 6035.3
+}
+GenericEntity Fit_chotain_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "chotain"
+  }
+ }
+ coords 7144.1 118.35 6035.3
+}

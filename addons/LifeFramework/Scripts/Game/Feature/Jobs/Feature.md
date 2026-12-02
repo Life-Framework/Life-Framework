@@ -55,6 +55,7 @@ that activity is what pays (gathering/processing already feed this funnel).
 - `LF_JobDialogue.c` — `LF_DialogueHook_JobSignUp` (#2740): a dialogue reply signs the player up for the
   delivery job its param names (career level and standing gates, then `SetJob`), as the counter does.
 
+- `LF_PostalRun` + `LF_PostalRunActions.c` — the postal van run (beginner DELIVERY work): a post stand lends a keyed van, sacks load at home and unload at the nearest office 800 m away (`m_fMinDistance`; a pack overlay can set it, as it can the delivery drop distance `m_fRunMinDistance`: the playtest town uses 150 m and 80 m, #4326), the hand-in pays the `POSTAL` run pay row once. Lost, wrecked or abandoned van: no pay, van taken back (`docs/features/jobs-level-licenses-whitelist.md`).
 - `LF_WorkplaceComponent` + `Prefabs/Jobs/LF_Workplace.et` (#1111) — the generic
   workplace: job id, `LF_Places` registration (kind `Workplace`), punch-clock clock-in action and
   an optional NPC slot. The police and medic duty desks inherit it.
@@ -70,3 +71,17 @@ that activity is what pays (gathering/processing already feed this funnel).
 `m_bLF_TestUnlockOnDedicated`. `LF_WhitelistManager.IsFactionRestricted` / `IsJobRestricted` then return false,
 which opens the police roster, the job whitelist and the licence whitelist in one place. It logs
 `LF_Debug.Warn` "job gates bypassed (testing)" once. Never on for the flagship: `validate-flagship-job-gates`.
+
+## Export order board (#4411)
+
+`LF_ExportBoard.c`: the board kind `exportboard` and the sign row source `exportorders` over `LF_ExportOrderBook`. `LF_ExportBoardActions.c`: `LF_ExportBoardTakeAction` (one per printed line, slot 0 up) and the take RPC `RpcAsk_LF_ExportTake(orderId)`. Prefab `Prefabs/Props/LF_ExportOrderBoard.et`. The take names the order by id, never the slot. A modded class cannot call a method another folder's modded `SCR_PlayerController` adds, so the post-take refresh is a static on a plain class. Test `jobs/export-board`.
+
+## Export crane hand-in (#4580)
+
+`LF_ExportCraneHandInAction.c`: the "Hand in the export order" row on the crane spot and `LF_ExportCraneHandIn.Serve`, the server side (a 6 m reach check, then `LF_ExportOrderCraneComponent.HandIn`, then the pay or refusal toast). Prefab `Prefabs/Props/LF_ExportCraneSpot.et`: a vanilla wooden pallet box (destruction off) carrying the crane component (place id `dock`) and the row. `LF_ExportOrderHarness.c`: the dev-gated harness verb `exportorder take|give short|rest` behind `agent-box/proofs/export-crane-proof.mjs`. Test `jobs/export-crane-hand-in` (WORLD).
+
+## Lighthouse supply run (#5299)
+
+`LF_SupplyRun.c`: the rules. `Take` (Hauling 15, the DELIVERY track: a crate spawns and is hoisted onto the shoulder like any chain good) and `Deliver` (the crate from the shoulder, or a trunk at the spot; the first crate at a lighthouse on a real day pays its site row through `LF_MoneyUtils.AddCash`, a second is refused with `#LF-SupplyRun_RefuseServed` and stays with the hauler). The day book is in memory, not saved. `LF_SupplyRunActions.c`: `LF_SupplyDepotComponent` (place kind `supply_depot`), `LF_SupplyDropComponent` (kind `lighthouse_drop`, the lighthouse's place id) and the two action rows. `LF_SupplyRunConfig.c`: pack overlay (sites, gate level, XP); the pack file is `Configs/Jobs/LF_SupplyRun_Everon1989.conf`. The prefabs and their placement are WW-20. `tools\cli economy` prints each lighthouse as $/h and flags a run outside the $600 to $800 high civilian band. Test `jobs/supply-run` (WORLD).
+
+The props (#5301): `Prefabs/Jobs/LF_SupplyDepot.et` and `LF_SupplyDrop.et` carry the two components and the action rows; the town kits `supply-depot` and `lighthouse-drop` place them with a `LF_Sign_Posts` board (`supply_depot`, `supply_drop` in the pack's `LF_Signs_SupplyRun.conf`). The board is not `LF_TownBoard`: that prefab always draws the town map's cards and ignores a sign id (#5301 follow-up).

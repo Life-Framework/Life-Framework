@@ -13,6 +13,8 @@ class LF_UISkin
 	ref Color m_Metal;
 	ref Color m_Paper;
 	ref Color m_Ink;
+	//! Text colour inside an edit box (a FIELD part), whose well is paper. Null: the ink.
+	ref Color m_FieldInk;
 	ref Color m_Rule;
 	ref Color m_Blur;
 	ref Color m_Row;
@@ -33,12 +35,34 @@ class LF_UISkin
 	string m_sName = "paper";
 	//! Sheet width in reference pixels (LF_UIFrame.layout is 560).
 	float m_fWidth = 560;
+	//! Above 0: the sheet takes this share of the screen's width, centred (a wide file with columns);
+	//! m_fWidth is then its narrowest.
+	float m_fWidthShare;
+	//! How much darker a dashboard's backdrop is than a form's (multiplies the blur tint).
+	static const float DASHBOARD_DIM = 0.45;
+	static const float DASHBOARD_MIN_HEIGHT = 480;
 	//! Sheet height in reference pixels (LF_UIFrame.layout is 900). 0 keeps the layout's.
 	float m_fHeight;
 	//! Multiplies every font size on the sheet (1 is LF_UITheme). A shop list is read at arm's length.
 	float m_fTypeScale = 1;
 	//! Dim and soften the world behind the sheet (the full-screen blur in LF_UIFrame.layout).
 	bool m_bBlur = true;
+	//! Put the sheet in the middle of the screen instead of the layout's left third.
+	bool m_bCentered;
+
+	//------------------------------------------------------------------------------------------------
+	//! The paper form in the middle of the screen: the arrival screens (rules quiz, registration form),
+	//! the first thing a new player sees, so the card is not pushed against the left edge.
+	//! \param height The card's resting height in reference pixels; it grows to fit its content.
+	static LF_UISkin Arrival(float height)
+	{
+		LF_UISkin skin = Paper();
+		skin.m_sName = "arrival";
+		skin.m_bCentered = true;
+		skin.m_fWidth = 600;
+		skin.m_fHeight = height;
+		return skin;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! A skin made from the theme with this id (LF_UITheme.Get: empty fields inherit the paper theme).
@@ -74,6 +98,21 @@ class LF_UISkin
 	static LF_UISkin Paper()
 	{
 		return FromTheme(LF_UIThemeConfig.BASE_ID);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A full-screen file (the personal file): the paper sheet across `share` of the screen, centred,
+	//! with the world behind it dimmed further than a form's (the theme's blur tint at DASHBOARD_DIM).
+	static LF_UISkin Dashboard(float share, float minWidth)
+	{
+		LF_UISkin skin = Paper();
+		skin.m_sName = "dashboard";
+		skin.m_fWidthShare = share;
+		skin.m_fWidth = minWidth;
+		// No tall blank sheet under a short page: the sheet grows from here to fit its content.
+		skin.m_fHeight = DASHBOARD_MIN_HEIGHT;
+		skin.m_Blur = new Color(skin.m_Blur.R() * DASHBOARD_DIM, skin.m_Blur.G() * DASHBOARD_DIM, skin.m_Blur.B() * DASHBOARD_DIM, skin.m_Blur.A());
+		return skin;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -127,6 +166,9 @@ class LF_UISkin
 	{
 		LF_UISkin skin = FromTheme("terminal");
 		skin.m_fWidth = 640;
+		// The edit box's well is cream paper (LF_UIEditBox.layout), not the tube: green phosphor on it
+		// was hard to read, so typed text takes the paper theme's dark ink.
+		skin.m_FieldInk = LF_UITheme.Ink();
 		return skin;
 	}
 

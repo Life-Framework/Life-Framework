@@ -20,10 +20,10 @@ if (useDist) {
 
 // route -> text that only that page renders
 const pages = {
-  "/": "We are building the modern Life Framework",
+  "/": "Live on Everon, 1989",
   "/roadmap": "The Tree of Life",
-  "/playtest": "Download the playtest and play",
-  "/news": "What is new in each playtest build",
+  "/playtest": "Play Life Framework",
+  "/news": "What is new in each release",
   "/join": "An open-source life and roleplay framework for Arma Reforger",
   "/devlog": "What changed, day by day",
   "/servers": "Host it, tune it, build on it",
@@ -104,6 +104,25 @@ for (const [route, marker] of Object.entries(pages)) {
     else if (!future && (!said || timed)) fail(`${route}: no upcoming session, so the panel must say "No session announced yet" and show no time`);
     else ok(`${route} session panel matches the ${future ? "future" : "past or empty"} fixture`);
   }
+}
+
+// The 0.4.0 preview page (src/lib/preview.ts): hidden (404), a noindex preview kept out of the sitemap, or live.
+{
+  const res = await fetch(`${base}/next`, { redirect: "manual" });
+  const html = await res.text();
+  const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+  const inSitemap = /<loc>[^<]*\/next<\/loc>/.test(sitemap);
+  if (res.status === 404) {
+    if (inSitemap) fail("/next is hidden but is in the sitemap");
+    else ok("/next -> 404 (the 0.4.0 page is hidden)");
+  } else if (res.status === 200) {
+    const noindex = html.includes('<meta name="robots" content="noindex"');
+    const stamped = html.includes("Preview. Not released.");
+    if (!html.includes("The next alpha build, in pictures")) fail("/next: body is missing its heading");
+    else if (noindex && (inSitemap || !stamped)) fail("/next is a preview but is in the sitemap or lacks the Preview stamp");
+    else if (!noindex && (!inSitemap || stamped)) fail("/next is live but is not in the sitemap or still shows the Preview stamp");
+    else ok(`/next -> 200 (${noindex ? "unlisted preview" : "live"})`);
+  } else fail(`/next -> ${res.status}`);
 }
 
 for (const [from, to] of Object.entries(redirects)) {

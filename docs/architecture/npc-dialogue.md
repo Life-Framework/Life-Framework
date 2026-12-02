@@ -65,11 +65,13 @@ built the missing parts.
   player's view before the old camera is restored and ours deleted.
 - **One shot.** The first version had two (a face close-up while the NPC spoke, over the shoulder
   while the player chose), and the cut between them zoomed hard into the face; the maintainer found it
-  janky (#896, 2026-11-13). Now the whole talk uses the over-the-shoulder medium shot: behind the
-  player's head (0.75 m back, 0.5 aside, 0.22 up), looking at the NPC's head, 42 degrees, so the NPC
-  shows from about the chest up with the player's shoulder at the frame edge. It never changes while
+  janky (#896, 2026-11-13). Now the whole talk uses one side-on two-shot (2026-11-22, first-2-hours review A8: the
+  over-the-shoulder shot showed the back of the player's cap): the camera stands to the player's right of the line
+  between the two heads, at its middle, 1.3 to 2.6 m out (`TWO_SHOT_*`), looking at the middle, 42 degrees, so both
+  faces are in profile and in frame. A still counter NPC turns to the player for the talk (`LF_DialogueFacing`, local
+  to the talker's machine, put back when the scene closes). It never changes while
   the NPC speaks. There is one ease in from the player's view and one ease out (`LF_DialogueCamera.Frame`,
-  `FOV`, `SHOT_*`), with no drift. The shot depends on the two heads only, so a line cannot move it.
+  `FOV`, `TWO_SHOT_*`), with no drift. The shot depends on the two heads only, so a line cannot move it.
   `dialogue closeup 1` is a proof-only harness close-up (scene widgets hidden) for filming the mouth.
 - The ease is a straight line, which used to cut through the player's own head. Every eased position,
   in and out, is kept out of a sphere around the player's head bone (`HEAD_KEEP_OUT`, 0.85 m): a path
@@ -144,7 +146,7 @@ fallback after that is a slow head nod, which needs an animation clip we do not 
 
 - `POST /v1/text-to-speech/{voice}` with `eleven_multilingual_v2`, mp3 at 44.1 kHz. Never called
   by the game: `tools\cli asset dialogue <npc>` runs it and commits the result.
-- Voices: one ElevenLabs library voice per speaker, used for all of that speaker's lines (maintainer decision 2026-11-17, #1015: voices in ElevenLabs; the Piper ljspeech recordings of these four were replaced). Clerk: Julien - Serious (French accent, mid-aged, measured; it replaced "JC", an old man, and the three welcome lines of #1959 now share his voice). Café owner Odile Marchand: Mariva Viva Muse (warm, French accent). Old man Gaspard Lenoir: Alder (old, rasp, slow). Night-shift worker Rémi Duval: Raspy (young, weary). Each spec's `voice.why` says why. Credit line: "Voice generated with ElevenLabs". Alternatives found for ElevenLabs NPCs: Patrick (Czech, middle-aged), Maxim (Russian-accented), Veru (Czech, female).
+- Voices: one ElevenLabs library voice per speaker, used for all of that speaker's lines (maintainer decision 2026-11-17, #1015: voices in ElevenLabs; the Piper ljspeech recordings of these four were replaced). Clerk: Julien - Serious (French accent, mid-aged, measured; it replaced "JC", an old man, and the three welcome lines of #1959 now share his voice). Café owner Odilon Marchand: Marcel - Charming Native Accent (warm, native French accent; he was Odile with the voice of Mariva, a woman on a male body, until 2026-11-19: Reforger ships male bodies only, so every body voice is male, see "Voice and body sex" below). Old man Gaspard Lenoir: Alder (old, rasp, slow). Night-shift worker Rémi Duval: Raspy (young, weary). Each spec's `voice.why` says why. Credit line: "Voice generated with ElevenLabs". Alternatives found for ElevenLabs NPCs: Patrick (Czech, middle-aged), Maxim (Russian-accented), Veru (Czech, female).
 - Cost: 1,165 characters of text for the clerk's 10 lines, 16 to 192 characters a line, about
   11.6 characters per second of speech. The service's own `character-cost` header added up to 465
   for those requests, so the plan bills this model below one credit per character. The account
@@ -210,10 +212,11 @@ LF_DialogueScene.Begin  -- start(npc) -->  LF_Dialogue.Start: NPC has a dialogue
 ## Input
 
 No new bindings. The scene activates `MenuContext` and `MenuWithEditorContext` each frame and
-reads `LF_Keypad1` to `LF_Keypad4` (number row and numpad), `MenuUp`, `MenuDown`, `MenuSelect` and
-`MenuBack`, all of which already carry keyboard and pad bindings. A pad picks with up, down and
-confirm. Input is ignored for 350 ms after each change so the key that opened a line does not
-skip it.
+reads `LF_Keypad0` to `LF_Keypad4` (number row and numpad; 0 is the always-last Goodbye row), `MenuUp`, `MenuDown`, `MenuSelect` and
+`MenuBack`, all of which already carry keyboard and pad bindings. A pad picks with the left stick up and down and confirm (A) and leaves with B. Input is ignored for 350 ms after each change so the key that opened a line does not
+skip it. A key acts when it goes down, not on each tick it stays down (`PressEdge`, `DigitEdge`): the
+agent harness holds an injected key for at least three frames so a slow frame cannot swallow it
+(#4720), and that hold picks once.
 
 ## Licence
 

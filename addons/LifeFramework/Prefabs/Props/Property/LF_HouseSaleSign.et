@@ -1,0 +1,43 @@
+GenericEntity : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ ID "66F3A54C584AA321"
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "house_for_sale"
+   m_sSoldSignId "house_sold"
+   m_vRimColor 0.75 0.1 0.1
+   m_vPaintColor 0.97 0.97 0.97
+   m_vTextColor 0.75 0.1 0.1
+  }
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+  }
+  ActionsManagerComponent "{C2AEC892676B4809}" {
+   additionalActions {
+    LF_HouseSaleBuyAction "{D19BA6C8F31C9004}" {
+     ParentContextList {
+      "LF_Sign"
+     }
+    }
+    LF_HouseSignLockAction "{A61F3C0E5B7D2814}" {
+     ParentContextList {
+      "LF_Sign"
+     }
+    }
+    LF_HouseSignSpawnAction "{3C8E9D52F0A1B647}" {
+     ParentContextList {
+      "LF_Sign"
+     }
+    }
+    LF_HouseSignSpareKeyAction "{8E41C7A93D05B2F6}" {
+     ParentContextList {
+      "LF_Sign"
+     }
+    }
+    LF_HouseSignChangeLocksAction "{D7302F5EA1C94B8E}" {
+     ParentContextList {
+      "LF_Sign"
+     }
+    }
+   }
+  }
+ }
+}

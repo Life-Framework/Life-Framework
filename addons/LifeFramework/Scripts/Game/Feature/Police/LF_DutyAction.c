@@ -41,27 +41,28 @@ class LF_DutyAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		int state = LF_AccountReplication.GetState(user);
+		string reason = ClientRefusal(LF_AccountReplication.GetState(user), GetRole());
+		if (reason.IsEmpty())
+			return true;
+
+		// "#LF-Duty_NotOnRoster" names the {police}; the engine would show the braces as typed.
+		SetCannotPerformReason(LF_Terms.Shown(reason));
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: why the client greys the desk, or "" to send the press to the server. A player off the police roster
+	//! is NOT greyed here (rc 0.2.0): the press reaches the server, which refuses it with a log line and a toast that
+	//! names the Apply entry at the same desk. Greying it on the client failed silently: no log, no toast.
+	static string ClientRefusal(int state, LF_Faction role)
+	{
 		if (!LF_AccountStateBits.HasAccount(state))
-		{
-			SetCannotPerformReason("#LF-Duty_NoAccount");
-			return false;
-		}
+			return "#LF-Duty_NoAccount";
 
-		if (LF_AccountStateBits.IsOnDuty(state) && LF_AccountStateBits.GetFaction(state) != GetRole())
-		{
-			SetCannotPerformReason("#LF-Duty_WrongDesk");
-			return false;
-		}
+		if (LF_AccountStateBits.IsOnDuty(state) && LF_AccountStateBits.GetFaction(state) != role)
+			return "#LF-Duty_WrongDesk";
 
-		// Only the police role has a roster; the medic desk is open to any registered player.
-		if (GetRole() == LF_Faction.POLICE && !LF_AccountStateBits.IsOnDuty(state) && !LF_AccountStateBits.IsOnRoster(state))
-		{
-			SetCannotPerformReason(LF_Terms.Text("#LF-Duty_NotOnRoster"));
-			return false;
-		}
-
-		return true;
+		return "";
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -85,6 +86,11 @@ class LF_DutyAction : ScriptedUserAction
 		}
 
 		bool clockingIn = !account.IsOnDuty();
+		// Clock-out hands the locker cash back: read it before the swap empties the locker (#5148).
+		int lockerCash;
+		if (!clockingIn && account.GetActiveCharacter())
+			lockerCash = LF_DutyLocker.LockerCash(account.GetActiveCharacter().GetId());
+
 		string refusal;
 		if (clockingIn)
 			refusal = LF_DutyLocker.ClockIn(account, pUserEntity, GetRole());
@@ -99,11 +105,24 @@ class LF_DutyAction : ScriptedUserAction
 
 		PlayPunch(pOwnerEntity, pUserEntity);
 
-		string statusKey = "#LF-Duty_OffDuty";
+		// Clock-in swaps the civilian inventory, cash included, into the duty locker (LF_DutyLocker): say so,
+		// or the cash readout drops to $0 with no reason given (medic playtest 2026-11-27).
 		if (clockingIn)
-			statusKey = "#LF-Duty_OnDuty";
+		{
+			LF_Utils.NotifyEntity(pUserEntity, "#LF-Duty_ClockedIn", "#EL-Duty_Status", 6.0);
+			return;
+		}
 
-		LF_Utils.NotifyEntity(pUserEntity, "#EL-Duty_Status_Change", "#EL-Duty_Status", 3.0, statusKey);
+		LF_Utils.NotifyEntity(pUserEntity, "#EL-Duty_Status_Change", "#EL-Duty_Status", 3.0, "#LF-Duty_OffDuty");
+
+		// The money HUD flashes the locker cash and the pay as one rise; this line names the locker
+		// part, apart from the duty pay toast (#5148).
+		string cashKey = LF_DutyLocker.LockerCashReturnedKey(lockerCash);
+		if (!cashKey.IsEmpty())
+		{
+			LF_Utils.NotifyEntity(pUserEntity, cashKey, "#EL-Duty_Status", 5.0, lockerCash.ToString());
+			LF_Debug.Info(LF_DutyLocker.FEATURE, string.Format("locker cash %1 for %2: %3", lockerCash, account.GetPersistentId(), cashKey));
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------

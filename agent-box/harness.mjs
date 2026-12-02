@@ -20,8 +20,9 @@ import { checkChains, formatPlan, runChainProbes } from "./chains.mjs";
 import { findPad, loadPads, loadPlaced, loadWorld } from "./layers.mjs";
 import { claimPlay, decideClaim, rendererFor } from "./play-claim.mjs";
 import { readSession, sessionForBox } from "./session.mjs";
-import { sessionDirOfBox, takeHoldWarning, touchLease } from "../tools/lib/session-lease.mjs";
+import { inFlightBusyMs, sessionDirOfBox, takeHoldWarning, touchLease } from "../tools/lib/session-lease.mjs";
 import { judgeRoadmapRow, judgeStreet, menuActionFromLook, missingRoadmapNames, presentedMesh, renderRoadmapReport, roadmapSites, rowCamera, runRoadmapReport, runTownReport, selectRoadmapSites, siteLook, siteShotOffset, STREET_Z } from "./report.mjs";
+import { expandHandbookTour, selftest as handbookFlowSelftest } from "./handbook-flow.mjs";
 import { checkExpect, flowTable, parseExpect, parseState, parseStep, selftest as flowAssertsSelftest } from "./flow-asserts.mjs";
 import { TOWN, checkTown, formatTownCheck, judgeTownRow, loadSignCatalog, loadStrings, manifestErrors, parseSignConfig, resolveSite, signCard, signIssues } from "./town.mjs";
 
@@ -31,6 +32,8 @@ const MENU_ACTIONS = new Set([
   // Character actions the harness drives for melee proof (pickaxe swing at an ore rock).
   "CharacterMelee",
   "CharacterTurnUp",
+  // Absolute view pitch in degrees (#4803): a lost or late relative turn cannot leave the view tilted.
+  "CharacterPitch",
   // The clip stamp key (#1173), so the proof presses the real binding.
   "LF_ClipStamp",
   // Vehicle lights, to light the dashboard indicators for the vehicle HUD proof (#921).
@@ -48,6 +51,8 @@ const MENU_ACTIONS = new Set([
   "MenuRight",
   "MenuSelect",
   "LF_OpenDebugMenu",
+  // The digit keys of the menus: a dialogue reply number (0 is Goodbye), an ATM keypad digit.
+  ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `LF_Keypad${d}`),
 ]);
 
 // --client <n> (or setBoxes) points every command at one session client's
@@ -95,14 +100,28 @@ export function profileBoxes() {
 }
 
 function token(value, label) {
-  if (!/^[A-Za-z0-9_]+$/.test(value)) {
+  // A missing field must fail here: RegExp.test(undefined) tests the text "undefined", which matched, so a
+  // `stand` spec built with `words` instead of `entityName` was sent as `stand undefined` and the server answered
+  // `entity_not_found` (the 2026-12-01 regressions replay read that as the harness not reaching the clinic desk).
+  if (typeof value !== "string" || !/^[A-Za-z0-9_]+$/.test(value)) {
     throw new Error(`${label} must be letters, digits, or underscore: ${value}`);
   }
   return value;
 }
 
+// `stand` and `use` take typed fields (entityName, side, className); a spec written like the generic verbs
+// (`{ verb: "stand", words: ["Fit_x", "n2"] }`, `{ verb: "use", words: ["LF_DutyAction", "Fit_x"] }`) is the same
+// command. Pure.
+export function normalizeStandUse(spec) {
+  if (!Array.isArray(spec.words)) return spec;
+  if (spec.verb === "stand") return { ...spec, entityName: spec.entityName ?? spec.words[0], side: spec.side ?? spec.words[1] };
+  if (spec.verb === "use") return { ...spec, className: spec.className ?? spec.words[0], entityName: spec.entityName ?? spec.words[1] };
+  return spec;
+}
+
 export function buildLine(id, spec) {
   if (!Number.isInteger(id) || id <= 0) throw new Error("id must be a positive integer");
+  spec = normalizeStandUse(spec);
   if (spec.session) {
     const rest = buildLine(id, { ...spec, session: "" });
     return rest.replace(/^(\d+) /, `$1 s:${token(spec.session, "session")} `);
@@ -136,6 +155,10 @@ export function buildLine(id, spec) {
   }
   if (spec.verb === "state") {
     return `${id} state`;
+  }
+  if (spec.verb === "framegap") {
+    // The longest wall time between two harness polls since the last framegap: a hung frame (#4824).
+    return `${id} framegap`;
   }
   if (spec.verb === "die") {
     return `${id} die`;
@@ -206,6 +229,18 @@ export function buildLine(id, spec) {
     if (!/^[A-Za-z0-9_-]{1,64}$/.test(spec.uid ?? "")) throw new Error(`staffapprove needs an account uid (1..64 of A-Za-z0-9_-): ${spec.uid}`);
     return `${id} staffapprove ${spec.uid}`;
   }
+  if (spec.verb === "hurt") {
+    // hurt <playerId> fall: downs that player the way a fall does, with no instigator (LF_HurtHarness, #5232).
+    if (!/^\d{1,9}$/.test(String(spec.player ?? ""))) throw new Error(`hurt needs a player id: ${spec.player}`);
+    if (spec.kind !== "fall") throw new Error(`hurt kind must be fall: ${spec.kind}`);
+    return `${id} hurt ${spec.player} ${spec.kind}`;
+  }
+  if (spec.verb === "cash") {
+    // cash <playerId> <amount>: gives that player cash through the wallet (LF_CashGrantHarness, #5232).
+    if (!/^\d{1,9}$/.test(String(spec.player ?? ""))) throw new Error(`cash needs a player id: ${spec.player}`);
+    if (!/^[1-9]\d{0,8}$/.test(String(spec.amount ?? ""))) throw new Error(`cash needs a positive whole amount: ${spec.amount}`);
+    return `${id} cash ${spec.player} ${spec.amount}`;
+  }
   if (spec.verb === "hold") {
     return `${id} hold ${token(spec.item, "item")}`;
   }
@@ -233,6 +268,8 @@ export function buildLine(id, spec) {
   if (spec.verb === "seen") {
     const radius = Number(spec.radius ?? 0);
     if (!Number.isFinite(radius) || radius < 0) throw new Error(`seen radius must be a number: ${spec.radius}`);
+    // seen <radius> <item>: `loose=` counts the loose copies of that prefab file name (a shop shelf read).
+    if (spec.item) return `${id} seen ${radius > 0 ? radius : 12} ${token(spec.item, "item")}`;
     return radius > 0 ? `${id} seen ${radius}` : `${id} seen`;
   }
   if (spec.verb === "perf") {
@@ -274,7 +311,9 @@ export function buildLine(id, spec) {
     return `${id} click ${widget} ${index}`;
   }
   if (spec.verb === "type") {
-    return `${id} type ${token(spec.widget, "field")} ${token(spec.text, "text")}`;
+    // The typed text may carry dashes: an account number is a uid such as 00bbbddd-5e55-0000-0000-000000000002 (#3320).
+    if (!/^[A-Za-z0-9_-]+$/.test(spec.text)) throw new Error(`text must be letters, digits, underscore, or dash: ${spec.text}`);
+    return `${id} type ${token(spec.widget, "field")} ${spec.text}`;
   }
   if (spec.verb === "input") {
     if (!MENU_ACTIONS.has(spec.action)) {
@@ -342,9 +381,11 @@ export function buildLine(id, spec) {
   }
   if (spec.verb === "clean") return `${id} clean off`;
   if (spec.verb === "time") {
-    const hour = Number(spec.hour);
+    // `harness.mjs send time 23 [weather]` arrives as words (2026-11-26 round: "time hour must be 0-24: undefined").
+    if (spec.hour === undefined && Array.isArray(spec.words)) spec = { ...spec, hour: spec.words[0], weather: spec.weather ?? spec.words[1] };
+    const hour = spec.hour === undefined || spec.hour === "" ? NaN : Number(spec.hour);
     if (!(hour >= 0 && hour < 24)) throw new Error(`time hour must be 0-24: ${spec.hour}`);
-    return spec.weather ? `${id} time ${trimNum(hour)} ${token(spec.weather, "weather state")}` : `${id} time ${trimNum(hour)}`;
+    return spec.weather ?`${id} time ${trimNum(hour)} ${token(spec.weather, "weather state")}` : `${id} time ${trimNum(hour)}`;
   }
   if (spec.verb === "probe") {
     const nums = (list) => list.map((n) => { const v = Number(n); if (Number.isNaN(v)) throw new Error(`probe needs numbers: ${list}`); return trimNum(v); }).join(" ");
@@ -394,14 +435,47 @@ function warnLowspecCapture(dir) {
   console.error("WARN  this session is lowspec (640x360, lowest textures, no post-processing): a capture is not evidence. 'session down', then 'session up --profile full' for shots");
 }
 
+// A client answers `stand` once the target has streamed in (up to 20 s after a jump across the island, #4611).
+const STAND_TIMEOUT_MS = 25000;
+
+// `hold weapon` answers `ok drew <prefab> false` while the hands are busy (right after a swing, a reload, an
+// interaction): the draw was refused. Holster, wait out the animation and draw again, a few times (#4867).
+export const HOLD_WEAPON_TRIES = 4;
+export const HOLD_WEAPON_WAIT_MS = 900;
+export function weaponNotDrawn(result) {
+  return result?.status === "ok" && /^drew .* false$/.test(String(result.detail ?? "").trim());
+}
+export function holdWeapon(send, timeoutMs, wait) {
+  let result = send({ verb: "hold", item: "weapon" }, timeoutMs);
+  for (let attempt = 1; attempt < HOLD_WEAPON_TRIES && weaponNotDrawn(result); attempt++) {
+    send({ verb: "hold", item: "none" }, timeoutMs);
+    wait(HOLD_WEAPON_WAIT_MS);
+    result = send({ verb: "hold", item: "weapon" }, timeoutMs);
+  }
+  return result;
+}
+
+// `state` answering `no_session` right after the last carried cash leaves the character (an ATM deposit-all, a
+// checkpoint to $0) is not a missing session: the client's main thread freezes 25-30 s and answers once it thaws
+// (#4867, follow-up issue for the freeze). `state` only reads, so ask again: three more tries outwait the freeze.
+export const STATE_TRIES = 4;
+export function stateOutwaitingFreeze(send, timeoutMs) {
+  let result = send({ verb: "state" }, timeoutMs);
+  for (let attempt = 1; attempt < STATE_TRIES && result.status !== "ok" && result.detail === "no_session"; attempt++) result = send({ verb: "state" }, timeoutMs);
+  return result;
+}
+
 export function sendCommand(spec, timeoutMs = 8000) {
+  if (spec.verb === "state" && !spec.retried) return stateOutwaitingFreeze((s, t) => sendCommand({ ...s, retried: true }, t), timeoutMs);
+  if (spec.verb === "hold" && spec.item === "weapon" && !spec.retried) return holdWeapon((s, t) => sendCommand({ ...s, retried: true }, t), timeoutMs, pause);
+  if (spec.verb === "stand") timeoutMs = Math.max(timeoutMs, STAND_TIMEOUT_MS);
   const id = nextId();
   const address = addressFor(boxOverride);
   // A command to a session client keeps the session's pool lease alive.
   for (const b of profileBoxes()) {
     const d = sessionDirOfBox(b);
     if (d) {
-      touchLease(d, spec.verb);
+      touchLease(d, spec.verb, inFlightBusyMs(spec.verb, timeoutMs));
       if (spec.verb === "capture") warnLowspecCapture(d);
       // The pool's hold cap: one line, once, when other sessions are queued behind this one.
       const warn = takeHoldWarning(d);
@@ -484,6 +558,99 @@ export function waitForText(want, timeoutMs = 8000, send = sendCommand, sleep = 
     sleep(300);
   } while (Date.now() < deadline);
   return { ...last, raw: "", found: false, status: "error", detail: `text_not_found ${want}` };
+}
+
+// What `dialogue` says when the scene is in this phase (and on this node): "closed ..." or
+// "open node=<id> phase=<line|choosing|waiting> ...".
+export function dialogueMatches(detail, phase, node) {
+  if (phase === "closed") return /^closed/.test(detail);
+  if (!/^open /.test(detail)) return false;
+  const got = /phase=(\w+)/.exec(detail);
+  if (!got || got[1] !== phase) return false;
+  if (!node) return true;
+  const at = /node=([\w-]+)/.exec(detail);
+  return !!at && at[1] === node;
+}
+
+// The scene ignores a fresh press for 350 ms after each change (LF_DialogueScene.INPUT_GUARD_MS), so the key
+// that opened a line picks nothing. A key sent right after the wait would land inside that window.
+export const DIALOGUE_SETTLE_MS = 500;
+
+// Polls `dialogue` until the scene is in the phase (on the node), then waits out the input guard so the
+// next `input` is read. A node's line runs 5 to 15 s and a starved client answers slowly, so the budget is
+// long; times out with dialogue_not_<phase>.
+export function waitForDialogue(phase, node, timeoutMs = 45000, send = sendCommand, sleep = pause) {
+  if (!["line", "choosing", "waiting", "closed"].includes(phase)) throw new Error(`dialogue-wait <line|choosing|waiting|closed> [node]: got ${phase}`);
+  const deadline = Date.now() + timeoutMs;
+  let last = null;
+  do {
+    last = send({ verb: "dialogue" }, 5000);
+    if (last.status === "ok" && dialogueMatches(last.detail, phase, node)) {
+      if (phase !== "closed") sleep(DIALOGUE_SETTLE_MS);
+      return { ...last, found: true };
+    }
+    if (last.status !== "ok" && last.detail === "no_session") return { ...last, found: false };
+    sleep(300);
+  } while (Date.now() < deadline);
+  return { ...last, raw: "", found: false, status: "error", detail: `dialogue_not_${phase}${node ? ` ${node}` : ""} (last: ${last?.detail})` };
+}
+
+// The node a `dialogue` answer is on ("closed" when no scene is open, "" when it is not a scene line).
+export function dialogueNodeOf(detail) {
+  if (/^closed/.test(detail)) return "closed";
+  const at = /^open node=([\w-]+)/.exec(detail);
+  return at ? at[1] : "";
+}
+
+export const CHOOSE_KEY_TRIES = 2;
+
+// `dialogue-choose <node> <digit> <next>` answers a reply the way a player does and proves it landed.
+// It waits until the scene is choosing on <node>, presses LF_Keypad<digit> (1 is the first reply; the
+// Goodbye key 0 is refused) and polls `dialogue` for the scene to leave that choice. A harness key is
+// dropped now and then on a loaded client (the clerk talk picked "bye" or stalled on its greeting, #4953);
+// after CHOOSE_KEY_TRIES dropped presses it answers with `dialogue pick <digit - 1>` (the scene's own pick,
+// the documented fallback) and says so in the detail. It then reads the scene again: the node must be
+// <next> ("closed" is a valid next), else the step fails with `dialogue_chose_wrong`.
+export function chooseDialogue(node, digit, next, send = sendCommand, sleep = pause, now = Date.now) {
+  if (!node || !/^[1-9]$/.test(String(digit ?? "")) || !next) throw new Error(`dialogue-choose <node> <digit 1-9> <next node|closed>: got ${node} ${digit} ${next}`);
+  const here = waitForDialogue("choosing", node, 45000, send, sleep);
+  if (!here.found) return here;
+  const left = (budgetMs) => {
+    const deadline = now() + budgetMs;
+    let last = null;
+    do {
+      last = send({ verb: "dialogue" }, 5000);
+      if (last.status === "ok" && !dialogueMatches(last.detail, "choosing", node)) return last;
+      if (last.status !== "ok" && last.detail === "no_session") return last;
+      sleep(300);
+    } while (now() < deadline);
+    return null;
+  };
+  let via = "key";
+  let answer = null;
+  for (let attempt = 0; attempt < CHOOSE_KEY_TRIES && !answer; attempt++) {
+    send({ verb: "input", action: `LF_Keypad${digit}` }, 8000);
+    answer = left(4000);
+  }
+  if (!answer) {
+    via = "pick (keys dropped)";
+    const picked = send({ verb: "dialogue", arg: "pick", value: String(Number(digit) - 1) }, 10000);
+    if (picked.status !== "ok") return { ...picked, found: false };
+    answer = left(8000);
+  }
+  if (!answer) return { status: "error", detail: `dialogue_choice_not_taken ${node} digit ${digit}`, found: false };
+  // The pick is sent to the server, which answers with the next node: the scene reads phase=waiting on the old
+  // node meanwhile. Wait for it to reach another node (or close) before judging where it went.
+  const settleBy = now() + 15000;
+  while (dialogueNodeOf(answer.detail) === node && now() < settleBy) {
+    sleep(300);
+    const again = send({ verb: "dialogue" }, 5000);
+    if (again.status !== "ok") break;
+    answer = again;
+  }
+  const got = dialogueNodeOf(answer.detail);
+  if (got !== next) return { ...answer, status: "error", detail: `dialogue_chose_wrong wanted ${next}, scene says ${answer.detail}`, found: false };
+  return { ...answer, found: true, detail: `${node} -> ${got} via ${via}` };
 }
 
 export function toolchainPaths() {
@@ -755,7 +922,16 @@ export function readFlow(name) {
       : [];
     throw new Error(`unknown flow ${name}. Known: ${names.join(", ") || "(none)"}`);
   }
-  return readFileSync(path, "utf8").split(/\r?\n/);
+  // `@handbook-tour <pack> ...` expands to the page-by-page read from the handbook configs (handbook-flow.mjs).
+  return readFileSync(path, "utf8")
+    .split(/\r?\n/)
+    .flatMap((line) => (line.startsWith("@handbook-tour") ? expandHandbookTour(line) : [line]));
+}
+
+// A `state` that failed because nothing is there to answer (not a game-side error): sendCommand's timeout
+// (`no_session`) or addressFor's refusal (`no_live_session`, a session of another checkout, no id).
+export function flowUnanswered(result) {
+  return result?.status !== "ok" && /^(no_session|no_live_session|session_has_no_id|session_owned_by_other_checkout)/.test(String(result?.detail ?? ""));
 }
 
 // `step` and `expect` lines judge a flow (flow-asserts.mjs): a failed line or assert fails its step, and
@@ -780,6 +956,13 @@ export function runFlow(lines, name = "flow") {
       current.before = base.status === "ok" ? parseState(base.detail) : null;
       if (base.status !== "ok") failStep(`state at step start: ${base.detail}`);
       out.push(`== step ${current.id} ${current.title}${current.pending ? ` [pending ${current.pending}]` : ""}`);
+      // Nobody answers (no session, or a closed one): every later line would wait out its own timeout and the flow
+      // would print nothing for minutes. Stop now and say which session the commands were aimed at.
+      if (flowUnanswered(base)) {
+        out.push(`flow ${name} stopped at step ${current.id}: no session client answers (${base.detail}). Is a session up for this checkout (\`tools\\cli session status\`)? A flow on a session with more than one client takes \`--client <n>\` in front of \`flow\`.`);
+        code = 1;
+        break;
+      }
       continue;
     }
     if (verb === "expect") {
@@ -805,12 +988,19 @@ export function runFlow(lines, name = "flow") {
       out.push(`wait ${ms}`);
       continue;
     }
-    if (verb === "stand") result = sendCommand({ verb: "stand", entityName: rest[0] });
+    if (verb === "stand") result = sendCommand({ verb: "stand", entityName: rest[0], side: rest[1] });
     else if (verb === "look") result = sendCommand({ verb: "look" });
     else if (verb === "state") result = sendCommand({ verb: "state" }, 10000);
     else if (verb === "ui" && rest[0] === "text") result = sendCommand({ verb: "ui", mode: "text" });
     else if (verb === "ui") result = sendCommand({ verb: "ui" });
     else if (verb === "wait-text") result = waitForText(rest.join(" "));
+    // dialogue-wait <line|choosing|waiting|closed> [node]: poll `dialogue` until the scene is in that phase
+    // (on that node): the player's "read, then answer". dialogue <verb> [value]: a scene verb, e.g. `dialogue pick 0`.
+    else if (verb === "dialogue-wait") result = waitForDialogue(rest[0], rest[1]);
+    // dialogue-choose <node> <digit> <next|closed>: wait for the reply list on <node>, press the digit key, fall back to
+    // `dialogue pick` when keys are dropped, and fail unless the scene is on <next> afterwards.
+    else if (verb === "dialogue-choose") result = chooseDialogue(rest[0], rest[1], rest[2]);
+    else if (verb === "dialogue") result = sendCommand({ verb: "dialogue", arg: rest[0], value: rest[1] }, 10000);
     else if (verb === "ui-shot") result = sendCommand({ verb: "capture", mode: "ui", name: rest[0] }, 25000);
     else if (verb === "click") result = sendCommand({ verb: "click", widget: rest[0], index: rest[1] });
     else if (verb === "type") result = sendCommand({ verb: "type", widget: rest[0], text: rest[1] });
@@ -823,8 +1013,11 @@ export function runFlow(lines, name = "flow") {
     else if (verb === "open") result = sendCommand({ verb: "open", menu: rest[0], mode: rest[1] });
     else if (verb === "pausemenu") result = sendCommand({ verb: "pausemenu", mode: rest[0] });
     else if (verb === "kit") result = sendKit(rest);
+    else if (verb === "licence") result = sendCommand({ verb: "licence", name: rest[0] }, 10000);
+    // send <verb> [words]: a feature verb (a modded LF_AgentHarnessVerbs), its words passed as they are.
+    else if (verb === "send" && /^[a-z][a-z0-9]*$/.test(rest[0] ?? "")) result = sendCommand({ verb: rest[0], words: rest.slice(1) }, 10000);
     else if (verb === "layer") {
-      const played = playLayer(rest[0], rest[1]);
+      const played = playLayer(rest[0], rest[1], rest[2]);
       out.push(...played.lines);
       if (played.code !== 0) {
         code = played.code;
@@ -967,7 +1160,17 @@ function waitForAction(className, entityName, timeoutMs = 5000) {
   return last;
 }
 
-export function playLayer(name, actionName) {
+// Sides `layer` tries when the action is not offered where it first stood (#4677). `stand` defaults to
+// the east side, which is the back of a counter clerk who faces west (the playtest town registry
+// clerk): her customer-side-only prompt is never shown there. A named side is tried alone.
+export const LAYER_SIDE_FALLBACK = ["", "w", "n", "s"];
+
+export function layerSideOrder(side) {
+  if (side) return [side];
+  return LAYER_SIDE_FALLBACK;
+}
+
+export function playLayer(name, actionName, side) {
   const pad = findPad(pads(), name);
   if (!pad) {
     console.error(`unknown layer entity ${name}`);
@@ -976,13 +1179,21 @@ export function playLayer(name, actionName) {
   }
   const action = actionName || pad.actions[0];
   const lines = [];
-  const stood = sendCommand({ verb: "stand", entityName: pad.name });
-  lines.push(stood.raw || `${stood.id} ${stood.status} ${stood.detail}`);
-  if (stood.status !== "ok") return { code: 1, lines, pad };
-  if (action) {
-    const seen = waitForAction(action, pad.name);
+  const sides = layerSideOrder(side);
+  for (let i = 0; i < sides.length; i++) {
+    const spec = { verb: "stand", entityName: pad.name };
+    if (sides[i]) spec.side = sides[i];
+    const stood = sendCommand(spec);
+    lines.push(stood.raw || `${stood.id} ${stood.status} ${stood.detail}`);
+    if (stood.status !== "ok") return { code: 1, lines, pad };
+    if (!action) break;
+    const seen = waitForAction(action, pad.name, sides.length > 1 ? 2500 : 5000);
+    if (seen.status === "ok" && seen.detail.includes(action)) break;
     lines.push(seen.raw || `${seen.id} ${seen.status} ${seen.detail}`);
-    if (seen.status !== "ok" || !seen.detail.includes(action)) return { code: 1, lines, pad };
+    if (i === sides.length - 1) return { code: 1, lines, pad };
+    lines.push(`layer: ${action} not offered on the ${sides[i] || "default (east)"} side of ${pad.name}; trying ${sides[i + 1]}`);
+  }
+  if (action) {
     const used = sendCommand({ verb: "use", className: action, entityName: pad.name });
     lines.push(used.raw || `${used.id} ${used.status} ${used.detail}`);
     if (used.status !== "ok") return { code: 1, lines, pad };
@@ -1005,6 +1216,8 @@ function printResult(result) {
 
 function selftest() {
   const yes = () => true;
+  // #4677: layer tries every side when none is named (the registry clerk shows her prompt on the west only); a named side is tried alone.
+  if (layerSideOrder("").join(",") !== ",w,n,s" || layerSideOrder("w2").join(",") !== "w2") throw new Error("layer side order");
   if (decideClaim(null, "C:/a", yes).claim !== true) throw new Error("free channel is claimed");
   if (decideClaim({ pid: 7, root: "C:/a" }, "C:\\a", yes).ok !== true) throw new Error("own claim drives");
   if (decideClaim({ pid: 7, root: "C:/b" }, "C:/a", yes).ok !== false) throw new Error("other checkout refuses");
@@ -1041,6 +1254,35 @@ function selftest() {
     }
     if (!refused) throw new Error(`chat accepted ${JSON.stringify(bad)}`);
   }
+  {
+    // red-proof 2026-11-24 (#4867): with holdWeapon sending once, the "retried" check below failed.
+    const calls = [];
+    const answers = ["drew AK false", "holstered", "drew AK false", "holstered", "drew AK true"];
+    const fake = (spec) => { calls.push(`${spec.verb} ${spec.item}`); return { status: "ok", detail: answers.shift() }; };
+    const got = holdWeapon(fake, 1, () => {});
+    if (got.detail !== "drew AK true" || calls.join() !== "hold weapon,hold none,hold weapon,hold none,hold weapon") throw new Error(`hold weapon retry: ${calls.join()} -> ${got.detail}`);
+    let n = 0;
+    const never = () => { n++; return { status: "ok", detail: "drew AK false" }; };
+    holdWeapon(never, 1, () => {});
+    if (n !== 2 * HOLD_WEAPON_TRIES - 1) throw new Error(`hold weapon gave up after ${n} sends`);
+    const once = [];
+    holdWeapon((spec) => { once.push(spec.item); return { status: "ok", detail: "drew AK true" }; }, 1, () => { throw new Error("waited after a draw that worked"); });
+    if (once.join() !== "weapon") throw new Error("hold weapon retried a draw that worked");
+    if (weaponNotDrawn({ status: "error", detail: "no_character" }) || weaponNotDrawn({ status: "ok", detail: "no_weapon_in_slots" })) throw new Error("weaponNotDrawn matched a non-draw answer");
+  }
+  {
+    // red-proof 2026-11-24 (#4867): with stateOutwaitingFreeze sending once, the first check below failed.
+    const answers = [{ status: "error", detail: "no_session" }, { status: "error", detail: "no_session" }, { status: "ok", detail: "cash=0" }];
+    let sent = 0;
+    const got = stateOutwaitingFreeze(() => { sent++; return answers.shift(); }, 1);
+    if (got.status !== "ok" || sent !== 3) throw new Error(`state retry: ${sent} sends -> ${got.status}`);
+    sent = 0;
+    stateOutwaitingFreeze(() => { sent++; return { status: "error", detail: "no_character" }; }, 1);
+    if (sent !== 1) throw new Error("state retried an answer that was not a timeout");
+    sent = 0;
+    stateOutwaitingFreeze(() => { sent++; return { status: "error", detail: "no_session" }; }, 1);
+    if (sent !== STATE_TRIES) throw new Error(`state gave up after ${sent} sends`);
+  }
   const quizClear = buildLine(9, { verb: "quizclear" });
   if (quizClear !== "9 quizclear") throw new Error(quizClear);
   const input = buildLine(5, { verb: "input", action: "MenuSelect" });
@@ -1060,12 +1302,26 @@ function selftest() {
   if (buildLine(8, { verb: "probe", mode: "ground", x: 5, z: 6 }) !== "8 probe ground 5 6") throw new Error("probe ground line");
   const interact = buildLine(9, { verb: "interact", step: "confirm" });
   if (interact !== "9 interact confirm") throw new Error(interact);
-  const stand = buildLine(10, { verb: "stand", entityName: "ATM_Debug" });
-  if (stand !== "10 stand ATM_Debug") throw new Error(stand);
+  const stand = buildLine(10, { verb: "stand", entityName: "Town_ATM_Bank" });
+  if (stand !== "10 stand Town_ATM_Bank") throw new Error(stand);
+  // Regressions replay 2026-12-01: `words` for stand/use was sent as `stand undefined` / `use undefined <name>`.
+  // red-proof: with the old token() these two lines return "10 stand undefined" and no refusal is thrown.
+  if (buildLine(10, { verb: "stand", words: ["Fit_saint_philippe_clinic_lf_medic_duty_desk", "n2"] }) !== "10 stand Fit_saint_philippe_clinic_lf_medic_duty_desk n2") throw new Error("stand words line");
+  if (buildLine(10, { verb: "use", words: ["LF_DutyAction", "Fit_saint_philippe_clinic_lf_medic_duty_desk"] }) !== "10 use LF_DutyAction Fit_saint_philippe_clinic_lf_medic_duty_desk") throw new Error("use words line");
+  for (const bad of [{ verb: "stand" }, { verb: "stand", words: [] }, { verb: "use", words: [] }, { verb: "use", entityName: "X" }]) {
+    let refused = false;
+    try {
+      buildLine(10, bad);
+    } catch {
+      refused = true;
+    }
+    if (!refused) throw new Error(`${JSON.stringify(bad)} was sent with a missing name`);
+  }
   const state = buildLine(11, { verb: "state" });
   if (state !== "11 state") throw new Error(state);
   if (buildLine(12, { verb: "perf", seconds: 8, label: "boards_4" }) !== "12 perf 8 boards_4") throw new Error("perf line");
   if (buildLine(12, { verb: "perf" }) !== "12 perf 10") throw new Error("perf default line");
+  if (buildLine(13, { verb: "framegap" }) !== "13 framegap") throw new Error("framegap line");
   setBoxes(["X"]);
   const boxes = profileBoxes();
   setBoxes(null);
@@ -1080,8 +1336,8 @@ function selftest() {
   if (!addressFor(["B1"], "R", theirs).error) throw new Error("another checkout's session must refuse");
   if (addressFor(null, "R", theirs).id !== "") throw new Error("Workbench boxes carry no session");
   const list = pads();
-  const atm = findPad(list, "ATM_Debug");
-  if (!atm || !atm.actions.includes("LF_ATMAction")) throw new Error("ATM_Debug missing from layer catalog");
+  const atm = findPad(list, "Town_ATM_Bank");
+  if (!atm || !atm.actions.includes("LF_ATMAction")) throw new Error("Town_ATM_Bank missing from layer catalog");
   const shop = findPad(list, "Shop_GeneralStore_Debug");
   if (!shop || shop.actions[0] !== "LF_ShopAction") throw new Error("Shop_GeneralStore_Debug missing from layer catalog");
   // $grp members carry world coords; children add their parent's (village layout,
@@ -1098,9 +1354,68 @@ function selftest() {
   // Ore rocks are mined by a pickaxe swing, so they carry no action and are not pads.
   if (ore && ore.actions.includes("LF_GatherAction")) throw new Error("IronOre_Debug still has an F-key gather; it is mined by hitting it");
   const counter = findPad(list, "TraderChainCounter");
-  if (!counter || !counter.actions.includes("LF_OpenTraderAction")) throw new Error("TraderChainCounter missing");
+  if (!counter || !counter.actions.includes("LF_TraderSellAction")) throw new Error("TraderChainCounter missing");
   const saw = findPad(list, "Sawmill_Debug");
   if (!saw || !saw.actions.includes("LF_ProcessAction")) throw new Error("Sawmill_Debug process missing");
+  if (buildLine(1, { verb: "input", action: "LF_Keypad1" }) !== "1 input LF_Keypad1") throw new Error("the dialogue digit key is allowed");
+  for (const bad of ["LF_Keypad", "LF_Keypad10", "LF_KeypadBack"]) {
+    let refused = false;
+    try {
+      buildLine(1, { verb: "input", action: bad });
+    } catch {
+      refused = true;
+    }
+    if (!refused) throw new Error(`${bad} was accepted`);
+  }
+  const phases = [
+    ["open node=greet phase=choosing replies=1 camera=1 shown=1", "choosing", "greet", true],
+    ["open node=greet phase=line replies=0 camera=1", "choosing", undefined, false],
+    ["open node=menu phase=choosing replies=3", "choosing", "greet", false],
+    ["closed lines=0 mouthframes=0", "closed", undefined, true],
+    ["closed lines=0", "choosing", undefined, false],
+  ];
+  for (const [detail, phase, node, want] of phases) if (dialogueMatches(detail, phase, node) !== want) throw new Error(`dialogueMatches ${detail} ${phase} ${node}`);
+  const seen = [];
+  const polled = waitForDialogue("choosing", "greet", 5000, () => { seen.push(1); return { status: "ok", detail: seen.length < 3 ? "open node=greet phase=line replies=0" : "open node=greet phase=choosing replies=1" }; }, () => {});
+  if (!polled.found || seen.length !== 3) throw new Error(`waitForDialogue polled ${seen.length} times`);
+  // dialogue-choose: a key that lands, a key dropped twice (the pick fallback), a pick onto the wrong node, and the refused Goodbye digit.
+  const sceneAt = { node: "greet", log: [] };
+  const fake = (landKey) => (spec) => {
+    sceneAt.log.push(spec.verb === "input" ? `key ${spec.action}` : spec.verb === "dialogue" && spec.arg ? `pick ${spec.value}` : "poll");
+    if (spec.verb === "input" && landKey) sceneAt.node = "welcome_papers";
+    if (spec.verb === "dialogue" && spec.arg === "pick") sceneAt.node = "welcome_papers";
+    return { status: "ok", detail: spec.arg ? "picked=true" : `open node=${sceneAt.node} phase=choosing replies=1` };
+  };
+  let clock = 0;
+  const tick = () => clock;
+  const idle = (ms) => { clock += ms; };
+  let chose = chooseDialogue("greet", "1", "welcome_papers", fake(true), idle, tick);
+  if (!chose.found || !/greet -> welcome_papers via key/.test(chose.detail)) throw new Error(`dialogue-choose key: ${JSON.stringify(chose)}`);
+  sceneAt.node = "greet";
+  sceneAt.log = [];
+  chose = chooseDialogue("greet", "1", "welcome_papers", fake(false), idle, tick);
+  const keys = sceneAt.log.filter((l) => l.startsWith("key")).length;
+  if (!chose.found || !/via pick \(keys dropped\)/.test(chose.detail) || keys !== CHOOSE_KEY_TRIES || !sceneAt.log.includes("pick 0")) throw new Error(`dialogue-choose fallback: ${JSON.stringify(chose)} ${sceneAt.log.join(",")}`);
+  // The scene reads phase=waiting on the old node while the server answers: the choice settles on the next node.
+  let waitingPolls = 0;
+  sceneAt.node = "greet";
+  const slowServer = (spec) => {
+    if (spec.verb === "input") return { status: "ok", detail: "LF_Keypad1" };
+    waitingPolls++;
+    return { status: "ok", detail: waitingPolls < 4 ? "open node=greet phase=waiting replies=1" : "open node=welcome_papers phase=line replies=0" };
+  };
+  chose = chooseDialogue("greet", "1", "welcome_papers", (spec) => (waitingPolls === 0 && spec.verb === "dialogue" ? (waitingPolls++, { status: "ok", detail: "open node=greet phase=choosing replies=1" }) : slowServer(spec)), idle, tick);
+  if (!chose.found || !/greet -> welcome_papers via key/.test(chose.detail)) throw new Error(`dialogue-choose waiting: ${JSON.stringify(chose)}`);
+  sceneAt.node = "greet";
+  chose = chooseDialogue("greet", "1", "welcome_room", fake(true), idle, tick);
+  if (chose.found || !/dialogue_chose_wrong wanted welcome_room/.test(chose.detail)) throw new Error(`dialogue-choose wrong node: ${JSON.stringify(chose)}`);
+  let refusedBye = false;
+  try {
+    chooseDialogue("greet", "0", "bye", fake(true), idle, tick);
+  } catch {
+    refusedBye = true;
+  }
+  if (!refusedBye) throw new Error("dialogue-choose took the Goodbye digit 0");
   let rejected = false;
   try {
     buildLine(1, { verb: "input", action: "MoveForward" });
@@ -1386,6 +1701,7 @@ function selftest() {
   if (!/no running session/.test(missionProblem({ mission: "grid", stoppedAt: "2026-11-16T00:00:00Z" }, "grid"))) throw new Error("a stopped session was accepted");
   townSelftest();
   console.log(flowAssertsSelftest());
+  console.log(handbookFlowSelftest());
   console.log("selftest ok");
   return 0;
 }
@@ -1538,6 +1854,14 @@ function townSelftest() {
   }
 }
 
+// The one-line answer to `harness.mjs <word> ...` when <word> is not a harness command: feature verbs go through send.
+export function unknownCommandHint(cmd, rest = []) {
+  const words = rest.filter((a) => !a.startsWith("--")).join(" ");
+  const send = `node agent-box/harness.mjs --client <n> send ${cmd}${words ? ` ${words}` : ""}`;
+  const cli = cmd === "checkpoint" ? ` (or: tools\\cli checkpoint ${words || "<hour>"} [--client <n>])` : "";
+  return `harness: '${cmd}' is not a harness command. A feature verb goes through send: ${send}${cli}. 'node agent-box/harness.mjs help' lists the commands.`;
+}
+
 function usage() {
   console.log(`agent-box harness
 
@@ -1547,8 +1871,8 @@ function usage() {
   node agent-box/harness.mjs launch
   node agent-box/harness.mjs play
   node agent-box/harness.mjs layers
-  node agent-box/harness.mjs layer <EntityName> [ActionClass]
-  node agent-box/harness.mjs stand <EntityName>
+  node agent-box/harness.mjs layer <EntityName> [ActionClass] [side]
+  node agent-box/harness.mjs stand <EntityName> [side]
   node agent-box/harness.mjs look
   node agent-box/harness.mjs ui [text]
   node agent-box/harness.mjs wait-text <text> [--timeout ms]
@@ -1560,6 +1884,8 @@ function usage() {
   node agent-box/harness.mjs reload [config|dialogue|config,dialogue]
   node agent-box/harness.mjs chat [admin|global|local|ooc] <text>   (one chat line as this client, e.g. chat !handled 3)
   node agent-box/harness.mjs staffapprove <account uid>   (server, harness gate; the staff API still needs an administrator)
+  node agent-box/harness.mjs hurt <playerId> fall   (server, harness gate: downs that player with no instigator, as a fall does)
+  node agent-box/harness.mjs cash <playerId> <amount>   (server, harness gate: gives that player cash through the wallet)
   node agent-box/harness.mjs quizclear   (server, LF_HARNESS build only: forget this client's rules-quiz pass)
   node agent-box/harness.mjs dialogue [caption <#key>|shown]
   node agent-box/harness.mjs input <MenuAction>
@@ -1586,9 +1912,48 @@ kit enters play only when a session is not already up.
 `);
 }
 
+// Commands that never send to a client: no session to default to.
+const NO_CLIENT_COMMANDS = new Set(["selftest", "status", "setup", "launch", "play", "town", "pillar", "layers"]);
+const samePath = (a, b) => resolve(String(a)).replaceAll("\\", "/").toLowerCase() === resolve(String(b)).replaceAll("\\", "/").toLowerCase();
+
+// A command with no --client, run while this checkout has a live session, goes to that session's client 1.
+// Without it the command file of the default profile (the Workbench's) was written and nothing read it: every step
+// of `flow` waited out its timeout and the run printed nothing for 10 minutes (2026-11-27, twice), while the
+// session, which saw no command, was closed by the pool as idle. Pure: `session` is the recorded session.json,
+// `alive(pid)` says whether a process runs. Returns { argv, note }: argv with `--client 1` in front when it applies,
+// note a line for stderr when the session has more than one client ("" otherwise).
+export function defaultClientArgs(argv, session, root, alive, env = process.env) {
+  if (argv.includes("--client") || env.LF_HARNESS_NO_DEFAULT_CLIENT === "1") return { argv, note: "" };
+  const first = argv.find((a) => !a.startsWith("--"));
+  if (!first || NO_CLIENT_COMMANDS.has(first) || (first === "chains" && !argv.includes("--run"))) return { argv, note: "" };
+  if (!session || session.stoppedAt || !session.id) return { argv, note: "" };
+  if (!samePath(session.root ?? "", root)) return { argv, note: "" };
+  const pids = [session.serverPid, ...(session.clients ?? []).map((c) => c.pid)];
+  if (!pids.some((p) => p && alive(p))) return { argv, note: "" };
+  const n = (session.clients ?? []).length || Number(session.expectClients) || 0;
+  if (n < 1) return { argv, note: "" };
+  const note = n > 1 ? `harness: this session has ${n} clients and no --client was given; using client 1 (pass --client <n> for another)` : "";
+  return { argv: ["--client", "1", ...argv], note };
+}
+
+function pidAlive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === "EPERM";
+  }
+}
+
 // Pulls --client <n> out of argv and points the command files at that
 // session client (agent-box/session.mjs).
 export async function applyClientFlag(argv) {
+  if (!argv.includes("--client")) {
+    const { readSession, sessionDir } = await import("./session.mjs");
+    const dflt = defaultClientArgs(argv, readSession(sessionDir()), ROOT, pidAlive);
+    if (dflt.note) console.error(dflt.note);
+    argv = dflt.argv;
+  }
   const i = argv.indexOf("--client");
   if (i === -1) return argv;
   const n = Number(argv[i + 1]);
@@ -1638,7 +2003,7 @@ function main(argv) {
       return 0;
     }
     if (cmd === "layer") {
-      const played = playLayer(rest[0], rest[1]);
+      const played = playLayer(rest[0], rest[1], rest[2]);
       for (const line of played.lines) console.log(line);
       return played.code;
     }
@@ -1689,6 +2054,15 @@ function main(argv) {
       // chat [admin|global|local|ooc] <text...>
       const named = /^(admin|global|local|ooc)$/.test(rest[0] ?? "") && rest.length > 1;
       return printResult(sendCommand({ verb: "chat", channel: named ? rest[0] : undefined, text: rest.slice(named ? 1 : 0).join(" ") }, 10000));
+    }
+    if (cmd === "hurt" || cmd === "cash") {
+      if (rest[0] === "--help" || rest[0] === "-h") {
+        console.log(cmd === "hurt"
+          ? "usage: node agent-box/harness.mjs hurt <playerId> fall\n  Downs that player the way a fall does: a lethal hit with no instigator, so no downer is recorded.\n  Server side, behind the harness gate. Logs [LFDebug:AgentHarness] hurt <uid> fall."
+          : "usage: node agent-box/harness.mjs cash <playerId> <amount>\n  Gives that player <amount> cash (a positive whole number) through the wallet, no shop trip.\n  Server side, behind the harness gate. Logs [LFDebug:AgentHarness] cash <amount> given to <uid>.");
+        return;
+      }
+      return printResult(sendCommand(cmd === "hurt" ? { verb: "hurt", player: rest[0], kind: rest[1] } : { verb: "cash", player: rest[0], amount: rest[1] }, 10000));
     }
     if (cmd === "staffapprove") {
       return printResult(sendCommand({ verb: "staffapprove", uid: rest[0] }, 10000));
@@ -1786,6 +2160,10 @@ function main(argv) {
       const target = resolveWorldTarget(rest[1], rest[2], rest[3], rest[4]);
       return printResult(sendCommand(worldCapture(target, rest.slice(5, 8)), 25000));
     }
+    if (cmd === "send" && /^[a-z][a-z0-9]*$/.test(rest[0] ?? "")) {
+      // send <verb> [words]: a feature verb (a modded LF_AgentHarnessVerbs), its words passed as they are.
+      return printResult(sendCommand({ verb: rest[0], words: rest.slice(1) }, 10000));
+    }
     if (cmd === "flow") {
       const played = runFlow(readFlow(rest[0]), rest[0]);
       for (const line of played.lines) console.log(line);
@@ -1854,6 +2232,12 @@ function main(argv) {
       const result = runScriptPillar(rest.includes("--run"));
       if (result.text) process.stdout.write(result.text.endsWith("\n") ? result.text : result.text + "\n");
       return result.code;
+    }
+    if (cmd && /^[a-z][a-z0-9]*$/.test(cmd)) {
+      // A feature verb typed as a command (`harness.mjs --client 1 checkpoint 5`) used to print the whole usage, whose last
+      // line "Play mode has to be running" sent agents looking for a dead session (2026-11-25 round, tooling note 1).
+      console.log(unknownCommandHint(cmd, rest));
+      return 1;
     }
     usage();
     return cmd ? 1 : 0;

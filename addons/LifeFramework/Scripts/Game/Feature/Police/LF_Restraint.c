@@ -216,10 +216,30 @@ class LF_Restraint
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: the target was held up recently and holds no weapon (LF_HoldUp keeps the time).
+	//! Pure: the target complies when they hold no weapon and were held up recently or have their hands up
+	//! (LF_HandsUp, their own answer to an officer's aim). A window of 0 keeps cuffing to downed players only.
+	static bool Complies(int heldUpAt, int now, int windowSeconds, bool handsUp, bool armed)
+	{
+		if (armed || windowSeconds <= 0)
+			return false;
+
+		if (handsUp)
+			return true;
+
+		return IsCompliant(heldUpAt, now, windowSeconds, armed);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the target holds no weapon and was held up recently (LF_HoldUp keeps the time) or has
+	//! their hands up. A suspect who gave up to an officer's aim could be searched but not cuffed before.
 	static bool IsCompliantNow(IEntity target)
 	{
-		return IsCompliant(LF_HoldUp.HeldUpAt(LF_Utils.GetPlayerUID(target)), System.GetUnixTime(), LF_PoliceConfig.CompliantSeconds(), LF_HoldUp.IsArmed(target));
+		bool handsUp = false;
+		SCR_ChimeraCharacter character = SCR_ChimeraCharacter.Cast(target);
+		if (character)
+			handsUp = character.LF_IsHandsUp();
+
+		return Complies(LF_HoldUp.HeldUpAt(LF_Utils.GetPlayerUID(target)), System.GetUnixTime(), LF_PoliceConfig.CompliantSeconds(), handsUp, LF_HoldUp.IsArmed(target));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -337,13 +357,7 @@ class LF_Restraint
 			return LF_ERestrain.NO_CUFFS;
 		}
 
-		LF_RestraintHold hold = new LF_RestraintHold();
-		hold.m_sOfficerUid = officerUid;
-		hold.m_sCuffsPrefab = prefab;
-		if (!s_mHolds)
-			s_mHolds = new map<string, ref LF_RestraintHold>();
-
-		s_mHolds.Set(prisonerUid, hold);
+		RecordHold(prisonerUid, officerUid, prefab);
 		SCR_ChimeraCharacter.Cast(target).LF_SetRestrained(true);
 
 		string how = "held up";
@@ -354,6 +368,7 @@ class LF_Restraint
 		LF_PlayerInteraction.PlayHandoverSound(target, LF_PlayerInteraction.SOUND_HANDOVER);
 		LF_NotificationManagerComponent.NotifyPlayer(officerId, "#LF-Restrain_Title", "#LF-Restrain_Cuffed", 3.0, LF_ENotificationType.POLICE_ALERT);
 		LF_NotificationManagerComponent.NotifyPlayer(LF_PlayerInteraction.PlayerIdOf(target), "#LF-Restrain_Title", "#LF-Restrain_YouAreCuffed", 4.0, LF_ENotificationType.WARNING);
+		LF_JailBooking.OnCuffed(officer, target);
 		return LF_ERestrain.OK;
 	}
 
@@ -391,13 +406,30 @@ class LF_Restraint
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: an arrest at the cell takes the cuffs off; they go back to the arresting officer.
-	static void OnJailed(string prisonerUid, string officerUid, IEntity prisoner)
+	//! Server: remember who cuffed this prisoner and with which cuffs (what Release and OnJailed give back).
+	static void RecordHold(string prisonerUid, string officerUid, ResourceName cuffsPrefab)
+	{
+		LF_RestraintHold hold = new LF_RestraintHold();
+		hold.m_sOfficerUid = officerUid;
+		hold.m_sCuffsPrefab = cuffsPrefab;
+		if (!s_mHolds)
+			s_mHolds = new map<string, ref LF_RestraintHold>();
+
+		s_mHolds.Set(prisonerUid, hold);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: an arrest at the cell, or a take-back of an escapee, takes the cuffs off; they go back
+	//! to the arresting officer (`officer` when the caller holds the body, else the connected player).
+	static void OnJailed(string prisonerUid, string officerUid, IEntity prisoner, IEntity officer = null)
 	{
 		if (!s_mHolds || !s_mHolds.Contains(prisonerUid))
 			return;
 
-		Unrestrain(prisoner, prisonerUid, FindCharacter(officerUid), "jailed");
+		if (!officer)
+			officer = FindCharacter(officerUid);
+
+		Unrestrain(prisoner, prisonerUid, officer, "jailed");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -521,7 +553,18 @@ class LF_RestrainAction : ScriptedUserAction
 	//! The hold began on the acting client: ask the server to open the cuffs.
 	override void OnActionStart(IEntity pUserEntity)
 	{
+		m_fLF_CuffSpeed = LF_PoliceSkill.CuffSpeed(LF_Utils.GetPlayerUID(pUserEntity));
 		LF_Cuffing.AskFromAction(pUserEntity, GetOwner(), LF_ECuffingKind.CUFF, LF_ECuffingPhase.START);
+	}
+
+	//! The fast-cuff perk's bar speed for the officer holding this action (the server asks the same
+	//! shorter hold, LF_Cuffing.Complete; a remote client reads its perk from LF_PerkSync).
+	protected float m_fLF_CuffSpeed = 1.0;
+
+	//------------------------------------------------------------------------------------------------
+	override float GetActionProgressScript(float fProgress, float timeSlice)
+	{
+		return super.GetActionProgressScript(fProgress, timeSlice * m_fLF_CuffSpeed);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -578,7 +621,18 @@ class LF_ReleaseRestraintAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override void OnActionStart(IEntity pUserEntity)
 	{
+		m_fLF_CuffSpeed = LF_PoliceSkill.CuffSpeed(LF_Utils.GetPlayerUID(pUserEntity));
 		LF_Cuffing.AskFromAction(pUserEntity, GetOwner(), LF_ECuffingKind.RELEASE, LF_ECuffingPhase.START);
+	}
+
+	//! The fast-cuff perk's bar speed for the officer holding this action (the server asks the same
+	//! shorter hold, LF_Cuffing.Complete).
+	protected float m_fLF_CuffSpeed = 1.0;
+
+	//------------------------------------------------------------------------------------------------
+	override float GetActionProgressScript(float fProgress, float timeSlice)
+	{
+		return super.GetActionProgressScript(fProgress, timeSlice * m_fLF_CuffSpeed);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -651,6 +705,13 @@ modded class SCR_ChimeraCharacter
 	bool LF_IsRestrained()
 	{
 		return m_bLF_Restrained;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether this machine shows the handcuffs model on the wrist (the harness `peers` worn= read).
+	bool LF_IsWornCuffsShown()
+	{
+		return m_LF_WornCuffs != null;
 	}
 
 	//------------------------------------------------------------------------------------------------

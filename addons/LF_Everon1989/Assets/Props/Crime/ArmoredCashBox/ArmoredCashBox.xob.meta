@@ -1,0 +1,66 @@
+MetaFileClass {
+ Name "{93F7D9224D6A1A51}Assets/Props/Crime/ArmoredCashBox/ArmoredCashBox.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{723EC2C16D10C41E}" {
+     SourceMaterial "ACB_Dark"
+     AssignedMaterial "{032C1D5D621B72AE}Assets/Props/Crime/ArmoredCashBox/Data/ACB_Dark.emat"
+    }
+    MaterialAssignClass "{98BF7B8328A3E58B}" {
+     SourceMaterial "ACB_Paint"
+     AssignedMaterial "{C513F6CAD692D3F7}Assets/Props/Crime/ArmoredCashBox/Data/ACB_Paint.emat"
+    }
+    MaterialAssignClass "{96DFAA49DFDBB2F3}" {
+     SourceMaterial "ACB_Face"
+     AssignedMaterial "{E7157BAED0C2B5EE}Assets/Props/Crime/ArmoredCashBox/Data/ACB_Face.emat"
+    }
+    MaterialAssignClass "{6AFD762273E4E95D}" {
+     SourceMaterial "ACB_Steel"
+     AssignedMaterial "{B62045277765C22A}Assets/Props/Crime/ArmoredCashBox/Data/ACB_Steel.emat"
+    }
+    MaterialAssignClass "{4B44825A8E566BE6}" {
+     SourceMaterial "ACB_Brass"
+     AssignedMaterial "{EF8938EDEA18A1E2}Assets/Props/Crime/ArmoredCashBox/Data/ACB_Brass.emat"
+    }
+   }
+   MeshParams {
+    MeshParam ArmoredCashBox {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_ArmoredCashBox_01 {
+     LayerPreset "PropFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{CA8BB0A3A2BDF862}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.9 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{C09C3135199DD299}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{66C5D0E67666B35F}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{F52337200BEBDE8B}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{DF3C82193BE96131}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

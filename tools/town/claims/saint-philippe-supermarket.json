@@ -8,11 +8,11 @@
   "kinds": [
     "StoreCounter"
   ],
-  "rows": 4,
+  "rows": 13,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_saint_philippe_supermarket_Place"
   },
-  "date": "2026-11-18"
+  "date": "2026-11-30"
 }

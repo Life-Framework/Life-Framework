@@ -1,5 +1,17 @@
-GenericEntity : "{DAEBE5DD34859027}Prefabs/Props/Commercial/LF_Mannequin.et" {
+GenericEntity : "{451F65968BA97575}Prefabs/Props/Commercial/LF_MannequinDisplay.et" {
  ID "DAF3CF9EFAFFCFD8"
+ components {
+  LF_ShopComponent "{B9707321705D85F1}" {
+   m_sOutletId "clothing_rack"
+  }
+  LF_MannequinOutfitComponent "{DF845760343DB74B}" {
+   m_aItemIds {
+    "raincoat_green"
+    "trousers_fisherman_green"
+    "hat_knitted_brown"
+   }
+  }
+ }
  {
   GenericEntity : "{8733B60DA6679BF0}Prefabs/Props/Commercial/LF_MannequinGarment.et" {
    ID "A524A15201998977"
@@ -40,6 +52,14 @@ GenericEntity : "{DAEBE5DD34859027}Prefabs/Props/Commercial/LF_Mannequin.et" {
        AssignedMaterial "{BD8F9DE2660F5639}Assets/Characters/HeadGear/Hat_Knitted_01/Data/Hat_Knitted_01_brown.emat"
       }
      }
+    }
+   }
+  }
+  GenericEntity : "{8733B60DA6679BF0}Prefabs/Props/Commercial/LF_MannequinGarment.et" {
+   ID "B00753A1E2C4D601"
+   components {
+    MeshObject "{9F2610C81BC2FC77}" {
+     Object "{349EF65230313C3E}Assets/Characters/Footwear/CombatBoots_Soviet_01/CombatBoots_Soviet_01.xob"
     }
    }
   }

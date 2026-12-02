@@ -1,0 +1,35 @@
+{
+  "slug": "island-props-jank",
+  "addon": "LF_Everon1989",
+  "about": "Four placed island props that read as the wrong thing become what they are (#6312, jank sweep 2026-12 section E). Smokehouse: a timber smoke shed with a plank door, an iron firebox hatch, a brick chimney and a gable vent, replacing the grey Shed_03 slab. StillPress: a hand screw press on a plank bench with a slatted cage, a drip tray and a bucket, replacing the vanilla green Workbench_01 for the contraband press. DryingRack: a timber rack with a rope line, iron hooks and hanging leaf bundles, replacing the bare steel clothes-line frame. ButcherLeg: a cured leg of meat with a bone knuckle and twine ties, replacing the flat pink MeatLeg_01 slab. Built by build.py in headless Blender with kitlib and procedural textures. Each model keeps the ground line and the footprint (or less) of the mesh it replaces so no placed prop moves; no text, no brand.",
+  "asset_dir": "Assets/Props/Jank",
+  "prefab_dir": "Prefabs/Props/Jank",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, x right, y up, z forward. Smokehouse ground line: the plinth runs from y -1.0 to 0.3 like Shed_03 (bottom -1.023), floor at 0.3, front +z with the user-action context at z 2.1. DryingRack: feet at y -0.772 like ClotheslineFrame_01 (placed at ground + 0.772), top beam at 2.0. StillPress: bench feet at y 0 like Workbench_01, station context at y 1.079. ButcherLeg: lies on its side, base at y 0, length 0.6 m.",
+    "smoke_half_x": 2.6,
+    "smoke_half_z": 1.7,
+    "rack_foot_y": -0.772
+  },
+  "texture_px": {
+    "tile": 256
+  },
+  "colliders": {
+    "Smokehouse": {
+      "layerPreset": "PropFireView",
+      "gamemat": "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+    },
+    "StillPress": {
+      "layerPreset": "PropFireView",
+      "gamemat": "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+    },
+    "DryingRack": {
+      "layerPreset": "PropFireView",
+      "gamemat": "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+    },
+    "ButcherLeg": {
+      "layerPreset": "PropFireView",
+      "gamemat": "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+    }
+  }
+}

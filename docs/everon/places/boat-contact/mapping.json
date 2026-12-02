@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "template": "boat-contact",
+  "place": "boat-contact",
+  "status": "approved",
+  "note": "Hand-written for SO-15 (#5287): the cove spot `south_cove` of the weekly smuggler's boat, the id of the pack's LF_BoatContact_Everon1989.conf. The site is the scout's (docs/everon/places/boat-contact/dossier.md, centre 6390, 4478, radius 100): a shingle and sand strip at the head of a rock cove on Goat Bay's north shore, 300 m south of the south outpost (Simon's Wood barn camp), with the cove road beside it. Hostless: the kit anchors on the plot centre and the marker rests on the probed ground (`--terrain`). Hidden: poi is none, no sign and no map marker. Approved with the card by the lead's standing rule (no maintainer approval since 2026-11-18).",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-11-30",
+    "buildings": 0,
+    "freePlots": 7
+  },
+  "slots": {
+    "south-cove": {
+      "plot": "p1",
+      "kit": "boat-contact",
+      "hostless": true,
+      "why": [
+        "a flat shingle and sand beach 8 to 12 m wide at the head of a rock cove on the Goat Bay shore, with open sea 15 m to the south, the nearest flat landing the south outpost's crew can drive to; scout centre 6390, 4478, about 310 m south of the outpost barn camp (6333, 4780)",
+        "free plot p1 (70 x 20 m, ground 0 to 2.2 m, 37.5 m from E-W road r01) is the open ground along the strand; a vehicle leaves the cove road across the grass strip and reaches it; no building near it"
+      ]
+    }
+  }
+}

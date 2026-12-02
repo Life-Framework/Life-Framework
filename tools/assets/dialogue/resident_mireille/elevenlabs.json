@@ -1,0 +1,128 @@
+{
+  "id": "resident_mireille",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet_refuses": {
+      "hash": "230f2c3e9c7f021e",
+      "date": "2026-11-22",
+      "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
+      "voice_name": "Alex - Warm, Empathetic, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "I know what you are. I do not speak to people like you.",
+      "chars": 55,
+      "chars_total": 22,
+      "request_id": "YCr1EUOB1nusDkQj7FmS",
+      "seconds": 3.02,
+      "mouth": "3998899976334332211000011000008964899472293451221223532221100"
+    },
+    "greet_wary": {
+      "hash": "75ba9d50b9e5f09d",
+      "date": "2026-11-22",
+      "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
+      "voice_name": "Alex - Warm, Empathetic, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "Oh. Hello. I would rather not chat today.",
+      "chars": 41,
+      "chars_total": 16,
+      "request_id": "V7GrzJmLDdZAFyeor9K5",
+      "seconds": 2.14,
+      "mouth": "9983218797521000587569898985296531321111000"
+    },
+    "greet": {
+      "hash": "72f9b45260e3e88b",
+      "date": "2026-11-22",
+      "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
+      "voice_name": "Alex - Warm, Empathetic, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "Good morning. Marius. Forgive me, I only came out for a coffee and a little conversation.",
+      "chars": 89,
+      "chars_total": 104,
+      "request_id": "KdloO9jiQuqx8rdCsoE4",
+      "seconds": 5.49,
+      "mouth": "57699999411100000000000169976499992110000054973694211000000000038889349868722641277312444434431133112111111000"
+    },
+    "greet_friendly": {
+      "hash": "b8ce118abf3198b6",
+      "date": "2026-11-22",
+      "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
+      "voice_name": "Alex - Warm, Empathetic, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "Hello, dear. Sit. The coffee here is terrible, but it is hot.",
+      "chars": 61,
+      "chars_total": 24,
+      "request_id": "6J4mOvP64Lq7XeIJik6o",
+      "seconds": 3.53,
+      "mouth": "68998686431000149995241000010087439899999259997445425857533361123102000"
+    },
+    "greet_regular": {
+      "hash": "6bda5807015cc81d",
+      "date": "2026-11-22",
+      "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
+      "voice_name": "Alex - Warm, Empathetic, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "There you are! I was just telling Odilon about you.",
+      "chars": 51,
+      "chars_total": 40,
+      "request_id": "MLyUMRWqQcDAlRpYvMBe",
+      "seconds": 2.82,
+      "mouth": "199988985321000000000003764268727888428967976546421111000"
+    },
+    "about_cafe": {
+      "hash": "d296be75f0fc716f",
+      "date": "2026-11-22",
+      "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
+      "voice_name": "Alex - Warm, Empathetic, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "Odilon runs the cafe. He keeps the best table for the mayor and pretends he does not.",
+      "chars": 85,
+      "chars_total": 68,
+      "request_id": "UhIaP9y2CAjt2GuRsHus",
+      "seconds": 4.48,
+      "mouth": "996999999997464286212110000000000011212294998439757425465657777423311212863421112111101100"
+    },
+    "about_gossip": {
+      "hash": "d0dc40114d6d55b8",
+      "date": "2026-11-22",
+      "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
+      "voice_name": "Alex - Warm, Empathetic, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "They say the harbor master counts his crates twice since the spring. And somebody has been buying a great deal of sugar. Make of it what you like.",
+      "chars": 146,
+      "chars_total": 117,
+      "request_id": "WUMfvM0CZy3v2SInEWhL",
+      "seconds": 7.26,
+      "mouth": "17589969649958999988346117866537119845532399757933211210153211000000000000117997879689945864676644322986257442364526411016957969324733332631110000"
+    },
+    "about_anniversary": {
+      "hash": "66eb968367365fba",
+      "date": "2026-11-22",
+      "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
+      "voice_name": "Alex - Warm, Empathetic, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "The town anniversary is coming. The mayor has the whole square scrubbed. Bastien does love a speech.",
+      "chars": 100,
+      "chars_total": 40,
+      "request_id": "8wgBxh5fj5tt58r1e6Wg",
+      "seconds": 5.7,
+      "mouth": "1029989998999766978227532211000000000275999999972942787631554521553211000000000422135865431000385535622311110111000"
+    },
+    "bye": {
+      "hash": "f33719f526072fc4",
+      "date": "2026-11-22",
+      "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
+      "voice_name": "Alex - Warm, Empathetic, Confident",
+      "model": "eleven_multilingual_v2",
+      "text": "See you soon, dear.",
+      "chars": 19,
+      "chars_total": 8,
+      "request_id": "ReJSrMQAEewKmfcpnpRU",
+      "seconds": 1,
+      "mouth": "121339774799646321000"
+    }
+  },
+  "voice": {
+    "id": "9oROzDqQCuiJ6qYnKIbQ",
+    "name": "Alex - Warm, Empathetic, Confident",
+    "source": "voice library"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kit": "leaf-clearing-1",
+  "system": "farming",
+  "source": {
+    "file": "tools/town/kits/sources/leaf-clearing.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -7,
+        -6
+      ],
+      "max": [
+        7,
+        6
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "A hostless woodland clearing on a free plot: no building, so the kit never turns past the dossier yaw. Every row rests on the probed ground (`--terrain`). The footprint is the patch a player plants: 14 x 12 m of open ground, kept clear of trees by the kit's boxed `clear` entries (`town vegetation`). The water barrel and bucket stand on the east edge of the patch, the drying rack under the trees on the west edge. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "leaf-water-barrel",
+      "name": "Leaf_WaterBarrel",
+      "prefab": "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        5.2,
+        0,
+        -2.4
+      ],
+      "yaw": 20
+    },
+    {
+      "id": "leaf-water-bucket",
+      "name": "Leaf_WaterBucket",
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        4.3,
+        0,
+        -2.9
+      ],
+      "yaw": 110
+    },
+    {
+      "id": "leaf-drying-rack",
+      "name": "Leaf_DryingRack",
+      "prefab": "{58C1E9A07D3B4F26}Prefabs/Chains/LF_DryingRack.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        -5.2,
+        0,
+        3.2
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "leaf-watcher-farmer",
+      "name": "Leaf_WatcherFarmer",
+      "prefab": "{3C91D5E0B47A8F26}Prefabs/Characters/Residents/LF_Watcher_Farmer.et",
+      "role": "npc",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        15,
+        0,
+        -1
+      ],
+      "yaw": 270,
+      "class": "LF_NpcBaseEntity",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{3760B4AB5F6464C8}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_stump_01.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          10,
+          9
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{77C3AA0150C50FE6}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_3f.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          10,
+          9
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{79BC4FC331405E37}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_0.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          10,
+          9
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    }
+  ]
+}

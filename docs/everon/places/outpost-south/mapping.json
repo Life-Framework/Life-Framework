@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "template": "outpost",
+  "place": "outpost-south",
+  "status": "approved",
+  "note": "Hand-written for SO-1 (#5247), the south rebel outpost on the island. The site is the scout's (docs/everon/places/outpost-south/site.md): one barn (b01, Barn_E_02) with four door add-ons and no other building but a shed about 125 m north-east, so the one slot is the barn itself, kept as the camp's quartermaster store and the drying rack's wall; the rest of the camp is a hostless kit (SO-2) on the yard and plot p2. Approved with the card by the lead's standing rule (no maintainer approval since 2026-11-18). SO-6 (#5260, 2026-11-30): the slot is a hostless plot on the barn yard (plot `yard`, the barn's south-east wall) so the kit stands on probed ground beside the barn, the north camp's shape; the barn stays a vanilla building.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-11-29",
+    "buildings": 6,
+    "freePlots": 8
+  },
+  "slots": {
+    "camp": {
+      "plot": "yard",
+      "hostless": true,
+      "kit": "outpost-south",
+      "why": [
+        "b01 is a Barn_E_02 (9.5 x 8.5 m, facing SE) alone on the hill road between Morton and La Valette: 960 m from the nearest hamlet, 6.2 km from Saint-Philippe, 3.85 km from the north camp, 4.4 km from the hilltop mast contested site, and 823 m from Goat Bay, the cove the boat contact (SO-15) will use",
+        "the barn is the quartermaster's store and its north-west wall is the drying rack's corner; the yard in front of its door and the flat part of plot p2 (84 x 34 m, ground 76.5 to 82.7 m) carry the table, the fire, the guard posts and the truck parking",
+        "the farm track r04 starts at the barn and the hill road r01 passes 25 m north-west of it: a truck reaches the camp on the road it already uses; the ground falls 10 degrees toward the south, so SO-2 seats every row on probed ground"
+      ]
+    }
+  }
+}

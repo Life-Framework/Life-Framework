@@ -147,3 +147,70 @@ class LF_OnHeistLoot : LF_Event
 		return e;
 	}
 }
+
+//! A breach target (door, gate, vault) came open (LF_Breach.Open, #3411): a charge fired or a drill
+//! finished. m_sPlayerUid is who armed it; empty when the arm was not traced to a player.
+class LF_OnBreachOpened : LF_Event
+{
+	string m_sTargetId;
+	string m_sPlayerUid;
+
+	static LF_OnBreachOpened Create(string targetId, string playerUid)
+	{
+		LF_OnBreachOpened e = new LF_OnBreachOpened();
+		e.m_sTargetId = targetId;
+		e.m_sPlayerUid = playerUid;
+		return e;
+	}
+}
+
+//! A crew robbery began at a till (#5245, the Courier's robbery column): the till's alarm kind ("fuel",
+//! "shopbell", "bank", "" for the plain siren) and how many are in the crew. No uids: who robbed is an
+//! open case. Published once per job by LF_CrewRob.Start.
+class LF_OnCrewRobStarted : LF_Event
+{
+	string m_sAlarmKind;
+	int m_iCrewSize;
+
+	static LF_OnCrewRobStarted Create(string alarmKind, int crewSize)
+	{
+		LF_OnCrewRobStarted e = new LF_OnCrewRobStarted();
+		e.m_sAlarmKind = alarmKind;
+		e.m_iCrewSize = crewSize;
+		return e;
+	}
+}
+
+//! A depot guard lay stunned past the alarm delay and raised the reserve alarm (LF_ReserveGuards,
+//! RV-9). RV-10's alarm subscribes. m_sGangId is the gang running the reserve now, "" for none.
+class LF_OnReserveGuardAlarm : LF_Event
+{
+	string m_sGuardKey;
+	string m_sGangId;
+	int m_iStunnedSeconds;
+
+	static LF_OnReserveGuardAlarm Create(string guardKey, string gangId, int stunnedSeconds)
+	{
+		LF_OnReserveGuardAlarm e = new LF_OnReserveGuardAlarm();
+		e.m_sGuardKey = guardKey;
+		e.m_sGangId = gangId;
+		e.m_iStunnedSeconds = stunnedSeconds;
+		return e;
+	}
+}
+
+//! A reserve depot run ended (LF_ReserveJob.End, RV-13). m_iOutcome is an LF_EReserveOutcome; m_iCrewSize is
+//! how many robbers it started with. Public facts only: no gang id and no player.
+class LF_OnReserveRunEnded : LF_Event
+{
+	int m_iOutcome;
+	int m_iCrewSize;
+
+	static LF_OnReserveRunEnded Create(int outcome, int crewSize)
+	{
+		LF_OnReserveRunEnded e = new LF_OnReserveRunEnded();
+		e.m_iOutcome = outcome;
+		e.m_iCrewSize = crewSize;
+		return e;
+	}
+}

@@ -2,19 +2,29 @@
 // Client-only, one at a time.
 //
 // Pick a line (Order), set the quantity on the slip (- / +, or MenuLeft/MenuRight along the
-// row), then Pay with carried cash or Sell that many back. The buy and sell go through the
+// row), then Pay with carried cash or Sell that many back (the Sell key is there only when the
+// counter pays for at least one of its lines, LF_ShopPriceList.BuysBack). The buy and sell go through the
 // existing LF_CharacterShopComponent RPCs; the reply (reason, money, carried cash) is printed on
 // the slip. Typing in "Look for" narrows the list. It closes on Leave, MenuBack, death, losing
 // the character, or walking CLOSE_DISTANCE from the counter.
 class LF_ShopPriceList
 {
+	// lf-fixed: UI close distance of an interaction sheet, an interaction-feel constant, not a balance value
 	static const float SHOW_DISTANCE = 3.0;
+	// lf-fixed: UI close distance of an interaction sheet, an interaction-feel constant, not a balance value
 	static const float CLOSE_DISTANCE = 3.5;
 	//! Lines drawn at once; typing narrows a larger catalog to its matches.
 	static const int MAX_ROWS = 40;
-	static const float LIST_HEIGHT = 170;	// lf-fixed: leaves the slip, preview, keys and Leave room on the 900-unit sheet
+	//! UI sweep 2026-11-27: the list showed two or three 76-unit rows at once between the search field and the slip, so a shop of
+	//! 20 to 80 lines was all scrolling. Compact rows (LF_UICompactRow, 39 units each) and eight of them give 6 to 8 whole rows
+	//! at 1080p and at 720p alike (the sheet is laid out in 1080-unit height either way) with the slip, keys and Leave kept.
+	static const float LIST_HEIGHT = 312;	// lf-fixed: eight compact rows of LF_UIScreen.COMPACT_ROW_PITCH (39), leaving the slip, preview, keys and Leave room under the sheet's screen cap
 	static const int SEARCH_POLL_MS = 250;
+	// lf-fixed: client wait for a server reply, a protocol mechanic, not a balance value
 	static const int REPLY_TIMEOUT_MS = 5000;
+	//! After a till reply the Cash line keeps the server's figure this long before the poll reads the
+	//! carried cash again, so a replicated change that lands a frame later does not flicker the old figure.
+	static const int REPLY_HOLD_MS = 1000;	// lf-fixed: a UI redraw delay, not a gameplay tunable
 
 	static const string ROW_PREFIX = "Item";
 	static const string ROW_SUFFIX = "Row";
@@ -45,6 +55,12 @@ class LF_ShopPriceList
 	//! The selected licence row's licence; empty when an item line (or nothing) is selected.
 	protected string m_sSelectedLicence;
 	protected bool m_bWaiting;
+	//! The till has a Sell key: some line of this counter has a sell price (a buy-only till shows Pay alone).
+	protected bool m_bSells;
+	//! The cash the Cash line shows; -1 before the first read.
+	protected int m_iShownCash = -1;
+	//! System tick of the last till reply; the poll leaves the Cash line alone for REPLY_HOLD_MS after it.
+	protected int m_iReplyTick;
 	protected string m_sKeySound;
 	protected string m_sTillSound;
 	protected string m_sRefuseSound;
@@ -177,20 +193,41 @@ class LF_ShopPriceList
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Pure: whether a counter with these lines buys anything back, so its till needs a Sell key.
+	static bool BuysBack(array<ref LF_ShopCatalogItem> items)
+	{
+		if (!items)
+			return false;
+
+		foreach (LF_ShopCatalogItem item : items)
+		{
+			if (item && item.m_iSellPrice > 0)
+				return true;
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected bool Build()
 	{
+		m_bSells = BuysBack(m_Shop.GetShopItems());
 		array<ref LF_UIPart> parts = {};
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.TITLE, "Title", WidgetManager.Translate(m_Shop.GetShopName())));
-		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "Cash", CashText(LF_MoneyUtils.GetCash(LF_Utils.GetLocalCharacter()))));
+		m_iShownCash = LF_MoneyUtils.GetCash(LF_Utils.GetLocalCharacter());
+		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "Cash", CashText(m_iShownCash)));
 		if (!m_Shop.GetShopHint().IsEmpty())
 			parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "Hint", m_Shop.GetShopHint()));
 
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.FIELD, "Search", "#LF-Shop_LookFor"));
-		parts.Insert(LF_UIPart.CreateList("Prices"));
+		parts.Insert(LF_UIPart.CreateList("Prices").Compact());
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "Order", "#LF-Shop_SlipEmpty"));
 		parts.Insert(LF_ShopItemPreview.Part());
 		parts.Insert(LF_ATMTerminal.Keys("Quantity", LESS + "," + MORE, "#LF-Shop_Less,#LF-Shop_More"));
-		parts.Insert(LF_ATMTerminal.Keys("Till", PAY + "," + SELL, "#LF-Shop_Pay,#LF-Shop_SellBack"));
+		if (m_bSells)
+			parts.Insert(LF_ATMTerminal.Keys("Till", PAY + "," + SELL, "#LF-Shop_Pay,#LF-Shop_SellBack"));
+		else
+			parts.Insert(LF_ATMTerminal.Keys("Till", PAY, "#LF-Shop_Pay"));
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "Receipt", ""));
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.CLOSE, "CloseButton", "#LF-Shop_Leave"));
 
@@ -280,11 +317,16 @@ class LF_ShopPriceList
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The edit box has no change event on the kit, so the list re-reads it a few times a second.
+	//! The edit box has no change event on the kit, so the list re-reads it a few times a second. The
+	//! Cash line follows the carried cash on the same tick, so a paid till shows the new figure as soon
+	//! as the cash change replicates, whether or not the till's reply has come back (re-review N2).
 	protected void PollSearch()
 	{
 		if (!m_Screen || !m_Screen.IsOpen())
 			return;
+
+		if (System.GetTickCount() - m_iReplyTick >= REPLY_HOLD_MS)
+			ShowCash(LF_MoneyUtils.GetCash(LF_Utils.GetLocalCharacter()));
 
 		string filter = m_Screen.GetFieldText("Search");
 		filter.TrimInPlace();
@@ -401,7 +443,7 @@ class LF_ShopPriceList
 		{
 			m_Screen.SetLine("Order", WidgetManager.Translate("#LF-Shop_SlipLine", 1, m_sSelectedName));
 			m_Screen.SetButtonText(PAY, WidgetManager.Translate("#LF-Shop_PayTotal", LF_MoneyFormat.FormatMoney(m_iSelectedPrice)));
-			m_Screen.SetButtonText(SELL, "#LF-Shop_SellBack");
+			SetSellText("#LF-Shop_SellBack");
 			return;
 		}
 
@@ -417,13 +459,25 @@ class LF_ShopPriceList
 		{
 			int paid = LF_ShopRules.StackTradeTotal(m_iSelectedSell, m_iQuantity);
 			m_Screen.SetButtonText(PAY, "#LF-Shop_Pay");
-			m_Screen.SetButtonText(SELL, WidgetManager.Translate("#LF-Shop_SellTotal", LF_MoneyFormat.FormatMoney(paid)));
+			SetSellText(WidgetManager.Translate("#LF-Shop_SellTotal", LF_MoneyFormat.FormatMoney(paid)));
 			return;
 		}
 
 		int total = LF_ShopRules.StackTradeTotal(m_iSelectedPrice, m_iQuantity);
 		m_Screen.SetButtonText(PAY, WidgetManager.Translate("#LF-Shop_PayTotal", LF_MoneyFormat.FormatMoney(total)));
-		m_Screen.SetButtonText(SELL, "#LF-Shop_SellBack");
+		// A line the counter also buys back says what it pays ("Sell for $75"), not a bare "Sell these".
+		if (m_iSelectedSell > 0)
+			SetSellText(WidgetManager.Translate("#LF-Shop_SellTotal", LF_MoneyFormat.FormatMoney(LF_ShopRules.StackTradeTotal(m_iSelectedSell, m_iQuantity))));
+		else
+			SetSellText("#LF-Shop_SellBack");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Relabels the Sell key; a buy-only till has none.
+	protected void SetSellText(string text)
+	{
+		if (m_bSells)
+			m_Screen.SetButtonText(SELL, text);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -517,7 +571,7 @@ class LF_ShopPriceList
 			return LF_ShopRefusal.Text(reason, string.Empty);
 
 		LF_ELicenceDesk answer = outcome;
-		return WidgetManager.Translate(LF_LicenceDesk.CounterAnswerKey(answer), arg);
+		return LF_Terms.Text(LF_LicenceDesk.CounterAnswerKey(answer), arg);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -527,9 +581,8 @@ class LF_ShopPriceList
 		if (GetGame() && GetGame().GetCallqueue())
 			GetGame().GetCallqueue().Remove(ReplyTimedOut);
 
-		if (m_Screen)
-			m_Screen.SetLine("Cash", CashText(cash));
-
+		m_iReplyTick = System.GetTickCount();
+		ShowCash(cash);
 		SetReceipt(LicenceReceipt(reason, outcome, arg));
 		bool good = reason == LF_EShopRefusal.NONE && (outcome == LF_ELicenceDesk.ISSUED || outcome == LF_ELicenceDesk.APPLIED || outcome == LF_ELicenceDesk.WAITING || outcome == LF_ELicenceDesk.ALREADY_HELD);
 		if (good)
@@ -547,8 +600,10 @@ class LF_ShopPriceList
 		if (GetGame() && GetGame().GetCallqueue())
 			GetGame().GetCallqueue().Remove(ReplyTimedOut);
 
-		if (m_Screen)
-			m_Screen.SetLine("Cash", CashText(cash));
+		m_iReplyTick = System.GetTickCount();
+		ShowCash(cash);
+		if (ClearsSlipAfter(buy, reason))
+			ClearSlip();
 
 		if (reason != LF_EShopRefusal.NONE)
 		{
@@ -564,6 +619,45 @@ class LF_ShopPriceList
 			SetReceipt(WidgetManager.Translate("#LF-Shop_SoldFor", LF_MoneyFormat.FormatMoney(money)));
 
 		LF_UISound.Play(m_sTillSound);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A paid order is done: the slip empties so the sheet shows the sale went through (re-review N2).
+	//! A refusal or a sale back keeps the slip, so the player can change it and try again.
+	static bool ClearsSlipAfter(bool buy, LF_EShopRefusal reason)
+	{
+		return buy && reason == LF_EShopRefusal.NONE;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether the Cash line must be redrawn: a known carried amount that differs from the one shown.
+	static bool CashLineStale(int shown, int carried)
+	{
+		return carried >= 0 && carried != shown;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void ShowCash(int cash)
+	{
+		if (!m_Screen || !CashLineStale(m_iShownCash, cash))
+			return;
+
+		m_iShownCash = cash;
+		m_Screen.SetLine("Cash", CashText(cash));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void ClearSlip()
+	{
+		m_Selected = ResourceName.Empty;
+		m_sSelectedLicence = string.Empty;
+		m_sSelectedName = string.Empty;
+		m_iSelectedPrice = 0;
+		m_iSelectedSell = 0;
+		m_iQuantity = 1;
+		m_Preview.Draw(m_Screen, ResourceName.Empty);
+		ShowSlip();
+		SetSellText("#LF-Shop_SellBack");
 	}
 
 	//------------------------------------------------------------------------------------------------

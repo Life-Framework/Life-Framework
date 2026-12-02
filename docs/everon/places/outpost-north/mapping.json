@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "template": "outpost",
+  "place": "outpost-north",
+  "status": "approved",
+  "note": "Hand-written for #4675 (the north rebel outpost on the island). The site is the scout's of #4218 (docs/everon/places/outpost-north/site.md): no building stands in 120 m, so the one slot is a hostless plot (#3666) and the camp kit (#4555) anchors on the plot centre with every row resting on the probed ground. Approved with the card by the lead's standing rule (no maintainer approval since 2026-11-18). Moved from plot p3 (a meadow falling 8 m to the sea) to the flat plot p1 on the plateau on 2026-11-24: the probed rows fall 0.65 m across the camp; the self-imposed 4 km minimum became about 3.9 km (the nearest row is 3.92 km out).",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-11-23",
+    "buildings": 0,
+    "freePlots": 8
+  },
+  "slots": {
+    "camp": {
+      "plot": "p1",
+      "hostless": true,
+      "why": [
+        "free plot p1 (50 x 56 m, ground 15.1 to 16.9 m) on the plateau west of the meadow: the camp moved here from p3 (#4675 follow-up) because p3 fell 8 m toward the sea and the maintainer found the camp on a hillside; the kit stands on the plot centre and covers about 20 x 20 m of it, about 3.92 km from Saint-Philippe at its nearest row (the earlier 4 km minimum was our own rule, not a game rule, and was relaxed to about 3.9 km for flat ground)",
+        "no road within 120 m: a car comes up the free strip p2 (x 7688, z 8237 to 8355) and crosses the south half of p1 to the gate, which faces south; the pines around the plateau hide the camp from the road"
+      ]
+    },
+    "supply-drop": {
+      "plot": "p4",
+      "kit": "lighthouse-drop",
+      "hostless": true,
+      "why": [
+        "#5720 (0.5.0 supply board, #5719): the north outpost's supply drop, place id outpost-north_supply-drop. Free plot p4 (64 x 18 m, ground 15.0 to 17.3 m) at the south end of the free strip p2 the camp's own car route uses, 107 m from the scout centre and about 160 m south of the camp plot p1: a truck follows the strip down onto the pad and a helicopter has open ground on the plateau; the camp's gate and mechanic canopy are not on it",
+        "the drop kit is the lighthouse one (a LF_SupplyDrop pallet plus a supply board on LF_Sign_Posts, 3.5 x 2 m); the kit's place id (`lighthouse_{slot}`) is not this place's id, so the fit card reads outpost-north_supply-drop through a `{place}` or a variant kit"
+      ]
+    }
+  }
+}

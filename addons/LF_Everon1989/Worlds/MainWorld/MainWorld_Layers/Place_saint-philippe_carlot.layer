@@ -63,10 +63,10 @@ GenericEntity Fit_saint_philippe_carlot_vehicle_lot {
   }
   LF_VehicleSpawnPointComponent "{E1B0E70100000005}" {
    m_sShopId "roadmap-lot"
-   m_vOffset -0.7 0 12.5
+   m_vOffset 1 0 11.8
   }
   MeshObject "{E1B0E70100000001}" {
-   Object "{3200A3508CA2E09B}Assets/Props/Commercial/CounterShop_01/CounterShop_01.xob"
+   Object "{72258E19652CC943}Assets/Props/Commercial/ShopCounter/ShopCounterTill.xob"
   }
   RigidBody "{E1B0E70100000002}" {
    Mass 10
@@ -107,7 +107,7 @@ GenericEntity Fit_saint_philippe_carlot_vehicle_lot {
    Enabled 1
   }
  }
- coords 4390.762 15.8 10626.926
+ coords 4388.974 15.742 10627.352
  angleY -9
 }
 GenericEntity Fit_saint_philippe_carlot_garage {
@@ -115,28 +115,28 @@ GenericEntity Fit_saint_philippe_carlot_garage {
   LF_VehicleGarageComponent "{A1C1080A00000001}" {
    m_sPadId "roadmap-garage"
   }
-  LF_VehicleSpawnPointComponent "{E1B0E70100000005}" {
+  LF_VehicleSpawnPointComponent "{C3E2E6F2E56F3E66}" {
    m_sShopId "roadmap-garage"
    m_vOffset 3 0 14.5
-   m_iSlots 2
+   m_iSlots 1
    m_vSlotStep 5 0 0
    m_vAngles 0 0 0
   }
-  MeshObject "{E1B0E70100000001}" {
-   Object "{3200A3508CA2E09B}Assets/Props/Commercial/CounterShop_01/CounterShop_01.xob"
+  MeshObject "{A1C1080A0000000A}" {
+   Object "{72258E19652CC943}Assets/Props/Commercial/ShopCounter/ShopCounterTill.xob"
   }
-  RigidBody "{E1B0E70100000002}" {
+  RigidBody "{A1C1080A0000000B}" {
    Mass 10
    ModelGeometry 1
    Static 1
   }
-  ActionsManagerComponent "{E1B0E70100000006}" {
+  ActionsManagerComponent "{A1C1080A00000002}" {
    ActionContexts {
-    UserActionContext "{E1B0E70100000007}" {
+    UserActionContext "{A1C1080A00000003}" {
      ContextName "default"
-     Radius 3
-     Position PointInfo "{E1B0E70100000008}" {
-      Offset 0 0.8 0
+     Radius 3.5
+     Position PointInfo "{A1C1080A00000004}" {
+      Offset 0 1 2
      }
     }
    }
@@ -148,6 +148,7 @@ GenericEntity Fit_saint_philippe_carlot_garage {
      UIInfo UIInfo "{A1C1080A00000006}" {
       Name "#EL-Vehicle_Store"
      }
+     "Sort Priority" 2
     }
     LF_VehicleRetrieveAction "{A1C1080A00000007}" {
      ParentContextList {
@@ -156,6 +157,7 @@ GenericEntity Fit_saint_philippe_carlot_garage {
      UIInfo UIInfo "{A1C1080A00000008}" {
       Name "#EL-Vehicle_Retrieve"
      }
+     "Sort Priority" 1
     }
     LF_GarageLedgerAction "{C9A69B1164585666}" {
      ParentContextList {
@@ -164,6 +166,7 @@ GenericEntity Fit_saint_philippe_carlot_garage {
      UIInfo UIInfo "{006BD8DCF53DEDC6}" {
       Name "#LF-Garage_ReadLedger"
      }
+     "Sort Priority" 3
     }
     LF_GarageBuySlotAction "{28F1261ED2051036}" {
      ParentContextList {
@@ -172,10 +175,11 @@ GenericEntity Fit_saint_philippe_carlot_garage {
      UIInfo UIInfo "{6EF55C133E0B55D2}" {
       Name "#LF-Garage_BuySlot"
      }
+     "Sort Priority" 4
     }
    }
   }
-  RplComponent "{E1B0E70100000009}" {
+  RplComponent "{A1C1080A00000009}" {
    Enabled 1
   }
  }
@@ -191,27 +195,27 @@ GenericEntity Fit_saint_philippe_carlot_impound_desk {
   LF_ImpoundDeskComponent "{B7547E5E3F7A5535}" {
    m_sPadId "roadmap-impound"
   }
-  LF_VehicleSpawnPointComponent "{E1B0E70100000005}" {
+  LF_VehicleSpawnPointComponent "{853E602F9A3F24EC}" {
    m_sShopId "roadmap-impound"
    m_vOffset 9 0 14.5
-   m_iSlots 2
+   m_iSlots 1
    m_vSlotStep 5 0 0
    m_vAngles 0 0 0
   }
-  MeshObject "{E1B0E70100000001}" {
-   Object "{3200A3508CA2E09B}Assets/Props/Commercial/CounterShop_01/CounterShop_01.xob"
+  MeshObject "{DE98802C17B46422}" {
+   Object "{72258E19652CC943}Assets/Props/Commercial/ShopCounter/ShopCounterTill.xob"
   }
-  RigidBody "{E1B0E70100000002}" {
+  RigidBody "{5F5D1789B1447AD1}" {
    Mass 10
    ModelGeometry 1
    Static 1
   }
-  ActionsManagerComponent "{E1B0E70100000006}" {
+  ActionsManagerComponent "{47EB65DDFAE5E427}" {
    ActionContexts {
-    UserActionContext "{E1B0E70100000007}" {
+    UserActionContext "{BFA166AD194CF220}" {
      ContextName "default"
      Radius 3
-     Position PointInfo "{E1B0E70100000008}" {
+     Position PointInfo "{52BBA330E1E12774}" {
       Offset 0 0.8 0
      }
     }
@@ -235,7 +239,7 @@ GenericEntity Fit_saint_philippe_carlot_impound_desk {
     }
    }
   }
-  RplComponent "{E1B0E70100000009}" {
+  RplComponent "{9C41D07E2B85F3A6}" {
    Enabled 1
   }
  }
@@ -243,8 +247,22 @@ GenericEntity Fit_saint_philippe_carlot_impound_desk {
  angleY -9
 }
 Vehicle Fit_saint_philippe_carlot_lot_display_uaz469 : "{C8B16ABCA57679A2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_blue.et" {
- coords 4382.246 13.75 10639.144
- angleY 11
+ components {
+  LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
+   m_bDebugLocked 1
+  }
+ }
+ coords 4399 15.432 10622.602
+ angleY 90
+}
+Vehicle Fit_saint_philippe_carlot_lot_display_uaz452 : "{988A61BA68420AFE}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_base.et" {
+ components {
+  LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
+   m_bDebugLocked 1
+  }
+ }
+ coords 4393.999 15.27 10622.599
+ angleY 90
 }
 GenericEntity Fit_saint_philippe_carlot_vehicle_lot_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
@@ -255,6 +273,6 @@ GenericEntity Fit_saint_philippe_carlot_vehicle_lot_sign : "{B7B489CA36A0E9F8}Pr
    m_vTextColor 1 1 1
   }
  }
- coords 4381.744 14.96 10634.003
- angleY -9
+ coords 4396.498 15.494 10624.595
+ angleY 171
 }

@@ -19,6 +19,8 @@ class LF_SignComponent : ScriptComponent
 	static const string PLACE_KIND = "Sign";
 	//! How often a face with live rows checks for a new reply or for a viewer in reach.
 	static const int ROW_POLL_MS = 2000;	// lf-fixed: a printed face, not an animation
+	//! A local row source checks its rows only while the viewer is this close (metres).
+	static const float LOCAL_ROWS_RANGE = 60;	// lf-fixed: beyond this the rows cannot be read anyway
 
 	//! The prefab (slot "sign_face"), or empty when no usable prefab resolves (logged).
 	static ResourceName FacePrefab()
@@ -39,6 +41,7 @@ class LF_SignComponent : ScriptComponent
 	static const float CLIENT_TITLE_WIDTH = 290;
 	// RobotoCondensed Bold capitals measured about 0.6 em each ("WELCOME" was
 	// 406 units at 96). A long word does not wrap, so the font shrinks to fit it.
+	// lf-fixed: a measured font metric of the sign face, not a balance value
 	static const float CLIENT_EM_PER_CHAR = 0.62;
 
 	// LF_SignBoardFace.layout, the painted board face. The A4 sheet's UVs cover
@@ -82,6 +85,15 @@ class LF_SignComponent : ScriptComponent
 	[Attribute("1", UIWidgets.EditBox, "Sheet scale. 1 is an A4 sheet (0.21 x 0.30 m)")]
 	protected float m_fFaceScale;
 
+	[Attribute("0", UIWidgets.CheckBox, "Styled face on an A-frame: print the same face a second time on the far side, at m_vBackFaceOffset and m_vBackFaceAngles, so both slates carry it (#3547)")]
+	protected bool m_bBackFace;
+
+	[Attribute("0 0 0", UIWidgets.EditBox, "Back face position relative to the prop (m_bBackFace)")]
+	protected vector m_vBackFaceOffset;
+
+	[Attribute("0 0 0", UIWidgets.EditBox, "Back face rotation relative to the prop (yaw pitch roll, degrees; m_bBackFace)")]
+	protected vector m_vBackFaceAngles;
+
 	[Attribute("", UIWidgets.ResourceNamePicker, "Painted face layout (RTTexture0 with a Title text). Empty: the printed paper sheet (LF_SignFace.layout)", "layout")]
 	protected ResourceName m_sFaceLayout;
 
@@ -121,12 +133,20 @@ class LF_SignComponent : ScriptComponent
 	[Attribute(ResourceName.Empty, UIWidgets.ResourcePickerThumbnail, "Price board: the lot offer's vehicle prefab (LF_VehicleOffer.m_sPrefab) whose price is shown", "et")]
 	protected ResourceName m_PriceVehicle;
 
+	[Attribute("", UIWidgets.EditComboBox, "Sale signs: the sign id the face and the Read card switch to once the house or plot this prop sells is owned (LF_HouseSaleComponent, LF_PlotComponent on the same prop). Empty: the face never changes. The m_sSignId stays the place and quest id either way")]
+	protected string m_sSoldSignId;
+
 	protected ref LF_SignDef m_Sign;
 	protected bool m_bResolved;
+	//! Whether m_Sign was resolved for the sold state; a change of state resolves again.
+	protected bool m_bResolvedSold;
 
 	protected ref LF_SignStyledFace m_StyledFace;
+	protected ref LF_SignStyledFace m_BackFace;
 	protected int m_iRowVersion;
 	protected int m_iRowAskMs;
+	//! A local row source: the rows last printed, so the poll repaints only when they change.
+	protected string m_sLocalRows;
 	protected IEntity m_Face;
 	protected IEntity m_FaceTarget;
 	protected Widget m_wFaceRoot;
@@ -156,11 +176,24 @@ class LF_SignComponent : ScriptComponent
 	//! The configured sign, or null. Resolved once; a miss logs once and the Read action hides.
 	LF_SignDef GetSign()
 	{
-		if (m_bResolved)
+		bool sold = IsSold();
+		if (m_bResolved && sold == m_bResolvedSold)
 			return m_Sign;
 
 		m_bResolved = true;
-		LF_SignDef sign = LF_SignCatalog.Find(m_sSignId);
+		m_bResolvedSold = sold;
+		m_Sign = null;
+		LF_SignDef sign;
+		if (sold)
+		{
+			sign = LF_SignCatalog.Find(m_sSoldSignId);
+			if (!LF_SignCatalog.IsUsable(sign))
+				LF_Debug.Error("Signs", string.Format("sold sign id '%1' has no titled entry in LF_Signs.conf; the for-sale face stays on %2", m_sSoldSignId, GetOwner().GetOrigin()));
+		}
+
+		if (!LF_SignCatalog.IsUsable(sign))
+			sign = LF_SignCatalog.Find(m_sSignId);
+
 		if (!LF_SignCatalog.IsUsable(sign))
 		{
 			LF_Debug.Error("Signs", string.Format("sign id '%1' has no titled entry in LF_Signs.conf; Read hidden at %2", m_sSignId, GetOwner().GetOrigin()));
@@ -176,6 +209,50 @@ class LF_SignComponent : ScriptComponent
 
 		m_Sign = sign;
 		return m_Sign;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True when the house or plot a sale component on this prop sells has an owner (the
+	//! replicated flag, so a client reads it too). False for a prop with no sale component.
+	static bool OwnerSold(IEntity owner)
+	{
+		if (!owner)
+			return false;
+
+		LF_HouseSaleComponent house = LF_Component<LF_HouseSaleComponent>.Find(owner);
+		if (house)
+			return house.IsOwned();
+
+		LF_PlotComponent plot = LF_Component<LF_PlotComponent>.Find(owner);
+		return plot && plot.IsOwned();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True when this sign is a sale sign (m_sSoldSignId) whose house or plot is owned: it then
+	//! prints and reads as the sold sign.
+	bool IsSold()
+	{
+		return !m_sSoldSignId.IsEmpty() && OwnerSold(GetOwner());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The sale component's owned flag changed (the server's sale, a client's replicated copy): the face
+	//! prints again with the sign it is now. Before the first print nothing is drawn, and the print that
+	//! follows reads the new state.
+	void OnSaleChanged()
+	{
+		if (m_sSoldSignId.IsEmpty())
+			return;
+
+		bool sold = IsSold();
+		if (m_bResolved && sold != m_bResolvedSold)
+			m_bResolved = false;
+
+		if (!m_wFaceRoot && !m_StyledFace)
+			return;
+
+		ClearFace();
+		BuildFace();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -236,6 +313,13 @@ class LF_SignComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! True when a styled face is printed on the far side too (an A-frame, #3547).
+	bool HasBackFace()
+	{
+		return m_bBackFace;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A styled face (docs/architecture/sign-system.md). False when the sign has no style, or its style
 	//! or size does not resolve (logged): the legacy face is drawn instead.
 	protected bool BuildStyledFace(IEntity owner, LF_SignDef sign)
@@ -256,6 +340,9 @@ class LF_SignComponent : ScriptComponent
 		LF_SignDef printed = LiveSign(sign);
 		if (m_StyledFace.Build(owner, printed, style, size, m_vFaceOffset, m_vFaceAngles, m_fFaceScale, HasPaintedFace(), m_vPaintColor, m_vTextColor))
 		{
+			if (m_bBackFace)
+				BuildBackFace(owner, printed, style, size);
+
 			StartRowPoll();
 			return true;
 		}
@@ -263,6 +350,32 @@ class LF_SignComponent : ScriptComponent
 		m_StyledFace.Release();
 		m_StyledFace = null;
 		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The far slate of an A-frame: the same face again on its own carrier and render target. A failure
+	//! is logged by the face and leaves the front printed.
+	protected void BuildBackFace(IEntity owner, LF_SignDef printed, LF_SignStyleDef style, LF_SignSizeDef size)
+	{
+		m_BackFace = new LF_SignStyledFace();
+		if (m_BackFace.Build(owner, printed, style, size, m_vBackFaceOffset, m_vBackFaceAngles, m_fFaceScale, HasPaintedFace(), m_vPaintColor, m_vTextColor))
+			return;
+
+		m_BackFace.Release();
+		m_BackFace = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void ReleaseStyledFaces()
+	{
+		if (m_StyledFace)
+			m_StyledFace.Release();
+
+		m_StyledFace = null;
+		if (m_BackFace)
+			m_BackFace.Release();
+
+		m_BackFace = null;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -278,6 +391,17 @@ class LF_SignComponent : ScriptComponent
 	{
 		if (m_sRowSource.IsEmpty())
 			return sign;
+
+		LF_SignRowSource source = LF_SignRowSources.Find(m_sRowSource);
+		if (source && source.IsLocal())
+		{
+			array<ref LF_SignRow> local = {};
+			source.LocalRows(GetOwner(), local);
+			m_sLocalRows = LF_SignRowSource.Signature(local);
+			LF_SignDef printed = LF_SignCatalog.WithTitle(sign, sign.m_sTitle);
+			printed.m_aRows = local;
+			return printed;
+		}
 
 		m_iRowVersion = LF_SignRowSources.VersionFor(m_sRowSource);
 		array<ref LF_SignRow> rows = LF_SignRowSources.RowsFor(m_sRowSource);
@@ -318,6 +442,12 @@ class LF_SignComponent : ScriptComponent
 		if (!source)
 			return;
 
+		if (source.IsLocal())
+		{
+			PollLocalRows(owner, source);
+			return;
+		}
+
 		if (LF_SignRowSources.VersionFor(m_sRowSource) != m_iRowVersion)
 		{
 			Repaint(owner);
@@ -341,6 +471,21 @@ class LF_SignComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! A local source: within sight, work the rows out again and repaint when they changed (a stop that
+	//! registered after this face was printed). Nothing is sent.
+	protected void PollLocalRows(IEntity owner, LF_SignRowSource source)
+	{
+		IEntity viewer = LF_Utils.GetLocalCharacter();
+		if (!viewer || vector.Distance(viewer.GetOrigin(), owner.GetOrigin()) > LOCAL_ROWS_RANGE)
+			return;
+
+		array<ref LF_SignRow> rows = {};
+		source.LocalRows(owner, rows);
+		if (LF_SignRowSource.Signature(rows) != m_sLocalRows)
+			Repaint(owner);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Print the face again with the newest rows.
 	protected void Repaint(IEntity owner)
 	{
@@ -348,10 +493,7 @@ class LF_SignComponent : ScriptComponent
 		if (!sign)
 			return;
 
-		if (m_StyledFace)
-			m_StyledFace.Release();
-
-		m_StyledFace = null;
+		ReleaseStyledFaces();
 		BuildStyledFace(owner, sign);
 	}
 
@@ -369,7 +511,9 @@ class LF_SignComponent : ScriptComponent
 		if (!m_sSignId.IsEmpty())
 			LF_Places.Claim(PLACE_KIND, m_sSignId, owner);
 
-		if (!m_bShowFace || m_sSignId.IsEmpty())
+		// An empty id still reaches EOnInit: BuildFace prints a blank painted face for it (BuildBlankFace),
+		// so a mesh that samples $rendertarget never stays black.
+		if (!m_bShowFace)
 			return;
 
 		SetEventMask(owner, EntityEvent.INIT);
@@ -397,13 +541,16 @@ class LF_SignComponent : ScriptComponent
 		if (!owner || owner.IsDeleted() || m_wFaceRoot || m_StyledFace)
 			return;
 
-		LF_SignDef sign = GetSign();
-		if (!sign)
-			return;
-
 		WorkspaceWidget workspace = GetGame().GetWorkspace();
 		if (!workspace)
 			return;
+
+		LF_SignDef sign = GetSign();
+		if (!sign)
+		{
+			BuildBlankFace(owner, workspace);
+			return;
+		}
 
 		if (BuildStyledFace(owner, sign))
 			return;
@@ -449,6 +596,26 @@ class LF_SignComponent : ScriptComponent
 		}
 
 		PrintOn(m_Face, workspace, sign);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A sign whose id is empty or has no titled entry (GetSign logged it) still prints its painted
+	//! board, with no text. A prefab whose own mesh (the owner or its plate child) samples $rendertarget
+	//! draws solid black until something paints that target, so the unprinted sign was a black slab
+	//! (the bakery and butcher fascias and the taxi plate had no id, 2026-11-22).
+	protected void BuildBlankFace(IEntity owner, WorkspaceWidget workspace)
+	{
+		if (m_bFaceOnChild)
+		{
+			IEntity plate = owner.GetChildren();
+			if (plate)
+				PrintOn(plate, workspace, null);
+
+			return;
+		}
+
+		if (m_bFaceOnOwner)
+			PrintOn(owner, workspace, null);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -720,9 +887,7 @@ class LF_SignComponent : ScriptComponent
 			GetGame().GetCallqueue().Remove(PollRows);
 		}
 
-		if (m_StyledFace)
-			m_StyledFace.Release();
-		m_StyledFace = null;
+		ReleaseStyledFaces();
 
 		if (m_wFaceTexture && m_FaceTarget && !m_FaceTarget.IsDeleted())
 			m_wFaceTexture.RemoveRenderTarget(m_FaceTarget);
@@ -967,6 +1132,9 @@ class LF_SignComponent : ScriptComponent
 		src.Get("m_vFaceOffset", m_vFaceOffset);
 		src.Get("m_vFaceAngles", m_vFaceAngles);
 		src.Get("m_fFaceScale", m_fFaceScale);
+		src.Get("m_bBackFace", m_bBackFace);
+		src.Get("m_vBackFaceOffset", m_vBackFaceOffset);
+		src.Get("m_vBackFaceAngles", m_vBackFaceAngles);
 		src.Get("m_sFaceLayout", m_sFaceLayout);
 		src.Get("m_fTitleRotation", m_fTitleRotation);
 		src.Get("m_vTitlePos", m_vTitlePos);

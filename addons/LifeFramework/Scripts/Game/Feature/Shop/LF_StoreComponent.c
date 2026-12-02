@@ -75,6 +75,7 @@ class LF_StoreComponent : ScriptComponent
 	//! ...and within this height of it: under the 0.36 m between two gondola boards (#1143).
 	protected static const float STRAY_HEIGHT = 0.2;
 	//! Seconds after a fill or a load when the shelf looks once more for copies the engine restored late.
+	// lf-fixed: UI sequencing delay (let the engine settle before the next step), not a balance value
 	protected static const int LATE_RECONCILE_MS = 4000;
 	//! The spawn trace runs from this far above a shelf point to SNAP_BELOW under it. Under the 0.36 m
 	//! between two boards of a vanilla gondola (tools/buildings/pipeline/fixtures.json).
@@ -86,6 +87,7 @@ class LF_StoreComponent : ScriptComponent
 	protected static ResourceName s_StrayPrefab;
 	protected static vector s_vStrayPoint;
 	protected static float s_fStrayHeight;
+	protected static LF_StoreComponent s_StoreAudit;
 
 	protected ref array<ref LF_StoreLineState> m_aState = {};
 	protected float m_fLastRestockMs;
@@ -145,6 +147,12 @@ class LF_StoreComponent : ScriptComponent
 			if (!line || line.m_ItemPrefab.IsEmpty())
 			{
 				LF_Debug.Error(LF_Stores.FEATURE, string.Format("store %1 has a line with no item; skipped", m_sStoreKey));
+				continue;
+			}
+
+			if (!LF_StoreRules.MayShelve(line.m_ItemPrefab, LF_ItemCatalogue.ItemByPrefab(LF_ItemCatalogueConfig.Get(), line.m_ItemPrefab)))
+			{
+				LF_Debug.Error(LF_Stores.FEATURE, string.Format("store %1 line %2 is a weapon or a licensed item: a shelf copy would be a free pickup; skipped (sell it over a counter)", m_sStoreKey, line.m_ItemPrefab));
 				continue;
 			}
 
@@ -254,6 +262,21 @@ class LF_StoreComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Adds the id (EntityID.ToString) of every display copy standing at a shelf slot of this store.
+	//! The cleanup sweep reads it once per pass (#4819).
+	void CollectShelfIds(notnull set<string> outIds)
+	{
+		foreach (LF_StoreLineState line : m_aState)
+		{
+			foreach (EntityID id : line.m_aShelf)
+			{
+				if (id != EntityID.INVALID)
+					outIds.Insert(id.ToString());
+			}
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return Display copies standing on the shelf now, -1 when the store has no line for the prefab.
 	int GetShelfCount(ResourceName prefab)
 	{
@@ -262,6 +285,17 @@ class LF_StoreComponent : ScriptComponent
 			return -1;
 
 		return line.Occupied();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return Shelf points of a line, 0 when the store has no line for the prefab.
+	int GetSlotCount(ResourceName prefab)
+	{
+		LF_StoreLineState line = FindLine(prefab);
+		if (!line)
+			return 0;
+
+		return line.m_aSlots.Count();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -343,6 +377,7 @@ class LF_StoreComponent : ScriptComponent
 		LF_ShopComponent shop = GetShop();
 		foreach (LF_StoreLineState line : m_aState)
 		{
+			int deleted = 0;
 			for (int i = 0; i < line.m_aShelf.Count(); i++)
 			{
 				if (line.m_aShelf[i] == EntityID.INVALID)
@@ -354,7 +389,7 @@ class LF_StoreComponent : ScriptComponent
 					line.m_aShelf[i] = EntityID.INVALID;
 					line.m_iStock = Math.Max(line.m_iStock - 1, 0);
 					found++;
-					LF_Debug.Warn(LF_Stores.FEATURE, string.Format("store %1: a shelf %2 was deleted; stock now %3", m_sStoreKey, line.m_Prefab, line.m_iStock));
+					deleted++;
 					continue;
 				}
 
@@ -375,6 +410,10 @@ class LF_StoreComponent : ScriptComponent
 				LF_StoreShelfSave.Release(item);
 				LF_Stores.Tag(this, item, line.m_Prefab, price);
 			}
+
+			// One line per shelf line per pass, not one per copy: a sweep that took a whole shelf wrote 4,400 lines (0grind, 2026-12-02).
+			if (deleted > 0)
+				LF_Debug.Warn(LF_Stores.FEATURE, string.Format("store %1: %2 shelf copies of %3 were deleted; stock now %4", m_sStoreKey, deleted, line.m_Prefab, line.m_iStock));
 		}
 
 		if (found > 0)
@@ -751,6 +790,49 @@ class LF_StoreComponent : ScriptComponent
 	{
 		AdoptStrays();
 		Sync(false);
+		AuditShelf();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One greppable line per stock line after a fill or a load (#3197): the copies the store tracks, the
+	//! copies it should show for its stock, and the loose copies of that prefab really standing inside the
+	//! shop boundary. `orphan` is loose beyond tracked: a copy nobody owns (a restart that doubled the
+	//! shelf). `agent-box/proofs/shelf-restart-proof.mjs` reads these lines.
+	protected void AuditShelf()
+	{
+		vector centre = GetOwner().CoordToParent(m_vBoundaryCenter);
+		float radius = Math.Max(m_vBoundaryHalf[0], m_vBoundaryHalf[2]) * 1.5 + 1;
+		foreach (LF_StoreLineState line : m_aState)
+		{
+			if (!s_aStrays)
+				s_aStrays = new array<EntityID>();
+
+			s_aStrays.Clear();
+			s_StrayPrefab = line.m_Prefab;
+			s_StoreAudit = this;
+			GetGame().GetWorld().QueryEntitiesBySphere(centre, radius, CollectInShop, null, EQueryEntitiesFlags.ALL);
+			s_StoreAudit = null;
+			int tracked = line.Occupied();
+			int loose = s_aStrays.Count();
+			int orphan = Math.Max(loose - tracked, 0);
+			LF_Debug.Info(LF_Stores.FEATURE, string.Format("store %1 shelf audit: %2 stock=%3 want=%4 tracked=%5 loose=%6 orphan=%7", m_sStoreKey, line.m_Prefab, line.m_iStock, LF_StoreRules.ShelfCount(line.m_iStock, line.m_aSlots.Count()), tracked, loose, orphan));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool CollectInShop(IEntity entity)
+	{
+		if (!entity || !s_StoreAudit || !LF_Utils.SamePrefab(LF_Utils.GetPrefabName(entity), s_StrayPrefab))
+			return true;
+
+		// Tracked shelf copies count too (HoldsApart would skip them); only an item in a pocket does not.
+		if (LF_InventoryUtils.GetStorageHierachyRoot(entity) != entity)
+			return true;
+
+		if (s_StoreAudit.Contains(entity.GetOrigin()))
+			s_aStrays.Insert(entity.GetID());
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -782,6 +864,24 @@ class LF_StoreComponent : ScriptComponent
 
 		line.m_iStock = LF_StoreRules.ClampStock(stock, line.m_iMax);
 		Sync(true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Test seam: the store as a fresh world builds it: no copy on the shelf, each line at its start
+	//! stock, not yet filled and the restock clock not started.
+	void ResetToFresh()
+	{
+		RemoveAllShelfItems();
+		BuildState();
+		m_bFilled = false;
+		m_fLastRestockMs = 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return True once the first fill ran.
+	bool IsFilled()
+	{
+		return m_bFilled;
 	}
 
 	//------------------------------------------------------------------------------------------------

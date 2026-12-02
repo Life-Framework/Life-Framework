@@ -4,28 +4,35 @@ import { arrive, clientBox, newestLog, parseState, sessionDir, sessionPaths } fr
 
 // The harbour master's crates contract, end to end on the island (#3084), the way a weekend player takes it:
 //   node agent-box/session.mjs up --mission island --profile full --wait
-//   node agent-box/session.mjs harbour-crates-proof [--drop <entity name of a LF_JobDropoffAction>]
+//   node agent-box/session.mjs harbour-crates-proof [--drop <entity name of a LF_JobDropoffAction>] [--cmd-timeout ms]
 //   node agent-box/session.mjs down
 // One client: puts its own TOWN standing at 100 points (Known, tier 1) through the `repgrant` verb, talks to
 // Marcel Roux (`harbour_master` dialogue), asks about the crates, takes the contract, reads the tracker, then
 // delivers at a drop-off and reads the server's ledger lines (`standing-bonus`) and the standing change.
 // PASS or FAIL is printed per step; a FAIL names the PR that should fix it. The standing is the server's, so
 // every verdict reads `[LFDebug:...]` lines of the server log, never a client guess.
-const MARCEL = "Fit_saint_philippe_harbour_harbour_master";
+const MARCEL = "Resident_dock_harbour_master";
+const MARCEL_PLACE = "Fit_saint_philippe_harbour_Place";
 const TALK = "LF_DialogueTalkAction";
 const DROP = "LF_JobDropoffAction";
 const CONTRACT = "harbour_crates";
 const BASE_PAY = 40; // LF_CivilianJob.PAY_PARCEL
+// The island's parcel drops are LF_ParcelDrop mailboxes (Place_saint-philippe_parcel-drops.layer). A run needs the
+// drop 300 m or more from where it started (LF_Jobs.conf m_fRunMinDistance); from Marcel's dock cabin the four dock
+// drops are all under 100 m, so the one that counts is this district drop, about 510 m away.
+const ISLAND_DROP = "Fit_saint_philippe_districts_parcel_drops_drop_b34";
 
 async function runHarbourCratesProof() {
   const h = await import("../harness.mjs");
   const dir = sessionDir();
   const flag = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : dflt; };
-  const dropName = flag("--drop", "");
+  const dropName = flag("--drop", ISLAND_DROP);
   const prefix = flag("--name", "harbour_crates");
+  // A loaded pool PC answers a client command in 10+ s; --cmd-timeout raises the floor of every command wait.
+  const cmdFloor = Number(flag("--cmd-timeout", "8000"));
   const on = (n, spec, timeout) => {
     h.setBoxes([clientBox(dir, n)]);
-    const r = h.sendCommand(spec, timeout);
+    const r = h.sendCommand(spec, Math.max(timeout ?? 8000, cmdFloor));
     console.log(`client ${n}: ${r.line.replace(/^\d+ /, "")} -> ${r.status} ${r.detail.slice(0, 220)}`);
     return r;
   };
@@ -72,6 +79,12 @@ async function runHarbourCratesProof() {
   if (!uid) return finish(results);
 
   // 2. Marcel is on the island and answers.
+  // Marcel is a resident (#4466, #4646): he spawns on his timetable when a player is within 150 m of the harbour place, so the
+  // player goes to the place marker first and the clock is set inside his 06:00 to 18:00 day.
+  on(1, { verb: "stand", entityName: MARCEL_PLACE, side: "s" }, 20000);
+  wait(2000);
+  on(1, { verb: "time", hour: 10.0 }, 15000);
+  wait(10000);
   const stand = on(1, { verb: "stand", entityName: MARCEL, side: "s" }, 10000);
   wait(2500);
   const talk = on(1, { verb: "use", className: TALK, entityName: MARCEL }, 10000);
@@ -83,7 +96,8 @@ async function runHarbourCratesProof() {
 
   // 3. The crates reply is offered (the 2nd of work / crates / bye) and opens the offer, not the "come back later" line.
   const replies = untilChoosing("greeting");
-  step("3 the greeting offers three replies", /replies=3/.test(replies), replies, "#3054 (contract offer dialogue)");
+  // `replies` counts the work and crates rows; Goodbye is the separate always-present 0. row (LF_DialogueScene.ShowRows).
+  step("3 the greeting offers the work and crates replies (plus Goodbye)", /replies=2/.test(replies), replies, "#3054 (contract offer dialogue)");
   shot("replies");
   // The focus starts on the first reply; one Down moves it to the crates reply. The keys are spaced out: a Down
   // sent while the capture is still settling is dropped and the confirm then takes the work reply (seen once).
@@ -112,19 +126,18 @@ async function runHarbourCratesProof() {
   let text = "";
   for (let i = 0; i < 10; i++) {
     text = on(1, { verb: "ui", mode: "text" }, 10000).detail;
-    if (/Harbour crates/.test(text)) break;
+    if (/Harbou?r crates/.test(text)) break; // US English title since 2026-11-22
     wait(700);
   }
   const timeWord = /(plenty of time|time is getting on|hurry)/.exec(text);
-  step("6 the tracker shows the contract title and the time left", /Harbour crates/.test(text) && !!timeWord, timeWord ? `'${timeWord[1]}'` : `ui text: ${text.slice(0, 200)}`, "#2914 tracker (LF_ContractTracker)");
+  step("6 the tracker shows the contract title and the time left", /Harbou?r crates/.test(text) && !!timeWord, timeWord ? `'${timeWord[1]}'` : `ui text: ${text.slice(0, 200)}`, "#2914 tracker (LF_ContractTracker)");
   shot("tracker");
 
-  // 6. The run's drop: any LF_JobDropoffAction. The island's own layers hold none (the depot and drop are DebugWorld
-  // and grid props), so a run started at the dock has nowhere to be delivered unless --drop names one.
+  // 6. The run's drop: an LF_ParcelDrop mailbox 300 m or more from the dock (ISLAND_DROP, or --drop <name>).
   const dropOk = dropName
     ? on(1, { verb: "stand", entityName: dropName, side: "s" }, 10000).status === "ok"
     : false;
-  step("7 the run has a drop-off to walk to on the island", dropOk, dropName ? `at ${dropName}` : "no drop-off entity is known on the island (pass --drop <name> to try one)", "a town pass that places the post counter and drop kit on the island (lead call)");
+  step("7 the run has a drop-off to walk to on the island", dropOk, `at ${dropName}`, "the island parcel drops (Place_saint-philippe_parcel-drops.layer): none 300 m or more from the dock");
   if (!dropOk) return finish(results);
   // The run needs a minimum distance and time before it pays (DropoffRefusal); wait out the time share.
   wait(Number(flag("--run-seconds", "45")) * 1000);
@@ -156,6 +169,6 @@ function finish(results) {
 
 export default {
   name: "harbour-crates-proof",
-  usage: "harbour-crates-proof [--drop <LF_JobDropoffAction entity name>] [--run-seconds N] [--name <shot prefix>]   (up --mission island --profile full)",
+  usage: "harbour-crates-proof [--drop <LF_JobDropoffAction entity name>] [--cmd-timeout ms] [--run-seconds N] [--name <shot prefix>]   (up --mission island --profile full)",
   run: () => runHarbourCratesProof(),
 };

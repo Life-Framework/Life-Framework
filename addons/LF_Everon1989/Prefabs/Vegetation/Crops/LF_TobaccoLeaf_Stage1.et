@@ -1,0 +1,49 @@
+GenericEntity {
+ ID "5184932CA1439CC5"
+ components {
+  MeshObject "{46ECC27E59A982DE}" {
+   Object "{2E4F33AC0E35EC3D}Assets/Vegetation/Plant/Arctium_lappa/p_Arctium_lappa_0s.xob"
+  }
+  ActionsManagerComponent "{1D80CBD7AFCAB9AC}" {
+   ActionContexts {
+    UserActionContext "{A6B5AEB8CB19DCAC}" {
+     ContextName "LF_Plant"
+     Position PointInfo "{0C5215D255D6852F}" {
+      Offset 0 0.25 0
+     }
+     Radius 0.7
+    }
+   }
+   additionalActions {
+    LF_PlantAction "{9C3693A6C76376B1}" {
+     ParentContextList {
+      "LF_Plant"
+     }
+     UIInfo UIInfo "{E60F795C50DB04F3}" {
+      Name "#LF-Plant_Action_Harvest"
+     }
+     m_eMode HARVEST
+    }
+    LF_PlantAction "{42856FEBF8D09768}" {
+     ParentContextList {
+      "LF_Plant"
+     }
+     UIInfo UIInfo "{C48A8601E9BF8FB9}" {
+      Name "#LF-Plant_Action_Inspect"
+     }
+     m_eMode INSPECT
+    }
+    LF_BurnPlotAction "{C710D5A1E48B3F62}" {
+     ParentContextList {
+      "LF_Plant"
+     }
+     UIInfo UIInfo "{C710D5A1E48B3F63}" {
+      Name "#LF-BurnPlot_Action"
+     }
+     Duration 5
+    }
+   }
+  }
+ }
+ scale 0.5
+}

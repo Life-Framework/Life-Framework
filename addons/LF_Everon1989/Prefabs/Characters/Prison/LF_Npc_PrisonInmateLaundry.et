@@ -1,0 +1,55 @@
+SCR_ChimeraCharacter : "{9B443DD4C1F6DCAD}Prefabs/Characters/Factions/CIV/Character_CIV_baseLoadout.et" {
+ ID "C7E3A3FCBD854E70"
+ components {
+  SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+   Identity Identity "{5584CBC6363C648B}" {
+    Name "Yves"
+    Surname "Garnier"
+   }
+  }
+  LF_NpcRoleComponent "{8FB5828386F3AFD2}" {
+   m_sRole "townsfolk"
+  }
+  LF_DialogueComponent "{CD8CA66B5E585FA0}" {
+   m_sDialogueId "prison_inmate_laundry"
+  }
+  LF_PlaceComponent "{5FAB78D480A5D702}" {
+   m_sKind "Townsfolk"
+   m_sId "prison_inmate_laundry"
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Jacket {
+     Prefab "{7A480CA08C3CE1BC}Prefabs/Characters/Uniforms/LF/PrisonCoverall.et"
+    }
+    LoadoutSlotInfo Pants {
+     Prefab "{5A8C9A020BD7ABA6}Prefabs/Characters/Uniforms/Pants_Trousers_01/Pants_Trousers_01_DarkGrey.et"
+    }
+    SCR_FeetLoadoutSlotInfo Boots {
+     Prefab "{4C6029AB8BF5C044}Prefabs/Characters/Footwear/CombatBoots_Soviet_01_Dirty.et"
+    }
+   }
+  }
+  ActionsManagerComponent "{520EA1D2F659CE02}" {
+   ActionContexts + {
+    UserActionContext "{7B91E7505E3BF33E}" {
+     ContextName "Talk"
+     Position PointInfo "{CE6D8D851C25204D}" {
+      PivotID "Spine5"
+     }
+     Radius 0.6
+    }
+   }
+   additionalActions + {
+    LF_DialogueTalkAction "{1E0496DBC97A5F3C}" {
+     ParentContextList {
+      "Talk"
+     }
+     UIInfo UIInfo "{20B727FFB712E776}" {
+      Name "#LF-NpcTalk_Action"
+     }
+    }
+   }
+  }
+ }
+}

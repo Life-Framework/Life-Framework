@@ -5,7 +5,7 @@
 // merge `pack check` and `pack explain` use (tools/pack/layers.mjs); nothing here parses a .conf itself.
 //
 // A few numbers live in script, not in a config, and are read from the script text: the opening bank
-// (LF_SpawnLogic.m_iStartingBank), the parcel and fuel run pay (LF_CivilianJob.PAY_PARCEL / PAY_FUEL), the driving
+// (LF_SpawnLogic.m_iStartingBank, or a pack's LF_CharacterConfig.m_iStartingBank over it), the parcel and fuel run pay (LF_CivilianJob.PAY_PARCEL / PAY_FUEL), the driving
 // licence fee (LF_LicencesConfig.DEFAULT_DRIVER_LICENCE_FEE) and the built-in medic rungs. The taxi is paid its fare
 // (LF_TaxiFares.conf and the owner's taxiFares, through the LF_TaxiFare.PriceFor rule) for an assumed trip length.
 // A run's length is not in any file either, so the hourly figure uses RUN_MINUTES, an assumption the report prints.
@@ -13,17 +13,23 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parseConf, guidOf } from "../economy/profit-loops.mjs";
+import { findBuySellLoops } from "../economy/buy-sell-loops.mjs";
+import { buildLumber, lumberFlags, renderLumber } from "./economy-lumber.mjs";
+import { buildWheat, renderWheat, wheatFlags } from "./economy-wheat.mjs";
+import { buildMining, miningFlags, renderMining } from "./economy-mining.mjs";
+import { buildGather, renderGather } from "./economy-gather.mjs";
+import { buildHaul, renderHaul } from "./economy-haul.mjs";
 import { SECTIONS, loadOwner, loadPackOverlays, mergeList, metaIndex, sectionLayers } from "../pack/layers.mjs";
 
-/** Minutes a courier, fuel or taxi run takes on the real map (an assumption; `--run-minutes` overrides). */
-export const RUN_MINUTES = { parcel: 6, fuel: 8, taxi: 10 };
+/** Minutes a courier, fuel, taxi or postal van run (Saint-Philippe to Meaux and back, sacks both ends) takes on the real map (an assumption; `--run-minutes` overrides). */
+export const RUN_MINUTES = { parcel: 6, fuel: 8, taxi: 10, postal: 10 };
 /** Metres of a taxi trip the report assumes (an assumption; `--taxi-metres` overrides). */
 export const TAXI_METRES = 2000;
 /** The job level each run type needs (LF_CivilianJob.LevelFor): parcel 1, fuel 2, taxi 3. */
-const RUN_LEVEL = { parcel: 1, fuel: 2, taxi: 3 };
-const PAY_CONST = { parcel: "PAY_PARCEL", fuel: "PAY_FUEL" };
+const RUN_LEVEL = { parcel: 1, fuel: 2, taxi: 3, postal: 1 };
+const PAY_CONST = { parcel: "PAY_PARCEL", fuel: "PAY_FUEL", postal: "PAY_POSTAL" };
 /** The jobs.runPays row key of each run type (the LF_EJobType name). */
-const RUN_JOB = { parcel: "PARCEL", fuel: "FUEL_DELIVERY", taxi: "TAXI" };
+const RUN_JOB = { parcel: "PARCEL", fuel: "FUEL_DELIVERY", taxi: "TAXI", postal: "POSTAL" };
 export const HOURS = [1, 2, 4, 6];
 
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : "");
@@ -112,7 +118,9 @@ export function buildReport(root, opts = {}) {
   const spawnText = read(join(addonsDir, "LifeFramework", "Scripts", "Game", "Feature", "Character", "Spawning", "LF_SpawnLogic.c"));
   const medicText = read(join(addonsDir, "LifeFramework", "Scripts", "Game", "Feature", "Medic", "LF_MedicRanks.c"));
   const jobText = read(join(addonsDir, "LifeFramework", "Scripts", "Game", "Feature", "Jobs", "LF_CivilianJob.c"));
-  const startBank = attributeDefault(spawnText, "m_iStartingBank");
+  // The opening bank: a pack's LF_CharacterConfig.m_iStartingBank (the Everon overlay) over the game mode's script default.
+  const packBank = scalars(core("Account", "LF_Characters.conf"), null, loaded.overlays, "LF_CharacterConfig").m_iStartingBank?.value;
+  const startBank = typeof packBank === "number" && packBank >= 0 ? packBank : attributeDefault(spawnText, "m_iStartingBank");
   const jobs = scalars(core("Jobs", "LF_Jobs.conf"), owner?.json?.jobs, loaded.overlays, "LF_JobsConfig", {
     m_fPoliceDutyPayPerSecond: "policeDutyPayPerSecond", m_fMedicDutyPayPerSecond: "medicDutyPayPerSecond", m_iBenefitAmount: "benefitAmount", m_fBenefitCooldownSeconds: "benefitCooldownSeconds",
   });
@@ -142,7 +150,7 @@ export function buildReport(root, opts = {}) {
     const unlock = runsToLevel(RUN_LEVEL[type], thresholds, xpPerRun);
     const minutes = runMinutes[type];
     return { job: type, pay: pay ?? 0, payKnown: pay !== null, unlockRuns: unlock, minutes, perHour: Math.round((pay ?? 0) * 60 / minutes) };
-  });
+  }).filter((r) => r.job !== "postal" || r.pay > 0); // a server with no POSTAL row and no PAY_POSTAL has no postal van run
   for (const r of runs) if (r.pay <= 0) flags.push({ kind: "zero-pay", id: r.job.toUpperCase(), text: `the ${r.job.toUpperCase()} run pays ${r.pay}${r.payKnown ? "" : " (no pay constant or fare table found)"}` });
 
   // Standing-gated contracts (LF_ReputationContracts): a run at a multiple of the plain run's pay. They need
@@ -235,6 +243,9 @@ export function buildReport(root, opts = {}) {
     if (buy !== null && num(g.f("ceiling")) > buy) flags.push({ kind: "loop", id: `market:${what}`, text: `buy-low sell-high loop: ${what} is sold by a shop for ${buy}; the market pays up to ${num(g.f("ceiling"))}` });
   }
 
+  // A good some shop sells for less than some trader, buyer or outlet pays (#4180, validate-no-buy-sell-loop).
+  for (const l of findBuySellLoops(addonsDir)) flags.push({ kind: "loop", id: l.id, text: `buy-low sell-high loop: ${l.path} (+${l.margin} a unit)` });
+
   // A weighted fish with no prefab: a species a table can roll whose every size prefab is empty.
   const fishRoots = [parseConf(read(cfg("Fishing", "LF_Fishing.conf"))), ...loaded.overlays.filter((o) => o.root.cls === "LF_FishingConfig").map((o) => o.root)].filter(Boolean);
   const species = new Map();
@@ -257,8 +268,24 @@ export function buildReport(root, opts = {}) {
     if (s && income && last.buys[k] === false) flags.push({ kind: "slow", id: `slow:${k}`, text: `the cheapest ${k} (${s.id}, ${s.price}) is out of reach after ${last.hour} h on the best run (${last.total} banked)` });
   }
 
+  // The lumber loops (#3270): read from the lumber and market configs; a flag for a loop outside the duty band.
+  const lumber = buildLumber({ addonsDir, packLayers, owner, opts, duty: { police: duty.police.rank0, medic: duty.medic.rank0 } });
+  flags.push(...lumberFlags(lumber));
+  // The wheat loops (#3622): the granary curve and the bakery flour row, priced per lot; a flag outside the duty band.
+  const wheat = buildWheat({ addonsDir, packLayers, owner, opts, duty: { police: duty.police.rank0, medic: duty.medic.rank0 } });
+  flags.push(...wheatFlags(wheat));
+  // The mining loops (#3240): recipes, curves and hardware premium rows from config, haul and gather rates from tools/economy/mining-assumptions.json.
+  const mining = buildMining({ root, addonsDir, packLayers, owner, opts, duty: { police: duty.police.rank0, medic: duty.medic.rank0 } });
+  flags.push(...miningFlags(mining));
+  // The on-foot gathering loops (pay audit 2026-11-27): each placed fishing spot and the orchard juice.
+  const gather = buildGather({ addonsDir, pack, overlays: loaded.overlays, duty: { police: duty.police.rank0, medic: duty.medic.rank0 } });
+  flags.push(...gather.flags);
+  // The haul section (#5271): each chain's $/h on each carrier rung (LF_Capacity.conf), flagged out of rung order or band.
+  const haul = buildHaul({ root, addonsDir, packLayers, owner, opts });
+  flags.push(...haul.flags);
+
   return {
-    mission, pack, overlays: loaded.overlays.map((o) => o.file), problems: loaded.problems.map((p) => p.msg), ownerFile: owner ? ownerFile : null,
+    lumber, wheat, mining, gather, haul, mission, pack, overlays: loaded.overlays.map((o) => o.file), problems: loaded.problems.map((p) => p.msg), ownerFile: owner ? ownerFile : null,
     start: { bank: startBank, cash: startCash }, runs, contracts, benefit, duty, sinks, ladder, flags, assumptions: { runMinutes, taxiMetres },
   };
 }
@@ -293,6 +320,11 @@ export function renderReport(r) {
     const buys = Object.entries(h.buys).filter(([, v]) => v !== null).map(([k, v]) => `${k} ${v ? "yes" : "no"}`).join(", ");
     L.push(`  hour ${h.hour}: ${h.runs} runs (${jobsDone}), earned ${money(h.earned)}, total ${money(h.total)}; can afford: ${buys}`);
   }
+  if (r.lumber) L.push(...renderLumber(r.lumber));
+  if (r.wheat) L.push(...renderWheat(r.wheat));
+  if (r.mining) L.push(...renderMining(r.mining));
+  if (r.gather) L.push(...renderGather(r.gather));
+  if (r.haul) L.push(...renderHaul(r.haul));
   if (r.flags.length === 0) L.push("flags: none");
   else {
     L.push("flags:");

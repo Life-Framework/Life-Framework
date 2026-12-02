@@ -10,7 +10,7 @@ The client polls `$profile:agent-box/command.txt`. `press F` calls
 for text buttons, `OnClick` for shop and ATM buttons. Named `use` still runs `CanBeShownScript` and
 `CanBePerformedScript` before `PerformAction`. Menu keys are an allowlist
 (`MenuUp`, `MenuDown`, `MenuLeft`, `MenuRight`, `MenuSelect`, `MenuBack`,
-`LF_OpenDebugMenu`). Movement actions are refused.
+`LF_OpenDebugMenu`, and the digit keys `LF_Keypad0` to `LF_Keypad9`). An input is held 300 ms and at least three frames, so a slow client frame cannot swallow it (#4720). Movement actions are refused.
 
 `stand` is the one exception: the server moves the local character beside a
 named DebugWorld entity so a 3m action radius can succeed. It does not inject
@@ -60,3 +60,7 @@ build gives that client `SESSION_ADMINISTRATOR` (`GrantAdminIfListed`, on connec
 make a rejoin see the quiz again. `LF_QuizHarness.Run` refuses with `error harness_only` unless `LF_DevGate.HarnessBuild()`, on top
 of the harness gate the RPC already passed. Dispatch is the client's `LF_AgentHarness` (`LF_AskHarnessScanner`) and the server's
 `LF_ApplyHarnessScanner`, like `staffapprove`.
+
+`LF_HurtHarness.c` and `LF_CashGrantHarness.c` are the `hurt <playerId> fall` and `cash <playerId> <amount>` verbs (#5232): the server downs a body with a null-instigator hit (no downer is recorded) or pays cash through `LF_EntityCashWallet.Put`; a missing player, unknown kind or non-positive amount logs an error and changes nothing. Test `LF_Test_HarnessHurtVerb`.
+
+`LF_PrisonBreakHarness.c` (in `Feature/Police/`) is the `prisonbreak escape|end` verb (#5315 follow-up): it forces the prison break event into its escape phase (a test config, the big-job lock, a 300 s window, and a marker extraction point when none is placed) or ends it, so a proof can blow the island jail's two charges without the contact's preconditions. Test `LF_Test_HarnessPrisonBreakVerb`.

@@ -1,0 +1,79 @@
+// Source of the `outpost-south` kit (tools/town/kits/outpost-south.json): the SO-2 camp rows of Grid_slice_5248.layer (cell c29r1), turned 36 degrees onto the barn's south-east wall and moved so the wall's middle is the origin. `town fit` reads the rows from here.
+GenericEntity Grid_outpost_south_Spawn {
+ coords 0 0 0
+}
+GenericEntity SO2_Tarp : "{C2789448B0BD05F8}Prefabs/Structures/Military/Camps/Canvas_Covers/CanvasCover_Medium_A_Base.et" {
+ coords -1.965 0 -5.804
+ angleY 324
+}
+GenericEntity SO2_TraderTable : "{1A1020205E2B1710}Prefabs/Props/Military/Furniture/TableMilitary_USSR_01.et" {
+ coords -1.988 0.001 -5.77
+ angleY 144
+}
+GenericEntity SO2_CrateA : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords -1.555 0.022 -2.114
+ angleY 324
+}
+GenericEntity SO2_CrateB : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 0.063 0.022 -0.938
+ angleY 329
+}
+GenericEntity SO2_CrateC : "{88A1A9164B53E2E5}Prefabs/Props/Industrial/Pallets/MarsBox_01_green.et" {
+ coords 1.684 0 0.234
+ angleY 324
+}
+GenericEntity SO2_Jeans : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
+ coords 3.068 0.032 1.232
+ angleY 344
+}
+GenericEntity SO2_Radio : "{2F2BBFDA3A2C73D4}Prefabs/Props/Civilian/RadioSmall_01_black.et" {
+ coords 2.51 0.001 -0.904
+ angleY 354
+}
+GameEntity SO2_Fire : "{0FB935C50541B694}Prefabs/Crafting/Fireplace.et" {
+ coords 4.559 0.187 -2.967
+ angleY 324
+}
+GenericEntity SO2_StoolA : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 3.807 0 -4.898
+ angleY 324
+}
+GenericEntity SO2_StoolB : "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et" {
+ coords 6.879 0.002 -2.677
+ angleY 4
+}
+GenericEntity SO2_PostN_Wall : "{BE16EE8FAA315FE2}Prefabs/Props/Military/Sandbags/Sandbag_01_long_high_burlap.et" {
+ coords -6.25 0 -5.047
+ angleY 324
+}
+GenericEntity SO2_PostN_End : "{B547CF929FCC6BB7}Prefabs/Props/Military/Sandbags/Sandbag_01_end_high_burlap.et" {
+ coords -4.299 0.061 -3.615
+ angleY 324
+}
+GameEntity SO2_PostN_Lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords -6.421 0.001 -3.924
+ angleY 324
+}
+GenericEntity SO2_PostS_Wall : "{BE16EE8FAA315FE2}Prefabs/Props/Military/Sandbags/Sandbag_01_long_high_burlap.et" {
+ coords 11.644 0 -0.676
+ angleY 144
+}
+GenericEntity SO2_PostS_End : "{B547CF929FCC6BB7}Prefabs/Props/Military/Sandbags/Sandbag_01_end_high_burlap.et" {
+ coords 9.693 0.061 -2.107
+ angleY 144
+}
+GameEntity SO2_PostS_Lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 12.505 0.001 -1.051
+ angleY 324
+}
+Vehicle SO2_Truck : "{1449105FD658EDFB}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_forest.et" {
+ coords 7.425 0 1.686
+ angleY 54
+}
+GenericEntity SO2_RackCorner : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords -3.045 0.004 -10.263
+ angleY 339
+}
+GameEntity SO2_TableLamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords -1.988 0.8 -5.77
+}

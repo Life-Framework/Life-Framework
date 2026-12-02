@@ -81,7 +81,21 @@ export function clothingSpecProblems(spec) {
         if (t.strength !== undefined && !unit(t.strength)) out.push(`${at}.maps.${map}.tint.strength must be 0..1`);
         for (const k of ["lum", "sat"]) if (t.mask?.[k] !== undefined && !range(t.mask[k])) out.push(`${at}.maps.${map}.tint.mask.${k} must be [lo, hi] in 0..1`);
       }
+      if (how.size !== undefined && ![512, 1024, 2048].includes(how.size)) out.push(`${at}.maps.${map}.size must be 512, 1024 or 2048 (a map scaled down from the vanilla one)`);
       if (how.paint !== undefined && !/^[\w-]+\.png$/.test(how.paint)) out.push(`${at}.maps.${map}.paint names a .png beside the spec`);
+    }
+  }
+  if (spec.variants !== undefined) {
+    // Variants repaint the worn BCR_1 map again with their own paint layer (a coverall per booking number, #5662).
+    const wornPaint = (spec.materials || []).some((m) => m.use === "worn" && !m.index && m.maps?.BCR_1);
+    if (!Array.isArray(spec.variants) || !spec.variants.length) out.push("variants must be a non-empty list of { id, paint }");
+    else if (!wornPaint) out.push("variants repaint the first worn material's BCR_1 map: the spec needs a worn material with a BCR_1 entry");
+    const seen = new Set();
+    for (const [i, v] of (Array.isArray(spec.variants) ? spec.variants : []).entries()) {
+      if (!/^[A-Za-z0-9]+$/.test(v?.id || "")) out.push(`variants[${i}].id must be letters and digits (it names the texture, the material and the prefab)`);
+      else if (seen.has(v.id)) out.push(`variants[${i}].id ${v.id} appears twice`);
+      else seen.add(v.id);
+      if (!/^[\w-]+\.png$/.test(v?.paint || "")) out.push(`variants[${i}].paint names a .png beside the spec`);
     }
   }
   if (spec.route === "b" || spec.route === "c") {
@@ -92,6 +106,10 @@ export function clothingSpecProblems(spec) {
     for (const [k, v] of Object.entries(m.maps || {})) {
       if (!["BCRMap", "NMOMap"].includes(k)) out.push(`mesh.maps.${k}: a route ${spec.route} material takes BCRMap and NMOMap`);
       if (!/^(samples:\w+|build:[\w-]+\.tif|[\w-]+\.tif)$/.test(v)) out.push(`mesh.maps.${k} names a .tif beside the spec, a build: file or a samples: file`);
+    }
+    for (const [k, v] of Object.entries(m.params || {})) {
+      if (!MATERIAL_PARAMS.includes(k)) out.push(`mesh.params.${k}: a route ${spec.route} material takes ${MATERIAL_PARAMS.join(", ")}`);
+      else if (!(typeof v === "number" && v >= 0 && v <= 1)) out.push(`mesh.params.${k} must be a number 0..1`);
     }
     const r = b.lod_ratios;
     if (!(Array.isArray(r) && r.length >= 2 && r.every((x, k) => x > 0 && x < 1 && (k === 0 || x < r[k - 1])))) out.push("budget.lod_ratios must be at least two falling ratios of LOD0 under 1, for LOD1 and on (vanilla clothing ships 4 or 5 LODs)");
@@ -179,9 +197,19 @@ export function textureJobs(spec, vanilla, dir, specDir) {
         use: m.use, index: m.index || 0, map, vanilla: t.ref, size: [t.width, t.height],
         dds: join(dir, "vanilla", `${stem}.dds`), tif: join(dir, "clean", `${stem}.tif`),
         template: join(dir, "template", `${stem}.png`), swatch: join(dir, "clean", `${stem}_swatch.png`),
-        tint: how.tint || null, paint: how.paint ? join(specDir, how.paint) : null,
+        tint: how.tint || null, scale_to: how.size || null, paint: how.paint ? join(specDir, how.paint) : null,
       });
     }
+  }
+  // Variants (#5662): the first worn BCR_1 job again, with the variant's own paint layer and its own file names.
+  for (const v of spec.variants || []) {
+    const base = items.find((it) => it.use === "worn" && it.index === 0 && it.map === "BCR_1");
+    if (!base) throw new Error(`variant ${v.id}: the spec repaints no worn BCR_1 map to vary`);
+    const stem = `${spec.name}_Worn_${v.id}_BCR`;
+    items.push({
+      ...base, variant: v.id, dds: join(dir, "vanilla", `${stem}.dds`), tif: join(dir, "clean", `${stem}.tif`),
+      template: join(dir, "template", `${stem}.png`), swatch: join(dir, "clean", `${stem}_swatch.png`), paint: join(specDir, v.paint),
+    });
   }
   return items;
 }
@@ -308,10 +336,17 @@ async function rebuildAll(ctx, sources, logFile) {
 }
 
 // The emat text of one route (a) material: the vanilla emat as parent, our maps over it. Pure.
-export function ematOver(cls, parentRef, maps) {
+// `params` are scalar MatPBRBasic overrides from spec mesh.params (e.g. MetalnessScale 0, DielectricReflectance 0.02,
+// as Bohemia's own leather gloves and knitted hat set them), written bare before the maps.
+export function ematOver(cls, parentRef, maps, params = {}) {
+  const scalars = Object.entries(params).map(([k, v]) => ` ${k} ${v}\n`).join("");
   const lines = Object.entries(maps).map(([k, v]) => ` ${k} "${v}"\n`).join("");
-  return `${cls} : "${parentRef}" {\n${lines}}\n`;
+  return `${cls} : "${parentRef}" {\n${scalars}${lines}}\n`;
 }
+
+// Scalar MatPBRBasic parameters a route (b)/(c) spec may set in mesh.params; each one is used by a vanilla
+// character emat (read from the paks: gloves_leather_01, hat_knitted_01, goggles_pasgt_01, hat_m88_01).
+export const MATERIAL_PARAMS = ["MetalnessScale", "DielectricReflectance", "RoughnessScale", "CavityFromAO"];
 
 async function stageImport(ctx) {
   const { spec, dir, root } = ctx;
@@ -338,7 +373,7 @@ async function stageImport(ctx) {
     const res = `${spec.asset_dir}/Data/${stem}.edds`;
     const guid = guidFor(res);
     if (!existsSync(join(addon, res + ".meta"))) writeFileSync(join(addon, res + ".meta"), textureMeta(res, /NMO/.test(it.map) ? "TextureNType.conf" : "TextureColorMap.conf", guid));
-    edds[`${it.use}:${it.index}:${it.map}`] = `{${guid}}${res}`;
+    edds[it.variant ? `variant:${it.variant}` : `${it.use}:${it.index}:${it.map}`] = `{${guid}}${res}`;
     tifs.push(tif);
   }
 
@@ -353,6 +388,16 @@ async function stageImport(ctx) {
     writeFileSync(join(addon, res), ematOver(rec.cls, rec.ref, maps));
     if (!existsSync(join(addon, res + ".meta"))) writeFileSync(join(addon, res + ".meta"), ematMeta(res, guid));
     emats[m.use][m.index || 0] = `{${guid}}${res}`;
+  }
+
+  // One material per variant (#5662): the worn material above, with the variant's own BCR_1 over it.
+  const variants = {};
+  for (const v of spec.variants || []) {
+    const res = `${spec.asset_dir}/Data/${spec.name}_Worn_${v.id}.emat`;
+    const guid = guidFor(res);
+    writeFileSync(join(addon, res), ematOver(slotOf(vanilla, { use: "worn" }).cls, emats.worn[0], { BCR_1: edds[`variant:${v.id}`] }));
+    if (!existsSync(join(addon, res + ".meta"))) writeFileSync(join(addon, res + ".meta"), ematMeta(res, guid));
+    variants[v.id] = `{${guid}}${res}`;
   }
 
   let log = tifs.length ? await rebuildAll(ctx, tifs, join(dir, "import-workbench.log")) : "";
@@ -383,7 +428,7 @@ async function stageImport(ctx) {
       for (const t of own_tifs) if (!existsSync(t.replace(/\.tif$/, ".edds"))) problems.push(`Workbench produced no ${t.replace(/\.tif$/, ".edds")}`);
       const res = `${spec.asset_dir}/Data/${spec.name}.emat`;
       const guid = guidFor(res);
-      writeFileSync(join(addon, res), ematOver("MatPBRBasic", CHARACTER_MATERIAL, maps));
+      writeFileSync(join(addon, res), ematOver("MatPBRBasic", CHARACTER_MATERIAL, maps, spec.mesh.params || {}));
       if (!existsSync(join(addon, res + ".meta"))) writeFileSync(join(addon, res + ".meta"), ematMeta(res, guid));
       own = `{${guid}}${res}`;
     }
@@ -427,7 +472,7 @@ async function stageImport(ctx) {
   for (const p of problems) console.log(`FAIL  ${p}`);
   const secs = Math.round((Date.now() - started) / 1000);
   console.log(`import: ${tifs.length} texture(s), ${Object.values(emats.worn).length + Object.values(emats.item).length} material(s)${Object.keys(models).length ? `, ${Object.keys(models).join(" and ")} model` : ""} in ${secs}s`);
-  const result = { emats, edds, models: Object.fromEntries(Object.entries(models).map(([k, v]) => [k, v.ref])) };
+  const result = { emats, edds, variants, models: Object.fromEntries(Object.entries(models).map(([k, v]) => [k, v.ref])) };
   save(join(dir, "import.json"), result);
   if (problems.length) throw new Error(`${problems.length} import check(s) failed`);
   return result;
@@ -532,7 +577,7 @@ export function garmentProblems(spec, vanilla, ours) {
       if (m.missing) out.push(`${use} material ${pathOf(m.ref)} does not resolve`);
       for (const [k, t] of Object.entries(m.textures || {})) {
         if (t.error) out.push(`${use} material ${pathOf(m.ref)}: ${k} ${pathOf(t.ref)} does not resolve (${t.error})`);
-        else if (spec.budget?.texture_px && /BCR/.test(k) && Math.max(t.width, t.height) < spec.budget.texture_px) out.push(`${use} ${k} is ${t.width}x${t.height}, under the budget's ${spec.budget.texture_px}`);
+        else if (spec.budget?.texture_px && /BCR/.test(k) && !/^Dirt/.test(k) && Math.max(t.width, t.height) < spec.budget.texture_px) out.push(`${use} ${k} is ${t.width}x${t.height}, under the budget's ${spec.budget.texture_px}`);
       }
     }
   }

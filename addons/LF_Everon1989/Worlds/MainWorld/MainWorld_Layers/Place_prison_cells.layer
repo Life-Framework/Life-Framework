@@ -1,0 +1,135 @@
+GenericEntity Fit_prison_cells_Place {
+ components {
+  LF_PlaceComponent "{BB43A86C0C64C279}" {
+   m_sKind "prison"
+   m_sId "prison.cells"
+  }
+  LF_FittedBuildingComponent "{CCBB7A6FE4131462}" {
+  }
+ }
+ coords 7485.4 7.1 6749.8
+}
+GenericEntity Fit_prison_cells_cell_w1 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7479.987 7.094 6739.981
+ angleY -52
+}
+GenericEntity Fit_prison_cells_cell_w2 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7481.471 7.094 6741.88
+ angleY -52
+}
+GenericEntity Fit_prison_cells_cell_w3 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7485.885 7.094 6747.53
+ angleY -52
+}
+GenericEntity Fit_prison_cells_cell_w4 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7490.337 7.094 6753.227
+ angleY -52
+}
+GenericEntity Fit_prison_cells_cell_w5 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7494.806 7.094 6758.948
+ angleY -52
+}
+GenericEntity Fit_prison_cells_cell_e1 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7482.315 7.094 6748.645
+ angleY 128
+}
+GenericEntity Fit_prison_cells_cell_e2 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7486.766 7.094 6754.342
+ angleY 128
+}
+GenericEntity Fit_prison_cells_cell_e3 : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+ coords 7491.236 7.094 6760.063
+ angleY 128
+}
+SCR_ChimeraCharacter Fit_prison_cells_inmate_w1 : "{75EA0194066BE2B4}Prefabs/Characters/Prison/LF_Npc_PrisonInmateYard.et" {
+ components {
+  LF_PlaceComponent "{D3D9D3E1BE7D981F}" {
+   m_sId "prison_cell_w1"
+  }
+  LF_ResidentActivityComponent "{5673A10000000100}" {
+   m_sActivity "idle"
+  }
+ }
+ coords 7481.769 7.12 6738.005
+ angleY 128
+}
+SCR_ChimeraCharacter Fit_prison_cells_inmate_w3 : "{D853393E802E248B}Prefabs/Characters/Prison/LF_Npc_PrisonInmateLaundry.et" {
+ components {
+  LF_PlaceComponent "{5FAB78D480A5D702}" {
+   m_sId "prison_cell_w3"
+  }
+  LF_ResidentActivityComponent "{5673A10000000200}" {
+   m_sActivity "loiter"
+  }
+ }
+ coords 7488.596 7.12 6746.744
+ angleY -52
+}
+SCR_ChimeraCharacter Fit_prison_cells_inmate_w4 : "{75EA0194066BE2B4}Prefabs/Characters/Prison/LF_Npc_PrisonInmateYard.et" {
+ components {
+  LF_PlaceComponent "{D3D9D3E1BE7D981F}" {
+   m_sId "prison_cell_w4"
+  }
+  LF_ResidentActivityComponent "{5673A10000000300}" {
+   m_sActivity "idle"
+  }
+ }
+ coords 7493.091 7.12 6752.497
+ angleY 128
+}
+SCR_ChimeraCharacter Fit_prison_cells_inmate_e1 : "{D853393E802E248B}Prefabs/Characters/Prison/LF_Npc_PrisonInmateLaundry.et" {
+ components {
+  LF_PlaceComponent "{5FAB78D480A5D702}" {
+   m_sId "prison_cell_e1"
+  }
+  LF_ResidentActivityComponent "{5673A10000000400}" {
+   m_sActivity "idle"
+  }
+ }
+ coords 7479.513 7.12 6749.412
+ angleY -52
+}
+SCR_ChimeraCharacter Fit_prison_cells_inmate_e3 : "{75EA0194066BE2B4}Prefabs/Characters/Prison/LF_Npc_PrisonInmateYard.et" {
+ components {
+  LF_PlaceComponent "{D3D9D3E1BE7D981F}" {
+   m_sId "prison_cell_e3"
+  }
+  LF_ResidentActivityComponent "{5673A10000000500}" {
+   m_sActivity "loiter"
+  }
+ }
+ coords 7488.502 7.12 6760.917
+ angleY 128
+}
+GenericEntity Fit_prison_cells_lamp_w1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7481.769 9.7 6738.005
+ angleY -142
+}
+GenericEntity Fit_prison_cells_lamp_w2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7484.028 9.7 6740.897
+ angleY -142
+}
+GenericEntity Fit_prison_cells_lamp_w3 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7488.596 9.7 6746.744
+ angleY -142
+}
+GenericEntity Fit_prison_cells_lamp_w4 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7493.091 9.7 6752.497
+ angleY -142
+}
+GenericEntity Fit_prison_cells_lamp_w5 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7497.659 9.7 6758.344
+ angleY -142
+}
+GenericEntity Fit_prison_cells_lamp_e1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7479.513 9.7 6749.412
+ angleY -142
+}
+GenericEntity Fit_prison_cells_lamp_e2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7484.008 9.7 6755.165
+ angleY -142
+}
+GenericEntity Fit_prison_cells_lamp_e3 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7488.502 9.7 6760.917
+ angleY -142
+}

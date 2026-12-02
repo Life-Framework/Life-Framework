@@ -163,6 +163,12 @@ class LF_VehicleOwnership
 	static const int COMPARTMENT_MAX = 3; // lf-fixed: the saved range of the compartment level (#752); a pack sells sizes within it
 	//! LF_StorageSnapshot slot of a car's cargo, keyed by the vehicle id (#2809).
 	static const string SLOT_CARGO = "vehiclecargo";
+	//! Ledger reasons of the payments this class takes; a refund books the reason plus "-rollback".
+	//! Each path has its own, so an economy audit reads an impound fee as a fee, not a car sale.
+	static const string REASON_PURCHASE = "vehicle-purchase";
+	static const string REASON_IMPOUND = "impound-release";
+	static const string REASON_EXTRA_KEY = "vehicle-extra-key";
+	static const string REASON_CHANGE_LOCKS = "vehicle-change-locks";
 
 	protected static ref map<string, ref LF_VehicleRecord> s_mRecords;
 	protected static ref map<string, ref LF_VehicleSession> s_mSessions;
@@ -537,13 +543,32 @@ class LF_VehicleOwnership
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static string LatestImpounded(string ownerUid)
+	//! A helicopter owned through the hangar (#5286): its shop id is the hangar's lot id. It is kept, taken
+	//! out and recovered at the hangar pad only; no town garage or car impound handles it (#5384).
+	static bool IsHangarRecord(LF_VehicleRecord record)
+	{
+		return record && record.m_sShopId == LF_HangarPad.DEFAULT_LOT_ID;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool IsHangarVehicle(string vehicleId)
+	{
+		return IsHangarRecord(Records().Get(vehicleId));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The owner's latest impounded car. A hangar helicopter is never one: the car impound does not hand
+	//! it out (the hangar does, with includeHangar) (#5384).
+	static string LatestImpounded(string ownerUid, bool includeHangar = false)
 	{
 		for (int i = Order().Count() - 1; i >= 0; i--)
 		{
 			string vehicleId = Order().Get(i);
 			LF_VehicleRecord record = Records().Get(vehicleId);
 			if (!record || record.m_sOwnerUid != ownerUid)
+				continue;
+
+			if (!includeHangar && IsHangarRecord(record))
 				continue;
 
 			if (IsImpounded(vehicleId))
@@ -572,13 +597,16 @@ class LF_VehicleOwnership
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static array<ref LF_VehicleRecord> ImpoundedFor(string ownerUid)
+	static array<ref LF_VehicleRecord> ImpoundedFor(string ownerUid, bool includeHangar = false)
 	{
 		array<ref LF_VehicleRecord> found = new array<ref LF_VehicleRecord>();
 		foreach (string vehicleId : Order())
 		{
 			LF_VehicleRecord record = Records().Get(vehicleId);
 			if (!record || record.m_sOwnerUid != ownerUid)
+				continue;
+
+			if (!includeHangar && IsHangarRecord(record))
 				continue;
 
 			if (IsImpounded(vehicleId))
@@ -591,13 +619,16 @@ class LF_VehicleOwnership
 	//------------------------------------------------------------------------------------------------
 	//! The owner's live, unstored vehicle within radius of a point (the garage the owner stands at).
 	//! \return The vehicle id, or empty when none of the owner's vehicles is there.
-	static string OwnedVehicleNear(string ownerUid, vector point, float radius)
+	static string OwnedVehicleNear(string ownerUid, vector point, float radius, bool includeHangar = false)
 	{
 		for (int i = Order().Count() - 1; i >= 0; i--)
 		{
 			string vehicleId = Order().Get(i);
 			LF_VehicleRecord record = Records().Get(vehicleId);
 			if (!record || record.m_bStored || record.m_sOwnerUid != ownerUid)
+				continue;
+
+			if (!includeHangar && IsHangarRecord(record))
 				continue;
 
 			IEntity vehicle = GetVehicle(vehicleId);
@@ -638,6 +669,13 @@ class LF_VehicleOwnership
 			return false;
 		}
 
+		if (IsHangarRecord(record))
+		{
+			reasonKey = "#LF-Impound_Aircraft";
+			LF_Debug.Info("Vehicle", string.Format("impound collect refused: %1 is a hangar helicopter, the hangar hands it out", vehicleId));
+			return false;
+		}
+
 		if (fee < 0)
 		{
 			LF_Debug.Error("Vehicle", string.Format("impound collect refused: fee %1 is not configured", fee));
@@ -660,7 +698,7 @@ class LF_VehicleOwnership
 			return false;
 		}
 
-		if (fee > 0 && !TakePayment(payer, null, fee, 0))
+		if (fee > 0 && !TakePayment(payer, null, fee, 0, REASON_IMPOUND))
 		{
 			reasonKey = "#LF-Impound_CannotAfford";
 			return false;
@@ -668,7 +706,7 @@ class LF_VehicleOwnership
 
 		if (!SpawnOwned(record, origin, angles, payer))
 		{
-			Refund(payer, null, fee, 0);
+			Refund(payer, null, fee, 0, REASON_IMPOUND);
 			reasonKey = "#LF-Impound_PadBusy";
 			return false;
 		}
@@ -837,7 +875,9 @@ class LF_VehicleOwnership
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static array<ref LF_VehicleRecord> StoredFor(string ownerUid)
+	//! The owner's stored vehicles. A helicopter kept at the hangar (#5286) is left out unless includeHangar:
+	//! the town garage lists, counts and retrieves from this, and only the hangar hands one out.
+	static array<ref LF_VehicleRecord> StoredFor(string ownerUid, bool includeHangar = false)
 	{
 		array<ref LF_VehicleRecord> found = new array<ref LF_VehicleRecord>();
 		foreach (string vehicleId : Order())
@@ -847,6 +887,9 @@ class LF_VehicleOwnership
 				continue;
 
 			if (record.m_sOwnerUid != ownerUid)
+				continue;
+
+			if (!includeHangar && record.m_sShopId == LF_HangarPad.DEFAULT_LOT_ID)
 				continue;
 
 			found.Insert(LF_VehicleRecord.Copy(record));
@@ -927,7 +970,7 @@ class LF_VehicleOwnership
 			return false;
 		}
 
-		if (!TakePayment(buyer, account, cashDebit, bankDebit))
+		if (!TakePayment(buyer, account, cashDebit, bankDebit, REASON_PURCHASE))
 		{
 			reasonKey = "#EL-Vehicle_CannotAfford";
 			return false;
@@ -936,7 +979,7 @@ class LF_VehicleOwnership
 		IEntity vehicle = LF_Utils.SpawnEntityPrefab(spawnName, origin);
 		if (!vehicle)
 		{
-			Refund(buyer, account, cashDebit, bankDebit);
+			Refund(buyer, account, cashDebit, bankDebit, REASON_PURCHASE);
 			reasonKey = "#EL-Vehicle_NoSpawn";
 			return false;
 		}
@@ -946,7 +989,7 @@ class LF_VehicleOwnership
 		{
 			LF_Debug.Error("Vehicle", string.Format("purchase refused: %1 has no LF_VehicleLockComponent", spawnName));
 			SCR_EntityHelper.DeleteEntityAndChildren(vehicle);
-			Refund(buyer, account, cashDebit, bankDebit);
+			Refund(buyer, account, cashDebit, bankDebit, REASON_PURCHASE);
 			reasonKey = "#EL-Vehicle_NotSold";
 			return false;
 		}
@@ -962,7 +1005,7 @@ class LF_VehicleOwnership
 		{
 			LF_Debug.Error("Vehicle", "purchase refused: the lock did not assign an identifier");
 			SCR_EntityHelper.DeleteEntityAndChildren(vehicle);
-			Refund(buyer, account, cashDebit, bankDebit);
+			Refund(buyer, account, cashDebit, bankDebit, REASON_PURCHASE);
 			reasonKey = "#EL-Vehicle_NoSpawn";
 			return false;
 		}
@@ -970,7 +1013,7 @@ class LF_VehicleOwnership
 		if (!key)
 		{
 			SCR_EntityHelper.DeleteEntityAndChildren(vehicle);
-			Refund(buyer, account, cashDebit, bankDebit);
+			Refund(buyer, account, cashDebit, bankDebit, REASON_PURCHASE);
 			reasonKey = "#EL-Vehicle_NoSpawn";
 			return false;
 		}
@@ -988,7 +1031,7 @@ class LF_VehicleOwnership
 		{
 			SCR_EntityHelper.DeleteEntityAndChildren(vehicle);
 			SCR_EntityHelper.DeleteEntityAndChildren(key);
-			Refund(buyer, account, cashDebit, bankDebit);
+			Refund(buyer, account, cashDebit, bankDebit, REASON_PURCHASE);
 			reasonKey = "#EL-Vehicle_NotSold";
 			return false;
 		}
@@ -997,6 +1040,8 @@ class LF_VehicleOwnership
 		session.m_Vehicle = vehicle.GetID();
 		session.m_Key = key.GetID();
 		Sessions().Set(id, session);
+		// The record restores the car; the engine's own save would put back an unowned copy (#3614).
+		LF_VehicleWorldSave.Hold(vehicle);
 
 		vehicleId = id;
 		cashCharged = cashDebit;
@@ -1027,14 +1072,14 @@ class LF_VehicleOwnership
 		if (!QuotePurchase(price, cashCeiling, cash, bank, cashDebit, bankDebit))
 			return false;
 
-		if (!TakePayment(buyer, account, cashDebit, bankDebit))
+		if (!TakePayment(buyer, account, cashDebit, bankDebit, REASON_EXTRA_KEY))
 			return false;
 
 		LF_VehicleRecord record = Records().Get(vehicleId);
 		IEntity key = SpawnKey(record.m_sKeyId, KeySpawnOrigin(buyer, origin));
 		if (!key)
 		{
-			Refund(buyer, account, cashDebit, bankDebit);
+			Refund(buyer, account, cashDebit, bankDebit, REASON_EXTRA_KEY);
 			return false;
 		}
 
@@ -1085,7 +1130,7 @@ class LF_VehicleOwnership
 			return false;
 		}
 
-		if (!TakePayment(owner, account, cashDebit, bankDebit))
+		if (!TakePayment(owner, account, cashDebit, bankDebit, REASON_CHANGE_LOCKS))
 			return false;
 
 		reasonKey = "#EL-Vehicle_NoSpawn";
@@ -1093,7 +1138,7 @@ class LF_VehicleOwnership
 		IEntity key = SpawnKey(keyId, KeySpawnOrigin(owner, origin));
 		if (!key)
 		{
-			Refund(owner, account, cashDebit, bankDebit);
+			Refund(owner, account, cashDebit, bankDebit, REASON_CHANGE_LOCKS);
 			return false;
 		}
 
@@ -1275,6 +1320,18 @@ class LF_VehicleOwnership
 	//! \param keyHolder Receives a fresh key when the owner holds no live one; null drops it on the pad.
 	static bool Retrieve(string vehicleId, string ownerUid, string padId, IEntity keyHolder = null)
 	{
+		bool overflowed;
+		return RetrieveAt(vehicleId, ownerUid, padId, overflowed, keyHolder);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Retrieve that says where the car went. A garage pad holds one car, so when it is taken (another
+	//! newcomer collecting a starter car at the same time, 0.4.0 rounds #5255/#5258) the car goes on the next free bay of
+	//! the car lot beside that garage.
+	//! \param[out] overflowed True when the car stands on a lot bay, not on the garage's own pad.
+	static bool RetrieveAt(string vehicleId, string ownerUid, string padId, out bool overflowed, IEntity keyHolder = null)
+	{
+		overflowed = false;
 		LF_VehicleRecord record = Records().Get(vehicleId);
 		if (!Owned(record, ownerUid))
 		{
@@ -1282,7 +1339,10 @@ class LF_VehicleOwnership
 			return false;
 		}
 
-		if (!record.m_bStored)
+		// A hangar helicopter left out at a restart has no entity and is not stored: its own hangar
+		// (pad id = its lot id) puts it back on the pad, free (#5384). No other pad does.
+		bool fromHangarYard = !record.m_bStored && padId == record.m_sShopId && IsHangarRecord(record) && IsImpounded(vehicleId);
+		if (!record.m_bStored && !fromHangarYard)
 		{
 			LF_Debug.Log("Vehicle", "retrieve rejected: vehicle is not stored");
 			return false;
@@ -1290,14 +1350,27 @@ class LF_VehicleOwnership
 
 		vector origin;
 		vector angles;
+		string usedPad = padId;
 		if (!LF_VehicleSpawnPointComponent.FindFreePad(padId, origin, angles))
-			return false;
+		{
+			LF_VehicleGarageComponent garage = LF_VehicleGarageComponent.FindByPad(padId);
+			if (!garage || !garage.GetOwner())
+				return false;
+
+			if (!LF_VehicleSpawnPointComponent.FindFreeLotBayNear(padId, garage.GetOwner().GetOrigin(), LF_GarageConfig.GarageRadius(), origin, angles, usedPad))
+				return false;
+
+			overflowed = true;
+		}
 
 		if (!SpawnOwned(record, origin, angles, keyHolder))
+		{
+			overflowed = false;
 			return false;
+		}
 
 		record.m_bStored = false;
-		LF_Debug.Info("Vehicle", string.Format("retrieved %1 owner=%2 prefab=%3 pad=%4", vehicleId, ownerUid, record.m_sPrefab, padId));
+		LF_Debug.Info("Vehicle", string.Format("retrieved %1 owner=%2 prefab=%3 pad=%4", vehicleId, ownerUid, record.m_sPrefab, usedPad));
 		return true;
 	}
 
@@ -1315,6 +1388,8 @@ class LF_VehicleOwnership
 		if (vehicleId.IsEmpty() || !vehicle)
 			return false;
 
+		LF_CargoBedPersist.Capture(vehicleId, vehicle); // the truck bed load rides its own save section (#3266)
+		LF_VehicleCache.Capture(vehicleId, vehicle); // the hidden compartment rides the vehiclecache section (#3435)
 		LF_StorageSnapshotRecord cargo = LF_StorageSnapshot.Capture(vehicleId, SLOT_CARGO, vehicle);
 		if (!cargo)
 			return false;
@@ -1329,6 +1404,8 @@ class LF_VehicleOwnership
 	//! old snapshot never comes back next to items that already left.
 	protected static void ForgetCargo(string vehicleId, string why)
 	{
+		LF_CargoBedPersist.Forget(vehicleId, why);
+		LF_VehicleCache.Forget(vehicleId, why);
 		if (LF_StorageSnapshot.Clear(vehicleId, SLOT_CARGO))
 			LF_Debug.Info("Vehicle", string.Format("cargo of %1 dropped: %2", vehicleId, why));
 	}
@@ -1449,6 +1526,10 @@ class LF_VehicleOwnership
 			if (record.m_bStored != stored)
 				continue;
 
+			// #5286: a helicopter kept at the hangar is the hangar's to hand out, never a town garage's.
+			if (stored && IsHangarRecord(record))
+				continue;
+
 			return vehicleId;
 		}
 
@@ -1484,13 +1565,14 @@ class LF_VehicleOwnership
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static bool TakePayment(IEntity buyer, LF_BankAccount account, int cashDebit, int bankDebit)
+	//! \param[in] reason The ledger reason of the path paying (REASON_*).
+	protected static bool TakePayment(IEntity buyer, LF_BankAccount account, int cashDebit, int bankDebit, string reason)
 	{
 		if (bankDebit > 0)
 		{
-			if (!account || !account.Withdraw(bankDebit, "vehicle-purchase"))
+			if (!account || !account.Withdraw(bankDebit, reason))
 			{
-				LF_Debug.Log("Vehicle", "purchase rejected: bank withdraw failed");
+				LF_Debug.Log("Vehicle", string.Format("%1 rejected: bank withdraw failed", reason));
 				return false;
 			}
 		}
@@ -1499,19 +1581,19 @@ class LF_VehicleOwnership
 		{
 			if (!buyer)
 			{
-				Refund(null, account, 0, bankDebit);
-				LF_Debug.Log("Vehicle", "purchase rejected: cash payment has no character");
+				Refund(null, account, 0, bankDebit, reason);
+				LF_Debug.Log("Vehicle", string.Format("%1 rejected: cash payment has no character", reason));
 				return false;
 			}
 
-			int removed = LF_MoneyUtils.RemoveCash(buyer, cashDebit, "vehicle-purchase");
+			int removed = LF_MoneyUtils.RemoveCash(buyer, cashDebit, reason);
 			if (removed != cashDebit)
 			{
 				if (removed > 0)
-					LF_MoneyUtils.AddCash(buyer, removed, "vehicle-purchase-rollback");
+					LF_MoneyUtils.AddCash(buyer, removed, reason + "-rollback");
 
-				Refund(null, account, 0, bankDebit);
-				LF_Debug.Log("Vehicle", "purchase rejected: cash could not be taken");
+				Refund(null, account, 0, bankDebit, reason);
+				LF_Debug.Log("Vehicle", string.Format("%1 rejected: cash could not be taken", reason));
 				return false;
 			}
 		}
@@ -1520,13 +1602,14 @@ class LF_VehicleOwnership
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static void Refund(IEntity buyer, LF_BankAccount account, int cashDebit, int bankDebit)
+	//! \param[in] reason The ledger reason the payment was taken under; the refund books it plus "-rollback".
+	protected static void Refund(IEntity buyer, LF_BankAccount account, int cashDebit, int bankDebit, string reason)
 	{
 		if (bankDebit > 0 && account)
-			account.Deposit(bankDebit, "vehicle-purchase-rollback");
+			account.Deposit(bankDebit, reason + "-rollback");
 
 		if (cashDebit > 0 && buyer)
-			LF_MoneyUtils.AddCash(buyer, cashDebit, "vehicle-purchase-rollback");
+			LF_MoneyUtils.AddCash(buyer, cashDebit, reason + "-rollback");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1591,7 +1674,70 @@ class LF_VehicleOwnership
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static void GiveKey(IEntity buyer, IEntity key)
+	//! \return Whether this owner has any vehicle record: stored, on the street, towed or impounded.
+	static bool OwnsAny(string ownerUid)
+	{
+		if (ownerUid.IsEmpty())
+			return false;
+
+		foreach (string knownId : Order())
+		{
+			LF_VehicleRecord known = Records().Get(knownId);
+			if (known && known.m_sOwnerUid == ownerUid)
+				return true;
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A starter car (LF_StarterVehicle): one lot offer becomes the owner's, stored in the garage, its
+	//! key in the holder's pocket. Nothing spawns in the world; the garage hands it out. Only for an
+	//! owner with no vehicle at all, so a second call, a respawn or a restart grants nothing.
+	//! \param[out] vehicleId The new vehicle's id, empty when nothing was granted.
+	//! \return True when the car was granted.
+	static bool GrantStoredCar(string ownerUid, IEntity holder, LF_VehicleOffer offer, string shopId, out string vehicleId)
+	{
+		vehicleId = string.Empty;
+		if (LF_Systems.Refuses("Vehicles", "starter car grant"))
+			return false;
+
+		if (ownerUid.IsEmpty() || !holder || !offer)
+		{
+			LF_Debug.Error("Vehicle", "starter car not granted: no owner, no body for the key or no lot offer");
+			return false;
+		}
+
+		if (OwnsAny(ownerUid))
+			return false;
+
+		string id = PersistenceIdUtils.Generate();
+		IEntity key = SpawnKey(id, holder.GetOrigin());
+		if (!key)
+		{
+			LF_Debug.Error("Vehicle", string.Format("starter car not granted to %1: the key did not spawn", ownerUid));
+			return false;
+		}
+
+		string plate = LF_LicensePlateRegistry.Issue(new LF_LicensePlateGeneratorGeneric(), id);
+		if (!Register(id, ownerUid, id, offer.GetPrefab(), offer.GetSpawnPrefab(), shopId, plate, offer.GetNameKey(), true))
+		{
+			SCR_EntityHelper.DeleteEntityAndChildren(key);
+			return false;
+		}
+
+		GiveKey(holder, key);
+		LF_VehicleSession session = new LF_VehicleSession();
+		session.m_Key = key.GetID();
+		Sessions().Set(id, session);
+		Records().Get(id).m_bStored = true;
+		vehicleId = id;
+		LF_Debug.Info("Vehicle", string.Format("starter car %1 plate=%2 for %3: stored in the garage", offer.GetNameKey(), plate, ownerUid));
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static void GiveKey(IEntity buyer, IEntity key)
 	{
 		if (!buyer || !key)
 			return;
@@ -1617,7 +1763,7 @@ class LF_VehicleOwnership
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected static IEntity SpawnKey(string vehicleId, vector origin)
+	static IEntity SpawnKey(string vehicleId, vector origin)
 	{
 		IEntity key = LF_Utils.SpawnEntityPrefab(LF_VehicleCatalog.KEY, origin + Vector(1, 0.2, 0));
 		if (!key)
@@ -1751,6 +1897,10 @@ class LF_VehicleOwnership
 		}
 
 		session.m_Vehicle = vehicle.GetID();
+		// The record restores the car; the engine's own save would put back an unowned copy (#3614).
+		LF_VehicleWorldSave.Hold(vehicle);
+		LF_CargoBedPersist.Apply(record.m_sVehicleId, vehicle); // the saved truck bed load (#3266)
+		LF_VehicleCache.ApplyLater(record.m_sVehicleId); // the saved hidden compartment (#3435)
 
 		// The saved cargo goes back in once the car's storages have registered (#2809).
 		if (LF_StorageSnapshot.Has(record.m_sVehicleId, SLOT_CARGO) && GetGame() && GetGame().GetCallqueue())

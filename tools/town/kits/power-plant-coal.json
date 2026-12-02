@@ -1,0 +1,574 @@
+{
+  "schema": 1,
+  "kit": "power-plant-coal",
+  "system": "mining",
+  "source": {
+    "file": "tools/town/kits/sources/power-plant-coal.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -33,
+        -6
+      ],
+      "max": [
+        -5,
+        13
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "A hostless plot beside the power plant: no building, so the kit never turns. Every row rests on the probed ground (`--terrain`). The coal buyer stands behind a plank workbench facing north (his premium buyer, `power_plant`, a wooden cash box on its top), three coal heaps and a barrow behind him, a hopper (shaft tippler, metal bin and a rail cart) and a Ural parked along it to the east make the truck bay, two flood lamps light the yard and the pole plate stands west of the counter. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "pad-a",
+      "name": "Coal_PadA",
+      "prefab": "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -22,
+        0,
+        3
+      ],
+      "yaw": 0,
+      "pitch": -90,
+      "scale": 8,
+      "class": "DecalEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "pad-b",
+      "name": "Coal_PadB",
+      "prefab": "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -12,
+        0,
+        6
+      ],
+      "yaw": 90,
+      "pitch": -90,
+      "scale": 8,
+      "class": "DecalEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "pad-c",
+      "name": "Coal_PadC",
+      "prefab": "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -27,
+        0,
+        7
+      ],
+      "yaw": 200,
+      "pitch": -90,
+      "scale": 6,
+      "class": "DecalEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "pad-d",
+      "name": "Coal_PadD",
+      "prefab": "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -18,
+        0,
+        -1
+      ],
+      "yaw": 300,
+      "pitch": -90,
+      "scale": 6,
+      "class": "DecalEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "coal-counter",
+      "name": "Coal_Counter",
+      "prefab": "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        -24,
+        0,
+        4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.07
+    },
+    {
+      "id": "coal-buyer",
+      "name": "Coal_Buyer",
+      "prefab": "{52895A24E4FC994C}Prefabs/Trader/LF_CoalBuyer_Everon1989.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -24,
+        1.04,
+        4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 1.032
+    },
+    {
+      "id": "coal-clerk",
+      "name": "Coal_Clerk",
+      "prefab": "{DFBF063F590C7160}Configs/Npcs/LF_Npc_Townsfolk_CoalYardClerk.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -24,
+        0,
+        2.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "coal-hut",
+      "name": "Coal_Hut",
+      "prefab": "{E30E1250FD927736}Prefabs/Structures/Industrial/Houses/PortableCabin_E_01/PortableCabin_E_01_beige.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        -24,
+        0,
+        0.3
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "coal-scale",
+      "name": "Coal_Scale",
+      "prefab": "{AC76F47F96377547}Prefabs/Props/Agriculture/WeighingScale_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        -21.4,
+        0,
+        3.4
+      ],
+      "yaw": 90,
+      "lift": 0.05
+    },
+    {
+      "id": "coal-fascia",
+      "name": "Coal_Fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        -24,
+        2.45,
+        2.28
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"coal-buyer\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ],
+      "lift": 2.45,
+      "scale": 0.8
+    },
+    {
+      "id": "coal-heap-l",
+      "name": "Coal_HeapL",
+      "prefab": "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -30,
+        0.082,
+        -2
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "coal-heap-m",
+      "name": "Coal_HeapM",
+      "prefab": "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -24,
+        0.082,
+        -6.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "coal-heap-r",
+      "name": "Coal_HeapR",
+      "prefab": "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -18,
+        0.082,
+        -2
+      ],
+      "yaw": 270,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "coal-barrow",
+      "name": "Coal_Barrow",
+      "prefab": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -27.5,
+        0,
+        6
+      ],
+      "yaw": 25,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "coal-bucket",
+      "name": "Coal_Bucket",
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -28.8,
+        0,
+        7.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "coal-tippler",
+      "name": "Coal_Tippler",
+      "prefab": "{8CBA9D089278A4D7}Prefabs/Structures/Industrial/CoalMineShaft_01/CoalMineShaft_USSR_01_tippler.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -10,
+        0,
+        4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "coal-bin",
+      "name": "Coal_Bin",
+      "prefab": "{17ADCDC2721AC2E7}Prefabs/Props/Construction/ContainerMetal_01/ContainerMetal_01_low_grey.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -11.5,
+        0,
+        10
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.044
+    },
+    {
+      "id": "coal-cart",
+      "name": "Coal_Cart",
+      "prefab": "{5F178E159D8DA763}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_cargo.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -9.5,
+        0,
+        7.5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": -0.316
+    },
+    {
+      "id": "coal-truck",
+      "name": "Coal_Truck",
+      "prefab": "{A2E23CB8DDCFE82E}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -17.8,
+        0,
+        10
+      ],
+      "yaw": 270,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_VehicleLockComponent",
+          "guid": "54D6FBC0EA806FE5",
+          "set": {
+            "m_bDebugLocked": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "coal-flood-a",
+      "name": "Coal_FloodA",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -17,
+        0,
+        6.5
+      ],
+      "yaw": 160,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.016
+    },
+    {
+      "id": "coal-flood-b",
+      "name": "Coal_FloodB",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        3
+      ],
+      "yaw": -160,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "coal-sign",
+      "name": "Coal_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        -29.5,
+        0,
+        10.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "guid": "026619B31213409D",
+          "set": {
+            "m_sSignId": "\"power-plant-coal\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ]
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{0572596E23DDDC10}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_pinus_sylvestris_2f.et",
+      "box": {
+        "offset": [
+          -19,
+          3.5
+        ],
+        "half": [
+          17,
+          12.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{16D3707EA3F8DD41}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_alnus_glutinosa_3s.et",
+      "box": {
+        "offset": [
+          -19,
+          3.5
+        ],
+        "half": [
+          17,
+          12.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{425761285F36BF16}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1s.et",
+      "box": {
+        "offset": [
+          -19,
+          3.5
+        ],
+        "half": [
+          17,
+          12.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{932E56F57F6F0C9A}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_salix_cinerea_1w.et",
+      "box": {
+        "offset": [
+          -19,
+          3.5
+        ],
+        "half": [
+          17,
+          12.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{960EA50FD57CD7D5}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1sw.et",
+      "box": {
+        "offset": [
+          -19,
+          3.5
+        ],
+        "half": [
+          17,
+          12.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{C8E68C4C6AF159DA}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2sw.et",
+      "box": {
+        "offset": [
+          -19,
+          3.5
+        ],
+        "half": [
+          17,
+          12.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et",
+      "box": {
+        "offset": [
+          -19,
+          3.5
+        ],
+        "half": [
+          17,
+          12.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{DB49D8B142D18E86}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2s.et",
+      "box": {
+        "offset": [
+          -19,
+          3.5
+        ],
+        "half": [
+          17,
+          12.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    }
+  ]
+}

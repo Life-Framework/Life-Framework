@@ -34,7 +34,13 @@ class LF_MarketBook
 {
 	static const string FEATURE = "Market";
 
-	protected static ref map<ResourceName, ref LF_MarketPrice> s_mPrices = new map<ResourceName, ref LF_MarketPrice>();
+	protected static ref map<ResourceName, ref LF_MarketPrice> s_mPrices;
+	protected static map<ResourceName, ref LF_MarketPrice> LzPrices()
+	{
+		if (!s_mPrices)
+			s_mPrices = new map<ResourceName, ref LF_MarketPrice>();
+		return s_mPrices;
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! \return The good's curve when the market is on and lists it, else null (fixed price).
@@ -78,14 +84,42 @@ class LF_MarketBook
 
 	//------------------------------------------------------------------------------------------------
 	//! \return What `units` of a curved good pay together at `nowUnix` (the marginal sum of the
-	//! curve, rounded to whole cash once). 0 when the good is not curved or no units.
+	//! curve over whole lots, rounded to whole cash once; #3622: a lot is the row's `m_iLotSize` units and a
+	//! part lot pays nothing). 0 when the good is not curved or the units fill no lot.
 	static int QuoteAt(ResourceName good, int units, int nowUnix)
 	{
 		LF_MarketGoodDef def = Curved(good);
 		if (!def || units <= 0)
 			return 0;
 
-		return def.BulkTotal(RecoveredPrice(def, nowUnix), ClampUnits(units));
+		int lots = def.Lots(units);
+		if (lots <= 0)
+			return 0;
+
+		return def.BulkTotal(RecoveredPrice(def, nowUnix), ClampUnits(lots));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return How many of `units` a sale of a curved good takes: whole lots only, the rest stays with the
+	//! seller (#3622). `units` itself when the good is not curved (every unit sells); 0 below one lot.
+	static int SellableUnits(ResourceName good, int units)
+	{
+		LF_MarketGoodDef def = Curved(good);
+		if (!def)
+			return units;
+
+		return def.SellableUnits(units);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return The lot size of a curved good, 1 when the good is not curved.
+	static int LotOf(ResourceName good)
+	{
+		LF_MarketGoodDef def = Curved(good);
+		if (!def)
+			return 1;
+
+		return def.Lot();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -95,7 +129,7 @@ class LF_MarketBook
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: books a sale of `units` at `nowUnix`: the recovered price moves down the curve and the
+	//! Server: books a sale of `units` (whole lots count, #3622) at `nowUnix`: the recovered price moves down the curve and the
 	//! stamp becomes now. Publishes nothing (the caller does, once the sale completed).
 	//! \param[out] oldPrice The price before the sale (recovery applied), whole cash.
 	//! \return The new price in whole cash (the book keeps it in hundredths); 0 when the good is not curved
@@ -107,12 +141,18 @@ class LF_MarketBook
 		if (!def || units <= 0)
 			return 0;
 
+		// The price falls per lot sold; a part lot books nothing (#3622).
+		int lots = def.Lots(units);
+		if (lots <= 0)
+			return 0;
+
 		int oldFine = RecoveredPrice(def, nowUnix);
-		int newFine = def.PriceAfterSale(oldFine, ClampUnits(units));
+		int newFine = def.PriceAfterSale(oldFine, ClampUnits(lots));
+		LzPrices();
 		s_mPrices.Set(good, LF_MarketPrice.Make(newFine, StampAfterSale(good, nowUnix)));
 		oldPrice = LF_PriceCurve.ToCash(oldFine);
 		int newPrice = LF_PriceCurve.ToCash(newFine);
-		LF_Debug.Info(FEATURE, string.Format("%1 sold x%2: price %3 -> %4 (hundredths %5 -> %6)", good, units, oldPrice, newPrice, oldFine, newFine));
+		LF_Debug.Info(FEATURE, string.Format("%1 sold x%2 (%3 lots): price %4 -> %5 (hundredths %6 -> %7)", good, units, lots, oldPrice, newPrice, oldFine, newFine));
 		return newPrice;
 	}
 
@@ -121,6 +161,7 @@ class LF_MarketBook
 	//! A sale snapshots it before moving the price so a rollback can put it back exactly.
 	static LF_MarketPrice Snapshot(ResourceName good)
 	{
+		LzPrices();
 		LF_MarketPrice p = s_mPrices.Get(good);
 		if (!p)
 			return null;
@@ -134,10 +175,12 @@ class LF_MarketBook
 	{
 		if (!snapshot)
 		{
+			LzPrices();
 			s_mPrices.Remove(good);
 			return;
 		}
 
+		LzPrices();
 		s_mPrices.Set(good, LF_MarketPrice.Make(snapshot.m_iFine, snapshot.m_iLastSaleUnix));
 	}
 
@@ -146,6 +189,7 @@ class LF_MarketBook
 	//! the stamp only moves on a sale, so a quote never changes what the next quote says.
 	protected static int RecoveredPrice(LF_MarketGoodDef def, int nowUnix)
 	{
+		LzPrices();
 		LF_MarketPrice p = s_mPrices.Get(def.m_sGood);
 		if (!p)
 			return def.NextPrice(def.BaseFine());
@@ -166,6 +210,7 @@ class LF_MarketBook
 	//! a clock moved back, or a gap past the recovery cap stamps `nowUnix` (IsClamped).
 	protected static int StampAfterSale(ResourceName good, int nowUnix)
 	{
+		LzPrices();
 		LF_MarketPrice p = s_mPrices.Get(good);
 		if (!p)
 			return nowUnix;
@@ -194,7 +239,7 @@ class LF_MarketBook
 	//! The live book, good to state (#2846: LF_MarketSavePayload writes and replaces it). Never cache it.
 	static map<ResourceName, ref LF_MarketPrice> Entries()
 	{
-		return s_mPrices;
+		return LzPrices();
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -16,12 +16,19 @@
 // red-proof: 2026-11-14, with fingerprint() no longer hashing each matched file path and stat signature
 // (only the match count), the run printed `FAIL editing a matched file did not re-run the check`,
 // `FAIL renaming a matched file ...`, `FAIL editing the check itself ...` and exited 1; restored, it passes.
-import { execFileSync } from "node:child_process";
+import { execGit } from "../lib/git-retry.mjs";
 import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { baseChanges, ciGreenFile, globToRegExp, incrementalOff, loadState, parseInputs, plan, publishShared, saveState, sharedFile, snapshotFiles, toolHash, touches, ttlOf } from "../lib/validate-incremental.mjs";
 import { scratchDir } from "../lib/scratch.mjs";
+import { useHermeticGit } from "../lib/selftest-git.mjs";
+
+// #4291: git in the scratch repo must not read the machine's git config (fsmonitor, gc) or wait on a prompt, and no
+// call may wait forever: snapshotFiles/baseChanges run bounded git (tools/lib/bounded-git.mjs), and this file's own
+// calls carry GIT_BUDGET_MS (a hang fails with ETIMEDOUT in the message instead of holding the caller's lock).
+useHermeticGit();
+const GIT_BUDGET_MS = 60000;
 
 const failures = [];
 const check = (ok, msg) => {
@@ -74,7 +81,7 @@ for (const f of readdirSync(realDir)) {
 // Fingerprints on a scratch repo.
 const root = scratchDir("lf-validate-inc-");
 try {
-  const sh = (...a) => execFileSync("git", a, { cwd: root, stdio: "ignore" });
+  const sh = (...a) => execGit(a, { cwd: root, stdio: "ignore", timeout: GIT_BUDGET_MS });
   sh("init", "-q");
   const put = (rel, text = "x") => {
     mkdirSync(dirname(join(root, rel)), { recursive: true });

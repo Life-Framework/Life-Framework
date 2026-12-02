@@ -1,0 +1,23 @@
+{
+  "hour": 15,
+  "note": "the crew holds the still barn, lease paid for today, leaf pressed in its back room, a pickup in the garage, underworld tier 2",
+  "cash": 600,
+  "bank": 12000,
+  "policeRank": 0,
+  "medicRank": 0,
+  "levels": {
+    "MINER": 10,
+    "SMELTING": 4,
+    "DELIVERY": 10,
+    "FARMER": 5
+  },
+  "standing": {
+    "UNDERWORLD": 450
+  },
+  "licences": "DRIVING_LICENCE,MINER_COAL,MINER_IRON",
+  "quests": "arrival_register,arrival_garage,arrival_apples,arrival_juice,arrival_done",
+  "gang": "Everon Crew",
+  "fund": 2400,
+  "hideout": "still_barn",
+  "vehicle": "UAZ452"
+}

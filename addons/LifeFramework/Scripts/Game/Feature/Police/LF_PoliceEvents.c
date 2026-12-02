@@ -130,3 +130,92 @@ class LF_OnFineIssued : LF_Event
 		return e;
 	}
 }
+
+//! The prison break event changed phase (#5308): prep, escape, extraction, outcome, and NONE when it
+//! finished. One per change, after the change (LF_PrisonBreakEvent).
+class LF_OnPrisonBreakPhase : LF_Event
+{
+	//! LF_EPrisonBreakPhase values.
+	int m_iOldPhase;
+	int m_iPhase;
+	//! Unix second the new phase ends, 0 for NONE.
+	int m_iEndsAt;
+	string m_sStarterUid;
+	//! Why it finished ("over", ...), empty on any other change.
+	string m_sReason;
+
+	static LF_OnPrisonBreakPhase Create(int oldPhase, int phase, int endsAt, string starterUid, string reason)
+	{
+		LF_OnPrisonBreakPhase e = new LF_OnPrisonBreakPhase();
+		e.m_iOldPhase = oldPhase;
+		e.m_iPhase = phase;
+		e.m_iEndsAt = endsAt;
+		e.m_sStarterUid = starterUid;
+		e.m_sReason = reason;
+		return e;
+	}
+}
+
+//! The prison break picked its extraction point (#5317, BB-6): the map marks it for the crew and the
+//! escapees. Server bus event, once per break at the start of the escape phase.
+class LF_OnPrisonBreakExtractPicked : LF_Event
+{
+	string m_sPointId;
+	vector m_vPosition;
+	//! Unix second the driver is at the point.
+	int m_iDriverAt;
+
+	static LF_OnPrisonBreakExtractPicked Create(string pointId, vector position, int driverAt)
+	{
+		LF_OnPrisonBreakExtractPicked e = new LF_OnPrisonBreakExtractPicked();
+		e.m_sPointId = pointId;
+		e.m_vPosition = position;
+		e.m_iDriverAt = driverAt;
+		return e;
+	}
+}
+
+//! A prison break was settled (#5245, the Courier's break column): how many walked out and how many
+//! were taken back inside. Counts only, never who. Published once per break by LF_PrisonBreakOutcome.Settle.
+class LF_OnPrisonBreakSettled : LF_Event
+{
+	//! Escapees who got away, including any still out when the break ended.
+	int m_iAway;
+	//! Escapees taken back inside.
+	int m_iBack;
+
+	static LF_OnPrisonBreakSettled Create(int away, int back)
+	{
+		LF_OnPrisonBreakSettled e = new LF_OnPrisonBreakSettled();
+		e.m_iAway = away;
+		e.m_iBack = back;
+		return e;
+	}
+}
+
+//! A vehicle stop search found contraband (#5245): units found and the class listing the officer's toast
+//! reads ("2 tobacco, 1 alcohol"). No car, driver or place: the Courier prints the goods only.
+class LF_OnContrabandFound : LF_Event
+{
+	int m_iUnits;
+	string m_sListing;
+
+	static LF_OnContrabandFound Create(int units, string listing)
+	{
+		LF_OnContrabandFound e = new LF_OnContrabandFound();
+		e.m_iUnits = units;
+		e.m_sListing = listing;
+		return e;
+	}
+}
+
+//! A prisoner was transferred to the Correctional Center (LF_Custody.StartTransfer, the van run or a load
+//! that completes one). The Courier's prison column counts these (#5741): no prisoner, no officer, no
+//! sentence, because the page prints a head count and nothing else.
+class LF_OnPrisonTransferred : LF_Event
+{
+	static LF_OnPrisonTransferred Create()
+	{
+		return new LF_OnPrisonTransferred();
+	}
+}

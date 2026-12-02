@@ -1,0 +1,50 @@
+GenericEntity Fit_leaf_clearing_2_plot_Place {
+ components {
+  LF_PlaceComponent "{DB1C37CA79550CC8}" {
+   m_sKind "LeafClearing"
+   m_sId "leaf-clearing-2.plot"
+  }
+ }
+ coords 6540 76.9 4989
+}
+GenericEntity Fit_leaf_clearing_2_plot_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{939204F3EF3E7F4D}" {
+   m_vBoxHalfM 10 0 9
+   m_fBoxHeightM 12
+   m_fBoxBelowM 4
+   m_fRepeatS 5
+   m_aPrefabs {
+    "{053196EF2505964A}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_0.et"
+    "{0A56ED2CC73ABB23}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_sambucus_nigra_2.et"
+    "{1F1980176A5052DC}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_rosa_canina_0s.et"
+    "{425761285F36BF16}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1s.et"
+    "{6602D9CC7BFE340D}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_sambucus_nigra_1.et"
+    "{6813E89F9EF2BDAC}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_rosa_canina_1s.et"
+    "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et"
+    "{B48B7DD4E1C5FE40}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0.et"
+    "{CF0A210B7AC7B329}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_2.et"
+    "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et"
+    "{F1DB9A8115310093}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1f.et"
+    "{FA0813CCD98B815B}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_malus_domestica_2s.et"
+   }
+  }
+ }
+ coords 6540 76.9 4989
+}
+GenericEntity Fit_leaf_clearing_2_plot_leaf_water_barrel : "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et" {
+ coords 6545.2 77.525 4986.6
+ angleY 20
+}
+GenericEntity Fit_leaf_clearing_2_plot_leaf_water_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 6544.3 77.619 4986.1
+ angleY 110
+}
+GenericEntity Fit_leaf_clearing_2_plot_leaf_drying_rack : "{58C1E9A07D3B4F26}Prefabs/Chains/LF_DryingRack.et" {
+ coords 6534.8 79.066 4992.2
+ angleY 90
+}
+LF_NpcBaseEntity Fit_leaf_clearing_2_plot_leaf_watcher_farmer : "{3C91D5E0B47A8F26}Prefabs/Characters/Residents/LF_Watcher_Farmer.et" {
+ coords 6530 80.031 5003
+ angleY 90
+}

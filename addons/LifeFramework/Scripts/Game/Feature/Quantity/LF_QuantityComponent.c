@@ -31,6 +31,7 @@ class LF_QuantityComponent : ScriptComponent
 	//! World time (ms) each intent was set. An intent whose move never produced an OnItemAdded
 	//! (the transfer failed) goes stale after INTENT_TTL_MS instead of steering a later, unrelated add.
 	protected static ref map<IEntity, float> s_mQuantityTransferIntentTimes;
+	// lf-fixed: staleness window of a transfer intent flag, a mechanic, not a balance value
 	static const float INTENT_TTL_MS = 5000;
 
 	[RplProp(onRplName: "OnQuantityChanged")]
@@ -132,9 +133,117 @@ class LF_QuantityComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	protected void OnQuantityChanged()
 	{
+		ApplyStackWeight();
 		UpdateStackModel();
 		RefreshInventory(GetOwner());
 		if (m_pOnQuantityChanged) m_pOnQuantityChanged.Invoke(this);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! #5401: a stack weighs what it holds. Before this, 60 merged sacks weighed one sack, so every weight cap (a
+	//! pack's 205, a pocket's 10) let a stack through without limit and the carry ladder held nothing.
+	//! The extra units go on the item's additional weight, so the engine's own checks (storage caps, the parent
+	//! limit, the inventory screen, encumbrance) see the whole stack. Volume stays one unit's: money is a
+	//! weightless stack of thousands, and a per-note volume would push it out of every pocket.
+	//! Runs on the authority and on proxies (the replicated quantity calls OnQuantityChanged).
+	//! Heaviest stack a slot with no weight cap of its own (the hand slot) may hold: about one shoulder sack (lead
+	//! decision 2026-11-29: hands 1 + pockets 1 + pack keeps the on-foot ladder below the vehicle loops).
+	static const float UNCAPPED_SLOT_WEIGHT = 10;
+
+	//------------------------------------------------------------------------------------------------
+	static float StackWeight(float unitWeight, int quantity)
+	{
+		if (unitWeight <= 0 || quantity <= 1)
+			return 0;
+
+		return unitWeight * (quantity - 1);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The weight of one unit of this item (the prefab's own, without the stack's extra).
+	float UnitWeight()
+	{
+		InventoryItemComponent item = LF_Component<InventoryItemComponent>.Find(GetOwner());
+		if (!item)
+			return 0;
+
+		return item.GetTotalWeight() - item.GetAdditionalWeight();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void ApplyStackWeight()
+	{
+		InventoryItemComponent item = LF_Component<InventoryItemComponent>.Find(GetOwner());
+		if (!item)
+			return;
+
+		item.SetAdditionalWeight(StackWeight(UnitWeight(), m_iQuantity));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Loads only (LF_QuantityComponentSerializer): the stack weighs one unit until ReapplyStackWeight, so a stack
+	//! saved heavier than its storage's cap is not refused while the engine puts it back.
+	void HoldStackWeight()
+	{
+		InventoryItemComponent item = LF_Component<InventoryItemComponent>.Find(GetOwner());
+		if (item)
+			item.SetAdditionalWeight(0);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void ReapplyStackWeight()
+	{
+		ApplyStackWeight();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! How many units of `source` the stack `destination` may take without its storage passing the weight cap.
+	//! A merge inside one storage moves no weight (the source already counts there), so it is unlimited (-1),
+	//! as is a destination outside a weight-capped storage.
+	static int RoomByWeight(notnull LF_QuantityComponent destination, notnull LF_QuantityComponent source)
+	{
+		InventoryItemComponent sourceItem = LF_Component<InventoryItemComponent>.Find(source.GetOwner());
+		BaseInventoryStorageComponent sourceStorage;
+		if (sourceItem && sourceItem.GetParentSlot())
+			sourceStorage = sourceItem.GetParentSlot().GetStorage();
+
+		return RoomFor(destination, source.UnitWeight(), source.GetQuantity(), sourceStorage);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! How many of `wanted` units (each `unit` heavy) the stack `destination` may grow by before its storage passes
+	//! the weight cap; -1 for no limit (a weightless unit, a stack on the ground or outside a weight-capped storage,
+	//! or units that already sit in that storage, `fromStorage`). Used for merges and for scripted grants
+	//! (LF_InventoryUtils.AddAmount), so a pick-up, a drag and a shop hand-out all stop at the same cap.
+	static int RoomFor(notnull LF_QuantityComponent destination, float unit, int wanted, BaseInventoryStorageComponent fromStorage = null)
+	{
+		if (unit <= 0 || wanted <= 0)
+			return -1;
+
+		InventoryItemComponent destinationItem = LF_Component<InventoryItemComponent>.Find(destination.GetOwner());
+		if (!destinationItem || !destinationItem.GetParentSlot())
+			return -1;
+
+		SCR_UniversalInventoryStorageComponent storage = SCR_UniversalInventoryStorageComponent.Cast(destinationItem.GetParentSlot().GetStorage());
+		if (!storage || storage == fromStorage)
+			return -1;
+
+		// The hand slot and other engine slots declare no cap (max 0, no attributes; IsAdditionalWeightOk refuses
+		// every unit there). A stack held there may weigh up to UNCAPPED_SLOT_WEIGHT: what one pair of hands carries.
+		if (storage.GetMaxLoad() <= 0 || !storage.GetAttributes())
+		{
+			int handRoom;
+			while (handRoom < wanted && destinationItem.GetTotalWeight() + unit * (handRoom + 1) <= UNCAPPED_SLOT_WEIGHT)
+				handRoom++;
+
+			return handRoom;
+		}
+
+		int room;
+		while (room < wanted && storage.IsAdditionalWeightOk(unit * (room + 1)))
+			room++;
+
+		return room;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -385,6 +494,9 @@ class LF_QuantityComponent : ScriptComponent
 		InventoryStorageManagerComponent storageManager = LF_InventoryUtils.GetResponsibleStorageManager(owner);
 		// The server's own insert of the fresh stack, after the split request passed its access
 		// checks: a restricted storage (hideout stash) takes this carrier-less item (#2584).
+		// Take the split off the source first: a stack weighs its quantity (#5401), so in a full storage the new stack
+		// only fits once the source is lighter by the same amount. splitSize < m_iQuantity, so the source survives.
+		AddQuantity(-splitSize);
 		bool inserted;
 		if (storageManager)
 		{
@@ -395,14 +507,13 @@ class LF_QuantityComponent : ScriptComponent
 
 		if (!inserted)
 		{
-			// Storage could not take the split item: the source was never touched, drop the spawned entity
+			// Storage could not take the split item: give the source its units back and drop the spawned entity
+			AddQuantity(splitSize);
 			LF_Debug.Warn("Quantity", string.Format("split refused: storage did not take a %1 stack", splitSize));
 			RemoveTransferIntent(destinationEntity);
 			SCR_EntityHelper.DeleteEntityAndChildren(destinationEntity);
 			return;
 		}
-
-		AddQuantity(-splitSize);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -480,6 +591,11 @@ class LF_QuantityComponent : ScriptComponent
 			if (LF_Stores.HoldsApart(item))
 				keepSeperate = true;
 
+			// The hands hold one item: a bundle taken into them swaps with the one held (the owner's hand storage
+			// drops the old one). Merging first would top up the held bundle and then drop it, the bigger one (#4875).
+			if (LF_HandInventoryStorageComponent.Cast(storageOwner))
+				keepSeperate = true;
+
 			if (!keepSeperate)
 			{
 				BaseInventoryStorageComponent storageRestriction;
@@ -506,8 +622,13 @@ class LF_QuantityComponent : ScriptComponent
 
 		foreach (LF_QuantityComponent quantityDestination : SortByQuantity(quantityComponents))
 		{
+			// A stack in another storage takes only what that storage's weight cap allows (#5401).
+			int room = RoomByWeight(quantityDestination, quantitySource);
+			if (room == 0)
+				continue;
+
 			// In case 0 quantity remains on the source it was deleted so the caller scope needs to skip the super call
-			quantityDestination.Combine(quantitySource);
+			quantityDestination.Combine(quantitySource, room);
 			if (!quantitySource || quantitySource.GetQuantity() == 0) return true;
 		}
 

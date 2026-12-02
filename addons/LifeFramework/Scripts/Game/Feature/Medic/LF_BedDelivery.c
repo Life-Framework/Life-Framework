@@ -20,7 +20,9 @@ enum LF_EDeliveryRefusal
 class LF_BedDelivery
 {
 	static const string FEATURE = "Medic";
+	// lf-fixed: UI sequencing delay (let the engine settle before the next step), not a balance value
 	static const int STEP_OFF_MS = 3000;
+	// lf-fixed: UI sequencing delay (let the engine settle before the next step), not a balance value
 	static const int DISMOUNT_WAIT_MS = 2500;
 
 	protected static int s_iDeliveredCount;
@@ -73,8 +75,28 @@ class LF_BedDelivery
 		if (!data)
 			return false;
 
+		return IsStretcherContainer(data.GetPrefab());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A prefab resource, or one it inherits, is in the config's stretcher list (#4566: what the pack's
+	//! fleet ambulances must satisfy without spawning one).
+	static bool IsStretcherPrefab(ResourceName prefabName)
+	{
+		if (prefabName.IsEmpty())
+			return false;
+
+		Resource resource = Resource.Load(prefabName);
+		if (!resource || !resource.IsValid())
+			return false;
+
+		return IsStretcherContainer(resource.GetResource().ToBaseContainer());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool IsStretcherContainer(BaseContainer prefab)
+	{
 		array<ResourceName> stretchers = LF_MedicConfig.Get().m_aStretcherVehicles;
-		BaseContainer prefab = data.GetPrefab();
 		while (prefab)
 		{
 			string name = prefab.GetResourceName();
@@ -176,20 +198,23 @@ class LF_BedDelivery
 		bedComponent.GetWakeTransform(transform);
 		bool seated = IsLoaded(patient) || LF_Carry.IsSeatedIn(patient);
 		LF_Jail.MoveBody(patient, transform[3]);
+		// The floor spot to step down to; none (a bed boxed in by walls) leaves the patient on the mattress.
+		vector standPosition;
+		bool hasStand = bedComponent.FindStandSpot(patient, standPosition);
 		// A seated body is dismounted by its owning client a moment later; the wake waits for it so
 		// the patient never comes to in the seat.
 		if (seated && GetGame().GetCallqueue())
 		{
-			GetGame().GetCallqueue().CallLater(Complete, DISMOUNT_WAIT_MS, false, medic, patient, bedComponent.GetOwner(), transform[3], bedComponent.GetStandPosition());
+			GetGame().GetCallqueue().CallLater(Complete, DISMOUNT_WAIT_MS, false, medic, patient, bedComponent.GetOwner(), transform[3], standPosition, hasStand);
 			return LF_EDeliveryRefusal.NONE;
 		}
 
-		return Complete(medic, patient, bedComponent.GetOwner(), transform[3], bedComponent.GetStandPosition());
+		return Complete(medic, patient, bedComponent.GetOwner(), transform[3], standPosition, hasStand);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! The wake itself: the revive path, the reduced bill, the events, the step off the mattress.
-	protected static LF_EDeliveryRefusal Complete(IEntity medic, IEntity patient, IEntity bed, vector position, vector standPosition)
+	protected static LF_EDeliveryRefusal Complete(IEntity medic, IEntity patient, IEntity bed, vector position, vector standPosition, bool hasStand)
 	{
 		if (!medic || !patient)
 			return LF_EDeliveryRefusal.NO_PATIENT;
@@ -204,6 +229,8 @@ class LF_BedDelivery
 
 		s_iDeliveredCount++;
 		LF_Debug.Info(FEATURE, string.Format("player %1 put in a hospital bed by medic %2", patientUid, medicUid));
+		// A casualty from the generator: its call and map mark close with the delivery (#4849).
+		LF_CasualtyTreat.CloseDelivered(patient);
 		LF_EventBus.Publish(LF_OnPlayerRevived.Create(patientUid, medicUid, position));
 		int billNumber;
 		LF_TreatmentBillRecord bill = LF_TreatmentBills.IssueForRevive(medic, patient);
@@ -213,7 +240,7 @@ class LF_BedDelivery
 		LF_EventBus.Publish(LF_OnPatientDelivered.Create(patientUid, medicUid, billNumber, position));
 		LF_Utils.NotifyEntity(medic, "#LF-Bed_Done", "", 4.0);
 		LF_Utils.NotifyEntity(patient, "#LF-Revive_Revived", "", 6.0);
-		if (GetGame().GetCallqueue())
+		if (hasStand && GetGame().GetCallqueue())
 			GetGame().GetCallqueue().CallLater(StepOff, STEP_OFF_MS, false, patient, standPosition);
 
 		return LF_EDeliveryRefusal.NONE;

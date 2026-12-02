@@ -13,7 +13,9 @@ enum LF_EChainStation
 	MISSING_INPUTS,
 	TOO_FAST,
 	FAILED,
-	SYSTEM_OFF	//!< The Chains system is off on this server (#1075).
+	SYSTEM_OFF,	//!< The Chains system is off on this server (#1075).
+	NOT_HOLDER,	//!< A hideout perk station (the press, #5302) refuses anyone outside the holding organization.
+	VEHICLE_LOCKED	//!< Only a locked vehicle at an aging station could top the batch up (#5726 follow-up).
 }
 
 //------------------------------------------------------------------------------------------------
@@ -59,6 +61,9 @@ class LF_ChainStationComponent : ScriptComponent
 {
 	//! The system a server switches the stations off with (#1075). A saved batch stays in its station.
 	static const string SYSTEM = "Chains";
+
+	//! Prefix of a key taken from the entity name (#5529), so it never meets a key a layer row sets.
+	static const string NAME_KEY_PREFIX = "name:";
 
 	[Attribute("", UIWidgets.EditBox, "Stable key, unique in the world. The saved batch is matched by it")]
 	protected string m_sStationKey;
@@ -124,6 +129,49 @@ class LF_ChainStationComponent : ScriptComponent
 	protected ref LF_StationProgress m_Progress = new LF_StationProgress();
 	protected ref map<string, float> m_mLastTick = new map<string, float>();
 
+	//! A timed step's clock (#5519): the server unix time its seconds count from. The progress holds the
+	//! seconds passed, so the "chainstations" save keeps the time left; downtime does not count, except for
+	//! an aging step (#5715), whose save time rides the "chain_aging" section and moves the clock back.
+	protected int m_iCureFromUnix;
+	protected string m_sCureUid;
+	protected bool m_bCureTicking;
+	//! Seconds a batch restored from a save held at that save; -1 when the clock was not started by a load.
+	protected int m_iRestoredWork = -1;
+	//! How often a curing station reads the clock: the ready flip and the percent the time-left text reads.
+	protected static const int CURE_TICK_MS = 10000;	// lf-fixed: a poll rate, not a tunable; the cure itself is config (m_iCureSeconds)
+
+	//! Dev harness only (`chainclock skip`): seconds added to the server clock, so a proof need not wait.
+	protected static int s_iClockSkewSeconds;
+
+	//------------------------------------------------------------------------------------------------
+	//! The clock a timed step reads: server unix seconds, plus the harness skip.
+	static int NowUnix()
+	{
+		return System.GetUnixTime() + s_iClockSkewSeconds;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Dev harness seam: moves every timed station's clock on and settles them at once. \return How many finished.
+	static int SkipClock(int seconds)
+	{
+		s_iClockSkewSeconds += LF_Utils.MaxInt(seconds, 0);
+		int finished = 0;
+		foreach (string key, LF_ChainStationComponent station : Live())
+		{
+			if (station && station.ServerSettleCure(NowUnix()))
+				finished++;
+		}
+
+		return finished;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Test seam: puts the clock back to the real server time after a SkipClock.
+	static void ResetClockSkew()
+	{
+		s_iClockSkewSeconds = 0;
+	}
+
 	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
 	{
@@ -132,7 +180,28 @@ class LF_ChainStationComponent : ScriptComponent
 		if (!Replication.IsServer())
 			return;
 
+		// The Workbench edit world is not a game: a name key there would collide with the play-mode copy.
+		if (GetGame() && GetGame().InPlayMode())
+			AdoptEntityName(owner);
 		LF_ChainStations.Register(this);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A station placed with no m_sStationKey is saved under "name:" + its entity name (#5529): a layer entity's
+	//! name is unique in its world and stays the same across restarts, as the placed storages already
+	//! use it (LF_PersistentStorageComponent). A station spawned in script has no name and stays unkeyed.
+	//! \return true when the key came from the name.
+	bool AdoptEntityName(IEntity owner)
+	{
+		if (!m_sStationKey.IsEmpty() || !owner)
+			return false;
+
+		string name = owner.GetName();
+		if (name.IsEmpty())
+			return false;
+
+		m_sStationKey = NAME_KEY_PREFIX + name;
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -159,6 +228,9 @@ class LF_ChainStationComponent : ScriptComponent
 		if (m_bRuinPending && GetGame() && GetGame().GetCallqueue())
 			GetGame().GetCallqueue().Remove(ServerBlow);
 
+		if (m_bCureTicking && GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(CureTick);
+
 		if (s_mLive && s_mLive.Get(m_sStationKey) == this)
 			s_mLive.Remove(m_sStationKey);
 
@@ -178,6 +250,7 @@ class LF_ChainStationComponent : ScriptComponent
 	static void ResetLive()
 	{
 		s_mLive = null;
+		s_iClockSkewSeconds = 0;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -438,6 +511,7 @@ class LF_ChainStationComponent : ScriptComponent
 
 		m_Progress.Clear();
 		Sync();
+		StopCure();
 		LF_ChainMistakes.Reset(m_Strikes);
 		SetCue(0);
 
@@ -613,8 +687,8 @@ class LF_ChainStationComponent : ScriptComponent
 			return LF_EChainStation.TOO_FAR;
 
 		LF_HideoutMachineComponent hideout = LF_Component<LF_HideoutMachineComponent>.Find(GetOwner());
-		if (hideout && !LF_Hideout.CanProcessUser(user, hideout.GetHideoutId()))
-			return LF_EChainStation.NO_ACCESS;
+		if (hideout && !LF_HideoutPerkStation.Allows(user, hideout))
+			return LF_HideoutPerkStation.RefusalFor(hideout);
 
 		LF_EChainGate gate = LF_ChainGate.ForPlayer(user, chain, step);
 		if (gate == LF_EChainGate.LICENSE)
@@ -653,18 +727,156 @@ class LF_ChainStationComponent : ScriptComponent
 		if (access != LF_EChainStation.OK)
 			return access;
 
-		InventoryStorageManagerComponent inventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
-		if (!inventory || !LF_ProcessAction.TryConsumeInputs(inventory, step.m_aInputs))
-			return LF_EChainStation.MISSING_INPUTS;
+		// An aging batch (#5726 follow-up) is more than one player carries: crates count, and a vehicle backed up to the
+		// station tops it up (LF_ChainLoad). Every other step loads from the worker's own inventory only.
+		string source = "inventory";
+		if (step.IsAging())
+		{
+			int fromVehicle;
+			LF_EChainStation taken = LF_ChainLoad.ServerTake(GetOwner(), user, step.m_aInputs, true, source, fromVehicle);
+			if (taken != LF_EChainStation.OK)
+				return taken;
 
-		m_Progress.Load(step.m_iWork);
+			// The vehicle is found by where it stands, not whose it is: the worker hears it was used.
+			if (fromVehicle > 0)
+				LF_Utils.NotifyEntity(user, LF_Terms.Text("#LF-Chain_LoadedFromVehicle", fromVehicle.ToString()), "#LF-Chain_Title", 4.0);
+		}
+		else
+		{
+			InventoryStorageManagerComponent inventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
+			if (!inventory || !LF_ProcessAction.TryConsumeInputs(inventory, step.m_aInputs))
+				return LF_EChainStation.MISSING_INPUTS;
+		}
+
+		m_Progress.Load(step.Needed());
 		Sync();
 		ClearMistakes();
 
 		string uid = LF_Utils.GetPlayerUID(user);
-		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 loaded by %2: %3/%4 needs %5 work", m_sStationKey, uid, m_sChainId, m_sStepId, step.m_iWork));
+		if (step.IsTimed())
+		{
+			StartCure(NowUnix(), uid);
+			LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 loaded by %2 from the %6: %3/%4 cures for %5 s", m_sStationKey, uid, m_sChainId, m_sStepId, step.m_iCureSeconds, source));
+		}
+		else
+		{
+			LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 loaded by %2: %3/%4 needs %5 work", m_sStationKey, uid, m_sChainId, m_sStepId, step.m_iWork));
+		}
+
 		Publish("load", uid, chain, nowSeconds);
 		return LF_EChainStation.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the clock of a timed batch runs from `fromUnix`; a tick reads it until the batch is ready.
+	protected void StartCure(int fromUnix, string uid)
+	{
+		m_iRestoredWork = -1;
+		m_iCureFromUnix = fromUnix;
+		m_sCureUid = uid;
+		if (m_bCureTicking || !GetGame() || !GetGame().GetCallqueue())
+			return;
+
+		m_bCureTicking = true;
+		GetGame().GetCallqueue().CallLater(CureTick, CURE_TICK_MS, true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the timed batch's clock stops (collected, emptied, blown or replaced by a load).
+	protected void StopCure()
+	{
+		m_iRestoredWork = -1;
+		m_iCureFromUnix = 0;
+		m_sCureUid = "";
+		if (!m_bCureTicking)
+			return;
+
+		m_bCureTicking = false;
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(CureTick);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void CureTick()
+	{
+		ServerSettleCure(NowUnix());
+		if (!IsCuring())
+			StopCure();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the unix second a timed batch's clock counts from; 0 when none cures.
+	int GetCureFromUnix()
+	{
+		return m_iCureFromUnix;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: true while a timed batch is loaded and its time has not passed.
+	bool IsCuring()
+	{
+		return m_iCureFromUnix > 0 && m_Progress.IsLoaded() && !m_Progress.IsDone();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: seconds a curing batch still needs; 0 when none cures. Same clock as the tick.
+	int CureSecondsLeft(int nowUnix)
+	{
+		if (!IsCuring())
+			return 0;
+
+		int passed = LF_Utils.MaxInt(m_Progress.GetWork(), nowUnix - m_iCureFromUnix);
+		return LF_Utils.MaxInt(m_Progress.GetNeeded() - passed, 0);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: reads a timed batch's clock at `nowUnix` (the tick, a collect, a save and tests call it).
+	//! The batch is ready once its seconds have passed; the bus hears "ready" once. \return True when
+	//! this call made it ready.
+	bool ServerSettleCure(int nowUnix)
+	{
+		if (!IsCuring())
+			return false;
+
+		bool finished = m_Progress.SetElapsed(nowUnix - m_iCureFromUnix);
+		Sync();
+		if (!finished)
+			return false;
+
+		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 ready", m_sStationKey));
+		LF_ChainDef chain = LF_ChainCatalog.FindChain(m_sChainId);
+		if (chain && GetGame() && GetGame().GetWorld())
+			Publish("ready", m_sCureUid, chain, GetGame().GetWorld().GetWorldTime() / 1000);
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: true while an aging batch (#5715) cures; its save time goes in the "chain_aging" section.
+	bool IsAging()
+	{
+		if (!IsCuring())
+			return false;
+
+		LF_ChainStepDef step = LF_ChainCatalog.FindStep(m_sChainId, m_sStepId);
+		return step && step.IsAging();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server, persistence seam (#5715): the batch restored by the last load was saved at `savedUnix`; an
+	//! aging step counts the downtime since, so its clock moves back by it and the batch settles now (ready
+	//! if the time passed while the server was down). Idempotent: the clock is set, not shifted. A station
+	//! not restored by a load, or whose step does not age, is left alone. \return True when it applied.
+	bool ServerApplyAging(int savedUnix)
+	{
+		if (savedUnix <= 0 || m_iRestoredWork < 0 || !IsAging())
+			return false;
+
+		int now = NowUnix();
+		m_iCureFromUnix = LF_StationProgress.AgedFromUnix(savedUnix, m_iRestoredWork, now);
+		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 aged %2 s while the server was down", m_sStationKey, LF_Utils.MaxInt(now - savedUnix, 0)));
+		ServerSettleCure(now);
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -679,7 +891,8 @@ class LF_ChainStationComponent : ScriptComponent
 		if (!Resolve(chain, step))
 			return LF_EChainStation.NO_CHAIN;
 
-		if (!m_Progress.IsLoaded() || m_Progress.IsDone() || m_bRuinPending)
+		// A timed batch (#5519) cures on its own: no hands-on work counts toward it.
+		if (!m_Progress.IsLoaded() || m_Progress.IsDone() || m_bRuinPending || step.IsTimed())
 			return LF_EChainStation.WRONG_STATE;
 
 		LF_EChainStation access = CheckWorker(user, chain, step);
@@ -741,15 +954,57 @@ class LF_ChainStationComponent : ScriptComponent
 		if (!Resolve(chain, step))
 			return LF_EChainStation.NO_CHAIN;
 
+		// A batch whose time passed between two ticks is ready now, not at the next tick.
+		ServerSettleCure(NowUnix());
 		if (!m_Progress.IsDone())
 			return LF_EChainStation.WRONG_STATE;
 
 		if (!user || vector.Distance(user.GetOrigin(), GetOwner().GetOrigin()) > m_fReach)
 			return LF_EChainStation.TOO_FAR;
 
+		// An aging batch is a vehicle load (#5726 follow-up): the backed-up vehicle, then the worker, then bundles at the
+		// station, instead of 200 planks spilling loose at the worker's feet.
+		bool intoVehicle;
+		if (step.IsAging())
+		{
+			if (!LF_ChainLoad.ServerDeliver(GetOwner(), user, step.m_aOutputs, intoVehicle))
+			{
+				LF_Debug.Error(LF_ChainSites.FEATURE, string.Format("station %1 collect failed: the batch of %2/%3 did not deliver, it stays", m_sStationKey, m_sChainId, m_sStepId));
+				return LF_EChainStation.FAILED;
+			}
+
+			if (intoVehicle)
+				LF_Utils.NotifyEntity(user, "#LF-Chain_CollectedToVehicle", "#LF-Chain_Title", 4.0);
+		}
+		else if (!CollectIntoInventory(user))
+		{
+			return LF_EChainStation.FAILED;
+		}
+
+		m_Progress.Clear();
+		Sync();
+		ClearMistakes();
+		StopCure();
+
+		string uid = LF_Utils.GetPlayerUID(user);
+		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 collected by %2 (into a vehicle: %3)", m_sStationKey, uid, intoVehicle));
+		Publish("collect", uid, chain, nowSeconds);
+		return LF_EChainStation.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the step's outputs into the worker's inventory, what does not fit dropped at their feet. \return False
+	//! (logged) when an output came up short; the batch then stays.
+	protected bool CollectIntoInventory(IEntity user)
+	{
+		LF_ChainDef chain;
+		LF_ChainStepDef step;
+		if (!Resolve(chain, step))
+			return false;
+
 		InventoryStorageManagerComponent inventory = LF_Component<InventoryStorageManagerComponent>.Find(user);
 		if (!inventory)
-			return LF_EChainStation.FAILED;
+			return false;
 
 		foreach (LF_ProcessingOutput output : step.m_aOutputs)
 		{
@@ -757,18 +1012,11 @@ class LF_ChainStationComponent : ScriptComponent
 			if (added != output.m_iOutputAmount)
 			{
 				LF_Debug.Error(LF_ChainSites.FEATURE, string.Format("station %1 collect failed: %2 of %3 x%4 delivered, the batch stays", m_sStationKey, added, output.m_OutputPrefab, output.m_iOutputAmount));
-				return LF_EChainStation.FAILED;
+				return false;
 			}
 		}
 
-		m_Progress.Clear();
-		Sync();
-		ClearMistakes();
-
-		string uid = LF_Utils.GetPlayerUID(user);
-		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 collected by %2", m_sStationKey, uid));
-		Publish("collect", uid, chain, nowSeconds);
-		return LF_EChainStation.OK;
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -778,6 +1026,8 @@ class LF_ChainStationComponent : ScriptComponent
 		if (!m_Progress.IsLoaded() || m_sStationKey.IsEmpty())
 			return null;
 
+		// A timed batch saves the seconds passed until now, so a restart keeps the time left.
+		ServerSettleCure(NowUnix());
 		LF_ChainStationRow row = new LF_ChainStationRow();
 		row.m_sStationKey = m_sStationKey;
 		row.m_sChainId = m_sChainId;
@@ -794,6 +1044,10 @@ class LF_ChainStationComponent : ScriptComponent
 	{
 		// Strikes are session-only: a restored or emptied station starts with none.
 		ClearMistakes();
+		StopCure();
+		// A station that registers after the load picks up its aging save time here (#5715); taken on
+		// every import so a row the batch no longer uses never lingers into a later save or load.
+		int savedUnix = LF_ChainAgingSavePayload.TakePending(m_sStationKey);
 		if (!row)
 		{
 			m_Progress.Clear();
@@ -809,9 +1063,64 @@ class LF_ChainStationComponent : ScriptComponent
 			return;
 		}
 
-		m_Progress.Restore(true, row.m_iWork, row.m_iNeeded);
+		LF_ChainStepDef step = LF_ChainCatalog.FindStep(m_sChainId, m_sStepId);
+		if (step && step.IsTimed())
+		{
+			// A timed batch (#5519): work is the seconds that had passed. The clock goes on from there, so
+			// the time left is what it was at the save. A row saved under another need (the rack was 6
+			// Work presses before #5519) keeps its share of the batch.
+			int needed = step.m_iCureSeconds;
+			int passed = row.m_iWork;
+			if (row.m_iNeeded != needed)
+				passed = LF_StationProgress.Rescale(row.m_iWork, row.m_iNeeded, needed);
+
+			m_Progress.Restore(true, passed, needed);
+			if (!m_Progress.IsDone())
+			{
+				StartCure(NowUnix() - m_Progress.GetWork(), "");
+				m_iRestoredWork = m_Progress.GetWork();
+				if (savedUnix > 0)
+					ServerApplyAging(savedUnix);
+			}
+		}
+		else
+		{
+			m_Progress.Restore(true, row.m_iWork, row.m_iNeeded);
+		}
+
 		Sync();
 		LF_Debug.Info(LF_ChainSites.FEATURE, string.Format("station %1 restored at %2/%3", m_sStationKey, m_Progress.GetWork(), m_Progress.GetNeeded()));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client and server: the whole minutes a curing batch still needs, read from the replicated percent
+	//! and the step's cure (#5519); 0 for a hands-on step or a station not curing. Rounded up, at least 1.
+	int CureMinutesLeft()
+	{
+		LF_ChainStepDef step = LF_ChainCatalog.FindStep(m_sChainId, m_sStepId);
+		int percent = GetPercent();
+		if (!step || !step.IsTimed() || percent < 0 || percent >= LF_StationProgress.READY)
+			return 0;
+
+		// The server (a listen host's row too) knows the seconds; a client reads them from the percent.
+		// 100 * an 1800 s cure is far below 2^31.
+		int secondsLeft;
+		if (Replication.IsServer())
+			secondsLeft = CureSecondsLeft(NowUnix());
+		else
+			secondsLeft = (LF_StationProgress.READY - percent) * step.m_iCureSeconds / LF_StationProgress.READY;
+		return LF_Utils.MaxInt((secondsLeft + 59) / 60, 1);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client and server: whether this station's step cures on its own.
+	bool IsTimedStep()
+	{
+		LF_ChainStepDef step = LF_ChainCatalog.FindStep(m_sChainId, m_sStepId);
+		if (!step)
+			return false;
+
+		return step.IsTimed();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -836,10 +1145,12 @@ class LF_ChainStationComponent : ScriptComponent
 			case LF_EChainStation.LEVEL: return "#LF-Chain_NeedLevel";
 			case LF_EChainStation.EQUIPMENT: return "#LF-Chain_NeedEquipment";
 			case LF_EChainStation.NO_ACCESS: return "#EL-Hideout_NoUpgrade";
+			case LF_EChainStation.NOT_HOLDER: return "#LF-Hideout_PressHoldersOnly";
 			case LF_EChainStation.MISSING_INPUTS: return "#LF-Chain_MissingInputs";
 			case LF_EChainStation.TOO_FAR: return "#LF-Chain_TooFar";
 			case LF_EChainStation.FAILED: return "#LF-Chain_Failed";
 			case LF_EChainStation.SYSTEM_OFF: return "#LF-Systems_Off";
+			case LF_EChainStation.VEHICLE_LOCKED: return "#LF-Process_TruckLocked";
 		}
 
 		return "";
@@ -936,6 +1247,8 @@ class LF_ChainStations
 	//! emptied; a row with no live station waits for it. Idempotent: a second load converges.
 	static void ApplyAll(array<ref LF_ChainStationRow> records)
 	{
+		// The "chain_aging" section reads after this payload and sets its own rows (#5715); older ones go now.
+		LF_ChainAgingSavePayload.ResetStatics();
 		s_mPending = new map<string, ref LF_ChainStationRow>();
 		if (records)
 		{

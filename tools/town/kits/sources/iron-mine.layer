@@ -1,0 +1,275 @@
+// Source of the `iron-mine` kit (tools/town/kits/iron-mine.json): the iron mine on Coalman's Brow, the one mining loop a new
+// player can run (pickaxe from MINER level 1 at the miners' supply till, iron rocks, the furnace, iron bars sold at the hardware
+// store). `town fit` reads each row's prefab and component GUIDs from here. Coordinates are offsets from the centre of the
+// hostless plot the slot anchors on (frame: the plot, unturned, x east, z north; the portal is on the -x side because Coalman's Brow rises to the west). The ore rocks are the core IronOre.et (node
+// `iron`: pickaxe, 5 pieces, 5 minutes to grow back), the furnace is the pack LF_MineFurnace.et (`furnace-iron-mine`, 3 nuggets to 1 bar, no
+// level), the desk is the MINER workplace, the sign def `coalmans-brow-mine` is in the pack's
+// Configs/Signs/LF_Signs_Everon1989/LF_Signs_Mine.conf, the iron buyer at the yard table is the pack LF_IronBuyer_Everon1989.et (pays the
+// `hardware` iron row of the buyer demand table; the dock wholesale takes the rest). Portal, heaps, cart, picks and lamps are the
+// `mine-entrance` kit's props.
+GenericEntity Mine_Portal : "{02128ED43CA97BCF}Prefabs/Structures/Industrial/CoalMineShaft_01/CoalMineShaft_USSR_01_end_buried.et" {
+ coords -8 0 0
+ angleY 90
+}
+GenericEntity Mine_HeapL : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords -6 0 6
+ angleY 180
+}
+GenericEntity Mine_HeapR : "{D93A7286584E122C}Prefabs/Props/Construction/GravelPile_01/GravelPile_01_base.et" {
+ coords -6 0 -6
+ angleY 180
+}
+GenericEntity Mine_Cart : "{5F178E159D8DA763}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_cargo.et" {
+ coords -2.5 0 2.5
+ angleY 90
+}
+GenericEntity Mine_Picks : "{C1686BEC82BCE823}Prefabs/Props/Industrial/Mine/MiningPick_01/MiningPick_01_Pile.et" {
+ coords -2.8 0 -2.6
+ angleY 90
+}
+GenericEntity Mine_Lantern : "{53B76331BB3E6024}Prefabs/Props/Industrial/Mine/MiningLantern_01/MiningLantern_01.et" {
+ coords -4 0 1.6
+ angleY 90
+}
+GenericEntity Mine_Ore_1 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ coords -1.8 0 7.7
+ angleY 110
+}
+GenericEntity Mine_Ore_2 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ coords 0.4 0 8.6
+ angleY 230
+}
+GenericEntity Mine_Ore_3 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ coords 2.6 0 7.7
+ angleY 165
+}
+GenericEntity Mine_Ore_4 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ coords 4.8 0 8.6
+ angleY 340
+}
+GenericEntity Mine_Ore_5 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ coords 7 0 7.7
+ angleY 40
+}
+GenericEntity Mine_Ore_6 : "{2C571D6F7C05E095}Prefabs/Resources/Mining/IronOre.et" {
+ coords 9.2 0 8.6
+ angleY 290
+}
+GenericEntity Mine_Furnace : "{CF27D083C01F1C36}Prefabs/Processor/LF_MineFurnace.et" {
+ coords 10 0 -6
+ angleY 270
+}
+GenericEntity Mine_Flood : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 9 0 -8
+ angleY 290
+}
+GenericEntity Mine_Desk : "{F2DA01057E99744B}Prefabs/Jobs/LF_Workplace.et" {
+ components {
+  LF_WorkplaceComponent "{BB227AA77D72A6F6}" {
+   m_sJob "MINER"
+   m_sPlaceId "coalmans_brow_mine"
+  }
+ }
+ coords 10 0 6
+ angleY 270
+}
+GenericEntity Mine_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "coalmans-brow-mine"
+   m_vRimColor 0.12 0.1 0.08
+   m_vPaintColor 0.9 0.86 0.74
+   m_vTextColor 0.12 0.1 0.08
+  }
+ }
+ coords 13 0 9
+ angleY 270
+}
+GenericEntity Mine_Rock1 : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ coords -2.2 0.6 11.4
+ angleY 20
+}
+GenericEntity Mine_Rock2 : "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et" {
+ coords 1.2 1.5 11.8
+ angleY 150
+}
+GenericEntity Mine_Rock3 : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ coords 4.4 0.6 11.3
+ angleY 80
+}
+GenericEntity Mine_Rock4 : "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et" {
+ coords 7.6 1.5 11.7
+ angleY 200
+}
+GenericEntity Mine_Rock5 : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ coords 10.6 0.6 11.4
+ angleY 310
+}
+GenericEntity Mine_Rock6 : "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et" {
+ coords -0.8 1.3 14.2
+ angleY 40
+}
+GenericEntity Mine_Rock7 : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ coords 2.9 0.4 14.5
+ angleY 260
+}
+GenericEntity Mine_Rock8 : "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et" {
+ coords 6.4 1.3 14.1
+ angleY 120
+}
+GenericEntity Mine_Rock9 : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ coords 9.8 0.4 14.4
+ angleY 10
+}
+GenericEntity Mine_BusStop : "{D3B1C7A4E2F05986}Prefabs/Travel/LF_BusStop.et" {
+ components {
+  LF_BusStopComponent "{9900D66B63362F47}" {
+   m_sStopId "bus.coalmans-brow.mine"
+   m_sLabel "#LF-BusStop_Everon_Mine"
+  }
+ }
+ coords -10 0 -10
+ angleY -90
+}
+// Site dressing (#4180): a site hut with its tool rack and bench, barrels, ore carts, timber and a south fence line.
+GenericEntity Mine_Hut : "{B9F18808252E22C3}Prefabs/Structures/Industrial/Houses/PortableCabin_E_01/PortableCabin_E_01_yellow.et" {
+ coords 2 0 -5.2
+ angleY 0
+}
+GenericEntity Mine_ToolRack : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
+ coords 4.4 0 -4.2
+ angleY 90
+}
+GenericEntity Mine_Bench : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
+ coords 6.6 0.09 -4.2
+ angleY 90
+}
+GenericEntity Mine_BenchLamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 6.63 1.11 -3.9
+ angleY 180
+}
+GenericEntity Mine_Barrel_1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords -0.7 0.06 -6.6
+ angleY 0
+}
+GenericEntity Mine_Barrel_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords -0.7 0.08 -7.6
+ angleY 40
+}
+GenericEntity Mine_BarrelLamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords -0.7 1.15 -6.6
+ angleY 0
+}
+GenericEntity Mine_Barrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords 7.6 0 -1.4
+ angleY 25
+}
+GenericEntity Mine_Cart_1 : "{5F178E159D8DA763}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_cargo.et" {
+ coords -0.8 -0.3 2.4
+ angleY 0
+}
+GenericEntity Mine_Cart_2 : "{852265665B92CD53}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_wheelbase_cargo_rusty.et" {
+ coords -0.8 0 4.2
+ angleY 0
+}
+GenericEntity Mine_TimberL : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
+ coords 2 0 0.4
+ angleY 90
+}
+GenericEntity Mine_Logs : "{4D1517866E9C2362}Prefabs/Props/Forest/WoodPile/WoodPile_02_A.et" {
+ coords -0.9 0 -4.3
+ angleY 90
+}
+GenericEntity Mine_FenceS1 : "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et" {
+ coords -4 0 -9.6
+ angleY 0
+}
+GenericEntity Mine_FenceS2 : "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et" {
+ coords 0 0 -9.6
+ angleY 0
+}
+GenericEntity Mine_FenceS3 : "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et" {
+ coords 8 0 -9.6
+ angleY 0
+}
+GenericEntity Mine_FenceS4 : "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et" {
+ coords 12 0 -9.6
+ angleY 0
+}
+DecalEntity Mine_PadA : "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et" {
+ coords 10 0 4.6
+ angleX -90
+ angleY 0
+ scale 8
+}
+DecalEntity Mine_PadB : "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et" {
+ coords 9 0 -5
+ angleX -90
+ angleY 90
+ scale 8
+}
+DecalEntity Mine_PadC : "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et" {
+ coords 4 0 -3.2
+ angleX -90
+ angleY 200
+ scale 8
+}
+DecalEntity Mine_PadD : "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et" {
+ coords -0.5 0 2.5
+ angleX -90
+ angleY 300
+ scale 7
+}
+DecalEntity Mine_PadE : "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et" {
+ coords 6.5 0 0.5
+ angleX -90
+ angleY 140
+ scale 6
+}
+DecalEntity Mine_PadF : "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et" {
+ coords 4 0 5.4
+ angleX -90
+ angleY 20
+ scale 8
+}
+GenericEntity Mine_Glow_Lantern : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords -4 0.3 1.6
+}
+GenericEntity Mine_Glow_Flood : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9 0.3 -8
+}
+GenericEntity Mine_Glow_Bench : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6.63 1.15 -3.9
+}
+GenericEntity Mine_Glow_Barrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords -0.7 1.4 -6.6
+}
+GenericEntity Mine_Stool_Ore : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4.4 0 6.4
+ angleY 30
+}
+GameEntity Mine_Lamp_Ore : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4.4 0.5 6.4
+}
+GenericEntity Mine_Glow_Ore : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4.4 0.75 6.4
+}
+GenericEntity Mine_Stool_Sign : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 13 0 6.6
+ angleY -60
+}
+GameEntity Mine_Lamp_Sign : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 13 0.5 6.6
+}
+GenericEntity Mine_Glow_Sign : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 13 0.75 6.6
+}
+GameEntity Mine_Lamp_Shop : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 8.6 0.5 3.4
+}
+GenericEntity Mine_Glow_Shop : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 8.6 0.75 3.4
+}
+GenericEntity Mine_Stool_Shop : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 8.6 0 3.4
+}
