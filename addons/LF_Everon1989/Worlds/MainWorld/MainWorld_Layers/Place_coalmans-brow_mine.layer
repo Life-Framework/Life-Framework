@@ -395,6 +395,26 @@ GameEntity Fit_coalmans_brow_mine_mine_lamp_shop : "{2CB0AA2A87842C18}Prefabs/Pr
 GenericEntity Fit_coalmans_brow_mine_mine_glow_shop : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
  coords 4338.6 34.943 10407.4
 }
+GenericEntity Fit_coalmans_brow_mine_mine_stool_oreb : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4329 35.096 10410.5
+ angleY 60
+}
+GameEntity Fit_coalmans_brow_mine_mine_lamp_oreb : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4329 35.596 10410.5
+}
+GenericEntity Fit_coalmans_brow_mine_mine_glow_oreb : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4329 35.846 10410.5
+}
+GenericEntity Fit_coalmans_brow_mine_mine_stool_stop : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4319.1 36.583 10394.6
+ angleY -30
+}
+GameEntity Fit_coalmans_brow_mine_mine_lamp_stop : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4319.1 37.083 10394.6
+}
+GenericEntity Fit_coalmans_brow_mine_mine_glow_stop : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4319.1 37.333 10394.6
+}
 GenericEntity Fit_coalmans_brow_mine_whistle_morning : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
  components {
   LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {

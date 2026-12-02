@@ -1446,6 +1446,114 @@
       "lift": 0.78
     },
     {
+      "id": "mine-stool-oreb",
+      "name": "Mine_Stool_OreB",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1,
+        0,
+        6.5
+      ],
+      "yaw": 60,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.01
+    },
+    {
+      "id": "mine-lamp-oreb",
+      "name": "Mine_Lamp_OreB",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on mine-stool-oreb",
+      "offset": [
+        -1,
+        0,
+        6.5
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.51
+    },
+    {
+      "id": "mine-glow-oreb",
+      "name": "Mine_Glow_OreB",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on mine-lamp-oreb",
+      "offset": [
+        -1,
+        0,
+        6.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.76
+    },
+    {
+      "id": "mine-stool-stop",
+      "name": "Mine_Stool_Stop",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -10.9,
+        0,
+        -9.4
+      ],
+      "yaw": -30,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.028
+    },
+    {
+      "id": "mine-lamp-stop",
+      "name": "Mine_Lamp_Stop",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on mine-stool-stop",
+      "offset": [
+        -10.9,
+        0,
+        -9.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.528
+    },
+    {
+      "id": "mine-glow-stop",
+      "name": "Mine_Glow_Stop",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on mine-lamp-stop",
+      "offset": [
+        -10.9,
+        0,
+        -9.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.778
+    },
+    {
       "id": "whistle-morning",
       "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
       "role": "dressing",
