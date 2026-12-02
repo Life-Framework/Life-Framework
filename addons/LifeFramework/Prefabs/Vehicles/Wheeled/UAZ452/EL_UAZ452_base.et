@@ -49,12 +49,12 @@ Vehicle : "{988A61BA68420AFE}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_base.et" {
     }
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
-      "default"
+      "Unflipper"
      }
     }
     LF_RepairKitAction "{3332A1C0E5D70011}" {
      ParentContextList {
-      "default"
+      "hood_front"
      }
     }
     LF_CargoBedAction "{E1A452BE1AC04000}" {
