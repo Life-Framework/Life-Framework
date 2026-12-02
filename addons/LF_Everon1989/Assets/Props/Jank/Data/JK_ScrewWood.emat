@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{F78B52D0000C4E4B}Assets/Props/Jank/Data/JK_ScrewWood_BCR.edds"
+ NMOMap "{C593E40682BE87CE}Assets/Props/Jank/Data/JK_ScrewWood_NMO.edds"
+}
