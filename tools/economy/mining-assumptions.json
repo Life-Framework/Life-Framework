@@ -41,6 +41,7 @@
       "reagents": [{ "item": "sand", "guidName": "Sandbag", "unitCost": 0, "source": "dug free at Goat Bay" }],
       "buyer": "hardware", "premiumGood": "D58674633332DC86", "wholesaleGood": "D58674633332DC86",
       "km": { "mineToPlant": 2.6, "plantToBuyer": 7, "returnToMine": 7.9 }, "overheadMinutes": 1.5, "fuelPerHour": 0,
+      "intended": "the truck is the climb: a 17.5 km walk with two sacks is the lesson that sends a player to the truck (docs/roadmap/next-release-0.3.0.md, 'Stone on foot: Never'); retune stone by truck, not this row",
       "note": "the same route with two sacks (10 limestone) carried on the shoulder"
     },
     {
