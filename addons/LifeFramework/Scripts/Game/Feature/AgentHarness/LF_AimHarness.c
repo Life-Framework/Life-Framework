@@ -123,7 +123,19 @@ class LF_AimHarness
 		if (selected)
 			label = selected.GetActionName();
 
-		LF_AgentHarness.Answer(id, "ok", "aim selected=" + DescribeAction(selected) + " context=" + context.GetContextName() + " (" + contextOwner + ") offered=" + offered + " name=" + label + MenuNote() + CharacterNote());
+		LF_AgentHarness.Answer(id, "ok", "aim selected=" + DescribeAction(selected) + " context=" + context.GetContextName() + " (" + contextOwner + ") offered=" + offered + " name=" + label + ContextNote(context) + MenuNote() + CharacterNote());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! ` ctxat=<x,y,z> ctxr=<m>`: where the picked context sits, so a row that loses its pick to a neighbour
+	//! (a vanilla light switch or radio) can be told apart from a row that is not offered (#6342).
+	protected static string ContextNote(UserActionContext context)
+	{
+		vector mat[4];
+		if (!context || !context.GetTransformationWorld(mat))
+			return "";
+
+		return " ctxat=" + LF_ReachHarness.Point(mat[3]) + " ctxr=" + LF_ReachHarness.Num(context.GetRadius());
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -32,7 +32,7 @@ class LF_ReachHarness
 	static const int MAX_CONTEXTS = 16; // lf-fixed: keeps the reply short
 
 	//------------------------------------------------------------------------------------------------
-	protected static string Num(float value)
+	static string Num(float value)
 	{
 		return (Math.Round(value * 100) / 100).ToString(); // lf-float: a printed coordinate
 	}
