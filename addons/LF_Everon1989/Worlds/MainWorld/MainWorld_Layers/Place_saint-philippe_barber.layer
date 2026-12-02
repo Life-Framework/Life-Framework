@@ -41,3 +41,7 @@ GenericEntity Fit_saint_philippe_barber_barber_sign_fascia : "{4697D9464B596C24}
  coords 4414.929 13.25 10768.203
  angleY 152
 }
+GenericEntity Fit_saint_philippe_barber_barber_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4412.217 12.5 10777.352
+ angleY 152
+}

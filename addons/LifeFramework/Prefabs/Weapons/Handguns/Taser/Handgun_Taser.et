@@ -24,10 +24,10 @@ GenericEntity : "{809488C4984AC087}Prefabs/Weapons/Handguns/M9/Handgun_M9_base.e
    components {
     SightsComponent "{BB23A637957CFFF8}" {
      SightsPointFront PointInfo "{5F28F96E9EAABF60}" {
-      Offset 0 0.0563 0.079
+      Offset 0 0.0522 0.105
      }
      SightsPointRear PointInfo "{5F28F96EEC0F2DB0}" {
-      Offset 0 0.0563 -0.0408
+      Offset 0 0.0522 -0.05
      }
     }
     MuzzleComponent "{50F64C45E7271D47}" {

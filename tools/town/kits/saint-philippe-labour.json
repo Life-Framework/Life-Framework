@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-labour",
+  "system": "level",
+  "source": {
+    "file": "addons/LifeFramework/Prefabs/Props/LF_LabourCounter.et",
+    "group": "*",
+    "origin": "prefab",
+    "frame": "origin-entity",
+    "also": [
+      "tools/town/kits/sources/police.layer"
+    ]
+  },
+  "scope": "counter",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{76D7178C2C1F92A9}Prefabs/Structures/Services/Government/MunicipalOffice_E_01/MunicipalOffice_E_01_Base.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        0,
+        0
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The labour office counter (perk pick at levels 10 and 20, the $500 change; #4416, #4684) stands in the town hall's ground-floor hall beside the licence desk row, in the arrival kit's frame, so the slot shares the arrival slot's building and anchor. Rows are rigid: shift, never stretch. The labour plate hangs on the town hall front facade at eye height (about 1.7 m above the doorstep), beside the entrance door and clear of its swing, mirroring the rules plate on the other side; it was low on the counter front, hidden behind the glass doors."
+  },
+  "rows": [
+    {
+      "id": "labour-counter",
+      "name": "Labour_Counter",
+      "prefab": "{5E7A1C93D24B86F1}Prefabs/Props/LF_LabourCounter.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0.15,
+        0.2,
+        -1.13
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.03
+    },
+    {
+      "id": "labour-sign",
+      "name": "Labour_Sign",
+      "prefab": "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        1.9,
+        1.95,
+        7.99
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"labour_office\"",
+            "m_vRimColor": "0.05 0.2 0.35",
+            "m_vPaintColor": "0.93 0.93 0.9",
+            "m_vTextColor": "0.05 0.2 0.35"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z"
+    },
+    {
+      "id": "labour-chair-1",
+      "name": "Labour_Chair_1",
+      "prefab": "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "yaw": 270,
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -2,
+        0.2,
+        -0.6
+      ],
+      "lift": 0.03
+    },
+    {
+      "id": "labour-chair-2",
+      "name": "Labour_Chair_2",
+      "prefab": "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "yaw": 270,
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -2,
+        0.2,
+        0.4
+      ],
+      "lift": 0.04
+    },
+    {
+      "id": "labour-clock",
+      "name": "Labour_Clock",
+      "prefab": "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -2.4,
+        2.1,
+        7.2
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "+z"
+    }
+  ]
+}

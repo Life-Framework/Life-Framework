@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{8D17510E817EBD83}Assets/Weapons/Handguns/Taser/Cartridge/Data/Cartridge_BCR.edds"
+ NMOMap "{ABE9AC70EBD63821}Assets/Weapons/Handguns/Taser/Cartridge/Data/Cartridge_NMO.edds"
+}
