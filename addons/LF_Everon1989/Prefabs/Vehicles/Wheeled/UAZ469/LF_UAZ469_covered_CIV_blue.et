@@ -2,7 +2,7 @@ Vehicle : "{E1A469BE1A000001}Prefabs/Vehicles/Wheeled/UAZ469/EL_UAZ469_covered_C
  ID "8AFA81A4014D38D3"
  components {
   SCR_UniversalInventoryStorageComponent "{5AD4F813E67ECB5D}" {
-   MaxCumulativeVolume 1100
+   MaxCumulativeVolume 70000
    m_fMaxWeight 69
   }
  }
