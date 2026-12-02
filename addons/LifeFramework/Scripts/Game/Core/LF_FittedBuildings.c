@@ -50,7 +50,9 @@ class LF_FittedBuildings
 		IEntity building = FindBuilding(world, at, radius);
 		if (!building)
 		{
-			LF_Debug.Error(FEATURE, string.Format("%1: no destructible building within %2 m of %3; it stays destructible", placeId, radius, at));
+			// A marker on a place with no destructible vanilla building (an underground room, a quay) has nothing to protect. By
+			// design, so a Warn: the Error failed server-doctor on every healthy island boot (2026-12-02).
+			LF_Debug.Warn(FEATURE, string.Format("%1: no destructible building within %2 m of %3; nothing to make indestructible", placeId, radius, at));
 			return null;
 		}
 
