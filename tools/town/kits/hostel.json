@@ -178,31 +178,15 @@
       "attach": "wall"
     },
     {
-      "id": "hostel-kit-decor-21",
-      "name": "Hostel_kit_decor_21",
-      "prefab": "{8BB5855208F77724}Prefabs/Props/Furniture/BenchWooden_01.et",
-      "role": "dressing",
-      "verb": "against wall",
-      "offset": [
-        -2.5,
-        0.256,
-        -4.8
-      ],
-      "yaw": 0,
-      "wall": "-z",
-      "floor": "f0",
-      "attach": "wall"
-    },
-    {
       "id": "hostel-kit-decor-22",
       "name": "Hostel_kit_decor_22",
       "prefab": "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -1.2,
+        -4.9,
         0.256,
-        -4.7
+        -3.15
       ],
       "yaw": 0,
       "wall": "-z",
@@ -216,9 +200,9 @@
       "role": "dressing",
       "verb": "against wall",
       "offset": [
-        -2.5,
+        -5.7,
         1.55,
-        -5
+        -3.45
       ],
       "yaw": 0,
       "wall": "-z",

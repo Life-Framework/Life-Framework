@@ -8,7 +8,7 @@
   "kinds": [
     "HostelBed"
   ],
-  "rows": 19,
+  "rows": 18,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
