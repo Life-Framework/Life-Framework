@@ -178,6 +178,10 @@
   `Homes_montignac.layer`. Signs were photographed by day and at 22:00 at the Hall Green town house (b03) and village house (b04).
   Montignac has no door probe yet (`tools/town/probes/doors-montignac.json`), so the sign-out-of-the-door-swing test does not run
   for these signs. Card #6156 writes the lock layer; the generator's own `Locks_montignac.layer` output is not part of this card.
+- 🟡 (2026-12-02, #6156) `Locks_montignac.layer` is generated: `node tools/town/locks.mjs montignac` writes 93 lock markers
+  (54 Private property, 24 For sale soon, 5 Opening soon, 4 Staff only, 6 Closed); `--check` is the acceptance. The 24 For sale
+  soon markers are the homes whose house markers (#6154, `homes.json`) have not landed: when that card merges, rerun the
+  script and the markers under the new house markers drop out.
 
 ### Homes for sale in the real town — `LF_HouseMarker.et`, `tools/town/homes.mjs` (2026-11-19, #3584, chapter #3201)
 - 🟡 `Prefabs/Systems/Houses/LF_HouseMarker.et` is the lock marker plus an `LF_HouseManagerComponent` (and an `RplComponent`): dropped inside a
