@@ -13,17 +13,21 @@
   "slug": "moonshine-still",
   "name": "MoonshineStill",
   "kind": "deployable",
-  "concept": "The village moonshine still: an improvised home-built apple-spirit still set up in a yard, a dented aluminium milk-can pot on a brick firebox, a copper pipe running to a coil in a cooling barrel. Players load mash, work it and collect the spirit.",
-  "prompt": "Improvised home-made moonshine still: a large dented aluminium pot with a clamped lid sitting on a low brick firebox, a short copper pipe leaving the lid and running down into a wooden cooling barrel with a copper coil, a small tap at the bottom of the barrel. no text, no logos.",
-  "meshy": {
-    "ai_model": "meshy-6-lite",
-    "target_polycount": 8000,
-    "remesh": false
+  "concept": "The village moonshine still as a 1989 distiller would run it: a hammered copper pot in a brick firebox with an iron hob plate and stove door, a riveted head and swan-neck arm over to an oak worm tub hooped in iron whose open top shows the copper coil, a brass tap at the foot where the spirit comes out.",
+  "prompt": "Modelled in Blender by model.py: a copper pot still with onion head and swan-neck arm, brick firebox, oak worm tub with a copper coil and brass tap. no text, no logos.",
+  "source": {
+    "blender": "model.py",
+    "textures": [
+      { "id": "Metal047B", "use": "copper: pot, head, arm and coil" },
+      { "id": "Metal058C", "use": "copper: green verdigris in the seams" },
+      { "id": "Metal046B", "use": "iron: hob plate, stove door, hoops, flue" },
+      { "id": "Rust009", "use": "iron: rust bloom" }
+    ]
   },
   "size_m": {
     "length": 1,
-    "height": 1.07,
-    "width": 0.5
+    "height": 1.09,
+    "width": 0.56
   },
   "budget": {
     "lod0_tris": 8000,
@@ -32,7 +36,12 @@
       0.25
     ],
     "texture_px": 2048,
-    "credits": 70
+    "credits": 0
+  },
+  "materials": {
+    "default": "scanned",
+    "regions": [],
+    "classes": {}
   },
   "asset_dir": "Assets/Props/Roleplay/MoonshineStill",
   "prefab_dir": "Prefabs/Props/Roleplay/MoonshineStill"

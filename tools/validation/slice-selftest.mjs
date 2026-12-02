@@ -86,6 +86,9 @@ for (const want of ["lf-hard", "Timebox: 45 min / 60 calls", "SPLIT", "LF_Conten
 }
 const b2 = brief(issues[1], parseCard(issues[1].body));
 check(b2.includes("lf-builder") && b2.includes("targeted --only tests") && !b2.includes("independent reviewer"), "a T1 data brief has the targeted-test gate and no reviewer");
+const bt = brief({ number: 901, title: "Island slot" }, parseCard(["## Card", "- type: town", "- tier: T1", "- worktree: `town-draft-levie-shop`", ""].join("\n")));
+check(bt.includes("wt new town-draft-levie-shop") && !bt.includes("town-901"), "a card's worktree field names the brief's worktree");
+check(brief({ number: 902, title: "Pass" }, parseCard(["## Card", "- type: town", ""].join("\n"))).includes("wt new town-902"), "a town card with no worktree field keeps town-<N>");
 
 // 5. the ledger
 check(ledgerRow({ model: "gpt", outcome: "merged", gate: "pass", minutes: 3 }).length === 1, "record refuses an unknown model");
