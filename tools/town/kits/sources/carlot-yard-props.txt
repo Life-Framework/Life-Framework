@@ -1,3 +1,0 @@
-Vanilla yard props the carlot kit adds (island polish, 2026-12-02). GUIDs read from the .meta of the prefabs already placed in Place_saint-philippe_hardware.layer and Place_scrapyard_recycler.layer; listed because the kit check wants every vanilla GUID in a source file.
-{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et
-{7D52C517720EF2F6}Prefabs/Props/Industrial/BarrelMetal_01_grey.et

@@ -6,10 +6,7 @@
     "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Vehicles.layer",
     "group": "Roadmap_Vehicle_Lot,Roadmap_Garage,Roadmap_Impound_Desk,CarLot_Mechanic,Lot_Display_*",
     "origin": "Roadmap_Garage",
-    "frame": "origin-entity",
-    "also": [
-      "tools/town/kits/sources/carlot-yard-props.txt"
-    ]
+    "frame": "origin-entity"
   },
   "scope": "room",
   "anchoring": {
@@ -357,7 +354,7 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        2.0,
+        2,
         2.7,
         -1.4
       ],
@@ -389,46 +386,14 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        1.8,
-        2.5,
-        -3.4
+        2,
+        2.4,
+        -2
       ],
       "yaw": 0,
       "free": true,
       "wall": "free",
       "floor": "f0"
-    },
-    {
-      "id": "carlot-tire-pile",
-      "name": "CarLot_TirePile",
-      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -6.2,
-        0,
-        -4.4
-      ],
-      "yaw": 25,
-      "wall": "free",
-      "floor": "f0",
-      "mount": "terrain"
-    },
-    {
-      "id": "carlot-barrel",
-      "name": "CarLot_Barrel",
-      "prefab": "{7D52C517720EF2F6}Prefabs/Props/Industrial/BarrelMetal_01_grey.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -7.3,
-        0,
-        -3.9
-      ],
-      "yaw": 0,
-      "wall": "free",
-      "floor": "f0",
-      "mount": "terrain"
     }
   ]
 }
