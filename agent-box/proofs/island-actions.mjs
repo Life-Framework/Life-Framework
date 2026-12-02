@@ -49,6 +49,10 @@ const STATE = [
   // (LF_ArmoryDrawAction / LF_RankPromoteAction.CanBeShownScript), the case board's Pin and Unpin to on-duty police
   // (LF_CaseBoardPinAction / LF_CaseBoardUnpinAction.CanBeShownScript). A civilian who has not clocked in sees neither.
   [/police_kit_armory$|case_board/i, "needs on-duty police"],
+  // #6376: the two Montignac tanks are vanilla FuelTank_01 props; the only context they carry is the vanilla hatch point 7.6 m up the
+  // tank (resolveChain: offset 0 7.58 -2.21, r 1.75), which no standing player can aim at. They host no Life Framework row; the
+  // depot's own row is `Fit_montignac_depot_depot_load` (LF_FuelDepot).
+  [/^Fit_montignac_depot_tank_/i, "vanilla tank prop: its only context is the hatch 7.6 m up, no mod row"],
   // Island jobs (#6348, #6349, #6351): each row's own CanBeShownScript gates it on a state the proof does not set up.
   [/farm_hive_\d+$/, "needs honeycomb in the hive (LF_HiveTakeAction.CanBeShownScript)"],
   [/org_flag_wall$/, "needs an organisation leader (LF_OrgFlagWall.Offers); the flag points sit on the sample flags"],

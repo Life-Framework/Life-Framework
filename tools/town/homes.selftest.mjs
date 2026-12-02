@@ -12,7 +12,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CONF_DIR, KEY_FOR_SALE, KEY_OWNED, LAYER_DIR, TIERS, doorHit, homeRows, loadDoors, renderOverlay, signBox } from "./homes.mjs";
+import { CONF_DIR, KEY_FOR_SALE, KEY_OWNED, LAYER_DIR, TIERS, doorHit, homeRows, loadDoors, outbuildingRows, renderOverlay, signBox } from "./homes.mjs";
 import { main as locksMain } from "./locks.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -79,6 +79,21 @@ for (const m of layer.matchAll(/GenericEntity (HomeSign_\S+) : [^\n]*\{[\s\S]*?c
   const hit = doorHit(signBox([Number(m[2]), Number(m[3]), Number(m[4])], Number(m[5])), doors);
   check(!hit, `${m[1]}: no committed sign in a door's swing or walk-up (${hit?.text ?? ""})`);
 }
+
+// #6098: every purpose "a" row is a home or a named outbuilding of one, and every sale sign has its own dusk light.
+const outRows = outbuildingRows(purpose);
+const allA = purpose.buildings.filter((r) => r.purpose === "a");
+check(rows.length + outRows.length === allA.length, `every purpose a row is a home or an outbuilding of one (${rows.length} + ${outRows.length} of ${allA.length})`);
+const homeIds = new Set(rows.map((r) => r.id));
+check(outRows.every((r) => homeIds.has(r.partOf)), "every outbuilding row is part of a home that has a sign");
+const leftOut = existsSync(homesFile) ? JSON.parse(readFileSync(homesFile, "utf8")).leftOut ?? [] : [];
+check(leftOut.length === outRows.length && outRows.every((r) => leftOut.some((o) => o.id === r.id && o.partOf === r.partOf)), `homes.json names every outbuilding left out (${leftOut.length} of ${outRows.length})`);
+// The sign prefab lights its own plate at dusk (a for-sale house has no window glow): 18:00 to 23:00, 0.4 m in front of the plate.
+const signPrefab = readFileSync(join(ROOT, "addons/LifeFramework/Prefabs/Props/Property/LF_HouseSaleSign.et"), "utf8");
+const nl = /LF_NightLightComponent "\{[0-9A-F]{16}\}" \{([^}]*)\}/.exec(signPrefab)?.[1] ?? "";
+check(nl.includes("m_fHourOn 18") && nl.includes("m_fHourOff 23"), "the sale sign prefab carries a night light, on 18:00 to 23:00");
+check(/m_vLightOffset 0 1\.9 0\.4/.test(nl), "the sale sign's light stands in front of its plate (local +z), at plate height");
+check(!layer.includes("HomeSignGlow"), "no loose glow rows in the homes layer: the light rides on the sign (one entity per sign)");
 
 const st = readFileSync(join(ROOT, "addons/LF_Everon1989/Language/lf_everon1989_localization.st"), "utf8");
 for (const key of [KEY_FOR_SALE, KEY_OWNED]) check(st.includes(`Id "${key.slice(1)}"`), `${key} is a row of the pack string table`);
