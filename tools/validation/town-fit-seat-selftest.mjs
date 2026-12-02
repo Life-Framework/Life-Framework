@@ -13,7 +13,8 @@
 //     a kit's offsets are not lifted by the dossier floor a second time;
 //   - a row standing in a prop the host carries itself (its vanilla furniture set, which a layer cannot remove) is
 //     flagged, not moved;
-//   - a row hung on a socket of the source building is left out of the layer;
+//   - a row hung on a socket of the source building cannot go in the layer: `town fit` refuses and names it, `--check`
+//     exits 1 (it only warned, and the gun store went without a street sign, #6413);
 //   - `town fit --check` reports per-row corrections against the layer on disk and writes nothing.
 // red-proof: 2026-11-17, each guard broken once, FAIL seen, then restored:
 //   seatRows floor branch skipped (no `l.y += top - bottom`)  -> FAIL floor offset: a row that sank stayed 0.301 m off the host floor
@@ -28,6 +29,7 @@
 //   `relative` mount removed from mountOf                        -> FAIL fence: held as floor, layer y ... (want relative, -0.1 over the ground)
 //   footprintPoints without the pole rule                        -> FAIL pole: 5 point(s), y ... is not the ground under its pivot
 //   anchorFor ignoring sameShell                                -> FAIL same shell: the kit was not anchored at the host's origin and yaw (yaw -90)
+//   (2026-12-02) the left-out socket row pushed to plan.warnings again -> FAIL a socket row did not refuse the fit (ok true, errors: none)
 
 import { readFileSync, readdirSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -197,19 +199,28 @@ const kit = {
     { ...base.rows[2], id: "fit-sign", config: [...base.rows[2].config, { component: "Hierarchy", set: { PivotID: '"socket_win_01"' }, blocks: [] }] },
   ],
 };
+// the same kit once the sign row has a building-space offset (no socket): the sound slot
+const soundKit = { ...kit, rows: kit.rows.map((r) => (r.id === "fit-sign" ? { ...r, config: r.config.filter((c) => c.component !== "Hierarchy") } : r)) };
 const noGit = () => ({ status: 0, stdout: "", stderr: "" });
 const opts = { place: "sample-square", slot: "shop", dossier, mapping, template, kits: { "fit-kit": kit }, fetch: false, skipClaims: true };
 const shells = { [hostPath]: room(0.5, "Fixture/Shop.xob"), "Prefabs/Fixture/Sample_Base.et": room(0.199, "Fixture/Shop.xob") };
 const ctx = { root: ROOT, run: noGit, shell: reader(shells) };
 {
-  const plan = await fitMod.planFitSeated(opts, ctx);
+  // A row hung on a socket cannot be placed by offset, so it would be left out of the layer (the gun store had no street
+  // sign for weeks, #6413). The fit refuses and names the row instead of dropping it with a warning.
+  // `hostCarries` (the island building's own prefab has the part, the bank's roof ladders): left out on purpose, a warning.
+  const carried = { ...kit, rows: kit.rows.map((r) => (r.id === "fit-sign" ? { ...r, hostCarries: true } : r)) };
+  const carriedPlan = await fitMod.planFitSeated({ ...opts, kits: { "fit-kit": carried } }, ctx);
+  check(carriedPlan.ok && (carriedPlan.warnings ?? []).some((w) => /fit-sign .*hostCarries/.test(w)) && !/Fit_sample_square_shop_fit_sign/.test(carriedPlan.layerText ?? ""), `a hostCarries socket row did not stay a quiet note (ok ${carriedPlan.ok}, errors: ${(carriedPlan.errors ?? []).join("; ")})`);
+  const sockPlan = await fitMod.planFitSeated(opts, ctx);
+  check(!sockPlan.ok && (sockPlan.errors ?? []).some((e) => /row fit-sign .*socket socket_win_01/.test(e)), `a socket row did not refuse the fit (ok ${sockPlan.ok}, errors: ${(sockPlan.errors ?? []).join("; ") || "none"})`);
+  check(!/Fit_sample_square_shop_fit_sign/.test(sockPlan.layerText ?? ""), "planFitSeated: the socket row was written to the layer");
+  const plan = await fitMod.planFitSeated({ ...opts, kits: { "fit-kit": soundKit } }, ctx);
   check(plan.ok, `planFitSeated refused a sound slot: ${(plan.errors ?? []).join("; ")}`);
   check(plan.anchor?.sameShell === true && plan.anchor.yaw === (b03.yaw ?? 0) && plan.anchor.x === b03.x && plan.anchor.z === b03.z, `same shell: the kit was not anchored at the host's origin and yaw (${JSON.stringify(plan.anchor)}; old rule turned it to the entrance, yaw -90)`);
   const disp = plan.rows?.find((r) => r.id === "fit-display");
   check(disp && near(disp.coords[1], b03.y + 0.5), `planFitSeated: the display is at y ${disp?.coords[1]}, not on the host floor ${b03.y + 0.5}`);
-  check(!/Fit_sample_square_shop_fit_sign/.test(plan.layerText ?? ""), "planFitSeated: the socket row was written to the layer");
-  check(/Fit_sample_square_shop_fit_box/.test(plan.layerText ?? "") && plan.claim?.rows === 2, `planFitSeated: the layer lost a row or the claim counts ${plan.claim?.rows}`);
-  check((plan.warnings ?? []).some((w) => /fit-sign .*socket/.test(w)), "planFitSeated: no warning names the left-out socket row");
+  check(/Fit_sample_square_shop_fit_sign/.test(plan.layerText ?? "") && /Fit_sample_square_shop_fit_box/.test(plan.layerText ?? "") && plan.claim?.rows === 3, `planFitSeated: the layer lost a row or the claim counts ${plan.claim?.rows}, not 3`);
 
   // a different model: the old rule (footprint centre, turned to the entrance) and no double floor
   const other = { ...shells, "Prefabs/Fixture/Sample_Base.et": room(0.199, "Fixture/Other.xob") };
@@ -218,7 +229,7 @@ const ctx = { root: ROOT, run: noGit, shell: reader(shells) };
   const a = fitMod.anchorFor({ ...b03, firstFloor: 0.3 }, kit);
   check(near(a.base, b03.y + 0.3 - 0.199), `the kit's own floor is added on top of the dossier floor (base ${a.base})`);
 
-  const clipKit = { ...kit, rows: [...kit.rows, { ...base.rows[1], id: "fit-clip", offset: [5, 0.199, 0], yaw: 0 }] };
+  const clipKit = { ...soundKit, rows: [...soundKit.rows,{ ...base.rows[1], id: "fit-clip", offset: [5, 0.199, 0], yaw: 0 }] };
   const p3 = await fitMod.planFitSeated({ ...opts, kits: { "fit-kit": clipKit } }, ctx);
   check(!p3.ok && (p3.errors ?? []).some((e) => /fit-clip cuts/.test(e)), `a clipping row did not refuse the fit (${(p3.errors ?? []).join("; ") || "no error"})`);
   const p4 = await fitMod.planFitSeated({ ...opts, kits: { "fit-kit": clipKit }, allowClip: true }, ctx);
@@ -243,10 +254,12 @@ const ctx = { root: ROOT, run: noGit, shell: reader(shells) };
     console.log = log;
   }
   const text = lines.join("\n");
-  check(code === 0, `fit --check exited ${code}: ${text.slice(-400)}`);
+  // the kit still has the socket row: --check exits 1 and names it (a quiet SKIP let the gun store go without a sign, #6413)
+  check(code === 1, `fit --check exited ${code}, not 1 for a socket row left out of the layer: ${text.slice(-400)}`);
   // the layer has the display at the playtest floor 0.399 above the origin; the host floor is 0.5: up 0.101
-  check(/^fix +fit-display .*dy 0\.101 /m.test(text) && /SUMMARY town-fit check ok/.test(text), `fit --check did not report the display's correction against the layer:\n${text}`);
+  check(/^fix +fit-display .*dy 0\.101 /m.test(text), `fit --check did not report the display's correction against the layer:\n${text}`);
   check(/^SKIP +fit-sign/m.test(text), "fit --check did not mark the socket row SKIP");
+  check(/^REFUSE +row fit-sign .*socket/m.test(text) && /SUMMARY town-fit check fail .*1 row\(s\) left out of the layer/.test(text), `fit --check did not fail on the left-out socket row:\n${text}`);
   check(readdirSync(out).sort().join(",") === "Place_sample-square_shop.layer,kits" && readFileSync(layer, "utf8").includes(`${b03.y + 0.399}`), "fit --check wrote or changed files");
   rmSync(out, { recursive: true, force: true });
 }
