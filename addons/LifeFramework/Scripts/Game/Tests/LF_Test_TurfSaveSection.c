@@ -216,13 +216,19 @@ class LF_Test_TurfSaveSection : LF_Test
 modded class LF_TestLegacySnapshot
 {
 	protected ref array<ref LF_TurfPoleRow> m_aTurfPoles;
+	protected ref array<ref LF_TurfRaiseRow> m_aTurfRaises;
+	protected ref array<ref LF_StreetTaxDayRow> m_aStreetTaxDays;
 
 	//------------------------------------------------------------------------------------------------
 	override static LF_TestLegacySnapshot Take()
 	{
 		LF_TestLegacySnapshot snapshot = super.Take();
 		if (snapshot)
+		{
 			snapshot.m_aTurfPoles = LF_TurfSavePayload.ExportRows();
+			snapshot.m_aTurfRaises = LF_TurfSavePayload.ExportRaises();
+			snapshot.m_aStreetTaxDays = LF_TurfSavePayload.ExportTaxDays();
+		}
 
 		return snapshot;
 	}
@@ -234,5 +240,11 @@ modded class LF_TestLegacySnapshot
 		// After the organizations: the holders are the ones the session had, so no register check.
 		if (m_aTurfPoles)
 			LF_TurfSavePayload.ApplyAll(m_aTurfPoles, false);
+
+		// After the holders, which clear every raise (sites/turf-restart-progress keeps its e2e raise and tally).
+		if (m_aTurfRaises)
+			LF_TurfSavePayload.ApplyRaises(m_aTurfRaises, false);
+		if (m_aStreetTaxDays)
+			LF_TurfSavePayload.ApplyTaxDays(m_aStreetTaxDays);
 	}
 }
