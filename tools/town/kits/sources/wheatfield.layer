@@ -153,3 +153,23 @@ GenericEntity WheatField_Sign : "{F82F6440A45EE705}Prefabs/Props/Signs/LF_Sign_C
  coords 38 0 -52
  angleY 180
 }
+GenericEntity WheatField_BarrelGate : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 45 0 -51
+ angleY 180
+}
+GameEntity WheatField_LampGate : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 45 1.085 -51
+}
+GenericEntity WheatField_GlowGate : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 45 1.365 -51
+}
+GenericEntity WheatField_BarrelUnload : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 47 0 -62.5
+ angleY 90
+}
+GameEntity WheatField_LampUnload : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 47 1.085 -62.5
+}
+GenericEntity WheatField_GlowUnload : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 47 1.365 -62.5
+}

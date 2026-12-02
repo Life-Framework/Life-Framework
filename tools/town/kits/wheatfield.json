@@ -550,6 +550,111 @@
       "floor": "f0"
     },
     {
+      "id": "wheat-field-barrel-gate",
+      "name": "WheatField_BarrelGate",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        45,
+        0,
+        -51
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "wheat-field-lamp-gate",
+      "name": "WheatField_LampGate",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        45,
+        0,
+        -51
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "lift": 1.085
+    },
+    {
+      "id": "wheat-field-glow-gate",
+      "name": "WheatField_GlowGate",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        45,
+        0,
+        -51
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "lift": 1.365
+    },
+    {
+      "id": "wheat-field-barrel-unload",
+      "name": "WheatField_BarrelUnload",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        47,
+        0,
+        -62.5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.012
+    },
+    {
+      "id": "wheat-field-lamp-unload",
+      "name": "WheatField_LampUnload",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        47,
+        0,
+        -62.5
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "lift": 1.116
+    },
+    {
+      "id": "wheat-field-glow-unload",
+      "name": "WheatField_GlowUnload",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        47,
+        0,
+        -62.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "lift": 1.396
+    },
+    {
       "id": "wheat-field-sign",
       "name": "WheatField_Sign",
       "prefab": "{F82F6440A45EE705}Prefabs/Props/Signs/LF_Sign_Chalkboard.et",
