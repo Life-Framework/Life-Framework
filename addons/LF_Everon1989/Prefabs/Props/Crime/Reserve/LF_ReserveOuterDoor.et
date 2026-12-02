@@ -5,7 +5,7 @@ GenericEntity : "{D31F7A5C92B84E06}Prefabs/Props/Roleplay/BankVault/LF_BankStaff
    additionalActions + {
     LF_ReserveStartAction "{751E11C9D31E4CE8}" {
      ParentContextList {
-      "default"
+      "SCR_DoorUserAction"
      }
     }
    }
