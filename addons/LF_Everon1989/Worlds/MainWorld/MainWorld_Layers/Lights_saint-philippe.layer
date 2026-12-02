@@ -22,6 +22,22 @@ GenericEntity Glow_saint_philippe_sp_b03_2 : "{E24B79E78F3A5685}Prefabs/Props/Li
  }
  coords 4450.34 14.85 10709.05
 }
+GenericEntity Glow_saint_philippe_sp_b06_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4471.34 14.6 10753.12
+}
+GenericEntity Glow_saint_philippe_sp_b06_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4472.67 17.8 10745.61
+}
 GenericEntity Glow_saint_philippe_sp_b07_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
  components {
   LF_NightLightComponent "{56B3030CD27BB27B}" {
@@ -102,6 +118,22 @@ GenericEntity Glow_saint_philippe_sp_b17_0 : "{E24B79E78F3A5685}Prefabs/Props/Li
  }
  coords 4479.12 17.51 10651.46
 }
+GenericEntity Glow_saint_philippe_sp_b20_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4465.54 13.9 10782.91
+}
+GenericEntity Glow_saint_philippe_sp_b20_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4466.81 17.1 10775.68
+}
 GenericEntity Glow_saint_philippe_sp_b23_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
  components {
   LF_NightLightComponent "{56B3030CD27BB27B}" {
@@ -109,6 +141,14 @@ GenericEntity Glow_saint_philippe_sp_b23_0 : "{E24B79E78F3A5685}Prefabs/Props/Li
   }
  }
  coords 4499.38 18.42 10642.85
+}
+GenericEntity Glow_saint_philippe_sp_b25_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4526.03 18.1 10657.81
 }
 GenericEntity Glow_saint_philippe_sp_b32_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
  components {
@@ -125,14 +165,6 @@ GenericEntity Glow_saint_philippe_sp_b33_0 : "{E24B79E78F3A5685}Prefabs/Props/Li
   }
  }
  coords 4539.81 18.85 10670.43
-}
-GenericEntity Glow_saint_philippe_sp_b36_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- components {
-  LF_NightLightComponent "{56B3030CD27BB27B}" {
-   m_fHourOff 23
-  }
- }
- coords 4541.36 18.68 10663.93
 }
 GenericEntity Glow_saint_philippe_sp_b38_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
  components {
@@ -165,6 +197,22 @@ GenericEntity Glow_saint_philippe_sp_b39_1 : "{E24B79E78F3A5685}Prefabs/Props/Li
   }
  }
  coords 4435.96 16.13 10779.29
+}
+GenericEntity Glow_saint_philippe_sp_b43_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4410.45 12.1 10764.8
+}
+GenericEntity Glow_saint_philippe_sp_b43_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4419.86 15.3 10769.81
 }
 GenericEntity Glow_saint_philippe_sp_b45_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
  components {
@@ -214,6 +262,38 @@ GenericEntity Glow_saint_philippe_sp_b50_0 : "{E24B79E78F3A5685}Prefabs/Props/Li
  }
  coords 4396.07 12.32 10743.01
 }
+GenericEntity Glow_saint_philippe_sp_b59_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4539.03 18.1 10634.99
+}
+GenericEntity Glow_saint_philippe_sp_b66_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4376.98 14.8 10694.66
+}
+GenericEntity Glow_saint_philippe_sp_b66_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4364.85 18 10692.96
+}
+GenericEntity Glow_saint_philippe_sp_b73_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4425.1 18.9 10604.26
+}
 GenericEntity Glow_saint_philippe_sp_b77_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
  components {
   LF_NightLightComponent "{56B3030CD27BB27B}" {
@@ -238,6 +318,30 @@ GenericEntity Glow_saint_philippe_sp_b79_1 : "{E24B79E78F3A5685}Prefabs/Props/Li
  }
  coords 4377.25 17.22 10662.44
 }
+GenericEntity Glow_saint_philippe_sp_b88_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4440.65 11.1 10839.19
+}
+GenericEntity Glow_saint_philippe_sp_b88_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4438.82 14.3 10846.53
+}
+GenericEntity Glow_saint_philippe_sp_b100_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4606.15 21 10774.6
+}
 GenericEntity Glow_saint_philippe_sp_b117_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
  components {
   LF_NightLightComponent "{56B3030CD27BB27B}" {
@@ -245,6 +349,22 @@ GenericEntity Glow_saint_philippe_sp_b117_0 : "{E24B79E78F3A5685}Prefabs/Props/L
   }
  }
  coords 4645.7 24.29 10733.25
+}
+GenericEntity Glow_saint_philippe_sp_b121_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4336.78 16.2 10613.08
+}
+GenericEntity Glow_saint_philippe_di_b64_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4649.33 19.9 10564.58
 }
 GenericEntity LampHead_saint_philippe_1 : "{E8943F7063E1262D}Prefabs/Props/Lights/LF_LampHeadNight.et" {
  coords 4382.1 16.15 10666.9

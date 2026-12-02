@@ -1,5 +1,9 @@
 # Roadmap
 
+> **Now (2026-12-02): island polish.** No new features: the whole of Everon populated, placed, lit, interactive and
+> with polished screens, from what exists ([island-polish.md](island-polish.md), epic #6012). The 0.6.0 plan is
+> dropped.
+
 > **Now: first 2 hours polish, then 0.2.1.** The maintainer's focus since 2026-11-22 is the first two hours on
 > Everon (hostel bed, clerk and welcome pack, starter car, apples, juice, market, the F2 starter quests):
 > polished and easy to learn, every step marked, every screen simple. After the 0.2.1 wave lands, a full

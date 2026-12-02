@@ -5,7 +5,7 @@
 //     side building of a fitted business do not;
 //   - a glow stands outside the street-facing wall of its building, at window height above the dossier's ground;
 //   - a big three-floor building gets three glows, a small one a single glow; hours go off between 22 and 02, never in one blink;
-//   - the committed layer matches the script, holds 25 to 40 glows and 10 to 15 lamp pieces, and overrides the prefab component by GUID.
+//   - the committed layer matches the script, holds 25 to 60 glows and 10 to 15 lamp pieces, and overrides the prefab component by GUID.
 // red-proof: with `occupied` letting a `partOf` side building through, three cases printed FAIL (the side building, 54 glows over the
 // 40 cap, the committed layer no longer matching the script) (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
@@ -70,7 +70,7 @@ const real = loadPlace(ROOT, "saint-philippe");
 const seatsFile = seatsPath(ROOT, "saint-philippe");
 const all = frameRows(buildAll(real, existsSync(seatsFile) ? JSON.parse(readFileSync(seatsFile, "utf8")) : null)); // each row in its prefab's frame, as main() writes it
 check(all.errors.length === 0, `Saint-Philippe lights build: ${all.errors.join("; ")}`);
-check(all.glows.length >= 25 && all.glows.length <= 40, `25 to 40 glows (${all.glows.length})`);
+check(all.glows.length >= 25 && all.glows.length <= 60, `25 to 60 glows (${all.glows.length})`); // 46 once the nine fitted shops, farm, orchard and timber yard read exists (#6097)
 const gapLamps = all.lamps.filter((l) => !l.front);
 check(gapLamps.length + all.heads.length >= 10 && gapLamps.length + all.heads.length <= 15, `10 to 15 lamp pieces beside the front lamps (${gapLamps.length + all.heads.length})`);
 // Card C of the night sweep (2026-11-25): every dark front has its own lamp, within sight of its sign.

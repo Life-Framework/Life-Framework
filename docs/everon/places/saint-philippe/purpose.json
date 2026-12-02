@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "place": "saint-philippe",
- "generated": "2026-11-18",
+ "generated": "2026-12-02",
  "note": "Building purpose allocation (C:/LF/lead/town-allocation-saint-philippe.md). Every enterable building of the three Saint-Philippe surveys, once; scenery with no door is left out. A row with partOf is carried by its parent building's marker (a side shed or workshop of a fitted slot).",
  "tiers": {
   "T1": {
@@ -89,8 +89,8 @@
    "doors": 13,
    "purpose": "b",
    "use": "bakery (boulangerie)",
-   "status": "planned",
-   "card": "S7",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3227
   },
   {
@@ -104,7 +104,7 @@
    "doors": 18,
    "purpose": "d",
    "use": "church (Saint-Philippe), open",
-   "status": "planned",
+   "status": "exists",
    "card": "D1",
    "issue": 3238
   },
@@ -167,8 +167,8 @@
    "doors": 1,
    "purpose": "b",
    "use": "newsagent / tabac kiosk (tourist map, papers)",
-   "status": "planned",
-   "card": "S4",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3222
   },
   {
@@ -278,8 +278,8 @@
    "doors": 13,
    "purpose": "b",
    "use": "butcher (boucherie-charcuterie)",
-   "status": "planned",
-   "card": "S8",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3228
   },
   {
@@ -336,8 +336,8 @@
    "doors": 4,
    "purpose": "b",
    "use": "seed & feed (farm supply)",
-   "status": "planned",
-   "card": "S5",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3223
   },
   {
@@ -437,10 +437,10 @@
    "x": 4544.2,
    "z": 10663.2,
    "doors": 1,
-   "purpose": "b",
-   "use": "fence yard side workshop (part of b33)",
-   "status": "flight",
-   "card": "FLIGHT"
+   "purpose": "e",
+   "use": "fence yard side workshop: Propriété privée",
+   "status": "planned",
+   "card": "L0"
   },
   {
    "id": "sp:b37",
@@ -545,8 +545,8 @@
    "doors": 15,
    "purpose": "b",
    "use": "barber (coiffeur)",
-   "status": "planned",
-   "card": "B1",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3236
   },
   {
@@ -641,8 +641,8 @@
    "doors": 1,
    "purpose": "b",
    "use": "org registry (organisation office, war board)",
-   "status": "planned",
-   "card": "X33",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3410
   },
   {
@@ -746,8 +746,8 @@
    "doors": 4,
    "purpose": "b",
    "use": "hardware store (quincaillerie et matériaux): tools, build materials, flashlight, radio, miner's supply counter",
-   "status": "planned",
-   "card": "S2",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3220
   },
   {
@@ -814,8 +814,8 @@
    "doors": 9,
    "purpose": "b",
    "use": "supermarket (food and drink)",
-   "status": "planned",
-   "card": "S1",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3219
   },
   {
@@ -881,9 +881,9 @@
    "z": 10609,
    "doors": 4,
    "purpose": "e",
-   "use": "farm barn: Propriété privée",
-   "status": "planned",
-   "card": "L0",
+   "use": "farm (plots, seed crates)",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3204
   },
   {
@@ -1080,8 +1080,8 @@
    "doors": 14,
    "purpose": "b",
    "use": "pharmacy (drugstore)",
-   "status": "planned",
-   "card": "S3",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3221
   },
   {
@@ -1171,10 +1171,10 @@
    "x": 4615.5,
    "z": 10669.4,
    "doors": 1,
-   "purpose": "b",
-   "use": "fuel station kiosk (part of b107)",
-   "status": "flight",
-   "card": "FLIGHT"
+   "purpose": "e",
+   "use": "fuel station kiosk: Propriété privée",
+   "status": "planned",
+   "card": "L0"
   },
   {
    "id": "sp:b100",
@@ -1186,9 +1186,9 @@
    "z": 10779.5,
    "doors": 4,
    "purpose": "e",
-   "use": "farm barn: Propriété privée",
-   "status": "planned",
-   "card": "L0",
+   "use": "orchard (apple trees, fruit crates)",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3204
   },
   {
@@ -1473,8 +1473,8 @@
    "doors": 4,
    "purpose": "e",
    "use": "timber yard",
-   "status": "planned",
-   "card": "Y6",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 3175
   },
   {
@@ -1488,7 +1488,7 @@
    "doors": 1,
    "purpose": "d",
    "use": "wayside chapel, open",
-   "status": "planned",
+   "status": "exists",
    "card": "D1",
    "issue": 3238
   },
@@ -1661,7 +1661,7 @@
    "doors": 1,
    "purpose": "d",
    "use": "pink chapel, open",
-   "status": "planned",
+   "status": "exists",
    "card": "D1",
    "issue": 3238
   },
@@ -1840,11 +1840,11 @@
    "x": 4645.4,
    "z": 10561.3,
    "doors": 4,
-   "purpose": "a",
-   "partOf": "di:b48",
-   "status": "planned",
-   "card": "H5",
-   "issue": 3215
+   "purpose": "e",
+   "status": "exists",
+   "card": "EXISTS",
+   "issue": 3215,
+   "use": "fishing pond barn (pond slot)"
   },
   {
    "id": "di:b76",
@@ -2089,5 +2089,6 @@
    "card": "H6",
    "issue": 3216
   }
- ]
+ ],
+ "refreshed": "2026-12-02 (#6097): every row whose slot has a claim on main reads `exists`; b01 stays a home (the market slot is `shared` on it)."
 }
