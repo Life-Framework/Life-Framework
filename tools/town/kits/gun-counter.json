@@ -90,20 +90,12 @@
       "role": "sign",
       "verb": "against wall",
       "offset": [
-        -0.05,
-        1.432,
-        -0.164
+        2.85,
+        3.03,
+        8.1
       ],
-      "yaw": 180,
-      "from": "GunStore.et",
+      "yaw": 0,
       "config": [
-        {
-          "component": "MeshObject",
-          "set": {},
-          "blocks": [
-            "Materials"
-          ]
-        },
         {
           "component": "LF_SignComponent",
           "set": {
@@ -113,17 +105,12 @@
             "m_vTextColor": "0.93 0.86 0.66"
           },
           "blocks": []
-        },
-        {
-          "component": "Hierarchy",
-          "set": {
-            "PivotID": "\"socket_win_420x275_01\""
-          },
-          "blocks": []
         }
       ],
-      "wall": "free",
-      "floor": "f0"
+      "wall": "+z",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.04
     },
     {
       "id": "electricity-box-small-01",
@@ -1795,23 +1782,6 @@
       "verb": "on floor",
       "offset": [
         2.612,
-        1.021,
-        5.657
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.3
-    },
-    {
-      "id": "gun-counter-host-i1-b2-5",
-      "name": "Gun_Counter_Host_i1_b2_5",
-      "prefab": "{0D85F35B99C0657F}Prefabs/Props/Commercial/LF_ShelfGoods_MagPouch.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        3.046,
         1.021,
         5.657
       ],
