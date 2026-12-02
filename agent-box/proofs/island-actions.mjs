@@ -39,6 +39,8 @@ export function areaOf(place) {
 
 // A row offered only in a state: a cuffed suspect, a job, a sentence, an owned car. `aim none` there means "no state", not a hidden row.
 const STATE = [
+  // The motor-pool board's four Take rows show only to an on-duty officer (LF_PoliceCarPoolDrawAction.CanBeShownScript, #6343).
+  [/police_cars_board/i, "needs on-duty police"],
   [/booking|bail/i, "needs a cuffed suspect"],
   [/labour/i, "needs a job state"],
   [/jail_|prison|cell/i, "needs a prisoner state"],
@@ -47,11 +49,18 @@ const STATE = [
   // LF_MedicFleetPool.CanBeShownScript); the shortage notice hangs, and reads, only while the clinic is short (LF_ShortageNotice.Hangs).
   [/hospital_bed|medic_fleet_board/i, "needs medic duty"],
   [/shortage_notice/i, "only while the clinic is short"],
-  // Police rows offered only on duty, the fuel till only in a robbery (begun through the clerk's Talk), and the depot
-  // tanks' only row is the vanilla hatch 7.6 m up (confirmed by the police and #6372 sweeps, 2026-12-02).
+  // Police rows offered only on duty, the fuel till only in a robbery (begun through the clerk's Talk), confirmed by
+  // the police sweep, 2026-12-02.
   [/saint_philippe_police_police_kit_(armory|case_board)$|saint_philippe_police_cars_board$/, "needs police duty"],
   [/^Fit_saint_philippe_fuel_till$/, "needs a robbery (started through the clerk's Talk)"],
-  [/^Fit_montignac_depot_tank_(grey|rust)$/, "vanilla hatch 7.6 m up, no ground row"],
+  // #6376: the two Montignac tanks are vanilla FuelTank_01 props; the only context they carry is the vanilla hatch point 7.6 m up the
+  // tank (resolveChain: offset 0 7.58 -2.21, r 1.75), which no standing player can aim at. They host no Life Framework row; the
+  // depot's own row is `Fit_montignac_depot_depot_load` (LF_FuelDepot).
+  [/^Fit_montignac_depot_tank_/i, "vanilla tank prop: its only context is the hatch 7.6 m up, no mod row"],
+  // Island jobs (#6348, #6349, #6351): each row's own CanBeShownScript gates it on a state the proof does not set up.
+  [/farm_hive_\d+$/, "needs honeycomb in the hive (LF_HiveTakeAction.CanBeShownScript)"],
+  [/org_flag_wall$/, "needs an organisation leader (LF_OrgFlagWall.Offers); the flag points sit on the sample flags"],
+  [/wheat_field_unload$/, "needs a driver with a loaded reaper in the unload box (LF_GranaryUnloadAction.CanBeShownScript)"],
   // Bank back room (#6318): rows the robbery or breach gate offers, or a marker with no action of its own.
   [/saint_philippe_bank_lf_bank_vault$/, "needs a robbery (LF_Bank.GateReason) or a breach to repair"],
   [/saint_philippe_bank_bank_staff_door$/, "needs a breach charge in hand (LF_Breach.HasCharge)"],

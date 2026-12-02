@@ -149,6 +149,10 @@ GenericEntity Fit_saint_philippe_hardware_hardware_lamp_3 : "{0E2929AAD09289D1}P
  coords 4532.437 19.65 10629.131
  angleY -99
 }
+GenericEntity Fit_saint_philippe_hardware_hardware_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4529.215 18.6 10627.102
+ angleY -99
+}
 GenericEntity Fit_saint_philippe_hardware_hardware_shelf_3 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
  coords 4534.699 16.454 10626.163
  angleY -9
