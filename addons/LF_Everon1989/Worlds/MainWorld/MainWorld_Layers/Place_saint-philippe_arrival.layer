@@ -32,7 +32,7 @@ GenericEntity Fit_saint_philippe_arrival_town_hall_furniture_01 : "{73F7E5F73072
  angleY -8
 }
 LF_NpcBaseEntity Fit_saint_philippe_arrival_town_hall_clerk : "{446165FE77D592AC}Prefabs/Characters/Npcs/Outfits/LF_Npc_Clerk_1.et" {
- coords 4426.737 12.7 10651.732
+ coords 4426.615 12.7 10650.806
  angleY -8
 }
 GenericEntity Fit_saint_philippe_arrival_lf_sign_rules : "{884DF4029C8307DB}Prefabs/Props/Signs/LF_Sign_Plate.et" {
@@ -107,14 +107,14 @@ GenericEntity Fit_saint_philippe_arrival_relocated_target : "{F716FD32069F2BE8}P
  angleY -8
 }
 GenericEntity Fit_saint_philippe_arrival_arrival_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4419.493 15.450 10646.876
+ coords 4419.493 15.45 10646.876
  angleY -8
 }
 GenericEntity Fit_saint_philippe_arrival_arrival_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4416.225 15.450 10646.417
+ coords 4416.225 15.45 10646.417
  angleY -8
 }
 GenericEntity Fit_saint_philippe_arrival_arrival_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4422.562 15.450 10647.308
+ coords 4422.562 15.45 10647.308
  angleY -8
 }
