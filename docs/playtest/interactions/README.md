@@ -59,10 +59,30 @@ Broken rows found by a run are cards in chapter #6025.
 
 Rows still `FAIL` and filed: town map board (#6317), bank vault, money bag, staff door and fascia (#6318), church letter
 altar (#6319), clinic bed, shortage notice and medic fleet board (#6320). Some may be state-gated (the clinic bed
-needs a patient): the card says to add them to `STATE` if so. Not swept yet: `hostel`, `shops`, `police-jail`, `jobs`,
-`dock`, `transport`, `outlying` (about 10 min of session per 20 failing rows; run an area at a time). A character's
-row is matched by Talk, Quest or Roles (`aim` names a resident by prefab, not layer name); an overhead fascia sign needs
-pitch +40.
+needs a patient): the card says to add them to `STATE` if so. A character's row is matched by Talk, Quest or Roles, or
+by any action its entity or prefab hosts (`aim` names a resident by prefab, not layer name; a mannequin wears a
+Basebody mesh and counts as a person).
+
+## Second sweep (2026-12-02, the remaining seven areas, one session each, 15 min hold)
+
+Counts as the proof printed them (before the proof fixes below), PASS / FAIL / SKIP:
+
+| Area | Rows | PASS | FAIL | SKIP | Cards (chapter #6025) |
+|---|---|---|---|---|---|
+| `hostel` | 3 | 2 | 1 | 0 | fascia: sign-only skip |
+| `shops` | 64 | 52 | 12 | 0 | #6339 fuel till, #6340 pharmacy counter, #6341 supermarket shopkeeper |
+| `police-jail` | 63 | 12 | 8 | 43 | #6342 station armory, boards and plaque, #6343 cars board, #6344 range sign |
+| `jobs` | 50 | 40 | 8 | 2 | #6348 hives, #6349 flag wall, #6350 post office sign, #6351 wheat unload, #6352 woodlot |
+| `dock` | 20 | 17 | 2 | 1 | #6354 smokehouse |
+| `transport` | 31 | 27 | 3 | 1 | #6355 airfield desk, #6356 car lot UAZ |
+| `outlying` | 182 (3 runs of about 60, the 15 min cap) | 140 | 33 | 9 | #6372-#6380 |
+
+Proof fixes from the sweep, so these rows read PASS or SKIP now: the five clothing-store mannequins and Pascal (a person
+also passes on any action its entity or prefab hosts), and the five overhead fascia plates that failed (hostel, cafe, hardware,
+supermarket, bank: sign-only, read by sight, #6318). Re-run in session: `cafe_till`, `bar_pascal`, `mannequin_denim`,
+`mannequin_knit` all PASS. The town map board (#6317) is `SKIP` by prefab: `LF_TownBoard` has no mesh and its 12 card
+contexts are 0.12 m spheres 0.2 to 0.6 m off the centre line, so the centre-screen pick never hits one and the harness has
+no yaw verb to aim at each card.
 
 ## Adding a row to the skip list
 
