@@ -347,7 +347,13 @@ export async function seatRows(rows, kitRows, host, { reader, allowClip = false,
       // Its offset counts from a socket of the source building (a Hierarchy PivotID), not from the building's origin, and a
       // layer cannot hang an entity on a terrain building's socket: placed by offset it lands inside the shell (the bank
       // fascia floated 5 m, #2378). Left out; the kit needs the row as a building-space wall row.
-      res.skip = `hangs on socket ${sock} of the kit's source building: its offset is socket-relative, so it is left out of the layer (give the kit row a building-space offset)`;
+      // `hostCarries` on the kit row says the island building's own prefab already has this part on that socket (the vanilla
+      // Office_E_01 carries both roof ladders of the bank), so leaving it out is right and the fit only notes it. Any other
+      // socket row would be a missing sign or prop, which `town fit` refuses (fit.mjs, #6413).
+      if (s.hostCarries) {
+        res.skip = `hangs on socket ${sock}: the host building carries it itself (hostCarries), left out of the layer on purpose`;
+        res.hostCarries = true;
+      } else res.skip = `hangs on socket ${sock} of the kit's source building: its offset is socket-relative, so it is left out of the layer (give the kit row a building-space offset)`;
       res.notes.push(res.skip);
     } else if (m.mount === "free") res.notes.push("free: left as the kit puts it");
     else if (m.mount === "ground") {

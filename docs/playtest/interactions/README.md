@@ -16,11 +16,17 @@ tools\cli session down
 A layer entity in `addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_*.layer` whose prefab chain carries a
 `UserActionContext` (`tools/actions/place-action-contexts.mjs` `resolveChain`; hand-held items are left out). For each:
 
-1. `stand` 1 m off on the east, west, north and south side in turn (a side taken or blocked is stepped around).
-2. At pitch 0, -45, -25 and +20 read `aim`: the engine's own pick under the crosshair (context sphere plus aim ray), the
-   list the interact key offers.
-3. **PASS** when some side and pitch lists an action hosted by that entity (`selected=` or `offered=` names `@<entity>`).
-   **FAIL** when none does; the line carries what `aim` said instead (`aim none` or another entity's row).
+1. `stand` beside it (that streams it in), then `ctxs <entity>`: every context of the entity and its children that
+   carries an action, at its world point with its radius.
+2. For each context (up to 8), `reach <x> <y> <z> <entity> <n>`: the server picks the n-th spot (up to 3) on the floor
+   under the context point (a raised room floor, not the street outside), clear of props and characters, within
+   2.6 m of the eye and with a line of sight to the point, and moves the player there. `lookat <x> <y> <z>` then sets
+   the aim yaw and pitch straight at the point (and 6 degrees either side), and `aim` reads the engine's own pick under
+   the crosshair (context sphere plus aim ray), the list the interact key offers.
+3. Last resort: the old sweep, 1 m off on four sides at pitch 0, -45, -25, +20 and +40.
+4. **PASS** when some context lists an action hosted by that entity (`selected=` or `offered=` names `@<entity>`).
+   **FAIL** when none does; the line carries the player's spot, the context point, the look angles and what `aim` said
+   instead (`aim none` or another entity's row), or why `reach` found no spot (`no_spot ... clear= sight=`).
    **SKIP** for a row offered only in a state (a cuffed suspect, a job, a sentence, a running event): `aim none` there
    means "no state", not a hidden row. The skip patterns are `STATE` in `agent-box/proofs/island-actions.mjs`.
 
@@ -84,7 +90,38 @@ supermarket, bank: sign-only, read by sight, #6318). Re-run in session: `cafe_ti
 contexts are 0.12 m spheres 0.2 to 0.6 m off the centre line, so the centre-screen pick never hits one and the harness has
 no yaw verb to aim at each card.
 
+## Third sweep with v2 (2026-12-02, `ctxs` + `reach` + `lookat`, one session per area group)
+
+| Area | Rows | FAIL before (second sweep) | PASS | FAIL | SKIP | Still failing |
+|---|---|---|---|---|---|---|
+| `shops` | 66 | 12 | 59 | 3 | 4 | pharmacy counter (#6340), supermarket shopkeeper (#6341, context at floor height r 0.3), market stall (a neighbouring trader's row wins the pick) |
+| `jobs` | 52 | 8 | 47 | 5 | 0 | three hives (#6348), flag wall (#6349), wheat unload (#6351): main has since made all five state `SKIP`s (their CanBeShownScript gates) |
+| `outlying` | 182 | 33 | 166 | 8 | 8 | five lighthouse pallets (#6375: spot found, exact aim, `aim none`), outpost generator (#6379), reserve substation and vault (#6377: no context with an action at runtime, `ctxs none`) |
+
+Every other row the second sweep failed in these areas was a proof miss. The new STATE rows (police duty for the armory,
+case board and cars board; the fuel till's robbery; the Montignac tanks' 7.6 m hatch) were confirmed by the police and
+#6372 sweeps. The police station's rank board loses to the building's light switch (`SCR_TurnOnAction`) from every spot.
+
+Also re-run once: `police-jail` 16 PASS, 1 FAIL (rank board), 46 SKIP (the range sign and targets pass); `dock` 19 PASS,
+1 FAIL (wholesale fascia: no spot within reach of the plate); `transport` 29 PASS, 2 FAIL (airfield school desk and chair,
+#6355: 76 of 80 spots around them are blocked, so the proof cannot say yet).
+
+## Fixes after the third sweep (2026-12-02)
+
+- **Police rank board (#6342).** The board hung 0.5 m from the villa's own `SCR_TurnOnAction` point (a context at
+  4547.08, 19.95, 10746.6, r 1.5), so the pick landed on that point from every spot. `aim` now ends with
+  ` ctxat=<x,y,z> ctxr=<m>`, the picked context's own point, so a loss like this names its winner. The kit row moved
+  1.2 m along the same wall (`police.json` rank board offset z 0.85 to 2.05); the proof then reads PASS from the station floor.
+
+Shops sweep (2026-12-02, #6339): the attended fuel till `Fit_saint_philippe_fuel_till` is `SKIP`. Its only row,
+`LF_RobAction`, is `m_bDialogueOnly` and its `CanBeShownScript` is false: the till is robbed through the clerk's Talk row
+with a weapon drawn, so `aim none` at the till is the design, not a hidden row.
+
 ## Adding a row to the skip list
 
 A row that only works in a state goes in `STATE` with the reason. A row that works but looks broken to the proof (an
 action hosted by a child entity, a context under a pitch the scan does not reach) is a proof bug: fix the proof, do not skip.
+
+Decor is a skip too, with its reason: the north outpost's generator (#6379) is the vanilla `GeneratorPortable_USSR_01`
+placed as dressing. Its `powerswitch` context carries no action, so the new `ctxs` verb lists nothing for it; the
+outpost's real rows (board, quartermaster, buyer, guards) are separate entities and stay checked.

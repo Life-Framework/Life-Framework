@@ -50,7 +50,7 @@ tools\cli look place:<place>/<slot> --interior <row>  # at one kit row (Fit_ nam
   ships those.
 - No step types a coordinate: every number comes from the dossier. A kit holds none.
 - Rows are seated on the island host's own floors and walls (`tools/town/seat.mjs`); a row that still cuts the shell
-  refuses the fit. Fix the kit row instead of reaching for `--allow-clip`. A socket-hung row (a fascia) is left out of the layer.
+  refuses the fit. Fix the kit row instead of reaching for `--allow-clip`. A row hung on a socket of the kit's source building (a `Hierarchy` `PivotID`, a fascia on `socket_win_...`) cannot go in a layer, so `town fit` and `fit --check` refuse it by name (the gun store had no street sign for weeks, #6413): give the kit row a building-space offset. A row the island building's own prefab already carries (the bank's roof ladders) is marked `"hostCarries": true` and only noted.
 - Core never reads the mapping; what reaches the game is the fitted layer with `LF_PlaceComponent` and feature
   components. Core text stays neutral (place names are pack strings).
 - A fitted vanilla building gets its destruction override (D15), or a fitted floor falls in.
