@@ -25,7 +25,7 @@ GenericEntity : "{B26D228CF60863F6}Prefabs/Items/Core/InteractableItem_Base.et" 
      PreviewRenderAttributes "{057B0757A778ED29}" {
       CameraPreset Front
       CameraOrbitAngles -35 30 0
-      CameraDistanceToItem 3.6
+      CameraDistanceToItem 12
       FOV 10
      }
     }
