@@ -38,17 +38,35 @@ export const PROPS = {
   bin: { prefab: "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et", source: VANILLA_SOURCE, wall: true, gap: 0.9, cls: "SCR_DestructibleEntity" },
   flowers: { prefab: "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et", source: VANILLA_SOURCE, wall: true, gap: 1.2, cls: "SCR_DestructibleEntity", ground: true, optional: true, half: 0.5, out: 0.15 },
   line: { prefab: "{801E1CA69F368C44}Prefabs/Structures/Civilian/ClotheslineFrame_01.et", source: VANILLA_SOURCE, wall: false, gap: 2.5, rear: 3.2, doors: true, half: 1.2, optional: true },
+  // The vanilla street lamp of the village dressing layer: free-standing in the front yard, on probed level ground, clear of doors and of the next house.
+  lamp: { prefab: "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et", source: VANILLA_SOURCE, wall: false, gap: 3, rear: 2.5, doors: true, ground: true, rotate: false, half: 0.3, optional: true },
 };
 
-// One house, its props in order. A bench and a bin sit at the door, flower boxes under the front windows, a washing line behind.
-export const PLAN = {
-  b10: ["bench", "bin"],
-  b09: ["bench-red", "bin", "flowers"],
-  b16: ["bench", "flowers"],
-  b17: ["bench", "bin"],
-  b50: ["flowers", "line"],
-  b47: ["bin", "flowers", "line"],
+// One house, its props in order, per place. A bench and a bin sit at the door, flower boxes under the front windows, a washing line behind.
+// A home the mapping names that is not listed here gets DEFAULT_PLAN (a refit of a listed house never changes).
+export const PLANS = {
+  "saint-philippe": {
+    b10: ["bench", "bin"],
+    b09: ["bench-red", "bin", "flowers"],
+    b16: ["bench", "flowers"],
+    b17: ["bench", "bin"],
+    b50: ["flowers", "line"],
+    b47: ["bin", "flowers", "line"],
+  },
 };
+
+// A village home with no plan of its own: a bench and a bin at the door, flower boxes under the front wall and a lamp in the yard.
+// Every prop of it is optional (a house with no clear wall for one just goes without), and the same door, carriageway and
+// neighbour rules as a listed house apply. A building that is no home gets no plan.
+export const DEFAULT_PLAN = ["bench", "bin", "flowers", "lamp"];
+
+// Pure: { kinds, dflt } for one building of a place; { why } when the building cannot hold street life.
+export function planFor(place, building, plans = PLANS) {
+  const own = plans[place]?.[building.id];
+  if (own) return { kinds: own, dflt: false };
+  if (!building.home || building.ruin) return { why: `${building.id} is no home (type ${building.type ?? "unknown"}); street life goes on a lived-in house` };
+  return { kinds: DEFAULT_PLAN, dflt: true };
+}
 
 const SIDEWAYS = [null, 0.5, -0.5, 0.75, -0.75, 0.3, -0.3, 0.9, -0.9, 0.15, -0.15];
 const LINE_SIDEWAYS = [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2]; // a washing line also slides along the back wall to clear a door's swing (b50 stood 0.12 m in one, #3888)
@@ -126,7 +144,8 @@ export function nearFootprint(x, z, corners, margin) {
 // One prop's plan on one house: the first sideways offset that seats on the wall and passes `refuse`.
 // `pins`: { points: { "x,z": ground y } } for the ground props; a point it lacks goes into `need` ([x, z, rayFromY]) and the prop is
 // reported pending, so one probe boot answers every candidate of every bench.
-async function planProp({ kind, building, dossier, root, shell, readGame, others, pins = null, need = null }) {
+// `provisional` (a dry run with no probe): a spot whose ground is not probed yet is returned as planned, `unprobed`, instead of pending.
+async function planProp({ kind, building, dossier, root, shell, readGame, others, pins = null, need = null, provisional = false }) {
   const prop = PROPS[kind];
   DROP_KITS[`street-${kind}`] = { prefab: prop.prefab, source: prop.source };
   const template = { schema: 1, kind: "drops", slots: [{ id: SLOT, required: false, kit: `street-${kind}`, host: "building", needs: { interior: "optional" }, places: [] }] };
@@ -182,6 +201,7 @@ async function planProp({ kind, building, dossier, root, shell, readGame, others
           pts.forEach((q, i) => {
             if (unknown[i]) need.push([q[0], q[1], e.coords[1] + RAY_UP]);
           });
+          if (provisional) return { ok: true, e, kind, building: building.id, gap: prop.gap, unprobed: true };
           continue;
         }
         const bad = hitBlocks(pts.map((q) => pins.hits[pinKey(q[0], q[1])]));
@@ -203,14 +223,29 @@ async function planProp({ kind, building, dossier, root, shell, readGame, others
       }
     } else {
       // Along the back wall: the row's facing is away from the house, the frame's long side is across it.
-      e.yaw = r3(((e.yaw + 90 + 540) % 360) - 180);
+      if (prop.rotate !== false) e.yaw = r3(((e.yaw + 90 + 540) % 360) - 180);
       // The island's door leaves (the back and side doors the dossier lacks): the frame's two ends and its middle stay out of every swing.
       if (prop.doors && need) {
         const pts = benchPoints(e.coords[0], e.coords[2], e.yaw, prop.half);
         const unknown = pts.some((q) => !Number.isFinite(pins?.points?.[pinKey(q[0], q[1])]) || pins?.hits?.[pinKey(q[0], q[1])] === undefined);
         if (unknown) {
           for (const q of pts) need.push([q[0], q[1], e.coords[1] + RAY_UP]);
+          if (provisional) return { ok: true, e, kind, building: building.id, gap: prop.gap, unprobed: true };
           continue;
+        }
+        if (prop.ground) {
+          // A free-standing ground prop (the lamp) stands on the probed ground, not on a pile, and not on a slope or the stairs.
+          const bad = hitBlocks(pts.map((q) => pins.hits[pinKey(q[0], q[1])]));
+          if (bad) {
+            refusals["it would stand on " + bad] = 1;
+            continue;
+          }
+          const g = benchGround(pts.map((q) => pins.points[pinKey(q[0], q[1])]), e.coords[1]);
+          if (g.why) {
+            refusals[g.why] = 1;
+            continue;
+          }
+          e.coords = [e.coords[0], g.y, e.coords[2]];
         }
         const other = (dossier.buildings ?? []).find((o) => pts.some((q) => nearFootprint(q[0], q[1], o.footprint?.corners, 0.5)));
         if (other) {
@@ -239,7 +274,7 @@ export function withoutBenches(text) {
       else blocks.push([line]);
       return blocks;
     }, [])
-    .filter((b) => !/^\w+ Fit_\w+_(bench|flowers)\w*_b\d+ /.test(b[0]))
+    .filter((b) => !/^\w+ Fit_\w+_(bench|flowers|lamp)\w*_b\d+ /.test(b[0]))
     .map((b) => b.join("\n"))
     .join("\n");
 }
@@ -342,17 +377,20 @@ export async function main(args, { root = ROOT } = {}) {
     if (problems.length) throw new Error(problems.join("; "));
     const shell = shellReader(root);
     const readGame = await gameReader();
+    // A dry run with no probe plans the wall seats and says the ground is still to probe; the real run needs the pin file.
+    const provisional = Boolean(flags.dry && !flags.terrain);
     const planAll = async (pins, need) => {
       const out = [];
       for (const dr of entry.drops) {
         if (dr.place !== place) throw new Error(`drop ${dr.place}/${dr.building}: this step fits ${place}'s own buildings only`);
         const building = dossier.buildings.find((b) => b.id === dr.building);
         if (!building) throw new Error(`${dr.building} is not in the dossier`);
-        const kinds = PLAN[dr.building];
-        if (!kinds) throw new Error(`no props planned for ${dr.building} (PLAN in tools/town/street-life.mjs)`);
+        const plan = planFor(place, building);
+        if (plan.why) throw new Error(plan.why);
         const others = [];
-        for (const kind of kinds) {
-          const res = await planProp({ kind, building, dossier, root, shell, readGame, others, pins, need });
+        for (const kind of plan.kinds) {
+          const res = await planProp({ kind, building, dossier, root, shell, readGame, others, pins, need, provisional });
+          res.dflt = plan.dflt;
           out.push(res);
           if (res.ok) others.push({ x: res.e.coords[0], z: res.e.coords[2], gap: res.gap });
         }
@@ -362,7 +400,7 @@ export async function main(args, { root = ROOT } = {}) {
     let pins = readPins(root, place, SLOT);
     let need = [];
     results = await planAll(pins, need);
-    if (need.length) {
+    if (need.length && !provisional) {
       if (!flags.terrain) throw new Error(`the ground under ${new Set(need.map((n) => pinKey(n[0], n[1]))).size} bench point(s) is not in ${pinFileOf(place, SLOT)}: run again with --terrain`);
       const found = await probeGround(root, place, need, layerNameOf(place, SLOT));
       const doors = [...new Map([...(pins?.doors ?? []), ...found.doors].map((d) => [d.join(","), d])).values()];
@@ -383,7 +421,7 @@ export async function main(args, { root = ROOT } = {}) {
   const layerParts = [];
   const counts = {};
   for (const r of results) {
-    if (!r.ok && PROPS[r.kind].optional) {
+    if (!r.ok && (PROPS[r.kind].optional || r.dflt)) {
       // A bench with no level ground along any wall of its house is left out: a bench on a slope or on the stairs hovers or sinks.
       console.log(`skip  ${r.building} ${r.kind}: no clear spot for it (${r.why.split("; ").slice(0, 3).join("; ")}...)`);
       continue;
@@ -395,7 +433,7 @@ export async function main(args, { root = ROOT } = {}) {
     }
     counts[r.kind] = (counts[r.kind] ?? 0) + 1;
     const name = `Fit_${place.replaceAll("-", "_")}_street_life_${r.kind.replaceAll("-", "_")}_${r.building}`;
-    console.log(`prop  ${r.building} ${r.kind}: ${r.e.coords.join(" ")} yaw ${r.e.yaw}`);
+    console.log(`prop  ${r.building} ${r.kind}: ${r.e.coords.join(" ")} yaw ${r.e.yaw}${r.unprobed ? " (ground not probed: run with --terrain before the real fit)" : ""}`);
     layerParts.push(entityLine(r.e, name, PROPS[r.kind].cls));
   }
   if (failed) {

@@ -7,11 +7,13 @@
 //   - withoutBenches takes the bench entities out of a layer text and keeps every other one;
 //   - every bench of the committed Saint-Philippe layer rests on the highest probed point of its footprint (within 2 cm), on
 //     ground that spans at most 13 cm, and the pin file holds every one of its five points.
-// red-proof: with the step test removed from benchGround, the stairs case printed FAIL (2026-11-21).
+//   - the plan is keyed by place (#6443): Saint-Philippe's six houses keep their props, a home of any other place gets DEFAULT_PLAN.
+// red-proof: with the step test removed from benchGround, the stairs case printed FAIL (2026-11-21); with planFor looking a building id up in
+// every place's table (the old id-only key), "Montignac's b10 is not Saint-Philippe's b10" printed FAIL (2026-12-02, #6443).
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { benchGround, benchPoints, hitBlocks, nearFootprint, withoutBenches } from "./street-life.mjs";
+import { benchGround, benchPoints, DEFAULT_PLAN, hitBlocks, nearFootprint, planFor, PLANS, PROPS, withoutBenches } from "./street-life.mjs";
 import { pinKey } from "./terrain.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -41,6 +43,23 @@ check(benchPoints(100, 200, 90, 0.5)[1][1] > 199.45 && benchPoints(100, 200, 90,
 const b44 = [[4401.43, 10742.32], [4381.23, 10741.97], [4381.57, 10722.68], [4401.77, 10723.03]];
 check(nearFootprint(4394.74, 10735.6, b44, 0.5), "a point inside a footprint is refused");
 check(nearFootprint(4394, 10742.5, b44, 0.5) && !nearFootprint(4394, 10744, b44, 0.5), "a point within 0.5 m of an edge is refused, 1.7 m off is clear");
+
+// The plan is keyed by place (#6443): Saint-Philippe's six houses keep their props exactly, any other place's homes get the default plan.
+check(JSON.stringify(PLANS["saint-philippe"]) === JSON.stringify({ b10: ["bench", "bin"], b09: ["bench-red", "bin", "flowers"], b16: ["bench", "flowers"], b17: ["bench", "bin"], b50: ["flowers", "line"], b47: ["bin", "flowers", "line"] }), "Saint-Philippe's plan is unchanged by the keying");
+for (const id of Object.keys(PLANS["saint-philippe"])) {
+  const p = planFor("saint-philippe", { id, home: true });
+  check(p.kinds === PLANS["saint-philippe"][id] && p.dflt === false, `saint-philippe ${id} keeps its own plan`);
+}
+const home = planFor("montignac", { id: "b03", type: "townhouse", home: true });
+check(home.dflt === true && home.kinds === DEFAULT_PLAN, "a Montignac home gets the default plan");
+check(planFor("montignac", { id: "b10", home: true }).dflt === true, "Montignac's b10 is not Saint-Philippe's b10 (the plan is keyed by place)");
+check(planFor("montignac", { id: "b02", type: "government", home: false }).why, "a building that is no home gets no default plan");
+check(planFor("montignac", { id: "b99", type: "house", home: true, ruin: true }).why, "a ruin gets no default plan");
+check(DEFAULT_PLAN.every((k) => PROPS[k]), "every default prop is a known prop");
+check(DEFAULT_PLAN.every((k) => PROPS[k].optional || k === "bin"), "a default prop other than the bin is optional; the bin is skipped by the run, not refused");
+const dressing = readFileSync(join(ROOT, "addons/LF_Everon1989/Worlds/Everon1989Town/Everon1989Town_Layers/Village_Dressing.layer"), "utf8");
+check(dressing.includes(PROPS.lamp.prefab), "the lamp is the vanilla street lamp of the village dressing layer (a listed `also` source)");
+check(withoutBenches("GenericEntity Fit_m_street_life_lamp_b03 : \"{A}l.et\" {\n coords 1 2 3\n}\nSCR_DestructibleEntity Fit_m_street_life_bin_b03 : \"{B}q.et\" {\n coords 4 5 6\n}\n").includes("bin_b03") && !withoutBenches("GenericEntity Fit_m_street_life_lamp_b03 : \"{A}l.et\" {\n coords 1 2 3\n}\n").includes("lamp"), "withoutBenches drops the lamps the probe must not land on");
 
 const layer = "GenericEntity Fit_x_street_life_bench_b10 : \"{A}p.et\" {\n coords 1 2 3\n}\nSCR_DestructibleEntity Fit_x_street_life_bin_b10 : \"{B}q.et\" {\n coords 4 5 6\n}\nGenericEntity Fit_x_street_life_bench_red_b09 : \"{C}r.et\" {\n coords 7 8 9\n}\n";
 const kept = withoutBenches(layer + "SCR_DestructibleEntity Fit_x_street_life_flowers_b09 : \"{D}s.et\" {\n coords 1 1 1\n}\n");
