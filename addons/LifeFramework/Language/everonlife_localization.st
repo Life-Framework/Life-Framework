@@ -8398,6 +8398,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "The vehicle is out by the shed."
      Comment "Hidden garage take out done."
     }
+    CustomStringTableItem "{5C1E7A93B4D208F6}" {
+     Id "LF-HideoutLease_AtCap"
+     Target_en_us "No lease. Your gang already holds %1 hideouts, the most it can. Give one up first."
+     Comment "Lease board toast when the gang already holds the most hideouts; %1 is that number."
+    }
     CustomStringTableItem "{04644BCE9E374378}" {
      Id "LF-HideoutLease_Free"
      Target_en_us "Nobody holds this lease. Rent is {currency:sym}%1 a day from the gang fund."

@@ -82,7 +82,7 @@ async function run(args) {
   }
   const pi = args.indexOf("--phase");
   const phase = pi >= 0 ? args[pi + 1] : "fly";
-  const k = await openKit("first-flight", { arriveFirst: phase === "fly" });
+  const k = await openKit("first-flight", { arriveFirst: phase === "fly" || phase === "store" });
   const { on, wait, step, state, shot, serverLog } = k;
   const heli = (...words) => on({ verb: "heli", words }, 15000);
   const worth = () => Number(state().cash || 0) + Number(state().bank || 0);
@@ -114,6 +114,29 @@ async function run(args) {
     const seat = sitDown();
     step("11 the owner sits in the pilot seat of the helicopter taken out", seat.status === "ok", `${seat.status} ${seat.detail}`);
     shot("first_flight_after_restart");
+    return k.finish();
+  }
+
+  if (phase === "store") {
+    // The shortest road to `back`: hour 20, the $14,000 buy, the helicopter left stored in the hangar. No license
+    // sheet, no flying and no pad leg (the pad leg is `--phase fly`), so a restart can follow at once.
+    on({ verb: "checkpoint", words: ["20"] }, 20000);
+    wait(3000);
+    const s0 = state();
+    step("s0 checkpoint 20 leaves the account the price", worth() >= PRICE, `cash=${s0.cash} bank=${s0.bank} org=${s0.org}`);
+    // The license is a stand-in here (`licence PILOT`, the dev gate); `--phase fly` earns it at the desk.
+    const lic = on({ verb: "licence", name: "PILOT" }, 15000);
+    wait(2000);
+    step("s0b the pilot license is held (dev grant)", lic.status === "ok", `${lic.status} ${lic.detail}`);
+    on({ verb: "stand", entityName: HANGAR, words: ["e3"] });
+    wait(2500);
+    const before = worth();
+    const buy = heli("buy");
+    wait(2500);
+    step("s1 the hangar sells the UH-1H for $14,000", /buy done/.test(String(buy.detail)) && before - worth() === PRICE, `${buy.detail}; account ${before} -> ${worth()}`);
+    const stored = kv(heli("list").detail);
+    step("s2 it is stored in the hangar, nothing in the world", !!stored.stored && stored.stored !== "none" && stored.inworld === "0", JSON.stringify(stored));
+    console.log(`Now: node agent-box/session.mjs pull <dir>, then node agent-box/session.mjs restart, then first-flight --phase back (stored id ${stored.stored}).`);
     return k.finish();
   }
 
@@ -275,7 +298,7 @@ async function run(args) {
 
 export default {
   name: "first-flight",
-  usage: "first-flight --phase fly|back [--selftest]   (on `up --mission island --profile full`; `session.mjs restart` between the phases)",
+  usage: "first-flight --phase fly|store|back [--selftest]   (on `up --mission island --profile full`; `session.mjs restart` between the phases; `store` is checkpoint 20 plus the buy, without the check flight or the pad leg)",
   // A reset clears the pockets and the owned helicopter; phase back reads what phase fly left.
   noReset: true,
   run: (ctx) => run(ctx?.args ?? []),

@@ -508,6 +508,19 @@ class LF_Hideout
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! True when leasing this site would be the organization's third base lease (MAX_BASE_LEASES): the
+	//! site is not one it already holds and it already holds the most. The lease board reads it to say
+	//! so instead of the generic refusal (#5261 round 5b).
+	static bool AtBaseLeaseCap(string organizationId, string hideoutId)
+	{
+		if (GetOwner(hideoutId) == organizationId)
+			return false;
+
+		array<string> bases = {};
+		return BaseLeasesOf(organizationId, bases) >= MAX_BASE_LEASES;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected static bool AssignAs(string hideoutId, string organizationId, LF_EHideoutTenancy tenancy)
 	{
 		if (!Server())
@@ -530,14 +543,10 @@ class LF_Hideout
 		}
 
 		// Two base leases per gang (#5291, D4); a site the organization already leases is no new one.
-		if (tenancy == LF_EHideoutTenancy.BASE && GetOwner(hideoutId) != organizationId)
+		if (tenancy == LF_EHideoutTenancy.BASE && AtBaseLeaseCap(organizationId, hideoutId))
 		{
-			array<string> bases = {};
-			if (BaseLeasesOf(organizationId, bases) >= MAX_BASE_LEASES)
-			{
-				Refuse(string.Format("assign refused: organization already leases %1 hideouts, the cap", MAX_BASE_LEASES));
-				return false;
-			}
+			Refuse(string.Format("assign refused: organization already leases %1 hideouts, the cap", MAX_BASE_LEASES));
+			return false;
 		}
 
 		LF_HideoutState state = Ensure(hideoutId);
