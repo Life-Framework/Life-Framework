@@ -254,6 +254,75 @@ class LF_ShopPriceList
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! One case for every line of a sheet (UI sweep 2026-12): a prefab's own name reads "Gravel Bag" and "Apple Juice" beside the
+	//! catalogue's "Wooden plank". A plain name (first word capital then lowercase letters, no " - " split, no model number or
+	//! all-capital word) drops the capital off its later words; "M21 SWS", "ART II Scope", "Suit - Black Pants" and a proper
+	//! noun (Everon) keep theirs. Pure.
+	static string SentenceCase(string name)
+	{
+		if (name.IndexOf(" - ") >= 0 || name.IndexOf("#") >= 0)
+			return name;
+
+		array<string> words = {};
+		name.Split(" ", words, true);
+		if (words.Count() < 2 || !IsPlainCapitalWord(words[0]))
+			return name;
+
+		string result = words[0];
+		for (int i = 1; i < words.Count(); i++)
+		{
+			string word = words[i];
+			if (IsPlainCapitalWord(word) && !IsProperNoun(word))
+			{
+				string first = word.Substring(0, 1);
+				first.ToLower();
+				word = first + word.Substring(1, word.Length() - 1);	// lf-bounded: one word of an item name, a few characters
+			}
+			else if (word.Length() > 1 && word == LF_ShopPriceList.UpperOf(word))
+			{
+				// An all-capital word (II, SWS, AK) means a model or an acronym: leave the whole name as the pack wrote it.
+				return name;
+			}
+
+			result = result + " " + word;
+		}
+
+		return result;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static string UpperOf(string text)
+	{
+		string up = text;
+		up.ToUpper();
+		return up;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A capital letter, then at least one lowercase letter and nothing else.
+	protected static bool IsPlainCapitalWord(string word)
+	{
+		int len = word.Length();
+		if (len < 2)
+			return false;
+
+		string first = word.Substring(0, 1);
+		string rest = word.Substring(1, len - 1);
+		string lowRest = rest;
+		lowRest.ToLower();
+		string lowFirst = first;
+		lowFirst.ToLower();
+		// Upper-case first letter; the rest has case (so it is letters, not digits) and is all lowercase.
+		return first != lowFirst && rest == lowRest && rest != UpperOf(rest);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool IsProperNoun(string word)
+	{
+		return word == "Everon" || word == "Hawaiian";
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Rebuilds the lines from the shop's catalog and the search filter.
 	protected void FillRows()
 	{
@@ -272,7 +341,7 @@ class LF_ShopPriceList
 			if (!item || (item.m_iBuyPrice <= 0 && item.m_iSellPrice <= 0))
 				continue;
 
-			string shownName = WidgetManager.Translate(item.m_sDisplayName);
+			string shownName = SentenceCase(WidgetManager.Translate(item.m_sDisplayName));
 			if (!Matches(shownName, m_sFilter))
 				continue;
 
@@ -401,7 +470,7 @@ class LF_ShopPriceList
 		m_sSelectedLicence = string.Empty;
 		m_Selected = item.m_ItemPrefab;
 		m_Preview.Draw(m_Screen, LF_ShopItemPreview.Resolve(m_aShown, index));
-		m_sSelectedName = WidgetManager.Translate(item.m_sDisplayName);
+		m_sSelectedName = SentenceCase(WidgetManager.Translate(item.m_sDisplayName));
 		m_iSelectedPrice = item.m_iBuyPrice;
 		m_iSelectedSell = item.m_iSellPrice;
 		m_iQuantity = 1;

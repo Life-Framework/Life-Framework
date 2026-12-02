@@ -212,6 +212,33 @@ class LF_MapLegend
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The search rows' names: places that share a name ("Clinic, Saint-Philippe" three times) are numbered in
+	//! list order ("Clinic, Saint-Philippe (2)") so a player can tell the rows apart; a name seen once is unchanged.
+	static void ResultLabels(notnull array<string> names, notnull array<string> into)
+	{
+		into.Clear();
+		foreach (int i, string name : names)
+		{
+			int same;
+			int ordinal = 1;
+			foreach (int j, string other : names)
+			{
+				if (other != name)
+					continue;
+
+				same++;
+				if (j < i)
+					ordinal++;
+			}
+
+			if (same > 1)
+				into.Insert(name + " (" + ordinal.ToString() + ")");
+			else
+				into.Insert(name);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A place's type as the legend prints it: its kind's name, no town ("Bakery").
 	static string TypeName(notnull LF_MapPoi poi)
 	{
@@ -354,13 +381,15 @@ class LF_MapLegend
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.FIELD, "SearchField", "#LF-MapLegend_Search"));
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.BUTTON, "SearchButton", "#LF-MapLegend_Find"));
 		parts.Insert(LF_UIPart.CreateList("Results"));
-		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.HEADING, "KeyHeading", "#LF-MapLegend_Heading"));
+		// The category rows scroll in the sheet's body, so the Close button stays on a 1280x720 screen (the seven
+		// rows with the results list were taller than the screen and cut Close off, 2026-12-02).
+		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.HEADING, "KeyHeading", "#LF-MapLegend_Heading").InBody());
 		foreach (string category : categories)
 		{
 			if (IsHidden(hidden, category))
-				parts.Insert(LF_UIPart.CreateStatus(RowName(category), CategoryKey(category), "#LF-MapLegend_Off", "#LF-MapLegend_Show"));
+				parts.Insert(LF_UIPart.CreateStatus(RowName(category), CategoryKey(category), "#LF-MapLegend_Off", "#LF-MapLegend_Show").InBody());
 			else
-				parts.Insert(LF_UIPart.CreateStatus(RowName(category), CategoryKey(category), "#LF-MapLegend_On", "#LF-MapLegend_Hide"));
+				parts.Insert(LF_UIPart.CreateStatus(RowName(category), CategoryKey(category), "#LF-MapLegend_On", "#LF-MapLegend_Hide").InBody());
 		}
 
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.CLOSE, "Close", "#LF-MapLegend_Close"));
@@ -517,9 +546,9 @@ class LF_MapLegendUI : SCR_MapUIBaseComponent
 	protected static const string RESULT_ROW = "Result_";
 	protected static const float TAB_LEFT = 8;	// lf-fixed: the tab sits at the left edge of the map
 	protected static const float TAB_TOP = 260;	// lf-fixed: under the vanilla tool strip
-	protected static const float LIST_HEIGHT = 190;	// lf-fixed: eight rows scroll inside the sheet
+	protected static const float LIST_HEIGHT = 120;	// lf-fixed: three result rows show, up to eight scroll inside the sheet; the kit's minimum list height
 	protected static const float KEY_RIGHT = 10;	// lf-fixed: the key column's margin from the right edge
-	protected static const float KEY_TOP = 118;	// lf-fixed: under the vanilla top bar and the HUD money block (cash, bank, wanted), which stays on top of the map
+	protected static const float KEY_TOP = 150;	// lf-fixed: under the vanilla top bar and the HUD money block (cash, bank, wanted) and its "Next:" line, which stay on top of the map
 	protected static const float KEY_TAB_GAP = 36;	// lf-fixed: the column starts under its tab
 	protected static const float KEY_PAD = 6;	// lf-fixed
 	protected static const int KEY_PAPER = 0xC8EEE6D6;	// lf-fixed: the paper theme at about 78 % so the map shows through
@@ -1082,11 +1111,18 @@ class LF_MapLegendUI : SCR_MapUIBaseComponent
 		LF_MapLegend.Search(query, places.GetAllPois(), LF_MapLegend.MAX_RESULTS, hits);
 		m_Sheet.ClearList("Results");
 		m_aResults.Clear();
-		foreach (int i, int index : hits)
+		array<string> names = {};
+		foreach (int index : hits)
 		{
-			LF_MapPoi poi = places.GetAllPois()[index];
-			m_aResults.Insert(poi);
-			m_Sheet.AddListRow("Results", RESULT_ROW + i.ToString(), LF_MapLegend.NameOf(poi), "", "#LF-MapLegend_Go");
+			names.Insert(LF_MapLegend.NameOf(places.GetAllPois()[index]));
+		}
+
+		array<string> labels = {};
+		LF_MapLegend.ResultLabels(names, labels);
+		foreach (int i, int at : hits)
+		{
+			m_aResults.Insert(places.GetAllPois()[at]);
+			m_Sheet.AddListRow("Results", RESULT_ROW + i.ToString(), labels[i], "", "#LF-MapLegend_Go");
 		}
 
 		if (hits.Count() == 0 && !query.IsEmpty())
@@ -1166,13 +1202,21 @@ class LF_MapLegendUI : SCR_MapUIBaseComponent
 
 		m_Sheet.SetFieldText("SearchField", word);
 		RunSearch();
+		array<string> raw = {};
+		foreach (LF_MapPoi poi : m_aResults)
+		{
+			raw.Insert(LF_MapLegend.NameOf(poi));
+		}
+
+		array<string> labels = {};
+		LF_MapLegend.ResultLabels(raw, labels);
 		string names;
-		foreach (int i, LF_MapPoi poi : m_aResults)
+		foreach (int i, string label : labels)
 		{
 			if (i > 0)
 				names += "|";
 
-			names += LF_MapLegend.NameOf(poi);
+			names += label;
 		}
 
 		return string.Format("results=%1 names=%2", m_aResults.Count(), names);
