@@ -19,9 +19,9 @@ GenericEntity {
     UserActionContext "{E3C6450FBA15D7A5}" {
      ContextName "default"
      Position PointInfo "{8487B2A047F0522F}" {
-      Offset 0 1.089 0
+      Offset 0.55 0.95 -0.525
      }
-     Radius 1.6
+     Radius 1
     }
    }
    additionalActions {
