@@ -190,6 +190,10 @@
   lines, shelf picks and the counter are unchanged.
 
 ### Shop price list — `Feature/Shop/LF_ShopPriceList.c` (was `LF_ShopMenu`)
+- ✅ (2026-12-02, #6293) One case on every line: a prefab's own "Gravel Bag" and "Apple Juice" read "Gravel bag" and "Apple juice" beside
+  "Wooden plank" (`LF_ShopPriceList.SentenceCase`, also used on the order slip). Model names ("M21 SWS"), acronyms, "Item - Colour" lines and
+  Everon keep what the pack wrote. Covered by `LF_Test_ShopRowCase`; the 17 till sheets pass the `ui-sweep rich shop_` lint at 1280x720 and 1920x1080
+  (the proof's filter is `shop_`, not `shops`).
 - ✅ (2026-11-08, M1-13) Typed price list on `LF_UIScreen` with the
   `LF_UISkin.PriceList()` skin (paper, mono face, ink buttons): carried cash, a
   "Look for" field that narrows the list as you type, up to 40 lines of item
