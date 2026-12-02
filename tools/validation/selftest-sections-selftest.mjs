@@ -9,7 +9,7 @@
 // section fails the run" failed; with the replay sorted by finish time "output is replayed in registration order" failed;
 // with orderJobs reading the seed before the state "this worktree's own time beats the seed" failed. All restored.
 import { spawnSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { scratchDir } from "../lib/scratch.mjs";
@@ -74,6 +74,37 @@ S.add("boom", () => { throw new Error("section blew up"); });
   const c = runClean(crash);
   check(c.code === 1, `a crashing section fails the run: exit ${c.code}`);
   check(c.err.includes("section blew up"), `the crash message reaches stderr: ${c.err}`);
+
+  // ---- a section ended from outside says so, and is run once more (merge-drivers-selftest, CI run 46976926900:
+  // "section ... exited 1" with no output). process.reallyExit skips the exit hook, as TerminateProcess does.
+  const marker = JSON.stringify(join(dir, "ended-once"));
+  const once = fixture("silent-once", `
+import { existsSync, writeFileSync } from "node:fs";
+S.add("flaky", () => { if (!existsSync(${marker})) { writeFileSync(${marker}, "x"); process.reallyExit(1); } console.log("flaky second run ok"); });
+`);
+  const o1 = runClean(once);
+  check(o1.code === 0 && o1.out.includes("flaky second run ok"), `a section ended silently once passes on its re-run: exit ${o1.code} ${o1.out} ${o1.err}`);
+  check(/SILENT-SECTION section 'flaky' printed nothing and ended with exit 1 after \d+ ms, \d+ MB RAM free/.test(o1.err), `the silent end is logged: ${o1.err}`);
+  const always = fixture("silent-always", `
+S.add("dead", () => { process.reallyExit(1); });
+`);
+  const o2 = runClean(always);
+  check(o2.code === 1 && o2.out.includes("FAIL  section 'dead' exited 1"), `a section that ends silently twice fails the run: exit ${o2.code} ${o2.out}`);
+  check(/printed nothing and ended with exit 1/.test(o2.err) && /exit hook never ran/.test(o2.err), `and says how it ended: ${o2.err}`);
+  // A section that fails on its own is a real result: its exit hook line and its text are there, and it runs once.
+  const own = fixture("own-failure", `
+import { appendFileSync } from "node:fs";
+S.add("assert", () => { appendFileSync(${JSON.stringify(join(dir, "own-runs"))}, "r"); fail("a real assertion"); });
+`);
+  const o3 = runClean(own);
+  check(o3.code === 1 && o3.out.includes("FAIL  a real assertion") && /ended with exit 1 after \d+ ms, 1 failure\(s\) counted/.test(o3.err) && !/SILENT-SECTION/.test(o3.err), `a failing section names its exit and is not re-run: ${o3.out} ${o3.err}`);
+  check(readFileSync(join(dir, "own-runs"), "utf8") === "r", "a failing section ran exactly once");
+  // A process.exit(1) from inside the section names its caller.
+  const exiter = fixture("exiter", `
+S.add("quits", () => { process.exit(1); });
+`);
+  const o4 = runClean(exiter);
+  check(o4.code === 1 && /process\.exit\(1\) called at/.test(o4.err) && !/SILENT-SECTION/.test(o4.err), `a process.exit in a section is named, not mistaken for a kill: ${o4.err}`);
 
   // ---- a section async function is awaited
   const asy = fixture("async", `

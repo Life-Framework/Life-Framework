@@ -1,7 +1,7 @@
 // Proves the merge drivers on fixture files and a temporary git repo.
 // inputs: tools/**, agent-box/**, .githooks/**
 // Does not boot the game and does not merge this worktree.
-import { gitSync } from "../lib/git-retry.mjs";
+import { describeRun, gitSync } from "../lib/git-retry.mjs";
 import { sections } from "../lib/selftest-sections.mjs";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -497,9 +497,11 @@ scene("one silent scratch git init failure is retried", () => {
 scene("a scratch git init that always fails says so", () => {
   const deadRepo = locFixture("loc-init-dead");
   const deadMerge = git(deadRepo, ["merge", "theirs", "--no-edit"], { ...process.env, LF_GIT_FAIL_SILENTLY: "9" });
-  if (deadMerge.status === 0) fail("a scratch git init that always fails should leave the conf conflicted");
-  else if (!/lf-git: git .* failed 3 times \(exit 1, signal none\) with no output/.test(deadMerge.stderr)) fail(`a persistent git init failure should say so, got:\n${deadMerge.stderr}`);
-  git(deadRepo, ["merge", "--abort"]);
+  // A failure here prints what the merge did: exit code, signal, stdout and stderr (describeRun never says nothing).
+  if (deadMerge.status === 0) fail(`a scratch git init that always fails should leave the conf conflicted; the merge: ${describeRun(deadMerge)}`);
+  else if (!/lf-git: git .* failed 3 times \(exit 1, signal none\) with no output/.test(deadMerge.stderr)) fail(`a persistent git init failure should say so; the merge: ${describeRun(deadMerge)}`);
+  const abort = git(deadRepo, ["merge", "--abort"]);
+  if (abort.status !== 0) fail(`merge --abort after the dead init failed: ${describeRun(abort)}`);
 });
 
 // #2549, #2746: a generator that never exits must not hang `git merge`. The stub replaces PowerShell with a
