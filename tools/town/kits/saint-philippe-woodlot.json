@@ -397,7 +397,7 @@
       "offset": [
         0.5,
         0,
-        -21.5
+        -23.2
       ],
       "yaw": 0,
       "mount": "terrain",
@@ -416,38 +416,6 @@
         -11.5
       ],
       "yaw": 180,
-      "mount": "terrain",
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "crew-barrel-1",
-      "name": "TimberYard_crew_barrel_1",
-      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        11.5,
-        0,
-        -11.2
-      ],
-      "yaw": 0,
-      "mount": "terrain",
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "crew-barrel-2",
-      "name": "TimberYard_crew_barrel_2",
-      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        12.5,
-        0,
-        -11.4
-      ],
-      "yaw": 0,
       "mount": "terrain",
       "wall": "free",
       "floor": "f0"

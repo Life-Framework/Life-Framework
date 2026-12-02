@@ -10,7 +10,7 @@
     "Processor",
     "Workplace"
   ],
-  "rows": 23,
+  "rows": 21,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",

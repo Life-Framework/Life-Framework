@@ -130,18 +130,10 @@ GenericEntity Fit_saint_philippe_woodlot_hall_fill_4 : "{48C71AB2F68AE20A}Prefab
  angleY -11
 }
 GenericEntity Fit_saint_philippe_woodlot_lamp_sign : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
- coords 4348.223 0 10603.54
+ coords 4348.548 0 10601.872
  angleY -11
 }
 GenericEntity Fit_saint_philippe_woodlot_crew_bench : "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et" {
  coords 4353.677 14.184 10614.788
  angleY 169
-}
-GenericEntity Fit_saint_philippe_woodlot_crew_barrel_1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 4357.056 14.228 10615.75
- angleY -11
-}
-GenericEntity Fit_saint_philippe_woodlot_crew_barrel_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 4358.076 14.244 10615.745
- angleY -11
 }
