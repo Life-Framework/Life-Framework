@@ -83,6 +83,7 @@
     },
     "quay-fishing": {
       "building": "b01",
+      "kit": "saint-philippe-dock-quay-fishing",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (industrial-tower) at the quay road junction, 40.6 m from the dock's scout centre and 40 m inland of the pier head, sharing the building with the dock and taxi slots",

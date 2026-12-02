@@ -40,7 +40,7 @@
       "places": ["Warehouse"]
     },
     {
-      "id": "quay-fishing", "required": false, "kit": "quay-fishing", "host": "street", "poi": "none",
+      "id": "quay-fishing", "required": false, "kit": "quay-fishing", "host": "street", "poi": "none", "margin": 60,
       "needs": { "interior": "optional", "prefer": "near", "maxDistance": 120 },
       "places": ["FishingSpot"]
     },

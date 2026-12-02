@@ -9189,6 +9189,21 @@ StringTable {
      Target_en_us "Everything the town builds from comes out of this one site: ore and stone in the pit, cement at the plant, gravel and sand at the stands, and timber at the sawmill."
      Comment "Quarry info board, What section."
     }
+    CustomStringTableItem "{4443B1E911F5A18B}" {
+     Id "LF-Sign_QuayFishing_How"
+     Target_en_us "Bring a rod and a bait can, cast onto the water from the quay edge, and strike when the float dips"
+     Comment "Sign card for the Quay Fishing plate, How section."
+    }
+    CustomStringTableItem "{01B1F52123F6CE78}" {
+     Id "LF-Sign_QuayFishing_Title"
+     Target_en_us "Quay Fishing"
+     Comment "Title of the pole plate at the fishing spot on the Saint-Philippe quay (Everon 1989 pack, #6113). Printed on the sign and shown in the prompt as Read: Quay Fishing."
+    }
+    CustomStringTableItem "{26F471C3F704E3F4}" {
+     Id "LF-Sign_QuayFishing_What"
+     Target_en_us "The quay edge beside the harbor crane. Mackerel bite all day and bass come in at dusk; the harbor master tolerates a rod on the quay as long as it stays clear of the crane."
+     Comment "Sign card for the Quay Fishing plate, What section."
+    }
     CustomStringTableItem "{090D4A15534E09EE}" {
      Id "LF-Sign_RebelKit_Ural_Title"
      Target_en_us "27"
