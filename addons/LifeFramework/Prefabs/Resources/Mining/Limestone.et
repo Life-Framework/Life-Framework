@@ -25,7 +25,7 @@ GenericEntity : "{B26D228CF60863F6}Prefabs/Items/Core/InteractableItem_Base.et" 
      PreviewRenderAttributes "{E947BF9279441E44}" {
       CameraPreset Front
       CameraOrbitAngles -35 30 0
-      CameraDistanceToItem 1.5
+      CameraDistanceToItem 0.9
       FOV 10
      }
     }
@@ -33,7 +33,13 @@ GenericEntity : "{B26D228CF60863F6}Prefabs/Items/Core/InteractableItem_Base.et" 
    }
   }
   MeshObject "{5A4ACD10B8DA304F}" {
-   Object "{FEF789CAF91C4974}Assets/Props/Debris/Concrete/FragmentConcrete_dbr_01.xob"
+   Object "{FBF6F3B9B2880E98}Assets/Resources/Crafting/Minerals/RawMinerals.xob"
+   Materials {
+    MaterialAssignClass "{6C10A2F7D3E54B92}" {
+     SourceMaterial "RawMinerals"
+     AssignedMaterial "{5D1CCF2376627A2D}Assets/Resources/Crafting/Data/Limestone.emat"
+    }
+   }
   }
  }
 }

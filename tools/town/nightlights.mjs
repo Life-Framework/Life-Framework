@@ -44,6 +44,8 @@ export const FLOOR_Y = [2.1, 5.3]; // window height above the ground, ground flo
 //   ground  the ground height at `from` (the sweep's `probe ground`): the probe ray's start, the seat settles the real height
 export const FRONTS = [
   { id: "bank", sign: [4372.58, 10649.7], from: [4376.2, 10643.7], ground: 11.9 },
+  // Bank staff door (the west entrance, steps and bin): black at 22:00 in the bank deep pass look (#6032).
+  { id: "bank_west", sign: [4360.9, 10655.8], from: [4354.5, 10655.8], ground: 12.5 },
   { id: "pharmacy", sign: [4437.82, 10847.02], from: [4443.1, 10851.6], ground: 9.1 },
   { id: "furniture", sign: [4505.21, 10654.13], from: [4504.4, 10663.1], ground: 15.8 },
   { id: "garage", sign: [4700.3, 10756.41], from: [4706.9, 10758.7], ground: 21 },
@@ -53,6 +55,8 @@ export const FRONTS = [
   // (its plate is on the south wall, the door on the east end: the lamp stands off the south side, clear of the door's swing).
   { id: "cafe", sign: [4447.15, 10701.36], from: [4439.5, 10701.4], ground: 12.5 },
   { id: "registry", sign: [4503.49, 10621.95], from: [4503.5, 10615.5], ground: 16 },
+  // 2026-12-02 atms deep pass (#6033): the fuel-station cash machine (atm.saint-philippe.b97, on the kiosk's south wall) is a screen with no light of its own.
+  { id: "atm_fuel", sign: [4614.79, 10666.74], from: [4615.1, 10664.4], ground: 18.8, gap: 5 },
 ];
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)

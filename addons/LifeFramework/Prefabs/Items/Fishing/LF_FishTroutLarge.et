@@ -11,6 +11,11 @@ GenericEntity : "{ACCC8B6FEB32034C}Prefabs/Items/Fishing/LF_FishTrout.et" {
      Weight 1.5
      ItemVolume 1400
     }
+    CustomAttributes {
+     PreviewRenderAttributes "{AB413D9CB8783DEB}" {
+      CameraDistanceToItem 1.2
+     }
+    }
    }
   }
   MeshObject "{CF3097B91F6EE919}" {

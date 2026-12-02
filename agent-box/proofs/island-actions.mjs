@@ -39,6 +39,10 @@ const STATE = [
   [/labour/i, "needs a job state"],
   [/jail_|prison|cell/i, "needs a prisoner state"],
   [/shipment|raid|cashvan|supply_?drop/i, "needs a running event or job"],
+  // The clinic (#6320): the bed's delivery row and the fleet board's draw rows need an on-duty medic (LF_BedDelivery.CanOffer,
+  // LF_MedicFleetPool.CanBeShownScript); the shortage notice hangs, and reads, only while the clinic is short (LF_ShortageNotice.Hangs).
+  [/hospital_bed|medic_fleet_board/i, "needs medic duty"],
+  [/shortage_notice/i, "only while the clinic is short"],
 ];
 
 

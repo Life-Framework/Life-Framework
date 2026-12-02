@@ -19,7 +19,7 @@ GenericEntity : "{C418C6BBD8107C00}Prefabs/Items/Core/ShoulderCarryItem_Base.et"
     CustomAttributes {
      PreviewRenderAttributes "{59E4897D1350DC3B}" {
       CameraOrbitAngles -35 30 0
-      CameraDistanceToItem 2
+      CameraDistanceToItem 6
      }
     }
    }
