@@ -54,7 +54,7 @@ FrameWidgetClass {
     Alignment 1 0
    }
    Opacity 0.95
-   Color 0.06 0.055 0.05 0.5
+   Color 0.05 0.06 0.07 0.72
   }
   VerticalLayoutWidgetClass "{8B28E556DDB0AD0F}" {
    Name "m_moneyBlock"
@@ -131,28 +131,46 @@ FrameWidgetClass {
     }
    }
   }
-  TextWidgetClass "{7C3E58A1D2F04B96}" {
-   Name "m_objective"
-   Slot FrameWidgetSlot "{B1E4F06A93C25D87}" {
+  OverlayWidgetClass "{E2B7640D9A1C35F8}" {
+   Name "m_objectiveCard"
+   Slot FrameWidgetSlot "{5A0D93E7B21C4F68}" {
     Anchor 1 0 1 0
-    PositionX -26
-    OffsetLeft -26
-    PositionY 108
-    OffsetTop 108
+    PositionX -14
+    OffsetLeft -14
+    PositionY 104
+    OffsetTop 104
     SizeToContent 1
     Alignment 1 0
    }
    Opacity 0
-   Color 0.96 0.95 0.92 1
-   Text ""
-   "Font Size" 17
-   "Min Font Size" 13
-   "Horizontal Alignment" Right
-   "Vertical Alignment" Center
-   FontProperties FontProperties "{4A9D2C7E15B3F608}" {
-    Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-    ShadowSize 2
-    ShadowOffset 1 1
+   {
+    ImageWidgetClass "{0C94F7A3D5E18B26}" {
+     Name "m_objectivePlate"
+     Slot OverlayWidgetSlot "{D6183B5F0A9E742C}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Color 0.05 0.06 0.07 0.72
+    }
+    TextWidgetClass "{7C3E58A1D2F04B96}" {
+     Name "m_objective"
+     Slot OverlayWidgetSlot "{B1E4F06A93C25D87}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+      Padding 12 4 12 4
+     }
+     Color 0.96 0.95 0.92 1
+     Text ""
+     "Font Size" 17
+     "Min Font Size" 13
+     "Horizontal Alignment" Right
+     "Vertical Alignment" Center
+     FontProperties FontProperties "{4A9D2C7E15B3F608}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+      ShadowSize 2
+      ShadowOffset 1 1
+     }
+    }
    }
   }
   HorizontalLayoutWidgetClass "{38C705B579E5DF5C}" {

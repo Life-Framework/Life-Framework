@@ -134,3 +134,19 @@ GenericEntity Hostel_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fas
  coords 327.91 3.3 31.763
  angleY -90
 }
+GenericEntity Hostel_kit_decor_20 : "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et" {
+ coords 338.74 0.259 27.413
+ angleY -90
+}
+GenericEntity Hostel_kit_decor_21 : "{8BB5855208F77724}Prefabs/Props/Furniture/BenchWooden_01.et" {
+ coords 338.74 0.259 28.813
+ angleY -90
+}
+GenericEntity Hostel_kit_decor_22 : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+ coords 338.64 0.259 31.713
+ angleY -90
+}
+GenericEntity Hostel_kit_decor_23 : "{9ABAFFCBC76D824B}Prefabs/Props/Civilian/NoticeBoardCork_01.et" {
+ coords 338.94 1.55 28.813
+ angleY -90
+}

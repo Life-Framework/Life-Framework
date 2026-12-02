@@ -178,6 +178,38 @@
       "attach": "wall"
     },
     {
+      "id": "hostel-kit-decor-22",
+      "name": "Hostel_kit_decor_22",
+      "prefab": "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.9,
+        0.242,
+        -3.15
+      ],
+      "yaw": 0,
+      "wall": "-z",
+      "floor": "f0",
+      "attach": "floor"
+    },
+    {
+      "id": "hostel-kit-decor-23",
+      "name": "Hostel_kit_decor_23",
+      "prefab": "{9ABAFFCBC76D824B}Prefabs/Props/Civilian/NoticeBoardCork_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -5.7,
+        1.55,
+        -3.45
+      ],
+      "yaw": 0,
+      "wall": "-z",
+      "floor": "f0",
+      "attach": "wall"
+    },
+    {
       "id": "hostel-fascia",
       "name": "Hostel_fascia",
       "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",

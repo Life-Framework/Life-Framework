@@ -35,6 +35,8 @@ export function areaOf(place) {
 
 // A row offered only in a state: a cuffed suspect, a job, a sentence, an owned car. `aim none` there means "no state", not a hidden row.
 const STATE = [
+  // The motor-pool board's four Take rows show only to an on-duty officer (LF_PoliceCarPoolDrawAction.CanBeShownScript, #6343).
+  [/police_cars_board/i, "needs on-duty police"],
   [/booking|bail/i, "needs a cuffed suspect"],
   [/labour/i, "needs a job state"],
   [/jail_|prison|cell/i, "needs a prisoner state"],
@@ -46,6 +48,10 @@ const STATE = [
   // The attended fuel till (LF_FuelTill_Attended.et, #6339): its one row is LF_RobAction with m_bDialogueOnly, whose
   // CanBeShownScript is false; the till is robbed by talking to the clerk with a weapon drawn (crime-playtest-proof).
   [/fuel_till$/i, "robbed through the clerk's Talk row with a weapon drawn; the till's own row is never shown"],
+  // Island jobs (#6348, #6349, #6351): each row's own CanBeShownScript gates it on a state the proof does not set up.
+  [/farm_hive_\d+$/, "needs honeycomb in the hive (LF_HiveTakeAction.CanBeShownScript)"],
+  [/org_flag_wall$/, "needs an organisation leader (LF_OrgFlagWall.Offers); the flag points sit on the sample flags"],
+  [/wheat_field_unload$/, "needs a driver with a loaded reaper in the unload box (LF_GranaryUnloadAction.CanBeShownScript)"],
   // Bank back room (#6318): rows the robbery or breach gate offers, or a marker with no action of its own.
   [/saint_philippe_bank_lf_bank_vault$/, "needs a robbery (LF_Bank.GateReason) or a breach to repair"],
   [/saint_philippe_bank_bank_staff_door$/, "needs a breach charge in hand (LF_Breach.HasCharge)"],

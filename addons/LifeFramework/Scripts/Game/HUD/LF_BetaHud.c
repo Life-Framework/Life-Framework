@@ -44,6 +44,8 @@ class LF_BetaHud : SCR_InfoDisplay
 	protected TextWidget m_wDrinkValue;
 	//! The pinned objective line under the money (LF_Objective, review A14).
 	protected TextWidget m_wObjective;
+	//! The card round the objective text (back plate and text); it carries the fade and the visibility.
+	protected Widget m_wObjectiveCard;
 	protected int m_iObjectiveChanges = -1;
 	protected float m_fObjectiveFlash = -1;
 	//! The cash figure on screen; the poll re-reads the pockets so a missed change still lands (review B13).
@@ -231,6 +233,9 @@ class LF_BetaHud : SCR_InfoDisplay
 		m_wFoodValue = TextWidget.Cast(m_wRoot.FindAnyWidget("m_foodValue"));
 		m_wDrinkValue = TextWidget.Cast(m_wRoot.FindAnyWidget("m_drinkValue"));
 		m_wObjective = TextWidget.Cast(m_wRoot.FindAnyWidget("m_objective"));
+		m_wObjectiveCard = m_wRoot.FindAnyWidget("m_objectiveCard");
+		if (!m_wObjectiveCard)
+			m_wObjectiveCard = m_wObjective;
 		m_iObjectiveChanges = -1;
 
 		m_aWantedPips.Clear();
@@ -379,8 +384,8 @@ class LF_BetaHud : SCR_InfoDisplay
 		if (m_wObjective)
 		{
 			bool objectiveOn = LF_HudPrefs.Get().IsOn(LF_HudPrefs.PART_OBJECTIVE) && !LF_WaypointHud.OwnerDownOrDead(LF_Utils.GetLocalCharacter());
-			if (objectiveOn != m_wObjective.IsVisible())
-				m_wObjective.SetVisible(objectiveOn);
+			if (objectiveOn != m_wObjectiveCard.IsVisible())
+				m_wObjectiveCard.SetVisible(objectiveOn);
 		}
 
 		// The brand mark sat on the map's grid numbers (first-2-hours review C6): off while the map is open.
@@ -414,7 +419,7 @@ class LF_BetaHud : SCR_InfoDisplay
 		if (m_wMoneyPlate) m_wMoneyPlate.SetVisible(prefs.IsOn(LF_HudPrefs.PART_MONEY));
 		if (m_wWanted) m_wWanted.SetVisible(prefs.IsOn(LF_HudPrefs.PART_WANTED));
 		if (m_wNeeds) m_wNeeds.SetVisible(prefs.IsOn(LF_HudPrefs.PART_NEEDS));
-		if (m_wObjective) m_wObjective.SetVisible(prefs.IsOn(LF_HudPrefs.PART_OBJECTIVE));
+		if (m_wObjectiveCard) m_wObjectiveCard.SetVisible(prefs.IsOn(LF_HudPrefs.PART_OBJECTIVE));
 	}
 
 	//---------------------------------------------------------------------
@@ -448,14 +453,14 @@ class LF_BetaHud : SCR_InfoDisplay
 		if (key.IsEmpty())
 		{
 			m_fObjectiveFlash = -1;
-			AnimateWidget.Opacity(m_wObjective, 0, UIConstants.FADE_RATE_FAST);
+			AnimateWidget.Opacity(m_wObjectiveCard, 0, UIConstants.FADE_RATE_FAST);
 			return;
 		}
 
 		m_wObjective.SetText(WidgetManager.Translate("#LF-Hud_Objective", WidgetManager.Translate(key)));
 		m_wObjective.SetColor(Color.FromRGBA(240, 196, 90, 255));
-		m_wObjective.SetOpacity(0);
-		AnimateWidget.Opacity(m_wObjective, 1, UIConstants.FADE_RATE_FAST);
+		m_wObjectiveCard.SetOpacity(0);
+		AnimateWidget.Opacity(m_wObjectiveCard, 1, UIConstants.FADE_RATE_FAST);
 		m_fObjectiveFlash = 0;
 	}
 
@@ -468,7 +473,7 @@ class LF_BetaHud : SCR_InfoDisplay
 
 		m_fObjectiveFlash = -1;
 		m_wObjective.SetColor(Color.FromRGBA(245, 242, 235, 255));
-		AnimateWidget.Opacity(m_wObjective, 0.9, UIConstants.FADE_RATE_SLOW);
+		AnimateWidget.Opacity(m_wObjectiveCard, 0.9, UIConstants.FADE_RATE_SLOW);
 	}
 
 	//---------------------------------------------------------------------
@@ -607,7 +612,7 @@ class LF_BetaHud : SCR_InfoDisplay
 		m_fMoneyOpacity = target;
 		AnimateWidget.Opacity(m_wMoneyBlock, target, UIConstants.FADE_RATE_SLOW);
 		if (m_wMoneyPlate)
-			AnimateWidget.Opacity(m_wMoneyPlate, target, UIConstants.FADE_RATE_SLOW);
+			AnimateWidget.Opacity(m_wMoneyPlate, LF_HudLogic.MoneyPlateOpacity(target), UIConstants.FADE_RATE_SLOW);
 
 		if (m_wWanted && m_iWanted > 0)
 			AnimateWidget.Opacity(m_wWanted, Math.Max(target, 0.7), UIConstants.FADE_RATE_SLOW);

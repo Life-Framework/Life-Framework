@@ -67,6 +67,7 @@
 - Replicated values are polled every 0.25 s; widgets change only when a value or a target does. Hidden behind
   engine menus (pause, settings, dialogs) and during dialogue; a UI kit sheet is not an engine menu, so the HUD stays up beside one (`LF_DialogueScene`, `LF_DialogueCamera`).
 - Bank shows a debt as `-$150`; the mirror refreshes on the 10 s account refresh as well. Harness verb `hud <wanted> <hunger> <thirst> [bankDeposit] [hold]` (dev gate) sets up the states for pictures.
+- 🧪 (2026-12-02, #6297 follow-up) Back plates, so the cash corner and the "Next:" line read on a sunlit wall: both sit on the HUD card look (`0.05 0.06 0.07` at 0.72, as the level-up card). The cash plate (`m_moneyPlate`) now holds at 0.8 while the text dims after idle (`LF_HudLogic.MoneyPlateOpacity`); the objective is an overlay `m_objectiveCard` (`m_objectivePlate` behind `m_objective`) that sizes to the text, and `LF_BetaHud` fades and hides the card, not the bare text. Positions are unchanged. Pictures: `website/public/docs-images/6297/`.
 - `/hud <brand|money|wanted|needs|all> <on|off>` toggles a part; kept per client in `$profile:LF_HudPrefs.txt`.
 - Test `hud/subtle-rules` (LOGIC): show and low thresholds, dimming, delta and bank text, pip clamp and rise, /hud
   parsing and the saved line.
