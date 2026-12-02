@@ -45,7 +45,7 @@ GenericEntity : "{31CE12B3D1F6789E}Prefabs/Structures/Military/Flags/FlagPole_01
      Materials {
       MaterialAssignClass "{A9D9CDE6BD1056B3}" {
        SourceMaterial "Flag_1_2"
-       AssignedMaterial "{79CB62047C38F255}Assets/Props/Flags/Gang/Data/GangFlag_Ashen.emat"
+       AssignedMaterial "{6E9DA07CBCE6BE7F}Assets/Props/Fabric/Flags/Data/Flag_1_2_White.emat"
       }
      }
     }
