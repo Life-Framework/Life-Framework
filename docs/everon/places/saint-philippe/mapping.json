@@ -194,6 +194,7 @@
     },
     "board": {
       "building": "b38",
+      "kit": "saint-philippe-board",
       "shared": true,
       "why": [
         "ShopHouse_E_2I01t_clothesstore (shop), 208.3 m2, 83.3 m from the scout centre, interior yes",
