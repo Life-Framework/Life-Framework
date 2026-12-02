@@ -45,6 +45,10 @@ const STATE = [
   // LF_MedicFleetPool.CanBeShownScript); the shortage notice hangs, and reads, only while the clinic is short (LF_ShortageNotice.Hangs).
   [/hospital_bed|medic_fleet_board/i, "needs medic duty"],
   [/shortage_notice/i, "only while the clinic is short"],
+  // Island jobs (#6348, #6349, #6351): each row's own CanBeShownScript gates it on a state the proof does not set up.
+  [/farm_hive_\d+$/, "needs honeycomb in the hive (LF_HiveTakeAction.CanBeShownScript)"],
+  [/org_flag_wall$/, "needs an organisation leader (LF_OrgFlagWall.Offers); the flag points sit on the sample flags"],
+  [/wheat_field_unload$/, "needs a driver with a loaded reaper in the unload box (LF_GranaryUnloadAction.CanBeShownScript)"],
   // Bank back room (#6318): rows the robbery or breach gate offers, or a marker with no action of its own.
   [/saint_philippe_bank_lf_bank_vault$/, "needs a robbery (LF_Bank.GateReason) or a breach to repair"],
   [/saint_philippe_bank_bank_staff_door$/, "needs a breach charge in hand (LF_Breach.HasCharge)"],
