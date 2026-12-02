@@ -1,0 +1,151 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { arrive, clientBox, sessionDir } from "../session.mjs";
+import { ROOT, entitySpans, isHandheld, resolveChain } from "../../tools/actions/place-action-contexts.mjs";
+
+// Every placed interactable of a place, offered to a player (#6278, chapter #6025). One client on `up --mission island
+// --profile lowspec`: for each layer entity that carries a user-action context (its own or an inherited one) the client
+// stands 1 m off on all four sides (`stand`), looks level and then down (`input CharacterPitch`), and reads `aim` (the engine's
+// own pick under the crosshair: context sphere plus aim ray, the list the interact key offers). A row passes when some side and
+// pitch offers an action hosted by that entity (`selected=` or `offered=` names `@<entity>`). A row that is offered only in
+// a state (a cuffed suspect, a job) is marked `SKIP` and never failed. The table is by area (docs/playtest/interactions/README.md);
+// the proof prints one PASS/FAIL/SKIP line per row and a count per area.
+//   node agent-box/session.mjs island-actions --area <name>[,<name>] [--entity A,B] [--limit N] [--list] [--verbose]
+//   --list prints the discovered rows and needs no game. `--area all` is every area (hours); `--entity` names rows directly.
+// Builds on interaction-points-proof (the stand and look-down), prop-reach-proof (the pitch scan) and npc-talk-reach-proof.
+
+// Area name -> a test on the layer's place name (`Place_<place>.layer`). The first area that matches wins; the rest is `outlying`.
+// Keep docs/playtest/interactions/README.md "Areas" in step.
+export const AREAS = [
+  ["hostel", /^saint-philippe_(hostel|residents)$/],
+  ["square", /^saint-philippe_(arrival|board|anniversary|square-.*|street-life|safe-zone|church|chapel.*|chess|pond|czech-signs|road-signs|hours-plates|fence)$/],
+  ["shops", /^saint-philippe_(bakery|butcher|cafe|clothing|furniture|general-store|hardware|market|newsagent|pharmacy|supermarket|seed-feed|farm-supply|merchant-timber|gun-counter|fuel|bar|barber)$/],
+  ["bank", /^saint-philippe_(bank|bank-beat|atms|cashvan)$/],
+  ["clinic", /^saint-philippe_clinic$/],
+  ["police-jail", /^(saint-philippe_(police|police-cars|jail|range)|prison.*)$/],
+  ["jobs", /^saint-philippe_(labour|taxi|parcel|parcel-drops|postal-drops|buyer-spots|farm|orchard|wheatfield|woodlot|fuel-drops|org)$/],
+  ["dock", /^saint-philippe(-dock_.*|_harbour)$/],
+  ["transport", /^(saint-philippe(-districts_garage|_carlot|_bus-stops|_helipads|_parked-cars|_payphones)|airfield_.*)$/],
+];
+
+export function areaOf(place) {
+  for (const [name, re] of AREAS) if (re.test(place)) return name;
+  return "outlying";
+}
+
+// A row offered only in a state: a cuffed suspect, a job, a sentence, an owned car. `aim none` there means "no state", not a hidden row.
+const STATE = [
+  [/booking|bail/i, "needs a cuffed suspect"],
+  [/labour/i, "needs a job state"],
+  [/jail_|prison|cell/i, "needs a prisoner state"],
+  [/shipment|raid|cashvan|supply_?drop/i, "needs a running event or job"],
+];
+
+
+// The island's placed interactables, read from the layers: [{ place, area, entity, mesh }].
+export function discover(root = ROOT) {
+  const dir = join(root, "addons", "LF_Everon1989", "Worlds", "MainWorld", "MainWorld_Layers");
+  if (!existsSync(dir)) return [];
+  const rows = [];
+  for (const file of readdirSync(dir).filter((n) => /^Place_.*\.layer$/.test(n)).sort()) {
+    const place = file.replace(/^Place_/, "").replace(/\.layer$/, "");
+    const text = readFileSync(join(dir, file), "utf8");
+    for (const span of entitySpans(text, true)) {
+      const m = span.text.split(/\r?\n/, 1)[0].match(/^[ \t]*\w+\s+([A-Za-z0-9_]+)\s*(?::|\{)/);
+      if (!m) continue;
+      if (isHandheld(file, span.text)) continue;
+      const chain = resolveChain(root, span.text);
+      if (!chain.found) continue;
+      const skip = STATE.find(([re]) => re.test(m[1]));
+      const prefab = span.text.split(/\r?\n/, 1)[0].match(/\}([^"}]+\.et)"/);
+      // A character hosts its own talk row and `aim` names it by prefab (`LF_Npc_Clerk_1.et`), not by the layer name.
+      const person = /(^|\/)Characters\/|(^|\/)Basebody_/i.test(String(chain.mesh ?? "")) || /\/(Npc|Characters)\//.test(prefab ? prefab[1] : "");
+      rows.push({ place, area: areaOf(place), entity: m[1], mesh: chain.mesh, person, prefab: prefab ? prefab[1].split("/").pop() : null, skip: skip ? skip[1] : null });
+    }
+  }
+  return rows;
+}
+
+async function runProof() {
+  const flag = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : dflt; };
+  const verbose = process.argv.includes("--verbose") || !!process.env.LF_PROOF_NOTES;
+  const areas = flag("--area", "").split(",").filter(Boolean);
+  const named = flag("--entity", "").split(",").filter(Boolean);
+  const limit = Number(flag("--limit", "0"));
+  const all = discover();
+  let rows;
+  if (named.length) rows = named.map((e) => all.find((r) => r.entity === e) ?? { place: "?", area: "named", entity: e, mesh: null, person: false, prefab: null, skip: null });
+  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area));
+  else {
+    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
+    return 1;
+  }
+  if (limit > 0) rows = rows.slice(0, limit);
+  if (process.argv.includes("--list")) {
+    for (const r of rows) console.log(`${r.area}\t${r.place}\t${r.entity}${r.skip ? `\t(SKIP: ${r.skip})` : ""}`);
+    console.log(`island-actions: ${rows.length} row(s)`);
+    return 0;
+  }
+  if (!rows.length) { console.log("island-actions: FAIL (no rows for that selection)"); return 1; }
+
+  const h = await import("../harness.mjs");
+  const dir = sessionDir();
+  const on = (spec, timeout) => {
+    h.setBoxes([clientBox(dir, 1)]);
+    const r = h.sendCommand(spec, timeout);
+    if (verbose) console.log(`client 1: ${r.line.replace(/^\d+ /, "")} -> ${r.status} ${String(r.detail).slice(0, 200)}`);
+    return r;
+  };
+  const wait = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+  // Level first (a sign, an ATM, a till on a wall), then down (a desk top or counter, #4871), then up (a sign above eye height).
+  const PITCHES = [0, -45, -25, 20, 40];
+  const probe = (row) => {
+    const prefabRe = row.prefab ? row.prefab.replace(/\./g, "\\.") : row.entity;
+    // A resident's own rows are Talk, Quest and Roles (npc-talk-reach-proof); the host is named by prefab, not layer name.
+    const own = row.person ? /(selected|offered)=LF_(DialogueTalk|Quest|Roles)Action/ : new RegExp(`(selected|offered)=[^ ]*@(${row.entity}\\b|${prefabRe})`);
+    const notes = [];
+    let stood = 0;
+    for (const side of ["e1", "w1", "n1", "s1"]) {
+      const s = on({ verb: "stand", entityName: row.entity, side }, 15000);
+      if (s.status !== "ok") { notes.push(`${side}: stand ${String(s.detail).slice(0, 50)}`); if (/entity_not_found/.test(String(s.detail))) break; continue; }
+      stood++;
+      wait(1200);
+      for (const pitch of PITCHES) {
+        on({ verb: "input", action: "CharacterPitch", value: pitch }, 8000);
+        wait(600);
+        const aim = String(on({ verb: "aim", words: [] }, 10000).detail);
+        if (own.test(aim)) { on({ verb: "input", action: "CharacterPitch", value: 0 }, 8000); return { ok: true, note: `${side} pitch ${pitch}`, stood }; }
+        if (pitch === PITCHES[0]) notes.push(`${side}: ${aim.replace(/ menu=.*$/, "").slice(0, 120)}`);
+      }
+    }
+    on({ verb: "input", action: "CharacterPitch", value: 0 }, 8000);
+    return { ok: false, note: notes.slice(0, 4).join(" | "), stood };
+  };
+
+  arrive((n, spec, t) => on(spec, t), 1, wait);
+  wait(3000);
+  on({ verb: "click", widget: "WelcomeGuideDismissButton" });
+  wait(1500);
+  const per = new Map();
+  const bump = (area, key) => { const o = per.get(area) ?? { PASS: 0, FAIL: 0, SKIP: 0 }; o[key]++; per.set(area, o); };
+  const fails = [];
+  for (const row of rows) {
+    if (row.skip) { console.log(`SKIP  [${row.area}] ${row.entity}: ${row.skip}`); bump(row.area, "SKIP"); continue; }
+    const r = probe(row);
+    if (r.ok) { console.log(`PASS  [${row.area}] ${row.entity}: offered ${r.note}`); bump(row.area, "PASS"); continue; }
+    const why = r.stood === 0 ? `never stood (not live?) ${r.note}` : `no own row on any side or pitch: ${r.note}`;
+    console.log(`FAIL  [${row.area}] ${row.entity}: ${why}`);
+    bump(row.area, "FAIL");
+    fails.push(row.entity);
+  }
+  console.log("area\tPASS\tFAIL\tSKIP");
+  for (const [area, o] of [...per].sort()) console.log(`${area}\t${o.PASS}\t${o.FAIL}\t${o.SKIP}`);
+  console.log(fails.length ? `island-actions: FAIL (${fails.length} of ${rows.length}: ${fails.join(", ")})` : `island-actions: PASS (${rows.length} rows)`);
+  return fails.length ? 1 : 0;
+}
+
+export default {
+  name: "island-actions",
+  usage: "island-actions --area <name>[,<name>|all] [--entity A,B] [--limit N] [--list] [--verbose]   (one client on `up --mission island`)",
+  run: () => runProof(),
+};
