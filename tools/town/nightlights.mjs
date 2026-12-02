@@ -44,6 +44,8 @@ export const FLOOR_Y = [2.1, 5.3]; // window height above the ground, ground flo
 //   ground  the ground height at `from` (the sweep's `probe ground`): the probe ray's start, the seat settles the real height
 export const FRONTS = [
   { id: "bank", sign: [4372.58, 10649.7], from: [4376.2, 10643.7], ground: 11.9 },
+  // Bank staff door (the west entrance, steps and bin): black at 22:00 in the bank deep pass look (#6032).
+  { id: "bank_west", sign: [4360.9, 10655.8], from: [4354.5, 10655.8], ground: 12.5 },
   { id: "pharmacy", sign: [4437.82, 10847.02], from: [4443.1, 10851.6], ground: 9.1 },
   { id: "furniture", sign: [4505.21, 10654.13], from: [4504.4, 10663.1], ground: 15.8 },
   { id: "garage", sign: [4700.3, 10756.41], from: [4706.9, 10758.7], ground: 21 },
