@@ -80,11 +80,11 @@
       "role": "sign",
       "verb": "against wall",
       "offset": [
-        -0.05,
-        1.432,
-        -0.164
+        2.85,
+        3.03,
+        8.1
       ],
-      "yaw": 180,
+      "yaw": 0,
       "config": [
         {
           "component": "MeshObject",
@@ -102,17 +102,12 @@
             "m_vTextColor": "0.96 0.93 0.82"
           },
           "blocks": []
-        },
-        {
-          "component": "Hierarchy",
-          "set": {
-            "PivotID": "\"socket_win_420x275_01\""
-          },
-          "blocks": []
         }
       ],
-      "wall": "-x",
-      "floor": "f0"
+      "wall": "+z",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.04
     },
     {
       "id": "general-store-till",
