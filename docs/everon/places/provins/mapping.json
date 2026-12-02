@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "provins",
+  "status": "approved",
+  "note": "Card #6226 (island polish #6021): Provins had a dossier and no mapping. The village template's required slots (hall, board), the `turf` slot the 0.5.0 pole needs, and street-life and parked-cars drops so the ribbon village reads as lived-in. The tool's other proposals are not mapped: b02 and b06 are homes, not a pub or a shop, and nothing here is a fuel station, depot or factory. A reviewed PR holding only this file (label town-mapping). `tools\\cli town map provins --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-01",
+    "buildings": 8,
+    "freePlots": 5
+  },
+  "slots": {
+    "hall": {
+      "building": "b01",
+      "score": 0.836,
+      "why": [
+        "type house",
+        "large: 663 m2, 26.4 m out",
+        "interior yes"
+      ],
+      "alternatives": [
+        {
+          "building": "b06",
+          "score": 0.743
+        },
+        {
+          "building": "b02",
+          "score": 0.716
+        },
+        {
+          "building": "b04",
+          "score": 0.629
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p1",
+      "hostless": true,
+      "kit": "turf-pole",
+      "why": [
+        "free plot p1 (32 x 32 m, ground 89.5 to 94.7 m): the biggest open flat lot, 39 m west of the survey centre and 24 m off the N-S road r11, open on all sides so a rival crew can see the pole from the road (docs/everon/places/provins/README.md)",
+        "the scout's preferred spot is the verge beside the bus stop row (x 5512 to 5520, z 6093 to 6097), which the free-plot finder misses (it keeps 4.5 m off a road's centre line): the fit card measures it with `tools\\cli place` and may move the anchor there",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground"
+      ]
+    },
+    "board": {
+      "building": "b01",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01 (house), 26.4 m from the centre; the kit sets it against the kerb"
+      ]
+    },
+    "street-life": {
+      "drops": [
+        { "place": "provins", "building": "b02" },
+        { "place": "provins", "building": "b04" },
+        { "place": "provins", "building": "b06" }
+      ],
+      "why": [
+        "island polish #6021, card #6226: benches, bins, flower boxes and washing lines on the village's homes, one drop per house: b04 (townhouse, 36.5 m out, beside the bus stop row), b02 (30.7 m, across r03) and b06 (54.6 m), all within 60 m of the survey centre",
+        "none hosts another slot (b01 holds the hall and the board, p1 the turf pole), so the props never crowd the hall front, the board kerb or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        { "place": "provins", "building": "b03" },
+        { "place": "provins", "building": "b04" },
+        { "place": "provins", "building": "b06" }
+      ],
+      "why": [
+        "island polish #6021, card #6226: three parked-car markers: the garage b03 (the village's workshop), the townhouse b04 and the home b06, so the through road r03 is not empty",
+        "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the board kerb (b01 frontage), the turf pole's lot or a door, which the fit card's contact check enforces"
+      ]
+    }
+  }
+}
