@@ -47,8 +47,16 @@ GenericEntity Fit_saint_philippe_church_anchor_bench {
  angleY -98
 }
 GenericEntity Fit_saint_philippe_church_bell_hour : "{CA01343AF14EA0BA}Prefabs/Atmosphere/LF_BellHour.et" {
- coords 4434.5 26.5 10735.2
+ coords 4434.499 26.5 10735.2
 }
 GenericEntity Fit_saint_philippe_church_bell_service : "{EB41CD31CE7157B2}Prefabs/Atmosphere/LF_BellService.et" {
- coords 4434.5 26 10736.2
+ coords 4434.5 26 10736.201
+}
+GenericEntity Fit_saint_philippe_church_church_fill_altar : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4456.768 15.9 10736.661
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_church_church_fill_nave : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4449.341 15.9 10735.618
+ angleY -98
 }
