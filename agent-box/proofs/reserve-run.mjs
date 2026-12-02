@@ -30,7 +30,7 @@ export const DOOR = "Fit_reserve_depot_vault_slice_rv_14_r0";
 export const VAULT = "Fit_reserve_depot_vault_slice_rv_14_vault";
 export const STILL = "Fit_stillbarn_1_source_still_barn_launder"; // the pack's still-barn laundering station, 536 m from the vault
 export const BOX_CASH = 10000; // D14: a box pays $10,000 in marked notes
-export const BOX_SLOTS = [1, 2, 3, 4].map((i) => `Fit_reserve_depot_vault_slice_rv_14_box${i}`);
+export const BOX_SLOTS = [1, 2, 3, 4].map((i) => `Fit_reserve_depot_vault_slice_rv_14_box${i}`); // the rack's four slots: one hoist each
 export const GANG = "ReserveCrew";
 export const RESERVE = "Reserve";
 
@@ -278,8 +278,12 @@ async function runReserveRun() {
   at(1, DOOR);
   on(1, { verb: "addactors", words: ["truck"] }, 15000);
   wait(4000);
-  for (const slot of BOX_SLOTS) {
-    at(1, slot);
+  // Each box is hoisted from the aisle in front of the rack, where a player stands (`stand` at the vault puts the
+  // character on that floor), and `use` takes the nearest box still on the rack. Never `stand` at a box slot: the rack
+  // leaves no clear spot beside a slot, so stand falls back to a spot in the air at the box's own height and wedges the
+  // character into the shelf, up to 2 m over the floor; box 3 then refused the hoist (#5950).
+  for (let i = 0; i < BOX_SLOTS.length; i++) {
+    at(1, VAULT);
     on(1, { verb: "look" }, 10000);
     on(1, { verb: "use", className: "LF_ShoulderHoistAction" }, 10000);
     wait(2500);
