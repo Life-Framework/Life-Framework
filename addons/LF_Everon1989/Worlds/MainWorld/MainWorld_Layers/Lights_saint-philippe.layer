@@ -327,3 +327,7 @@ GenericEntity Lamp_saint_philippe_front_registry : "{E021E2FFF02ADF0C}Prefabs/St
  coords 4506.5 0 10618.45
  angleY -40.69
 }
+GenericEntity Lamp_saint_philippe_front_atm_fuel : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4612.28 0.17 10662.88
+ angleY 33.05
+}
