@@ -668,7 +668,7 @@
       "offset": [
         5.9,
         1.5,
-        0.4
+        0.85
       ],
       "yaw": 90,
       "wall": "+x",
@@ -701,6 +701,22 @@
         3,
         2.7,
         -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "police-lamp-2",
+      "name": "Police_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -0.6,
+        2.7,
+        1.8
       ],
       "yaw": 0,
       "free": true,

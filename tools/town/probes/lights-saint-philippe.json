@@ -381,6 +381,21 @@
    "y": 18.82,
    "ty": 18.65,
    "on": "FuelStation_E_01_platform"
+  },
+  "Lamp_front_atm_dock": {
+   "y": 1.59,
+   "ty": 1.59,
+   "on": "Eden"
+  },
+  "Lamp_front_harbour_office": {
+   "y": 1.53,
+   "ty": 1.53,
+   "on": "Eden"
+  },
+  "Lamp_front_quay_walk": {
+   "y": 1.61,
+   "ty": 1.61,
+   "on": "Eden"
   }
  },
  "rejected": [

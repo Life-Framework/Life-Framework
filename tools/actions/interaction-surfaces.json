@@ -1112,6 +1112,9 @@
   "Assets/Vehicles/Wheeled/Ural4320/Ural_4320_base.xob": {
    "surfaces": []
   },
+  "Assets/Weapons/Handguns/Taser/Cartridge/Cartridge.xob": {
+   "surfaces": []
+  },
   "Common/Models/Default.xob": {
    "surfaces": [
     [0.5, -0.5, 0.5, -0.5, 0.5]

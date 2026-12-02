@@ -3,7 +3,7 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{4766FA5F26CB1144}" {
+    MaterialAssignClass "{49113B28DDB0BDB6}" {
      SourceMaterial "SpikeStrip"
      AssignedMaterial "{73F6042A977F2EB3}Assets/Props/Roleplay/SpikeStrip/Data/SpikeStrip.emat"
     }
