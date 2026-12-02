@@ -8,9 +8,10 @@
 // them, while harness proofs that call the action directly passed. Name the context `ContextName "default"`, or list the
 // context the entity really has (a door: "SCR_DoorUserAction").
 //
-// A chain with a base-game parent the machine cannot read (CI has no pak reader) is not judged. The vehicle rows found on
-// 2026-12-02 and the layer rows this fix could not touch (frozen annex, town and island layers) are in the baseline,
-// which only shrinks (follow-ups of #6377).
+// A chain with a base-game parent the machine cannot read (CI has no pak reader) is not judged; a door leaf overridden
+// inside a building prefab is judged against the vanilla door context, which needs no pak. The vehicle rows found on
+// 2026-12-02 were bound to their vanilla contexts in #6409; the layer rows only a town pass may edit (frozen annex,
+// DebugWorld street and island layers) are in the baseline, which only shrinks.
 //
 // red-proof: tools/validation/action-context-names-selftest.mjs (an unnamed context with a "default" action fails, the
 // named one passes). Observed 2026-12-02 on the tree before the fix: it fails on LF_BankVault.et

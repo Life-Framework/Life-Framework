@@ -28,17 +28,17 @@ Vehicle : "{A5647958579A4149}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_repair.e
    additionalActions + {
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
-      "default"
+      "Unflipper"
      }
     }
     LF_RepairKitAction "{3332A1C0E5D70011}" {
      ParentContextList {
-      "default"
+      "hood_repair"
      }
     }
     LF_PoliceTowHookAction "{57301C0E4F2D8A01}" {
      ParentContextList {
-      "default"
+      "tow_hook"
      }
      UIInfo UIInfo "{57301C0E4F2D8A02}" {
       Name "#LF-PoliceTow_Hook"
@@ -47,7 +47,7 @@ Vehicle : "{A5647958579A4149}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_repair.e
     }
     LF_PoliceTowUnhookAction "{57301C0E4F2D8A03}" {
      ParentContextList {
-      "default"
+      "tow_hook"
      }
      UIInfo UIInfo "{57301C0E4F2D8A04}" {
       Name "#LF-PoliceTow_Unhook"
@@ -82,7 +82,7 @@ Vehicle : "{A5647958579A4149}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_repair.e
     }
     LF_RunPlateAction "{4204A1C000000005}" {
      ParentContextList {
-      "default"
+      "door_l01_int"
      }
      UIInfo UIInfo "{4204A1C000000006}" {
       Name "#LF-RunPlate_Action"

@@ -4,7 +4,7 @@ GenericEntity Fit_lighthouse_north_drop_pallet : "{4642351EEB538BFE}Prefabs/Jobs
    m_sPlaceId "lighthouse_north"
   }
  }
- coords 6733 4.25 9616
+ coords 6731 4.688 9618
 }
 GenericEntity Fit_lighthouse_north_drop_board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
  components {
@@ -12,6 +12,5 @@ GenericEntity Fit_lighthouse_north_drop_board : "{7863BDC6872929FF}Prefabs/Props
    m_sSignId "supply_drop"
   }
  }
- coords 6735.2 3.794 9616.4
- angleY 180
+ coords 6728.8 5.144 9617.6
 }

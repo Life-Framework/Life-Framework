@@ -36,12 +36,12 @@ Vehicle : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
     }
     LF_VehicleUnflipAction "{3333A1C0E5D70010}" {
      ParentContextList {
-      "default"
+      "Unflipper"
      }
     }
     LF_RepairKitAction "{3332A1C0E5D70011}" {
      ParentContextList {
-      "default"
+      "hood_rear"
      }
     }
     LF_VehicleLockAction "{E1A105BE1A000006}" {
@@ -70,22 +70,22 @@ Vehicle : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
     }
     LF_HotwireAction "{C58E505E99423938}" {
      ParentContextList {
-      "default"
+      "starter_switch"
      }
     }
     LF_ReportStolenAction "{83BE5DFEFC4D3E1C}" {
      ParentContextList {
-      "default"
+      "door_l01"
      }
     }
     LF_CheckPlateAction "{1B53996E46E8F7E3}" {
      ParentContextList {
-      "default"
+      "door_l01"
      }
     }
     LF_RecoverVehicleAction "{4EFE17C7F8D25954}" {
      ParentContextList {
-      "default"
+      "door_l01"
      }
     }
     LF_VehicleSearchAction "{5EA2C40100000001}" {

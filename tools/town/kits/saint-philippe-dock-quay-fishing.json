@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-dock-quay-fishing",
+  "system": "fishing",
+  "source": {
+    "file": "addons/LifeFramework/Prefabs/Systems/Fishing/LF_FishingSpot.et",
+    "group": "*",
+    "also": [
+      "addons/LF_Everon1989/Prefabs/Props/Fishing/LF_LakeLantern.et"
+    ],
+    "origin": "prefab",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -25,
+        -32
+      ],
+      "max": [
+        -16,
+        -28
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The quay edge of the harbour crane apron, 35 m west of the light tower (b01): a fishing spot on the concrete rim with water within its radius, a street bench facing the water, a lantern with its night glow, and a pole plate on the apron side facing the people who walk down. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "spot",
+      "name": "QuayFishing_Spot",
+      "prefab": "{E8C5BD1716B703E0}Prefabs/Systems/Fishing/LF_FishingSpot.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -23.16,
+        0,
+        -31.14
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_FishingSpotComponent",
+          "set": {
+            "m_sId": "\"harbour-quay\"",
+            "m_sTable": "\"cove\"",
+            "m_fRadius": "22",
+            "m_iStock": "14",
+            "m_fRegrowSeconds": "90"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bench",
+      "name": "QuayFishing_Bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -19.02,
+        0,
+        -29.97
+      ],
+      "yaw": 189,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern",
+      "name": "QuayFishing_Lantern",
+      "prefab": "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -24.59,
+        0,
+        -29.29
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern-glow",
+      "name": "QuayFishing_Lantern_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lantern",
+      "offset": [
+        -24.59,
+        0,
+        -29.29
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sign",
+      "name": "QuayFishing_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -16.77,
+        0,
+        -28.51
+      ],
+      "yaw": 9,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"quay-fishing\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}
