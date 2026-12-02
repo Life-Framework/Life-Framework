@@ -52,6 +52,23 @@
       "free": true
     },
     {
+      "id": "cafe-till-coffee-tin",
+      "name": "Cafe_till_coffee_tin",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.95,
+        1.088,
+        -4.734
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
       "id": "anchor-counter",
       "prefab": null,
       "free": true,
