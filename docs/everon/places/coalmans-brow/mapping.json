@@ -20,6 +20,7 @@
   "slots": {
     "mine": {
       "plot": "p2",
+      "kit": "coalmans-brow-mine",
       "hostless": true,
       "why": [
         "free plot p2 (30 x 46 m, ground 32.4 to 37.6 m) on the north flank of the brow, the side that faces the village: the nearest open ground to Saint-Philippe and 38 m from road r01, so a player walks or drives up from the farms",

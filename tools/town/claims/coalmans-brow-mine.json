@@ -4,16 +4,16 @@
   "slot": "mine",
   "plot": "p2",
   "hostless": true,
-  "kit": "iron-mine",
+  "kit": "coalmans-brow-mine",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_coalmans-brow_mine.layer",
   "kinds": [
     "Workplace",
     "Processor"
   ],
-  "rows": 67,
+  "rows": 75,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-11-24"
+  "date": "2026-12-02"
 }
