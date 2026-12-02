@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{C56821244D9DD75B}Assets/Resources/Crafting/Minerals/Data/RawMinerals_Limestone_BCR.edds"
+ NMOMap "{0E8809BE86728623}Assets/Resources/Crafting/Minerals/Data/RawMinerals_Limestone_NMO.edds"
+}

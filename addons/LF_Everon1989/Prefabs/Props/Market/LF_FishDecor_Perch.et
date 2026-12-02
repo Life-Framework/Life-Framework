@@ -1,9 +1,18 @@
 GenericEntity {
  ID "4AFBD852D54C0CBA"
  components {
-  MeshObject "{F527EBD3634E8FE7}" {
-   Object "{886A87FB02374A92}Assets/Items/Fishing/FishPerch/FishPerch.xob"
-  }
  }
  coords 0 0 0
+ {
+  GenericEntity Fish {
+   ID "D1A47B25C3E96F03"
+   components {
+    MeshObject "{F527EBD3634E8FE7}" {
+     Object "{886A87FB02374A92}Assets/Items/Fishing/FishPerch/FishPerch.xob"
+    }
+   }
+   coords 0 0.04 0
+   angles 0 0 90
+  }
+ }
 }

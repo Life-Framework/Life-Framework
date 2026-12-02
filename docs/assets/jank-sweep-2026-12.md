@@ -55,7 +55,7 @@ that card and file nothing new. Slice #6257, 2026-12-02, `main` at `6d7af02b`.
 ### D. Preview framing only (the mesh is fine, the slot is wrong)
 
 `CLIPPED` or edge-on in the log; the fix is `CameraDistanceToItem` and `CameraOrbitAngles` in the prefab's
-`PreviewRenderAttributes`, not a new model. `shots previews` re-checks them.
+`PreviewRenderAttributes`, not a new model. `shots previews` re-checks them. Done in #6311 (two passes, 2026-12-02): `shots previews` reports no CLIPPED or TINY/EMPTY item across all 122 mod items.
 
 - Over-zoomed: `LF_CoalSack`, `LF_OreSack`, `LF_GoodsCrate`, `LF_IronBarCrate`, `LF_JuiceCrate`, `LF_PlankCrate`,
   `LF_ReserveCashBox`, `Roadblock_Kit`, `SpikeStrip_Item`, `CoalLump`, `FencePost`, `HardwoodBoard`, `WoodPlank`,

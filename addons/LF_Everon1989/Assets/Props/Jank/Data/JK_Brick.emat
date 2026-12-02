@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{A89ECDA25088FDDE}Assets/Props/Jank/Data/JK_Brick_BCR.edds"
+ NMOMap "{1A6F71E3369B62D8}Assets/Props/Jank/Data/JK_Brick_NMO.edds"
+}
