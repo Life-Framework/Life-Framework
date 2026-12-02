@@ -7,7 +7,7 @@ GenericEntity : "{8F2C06D1F757C40F}Prefabs/Items/Food/LF_Crackers.et" {
      PreviewRenderAttributes "{7BDC48FD4E998DE1}" {
       CameraPreset Front
       CameraOrbitAngles -35 40 0
-      CameraDistanceToItem 0.55
+      CameraDistanceToItem 0.9
       FOV 20
      }
     }
