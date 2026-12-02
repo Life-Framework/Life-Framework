@@ -1,4 +1,4 @@
-// red-proof: Observed 2026-11-13 with `tools/cli test --no-build --only LF_Test_ScenePiecesWorld`: LF_ScenePieces.GroundSpot returning the point unprobed failed `- the casing rests on the ground, not at the shooter's height (gap 1.1942 m)` and `- a second casing lands apart from the first`. Restored; green. Shared-mesh guard: with the marker on IdCard.xob and the footprint and statement on Papers_Personal.xob, `- {...}LF_EvidenceMarker.et shares no mesh with a carried item ({46A5E009BCE3233E}Assets/Items/Roleplay/IDCard/IdCard.xob)` and the same for both papers. Restored; green.
+// red-proof: 2026-12-02 the flat check (height < 0.05 m) failed the new 0.077 m tent-card footprint mesh (#6358) on `--only investigation/scene-pieces-world`; it now compares height with the narrowest ground side (0.077 < 0.21 m), and a card on its edge (taller than wide, tilt < 80) still fails it. Observed 2026-11-13 with `tools/cli test --no-build --only LF_Test_ScenePiecesWorld`: LF_ScenePieces.GroundSpot returning the point unprobed failed `- the casing rests on the ground, not at the shooter's height (gap 1.1942 m)` and `- a second casing lands apart from the first`. Restored; green. Shared-mesh guard: with the marker on IdCard.xob and the footprint and statement on Papers_Personal.xob, `- {...}LF_EvidenceMarker.et shares no mesh with a carried item ({46A5E009BCE3233E}Assets/Items/Roleplay/IDCard/IdCard.xob)` and the same for both papers. Restored; green.
 //! Scene pieces (#148) in the world: a casing from a shooter standing 1.2 m up lands on the ground
 //! under the placement probe, not in the air; a burst's casings land apart; a robber on foot leaves
 //! one footprint card (none from a car, none for a car theft); a witness's statement lies at their
@@ -91,7 +91,10 @@ class LF_Test_ScenePiecesWorld : LF_Test
 			LF_PlacementMeasure m = LF_PlacementAudit.Measure(card, false);
 			LF_Debug.Info("Evidence", "test footprint " + LF_PlacementAudit.Format(m));
 			ctx.True(Math.AbsFloat(m.m_fGap) < RESTS, string.Format("the footprint card lies on the ground (gap %1 m)", m.m_fGap));
-			ctx.True(m.m_fTilt > 80 || (m.m_vMaxs[1] - m.m_vMins[1]) < 0.05, "the card lies flat, not on its edge");
+			//! The tent card (#6265) is 7.7 cm tall by design; on its edge it would stand taller than it is wide.
+			float height = m.m_vMaxs[1] - m.m_vMins[1];
+			float narrow = Math.Min(m.m_vMaxs[0] - m.m_vMins[0], m.m_vMaxs[2] - m.m_vMins[2]);
+			ctx.True(m.m_fTilt > 80 || height < narrow, string.Format("the card lies flat, not on its edge (height %1 m, narrowest ground side %2 m)", height, narrow));
 			RunPoliceOnly(ctx, card, "footprint card");
 		}
 

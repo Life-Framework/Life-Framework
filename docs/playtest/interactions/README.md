@@ -113,6 +113,10 @@ Also re-run once: `police-jail` 16 PASS, 1 FAIL (rank board), 46 SKIP (the range
   ` ctxat=<x,y,z> ctxr=<m>`, the picked context's own point, so a loss like this names its winner. The kit row moved
   1.2 m along the same wall (`police.json` rank board offset z 0.85 to 2.05); the proof then reads PASS from the station floor.
 
+Shops sweep (2026-12-02, #6339): the attended fuel till `Fit_saint_philippe_fuel_till` is `SKIP`. Its only row,
+`LF_RobAction`, is `m_bDialogueOnly` and its `CanBeShownScript` is false: the till is robbed through the clerk's Talk row
+with a weapon drawn, so `aim none` at the till is the design, not a hidden row.
+
 ## Adding a row to the skip list
 
 A row that only works in a state goes in `STATE` with the reason. A row that works but looks broken to the proof (an
