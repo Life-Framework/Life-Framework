@@ -3,7 +3,7 @@
   "template": "village",
   "place": "levie",
   "status": "approved",
-  "note": "Card #4442 (CR-B9): the village template names its bar slot `pub`; the 0.3.0 barkeeper Josselin Vidal (#4516, buyer id `bar_levie`) stands in it. Only `pub` is needed in 0.3.0; the other slots are tool proposals and are not fitted yet. A proposal: approval is a reviewed PR holding only this file (label town-mapping). `tools\\cli town map levie --check --template village` passes.",
+  "note": "Card #4442 (CR-B9): the village template names its bar slot `pub`; the 0.3.0 barkeeper Josselin Vidal (#4516, buyer id `bar_levie`) stands in it. Only `pub` was fitted in 0.3.0. Approved by card #6177 (island polish #6017): the slots name a building for the hall, the pub (bar), shop, garage, house, depot, board and taxi, plus the street-life and parked-cars drops. Fuel, factory and farm-plot stay unmapped (no building or prefab fits); the turf slot is the tool's proposal. A reviewed PR holding only this file (label town-mapping). `tools\\cli town map levie --check --template village` passes.",
   "dossier": {
     "schema": 1,
     "generated": "2026-11-23",
@@ -155,6 +155,32 @@
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (house), 19.5 m from the centre; the kit sets it against the kerb"
+      ]
+    },
+    "street-life": {
+      "drops": [
+        { "place": "levie", "building": "b25" },
+        { "place": "levie", "building": "b24" },
+        { "place": "levie", "building": "b32" },
+        { "place": "levie", "building": "b34" },
+        { "place": "levie", "building": "b51" }
+      ],
+      "why": [
+        "island polish #6017, card #6177: benches, bins, flower boxes and washing lines along the village's residential frontages, one drop per home: b25 (townhouse, 56 m out), b24, b32, b34 and b51, all homes within 100 m of the survey centre, so the props read as lived-in street life, not as shop dressing",
+        "none is a host of another slot (b01 holds the board and taxi, b02 the shop, b03 the bar, b10 the house, b45 the hall), so the props never crowd a counter or the board kerb"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        { "place": "levie", "building": "b03" },
+        { "place": "levie", "building": "b02" },
+        { "place": "levie", "building": "b10" },
+        { "place": "levie", "building": "b25" },
+        { "place": "levie", "building": "b45" }
+      ],
+      "why": [
+        "island polish #6017, card #6177: five parked-car markers: the kerb of the bar (b03) and the shop (b02), the driveways of the house slot (b10), the townhouse (b25) and the hall (b45), so the main street is not empty",
+        "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the taxi rank (b01 frontage), the board kerb or a door, which the fit card's contact check enforces"
       ]
     }
   }
