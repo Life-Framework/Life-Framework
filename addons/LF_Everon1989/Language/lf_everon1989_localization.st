@@ -8799,6 +8799,21 @@ StringTable {
      Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the road."
      Comment "What line of the Levie pub sign (villages sweep 2026-11-27)."
     }
+    CustomStringTableItem "{F48A3FABCAE6270D}" {
+     Id "LF-Sign_LevieShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Levie general store sign (island polish #6182)."
+    }
+    CustomStringTableItem "{C767DDF9A44DFEB8}" {
+     Id "LF-Sign_LevieShop_Title"
+     Target_en_us "Levie General Store"
+     Comment "Title painted on the Levie general store fascia on the street wall (island polish #6182). Shown in the prompt as Read: Levie General Store."
+    }
+    CustomStringTableItem "{2C581D4EC160E2EE}" {
+     Id "LF-Sign_LevieShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Levie general store sign (island polish #6182)."
+    }
     CustomStringTableItem "{7100C834F7E9CEAF}" {
      Id "LF-Sign_Livery_Ambulance_Title"
      Target_en_us "AMBULANCE"
