@@ -38,8 +38,23 @@ export function acceptanceMarkers(dossier) {
   return { from, reach: far, offmap: { x: r1(from.x + OFF_MAP_M), z: from.z } };
 }
 
-// Pure: [{ slot, from, to }] - the arrival slot's entrance to each other mapped slot's entrance (a plot slot uses the plot centre).
-export function slotTargets(dossier, mapping) {
+// Pure: the board sign's x,y,z in a village's board layer text (`Fit_<place>_board_sign_town_map`), or null.
+export function boardSignPoint(layerText) {
+  const m = /^\w+ Fit_[\w-]+_board_sign_town_map\b[^\n]*\{([\s\S]*?)\n\}/m.exec(String(layerText ?? ""));
+  const c = m && /^ coords (\S+) (\S+) (\S+)/m.exec(m[1]);
+  return c ? { x: Number(c[1]), y: Number(c[2]), z: Number(c[3]) } : null;
+}
+
+// The board sign the village's kit set on the kerb. The board slot's building is often a house with no entrance in the dossier,
+// so its point was the house centre: in Levie and Montignac the walker started inside a closed house and never got out.
+function boardSign(place) {
+  const f = join(ROOT, "addons", "LF_Everon1989", "Worlds", "MainWorld", "MainWorld_Layers", `Place_${place}_board.layer`);
+  return existsSync(f) ? boardSignPoint(readFileSync(f, "utf8")) : null;
+}
+
+// Pure: [{ slot, origin, from, to }] - the arrival slot's entrance to each other mapped slot's entrance (a plot slot uses the plot
+// centre). `board`, when given, is where a village's board slot starts (its sign), in place of the board building's point.
+export function slotTargets(dossier, mapping, board = null) {
   const byId = new Map((dossier.buildings ?? []).map((b) => [b.id, b]));
   // A scout dossier holds freePlots as { plots: [...] } (a count elsewhere); an older one held the bare array.
   const plotList = Array.isArray(dossier.freePlots) ? dossier.freePlots : (dossier.freePlots?.plots ?? []);
@@ -56,9 +71,23 @@ export function slotTargets(dossier, mapping) {
   const slots = Object.entries(mapping?.slots ?? {});
   // The walk starts at the arrival slot (Saint-Philippe); a village has none, so it starts at the town board on the green, then the first slot with a point.
   const origin = ["arrival", "board"].map((id) => slots.find(([sid]) => sid === id)).find((s) => s && pointOf(s[1])) ?? slots.find(([, e]) => pointOf(e));
-  const from = origin ? pointOf(origin[1]) : null;
+  let from = origin ? pointOf(origin[1]) : null;
+  // Only a board building with no entrance (whose point is its centre, inside the house) starts at the sign: in Meaux the walker
+  // wedged between the sign, its bench and the kiosk and moved 1 m, where the kiosk's entrance walked every slot.
+  const originBuilding = origin && origin[1].building ? byId.get(origin[1].building) : null;
+  if (from && board && origin[0] === "board" && originBuilding && !(originBuilding.entrances ?? []).length) from = { x: board.x, y: board.y, z: board.z };
   if (!from) throw new Error("the mapping has no arrival or board slot with an entrance");
-  return slots.filter(([id]) => id !== origin[0]).map(([id, e]) => ({ slot: id, from, to: pointOf(e) })).filter((t) => t.to);
+  return slots.filter(([id]) => id !== origin[0]).map(([id, e]) => ({ slot: id, origin: origin[0], from, to: pointOf(e) })).filter((t) => t.to);
+}
+
+// Pure: the layer entity the player stands at before a village's walks, or null when the walk starts where the player arrives.
+// The server runs no AI far from every player: with the player kilometres away in Saint-Philippe a village walker moved 0 m in
+// 12 s toward every slot, and the same walks from the board moved once the player stood there (2026-12-03, village-navmesh).
+export function observerStand(place, targets) {
+  const origin = targets[0]?.origin;
+  if (!origin || origin === "arrival") return null;
+  if (origin === "board") return `Fit_${place}_board_sign_town_map`;
+  return `Fit_${place}_${origin}_Place`;
 }
 
 async function run(args) {
@@ -74,7 +103,8 @@ async function run(args) {
   const pi = args.indexOf("--place");
   const place = pi >= 0 ? args[pi + 1] : null;
   const asJson = args.includes("--json");
-  const reach = (from, to) => on(1, { verb: "townreach", words: [spec(from), spec(to)] }, 40000);
+  // The walk's budget grows with the distance (LF_TownReachHarness: up to 120 s, plus up to 12 s of navmesh wait).
+  const reach = (from, to) => on(1, { verb: "townreach", words: [spec(from), spec(to)] }, 150000);
 
   arrive(on, 1, wait);
   wait(8000);
@@ -82,9 +112,15 @@ async function run(args) {
   const results = [];
   if (place) {
     const { dossier, mapping } = readPlace(place);
-    const targets = slotTargets(dossier, mapping);
+    const targets = slotTargets(dossier, mapping, boardSign(place));
     if (!targets.length) fails.push(`${place}: no mapped slot besides arrival to walk to`);
-    for (const t of targets) {
+    const stand = observerStand(place, targets);
+    if (stand) {
+      const st = on(1, { verb: "stand", entityName: stand }, 30000);
+      if (st.status !== "ok") fails.push(`${place}: could not stand at ${stand} to watch the walks: ${st.detail}`);
+      wait(10000);
+    }
+    for (const t of fails.length ? [] : targets) {
       const r = reach(t.from, t.to);
       results.push({ slot: t.slot, ok: r.status === "ok", detail: r.detail });
       if (r.status !== "ok") fails.push(`${place}.${t.slot}: ${r.detail}`);
