@@ -11,7 +11,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { HOMES, LAYER_DIR, SIGN_DIR, ST_FILE, placeIdOf, plateProblem, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
+import { readdirSync } from "node:fs";
+import { HOMES_BY_PLACE, LAYER_DIR, SIGN_DIR, ST_FILE, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
 import { loadDoors } from "./homes.mjs";
 import { shellReader } from "./seat.mjs";
 import { main as locksMain } from "./locks.mjs";
@@ -26,11 +27,16 @@ const check = (cond, msg) => {
 };
 const read = (f) => readFileSync(join(ROOT, f), "utf8");
 
-const place = "saint-philippe";
+// Every place with a cast (#3233 Saint-Philippe, #6155 Montignac): the pack's resident overlay is the main file plus the folder beside it.
+const RES_DIR = "addons/LF_Everon1989/Configs/Residents";
+const confAll = [read(`${RES_DIR}/LF_Residents_Everon1989.conf`), ...readdirSync(join(ROOT, RES_DIR, "LF_Residents_Everon1989")).filter((f) => f.endsWith(".conf")).map((f) => read(`${RES_DIR}/LF_Residents_Everon1989/${f}`))].join("\n");
+for (const place of Object.keys(HOMES_BY_PLACE)) {
+const HOMES = HOMES_BY_PLACE[place];
+const snake = place.replace(/-/g, "_");
 const layer = read(`${LAYER_DIR}/Homes_${place}_resident.layer`);
-const shared = read(`${LAYER_DIR}/Place_${place}_residents.layer`);
-const conf = read("addons/LF_Everon1989/Configs/Residents/LF_Residents_Everon1989.conf");
-const signs = read(`${SIGN_DIR}/LF_Signs_ResidentHomes.conf`);
+const shared = HOMES.some((h) => h.existing) ? read(`${LAYER_DIR}/Place_${place}_residents.layer`) : "";
+const conf = confAll;
+const signs = read(`${SIGN_DIR}/${signFileName(place)}`);
 const st = read(ST_FILE);
 check(new Set(HOMES.map((h) => placeIdOf(place, h))).size >= HOMES.length - 1, "the homes' place ids are distinct (b15 names the shared place)");
 for (const h of HOMES) {
@@ -39,7 +45,7 @@ for (const h of HOMES) {
   else {
     check(layer.includes(`m_sId "${id}"`) && layer.includes('m_sKind "House"'), `${h.resident}: the layer places the House ${id}`);
     check(layer.includes(`m_sSignId "${signId(h)}"`), `${h.resident}: the layer has a plate`);
-    check(layer.includes(`ResidentBench_saint_philippe_${h.row.replace(":", "_")} `) && layer.includes('m_sAnchorId "bench"'), `${h.resident}: the layer has a bench anchor outside the house`);
+    check(layer.includes(`ResidentBench_${snake}_${h.row.replace(":", "_")} `) && layer.includes('m_sAnchorId "bench"'), `${h.resident}: the layer has a bench anchor outside the house`);
     check(layer.includes("LF_HouseManagerComponent"), "the markers are house markers");
   }
   const at = conf.indexOf(`m_sId "${h.resident}"`);
@@ -54,7 +60,8 @@ check(withTitles(st, HOMES) === st, "the string table already holds every plate 
 check(existsSync(join(ROOT, "docs/everon/places", place, "resident-homes.json")), "resident-homes.json is committed");
 check(locksMain([place, "--check"], { root: ROOT }) === 0, "`town locks --check` agrees with the committed layer");
 const locks = read(`${LAYER_DIR}/Locks_${place}.layer`);
-for (const row of ["sp_b09", "sp_b17", "sp_b50", "sp_b117"]) check(!locks.includes(`Lock_saint_philippe_${row}`), `${row} keeps no Private lock marker`);
+for (const h of HOMES) if (!h.existing) check(!locks.includes(`Lock_${snake}_${h.row.replace(":", "_")} `), `${place} ${h.row} keeps no Private lock marker`);
+}
 
 // A fixture room, 4 x 4 m and 3 m tall, centred on the origin: a plate on its outside face looks at open air, one on an inside face looks at the far wall.
 const quad = (a, b, c, d) => [{ p: [a, b, c] }, { p: [a, c, d] }];
@@ -71,6 +78,9 @@ check(plateProblem({ walls: room, host: fx, coords: [0, 1.4, -1.97], yaw: 0 }) !
 check(plateProblem({ walls: room, host: fx, coords: [0, 1.4, -2.03], yaw: 180 }) === null, "fixture: plateProblem passes the plate on the street side");
 
 // The committed plates, against the real shells (needs the game's paks; skipped without them).
+for (const place of Object.keys(HOMES_BY_PLACE)) {
+const HOMES = HOMES_BY_PLACE[place];
+const layer = read(`${LAYER_DIR}/Homes_${place}_resident.layer`);
 const purpose = JSON.parse(read(`docs/everon/places/${place}/purpose.json`));
 const dossier = JSON.parse(read(`docs/everon/places/${place}/dossier.json`));
 const doors = loadDoors(ROOT, place);
@@ -78,7 +88,7 @@ const reader = shellReader(ROOT);
 let judged = 0;
 for (const h of HOMES) {
   const building = dossier.buildings.find((b) => b.id === purpose.buildings.find((r) => r.id === h.row)?.building);
-  const m = layer.match(new RegExp(String.raw`GenericEntity ResidentPlate_saint_philippe_${h.row.replace(":", "_")} [^\n]*\{[\s\S]*?coords (\S+) (\S+) (\S+)\s+angleY (\S+)`));
+  const m = layer.match(new RegExp(String.raw`GenericEntity ResidentPlate_${place.replace(/-/g, "_")}_${h.row.replace(":", "_")} [^\n]*\{[\s\S]*?coords (\S+) (\S+) (\S+)\s+angleY (\S+)`));
   if (!m || !building) {
     check(false, `${h.resident}: the plate and its building are found`);
     continue;
@@ -89,7 +99,8 @@ for (const h of HOMES) {
   const why = plateProblem({ walls, host: building, doors, coords: [Number(m[1]), Number(m[2]), Number(m[3])], yaw: Number(m[4]) });
   check(!why, `${h.resident}: the plate faces open air (${why ?? ""})`);
 }
-console.log(judged ? `residenthomes: ${judged} committed plate(s) judged against their shells` : "residenthomes: no game paks here, the committed plates were not judged against their shells");
+console.log(judged ? `residenthomes ${place}: ${judged} committed plate(s) judged against their shells` : `residenthomes ${place}: no game paks here, the committed plates were not judged against their shells`);
+}
 
 if (failed) {
   console.log(`residenthomes selftest: ${failed} failed`);
