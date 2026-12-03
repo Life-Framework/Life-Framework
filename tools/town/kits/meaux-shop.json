@@ -13,7 +13,7 @@
     ],
     "note": "Cut for the vanilla ShopModern_E_01 host (b04 of Meaux): it already carries its own furniture set, shelves and counter, so the kit adds the till on the host cashier spot, a clerk, goods on the east wall shelves, ceiling lights and the fascia. No safe and no robbable till (economy selftests)."
   },
-  "scope": "building",
+  "scope": "room",
   "building": {
     "mode": "override",
     "via": "{9064E65F34097C8F}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_Base.et",
