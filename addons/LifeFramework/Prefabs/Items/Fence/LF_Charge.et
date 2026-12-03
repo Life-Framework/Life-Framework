@@ -1,6 +1,9 @@
 GenericEntity : "{33CBDE73AB48172A}Prefabs/Weapons/Explosives/DemoBlock_M112/DemoBlock_M112.et" {
  ID "C107FEEE71467DFE"
  components {
+  MeshObject "{5968D9C73C08706E}" {
+   Object "{CC5CEA19FB503B91}Assets/Items/Fence/Charge/Charge.xob"
+  }
   LF_SerialComponent "{DD27C9FE4F6C5B86}" {
   }
   LF_QuantityComponent "{8D8290D977AC17D6}" {

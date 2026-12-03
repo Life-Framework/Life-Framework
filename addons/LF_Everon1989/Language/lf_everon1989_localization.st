@@ -7709,6 +7709,21 @@ StringTable {
      Target_en_us "The cafe on the square: bottled drinks and a bite to eat at the counter."
      Comment "What line of the square cafe sign (night re-check 2026-11-25)."
     }
+    CustomStringTableItem "{6D9328D1565FFCD0}" {
+     Id "LF-Sign_ChotainHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Chotain town hall sign (#6199)."
+    }
+    CustomStringTableItem "{E906CA8B5AF6F5DA}" {
+     Id "LF-Sign_ChotainHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Chotain town hall fascia facing the road (#6199). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{E4BD5EF97696570F}" {
+     Id "LF-Sign_ChotainHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Chotain."
+     Comment "What line of the Chotain town hall sign (#6199)."
+    }
     CustomStringTableItem "{6DED683EC28D2099}" {
      Id "LF-Sign_ChotainPub_How"
      Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
@@ -8223,6 +8238,31 @@ StringTable {
      Id "LF-Sign_Farm_What"
      Target_en_us "Dirt plots to grow cabbages, a greenhouse, and an orchard."
      Comment "Sign card for the farm north of the square, What section."
+    }
+    CustomStringTableItem "{81340A56101D5A65}" {
+     Id "LF-Sign_FishCounter_How"
+     Target_en_us "Walk in from the quay and open the *Fish Counter* to sell your catch or buy bait and ice."
+     Comment "Sign card for the harbour fish counter fascia, How section. Capitalized phrases are the action names the player sees."
+    }
+    CustomStringTableItem "{FD9A4E53234978C6}" {
+     Id "LF-Sign_FishCounter_Needs"
+     Target_en_us "A fishing license and a catch"
+     Comment "Sign card for the harbour fish counter fascia, Needs section."
+    }
+    CustomStringTableItem "{FC4DB9A3AF77E5DD}" {
+     Id "LF-Sign_FishCounter_Next"
+     Target_en_us "No license? The fence buys fish too, for less."
+     Comment "Sign card for the harbour fish counter fascia, Next section."
+    }
+    CustomStringTableItem "{1FBFE2F018B7944D}" {
+     Id "LF-Sign_FishCounter_Title"
+     Target_en_us "Fish Counter"
+     Comment "Title of the painted fascia over the fish counter door in the quay workshop (Everon 1989 pack, #6110). Printed on the sign and shown in the prompt as Read: Fish Counter."
+    }
+    CustomStringTableItem "{90E5BCBBEDA7F046}" {
+     Id "LF-Sign_FishCounter_What"
+     Target_en_us "The quay's fish counter: the fishmonger buys the day's catch over the counter."
+     Comment "Sign card for the harbour fish counter fascia, What section."
     }
     CustomStringTableItem "{32CEDBEDFA32663E}" {
      Id "LF-Sign_FishermansBay_How"

@@ -1,0 +1,16 @@
+{
+  "slug": "breach-charge",
+  "about": "The Fence improvised breaching charge (Items/Fence/LF_Charge.et, #271 / #6268): three paper-wrapped blocks of cast explosive laid in a triangle and bound with black electrician's tape, a silver blasting cap in the end of the top block with a red and a blue lead running back to a small wind-up kitchen timer taped on top, and a flat 9 V battery taped to the side. 30 x 10 x 10 cm, long axis along x like the vanilla demo block it replaces (DemoBlock_M112), so the hand pose and carry offsets of that prefab still fit. Built by build.py in headless Blender with kitlib and procedural textures. No printed text, no brand. Meshy is reserved for fish and masks.",
+  "asset_dir": "Assets/Items/Fence/Charge",
+  "prefab_dir": "Prefabs/Items/Fence",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, origin at the centre of the bundle, long axis x (the cap end is +x), y up. Three 26 cm blocks of r 1.9 cm at x -0.13..0.13; the timer sits on top at y 0.0355..0.058, the battery on the +z side, the cap and leads past the +x end.",
+    "stick_r": 0.019,
+    "stick_len": 0.26
+  },
+  "texture_px": {"tile": 256, "face": [128, 128]},
+  "colliders": {
+    "Charge": {"layerPreset": "ItemFireView", "gamemat": "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"}
+  }
+}
