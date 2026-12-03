@@ -1,0 +1,24 @@
+GenericEntity Fit_provins_board_Place {
+ components {
+  LF_PlaceComponent "{C576D3672DBD7311}" {
+   m_sKind "TownBoard"
+   m_sId "provins.board"
+  }
+  LF_FittedBuildingComponent "{19F4390504D21DF9}" {
+  }
+ }
+ coords 5501.3 96 6109.3
+}
+GenericEntity Fit_provins_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 5512.474 95.6 6094.535
+ angleY -148
+}
+GenericEntity Fit_provins_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5510.576 97.9 6094.896
+ angleY 32
+}
