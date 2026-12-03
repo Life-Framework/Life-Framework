@@ -209,6 +209,11 @@
   house b18, a barn, two greenhouses and three sheds. The board b01 is a door entity and the turf pole stands on a hostless
   plot, so neither has a row. `node tools/town/locks.mjs entre-deux --check` reads it with no error (16 lock markers computed:
   Private 11, For sale soon 4, Closed 1); the lock layer and the home signs come from card #6217.
+- 🟡 (2026-12-03, #6224) Laruns's three homes for sale carry For sale signs and prices (`Homes_laruns.layer`,
+  `LF_Property_Homes_Laruns.conf`: village house b05 $6000, family houses b06 and b11 $8000; the sheds b03 and b10 go with b11
+  and b06) and the other five enterable buildings are locked with a reason (`Locks_laruns.layer`: Private 4, Opening soon 1,
+  the planned pub b02). `town homes laruns` seated the signs against `tools/town/probes/doors-laruns.json` and the ground probe
+  `tools/town/terrain/laruns-homes.json`; `node tools/town/locks.mjs laruns --check` reads clean.
 
 ### Homes for sale in the real town — `LF_HouseMarker.et`, `tools/town/homes.mjs` (2026-11-19, #3584, chapter #3201)
 - 🟡 `Prefabs/Systems/Houses/LF_HouseMarker.et` is the lock marker plus an `LF_HouseManagerComponent` (and an `RplComponent`): dropped inside a

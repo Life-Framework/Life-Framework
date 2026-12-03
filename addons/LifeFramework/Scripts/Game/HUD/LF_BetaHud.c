@@ -383,10 +383,17 @@ class LF_BetaHud : SCR_InfoDisplay
 		// The pinned objective line is off while downed or dead: it drew over the death panel (#5201).
 		if (m_wObjective)
 		{
-			bool objectiveOn = LF_HudPrefs.Get().IsOn(LF_HudPrefs.PART_OBJECTIVE) && !LF_WaypointHud.OwnerDownOrDead(LF_Utils.GetLocalCharacter());
+			bool objectiveOn = LF_HudLogic.CornerVisible(LF_HudPrefs.Get().IsOn(LF_HudPrefs.PART_OBJECTIVE), inventoryOpen) && !LF_WaypointHud.OwnerDownOrDead(LF_Utils.GetLocalCharacter());
 			if (objectiveOn != m_wObjectiveCard.IsVisible())
 				m_wObjectiveCard.SetVisible(objectiveOn);
 		}
+
+		// The cash box is off while the inventory is open (it covered the weight text); the map keeps it.
+		bool moneyOn = LF_HudLogic.CornerVisible(LF_HudPrefs.Get().IsOn(LF_HudPrefs.PART_MONEY), inventoryOpen);
+		if (m_wMoneyBlock && moneyOn != m_wMoneyBlock.IsVisible())
+			m_wMoneyBlock.SetVisible(moneyOn);
+		if (m_wMoneyPlate && moneyOn != m_wMoneyPlate.IsVisible())
+			m_wMoneyPlate.SetVisible(moneyOn);
 
 		// The brand mark sat on the map's grid numbers (first-2-hours review C6): off while the map is open.
 		if (m_wBrand)

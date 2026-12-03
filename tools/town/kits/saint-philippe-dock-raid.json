@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-dock-raid",
+  "system": "raid",
+  "source": {
+    "file": "tools/town/kits/sources/saint-philippe-dock-raid.layer",
+    "group": "*",
+    "origin": "4462.75,11079.75,-60",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        7.035,
+        9.315
+      ],
+      "max": [
+        21.188,
+        25.801
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Hostless open-ground event markers in front of the Saint-Philippe harbour warehouse b06's loading dock (#3443, #3786): two spawn markers on the east edge of the road r05, two short waypoints south over open ground and the target on the ground a few metres from the sliding doors. Every row rests on the probed ground (`--terrain`); the scene is `shipment_raid`."
+  },
+  "rows": [
+    {
+      "id": "spawn0",
+      "name": "Fit_saint_philippe_dock_raid_spawn0",
+      "prefab": "{341786FB63CF0CC7}Prefabs/Systems/Events/LF_EventMarker_Spawn.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        21.188,
+        0.021,
+        25.801
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "3854D4B12B60D6D9",
+          "set": {
+            "m_sSceneId": "\"shipment_raid\"",
+            "m_iOrder": "0"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "spawn1",
+      "name": "Fit_saint_philippe_dock_raid_spawn1",
+      "prefab": "{341786FB63CF0CC7}Prefabs/Systems/Events/LF_EventMarker_Spawn.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        18.157,
+        0,
+        24.051
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "3854D4B12B60D6D9",
+          "set": {
+            "m_sSceneId": "\"shipment_raid\"",
+            "m_iOrder": "1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "wp0",
+      "name": "Fit_saint_philippe_dock_raid_wp0",
+      "prefab": "{06E93733B0BBD01C}Prefabs/Systems/Events/LF_EventMarker_Waypoint.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        11.296,
+        0.003,
+        18.935
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "1728E58A9BBA3B40",
+          "set": {
+            "m_sSceneId": "\"shipment_raid\"",
+            "m_iOrder": "0"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "wp1",
+      "name": "Fit_saint_philippe_dock_raid_wp1",
+      "prefab": "{06E93733B0BBD01C}Prefabs/Systems/Events/LF_EventMarker_Waypoint.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10.582,
+        0.444,
+        12.172
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "1728E58A9BBA3B40",
+          "set": {
+            "m_sSceneId": "\"shipment_raid\"",
+            "m_iOrder": "1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "target",
+      "name": "Fit_saint_philippe_dock_raid_target",
+      "prefab": "{F716FD32069F2BE8}Prefabs/Systems/Events/LF_EventMarker_Target.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        7.035,
+        0.802,
+        9.315
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "E01299EF5C4B8221",
+          "set": {
+            "m_sSceneId": "\"shipment_raid\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}
