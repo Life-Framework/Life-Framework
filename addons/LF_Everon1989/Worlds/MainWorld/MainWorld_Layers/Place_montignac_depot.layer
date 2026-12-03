@@ -179,22 +179,22 @@ GenericEntity Fit_montignac_depot_drum_grey_2 : "{7D52C517720EF2F6}Prefabs/Props
  angleY 72
 }
 GameEntity Fit_montignac_depot_depot_lamp_load : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 4609.776 159.357 7003.124
+ coords 4609.776 159.339 7003.124
  angleY -3
 }
 GenericEntity Fit_montignac_depot_depot_glow_load : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4609.776 159.637 7003.124
+ coords 4609.776 159.619 7003.124
  angleY -3
 }
 GenericEntity Fit_montignac_depot_drum_rust_2 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
- coords 4605.832 158.087 6994.305
+ coords 4605.832 158.053 6994.305
  angleY -63
 }
 GameEntity Fit_montignac_depot_depot_lamp_board : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 4605.832 159.177 6994.305
+ coords 4605.832 159.143 6994.305
  angleY -3
 }
 GenericEntity Fit_montignac_depot_depot_glow_board : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4605.832 159.457 6994.305
+ coords 4605.832 159.423 6994.305
  angleY -3
 }

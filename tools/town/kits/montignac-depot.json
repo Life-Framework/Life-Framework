@@ -650,7 +650,7 @@
       "verb": "on drum-grey-2",
       "offset": [
         -3.6,
-        1.09,
+        1.072,
         -9
       ],
       "yaw": 0,
@@ -666,7 +666,7 @@
       "verb": "on depot-lamp-load",
       "offset": [
         -3.6,
-        1.37,
+        1.352,
         -9
       ],
       "yaw": 0,
@@ -687,7 +687,8 @@
       ],
       "yaw": 300,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.034
     },
     {
       "id": "depot-lamp-board",
