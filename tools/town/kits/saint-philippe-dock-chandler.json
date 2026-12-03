@@ -44,7 +44,7 @@
         "edgeGap": 2
       }
     ],
-    "adapt": "The harbour chandler in the grey Workshop_02 shed on the quay road (b03; the same model as the hardware store: the shop door in the +z end, a 7 x 11 m hall). The ship chandler's counter (`LF_Chandler`, the rod and bait outlet; it has no cash drawer to rob) stands in the hall two metres behind the door with the clerk behind it. Rod and bait shelves line both long walls, nets hang on the back wall, lobster traps, rope and a gear pile fill the corners, and two crates and a barrel stand by the door. Work lights hang over the hall; the fascia and a door lantern light the front at 22:00. Rows are rigid: shift, never stretch."
+    "adapt": "The harbour chandler in the grey Workshop_02 shed on the quay road (b03: the shop door in the +z end; the shed has a front hall, a long side strip and a closed stock room behind a partition, not the hardware store's open hall). The ship chandler's counter (`LF_Chandler`, the rod and bait outlet; it has no cash drawer to rob) stands in the front hall two metres in from the door with the clerk behind it against the partition. Rod and bait shelves line the east wall, a net hangs on it, lobster traps, rope and a crate and barrel stand in the strip and by the door; the stock room carries two more shelves, a net and a gear pile. The host's own chandeliers light the shed at 22:00; the fascia and a door lantern light the front. Rows are rigid: shift, never stretch."
   },
   "stamp": {
     "schema": 1,
@@ -66,9 +66,9 @@
       "role": "counter",
       "verb": "on floor",
       "offset": [
-        0,
-        0.458,
-        2.6
+        -2,
+        0.54,
+        4.1
       ],
       "yaw": 0,
       "free": true,
@@ -82,9 +82,9 @@
       "role": "npc",
       "verb": "on floor",
       "offset": [
-        0,
-        0.534,
-        1.5
+        -2,
+        0.535,
+        3.05
       ],
       "yaw": 0,
       "class": "LF_NpcBaseEntity",
@@ -105,22 +105,24 @@
       ],
       "yaw": 90,
       "wall": "-z",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.043
     },
     {
-      "id": "chandler-shelf-w2",
-      "name": "Chandler_Shelf_W2",
+      "id": "chandler-shelf-e3",
+      "name": "Chandler_Shelf_E3",
       "prefab": "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et",
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -3.285,
+        3.285,
         0.454,
         -1.2
       ],
-      "yaw": 90,
+      "yaw": -90,
       "wall": "-z",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.043
     },
     {
       "id": "chandler-shelf-e1",
@@ -131,11 +133,12 @@
       "offset": [
         3.285,
         0.454,
-        0.6
+        4.15
       ],
       "yaw": -90,
       "wall": "-z",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.043
     },
     {
       "id": "chandler-shelf-e2",
@@ -146,11 +149,12 @@
       "offset": [
         3.285,
         0.454,
-        -2
+        1.45
       ],
       "yaw": -90,
       "wall": "-z",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.043
     },
     {
       "id": "chandler-net-a",
@@ -159,9 +163,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -1.2,
-        0.58,
-        -4.9
+        3.36,
+        1.04,
+        -4
       ],
       "yaw": 0,
       "free": true,
@@ -175,11 +179,11 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.2,
-        0.58,
-        -4.9
+        -3.36,
+        1.04,
+        -4.08
       ],
-      "yaw": 0,
+      "yaw": 180,
       "free": true,
       "wall": "free",
       "floor": "f0"
@@ -191,9 +195,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -2.5,
-        0.539,
-        -4.1
+        2.7,
+        0.54,
+        -3.7
       ],
       "yaw": 15,
       "free": true,
@@ -207,9 +211,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -2.5,
-        0.539,
-        -3.2
+        2.7,
+        0.54,
+        -3
       ],
       "yaw": -10,
       "free": true,
@@ -223,9 +227,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -1.9,
-        0.5,
-        4.2
+        -2,
+        0.54,
+        0.2
       ],
       "yaw": -20,
       "free": true,
@@ -239,9 +243,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2,
-        0.5,
-        4.3
+        1.9,
+        0.547,
+        -2
       ],
       "yaw": 20,
       "free": true,
@@ -255,8 +259,8 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.7,
-        0.5,
+        2.4,
+        0.543,
         5.3
       ],
       "yaw": 12,
@@ -271,57 +275,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -2.7,
-        0.5,
-        5.3
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "chandler-lamp-1",
-      "name": "Chandler_Lamp_1",
-      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
-      "role": "light",
-      "verb": "on floor",
-      "offset": [
-        0,
-        2.7,
-        -3
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "chandler-lamp-2",
-      "name": "Chandler_Lamp_2",
-      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
-      "role": "light",
-      "verb": "on floor",
-      "offset": [
-        0,
-        2.7,
-        0
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "chandler-lamp-3",
-      "name": "Chandler_Lamp_3",
-      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
-      "role": "light",
-      "verb": "on floor",
-      "offset": [
-        0,
-        2.7,
-        3
+        1.5,
+        0.557,
+        5.15
       ],
       "yaw": 0,
       "free": true,
@@ -371,6 +327,57 @@
       "free": true,
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "chandler-glow-hall",
+      "name": "Chandler_Glow_Hall",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0.4,
+        2.7,
+        3.8
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chandler-glow-strip",
+      "name": "Chandler_Glow_Strip",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        2,
+        2.7,
+        -1.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chandler-glow-stock",
+      "name": "Chandler_Glow_Stock",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.6,
+        2.6,
+        -0.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
     }
   ],
   "clear": [
@@ -389,6 +396,7 @@
     "{E521AEA6D14589B1}Prefabs/Props/Military/AmmoBoxes/AmmoBox_545x39_2160rnd.et",
     "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et",
     "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et",
-    "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et"
+    "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et",
+    "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et"
   ]
 }
