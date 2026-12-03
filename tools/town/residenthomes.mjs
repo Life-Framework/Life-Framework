@@ -54,14 +54,21 @@ export const HOMES_BY_PLACE = {
     { row: "sp:b155", resident: "montignac_costa", key: "MontignacCosta", plate: "Mr. H. Costa" },
     { row: "sp:b159", resident: "montignac_perrin", key: "MontignacPerrin", plate: "Mr. L. Perrin" },
   ],
+  // Meaux (#6173): the one purpose "c" row is the resident townhouse b02 (the house slot, #6167), a couple. The slot's layer already places the House
+  // `meaux.house` with the `door` and `bench` anchors and the lit doorstep, so this entry adds the plate, a Private building lock (`lock`: the slot has
+  // none, and resident-homes.json keeps `town locks` from writing a second) and the wife as a second resident of the same home (`also`).
+  meaux: [
+    { row: "sp:b02", resident: "meaux_garnier", key: "MeauxGarnier", plate: "The Garniers", existing: "meaux.house", lock: true, also: ["meaux_garnier_wife"] },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", meaux: "Meaux" };
 // Saint-Philippe keeps the file the first card wrote; another place gets its own sign overlay, so a run never overwrites a sibling's rows.
 export const signFileName = (place) => (place === "saint-philippe" ? "LF_Signs_ResidentHomes.conf" : `LF_Signs_${place.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("")}_ResidentHomes.conf`);
 const PLATE_LIFT = 1.4; // metres over the ground: a name plate sits at about door-handle height
 const PLATE_SCALE = 0.5; // the vanilla 90 x 45 cm plate, halved
 const DOOR_OUT = 1.5; // the door anchor stands this far in front of the plate
+const DOOR2_OUT = 2.8; // the second resident's doorstep anchor: further out than `door`, so the two never stand on one spot
 const BENCH_OUT = 3.2; // the bench anchor: further out on the street side, and to the side along the wall
 const BENCH_SIDE = 1.5;
 const SURVEYS = { sp: "", di: "-districts", dk: "-dock" };
@@ -141,7 +148,18 @@ export function renderHome({ place, h, marker, plate }) {
   const id = h.row;
   const a = (plate.yaw * Math.PI) / 180;
   const door = [r3(plate.coords[0] + Math.sin(a) * DOOR_OUT), r3(plate.coords[1] - PLATE_LIFT), r3(plate.coords[2] + Math.cos(a) * DOOR_OUT)];
-  const marked = h.existing ? [] : [
+  // `lock`: the House place comes from the slot's own layer, which has no lock; the building lock is the one `town locks` writes (a Private key).
+  const locked = h.existing && h.lock ? [
+    `GenericEntity ${entityName("ResidentLock", place, id)} : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {`,
+    " components {",
+    '  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {',
+    `   m_sSignKey "${KEY_PRIVATE}"`,
+    "  }",
+    " }",
+    ` coords ${marker.x} ${marker.y} ${marker.z}`,
+    "}",
+  ] : [];
+  const marked = h.existing ? locked : [
     `GenericEntity ${entityName("ResidentHome", place, id)} : "${MARKER_PREFAB}" {`,
     " components {",
     `  LF_BuildingLockComponent "${LOCK_COMPONENT_GUID}" {`,
@@ -199,7 +217,21 @@ export function renderHome({ place, h, marker, plate }) {
     ` angleY ${plate.yaw}`,
     "}",
   ];
-  return [...marked, ...plated, ...doorstep, ...benchstep, ""].join(String.fromCharCode(10));
+  // A home with a second resident gets a `door2` anchor on the same doorstep, further out than the slot's `door` (two residents never share one
+  // anchor: validate-npc-spots), as the residents slot's own `door2` does.
+  const door2At = [r3(plate.coords[0] + Math.sin(a) * DOOR2_OUT), r3(plate.coords[1] - PLATE_LIFT), r3(plate.coords[2] + Math.cos(a) * DOOR2_OUT)];
+  const doorstep2 = h.also ? [
+    `GenericEntity ${entityName("ResidentDoor2", place, id)} {`,
+    " components {",
+    `  LF_ResidentAnchorComponent "${guid(`resident-home-door2:${id}`)}" {`,
+    '   m_sAnchorId "door2"',
+    "  }",
+    " }",
+    ` coords ${door2At.join(" ")}`,
+    ` angleY ${plate.yaw}`,
+    "}",
+  ] : [];
+  return [...marked, ...plated, ...doorstep, ...doorstep2, ...benchstep, ""].join(String.fromCharCode(10));
 }
 
 // Pure: the sign rows (one per plate): the title only; the card shows just the name.
@@ -354,7 +386,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
   const metaSeed = place === "saint-philippe" ? "resident-homes-sign-conf" : `resident-homes-sign-conf:${place}`;
   writeFileSync(`${signFile}.meta`, metaText(`${guid(metaSeed)}Configs/Signs/LF_Signs_Everon1989/${signFileName(place)}`));
   if (existsSync(stFile)) writeFileSync(stFile, withTitles(readFileSync(stFile, "utf8"), done, PLACE_NAMES[place] ?? place));
-  writeFileSync(homesFile, `${JSON.stringify({ schema: 1, place, homes: done.map((h) => ({ id: h.row, resident: h.resident, placeId: placeIdOf(place, h) })) }, null, 1)}\n`);
+  writeFileSync(homesFile, `${JSON.stringify({ schema: 1, place, homes: done.map((h) => ({ id: h.row, resident: h.resident, placeId: placeIdOf(place, h), ...(h.also ? { also: h.also } : {}) })) }, null, 1)}\n`);
   console.log(`SUMMARY town-residenthomes ok ${place}: ${done.length} home(s), ${shown(layerFile)}, ${shown(signFile)}`);
   return 0;
 }

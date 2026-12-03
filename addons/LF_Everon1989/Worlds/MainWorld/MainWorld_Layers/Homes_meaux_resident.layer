@@ -1,0 +1,30 @@
+GenericEntity ResidentLock_meaux_sp_b02 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 4535.2 14.5 9490.1
+}
+GenericEntity ResidentPlate_meaux_sp_b02 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_meaux_garnier"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 4537.4 15.9 9484.36
+ angleY 180
+ scale 0.5
+}
+GenericEntity ResidentDoor2_meaux_sp_b02 {
+ components {
+  LF_ResidentAnchorComponent "{E686C27E629FC7C7}" {
+   m_sAnchorId "door2"
+  }
+ }
+ coords 4537.4 14.5 9481.56
+ angleY 180
+}

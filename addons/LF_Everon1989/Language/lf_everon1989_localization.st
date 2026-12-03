@@ -7189,6 +7189,16 @@ StringTable {
      Target_en_us "Odilon Ferrand"
      Comment "Saint-Philippe resident gossip_odile: display name (#4228)."
     }
+    CustomStringTableItem "{6173B00000000001}" {
+     Id "LF-Resident_meaux_garnier_Name"
+     Target_en_us "Auguste Garnier"
+     Comment "Meaux resident meaux_garnier: display name (#6173)."
+    }
+    CustomStringTableItem "{6173B00000000002}" {
+     Id "LF-Resident_meaux_garnier_wife_Name"
+     Target_en_us "Madeleine Garnier"
+     Comment "Meaux resident meaux_garnier_wife: display name (#6173)."
+    }
     CustomStringTableItem "{6155B00000000003}" {
      Id "LF-Resident_montignac_costa_Name"
      Target_en_us "Hector Costa"
@@ -8733,6 +8743,11 @@ StringTable {
      Id "LF-Sign_Home_CafeOwner_Title"
      Target_en_us "Mr. O. Marchand"
      Comment "Brass name plate beside the door of cafe_owner's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme O. Marchand."
+    }
+    CustomStringTableItem "{D01BAAA4D434F0AF}" {
+     Id "LF-Sign_Home_MeauxGarnier_Title"
+     Target_en_us "The Garniers"
+     Comment "Brass name plate beside the door of meaux_garnier's home on Meaux (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Garniers."
     }
     CustomStringTableItem "{8DD43879E183CD84}" {
      Id "LF-Sign_Home_MontignacCosta_Title"

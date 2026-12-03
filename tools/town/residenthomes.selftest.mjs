@@ -34,15 +34,26 @@ for (const place of Object.keys(HOMES_BY_PLACE)) {
 const HOMES = HOMES_BY_PLACE[place];
 const snake = place.replace(/-/g, "_");
 const layer = read(`${LAYER_DIR}/Homes_${place}_resident.layer`);
-const shared = HOMES.some((h) => h.existing) ? read(`${LAYER_DIR}/Place_${place}_residents.layer`) : "";
+// A home that keeps its slot's House place: Saint-Philippe's residents slot, Meaux's house slot (the slot layer that holds the place id).
+const slotLayers = readdirSync(join(ROOT, LAYER_DIR)).filter((f) => f.startsWith(`Place_${place}_`)).map((f) => read(`${LAYER_DIR}/${f}`)).join("\n");
+const shared = HOMES.some((h) => h.existing) ? slotLayers : "";
 const conf = confAll;
 const signs = read(`${SIGN_DIR}/${signFileName(place)}`);
 const st = read(ST_FILE);
 check(new Set(HOMES.map((h) => placeIdOf(place, h))).size >= HOMES.length - 1, "the homes' place ids are distinct (b15 names the shared place)");
 for (const h of HOMES) {
   const id = placeIdOf(place, h);
-  if (h.existing) check(shared.includes(`m_sId "${id}"`), `${h.resident}: the residents slot places ${id}`);
-  else {
+  if (h.existing) {
+    check(shared.includes(`m_sId "${id}"`), `${h.resident}: the slot places ${id}`);
+    check(layer.includes(`m_sSignId "${signId(h)}"`), `${h.resident}: the layer has a plate`);
+    if (h.lock) check(layer.includes("LF_BuildingLock.et") && layer.includes('m_sSignKey "#LF-Everon-Lock_Private"'), `${h.resident}: the layer locks the house (the slot has no lock)`);
+    if (h.lock) check(!layer.includes("LF_HouseMarker"), `${h.resident}: no second House place beside the slot's ${id}`);
+    for (const c of h.also ?? []) {
+      const cAt = conf.indexOf(`m_sId "${c}"`);
+      const cNext = conf.indexOf("m_sOp", cAt);
+      check(cAt >= 0 && conf.slice(cAt, cNext < 0 ? conf.length : cNext).includes(`m_sHomePlaceId "${id}"`), `${c}: lives in ${id} too`);
+    }
+  } else {
     check(layer.includes(`m_sId "${id}"`) && layer.includes('m_sKind "House"'), `${h.resident}: the layer places the House ${id}`);
     check(layer.includes(`m_sSignId "${signId(h)}"`), `${h.resident}: the layer has a plate`);
     check(layer.includes(`ResidentBench_${snake}_${h.row.replace(":", "_")} `) && layer.includes('m_sAnchorId "bench"'), `${h.resident}: the layer has a bench anchor outside the house`);
@@ -58,8 +69,9 @@ for (const h of HOMES) {
 check(!/m_sOwner/.test(layer), "no resident home has an owner");
 check(withTitles(st, HOMES) === st, "the string table already holds every plate title (the generator adds nothing)");
 check(existsSync(join(ROOT, "docs/everon/places", place, "resident-homes.json")), "resident-homes.json is committed");
-check(locksMain([place, "--check"], { root: ROOT }) === 0, "`town locks --check` agrees with the committed layer");
-const locks = read(`${LAYER_DIR}/Locks_${place}.layer`);
+const hasLocks = existsSync(join(ROOT, LAYER_DIR, `Locks_${place}.layer`)); // Meaux's lock card has not run yet: its resident house carries its own lock
+if (hasLocks) check(locksMain([place, "--check"], { root: ROOT }) === 0, "`town locks --check` agrees with the committed layer");
+const locks = hasLocks ? read(`${LAYER_DIR}/Locks_${place}.layer`) : "";
 for (const h of HOMES) if (!h.existing) check(!locks.includes(`Lock_${snake}_${h.row.replace(":", "_")} `), `${place} ${h.row} keeps no Private lock marker`);
 }
 
