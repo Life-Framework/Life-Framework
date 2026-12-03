@@ -1,6 +1,6 @@
-GenericEntity Fit_prison_break_highstone_pulloff_extract_marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
+GenericEntity Fit_prison_break_highstone_pulloff_extract_marker : "{8A695C83C93FB784}Prefabs/Props/Police/LF_PrisonBreakExtractCrate.et" {
  components {
-  LF_PlaceComponent "{5C17B3A1E4D8F20A}" {
+  LF_PlaceComponent "{8A695C83C93FB786}" {
    m_sId "highstone-pulloff"
   }
  }
