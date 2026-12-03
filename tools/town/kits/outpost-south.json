@@ -323,6 +323,73 @@
       ]
     },
     {
+      "id": "so2-barrel-a",
+      "name": "SO2_BarrelA",
+      "prefab": "{4BE795374BE3D67E}Prefabs/Props/Industrial/BarrelFuel_01_closed.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        15.2,
+        0,
+        -1.6
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.065
+    },
+    {
+      "id": "so2-barrel-b",
+      "name": "SO2_BarrelB",
+      "prefab": "{4BE795374BE3D67E}Prefabs/Props/Industrial/BarrelFuel_01_closed.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        16.0,
+        0,
+        -0.9
+      ],
+      "yaw": 75,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.074
+    },
+    {
+      "id": "so2-stool-c",
+      "name": "SO2_StoolC",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5.9,
+        0,
+        -0.9
+      ],
+      "yaw": 40,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "so2-crate-d",
+      "name": "SO2_CrateD",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        0.022,
+        -1.9
+      ],
+      "yaw": -40,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.022
+    },
+    {
       "id": "so2-rack-corner",
       "name": "SO2_RackCorner",
       "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",

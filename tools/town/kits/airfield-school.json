@@ -47,8 +47,8 @@
       "verb": "on floor",
       "offset": [
         0,
-        0,
-        -2
+        0.144,
+        -3.85
       ],
       "yaw": 0,
       "wall": "free",
@@ -61,9 +61,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -0.855,
+        -0.4,
         0.144,
-        -3.6
+        -4.75
       ],
       "yaw": 0,
       "wall": "free",
@@ -76,9 +76,9 @@
       "role": "npc",
       "verb": "on floor",
       "offset": [
-        0.7,
+        1.5,
         0.206,
-        -3.7
+        -3.9
       ],
       "yaw": 0,
       "class": "SCR_ChimeraCharacter",
@@ -98,6 +98,22 @@
       ],
       "yaw": 0,
       "wall": "+x",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-school-fill-1",
+      "name": "AirfieldSchool_Fill_1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0.2,
+        2.8,
+        -3.6
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
       "floor": "f0"
     }
   ]

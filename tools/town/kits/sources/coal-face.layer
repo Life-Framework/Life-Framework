@@ -181,3 +181,51 @@ GameEntity Mine_Lamp_Sign : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerose
 GenericEntity Mine_Glow_Sign : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
  coords 4.4 0 -7.4
 }
+GenericEntity Mine_Barrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords 10.6 0 1.4
+ angleY 70
+}
+GenericEntity Mine_Bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 6.6 0 6.2
+ angleY 0
+}
+GenericEntity Mine_Cart2 : "{852265665B92CD53}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_wheelbase_cargo_rusty.et" {
+ coords -3.5 0 7
+ angleY 90
+}
+GenericEntity Mine_Logs : "{4D1517866E9C2362}Prefabs/Props/Forest/WoodPile/WoodPile_02_A.et" {
+ coords -5.2 0 -2.2
+ angleY 90
+}
+GenericEntity Mine_Barrel1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords -5.4 0 -5.4
+ angleY 0
+}
+GenericEntity Mine_Bench : "{090B9013CF776866}Prefabs/Props/Furniture/TableLong_01/TableLong_01_base.et" {
+ coords 9.8 0 -4.4
+ angleY 90
+}
+GenericEntity Mine_BenchToolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 9.8 0 -4.8
+ angleY 90
+}
+DecalEntity Mine_PadA : "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et" {
+ coords 4 0 3.2
+ angleY 0
+}
+DecalEntity Mine_PadB : "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et" {
+ coords 4.2 0 -1.8
+ angleY 90
+}
+DecalEntity Mine_PadC : "{4932978A48FA10B0}Prefabs/Decals/Dirt/Decal_Dirt_Patch_05.et" {
+ coords 4.5 0 6.6
+ angleY 90
+}
+DecalEntity Mine_PadD : "{C0FAEF93F8DB08F5}Prefabs/Decals/Dirt/Decal_Dirt_Patch_07.et" {
+ coords -3.5 0 5.6
+ angleY 160
+}
+DecalEntity Mine_StepsA : "{FC56FA6166DEE7B7}Prefabs/Decals/Dirt/Decal_Dirt_Footprints_01.et" {
+ coords 4.2 0 -4
+ angleY 0
+}
