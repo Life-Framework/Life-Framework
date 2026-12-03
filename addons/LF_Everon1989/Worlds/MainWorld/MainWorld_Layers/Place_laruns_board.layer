@@ -1,0 +1,28 @@
+GenericEntity Fit_laruns_board_Place {
+ components {
+  LF_PlaceComponent "{50510230CF713EF4}" {
+   m_sKind "TownBoard"
+   m_sId "laruns.board"
+  }
+  LF_FittedBuildingComponent "{EF253D2EC30743A4}" {
+  }
+ }
+ coords 7568 80.8 5554.3
+}
+GenericEntity Fit_laruns_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 7575.135 80.521 5555.342
+ angleY 48
+}
+GenericEntity Fit_laruns_board_board_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7577.009 80.527 5553.261
+ angleY 48
+}
+GenericEntity Fit_laruns_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7576.369 83.2 5554.569
+ angleY 48
+}

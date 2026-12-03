@@ -8769,11 +8769,6 @@ StringTable {
      Target_en_us "Mr. O. Marchand"
      Comment "Brass name plate beside the door of cafe_owner's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme O. Marchand."
     }
-    CustomStringTableItem "{AD9E5C5C8492DE9A}" {
-     Id "LF-Sign_Home_ChotainBesson_Title"
-     Target_en_us "The Bessons"
-     Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
-    }
     CustomStringTableItem "{B8809F13954005C6}" {
      Id "LF-Sign_Home_LevieFaure_Title"
      Target_en_us "Mr. M. Faure"
@@ -9363,6 +9358,21 @@ StringTable {
      Id "LF-Sign_MontignacShop_What"
      Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
      Comment "What line of the Montignac general store sign (#6146)."
+    }
+    CustomStringTableItem "{C94D2A71B6E80F35}" {
+     Id "LF-Sign_Newsagent_How"
+     Target_en_us "Step up to the counter. Open 7 AM to 7 PM."
+     Comment "How line of the newsagent kiosk sign (island polish #6050)."
+    }
+    CustomStringTableItem "{1E7A5C03D8B94F62}" {
+     Id "LF-Sign_Newsagent_Title"
+     Target_en_us "News"
+     Comment "Title painted on the newsagent kiosk fascia facing the street (island polish #6050). Shown in the prompt as Read: News."
+    }
+    CustomStringTableItem "{A06F3B58E2D17C94}" {
+     Id "LF-Sign_Newsagent_What"
+     Target_en_us "The newsstand kiosk by the pub: papers, postcards, stationery and the tourist map."
+     Comment "What line of the newsagent kiosk sign (island polish #6050)."
     }
     CustomStringTableItem "{2C369D85CBC200FE}" {
      Id "LF-Sign_Orchard_How"

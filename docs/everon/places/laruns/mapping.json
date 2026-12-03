@@ -46,6 +46,7 @@
     },
     "board": {
       "building": "b01",
+      "kit": "laruns-board",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (chapel), 16.6 m from the centre; the kit sets it against the kerb"

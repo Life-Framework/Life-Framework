@@ -1,0 +1,60 @@
+GenericEntity Fit_levie_taxi_Place {
+ components {
+  LF_PlaceComponent "{EE28EB266FC1259F}" {
+   m_sKind "TaxiRank"
+   m_sId "levie.taxi"
+  }
+  LF_FittedBuildingComponent "{F0321A1435F634AB}" {
+  }
+ }
+ coords 7468.6 136.9 4757.9
+}
+GenericEntity Fit_levie_taxi_job_taxi_pad {
+ components {
+  LF_JobSiteComponent "{B0B5A00300000007}" {
+   m_eSite TAXI
+  }
+  ActionsManagerComponent "{B0B5A00300000001}" {
+   ActionContexts {
+    UserActionContext "{B0B5A00300000002}" {
+     ContextName "default"
+     Radius 4
+     Position PointInfo "{B0B5A00300000003}" {
+      Offset 0 1 0
+     }
+    }
+   }
+   additionalActions {
+    LF_JobStartRunAction "{B0B5A00300000004}" {
+     m_eJob TAXI
+     ParentContextList {
+      "default"
+     }
+    }
+   }
+  }
+  RplComponent "{B0B5A00300000006}" {
+   Enabled 1
+  }
+ }
+ coords 7465.747 137.116 4749.449
+ angleY 179
+}
+GenericEntity Fit_levie_taxi_taxi_stand_sign : "{2FD0DE951C3DC94E}Prefabs/Jobs/LF_TaxiStand.et" {
+ coords 7465.507 137.116 4749.445
+ angleY 179
+}
+Vehicle Fit_levie_taxi_taxi_cab : "{E84B8E35FC8F4B7B}Prefabs/Vehicles/Liveries/LF_S105_Taxi.et" {
+ components {
+  LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
+   m_bDebugLocked 1
+   m_bJobCar 1
+  }
+ }
+ coords 7461.269 136.971 4748.171
+ angleY 89
+}
+GenericEntity Fit_levie_taxi_taxi_stand_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7465.507 137.116 4749.445
+ angleY -91
+}
