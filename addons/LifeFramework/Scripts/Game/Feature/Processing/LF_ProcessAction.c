@@ -46,6 +46,9 @@ class LF_ProcessAction : ScriptedUserAction
 
 	protected LF_HideoutMachineComponent m_pHideoutMachine;
 
+	//! The last refusal CanBePerformedScript logged, so a polled row logs each reason once (#6493).
+	protected string m_sLoggedRefusal;
+
 	//! The chain row this action read its recipe from; null for a prefab-configured recipe.
 	protected LF_ResourceMachineDef m_Machine;
 
@@ -235,10 +238,23 @@ class LF_ProcessAction : ScriptedUserAction
 		}
 
 		if (!ApplyMachineFromCatalog())
+		{
+			WarnRefusalOnce(string.Format("machine %1 is not usable", m_sMachineId));
 			return false;
+		}
 
 		if (!IsRecipeConfigured(m_aProcessingInputs, m_aProcessingOutputs))
+		{
+			int inputRows;
+			if (m_aProcessingInputs)
+				inputRows = m_aProcessingInputs.Count();
+			int outputRows;
+			if (m_aProcessingOutputs)
+				outputRows = m_aProcessingOutputs.Count();
+
+			WarnRefusalOnce(string.Format("recipe is not configured (machine id '%1', %2 inputs, %3 outputs)", m_sMachineId, inputRows, outputRows));
 			return false;
+		}
 
 		// Levels live on the server; a client is refused there, in the job's words.
 		if (Replication.IsServer())
@@ -261,6 +277,22 @@ class LF_ProcessAction : ScriptedUserAction
 		}
 
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A press refused before PerformAction ever runs leaves no other trace (#6493: a blank inherited row said
+	//! "no items" for ever). The row is polled every frame, so each distinct reason is logged once per action.
+	protected void WarnRefusalOnce(string why)
+	{
+		if (why == m_sLoggedRefusal)
+			return;
+
+		m_sLoggedRefusal = why;
+		IEntity owner = GetOwner();
+		string where;
+		if (owner)
+			where = owner.GetName();
+		LF_Debug.Warn("Processing", string.Format("process row refused at %1: %2", where, why));
 	}
 
 	//------------------------------------------------------------------------------------------------
