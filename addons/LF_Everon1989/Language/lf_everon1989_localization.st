@@ -8199,6 +8199,21 @@ StringTable {
      Target_en_us "An open seam in the ridge with coal rocks along its foot. Nobody is on shift here: bring your own pickaxe."
      Comment "Sign card for the East Rise coal seam plate, What section."
     }
+    CustomStringTableItem "{4B8E1D72A60C39F5}" {
+     Id "LF-Sign_EntreDeuxHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Entre-Deux town hall sign (island polish #6214)."
+    }
+    CustomStringTableItem "{C73A95E0182D4B6F}" {
+     Id "LF-Sign_EntreDeuxHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Entre-Deux town hall fascia on the street wall (island polish #6214). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{19D6F4B3E5A70C82}" {
+     Id "LF-Sign_EntreDeuxHall_What"
+     Target_en_us "The hamlet hall: the clerk keeps the register and the notices for Entre-Deux."
+     Comment "What line of the Entre-Deux town hall sign (island polish #6214)."
+    }
     CustomStringTableItem "{F962FB99DD0ED9A6}" {
      Id "LF-Sign_EveronSawmill_How"
      Target_en_us "*Saw logs into planks* or *Saw hardwood into boards* at a saw in the hall"

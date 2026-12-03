@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b23",
+      "kit": "entre-deux-hall",
       "score": 0.854,
       "why": [
         "type house",
