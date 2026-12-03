@@ -28,6 +28,14 @@ const t = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2, entrances: [{ 
 eq(t.length, 1, "one target besides arrival");
 eq(t[0].from, { x: 5, y: 0, z: 6 }, "arrival uses its front entrance");
 eq(t[0].to, { x: 9, y: 0, z: 9 }, "an entrance-less building uses its centre");
+// red-proof: a scout dossier holds freePlots as { plots: [...] }; the old `(freePlots ?? []).map` threw on it for every village.
+const tp = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2 }], freePlots: { count: 1, plots: [{ id: "p1", x: 20, y: 3, z: 30 }] } }, { slots: { arrival: { building: "b1" }, camp: { plot: "p1" } } });
+eq(tp.length, 1, "a plot slot is a target when freePlots is { plots: [...] }");
+eq(tp[0].to, { x: 20, y: 3, z: 30 }, "a plot slot uses the plot centre");
+// red-proof: a village mapping has no arrival slot; the proof threw "no arrival slot" for all four villages, so it now walks from the board.
+const tv = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2 }, { id: "b2", x: 9, y: 0, z: 9 }, { id: "b3", x: 4, y: 0, z: 4 }] }, { slots: { hall: { building: "b3" }, board: { building: "b1" }, pub: { building: "b2" }, turf: {} } });
+eq(tv.map((x) => x.slot), ["hall", "pub"], "a village walks from its board to every other slot with a point");
+eq(tv[0].from, { x: 1, y: 0, z: 2 }, "the board is the origin");
 
 for (const f of fails) console.log(`FAIL  ${f}`);
 console.log(fails.length ? `SUMMARY town-ready-selftest fail ${fails.length}` : "SUMMARY town-ready-selftest ok");

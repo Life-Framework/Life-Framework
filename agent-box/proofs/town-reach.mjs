@@ -41,7 +41,9 @@ export function acceptanceMarkers(dossier) {
 // Pure: [{ slot, from, to }] - the arrival slot's entrance to each other mapped slot's entrance (a plot slot uses the plot centre).
 export function slotTargets(dossier, mapping) {
   const byId = new Map((dossier.buildings ?? []).map((b) => [b.id, b]));
-  const plots = new Map((dossier.freePlots ?? []).map((p) => [p.id, p]));
+  // A scout dossier holds freePlots as { plots: [...] } (a count elsewhere); an older one held the bare array.
+  const plotList = Array.isArray(dossier.freePlots) ? dossier.freePlots : (dossier.freePlots?.plots ?? []);
+  const plots = new Map(plotList.map((p) => [p.id, p]));
   const pointOf = (entry) => {
     const b = entry.building ? byId.get(entry.building) : null;
     if (b) {
@@ -52,10 +54,11 @@ export function slotTargets(dossier, mapping) {
     return p ? { x: p.x, y: p.y ?? 0, z: p.z } : null;
   };
   const slots = Object.entries(mapping?.slots ?? {});
-  const arrival = slots.find(([id]) => id === "arrival");
-  const from = arrival ? pointOf(arrival[1]) : null;
-  if (!from) throw new Error("the mapping has no arrival slot with an entrance");
-  return slots.filter(([id]) => id !== "arrival").map(([id, e]) => ({ slot: id, from, to: pointOf(e) })).filter((t) => t.to);
+  // The walk starts at the arrival slot (Saint-Philippe); a village has none, so it starts at the town board on the green, then the first slot with a point.
+  const origin = ["arrival", "board"].map((id) => slots.find(([sid]) => sid === id)).find((s) => s && pointOf(s[1])) ?? slots.find(([, e]) => pointOf(e));
+  const from = origin ? pointOf(origin[1]) : null;
+  if (!from) throw new Error("the mapping has no arrival or board slot with an entrance");
+  return slots.filter(([id]) => id !== origin[0]).map(([id, e]) => ({ slot: id, from, to: pointOf(e) })).filter((t) => t.to);
 }
 
 async function run(args) {

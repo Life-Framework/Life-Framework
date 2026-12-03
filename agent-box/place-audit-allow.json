@@ -286,6 +286,16 @@
       "why": "The village's town map board is the LF_TownBoard carrier, as at Provins and Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement outside the pub's garden gate (look place:chotain/board, board close-up, 22:00 too, #6203)."
     },
     {
+      "match": "^Fit_laruns_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Laruns town map board is the LF_TownBoard carrier, as at Chotain and Montignac: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the paved square in front of the chapel door (look place:laruns/board, 22:00 too, #6222), and `aim` offers LF_TownCard9 from in front of it (island-actions PASS)."
+    },
+    {
+      "match": "^Fit_laruns_board_board_glow ",
+      "kind": "unattached-light",
+      "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Meaux and Chotain boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board, bench and chapel front lit from above (look place:laruns/board --hour 22, #6222)."
+    },
+    {
       "match": "^Fit_provins_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The village's town map board is the LF_TownBoard carrier, as at Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement beside the bus stop (look place:provins/board, #6227)."
@@ -591,6 +601,11 @@
       "match": "^Fit_laruns_hall_hall_lamp_\\d",
       "kind": "overhang",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a bare floor or a chair with nothing under its bounds: the audit reads the gap as hanging off its support. It is hung from the slab by its rod, as the Levie and Chotain hall lamps (#6221)."
+    },
+    {
+      "match": "^Fit_saint_philippe_newsagent_newsagent_fascia ",
+      "kind": "odd-scale",
+      "why": "The kiosk's NEWS fascia (#6050) is a shop-front plate sized to the 2.4 m booth: LF_Sign_Fascia is 4.3 m wide at scale 1, so scale 0.52 makes it 2.2 m. The night close-up in the PR shows it over the street windows, inside the roof edge (the audit exempts only names that start with Sign_)."
     }
   ]
 }

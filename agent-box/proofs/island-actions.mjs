@@ -63,7 +63,14 @@ export const CIVIC_PLACES = /^(saint-philippe_(arrival|bank|atms)|(chotain|entre
 export const CIVIC_NOT = /(_lamp|_flood|_glow|_fill|_bench|_chair)/;
 
 // The states `--as` can put the proof character in (a STATE row names the one it needs).
-export const AS_MODES = ["prisoner", "inmate", "police"];
+export const AS_MODES = ["prisoner", "inmate", "police", "medic"];
+// A cross-cutting selection (#6287): the clinic (medic duty desk, till, cabinet, beds, motor pool board, dispatch board, doctor,
+// shortage notice). `--area medic`; `--as medic` clocks in at the duty desk (no ID card needed) for the beds and the fleet board.
+export const MEDIC_PLACES = /^saint-philippe_clinic$/;
+export const MEDIC_DESK = "Fit_saint_philippe_clinic_lf_medic_duty_desk";
+// A workplace desk's duty clock is a child entity of its prefab, so `resolveChain` sees no context on the layer entity and
+// `discover` would drop the row; these desks are rows anyway (`ctxs` lists the child's context).
+export const CHILD_CONTEXT = /^Fit_saint_philippe_clinic_lf_medic_duty_desk$/;
 // A sentence short enough to stay in the town jail cell (LF_CustodyRules.CELL_MAX_SECONDS is 600) and long enough for a row.
 export const PRISONER_SECONDS = 540;
 // The Correctional Center tier starts above 10 minutes (LF_CustodyRules.CELL_MAX_SECONDS).
@@ -96,7 +103,7 @@ const STATE = [
   [/shipment|raid|cashvan|supply_?drop/i, "needs a running event or job"],
   // The clinic (#6320): the bed's delivery row and the fleet board's draw rows need an on-duty medic (LF_BedDelivery.CanOffer,
   // LF_MedicFleetPool.CanBeShownScript); the shortage notice hangs, and reads, only while the clinic is short (LF_ShortageNotice.Hangs).
-  [/hospital_bed|medic_fleet_board/i, "needs medic duty"],
+  [/hospital_bed|medic_fleet_board/i, "needs medic duty", "medic"],
   [/shortage_notice/i, "only while the clinic is short"],
   // The attended fuel till (LF_FuelTill_Attended.et, #6339): its one row is LF_RobAction with m_bDialogueOnly, whose
   // CanBeShownScript is false; the till is robbed by talking to the clerk with a weapon drawn (crime-playtest-proof).
@@ -130,6 +137,8 @@ const STATE = [
 // so "some row of the entity" would pass a board the officer cannot pin to). Only used when the state is lifted.
 export const MUST_OFFER = [
   [/police_cars_board$/, "LF_PoliceCarPoolDrawAction"],
+  [/clinic_lf_hospital_bed(_\d+)?$/, "LF_BedDeliveryAction"],
+  [/clinic_medic_fleet_board$/, "LF_MedicCarPoolDrawAction"],
   [/police_kit_armory$/, "LF_ArmoryDrawAction|LF_RankPromoteAction"],
   [/case_board$/, "LF_CaseBoardPinAction|LF_CaseBoardUnpinAction"],
   [/police_kit_booking_desk$/, "LF_BookingDeskBookAction"],
@@ -177,7 +186,8 @@ export function discover(root = ROOT) {
       const m = span.text.split(/\r?\n/, 1)[0].match(/^[ \t]*\w+\s+([A-Za-z0-9_]+)\s*(?::|\{)/);
       if (!m) continue;
       if (isHandheld(file, span.text)) continue;
-      const chain = resolveChain(root, span.text);
+      let chain = resolveChain(root, span.text);
+      if (!chain.found && CHILD_CONTEXT.test(m[1])) chain = { ...chain, found: true };
       if (!chain.found) continue;
       const prefab = span.text.split(/\r?\n/, 1)[0].match(/\}([^"}]+\.et)"/);
       const prefabName = prefab ? prefab[1].split("/").pop() : "";
@@ -203,9 +213,9 @@ async function runProof() {
   const all = discover();
   let rows;
   if (named.length) rows = named.map((e) => all.find((r) => r.entity === e) ?? { place: "?", area: "named", entity: e, mesh: null, person: false, prefab: null, skip: null });
-  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area) || (areas.includes("vehicles") && VEHICLE_PLACES.test(r.place)) || (areas.includes("gathering") && GATHERING_PLACES.test(r.place) && !GATHERING_NOT.test(r.entity)) || (areas.includes("processing") && isProcessing(r)) || (areas.includes("civic") && CIVIC_PLACES.test(r.place) && !CIVIC_NOT.test(r.entity)) || (areas.includes("police") && POLICE_PLACES.test(r.place)));
+  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area) || (areas.includes("vehicles") && VEHICLE_PLACES.test(r.place)) || (areas.includes("gathering") && GATHERING_PLACES.test(r.place) && !GATHERING_NOT.test(r.entity)) || (areas.includes("processing") && isProcessing(r)) || (areas.includes("civic") && CIVIC_PLACES.test(r.place) && !CIVIC_NOT.test(r.entity)) || (areas.includes("police") && POLICE_PLACES.test(r.place)) || (areas.includes("medic") && MEDIC_PLACES.test(r.place)));
   else {
-    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "vehicles", "gathering", "processing", "civic", "police", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
+    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "vehicles", "gathering", "processing", "civic", "police", "medic", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
     return 1;
   }
   if (as && !named.length) rows = rows.filter((r) => r.needs === as);
@@ -242,7 +252,9 @@ async function runProof() {
     // A resident's own rows are Talk, Quest and Roles (npc-talk-reach-proof); the host is named by prefab, not layer name.
     // A mannequin wears a Basebody mesh and a character may host its own row (Pascal's prison-break contact), so a person
     // also passes on any action hosted by its entity or prefab.
-    const hosted = new RegExp(`(selected|offered)=[^ ]*@(${row.entity}\\b|${prefabRe})`);
+    // A workplace desk's row is hosted by its child entity `DutyClock` (CHILD_CONTEXT), which `aim` names instead of the desk.
+    const hostRe = CHILD_CONTEXT.test(row.entity) ? `${row.entity}\\b|DutyClock\\b|${prefabRe}` : `${row.entity}\\b|${prefabRe}`;
+    const hosted = new RegExp(`(selected|offered)=[^ ]*@(${hostRe})`);
     // In a state run the row must offer its gated action, not just any action its entity hosts.
     const gated = strict && row.must ? new RegExp(`(selected|offered)=[^ ]*(${row.must})[^,@ ]*@(${row.entity}\\b|${prefabRe})`) : null;
     const own = gated ? gated : row.person ? { test: (aim) => /(selected|offered)=LF_(DialogueTalk|Quest|Roles)Action/.test(aim) || hosted.test(aim) } : hosted;
@@ -353,6 +365,17 @@ async function runProof() {
       const ok = signUpAndClockIn(1);
       return { ok, note: `duty=${state().duty}` };
     }
+    if (as === "medic") {
+      // The clinic's duty desk is open to every registered player (no roster, no ID card): Clock in puts the account on MEDIC duty.
+      if (state().duty === "1") return { ok: true, note: `faction=${state().faction} duty=1` };
+      on({ verb: "stand", entityName: MEDIC_DESK }, 25000);
+      wait(2500);
+      on({ verb: "look" }, 10000);
+      on({ verb: "use", className: "LF_DutyAction", entityName: MEDIC_DESK }, 10000);
+      wait(3000);
+      const st = state();
+      return { ok: st.duty === "1" && String(st.faction) === "MEDIC", note: `faction=${st.faction} duty=${st.duty}` };
+    }
     if (as === "prisoner") {
       if (Number(state().jail || 0) > 90) return { ok: true, note: `serving ${state().jail} s` };
       on({ verb: "prisonbreak", words: ["reset"] }, 10000);
@@ -424,6 +447,6 @@ async function runProof() {
 
 export default {
   name: "island-actions",
-  usage: "island-actions --area <name>[,<name>|all] [--entity A,B] [--as prisoner|police] [--offset N] [--limit N] [--list] [--verbose]   (one client on `up --mission island`)",
+  usage: "island-actions --area <name>[,<name>|all] [--entity A,B] [--as prisoner|inmate|police|medic] [--offset N] [--limit N] [--list] [--verbose]   (one client on `up --mission island`)",
   run: () => runProof(),
 };
