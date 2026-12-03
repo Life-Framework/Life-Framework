@@ -155,6 +155,7 @@
     },
     "range": {
       "building": "b95",
+      "kit": "saint-philippe-range",
       "alternatives": [
         {
           "building": "b102"
