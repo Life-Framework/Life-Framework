@@ -14,7 +14,7 @@ GenericEntity Fit_roadfuel_fuel_payphone : "{8F2C6E1D4B7A5093}Prefabs/Comms/LF_P
  angleY 17
 }
 GenericEntity Fit_roadfuel_fuel_fuel_drop : "{3E8B5A27C94D61F0}Prefabs/Props/Roleplay/LF_FuelDrop.et" {
- coords 5295.9 21.313 9829
+ coords 5302.404 21.449 9830.201
  angleY -33
 }
 GenericEntity Fit_roadfuel_fuel_crew_till : "{B57AF09646D41AB4}Prefabs/Props/Commercial/LF_CrewTill_Everon1989.et" {
@@ -38,6 +38,6 @@ GenericEntity Fit_roadfuel_fuel_light : "{E021E2FFF02ADF0C}Prefabs/Structures/In
  angleY -73
 }
 GenericEntity Fit_roadfuel_fuel_light_drop : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
- coords 5293.6 0.231 9830.6
+ coords 5303.257 0.368 9831.656
  angleY 40
 }
