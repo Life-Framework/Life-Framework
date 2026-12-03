@@ -189,7 +189,7 @@
         -0.15
       ],
       "yaw": -90,
-      "scale": 0.4,
+      "scale": 0.5,
       "wall": "-x",
       "floor": "f0",
       "attach": "wall",
