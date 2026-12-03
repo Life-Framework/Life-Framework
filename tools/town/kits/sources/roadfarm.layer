@@ -33,3 +33,20 @@ GenericEntity Source_RoadFarm_LightLane : "{E021E2FFF02ADF0C}Prefabs/Structures/
 GenericEntity Source_RoadFarm_LightShed : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 8.4 0 7.6
 }
+// Island polish pass 2026-12-03 (#6132): vanilla yard dressing against the shed's door-side wall, so the drop reads as a farm's
+// fuel stop and not a lone barrel: two jerrycans by the tank, a tire pile and a blue barrel along the wall.
+GenericEntity Source_RoadFarm_JerrycanA : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 6.5 0 6.5
+ angleY 15
+}
+GenericEntity Source_RoadFarm_JerrycanB : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 6.6 0 4.5
+ angleY 80
+}
+GenericEntity Source_RoadFarm_TirePile : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 6.9 0 -4.2
+ angleY 100
+}
+GenericEntity Source_RoadFarm_BarrelBlue : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 6.5 0 -2.6
+}

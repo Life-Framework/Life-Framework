@@ -47,7 +47,7 @@
       "yaw": 90,
       "wall": "free",
       "floor": "f0",
-      "free": true
+      "mount": "terrain"
     },
     {
       "id": "fuel-drop",
@@ -63,7 +63,71 @@
       "yaw": 30,
       "wall": "free",
       "floor": "f0",
-      "free": true
+      "mount": "terrain"
+    },
+    {
+      "id": "jerrycan-a",
+      "name": "RoadFarm_Jerrycan_A",
+      "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6.5,
+        0,
+        6.5
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "jerrycan-b",
+      "name": "RoadFarm_Jerrycan_B",
+      "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6.6,
+        0,
+        4.5
+      ],
+      "yaw": 80,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "tire-pile",
+      "name": "RoadFarm_TirePile",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6.9,
+        0,
+        -4.2
+      ],
+      "yaw": 100,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "barrel-blue",
+      "name": "RoadFarm_Barrel_Blue",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6.5,
+        0,
+        -2.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
     },
     {
       "id": "sign",
