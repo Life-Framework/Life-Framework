@@ -85,7 +85,13 @@ else {
   const now = readBaseline(readFileSync(basePath, "utf8"));
   const main = spawnSync("git", ["show", `origin/main:${ISLAND_BASELINE}`], { cwd: here, encoding: "utf8", windowsHide: true });
   if (main.status === 0) {
-    const grew = baselineGrowth(readBaseline(main.stdout), now);
+    // A release branch keeps a row main shrank after the cut: only a row neither origin/main nor the point this branch
+    // left main at holds counts as growth.
+    const fork = spawnSync("git", ["merge-base", "HEAD", "origin/main"], { cwd: here, encoding: "utf8", windowsHide: true });
+    const forkSha = fork.status === 0 ? fork.stdout.trim() : "";
+    const old = forkSha ? spawnSync("git", ["show", `${forkSha}:${ISLAND_BASELINE}`], { cwd: here, encoding: "utf8", windowsHide: true }) : null;
+    const known = [...readBaseline(main.stdout), ...(old && old.status === 0 ? readBaseline(old.stdout) : [])];
+    const grew = baselineGrowth(known, now);
     if (grew.length) fails.push(`${ISLAND_BASELINE} grew by ${grew.length} row(s) (${grew.slice(0, 3).join("; ")}): the baseline may only shrink; fix the new finding instead`);
   }
 }
