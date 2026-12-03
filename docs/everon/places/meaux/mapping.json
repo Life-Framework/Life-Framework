@@ -70,6 +70,7 @@
     },
     "house": {
       "building": "b02",
+      "kit": "meaux-house",
       "why": [
         "Mix rule (D9): vanilla town house House_Town_E_2I03 (type townhouse, 255.8 m2, 3 floors, interior yes, 2 entrances) converts to the house kit",
         "26.5 m from the centre"

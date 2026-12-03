@@ -1,0 +1,49 @@
+GenericEntity Fit_meaux_house_Place {
+ components {
+  LF_PlaceComponent "{4D347B9E60DED4E4}" {
+   m_sKind "House"
+   m_sId "meaux.house"
+  }
+  LF_FittedBuildingComponent "{0A1EA01F3C51EAAF}" {
+  }
+ }
+ coords 4535.2 14.7 9490.1
+}
+GenericEntity Fit_meaux_house_bench_1 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4532.9 14.729 9483.1
+ angleY 180
+}
+GenericEntity Fit_meaux_house_bench_2 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4530.8 14.732 9483.1
+ angleY 180
+}
+GenericEntity Fit_meaux_house_anchor_door {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4535.9 14.7 9483.2
+ angleY 180
+}
+GenericEntity Fit_meaux_house_anchor_bench {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 4532.05 14.7 9482.1
+ angleY 180
+}
+GenericEntity Fit_meaux_house_porch_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4537.5 14.725 9483.2
+ angleY -160
+}
+GameEntity Fit_meaux_house_porch_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4537.5 14.991 9483.2
+ angleY 180
+}
+GenericEntity Fit_meaux_house_porch_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4537.5 15.301 9483.2
+ angleY 180
+}
