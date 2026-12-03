@@ -178,10 +178,10 @@ GenericEntity Fit_montignac_factory_lantern_drum1_glow : "{86D9B6CC9F81ADAF}Pref
  angleY 146
 }
 GenericEntity Fit_montignac_factory_lantern_drum2_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 4681.206 162.045 7059.388
+ coords 4681.206 162.032 7059.388
  angleY 146
 }
 GenericEntity Fit_montignac_factory_lantern_drum2_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4681.206 162.325 7059.388
+ coords 4681.206 162.312 7059.388
  angleY 146
 }
