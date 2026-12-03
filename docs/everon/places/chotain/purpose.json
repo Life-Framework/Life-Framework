@@ -102,7 +102,7 @@
    "z": 5975.2,
    "doors": 10,
    "purpose": "c",
-   "use": "resident home (The Bessons, the house slot); locked to players, a brass name plate on the entrance wall",
+   "use": "resident home (the house slot)",
    "status": "exists",
    "card": "CHU5",
    "issue": 6202
