@@ -1,0 +1,78 @@
+MetaFileClass {
+ Name "{CC5CEA19FB503B91}Assets/Items/Fence/Charge/Charge.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{DE12B07635FC5907}" {
+     SourceMaterial "BC_Paper"
+     AssignedMaterial "{B406D9049E584606}Assets/Items/Fence/Charge/Data/BC_Paper.emat"
+    }
+    MaterialAssignClass "{82C7A6CA72B1782D}" {
+     SourceMaterial "BC_End"
+     AssignedMaterial "{7BA86618EAB1BD6A}Assets/Items/Fence/Charge/Data/BC_End.emat"
+    }
+    MaterialAssignClass "{C4CE19DCAFB80E24}" {
+     SourceMaterial "BC_Tape"
+     AssignedMaterial "{EECA216D9FF9B94D}Assets/Items/Fence/Charge/Data/BC_Tape.emat"
+    }
+    MaterialAssignClass "{7FBAF43675D63637}" {
+     SourceMaterial "BC_Metal"
+     AssignedMaterial "{DB39667A2E8E4083}Assets/Items/Fence/Charge/Data/BC_Metal.emat"
+    }
+    MaterialAssignClass "{9AA6A9C171C75614}" {
+     SourceMaterial "BC_Case"
+     AssignedMaterial "{140481D1285FD584}Assets/Items/Fence/Charge/Data/BC_Case.emat"
+    }
+    MaterialAssignClass "{C1EF079607F0B063}" {
+     SourceMaterial "BC_Face"
+     AssignedMaterial "{19B4A6CE70504437}Assets/Items/Fence/Charge/Data/BC_Face.emat"
+    }
+    MaterialAssignClass "{27A577A4FEBFFF7F}" {
+     SourceMaterial "BC_Red"
+     AssignedMaterial "{ACF702762233B7DE}Assets/Items/Fence/Charge/Data/BC_Red.emat"
+    }
+    MaterialAssignClass "{3288359609B574D4}" {
+     SourceMaterial "BC_Blue"
+     AssignedMaterial "{6EA5361DE077CC5A}Assets/Items/Fence/Charge/Data/BC_Blue.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Charge {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_Charge_01 {
+     LayerPreset "ItemFireView"
+     SurfaceProperties {
+      "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{3F99E65B2E879F5C}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.9 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{C1274858F44FB68F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{3AE6619BFC698892}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{564455532B4DD035}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{F4CC8EB44623A565}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

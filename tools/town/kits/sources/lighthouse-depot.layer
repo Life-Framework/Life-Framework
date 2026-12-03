@@ -1,0 +1,18 @@
+// Source of the `lighthouse-depot` kit (#5301, #6256): the airfield depot, the `supply-depot` rows (board east of the pallet) plus a stool, a lantern and its night glow on the grass so the pallet and the board read at 22:00.
+// Coordinates are offsets from the centre of the hostless plot the slot anchors on. No world coordinates.
+GenericEntity Depot_Pallet : "{FAECFB5101428A56}Prefabs/Jobs/LF_SupplyDepot.et" {
+ coords 0 0 0
+}
+GenericEntity Depot_Board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
+ coords 2.4 0 0.6
+ angleY 180
+}
+GenericEntity Depot_Stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 1.3 0 -1.3
+}
+GameEntity Depot_Lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 1.3 0.53 -1.3
+}
+GenericEntity Depot_Glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 1.3 0.81 -1.3
+}
