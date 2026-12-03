@@ -10,7 +10,14 @@ class LF_SplitQuantityDialog : DialogUI
 	override void OnMenuOpen()
 	{
 		super.OnMenuOpen();
-		Widget w = GetRootWidget();
+		BindWidgets(GetRootWidget());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Finds the boxes and the slider under `w`. Split out of OnMenuOpen so a test can bind a dialog to a layout it
+	//! instantiated itself.
+	void BindWidgets(Widget w)
+	{
 		// The layout's title override points at a widget the base dialog layout no longer has (the game update logs
 		// "Overridden prefab member ... no longer exists"), so the header read "Title". Set it here.
 		TextWidget title = TextWidget.Cast(w.FindAnyWidget("Title"));
@@ -109,7 +116,7 @@ class LF_SplitQuantityDialog : DialogUI
 
 	//------------------------------------------------------------------------------------------------
 	//! Both edit boxes in one go, with OnChange held off (SetText fires it).
-	protected void WriteAmounts(int keepAmount, int splitAmount)
+	void WriteAmounts(int keepAmount, int splitAmount)
 	{
 		m_bWritingText = true;
 		m_wKeepAmount.SetText(keepAmount.ToString());

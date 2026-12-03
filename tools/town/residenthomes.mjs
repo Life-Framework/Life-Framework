@@ -55,9 +55,23 @@ export const HOMES_BY_PLACE = {
     { row: "sp:b155", resident: "montignac_costa", key: "MontignacCosta", plate: "Mr. H. Costa", doorLight: true },
     { row: "sp:b159", resident: "montignac_perrin", key: "MontignacPerrin", plate: "Mr. L. Perrin", doorLight: true },
   ],
+  // Levie (#6191): b10 is the house slot (Place_levie_house.layer: the House `levie.house`, a doorstep, two benches and a porch lantern), so it
+  // takes a plate and a doorstep glow only and keeps its Private lock marker (`keepLock`: the slot has no house marker); b01, the house behind the
+  // town board, gets the full set. `glow`: a window glow on the plate's wall so the plate and the doorstep read at 22:00.
+  levie: [
+    { row: "sp:b10", resident: "levie_garnier", key: "LevieGarnier", plate: "Mr. R. Garnier", existing: "levie.house", existingLayer: "Place_levie_house.layer", keepLock: true, glow: true },
+    { row: "sp:b01", resident: "levie_faure", key: "LevieFaure", plate: "Mr. M. Faure", glow: true },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie" };
+// The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
+// and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
+export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";
+export const GLOW_COMPONENT_GUID = "{56B3030CD27BB27B}";
+export const GLOW_OUT = 0.35; // metres off the wall, along the plate's facing
+export const GLOW_UP = 0.3; // metres over the plate
+export const GLOW_HOUR_OFF = 23;
 // Saint-Philippe keeps the file the first card wrote; another place gets its own sign overlay, so a run never overwrites a sibling's rows.
 export const signFileName = (place) => (place === "saint-philippe" ? "LF_Signs_ResidentHomes.conf" : `LF_Signs_${place.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("")}_ResidentHomes.conf`);
 const PLATE_LIFT = 1.4; // metres over the ground: a name plate sits at about door-handle height
@@ -215,7 +229,18 @@ export function renderHome({ place, h, marker, plate }) {
     ` coords ${lightAt(plate)}`,
     "}",
   ];
-  return [...marked, ...plated, ...lit, ...doorstep, ...benchstep, ""].join(String.fromCharCode(10));
+  const glowAt = [r3(plate.coords[0] + Math.sin(a) * GLOW_OUT), r3(plate.coords[1] + GLOW_UP), r3(plate.coords[2] + Math.cos(a) * GLOW_OUT)];
+  const glowed = !h.glow ? [] : [
+    `GenericEntity ${entityName("ResidentGlow", place, id)} : "${GLOW_PREFAB}" {`,
+    " components {",
+    `  LF_NightLightComponent "${GLOW_COMPONENT_GUID}" {`,
+    `   m_fHourOff ${GLOW_HOUR_OFF}`,
+    "  }",
+    " }",
+    ` coords ${glowAt.join(" ")}`,
+    "}",
+  ];
+  return [...marked, ...plated, ...lit, ...doorstep, ...benchstep, ...glowed, ""].join(String.fromCharCode(10));
 }
 
 // Pure: the sign rows (one per plate): the title only; the card shows just the name.
@@ -370,7 +395,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
   const metaSeed = place === "saint-philippe" ? "resident-homes-sign-conf" : `resident-homes-sign-conf:${place}`;
   writeFileSync(`${signFile}.meta`, metaText(`${guid(metaSeed)}Configs/Signs/LF_Signs_Everon1989/${signFileName(place)}`));
   if (existsSync(stFile)) writeFileSync(stFile, withTitles(readFileSync(stFile, "utf8"), done, PLACE_NAMES[place] ?? place));
-  writeFileSync(homesFile, `${JSON.stringify({ schema: 1, place, homes: done.map((h) => ({ id: h.row, resident: h.resident, placeId: placeIdOf(place, h) })) }, null, 1)}\n`);
+  writeFileSync(homesFile, `${JSON.stringify({ schema: 1, place, homes: done.map((h) => ({ id: h.row, resident: h.resident, placeId: placeIdOf(place, h), ...(h.keepLock ? { keepLock: true } : {}) })) }, null, 1)}\n`);
   console.log(`SUMMARY town-residenthomes ok ${place}: ${done.length} home(s), ${shown(layerFile)}, ${shown(signFile)}`);
   return 0;
 }
