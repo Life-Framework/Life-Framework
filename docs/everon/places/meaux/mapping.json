@@ -35,6 +35,7 @@
     },
     "shop": {
       "building": "b04",
+      "kit": "meaux-shop",
       "why": [
         "Mix rule (D9): vanilla ShopModern_E_01 (type shop, 483.1 m2, 2 floors, interior yes, ground door) converts to the general store",
         "37.7 m from the centre"

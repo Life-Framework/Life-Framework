@@ -8899,6 +8899,21 @@ StringTable {
      Target_en_us "The village pub: beer and bottles over the bar, and the barkeeper hears the talk of the road."
      Comment "What line of the Meaux pub sign (#6164)."
     }
+    CustomStringTableItem "{A4C91E0D37B258F6}" {
+     Id "LF-Sign_MeauxShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Meaux general store sign (island polish #6165)."
+    }
+    CustomStringTableItem "{6F0B83D2A19C4E75}" {
+     Id "LF-Sign_MeauxShop_Title"
+     Target_en_us "Meaux General Store"
+     Comment "Title painted on the Meaux general store fascia on the street wall (island polish #6165). Shown in the prompt as Read: Meaux General Store."
+    }
+    CustomStringTableItem "{D2518A7E04F3B96C}" {
+     Id "LF-Sign_MeauxShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Meaux general store sign (island polish #6165)."
+    }
     CustomStringTableItem "{832AC83992CD1389}" {
      Id "LF-Sign_Mechanic_How"
      Target_en_us "*Garage* at the workshop counter, one price per part"
