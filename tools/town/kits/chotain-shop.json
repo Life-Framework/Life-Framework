@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "kit": "chotain-shop",
+  "system": "store",
+  "source": {
+    "file": "addons/LF_Everon1989/Prefabs/Buildings/Supermarket/Supermarket_Store.et",
+    "group": "*",
+    "origin": "prefab",
+    "frame": "building-local",
+    "also": [
+      "addons/LF_Everon1989/Prefabs/Buildings/Supermarket/Supermarket.et",
+      "addons/LF_Everon1989/Prefabs/Buildings/Supermarket/Supermarket_Base.et",
+      "addons/LF_Everon1989/Worlds/Everon1989Town/Everon1989Town_Layers/Village_Buildings.layer",
+      "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Shops.layer"
+    ]
+  },
+  "scope": "building",
+  "building": {
+    "mode": "override",
+    "via": "{BD5FE43FC26CAF21}Prefabs/Buildings/Supermarket/Supermarket.et",
+    "vanilla": "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et"
+  },
+  "store": {
+    "prefab": "{416686D8F5FBEAF2}Prefabs/Buildings/Supermarket/Supermarket_Till.et",
+    "config": []
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "store-boundary",
+      "min": [
+        -8.6,
+        -6.6
+      ],
+      "max": [
+        8.6,
+        6.6
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "chotain-shop-till",
+      "name": "Shop_Chotain_Till",
+      "prefab": "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et",
+      "role": "till",
+      "verb": "on floor",
+      "offset": [
+        10.4,
+        2.012,
+        1
+      ],
+      "yaw": 90,
+      "from": "Shops.layer",
+      "config": [
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sShopName": "\"#LF-Shop_Name_General\"",
+            "m_sShopDescription": "\"#LF-Shop_Desc_General\"",
+            "m_sStockId": "\"general_store\""
+          },
+          "blocks": [],
+          "guid": "6B3C1D2E4F5A7081"
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lf-sign-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        5.5,
+        2.8,
+        6.3
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"supermarket\"",
+            "m_vRimColor": "0.92 0.86 0.6",
+            "m_vPaintColor": "0.1 0.24 0.46",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0"
+    },
+    {
+      "id": "electricity-box-small-01",
+      "prefab": "{CDE4035B661F9555}Prefabs/Structures/BuildingParts/Eletrical/ElectricityBoxes/ElectricityBox_small_01.et",
+      "role": "alarm",
+      "verb": "against wall",
+      "offset": [
+        8.1,
+        2,
+        6.3
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_AlarmMountComponent",
+          "set": {
+            "m_vOffset": "0 0.167 0.065",
+            "m_fReach": "10"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0"
+    },
+    {
+      "id": "village-supermarket-shopkeeper",
+      "name": "Village_Supermarket_Shopkeeper",
+      "prefab": "{AB73D0036F42E73E}Prefabs/Characters/Npcs/LF_Shopkeeper.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        9.4,
+        0.95,
+        2
+      ],
+      "yaw": 90,
+      "class": "LF_NpcBaseEntity",
+      "from": "Village_Buildings.layer",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-2",
+      "name": "Supermarket_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        6,
+        2.55,
+        -7.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-3",
+      "name": "Supermarket_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -6.3,
+        2.4,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-4",
+      "name": "Supermarket_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.55,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-5",
+      "name": "Supermarket_Lamp_5",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        6,
+        2.55,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-6",
+      "name": "Supermarket_Lamp_6",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        9,
+        2.55,
+        3
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

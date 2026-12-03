@@ -7709,6 +7709,21 @@ StringTable {
      Target_en_us "The cafe on the square: bottled drinks and a bite to eat at the counter."
      Comment "What line of the square cafe sign (night re-check 2026-11-25)."
     }
+    CustomStringTableItem "{6D9328D1565FFCD0}" {
+     Id "LF-Sign_ChotainHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Chotain town hall sign (#6199)."
+    }
+    CustomStringTableItem "{E906CA8B5AF6F5DA}" {
+     Id "LF-Sign_ChotainHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Chotain town hall fascia facing the road (#6199). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{E4BD5EF97696570F}" {
+     Id "LF-Sign_ChotainHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Chotain."
+     Comment "What line of the Chotain town hall sign (#6199)."
+    }
     CustomStringTableItem "{6DED683EC28D2099}" {
      Id "LF-Sign_ChotainPub_How"
      Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
@@ -8798,6 +8813,21 @@ StringTable {
      Id "LF-Sign_LawlessZone_What"
      Target_en_us "You are entering the quarry, the one lawless area on Everon. The server rules about starting a fight do not apply here. Gangs and contraband work this ground."
      Comment "Lawless area sign card, What section."
+    }
+    CustomStringTableItem "{ED742D4B1DB4F746}" {
+     Id "LF-Sign_LevieHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Levie town hall sign (island polish #6181)."
+    }
+    CustomStringTableItem "{9E30C745604EEA8F}" {
+     Id "LF-Sign_LevieHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Levie town hall fascia on the street wall (island polish #6181). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{3E4A44FCBEAAE543}" {
+     Id "LF-Sign_LevieHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Levie."
+     Comment "What line of the Levie town hall sign (island polish #6181)."
     }
     CustomStringTableItem "{8D3F52A7C16E04B9}" {
      Id "LF-Sign_LeviePub_How"

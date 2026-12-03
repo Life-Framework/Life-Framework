@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0EFDAC6F12C4BE1B}Assets/Items/Fence/Keycard/Data/Keycard.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+ }
+}

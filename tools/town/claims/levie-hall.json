@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "levie",
+  "slot": "hall",
+  "building": "b45",
+  "kit": "levie-hall",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_levie_hall.layer",
+  "kinds": [
+    "Hall",
+    "Clerk"
+  ],
+  "rows": 10,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_levie_hall_Place"
+  },
+  "date": "2026-12-03"
+}
