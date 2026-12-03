@@ -77,7 +77,7 @@ GenericEntity Fit_saint_philippe_newsagent_newsagent_fascia : "{4697D9464B596C24
  }
  coords 4435.906 14.25 10691.153
  angleY -95
- scale 0.5
+ scale 0.52
 }
 GenericEntity Fit_saint_philippe_newsagent_anchor_counter {
  coords 4436.861 11.95 10690.71

@@ -591,11 +591,6 @@
       "match": "^Fit_laruns_hall_hall_lamp_\\d",
       "kind": "overhang",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a bare floor or a chair with nothing under its bounds: the audit reads the gap as hanging off its support. It is hung from the slab by its rod, as the Levie and Chotain hall lamps (#6221)."
-    },
-    {
-      "match": "^Fit_saint_philippe_newsagent_newsagent_fascia ",
-      "kind": "scaled",
-      "why": "The kiosk's NEWS fascia (#6050) is a shop-front plate sized to the 2.4 m booth: LF_Sign_Fascia is 4.3 m wide at scale 1, so scale 0.5 makes it 2.15 m. The night close-up in the PR shows it over the street windows, inside the roof edge."
     }
   ]
 }
