@@ -88,6 +88,7 @@
     },
     "garage": {
       "building": "b32",
+      "kit": "montignac-garage",
       "score": 0.852,
       "why": [
         "type garage (first choice)",

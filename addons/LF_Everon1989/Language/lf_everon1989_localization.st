@@ -9109,6 +9109,21 @@ StringTable {
      Target_en_us "Iron ore in the rocks here. The furnace stands next to them."
      Comment "Mining sign card, What section."
     }
+    CustomStringTableItem "{7B5B1975220AD67E}" {
+     Id "LF-Sign_MontignacGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Montignac garage sign (#6147)."
+    }
+    CustomStringTableItem "{960D8D132FF25BE9}" {
+     Id "LF-Sign_MontignacGarage_Title"
+     Target_en_us "Montignac Garage"
+     Comment "Title painted on the Montignac garage fascia on the front wall (#6147). Shown in the prompt as Read: Montignac Garage."
+    }
+    CustomStringTableItem "{6D72E354E896B284}" {
+     Id "LF-Sign_MontignacGarage_What"
+     Target_en_us "The village lock-up garage: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Montignac garage sign (#6147)."
+    }
     CustomStringTableItem "{1C6E83A09D47B25F}" {
      Id "LF-Sign_MontignacPub_How"
      Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
