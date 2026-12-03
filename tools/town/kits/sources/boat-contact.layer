@@ -3,3 +3,22 @@
 GenericEntity Boat_Contact_Spot : "{1B527B5CA1EDF18F}Prefabs/Systems/Crime/LF_BoatContactSpot.et" {
  coords -14 0 0
 }
+// Landing dressing (#6234): a lamp that glows at night, a barrel, a lobster trap and a net on the strand.
+GameEntity BoatContact_Lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords -12.6 0 1.4
+}
+GenericEntity BoatContact_Lamp_Glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords -12.6 0.25 1.4
+}
+GenericEntity BoatContact_Barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ angleY 20
+ coords -15.3 0 1.9
+}
+GenericEntity BoatContact_LobsterTrap : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ angleY 70
+ coords -12.4 0 -1.6
+}
+GenericEntity BoatContact_Net : "{71B834B133AA3DB3}Prefabs/Props/Naval/FishingNet_01.et" {
+ angleY 110
+ coords -15.4 0 -1.9
+}
