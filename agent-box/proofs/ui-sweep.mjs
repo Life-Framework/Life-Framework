@@ -230,6 +230,56 @@ async function runUiSweep(args) {
     }
   }
 
+  // `chat` (#6305): the chat HUD and the inventory screen. Chat lines go out through the real send path (`chat` verb):
+  // a short line per channel, then one long enough to wrap twice, then a burst that fills the history; each beat is
+  // read, linted and photographed. The inventory screen follows with a stack of apples in the pack (its slot and the
+  // split-quantity key). Pictures `sweep_<phase>_chat_*`.
+  if (only.includes("chat")) {
+    const LONG = "Anyone_selling_a_pickup_truck_this_week?_Looking_to_haul_lumber_from_the_mill_down_to_the_docks_before_the_ferry_leaves_on_Friday.".replace(/_/g, " ");
+    const say = (channel, text) => c({ verb: "chat", channel, text }, 10000);
+    const beats = [
+      ["lines", () => { say("global", "Morning everyone, the bakery has fresh bread."); say("local", "Anyone near the square?"); say("ooc", "Server is running well today."); }],
+      ["long", () => { say("global", LONG); say("local", LONG); }],
+      ["burst", () => { for (let i = 1; i <= 9; i++) say("global", `Message number ${i} of the burst, to fill the chat history.`); }],
+    ];
+    for (const [name, fire] of beats) {
+      fire();
+      wait(800);
+      // Chat shows when the player presses the chat key (the base game's fade-out hides it again after a few seconds).
+      c({ verb: "input", action: "ChatToggle" });
+      wait(1200);
+      const text = readScreen();
+      const parts = parseUiText(text);
+      const problems = lintParts(parts);
+      shot(`chat_${name}`);
+      c({ verb: "input", action: "ChatEscape" });
+      wait(600);
+      record.push({ id: `chat_${name}`, kind: "screen", text, problems });
+      console.log(`SCREEN chat_${name}: ${parts.length} parts, ${problems.length} problem(s) :: ${text.replace(/\s+/g, " ").slice(0, 300)}`);
+      for (const p of problems) console.log(`   LINT ${p.problem}: ${p.part} "${p.text}"`);
+      save();
+    }
+    // The inventory screen with a stackable item in the pack; the split key is pressed on the focused slot.
+    for (let i = 0; i < 6; i++) c({ verb: "itemgive", prefab: "{6B1D3F5A92C47E08}Prefabs/Items/Fence/LF_Lockpick.et" }, 10000);
+    c({ verb: "input", action: "Inventory" });
+    wait(2500);
+    for (const [name, act] of [["inventory", null], ["split", "LF_Inventory_SplitQuantity"]]) {
+      if (act) { c({ verb: "input", action: act }); wait(1500); }
+      const text = readScreen();
+      const parts = parseUiText(text);
+      const problems = lintParts(parts);
+      shot(`chat_${name}`);
+      record.push({ id: `chat_${name}`, kind: "screen", text, problems });
+      console.log(`SCREEN chat_${name}: ${parts.length} parts, ${problems.length} problem(s) :: ${text.replace(/\s+/g, " ").slice(0, 300)}`);
+      for (const p of problems) console.log(`   LINT ${p.problem}: ${p.part} "${p.text}"`);
+      save();
+    }
+    c({ verb: "input", action: "MenuBack" });
+    wait(600);
+    c({ verb: "input", action: "MenuBack" });
+    wait(600);
+  }
+
   // `dialogue` (#6298): the conversation scene. Talk to the town hall clerk, photograph each reply menu down the first
   // few nodes (`dialogue rows` reports the scene's own text, since `ui text` cannot see it), say goodbye.
   if (only.includes("dialogue")) {
