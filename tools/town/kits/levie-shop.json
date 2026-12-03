@@ -45,7 +45,7 @@
         "edgeGap": 0
       }
     ],
-    "adapt": "A village general store in the living room of a House_Village_E_1I04t house (same shell as the 1I04sf pub house: x -2.45 to 3.75, z -0.4 to 4.43 in the house frame, floor y 0.194). The counter runs along z at x 1.95, its finished front facing the customers on the -x side; the till sits on it, the goods shelves stand on the east wall (x 3.75) and the safes behind the counter at the south end. Display tables with goods stand on the customer side. Rows are rigid: shift, never stretch."
+    "adapt": "A village general store in the living room of a House_Village_E_1I04t house (same shell as the 1I04sf pub house: x -2.45 to 3.75, z -0.4 to 4.43 in the house frame, floor y 0.194). The counter runs along z at x 1.95, its finished front facing the customers on the -x side; the till sits on it, the goods shelves stand on the east wall (x 3.75). No safe: store safes are an economy decision (#6182 follow-up). Display tables with goods stand on the customer side. Rows are rigid: shift, never stretch."
   },
   "clear": [
     "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
@@ -712,30 +712,6 @@
         4
       ],
       "yaw": 0,
-      "floor": "f0"
-    },
-    {
-      "id": "shop-box-safe",
-      "name": "Shop_GeneralStore_BoxSafe",
-      "prefab": "{FDF16EF9B78A92F7}Prefabs/Props/Safes/LF_StoreBox.et",
-      "role": "interactable",
-      "verb": "on floor",
-      "offset": [
-        3.3,
-        0.194,
-        0.2
-      ],
-      "yaw": 0,
-      "config": [
-        {
-          "component": "LF_HeistVaultComponent",
-          "set": {
-            "m_iStock": "1",
-            "m_fRefillSeconds": "2700"
-          },
-          "blocks": []
-        }
-      ],
       "floor": "f0"
     },
     {
