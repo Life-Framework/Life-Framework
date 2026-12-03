@@ -673,6 +673,7 @@
     },
     "farm": {
       "building": "b73",
+      "kit": "saint-philippe-farm",
       "alternatives": [
         {
           "building": "b100"
