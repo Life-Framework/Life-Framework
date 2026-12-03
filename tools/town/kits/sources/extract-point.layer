@@ -1,7 +1,7 @@
 // Source of the `extract-point` kit (tools/town/kits/extract-point.json, BB-13 #5328 of #5215, marker moved by #6673): one getaway point of the Saint-Philippe prison break. `town fit` reads each row's prefab GUIDs from here.
-// Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned). The marker is LF_PrisonBreakExtractPoint (place kind prison-break-extract, the hold row "Escape"), a wooden crate the aim can hit;
+// Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned). The marker is LF_PrisonBreakExtractCrate (place kind prison-break-extract, the hold row "Escape"), a wooden crate the aim can hit;
 // it stands behind the parked S105, well clear of the car's door contexts, with a lit lantern on a stool beside it so an escapee can find it. The S105 is locked dressing (the driver and the car of the break are BB-12); the two cones stand behind it, a jerrycan beside its rear.
-GenericEntity Extract_Marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
+GenericEntity Extract_Marker : "{8A695C83C93FB784}Prefabs/Props/Police/LF_PrisonBreakExtractCrate.et" {
  coords 2.6 0 -2.9
 }
 Vehicle Extract_Car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
