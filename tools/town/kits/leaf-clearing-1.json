@@ -100,7 +100,7 @@
       "yaw": 0,
       "class": "GameEntity",
       "mount": "terrain",
-      "lift": 0.95
+      "lift": 1.07
     },
     {
       "id": "leaf-barrel-glow",
@@ -118,7 +118,7 @@
       "yaw": 0,
       "class": "GenericEntity",
       "mount": "terrain",
-      "lift": 1.23
+      "lift": 1.35
     },
     {
       "id": "leaf-wheelbarrow",
@@ -130,9 +130,9 @@
       "floor": "f0",
       "mount": "terrain",
       "offset": [
-        2.4,
         0,
-        -4.6
+        0,
+        3.6
       ],
       "yaw": 35
     },
@@ -168,7 +168,7 @@
       "yaw": 0,
       "class": "GameEntity",
       "mount": "terrain",
-      "lift": 0.46
+      "lift": 0.505
     },
     {
       "id": "leaf-rack-glow",
@@ -186,7 +186,7 @@
       "yaw": 0,
       "class": "GenericEntity",
       "mount": "terrain",
-      "lift": 0.74
+      "lift": 0.785
     },
     {
       "role": "dressing",
@@ -219,7 +219,7 @@
         0,
         0.9
       ],
-      "lift": 0.46,
+      "lift": 0.505,
       "class": "GameEntity"
     },
     {
@@ -237,7 +237,7 @@
         0,
         0.9
       ],
-      "lift": 0.74,
+      "lift": 0.785,
       "class": "GenericEntity"
     },
     {
