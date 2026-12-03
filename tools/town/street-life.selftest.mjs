@@ -53,6 +53,7 @@ for (const id of Object.keys(PLANS["saint-philippe"])) {
 const home = planFor("levie", { id: "b03", type: "townhouse", home: true });
 check(home.dflt === true && home.kinds === DEFAULT_PLAN, "a home of a place with no table gets the default plan");
 check(planFor("montignac", { id: "b03", home: true }).dflt === false, "Montignac's houses keep their own plan (#6152)");
+check(JSON.stringify(planFor("chotain", { id: "b19", home: true }).kinds) === JSON.stringify(["bin", "lamp"]), "Chotain's b19 drops the bench and flower box the audit refused (#6205)");
 check(planFor("levie", { id: "b10", home: true }).dflt === true, "Levie's b10 is not Saint-Philippe's b10 (the plan is keyed by place)");
 check(planFor("montignac", { id: "b02", type: "government", home: false }).why, "a building that is no home gets no default plan");
 check(planFor("montignac", { id: "b99", type: "house", home: true, ruin: true }).why, "a ruin gets no default plan");
