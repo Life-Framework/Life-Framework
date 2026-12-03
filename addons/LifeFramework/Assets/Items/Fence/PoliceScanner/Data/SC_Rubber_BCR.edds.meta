@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{CCFDE666D0731628}Assets/Items/Fence/PoliceScanner/Data/PoliceScanner_BCR.edds"
+ Name "{D6F1C33FEB015D38}Assets/Items/Fence/PoliceScanner/Data/SC_Rubber_BCR.edds"
  Configurations {
   TIFFResourceClass PC : "{EAB5DE3219F9CBA8}Configs/System/ResourceTypes/PC/TextureColorMap.conf" {
   }
