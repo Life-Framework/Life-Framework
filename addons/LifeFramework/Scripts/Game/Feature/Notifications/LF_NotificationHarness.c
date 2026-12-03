@@ -1,8 +1,10 @@
-// Harness verb `toast <info|success|warning|error|police|ems|robbery|sms> [text]` (client side), for the session
-// picture of a toast the sender gave no title. It shows one slip of that kind on THIS client with an empty title,
-// as a refusal or a pickup toast does, so a proof can look at the fallback title (none for info, success, warning
-// and error; plain words for an alert kind). The text is one word of the sent line. Local only, no state.
-// Replies `ok toast=<kind>` or an error.
+// Harness verb `toast <info|success|warning|error|police|ems|robbery|sms> [text|#Key] [arg] [seconds] [title|#Key]`
+// (client side), for the session picture of a toast. It shows one slip of that kind on THIS client. With no title it
+// is a refusal or a pickup toast (the fallback title: none for info, success, warning and error; plain words for an
+// alert kind). Each word of the line is one token, so an underscore in the text or title stands for a space; a
+// `#LF-` key goes through the same translation a real toast gets, with `arg` as its %1 (`~a|b|c` packs %1 to %4).
+// `seconds` is how long the slip stays (default 20), so a proof can let one expire and send another.
+// Local only, no state. Replies `ok toast=<kind>` or an error.
 
 //------------------------------------------------------------------------------------------------
 modded class LF_AgentHarnessVerbs
@@ -44,8 +46,31 @@ modded class LF_AgentHarnessVerbs
 		if (text.IsEmpty())
 			text = "Iron Bar x5 The trader pays $20 for Iron Bar.";
 
-		manager.ShowNotificationToast(string.Empty, text, 20, kind);
+		float seconds = 20;
+		if (!cmd.Arg4.IsEmpty() && cmd.Arg4.ToFloat() > 0)
+			seconds = cmd.Arg4.ToFloat();
+
+		string arg = cmd.Arg3;
+		if (arg == "-")
+			arg = string.Empty;
+
+		manager.ShowNotificationToast(Spaced(cmd.Arg5), Spaced(text), seconds, kind, arg);
 		LF_AgentHarness.Answer(cmd.Id, "ok", "toast=" + cmd.Arg1);
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A harness word with its underscores read as spaces; a `#Key` stays as it is; `-` is nothing.
+	protected static string Spaced(string word)
+	{
+		if (word == "-")
+			return string.Empty;
+
+		if (word.StartsWith("#"))
+			return word;
+
+		string text = word;
+		text.Replace("_", " ");
+		return text;
 	}
 }
