@@ -72,7 +72,7 @@
   "homes": 13,
   "ruins": 3,
   "enterable": 46,
-  "entrances": 111,
+  "entrances": 112,
   "doors": 236,
   "props": 81,
   "trees": 3017,
@@ -984,7 +984,17 @@
     "basis": "catalog: 14 door entities and a walkable floor (3 floors)"
    },
    "doors": 16,
-   "entrances": [],
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 4509.8,
+     "y": 14.3,
+     "z": 9484.9,
+     "side": "front",
+     "facing": "S",
+     "edge": 2
+    }
+   ],
    "entrancesKnown": true,
    "matched": true,
    "id": "b03"

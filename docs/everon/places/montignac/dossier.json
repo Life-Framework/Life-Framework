@@ -75,7 +75,7 @@
   "homes": 31,
   "ruins": 34,
   "enterable": 89,
-  "entrances": 209,
+  "entrances": 211,
   "doors": 543,
   "props": 145,
   "trees": 6747,
@@ -3877,7 +3877,17 @@
     "basis": "catalog: 11 door entities and a walkable floor (2 floors)"
    },
    "doors": 13,
-   "entrances": [],
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 4762.5,
+     "y": 164.7,
+     "z": 7080,
+     "side": "right",
+     "facing": "N",
+     "edge": 3.8
+    }
+   ],
    "entrancesKnown": true,
    "matched": true,
    "id": "b01"
@@ -3935,8 +3945,18 @@
     "basis": "catalog: 14 door entities and a walkable floor (3 floors)"
    },
    "doors": 14,
-   "entrances": [],
-   "entrancesKnown": false,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 4800.3,
+     "y": 166.5,
+     "z": 7078.5,
+     "side": "front",
+     "facing": "SW",
+     "edge": 1.4
+    }
+   ],
+   "entrancesKnown": true,
    "matched": false,
    "id": "b02"
   },
