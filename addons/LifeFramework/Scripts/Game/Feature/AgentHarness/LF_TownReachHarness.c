@@ -25,6 +25,7 @@ class LF_TownReachRun
 	vector m_vLast;
 	float m_fTravelled;
 	float m_fStartDist;
+	int m_iWalkTicks;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -38,6 +39,9 @@ class LF_TownReachHarness
 	static const float SNAP_HALF_M = 1.5; // lf-fixed: a probe closer than this to the navmesh counts as on it
 	static const float SNAP_HALF_Y_M = 3; // lf-fixed: ground height tolerance
 	static const float MIN_WALK_M = 3; // lf-fixed: a walker that moved less than this found no path
+	static const float WALK_SPEED_MPS = 1.2; // lf-fixed: a slow civilian walk; the walk budget adds the straight line at this pace
+	static const int MAX_WALK_TICKS = 240; // lf-fixed: harness wait budget for the walk itself (120 s)
+	static const float MIN_CLOSED_SHARE = 0.5; // lf-fixed: a walk not arrived in its budget passes only past half the straight line
 
 	protected static ref LF_TownReachRun s_Run;
 
@@ -232,6 +236,9 @@ class LF_TownReachHarness
 		run.m_vLast = from;
 		run.m_fTravelled = 0;
 		run.m_fStartDist = vector.DistanceXZ(from, to);
+		// 12 s covers a 20 m hop; a 97 m walk across a village needs its own time, or the first steps round a house read as a detour.
+		int walkTicks = MAX_TICKS + (int)(run.m_fStartDist / WALK_SPEED_MPS * 1000 / TICK_MS);
+		run.m_iWalkTicks = LF_Utils.ClampInt(walkTicks, MAX_TICKS, MAX_WALK_TICKS);
 		LF_Debug.Info(FEATURE, string.Format("townreach started: %1 to %2, %3 m straight, ratio %4", from, to, run.m_fStraight, run.m_fRatio));
 	}
 
@@ -332,7 +339,7 @@ class LF_TownReachHarness
 		}
 
 		bool arrived = person && toTarget <= LF_EventSceneWalk.ARRIVE_M;
-		if (!arrived && s_Run.m_iTicks < MAX_TICKS)
+		if (!arrived && s_Run.m_iTicks < s_Run.m_iWalkTicks)
 			return;
 
 		float seconds = s_Run.m_iTicks * TICK_MS / 1000;
@@ -354,6 +361,8 @@ class LF_TownReachHarness
 			detail = string.Format("no path: the walker moved %1 m in %2 s (%3 m straight)", travelled, seconds, s_Run.m_fStraight);
 		else if (closed <= 0 || travelled > s_Run.m_fRatio * closed)
 			detail = string.Format("the walker detours: walked %1 m and closed %2 m of the %3 m straight line in %4 s (over %5 times)", travelled, closed, s_Run.m_fStraight, seconds, s_Run.m_fRatio);
+		else if (closed < MIN_CLOSED_SHARE * s_Run.m_fStraight)
+			detail = string.Format("the walker stalls: closed %1 m of the %2 m straight line in the %3 s budget, %4 m walked", closed, s_Run.m_fStraight, seconds, travelled);
 		else
 		{
 			pass = true;
