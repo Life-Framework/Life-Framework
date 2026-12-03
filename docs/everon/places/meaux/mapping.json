@@ -130,14 +130,14 @@
     "parked-cars": {
       "drops": [
         { "place": "meaux", "building": "b03", "nudge": [-0.8, 0] },
-        { "place": "meaux", "building": "b06", "nudge": [0.3, 2.5] },
-        { "place": "meaux", "building": "b11" },
         { "place": "meaux", "building": "b21", "nudge": [-1, 0] },
         { "place": "meaux", "building": "b22" },
-        { "place": "meaux", "building": "b30" }
+        { "place": "meaux", "building": "b30" },
+        { "place": "meaux", "building": "b09" },
+        { "place": "meaux", "building": "b45" }
       ],
       "why": [
-        "island polish #6018, card #6159: six parked-car markers on six buildings: the kerb of the hall (b03) and of the pub (b06), the driveways of four homes (b11, b21, b22, b30), so the square and its side streets are not empty",
+        "island polish #6018, card #6159: six parked-car markers on six buildings: the kerb of the hall (b03), the yard of the workshop (b09) and the driveways of four homes (b21, b22, b30, b45), so the square and its side streets are not empty; b03 and b21 carry a nudge a refit keeps; the pub (b06), b11 and b05 were tried first and the strict runtime audit refused them for good: the pub car straddled the asphalt pavement and the road edge (a 2.4 m strip between the police villa and the road is narrower than a car), b11 stands on a steep slope and b05 on a shrub clump and the road edge, so b09 and b45 replace them",
         "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the taxi rank (b01 frontage), the board kerb or a door, which the fit card's contact check enforces; the police villa b07 and the church b17 stay dark"
       ]
     },

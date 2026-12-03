@@ -1,0 +1,20 @@
+GenericEntity Fit_levie_parked_cars_car_b03 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7429.215 136.55 4728.814
+ angleY 116
+}
+GenericEntity Fit_levie_parked_cars_car_b02 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7467.966 138.15 4721.202
+ angleY 116
+}
+GenericEntity Fit_levie_parked_cars_car_b10 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7472.957 140.25 4685.623
+ angleY -144
+}
+GenericEntity Fit_levie_parked_cars_car_b25 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7422.038 136.55 4731.305
+ angleY 116
+}
+GenericEntity Fit_levie_parked_cars_car_b45 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7369.52 135.85 4747.5
+ angleY 88
+}
