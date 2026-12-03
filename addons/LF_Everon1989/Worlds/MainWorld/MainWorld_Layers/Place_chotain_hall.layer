@@ -41,16 +41,20 @@ GenericEntity Fit_chotain_hall_clear {
  coords 7073.7 119.9 6067.3
 }
 GenericEntity Fit_chotain_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
- coords 7074.727 120.385 6066.805
+ coords 7075.383 120.385 6067.559
+ angleY 41
+}
+LF_NpcBaseEntity Fit_chotain_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 7074.727 120.355 6066.805
  angleY 41
 }
 GenericEntity Fit_chotain_hall_hall_chair_1 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
- coords 7072.775 120.385 6068.369
- angleY -49
+ coords 7076.623 120.385 6068.071
+ angleY -139
 }
 GenericEntity Fit_chotain_hall_hall_chair_2 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
- coords 7074.615 120.385 6069.42
- angleY -49
+ coords 7075.718 120.385 6068.859
+ angleY -139
 }
 GenericEntity Fit_chotain_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 7073.471 122.8 6065.512
@@ -66,6 +70,24 @@ GenericEntity Fit_chotain_hall_hall_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Li
 }
 GenericEntity Fit_chotain_hall_hall_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
  coords 7072.469 122.7 6069.695
+ angleY -49
+}
+GenericEntity Fit_chotain_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 7077.913 122 6064.83
+ angleY -49
+}
+GenericEntity Fit_chotain_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 7079.488 122 6066.641
  angleY -49
 }
 GenericEntity Fit_chotain_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
