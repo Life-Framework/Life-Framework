@@ -43,7 +43,7 @@ GenericEntity Fit_saint_philippe_jail_jail_kitchen_sink : "{AD8A93936711F255}Pre
  angleY 81
 }
 GenericEntity Fit_saint_philippe_jail_jail_yard_broom : "{4DFF61251337EEF8}Prefabs/Props/Jail/LF_JailYardBroom.et" {
- coords 4554.464 18.2 10752.19
+ coords 4556.901 18.2 10752.596
  angleY 171
 }
 GenericEntity Fit_saint_philippe_jail_jail_cell_door : "{787617D5B683FE41}Prefabs/Structures/BuildingParts/Doors/EL_JailDoor.et" {
