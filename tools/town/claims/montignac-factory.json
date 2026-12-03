@@ -8,7 +8,7 @@
   "kinds": [
     "Workplace"
   ],
-  "rows": 40,
+  "rows": 37,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",

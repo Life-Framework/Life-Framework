@@ -44,11 +44,12 @@
       "offset": [
         -2.6,
         1.054,
-        -1.6
+        -1.9
       ],
       "yaw": 90,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.032
     },
     {
       "id": "foreman-clerk",
@@ -57,26 +58,12 @@
       "role": "npc",
       "verb": "on floor",
       "offset": [
-        -1.7,
+        -1.6,
         1.054,
-        -1.6
+        -1.1
       ],
       "yaw": 90,
       "class": "LF_NpcBaseEntity",
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "foreman-chair",
-      "prefab": "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -1.5,
-        1.054,
-        -2.6
-      ],
-      "yaw": 180,
       "wall": "free",
       "floor": "f0"
     },
@@ -86,9 +73,9 @@
       "role": "dressing",
       "verb": "on foreman-desk",
       "offset": [
-        -2.6,
-        2.009,
-        -1.9
+        -2.3,
+        1.929,
+        -1.3
       ],
       "yaw": -90,
       "wall": "free",
@@ -103,11 +90,12 @@
       "offset": [
         -3.5,
         1.054,
-        -1.6
+        -1.1
       ],
-      "yaw": -90,
+      "yaw": 90,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.032
     },
     {
       "id": "rota-board",
@@ -149,7 +137,8 @@
       ],
       "yaw": 90,
       "wall": "-x",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.032
     },
     {
       "id": "west-desk-1",
@@ -159,11 +148,12 @@
       "offset": [
         -6,
         1.054,
-        -2.6
+        -3.6
       ],
       "yaw": 90,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.032
     },
     {
       "id": "west-chair-1",
@@ -171,13 +161,14 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -5.2,
+        -4.8,
         1.054,
-        -2.6
+        -2.75
       ],
       "yaw": -90,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.032
     },
     {
       "id": "west-desk-2",
@@ -187,11 +178,12 @@
       "offset": [
         -6,
         1.054,
-        -0.9
+        -1.7
       ],
       "yaw": 90,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.032
     },
     {
       "id": "west-chair-2",
@@ -199,13 +191,14 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -5.2,
+        -4.8,
         1.054,
         -0.9
       ],
       "yaw": -90,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.032
     },
     {
       "id": "stock-pallet-1",
@@ -214,7 +207,7 @@
       "verb": "on floor",
       "offset": [
         5.6,
-        1.054,
+        1.0210000000000001,
         -3.9
       ],
       "yaw": 0,
@@ -229,12 +222,13 @@
       "verb": "on stock-pallet-1",
       "offset": [
         5.6,
-        1.054,
+        1.1620000000000001,
         -3.9
       ],
       "yaw": 0,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "free": true
     },
     {
       "id": "stock-pallet-2",
@@ -243,7 +237,7 @@
       "verb": "on floor",
       "offset": [
         3.8,
-        1.054,
+        1.0330000000000001,
         -3.9
       ],
       "yaw": 90,
@@ -258,40 +252,13 @@
       "verb": "on stock-pallet-2",
       "offset": [
         3.8,
-        1.054,
+        1.1740000000000002,
         -3.9
       ],
       "yaw": 90,
       "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "stock-palletbox",
-      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        6.9,
-        1.054,
-        -3.8
-      ],
-      "yaw": 0,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "stock-boxes",
-      "prefab": "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        2,
-        1.054,
-        -3.9
-      ],
-      "yaw": 0,
-      "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "free": true
     },
     {
       "id": "factory-lamp-1",
@@ -512,7 +479,6 @@
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "free": true,
       "mount": "terrain"
     },
     {
@@ -573,7 +539,8 @@
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": -0.011
     },
     {
       "id": "yard-drum-3",
@@ -588,7 +555,8 @@
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": -0.012
     },
     {
       "id": "yard-bin",
@@ -625,62 +593,58 @@
       "name": "Montignac_Factory_lantern-drum1",
       "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
       "role": "dressing",
-      "verb": "on floor",
+      "verb": "on yard-drum-1",
       "offset": [
         9.6,
-        1.09,
+        1.085,
         4.2
       ],
       "yaw": 0,
       "wall": "free",
-      "floor": "f0",
-      "mount": "terrain"
+      "floor": "f0"
     },
     {
       "id": "lantern-drum1-glow",
       "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
       "role": "light",
-      "verb": "on floor",
+      "verb": "on yard-drum-1",
       "offset": [
         9.6,
-        1.37,
+        1.365,
         4.2
       ],
       "yaw": 0,
       "wall": "free",
-      "floor": "f0",
-      "mount": "terrain"
+      "floor": "f0"
     },
     {
       "id": "lantern-drum2-lamp",
       "name": "Montignac_Factory_lantern-drum2",
       "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
       "role": "dressing",
-      "verb": "on floor",
+      "verb": "on yard-drum-2",
       "offset": [
         10.4,
-        1.09,
+        1.085,
         4.7
       ],
       "yaw": 0,
       "wall": "free",
-      "floor": "f0",
-      "mount": "terrain"
+      "floor": "f0"
     },
     {
       "id": "lantern-drum2-glow",
       "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
       "role": "light",
-      "verb": "on floor",
+      "verb": "on yard-drum-2",
       "offset": [
         10.4,
-        1.37,
+        1.365,
         4.7
       ],
       "yaw": 0,
       "wall": "free",
-      "floor": "f0",
-      "mount": "terrain"
+      "floor": "f0"
     }
   ]
 }
