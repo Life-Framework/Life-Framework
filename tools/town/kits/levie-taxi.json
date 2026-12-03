@@ -30,7 +30,7 @@
     },
     "front": null,
     "counters": [],
-    "adapt": "Street kit for Levie b01 (#6187). The shared taxi kit assumes the street is at +z; b01 (yaw -91) faces road r03 on its -x side and +z is the side garden, so the generic fit parked the cab on the grass. The rank stands on the pavement in front of b01: the stand pole sign a hand's width from the pad so the interact key finds a mesh to aim at, the cab parked along the kerb beside the sign wearing the taxi livery and locked as a job car, a lantern glow lights the pole at 22:00. Terrain-mounted: the pavement is not the house floor. Rows are rigid: shift, never stretch."
+    "adapt": "Street kit for Levie b01 (#6187). The shared taxi kit assumes the street is at +z; b01 (yaw -91) faces road r03 on its -x side and +z is the side garden, so the generic fit parked the cab on the grass. The rank stands on the pavement in front of b01: the pad lifted 1.5 m onto the stand pole sign (the pad has no mesh: the engine finds it only when the aim ray ends on a solid within 0.6 m of its origin, so on the ground it was offered only at pitch -45 and the sign plate won every higher aim, #6685), the cab parked along the kerb beside the sign wearing the taxi livery and locked as a job car, a lantern glow lights the pole at 22:00. Terrain-mounted: the pavement is not the house floor. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -42,7 +42,7 @@
       "offset": [
         -8.4,
         0,
-        3
+        3.24
       ],
       "yaw": 270,
       "config": [
@@ -71,7 +71,8 @@
       ],
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": 1.5
     },
     {
       "id": "taxi-stand-sign",

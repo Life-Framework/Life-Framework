@@ -131,6 +131,54 @@
       "attach": "wall"
     },
     {
+      "id": "barber-plant",
+      "name": "Barber_plant",
+      "prefab": "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.15,
+        0.205,
+        -3.6
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barber-waiting-stool",
+      "name": "Barber_waiting_stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.3,
+        0.205,
+        -2.8
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barber-coat-rack",
+      "name": "Barber_coat_rack",
+      "prefab": "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.15,
+        0.205,
+        -4.3
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
       "id": "barber-sign-fascia",
       "name": "Barber_sign_fascia",
       "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",

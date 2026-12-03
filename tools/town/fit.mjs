@@ -410,6 +410,16 @@ function entityText({ cls = "GenericEntity", name, ref, comps = [], coords, yaw,
 
 // ------------------------------------------------------------------ the plan
 
+// An outposts slot is fitted by a tool of its own, not by `town fit`. The parked-cars kit (parked-cars, police-cars) goes
+// through `town parked-cars`: `town drops` would overwrite its markers with parcel drops (it refuses them, see drops.mjs).
+export const PARKED_CARS_KIT = "parked-cars";
+export function outpostsRefusal(place, slotId, slot) {
+  if (slot?.kit === PARKED_CARS_KIT) {
+    return `slot ${slotId} is a parked-cars slot (markers on other places' kerbs and drives): run tools\\cli town parked-cars ${place}${slotId === PARKED_CARS_KIT ? "" : ` --slot ${slotId}`}, not town drops (it would overwrite them with parcel drops)`;
+  }
+  return `slot ${slotId} stands in other places' buildings (an outposts slot): run tools\\cli town drops ${place} ${slotId}`;
+}
+
 // Pure but for the reads `ctx.run` makes (git, gh) and the prefab files componentGuid reads.
 //   opts: { place, slot, dossier, mapping, template, kits: { <name>: kit }, kitFile, buildingPrefab, destructionGuid, branch, fetch }
 //   ctx:  { root, run(cmd, args, opts), now() }
@@ -424,7 +434,7 @@ export function planFit(opts, ctx = {}) {
 
   const slot = template.slots.find((s) => s.id === slotId);
   if (!slot) return (errors.push(`the ${template.kind} template has no slot '${slotId}'`), fail());
-  if (slot.host === "outposts") return (errors.push(`slot ${slotId} stands in other places' buildings (an outposts slot): run tools\\cli town drops ${place} ${slotId}`), fail());
+  if (slot.host === "outposts") return (errors.push(outpostsRefusal(place, slotId, slot)), fail());
   const entry = mapping.slots?.[slotId];
   if (!entry) return (errors.push(`slot ${slotId} is not in the mapping`), fail());
   if (entry.none) return (errors.push(`slot ${slotId} is mapped to none${entry.reason ? ` (${entry.reason})` : ""}: nothing to fit`), fail());

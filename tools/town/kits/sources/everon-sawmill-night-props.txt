@@ -1,2 +1,4 @@
 Vanilla props the night-light rows add (villages sweep 2026-11-27). GUIDs resolved from the game's own prefab index, listed because the kit check wants every vanilla GUID in a source file.
 {50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et
+{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et
+{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et

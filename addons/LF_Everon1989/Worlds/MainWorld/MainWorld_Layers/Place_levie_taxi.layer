@@ -37,7 +37,7 @@ GenericEntity Fit_levie_taxi_job_taxi_pad {
    Enabled 1
   }
  }
- coords 7465.747 137.116 4749.449
+ coords 7465.507 138.616 4749.445
  angleY 179
 }
 GenericEntity Fit_levie_taxi_taxi_stand_sign : "{2FD0DE951C3DC94E}Prefabs/Jobs/LF_TaxiStand.et" {
