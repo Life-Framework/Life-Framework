@@ -8,7 +8,7 @@
   "kinds": [
     "prison"
   ],
-  "rows": 37,
+  "rows": 38,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
