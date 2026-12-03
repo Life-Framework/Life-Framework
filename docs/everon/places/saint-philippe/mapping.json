@@ -155,6 +155,7 @@
     },
     "range": {
       "building": "b95",
+      "kit": "saint-philippe-range",
       "alternatives": [
         {
           "building": "b102"
@@ -564,6 +565,7 @@
     },
     "parcel": {
       "building": "b21",
+      "kit": "saint-philippe-parcel",
       "alternatives": [
         {
           "building": "b13"

@@ -4,17 +4,21 @@
 //! death). A single Respawn button re-runs the account-aware spawn path; the body stays where
 //! it fell with everything it carried.
 //!
-//! Deliberately a workspace widget (not a MenuManager menu) for the same reason as
-//! LF_UIScreen: in a Workbench play session OpenMenu leaves the menu root
-//! orphaned. While open, the vanilla MenuContext is re-activated every frame so a cursor
-//! appears and the button can be clicked.
+//! A UI kit sheet (LF_UIScreen, the same centred paper card as the registration form): the kit
+//! draws the cursor, the focus and the pad's select press. The choice is mandatory, so MenuBack
+//! closes the sheet and it opens again on the next tick until Respawn is pressed.
 class LF_DeathScreen
 {
+	static const string PART_TITLE = "DeathTitle";
+	static const string PART_COST = "DeathCost";
+	static const string PART_RESPAWN = "RespawnButton";
+	static const float DEATH_HEIGHT = 330;	// lf-fixed: resting card height; it grows to fit its lines
+
 	protected static ref LF_DeathScreen s_Instance;
 
-	protected Widget m_wRoot;
+	protected ref LF_UIScreen m_Screen;
 	protected PlayerController m_PlayerController;
-	protected ref LF_UIMenuInput m_Input = new LF_UIMenuInput();
+	protected bool m_bDone;
 
 	//------------------------------------------------------------------------------------------------
 	static LF_DeathScreen GetInstance()
@@ -23,8 +27,19 @@ class LF_DeathScreen
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The sheet's parts: the title, the price before the press, the Respawn button.
+	static array<ref LF_UIPart> BuildParts(string cost)
+	{
+		ref array<ref LF_UIPart> parts = {};
+		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.TITLE, PART_TITLE, "#EL-Death_Title"));
+		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, PART_COST, cost));
+		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.BUTTON, PART_RESPAWN, "#EL-Death_Respawn"));
+		return parts;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Creates the death screen on the workspace and wires the respawn button.
-	//! \return The controller, or null when the layout failed to load.
+	//! \return The controller, or null when the sheet failed to open.
 	static LF_DeathScreen Open(PlayerController playerController)
 	{
 		if (s_Instance)
@@ -67,70 +82,55 @@ class LF_DeathScreen
 	//------------------------------------------------------------------------------------------------
 	protected bool OpenInternal(PlayerController playerController)
 	{
-		WorkspaceWidget workspace = GetGame().GetWorkspace();
-		if (!workspace)
-			return false;
-
 		m_PlayerController = playerController;
 
-		m_wRoot = workspace.CreateWidgets("{1CBC0B1329A8762C}UI/Layouts/DeathScreen.layout");
-		if (!m_wRoot)
+		m_Screen = LF_UIScreen.Open(BuildParts(CostText()), LF_UISkin.Arrival(DEATH_HEIGHT));
+		if (!m_Screen)
 		{
-			LF_Debug.Error("Death", "failed to create the death screen layout");
+			LF_Debug.Error("Death", "failed to open the death screen sheet");
 			return false;
 		}
 
-		SCR_ButtonTextComponent respawnButton = SCR_ButtonTextComponent.GetButtonText("RespawnButton", m_wRoot);
-		if (respawnButton)
-			respawnButton.m_OnClicked.Insert(OnRespawnClicked);
-		else
-			LF_Debug.Error("Death", "death screen loaded but the RespawnButton is missing");
-
-		// The price before the press: the bill and what the body keeps.
-		RichTextWidget cost = RichTextWidget.Cast(m_wRoot.FindAnyWidget("CostText"));
-		if (cost)
-			cost.SetText(CostText());
-		else
-			LF_Debug.Error("Death", "death screen loaded but the CostText is missing");
-
-		// Pad: Respawn has focus at once, so MenuSelect respawns.
-		array<Widget> focus = {};
-		focus.Insert(m_wRoot.FindAnyWidget("RespawnButton"));
-		m_Input.SetFocusOrder(focus);
-
-		// 0ms delay = every frame; removed again in Close().
-		GetGame().GetCallqueue().CallLater(ActivateMenuContext, 0, true);
+		m_Screen.GetOnButton().Insert(OnButton);
+		m_Screen.GetOnClosed().Insert(OnClosed);
 
 		LF_Debug.Info("Death", "death screen open");
 		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void ActivateMenuContext()
+	protected void OnButton(string name)
 	{
-		// Tick activates MenuContext (+ MenuWithEditorContext for MenuUp/MenuDown) and moves focus.
-		// MenuBack is ignored: this choice is mandatory.
-		if (m_Input.Tick() != LF_EUIMenuInput.SELECT)
-			return;
-
-		// Pressing can Close, which removes this repeating call; never do that from inside it.
-		GetGame().GetCallqueue().CallLater(PressWidget, 0, false, m_Input.GetSelected());
+		if (name == PART_RESPAWN)
+			OnRespawnClicked();
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void PressWidget(Widget pressed)
+	//! MenuBack put the sheet away: the choice is mandatory, so it comes back on the next tick (not
+	//! inside the close).
+	protected void OnClosed()
 	{
-		// Already closed by a click on the same press.
-		if (!m_wRoot || !pressed)
+		if (m_bDone || s_Instance != this)
 			return;
 
-		if (pressed.GetName() == "RespawnButton")
-			OnRespawnClicked();
+		LF_Debug.Info("Death", "death screen put away, opening it again");
+		s_Instance = null;
+		m_Screen = null;
+		GetGame().GetCallqueue().CallLater(Reopen, 0, false, m_PlayerController);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void Reopen(PlayerController playerController)
+	{
+		Open(playerController);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	protected void OnRespawnClicked()
 	{
+		if (m_bDone)
+			return;
+
 		LF_Debug.Info("Death", "respawn requested from the death screen");
 		Close();
 
@@ -154,16 +154,18 @@ class LF_DeathScreen
 	//------------------------------------------------------------------------------------------------
 	void Close()
 	{
-		if (GetGame() && GetGame().GetCallqueue())
-			GetGame().GetCallqueue().Remove(ActivateMenuContext);
+		m_bDone = true;
+		if (s_Instance == this)
+			s_Instance = null;
 
-		if (m_wRoot)
+		if (m_Screen)
 		{
-			m_wRoot.RemoveFromHierarchy();
-			m_wRoot = null;
+			LF_UIScreen screen = m_Screen;
+			m_Screen = null;
+			screen.GetOnButton().Remove(OnButton);
+			screen.GetOnClosed().Remove(OnClosed);
+			screen.Close();
 		}
-
-		s_Instance = null;
 	}
 }
 //------------------------------------------------------------------------------------------------

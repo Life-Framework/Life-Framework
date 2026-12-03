@@ -15,3 +15,17 @@ GenericEntity Fit_highstone_supply_drop_drop_board : "{7863BDC6872929FF}Prefabs/
  coords 4993.2 97.338 8356.4
  angleY 180
 }
+GenericEntity Fit_highstone_supply_drop_drop_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4989.6 97.772 8356.9
+ angleY 20
+}
+GenericEntity Fit_highstone_supply_drop_drop_crate : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 4989.5 97.605 8355.6
+ angleY -15
+}
+GameEntity Fit_highstone_supply_drop_drop_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4989.6 98.857 8356.9
+}
+GenericEntity Fit_highstone_supply_drop_drop_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4989.6 99.137 8356.9
+}
