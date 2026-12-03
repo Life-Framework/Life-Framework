@@ -37,6 +37,11 @@
       "why": "Lamp 1 hangs 2.6 m over the hall floor; a door swing is a floor-plan test and a ceiling fitting cannot block one (#5672)."
     },
     {
+      "match": "^Fit_prison_break_meaux_farm_track_extract_marker ",
+      "kind": "contact",
+      "why": "The crate marker of the meaux farm-track pull-off (#6673) rests on the ground the server probed under its centre (town fit --terrain); the grass-covered track varies 4 cm under its 3x3 footprint, so the uphill edge reads 4 cm into the turf. It stands on the ground; the contact sheet's marker close-up shows it in the grass."
+    },
+    {
       "match": "^Fit_prison_gate_prison_gate_(hall_bench|warden_visitor_chair|rules_board) ",
       "kind": "blocks-door",
       "why": "The hall bench, the visitor chair and the rules board of the Correctional Center gate (#5672) stand 0.4 to 0.6 m into the swing arc of Office_E_01's own interior doors, against the wall in a corridor. The doors are the shell's own and stay shut inside the compound; the pieces sit flush to the wall and leave the walking path clear (contact sheet). Follow-up: nudge them if play shows a blocked door."
