@@ -163,6 +163,41 @@ async function runUiSweep(args) {
     c({ verb: "time", hour: 12 }, 15000);
   }
 
+  // `toasts` (#6300): the notification slips. Each beat sends real toasts (`toast` verb, `#LF-` keys through the same
+  // translation a real slip gets), reads the screen text, lints it and takes one picture: every kind, four stacked, a
+  // long line, and a slip sent after an earlier one expired (it must stack below the one still up, never on it).
+  // Pictures `sweep_<phase>_toasts_*`.
+  if (only.includes("toasts")) {
+    const toast = (kind, text, { arg = "-", secs = 8, title = "-" } = {}) => c({ verb: "toast", words: [kind, text, arg, String(secs), title] }, 10000);
+    const LONG = "You_ask_the_clerk_for_the_form_and_he_tells_you_to_come_back_after_lunch_with_two_copies_stamped_by_the_town_hall.";
+    const beats = [
+      ["kinds_plain", () => { for (const k of ["info", "success", "warning", "error"]) toast(k, "#LF-Garage_PadBusy"); }],
+      ["kinds_alert", () => { for (const k of ["police", "ems", "robbery", "sms"]) toast(k, "#LF-JailBook_Failed"); }],
+      ["titled", () => { toast("info", "#LF-Garage_Stored", { arg: "Escort", title: "Garage" }); toast("warning", "#LF-Duty_TrialExpired", { title: "Police" }); }],
+      ["long", () => { toast("info", LONG, { title: "Town_hall" }); toast("error", LONG); }],
+      ["gap", () => {
+        toast("info", "First_slip,_gone_in_a_few_seconds.", { secs: 3 });
+        toast("success", "Second_slip,_still_up.", { secs: 14 });
+        wait(5500);
+        toast("warning", "Third_slip,_arrives_after_the_first_left.", { secs: 10 });
+      }],
+    ];
+    for (const [name, fire] of beats) {
+      fire();
+      wait(1800);
+      const text = readScreen();
+      const parts = parseUiText(text);
+      const problems = lintParts(parts);
+      shot(`toasts_${name}`);
+      record.push({ id: `toasts_${name}`, kind: "screen", text, problems });
+      console.log(`SCREEN toasts_${name}: ${parts.length} parts, ${problems.length} problem(s) :: ${text.slice(0, 260)}`);
+      for (const p of problems) console.log(`   LINT ${p.problem}: ${p.part} "${p.text}"`);
+      save();
+      // Let every slip of this beat run out before the next one (a slip lasts the seconds it was sent for).
+      wait(name === "gap" ? 14000 : 8000);
+    }
+  }
+
   // `dialogue` (#6298): the conversation scene. Talk to the town hall clerk, photograph each reply menu down the first
   // few nodes (`dialogue rows` reports the scene's own text, since `ui text` cannot see it), say goodbye.
   if (only.includes("dialogue")) {
@@ -298,8 +333,21 @@ async function runUiSweep(args) {
     const pick = prefer.find((p) => classes.includes(p)) || classes[0];
     const hostRow = offered.split(",").find((x) => x.startsWith(`${pick}@`));
     const host = hostRow ? hostRow.split("@")[1].trim() : entity;
+    const money = () => { const st = String(c({ verb: "state" }, 10000).detail); return { cash: Number((/ cash=(\d+)/.exec(st) || [0, NaN])[1]), bank: Number((/ bank=(\d+)/.exec(st) || [0, NaN])[1]), toast: (/ toast=(\S+)/.exec(st) || [0, ""])[1] }; };
+    const before = pick === "LF_ATMQuickAction" ? money() : null;
     const used = c({ verb: "use", className: pick, entityName: host }, 15000);
     wait(2500);
+    // A street ATM opens no window: its lines move the money in the world and a toast reports it (LF_ATMQuickAction), so
+    // the result is the last toast on the client, read from the account state.
+    let atmToast = "";
+    if (before) {
+      wait(1500);
+      const after = money();
+      atmToast = after.toast;
+      const moved = after.cash !== before.cash && after.bank !== before.bank && after.cash - before.cash === before.bank - after.bank;
+      console.log(`ATM ${id}: ${used.status}; cash ${before.cash} -> ${after.cash}, bank ${before.bank} -> ${after.bank}; ${moved ? "the quick line moved the money, no window" : "NO MONEY MOVED"}`);
+      if (!moved) record.push({ id: `${id}_money`, kind: "screen", text: "", problems: [{ part: "atm", problem: "street ATM line moved no money", text: JSON.stringify({ before, after }) }] });
+    }
     const text = readScreen();
     const parts = parseUiText(text);
     const problems = lintParts(parts);
@@ -310,7 +358,7 @@ async function runUiSweep(args) {
       wait(600);
       shot(`${id}_scrolled`);
     }
-    record.push({ id, kind: "site", entity, classes, used: pick, useStatus: used.status, rows, text, problems });
+    record.push({ id, kind: "site", entity, classes, used: pick, useStatus: used.status, rows, text, problems, atmToast });
     console.log(`SITE ${id}: ${pick} -> ${used.status}, ${parts.length} parts, ${rows} rows, ${problems.length} problem(s)`);
     for (const p of problems) console.log(`   LINT ${p.problem}: ${p.part} "${p.text}"`);
     close();
