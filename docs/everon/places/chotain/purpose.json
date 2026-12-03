@@ -103,7 +103,7 @@
    "doors": 10,
    "purpose": "c",
    "use": "resident home (the house slot)",
-   "status": "planned",
+   "status": "exists",
    "card": "CHU5",
    "issue": 6202
   },

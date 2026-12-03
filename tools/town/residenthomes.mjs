@@ -39,13 +39,26 @@ export const KEY_OWNED = "#LF-Everon-Lock_Private";
 export const KEY_PRIVATE = "#LF-Everon-Lock_Private";
 // A home: the purpose row it stands on, the resident who lives there (LF_Residents_Everon1989.conf) and the plate's wording. The teller's and
 // the clerk's names are this card's invention (the pack names neither yet).
-export const HOMES = [
-  { row: "sp:b15", resident: "cafe_owner", key: "CafeOwner", plate: "Mr. O. Marchand", existing: "{place}.residents" },
-  { row: "sp:b17", resident: "old_man", key: "OldMan", plate: "Mr. G. Lenoir" },
-  { row: "sp:b117", resident: "night_shift", key: "NightShift", plate: "Mr. R. Duval" },
-  { row: "sp:b50", resident: "teller", key: "Teller", plate: "Mrs. C. Girard" },
-  { row: "sp:b09", resident: "store_clerk", key: "StoreClerk", plate: "Mr. P. Roche" },
-];
+export const HOMES_BY_PLACE = {
+  "saint-philippe": [
+    { row: "sp:b15", resident: "cafe_owner", key: "CafeOwner", plate: "Mr. O. Marchand", existing: "{place}.residents" },
+    { row: "sp:b17", resident: "old_man", key: "OldMan", plate: "Mr. G. Lenoir" },
+    { row: "sp:b117", resident: "night_shift", key: "NightShift", plate: "Mr. R. Duval" },
+    { row: "sp:b50", resident: "teller", key: "Teller", plate: "Mrs. C. Girard" },
+    { row: "sp:b09", resident: "store_clerk", key: "StoreClerk", plate: "Mr. P. Roche" },
+  ],
+  // Montignac (#6155): the four occupied village houses of the purpose table (card MOP, #6141), each the home of one resident.
+  montignac: [
+    { row: "sp:b146", resident: "montignac_fabre", key: "MontignacFabre", plate: "Mr. J. Fabre" },
+    { row: "sp:b151", resident: "montignac_vidal", key: "MontignacVidal", plate: "Mr. A. Vidal" },
+    { row: "sp:b155", resident: "montignac_costa", key: "MontignacCosta", plate: "Mr. H. Costa" },
+    { row: "sp:b159", resident: "montignac_perrin", key: "MontignacPerrin", plate: "Mr. L. Perrin" },
+  ],
+};
+export const HOMES = HOMES_BY_PLACE["saint-philippe"];
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac" };
+// Saint-Philippe keeps the file the first card wrote; another place gets its own sign overlay, so a run never overwrites a sibling's rows.
+export const signFileName = (place) => (place === "saint-philippe" ? "LF_Signs_ResidentHomes.conf" : `LF_Signs_${place.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("")}_ResidentHomes.conf`);
 const PLATE_LIFT = 1.4; // metres over the ground: a name plate sits at about door-handle height
 const PLATE_SCALE = 0.5; // the vanilla 90 x 45 cm plate, halved
 const DOOR_OUT = 1.5; // the door anchor stands this far in front of the plate
@@ -198,11 +211,11 @@ export function renderSigns(homes) {
 }
 
 // Pure: the string table with the plate titles appended (rows already there are left alone). Never rewrites a row.
-export function withTitles(st, homes) {
+export function withTitles(st, homes, placeName = "Saint-Philippe") {
   const add = homes.filter((h) => !st.includes(`Id "${titleKey(h)}"`));
   if (!add.length) return st;
-  const rows = add.map((h) => `    CustomStringTableItem "${guid(`resident-home-title:${h.resident}`)}" {\n     Id "${titleKey(h)}"\n     Target_en_us "${h.plate}"\n     Comment "Brass name plate beside the door of ${h.resident}'s home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: ${h.plate}."\n    }`);
-  const at = st.search(/\n  \}\n \}\n\}\s*$/);
+  const rows = add.map((h) => `    CustomStringTableItem "${guid(`resident-home-title:${h.resident}`)}" {\n     Id "${titleKey(h)}"\n     Target_en_us "${h.plate}"\n     Comment "Brass name plate beside the door of ${h.resident}'s home on ${placeName} (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: ${h.plate}."\n    }`);
+  const at = st.search(/\n {1,2}\}\n\}\s*$/); // the list closes one space in (the file's own layout), two in an older one
   if (at < 0) throw new Error("the pack string table does not end as expected");
   return `${st.slice(0, at)}\n${rows.join("\n")}${st.slice(at)}`;
 }
@@ -270,11 +283,16 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
   const shell = ctxShell ?? shellReader(root);
   const readGame = await gameReader();
 
+  const homesOfPlace = HOMES_BY_PLACE[place];
+  if (!homesOfPlace) {
+    console.log(`REFUSE  no resident homes listed for ${place} (HOMES_BY_PLACE in tools/town/residenthomes.mjs)`);
+    return 1;
+  }
   const doors = loadDoors(root, place);
   const done = [];
   const refused = [];
   let layerText = "";
-  for (const h of HOMES) {
+  for (const h of homesOfPlace) {
     const row = (purpose.buildings ?? []).find((r) => r.id === h.row);
     if (!row || row.purpose !== "c") {
       refused.push(`${h.row}: not a purpose "c" row of ${place}`);
@@ -318,12 +336,12 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
 
   const outRoot = resolve(root, flags["out-dir"] ?? ".");
   const layerFile = join(outRoot, LAYER_DIR, `Homes_${place}_resident.layer`);
-  const signFile = join(outRoot, SIGN_DIR, "LF_Signs_ResidentHomes.conf");
+  const signFile = join(outRoot, SIGN_DIR, signFileName(place));
   const stFile = join(outRoot, ST_FILE);
   const homesFile = join(outRoot, "docs", "everon", "places", place, "resident-homes.json");
   const shown = (f) => relative(outRoot, f).replaceAll("\\", "/");
   if (flags.dry) {
-    console.log(`SUMMARY town-residenthomes dry ${place}: ${done.length} of ${HOMES.length} home(s); would write ${shown(layerFile)}, ${shown(signFile)}, ${shown(homesFile)}`);
+    console.log(`SUMMARY town-residenthomes dry ${place}: ${done.length} of ${homesOfPlace.length} home(s); would write ${shown(layerFile)}, ${shown(signFile)}, ${shown(homesFile)}`);
     return refused.length ? 1 : 0;
   }
   if (refused.length) {
@@ -333,8 +351,9 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
   for (const f of [layerFile, signFile, homesFile]) mkdirSync(dirname(f), { recursive: true });
   writeFileSync(layerFile, layerText);
   writeFileSync(signFile, renderSigns(done));
-  writeFileSync(`${signFile}.meta`, metaText(`${guid("resident-homes-sign-conf")}Configs/Signs/LF_Signs_Everon1989/LF_Signs_ResidentHomes.conf`));
-  if (existsSync(stFile)) writeFileSync(stFile, withTitles(readFileSync(stFile, "utf8"), done));
+  const metaSeed = place === "saint-philippe" ? "resident-homes-sign-conf" : `resident-homes-sign-conf:${place}`;
+  writeFileSync(`${signFile}.meta`, metaText(`${guid(metaSeed)}Configs/Signs/LF_Signs_Everon1989/${signFileName(place)}`));
+  if (existsSync(stFile)) writeFileSync(stFile, withTitles(readFileSync(stFile, "utf8"), done, PLACE_NAMES[place] ?? place));
   writeFileSync(homesFile, `${JSON.stringify({ schema: 1, place, homes: done.map((h) => ({ id: h.row, resident: h.resident, placeId: placeIdOf(place, h) })) }, null, 1)}\n`);
   console.log(`SUMMARY town-residenthomes ok ${place}: ${done.length} home(s), ${shown(layerFile)}, ${shown(signFile)}`);
   return 0;

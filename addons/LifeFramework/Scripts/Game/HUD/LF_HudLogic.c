@@ -87,6 +87,15 @@ class LF_HudLogic
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The top-right corner (the cash box and the "Next:" line) shows when the player keeps it on, and never over
+	//! the open inventory: there the cash box covered the weight text and the line covered the Pants panel
+	//! (#6305 sweep). The pack already shows the cash stack and its weight.
+	static bool CornerVisible(bool pref, bool inventoryOpen)
+	{
+		return pref && !inventoryOpen;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A need as the HUD prints it: whole points, clamped to 0..100.
 	static string NeedText(int value)
 	{
