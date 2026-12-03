@@ -7,6 +7,12 @@
   transferred), `CombineQuantities` (2 and 3 yield 5), `Split`,
   `QuantityRemainingAfterSplit` (5 into 2 leaves 3), `SortByQuantity`
   (descending), `GetRemainingCapacity` (verified 2026-10-11).
+- 🔧 (2026-12-03, #6305, in-dev) **The split dialog opens without a stack overflow and has its title.**
+  `SetText` on the Keep and Split-off boxes fires `OnChange`, which wrote the boxes again until the VM overflowed
+  (a `Stack overflow` VME in the console on every open); `LF_SplitQuantityDialog.WriteAmounts` holds OnChange off
+  while it writes. The layout's title override pointed at a widget the base dialog no longer has, so the header read
+  "Title"; `OnMenuOpen` now sets it to `#EL-SplitQuantityDialog_Name` ("Split Stack"). Proof: `ui-sweep rich chat`
+  opens the dialog with `invstore split LF_Lockpick` and photographs it.
 - ✅ **In-inventory split mint closed** (verified 2026-11-07): the
   split stack is sized and marked keep-separate before `TryInsertItemInStorage`,
   so `HandleOnItemAdded` no longer merges the spawned init quantity (100 for

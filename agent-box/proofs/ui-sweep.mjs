@@ -261,10 +261,12 @@ async function runUiSweep(args) {
     }
     // The inventory screen with a stackable item in the pack; the split key is pressed on the focused slot.
     for (let i = 0; i < 6; i++) c({ verb: "itemgive", prefab: "{6B1D3F5A92C47E08}Prefabs/Items/Fence/LF_Lockpick.et" }, 10000);
-    c({ verb: "input", action: "Inventory" });
-    wait(2500);
-    for (const [name, act] of [["inventory", null], ["split", "LF_Inventory_SplitQuantity"]]) {
-      if (act) { c({ verb: "input", action: act }); wait(1500); }
+    // The inventory screen takes seconds to draw on a full-profile client (its 3D character); 2.5 s photographed the world.
+    c({ verb: "invstore", words: ["open"] }, 10000);
+    wait(7000);
+    for (const [name, act] of [["inventory", null], ["split", "invstore"]]) {
+      // The split key needs a focused slot a proof cannot give: `invstore split` opens the same dialog on the stack.
+      if (act) { c({ verb: "invstore", words: ["split", "LF_Lockpick"] }, 10000); wait(1500); }
       const text = readScreen();
       const parts = parseUiText(text);
       const problems = lintParts(parts);
@@ -276,8 +278,9 @@ async function runUiSweep(args) {
     }
     c({ verb: "input", action: "MenuBack" });
     wait(600);
-    c({ verb: "input", action: "MenuBack" });
-    wait(600);
+    c({ verb: "invstore", words: ["close"] }, 10000);
+    wait(1500);
+    shot("chat_hud_back");
   }
 
   // `papers` (#6304): the paper sheets no desk opens on its own for a lone client: the rules quiz (question, right,
