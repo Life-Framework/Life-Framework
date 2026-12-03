@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "montignac",
+  "slot": "board",
+  "building": "b01",
+  "shared": true,
+  "kit": "montignac-board",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_montignac_board.layer",
+  "kinds": [
+    "TownBoard"
+  ],
+  "rows": 3,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_montignac_board_Place"
+  },
+  "date": "2026-12-03"
+}
