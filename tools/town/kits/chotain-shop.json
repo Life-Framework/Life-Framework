@@ -11,7 +11,7 @@
       "addons/LF_Everon1989/Prefabs/Buildings/Supermarket/Supermarket.et",
       "addons/LF_Everon1989/Prefabs/Buildings/Supermarket/Supermarket_Base.et",
       "addons/LF_Everon1989/Worlds/Everon1989Town/Everon1989Town_Layers/Village_Buildings.layer",
-      "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Shops.layer"
+      "tools/town/kits/sources/general-store.layer"
     ]
   },
   "scope": "building",
@@ -50,7 +50,7 @@
   "rows": [
     {
       "id": "chotain-shop-till",
-      "name": "Shop_Chotain_Till",
+      "name": "Shop_GeneralStore_Till",
       "prefab": "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et",
       "role": "till",
       "verb": "on floor",
@@ -60,7 +60,7 @@
         1
       ],
       "yaw": 90,
-      "from": "Shops.layer",
+      "from": "general-store.layer",
       "config": [
         {
           "component": "LF_ShopComponent",
@@ -99,7 +99,7 @@
         {
           "component": "LF_SignComponent",
           "set": {
-            "m_sSignId": "\"supermarket\"",
+            "m_sSignId": "\"shop_chotain\"",
             "m_vRimColor": "0.92 0.86 0.6",
             "m_vPaintColor": "0.1 0.24 0.46",
             "m_vTextColor": "0.96 0.93 0.82"
@@ -227,6 +227,1823 @@
         3
       ],
       "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-11",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.616,
+        -2.145
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-12",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.633,
+        -1.905
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-13",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.644,
+        -1.665
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-14",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.564,
+        -1.425
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-15",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.587,
+        -1.185
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-21",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.054,
+        -2.145
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-22",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.054,
+        -1.905
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-23",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.07,
+        -1.665
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-24",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.06,
+        -1.425
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-25",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.054,
+        -1.185
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-31",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.547,
+        -2.145
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-32",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.548,
+        -1.905
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-33",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.547,
+        -1.665
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-34",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.602,
+        -1.425
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e1-35",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.619,
+        -1.185
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-11",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.644,
+        -0.712
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-12",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.564,
+        -0.472
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-13",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.587,
+        -0.232
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-14",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.561,
+        0.008
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-15",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.561,
+        0.248
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-21",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.07,
+        -0.712
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-22",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.06,
+        -0.472
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-23",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.054,
+        -0.232
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-24",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.054,
+        0.008
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-25",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.055,
+        0.248
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-31",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.547,
+        -0.712
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-32",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.602,
+        -0.472
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-33",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.619,
+        -0.232
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-34",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.63,
+        0.008
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e2-35",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.55,
+        0.248
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-11",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.587,
+        0.714
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-12",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.561,
+        0.954
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-13",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.561,
+        1.194
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-14",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.577,
+        1.434
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-15",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.567,
+        1.674
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-21",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.054,
+        0.714
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-22",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.054,
+        0.954
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-23",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.055,
+        1.194
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-24",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.054,
+        1.434
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-25",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.109,
+        1.674
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-31",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.619,
+        0.714
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-32",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.63,
+        0.954
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-33",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.55,
+        1.194
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-34",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.573,
+        1.434
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e3-35",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.547,
+        1.674
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-11",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.561,
+        2.149
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-12",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.577,
+        2.389
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-13",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.567,
+        2.629
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-14",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.561,
+        2.869
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-15",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        1.561,
+        3.109
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-21",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.055,
+        2.149
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-22",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.054,
+        2.389
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-23",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.109,
+        2.629
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-24",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.126,
+        2.869
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-25",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.137,
+        3.109
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-31",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.55,
+        2.149
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-32",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.573,
+        2.389
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-33",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.547,
+        2.629
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-34",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.547,
+        2.869
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-e4-35",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.045,
+        2.563,
+        3.109
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-11",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.377,
+        1.407,
+        0.997
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-12",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.377,
+        1.401,
+        1.357
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-13",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.377,
+        1.401,
+        1.717
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-14",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.377,
+        1.402,
+        2.077
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-15",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.377,
+        1.401,
+        2.437
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-16",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.377,
+        1.456,
+        2.797
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-21",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.423,
+        1.865,
+        0.997
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-22",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.423,
+        1.876,
+        1.357
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-23",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.423,
+        1.796,
+        1.717
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-24",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.423,
+        1.819,
+        2.077
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-25",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.423,
+        1.793,
+        2.437
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-26",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.423,
+        1.793,
+        2.797
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-31",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.452,
+        2.166,
+        0.997
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-32",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.452,
+        2.156,
+        1.357
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-33",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.452,
+        2.15,
+        1.717
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-34",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.452,
+        2.15,
+        2.077
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-35",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.452,
+        2.151,
+        2.437
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-gw-36",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.452,
+        2.15,
+        2.797
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-11",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.911,
+        1.534,
+        2.867
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-12",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.911,
+        1.551,
+        2.507
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-13",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.911,
+        1.562,
+        2.147
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-14",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.911,
+        1.482,
+        1.787
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-15",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.911,
+        1.505,
+        1.427
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-16",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.911,
+        1.479,
+        1.067
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-21",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.865,
+        1.871,
+        2.867
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-22",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.865,
+        1.887,
+        2.507
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-23",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.865,
+        1.877,
+        2.147
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-24",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.865,
+        1.871,
+        1.787
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-25",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.865,
+        1.871,
+        1.427
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-26",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.865,
+        1.872,
+        1.067
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-31",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.836,
+        2.15,
+        2.867
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-32",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.836,
+        2.205,
+        2.507
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-33",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.836,
+        2.222,
+        2.147
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-34",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.836,
+        2.233,
+        1.787
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-35",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.836,
+        2.153,
+        1.427
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-ge-36",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.836,
+        2.176,
+        1.067
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-11",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.377,
+        1.401,
+        -1.113
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-12",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.377,
+        1.401,
+        -0.753
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-13",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.377,
+        1.417,
+        -0.393
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-14",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.377,
+        1.407,
+        -0.033
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-21",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.423,
+        1.793,
+        -1.113
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-22",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.423,
+        1.793,
+        -0.753
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-23",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.423,
+        1.794,
+        -0.393
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-24",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.423,
+        1.793,
+        -0.033
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-31",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.452,
+        2.205,
+        -1.113
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-32",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.452,
+        2.222,
+        -0.753
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-33",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.452,
+        2.233,
+        -0.393
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-hw-34",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.452,
+        2.153,
+        -0.033
+      ],
+      "yaw": -90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-11",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.911,
+        1.5,
+        0.037
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-12",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.911,
+        1.474,
+        -0.323
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-13",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.911,
+        1.474,
+        -0.683
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-14",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.911,
+        1.417,
+        -1.043
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-21",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.865,
+        1.799,
+        0.037
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-22",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.865,
+        1.793,
+        -0.323
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-23",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.865,
+        1.793,
+        -0.683
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-24",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.865,
+        1.794,
+        -1.043
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-31",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.836,
+        2.15,
+        0.037
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-32",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.836,
+        2.205,
+        -0.323
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-33",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.836,
+        2.222,
+        -0.683
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-goods-he-34",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.836,
+        2.233,
+        -1.043
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chotain-shop-door-glow",
+      "name": "Chotain_Shop_Door_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        9.9,
+        3.273,
+        6.7
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
       "free": true,
       "wall": "free",
       "floor": "f0"
