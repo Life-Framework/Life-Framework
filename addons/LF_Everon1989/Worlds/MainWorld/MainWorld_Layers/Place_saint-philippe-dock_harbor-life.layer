@@ -47,11 +47,11 @@ GenericEntity Fit_saint_philippe_dock_harbor_life_glow_apron : "{86D9B6CC9F81ADA
  angleY 81
 }
 GenericEntity Fit_saint_philippe_dock_harbor_life_barrel_gull : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
- coords 4406.775 1.668 11109.226
+ coords 4406.775 1.628 11109.226
  angleY 101
 }
 GenericEntity Fit_saint_philippe_dock_harbor_life_trap_gull : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
- coords 4407.113 1.638 11108.368
+ coords 4407.113 1.618 11108.368
  angleY 146
 }
 GenericEntity Fit_saint_philippe_dock_harbor_life_ship_horn : "{4A360B5CEDDC0855}Prefabs/Atmosphere/LF_ShipHorn.et" {
