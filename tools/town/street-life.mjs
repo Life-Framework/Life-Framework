@@ -54,6 +54,16 @@ export const PLANS = {
     b50: ["flowers", "line"],
     b47: ["bin", "flowers", "line"],
   },
+  // The default plan minus the props the island placement audit refused on the real ground (#6152): a bin sunk 0.23 m into the
+  // slope at b04 and floating 0.15 m at b43, a flower box on the sack pile at b04, a bench through the fence at b43, and the
+  // b03 lamp on the asphalt apron (a RELATIVE_Y lamp reads y over the bare terrain, the asphalt prop sits above it).
+  montignac: {
+    b03: ["bench", "bin", "flowers"],
+    b04: ["bench", "lamp"],
+    b14: ["bench", "flowers", "lamp"],
+    b26: ["bench", "bin", "flowers", "lamp"],
+    b43: ["flowers", "lamp"],
+  },
 };
 
 // A village home with no plan of its own: a bench and a bin at the door, flower boxes under the front wall and a lamp in the yard.

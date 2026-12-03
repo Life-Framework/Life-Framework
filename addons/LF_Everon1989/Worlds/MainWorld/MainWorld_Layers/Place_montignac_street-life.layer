@@ -10,21 +10,9 @@ SCR_DestructibleEntity Fit_montignac_street_life_flowers_b03 : "{06ABA7878E8CC27
  coords 4801.096 163.557 7114.544
  angleY -119
 }
-GenericEntity Fit_montignac_street_life_lamp_b03 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
- coords 4802.142 0 7107.003
- angleY -119
-}
 GenericEntity Fit_montignac_street_life_bench_b04 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
  coords 4731.425 161.443 7105.568
  angleY -112
-}
-SCR_DestructibleEntity Fit_montignac_street_life_bin_b04 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
- coords 4732.717 161.3 7103.369
- angleY 158
-}
-SCR_DestructibleEntity Fit_montignac_street_life_flowers_b04 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
- coords 4741.388 161.448 7106.247
- angleY 158
 }
 GenericEntity Fit_montignac_street_life_lamp_b04 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
  coords 4725.009 0 7111.51
@@ -57,14 +45,6 @@ SCR_DestructibleEntity Fit_montignac_street_life_flowers_b26 : "{06ABA7878E8CC27
 GenericEntity Fit_montignac_street_life_lamp_b26 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
  coords 4730.482 0 7167.073
  angleY -10
-}
-GenericEntity Fit_montignac_street_life_bench_b43 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 4842.91 170.009 7026.347
- angleY -131
-}
-SCR_DestructibleEntity Fit_montignac_street_life_bin_b43 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
- coords 4838.498 170.2 7034.705
- angleY -131
 }
 SCR_DestructibleEntity Fit_montignac_street_life_flowers_b43 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
  coords 4851.345 170.161 7046.554
