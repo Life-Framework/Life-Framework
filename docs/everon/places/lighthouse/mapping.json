@@ -13,7 +13,7 @@
   "slots": {
     "depot": {
       "plot": "depot-p10",
-      "kit": "supply-depot",
+      "kit": "lighthouse-depot",
       "hostless": true,
       "why": [
         "plot depot-p10 (12 x 12 m, added to the dossier by hand because the apron plot p9 is claimed by the flight-school slot and the dossier plot p6 turned out to stand in pine wood): lawn just south-east of the airfield apron, 25 m from the hangar, a short carry from where the helicopter lifts and beside the road a truck arrives on"
