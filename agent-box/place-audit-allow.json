@@ -255,6 +255,11 @@
       "why": "The square's town map board is the LF_TownBoard carrier: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render (look place:saint-philippe/board, board close-up, #6029)."
     },
     {
+      "match": "^Fit_provins_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The village's town map board is the LF_TownBoard carrier, as at Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement beside the bus stop (look place:provins/board, #6227)."
+    },
+    {
       "match": "^(Kit_mine_entrance_lintel|MineEntrance_Lintel) ",
       "kind": "floating",
       "why": "The timber lintel rests across the tops of the two upright log posts (MineEntrance_PostL/R, pitched 90, 3 m tall), 3 m above the terrain; the audit traces down to terrain only and does not read the pitched posts as support (contact sheet, #3857)."

@@ -185,6 +185,13 @@
   sheds sold with them (b03 with b11, b10 with b06) and the lock-up garage b09 (private). The door pieces b07, b08 and b12
   belong to the shed b10 and have no row. `node tools/town/locks.mjs laruns --check` reads it with no ERROR line (8 locks);
   the lock layer and the homes come from card #6224.
+- 🟡 (2026-12-03, #6196) Chotain has its own table, `docs/everon/places/chotain/purpose.json` (34 enterable buildings, the
+  Saint-Philippe shape and tiers): the pub b01 as `exists` (the bar and its barkeeper are on main; the board and taxi
+  stand on its frontage), the hall b12, shop b18, garage b29 and house b05 (resident home) as `planned` rows with their
+  cards, 8 homes for sale with a tier and a `houseId` (`chotain.home.sp-bNN`), 12 outbuildings sold with them, 3 side
+  buildings of the resident home and 1 shed of the garage, and 4 locked outbuildings; the church b02 stays locked
+  ("Fermé"). `node tools/town/locks.mjs chotain --check` reads the table with no error and stays red only until the lock
+  layer exists (card #6209); `town homes chotain --dry` plans all 8 homes (the door probe comes with card #6207).
 - 🟡 (2026-12-02, #6154) `tools\cli town homes montignac` ran from `ws/town-draft-montignac-homes`: all 25 homes for sale have a
   house marker, a night-lit For sale sign on the entrance wall, a price row in `LF_Property_Homes_Montignac.conf` and an
   entry in `docs/everon/places/montignac/homes.json`; the 27 outbuildings are named as sold with their home. Strict audit clean on
