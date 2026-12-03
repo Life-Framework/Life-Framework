@@ -81,7 +81,8 @@ class LF_ReachHarness
 		}
 
 		array<UserActionContext> contexts = {};
-		Collect(target, contexts, 0);
+		// A town board hosts its card rows on its cork, a separate entity beside the root (#6227).
+		Collect(LF_TownBoardCardAction.HostOf(target), contexts, 0);
 		string list;
 		int shown;
 		foreach (UserActionContext context : contexts)
