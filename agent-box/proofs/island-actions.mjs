@@ -21,6 +21,7 @@ import { ROOT, entitySpans, isHandheld, resolveChain } from "../../tools/actions
 // Area name -> a test on the layer's place name (`Place_<place>.layer`). The first area that matches wins; the rest is `outlying`.
 // Keep docs/playtest/interactions/README.md "Areas" in step.
 export const AREAS = [
+  ["houses", /^homes-/],
   ["hostel", /^saint-philippe_(hostel|residents)$/],
   ["square", /^saint-philippe_(arrival|board|anniversary|square-.*|street-life|safe-zone|church|chapel.*|chess|pond|czech-signs|road-signs|hours-plates|fence)$/],
   ["shops", /^saint-philippe_(bakery|butcher|cafe|clothing|furniture|general-store|hardware|market|newsagent|pharmacy|supermarket|seed-feed|farm-supply|merchant-timber|gun-counter|fuel|bar|barber)$/],
@@ -105,8 +106,9 @@ export function discover(root = ROOT) {
   const dir = join(root, "addons", "LF_Everon1989", "Worlds", "MainWorld", "MainWorld_Layers");
   if (!existsSync(dir)) return [];
   const rows = [];
-  for (const file of readdirSync(dir).filter((n) => /^Place_.*\.layer$/.test(n)).sort()) {
-    const place = file.replace(/^Place_/, "").replace(/\.layer$/, "");
+  for (const file of readdirSync(dir).filter((n) => /^(Place|Homes)_.*\.layer$/.test(n)).sort()) {
+    // A Homes_<town>.layer (house sale signs, lock markers) is the `houses` area; its place name is `homes-<town>` (#6282).
+    const place = file.replace(/^Place_/, "").replace(/^Homes_/, "homes-").replace(/\.layer$/, "");
     const text = readFileSync(join(dir, file), "utf8");
     for (const span of entitySpans(text, true)) {
       const m = span.text.split(/\r?\n/, 1)[0].match(/^[ \t]*\w+\s+([A-Za-z0-9_]+)\s*(?::|\{)/);

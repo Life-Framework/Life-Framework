@@ -40,6 +40,7 @@ The table is `AREAS` in the proof.
 
 | Area | Places |
 |---|---|
+| `houses` | every `Homes_<town>.layer` (place name `homes-<town>`): house sale signs and resident plates (#6282, `houses.md`) |
 | `hostel` | `saint-philippe_hostel`, `saint-philippe_residents` |
 | `square` | `saint-philippe_` arrival, board, anniversary, square-*, street-life, safe-zone, church, chapel*, chess, pond, czech-signs, road-signs, hours-plates, fence |
 | `shops` | `saint-philippe_` bakery, butcher, cafe, clothing, furniture, general-store, hardware, market, newsagent, pharmacy, supermarket, seed-feed, farm-supply, merchant-timber, gun-counter, fuel, bar, barber |
