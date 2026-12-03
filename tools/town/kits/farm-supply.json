@@ -188,6 +188,102 @@
       "yaw": 180,
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "farm-supply-lamp-counter",
+      "name": "FarmSupply_Lamp_Counter",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on farm-supply-counter",
+      "offset": [
+        -8.45,
+        1.024,
+        -8
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-supply-glow-counter",
+      "name": "FarmSupply_Glow_Counter",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on farm-supply-lamp-counter",
+      "offset": [
+        -8.45,
+        1.304,
+        -8
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-supply-stool",
+      "name": "FarmSupply_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -11.7,
+        0,
+        -8.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.022
+    },
+    {
+      "id": "farm-supply-lamp-stool",
+      "name": "FarmSupply_Lamp_Stool",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on farm-supply-stool",
+      "offset": [
+        -11.7,
+        0.45,
+        -8.3
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-supply-glow-stool",
+      "name": "FarmSupply_Glow_Stool",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on farm-supply-lamp-stool",
+      "offset": [
+        -11.7,
+        0.73,
+        -8.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-supply-wheelbarrow",
+      "prefab": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -11.9,
+        0,
+        -6.4
+      ],
+      "yaw": 160,
+      "wall": "free",
+      "floor": "f0"
     }
   ],
   "stamp": {
