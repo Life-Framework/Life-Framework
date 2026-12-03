@@ -6,3 +6,19 @@ GenericEntity Fit_prison_visit_visit_lamp_glow : "{86D9B6CC9F81ADAF}Prefabs/Prop
  coords 7451.25 10.4 6737.236
  angleY 38
 }
+GenericEntity Fit_prison_visit_visit_door_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "prison_visit"
+   m_vRimColor 0.1 0.1 0.12
+   m_vPaintColor 0.93 0.9 0.78
+   m_vTextColor 0.1 0.1 0.12
+  }
+ }
+ coords 7449.345 7.9 6740.807
+ angleY 38
+}
+GenericEntity Fit_prison_visit_visit_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7448.709 10.6 6742.267
+ angleY 38
+}
