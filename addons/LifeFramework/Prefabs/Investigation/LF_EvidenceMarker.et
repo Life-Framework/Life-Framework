@@ -2,7 +2,7 @@ GenericEntity : "{1DA051139753C894}Prefabs/Investigation/LF_EvidencePiece_Base.e
  ID "BD27EC65A25A5A42"
  components {
   MeshObject "{85C81781C5D78CFD}" {
-   Object "{778ADFDA2E9EDF06}Assets/Props/Roleplay/EvidenceMarker/EvidenceMarker.xob"
+   Object "{B74A5B67DB485630}Assets/Items/Roleplay/EvidenceMarker/EvidenceMarker.xob"
   }
  }
 }

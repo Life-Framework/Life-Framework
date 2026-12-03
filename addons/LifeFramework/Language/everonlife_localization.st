@@ -5262,7 +5262,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{3AC68A94A8103570}" {
      Id "LF-Credits_63"
-     Target_en_us "Meshy image-to-3D from a Meshy text-to-image concept, generated with Meshy"
+     Target_en_us "Modeled in Blender (a yellow tent card, number 12 on both slopes), procedural textures"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{D08F14333F89DB8C}" {

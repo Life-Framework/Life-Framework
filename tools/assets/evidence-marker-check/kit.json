@@ -1,0 +1,18 @@
+{
+  "slug": "evidence-marker-check",
+  "about": "The numbered evidence marker (Investigation/LF_EvidenceMarker.et): a bright yellow card folded into a tent, 6.4 cm wide, 5.6 cm deep and 9 cm tall, the number 12 and a ruler strip on both slopes, open ends. It replaces the Meshy model (cream card, number on one face only, 4,933 triangles of mush). US English, no brand, no place name. Built by build.py in headless Blender (kitlib) with procedural textures; own work, no credit needed. Meshy is reserved for fish and masks.",
+  "asset_dir": "Assets/Items/Roleplay/EvidenceMarker",
+  "prefab_dir": "Prefabs/Investigation",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, y up, standing on the ground, origin at the centre of the base: the tent faces toward +z and -z, the open ends toward +x and -x.",
+    "tent_half_width": 0.032,
+    "tent_half_depth": 0.028,
+    "tent_height": 0.09,
+    "tent_thick": 0.0018
+  },
+  "texture_px": {"card": [512, 512]},
+  "colliders": {
+    "EvidenceMarker": {"layerPreset": "ItemFireView", "gamemat": "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"}
+  }
+}

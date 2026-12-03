@@ -1,0 +1,84 @@
+GenericEntity Home_entre_deux_sp_b08 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "entre-deux.home.sp-b08"
+  }
+ }
+ coords 5787.1 213.2 7019.3
+}
+GenericEntity HomeSign_entre_deux_sp_b08 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "entre-deux.home.sp-b08"
+  }
+ }
+ coords 5794.903 213.23 7011.516
+ angleY 103
+}
+GenericEntity Home_entre_deux_sp_b11 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "entre-deux.home.sp-b11"
+  }
+ }
+ coords 5738.62 216.7 7047.61
+}
+GenericEntity HomeSign_entre_deux_sp_b11 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "entre-deux.home.sp-b11"
+  }
+ }
+ coords 5733.813 217.733 7052.334
+ angleY -31
+}
+GenericEntity Home_entre_deux_sp_b12 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "entre-deux.home.sp-b12"
+  }
+ }
+ coords 5742.5 211.1 7004.6
+}
+GenericEntity HomeSign_entre_deux_sp_b12 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "entre-deux.home.sp-b12"
+  }
+ }
+ coords 5751.921 211.13 7005.564
+ angleY 69
+}
+GenericEntity Home_entre_deux_sp_b24 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "entre-deux.home.sp-b24"
+  }
+ }
+ coords 5772.28 217.7 7094.54
+}
+GenericEntity HomeSign_entre_deux_sp_b24 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "entre-deux.home.sp-b24"
+  }
+ }
+ coords 5782.483 217.73 7087.262
+ angleY 102
+}

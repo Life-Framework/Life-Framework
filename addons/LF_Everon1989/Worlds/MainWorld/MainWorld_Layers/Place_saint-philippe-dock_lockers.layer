@@ -1,0 +1,65 @@
+GenericEntity Fit_saint_philippe_dock_lockers_Place {
+ components {
+  LF_PlaceComponent "{D89947C8B0AF448B}" {
+   m_sKind "LockerBank"
+   m_sId "saint-philippe-dock.lockers"
+  }
+  LF_FittedBuildingComponent "{92F1C2002FFBC3D6}" {
+  }
+ }
+ coords 4419.6 2.2 11053.1
+}
+GenericEntity Fit_saint_philippe_dock_lockers_lf_locker_bank : "{271A5DA917F4DF47}Prefabs/Props/Lockers/LF_LockerBank.et" {
+ components {
+  LF_LockerBankComponent "{8C396AE2B9915D0A}" {
+   m_sSiteId "saint_philippe_dock"
+  }
+ }
+ coords 4417.786 1.755 11046.757
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_lockers_lost_found : "{6C0E8D3B1A5F9247}Prefabs/Props/Lockers/LF_LostAndFoundBox.et" {
+ components {
+  LF_LostAndFoundBoxComponent "{5E2B9A07C41D8F36}" {
+   m_sSiteId "saint_philippe_dock"
+  }
+ }
+ coords 4419.071 1.693 11045.784
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_lockers_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "dock-lockers"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.12 0.27 0.36
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4418.916 4.75 11046.515
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_lockers_front_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 4417.736 4 11046.671
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_lockers_lost_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 4419.121 3.8 11045.871
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_lockers_trap : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 4418.408 1.681 11044.435
+ angleY -130
+}
+GenericEntity Fit_saint_philippe_dock_lockers_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4418.874 1.673 11043.242
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_lockers_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+ coords 4418.178 1.714 11045.838
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_lockers_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4418.178 3.2 11045.838
+ angleY -150
+}
