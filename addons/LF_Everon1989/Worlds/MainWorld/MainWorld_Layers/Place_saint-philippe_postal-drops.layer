@@ -3,7 +3,7 @@ GenericEntity Fit_saint_philippe_postal_drops_drop_b21 : "{BEEEAB7F4544E89C}Pref
  angleY 100
 }
 GenericEntity Fit_saint_philippe_postal_drops_glow_b21 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4428.648 12.6 10750.753
+ coords 4428.304 12.6 10750.814
  angleY 100
 }
 GenericEntity Fit_meaux_postal_drops_drop_b01 : "{BEEEAB7F4544E89C}Prefabs/Props/Roleplay/LF_PostalPoint_Everon.et" {
@@ -12,6 +12,6 @@ GenericEntity Fit_meaux_postal_drops_drop_b01 : "{BEEEAB7F4544E89C}Prefabs/Props
  scale 1
 }
 GenericEntity Fit_meaux_postal_drops_glow_b01 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4515.353 16.03 9466.415
+ coords 4515.003 16.03 9466.409
  angleY 89
 }
