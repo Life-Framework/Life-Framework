@@ -16,7 +16,7 @@ GenericEntity Fit_montignac_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Tu
  coords 4741.5 163.286 7267.6
 }
 GenericEntity Fit_montignac_turf_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
- coords 4744.5 0 7265.1
+ coords 4743.7 0 7270.6
 }
 GenericEntity Fit_montignac_turf_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
  coords 4746 163.583 7269.1
@@ -28,4 +28,5 @@ GenericEntity Fit_montignac_turf_turf_bin : "{5E99DD1E8377D27F}Prefabs/Props/Gar
 }
 GenericEntity Fit_montignac_turf_turf_board : "{8DBE697AA61EA7E3}Prefabs/Structures/Civilian/MessageBoard/MessageBoardSmall_01/MessageBoardSmall_01.et" {
  coords 4741.5 163.644 7273.1
+ angleY 180
 }
