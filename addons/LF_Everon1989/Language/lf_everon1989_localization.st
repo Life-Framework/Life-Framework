@@ -7139,6 +7139,16 @@ StringTable {
      Target_en_us "Odilon Marchand"
      Comment "Saint-Philippe resident cafe_owner: display name (#2906)."
     }
+    CustomStringTableItem "{6208B00000000001}" {
+     Id "LF-Resident_chotain_besson_Name"
+     Target_en_us "Gaston Besson"
+     Comment "Chotain resident chotain_besson: display name (#6208)."
+    }
+    CustomStringTableItem "{6208B00000000002}" {
+     Id "LF-Resident_chotain_besson_wife_Name"
+     Target_en_us "Berthe Besson"
+     Comment "Chotain resident chotain_besson_wife: display name (#6208)."
+    }
     CustomStringTableItem "{1304E767117CD1D9}" {
      Id "LF-Resident_dock_chandler_Name"
      Target_en_us "Joseph Vidal"
@@ -8768,6 +8778,11 @@ StringTable {
      Id "LF-Sign_Home_CafeOwner_Title"
      Target_en_us "Mr. O. Marchand"
      Comment "Brass name plate beside the door of cafe_owner's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme O. Marchand."
+    }
+    CustomStringTableItem "{AD9E5C5C8492DE9A}" {
+     Id "LF-Sign_Home_ChotainBesson_Title"
+     Target_en_us "The Bessons"
+     Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
     }
     CustomStringTableItem "{B8809F13954005C6}" {
      Id "LF-Sign_Home_LevieFaure_Title"
