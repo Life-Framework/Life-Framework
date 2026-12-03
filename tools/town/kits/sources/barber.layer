@@ -114,3 +114,12 @@ GenericEntity Barber_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sig
  coords 351.81 3.3 79.613
  angleY -90
 }
+GenericEntity Barber_plant : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+ coords 361.1 0.26 78.2
+}
+GenericEntity Barber_waiting_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 360.4 0.26 79.2
+}
+GenericEntity Barber_coat_rack : "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et" {
+ coords 360.4 0.26 80.2
+}
