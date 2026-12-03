@@ -8,11 +8,11 @@
   "kinds": [
     "ReserveVault"
   ],
-  "rows": 12,
+  "rows": 15,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_reserve_depot_vault_Place"
   },
-  "date": "2026-12-01"
+  "date": "2026-12-03"
 }
