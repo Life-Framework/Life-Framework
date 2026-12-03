@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "place": "montignac",
+ "homes": [
+  {
+   "id": "sp:b146",
+   "resident": "montignac_fabre",
+   "placeId": "montignac.home.montignac_fabre"
+  },
+  {
+   "id": "sp:b151",
+   "resident": "montignac_vidal",
+   "placeId": "montignac.home.montignac_vidal"
+  },
+  {
+   "id": "sp:b155",
+   "resident": "montignac_costa",
+   "placeId": "montignac.home.montignac_costa"
+  },
+  {
+   "id": "sp:b159",
+   "resident": "montignac_perrin",
+   "placeId": "montignac.home.montignac_perrin"
+  }
+ ]
+}

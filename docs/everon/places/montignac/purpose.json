@@ -1379,11 +1379,11 @@
    "x": 4723.4,
    "z": 6896.2,
    "doors": 7,
-   "purpose": "e",
-   "use": "village house (occupied): Propriété privée",
+   "purpose": "c",
+   "use": "resident home (Mr. J. Fabre); locked to players, a brass name plate on the entrance wall",
    "status": "planned",
-   "card": "MOL",
-   "issue": 6156
+   "card": "MOR",
+   "issue": 6155
   },
   {
    "id": "sp:b150",
@@ -1410,11 +1410,11 @@
    "x": 4682.8,
    "z": 7285.1,
    "doors": 4,
-   "purpose": "e",
-   "use": "cottage (occupied): Propriété privée",
+   "purpose": "c",
+   "use": "resident home (Mr. A. Vidal); locked to players, a brass name plate on the entrance wall",
    "status": "planned",
-   "card": "MOL",
-   "issue": 6156
+   "card": "MOR",
+   "issue": 6155
   },
   {
    "id": "sp:b152",
@@ -1471,11 +1471,11 @@
    "x": 4662.3,
    "z": 6897.3,
    "doors": 9,
-   "purpose": "e",
-   "use": "family house (occupied): Propriété privée",
+   "purpose": "c",
+   "use": "resident home (Mr. H. Costa); locked to players, a brass name plate on the entrance wall",
    "status": "planned",
-   "card": "MOL",
-   "issue": 6156
+   "card": "MOR",
+   "issue": 6155
   },
   {
    "id": "sp:b156",
@@ -1516,11 +1516,11 @@
    "x": 4688.1,
    "z": 7330.8,
    "doors": 6,
-   "purpose": "e",
-   "use": "village house (occupied): Propriété privée",
+   "purpose": "c",
+   "use": "resident home (Mr. L. Perrin); locked to players, a brass name plate on the entrance wall",
    "status": "planned",
-   "card": "MOL",
-   "issue": 6156
+   "card": "MOR",
+   "issue": 6155
   },
   {
    "id": "sp:b160",
