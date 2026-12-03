@@ -217,8 +217,8 @@
         { "place": "saint-philippe-districts", "building": "b34" },
         { "place": "saint-philippe-dock", "building": "b05", "turn": 0, "sideways": 0 },
         { "place": "saint-philippe-dock", "building": "b14" },
-        { "place": "saint-philippe-dock", "building": "b24" },
-        { "place": "saint-philippe-dock", "building": "b35" }
+        { "place": "saint-philippe-dock", "building": "b24", "glow": true },
+        { "place": "saint-philippe-dock", "building": "b35", "glow": true }
       ],
       "why": [
         "the run pays only 300 m or more from where it starts (runMinDistance, never lowered), and no building of this survey is that far from the depot kiosk b21 (the survey radius is 170 m)",
