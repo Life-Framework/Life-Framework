@@ -18,7 +18,7 @@ MetaFileClass {
     GeometryParam UBX_Handcuffs {
      LayerPreset "ItemFireView"
      SurfaceProperties {
-      "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"
+      "{3B2D2687F56BB4EF}Common/Materials/Game/WeaponParts/weapon_metal.gamemat"
      }
      Mass 0
      Margin 0
