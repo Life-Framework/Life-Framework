@@ -6,7 +6,10 @@
     "file": "tools/town/kits/sources/leaf-clearing.layer",
     "group": "*",
     "origin": "0,0,0",
-    "frame": "origin-entity"
+    "frame": "origin-entity",
+    "also": [
+      "tools/town/kits/sources/leaf-clearing-1-props.txt"
+    ]
   },
   "scope": "room",
   "anchoring": {
@@ -80,6 +83,162 @@
         3.2
       ],
       "yaw": 90
+    },
+    {
+      "id": "leaf-barrel-lamp",
+      "name": "Leaf_BarrelLamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        5.2,
+        0,
+        -2.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "mount": "terrain",
+      "lift": 0.95
+    },
+    {
+      "id": "leaf-barrel-glow",
+      "name": "Leaf_BarrelGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        5.2,
+        0,
+        -2.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "mount": "terrain",
+      "lift": 1.23
+    },
+    {
+      "id": "leaf-wheelbarrow",
+      "name": "Leaf_Wheelbarrow",
+      "prefab": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        2.4,
+        0,
+        -4.6
+      ],
+      "yaw": 35
+    },
+    {
+      "id": "leaf-rack-stool",
+      "name": "Leaf_RackStool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        -3.4,
+        0,
+        4.6
+      ],
+      "yaw": 200
+    },
+    {
+      "id": "leaf-rack-lamp",
+      "name": "Leaf_RackLamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -3.4,
+        0,
+        4.6
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "mount": "terrain",
+      "lift": 0.46
+    },
+    {
+      "id": "leaf-rack-glow",
+      "name": "Leaf_RackGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -3.4,
+        0,
+        4.6
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "mount": "terrain",
+      "lift": 0.74
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "yaw": 120,
+      "id": "leaf-watch-stool",
+      "name": "Leaf_WatchStool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "offset": [
+        13.6,
+        0,
+        0.9
+      ]
+    },
+    {
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "yaw": 0,
+      "id": "leaf-watch-lamp",
+      "name": "Leaf_WatchLamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "offset": [
+        13.6,
+        0,
+        0.9
+      ],
+      "lift": 0.46,
+      "class": "GameEntity"
+    },
+    {
+      "role": "light",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "yaw": 0,
+      "id": "leaf-watch-glow",
+      "name": "Leaf_WatchGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "offset": [
+        13.6,
+        0,
+        0.9
+      ],
+      "lift": 0.74,
+      "class": "GenericEntity"
     },
     {
       "id": "leaf-watcher-farmer",
