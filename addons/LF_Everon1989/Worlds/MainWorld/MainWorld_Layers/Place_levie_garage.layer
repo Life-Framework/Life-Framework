@@ -1,0 +1,205 @@
+GenericEntity Fit_levie_garage_Place {
+ components {
+  LF_PlaceComponent "{7C66EDF7EFEC369A}" {
+   m_sKind "Garage"
+   m_sId "levie.garage"
+  }
+  LF_FittedBuildingComponent "{AB7358560602BBAD}" {
+  }
+ }
+ coords 7358.5 136.4 4705.6
+}
+GenericEntity Fit_levie_garage_shop_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 7359.405 136.357 4705.316
+ angleY -1
+}
+GenericEntity Fit_levie_garage_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{9AA33D561FE4F951}" {
+   m_sShopName "#LF-Shop_Name_Mechanic"
+   m_sShopDescription "#LF-Shop_Desc_Mechanic"
+   m_sStockId "mechanic"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{4CA4725D850B4E7B}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{1656ECB098CE371A}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_ShopAction "{3595229CFA97493A}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{77F6A5C7AF587609}" {
+      Name "#LF-Shop_Open_Mechanic"
+      Description "#LF-Shop_OpenDesc_Mechanic"
+     }
+    }
+   }
+  }
+ }
+ coords 7359.409 137.396 4705.116
+ angleY 179
+}
+LF_NpcBaseEntity Fit_levie_garage_mechanic : "{2C553E1AEE62231E}Prefabs/Characters/Npcs/Outfits/LF_Npc_Mechanic_1.et" {
+ coords 7359.424 136.357 4704.216
+ angleY -1
+}
+GenericEntity Fit_levie_garage_tool_rack_1 : "{20C6CD91EBCF3AD5}Prefabs/Structures/BuildingParts/Industrial/ToolRack_01.et" {
+ coords 7359.438 138.55 4703.399
+ angleY -1
+}
+GenericEntity Fit_levie_garage_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "garage_levie"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.35 0.12 0.1
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 7362.439 139.1 4705.669
+ angleY 89
+}
+GenericEntity Fit_levie_garage_garage_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7356.095 139.3 4705.858
+ angleY -1
+}
+GenericEntity Fit_levie_garage_garage_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7358.495 139.3 4705.9
+ angleY -1
+}
+GenericEntity Fit_levie_garage_garage_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7360.894 139.3 4705.942
+ angleY -1
+}
+GenericEntity Fit_levie_garage_parts_shelf : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 7359.438 136.39 4703.416
+ angleY -1
+}
+GenericEntity Fit_levie_garage_parts_oil_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7359.135 137.47 4703.611
+ angleY -1
+}
+GenericEntity Fit_levie_garage_parts_oil_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7358.735 137.47 4703.604
+ angleY 24
+}
+GenericEntity Fit_levie_garage_parts_oil_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7358.335 137.47 4703.597
+ angleY -1
+}
+GenericEntity Fit_levie_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 7359.085 136.98 4703.61
+ angleY 89
+}
+GenericEntity Fit_levie_garage_parts_jerry_2 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 7358.585 136.98 4703.601
+ angleY 89
+}
+GenericEntity Fit_levie_garage_parts_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 7358.685 137.96 4703.603
+ angleY -1
+}
+GenericEntity Fit_levie_garage_parts_oil_4 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7359.185 137.96 4703.612
+ angleY -1
+}
+GenericEntity Fit_levie_garage_parts_oil_5 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7358.235 137.96 4703.595
+ angleY 39
+}
+GenericEntity Fit_levie_garage_tyre_1 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 7356.379 136.39 4706.763
+ angleY -1
+}
+GenericEntity Fit_levie_garage_tyre_2 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 7356.379 136.62 4706.763
+ angleY 34
+}
+GenericEntity Fit_levie_garage_tyre_3 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 7356.379 136.84 4706.763
+ angleY 79
+}
+GenericEntity Fit_levie_garage_air_tank : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 7356.309 136.39 4705.062
+ angleY -1
+}
+GenericEntity Fit_levie_garage_counter_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 7358.853 137.4 4705.456
+ angleY -1
+}
+GenericEntity Fit_levie_garage_livery_bay : "{837750C2B0CBF9D9}Prefabs/Props/LF_LiveryBay.et" {
+ components {
+  LF_PlaceComponent "{B52C0E829AC28E9F}" {
+   m_sId "levie.livery-bay"
+  }
+  LF_VehicleSpawnPointComponent "{46E8DD1835EFCC42}" {
+   m_sShopId "levie.livery-bay"
+   m_vOffset 0 0 4
+  }
+ }
+ coords 7364.799 136.219 4705.71
+ angleY 89
+}
+GenericEntity Fit_levie_garage_bay_rack : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
+ coords 7363.952 136.222 4702.695
+ angleY 89
+}
+GenericEntity Fit_levie_garage_bay_welder : "{50A752B7D5E679A2}Prefabs/Props/Industrial/Repair/GasWelder_01.et" {
+ coords 7363.866 136.22 4707.594
+ angleY -161
+}
+GenericEntity Fit_levie_garage_bay_tank_1 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 7364.024 136.219 4704.296
+ angleY -1
+}
+GenericEntity Fit_levie_garage_bay_tank_2 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 7364.374 136.219 4704.302
+ angleY -1
+}
+GenericEntity Fit_levie_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 7365.837 136.236 4703.528
+ angleY -1
+}
+GenericEntity Fit_levie_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 7363.841 136.22 4703.293
+ angleY -1
+}
+GenericEntity Fit_levie_garage_bay_paint_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7364.808 137.369 4705.21
+ angleY -1
+}
+GenericEntity Fit_levie_garage_bay_paint_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7364.802 137.369 4705.56
+ angleY 49
+}
+GenericEntity Fit_levie_garage_bay_paint_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7364.793 137.369 4706.06
+ angleY -1
+}
+GenericEntity Fit_levie_garage_bay_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 7364.786 137.369 4706.46
+ angleY 9
+}
+GenericEntity Fit_levie_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "respray"
+   m_vRimColor 1 1 1
+   m_vPaintColor 0.55 0.12 0.1
+   m_vTextColor 1 1 1
+  }
+ }
+ coords 7364.764 136.211 4707.71
+ angleY 89
+}
+GenericEntity Fit_levie_garage_bay_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7366.05 0 4708.532
+ angleY -1
+}
