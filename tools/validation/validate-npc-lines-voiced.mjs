@@ -1,6 +1,6 @@
 // tools/validation/validate-npc-lines-voiced.mjs - every source of NPC speech reaches a recorded, current line.
 // inputs: tools/assets/dialogue/**, addons/**/Scripts/**/*.c, addons/**/Configs/**/*Quest*.conf, addons/**/Configs/**/*Rumor*.conf,
-// addons/**/Prefabs/**/*.et, the string tables, tools/lib/npc-lines-voiced.mjs
+// addons/**/Prefabs/**/*.et, addons/**/Language/*.st, tools/lib/npc-lines-voiced.mjs
 //
 // "Every NPC dialogue line is voiced" (maintainer, 0.3.0 rule). validate-dialogue-voices judges the lines a dialogue lists.
 // This judges what feeds them: a dialogue hook's spoken keys, a quest giver's description / hand-in / idle strings, a rumor
