@@ -1,7 +1,6 @@
 {
   "note": "Layouts outside the UI kit on the day the check landed (validate-ui-kit.mjs). 'layouts' never grows; a new non-screen layout goes in 'exceptions' with a reason.",
   "layouts": [
-    "addons/LifeFramework/UI/Layouts/DeathScreen.layout",
     "addons/LifeFramework/UI/Layouts/Debug/LF_ItemPreviewCell.layout",
     "addons/LifeFramework/UI/Layouts/Debug/LF_ItemPreviewSheet.layout",
     "addons/LifeFramework/UI/Layouts/DebugMenu.layout",
