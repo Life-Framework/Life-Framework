@@ -2,14 +2,6 @@ GenericEntity Fit_meaux_parked_cars_car_b03 : "{C48202E5BB6761C0}Prefabs/Systems
  coords 4496.59 13.85 9479.9
  angleY 0
 }
-GenericEntity Fit_meaux_parked_cars_car_b06 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
- coords 4485.454 13.65 9467.411
- angleY -2
-}
-GenericEntity Fit_meaux_parked_cars_car_b11 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
- coords 4570.204 15.55 9481.227
- angleY 89
-}
 GenericEntity Fit_meaux_parked_cars_car_b21 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
  coords 4562.28 16.85 9518.288
  angleY 3
@@ -21,4 +13,12 @@ GenericEntity Fit_meaux_parked_cars_car_b22 : "{C48202E5BB6761C0}Prefabs/Systems
 GenericEntity Fit_meaux_parked_cars_car_b30 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
  coords 4484.8 15.95 9546.43
  angleY 0
+}
+GenericEntity Fit_meaux_parked_cars_car_b09 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4485.475 14.45 9500.312
+ angleY 0
+}
+GenericEntity Fit_meaux_parked_cars_car_b45 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4558.461 10.75 9389.852
+ angleY 26
 }
