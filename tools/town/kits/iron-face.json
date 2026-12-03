@@ -877,6 +877,373 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain"
+    },
+    {
+      "id": "mine-barrow",
+      "name": "Mine_Barrow",
+      "prefab": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        10.6,
+        0,
+        1.4
+      ],
+      "yaw": 70
+    },
+    {
+      "id": "mine-bucket",
+      "name": "Mine_Bucket",
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        9.3,
+        0,
+        0.9
+      ],
+      "yaw": 0,
+      "lift": 0.021
+    },
+    {
+      "id": "mine-cart-2",
+      "name": "Mine_Cart2",
+      "prefab": "{852265665B92CD53}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_wheelbase_cargo_rusty.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        10.8,
+        0,
+        -2.8
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "mine-logs",
+      "name": "Mine_Logs",
+      "prefab": "{4D1517866E9C2362}Prefabs/Props/Forest/WoodPile/WoodPile_02_A.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -5.4,
+        0,
+        -2.4
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "mine-barrel-1",
+      "name": "Mine_Barrel1",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -5.4,
+        0,
+        -5.4
+      ],
+      "yaw": 0,
+      "lift": 0.042
+    },
+    {
+      "id": "mine-barrel-2",
+      "name": "Mine_Barrel2",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -5.4,
+        0,
+        -6.4
+      ],
+      "yaw": 0,
+      "lift": 0.045
+    },
+    {
+      "id": "mine-barrel-lamp",
+      "name": "Mine_BarrelLamp",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -5.4,
+        0,
+        -5.4
+      ],
+      "yaw": 0,
+      "lift": 1.132,
+      "class": "GameEntity"
+    },
+    {
+      "id": "mine-glow-barrel",
+      "name": "Mine_Glow_Barrel",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -5.4,
+        0,
+        -5.4
+      ],
+      "yaw": 0,
+      "lift": 1.382,
+      "class": "GenericEntity"
+    },
+    {
+      "id": "mine-bench",
+      "name": "Mine_Bench",
+      "prefab": "{090B9013CF776866}Prefabs/Props/Furniture/TableLong_01/TableLong_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        10.8,
+        0,
+        -4.4
+      ],
+      "yaw": 90,
+      "lift": 0.06
+    },
+    {
+      "id": "mine-bench-toolbox",
+      "name": "Mine_BenchToolbox",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        10.8,
+        0,
+        -4.8
+      ],
+      "yaw": 90,
+      "lift": 0.941
+    },
+    {
+      "id": "mine-bench-lamp",
+      "name": "Mine_BenchLamp",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        10.83,
+        0,
+        -4.1
+      ],
+      "yaw": 0,
+      "lift": 0.98,
+      "class": "GameEntity"
+    },
+    {
+      "id": "mine-glow-bench",
+      "name": "Mine_Glow_Bench",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        10.83,
+        0,
+        -4.1
+      ],
+      "yaw": 0,
+      "lift": 1.23,
+      "class": "GenericEntity"
+    },
+    {
+      "id": "mine-stool-w2",
+      "name": "Mine_Stool_W2",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        0,
+        7.4
+      ],
+      "yaw": 40,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.02
+    },
+    {
+      "id": "mine-lamp-w2",
+      "name": "Mine_Lamp_W2",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        0,
+        7.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.52
+    },
+    {
+      "id": "mine-glow-w2",
+      "name": "Mine_Glow_W2",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        0,
+        7.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
+    },
+    {
+      "id": "mine-stool-e2",
+      "name": "Mine_Stool_E2",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        11.6,
+        0,
+        6.4
+      ],
+      "yaw": -50,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.02
+    },
+    {
+      "id": "mine-lamp-e2",
+      "name": "Mine_Lamp_E2",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        11.6,
+        0,
+        6.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.52
+    },
+    {
+      "id": "mine-glow-e2",
+      "name": "Mine_Glow_E2",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        11.6,
+        0,
+        6.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
+    },
+    {
+      "id": "mine-stool-w3",
+      "name": "Mine_Stool_W3",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6.3,
+        0,
+        6.6
+      ],
+      "yaw": 60,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.02
+    },
+    {
+      "id": "mine-lamp-w3",
+      "name": "Mine_Lamp_W3",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6.3,
+        0,
+        6.6
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.52
+    },
+    {
+      "id": "mine-glow-w3",
+      "name": "Mine_Glow_W3",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -6.3,
+        0,
+        6.6
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
     }
   ]
 }

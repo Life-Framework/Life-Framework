@@ -7799,6 +7799,21 @@ StringTable {
      Target_en_us "The inmate commissary. Spend work tokens at the hatch for coffee and cigarettes."
      Comment "Sign card for the prison commissary plate, What section (#5939)."
     }
+    CustomStringTableItem "{FF6469EEB364B4A8}" {
+     Id "LF-Sign_ContainerYard_How"
+     Target_en_us "Ask Marcel at the yellow hut for the key, pay him in cash, then open container nine with it"
+     Comment "Sign card for the Container Yard plate, How section."
+    }
+    CustomStringTableItem "{F5902728D3F5D15C}" {
+     Id "LF-Sign_ContainerYard_Title"
+     Target_en_us "Container Yard"
+     Comment "Title of the pole plate at the gate of the Saint-Philippe harbor container yard (Everon 1989 pack, #6106). Printed on the sign and shown in the prompt as Read: Container Yard."
+    }
+    CustomStringTableItem "{1BF259C8BAB1120D}" {
+     Id "LF-Sign_ContainerYard_What"
+     Target_en_us "The harbor container yard. Marcel, the tally clerk, keeps the key to container nine."
+     Comment "Sign card for the Container Yard plate, What section."
+    }
     CustomStringTableItem "{155AD337C15BEB65}" {
      Id "LF-Sign_ConvoyDrop_How"
      Target_en_us "Park here, carry the crate to the empty crate cage, and Deliver contraband."
@@ -8963,6 +8978,21 @@ StringTable {
      Id "LF-Sign_Mining_What"
      Target_en_us "Iron ore in the rocks here. The furnace stands next to them."
      Comment "Mining sign card, What section."
+    }
+    CustomStringTableItem "{1C6E83A09D47B25F}" {
+     Id "LF-Sign_MontignacPub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
+     Comment "How line of the Montignac pub sign (#6145)."
+    }
+    CustomStringTableItem "{E70B4D5A28F1936C}" {
+     Id "LF-Sign_MontignacPub_Title"
+     Target_en_us "Montignac Pub"
+     Comment "Title painted on the Montignac pub fascia on the street wall (#6145). Shown in the prompt as Read: Montignac Pub."
+    }
+    CustomStringTableItem "{93A5F1C8E6204B7D}" {
+     Id "LF-Sign_MontignacPub_What"
+     Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the road."
+     Comment "What line of the Montignac pub sign (#6145)."
     }
     CustomStringTableItem "{2C369D85CBC200FE}" {
      Id "LF-Sign_Orchard_How"

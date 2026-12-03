@@ -4638,6 +4638,8 @@ class LF_AgentHarness
 	//! The index-th (0 based, in the host's action order) shown action of the class.
 	protected static ScriptedUserAction FindNthOnEntity(IEntity entity, string className, IEntity user, int index)
 	{
+		// A town board hosts its card actions on its cork child (#6227).
+		entity = LF_TownBoardCardAction.HostOf(entity);
 		BaseActionsManagerComponent mgr = BaseActionsManagerComponent.Cast(entity.FindComponent(BaseActionsManagerComponent));
 		if (!mgr)
 			return null;
@@ -4663,6 +4665,8 @@ class LF_AgentHarness
 	//------------------------------------------------------------------------------------------------
 	protected static ScriptedUserAction FindShownOnEntity(IEntity entity, string className, IEntity user)
 	{
+		// A town board hosts its card actions on its cork child (#6227).
+		entity = LF_TownBoardCardAction.HostOf(entity);
 		BaseActionsManagerComponent mgr = BaseActionsManagerComponent.Cast(entity.FindComponent(BaseActionsManagerComponent));
 		if (!mgr)
 			return null;
@@ -4682,6 +4686,8 @@ class LF_AgentHarness
 	//------------------------------------------------------------------------------------------------
 	protected static ScriptedUserAction FindOnEntity(IEntity entity, string className)
 	{
+		// A town board hosts its card actions on its cork child (#6227).
+		entity = LF_TownBoardCardAction.HostOf(entity);
 		BaseActionsManagerComponent mgr = BaseActionsManagerComponent.Cast(entity.FindComponent(BaseActionsManagerComponent));
 		if (!mgr)
 			return null;

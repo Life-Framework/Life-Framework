@@ -238,3 +238,74 @@ ParticleEffectEntity Fit_highstone_mine_mine_fire_turn : "{670141A8D29E85F2}Pref
 GenericEntity Fit_highstone_mine_mine_beacon_bend : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 5013 0 8500
 }
+GenericEntity Fit_highstone_mine_mine_barrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords 4966.6 114.825 8467.4
+ angleY 70
+}
+GenericEntity Fit_highstone_mine_mine_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 4965.3 114.837 8466.9
+}
+GenericEntity Fit_highstone_mine_mine_cart_2 : "{852265665B92CD53}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_wheelbase_cargo_rusty.et" {
+ coords 4966.8 114.213 8463.2
+ angleY 90
+}
+GenericEntity Fit_highstone_mine_mine_logs : "{4D1517866E9C2362}Prefabs/Props/Forest/WoodPile/WoodPile_02_A.et" {
+ coords 4950.6 114.509 8463.6
+ angleY 90
+}
+GenericEntity Fit_highstone_mine_mine_barrel_1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4950.6 114.095 8460.6
+}
+GenericEntity Fit_highstone_mine_mine_barrel_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4950.6 113.942 8459.6
+}
+GameEntity Fit_highstone_mine_mine_barrel_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4950.6 115.185 8460.6
+}
+GenericEntity Fit_highstone_mine_mine_glow_barrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4950.6 115.435 8460.6
+}
+GenericEntity Fit_highstone_mine_mine_bench : "{090B9013CF776866}Prefabs/Props/Furniture/TableLong_01/TableLong_01_base.et" {
+ coords 4966.8 114.029 8461.6
+ angleY 90
+}
+GenericEntity Fit_highstone_mine_mine_bench_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 4966.8 114.854 8461.2
+ angleY 90
+}
+GameEntity Fit_highstone_mine_mine_bench_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4966.83 114.99 8461.9
+}
+GenericEntity Fit_highstone_mine_mine_glow_bench : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4966.83 115.24 8461.9
+}
+GenericEntity Fit_highstone_mine_mine_stool_w2 : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4953.6 115.726 8473.4
+ angleY 40
+}
+GameEntity Fit_highstone_mine_mine_lamp_w2 : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4953.6 116.226 8473.4
+}
+GenericEntity Fit_highstone_mine_mine_glow_w2 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4953.6 116.476 8473.4
+}
+GenericEntity Fit_highstone_mine_mine_stool_e2 : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4967.6 115.245 8472.4
+ angleY -50
+}
+GameEntity Fit_highstone_mine_mine_lamp_e2 : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4967.6 115.745 8472.4
+}
+GenericEntity Fit_highstone_mine_mine_glow_e2 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4967.6 115.995 8472.4
+}
+GenericEntity Fit_highstone_mine_mine_stool_w3 : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4949.7 115.539 8472.6
+ angleY 60
+}
+GameEntity Fit_highstone_mine_mine_lamp_w3 : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4949.7 116.039 8472.6
+}
+GenericEntity Fit_highstone_mine_mine_glow_w3 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4949.7 116.289 8472.6
+}

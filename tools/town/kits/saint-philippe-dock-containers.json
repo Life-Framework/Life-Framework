@@ -1,0 +1,684 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-dock-containers",
+  "system": "crime",
+  "source": {
+    "file": "tools/town/kits/container-yard.json",
+    "origin": "building",
+    "frame": "building-local",
+    "also": [
+      "tools/town/kits/sources/saint-philippe-dock-containers-props.txt"
+    ]
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -5,
+        -14
+      ],
+      "max": [
+        5,
+        14
+      ]
+    },
+    "front": "-z",
+    "counters": [],
+    "adapt": "The container yard of Saint-Philippe harbour (crime B9 #4441, polish pass #6106): a fenced yard 9 x 27 m, gate gap on the south side. Container nine (key from Marcel) and a plain container stand in the back row with an aisle between; the aisle and the 5 m in front of them stay clear. Marcel stands by the yellow tally hut, facing the gate, with a kerosene lamp (and its night glow) beside the player's spot, a second lamp lighting the face of container nine, and a pole plate by the gate post. The yard is cleared of the island's bushes so Marcel and the hut can be seen, and dressed as a working yard along both fences: pallets, crates, barrels and a pallet jack. The kit never turns. Every row rests on the probed ground (`--terrain`). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "container-nine",
+      "name": "ContainerYard_Nine",
+      "prefab": "{5D1E7B42A9C60F38}Prefabs/Props/Crime/LF_ContainerNine_Everon1989.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.2,
+        0,
+        8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "container-eight",
+      "name": "ContainerYard_Eight",
+      "prefab": "{1B79BB823DC46F9D}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        2.2,
+        0,
+        8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-w-1",
+      "name": "ContainerYard_FenceW_1",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4.5,
+        0,
+        -9
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-w-2",
+      "name": "ContainerYard_FenceW_2",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4.5,
+        0,
+        -1
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-w-3",
+      "name": "ContainerYard_FenceW_3",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4.5,
+        0,
+        7
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-w-4",
+      "name": "ContainerYard_FenceW_4",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4.5,
+        0,
+        12
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-e-1",
+      "name": "ContainerYard_FenceE_1",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4.5,
+        0,
+        -9
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-e-2",
+      "name": "ContainerYard_FenceE_2",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4.5,
+        0,
+        -1
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-e-3",
+      "name": "ContainerYard_FenceE_3",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4.5,
+        0,
+        7
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-e-4",
+      "name": "ContainerYard_FenceE_4",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4.5,
+        0,
+        12
+      ],
+      "yaw": 90,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-n",
+      "name": "ContainerYard_FenceN",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        0,
+        0,
+        14
+      ],
+      "yaw": 0,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fence-s-1",
+      "name": "ContainerYard_FenceS_1",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.5,
+        0,
+        -13.5
+      ],
+      "yaw": 0,
+      "class": "SCR_DestructibleEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "tally-hut",
+      "name": "ContainerYard_TallyHut",
+      "prefab": "{B9F18808252E22C3}Prefabs/Structures/Industrial/Houses/PortableCabin_E_01/PortableCabin_E_01_yellow.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2,
+        0,
+        -9.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "tally-clerk",
+      "prefab": "{06C758FEC5FEF9F2}Configs/Npcs/LF_Npc_Townsfolk_TallyClerk.et",
+      "role": "npc",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        1.6,
+        0,
+        -9
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sign",
+      "name": "ContainerYard_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -1.2,
+        0,
+        -12.4
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"container-yard\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "pile-e",
+      "name": "ContainerYard_PileE",
+      "prefab": "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.5,
+        0,
+        -5.6
+      ],
+      "yaw": 8,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.03
+    },
+    {
+      "id": "box-e",
+      "name": "ContainerYard_BoxE",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.5,
+        0,
+        -3.2
+      ],
+      "yaw": 95,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.07
+    },
+    {
+      "id": "mars-e",
+      "name": "ContainerYard_MarsE",
+      "prefab": "{0B0479E79F7D60D5}Prefabs/Props/Industrial/Pallets/MarsBox_01_blue.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.5,
+        0,
+        -1.4
+      ],
+      "yaw": 70,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.02
+    },
+    {
+      "id": "barrel-e1",
+      "name": "ContainerYard_BarrelE1",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.6,
+        0,
+        2.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.06
+    },
+    {
+      "id": "barrel-e2",
+      "name": "ContainerYard_BarrelE2",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        2.9,
+        0,
+        3.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.04
+    },
+    {
+      "id": "cardboard-w",
+      "name": "ContainerYard_CardboardW",
+      "prefab": "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -3.5,
+        0,
+        -5.4
+      ],
+      "yaw": 35,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "crate-w",
+      "name": "ContainerYard_CrateW",
+      "prefab": "{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -3.5,
+        0,
+        -3.4
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "jack-w",
+      "name": "ContainerYard_JackW",
+      "prefab": "{4BF528DF7A469909}Prefabs/Props/Construction/PalletJack_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -3.4,
+        0,
+        0.6
+      ],
+      "yaw": 80,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pile-nw",
+      "name": "ContainerYard_PileNW",
+      "prefab": "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -3.4,
+        0,
+        12.4
+      ],
+      "yaw": 5,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-ne",
+      "name": "ContainerYard_BarrelNE",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.5,
+        0,
+        12.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.03
+    },
+    {
+      "id": "lamp-clerk",
+      "name": "ContainerYard_Lamp_Clerk",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        2.9,
+        0,
+        -10.6
+      ],
+      "yaw": 0,
+      "lift": 0,
+      "class": "GameEntity"
+    },
+    {
+      "id": "glow-clerk",
+      "name": "ContainerYard_Glow_Clerk",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        2.9,
+        0,
+        -10.6
+      ],
+      "yaw": 0,
+      "lift": 0.25,
+      "class": "GenericEntity"
+    },
+    {
+      "id": "lamp-nine",
+      "name": "ContainerYard_Lamp_Nine",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -3.6,
+        0,
+        4.4
+      ],
+      "yaw": 0,
+      "lift": 0,
+      "class": "GameEntity"
+    },
+    {
+      "id": "glow-nine",
+      "name": "ContainerYard_Glow_Nine",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -3.6,
+        0,
+        4.4
+      ],
+      "yaw": 0,
+      "lift": 0.25,
+      "class": "GenericEntity"
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{531BB93086610CA1}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_0.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8,
+          17
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{79545A04A5051E53}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_salix_cinerea_0.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8,
+          17
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{932E56F57F6F0C9A}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_salix_cinerea_1w.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8,
+          17
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{960EA50FD57CD7D5}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1sw.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8,
+          17
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8,
+          17
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{AD7EFA7B1214DD21}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0l.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8,
+          17
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8,
+          17
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{3F0D0593590519DA}Prefabs/Props/Garbage/Tires/TirePile_01_medium.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8,
+          17
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8,
+          17
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    }
+  ]
+}
