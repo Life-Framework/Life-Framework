@@ -8879,6 +8879,21 @@ StringTable {
      Target_en_us "You are entering the quarry, the one lawless area on Everon. The server rules about starting a fight do not apply here. Gangs and contraband work this ground."
      Comment "Lawless area sign card, What section."
     }
+    CustomStringTableItem "{D55F024FC5821BE4}" {
+     Id "LF-Sign_LevieGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out on the grass."
+     Comment "How line of the Levie garage sign (island polish #6183)."
+    }
+    CustomStringTableItem "{2A05743428D2155E}" {
+     Id "LF-Sign_LevieGarage_Title"
+     Target_en_us "Levie Garage"
+     Comment "Title painted on the Levie garage fascia above the roll-up doors (island polish #6183). Shown in the prompt as Read: Levie Garage."
+    }
+    CustomStringTableItem "{59D2A5E31ACCC1FD}" {
+     Id "LF-Sign_LevieGarage_What"
+     Target_en_us "The village garage: car parts over the counter, tires and tools along the walls, and a respray bench outside."
+     Comment "What line of the Levie garage sign (island polish #6183)."
+    }
     CustomStringTableItem "{ED742D4B1DB4F746}" {
      Id "LF-Sign_LevieHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
