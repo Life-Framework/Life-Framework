@@ -1,3 +1,32 @@
 SCR_DestructibleBuildingEntity Fit_reserve_depot_substation_slice_rv_15_r0 : "{A54EF7BCF96BA8E6}Prefabs/Props/Crime/Reserve/LF_ReserveSubstationSwitch.et" {
  coords 5801 1.037 9774
 }
+GenericEntity Fit_reserve_depot_substation_substation_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5799.2 0 9775.2
+}
+GenericEntity Fit_reserve_depot_substation_substation_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "reserve_depot"
+   m_vRimColor 0.1 0.3 0.15
+   m_vPaintColor 0.95 0.95 0.92
+   m_vTextColor 0.1 0.3 0.15
+  }
+ }
+ coords 5799.7 4.563 9773.1
+}
+GenericEntity Fit_reserve_depot_substation_substation_pallet : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 5798.6 4.563 9772.2
+ angleY 15
+}
+GenericEntity Fit_reserve_depot_substation_substation_pallet_box : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 5797.3 4.563 9772.6
+ angleY -10
+}
+GenericEntity Fit_reserve_depot_substation_substation_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 5797.5 4.563 9774.3
+}
+GenericEntity Fit_reserve_depot_substation_substation_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 5799.8 4.563 9775
+ angleY 40
+}

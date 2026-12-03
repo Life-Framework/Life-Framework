@@ -1,0 +1,15 @@
+GenericEntity SubstationDressing_Lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 0 0 0
+}
+GenericEntity SubstationDressing_Pallet : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 0 0 0
+}
+GenericEntity SubstationDressing_PalletBox : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 0 0 0
+}
+GenericEntity SubstationDressing_Barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 0 0 0
+}
+GenericEntity SubstationDressing_ToolBox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 0 0 0
+}
