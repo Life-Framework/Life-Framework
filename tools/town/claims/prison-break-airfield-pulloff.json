@@ -4,7 +4,7 @@
   "slot": "airfield-pulloff",
   "plot": "airfield-pulloff-p3",
   "hostless": true,
-  "kit": "prison-break-airfield-pulloff",
+  "kit": "extract-point",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison-break_airfield-pulloff.layer",
   "kinds": [],
   "rows": 8,

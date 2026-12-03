@@ -2,9 +2,19 @@
   "_note": "Placements that are meant to look this way. tools\\cli audit placement skips a problem whose kind matches and whose name or prefab matches the regex (docs/placement-audit.md). Give the reason a reviewer can check in a shot.",
   "allow": [
     {
+      "match": "^Fit_prison_break_powerplant_pulloff_extract_(marker|lamp_stool|jerrycan) ",
+      "kind": "contact",
+      "why": "The powerplant pull-off (#6673) stands on a sloping shore track: the crate marker, the lantern stool and the jerrycan rest on the ground the server probed under their centres (town fit --terrain), and the grass-covered terrain varies 4 to 19 cm under their 3x3 footprints, so the uphill edge reads 2 to 12 cm into the turf. They stand on the ground; the contact sheet's close-ups show the crate and the stool in the grass."
+    },
+    {
       "match": "^Fit_prison_visit_visit_phone ",
       "kind": "floating",
       "why": "The visitor wall phone of the Correctional Center (#5675) hangs on the inside of b14's +x end wall 1.4 m up; the audit reads the floor clutter (barrels, cement mixer) under it as its support, 0.45 m below. The phone close-up in the PR shows it on the plaster, with the seat tool's wall plane contact."
+    },
+    {
+      "match": "^Fit_prison_break_airfield_pulloff_extract_(marker|lamp_stool) ",
+      "kind": "contact",
+      "why": "The crate marker and the lantern stool of the airfield pull-off (#6673) rest on the ground the server probed under their centres (town fit --terrain); the shingle and grass of the shore track vary 4 to 9 cm under their 3x3 footprints, so the uphill edge reads 2 to 6 cm into the ground. They stand on the ground; the contact sheet's close-ups show the crate and the stool on the shingle."
     },
     {
       "match": "^Fit_prison_cells_cell_(w[1-5]|e[1-3]) ",
@@ -25,6 +35,11 @@
       "match": "^Fit_prison_gate_prison_gate_lamp_1 ",
       "kind": "blocks-door",
       "why": "Lamp 1 hangs 2.6 m over the hall floor; a door swing is a floor-plan test and a ceiling fitting cannot block one (#5672)."
+    },
+    {
+      "match": "^Fit_prison_break_meaux_farm_track_extract_marker ",
+      "kind": "contact",
+      "why": "The crate marker of the meaux farm-track pull-off (#6673) rests on the ground the server probed under its centre (town fit --terrain); the grass-covered track varies 4 cm under its 3x3 footprint, so the uphill edge reads 4 cm into the turf. It stands on the ground; the contact sheet's marker close-up shows it in the grass."
     },
     {
       "match": "^Fit_prison_gate_prison_gate_(hall_bench|warden_visitor_chair|rules_board) ",
