@@ -31,6 +31,30 @@ const COUNTER_LATERAL = 2.0; // and this far to either side (counters are long)
 const DEFAULT_HALF = [0.6, 0.45]; // x, z half extents when the prop has no readable bounds
 const TALK_CONTEXTS = new Set(["Talk", "Quest"]);
 
+// Whether a placed entity's name says it is a counter. A kit entity is named `Fit_<place>_<slot>_<row>`, and a slot can
+// be called `desk` (`airfield_desk`), which would make every row of the slot (a fill light, a price board) a "desk" and
+// put a counter in front of the instructor. The place and slot part of the name is the layer's file name, so it is cut
+// off first: only the row name and the prefab path say what a row is (#6248).
+export function isCounterName(name, slotKey = "") {
+  let row = String(name ?? "");
+  const slot = String(slotKey ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+  if (slot) {
+    const at = row.toLowerCase().replace(/[^a-z0-9]+/g, "_").indexOf(slot);
+    if (at >= 0) row = row.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(at + slot.length);
+  }
+  return COUNTER_NAME.test(row);
+}
+
+// An NPC that stands beside a desk and is not its staff: the customer talks to him by looking at him, and a wide talk sphere
+// would win the aim over the desk's own rows (#6248: the flight instructor at 3 m hid "Book pilot check"). The reason is
+// per entry; an NPC is exempt by the end of its layer name.
+export const BESIDE_NOT_BEHIND = [
+  { name: /_airfield_school_instructor$/, why: "the flight instructor stands beside the flight desk; the desk has its own rows" },
+];
+export function isBesideNotBehind(label) {
+  return BESIDE_NOT_BEHIND.some((e) => e.name.test(String(label ?? "")));
+}
+
 function num(text, re, fallback) {
   const m = text.match(re);
   return m ? Number(m[1]) : fallback;
@@ -164,6 +188,7 @@ export function checkCounterNpcs(root = ROOT) {
     if (!file.endsWith(".layer")) continue;
     const rel = file.slice(join(root, "addons").length + 1).replace(/\\/g, "/");
     const text = readFileSync(file, "utf8");
+    const slotKey = (rel.split("/").pop() ?? "").replace(/^Place_/, "").replace(/\.layer$/, "");
     const npcs = [];
     const counters = [];
     for (const span of entitySpans(text, true)) {
@@ -184,9 +209,10 @@ export function checkCounterNpcs(root = ROOT) {
           continue;
         }
       }
-      if (h.prefab && (COUNTER_NAME.test(h.name) || COUNTER_NAME.test(h.prefab))) counters.push({ label, t, prefab: h.prefab });
+      if (h.prefab && (isCounterName(h.name, slotKey) || COUNTER_NAME.test(h.prefab))) counters.push({ label, t, prefab: h.prefab });
     }
     for (const npc of npcs) {
+      if (isBesideNotBehind(npc.label)) continue;
       let worst = null;
       for (const c of counters) {
         const corners = footprint(root, c.prefab, c.t);
