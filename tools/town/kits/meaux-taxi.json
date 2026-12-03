@@ -30,7 +30,7 @@
     },
     "front": null,
     "counters": [],
-    "adapt": "Street kit cut for b01 of Meaux (the newspaper kiosk on the grass island in the middle of the square). Offsets are building-local, +z is the kiosk door side (north), so the south is -z. The rank stands inside the 8 m taxi margin on the south side: the stand pole sign and its pad on the cobbles west of the crosswalk, the yellow cab in the lay-by at the south kerb 4 m east of its old spot, past the crosswalk exit, facing east (at x -1.4, z -10.5 the cab stood on the crosswalk exit, and a townreach walker leaving the kiosk for the shop or the speed trap pressed against it, #6020), a lantern glow on the pole at 22:00. The pad row sits 0.7 m over the ground on the pole, so the interact key aimed at the pole offers Start a run, not the sign read row. Rows are rigid: shift, never stretch."
+    "adapt": "Street kit cut for b01 of Meaux (the newspaper kiosk on the grass island in the middle of the square). Offsets are building-local, +z is the kiosk door side (north), so the south is -z. The rank stands inside the 8 m taxi margin on the south side: the stand pole sign and its pad on the cobbles west of the crosswalk, the yellow cab in the lay-by at the south kerb facing east, 4 m east of where it first stood (kit x 2.6, z -10.3 over -1.4, -10.5), past the crosswalk exit: at x -1.4 it stood on the crosswalk exit and a townreach walker leaving the kiosk for the shop or the speed trap pressed against it (#6020); x 3.6 stood 8.2 m from b01, over the 8 m margin, a lantern glow on the pole at 22:00. The pad row sits 1.5 m over the ground on the pole (kit lift): the pad has no mesh, so the engine finds it only when the aim ray ends on a solid within 0.6 m of its origin, and at 0.7 m the sign plate still won the pick at eye level (#6685); aimed at the pole body it offers Start a run, aimed up at the plate the sign read row. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -41,7 +41,7 @@
       "verb": "on floor",
       "offset": [
         -5.4,
-        0.5,
+        0,
         -8.5
       ],
       "yaw": 180,
@@ -71,7 +71,8 @@
       ],
       "wall": "free",
       "floor": "f0",
-      "mount": "free"
+      "mount": "terrain",
+      "lift": 1.5
     },
     {
       "id": "taxi-stand-sign",
