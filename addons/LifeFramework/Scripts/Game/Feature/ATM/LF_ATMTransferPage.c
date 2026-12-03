@@ -644,7 +644,7 @@ class LF_ATMTransferPage
 	//------------------------------------------------------------------------------------------------
 	protected bool Build(IEntity machine)
 	{
-		m_Screen = LF_UIScreen.Open(BuildParts(OwnNumber()), LF_UISkin.Terminal());
+		m_Screen = LF_UIScreen.Open(BuildParts(OwnNumber()), LF_ATMTerminal.Skin());
 		if (!m_Screen)
 		{
 			LF_Debug.Error(LF_ATMTransferService.FEATURE, "transfer page failed to open");

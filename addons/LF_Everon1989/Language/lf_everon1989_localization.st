@@ -3719,6 +3719,31 @@ StringTable {
      Target_en_us "If you need a bandage and I am not here, the general store keeps dressings by the counter."
      Comment "Pack patch of the role_medic dialogue's line where (voiced; tools/assets/dialogue/role_medic_everon). Changing it needs: tools\\cli asset dialogue role_medic_everon"
     }
+    CustomStringTableItem "{1F95B723F12B16DC}" {
+     Id "LF-Dialogue_RoleOfficeEveron_Bye"
+     Target_en_us "Good day to you."
+     Comment "Pack patch of the role_office dialogue's line bye (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
+    CustomStringTableItem "{244548C93380B4FB}" {
+     Id "LF-Dialogue_RoleOfficeEveron_Greet"
+     Target_en_us "Good day. The town hall is open. What do you need?"
+     Comment "Pack patch of the role_office dialogue's line greet (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
+    CustomStringTableItem "{A0B05A00097383E1}" {
+     Id "LF-Dialogue_RoleOfficeEveron_Rumour"
+     Target_en_us "More people arrive every week with no papers. The registry cannot keep up."
+     Comment "Pack patch of the role_office dialogue's line rumour (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
+    CustomStringTableItem "{2E7FB5ABC585967D}" {
+     Id "LF-Dialogue_RoleOfficeEveron_What"
+     Target_en_us "I handle the paperwork here. Forms, records, keys and permits. Everything has a stamp, and nothing is quick."
+     Comment "Pack patch of the role_office dialogue's line what (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
+    CustomStringTableItem "{0CF80C906537AA79}" {
+     Id "LF-Dialogue_RoleOfficeEveron_Where"
+     Target_en_us "The town board on the square in Saint-Philippe lists every office and who is hiring. The post office is next to the bank."
+     Comment "Pack patch of the role_office dialogue's line where (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
     CustomStringTableItem "{8F41F510FD79F3BE}" {
      Id "LF-Dialogue_RolePoliceEveron_Bye"
      Target_en_us "Stay out of trouble."
@@ -7739,6 +7764,21 @@ StringTable {
      Target_en_us "The village pub: beer and bottles over the bar, and the barkeeper hears the talk of the road."
      Comment "What line of the Chotain pub sign (#4902)."
     }
+    CustomStringTableItem "{66F512B681F02E5F}" {
+     Id "LF-Sign_ChotainShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Chotain general store sign (island polish #6200)."
+    }
+    CustomStringTableItem "{BFF636DC059BE640}" {
+     Id "LF-Sign_ChotainShop_Title"
+     Target_en_us "Chotain General Store"
+     Comment "Title painted on the Chotain general store fascia on the street wall (island polish #6200). Shown in the prompt as Read: Chotain General Store."
+    }
+    CustomStringTableItem "{089C4A22FC19677C}" {
+     Id "LF-Sign_ChotainShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Chotain general store sign (island polish #6200)."
+    }
     CustomStringTableItem "{6A1C42D90B7E35F8}" {
      Id "LF-Sign_Clinic_Title"
      Target_en_us "Clinic"
@@ -8854,6 +8894,21 @@ StringTable {
      Target_en_us "You are entering the quarry, the one lawless area on Everon. The server rules about starting a fight do not apply here. Gangs and contraband work this ground."
      Comment "Lawless area sign card, What section."
     }
+    CustomStringTableItem "{D55F024FC5821BE4}" {
+     Id "LF-Sign_LevieGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out on the grass."
+     Comment "How line of the Levie garage sign (island polish #6183)."
+    }
+    CustomStringTableItem "{2A05743428D2155E}" {
+     Id "LF-Sign_LevieGarage_Title"
+     Target_en_us "Levie Garage"
+     Comment "Title painted on the Levie garage fascia above the roll-up doors (island polish #6183). Shown in the prompt as Read: Levie Garage."
+    }
+    CustomStringTableItem "{59D2A5E31ACCC1FD}" {
+     Id "LF-Sign_LevieGarage_What"
+     Target_en_us "The village garage: car parts over the counter, tires and tools along the walls, and a respray bench outside."
+     Comment "What line of the Levie garage sign (island polish #6183)."
+    }
     CustomStringTableItem "{ED742D4B1DB4F746}" {
      Id "LF-Sign_LevieHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
@@ -8969,6 +9024,21 @@ StringTable {
      Target_en_us "The village pub: beer and bottles over the bar, and the barkeeper hears the talk of the road."
      Comment "What line of the Meaux pub sign (#6164)."
     }
+    CustomStringTableItem "{A4C91E0D37B258F6}" {
+     Id "LF-Sign_MeauxShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Meaux general store sign (island polish #6165)."
+    }
+    CustomStringTableItem "{6F0B83D2A19C4E75}" {
+     Id "LF-Sign_MeauxShop_Title"
+     Target_en_us "Meaux General Store"
+     Comment "Title painted on the Meaux general store fascia on the street wall (island polish #6165). Shown in the prompt as Read: Meaux General Store."
+    }
+    CustomStringTableItem "{D2518A7E04F3B96C}" {
+     Id "LF-Sign_MeauxShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Meaux general store sign (island polish #6165)."
+    }
     CustomStringTableItem "{832AC83992CD1389}" {
      Id "LF-Sign_Mechanic_How"
      Target_en_us "*Garage* at the workshop counter, one price per part"
@@ -9063,6 +9133,21 @@ StringTable {
      Id "LF-Sign_MontignacPub_What"
      Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the road."
      Comment "What line of the Montignac pub sign (#6145)."
+    }
+    CustomStringTableItem "{A3D6F0B18E5C2947}" {
+     Id "LF-Sign_MontignacShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Montignac general store sign (#6146)."
+    }
+    CustomStringTableItem "{58E1B9C47A02D3F6}" {
+     Id "LF-Sign_MontignacShop_Title"
+     Target_en_us "Montignac General Store"
+     Comment "Title painted on the Montignac general store fascia on the street wall (#6146). Shown in the prompt as Read: Montignac General Store."
+    }
+    CustomStringTableItem "{B07C42E9D1A8F563}" {
+     Id "LF-Sign_MontignacShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Montignac general store sign (#6146)."
     }
     CustomStringTableItem "{2C369D85CBC200FE}" {
      Id "LF-Sign_Orchard_How"
