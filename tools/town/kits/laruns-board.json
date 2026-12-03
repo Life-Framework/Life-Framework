@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kit": "laruns-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        4,
+        6
+      ],
+      "max": [
+        6.8,
+        6
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit cut for b01 of Laruns (Chapel_01_base, yaw 48, #6222). The chapel door is on local +z (NE, toward the paved square and road r01). The board stands on the square 6 m out and 4 m right of the door axis, facing the road, so a player coming up r01 sees it and the chapel door stays clear; a green bench sits 2.8 m beside it and a lantern glow hangs over the pair (the chapel front and the square were dark at 22:00; the nearest lamps are 17 m off). Offsets are b01-local (world = b01 + rotation by 48 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        4,
+        0,
+        6
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-bench",
+      "name": "Bench_Board",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        6.8,
+        0,
+        6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": -0.1
+    },
+    {
+      "id": "board-glow",
+      "name": "Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-town-map",
+      "offset": [
+        5.4,
+        2.4,
+        6.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}
