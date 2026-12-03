@@ -61,3 +61,27 @@ SCR_FiringRangeTarget Fit_saint_philippe_range_shooting_range_r0_3 : "{4D1A82E96
  coords 4447.25 19.684 10564.002
  angleY 45
 }
+GenericEntity Fit_saint_philippe_range_range_stool_sign : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4453.285 19.045 10571.454
+ angleY 24
+}
+GenericEntity Fit_saint_philippe_range_range_lamp_sign : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4453.285 19.543 10571.454
+ angleY 24
+}
+GenericEntity Fit_saint_philippe_range_range_glow_sign : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4453.285 19.787 10571.454
+ angleY -6
+}
+GenericEntity Fit_saint_philippe_range_range_stool_targets : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4448.097 19.956 10560.552
+ angleY -166
+}
+GenericEntity Fit_saint_philippe_range_range_lamp_targets : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4448.097 20.461 10560.552
+ angleY -166
+}
+GenericEntity Fit_saint_philippe_range_range_glow_targets : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4448.097 20.7 10560.552
+ angleY -6
+}

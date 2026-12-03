@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kit": "highstone-supply-drop",
+  "system": "supply-run",
+  "source": {
+    "file": "tools/town/kits/sources/highstone-supply-drop.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -1.8,
+        -1.8
+      ],
+      "max": [
+        2.7,
+        1.8
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The quarry office's drop spot on Highstone (#6124): the lighthouse-drop kit (pallet plus board) dressed for the pad beside the quarry road. A metal barrel with a military lantern and its LF_LanternGlow stands west of the pallet so the pad and the Hand-in row can be found at 22:00 (the 12-03 night look of the bare pad was pitch black), and a brown crate sits beside the barrel so the pad reads as a used drop spot. Every row rests on the probed ground (`--terrain`); a barrel or crate pin in tools/town/terrain/ that the audit reads as sunk is the probe plus 2 to 4 cm. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "drop-pallet",
+      "name": "Drop_Pallet",
+      "prefab": "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SupplyDropComponent",
+          "set": {
+            "m_sPlaceId": "\"{place}_{slot}\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "drop-board",
+      "name": "Drop_Board",
+      "prefab": "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        2.2,
+        0,
+        0.4
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"supply_drop\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "drop-barrel",
+      "name": "Drop_Barrel",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.4,
+        0,
+        0.9
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "drop-crate",
+      "name": "Drop_Crate",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        0,
+        -0.4
+      ],
+      "yaw": -15,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "drop-lamp",
+      "name": "Drop_Lamp_Barrel",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on drop-barrel",
+      "offset": [
+        -1.4,
+        1.257,
+        0.9
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "drop-glow",
+      "name": "Drop_Glow_Barrel",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on drop-lamp",
+      "offset": [
+        -1.4,
+        1.537,
+        0.9
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

@@ -211,6 +211,13 @@
   `LF_DeathScreen.CostText` builds it from `LF_RespawnConfig.m_iBillAmount` (the client already has the
   config; a pack's bill shows), a bill of 0 drops the bill sentence, and the currency symbol is the
   `{currency:sym}` term.
+- 🧪 **The death screen is a UI kit sheet** (#6303, merged, in-dev; test `ui/death-screen-sheet`): the hand-made
+  `DeathScreen.layout` sat in the top left with its panel running off the bottom of the screen. `LF_DeathScreen` now
+  opens the centred paper card of the registration form (`LF_UISkin.Arrival`): title, the price line, one Respawn button
+  (`RespawnButton`). The choice stays mandatory: Back puts the sheet away and it opens again on the next tick. The
+  barber's sheet (`LF_BarberSheet`) rests at its content's height instead of the layout's 900. `ui-sweep rich character`
+  photographs the registration form (empty and refused), the barber sheet and the death screen and lints their text;
+  a price board stage reads the board (the trader beside it sells only to a player carrying something it buys).
 - ⚠️ Body persistence until restart is default-engine behavior (no explicit
   corpse-cleanup control in this mod yet) — verify on a dedicated server.
 - ✅ **You wake up in hospital** (M1-26, #121; tests `respawn/bill-once`,
