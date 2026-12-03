@@ -60,7 +60,8 @@
         }
       ],
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.045
     },
     {
       "id": "bench",
@@ -136,7 +137,8 @@
       ],
       "yaw": 0,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.042
     },
     {
       "id": "spot-lamp-stool",
@@ -153,7 +155,8 @@
       "class": "GenericEntity",
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": -0.035
     },
     {
       "id": "spot-lamp-lamp",
@@ -163,7 +166,7 @@
       "verb": "on spot-lamp-stool",
       "offset": [
         -63.74,
-        0.53,
+        0.503,
         29.17
       ],
       "yaw": 0,
@@ -179,7 +182,7 @@
       "verb": "on spot-lamp-lamp",
       "offset": [
         -63.74,
-        0.81,
+        0.783,
         29.17
       ],
       "yaw": 0,
@@ -250,7 +253,8 @@
       ],
       "yaw": 70,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.034
     }
   ]
 }
