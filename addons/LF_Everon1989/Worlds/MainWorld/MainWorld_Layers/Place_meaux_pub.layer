@@ -1,0 +1,52 @@
+GenericEntity Fit_meaux_pub_Place {
+ components {
+  LF_PlaceComponent "{A9846B19DA43905A}" {
+   m_sKind "PubBar"
+   m_sId "meaux.pub"
+  }
+  LF_FittedBuildingComponent "{8BD731B412572EF4}" {
+  }
+ }
+ coords 4474.1 13.8 9458.3
+}
+LF_NpcBaseEntity Fit_meaux_pub_bar_barkeeper : "{4439B0A5C0000003}Configs/Npcs/LF_Npc_Townsfolk_Barkeeper.et" {
+ components {
+  LF_CounterOutletComponent "{4439B0A5C4000001}" {
+   m_sBuyerId "bar_meaux"
+  }
+ }
+ coords 4467.897 13.8 9454.37
+ angleY 177
+}
+GenericEntity Fit_meaux_pub_pub_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "pub_meaux"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4482.345 16.8 9456.529
+ angleY 87
+}
+GenericEntity Fit_meaux_pub_pub_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4468.344 17 9453.492
+ angleY -3
+}
+GenericEntity Fit_meaux_pub_pub_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4471.418 17 9452.151
+ angleY -3
+}
+GenericEntity Fit_meaux_pub_pub_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4469.606 17 9458.064
+ angleY -3
+}
+GenericEntity Fit_meaux_pub_pub_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4475.676 17 9456.881
+ angleY -3
+}
+GenericEntity Fit_meaux_pub_pub_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4478.829 17 9454.042
+ angleY -3
+}

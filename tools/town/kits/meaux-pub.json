@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "kit": "meaux-pub",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/cafe.json",
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{0B1B8B16E7E9481F}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_Base.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -8,
+        -6.5
+      ],
+      "max": [
+        9,
+        0.5
+      ]
+    },
+    "front": "+x",
+    "counters": [],
+    "adapt": "Meaux's pub (b06, PubVillage_E_2L01_V3_UCeperu) is the cafe's building family (kit/cafe.json frame) and already furnished: a bar along local z -4.5 from x -8.5 to -4.4, tables and chairs on the -z side, the kitchen behind the bar on the +z side, the street door on the +x wall at about z -2. The kit adds the people and light the bare room lacks: the barkeeper behind the bar (`LF_NpcBaseEntity`, the pack's barkeeper with his own buyer id bar_meaux), ceiling lamps so the room is lit at 22:00, and the fascia on the street wall by the +x door. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "bar-barkeeper",
+      "name": "Bar_Barkeeper",
+      "prefab": "{4439B0A5C0000003}Configs/Npcs/LF_Npc_Townsfolk_Barkeeper.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -6.4,
+        0,
+        -3.6
+      ],
+      "yaw": 180,
+      "class": "LF_NpcBaseEntity",
+      "config": [
+        {
+          "component": "LF_CounterOutletComponent",
+          "set": {
+            "m_sBuyerId": "\"bar_meaux\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "pub-fascia",
+      "name": "Pub_fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        8.6,
+        3,
+        -2.2
+      ],
+      "yaw": 90,
+      "wall": "+x",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.12,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"pub_meaux\"",
+            "m_vRimColor": "0.85 0.7 0.3",
+            "m_vPaintColor": "0.12 0.22 0.15",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "pub-lamp-1",
+      "name": "Pub_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        3.2,
+        -4.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-2",
+      "name": "Pub_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -3,
+        3.2,
+        -6
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-3",
+      "name": "Pub_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.5,
+        3.2,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-4",
+      "name": "Pub_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        3.2,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-5",
+      "name": "Pub_Lamp_5",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.5,
+        3.2,
+        -4.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}
