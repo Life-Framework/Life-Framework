@@ -11,6 +11,7 @@ class LF_GiveCashSheet
 	static const string PART_GIVE = "GiveCashButton";
 	// lf-fixed: UI close distance of an interaction sheet, an interaction-feel constant, not a balance value
 	static const float CLOSE_DISTANCE = 4;
+	static const float SHEET_HEIGHT = 420;	// lf-fixed: resting card height in reference pixels, no tall empty paper under two buttons
 
 	protected static ref LF_GiveCashSheet s_Sheet;
 
@@ -46,7 +47,7 @@ class LF_GiveCashSheet
 		sheet.m_Controller = controller;
 		sheet.m_Target = target;
 		sheet.m_iCarried = carried;
-		sheet.m_Screen = LF_UIScreen.Open(BuildParts(carried));
+		sheet.m_Screen = LF_UIScreen.Open(BuildParts(carried), LF_UISkin.Arrival(SHEET_HEIGHT));
 		if (!sheet.m_Screen)
 		{
 			LF_Debug.Error("Interaction", "give cash sheet failed to open");
@@ -118,5 +119,37 @@ class LF_GiveCashSheet
 
 		LF_Debug.Info("Interaction", "give cash sheet signed: " + amount);
 		controller.LF_AskGiveCash(target, amount);
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Harness `givecashsheet open [carried]|close` (#6304): the hand-over sheet on this client's screen for the
+//! session picture, with no receiver and nothing sent. `open 1250` shows $1,250 carried.
+modded class LF_AgentHarnessVerbs
+{
+	override bool Handle(LF_AgentCommand cmd)
+	{
+		if (cmd.Verb != "givecashsheet")
+			return super.Handle(cmd);
+
+		if (cmd.Arg1 == "close")
+		{
+			LF_GiveCashSheet.Hide();
+			LF_AgentHarness.Answer(cmd.Id, "ok", "closed");
+			return true;
+		}
+
+		int carried = 1250;
+		if (cmd.Arg1 == "open" && cmd.Arg2 != "")
+			carried = cmd.Arg2.ToInt();
+
+		if (!LF_GiveCashSheet.Open(SCR_PlayerController.Cast(GetGame().GetPlayerController()), RplId.Invalid(), carried))
+		{
+			LF_AgentHarness.Answer(cmd.Id, "error", "not_opened");
+			return true;
+		}
+
+		LF_AgentHarness.Answer(cmd.Id, "ok", "opened:" + carried.ToString());
+		return true;
 	}
 }

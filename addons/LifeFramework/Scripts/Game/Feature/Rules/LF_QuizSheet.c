@@ -165,6 +165,46 @@ class LF_QuizSheet
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The pack's questions for a harness picture; one stand-in question when this client has none.
+	static string PreviewPayload()
+	{
+		string payload = LF_Quiz.BuildPayload();
+		if (!payload.IsEmpty())
+			return payload;
+
+		return "Who has the right of way at an unmarked crossroads?" + LF_Quiz.FIELD_SEP + "The vehicle on the right" + LF_Quiz.FIELD_SEP + "The bigger vehicle" + LF_Quiz.FIELD_SEP + "The one that got there first";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Two rule lines for the harness's failed-result picture.
+	static string PreviewNotes()
+	{
+		return "Vehicles on the right have the right of way at an unmarked crossroads." + LF_Quiz.ROW_SEP + "A police officer's order to stop overrides every road rule, and you stop at once.";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The feedback page for a harness picture: no server verdict is awaited.
+	static LF_UIScreen PreviewFeedback(SCR_PlayerController controller, bool correct)
+	{
+		LF_QuizSheet sheet = s_Sheet;
+		if (!sheet)
+		{
+			sheet = new LF_QuizSheet();
+			sheet.m_Controller = controller;
+			s_Sheet = sheet;
+		}
+
+		sheet.Swap(BuildFeedbackParts(0, 10, correct, "Vehicles on the right have the right of way at an unmarked crossroads.", false));
+		if (!sheet.m_Screen)
+		{
+			s_Sheet = null;
+			return null;
+		}
+
+		return sheet.m_Screen;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Lets go of the screen on show: stops listening to it, then closes it.
 	protected void Release()
 	{
@@ -349,6 +389,47 @@ class LF_QuizSheet
 			return;
 
 		Swap(m_aPage);
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Harness `quizsheet open|right|wrong|pass|fail|close` (#6304): the quiz pages on this client's screen for the
+//! session picture, with no server round trip. `open` is the first question (the pack's real questions, one
+//! stand-in question when the client has none), `right`/`wrong` the feedback page, `pass`/`fail` the result page.
+modded class LF_AgentHarnessVerbs
+{
+	override bool Handle(LF_AgentCommand cmd)
+	{
+		if (cmd.Verb != "quizsheet")
+			return super.Handle(cmd);
+
+		SCR_PlayerController controller = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		string which = cmd.Arg1;
+		LF_UIScreen screen;
+		if (which == "close")
+		{
+			LF_QuizSheet.Hide();
+			LF_AgentHarness.Answer(cmd.Id, "ok", "closed");
+			return true;
+		}
+
+		if (which == "right" || which == "wrong")
+			screen = LF_QuizSheet.PreviewFeedback(controller, which == "right");
+		else if (which == "pass")
+			screen = LF_QuizSheet.ShowResult(controller, true, 9, 10, 8, 2, "");
+		else if (which == "fail")
+			screen = LF_QuizSheet.ShowResult(controller, false, 6, 10, 8, 2, LF_QuizSheet.PreviewNotes());
+		else
+			screen = LF_QuizSheet.Open(controller, LF_QuizSheet.PreviewPayload(), 3);
+
+		if (!screen)
+		{
+			LF_AgentHarness.Answer(cmd.Id, "error", "not_opened");
+			return true;
+		}
+
+		LF_AgentHarness.Answer(cmd.Id, "ok", "opened:" + which);
+		return true;
 	}
 }
 
