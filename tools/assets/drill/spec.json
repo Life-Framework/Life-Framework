@@ -4,16 +4,12 @@
   "kind": "gadget",
   "roadmap": "#340",
   "concept": "The robbery drill of 1989 Everon: a heavy olive-green pistol-grip workshop drill with a long masonry bit and a clamp frame. A robber buys it from the fence, pushes it into the vault wall and leaves it there as evidence.",
-  "prompt": "Portable heavy-duty safe-cracking drill, 1980s, a handheld rig with a body, a long bit and a side handle, no text, no logos.",
-  "texture_prompt": "",
-  "meshy": {
-    "ai_model": "latest",
-    "target_polycount": 30000
-  },
+  "prompt": "Modelled in Blender by model.py: a heavy olive-enamel pistol-grip drill with a black rubber grip and trigger, vent slots, a steel gearbox neck with a clamped rubber loop side handle, a chuck and a long ribbed masonry bit, and a short cable ending in a plug. no text, no logos.",
+  "texture_prompt": "Olive-green enamel scuffed to bare metal on the edges, black rubber grip and handle, dark blued steel, bright worn steel bit, a faded yellow rating plate with no text, flat neutral lighting.",
   "size_m": {
-    "length": 0.62,
-    "height": 0.23,
-    "width": 0.15
+    "length": 0.721,
+    "height": 0.2498,
+    "width": 0.1305
   },
   "budget": {
     "lod0_tris": 6000,
@@ -22,10 +18,9 @@
       0.25
     ],
     "texture_px": 1024,
-    "credits": 70
+    "credits": 0
   },
   "fit": {
-    "flip_forward": true,
     "offset": [
       0,
       0,
@@ -44,17 +39,17 @@
         "axis": "z",
         "speed": 1440,
         "pivot": [
-          -0.034,
-          0.075,
-          0.08
+          0.02205,
+          0.0806,
+          0.0855
         ],
         "box": [
-          -0.064,
-          0.046,
-          0.045,
-          -0.004,
-          0.105,
-          0.32
+          -0.00086,
+          0.05769,
+          0.0552,
+          0.04496,
+          0.10351,
+          0.3608
         ]
       }
     ],
@@ -62,9 +57,9 @@
       {
         "name": "fx_bit",
         "pos": [
-          -0.034,
-          0.075,
-          0.3
+          0.02205,
+          0.0806,
+          0.3665
         ]
       }
     ],
@@ -100,5 +95,15 @@
         "project": "{7C4797BC82794F5A}Sounds/Items/Drill/Items_Drill_Use.acp"
       }
     ]
-  }
+  },
+  "source": {
+    "blender": "model.py",
+    "textures": [
+      {
+        "id": "Metal038",
+        "use": "dark steel: scratches and roughness variation"
+      }
+    ]
+  },
+  "prefab": false
 }
