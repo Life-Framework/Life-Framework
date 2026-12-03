@@ -72,17 +72,17 @@ GenericEntity AirfieldApron_ConeN : "{25C8B889A777399D}Prefabs/Props/Infrastruct
  coords 11.2 0 -9.6
 }
 GenericEntity AirfieldApron_ConeS : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
- coords 11.2 0 -16.4
+ coords 10.6 0 -16.4
 }
 GameEntity AirfieldApron_LampBarrel : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 15.5 1.01 -17
+ coords 15.5 0.994 -17
 }
 GenericEntity AirfieldApron_GlowBarrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 15.5 1.29 -17
+ coords 15.5 1.274 -17
 }
 GameEntity AirfieldApron_LampDesk : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 13 1.08 -13.8
+ coords 13 1.007 -13.8
 }
 GenericEntity AirfieldApron_GlowDesk : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 13 1.36 -13.8
+ coords 13 1.287 -13.8
 }

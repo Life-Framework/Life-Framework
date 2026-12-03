@@ -306,7 +306,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        11.2,
+        10.6,
         0,
         -16.4
       ],
@@ -323,7 +323,7 @@
       "verb": "on airfield-apron-fuel-barrel-a",
       "offset": [
         15.5,
-        1.01,
+        0.994,
         -17
       ],
       "yaw": 0,
@@ -339,7 +339,7 @@
       "verb": "on airfield-apron-lamp-barrel",
       "offset": [
         15.5,
-        1.29,
+        1.274,
         -17
       ],
       "yaw": 0,
@@ -355,7 +355,7 @@
       "verb": "on airfield-apron-hangar-pad",
       "offset": [
         13,
-        1.08,
+        1.007,
         -13.8
       ],
       "yaw": 0,
@@ -371,7 +371,7 @@
       "verb": "on airfield-apron-lamp-desk",
       "offset": [
         13,
-        1.36,
+        1.287,
         -13.8
       ],
       "yaw": 0,
