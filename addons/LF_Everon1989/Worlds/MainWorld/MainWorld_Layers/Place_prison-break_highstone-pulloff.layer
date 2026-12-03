@@ -4,7 +4,7 @@ GenericEntity Fit_prison_break_highstone_pulloff_extract_marker : "{5C17B3A1E4D8
    m_sId "highstone-pulloff"
   }
  }
- coords 5317.6 29.256 8444
+ coords 5318.6 29.159 8441.1
 }
 Vehicle Fit_prison_break_highstone_pulloff_extract_car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
  components {
@@ -19,4 +19,18 @@ GenericEntity Fit_prison_break_highstone_pulloff_extract_cone_1 : "{25C8B889A777
 }
 GenericEntity Fit_prison_break_highstone_pulloff_extract_cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
  coords 5319.5 29.117 8440.5
+}
+GenericEntity Fit_prison_break_highstone_pulloff_extract_lamp_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 5317.2 29.275 8441.1
+ angleY -90
+}
+GameEntity Fit_prison_break_highstone_pulloff_extract_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 5317.2 29.953 8441.1
+}
+GenericEntity Fit_prison_break_highstone_pulloff_extract_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5317.2 30.233 8441.1
+}
+GenericEntity Fit_prison_break_highstone_pulloff_extract_jerrycan : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 5320.1 29.148 8441.7
+ angleY 35
 }
