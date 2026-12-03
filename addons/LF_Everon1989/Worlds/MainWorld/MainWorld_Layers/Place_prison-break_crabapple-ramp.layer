@@ -1,10 +1,10 @@
-GenericEntity Fit_prison_break_crabapple_ramp_extract_marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
+GenericEntity Fit_prison_break_crabapple_ramp_extract_marker : "{8A695C83C93FB784}Prefabs/Props/Police/LF_PrisonBreakExtractCrate.et" {
  components {
-  LF_PlaceComponent "{5C17B3A1E4D8F20A}" {
+  LF_PlaceComponent "{8A695C83C93FB786}" {
    m_sId "crabapple-ramp"
   }
  }
- coords 4227.6 0.956 9756
+ coords 4228.6 0.991 9753.1
 }
 Vehicle Fit_prison_break_crabapple_ramp_extract_car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
  components {
@@ -20,15 +20,15 @@ GenericEntity Fit_prison_break_crabapple_ramp_extract_cone_1 : "{25C8B889A777399
 GenericEntity Fit_prison_break_crabapple_ramp_extract_cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
  coords 4229.5 0.977 9752.5
 }
-GenericEntity Fit_prison_break_crabapple_ramp_extract_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
- coords 4226.2 1.039 9755.1
+GenericEntity Fit_prison_break_crabapple_ramp_extract_lamp_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4227.2 1.025 9753.1
  angleY -90
 }
 GameEntity Fit_prison_break_crabapple_ramp_extract_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 4226.2 1.542 9755.1
+ coords 4227.2 1.528 9753.1
 }
 GenericEntity Fit_prison_break_crabapple_ramp_extract_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4226.2 1.822 9755.1
+ coords 4227.2 1.808 9753.1
 }
 GenericEntity Fit_prison_break_crabapple_ramp_extract_jerrycan : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
  coords 4230.1 0.941 9753.7
