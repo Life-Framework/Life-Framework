@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{AC04360FC61B8217}Assets/Props/Roleplay/EvidenceMarker/Data/EvidenceMarker_NMO.edds"
+ Name "{506FA5B038D7D6F4}Assets/Items/Roleplay/EvidenceMarker/Data/EM_Card_NMO.edds"
  Configurations {
   TIFFResourceClass PC : "{A968DA7F9A1E3A3E}Configs/System/ResourceTypes/PC/TextureNType.conf" {
   }
