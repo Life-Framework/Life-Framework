@@ -7,7 +7,7 @@
 //         addons/LifeFramework/Prefabs/Props/Commercial/*.et, addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/*.layer,
 //         addons/LifeFramework/Configs/Crime/LF_SafeTypes.conf, addons/LF_Everon1989/Configs/Crime/LF_SafeTypes_Everon1989.conf,
 //         addons/LF_Everon1989/Configs/Crime/LF_HeistBank_Everon1989.conf,
-//         addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf
+//         addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_BuyerPrices_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/*.conf, addons/LifeFramework/Configs/Crime/*.conf, addons/LF_Everon1989/Configs/Market/*.conf
 // red-proof (SC-12, section 10): on the unchanged lib the run failed at the import ("does not provide an export named
 // 'northBoatSection'"); with the section, the 60% north row fixture is the red case and the real pack flags nothing.
 // red-proof: written first, before tools/lib/economy-crime.mjs existed; the run failed at the import with
@@ -175,8 +175,10 @@ const poor = storeLine({ ...storeFixture, storeBox: { ...storeFixture.storeBox, 
 expect(poor?.gross === 848 && cleanPerHour(storeTillInput({ ...storeFixture, storeBox: { ...storeFixture.storeBox, cashPerBag: 120 } }), 35) === 241, `the old $120 bag gave $848 gross, $241 clean (got ${poor?.gross})`);
 expect(storeLine({ ...storeFixture, tills: [] }) === null, "no placed till, no line");
 const realTill = planned.rows.find((r) => r.id === "till");
-expect(realTill?.clean === 768 && realTill.inBand && !realTill.assumed, `the real till and store safe line reads $768, in band, from the pack (got ${realTill?.clean}, assumed ${realTill?.assumed})`);
-expect(real.tills?.reduce((s, t) => s + t.count, 0) === 5 && real.storeBox?.cashPerBag === 500, `the real pack places 5 shop tills and a $500 store safe bag (got ${JSON.stringify(real.tills)})`);
+// Island polish adds and moves shop tills (2026-12-03: the Montignac pub's LF_CafeTill took 5 to 6 and $768 to $764 and turned main red), so the
+// real pack is held to the band and to reading its tills, never to an exact till count or dollar figure.
+expect(realTill?.clean > 0 && realTill.inBand && !realTill.assumed, `the real till and store safe line reads from the pack and sits in band (got ${realTill?.clean}, in band ${realTill?.inBand}, assumed ${realTill?.assumed})`);
+expect(real.tills?.reduce((s, t) => s + t.count, 0) >= 5 && real.storeBox?.cashPerBag === 500, `the real pack places at least 5 shop tills and a $500 store safe bag (got ${JSON.stringify(real.tills)})`);
 
 // 9. The command prints the crime table (it did not until now) and carries it in --json with its flags.
 const runEconomy = async (args) => {

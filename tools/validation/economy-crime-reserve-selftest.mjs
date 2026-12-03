@@ -5,7 +5,7 @@
 // inputs: tools/lib/economy-crime-reserve.mjs, tools/lib/economy-crime.mjs, tools/lib/economy-crime-bank.mjs, tools/lib/economy-crime-turf.mjs,
 //         addons/LF_Everon1989/Configs/Crime/LF_ReserveJob_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_ReserveRota_Everon1989.conf,
 //         addons/LF_Everon1989/Configs/Crime/LF_SafeTypes_Everon1989.conf, addons/LF_Everon1989/Configs/Crime/LF_Launder_Everon1989.conf,
-//         tools/validation/economy-crime-reserve-selftest.mjs
+//         tools/validation/economy-crime-reserve-selftest.mjs, addons/LF_Everon1989/Configs/Crime/*.conf, addons/LifeFramework/Configs/Crime/*.conf, addons/LF_Everon1989/Configs/Market/*.conf, addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/*.layer
 // red-proof: with tools/lib/economy-crime.mjs put back to main (no reserve wiring) the run printed "FAIL the crime table
 // has a reserve row", "FAIL one run a head ... (got undefined)", "FAIL the reserve row is in its band" and more; with the
 // wiring it prints OK.

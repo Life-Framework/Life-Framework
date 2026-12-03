@@ -30,6 +30,30 @@ GenericEntity Fit_saint_philippe_dock_harbor_life_bed_harbor_night : "{A8568D2A6
  coords 4410.003 1.625 11110
  angleY 81
 }
+GameEntity Fit_saint_philippe_dock_harbor_life_lamp_pier : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4405.455 1.596 11108.612
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_dock_harbor_life_glow_pier : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4405.455 1.844 11108.612
+ angleY 81
+}
+GameEntity Fit_saint_philippe_dock_harbor_life_lamp_apron : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4407.328 1.618 11104.453
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_dock_harbor_life_glow_apron : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4407.328 1.865 11104.453
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_dock_harbor_life_barrel_gull : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4406.775 1.628 11109.226
+ angleY 101
+}
+GenericEntity Fit_saint_philippe_dock_harbor_life_trap_gull : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 4407.113 1.618 11108.368
+ angleY 146
+}
 GenericEntity Fit_saint_philippe_dock_harbor_life_ship_horn : "{4A360B5CEDDC0855}Prefabs/Atmosphere/LF_ShipHorn.et" {
  coords 4400.5 4.6 11100
 }

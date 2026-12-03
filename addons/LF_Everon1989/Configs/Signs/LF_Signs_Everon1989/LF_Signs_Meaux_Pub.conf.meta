@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{81F3C3EE53D3D5EA}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Meaux_Pub.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
