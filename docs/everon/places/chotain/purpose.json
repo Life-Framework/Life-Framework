@@ -324,8 +324,8 @@
    "doors": 8,
    "purpose": "b",
    "use": "general store (the converted modern shop)",
-   "status": "planned",
-   "card": "CHU3",
+   "status": "exists",
+   "card": "EXISTS",
    "issue": 6200
   },
   {

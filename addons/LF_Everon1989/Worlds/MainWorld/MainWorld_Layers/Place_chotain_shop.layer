@@ -1,0 +1,105 @@
+GenericEntity Fit_chotain_shop_Place {
+ components {
+  LF_PlaceComponent "{A09102E3C94E0C72}" {
+   m_sKind "StoreCounter"
+   m_sId "chotain.shop"
+  }
+  LF_FittedBuildingComponent "{FBD0E1092B61082B}" {
+  }
+ }
+ coords 7015 117.6 6019.7
+}
+GenericEntity Fit_chotain_shop_chotain_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{6B3C1D2E4F5A7081}" {
+   m_sShopName "#LF-Shop_Name_General"
+   m_sShopDescription "#LF-Shop_Desc_General"
+   m_sStockId "general_store"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{5A4B0B84C86E4846}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{5A4B0B84C86E4847}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_StoreTillAction "{5A4B0B84C86E4848}" {
+     m_sStoreKey "general_store"
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5A4B0B84C86E4849}" {
+      Name "#LF-Store_Pay"
+     }
+    }
+    LF_RobAction "{5A4B0B84C86E484A}" {
+     m_sAlarmKind "shopbell"
+     m_iMoneyAmount 150
+     m_iMinPayout 150
+     m_iMaxPayout 150
+     m_fCooldown 60
+     m_iMinPoliceOnDuty 0
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5A4B0B84C86E484B}" {
+      Name "#EL-Fuel_Till_Rob"
+      Description "#EL-Fuel_Till_Rob_Desc"
+     }
+    }
+   }
+  }
+ }
+ coords 7022.578 119.612 6012.507
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "supermarket"
+   m_vRimColor 0.92 0.86 0.6
+   m_vPaintColor 0.1 0.24 0.46
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 7023.308 120.4 6019.634
+ angleY 49
+}
+GenericEntity Fit_chotain_shop_electricity_box_small_01 : "{CDE4035B661F9555}Prefabs/Structures/BuildingParts/Eletrical/ElectricityBoxes/ElectricityBox_small_01.et" {
+ components {
+  LF_AlarmMountComponent "{35CDD7C6966C0A11}" {
+   m_vOffset 0 0.167 0.065
+   m_fReach 10
+  }
+ }
+ coords 7024.995 119.6 6017.656
+ angleY 49
+}
+LF_NpcBaseEntity Fit_chotain_shop_village_supermarket_shopkeeper : "{AB73D0036F42E73E}Prefabs/Characters/Npcs/LF_Shopkeeper.et" {
+ coords 7022.676 118.55 6013.918
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_supermarket_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7013.276 120.15 6010.251
+ angleY 49
+}
+GenericEntity Fit_chotain_shop_supermarket_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7009.735 120 6023.471
+ angleY 49
+}
+GenericEntity Fit_chotain_shop_supermarket_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7013.868 120.15 6018.716
+ angleY 49
+}
+GenericEntity Fit_chotain_shop_supermarket_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7017.804 120.15 6014.188
+ angleY 49
+}
+GenericEntity Fit_chotain_shop_supermarket_lamp_6 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7023.169 120.15 6014.876
+ angleY 49
+}
