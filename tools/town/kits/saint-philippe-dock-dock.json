@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-dock-dock",
+  "system": "jobs",
+  "source": {
+    "file": "addons/LifeFramework/Prefabs/Props/LF_ExportCraneSpot.et",
+    "group": "*",
+    "also": [
+      "addons/LF_Everon1989/Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "tools/town/kits/sources/saint-philippe-dock-dock-props.txt"
+    ],
+    "origin": "prefab",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -29,
+        -19
+      ],
+      "max": [
+        -17,
+        -8
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The export crane hand-in spot (#4580) on the open quay apron south of the harbour crane, dressed as a working cargo apron: a pallet and crate staging pile and pallet jack to its east, two oil drums, a net heap, rope coil and lobster pots to its south, a lantern with its night glow beside the staging, and a pole plate. The 4 m west and the lane east of the spot stay clear so a van can back up within 3 m. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "crane-spot",
+      "name": "Dock_CraneSpot",
+      "prefab": "{897C2A6F02D75762}Prefabs/Props/LF_ExportCraneSpot.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -24.5,
+        0,
+        -17.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-box",
+      "name": "Dock_StageBox",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -26.68,
+        0,
+        -12.19
+      ],
+      "yaw": 8,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-mars",
+      "name": "Dock_StageMars",
+      "prefab": "{0B0479E79F7D60D5}Prefabs/Props/Industrial/Pallets/MarsBox_01_blue.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -26.64,
+        0,
+        -10.68
+      ],
+      "yaw": 100,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-crate",
+      "name": "Dock_StageCrate",
+      "prefab": "{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -28.4,
+        0,
+        -11.52
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-cardboard",
+      "name": "Dock_StageCardboard",
+      "prefab": "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -27.93,
+        0,
+        -9.87
+      ],
+      "yaw": 40,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-jack",
+      "name": "Dock_StageJack",
+      "prefab": "{4BF528DF7A469909}Prefabs/Props/Construction/PalletJack_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -25.56,
+        0,
+        -14.7
+      ],
+      "yaw": 70,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-pile",
+      "name": "Dock_StagePile",
+      "prefab": "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -25.36,
+        0,
+        -8.96
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-a",
+      "name": "Dock_BarrelA",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -20.74,
+        0,
+        -10.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-b",
+      "name": "Dock_BarrelB",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -21.1,
+        0,
+        -9.53
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "net",
+      "name": "Dock_Net",
+      "prefab": "{71B834B133AA3DB3}Prefabs/Props/Naval/FishingNet_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -19.41,
+        0,
+        -17.39
+      ],
+      "yaw": 30,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "rope",
+      "name": "Dock_Rope",
+      "prefab": "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -18.61,
+        0,
+        -15.6
+      ],
+      "yaw": 120,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "trap-a",
+      "name": "Dock_TrapA",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -17.65,
+        0,
+        -18.48
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "trap-b",
+      "name": "Dock_TrapB",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -17.07,
+        0,
+        -17.36
+      ],
+      "yaw": 80,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern",
+      "name": "Dock_Lantern",
+      "prefab": "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -24.07,
+        0,
+        -13.62
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern-glow",
+      "name": "Dock_Lantern_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lantern",
+      "offset": [
+        -24.07,
+        0,
+        -13.62
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sign",
+      "name": "Dock_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -27.11,
+        0,
+        -15.57
+      ],
+      "yaw": 9,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"export-crane\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

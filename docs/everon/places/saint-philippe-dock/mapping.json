@@ -13,6 +13,7 @@
   "slots": {
     "dock": {
       "building": "b01",
+      "kit": "saint-philippe-dock-dock",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (industrial-tower), 40.6 m from the centre, at the quay road junction; the kit sets the dock against the quay edge (pier pieces at 4390, 11101 are props in the dossier)"
