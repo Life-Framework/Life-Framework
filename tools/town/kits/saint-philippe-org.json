@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-org",
+  "system": "org",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/GridWorld/GridWorld_Layers/Grid_org_desk.layer",
+    "group": "Annex_Org_Desk",
+    "origin": "prefab",
+    "frame": "building-local",
+    "also": [
+      "addons/LifeFramework/Worlds/GridWorld/GridWorld_Layers/Grid_slice_2677.layer",
+      "addons/LF_Everon1989/Prefabs/Buildings/Bank/Furniture/Bank_furniture_01.et"
+    ],
+    "note": "variant of org for the Saint-Philippe b49 cabin (#6052): the desk, chair, registrar and board moved 0.35 m away from the door so the swing and the 1.2 m lane stay clear, a glow over the door for 22:00"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -1.9,
+        -2.0
+      ],
+      "max": [
+        1.9,
+        1.9
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The registry office of a small site cabin with a door on the front (+z): a clerk's desk and chair at the back, the war notice board on the side wall, a plate beside the door, a glow over the door at night. The desk set sits 0.35 m back from the footprint centre so the door swing is clear. Rows are rigid: shift, never stretch. The registrar (Gaspard Perrin) stands behind the chair, facing the desk. The flag wall stands on the open ground against the long side wall, its front (-z of the prefab) toward the street side; its twenty samples fill 5 x 4 m in front of it."
+  },
+  "rows": [
+    {
+      "id": "registry-desk",
+      "name": "Annex_Org_Desk",
+      "prefab": "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [-0.9, 0, 0.35],
+      "yaw": 90,
+      "config": [
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.027
+    },
+    {
+      "id": "registry-chair",
+      "prefab": "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [-0.1, 0, 0.15],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.027
+    },
+    {
+      "id": "war-board",
+      "name": "Grid_slice_2677_R0",
+      "prefab": "{C0DFDD43EA7E58CB}Prefabs/Organizations/LF_OrgWarBoard.et",
+      "role": "board",
+      "verb": "against wall",
+      "offset": [-1.6, 0, -0.35],
+      "yaw": 90,
+      "wall": "-x",
+      "floor": "f0",
+      "from": "Grid_slice_2677.layer",
+      "lift": 0.027
+    },
+    {
+      "id": "registry-sign",
+      "prefab": "{884DF4029C8307DB}Prefabs/Props/Signs/LF_Sign_Plate.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [1.88, 1.8, 1.9],
+      "yaw": 90,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"org_registry\"",
+            "m_vRimColor": "0.05 0.2 0.35",
+            "m_vPaintColor": "0.93 0.93 0.9",
+            "m_vTextColor": "0.05 0.2 0.35"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "registrar",
+      "name": "Org_Registrar",
+      "prefab": "{A93B5D07E21C4F86}Configs/Npcs/LF_Npc_Townsfolk_Registrar.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [0.55, 0.451, 0.15],
+      "yaw": -90,
+      "class": "LF_NpcBaseEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "flag-wall",
+      "name": "Org_FlagWall",
+      "prefab": "{E0EE8DD048907D65}Prefabs/Organizations/LF_OrgFlagWall.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [2.4, 0, -1.2],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "org-lamp-1",
+      "name": "Org_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [0, 3, -0.3],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "org-fill-1",
+      "name": "Org_Fill_1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [0.3, 2.7, 0.2],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "org-fill-2",
+      "name": "Org_Fill_2",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [-0.6, 2.7, -1.5],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "front-glow",
+      "name": "Org_Front_Glow",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [-0.1, 2.3, 3.5],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}
