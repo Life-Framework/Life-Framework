@@ -1,0 +1,27 @@
+{
+  "slug": "reserve-cash-box",
+  "about": "The reserve cash box (#6271, island polish C12): a squat banded steel strongbox for LF_ReserveCashBox.et, two-handed shoulder carry. Blued dark-steel body, three wide bright steel bands wrapped over lid, sides and base with rivet rows, a hasp with a brass padlock on the front and a folding steel carry handle at each end. It replaces the Meshy cash van box mesh the prefab borrowed (Assets/Props/Roleplay/CashStrongbox). Vanilla has no cash box (checked 2026-12-01, see tools/assets/armored-cash-box), so this is our own Blender build: simple geometry and procedural textures, no outside source. Core asset: no printed text, no place name, no brand. Built by build.py in headless Blender with kitlib.",
+  "asset_dir": "Assets/Props/Money/ReserveCashBox",
+  "prefab_dir": "Prefabs/Items/Haul",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, x right, y up, z forward. Origin at the middle of the underside; the carry handles are on the two ends (+x, -x), the padlock on the front (+z).",
+    "half_length": 0.30,
+    "half_depth": 0.17,
+    "foot": 0.03,
+    "body_top": 0.235,
+    "lid_top": 0.30,
+    "band_x": [-0.19, 0.0, 0.19],
+    "band_half_width": 0.028
+  },
+  "lod_ratios": [0.5, 0.2],
+  "texture_px": {
+    "tile": 512
+  },
+  "colliders": {
+    "ReserveCashBox": {
+      "layerPreset": "PropFireView",
+      "gamemat": "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+  }
+}

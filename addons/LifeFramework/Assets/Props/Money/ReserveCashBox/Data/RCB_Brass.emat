@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{2538B8C1C4364400}Assets/Props/Money/ReserveCashBox/Data/RCB_Brass_BCR.edds"
+ NMOMap "{D2DF64F271EE3BBA}Assets/Props/Money/ReserveCashBox/Data/RCB_Brass_NMO.edds"
+}
