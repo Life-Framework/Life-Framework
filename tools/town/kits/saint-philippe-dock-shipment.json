@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-dock-shipment",
+  "system": "shipment",
+  "source": {
+    "file": "tools/town/kits/sources/saint-philippe-dock-shipment.layer",
+    "group": "*",
+    "origin": "4462.75,11079.75,-60",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -13.766,
+        11.19
+      ],
+      "max": [
+        12.881,
+        52.844
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Hostless open-ground dressing and event markers on the Saint-Philippe quay strip beside the harbour warehouse b06 (#3439, #3766): three spawn markers and the truck spot on the quay strip, four waypoints east over open ground to the road r05, the target on the warehouse's north-west face, plus the staged load the dockworker crew stands beside (a pallet box, a pallet pile, a crate, two drums and a work lantern, #6107). Every row rests on the probed ground (`--terrain`)."
+  },
+  "rows": [
+    {
+      "id": "docks_spawn0",
+      "name": "Fit_saint_philippe_dock_shipment_docks_spawn0",
+      "prefab": "{341786FB63CF0CC7}Prefabs/Systems/Events/LF_EventMarker_Spawn.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -13.766,
+        0.344,
+        48.344
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "3854D4B12B60D6D9",
+          "set": {
+            "m_sSceneId": "\"shipment_docks\"",
+            "m_iOrder": "0"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "docks_spawn1",
+      "name": "Fit_saint_philippe_dock_shipment_docks_spawn1",
+      "prefab": "{341786FB63CF0CC7}Prefabs/Systems/Events/LF_EventMarker_Spawn.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -9.436,
+        0.375,
+        50.844
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "3854D4B12B60D6D9",
+          "set": {
+            "m_sSceneId": "\"shipment_docks\"",
+            "m_iOrder": "1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "docks_spawn2",
+      "name": "Fit_saint_philippe_dock_shipment_docks_spawn2",
+      "prefab": "{341786FB63CF0CC7}Prefabs/Systems/Events/LF_EventMarker_Spawn.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -5.972,
+        0.375,
+        52.844
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "3854D4B12B60D6D9",
+          "set": {
+            "m_sSceneId": "\"shipment_docks\"",
+            "m_iOrder": "2"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "docks_wp0",
+      "name": "Fit_saint_philippe_dock_shipment_docks_wp0",
+      "prefab": "{06E93733B0BBD01C}Prefabs/Systems/Events/LF_EventMarker_Waypoint.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2.126,
+        0.359,
+        44.817
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "1728E58A9BBA3B40",
+          "set": {
+            "m_sSceneId": "\"shipment_docks\"",
+            "m_iOrder": "0"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "docks_wp1",
+      "name": "Fit_saint_philippe_dock_shipment_docks_wp1",
+      "prefab": "{06E93733B0BBD01C}Prefabs/Systems/Events/LF_EventMarker_Waypoint.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6.26,
+        1.063,
+        35.657
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "1728E58A9BBA3B40",
+          "set": {
+            "m_sSceneId": "\"shipment_docks\"",
+            "m_iOrder": "1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "docks_wp2",
+      "name": "Fit_saint_philippe_dock_shipment_docks_wp2",
+      "prefab": "{06E93733B0BBD01C}Prefabs/Systems/Events/LF_EventMarker_Waypoint.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.461,
+        0,
+        27.113
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "1728E58A9BBA3B40",
+          "set": {
+            "m_sSceneId": "\"shipment_docks\"",
+            "m_iOrder": "2"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "docks_wp3",
+      "name": "Fit_saint_philippe_dock_shipment_docks_wp3",
+      "prefab": "{06E93733B0BBD01C}Prefabs/Systems/Events/LF_EventMarker_Waypoint.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10.863,
+        0,
+        18.685
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "1728E58A9BBA3B40",
+          "set": {
+            "m_sSceneId": "\"shipment_docks\"",
+            "m_iOrder": "3"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "docks_target",
+      "name": "Fit_saint_philippe_dock_shipment_docks_target",
+      "prefab": "{F716FD32069F2BE8}Prefabs/Systems/Events/LF_EventMarker_Target.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.881,
+        0.578,
+        11.19
+      ],
+      "yaw": 60,
+      "config": [
+        {
+          "component": "LF_EventWaypointComponent",
+          "guid": "E01299EF5C4B8221",
+          "set": {
+            "m_sSceneId": "\"shipment_docks\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "staged_pallet_box",
+      "name": "Shipment_Staged_PalletBox",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -5.936,
+        0,
+        46.344
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "staged_pallet_pile",
+      "name": "Shipment_Staged_PalletPile",
+      "prefab": "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.936,
+        0,
+        45.344
+      ],
+      "yaw": 75,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "staged_crate",
+      "name": "Shipment_Staged_Crate",
+      "prefab": "{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.537,
+        0,
+        43.644
+      ],
+      "yaw": 35,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "staged_drum_a",
+      "name": "Shipment_Staged_Drum_A",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.037,
+        0,
+        47.043
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "staged_drum_b",
+      "name": "Shipment_Staged_Drum_B",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -0.236,
+        0,
+        46.243
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}

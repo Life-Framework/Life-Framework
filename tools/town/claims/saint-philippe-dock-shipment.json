@@ -4,9 +4,13 @@
   "slot": "shipment",
   "building": "b06",
   "shared": true,
-  "kit": "shipment",
+  "kit": "saint-philippe-dock-shipment",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe-dock_shipment.layer",
   "kinds": [],
-  "rows": 8,
-  "date": "2026-11-19"
+  "rows": 13,
+  "destruction": {
+    "mode": "needs-hook",
+    "reason": "a vanilla building stands in the terrain and the slot has no place marker to carry LF_FittedBuildingComponent (D15)"
+  },
+  "date": "2026-12-03"
 }
