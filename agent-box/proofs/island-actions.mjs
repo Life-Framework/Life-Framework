@@ -32,6 +32,9 @@ export const AREAS = [
   ["transport", /^(saint-philippe(-districts_garage|_carlot|_bus-stops|_helipads|_parked-cars|_payphones)|airfield_.*)$/],
 ];
 
+// A cross-cutting selection, not an area: every place that sells, stores, locks or impounds a vehicle (#6281). `--area vehicles`.
+export const VEHICLE_PLACES = /^(saint-philippe_carlot|saint-philippe-districts_garage|ne-compound_truckyard|airfield_(apron|hangar)|chopyard_yard)$/;
+
 export function areaOf(place) {
   for (const [name, re] of AREAS) if (re.test(place)) return name;
   return "outlying";
@@ -134,9 +137,9 @@ async function runProof() {
   const all = discover();
   let rows;
   if (named.length) rows = named.map((e) => all.find((r) => r.entity === e) ?? { place: "?", area: "named", entity: e, mesh: null, person: false, prefab: null, skip: null });
-  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area));
+  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area) || (areas.includes("vehicles") && VEHICLE_PLACES.test(r.place)));
   else {
-    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
+    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "vehicles", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
     return 1;
   }
   const offset = Number(flag("--offset", "0"));
