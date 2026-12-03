@@ -7799,6 +7799,21 @@ StringTable {
      Target_en_us "The inmate commissary. Spend work tokens at the hatch for coffee and cigarettes."
      Comment "Sign card for the prison commissary plate, What section (#5939)."
     }
+    CustomStringTableItem "{FF6469EEB364B4A8}" {
+     Id "LF-Sign_ContainerYard_How"
+     Target_en_us "Ask Marcel at the yellow hut for the key, pay him in cash, then open container nine with it"
+     Comment "Sign card for the Container Yard plate, How section."
+    }
+    CustomStringTableItem "{F5902728D3F5D15C}" {
+     Id "LF-Sign_ContainerYard_Title"
+     Target_en_us "Container Yard"
+     Comment "Title of the pole plate at the gate of the Saint-Philippe harbor container yard (Everon 1989 pack, #6106). Printed on the sign and shown in the prompt as Read: Container Yard."
+    }
+    CustomStringTableItem "{1BF259C8BAB1120D}" {
+     Id "LF-Sign_ContainerYard_What"
+     Target_en_us "The harbor container yard. Marcel, the tally clerk, keeps the key to container nine."
+     Comment "Sign card for the Container Yard plate, What section."
+    }
     CustomStringTableItem "{155AD337C15BEB65}" {
      Id "LF-Sign_ConvoyDrop_How"
      Target_en_us "Park here, carry the crate to the empty crate cage, and Deliver contraband."
