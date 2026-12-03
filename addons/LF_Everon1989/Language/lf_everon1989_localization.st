@@ -7139,6 +7139,16 @@ StringTable {
      Target_en_us "Odilon Marchand"
      Comment "Saint-Philippe resident cafe_owner: display name (#2906)."
     }
+    CustomStringTableItem "{6208B00000000001}" {
+     Id "LF-Resident_chotain_besson_Name"
+     Target_en_us "Gaston Besson"
+     Comment "Chotain resident chotain_besson: display name (#6208)."
+    }
+    CustomStringTableItem "{6208B00000000002}" {
+     Id "LF-Resident_chotain_besson_wife_Name"
+     Target_en_us "Berthe Besson"
+     Comment "Chotain resident chotain_besson_wife: display name (#6208)."
+    }
     CustomStringTableItem "{1304E767117CD1D9}" {
      Id "LF-Resident_dock_chandler_Name"
      Target_en_us "Joseph Vidal"

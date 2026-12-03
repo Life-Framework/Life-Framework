@@ -10,6 +10,7 @@
 // red-proof (porch lights): with the four ResidentLight rows removed from Homes_montignac_resident.layer the "has a porch light" and "wall plane" cases printed FAIL for all four Montignac homes (8 failed, 2026-12-03).
 // red-proof (#6191): before Levie was listed, `town residenthomes levie` printed `REFUSE  no resident homes listed for levie`, and with Homes_levie_resident.layer moved away the selftest died on the missing layer (2026-12-03).
 // red-proof (#6208): before Chotain was listed, `town residenthomes chotain` printed `REFUSE  no resident homes listed for chotain`; with Homes_chotain_resident.layer moved away the selftest died on the missing layer (2026-12-03).
+// red-proof (#6208 reland): on the reverted #6662 (no LF-Resident_chotain_besson_Name rows) the "display name is a pack string" case printed FAIL for chotain_besson and chotain_besson_wife, and the game test everon/residents failed `chotain_besson name key resolves` (2026-12-03).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -78,6 +79,8 @@ for (const h of HOMES) {
   check(body.includes(`m_sHomePlaceId "${id}"`), `${h.resident}: the resident overlay names the home ${id}`);
   check(signs.includes(`m_sId "${signId(h)}"`) && signs.includes(`#${titleKey(h)}`), `${h.resident}: the sign overlay has the plate`);
   check(st.includes(`Id "${titleKey(h)}"`), `${h.resident}: the plate title is a pack string`);
+  // Every resident of the home (the test everon/residents resolves `#LF-Resident_<id>_Name`; #6208 shipped without them and the main guard reverted it).
+  for (const r of [h.resident, ...(h.also ?? [])]) check(st.includes(`Id "LF-Resident_${r}_Name"`), `${r}: the resident's display name is a pack string`);
 }
 check(!/m_sOwner/.test(layer), "no resident home has an owner");
 check(withTitles(st, HOMES) === st, "the string table already holds every plate title (the generator adds nothing)");
