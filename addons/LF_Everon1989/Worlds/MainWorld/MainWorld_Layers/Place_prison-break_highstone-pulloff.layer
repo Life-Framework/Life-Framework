@@ -25,10 +25,10 @@ GenericEntity Fit_prison_break_highstone_pulloff_extract_lamp_stool : "{BC77A0CE
  angleY -90
 }
 GameEntity Fit_prison_break_highstone_pulloff_extract_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 5317.2 29.953 8441.1
+ coords 5317.2 29.778 8441.1
 }
 GenericEntity Fit_prison_break_highstone_pulloff_extract_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 5317.2 30.233 8441.1
+ coords 5317.2 30.058 8441.1
 }
 GenericEntity Fit_prison_break_highstone_pulloff_extract_jerrycan : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
  coords 5320.1 29.148 8441.7

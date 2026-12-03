@@ -30,7 +30,7 @@
     },
     "front": null,
     "counters": [],
-    "adapt": "A getaway point of the prison break (#5215, BB-13), hostless on a free plot beside a road or track: no building, so the kit never turns past the dossier yaw, and every row rests on the probed ground (`--terrain`). The marker row is LF_PrisonBreakExtractPoint (place kind prison-break-extract), a wooden supply crate whose mesh gives the engine's aim ray something to hit; its place id is `{slot}`, the slot id the pack's LF_PrisonBreak_Everon1989.conf lists (`town fit` writes the slot's id into `{slot}`). The locked S105 stands 2.6 m east of the plot centre with its nose to +z, two traffic cones behind it. No sign and no map marker. Rows are rigid: shift, never stretch. #6673: the marker stands behind the car on its axis, 2.9 m back of the doors' line, so the car's door row cannot win the pick (the old invisible marker had no collider, so the aim never hit it at all, and stood 0.96 m from a door). The crate is the visible prop an escapee finds (its 0.9 m high context point lies on the mesh, the audit's action-reach rule); a lantern on a stool 1.4 m west of it lights the spot at 22:00 (the lantern has its own light-switch row, so it stays out of the marker's pick); a jerrycan sits beside the car's rear."
+    "adapt": "A getaway point of the prison break (#5215, BB-13), hostless on a free plot beside a road or track: no building, so the kit never turns past the dossier yaw, and every row rests on the probed ground (`--terrain`). The marker row is LF_PrisonBreakExtractPoint (place kind prison-break-extract), a wooden supply crate whose mesh gives the engine's aim ray something to hit; its place id is `{slot}`, the slot id the pack's LF_PrisonBreak_Everon1989.conf lists (`town fit` writes the slot's id into `{slot}`). The locked S105 stands 2.6 m east of the plot centre with its nose to +z, two traffic cones behind it. No sign and no map marker. Rows are rigid: shift, never stretch. #6673: the marker stands behind the car on its axis, 2.9 m back of the doors' line, so the car's door row cannot win the pick (the old invisible marker had no collider, so the aim never hit it at all, and stood 0.96 m from a door). The crate is the visible prop an escapee finds (its 0.9 m high context point lies on the mesh, the audit's action-reach rule); a lantern on a stool 1.4 m west of it (the lantern and its glow are terrain rows lifted to the stool top, because a hostless fit does not stack rows) lights the spot at 22:00 (the lantern has its own light-switch row, so it stays out of the marker's pick); a jerrycan sits beside the car's rear."
   },
   "rows": [
     {
@@ -140,32 +140,36 @@
       "name": "Extract_Lamp",
       "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
       "role": "dressing",
-      "verb": "on extract-lamp-stool",
+      "verb": "on floor",
       "offset": [
         1.2,
-        0.503,
+        0,
         -2.9
       ],
       "yaw": 0,
       "class": "GameEntity",
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.503
     },
     {
       "id": "extract-glow",
       "name": "Extract_Glow",
       "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
       "role": "light",
-      "verb": "on extract-lamp",
+      "verb": "on floor",
       "offset": [
         1.2,
-        0.783,
+        0,
         -2.9
       ],
       "yaw": 0,
       "class": "GenericEntity",
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.783
     },
     {
       "id": "extract-jerrycan",
