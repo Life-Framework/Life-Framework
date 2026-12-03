@@ -15,7 +15,9 @@ class LF_FlightWrittenSheet
 	static const string PART_CLOSE = "FlightSheetClose";
 	static const int QUESTIONS = 5;	// lf-fixed: mirrors LF_FlightCheck.CorrectAnswers, the answer key is five long
 	static const int CHOICES = 3;	// lf-fixed: three printed choices per question
-	static const float SHEET_WIDTH = 640;
+	// lf-fixed: wide enough that the longest printed choice (question 5) fits one button line
+	static const float SHEET_WIDTH = 840;
+	static const float SHEET_HEIGHT = 440;	// lf-fixed: resting card height in reference pixels; the card grows to fit
 
 	protected static ref LF_FlightWrittenSheet s_Sheet;
 
@@ -94,7 +96,7 @@ class LF_FlightWrittenSheet
 	//------------------------------------------------------------------------------------------------
 	static LF_UISkin Skin()
 	{
-		LF_UISkin skin = LF_UISkin.Paper();
+		LF_UISkin skin = LF_UISkin.Arrival(SHEET_HEIGHT);
 		skin.m_fWidth = SHEET_WIDTH;
 		return skin;
 	}

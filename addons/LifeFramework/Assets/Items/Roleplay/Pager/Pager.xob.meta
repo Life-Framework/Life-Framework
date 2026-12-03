@@ -4,8 +4,20 @@ MetaFileClass {
   FBXResourceClass PC {
    MaterialAssigns {
     MaterialAssignClass "{77DE92B91AD37D6E}" {
-     SourceMaterial "Pager"
-     AssignedMaterial "{B73764FB22374808}Assets/Items/Roleplay/Pager/Data/Pager.emat"
+     SourceMaterial "PG_Body"
+     AssignedMaterial "{32FAB8A88374D827}Assets/Items/Roleplay/Pager/Data/PG_Body.emat"
+    }
+    MaterialAssignClass "{6FB17DE0ECC1D883}" {
+     SourceMaterial "PG_Face"
+     AssignedMaterial "{3FE4DA40EE5E7D7F}Assets/Items/Roleplay/Pager/Data/PG_Face.emat"
+    }
+    MaterialAssignClass "{3A99708545CBB595}" {
+     SourceMaterial "PG_Dark"
+     AssignedMaterial "{F9A220A9F0C8FBF0}Assets/Items/Roleplay/Pager/Data/PG_Dark.emat"
+    }
+    MaterialAssignClass "{38B3B1CD05609CE7}" {
+     SourceMaterial "PG_Clip"
+     AssignedMaterial "{AA278EF7A2DF2FB6}Assets/Items/Roleplay/Pager/Data/PG_Clip.emat"
     }
    }
    MeshParams {
@@ -13,7 +25,7 @@ MetaFileClass {
     }
    }
    GeometryParams {
-    GeometryParam UBX_Pager {
+    GeometryParam UBX_Pager_01 {
      LayerPreset "ItemFireView"
      SurfaceProperties {
       "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"
