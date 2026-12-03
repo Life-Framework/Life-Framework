@@ -43,3 +43,40 @@ GenericEntity Fit_airfield_apron_airfield_apron_gate3 : "{ABD59ED9FF9F2BEC}Prefa
 GenericEntity Fit_airfield_apron_airfield_apron_windsock : "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et" {
  coords 4911.5 28.594 11803
 }
+GenericEntity Fit_airfield_apron_airfield_apron_fuel_barrel_a : "{4BE795374BE3D67E}Prefabs/Props/Industrial/BarrelFuel_01_closed.et" {
+ coords 4895.5 28.594 11758
+}
+GenericEntity Fit_airfield_apron_airfield_apron_fuel_barrel_b : "{4BE795374BE3D67E}Prefabs/Props/Industrial/BarrelFuel_01_closed.et" {
+ coords 4896.5 28.594 11757.6
+ angleY 40
+}
+GenericEntity Fit_airfield_apron_airfield_apron_fuel_pallet : "{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et" {
+ coords 4893.2 28.594 11755
+ angleY 90
+}
+GenericEntity Fit_airfield_apron_airfield_apron_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 4891.6 28.594 11758.6
+ angleY 25
+}
+GenericEntity Fit_airfield_apron_airfield_apron_tire_pile : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 4897.6 28.594 11754
+ angleY 15
+}
+GenericEntity Fit_airfield_apron_airfield_apron_cone_n : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 4891.2 28.594 11765.4
+}
+GenericEntity Fit_airfield_apron_airfield_apron_cone_s : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ coords 4891.2 28.594 11758.6
+}
+GameEntity Fit_airfield_apron_airfield_apron_lamp_barrel : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4895.5 29.61 11758
+}
+GenericEntity Fit_airfield_apron_airfield_apron_glow_barrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4895.5 29.89 11758
+}
+GameEntity Fit_airfield_apron_airfield_apron_lamp_desk : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4893 29.68 11761.2
+}
+GenericEntity Fit_airfield_apron_airfield_apron_glow_desk : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4893 29.96 11761.2
+}
