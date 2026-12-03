@@ -1,0 +1,24 @@
+GenericEntity Fit_chotain_board_Place {
+ components {
+  LF_PlaceComponent "{47572752124179CC}" {
+   m_sKind "TownBoard"
+   m_sId "chotain.board"
+  }
+  LF_FittedBuildingComponent "{3890DB35A551D60F}" {
+  }
+ }
+ coords 7064.3 118.1 6001.8
+}
+GenericEntity Fit_chotain_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 7054.998 118.2 6010.9
+ angleY 139
+}
+GenericEntity Fit_chotain_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7054.373 120.5 6009.866
+ angleY 139
+}
