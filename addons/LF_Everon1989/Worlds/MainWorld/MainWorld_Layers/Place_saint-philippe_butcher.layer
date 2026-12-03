@@ -97,6 +97,10 @@ GenericEntity Fit_saint_philippe_butcher_butcher_chiller_meat_3 : "{0D111763BAAC
  coords 4478.069 12.706 10776.154
  angleY -10
 }
+GenericEntity Fit_saint_philippe_butcher_butcher_clock : "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et" {
+ coords 4473.314 13.9 10774.558
+ angleY -10
+}
 GenericEntity Fit_saint_philippe_butcher_butcher_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
  components {
   LF_SignComponent "{6E3FF3980D87CACE}" {

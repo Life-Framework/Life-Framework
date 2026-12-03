@@ -230,6 +230,39 @@ async function runUiSweep(args) {
     }
   }
 
+  // `papers` (#6304): the paper sheets no desk opens on its own for a lone client: the rules quiz (question, right,
+  // wrong, passed, failed pages), the pilot's written sheet (first and last question), the give-cash sheet, the
+  // officer's ID question and the rota papers, each through its harness verb with no server round trip, then the
+  // (the org war sheet opens from a grid desk only, so the sweep skips it). Pictures `sweep_<phase>_papers_*`.
+  if (only.includes("papers")) {
+    const beats = [
+      ["quiz_question", ["quizsheet", "open"], ["quizsheet", "close"]],
+      ["quiz_right", ["quizsheet", "right"], ["quizsheet", "close"]],
+      ["quiz_wrong", ["quizsheet", "wrong"], ["quizsheet", "close"]],
+      ["quiz_passed", ["quizsheet", "pass"], ["quizsheet", "close"]],
+      ["quiz_failed", ["quizsheet", "fail"], ["quizsheet", "close"]],
+      ["flight_q1", ["flightsheet", "open", "1"], ["flightsheet", "close"]],
+      ["flight_q5", ["flightsheet", "open", "5"], ["flightsheet", "close"]],
+      ["give_cash", ["givecashsheet", "open", "1250"], ["givecashsheet", "close"]],
+      ["id_request", ["idsheet", "open"], ["idsheet", "close"]],
+      ["rota", ["rotasheet", "open", "5"], ["rotasheet", "close"]],
+    ];
+    for (const [name, open, shut] of beats) {
+      const r = c({ verb: open[0], words: open.slice(1) }, 15000);
+      wait(1500);
+      const text = readScreen();
+      const parts = parseUiText(text);
+      const problems = lintParts(parts);
+      shot(`papers_${name}`);
+      record.push({ id: `papers_${name}`, kind: "screen", opened: r.status, text, problems });
+      console.log(`SCREEN papers_${name}: ${r.status}, ${parts.length} parts, ${problems.length} problem(s) :: ${text.slice(0, 300)}`);
+      for (const p of problems) console.log(`   LINT ${p.problem}: ${p.part} "${p.text}"`);
+      c({ verb: shut[0], words: shut.slice(1) }, 10000);
+      wait(600);
+      save();
+    }
+  }
+
   // `dialogue` (#6298): the conversation scene. Talk to the town hall clerk, photograph each reply menu down the first
   // few nodes (`dialogue rows` reports the scene's own text, since `ui text` cannot see it), say goodbye.
   if (only.includes("dialogue")) {

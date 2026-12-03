@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{7BABE239658D60EB}Assets/Items/Roleplay/Pager/Data/PG_Face_BCR.edds"
+ NMOMap "{DDC7DCABFEAFF080}Assets/Items/Roleplay/Pager/Data/PG_Face_NMO.edds"
+}

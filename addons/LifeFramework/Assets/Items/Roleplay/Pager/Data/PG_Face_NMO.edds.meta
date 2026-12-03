@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{3FEB12D21F006663}Assets/Items/Roleplay/Pager/Data/Pager_NMO.edds"
+ Name "{DDC7DCABFEAFF080}Assets/Items/Roleplay/Pager/Data/PG_Face_NMO.edds"
  Configurations {
   TIFFResourceClass PC : "{A968DA7F9A1E3A3E}Configs/System/ResourceTypes/PC/TextureNType.conf" {
   }

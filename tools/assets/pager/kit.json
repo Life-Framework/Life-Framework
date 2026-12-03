@@ -1,0 +1,19 @@
+{
+  "slug": "pager",
+  "about": "The Comms pager (Items/Roleplay/LF_Pager.et, #249 / #6276): a late-1980s clip-on numeric pager in cream beige ABS, 2.8 x 8 x 6 cm with the clip. A grey-green LCD window with a seven-digit number, three buttons and a speaker slot on the -x face, two side buttons on the +z edge, chamfered corners and a flat back with a steel belt clip that stands 3 mm off it. Same axes and size as the Meshy stand-in it replaces (x thickness, y up, z width), so the fist hold still fits. Built by build.py in headless Blender with kitlib and procedural textures. No brand, no words.",
+  "asset_dir": "Assets/Items/Roleplay/Pager",
+  "prefab_dir": "Prefabs/Items/Roleplay",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, origin at the centre of the box, y up, the front (LCD, buttons, speaker) toward -x. Whole object x -0.014..0.014, y -0.040..0.040, z -0.030..0.030: the body x -0.014..0.0085, the clip to x 0.014.",
+    "x0": -0.014,
+    "x1": 0.014,
+    "xb": 0.0085,
+    "z": 0.0285,
+    "y": 0.040
+  },
+  "texture_px": {"tile": 256, "face": [272, 368]},
+  "colliders": {
+    "Pager": {"layerPreset": "ItemFireView", "gamemat": "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"}
+  }
+}
