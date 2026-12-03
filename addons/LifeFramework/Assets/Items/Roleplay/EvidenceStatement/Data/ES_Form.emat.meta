@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2F479581020BF1DD}Assets/Items/Roleplay/EvidenceStatement/Data/ES_Form.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+ }
+}

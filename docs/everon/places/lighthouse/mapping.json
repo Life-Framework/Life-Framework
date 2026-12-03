@@ -45,7 +45,7 @@
     },
     "east": {
       "plot": "east-p8",
-      "kit": "lighthouse-drop",
+      "kit": "lighthouse-drop-east",
       "hostless": true,
       "why": [
         "free plot p8 (40 x 16 m, ground 67.7 to 69.4 m) on the heath 15 m south of the lighthouse tower (LighthouseSmall_01 at 11390, 11181): the first plot p4 centred inside the tower footprint and walled the board in, so the drop stands clear of the tower, 32 m from the keeper shed"

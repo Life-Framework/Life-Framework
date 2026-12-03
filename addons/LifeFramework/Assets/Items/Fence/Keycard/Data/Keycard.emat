@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{A5900BE5505E87DA}Assets/Items/Fence/Keycard/Data/Keycard_BCR.edds"
+ NMOMap "{8A944F1C7F8B8237}Assets/Items/Fence/Keycard/Data/Keycard_NMO.edds"
+}
