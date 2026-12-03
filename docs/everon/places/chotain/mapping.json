@@ -207,7 +207,11 @@
         },
         {
           "place": "chotain",
-          "building": "b06"
+          "building": "b06",
+          "nudge": [
+            0,
+            -0.6
+          ]
         },
         {
           "place": "chotain",
