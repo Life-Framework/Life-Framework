@@ -1,0 +1,28 @@
+GenericEntity Fit_levie_board_Place {
+ components {
+  LF_PlaceComponent "{19A9B40857928B6D}" {
+   m_sKind "TownBoard"
+   m_sId "levie.board"
+  }
+  LF_FittedBuildingComponent "{34CA1BD19CF54E49}" {
+  }
+ }
+ coords 7468.6 136.9 4757.9
+}
+GenericEntity Fit_levie_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 7484.895 137.178 4752.584
+ angleY 180
+}
+GenericEntity Fit_levie_board_street_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7486.895 137.339 4752.618
+ angleY 180
+}
+GenericEntity Fit_levie_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7483.595 139.078 4752.561
+ angleY -91
+}

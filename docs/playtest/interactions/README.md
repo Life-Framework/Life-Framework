@@ -29,6 +29,8 @@ A layer entity in `addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_
    instead (`aim none` or another entity's row), or why `reach` found no spot (`no_spot ... clear= sight=`).
    **SKIP** for a row offered only in a state (a cuffed suspect, a job, a sentence, a running event): `aim none` there
    means "no state", not a hidden row. The skip patterns are `STATE` in `agent-box/proofs/island-actions.mjs`.
+   `--as prisoner|inmate|police` (#6286 follow-up) puts the proof character in that state and aims at the rows it gates, each
+   required to offer its own action (`MUST_OFFER`); `inmate` and the prison visit phone use client 2 (`up --clients 2`). Results: `police.md`.
 
 It builds on `interaction-points-proof` (the look-down at desks), `prop-reach-proof` (the pitch scan) and
 `npc-talk-reach-proof` (residents); a prop those cover gets the same answer here.

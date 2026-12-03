@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kit": "entre-deux-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -5.52,
+        -18.31
+      ],
+      "max": [
+        -2.79,
+        -17.68
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit for Entre-Deux b08 (#6215), the large house on the lawn east of the main street (yaw 103). The shared board kit assumes the street is 10 m out at +z of its host; on b01, a 1.7 m shed door 20 m from r01, it dropped the board on the dirt path under the trees (dark at 22:00, not on any road) and the lawn is over the board slot's 10 m margin from that door. Here the board stands on the lawn corner between r01 and the path to the house (about 5 m off b08's west wall), facing the road, 6 m from the vanilla street lamp (LampStreet_E_01_6m at 5767.5, 7018.8, lit by the engine at night) and the green mailbox, with a green bench 2.8 m north of it. Offsets are b08-local (world = b08 + rotation by 103 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        -2.79,
+        0,
+        -17.68
+      ],
+      "yaw": 167,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-bench",
+      "name": "Bench_Board",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -5.52,
+        0,
+        -18.31
+      ],
+      "yaw": 167,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": -0.1
+    }
+  ]
+}

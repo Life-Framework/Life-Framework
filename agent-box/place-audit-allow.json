@@ -270,6 +270,11 @@
       "why": "The Montignac town map board is the LF_TownBoard carrier, as at Meaux and Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement of r03 in front of the shop, and `aim` from 1.4 m in front offers LF_TownCard9 (island-actions PASS, look place:montignac/board, 22:00 too, #6150)."
     },
     {
+      "match": "^Fit_entre_deux_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Entre-Deux town map board is the LF_TownBoard carrier, as at Montignac and Meaux: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the lawn by the main street (look place:entre-deux/board, board close-up, 22:00 too), and `aim` offers LF_TownCard9 from 5771.2,213.57,7025.35 (island-actions PASS, #6215)."
+    },
+    {
       "match": "^Fit_chotain_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The village's town map board is the LF_TownBoard carrier, as at Provins and Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement outside the pub's garden gate (look place:chotain/board, board close-up, 22:00 too, #6203)."
@@ -550,6 +555,11 @@
       "match": "^Fit_chopyard_yard_chop_shop_(scrap|door_2) ",
       "kind": "contact",
       "why": "A scrap pile and a car door laid in the grass of the chop yard (#6231): the pile mesh and the door settle 5 to 8 cm into the turf and the vanilla cultivator wreck under the door, as scrap does. Both are unmeasured mesh rows; the oblique and top shots in the PR show them lying on the ground, not sunk through it."
+    },
+    {
+      "match": "^Fit_levie_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Levie town board (#6186) is a LF_TownBoard whose own mesh the audit reads as a point, so its action counts only the bench 1.0 m from it. The bench has to clear the board's right post (at 1.4 m the post goes through the seat; look close-up). `session.mjs island-actions --entity Fit_levie_board_sign_town_map` aimed at the board and the interact key offered LF_TownCard9 from the pavement; the same board sits in the baseline for Saint-Philippe."
     },
     {
       "match": "^Fit_montignac_factory_factory_fascia ",
