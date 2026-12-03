@@ -57,6 +57,7 @@ The table is `AREAS` in the proof.
 | `processing` | not an area: a selection (`PROCESSING_PLACES`, `PROCESSING_ENTITY`) of every processor and chain station (juicer, smelter, still barn, smokehouse, saws, racks, recycler); results in `processing.md` |
 | `civic` | not an area: a place filter (`CIVIC_PLACES`, minus lamps, glows, fills, benches, chairs) for the Saint-Philippe town hall, the five village halls, the bank and its ATMs and the airfield flight desk; results in `civic.md` |
 | `police` | not an area: a place filter (`POLICE_PLACES`) for the station, motor pool, town jail and the Correctional Center gate, cells, visit, work and bay; results in `police.md` |
+| `boards` | not an area: a selection (`BOARDS_PLACES`, `BOARDS_ENTITY`) of the eight town map boards, job, price, depot and supply boards, every payphone and the labour counter; results in `boards.md` (#6288) |
 | `outlying` | everything else (mines, outposts, supply drops, turf, depots, lighthouse, ...) |
 
 ## Proof of the proof (2026-12-02, island session, lowspec)
