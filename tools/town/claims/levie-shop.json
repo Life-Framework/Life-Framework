@@ -8,7 +8,7 @@
   "kinds": [
     "StoreCounter"
   ],
-  "rows": 25,
+  "rows": 54,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
