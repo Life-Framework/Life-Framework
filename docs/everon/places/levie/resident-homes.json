@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "place": "levie",
+ "homes": [
+  {
+   "id": "sp:b10",
+   "resident": "levie_garnier",
+   "placeId": "levie.house",
+   "keepLock": true
+  },
+  {
+   "id": "sp:b01",
+   "resident": "levie_faure",
+   "placeId": "levie.home.levie_faure"
+  }
+ ]
+}

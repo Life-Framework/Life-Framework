@@ -7,6 +7,7 @@
 //   - every plate hangs on the street side: no shell wall within 10 m in front of it (a fixture room and every committed plate, #3887), and none in a probed door's swing or walk-up;
 //   - every plate title is a row of the pack string table, and each plate's sign id is a row of the sign overlay file.
 // red-proof (#3887): with the generator seating on the first wall a ray finds, the committed ResidentPlate_saint_philippe_sp_b09 hung 3.7 m inside its house and the "plate faces open air" case printed FAIL.
+// red-proof (#6191): before Levie was listed, `town residenthomes levie` printed `REFUSE  no resident homes listed for levie`, and with Homes_levie_resident.layer moved away the selftest died on the missing layer (2026-12-03).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -34,15 +35,17 @@ for (const place of Object.keys(HOMES_BY_PLACE)) {
 const HOMES = HOMES_BY_PLACE[place];
 const snake = place.replace(/-/g, "_");
 const layer = read(`${LAYER_DIR}/Homes_${place}_resident.layer`);
-const shared = HOMES.some((h) => h.existing) ? read(`${LAYER_DIR}/Place_${place}_residents.layer`) : "";
+const sharedOf = (h) => read(`${LAYER_DIR}/${h.existingLayer ?? `Place_${place}_residents.layer`}`);
 const conf = confAll;
 const signs = read(`${SIGN_DIR}/${signFileName(place)}`);
 const st = read(ST_FILE);
 check(new Set(HOMES.map((h) => placeIdOf(place, h))).size >= HOMES.length - 1, "the homes' place ids are distinct (b15 names the shared place)");
 for (const h of HOMES) {
   const id = placeIdOf(place, h);
-  if (h.existing) check(shared.includes(`m_sId "${id}"`), `${h.resident}: the residents slot places ${id}`);
-  else {
+  if (h.existing) {
+    check(sharedOf(h).includes(`m_sId "${id}"`), `${h.resident}: the residents slot places ${id}`);
+    check(layer.includes(`m_sSignId "${signId(h)}"`), `${h.resident}: the layer has a plate`);
+  } else {
     check(layer.includes(`m_sId "${id}"`) && layer.includes('m_sKind "House"'), `${h.resident}: the layer places the House ${id}`);
     check(layer.includes(`m_sSignId "${signId(h)}"`), `${h.resident}: the layer has a plate`);
     check(layer.includes(`ResidentBench_${snake}_${h.row.replace(":", "_")} `) && layer.includes('m_sAnchorId "bench"'), `${h.resident}: the layer has a bench anchor outside the house`);
@@ -58,9 +61,19 @@ for (const h of HOMES) {
 check(!/m_sOwner/.test(layer), "no resident home has an owner");
 check(withTitles(st, HOMES) === st, "the string table already holds every plate title (the generator adds nothing)");
 check(existsSync(join(ROOT, "docs/everon/places", place, "resident-homes.json")), "resident-homes.json is committed");
-check(locksMain([place, "--check"], { root: ROOT }) === 0, "`town locks --check` agrees with the committed layer");
-const locks = read(`${LAYER_DIR}/Locks_${place}.layer`);
-for (const h of HOMES) if (!h.existing) check(!locks.includes(`Lock_${snake}_${h.row.replace(":", "_")} `), `${place} ${h.row} keeps no Private lock marker`);
+// Every home with a glow (#6191): a lit window glow on the plate's wall, on from 18:00 and still on at 22:00.
+for (const h of HOMES) {
+  const glow = layer.match(new RegExp(String.raw`ResidentGlow_${snake}_${h.row.replace(":", "_")} [^\n]*\{[\s\S]*?m_fHourOff (\d+)`));
+  if (h.glow) check(glow && Number(glow[1]) >= 23, `${h.resident}: a doorstep glow that is still on at 22:00`);
+  else check(!glow, `${h.resident}: no glow row without the flag`);
+}
+// A place whose Locks layer is not written yet (Levie waits for #6192) has no lock markers to judge.
+const locksFile = `${LAYER_DIR}/Locks_${place}.layer`;
+if (existsSync(join(ROOT, locksFile))) {
+  check(locksMain([place, "--check"], { root: ROOT }) === 0, "`town locks --check` agrees with the committed layer");
+  const locks = read(locksFile);
+  for (const h of HOMES) if (!h.existing) check(!locks.includes(`Lock_${snake}_${h.row.replace(":", "_")} `), `${place} ${h.row} keeps no Private lock marker`);
+}
 }
 
 // A fixture room, 4 x 4 m and 3 m tall, centred on the origin: a plate on its outside face looks at open air, one on an inside face looks at the far wall.
