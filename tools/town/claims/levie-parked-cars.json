@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "place": "levie",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "levie",
+      "building": "b03"
+    },
+    {
+      "place": "levie",
+      "building": "b02"
+    },
+    {
+      "place": "levie",
+      "building": "b10"
+    },
+    {
+      "place": "levie",
+      "building": "b25"
+    },
+    {
+      "place": "levie",
+      "building": "b45"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_levie_parked-cars.layer",
+  "kinds": [],
+  "rows": 5,
+  "date": "2026-12-03"
+}
