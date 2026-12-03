@@ -106,13 +106,14 @@
       "role": "interactable",
       "verb": "on floor",
       "offset": [
-        -2.45,
-        0,
-        -3.55
+        -4.92,
+        0.036,
+        -3.57
       ],
       "yaw": 0,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "keepY": true
     },
     {
       "id": "jail-cell-door",
