@@ -1,0 +1,28 @@
+GenericEntity Fit_montignac_board_Place {
+ components {
+  LF_PlaceComponent "{86B4F489888136EB}" {
+   m_sKind "TownBoard"
+   m_sId "montignac.board"
+  }
+  LF_FittedBuildingComponent "{23E7B483261FBF07}" {
+  }
+ }
+ coords 4763.4 164.7 7069.9
+}
+GenericEntity Fit_montignac_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 4775.68 165.004 7081.031
+ angleY 60
+}
+GenericEntity Fit_montignac_board_board_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4774.48 0 7083.11
+ angleY 60
+}
+GenericEntity Fit_montignac_board_board_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4773.53 165.043 7084.755
+ angleY 60
+}
