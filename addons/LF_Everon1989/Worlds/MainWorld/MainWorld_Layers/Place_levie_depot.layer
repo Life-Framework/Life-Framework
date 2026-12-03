@@ -35,23 +35,23 @@ GenericEntity Fit_levie_depot_depot_load : "{3330A0000000F001}Prefabs/Props/Fuel
  angleY -146
 }
 GenericEntity Fit_levie_depot_drum_blue_1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 7484.294 142.953 4645.344
+ coords 7484.294 142.927 4645.344
  angleY -126
 }
 GenericEntity Fit_levie_depot_drum_blue_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 7483.268 142.932 4645.433
+ coords 7483.268 142.906 4645.433
  angleY -66
 }
 GenericEntity Fit_levie_depot_drum_base_1 : "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et" {
- coords 7483.9 143.05 4644.403
+ coords 7483.9 143.029 4644.403
  angleY -6
 }
 GenericEntity Fit_levie_depot_drum_base_2 : "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et" {
- coords 7482.875 143.065 4644.492
+ coords 7482.875 143.141 4644.492
  angleY -136
 }
 GenericEntity Fit_levie_depot_pallet_1 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
- coords 7476.489 142.612 4653.624
+ coords 7476.489 142.586 4653.624
  angleY -146
 }
 GenericEntity Fit_levie_depot_pallet_box : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
@@ -103,11 +103,11 @@ GenericEntity Fit_levie_depot_jerrycan_2 : "{62B2ADC4243454F9}Prefabs/Props/Civi
  angleY 154
 }
 GenericEntity Fit_levie_depot_drum_rust_1 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
- coords 7477.665 143.248 4640.166
+ coords 7477.665 143.235 4640.166
  angleY -76
 }
 GenericEntity Fit_levie_depot_drum_grey_1 : "{7D52C517720EF2F6}Prefabs/Props/Industrial/BarrelMetal_01_grey.et" {
- coords 7476.695 143.206 4640.337
+ coords 7476.695 143.195 4640.337
  angleY 74
 }
 GenericEntity Fit_levie_depot_pallet_pile : "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et" {
@@ -159,19 +159,19 @@ SCR_DestructibleEntity Fit_levie_depot_fence_11 : "{57873EAF69D5450E}Prefabs/Str
  angleY -146
 }
 GameEntity Fit_levie_depot_depot_lamp_drum : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 7484.294 144.043 4645.344
+ coords 7484.294 144.017 4645.344
  angleY 34
 }
 GenericEntity Fit_levie_depot_depot_glow_drum : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7484.294 144.323 4645.344
+ coords 7484.294 144.297 4645.344
  angleY 34
 }
 GameEntity Fit_levie_depot_depot_lamp_gate : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 7476.695 144.296 4640.337
+ coords 7476.695 144.285 4640.337
  angleY 34
 }
 GenericEntity Fit_levie_depot_depot_glow_gate : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7476.695 144.576 4640.337
+ coords 7476.695 144.565 4640.337
  angleY 34
 }
 GenericEntity Fit_levie_depot_drum_grey_2 : "{7D52C517720EF2F6}Prefabs/Props/Industrial/BarrelMetal_01_grey.et" {
@@ -187,14 +187,14 @@ GenericEntity Fit_levie_depot_depot_glow_load : "{86D9B6CC9F81ADAF}Prefabs/Props
  angleY 34
 }
 GenericEntity Fit_levie_depot_drum_rust_2 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
- coords 7471.526 143.192 4643.582
+ coords 7471.526 143.212 4643.582
  angleY -26
 }
 GameEntity Fit_levie_depot_depot_lamp_board : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 7471.526 144.282 4643.582
+ coords 7471.526 144.302 4643.582
  angleY 34
 }
 GenericEntity Fit_levie_depot_depot_glow_board : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7471.526 144.562 4643.582
+ coords 7471.526 144.582 4643.582
  angleY 34
 }
