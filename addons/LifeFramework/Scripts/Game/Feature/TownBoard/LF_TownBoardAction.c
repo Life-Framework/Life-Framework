@@ -9,44 +9,69 @@ class LF_TownBoardCardAction : ScriptedUserAction
 	[Attribute("0", UIWidgets.EditBox, "Card slot on the board (0 .. 11: left to right, top row first)")]
 	protected int m_iSlot;
 
-	protected LF_SignComponent m_Sign;
+	//! The cork stands this far above the board root (the `Board` child's `coords 0 1 0` in the prefab).
+	static const float CORK_UP_M = 1.0; // lf-fixed: prefab geometry of LF_TownBoard.et
+	//! How far from the expected spot the root or the cork is still taken for the other half.
+	static const float PAIR_M = 0.5; // lf-fixed: slack for a root placed on a slope
+
+	protected static IEntity s_pHost;
 
 	//------------------------------------------------------------------------------------------------
-	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
-	{
-		m_Sign = LF_Component<LF_SignComponent>.Find(BoardOf(pOwnerEntity));
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! The card contexts live on the cork child of the board prefab: it has the mesh and collider the
-	//! engine's interaction pick finds (a mesh-less root offered nothing to a player, #6227), so the
-	//! action's owner is the cork and the board proper (sign id, face, origin) is its parent.
+	//! The card contexts live on the cork of the board prefab, not on its root. The root has no mesh,
+	//! so the world flattens its children into separate entities, and the engine's interaction pick
+	//! finds an actions manager only on an entity with its own mesh and collider: the twelve contexts on
+	//! the mesh-less root were never offered to a player (aim: none, #6227). The action's owner is the
+	//! cork; the board proper (sign id, face) is the board root one metre below it.
 	static IEntity BoardOf(IEntity owner)
 	{
-		if (owner && owner.GetParent())
-			return owner.GetParent();
+		if (!owner || owner.FindComponent(LF_TownBoardComponent))
+			return owner;
+
+		IEntity board = LF_TownBoardComponent.NearestRoot(owner.GetOrigin() - Vector(0, CORK_UP_M, 0), PAIR_M);
+		if (board)
+			return board;
 
 		return owner;
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The entity that hosts the card actions of a town board root: its cork child. The root itself when
-	//! it is no board or the child is not there (a dedicated server has no cork). Harness lookups use it.
+	//! The entity that hosts the card actions of a town board root: its cork. The root itself when it is
+	//! no board, or when no cork is loaded (a dedicated server flattens it too, so this finds it there).
+	//! Harness lookups use it.
 	static IEntity HostOf(IEntity board)
 	{
 		if (!board || !board.FindComponent(LF_TownBoardComponent) || board.FindComponent(BaseActionsManagerComponent))
 			return board;
 
-		IEntity child = board.GetChildren();
-		while (child)
-		{
-			if (child.FindComponent(BaseActionsManagerComponent))
-				return child;
-
-			child = child.GetSibling();
-		}
+		s_pHost = null;
+		GetGame().GetWorld().QueryEntitiesBySphere(board.GetOrigin() + Vector(0, CORK_UP_M, 0), PAIR_M, CollectHost, null, EQueryEntitiesFlags.ALL);
+		IEntity host = s_pHost;
+		s_pHost = null;
+		if (host)
+			return host;
 
 		return board;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool CollectHost(IEntity entity)
+	{
+		if (!entity || !entity.FindComponent(BaseActionsManagerComponent))
+			return true;
+
+		BaseActionsManagerComponent manager = BaseActionsManagerComponent.Cast(entity.FindComponent(BaseActionsManagerComponent));
+		array<BaseUserAction> actions = {};
+		manager.GetActionsList(actions);
+		foreach (BaseUserAction action : actions)
+		{
+			if (LF_TownBoardCardAction.Cast(action))
+			{
+				s_pHost = entity;
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -103,15 +128,17 @@ class LF_TownBoardCardAction : ScriptedUserAction
 			return;
 		}
 
-		LF_TownBoardSheet.Open(card, BoardOf(pOwnerEntity));
-		ReportRead(pUserEntity);
+		IEntity board = BoardOf(pOwnerEntity);
+		LF_TownBoardSheet.Open(card, board);
+		ReportRead(board, pUserEntity);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! The board counts as read for the quests: the server checks the board stands beside the reader.
-	protected void ReportRead(IEntity user)
+	protected void ReportRead(IEntity board, IEntity user)
 	{
-		if (!m_Sign || m_Sign.GetSignId().IsEmpty())
+		LF_SignComponent sign = LF_Component<LF_SignComponent>.Find(board);
+		if (!sign || sign.GetSignId().IsEmpty())
 			return;
 
 		LF_QuestTrackerComponent tracker = LF_QuestTrackerComponent.Cast(user.FindComponent(LF_QuestTrackerComponent));
@@ -121,6 +148,6 @@ class LF_TownBoardCardAction : ScriptedUserAction
 			return;
 		}
 
-		tracker.AskSignRead(m_Sign.GetSignId());
+		tracker.AskSignRead(sign.GetSignId());
 	}
 }

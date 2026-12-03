@@ -81,7 +81,8 @@ class LF_ReachHarness
 		}
 
 		array<UserActionContext> contexts = {};
-		Collect(target, contexts, 0);
+		// A town board hosts its card rows on its cork, a separate entity beside the root (#6227).
+		Collect(LF_TownBoardCardAction.HostOf(target), contexts, 0);
 		string list;
 		int shown;
 		foreach (UserActionContext context : contexts)
@@ -409,16 +410,6 @@ modded class LF_AgentHarnessVerbs
 			if (cmd.Arg1.IsEmpty())
 			{
 				LF_AgentHarness.Answer(cmd.Id, "error", "need_entity");
-				return true;
-			}
-
-			// A part only the client has (the town board's cork child, which hosts its card rows and is not on a dedicated
-			// server, #6227) is listed from this client's own world; anything else is the server's answer.
-			string localError;
-			string localList = LF_ReachHarness.ListContexts(cmd.Arg1, localError);
-			if (!localList.IsEmpty() && !localList.Contains(" c=none") && LF_TownBoardCardAction.HostOf(LF_AgentHarness.ResolveNamed(cmd.Arg1)) != LF_AgentHarness.ResolveNamed(cmd.Arg1))
-			{
-				LF_AgentHarness.Answer(cmd.Id, "ok", localList);
 				return true;
 			}
 
