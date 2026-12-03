@@ -439,6 +439,112 @@
           "blocks": []
         }
       ]
+    },
+    {
+      "id": "coal-lamp-counter",
+      "name": "Coal_LampCounter",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -24.7,
+        0,
+        4.1
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.98
+    },
+    {
+      "id": "coal-glow-counter",
+      "name": "Coal_GlowCounter",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -24.7,
+        0,
+        4.1
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 1.3
+    },
+    {
+      "id": "coal-glow-flood-a",
+      "name": "Coal_GlowFloodA",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -17,
+        0,
+        6.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.3
+    },
+    {
+      "id": "coal-glow-flood-b",
+      "name": "Coal_GlowFloodB",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.3
+    },
+    {
+      "id": "coal-lamp-sign",
+      "name": "Coal_LampSign",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -28.6,
+        0,
+        10.4
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.02
+    },
+    {
+      "id": "coal-glow-sign",
+      "name": "Coal_GlowSign",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -28.6,
+        0,
+        10.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.3
     }
   ],
   "clear": [
