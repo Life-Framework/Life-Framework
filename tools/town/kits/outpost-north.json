@@ -684,7 +684,7 @@
       "verb": "on outpost-table",
       "offset": [
         -11.1,
-        0.8,
+        0.832,
         12.2
       ],
       "yaw": 0,
@@ -836,6 +836,202 @@
       "class": "ParticleEffectEntity",
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "outpost-stool-qm",
+      "name": "Outpost_Stool_QM",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.2,
+        0,
+        15
+      ],
+      "yaw": -90,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-lamp-qm",
+      "name": "Outpost_Lamp_QM",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on outpost-stool-qm",
+      "offset": [
+        -4.2,
+        0.409,
+        15
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-glow-qm",
+      "name": "Outpost_Glow_QM",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on outpost-lamp-qm",
+      "offset": [
+        -4.2,
+        0.689,
+        15
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-stool-buyer",
+      "name": "Outpost_Stool_Buyer",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0.4,
+        0,
+        12.9
+      ],
+      "yaw": -90,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-lamp-buyer",
+      "name": "Outpost_Lamp_Buyer",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on outpost-stool-buyer",
+      "offset": [
+        0.4,
+        0.475,
+        12.9
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-glow-buyer",
+      "name": "Outpost_Glow_Buyer",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on outpost-lamp-buyer",
+      "offset": [
+        0.4,
+        0.755,
+        12.9
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-lamp-mechanic",
+      "name": "Outpost_Lamp_Mechanic",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on outpost-workbench-1",
+      "offset": [
+        -2.6,
+        0.92,
+        16.302
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-glow-mechanic",
+      "name": "Outpost_Glow_Mechanic",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on outpost-lamp-mechanic",
+      "offset": [
+        -2.6,
+        1.2,
+        16.302
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "outpost-marsbox-1",
+      "name": "Outpost_MarsBox_1",
+      "prefab": "{88A1A9164B53E2E5}Prefabs/Props/Industrial/Pallets/MarsBox_01_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -14.4,
+        0,
+        14.2
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.016
+    },
+    {
+      "id": "outpost-gastank-1",
+      "name": "Outpost_GasTank_1",
+      "prefab": "{0712799E7E8A0D56}Prefabs/Props/Industrial/GasTank_02_rusty.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -14.4,
+        0,
+        10.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "outpost-barrel-2",
+      "name": "Outpost_Barrel_2",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2.6,
+        0,
+        7.9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.024
+    },
+    {
+      "id": "outpost-toolbox-1",
+      "name": "Outpost_ToolBox_1",
+      "prefab": "{174E332EF84362B2}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.2,
+        0,
+        19.1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
     },
     {
       "id": "approach-lamp-1",

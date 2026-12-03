@@ -49,6 +49,7 @@ The table is `AREAS` in the proof.
 | `jobs` | `saint-philippe_` labour, taxi, parcel, parcel-drops, postal-drops, buyer-spots, farm, orchard, wheatfield, woodlot, fuel-drops, org |
 | `dock` | every `saint-philippe-dock_*` place, `saint-philippe_harbour` |
 | `transport` | `saint-philippe-districts_garage`, `saint-philippe_` carlot, bus-stops, helipads, parked-cars, payphones; `airfield_*` |
+| `vehicles` | not an area: a place filter (`VEHICLE_PLACES`) for every place that sells, stores, locks or impounds a vehicle; results in `vehicles.md` |
 | `outlying` | everything else (mines, outposts, supply drops, turf, depots, lighthouse, ...) |
 
 ## Proof of the proof (2026-12-02, island session, lowspec)
