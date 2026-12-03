@@ -164,6 +164,7 @@
     },
     "taxi": {
       "building": "b01",
+      "kit": "chotain-taxi",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (house), 24.2 m from the centre; the kit sets it against the kerb"
