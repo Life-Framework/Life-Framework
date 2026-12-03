@@ -1,0 +1,88 @@
+GenericEntity Fit_montignac_hall_Place {
+ components {
+  LF_PlaceComponent "{52244B52997F0525}" {
+   m_sKind "Hall"
+   m_sId "montignac.hall"
+  }
+  LF_FittedBuildingComponent "{7E40C6F1817FF537}" {
+  }
+ }
+ coords 4806.9 166.7 7082.1
+}
+GenericEntity Fit_montignac_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{43A70A7D3EBBCB5A}" {
+   m_sKind "Clerk"
+   m_sId "montignac.hall"
+  }
+ }
+ coords 4806.9 166.7 7082.1
+}
+GenericEntity Fit_montignac_hall_town_hall_furniture_01 : "{73F7E5F730727D8C}Prefabs/Buildings/TownHall/Furniture/TownHall_furniture_01.et" {
+ coords 4806.9 166.5 7082.1
+ angleY -119
+}
+LF_NpcBaseEntity Fit_montignac_hall_town_hall_clerk : "{446165FE77D592AC}Prefabs/Characters/Npcs/Outfits/LF_Npc_Clerk_1.et" {
+ coords 4801.049 166.7 7088.118
+ angleY -119
+}
+GenericEntity Fit_montignac_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4807.27 169.45 7082.877
+ angleY -119
+}
+GenericEntity Fit_montignac_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4808.87 169.45 7079.99
+ angleY -119
+}
+GenericEntity Fit_montignac_hall_hall_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4805.767 169.45 7085.588
+ angleY -119
+}
+GenericEntity Fit_montignac_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4803.432 168.6 7071.031
+ angleY -119
+}
+GenericEntity Fit_montignac_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4802.123 168.6 7073.392
+ angleY -119
+}
+GenericEntity Fit_montignac_hall_hall_glow_3 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4796.984 168.6 7082.663
+ angleY -119
+}
+GenericEntity Fit_montignac_hall_hall_glow_4 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4795.675 168.6 7085.025
+ angleY -119
+}
+GenericEntity Fit_montignac_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_montignac"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4799.912 169.7 7078.226
+ angleY -119
+}

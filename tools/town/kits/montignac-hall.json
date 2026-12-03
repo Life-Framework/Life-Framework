@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "kit": "montignac-hall",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/arrival.json",
+    "also": [
+      "tools/town/kits/labour.json",
+      "tools/town/kits/levie-hall.json"
+    ],
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{76D7178C2C1F92A9}Prefabs/Structures/Services/Government/MunicipalOffice_E_01/MunicipalOffice_E_01_Base.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -4,
+        -3
+      ],
+      "max": [
+        9,
+        10
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The Montignac town hall (mairie, b02, MunicipalOffice_E_01, #6144) in the arrival kit's frame: the building's own bare ground-floor hall gets the town-hall furniture set (licence desk, post counter, filing cabinets, notice boards, office benches), a clerk, three ceiling lamps for 22:00, a Town Hall fascia over the entrance and a street bench on the pavement. No labour counter, no spawn markers, no rules plate: those belong to the Saint-Philippe hall. Rows are rigid: shift, never stretch."
+  },
+  "clear": [],
+  "rows": [
+    {
+      "id": "town-hall-furniture-01",
+      "prefab": "{73F7E5F730727D8C}Prefabs/Buildings/TownHall/Furniture/TownHall_furniture_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "-x",
+      "floor": "all"
+    },
+    {
+      "id": "town-hall-clerk",
+      "name": "Montignac_Hall_Clerk",
+      "prefab": "{446165FE77D592AC}Prefabs/Characters/Npcs/Outfits/LF_Npc_Clerk_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        8.1,
+        0.2,
+        2.2
+      ],
+      "yaw": 0,
+      "class": "LF_NpcBaseEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-lamp-1",
+      "name": "Montignac_Hall_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0.5,
+        2.95,
+        -0.7
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-lamp-2",
+      "name": "Montignac_Hall_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.8,
+        2.95,
+        -0.7
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-lamp-3",
+      "name": "Montignac_Hall_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3.6,
+        2.95,
+        -0.7
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-glow-1",
+      "name": "Montignac_Hall_Glow_1",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -8,
+        2.1,
+        8.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-glow-2",
+      "name": "Montignac_Hall_Glow_2",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -5.3,
+        2.1,
+        8.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-glow-3",
+      "name": "Montignac_Hall_Glow_3",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        5.3,
+        2.1,
+        8.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-glow-4",
+      "name": "Montignac_Hall_Glow_4",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        8,
+        2.1,
+        8.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        0,
+        3.2,
+        7.99
+      ],
+      "yaw": 0,
+      "wall": "+z",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"hall_montignac\"",
+            "m_vRimColor": "0.85 0.7 0.3",
+            "m_vPaintColor": "0.12 0.22 0.15",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}

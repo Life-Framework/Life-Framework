@@ -9089,6 +9089,21 @@ StringTable {
      Target_en_us "Iron ore in the rocks here. The furnace stands next to them."
      Comment "Mining sign card, What section."
     }
+    CustomStringTableItem "{15989AD6ACCBDD13}" {
+     Id "LF-Sign_MontignacHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Montignac town hall sign (island polish #6144)."
+    }
+    CustomStringTableItem "{16F7F7B63D84D459}" {
+     Id "LF-Sign_MontignacHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Montignac town hall fascia over the entrance (island polish #6144). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{C1DA46B712A065A6}" {
+     Id "LF-Sign_MontignacHall_What"
+     Target_en_us "The town hall: the clerk keeps the register, the licenses and the notices for Montignac."
+     Comment "What line of the Montignac town hall sign (island polish #6144)."
+    }
     CustomStringTableItem "{1C6E83A09D47B25F}" {
      Id "LF-Sign_MontignacPub_How"
      Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
