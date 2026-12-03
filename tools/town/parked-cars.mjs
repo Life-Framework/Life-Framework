@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { LIMITS, doorZone, measureTown, obbPenetration, parseDoor } from "../../agent-box/place-audit.mjs";
 import { CLAIMS_DIR, LAYER_DIR, claimNameOf, layerNameOf } from "./check.mjs";
 
-export const help = "parked-cars <place> [--slot <id>] [--probe] [--dry] [--no-audit]   a parked-cars outposts slot (default parked-cars; police-cars #3875): one marker (a drop's \"count\", default 1) beside each drop building, on the kerb, clear of roads, doors and stops; --probe sites each one on the island by ray; writes the layer and the claim";
+export const help = "parked-cars <place> [--slot <id>] [--probe] [--dry] [--no-audit]   a parked-cars outposts slot (default parked-cars; police-cars #3875): one marker (a drop's \"count\", default 1; \"nudge\": [dx, dz] moves its spot) beside each drop building, on the kerb, clear of roads, doors and stops; --probe sites each one on the island by ray; writes the layer and the claim";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const SLOT = "parked-cars";
@@ -212,6 +212,14 @@ export function worldOf(dossier, drops, others) {
   return { buildings, doors, props, roads, layers: others.all, taxi: others.taxi, placed: [] };
 }
 
+// A drop may carry "nudge": [dx, dz] (metres, world axes): the chosen spot moves by it, so a seat the probe cannot judge (the strict audit found Chotain
+// b06's car clipping a pipe railing the probe's box missed, #6206) stays fixed across a regeneration instead of living as a hand edit in the layer.
+export function applyNudge(spot, drop) {
+  const n = drop?.nudge;
+  if (!Array.isArray(n) || n.length !== 2 || !n.every(Number.isFinite)) return spot;
+  return { ...spot, x: r3(spot.x + n[0]), z: r3(spot.z + n[1]) };
+}
+
 // `accept(drop, cand)` (--probe) answers { ok, y, why } for one candidate; without it the dossier's ground height is used. `tries`
 // candidates per drop are offered to it. `all` holds every drop's shortlist (the probe's input).
 export function plan({ mapping, dossiers, others, slot = SLOT, accept = null, tries = 1 }) {
@@ -262,6 +270,7 @@ export function plan({ mapping, dossiers, others, slot = SLOT, accept = null, tr
         problems.push(`${drop.place}/${drop.building}: no spot (${Object.entries(reasons).map(([k, v]) => `${k} x${v}`).join(", ") || "none tried"})`);
         continue;
       }
+      spot = applyNudge(spot, drop);
       world.placed.push([spot.x, spot.z]);
       anchor ??= spot;
       const tail = count > 1 ? `_${n + 1}` : "";
