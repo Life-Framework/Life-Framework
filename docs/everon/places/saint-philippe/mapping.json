@@ -588,6 +588,7 @@
     },
     "supermarket": {
       "building": "b66",
+      "kit": "saint-philippe-supermarket",
       "why": [
         "ShopModern_E_01 (shop), 483 m2, 2 floors, 9 doors, the modern shop by the bank in the west of the village",
         "D10 pick (#3217), allocation S1 #3219: the village supermarket (food and drink); the supermarket kit exists"
