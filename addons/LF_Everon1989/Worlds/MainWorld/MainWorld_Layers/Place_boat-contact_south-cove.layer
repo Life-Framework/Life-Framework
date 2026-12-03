@@ -13,10 +13,10 @@ GenericEntity Fit_boat_contact_south_cove_lamp_glow : "{86D9B6CC9F81ADAF}Prefabs
  coords 6400.4 0.866 4477.4
 }
 GenericEntity Fit_boat_contact_south_cove_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
- coords 6397.7 0.624 4477.9
+ coords 6397.7 0.613 4477.9
  angleY 20
 }
 GenericEntity Fit_boat_contact_south_cove_trap : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
- coords 6401.6 0.669 4478.3
+ coords 6401.6 0.694 4478.3
  angleY 70
 }
