@@ -35,31 +35,31 @@ LF_NpcBaseEntity Fit_saint_philippe_dock_fish_counter_fishmonger : "{BA9D931A066
  angleY -18
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_stall : "{D8B83A318AE3611E}Prefabs/Props/Commercial/MarketStand_01.et" {
- coords 4392.766 6.2 10967.743
+ coords 4392.766 6.236 10967.743
  angleY -18
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_stall_trout : "{B53ED78726EE7B92}Prefabs/Props/Market/LF_FishCrate_Trout.et" {
- coords 4392.385 7.23 10967.619
+ coords 4392.385 7.266 10967.619
  angleY -18
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_stall_perch : "{205372D08C3BE977}Prefabs/Props/Market/LF_FishCrate_Perch.et" {
- coords 4393.146 7.23 10967.867
+ coords 4393.146 7.266 10967.867
  angleY -18
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_stall_bass : "{BD66C45C63DFAC81}Prefabs/Props/Market/LF_FishDecor_Bass.et" {
- coords 4392.673 7.307 10968.028
+ coords 4392.673 7.343 10968.028
  angleY 72
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_stall_tuna : "{8A1CDDD1EB92D7E7}Prefabs/Props/Market/LF_FishDecor_TunaSmall.et" {
- coords 4392.858 7.301 10967.458
+ coords 4392.858 7.337 10967.458
  angleY 72
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_stall_scale : "{2A0C495C5BB7E833}Prefabs/Props/Commercial/ScaleShop_01/ScaleShop_01_Base.et" {
- coords 4393.764 7.23 10968.067
+ coords 4393.764 7.266 10968.067
  angleY -18
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
- coords 4390.012 6.2 10967.479
+ coords 4390.012 6.24 10967.479
  angleY -18
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_price_board : "{B47D2C9E5A1F8036}Prefabs/Props/Market/LF_PriceBoard.et" {
@@ -67,11 +67,11 @@ GenericEntity Fit_saint_philippe_dock_fish_counter_price_board : "{B47D2C9E5A1F8
  angleY -18
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_trap_a : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
- coords 4395.554 6.2 10964.338
+ coords 4395.554 6.188 10964.338
  angleY -3
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_trap_b : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
- coords 4395.939 6.2 10965.094
+ coords 4395.939 6.188 10965.094
  angleY 62
 }
 GenericEntity Fit_saint_philippe_dock_fish_counter_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {

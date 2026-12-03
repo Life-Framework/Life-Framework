@@ -92,7 +92,8 @@
       ],
       "yaw": 0,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.036
     },
     {
       "id": "stall-trout",
@@ -182,7 +183,8 @@
       ],
       "yaw": 0,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.04
     },
     {
       "id": "price-board",
@@ -208,7 +210,7 @@
       "verb": "on floor",
       "offset": [
         2.9,
-        0.2,
+        0.188,
         -2.9
       ],
       "yaw": 15,
@@ -223,7 +225,7 @@
       "verb": "on floor",
       "offset": [
         3.5,
-        0.2,
+        0.188,
         -2.3
       ],
       "yaw": 80,
