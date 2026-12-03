@@ -250,23 +250,23 @@ GenericEntity Fit_chotain_pub_pub_table_1 : "{8FB2845D48F4E02A}Prefabs/Props/Fur
  angleY 139
 }
 GenericEntity Fit_chotain_pub_pub_chair_1a : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
- coords 7067.046 118.45 6001.537
+ coords 7067.046 118.44 6001.537
  angleY 139
 }
 GenericEntity Fit_chotain_pub_pub_chair_1b : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
- coords 7068.227 118.45 6000.179
+ coords 7068.227 118.44 6000.179
  angleY -41
 }
 GenericEntity Fit_chotain_pub_pub_table_2 : "{8FB2845D48F4E02A}Prefabs/Props/Furniture/TableOld_01/TableOld_01_white.et" {
- coords 7065.523 118.45 5999.021
+ coords 7065.976 118.45 5999.415
  angleY 139
 }
 GenericEntity Fit_chotain_pub_pub_chair_2a : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
- coords 7064.933 118.45 5999.7
+ coords 7065.386 118.44 6000.094
  angleY 139
 }
 GenericEntity Fit_chotain_pub_pub_chair_2b : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
- coords 7066.35 118.45 5998.68
+ coords 7066.501 118.44 5998.811
  angleY -41
 }
 GenericEntity Fit_chotain_pub_pub_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {

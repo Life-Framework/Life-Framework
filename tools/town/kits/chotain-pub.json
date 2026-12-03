@@ -745,7 +745,7 @@
       "verb": "on floor",
       "offset": [
         -1.9,
-        0.35,
+        0.34,
         2
       ],
       "yaw": 0,
@@ -760,7 +760,7 @@
       "verb": "on floor",
       "offset": [
         -1.9,
-        0.35,
+        0.34,
         3.8
       ],
       "yaw": 180,
@@ -774,7 +774,7 @@
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        0.9,
+        0.3,
         0.35,
         2.9
       ],
@@ -789,8 +789,8 @@
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        0.9,
-        0.35,
+        0.3,
+        0.34,
         2
       ],
       "yaw": 0,
@@ -804,8 +804,8 @@
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        0.5,
-        0.35,
+        0.3,
+        0.34,
         3.7
       ],
       "yaw": 180,
