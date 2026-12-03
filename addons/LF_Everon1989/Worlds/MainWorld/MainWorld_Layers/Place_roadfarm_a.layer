@@ -14,7 +14,7 @@ GenericEntity Fit_roadfarm_a_payphone : "{8F2C6E1D4B7A5093}Prefabs/Comms/LF_Payp
  angleY 40
 }
 GenericEntity Fit_roadfarm_a_fuel_drop : "{3E8B5A27C94D61F0}Prefabs/Props/Roleplay/LF_FuelDrop.et" {
- coords 5130.353 175.847 7021.241
+ coords 5130.353 175.835 7021.241
  angleY -20
 }
 GenericEntity Fit_roadfarm_a_jerrycan_a : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
@@ -24,10 +24,6 @@ GenericEntity Fit_roadfarm_a_jerrycan_a : "{62B2ADC4243454F9}Prefabs/Props/Civil
 GenericEntity Fit_roadfarm_a_jerrycan_b : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
  coords 5131.685 175.762 7021.428
  angleY 30
-}
-GenericEntity Fit_roadfarm_a_tire_pile : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
- coords 5138.543 175.375 7016.066
- angleY 50
 }
 GenericEntity Fit_roadfarm_a_barrel_blue : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
  coords 5137.06 175.392 7016.788

@@ -63,6 +63,7 @@
       "yaw": 30,
       "wall": "free",
       "floor": "f0",
+      "lift": -0.012,
       "mount": "terrain"
     },
     {
@@ -93,22 +94,6 @@
         4.5
       ],
       "yaw": 80,
-      "wall": "free",
-      "floor": "f0",
-      "mount": "terrain"
-    },
-    {
-      "id": "tire-pile",
-      "name": "RoadFarm_TirePile",
-      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        6.9,
-        0,
-        -4.2
-      ],
-      "yaw": 100,
       "wall": "free",
       "floor": "f0",
       "mount": "terrain"
