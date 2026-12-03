@@ -1,0 +1,14 @@
+{
+ "schema": 1,
+ "place": "meaux",
+ "homes": [
+  {
+   "id": "sp:b02",
+   "resident": "meaux_garnier",
+   "placeId": "meaux.house",
+   "also": [
+    "meaux_garnier_wife"
+   ]
+  }
+ ]
+}
