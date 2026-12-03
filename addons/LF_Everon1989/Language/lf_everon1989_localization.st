@@ -8934,6 +8934,21 @@ StringTable {
      Target_en_us "Iron ore in the rocks here. The furnace stands next to them."
      Comment "Mining sign card, What section."
     }
+    CustomStringTableItem "{1C6E83A09D47B25F}" {
+     Id "LF-Sign_MontignacPub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
+     Comment "How line of the Montignac pub sign (#6145)."
+    }
+    CustomStringTableItem "{E70B4D5A28F1936C}" {
+     Id "LF-Sign_MontignacPub_Title"
+     Target_en_us "Montignac Pub"
+     Comment "Title painted on the Montignac pub fascia on the street wall (#6145). Shown in the prompt as Read: Montignac Pub."
+    }
+    CustomStringTableItem "{93A5F1C8E6204B7D}" {
+     Id "LF-Sign_MontignacPub_What"
+     Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the road."
+     Comment "What line of the Montignac pub sign (#6145)."
+    }
     CustomStringTableItem "{2C369D85CBC200FE}" {
      Id "LF-Sign_Orchard_How"
      Target_en_us "*Gather Apple* or *Gather Plum* from a tree, then *Make 1 apple juice with 3 apples* at the juicer under the lean-to"
