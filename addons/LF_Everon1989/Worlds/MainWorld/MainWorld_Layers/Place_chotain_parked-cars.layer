@@ -1,0 +1,24 @@
+GenericEntity Fit_chotain_parked_cars_car_b12 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7069.994 119.643 6049.384
+ angleY 45
+}
+GenericEntity Fit_chotain_parked_cars_car_b06 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7121.432 117.418 5995.593
+ angleY -106
+}
+GenericEntity Fit_chotain_parked_cars_car_b07 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7034.271 117.827 5997.53
+ angleY 45
+}
+GenericEntity Fit_chotain_parked_cars_car_b14 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7036.166 116.994 5964.287
+ angleY -38
+}
+GenericEntity Fit_chotain_parked_cars_car_b19 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7107.364 118.963 6090.939
+ angleY 16
+}
+GenericEntity Fit_chotain_parked_cars_car_b27 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 7153.642 113.601 5945.579
+ angleY 178
+}

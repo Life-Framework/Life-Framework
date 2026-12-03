@@ -1,6 +1,6 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { arrive, clientBox, sessionDir } from "../session.mjs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { arrive, clientBox, parseState, sessionDir, sessionPaths } from "../session.mjs";
 import { ROOT, entitySpans, isHandheld, resolveChain } from "../../tools/actions/place-action-contexts.mjs";
 
 // Every placed interactable of a place, offered to a player (#6278, chapter #6025). One client on `up --mission island
@@ -14,7 +14,11 @@ import { ROOT, entitySpans, isHandheld, resolveChain } from "../../tools/actions
 // player's spot, the context point and the reason. A row that is offered only in
 // a state (a cuffed suspect, a job) is marked `SKIP` and never failed. The table is by area (docs/playtest/interactions/README.md);
 // the proof prints one PASS/FAIL/SKIP line per row and a count per area.
-//   node agent-box/session.mjs island-actions --area <name>[,<name>] [--entity A,B] [--offset N] [--limit N] [--list] [--verbose]
+//   node agent-box/session.mjs island-actions --area <name>[,<name>] [--entity A,B] [--as prisoner|police] [--offset N] [--limit N] [--list] [--verbose]
+//   --as <state> (#6286 follow-up): the rows a state gates (a STATE entry with a third field) are aimed at in that state, and only
+//   those rows run. `prisoner` books client 1 a short sentence in the town jail cell (`prisonbreak jail`, renewed before each
+//   row); `police` signs up at the station desk and clocks in (the island-cop-proof steps). The prison visit phone offers one
+//   call row per other player online: start the session with `--clients 2` for it.
 //   --list prints the discovered rows and needs no game. `--area all` is every area (hours); `--entity` names rows directly.
 // Builds on interaction-points-proof (the stand and look-down), prop-reach-proof (the pitch scan) and npc-talk-reach-proof.
 
@@ -58,6 +62,14 @@ export const POLICE_PLACES = /^(saint-philippe_(police|police-cars|jail)|prison_
 export const CIVIC_PLACES = /^(saint-philippe_(arrival|bank|atms)|(chotain|entre-deux|levie|meaux|montignac)_hall|airfield_desk)$/;
 export const CIVIC_NOT = /(_lamp|_flood|_glow|_fill|_bench|_chair)/;
 
+// The states `--as` can put the proof character in (a STATE row names the one it needs).
+export const AS_MODES = ["prisoner", "inmate", "police"];
+// A sentence short enough to stay in the town jail cell (LF_CustodyRules.CELL_MAX_SECONDS is 600) and long enough for a row.
+export const PRISONER_SECONDS = 540;
+// The Correctional Center tier starts above 10 minutes (LF_CustodyRules.CELL_MAX_SECONDS).
+export const INMATE_SECONDS = 1200;
+export const POLICE_DESK = "Fit_saint_philippe_police_police_kit_duty_desk";
+
 export function areaOf(place) {
   for (const [name, re] of AREAS) if (re.test(place)) return name;
   return "outlying";
@@ -66,13 +78,21 @@ export function areaOf(place) {
 // A row offered only in a state: a cuffed suspect, a job, a sentence, an owned car. `aim none` there means "no state", not a hidden row.
 const STATE = [
   // The motor-pool board's four Take rows show only to an on-duty officer (LF_PoliceCarPoolDrawAction.CanBeShownScript, #6343).
-  [/police_cars_board/i, "needs on-duty police"],
-  [/booking|bail/i, "needs a cuffed suspect"],
+  [/police_cars_board/i, "needs on-duty police", "police"],
+  // The booking desk's "Book suspect" row shows to an on-duty officer alone (LF_BookingDeskBookAction); the two answer rows
+  // appear on the suspect's client after a signed sheet (booking-desk-proof aims at them).
+  [/booking/i, "needs on-duty police", "police"],
   [/labour/i, "needs a job state"],
   // The Correctional Center gate and cell block (Fit_prison_gate_*, Fit_prison_cells_*) are public fronts: the clerk, warden,
   // doors and getaway markers, and the plain cell doors and inmates, are aimed at like any row (#6235, #6236); the other prison
   // slots (work, visit, bay) hold prisoner-only rows.
-  [/^(?!Fit_prison_(gate|cells)_).*(jail_|prison|cell)/i, "needs a prisoner state"],
+  // The town jail's two cell doors, its outer door and wing doors (vanilla SCR_DoorUserAction) and the bail phone
+  // (LF_JailBailAction.CanBeShownScript is the Police switch alone) are public rows, aimed at like any other: a jailed body is
+  // held in the cell, which is no place to walk to a door that belongs to the street side (#6286 follow-up).
+  // The two outer wings are leaves of one door pair: their contexts sit 0.28 m apart, so the pick on either goes to the same
+  // leaf (`aim` names outer_wing_2); the pair is offered, and outer_wing_2 passes on its own.
+  [/jail_outer_wing$/, "door leaf 0.28 m from outer_wing_2: the pick goes to that leaf (outer_wing_2 PASS)"],
+  [/^(?!Fit_prison_(gate|cells)_)(?!Fit_saint_philippe_jail_jail_(cell_door|outer_door|outer_wing(_2)?|bail_phone)$).*(jail_|prison|cell)/i, "needs a prisoner state", "prisoner"],
   [/shipment|raid|cashvan|supply_?drop/i, "needs a running event or job"],
   // The clinic (#6320): the bed's delivery row and the fleet board's draw rows need an on-duty medic (LF_BedDelivery.CanOffer,
   // LF_MedicFleetPool.CanBeShownScript); the shortage notice hangs, and reads, only while the clinic is short (LF_ShortageNotice.Hangs).
@@ -87,7 +107,7 @@ const STATE = [
   // The station (#6342): the armory cabinet's Draw and Promote rows show only to an on-duty officer of a usable rank
   // (LF_ArmoryDrawAction / LF_RankPromoteAction.CanBeShownScript), the case board's Pin and Unpin to on-duty police
   // (LF_CaseBoardPinAction / LF_CaseBoardUnpinAction.CanBeShownScript). A civilian who has not clocked in sees neither.
-  [/police_kit_armory$|case_board/i, "needs on-duty police"],
+  [/police_kit_armory$|case_board/i, "needs on-duty police", "police"],
   // #6376: the two Montignac tanks are vanilla FuelTank_01 props; the only context they carry is the vanilla hatch point 7.6 m up the
   // tank (resolveChain: offset 0 7.58 -2.21, r 1.75), which no standing player can aim at. They host no Life Framework row; the
   // depot's own row is `Fit_montignac_depot_depot_load` (LF_FuelDepot).
@@ -104,6 +124,21 @@ const STATE = [
   // cannot be aimed from 1 m at pitch -45..40, and moving it down fails validate-action-reach.
   // Only the plates the sweep found unaimable; the other fascias (bakery, butcher, clothing, ...) PASS and stay checked.
   [/saint_philippe_(hostel_hostel_fascia|cafe_cafe_fascia|hardware_hardware_lf_sign_fascia|supermarket_lf_sign_fascia|bank_lf_sign_fascia)$/, "sign only: the plate sits about 4 m up and is read by sight from the street"],
+];
+
+// The gated action class a `--as` run must see offered on the row (a case board also hosts a read-sign row every civilian sees,
+// so "some row of the entity" would pass a board the officer cannot pin to). Only used when the state is lifted.
+export const MUST_OFFER = [
+  [/police_cars_board$/, "LF_PoliceCarPoolDrawAction"],
+  [/police_kit_armory$/, "LF_ArmoryDrawAction|LF_RankPromoteAction"],
+  [/case_board$/, "LF_CaseBoardPinAction|LF_CaseBoardUnpinAction"],
+  [/police_kit_booking_desk$/, "LF_BookingDeskBookAction"],
+  [/jail_(laundry_tub|kitchen_sink|yard_broom)$/, "LF_JailWorkAction"],
+  [/jail_cell_phone$/, "LF_JailCallCrewAction"],
+  [/jail_bail_phone$/, "LF_JailBailAction"],
+  [/visit_phone$/, "LF_PrisonPhoneAction"],
+  [/prison_work_(laundry|kitchen|workshop)_station$/, "LF_PrisonWorkAction"],
+  [/prison_work_hatch$/, "LF_CommissaryHatchAction"],
 ];
 
 // A prefab whose contexts the interact key cannot reach by design. Empty: the town board's 12 card spheres (#6317), once
@@ -147,9 +182,11 @@ export function discover(root = ROOT) {
       const prefab = span.text.split(/\r?\n/, 1)[0].match(/\}([^"}]+\.et)"/);
       const prefabName = prefab ? prefab[1].split("/").pop() : "";
       const skip = STATE.find(([re]) => re.test(m[1])) ?? PREFAB_SKIP.find(([re]) => re.test(prefabName));
+      // A prisoner at the Correctional Center visit phone calls a friend: the row has one per other player online.
+      const friend = /^Fit_prison_visit_visit_phone$/.test(m[1]);
       // A character hosts its own talk row and `aim` names it by prefab (`LF_Npc_Clerk_1.et`), not by the layer name.
       const person = /(^|\/)Characters\/|(^|\/)Basebody_/i.test(String(chain.mesh ?? "")) || /\/(Npc|Characters)\//.test(prefab ? prefab[1] : "");
-      rows.push({ place, area: areaOf(place), entity: m[1], mesh: chain.mesh, person, prefab: prefab ? prefab[1].split("/").pop() : null, skip: skip ? skip[1] : null });
+      rows.push({ place, area: areaOf(place), entity: m[1], mesh: chain.mesh, person, prefab: prefab ? prefab[1].split("/").pop() : null, skip: skip ? skip[1] : null, needs: skip && skip[2] === "prisoner" && /^Fit_prison_/.test(m[1]) ? "inmate" : skip ? skip[2] ?? null : null, friend, must: (MUST_OFFER.find(([re]) => re.test(m[1])) ?? [])[1] ?? null });
     }
   }
   return rows;
@@ -161,6 +198,8 @@ async function runProof() {
   const areas = flag("--area", "").split(",").filter(Boolean);
   const named = flag("--entity", "").split(",").filter(Boolean);
   const limit = Number(flag("--limit", "0"));
+  const as = flag("--as", "");
+  if (as && !AS_MODES.includes(as)) { console.log(`island-actions: --as takes ${AS_MODES.join(" or ")}, not "${as}"`); return 1; }
   const all = discover();
   let rows;
   if (named.length) rows = named.map((e) => all.find((r) => r.entity === e) ?? { place: "?", area: "named", entity: e, mesh: null, person: false, prefab: null, skip: null });
@@ -169,11 +208,12 @@ async function runProof() {
     console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "vehicles", "gathering", "processing", "civic", "police", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
     return 1;
   }
+  if (as && !named.length) rows = rows.filter((r) => r.needs === as);
   const offset = Number(flag("--offset", "0"));
   if (offset > 0) rows = rows.slice(offset);
   if (limit > 0) rows = rows.slice(0, limit);
   if (process.argv.includes("--list")) {
-    for (const r of rows) console.log(`${r.area}\t${r.place}\t${r.entity}${r.skip ? `\t(SKIP: ${r.skip})` : ""}`);
+    for (const r of rows) console.log(`${r.area}\t${r.place}\t${r.entity}${r.skip ? `\t(SKIP: ${r.skip}${r.needs ? `; --as ${r.needs}` : ""})` : ""}`);
     console.log(`island-actions: ${rows.length} row(s)`);
     return 0;
   }
@@ -188,15 +228,24 @@ async function runProof() {
     return r;
   };
   const wait = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+  // Any client (the officer who signs a transfer is client 2).
+  const onN = (n, spec, timeout) => {
+    h.setBoxes([clientBox(dir, n)]);
+    const r = h.sendCommand(spec, timeout);
+    if (verbose) console.log(`client ${n}: ${r.line.replace(/^\d+ /, "")} -> ${r.status} ${String(r.detail).slice(0, 200)}`);
+    return r;
+  };
   // Level first (a sign, an ATM, a till on a wall), then down (a desk top or counter, #4871), then up (a sign above eye height).
   const PITCHES = [0, -45, -25, 20, 40];
-  const probe = (row) => {
+  const probe = (row, strict) => {
     const prefabRe = row.prefab ? row.prefab.replace(/\./g, "\\.") : row.entity;
     // A resident's own rows are Talk, Quest and Roles (npc-talk-reach-proof); the host is named by prefab, not layer name.
     // A mannequin wears a Basebody mesh and a character may host its own row (Pascal's prison-break contact), so a person
     // also passes on any action hosted by its entity or prefab.
     const hosted = new RegExp(`(selected|offered)=[^ ]*@(${row.entity}\\b|${prefabRe})`);
-    const own = row.person ? { test: (aim) => /(selected|offered)=LF_(DialogueTalk|Quest|Roles)Action/.test(aim) || hosted.test(aim) } : hosted;
+    // In a state run the row must offer its gated action, not just any action its entity hosts.
+    const gated = strict && row.must ? new RegExp(`(selected|offered)=[^ ]*(${row.must})[^,@ ]*@(${row.entity}\\b|${prefabRe})`) : null;
+    const own = gated ? gated : row.person ? { test: (aim) => /(selected|offered)=LF_(DialogueTalk|Quest|Roles)Action/.test(aim) || hosted.test(aim) } : hosted;
     const notes = [];
     let stood = 0;
     // 1. Stand beside it (streams the entity in), then go to each context's own point.
@@ -250,12 +299,117 @@ async function runProof() {
   wait(3000);
   on({ verb: "click", widget: "WelcomeGuideDismissButton" });
   wait(1500);
+  // Client 2, when the session has one, is the friend the prison visit phone calls (one row per other player online).
+  let sessionClients = 1;
+  try { sessionClients = (JSON.parse(readFileSync(sessionPaths(dir).state, "utf8")).clients ?? []).length || 1; } catch {}
+  const hasFriend = sessionClients > 1;
+  const state = () => {
+    const r = on({ verb: "state" }, 10000);
+    return r.status === "ok" ? parseState(r.detail) : {};
+  };
+  // Puts client 1 in the `--as` state and says so: signed up and on duty at the station desk (the desk shows Apply to an
+  // account off the roster and Clock in to one on it), or serving a short sentence (`prisonbreak jail`, no arrest). A sentence
+  // a row has run down is ended (`prisonbreak reset`) and booked again.
+  // Client n signs up at the station desk (the alpha approves on submit) and clocks in; true when on duty.
+  let configured = false;
+  let officerReady = false;
+  let inmateAt = false;
+  const signUpAndClockIn = (n) => {
+    const st = () => parseState(onN(n, { verb: "state" }, 10000).detail);
+    if (st().duty === "1") return true;
+    if (!configured) {
+      // The flagship owner config, with no grace minutes, as island-cop-proof and prison-term write it.
+      const ownerFile = join(sessionPaths(dir).server, "profile", "LifeFramework", "config.json");
+      const c = JSON.parse(readFileSync(join(ROOT, "server", "flagship", "config.json"), "utf8"));
+      c.grace = { minutes: 0 };
+      mkdirSync(dirname(ownerFile), { recursive: true });
+      writeFileSync(ownerFile, JSON.stringify(c, null, 2));
+      onN(1, { verb: "configreload" }, 10000);
+      wait(3500);
+      configured = true;
+    }
+    onN(n, { verb: "stand", entityName: POLICE_DESK }, 25000);
+    wait(2500);
+    if (/LF_PoliceApplyAction/.test(String(onN(n, { verb: "look" }, 10000).detail))) {
+      onN(n, { verb: "use", className: "LF_PoliceApplyAction", entityName: POLICE_DESK }, 10000);
+      wait(1500);
+      onN(n, { verb: "type", widget: "PolAppName", text: "Ada_Newcomer" });
+      onN(n, { verb: "type", widget: "PolAppWhy", text: "Keep_Saint_Philippe_safe" });
+      onN(n, { verb: "type", widget: "PolAppAvailability", text: "Evenings" });
+      onN(n, { verb: "click", widget: "PolAppSubmit" });
+      wait(3000);
+    }
+    if (st().duty !== "1") onN(n, { verb: "use", className: "LF_DutyAction", entityName: POLICE_DESK }, 10000);
+    wait(3000);
+    return st().duty === "1";
+  };
+  // Puts client 1 in the `--as` state and says so: on duty (police); serving a short sentence in the town jail cell
+  // (prisoner, `prisonbreak jail`, no arrest); or an inmate of the Correctional Center (a sentence over 10 minutes books the
+  // transfer, client 2 as the officer signs the transfer log and `prisonbreak transfer` takes the run to the gate, as
+  // prison-term --transfer harness does: a jailed body walked there by `stand` is pulled back to the cell). A sentence a row
+  // has run down is ended (`prisonbreak reset`) and booked again.
+  const enter = () => {
+    if (as === "police") {
+      const ok = signUpAndClockIn(1);
+      return { ok, note: `duty=${state().duty}` };
+    }
+    if (as === "prisoner") {
+      if (Number(state().jail || 0) > 90) return { ok: true, note: `serving ${state().jail} s` };
+      on({ verb: "prisonbreak", words: ["reset"] }, 10000);
+      wait(1500);
+      const r = on({ verb: "prisonbreak", words: ["jail", String(PRISONER_SECONDS)] }, 10000);
+      wait(2500);
+      const st = state();
+      return { ok: Number(st.jail || 0) > 0, note: `jail ${r.status} ${String(r.detail).slice(0, 60)}; jail=${st.jail}` };
+    }
+    if (as === "inmate") {
+      if (Number(state().jail || 0) > 90 && inmateAt) return { ok: true, note: `inmate, ${state().jail} s left` };
+      if (!hasFriend) return { ok: false, note: "the transfer needs an officer: up --clients 2" };
+      if (!officerReady) {
+        for (const n of [2]) { arrive((cn, spec, t) => onN(cn, spec, t), n, wait); wait(3000); onN(n, { verb: "click", widget: "WelcomeGuideDismissButton" }, 10000); }
+        wait(6000);
+        officerReady = signUpAndClockIn(2);
+      }
+      if (!officerReady) return { ok: false, note: "client 2 could not clock in as the officer" };
+      inmateAt = false;
+      on({ verb: "prisonbreak", words: ["reset"] }, 10000);
+      wait(1500);
+      const j = on({ verb: "prisonbreak", words: ["jail", String(INMATE_SECONDS)] }, 10000);
+      wait(2500);
+      onN(2, { verb: "stand", entityName: POLICE_DESK }, 25000);
+      wait(2500);
+      onN(2, { verb: "look" }, 10000);
+      const open = onN(2, { verb: "use", className: "LF_PrisonTransferLogAction", entityName: POLICE_DESK }, 10000);
+      wait(2500);
+      onN(2, { verb: "ui", mode: "text" }, 10000);
+      const sign = onN(2, { verb: "click", widget: "TransferSign0" }, 10000);
+      wait(2500);
+      const t = on({ verb: "prisonbreak", words: ["transfer"] }, 15000);
+      wait(6000);
+      const st = state();
+      inmateAt = t.status === "ok";
+      return { ok: inmateAt && Number(st.jail || 0) > 0, note: `jail ${j.status}; log ${open.status}/${sign.status}; transfer ${t.status} ${String(t.detail).slice(0, 50)}; jail=${st.jail} pos=${st.pos}` };
+    }
+    return { ok: true, note: "" };
+  };
   const per = new Map();
   const bump = (area, key) => { const o = per.get(area) ?? { PASS: 0, FAIL: 0, SKIP: 0 }; o[key]++; per.set(area, o); };
   const fails = [];
+  if (as) {
+    const first = enter();
+    console.log(`island-actions --as ${as}: ${first.ok ? "in state" : "NOT in state"} (${first.note})`);
+    if (!first.ok) { console.log(`island-actions: FAIL (could not enter the ${as} state: ${first.note})`); return 1; }
+  }
   for (const row of rows) {
-    if (row.skip) { console.log(`SKIP  [${row.area}] ${row.entity}: ${row.skip}`); bump(row.area, "SKIP"); continue; }
-    const r = probe(row);
+    // A row offered only in this state is pressed in it; any other state skip stays.
+    const lifted = !!as && row.needs === as;
+    if (lifted && row.friend && !hasFriend) { console.log(`SKIP  [${row.area}] ${row.entity}: its call rows are one per other player online; up --clients 2`); bump(row.area, "SKIP"); continue; }
+    if (lifted) {
+      const e = enter();
+      if (!e.ok) { console.log(`FAIL  [${row.area}] ${row.entity}: not in the ${as} state (${e.note})`); bump(row.area, "FAIL"); fails.push(row.entity); continue; }
+    }
+    if (row.skip && !lifted) { console.log(`SKIP  [${row.area}] ${row.entity}: ${row.skip}`); bump(row.area, "SKIP"); continue; }
+    const r = probe(row, lifted);
     if (r.ok) { console.log(`PASS  [${row.area}] ${row.entity}: offered ${r.note}`); bump(row.area, "PASS"); continue; }
     const why = r.stood === 0 ? `never stood (not live?) ${r.note}` : `no own row on any side or pitch: ${r.note}`;
     console.log(`FAIL  [${row.area}] ${row.entity}: ${why}`);
@@ -270,6 +424,6 @@ async function runProof() {
 
 export default {
   name: "island-actions",
-  usage: "island-actions --area <name>[,<name>|all] [--entity A,B] [--offset N] [--limit N] [--list] [--verbose]   (one client on `up --mission island`)",
+  usage: "island-actions --area <name>[,<name>|all] [--entity A,B] [--as prisoner|police] [--offset N] [--limit N] [--list] [--verbose]   (one client on `up --mission island`)",
   run: () => runProof(),
 };

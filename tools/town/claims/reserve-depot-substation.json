@@ -7,10 +7,10 @@
   "kit": "reserve-substation",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_reserve-depot_substation.layer",
   "kinds": [],
-  "rows": 1,
+  "rows": 7,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-12-01"
+  "date": "2026-12-03"
 }

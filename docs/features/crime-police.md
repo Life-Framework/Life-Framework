@@ -208,6 +208,9 @@
   the server (`Press(LF_BigJobLock.Now())`): it calls `LF_ReserveSubstation.Cut` and toasts "the depot is dark" or why not
   (`LF-ReserveSubstation_NotPrep`, `_AlreadyCut`). The kit is `tools/town/kits/reserve-substation.json`, proven in the grid
   cell `slice-rv-15` (c20r3); RV-17 fits it inside the depot gate. Test `LF_Test_ReserveSubstationSwitch`.
+- 🔧 The substation slot is dressed (#6241, island polish): beside the switch the kit adds a `LampStreet_E_01_4m` (it lights
+  itself, so the cabinet is found at 22:00), a `reserve_depot` pole plate, a pallet, a pallet box, a rust barrel and a toolbox
+  (all `"mount": "terrain"`; vanilla refs listed in `tools/town/kits/sources/reserve-substation-dressing.layer`).
 
 ### `LF_ReserveCashBox` — `Feature/Crime/LF_ReserveCashBox*.c` (#5703, 0.5.0 RV-7, D14)
 - 🔧 The armored cash box (`Prefabs/Items/Haul/LF_ReserveCashBox.et`, the core stand-in mesh; the Everon pack's
