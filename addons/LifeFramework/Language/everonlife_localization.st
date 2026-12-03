@@ -17673,13 +17673,23 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{141355582F7E5CE0}" {
      Id "LF-ReserveRota_PaperValid"
-     Target_en_us "Good for %1 more day(s)."
-     Comment "Rota papers line: whole days the papers stay valid. %1 = days."
+     Target_en_us "Good for %1 more days."
+     Comment "Rota papers line: whole days the papers stay valid, two or more. %1 = days."
+    }
+    CustomStringTableItem "{6A1D3C94B27E5F08}" {
+     Id "LF-ReserveRota_PaperValidOne"
+     Target_en_us "Good for 1 more day."
+     Comment "Rota papers line when exactly one day is left."
     }
     CustomStringTableItem "{E468329B6966514B}" {
      Id "LF-ReserveRota_Shift"
      Target_en_us "%1 to %2, %3 guards"
      Comment "One shift line on the rota papers. %1 start time, %2 end time, %3 guard count."
+    }
+    CustomStringTableItem "{9B4E7A2D1C65F083}" {
+     Id "LF-ReserveRota_ShiftOne"
+     Target_en_us "%1 to %2, 1 guard"
+     Comment "One shift line on the rota papers with a single guard. %1 start time, %2 end time."
     }
     CustomStringTableItem "{F585D358DD3A8909}" {
      Id "LF-ReserveRota_Title"
