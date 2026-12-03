@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{D601268DCF1D716F}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Montignac_Factory.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

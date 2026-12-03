@@ -7199,6 +7199,16 @@ StringTable {
      Target_en_us "Rene Garnier"
      Comment "Levie resident levie_garnier: display name (#6191)."
     }
+    CustomStringTableItem "{6173B00000000001}" {
+     Id "LF-Resident_meaux_garnier_Name"
+     Target_en_us "Auguste Garnier"
+     Comment "Meaux resident meaux_garnier: display name (#6173)."
+    }
+    CustomStringTableItem "{6173B00000000002}" {
+     Id "LF-Resident_meaux_garnier_wife_Name"
+     Target_en_us "Madeleine Garnier"
+     Comment "Meaux resident meaux_garnier_wife: display name (#6173)."
+    }
     CustomStringTableItem "{6155B00000000003}" {
      Id "LF-Resident_montignac_costa_Name"
      Target_en_us "Hector Costa"
@@ -8769,6 +8779,11 @@ StringTable {
      Target_en_us "Mr. R. Garnier"
      Comment "Brass name plate beside the door of levie_garnier's home on Levie (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. R. Garnier."
     }
+    CustomStringTableItem "{D01BAAA4D434F0AF}" {
+     Id "LF-Sign_Home_MeauxGarnier_Title"
+     Target_en_us "The Garniers"
+     Comment "Brass name plate beside the door of meaux_garnier's home on Meaux (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Garniers."
+    }
     CustomStringTableItem "{8DD43879E183CD84}" {
      Id "LF-Sign_Home_MontignacCosta_Title"
      Target_en_us "Mr. H. Costa"
@@ -9254,6 +9269,21 @@ StringTable {
      Target_en_us "Iron ore in the rocks here. The furnace stands next to them."
      Comment "Mining sign card, What section."
     }
+    CustomStringTableItem "{B2B2371A984CD8CD}" {
+     Id "LF-Sign_MontignacFactory_How"
+     Target_en_us "Ask the clerk at the desk inside the front door. The office is open on weekdays."
+     Comment "How line of the Montignac factory sign (island polish #6149)."
+    }
+    CustomStringTableItem "{57506E8EAD9CAD5B}" {
+     Id "LF-Sign_MontignacFactory_Title"
+     Target_en_us "Montignac Works"
+     Comment "Title painted on the Montignac factory fascia over the front door (island polish #6149). Shown in the prompt as Read: Montignac Works."
+    }
+    CustomStringTableItem "{F7553F5587D3A701}" {
+     Id "LF-Sign_MontignacFactory_What"
+     Target_en_us "The works office: the clerk keeps the shift rota and the stock list for the Montignac factory."
+     Comment "What line of the Montignac factory sign (island polish #6149)."
+    }
     CustomStringTableItem "{7B5B1975220AD67E}" {
      Id "LF-Sign_MontignacGarage_How"
      Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
@@ -9573,6 +9603,16 @@ StringTable {
      Id "LF-Sign_PowerPlantCoal_What"
      Target_en_us "The power plant buys coal by the lump: 8 dollars each, up to a truck load, and it takes more as the day goes on. Bring coal from the East Rise seam."
      Comment "Sign card for the power plant coal yard plate, What section (#4491)."
+    }
+    CustomStringTableItem "{A08C0371D174E097}" {
+     Id "LF-Sign_PrisonVisit_Title"
+     Target_en_us "VISITORS"
+     Comment "Pole plate at the prison visitor room door (#6238). Printed on the sign and shown in the prompt as Read: VISITORS."
+    }
+    CustomStringTableItem "{2B99231166287394}" {
+     Id "LF-Sign_PrisonVisit_What"
+     Target_en_us "The visitor room. Pick up the wall phone inside and call another player's pager."
+     Comment "Sign card for the prison visitor room plate, What section (#6238)."
     }
     CustomStringTableItem "{A1B2C3D4E5F60733}" {
      Id "LF-Sign_QuarryInfo_How"

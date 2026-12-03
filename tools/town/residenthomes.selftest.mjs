@@ -7,13 +7,14 @@
 //   - every plate hangs on the street side: no shell wall within 10 m in front of it (a fixture room and every committed plate, #3887), and none in a probed door's swing or walk-up;
 //   - every plate title is a row of the pack string table, and each plate's sign id is a row of the sign overlay file.
 // red-proof (#3887): with the generator seating on the first wall a ray finds, the committed ResidentPlate_saint_philippe_sp_b09 hung 3.7 m inside its house and the "plate faces open air" case printed FAIL.
+// red-proof (porch lights): with the four ResidentLight rows removed from Homes_montignac_resident.layer the "has a porch light" and "wall plane" cases printed FAIL for all four Montignac homes (8 failed, 2026-12-03).
 // red-proof (#6191): before Levie was listed, `town residenthomes levie` printed `REFUSE  no resident homes listed for levie`, and with Homes_levie_resident.layer moved away the selftest died on the missing layer (2026-12-03).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
-import { HOMES_BY_PLACE, LAYER_DIR, SIGN_DIR, ST_FILE, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
+import { HOMES_BY_PLACE, LAYER_DIR, LIGHT_PREFAB, SIGN_DIR, ST_FILE, lightAt, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
 import { loadDoors } from "./homes.mjs";
 import { shellReader } from "./seat.mjs";
 import { main as locksMain } from "./locks.mjs";
@@ -35,7 +36,9 @@ for (const place of Object.keys(HOMES_BY_PLACE)) {
 const HOMES = HOMES_BY_PLACE[place];
 const snake = place.replace(/-/g, "_");
 const layer = read(`${LAYER_DIR}/Homes_${place}_resident.layer`);
-const sharedOf = (h) => read(`${LAYER_DIR}/${h.existingLayer ?? `Place_${place}_residents.layer`}`);
+// A home that keeps its slot's House place: Saint-Philippe's residents slot, Levie's house slot (`existingLayer`), Meaux's house slot (the slot layer that holds the place id).
+const slotLayers = readdirSync(join(ROOT, LAYER_DIR)).filter((f) => f.startsWith(`Place_${place}_`)).map((f) => read(`${LAYER_DIR}/${f}`)).join("\n");
+const sharedOf = (h) => (h.existingLayer ? read(`${LAYER_DIR}/${h.existingLayer}`) : slotLayers);
 const conf = confAll;
 const signs = read(`${SIGN_DIR}/${signFileName(place)}`);
 const st = read(ST_FILE);
@@ -43,13 +46,30 @@ check(new Set(HOMES.map((h) => placeIdOf(place, h))).size >= HOMES.length - 1, "
 for (const h of HOMES) {
   const id = placeIdOf(place, h);
   if (h.existing) {
-    check(sharedOf(h).includes(`m_sId "${id}"`), `${h.resident}: the residents slot places ${id}`);
+    check(sharedOf(h).includes(`m_sId "${id}"`), `${h.resident}: the slot places ${id}`);
     check(layer.includes(`m_sSignId "${signId(h)}"`), `${h.resident}: the layer has a plate`);
+    if (h.lock) check(layer.includes("LF_BuildingLock.et") && layer.includes('m_sSignKey "#LF-Everon-Lock_Private"'), `${h.resident}: the layer locks the house (the slot has no lock)`);
+    if (h.lock) check(!layer.includes("LF_HouseMarker"), `${h.resident}: no second House place beside the slot's ${id}`);
+    for (const c of h.also ?? []) {
+      const cAt = conf.indexOf(`m_sId "${c}"`);
+      const cNext = conf.indexOf("m_sOp", cAt);
+      check(cAt >= 0 && conf.slice(cAt, cNext < 0 ? conf.length : cNext).includes(`m_sHomePlaceId "${id}"`), `${c}: lives in ${id} too`);
+    }
   } else {
     check(layer.includes(`m_sId "${id}"`) && layer.includes('m_sKind "House"'), `${h.resident}: the layer places the House ${id}`);
     check(layer.includes(`m_sSignId "${signId(h)}"`), `${h.resident}: the layer has a plate`);
     check(layer.includes(`ResidentBench_${snake}_${h.row.replace(":", "_")} `) && layer.includes('m_sAnchorId "bench"'), `${h.resident}: the layer has a bench anchor outside the house`);
     check(layer.includes("LF_HouseManagerComponent"), "the markers are house markers");
+    // A home with `doorLight` has a porch light on the plate's wall plane: the lantern glow, 0.25 m out and 0.7 m up from the plate (an unseated glow fails the island audit).
+    const plate = layer.match(new RegExp(String.raw`GenericEntity ResidentPlate_${snake}_${h.row.replace(":", "_")} [^\n]*\{[\s\S]*?coords (\S+) (\S+) (\S+)\s+angleY (\S+)`));
+    const lamp = layer.match(new RegExp(String.raw`GenericEntity ResidentLight_${snake}_${h.row.replace(":", "_")} : "([^"]+)" \{\s+coords (\S+) (\S+) (\S+)`));
+    if (!h.doorLight) check(!lamp, `${h.resident}: no porch light was asked for`);
+    else if (!plate) check(false, `${h.resident}: the plate is found for its porch light`);
+    else {
+      check(lamp && lamp[1] === LIGHT_PREFAB, `${h.resident}: the layer has a porch light (the lantern glow) by the plate`);
+      const at = lightAt({ coords: [Number(plate[1]), Number(plate[2]), Number(plate[3])], yaw: Number(plate[4]) }).split(" ");
+      check(lamp && [2, 3, 4].every((i) => Math.abs(Number(lamp[i]) - Number(at[i - 2])) < 0.002), `${h.resident}: the porch light stands on the plate's wall plane (${at.join(" ")})`);
+    }
   }
   const at = conf.indexOf(`m_sId "${h.resident}"`);
   const next = conf.indexOf("m_sOp", at); // the next record starts at its own m_sOp
@@ -67,13 +87,10 @@ for (const h of HOMES) {
   if (h.glow) check(glow && Number(glow[1]) >= 23, `${h.resident}: a doorstep glow that is still on at 22:00`);
   else check(!glow, `${h.resident}: no glow row without the flag`);
 }
-// A place whose Locks layer is not written yet (Levie waits for #6192) has no lock markers to judge.
-const locksFile = `${LAYER_DIR}/Locks_${place}.layer`;
-if (existsSync(join(ROOT, locksFile))) {
-  check(locksMain([place, "--check"], { root: ROOT }) === 0, "`town locks --check` agrees with the committed layer");
-  const locks = read(locksFile);
-  for (const h of HOMES) if (!h.existing) check(!locks.includes(`Lock_${snake}_${h.row.replace(":", "_")} `), `${place} ${h.row} keeps no Private lock marker`);
-}
+const hasLocks = existsSync(join(ROOT, LAYER_DIR, `Locks_${place}.layer`)); // Meaux's lock card has not run yet: its resident house carries its own lock
+if (hasLocks) check(locksMain([place, "--check"], { root: ROOT }) === 0, "`town locks --check` agrees with the committed layer");
+const locks = hasLocks ? read(`${LAYER_DIR}/Locks_${place}.layer`) : "";
+for (const h of HOMES) if (!h.existing) check(!locks.includes(`Lock_${snake}_${h.row.replace(":", "_")} `), `${place} ${h.row} keeps no Private lock marker`);
 }
 
 // A fixture room, 4 x 4 m and 3 m tall, centred on the origin: a plate on its outside face looks at open air, one on an inside face looks at the far wall.

@@ -399,7 +399,7 @@
    "doors": 1,
    "purpose": "b",
    "use": "factory site cabin (part of sp:b41)",
-   "status": "planned",
+   "status": "exists",
    "card": "MOU6",
    "issue": 6149,
    "partOf": "sp:b41"
@@ -544,7 +544,7 @@
    "doors": 13,
    "purpose": "b",
    "use": "factory (the office block of the works)",
-   "status": "planned",
+   "status": "exists",
    "card": "MOU6",
    "issue": 6149
   },

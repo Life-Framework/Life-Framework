@@ -26,6 +26,9 @@ GenericEntity ResidentPlate_montignac_sp_b146 : "{9182BD264965878C}Prefabs/Props
  angleY 46
  scale 0.5
 }
+GenericEntity ResidentLight_montignac_sp_b146 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4731.836 166.2 6900.903
+}
 GenericEntity ResidentDoor_montignac_sp_b146 {
  components {
   LF_ResidentAnchorComponent "{524608AA70D64D33}" {
@@ -71,6 +74,9 @@ GenericEntity ResidentPlate_montignac_sp_b151 : "{9182BD264965878C}Prefabs/Props
  coords 4686.909 161 7290.3
  angleY 90
  scale 0.5
+}
+GenericEntity ResidentLight_montignac_sp_b151 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4687.159 161.7 7290.3
 }
 GenericEntity ResidentDoor_montignac_sp_b151 {
  components {
@@ -118,6 +124,9 @@ GenericEntity ResidentPlate_montignac_sp_b155 : "{9182BD264965878C}Prefabs/Props
  angleY 20
  scale 0.5
 }
+GenericEntity ResidentLight_montignac_sp_b155 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4669.94 162.9 6908.219
+}
 GenericEntity ResidentDoor_montignac_sp_b155 {
  components {
   LF_ResidentAnchorComponent "{A77751CAA4B70CC2}" {
@@ -163,6 +172,9 @@ GenericEntity ResidentPlate_montignac_sp_b159 : "{9182BD264965878C}Prefabs/Props
  coords 4692.038 161.8 7335.39
  angleY 0
  scale 0.5
+}
+GenericEntity ResidentLight_montignac_sp_b159 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4692.038 162.5 7335.64
 }
 GenericEntity ResidentDoor_montignac_sp_b159 {
  components {

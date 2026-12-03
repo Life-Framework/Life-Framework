@@ -84,8 +84,20 @@
         13
       ],
       "yaw": 90,
+      "class": "Vehicle",
       "floor": "f0",
-      "wall": "free"
+      "wall": "free",
+      "config": [
+        {
+          "component": "LF_VehicleLockComponent",
+          "guid": "54D6FBC0EA806FE5",
+          "set": {
+            "m_bDebugLocked": "1",
+            "m_bJobCar": "1"
+          },
+          "blocks": []
+        }
+      ]
     }
   ]
 }

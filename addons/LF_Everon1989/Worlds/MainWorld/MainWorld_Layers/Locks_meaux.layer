@@ -6,14 +6,6 @@ GenericEntity Lock_meaux_sp_b01 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_B
  }
  coords 4512.9 14.1 9467.5
 }
-GenericEntity Lock_meaux_sp_b02 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 4535.2 14.5 9490.1
-}
 GenericEntity Lock_meaux_sp_b03 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
