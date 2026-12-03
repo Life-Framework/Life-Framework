@@ -149,16 +149,6 @@ GenericEntity Fit_levie_shop_shop_plant : "{4549BE7A1D414EDA}Prefabs/Props/Furni
  coords 7457.89 138.694 4713.768
  angleY 29
 }
-GenericEntity Fit_levie_shop_shop_box_safe : "{FDF16EF9B78A92F7}Prefabs/Props/Safes/LF_StoreBox.et" {
- components {
-  LF_HeistVaultComponent "{6E1B3A7C95D2040B}" {
-   m_iStock 1
-   m_fRefillSeconds 2700
-  }
- }
- coords 7460.683 138.694 4707.875
- angleY 29
-}
 GenericEntity Fit_levie_shop_shop_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
  components {
   LF_SignComponent "{6E3FF3980D87CACE}" {
