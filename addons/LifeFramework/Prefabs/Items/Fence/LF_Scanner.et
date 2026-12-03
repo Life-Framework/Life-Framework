@@ -41,7 +41,7 @@ GenericEntity : "{8B993DEBBF41116C}Prefabs/Items/Core/RoleplayItem_Base.et" {
     }
     CustomAttributes {
      PreviewRenderAttributes "{3E7A51C9D2B84F60}" {
-      CameraOrbitAngles -15 155 0
+      CameraOrbitAngles -15 125 0
       CameraDistanceToItem 0.7
       FOV 20
      }

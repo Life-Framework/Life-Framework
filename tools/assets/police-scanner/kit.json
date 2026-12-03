@@ -1,0 +1,19 @@
+{
+  "slug": "police-scanner",
+  "about": "The Fence police scanner (Items/Fence/LF_Scanner.et, #253 / #6272): a late-1980s hand-held VHF scanner in black ABS, upright, 3.8 x 17 x 7 cm with the antenna. A short rubber antenna and two knobs on the shoulder, a green LCD window with a frequency, a 3 x 4 keypad and a speaker grille on the -x face, ribbed sides and a plain back plate with a belt clip. Same axes and size as the Meshy stand-in it replaces (x thickness, y up, z width), so the prefab hand pose and carry offsets still fit. Built by build.py in headless Blender with kitlib and procedural textures. No brand, no words. Meshy is reserved for fish and masks.",
+  "asset_dir": "Assets/Items/Fence/PoliceScanner",
+  "prefab_dir": "Prefabs/Items/Fence",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, origin at the centre of the body, y up, the front (LCD, keypad, grille) toward -x. Body x -0.019..0.019, y -0.085..0.040, z -0.035..0.035; shoulder y 0.040..0.052; antenna to y 0.085.",
+    "x": 0.019,
+    "z": 0.035,
+    "y0": -0.085,
+    "y1": 0.040,
+    "y_top": 0.085
+  },
+  "texture_px": {"tile": 256, "face": [256, 456]},
+  "colliders": {
+    "PoliceScanner": {"layerPreset": "ItemFireView", "gamemat": "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"}
+  }
+}

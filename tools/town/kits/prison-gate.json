@@ -492,6 +492,23 @@
                      "mount":  "terrain"
                  },
                  {
+                     "id":  "prison-gate-sidedoor-lamp",
+                     "name":  "Prison_SideDoorLamp",
+                     "prefab":  "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+                     "role":  "light",
+                     "verb":  "on floor",
+                     "offset":  [
+                                    10.2,
+                                    0,
+                                    1.9
+                                ],
+                     "yaw":  0,
+                     "class":  "GenericEntity",
+                     "wall":  "free",
+                     "floor":  "f0",
+                     "mount":  "terrain"
+                 },
+                 {
                      "id":  "prison-gate-zone",
                      "name":  "Prison_Zone",
                      "prefab":  null,
@@ -751,9 +768,9 @@
                    "role": "dressing",
                    "verb": "on floor",
                    "offset": [
-                     -84.52,
+                     -85.33,
                      0,
-                     60.7
+                     63.06
                    ],
                    "yaw": -19,
                    "wall": "free",

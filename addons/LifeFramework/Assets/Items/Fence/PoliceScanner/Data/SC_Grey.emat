@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{34337BEB5204DD9B}Assets/Items/Fence/PoliceScanner/Data/SC_Grey_BCR.edds"
+ NMOMap "{717458E1B278A675}Assets/Items/Fence/PoliceScanner/Data/SC_Grey_NMO.edds"
+}
