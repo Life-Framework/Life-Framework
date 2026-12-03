@@ -148,6 +148,10 @@ GenericEntity Fit_prison_gate_prison_gate_compound_lamp_e : "{E021E2FFF02ADF0C}P
  coords 7441.886 0 6653.3
  angleY -24
 }
+GenericEntity Fit_prison_gate_prison_gate_sidedoor_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7451.345 0 6689.584
+ angleY -24
+}
 GenericEntity Fit_prison_gate_prison_gate_zone {
  components {
   LF_PrisonZoneComponent "{7C41A9E05B3D82F6}" {
@@ -266,7 +270,7 @@ Vehicle Fit_prison_gate_prison_gate_getaway_west_car : "{54C3CC22DEBD57BE}Prefab
    m_bDebugLocked 1
   }
  }
- coords 7340.898 13.727 6704.775
+ coords 7339.198 14.013 6706.601
  angleY -43
 }
 GenericEntity Fit_prison_gate_prison_gate_getaway_west_cone_1 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
