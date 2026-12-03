@@ -30,7 +30,7 @@
     },
     "front": "+z",
     "counters": [],
-    "adapt": "Variant of the taxi kit for Saint-Philippe's b39 (the kerb on the square beside the clinic house): the stand pole sign stands a hand's width from the pad so the interact key finds a mesh to aim at, the cab wears the taxi livery and is locked as a job car, a lantern glow lights the pole at 22:00. Rows are rigid: shift, never stretch."
+    "adapt": "Variant of the taxi kit for Saint-Philippe's b39 (the kerb on the square beside the clinic house): the pad stands on the stand pole sign 1.3 m over the kerb (the pad has no mesh: the engine finds it only when the aim ray ends on a solid within 0.6 m of its origin, #6685), the cab wears the taxi livery and is locked as a job car, a lantern glow lights the pole at 22:00. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -40,8 +40,8 @@
       "role": "interactable",
       "verb": "on floor",
       "offset": [
-        0,
-        0,
+        -0.24,
+        1.3,
         9
       ],
       "yaw": 0,
