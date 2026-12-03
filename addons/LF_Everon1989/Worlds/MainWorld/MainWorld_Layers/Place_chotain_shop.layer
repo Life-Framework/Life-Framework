@@ -578,6 +578,6 @@ GenericEntity Fit_chotain_shop_chotain_shop_goods_he_34 : "{0E8E11881BD65BCB}Pre
  angleY 139
 }
 GenericEntity Fit_chotain_shop_chotain_shop_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7026.552 120.873 6016.624
+ coords 7026.174 120.873 6016.296
  angleY 49
 }
