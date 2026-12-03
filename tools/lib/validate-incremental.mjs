@@ -71,6 +71,13 @@ export function ttlOf(globs) {
   return t ? Number(t.slice(4)) : 0;
 }
 
+// A glob with whitespace is prose, not a path ("every tracked file", "x.conf (terms files)"): it matches nothing, so the
+// check is skipped for every change it names (2026-12-03: validate-no-conflict-markers ran on no PR, and a stray diff3
+// marker reached main). Returns the offending globs of one parsed header.
+export function badInputGlobs(globs) {
+  return (globs || []).filter((g) => /\s/.test(g));
+}
+
 export function globToRegExp(glob) {
   let re = "";
   for (let i = 0; i < glob.length; i++) {
