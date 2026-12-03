@@ -9,7 +9,7 @@ Generated 2026-11-23 by `tools\cli scout`. Do not edit by hand; run `tools\cli s
 
 ## At a glance
 
-37 buildings (11 homes, 2 civic, 0 ruins), 34 enterable (a door entity below them), 58 entrances from outside among 149 door entities; 21 road(s), 13 junction(s); 45 notable props; 2031 trees, bushes and other generated vegetation; 8 free plot(s).
+37 buildings (11 homes, 2 civic, 0 ruins), 34 enterable (a door entity below them), 60 entrances from outside among 149 door entities; 21 road(s), 13 junction(s); 45 notable props; 2031 trees, bushes and other generated vegetation; 8 free plot(s).
 
 | Type | Count |
 | --- | --- |
@@ -95,7 +95,7 @@ Public-facing buildings a town plan would use (church, chapel, government, polic
 | Id | Type | Vanilla prefab | Distance | Footprint | Floors | Interior | Entrances |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | b02 | church | ChurchSmall_E_01 | 30.5 m NE | 15.5 x 22.3 m (345.7 m2) | 2 | yes | ? |
-| b18 | shop | ShopModern_E_01 | 71.5 m W | 24.4 x 19.8 m (483.1 m2) | 2 | yes | ? |
+| b18 | shop | ShopModern_E_01 | 71.5 m W | 24.4 x 19.8 m (483.1 m2) | 2 | yes | right/E |
 
 ### b02 church: ChurchSmall_E_01
 
@@ -144,13 +144,13 @@ Public-facing buildings a town plan would use (church, chapel, government, polic
 | b09 | house | House_Village_E_1I02_Furniture | 7051.3 | 6049.3 | 134 | SE | 11 x 20.5 (225.5 m2) | 2 | yes | ? | - |
 | b10 | shed | Shed_02_big_V1 | 7065.6 | 5965.1 | 49 | NE | 6.5 x 3.7 (24.1 m2) | 2 | yes | 2 | - |
 | b11 | shed | Shed_02_big_V2 | 7127.9 | 5980.4 | -40 | NW | 7 x 3.7 (25.9 m2) | 2 | yes | 1 | - |
-| b12 | house | House_Village_E_1L03t | 7073.7 | 6067.3 | -49 | NW | 25.9 x 25.6 (663 m2) | 2 | yes | - | - |
+| b12 | house | House_Village_E_1L03t | 7073.7 | 6067.3 | -49 | NW | 25.9 x 25.6 (663 m2) | 2 | yes | 1 | - |
 | b13 | farm-small | Greenhouse_01 | 7085.7 | 5954 | -130 | SW | 3.8 x 4.2 (16 m2) | 1 | yes | 1 | - |
 | b14 | house | House_Village_E_1I04sr | 7034.6 | 5979.9 | -36 | NW | 21.1 x 11.1 (234.2 m2) | 2 | yes | 7 | - |
 | b15 | shed | Shed_02_small | 7041.5 | 6056.8 | -47 | NW | 3.5 x 2.6 (9.1 m2) | 1 | yes | 1 | - |
 | b16 | shed | Shed_01 | 7063.4 | 5951.8 | -129 | SW | 3.6 x 2.7 (9.7 m2) | 1 | yes | 1 | - |
 | b17 | house | House_Mountain_E_1I01_short | 7128.9 | 6069.4 | -75 | W | 17.5 x 11.6 (203 m2) | 2 | yes | - | - |
-| b18 | shop | ShopModern_E_01 | 7015 | 6019.7 | 49 | NE | 24.4 x 19.8 (483.1 m2) | 2 | yes | ? | - |
+| b18 | shop | ShopModern_E_01 | 7015 | 6019.7 | 49 | NE | 24.4 x 19.8 (483.1 m2) | 2 | yes | 1 | - |
 | b19 | house | House_Village_E_1I05s | 7088 | 6088.6 | -60 | NW | 26.7 x 11.2 (299 m2) | 2 | yes | 4 | - |
 | b20 | garage | Workshop_01_Garage | 7039.3 | 6073.5 | 42 | NE | 8.3 x 5.8 (48.1 m2) | 1 | yes | 3 | - |
 | b21 | farm-small | Greenhouse_01 | 7026.7 | 5961.1 | 139 | SE | 3.8 x 4.2 (16 m2) | 1 | yes | 1 | - |
