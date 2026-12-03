@@ -9,13 +9,53 @@ GenericEntity Fit_chotain_shop_Place {
  }
  coords 7015 117.6 6019.7
 }
-GenericEntity Fit_chotain_shop_supermarket_till : "{416686D8F5FBEAF2}Prefabs/Buildings/Supermarket/Supermarket_Till.et" {
- coords 7023.644 119.49 6013.567
+GenericEntity Fit_chotain_shop_chotain_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{6B3C1D2E4F5A7081}" {
+   m_sShopName "#LF-Shop_Name_General"
+   m_sShopDescription "#LF-Shop_Desc_General"
+   m_sStockId "general_store"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{5A4B0B84C86E4846}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{5A4B0B84C86E4847}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_StoreTillAction "{5A4B0B84C86E4848}" {
+     m_sStoreKey "general_store"
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5A4B0B84C86E4849}" {
+      Name "#LF-Store_Pay"
+     }
+    }
+    LF_RobAction "{5A4B0B84C86E484A}" {
+     m_sAlarmKind "shopbell"
+     m_iMoneyAmount 150
+     m_iMinPayout 150
+     m_iMaxPayout 150
+     m_fCooldown 60
+     m_iMinPoliceOnDuty 0
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5A4B0B84C86E484B}" {
+      Name "#EL-Fuel_Till_Rob"
+      Description "#EL-Fuel_Till_Rob_Desc"
+     }
+    }
+   }
+  }
+ }
+ coords 7022.578 119.49 6012.507
  angleY 139
-}
-GenericEntity Fit_chotain_shop_supermarket_shelves : "{5153D03AA99A065A}Prefabs/Buildings/Supermarket/Supermarket_Shelves.et" {
- coords 7015 117.6 6019.7
- angleY 49
 }
 GenericEntity Fit_chotain_shop_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
  components {
@@ -48,7 +88,7 @@ GenericEntity Fit_chotain_shop_supermarket_lamp_2 : "{0E2929AAD09289D1}Prefabs/P
  angleY 49
 }
 GenericEntity Fit_chotain_shop_supermarket_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 7009.735 120.15 6023.471
+ coords 7009.735 120 6023.471
  angleY 49
 }
 GenericEntity Fit_chotain_shop_supermarket_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {

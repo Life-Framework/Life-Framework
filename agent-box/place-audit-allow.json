@@ -517,11 +517,6 @@
       "why": "The four armored cash boxes lie on the rack's boards (one per board, laid at the boot by the slot markers, #5712); the audit reads their bounds against the rack's solid shelf volume. Each box rests on a board (cgap 0, #5710 contact sheet) and the box3 close-up shows it standing on the second board."
     },
     {
-      "match": "^Fit_chotain_shop_supermarket_till ",
-      "kind": "floating",
-      "why": "The Chotain till stands on the vanilla shop's own counter, which is host furniture the audit does not read as a support (it measures to the terrain 1.49 m below). The till close-up of the interior look shows it on the counter beside the shopkeeper, and island-actions offers its Pay row by aim (#6200)."
-    },
-    {
       "match": "^Fit_chopyard_yard_(workbench_01|m151_a2_wreck) ",
       "kind": "contact",
       "why": "The chop yard (#6231) stands on open grass; the ground under the 2.6 m workbench and the 4 m wreck varies 4 to 6 cm, the fit seats them on the probed terrain mean, so one edge reads 1.3 to 1.8 cm clear of the grass. The oblique and the wreck close-up in the PR show both resting on the ground."

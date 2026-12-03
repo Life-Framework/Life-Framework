@@ -10,7 +10,8 @@
     "also": [
       "addons/LF_Everon1989/Prefabs/Buildings/Supermarket/Supermarket.et",
       "addons/LF_Everon1989/Prefabs/Buildings/Supermarket/Supermarket_Base.et",
-      "addons/LF_Everon1989/Worlds/Everon1989Town/Everon1989Town_Layers/Village_Buildings.layer"
+      "addons/LF_Everon1989/Worlds/Everon1989Town/Everon1989Town_Layers/Village_Buildings.layer",
+      "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Shops.layer"
     ]
   },
   "scope": "building",
@@ -48,30 +49,38 @@
   },
   "rows": [
     {
-      "id": "supermarket-till",
-      "prefab": "{416686D8F5FBEAF2}Prefabs/Buildings/Supermarket/Supermarket_Till.et",
+      "id": "chotain-shop-till",
+      "name": "Shop_Chotain_Till",
+      "prefab": "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et",
       "role": "till",
       "verb": "on floor",
       "offset": [
-        10.3,
+        10.4,
         1.89,
-        2.5
+        1
       ],
       "yaw": 90,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "supermarket-shelves",
-      "prefab": "{5153D03AA99A065A}Prefabs/Buildings/Supermarket/Supermarket_Shelves.et",
-      "role": "interactable",
-      "verb": "on floor",
-      "offset": [
-        0,
-        0,
-        0
+      "from": "Shops.layer",
+      "config": [
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sShopName": "\"#LF-Shop_Name_General\"",
+            "m_sShopDescription": "\"#LF-Shop_Desc_General\"",
+            "m_sStockId": "\"general_store\""
+          },
+          "blocks": [],
+          "guid": "6B3C1D2E4F5A7081"
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        }
       ],
-      "yaw": 0,
       "wall": "free",
       "floor": "f0"
     },
@@ -166,7 +175,7 @@
       "verb": "on floor",
       "offset": [
         -6.3,
-        2.55,
+        2.4,
         -1.5
       ],
       "yaw": 0,
