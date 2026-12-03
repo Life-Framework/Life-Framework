@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{C93F8C35F6CAD1F7}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Montignac_Hall.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

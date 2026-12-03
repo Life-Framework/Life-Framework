@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "montignac",
+  "slot": "hall",
+  "building": "b02",
+  "kit": "montignac-hall",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_montignac_hall.layer",
+  "kinds": [
+    "Hall",
+    "Clerk"
+  ],
+  "rows": 10,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_montignac_hall_Place"
+  },
+  "date": "2026-12-03"
+}
