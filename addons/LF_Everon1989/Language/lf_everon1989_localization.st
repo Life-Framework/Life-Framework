@@ -9574,6 +9574,16 @@ StringTable {
      Target_en_us "The power plant buys coal by the lump: 8 dollars each, up to a truck load, and it takes more as the day goes on. Bring coal from the East Rise seam."
      Comment "Sign card for the power plant coal yard plate, What section (#4491)."
     }
+    CustomStringTableItem "{A08C0371D174E097}" {
+     Id "LF-Sign_PrisonVisit_Title"
+     Target_en_us "VISITORS"
+     Comment "Pole plate at the prison visitor room door (#6238). Printed on the sign and shown in the prompt as Read: VISITORS."
+    }
+    CustomStringTableItem "{2B99231166287394}" {
+     Id "LF-Sign_PrisonVisit_What"
+     Target_en_us "The visitor room. Pick up the wall phone inside and call another player's pager."
+     Comment "Sign card for the prison visitor room plate, What section (#6238)."
+    }
     CustomStringTableItem "{A1B2C3D4E5F60733}" {
      Id "LF-Sign_QuarryInfo_How"
      Target_en_us "Swing a pickaxe at the rocks and smelt the nuggets at the furnace. Buy or gather cement, gravel and sand from the three stands. Fell a pine and carry the log to the sawmill."
