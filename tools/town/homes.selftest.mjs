@@ -16,7 +16,7 @@ import { doorsOfOut, nearSpots } from "./doorprobe.mjs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONF_DIR, GROUND_BAND, KEY_FOR_SALE, KEY_OWNED, LAYER_DIR, TIERS, doorHit, homeRows, loadDoors, noProbeWarning, outbuildingRows, renderOverlay, settleSignY, signBox } from "./homes.mjs";
-// red-proof (#6098, 2026-12-03, Montignac): with the pre-fix Homes_montignac.layer back, "HomeSign_montignac_sp_b65: stands on the ground (origin 1.33 m over the terrain, ...)" and the same case for sp_b52 (-0.69), sp_b53, sp_b43, sp_b57, sp_b25, sp_b111 and sp_b125 printed FAIL.
+// red-proof (#6098, 2026-12-03, Montignac): with the pre-fix Homes_montignac.layer back, "HomeSign_montignac_sp_b52: stands on the ground (origin -0.69 m over the terrain, ...)" and the same case for sp_b53 (0.78), sp_b43 and sp_b57 (0.64), sp_b111, sp_b25 and sp_b125 printed FAIL (sp_b65 stands on the Entry_Block_Platform at 169.73, so it stays: the probe reads that platform, not the terrain under it).
 import { pinKey } from "./terrain.mjs";
 import { main as locksMain } from "./locks.mjs";
 

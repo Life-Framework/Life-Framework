@@ -235,9 +235,12 @@
   under every sign (one island server boot; `--no-ground` skips it), keeps a sign whose origin is within -0.4 to +0.45 m of the terrain (a planted
   post) and resets any other to terrain + 0.25 m. The probe is committed as `tools/town/terrain/<place>-homes.json`; the homes selftest checks every
   committed sign against it. Saint-Philippe: eight signs reset (b108 2.8 m, b75 and b112 about 1.2 m, b72, b92, b40, b110, dk-b45 0.6 to 0.9 m).
-  Montignac had the same cause and is regenerated (`town homes montignac`, probe `tools/town/terrain/montignac-homes.json`): eight signs reset
-  (b65 floated 1.33 m, b52 stood 0.69 m in the ground, b53 0.78 m, b43 and b57 0.64 m, b25 0.56 m, b111 0.57 m, b125 0.47 m); the other 17 stay byte for
-  byte. The homes selftest now applies the ground rule to every Homes layer. Aimed at in an island session, all eight offer the LF_Sign context.
+  Montignac had the same cause and is regenerated (`town homes montignac`, probe `tools/town/terrain/montignac-homes.json`): seven signs reset
+  (b52 stood 0.69 m in the ground, b53 0.78 m up, b43 and b57 0.64 m, b111 0.57 m, b25 0.56 m, b125 0.47 m); the other 18 stay byte for byte.
+  The probe's ray starts 2 m over each sign (`probeLines` takes a third `[x, z, y]` element), not 60 m over the slot, because beside a house the
+  high ray hit the roof and fell back to the terrain: it read b65 as floating 1.33 m when it stands on an `Entry_Block_Platform_01_3x12` at 169.73
+  (now a surface in `SURFACE_HIT`), and resetting it to the terrain buried it on the island audit (unreachable). The homes selftest applies the
+  ground rule to every Homes layer. Aimed at in an island session, all eight (the seven and b65) offer the LF_Sign context.
 - 🟡 Prices by tier (a courier earns about $600 an hour, `tools\cli economy`): cottage 4000, village house 6000, family house 8000,
   town house 10000, farmhouse 13000, villa 20000. Selftest `node tools/town/homes.selftest.mjs`; in-game `houses/house-marker`.
 - 🟡 The cottage's door stage asks for a door kit (`Prefabs/Items/Resources/LF_DoorKit.et`, #3172), not the structure door
