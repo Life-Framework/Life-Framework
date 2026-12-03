@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{A41D9E6F27C8B530}Configs/Signs/LF_Signs_Everon1989/LF_Signs_EntreDeux_Hall.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
