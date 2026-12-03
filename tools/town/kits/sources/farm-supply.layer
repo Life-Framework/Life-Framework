@@ -71,3 +71,13 @@ GenericEntity FarmSupply_ImplementRack : "{21B9456F3B79410E}Prefabs/Harvest/LF_I
  coords -14 0 -7.6
  angleY 180
 }
+GenericEntity FarmSupply_Lamp_Counter : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords -8.45 1.024 -8
+}
+GenericEntity FarmSupply_Stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords -12.6 0 -7.1
+}
+GenericEntity FarmSupply_Wheelbarrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords -11.9 0 -9.9
+ angleY 100
+}

@@ -1,5 +1,8 @@
 {
   "usedByPages": [
+    "6164/pub-night-after",
+    "6163/night-wide-after",
+    "6199/after-interior-day-after",
     "243/quarry-sign-close",
     "250/police-board-call",
     "263/hospital-ambulance-siren",
@@ -125,5 +128,21 @@
     { "id": "gun-counter-overlay/gun-counter-list", "caption": "The gun counter list: a firearm permit comes first, then guns, magazines, scopes and holsters." },
     { "id": "map-proof-pass/m7-waypoint-after", "caption": "Shift-click on the map to set a waypoint; it shows the distance." },
     { "id": "5119/f3-what-next-after", "caption": "Once your arrival errands are done, the welcome guide sends you to your personal file for what to do next." }
+  ],
+  "pairs": [
+    { "before": "6164/pub-night-before", "after": "6164/pub-night-after", "caption": "The Meaux pub at 22:00, with its fascia and windows now lit." },
+    { "before": "6163/night-wide-before", "after": "6163/night-wide-after", "caption": "The Meaux town hall at 22:00, with glowing windows and a lit entrance." },
+    { "before": "6199/before-interior-before", "after": "6199/after-interior-day-after", "caption": "Inside the Chotain town hall, a desk, a rug and a clerk to talk to replace a sitting room." },
+    { "before": "6202/night-wide-before", "after": "6202/night-wide-after", "caption": "A Chotain home at 22:00, with a lantern and benches at the doorstep." },
+    { "before": "6270/bank-counter-day-before", "after": "6270/bank-counter-day-after", "caption": "The Saint-Philippe bank counter now has a brass-grille teller cage." },
+    { "before": "6305/chat-a-open-before", "after": "6305/chat-a-open-after", "caption": "Chat draws again. After the fix the chat box shows at the top left." },
+    { "before": "6303/barber-camera-1280-before", "after": "6303/barber-camera-1280-after", "caption": "The barber chair preview frames the face from the front, where it used to show a blurred shoulder." },
+    { "before": "6264/folded-before", "after": "6264/folded-after", "caption": "The folded spike strip is now the stinger in its canvas carry bag.", "crop": { "left": 482, "top": 4, "width": 474, "height": 266 } },
+    { "before": "6267/keycard-before", "after": "6267/keycard-after", "caption": "The keycard is a plastic access card, not the ID booklet that stood in for it.", "crop": { "left": 482, "top": 4, "width": 474, "height": 266 } },
+    { "before": "6268/charge-before", "after": "6268/charge-after", "caption": "The breaching charge has its own model in place of the stand-in block.", "crop": { "left": 482, "top": 4, "width": 474, "height": 266 } },
+    { "before": "6275/drill-before", "after": "6275/drill-after", "caption": "The drill has a new hand drill model in place of the old mesh.", "crop": { "left": 482, "top": 4, "width": 474, "height": 266 } },
+    { "before": "6272/scanner-before", "after": "6272/scanner-after", "caption": "The police scanner has a new model with a frequency display.", "crop": { "left": 482, "top": 4, "width": 474, "height": 266 } },
+    { "before": "6276/pager-before", "after": "6276/pager-after", "caption": "The pager has a new model with a number display in place of the white placeholder.", "crop": { "left": 482, "top": 4, "width": 474, "height": 266 } },
+    { "before": "6277/marker-before", "after": "6277/marker-after", "caption": "The evidence marker is a yellow numbered tent card, not a plain white one.", "crop": { "left": 482, "top": 4, "width": 474, "height": 266 } }
   ]
 }

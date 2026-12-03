@@ -97,7 +97,10 @@ The gallery is a short curated set (about 25 pictures), not everything in `publi
 `featured` lists each picture by its path under `docs-images/` without the extension (`area-3-store/counter`) with a plain
 caption; the page shows them in that order in one 16:9 grid. `scripts/gallery.mjs` converts each to webp (640 and 1280 wide)
 into `public/gallery/` (git-ignored) on every build and fails if a listed file is missing, has no caption, or is a `-before`
-shot. Before shots and before/after pairs are never shown. Add a picture by adding an entry; drop one by removing its entry.
+shot. A before shot is never shown alone. The `pairs` list in `content/gallery.json` is the one place one appears, next to its
+after (`before`, `after`, `caption`, and an optional `crop` of `left`, `top`, `width`, `height` for the item strips, which keeps
+only the inventory view); the gallery page shows it under "Before and after", framed as the dev branch. Add a picture by adding
+an entry; drop one by removing its entry.
 Pick well-framed, clean captures: no debug overlay, HUD clutter, clipped or floating props.
 
 `usedByPages` lists pictures that other pages embed (the Features page). They are converted too but not shown in the gallery.
