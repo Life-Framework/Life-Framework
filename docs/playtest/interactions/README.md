@@ -59,6 +59,7 @@ The table is `AREAS` in the proof.
 | `processing` | not an area: a selection (`PROCESSING_PLACES`, `PROCESSING_ENTITY`) of every processor and chain station (juicer, smelter, still barn, smokehouse, saws, racks, recycler); results in `processing.md` |
 | `civic` | not an area: a place filter (`CIVIC_PLACES`, minus lamps, glows, fills, benches, chairs) for the Saint-Philippe town hall, the five village halls, the bank and its ATMs and the airfield flight desk; results in `civic.md` |
 | `police` | not an area: a place filter (`POLICE_PLACES`) for the station, motor pool, town jail and the Correctional Center gate, cells, visit, work and bay; results in `police.md` |
+| `boards` | not an area: a selection (`BOARDS_PLACES`, `BOARDS_ENTITY`) of the eight town map boards, job, price, depot and supply boards, every payphone and the labour counter; results in `boards.md` (#6288) |
 | `medic` | not an area: a place filter (`MEDIC_PLACES`, the clinic) plus the duty desk (`CHILD_CONTEXT`); `--as medic` clocks in for the beds and the fleet board; results in `medic.md` |
 | `npcs` | not an area: every placed person except the clothing mannequins (`r.person`), across all areas; results in `npcs.md` |
 | `deliveries` | not an area: a place filter (`DELIVERY_PLACES`) for the market square, the courier depot and drops, the postal points and the five taxi ranks; results with `--area transport` in `transport.md` |
