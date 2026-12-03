@@ -1,0 +1,63 @@
+GenericEntity Home_laruns_sp_b05 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "laruns.home.sp-b05"
+  }
+ }
+ coords 7607.8 80.3 5530.8
+}
+GenericEntity HomeSign_laruns_sp_b05 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "laruns.home.sp-b05"
+  }
+ }
+ coords 7605.732 80.092 5519.394
+ angleY 165
+}
+GenericEntity Home_laruns_sp_b06 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "laruns.home.sp-b06"
+  }
+ }
+ coords 7581.13 80.1 5586.51
+}
+GenericEntity HomeSign_laruns_sp_b06 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "laruns.home.sp-b06"
+  }
+ }
+ coords 7587.246 80.13 5574.569
+ angleY 131
+}
+GenericEntity Home_laruns_sp_b11 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "laruns.home.sp-b11"
+  }
+ }
+ coords 7540.2 80.8 5597.8
+}
+GenericEntity HomeSign_laruns_sp_b11 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "laruns.home.sp-b11"
+  }
+ }
+ coords 7528.806 80.83 5592.243
+ angleY -116
+}
