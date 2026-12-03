@@ -400,17 +400,17 @@
       "why": "The same bird flock (SCR_Bird) the engine moves: the seagull flock spawns at its row on the dock apron (y 1.59, 0 m over the ground) and the probe finds the flock entity wherever it has wandered (#4586)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|levie_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "floating",
       "why": "A ceiling fixture (LF_LightCeiling_Interior, a chandelier hung from the slab of the island host building) has nothing under it but the room: the audit reads the counter or floor 0.4 to 0.9 m below its hanging bottom. The kit row is a free mount at the ceiling height (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|levie_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "contact",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|levie_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "overhang",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
@@ -515,6 +515,16 @@
       "match": "^Fit_reserve_depot_vault_slice_rv_14_rack_a ",
       "kind": "sunk",
       "why": "The four armored cash boxes lie on the rack's boards (one per board, laid at the boot by the slot markers, #5712); the audit reads their bounds against the rack's solid shelf volume. Each box rests on a board (cgap 0, #5710 contact sheet) and the box3 close-up shows it standing on the second board."
+    },
+    {
+      "match": "^Fit_chopyard_yard_(workbench_01|m151_a2_wreck) ",
+      "kind": "contact",
+      "why": "The chop yard (#6231) stands on open grass; the ground under the 2.6 m workbench and the 4 m wreck varies 4 to 6 cm, the fit seats them on the probed terrain mean, so one edge reads 1.3 to 1.8 cm clear of the grass. The oblique and the wreck close-up in the PR show both resting on the ground."
+    },
+    {
+      "match": "^Fit_chopyard_yard_chop_shop_(scrap|door_2) ",
+      "kind": "contact",
+      "why": "A scrap pile and a car door laid in the grass of the chop yard (#6231): the pile mesh and the door settle 5 to 8 cm into the turf and the vanilla cultivator wreck under the door, as scrap does. Both are unmeasured mesh rows; the oblique and top shots in the PR show them lying on the ground, not sunk through it."
     }
   ]
 }

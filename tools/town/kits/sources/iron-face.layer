@@ -185,3 +185,37 @@ GenericEntity Mine_Beacon_Bend : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastru
 ParticleEffectEntity Mine_Fire_Turn : "{670141A8D29E85F2}Prefabs/Props/Lights/LF_CampFlame.et" {
  coords 33 0 -15
 }
+GenericEntity Mine_SupplyCounter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 7.5 0 -5.5
+ angleY 180
+}
+GenericEntity Mine_SupplyTill : "{E3FCCFB7C6EA8356}Prefabs/Props/Commercial/LF_MinersSupplyTill_Mine.et" {
+ coords 7.5 0 -5.5
+ angleY 180
+}
+GenericEntity Mine_Barrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords 10.6 0 1.4
+ angleY 70
+}
+GenericEntity Mine_Bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 9.3 0 0.9
+}
+GenericEntity Mine_Cart2 : "{852265665B92CD53}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_wheelbase_cargo_rusty.et" {
+ coords 10.8 0 -2.8
+ angleY 90
+}
+GenericEntity Mine_Logs : "{4D1517866E9C2362}Prefabs/Props/Forest/WoodPile/WoodPile_02_A.et" {
+ coords -5.4 0 -2.4
+ angleY 90
+}
+GenericEntity Mine_Barrel1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords -5.4 0 -5.4
+}
+GenericEntity Mine_Bench : "{090B9013CF776866}Prefabs/Props/Furniture/TableLong_01/TableLong_01_base.et" {
+ coords 10.8 0 -4.4
+ angleY 90
+}
+GenericEntity Mine_BenchToolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 10.8 0 -4.8
+ angleY 90
+}

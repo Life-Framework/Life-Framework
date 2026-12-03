@@ -495,7 +495,7 @@
    "doors": 10,
    "purpose": "b",
    "use": "pub, the village's evening room",
-   "status": "planned",
+   "status": "exists",
    "card": "MOU2",
    "issue": 6145
   },

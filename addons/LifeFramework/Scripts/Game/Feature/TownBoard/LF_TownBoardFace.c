@@ -264,6 +264,32 @@ class LF_TownBoardComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The board root whose origin is within maxMeters of `at` (rendering machines only: a dedicated server
+	//! registers none). Null when none is there.
+	static IEntity NearestRoot(vector at, float maxMeters)
+	{
+		if (!s_aBoards)
+			return null;
+
+		IEntity best;
+		float bestDistance = maxMeters;
+		foreach (LF_TownBoardComponent board : s_aBoards)
+		{
+			if (!board || !board.GetOwner())
+				continue;
+
+			float distance = vector.Distance(at, board.GetOwner().GetOrigin());
+			if (distance <= bestDistance)
+			{
+				bestDistance = distance;
+				best = board.GetOwner();
+			}
+		}
+
+		return best;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static void ResetStatics()
 	{
 		if (s_bTicking && GetGame() && GetGame().GetCallqueue())

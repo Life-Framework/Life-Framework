@@ -6,7 +6,10 @@
                    "file":  "tools/town/kits/sources/stillbarn.layer",
                    "group":  "*",
                    "origin":  "0,0,0",
-                   "frame":  "origin-entity"
+                   "frame":  "origin-entity",
+                   "also":  [
+                                "tools/town/kits/sources/stillbarn-night-props.txt"
+                            ]
                },
     "scope":  "room",
     "anchoring":  {
@@ -410,6 +413,70 @@
           "blocks": []
         }
       ]
+    },
+    {
+      "id": "barn-lamp-barrel-door",
+      "name": "Barn_Lamp_Barrel_Door",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.7,
+        0,
+        -6.4
+      ],
+      "yaw": 30,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barn-lamp-door",
+      "name": "Barn_Lamp_Door",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on barn-lamp-barrel-door",
+      "offset": [
+        3.7,
+        1.09,
+        -6.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barn-glow-door",
+      "name": "Barn_Glow_Door",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on barn-lamp-door",
+      "offset": [
+        3.7,
+        1.37,
+        -6.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barn-crate-door",
+      "name": "Barn_Crate_Door",
+      "prefab": "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -1.6,
+        0,
+        -6.3
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0"
     }
   ]
 }

@@ -36,6 +36,7 @@
     },
     "pub": {
       "building": "b38",
+      "kit": "montignac-pub",
       "score": 0.775,
       "why": [
         "type pub (first choice)",
