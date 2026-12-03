@@ -313,7 +313,7 @@
   as must the shop's `LooksLikeItemPath` folder filter. Tests `prefab/same-prefab`,
   `prefab/moved-path`.
 
-### `LF_InventoryUtils` (Core) / `LF_BuildingManagerComponent` / `LF_ChatManagerComponent`
+### `LF_InventoryUtils` (Core) / `LF_BuildingManagerComponent`
 - ✅ (2026-11-08) `LF_InventoryUtils.AddItem` spawns through
   `LF_Utils.SpawnEntityPrefab` (unresolved prefab logs and returns false);
   `IsStorageHierachyRoot`, `GetStorageOwner`, and `DropItem` tolerate an
@@ -323,8 +323,10 @@
   client and is deleted in `OnDelete` and the destructor, so a life no longer
   leaves an orphan preview on every client. A null camera manager retries next
   frame; a preview that fails to spawn logs once and stops the frame loop.
-- ✅ `LF_ChatManagerComponent` registers only `EntityEvent.INIT`; it has no
-  frame handler.
+- ✅ (2026-12-03) `LF_ChatManagerComponent` is removed: it hid every chat panel a second after start, so the chat
+  input line and incoming messages never drew until a menu closed (#6305 follow-up; proof `chat-show`). The stale
+  `ChatHud.layout`/`ChatMessageLine.layout` copies of the base game's layouts are deleted: they put a second,
+  uninitialised chat panel with placeholder text in the chat slot.
 - ✅ Vehicle garage and spawn-point registries remove themselves in `OnDelete`.
 
 ### `LF_RegistrationForm` — `Feature/CharacterCreation/LF_RegistrationForm.c`

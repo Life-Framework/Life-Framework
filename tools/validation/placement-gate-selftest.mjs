@@ -77,15 +77,22 @@ check(baselineGrowth(["a", "b"], ["a", "b", "c"]).join() === "c" && baselineGrow
 check(shrinkBaseline(["a", "b"], ["b", "z"]).join() === "b", "shrinkBaseline adds or keeps a fixed row");
 check(JSON.parse(baselineText(["b", "a", "a"])).rows.join() === "a,b", "baselineText sorts and dedupes");
 
-// The committed baseline exists, parses, and holds no row origin/main lacks (it may only shrink).
+// The committed baseline exists, parses, and holds no row this branch added (it may only shrink). A row counts as
+// added when neither origin/main nor the branch's merge-base with it has it: a release branch (release-0.5.0) keeps
+// rows main fixed after the cut, and those are not growth.
 const here = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const basePath = join(here, ...ISLAND_BASELINE.split("/"));
+const gitShow = (ref) => spawnSync("git", ["show", `${ref}:${ISLAND_BASELINE}`], { cwd: here, encoding: "utf8", windowsHide: true });
 if (!existsSync(basePath)) fails.push(`${ISLAND_BASELINE} missing`);
 else {
   const now = readBaseline(readFileSync(basePath, "utf8"));
-  const main = spawnSync("git", ["show", `origin/main:${ISLAND_BASELINE}`], { cwd: here, encoding: "utf8", windowsHide: true });
+  const main = gitShow("origin/main");
   if (main.status === 0) {
-    const grew = baselineGrowth(readBaseline(main.stdout), now);
+    const known = readBaseline(main.stdout);
+    const fork = spawnSync("git", ["merge-base", "HEAD", "origin/main"], { cwd: here, encoding: "utf8", windowsHide: true });
+    const atFork = fork.status === 0 ? gitShow(fork.stdout.trim()) : null;
+    if (atFork && atFork.status === 0) known.push(...readBaseline(atFork.stdout));
+    const grew = baselineGrowth(known, now);
     if (grew.length) fails.push(`${ISLAND_BASELINE} grew by ${grew.length} row(s) (${grew.slice(0, 3).join("; ")}): the baseline may only shrink; fix the new finding instead`);
   }
 }

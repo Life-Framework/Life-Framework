@@ -1,0 +1,105 @@
+GenericEntity Home_levie_sp_b24 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "levie.home.sp-b24"
+  }
+ }
+ coords 7415.04 136.3 4763.18
+}
+GenericEntity HomeSign_levie_sp_b24 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "levie.home.sp-b24"
+  }
+ }
+ coords 7411.344 135.607 4769.563
+ angleY -79
+}
+GenericEntity Home_levie_sp_b25 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "levie.home.sp-b25"
+  }
+ }
+ coords 7411 136.2 4722.1
+}
+GenericEntity HomeSign_levie_sp_b25 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "levie.home.sp-b25"
+  }
+ }
+ coords 7410.018 136.23 4728.231
+ angleY 12
+}
+GenericEntity Home_levie_sp_b32 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "levie.home.sp-b32"
+  }
+ }
+ coords 7524.1 138.5 4713.6
+}
+GenericEntity HomeSign_levie_sp_b32 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "levie.home.sp-b32"
+  }
+ }
+ coords 7536.776 138.53 4710.158
+ angleY 90
+}
+GenericEntity Home_levie_sp_b34 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "levie.home.sp-b34"
+  }
+ }
+ coords 7501.1 141.3 4680.2
+}
+GenericEntity HomeSign_levie_sp_b34 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "levie.home.sp-b34"
+  }
+ }
+ coords 7495.452 141.33 4676.589
+ angleY -142
+}
+GenericEntity Home_levie_sp_b51 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "levie.home.sp-b51"
+  }
+ }
+ coords 7561.8 138.2 4730.7
+}
+GenericEntity HomeSign_levie_sp_b51 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "levie.home.sp-b51"
+  }
+ }
+ coords 7565.574 138.23 4735.476
+ angleY -2
+}

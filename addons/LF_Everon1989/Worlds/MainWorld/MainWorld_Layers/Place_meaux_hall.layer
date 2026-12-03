@@ -23,7 +23,7 @@ GenericEntity Fit_meaux_hall_town_hall_furniture_01 : "{73F7E5F730727D8C}Prefabs
  angleY 180
 }
 LF_NpcBaseEntity Fit_meaux_hall_town_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
- coords 4501.7 14.5 9490.2
+ coords 4503 14.5 9488
  angleY 180
 }
 GenericEntity Fit_meaux_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
@@ -69,7 +69,7 @@ GenericEntity Fit_meaux_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Ligh
  angleY 180
 }
 GenericEntity Fit_meaux_hall_hall_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4502.3 17.25 9489.9
+ coords 4502.6 17.25 9488.8
  angleY 180
 }
 GenericEntity Fit_meaux_hall_hall_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
