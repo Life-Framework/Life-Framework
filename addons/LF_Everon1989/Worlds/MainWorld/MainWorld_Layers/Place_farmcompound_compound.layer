@@ -174,6 +174,26 @@ GenericEntity Fit_farmcompound_compound_farm_glow_plate : "{86D9B6CC9F81ADAF}Pre
  coords 6637.434 117.899 5977.093
  angleY 38
 }
+GenericEntity Fit_farmcompound_compound_lamp_barrel_garage : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 6656.475 117.56 5980.998
+ angleY 68
+}
+GameEntity Fit_farmcompound_compound_farm_lamp_garage : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 6656.475 118.65 5980.998
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_farm_glow_garage : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6656.475 118.93 5980.998
+ angleY 38
+}
+GenericEntity Fit_farmcompound_compound_garage_crate_a : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 6655.096 117.636 5984.106
+ angleY 46
+}
+GenericEntity Fit_farmcompound_compound_garage_pallet : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 6661.287 117.422 5975.462
+ angleY 130
+}
 GenericEntity Fit_farmcompound_compound_farm_bed_dog : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
  components {
   LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {
