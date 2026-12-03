@@ -37,7 +37,7 @@
     "turf": {
       "plot": "p1",
       "hostless": true,
-      "kit": "turf-pole",
+      "kit": "laruns-turf",
       "why": [
         "free plot p1 (16 x 32 m, ground 80.5 to 82.7 m): the village lawn below the chapel terrace, about (7582, 5530), 28 m from the centre, 16 m off the E-W road r01, chapel b01 28 m up on its terrace and the pub b02 in sight (docs/everon/places/laruns/README.md, the lead's pick, PR #5769)",
         "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"

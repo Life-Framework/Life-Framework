@@ -4,15 +4,15 @@
   "slot": "turf",
   "plot": "p1",
   "hostless": true,
-  "kit": "turf-pole",
+  "kit": "laruns-turf",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_laruns_turf.layer",
   "kinds": [
     "turf-pole"
   ],
-  "rows": 1,
+  "rows": 6,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-12-01"
+  "date": "2026-12-03"
 }
