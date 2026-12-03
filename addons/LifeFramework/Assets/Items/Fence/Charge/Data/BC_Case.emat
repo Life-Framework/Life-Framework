@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{2DA16A78DE7B3875}Assets/Items/Fence/Charge/Data/BC_Case_BCR.edds"
+ NMOMap "{039E6366A3139934}Assets/Items/Fence/Charge/Data/BC_Case_NMO.edds"
+}
