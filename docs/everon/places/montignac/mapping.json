@@ -131,6 +131,7 @@
     },
     "depot": {
       "building": "b95",
+      "kit": "montignac-depot",
       "score": 0.691,
       "why": [
         "type farm (Barn_E_03_closed, interior yes)",
