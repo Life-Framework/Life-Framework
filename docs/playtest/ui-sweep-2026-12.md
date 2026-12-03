@@ -41,7 +41,7 @@ The proof falls back to the F-key menu (`aim`, camera pitched down at the prop) 
 | Boards and signs | fish and wholesale price boards, impound sign, wanted board, export board, org registry, war board ("No notice of war is posted. The commune is quiet.") | OK; wholesale clerk and market board sell rows are greyed with nothing to sell | #6302 |
 | Character creation, barber, death | not driven | Not reached: no harness verb opens them in a sweep | #6303 |
 | Paper sheets | charge sheet (fixture and over the rank's cap), org ledger, duty desks | OK; the quiz, flight test, licence seizure, give cash, ID and rota sheets are not opened by this sweep | #6304 |
-| Chat, inventory, split dialog | not driven | Not reached | #6305 |
+| Chat, inventory, split dialog | `ui-sweep rich chat` sends chat lines, presses the chat key, opens the inventory | Driven (#6305 first pass): **the chat panel never shows after the chat key** (the "Send" hint appears, no input line or history, in the island session); on the inventory screen the HUD cash box and "Next:" label sit over the weight text and the Pants panel; the split dialog is not reached (no focused slot by key). Fixes open in the follow-up cards | #6305 |
 | Pause handbook, credits | handbook list and page 1, credits page 1 of 26 | OK | #6306 |
 
 ## Problems
