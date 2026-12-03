@@ -63,7 +63,7 @@ GenericEntity Fit_meaux_shop_general_store_till : "{4E4E1620C6B02E1F}Prefabs/Pro
    }
   }
  }
- coords 4529.768 15.839 9432.437
+ coords 4529.768 15.787 9432.437
  angleY 92
 }
 GenericEntity Fit_meaux_shop_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
@@ -107,23 +107,15 @@ GenericEntity Fit_meaux_shop_meaux_shop_lamp_3 : "{0E2929AAD09289D1}Prefabs/Prop
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4524.892 18.2 9427.106
- angleY 2
-}
-GenericEntity Fit_meaux_shop_meaux_shop_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 4520.405 18.2 9427.563
  angleY 2
 }
-GenericEntity Fit_meaux_shop_meaux_shop_lamp_6 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+GenericEntity Fit_meaux_shop_meaux_shop_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 4529.189 18.2 9426.956
  angleY 2
 }
-GenericEntity Fit_meaux_shop_meaux_shop_lamp_7 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+GenericEntity Fit_meaux_shop_meaux_shop_lamp_6 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 4516.299 18.2 9424.605
- angleY 2
-}
-GenericEntity Fit_meaux_shop_meaux_shop_lamp_8 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4524.044 18.2 9420.032
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_11 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
@@ -147,43 +139,43 @@ GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_15 : "{E9A105EFCA89A2FD}Prefa
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_21 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4531.414 15.881 9429.143
+ coords 4531.418 15.881 9429.263
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_22 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
- coords 4531.422 15.881 9429.383
+ coords 4531.427 15.881 9429.503
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_23 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
- coords 4531.431 15.897 9429.623
+ coords 4531.435 15.897 9429.743
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_24 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
- coords 4531.439 15.887 9429.863
+ coords 4531.443 15.887 9429.983
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_25 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
- coords 4531.447 15.881 9430.102
+ coords 4531.452 15.881 9430.222
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_31 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
- coords 4531.414 16.374 9429.143
+ coords 4531.418 16.374 9429.263
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_32 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
- coords 4531.422 16.375 9429.383
+ coords 4531.427 16.375 9429.503
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_33 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
- coords 4531.431 16.374 9429.623
+ coords 4531.435 16.374 9429.743
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_34 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4531.439 16.374 9429.863
+ coords 4531.443 16.374 9429.983
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_0488_35 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
- coords 4531.447 16.374 9430.102
+ coords 4531.452 16.374 9430.222
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_11 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
@@ -207,43 +199,43 @@ GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_15 : "{E9A105EFCA89A2FD}Prefa
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_21 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4531.464 15.881 9430.568
+ coords 4531.468 15.881 9430.688
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_22 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
- coords 4531.472 15.881 9430.808
+ coords 4531.476 15.881 9430.928
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_23 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
- coords 4531.48 15.897 9431.048
+ coords 4531.485 15.897 9431.168
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_24 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
- coords 4531.489 15.887 9431.288
+ coords 4531.493 15.887 9431.408
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_25 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
- coords 4531.497 15.881 9431.528
+ coords 4531.501 15.881 9431.647
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_31 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
- coords 4531.464 16.374 9430.568
+ coords 4531.468 16.374 9430.688
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_32 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
- coords 4531.472 16.375 9430.808
+ coords 4531.476 16.375 9430.928
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_33 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
- coords 4531.48 16.374 9431.048
+ coords 4531.485 16.374 9431.168
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_34 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4531.489 16.374 9431.288
+ coords 4531.493 16.374 9431.408
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_1914_35 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
- coords 4531.497 16.374 9431.528
+ coords 4531.501 16.374 9431.647
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_11 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
@@ -267,42 +259,42 @@ GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_15 : "{E9A105EFCA89A2FD}Prefa
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_21 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4531.514 15.881 9432.002
+ coords 4531.518 15.881 9432.122
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_22 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
- coords 4531.522 15.881 9432.242
+ coords 4531.526 15.881 9432.362
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_23 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
- coords 4531.531 15.897 9432.482
+ coords 4531.535 15.897 9432.602
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_24 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
- coords 4531.539 15.887 9432.722
+ coords 4531.543 15.887 9432.842
  angleY 2
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_25 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
- coords 4531.547 15.881 9432.962
+ coords 4531.551 15.881 9433.082
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_31 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
- coords 4531.514 16.374 9432.002
+ coords 4531.518 16.374 9432.122
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_32 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
- coords 4531.522 16.375 9432.242
+ coords 4531.526 16.375 9432.362
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_33 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
- coords 4531.531 16.374 9432.482
+ coords 4531.535 16.374 9432.602
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_34 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4531.539 16.374 9432.722
+ coords 4531.543 16.374 9432.842
  angleY 92
 }
 GenericEntity Fit_meaux_shop_meaux_shop_goods_3349_35 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
- coords 4531.547 16.374 9432.962
+ coords 4531.551 16.374 9433.082
  angleY 92
 }
