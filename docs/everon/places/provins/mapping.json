@@ -46,6 +46,7 @@
     },
     "board": {
       "building": "b01",
+      "kit": "provins-board",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (house), 26.4 m from the centre; the kit sets it against the kerb"
