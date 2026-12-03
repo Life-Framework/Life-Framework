@@ -9,7 +9,7 @@
   "kinds": [
     "JailCell"
   ],
-  "rows": 10,
+  "rows": 11,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",

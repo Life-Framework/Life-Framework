@@ -5,7 +5,7 @@
 // red-proof: 2026-11-17 with verdict() returning [] this printed "FAIL not run counts as not ready: expected 2, got 0" and "a failed check is one problem"; restored, PASS.
 import { readFileSync } from "node:fs";
 import { switchOffLines, parseReach, verdict } from "../town/ready.mjs";
-import { acceptanceMarkers, slotTargets } from "../../agent-box/proofs/town-reach.mjs";
+import { acceptanceMarkers, boardSignPoint, observerStand, slotTargets } from "../../agent-box/proofs/town-reach.mjs";
 
 const fails = [];
 const eq = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) fails.push(`${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
@@ -36,6 +36,19 @@ eq(tp[0].to, { x: 20, y: 3, z: 30 }, "a plot slot uses the plot centre");
 const tv = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2 }, { id: "b2", x: 9, y: 0, z: 9 }, { id: "b3", x: 4, y: 0, z: 4 }] }, { slots: { hall: { building: "b3" }, board: { building: "b1" }, pub: { building: "b2" }, turf: {} } });
 eq(tv.map((x) => x.slot), ["hall", "pub"], "a village walks from its board to every other slot with a point");
 eq(tv[0].from, { x: 1, y: 0, z: 2 }, "the board is the origin");
+// red-proof: with no observer the village walker moved 0 m (no AI runs far from every player); the proof now stands the player at the board.
+eq(observerStand("chotain", tv), "Fit_chotain_board_sign_town_map", "a village's walks are watched from its board");
+// red-proof: Levie's board building b01 has no entrance, so the walk started at the house centre, inside it; it now starts at the sign.
+const sign = boardSignPoint("GenericEntity Fit_levie_board_Place {\n coords 7468.6 136.9 4757.9\n}\nGenericEntity Fit_levie_board_sign_town_map : \"{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et\" {\n components {\n }\n coords 7484.895 137.178 4752.584\n angleY 180\n}\n");
+eq(sign, { x: 7484.895, y: 137.178, z: 4752.584 }, "the board sign's coords, not the Place marker's");
+eq(boardSignPoint("GenericEntity Fit_x_board_Place {\n coords 1 2 3\n}\n"), null, "no sign, no point");
+const tb = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2 }, { id: "b2", x: 9, y: 0, z: 9 }] }, { slots: { board: { building: "b1" }, pub: { building: "b2" } } }, sign);
+eq(tb[0].from, sign, "a board building with no entrance starts at the sign");
+const te = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2, entrances: [{ side: "front", x: 5, y: 0, z: 6 }] }, { id: "b2", x: 9, y: 0, z: 9 }] }, { slots: { board: { building: "b1" }, pub: { building: "b2" } } }, sign);
+eq(te[0].from, { x: 5, y: 0, z: 6 }, "a board building with an entrance keeps it (Meaux's sign wedges the walker)");
+eq(slotTargets(d, { slots: { arrival: { building: d.buildings[0].id }, b: { building: d.buildings[1].id } } }, sign)[0].from.x !== sign.x, true, "an arrival origin ignores the board sign");
+eq(observerStand("saint-philippe", t), null, "the arrival slot is where the player already stands");
+eq(observerStand("x", []), null, "no target, no stand");
 
 for (const f of fails) console.log(`FAIL  ${f}`);
 console.log(fails.length ? `SUMMARY town-ready-selftest fail ${fails.length}` : "SUMMARY town-ready-selftest ok");

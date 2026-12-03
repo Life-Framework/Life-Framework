@@ -32,7 +32,7 @@ while the customer could not talk to them (#6620, Meaux hall clerk; PRs #6620, #
 
 | Row | Area | Sides at 1 m | Verdict |
 |---|---|---|---|
-| `Fit_airfield_desk_airfield_school_instructor` | transport | 0 to 2 of 4 [e w] | PASS (seated at the desk; when no side picks him, Talk is offered facing his chest from the west spot). Placement note on #6355 |
+| `Fit_airfield_desk_airfield_school_instructor` | transport | 4 of 4 | PASS (seated at the desk; Talk sits on his head, radius 0.9 m, #6355) |
 | `Fit_airfield_hangar_airfield_hangar_dealer` | transport | 4 of 4 | PASS |
 | `Fit_chotain_garage_mechanic` | outlying | 4 of 4 | PASS |
 | `Fit_chotain_hall_hall_clerk` | outlying | 4 of 4 | PASS |
