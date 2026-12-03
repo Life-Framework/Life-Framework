@@ -20,17 +20,17 @@
     "footprint": {
       "source": "rows",
       "min": [
-        -14.7,
-        20
+        -14,
+        13.77
       ],
       "max": [
-        -14.4,
-        26
+        -13.6,
+        17.12
       ]
     },
     "front": "+z",
     "counters": [],
-    "adapt": "Variant of the taxi kit for Chotain's b01 (a 527 m2 U-shaped house whose garage wing is where the generic offsets land): the rank stands on the paved apron east of the house, 20 to 28 m from its centre toward the front, the cab parked along the apron's road. Rows are rigid: shift, never stretch."
+    "adapt": "Variant of the taxi kit for Chotain's b01 (a 527 m2 U-shaped house whose garage wing is where the generic offsets land): the rank stands on the paved apron just east of the house's east corner, 17 to 20 m from its centre toward the front, the cab parked beside the stand sign. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -40,9 +40,9 @@
       "role": "interactable",
       "verb": "on floor",
       "offset": [
-        -14.46,
+        -13.6,
         -0.45,
-        20.26
+        17.12
       ],
       "yaw": 0,
       "config": [
@@ -79,9 +79,9 @@
       "role": "sign",
       "verb": "on floor",
       "offset": [
-        -14.7,
+        -13.84,
         -0.45,
-        20.26
+        17.12
       ],
       "yaw": 0,
       "class": "GenericEntity",
@@ -95,9 +95,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -14.95,
+        -14,
         -0.45,
-        25.6
+        13.77
       ],
       "yaw": -1,
       "class": "Vehicle",
@@ -122,9 +122,9 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        -14.7,
+        -13.84,
         1.85,
-        20.26
+        17.12
       ],
       "yaw": 0,
       "class": "GenericEntity",

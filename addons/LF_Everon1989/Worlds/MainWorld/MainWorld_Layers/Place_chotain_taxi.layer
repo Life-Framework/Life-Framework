@@ -37,11 +37,11 @@ GenericEntity Fit_chotain_taxi_job_taxi_pad {
    Enabled 1
   }
  }
- coords 7088.505 117.65 5995.996
+ coords 7085.796 117.65 5997.802
  angleY 139
 }
 GenericEntity Fit_chotain_taxi_taxi_stand_sign : "{2FD0DE951C3DC94E}Prefabs/Jobs/LF_TaxiStand.et" {
- coords 7088.686 117.65 5996.154
+ coords 7085.977 117.65 5997.959
  angleY 139
 }
 Vehicle Fit_chotain_taxi_taxi_cab : "{E84B8E35FC8F4B7B}Prefabs/Vehicles/Liveries/LF_S105_Taxi.et" {
@@ -51,10 +51,10 @@ Vehicle Fit_chotain_taxi_taxi_cab : "{E84B8E35FC8F4B7B}Prefabs/Vehicles/Liveries
    m_bJobCar 1
   }
  }
- coords 7092.378 117.65 5992.288
+ coords 7083.9 117.65 6000.592
  angleY 138
 }
 GenericEntity Fit_chotain_taxi_taxi_stand_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7088.686 119.95 5996.154
+ coords 7085.977 119.95 5997.959
  angleY 139
 }
