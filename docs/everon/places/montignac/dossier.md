@@ -9,7 +9,7 @@ Generated 2026-11-19 by `tools\cli scout`. Do not edit by hand; run `tools\cli s
 
 ## At a glance
 
-164 buildings (31 homes, 10 civic, 34 ruins), 89 enterable (a door entity below them), 209 entrances from outside among 543 door entities; 103 road(s), 57 junction(s); 145 notable props; 6747 trees, bushes and other generated vegetation; 8 free plot(s).
+164 buildings (31 homes, 10 civic, 34 ruins), 89 enterable (a door entity below them), 211 entrances from outside among 543 door entities; 103 road(s), 57 junction(s); 145 notable props; 6747 trees, bushes and other generated vegetation; 8 free plot(s).
 
 | Type | Count |
 | --- | --- |
@@ -231,7 +231,7 @@ Public-facing buildings a town plan would use (church, chapel, government, polic
 
 | Id | Type | Vanilla prefab | Distance | Footprint | Floors | Interior | Entrances |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| b02 | government | MunicipalOffice_E_01 | 35.7 m E | 24.1 x 17.8 m (429 m2) | 3 | yes | ? |
+| b02 | government | MunicipalOffice_E_01 | 35.7 m E | 24.1 x 17.8 m (429 m2) | 3 | yes | front/SW |
 | b07 | fire | FireStation_E_01_hose_hanger | 53.1 m N | 0.6 x 2 m (1.2 m2) | 0 | no | ? |
 | b08 | police | Villa_E_2I01_Police | 54.2 m SE | 15.3 x 12.7 m (194.3 m2) | 5 | yes | back/NE |
 | b09 | fire | FireStation_E_01 | 56.7 m N | 15.9 x 15.7 m (249.6 m2) | 4 | yes | front/SW, front/W, back/E, left/S |
@@ -310,8 +310,8 @@ Public-facing buildings a town plan would use (church, chapel, government, polic
 
 | Id | Type | Vanilla prefab | x | z | Yaw | Facing | Footprint (m) | Floors | Interior | Entrances | Furniture |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| b01 | house | House_Village_E_1L03t | 4763.4 | 7069.9 | -120 | SW | 25.9 x 25.6 (663 m2) | 2 | yes | - | - |
-| b02 | government | MunicipalOffice_E_01 | 4806.9 | 7082.1 | -119 | SW | 24.1 x 17.8 (429 m2) | 3 | yes | ? | - |
+| b01 | house | House_Village_E_1L03t | 4763.4 | 7069.9 | -120 | SW | 25.9 x 25.6 (663 m2) | 2 | yes | 1 | - |
+| b02 | government | MunicipalOffice_E_01 | 4806.9 | 7082.1 | -119 | SW | 24.1 x 17.8 (429 m2) | 3 | yes | 1 | - |
 | b03 | townhouse | House_Town_E_2I03_v2 | 4803.9 | 7121.9 | -119 | SW | 20.3 x 12.6 (255.8 m2) | 3 | yes | 2 | - |
 | b04 | house | House_Village_E_1I04sf_red | 4733.4 | 7114.9 | -112 | W | 21.1 x 11.1 (234.2 m2) | 2 | yes | 7 | - |
 | b05 | garage | RampVehicle_01_concrete | 4724.8 | 7091.5 | 148 | SE | 5.4 x 12.7 (68.6 m2) | 1 | no | - | - |
