@@ -56,14 +56,15 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -2.5905,
-        -0.187,
-        2.6588
+        0.46,
+        0,
+        -3.21
       ],
       "yaw": 40,
       "wall": "free",
       "floor": "f0",
-      "free": true
+      "mount": "terrain",
+      "lift": 0
     },
     {
       "id": "crew-till",
@@ -133,9 +134,9 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        -1.7329,
+        2.1,
         0,
-        5.3261
+        -2.6
       ],
       "yaw": 113,
       "wall": "free",
