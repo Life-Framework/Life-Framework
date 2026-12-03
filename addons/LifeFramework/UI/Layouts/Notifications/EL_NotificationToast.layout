@@ -6,8 +6,8 @@ FrameWidgetClass "{A35C7EBD01E5299E}" {
   OffsetLeft -24
   PositionY 140
   OffsetTop 140
-  SizeX 420
-  OffsetRight -396
+  SizeX 460
+  OffsetRight -436
   SizeY 120
   OffsetBottom -260
   Alignment 1 0
@@ -79,8 +79,8 @@ FrameWidgetClass "{A35C7EBD01E5299E}" {
      }
      Color 0.110 0.102 0.086 1
      Text ""
-     "Font Size" 20
-     "Min Font Size" 16
+     "Font Size" 22
+     "Min Font Size" 18
      FontProperties FontProperties "{359FE119CF483694}" {
       Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
      }
@@ -92,8 +92,8 @@ FrameWidgetClass "{A35C7EBD01E5299E}" {
      }
      Color 0.110 0.102 0.086 1
      Text ""
-     "Font Size" 17
-     "Min Font Size" 14
+     "Font Size" 19
+     "Min Font Size" 16
      Wrap 1
      FontProperties FontProperties "{CAA881DD629DC115}" {
       Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
