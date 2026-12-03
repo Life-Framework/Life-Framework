@@ -41,7 +41,7 @@ GenericEntity Fit_chotain_hall_clear {
  coords 7073.7 119.9 6067.3
 }
 GenericEntity Fit_chotain_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
- coords 7074.914 120.385 6067.172
+ coords 7074.727 120.385 6066.805
  angleY 41
 }
 GenericEntity Fit_chotain_hall_hall_chair_1 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
