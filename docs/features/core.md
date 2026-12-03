@@ -217,7 +217,11 @@
   (`LF_SitAction`) with `LF_BarberAction` ("Ask for a haircut", shown only to the player sitting on that
   chair; `m_iFee`, 40 shipped). It opens `LF_BarberSheet` (UI kit): previous and next look try each look on
   the seated body as a local preview, pay sends `RpcAsk_LF_BarberCut` on the player's controller, and leaving
-  unpaid puts the old head back. The server re-checks the seat (`IsLoiteringOnEntity` on a chair with the
+  unpaid puts the old head back. While the sheet is open `LF_BarberCamera` (2026-12-03, #6303 follow-up; test
+  `barber/camera`) takes a local scripted camera (the conversation camera's prefab and hand-over) and eases it
+  to a head-and-shoulders shot from the front, the face right of the sheet and the sheet's backdrop blur off,
+  so a new haircut can be seen; closing, walking away or dying eases back and gives the player's camera
+  back (`[LFDebug:Barber] barber camera taken` / `given back`). The server re-checks the seat (`IsLoiteringOnEntity` on a chair with the
   barber action), the look and the cash, takes the fee (`LF_MoneyUtils.RemoveCash`, reason `barber`, nothing
   charged on a refusal), and sets the head with `VisualIdentity.SetHead` + `CommitChanges`, the base game's
   camo-head path, which replicates to every client and late joiner. The engine bakes hair and beard into each

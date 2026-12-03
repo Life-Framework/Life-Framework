@@ -76,6 +76,8 @@ class LF_BarberSheet
 		// The paper sheet at its content's height: the layout's 900 left a third of the card empty under four rows.
 		LF_UISkin skin = LF_UISkin.Paper();
 		skin.m_fHeight = SHEET_HEIGHT;
+		// The world behind the sheet is the preview: no dim or blur over the face.
+		skin.m_bBlur = false;
 		sheet.m_Screen = LF_UIScreen.Open(BuildParts(fee), skin);
 		if (!sheet.m_Screen)
 			return null;
@@ -85,6 +87,8 @@ class LF_BarberSheet
 		sheet.m_Screen.CloseOnDeath();
 		sheet.m_Screen.CloseBeyond(CLOSE_DISTANCE, chair.GetID());
 		s_Sheet = sheet;
+		// The player's own camera sits behind the seated head; look at the face from the front instead.
+		LF_BarberCamera.Start(character);
 		sheet.ShowLook();
 		LF_Debug.Info(LF_Barber.FEATURE, string.Format("barber sheet open, fee %1, look %2", fee, sheet.m_iLook));
 		return sheet.m_Screen;
@@ -108,6 +112,7 @@ class LF_BarberSheet
 		LF_BarberSheet sheet = s_Sheet;
 		s_Sheet = null;
 		sheet.PutBackPreview();
+		LF_BarberCamera.Stop();
 		if (sheet.m_Screen)
 			sheet.m_Screen.Close();
 	}
@@ -127,6 +132,7 @@ class LF_BarberSheet
 	{
 		Hide();
 		s_Sheet = null;
+		LF_BarberCamera.Finish();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -240,6 +246,7 @@ class LF_BarberSheet
 
 		s_Sheet = null;
 		PutBackPreview();
+		LF_BarberCamera.Stop();
 		LF_Debug.Info(LF_Barber.FEATURE, string.Format("barber sheet closed, paid %1", m_bPaid));
 	}
 }
