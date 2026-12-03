@@ -9359,6 +9359,21 @@ StringTable {
      Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
      Comment "What line of the Montignac general store sign (#6146)."
     }
+    CustomStringTableItem "{C94D2A71B6E80F35}" {
+     Id "LF-Sign_Newsagent_How"
+     Target_en_us "Step up to the counter. Open 7 AM to 7 PM."
+     Comment "How line of the newsagent kiosk sign (island polish #6050)."
+    }
+    CustomStringTableItem "{1E7A5C03D8B94F62}" {
+     Id "LF-Sign_Newsagent_Title"
+     Target_en_us "News"
+     Comment "Title painted on the newsagent kiosk fascia facing the street (island polish #6050). Shown in the prompt as Read: News."
+    }
+    CustomStringTableItem "{A06F3B58E2D17C94}" {
+     Id "LF-Sign_Newsagent_What"
+     Target_en_us "The newsstand kiosk by the pub: papers, postcards, stationery and the tourist map."
+     Comment "What line of the newsagent kiosk sign (island polish #6050)."
+    }
     CustomStringTableItem "{2C369D85CBC200FE}" {
      Id "LF-Sign_Orchard_How"
      Target_en_us "*Gather Apple* or *Gather Plum* from a tree, then *Make 1 apple juice with 3 apples* at the juicer under the lean-to"
