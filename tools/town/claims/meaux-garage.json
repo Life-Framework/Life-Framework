@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "meaux",
+  "slot": "garage",
+  "building": "b35",
+  "kit": "meaux-garage",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_meaux_garage.layer",
+  "kinds": [
+    "Garage"
+  ],
+  "rows": 36,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_meaux_garage_Place"
+  },
+  "date": "2026-12-03"
+}

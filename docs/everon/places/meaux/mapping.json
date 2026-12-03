@@ -46,6 +46,7 @@
     },
     "garage": {
       "building": "b35",
+      "kit": "meaux-garage",
       "score": 0.864,
       "why": [
         "type garage (first choice)",
