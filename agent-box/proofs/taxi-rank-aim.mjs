@@ -13,10 +13,10 @@ const SIDES = ["e1", "w1", "n1", "s1"];
 const PITCHES = [0, -15, -30, -45];
 // The pad is a mesh-less entity: the engine finds it only when the aim ray ends on a solid within about 0.6 m of the pad's
 // origin (a pad on the ground is found only by looking down at -45 or lower). The kit lifts the pad onto the stand pole
-// (`lift` 1.5 m over the kerb), so a ray at the pole's body, pitch 0 to -45 from 1.2 m (eye 1.8 m), ends near it and wins
+// (`lift` 1.5 m over the kerb), so a ray at the pole's body, pitch 0 to -30 from 1.2 m (eye 1.8 m), ends near it and wins
 // the pick; the sign plate's Read row is picked by looking up at the plate (pitch +20 and above).
-// A pitch listed here is printed but not counted.
-const INFO_PITCHES = [];
+// A pitch listed here is printed (INFO) but not counted: -45 reaches the ground at the pole's foot, which only some ranks hold.
+const INFO_PITCHES = [-45];
 const ROW = "LF_JobStartRunAction";
 
 export function selectedStartRun(aim) {
