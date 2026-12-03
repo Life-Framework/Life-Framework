@@ -56,7 +56,7 @@
       "verb": "on farm-supply-counter",
       "offset": [
         -8,
-        1.024,
+        1.039,
         -8
       ],
       "yaw": 180,
@@ -197,7 +197,7 @@
       "verb": "on farm-supply-counter",
       "offset": [
         -8.45,
-        1.024,
+        1.039,
         -8
       ],
       "yaw": 0,
@@ -213,7 +213,7 @@
       "verb": "on farm-supply-lamp-counter",
       "offset": [
         -8.45,
-        1.304,
+        1.319,
         -8
       ],
       "yaw": 0,
@@ -229,7 +229,7 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -11.7,
+        -11.2,
         0,
         -8.3
       ],
@@ -245,8 +245,8 @@
       "role": "dressing",
       "verb": "on farm-supply-stool",
       "offset": [
-        -11.7,
-        0.45,
+        -11.2,
+        0.503,
         -8.3
       ],
       "yaw": 0,
@@ -261,8 +261,8 @@
       "role": "light",
       "verb": "on farm-supply-lamp-stool",
       "offset": [
-        -11.7,
-        0.73,
+        -11.2,
+        0.783,
         -8.3
       ],
       "yaw": 0,
@@ -279,9 +279,9 @@
       "offset": [
         -11.9,
         0,
-        -6.4
+        -9.9
       ],
-      "yaw": 160,
+      "yaw": 100,
       "wall": "free",
       "floor": "f0"
     }

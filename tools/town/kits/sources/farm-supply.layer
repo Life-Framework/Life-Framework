@@ -75,9 +75,9 @@ GenericEntity FarmSupply_Lamp_Counter : "{50E6A3845C9F20FD}Prefabs/Props/Militar
  coords -8.45 1.024 -8
 }
 GenericEntity FarmSupply_Stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
- coords -11.7 0 -8.3
+ coords -11.2 0 -8.3
 }
 GenericEntity FarmSupply_Wheelbarrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
- coords -11.9 0 -6.4
- angleY 160
+ coords -11.9 0 -9.9
+ angleY 100
 }

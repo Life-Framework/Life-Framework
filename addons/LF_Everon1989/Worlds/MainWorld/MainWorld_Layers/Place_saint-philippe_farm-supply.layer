@@ -43,7 +43,7 @@ GenericEntity Fit_saint_philippe_farm_supply_farm_supply_till : "{4E4E1620C6B02E
    }
   }
  }
- coords 4434.322 17.809 10617.539
+ coords 4434.322 17.824 10617.539
  angleY -4
 }
 LF_NpcBaseEntity Fit_saint_philippe_farm_supply_farm_supply_clerk : "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et" {
@@ -80,26 +80,26 @@ GenericEntity Fit_saint_philippe_farm_supply_implement_rack : "{21B9456F3B79410E
  angleY -4
 }
 GameEntity Fit_saint_philippe_farm_supply_farm_supply_lamp_counter : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 4434.771 17.809 10617.57
+ coords 4434.771 17.824 10617.57
  angleY 176
 }
 GenericEntity Fit_saint_philippe_farm_supply_farm_supply_glow_counter : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4434.771 18.089 10617.57
+ coords 4434.771 18.104 10617.57
  angleY 176
 }
 GenericEntity Fit_saint_philippe_farm_supply_farm_supply_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
- coords 4437.993 16.853 10618.096
+ coords 4437.494 16.83 10618.061
  angleY 176
 }
 GameEntity Fit_saint_philippe_farm_supply_farm_supply_lamp_stool : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 4437.993 17.303 10618.096
+ coords 4437.494 17.333 10618.061
  angleY 176
 }
 GenericEntity Fit_saint_philippe_farm_supply_farm_supply_glow_stool : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4437.993 17.583 10618.096
+ coords 4437.494 17.613 10618.061
  angleY 176
 }
 GenericEntity Fit_saint_philippe_farm_supply_farm_supply_wheelbarrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
- coords 4438.325 17.364 10616.215
- angleY -24
+ coords 4438.08 16.836 10619.706
+ angleY -84
 }
