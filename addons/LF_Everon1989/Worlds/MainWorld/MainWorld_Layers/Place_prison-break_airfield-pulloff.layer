@@ -1,10 +1,10 @@
-GenericEntity Fit_prison_break_airfield_pulloff_extract_marker : "{5C17B3A1E4D8F209}Prefabs/Props/Police/LF_PrisonBreakExtractPoint.et" {
+GenericEntity Fit_prison_break_airfield_pulloff_extract_marker : "{8A695C83C93FB784}Prefabs/Props/Police/LF_PrisonBreakExtractCrate.et" {
  components {
-  LF_PlaceComponent "{5C17B3A1E4D8F20A}" {
+  LF_PlaceComponent "{8A695C83C93FB786}" {
    m_sId "airfield-pulloff"
   }
  }
- coords 5199.6 3.053 12169
+ coords 5200.6 2.892 12166.1
 }
 Vehicle Fit_prison_break_airfield_pulloff_extract_car : "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et" {
  components {
@@ -20,15 +20,15 @@ GenericEntity Fit_prison_break_airfield_pulloff_extract_cone_1 : "{25C8B889A7773
 GenericEntity Fit_prison_break_airfield_pulloff_extract_cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
  coords 5201.5 2.836 12165.5
 }
-GenericEntity Fit_prison_break_airfield_pulloff_extract_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
- coords 5198.2 2.95 12168.1
+GenericEntity Fit_prison_break_airfield_pulloff_extract_lamp_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 5199.2 2.834 12166.1
  angleY -90
 }
 GameEntity Fit_prison_break_airfield_pulloff_extract_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 5198.2 3.453 12168.1
+ coords 5199.2 3.337 12166.1
 }
 GenericEntity Fit_prison_break_airfield_pulloff_extract_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 5198.2 3.733 12168.1
+ coords 5199.2 3.617 12166.1
 }
 GenericEntity Fit_prison_break_airfield_pulloff_extract_jerrycan : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
  coords 5202.1 2.967 12166.7
