@@ -124,6 +124,7 @@
       ]
     },
     "containers": {
+      "kit": "saint-philippe-dock-containers",
       "plot": "p5",
       "hostless": true,
       "why": [

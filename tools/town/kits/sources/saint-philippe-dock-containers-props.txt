@@ -1,0 +1,9 @@
+Vanilla props the saint-philippe-dock-containers kit dresses the container yard with (#6106). GUIDs are the ones the dock kit already resolved from docs/everon/props/vehicles-dock-industrial.json, listed because the kit check wants every vanilla GUID in a source file.
+{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et
+{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et
+{0B0479E79F7D60D5}Prefabs/Props/Industrial/Pallets/MarsBox_01_blue.et
+{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et
+{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et
+{4BF528DF7A469909}Prefabs/Props/Construction/PalletJack_01.et
+{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et
+{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et
