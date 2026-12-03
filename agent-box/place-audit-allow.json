@@ -588,7 +588,7 @@
     },
     {
       "match": "^Fit_saint_philippe_newsagent_newsagent_fascia ",
-      "kind": "scale",
+      "kind": "scaled",
       "why": "The kiosk's NEWS fascia (#6050) is a shop-front plate sized to the 2.4 m booth: LF_Sign_Fascia is 4.3 m wide at scale 1, so scale 0.5 makes it 2.15 m. The night close-up in the PR shows it over the street windows, inside the roof edge."
     }
   ]
