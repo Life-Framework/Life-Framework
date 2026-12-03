@@ -44,7 +44,7 @@ GenericEntity Fit_montignac_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/
    m_fHourOff 23
   }
  }
- coords 4803.432 168.6 7071.031
+ coords 4803.782 168.6 7071.225
  angleY -119
 }
 GenericEntity Fit_montignac_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
@@ -53,7 +53,7 @@ GenericEntity Fit_montignac_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/
    m_fHourOff 23
   }
  }
- coords 4802.123 168.6 7073.392
+ coords 4802.473 168.6 7073.586
  angleY -119
 }
 GenericEntity Fit_montignac_hall_hall_glow_3 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
@@ -62,7 +62,7 @@ GenericEntity Fit_montignac_hall_hall_glow_3 : "{E24B79E78F3A5685}Prefabs/Props/
    m_fHourOff 23
   }
  }
- coords 4796.984 168.6 7082.663
+ coords 4797.334 168.6 7082.857
  angleY -119
 }
 GenericEntity Fit_montignac_hall_hall_glow_4 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
@@ -71,7 +71,7 @@ GenericEntity Fit_montignac_hall_hall_glow_4 : "{E24B79E78F3A5685}Prefabs/Props/
    m_fHourOff 23
   }
  }
- coords 4795.675 168.6 7085.025
+ coords 4796.025 168.6 7085.218
  angleY -119
 }
 GenericEntity Fit_montignac_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
