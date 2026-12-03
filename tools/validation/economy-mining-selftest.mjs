@@ -5,7 +5,7 @@
 // chains read from planted configs, and the shipped report carries all five chains. It also proves the three mining
 // recipes in `validate-profit-loops`: a missing recipe fails, an all-shop-bought recipe and a shop-to-trader reagent loop
 // are found.
-// inputs: tools/lib/economy-mining.mjs, tools/lib/economy-mining-recipes.mjs, tools/lib/economy.mjs, tools/economy/mining-assumptions.json, tools/economy/profit-loops.mjs, tools/validation/economy-mining-selftest.mjs
+// inputs: tools/lib/economy-mining.mjs, tools/lib/economy-mining-recipes.mjs, tools/lib/economy.mjs, tools/economy/mining-assumptions.json, tools/economy/profit-loops.mjs, tools/validation/economy-mining-selftest.mjs, addons/LifeFramework/Configs/Market/LF_Market.conf
 // red-proof: before tools/lib/economy-mining.mjs existed this selftest died on the missing import and exited 1; with the
 // reagent cost left out of computeMiningLoop the "net $400/h" check printed "FAIL net 500/h"; with the band check (DUTY_BAND.max
 // raised to 3.5) the "3.0x is too thin" check printed FAIL; restored, it prints "economy-mining-selftest: OK".

@@ -8899,6 +8899,21 @@ StringTable {
      Target_en_us "%1 %2"
      Comment "Price board title at the vehicle lot (#540): %1 is the car name, %2 the price read from the lot's price list in config."
     }
+    CustomStringTableItem "{C6FD8DA49D666422}" {
+     Id "LF-Sign_MeauxPub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
+     Comment "How line of the Meaux pub sign (#6164)."
+    }
+    CustomStringTableItem "{23AD562CFFF7DAFB}" {
+     Id "LF-Sign_MeauxPub_Title"
+     Target_en_us "Meaux Pub"
+     Comment "Title painted on the Meaux pub fascia by the street door (#6164). Shown in the prompt as Read: Meaux Pub."
+    }
+    CustomStringTableItem "{7DE3D0EB0E876CBA}" {
+     Id "LF-Sign_MeauxPub_What"
+     Target_en_us "The village pub: beer and bottles over the bar, and the barkeeper hears the talk of the road."
+     Comment "What line of the Meaux pub sign (#6164)."
+    }
     CustomStringTableItem "{832AC83992CD1389}" {
      Id "LF-Sign_Mechanic_How"
      Target_en_us "*Garage* at the workshop counter, one price per part"

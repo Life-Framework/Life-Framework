@@ -43,12 +43,21 @@ const SHARED_KEEP = 12; // green fingerprints kept per check in the shared file
 // Every check also depends on its baselines and fixtures beside it.
 const IMPLICIT = ["tools/validation/*.json", "tools/validation/fixtures/**"];
 
+// A header may wrap: a line ending in "," continues on the next comment line (2026-12-03: the continuation lines of
+// economy-crime-selftest's header were silently dropped, so a new Place_*.layer re-ran none of the economy selftests).
 export function parseInputs(text) {
-  const head = text.split(/\r?\n/).slice(0, 30);
-  for (const line of head) {
-    const m = /^\s*(?:\/\/|#)\s*inputs:\s*(.+?)\s*$/.exec(line);
+  const lines = text.split(/\r?\n/);
+  const head = lines.slice(0, 30);
+  for (let i = 0; i < head.length; i++) {
+    const m = /^\s*(?:\/\/|#)\s*inputs:\s*(.+?)\s*$/.exec(head[i]);
     if (!m) continue;
-    const globs = m[1].split(",").map((g) => g.trim()).filter(Boolean);
+    let joined = m[1];
+    for (let j = i + 1; /,$/.test(joined) && j < lines.length; j++) {
+      const next = /^\s*(?:\/\/|#)\s*(\S.*?)\s*$/.exec(lines[j]);
+      if (!next) break;
+      joined += ` ${next[1]}`;
+    }
+    const globs = joined.split(",").map((g) => g.trim()).filter(Boolean);
     if (globs.length === 0 || globs.includes("always")) return null;
     return globs;
   }

@@ -1823,6 +1823,9 @@ fan-out on this PC at 1-3 GB free took validate itself down; docs/architecture/r
   (`# inputs:` in a .ps1). `*` stays in one folder, `**` crosses folders; the check's own file, `tools/validation/*.json`
   and `tools/validation/fixtures/**` are always inputs. `inputs: always` runs every time (a check that reads machine or
   git state: the worktree registry, `origin/main`); `inputs: ttl=300` trusts a green run for 300 s. No header means always.
+  A header may wrap: a line ending in `,` continues on the next comment line (before 2026-12-03 only the first line counted, so
+  `economy-crime-selftest` never re-ran on a layer change). `validate-check-input-reads` fails an economy check whose libs read a
+  main-world layer, a pack Market or Crime conf or a town kit that no glob in its header covers (#6509, #6519 turned main red).
   Only five checks are `always` now (2026-11-18, #3115): `validate-repo.ps1` (hygiene over every .meta and text resource),
   `validate-addon-source-isolation.ps1`, `validate-drivers-include.mjs` and `validate-rdb-fresh.mjs` (machine state) and
   `validate-scripts.ps1` (the compile, full runs only); each says why on the line under its header.

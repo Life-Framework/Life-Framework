@@ -48,6 +48,22 @@ GenericEntity Fit_bunker_1_source_bunker_board : "{E006370F901A09E2}Prefabs/Hide
  coords 4032.69 8.7 9116.878
  angleY -46
 }
+GameEntity Fit_bunker_1_bunker_back_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4032.147 8.7 9118.375
+ angleY -46
+}
+GenericEntity Fit_bunker_1_bunker_back_lamp_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4032.147 8.98 9118.375
+ angleY -46
+}
+GenericEntity Fit_bunker_1_bunker_crate : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 4030.292 8.7 9119.333
+ angleY 44
+}
+GenericEntity Fit_bunker_1_bunker_locker : "{530C3C02C09C6B68}Prefabs/Props/Furniture/CabinetMetal_01_Base.et" {
+ coords 4031.011 8.7 9118.638
+ angleY 44
+}
 GenericEntity Fit_bunker_1_bunker_bed_generator : "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et" {
  components {
   LF_AmbientEmitterComponent "{54EF977E52CFEF83}" {

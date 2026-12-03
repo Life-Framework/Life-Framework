@@ -32,7 +32,7 @@
       0
     ],
     "repeat": 7,
-    "fold": true
+    "fold": false
   },
   "parts": [],
   "asset_dir": "Assets/Props/Roleplay/SpikeStrip",
