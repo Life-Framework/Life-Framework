@@ -140,6 +140,18 @@ GenericEntity Fit_prison_gate_prison_gate_dropoff_bin : "{32CDE9FE3FB35D51}Prefa
  coords 7444.215 7.875 6693.306
  angleY -24
 }
+GenericEntity Fit_prison_gate_prison_gate_dropoff_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7446.042 0 6694.12
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_compound_lamp_w : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7445.628 0 6644.895
+ angleY -24
+}
+GenericEntity Fit_prison_gate_prison_gate_compound_lamp_e : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7441.886 0 6653.3
+ angleY -24
+}
 GenericEntity Fit_prison_gate_prison_gate_zone {
  components {
   LF_PrisonZoneComponent "{7C41A9E05B3D82F6}" {
