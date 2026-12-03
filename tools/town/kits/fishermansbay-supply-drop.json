@@ -30,7 +30,7 @@
     },
     "front": null,
     "counters": [],
-    "adapt": "The fishing camp's drop spot on Fisherman's Bay (#6135): the lighthouse-drop kit (pallet plus board) dressed for the strip above the cove. A rusty metal barrel with a military lantern and its LF_LanternGlow stands west of the pallet so the pad and the Hand-in row can be found at 22:00 (the 12-03 night look of the bare pad was pitch black), with a brown crate, a bucket and a sack pile around the pallet so it reads as a used drop spot. Every row rests on the probed ground (--terrain); a pin the audit reads as sunk is the probe plus 2 to 4 cm. Rows are rigid: shift, never stretch. The lantern and glow rows are plain offsets from the plot centre (4.7 m), not the probed ground, so their y is the barrel pin (3.495) minus the plot centre plus the barrel top (1.257): 0.052 and 0.332."
+    "adapt": "The fishing camp's drop spot on Fisherman's Bay (#6135): the lighthouse-drop kit (pallet plus board) dressed for the strip above the cove. A rusty metal barrel with a military lantern and its LF_LanternGlow stands west of the pallet so the pad and the Hand-in row can be found at 22:00 (the 12-03 night look of the bare pad was pitch black), with a brown crate, a bucket and a sack pile around the pallet so it reads as a used drop spot. Every row rests on the probed ground (--terrain); a pin the audit reads as sunk is the probe plus 2 to 4 cm. Rows are rigid: shift, never stretch. The lantern and glow rows are plain offsets from the plot centre (4.7 m), not the probed ground, so their y is the barrel pin (3.495) minus the plot centre plus the barrel top (1.257): -0.06 and 0.22 (the rusty barrel is 1.07 m tall; the barrel, crate and bucket pins in tools/town/terrain/ are the probe plus 2 to 7 cm so the island audit does not read them as sunk)."
   },
   "rows": [
     {
@@ -155,7 +155,7 @@
       "verb": "on drop-barrel",
       "offset": [
         -1.4,
-        0.052,
+        -0.06,
         0.9
       ],
       "yaw": 0,
@@ -171,7 +171,7 @@
       "verb": "on drop-lamp",
       "offset": [
         -1.4,
-        0.332,
+        0.22,
         0.9
       ],
       "yaw": 0,

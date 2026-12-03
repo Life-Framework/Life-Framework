@@ -24,8 +24,8 @@ GenericEntity Drop_Sacks : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUnivers
  angleY 35
 }
 GameEntity Drop_Lamp_Barrel : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords -1.4 0.012 0.9
+ coords -1.4 -0.06 0.9
 }
 GenericEntity Drop_Glow_Barrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords -1.4 0.292 0.9
+ coords -1.4 0.22 0.9
 }
