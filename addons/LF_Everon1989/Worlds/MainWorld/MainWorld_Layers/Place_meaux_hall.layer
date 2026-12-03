@@ -26,15 +26,15 @@ LF_NpcBaseEntity Fit_meaux_hall_town_hall_clerk : "{446165FE77D592AC}Prefabs/Cha
  coords 4501.7 14.5 9490.2
  angleY 180
 }
-GenericEntity Fit_meaux_hall_arrival_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+GenericEntity Fit_meaux_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 4509.3 17.25 9493.1
  angleY 180
 }
-GenericEntity Fit_meaux_hall_arrival_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+GenericEntity Fit_meaux_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 4512.6 17.25 9493.1
  angleY 180
 }
-GenericEntity Fit_meaux_hall_arrival_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+GenericEntity Fit_meaux_hall_hall_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 4506.2 17.25 9493.1
  angleY 180
 }
@@ -68,11 +68,11 @@ GenericEntity Fit_meaux_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Ligh
  coords 4503.3 16.4 9485.2
  angleY 180
 }
-GenericEntity Fit_meaux_hall_hall_lamp_clerk : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+GenericEntity Fit_meaux_hall_hall_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 4502.3 17.25 9489.9
  angleY 180
 }
-GenericEntity Fit_meaux_hall_hall_lamp_counter : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+GenericEntity Fit_meaux_hall_hall_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 4504.3 17.25 9486.5
  angleY 180
 }

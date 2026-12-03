@@ -71,8 +71,8 @@
       "floor": "f0"
     },
     {
-      "id": "arrival-lamp-1",
-      "name": "Arrival_Lamp_1",
+      "id": "hall-lamp-1",
+      "name": "hall-lamp-1",
       "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
       "role": "light",
       "verb": "on floor",
@@ -87,8 +87,8 @@
       "floor": "f0"
     },
     {
-      "id": "arrival-lamp-2",
-      "name": "Arrival_Lamp_2",
+      "id": "hall-lamp-2",
+      "name": "hall-lamp-2",
       "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
       "role": "light",
       "verb": "on floor",
@@ -103,8 +103,8 @@
       "floor": "f0"
     },
     {
-      "id": "arrival-lamp-3",
-      "name": "Arrival_Lamp_3",
+      "id": "hall-lamp-3",
+      "name": "hall-lamp-3",
       "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
       "role": "light",
       "verb": "on floor",
@@ -196,8 +196,8 @@
       ]
     },
     {
-      "id": "hall-lamp-clerk",
-      "name": "hall-lamp-clerk",
+      "id": "hall-lamp-4",
+      "name": "hall-lamp-4",
       "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
       "role": "light",
       "verb": "on floor",
@@ -212,8 +212,8 @@
       "floor": "f0"
     },
     {
-      "id": "hall-lamp-counter",
-      "name": "hall-lamp-counter",
+      "id": "hall-lamp-5",
+      "name": "hall-lamp-5",
       "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
       "role": "light",
       "verb": "on floor",
