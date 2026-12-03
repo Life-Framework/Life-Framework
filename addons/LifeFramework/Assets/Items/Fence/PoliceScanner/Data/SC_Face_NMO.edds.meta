@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{36D10E9C25F7DC3F}Assets/Items/Fence/PoliceScanner/Data/PoliceScanner_NMO.edds"
+ Name "{5B174DE94031DE58}Assets/Items/Fence/PoliceScanner/Data/SC_Face_NMO.edds"
  Configurations {
   TIFFResourceClass PC : "{A968DA7F9A1E3A3E}Configs/System/ResourceTypes/PC/TextureNType.conf" {
   }
