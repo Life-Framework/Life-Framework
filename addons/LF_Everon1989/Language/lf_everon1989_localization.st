@@ -8239,6 +8239,31 @@ StringTable {
      Target_en_us "Dirt plots to grow cabbages, a greenhouse, and an orchard."
      Comment "Sign card for the farm north of the square, What section."
     }
+    CustomStringTableItem "{81340A56101D5A65}" {
+     Id "LF-Sign_FishCounter_How"
+     Target_en_us "Walk in from the quay and open the *Fish Counter* to sell your catch or buy bait and ice."
+     Comment "Sign card for the harbour fish counter fascia, How section. Capitalized phrases are the action names the player sees."
+    }
+    CustomStringTableItem "{FD9A4E53234978C6}" {
+     Id "LF-Sign_FishCounter_Needs"
+     Target_en_us "A fishing license and a catch"
+     Comment "Sign card for the harbour fish counter fascia, Needs section."
+    }
+    CustomStringTableItem "{FC4DB9A3AF77E5DD}" {
+     Id "LF-Sign_FishCounter_Next"
+     Target_en_us "No license? The fence buys fish too, for less."
+     Comment "Sign card for the harbour fish counter fascia, Next section."
+    }
+    CustomStringTableItem "{1FBFE2F018B7944D}" {
+     Id "LF-Sign_FishCounter_Title"
+     Target_en_us "Fish Counter"
+     Comment "Title of the painted fascia over the fish counter door in the quay workshop (Everon 1989 pack, #6110). Printed on the sign and shown in the prompt as Read: Fish Counter."
+    }
+    CustomStringTableItem "{90E5BCBBEDA7F046}" {
+     Id "LF-Sign_FishCounter_What"
+     Target_en_us "The quay's fish counter: the fishmonger buys the day's catch over the counter."
+     Comment "Sign card for the harbour fish counter fascia, What section."
+    }
     CustomStringTableItem "{32CEDBEDFA32663E}" {
      Id "LF-Sign_FishermansBay_How"
      Target_en_us "Bring a rod and a bait can, cast onto the water from the beach, and strike when the float dips. Come at dusk for the bass."
@@ -11521,7 +11546,7 @@ StringTable {
     }
     CustomStringTableItem "{00525C5563FD0152}" {
      Id "LF-WelcomeGuide_Body1b"
-     Target_en_us "Then the route is: take your car out at the garage counter beside the town hall, drive to the orchard east of town and pick six apples, press them into juice at the stall, and sell the juice at the market. A waypoint with the distance shows the way to each step. For your first minutes nobody can rob you."
+     Target_en_us "Then the route is: take your car out at the garage counter in the car lot, a short walk from the town hall, drive to the orchard east of town and pick six apples, press them into juice at the stall, and sell the juice at the market. A waypoint with the distance shows the way to each step. For your first minutes nobody can rob you."
      Comment "Everon pack override of the welcome guide page 1 second paragraph: the arrival route clerk, car, orchard, press, market (first-2-hours review A5)."
     }
     CustomStringTableItem "{90AC4E70357D8828}" {

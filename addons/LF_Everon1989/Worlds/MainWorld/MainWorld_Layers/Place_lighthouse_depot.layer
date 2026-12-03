@@ -10,3 +10,12 @@ GenericEntity Fit_lighthouse_depot_depot_board : "{7863BDC6872929FF}Prefabs/Prop
  coords 4917.4 28.594 11728.6
  angleY 180
 }
+GenericEntity Fit_lighthouse_depot_depot_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4916.3 28.594 11726.7
+}
+GameEntity Fit_lighthouse_depot_depot_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4916.3 29.13 11726.7
+}
+GenericEntity Fit_lighthouse_depot_depot_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4916.3 29.41 11726.7
+}

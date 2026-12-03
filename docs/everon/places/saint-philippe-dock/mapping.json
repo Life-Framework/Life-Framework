@@ -28,6 +28,7 @@
     },
     "fish-counter": {
       "building": "b28",
+      "kit": "saint-philippe-dock-fish-counter",
       "alternatives": [
         {
           "building": "b25"

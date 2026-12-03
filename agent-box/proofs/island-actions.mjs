@@ -59,7 +59,10 @@ const STATE = [
   [/police_cars_board/i, "needs on-duty police"],
   [/booking|bail/i, "needs a cuffed suspect"],
   [/labour/i, "needs a job state"],
-  [/jail_|prison|cell/i, "needs a prisoner state"],
+  // The Correctional Center gate and cell block (Fit_prison_gate_*, Fit_prison_cells_*) are public fronts: the clerk, warden,
+  // doors and getaway markers, and the plain cell doors and inmates, are aimed at like any row (#6235, #6236); the other prison
+  // slots (work, visit, bay) hold prisoner-only rows.
+  [/^(?!Fit_prison_(gate|cells)_).*(jail_|prison|cell)/i, "needs a prisoner state"],
   [/shipment|raid|cashvan|supply_?drop/i, "needs a running event or job"],
   // The clinic (#6320): the bed's delivery row and the fleet board's draw rows need an on-duty medic (LF_BedDelivery.CanOffer,
   // LF_MedicFleetPool.CanBeShownScript); the shortage notice hangs, and reads, only while the clinic is short (LF_ShortageNotice.Hangs).
