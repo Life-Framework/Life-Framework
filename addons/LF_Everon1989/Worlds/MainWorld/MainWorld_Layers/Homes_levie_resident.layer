@@ -1,0 +1,75 @@
+GenericEntity ResidentPlate_levie_sp_b10 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_levie_garnier"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 7484.492 140.8 4699.396
+ angleY 120
+ scale 0.5
+}
+GenericEntity ResidentGlow_levie_sp_b10 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 7484.795 141.1 4699.221
+}
+GenericEntity ResidentHome_levie_sp_b01 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{146F9159595ECF68}" {
+   m_sKind "House"
+   m_sId "levie.home.levie_faure"
+  }
+ }
+ coords 7468.6 136.9 4757.9
+}
+GenericEntity ResidentPlate_levie_sp_b01 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_levie_faure"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 7459.474 138.3 4760.216
+ angleY -91
+ scale 0.5
+}
+GenericEntity ResidentDoor_levie_sp_b01 {
+ components {
+  LF_ResidentAnchorComponent "{5853609CFDF9C262}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 7457.974 136.9 4760.19
+ angleY -91
+}
+GenericEntity ResidentBench_levie_sp_b01 {
+ components {
+  LF_ResidentAnchorComponent "{7D7E5BA11C32AF56}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 7456.248 136.9 4761.66
+ angleY -91
+}
+GenericEntity ResidentGlow_levie_sp_b01 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 7459.124 138.6 4760.21
+}
