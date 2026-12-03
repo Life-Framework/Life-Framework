@@ -272,6 +272,22 @@
       "wall": "+z",
       "mount": "wall",
       "floor": "f0"
+    },
+    {
+      "id": "jail-fill-1",
+      "name": "JailKit_Fill_1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.5,
+        2.6,
+        -0.8
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
     }
   ],
   "clear": [
