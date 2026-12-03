@@ -1,0 +1,128 @@
+{
+ "schema": 1,
+ "place": "chotain",
+ "homes": [
+  {
+   "id": "sp:b06",
+   "houseId": "chotain.home.sp-b06",
+   "tier": "T4",
+   "price": 10000
+  },
+  {
+   "id": "sp:b07",
+   "houseId": "chotain.home.sp-b07",
+   "tier": "T4",
+   "price": 10000
+  },
+  {
+   "id": "sp:b09",
+   "houseId": "chotain.home.sp-b09",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b14",
+   "houseId": "chotain.home.sp-b14",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b17",
+   "houseId": "chotain.home.sp-b17",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b19",
+   "houseId": "chotain.home.sp-b19",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b27",
+   "houseId": "chotain.home.sp-b27",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b31",
+   "houseId": "chotain.home.sp-b31",
+   "tier": "T1",
+   "price": 4000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b03",
+   "type": "shed",
+   "partOf": "sp:b07",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b04",
+   "type": "garage",
+   "partOf": "sp:b06",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b08",
+   "type": "shed",
+   "partOf": "sp:b06",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b11",
+   "type": "shed",
+   "partOf": "sp:b06",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b15",
+   "type": "shed",
+   "partOf": "sp:b09",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b21",
+   "type": "farm-small",
+   "partOf": "sp:b14",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b22",
+   "type": "garage",
+   "partOf": "sp:b14",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b24",
+   "type": "shed",
+   "partOf": "sp:b19",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b30",
+   "type": "shed",
+   "partOf": "sp:b27",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b34",
+   "type": "shed",
+   "partOf": "sp:b19",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b35",
+   "type": "shed",
+   "partOf": "sp:b19",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b37",
+   "type": "shed",
+   "partOf": "sp:b31",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}
