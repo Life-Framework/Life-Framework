@@ -68,9 +68,15 @@ export const HOMES_BY_PLACE = {
     { row: "sp:b10", resident: "levie_garnier", key: "LevieGarnier", plate: "Mr. R. Garnier", existing: "levie.house", existingLayer: "Place_levie_house.layer", keepLock: true, glow: true },
     { row: "sp:b01", resident: "levie_faure", key: "LevieFaure", plate: "Mr. M. Faure", glow: true },
   ],
+  // Chotain (#6208): the one purpose "c" row is b05, the house slot (Place_chotain_house.layer: the House `chotain.house`, a doorstep with a lantern, two
+  // benches and the door and bench anchors), a couple. Like Meaux's townhouse the slot has no lock, so `lock` adds the Private building lock here, and
+  // `also` puts the wife on the door2 anchor. `glow`: a window glow on the plate's wall so the plate reads at 22:00.
+  chotain: [
+    { row: "sp:b05", resident: "chotain_besson", key: "ChotainBesson", plate: "The Bessons", existing: "chotain.house", lock: true, glow: true, also: ["chotain_besson_wife"] },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";

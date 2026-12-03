@@ -129,10 +129,10 @@
     },
     "parked-cars": {
       "drops": [
-        { "place": "meaux", "building": "b03" },
-        { "place": "meaux", "building": "b06" },
+        { "place": "meaux", "building": "b03", "nudge": [-0.8, 0] },
+        { "place": "meaux", "building": "b06", "nudge": [0.3, 2.5] },
         { "place": "meaux", "building": "b11" },
-        { "place": "meaux", "building": "b21" },
+        { "place": "meaux", "building": "b21", "nudge": [-1, 0] },
         { "place": "meaux", "building": "b22" },
         { "place": "meaux", "building": "b30" }
       ],
