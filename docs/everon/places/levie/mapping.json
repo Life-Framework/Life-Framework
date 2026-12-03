@@ -157,6 +157,7 @@
     },
     "taxi": {
       "building": "b01",
+      "kit": "levie-taxi",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (house), 19.5 m from the centre; the kit sets it against the kerb"
