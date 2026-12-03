@@ -1,0 +1,72 @@
+GenericEntity Fit_chotain_street_life_bench_b06 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7098.951 116.959 5980.684
+ angleY -40
+}
+SCR_DestructibleEntity Fit_chotain_street_life_bin_b06 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7108.047 116.9 5987.838
+ angleY -40
+}
+SCR_DestructibleEntity Fit_chotain_street_life_flowers_b06 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 7106.392 117.091 5986.931
+ angleY -40
+}
+GenericEntity Fit_chotain_street_life_lamp_b06 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 7093.963 0 5980.042
+ angleY -40
+}
+GenericEntity Fit_chotain_street_life_bench_b07 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7046.105 117.929 5995.752
+ angleY -40
+}
+SCR_DestructibleEntity Fit_chotain_street_life_bin_b07 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7047.527 117.9 5996.469
+ angleY -40
+}
+SCR_DestructibleEntity Fit_chotain_street_life_flowers_b07 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 7044.454 117.883 5994.344
+ angleY -40
+}
+GenericEntity Fit_chotain_street_life_lamp_b07 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 7041.5 0 5996.417
+ angleY -40
+}
+GenericEntity Fit_chotain_street_life_bench_b14 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7024.034 116.844 5975.654
+ angleY -126
+}
+SCR_DestructibleEntity Fit_chotain_street_life_bin_b14 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7023.247 116.9 5977.773
+ angleY -126
+}
+SCR_DestructibleEntity Fit_chotain_street_life_flowers_b14 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 7027.319 116.844 5971.179
+ angleY -126
+}
+GenericEntity Fit_chotain_street_life_lamp_b14 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 7023.234 0 5971.642
+ angleY -126
+}
+GenericEntity Fit_chotain_street_life_bench_b17 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7120.87 118.855 6064.757
+ angleY -75
+}
+SCR_DestructibleEntity Fit_chotain_street_life_bin_b17 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7125.481 119 6074.393
+ angleY -75
+}
+SCR_DestructibleEntity Fit_chotain_street_life_flowers_b17 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 7122.029 118.859 6063.089
+ angleY -75
+}
+GenericEntity Fit_chotain_street_life_lamp_b17 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 7118.072 0 6061.199
+ angleY -75
+}
+SCR_DestructibleEntity Fit_chotain_street_life_bin_b19 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7077.758 119.8 6080.856
+ angleY -150
+}
+GenericEntity Fit_chotain_street_life_lamp_b19 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 7084.813 0 6099.788
+ angleY -60
+}

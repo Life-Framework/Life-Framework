@@ -90,3 +90,15 @@ GenericEntity Fit_reserve_depot_vault_slice_rv_14_depot_sign : "{B7B489CA36A0E9F
  coords 5867.74 5.109 9718.588
  angleY -115
 }
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_fill_vault : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 5870.876 7.6 9720.381
+ angleY -115
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_fill_rack : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 5873.511 7.6 9721.83
+ angleY -115
+}
+GenericEntity Fit_reserve_depot_vault_slice_rv_14_glow_door : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5866.72 7.2 9718.884
+ angleY -115
+}

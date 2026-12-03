@@ -21,7 +21,8 @@ class LF_HandbookScreen
 	//! A page row is ROW_PREFIX + its place in the list: HandbookPage0, HandbookPage1, ...
 	static const string ROW_PREFIX = "HandbookPage";
 	static const int MAX_ROWS = 40;
-	static const float LIST_HEIGHT = 300;
+	//! Seven rows and a bit: the list fills the sheet down to Close (#6306); a cut row shows it scrolls.
+	static const float LIST_HEIGHT = 560;	// lf-fixed: the paper sheet's height (1080-high units)
 	//! The paper sheet, wider than the default so a page title fits its row beside the Read button.
 	static const float SHEET_WIDTH = 640;
 

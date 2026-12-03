@@ -1,0 +1,125 @@
+GenericEntity Fit_laruns_hall_Place {
+ components {
+  LF_PlaceComponent "{0C97635F00508871}" {
+   m_sKind "Hall"
+   m_sId "laruns.hall"
+  }
+  LF_FittedBuildingComponent "{3A538C57B20C160A}" {
+  }
+ }
+ coords 7597.9 80.1 5571.8
+}
+GenericEntity Fit_laruns_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{3C204197FCE1E586}" {
+   m_sKind "Clerk"
+   m_sId "laruns.hall"
+  }
+ }
+ coords 7597.9 80.1 5571.8
+}
+GenericEntity Fit_laruns_hall_clear {
+ components {
+  LF_BaseWorldClearComponent "{C03768E0C61D913B}" {
+   m_sBuilding "{DE43119351D125AC}Prefabs/Structures/Houses/Village/House_Village_E_1L02/House_Village_E_1L02t.et"
+   m_aPrefabs {
+    "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et"
+    "{108B2B2A04700231}Prefabs/Props/Furniture/ClockFloor_01.et"
+    "{147131A9AEAC2176}Prefabs/Props/Decorations/Paintings/PaintingSmall_01_V6.et"
+    "{148E2BA12B48CFBA}Prefabs/Props/Furniture/PlantRoom_04.et"
+    "{172585DCA4F947FE}Prefabs/Props/Furniture/PhoneTable_01_khaki.et"
+    "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et"
+    "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et"
+    "{208028C4307E3772}Prefabs/Props/Furniture/ShelfDecorative_01_barewood.et"
+    "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et"
+    "{2B6D16419B500A87}Prefabs/Props/Furniture/Carpet_02.et"
+    "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et"
+    "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et"
+    "{4BE33BD4C315C615}Prefabs/Props/Civilian/Ashtray_01_Full_base.et"
+    "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et"
+    "{683CCDB93A8312EF}Prefabs/Props/Furniture/BenchKitchen_01/BenchKitchen_01_corner_Green.et"
+    "{7251C9DFEC27E1AB}Prefabs/Props/Furniture/Shelf_01_long.et"
+    "{728DD36004461456}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_B.et"
+    "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et"
+    "{937FDADF2A112158}Prefabs/Props/Furniture/CoatRack_03.et"
+    "{97119F9908A3833D}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_C.et"
+    "{9DBA8179AFD4FF9F}Prefabs/Props/Furniture/LightTable_02.et"
+    "{9E6BB1D7AA5D0FEB}Prefabs/Props/Furniture/Stove_01.et"
+    "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et"
+    "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et"
+    "{BA3FC18BC11AE7F8}Prefabs/Props/Furniture/KitchenHood_01.et"
+    "{D416ECE78FF7078E}Prefabs/Props/Furniture/TableSmall_01/TableSmall_01_LightWood.et"
+    "{E66C895D628B01A2}Prefabs/Props/Furniture/Kitchen_01_base.et"
+    "{E7FB58DA735DB7A0}Prefabs/Props/Garbage/Cardboard/Cardboard_Pile_06.et"
+    "{FF8BD8E8A95DB3D2}Prefabs/Props/Furniture/Fridge_01.et"
+   }
+  }
+ }
+ coords 7597.9 80.1 5571.8
+}
+GenericEntity Fit_laruns_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
+ coords 7597.375 80.45 5571.196
+ angleY 41
+}
+LF_NpcBaseEntity Fit_laruns_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 7596.785 80.45 5570.517
+ angleY 41
+}
+GenericEntity Fit_laruns_hall_hall_chair_1 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
+ coords 7597.746 80.44 5572.994
+ angleY -139
+}
+GenericEntity Fit_laruns_hall_hall_chair_2 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
+ coords 7599.104 80.44 5571.813
+ angleY -139
+}
+GenericEntity Fit_laruns_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7598.868 82.9 5572.151
+ angleY 41
+}
+GenericEntity Fit_laruns_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7594.931 82.9 5570.671
+ angleY 41
+}
+GenericEntity Fit_laruns_hall_hall_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7596.194 82.8 5569.838
+ angleY 41
+}
+GenericEntity Fit_laruns_hall_hall_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7598.212 82.8 5568.349
+ angleY 41
+}
+GenericEntity Fit_laruns_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 7593.845 82.2 5568.965
+ angleY 41
+}
+GenericEntity Fit_laruns_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 7596.411 82.2 5566.734
+ angleY 41
+}
+GenericEntity Fit_laruns_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_laruns"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 7595.041 83.1 5567.748
+ angleY -139
+}
+GenericEntity Fit_laruns_hall_hall_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7592.044 80.166 5567.35
+ angleY -139
+}

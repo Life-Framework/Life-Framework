@@ -5012,7 +5012,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{7D24D7BCA1C96BCC}" {
      Id "LF-Credits_243"
-     Target_en_us "Work-site sounds: shift whistle, mine tool bed, sawmill tool bed"
+     Target_en_us "Shift whistle, mine tool bed and sawmill tool bed"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3B477742FC6CE99A}" {
@@ -5042,7 +5042,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{55EE7DFA01EC5CE9}" {
      Id "LF-Credits_249"
-     Target_en_us "The flight instructor's"
+     Target_en_us "The flight instructor's and the helicopter dealer's spoken lines, 11 in all"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{3F64A1C030B6AE18}" {

@@ -87,7 +87,7 @@
    "doors": 12,
    "purpose": "d",
    "use": "village hall (the hall slot)",
-   "status": "planned",
+   "status": "exists",
    "card": "LAU1",
    "issue": 6221
   },
