@@ -14,14 +14,14 @@ FrameWidgetClass "{47253323036FE400}" {
   ImageWidgetClass "{C604710D02CF17DF}" {
    Name "BarBottom"
    Slot FrameWidgetSlot "{42C9A179DF6EFA92}" {
-    Anchor 0 0.66 1 1
+    Anchor 0 0.6 1 1
    }
-   Color 0.035 0.033 0.03 0.88
+   Color 0.035 0.033 0.03 0.94
   }
   ImageWidgetClass "{85FA053FF626060D}" {
    Name "Rule"
    Slot FrameWidgetSlot "{DE3A4E2F1F357FD6}" {
-    Anchor 0 0.66 1 0.66
+    Anchor 0 0.6 1 0.6
     PositionY 0
     OffsetTop 0
     SizeY 2
@@ -32,7 +32,7 @@ FrameWidgetClass "{47253323036FE400}" {
   VerticalLayoutWidgetClass "{D563A6749013E2EC}" {
    Name "Lines"
    Slot FrameWidgetSlot "{A9B6755B57FC49C4}" {
-    Anchor 0.2 0.685 0.8 0.99
+    Anchor 0.14 0.62 0.86 0.985
    }
    {
      TextWidgetClass "{2F151B53C765E90C}" {
@@ -42,8 +42,8 @@ FrameWidgetClass "{47253323036FE400}" {
       }
       Color 0.76 0.64 0.4 1
       Text ""
-      "Font Size" 18
-      "Min Font Size" 18
+      "Font Size" 24
+      "Min Font Size" 24
       FontProperties FontProperties "{7AA2B37F4B2B6CE4}" {
        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
       }
@@ -55,8 +55,8 @@ FrameWidgetClass "{47253323036FE400}" {
       }
       Color 0.937 0.925 0.882 1
       Text ""
-      "Font Size" 26
-      "Min Font Size" 26
+      "Font Size" 32
+      "Min Font Size" 32
       "Line Spacing" 2
      }
      TextWidgetClass "{B28B59DE5B4C7126}" {
@@ -67,8 +67,8 @@ FrameWidgetClass "{47253323036FE400}" {
       "Is Visible" 0
       Color 0.82 0.8 0.74 1
       Text ""
-      "Font Size" 22
-      "Min Font Size" 22
+      "Font Size" 28
+      "Min Font Size" 28
       FontProperties FontProperties "{5D5BB76C4FC1A86D}" {
        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
       }
@@ -81,8 +81,8 @@ FrameWidgetClass "{47253323036FE400}" {
       "Is Visible" 0
       Color 0.82 0.8 0.74 1
       Text ""
-      "Font Size" 22
-      "Min Font Size" 22
+      "Font Size" 28
+      "Min Font Size" 28
       FontProperties FontProperties "{B63534B0CADCB0A8}" {
        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
       }
@@ -95,8 +95,8 @@ FrameWidgetClass "{47253323036FE400}" {
       "Is Visible" 0
       Color 0.82 0.8 0.74 1
       Text ""
-      "Font Size" 22
-      "Min Font Size" 22
+      "Font Size" 28
+      "Min Font Size" 28
       FontProperties FontProperties "{21939EC6C2620064}" {
        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
       }
@@ -109,8 +109,8 @@ FrameWidgetClass "{47253323036FE400}" {
       "Is Visible" 0
       Color 0.82 0.8 0.74 1
       Text ""
-      "Font Size" 22
-      "Min Font Size" 22
+      "Font Size" 28
+      "Min Font Size" 28
       FontProperties FontProperties "{98BD709D3BCE26BF}" {
        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
       }
@@ -123,8 +123,8 @@ FrameWidgetClass "{47253323036FE400}" {
       "Is Visible" 0
       Color 0.82 0.8 0.74 1
       Text ""
-      "Font Size" 22
-      "Min Font Size" 22
+      "Font Size" 28
+      "Min Font Size" 28
       FontProperties FontProperties "{C76836D4DA50A7A8}" {
        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
       }
@@ -136,8 +136,8 @@ FrameWidgetClass "{47253323036FE400}" {
       }
       Color 0.6 0.58 0.52 0.9
       Text ""
-      "Font Size" 15
-      "Min Font Size" 15
+      "Font Size" 20
+      "Min Font Size" 20
       FontProperties FontProperties "{E7B2340ED6E8D2BA}" {
        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
       }

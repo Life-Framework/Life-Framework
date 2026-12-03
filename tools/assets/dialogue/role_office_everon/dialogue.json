@@ -1,0 +1,39 @@
+{
+  "id": "role_office_everon",
+  "name": "RoleOfficeEveron",
+  "patches": "role_office",
+  "addon": "LF_Everon1989",
+  "voice": {
+    "id": "XvE13Da9dSLvpuCLoEBV",
+    "sex": "male",
+    "name": "Benji - Calm Historical Narrator",
+    "public_owner_id": "6a3739ddded066aa8264753c7a02b65a919207a13587f19fc95292f7c4467c67",
+    "why": "A calm, measured, formal French-English voice for the town clerk behind the hall desk: an official who has stamped the same forms for thirty years. Not used by any other NPC. The game has male bodies only; the voice is male.",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.15,
+      "speed": 0.95
+    }
+  },
+  "budget_chars": 600,
+  "lines": {
+    "greet": {
+      "text": "Good day. The town hall is open. What do you need?"
+    },
+    "what": {
+      "text": "I handle the paperwork here. Forms, records, keys and permits. Everything has a stamp, and nothing is quick."
+    },
+    "where": {
+      "text": "The town board on the square in Saint-Philippe lists every office and who is hiring. The post office is next to the bank."
+    },
+    "rumour": {
+      "text": "More people arrive every week with no papers. The registry cannot keep up."
+    },
+    "bye": {
+      "text": "Good day to you."
+    }
+  },
+  "replies": {}
+}

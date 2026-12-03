@@ -4,8 +4,24 @@ MetaFileClass {
   FBXResourceClass PC {
    MaterialAssigns {
     MaterialAssignClass "{AC945CEAEF8C747E}" {
-     SourceMaterial "PoliceScanner"
-     AssignedMaterial "{58CBE59EFE043990}Assets/Items/Fence/PoliceScanner/Data/PoliceScanner.emat"
+     SourceMaterial "SC_Body"
+     AssignedMaterial "{29448F839CCD6E27}Assets/Items/Fence/PoliceScanner/Data/SC_Body.emat"
+    }
+    MaterialAssignClass "{4DC69D77AABBEF41}" {
+     SourceMaterial "SC_Face"
+     AssignedMaterial "{C5A6582FC39400F5}Assets/Items/Fence/PoliceScanner/Data/SC_Face.emat"
+    }
+    MaterialAssignClass "{037A7A0AB09C31E2}" {
+     SourceMaterial "SC_Grey"
+     AssignedMaterial "{8A36D35922210646}Assets/Items/Fence/PoliceScanner/Data/SC_Grey.emat"
+    }
+    MaterialAssignClass "{9B35501FCE934A07}" {
+     SourceMaterial "SC_Metal"
+     AssignedMaterial "{D41FE4DE7E75804F}Assets/Items/Fence/PoliceScanner/Data/SC_Metal.emat"
+    }
+    MaterialAssignClass "{E320BDB8C43E4B59}" {
+     SourceMaterial "SC_Rubber"
+     AssignedMaterial "{C10434E057A33283}Assets/Items/Fence/PoliceScanner/Data/SC_Rubber.emat"
     }
    }
    MeshParams {
@@ -13,7 +29,7 @@ MetaFileClass {
     }
    }
    GeometryParams {
-    GeometryParam UBX_PoliceScanner {
+    GeometryParam UBX_PoliceScanner_01 {
      LayerPreset "ItemFireView"
      SurfaceProperties {
       "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"
