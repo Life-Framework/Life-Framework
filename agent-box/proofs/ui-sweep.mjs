@@ -163,6 +163,33 @@ async function runUiSweep(args) {
     c({ verb: "time", hour: 12 }, 15000);
   }
 
+  // `dialogue` (#6298): the conversation scene. Talk to the town hall clerk, photograph each reply menu down the first
+  // few nodes (`dialogue rows` reports the scene's own text, since `ui text` cannot see it), say goodbye.
+  if (only.includes("dialogue")) {
+    const clerk = "Fit_saint_philippe_arrival_town_hall_clerk";
+    c({ verb: "stand", entityName: clerk, side: "w" }, 15000);
+    wait(2500);
+    c({ verb: "use", className: "LF_QuestAction", entityName: clerk }, 10000);
+    wait(5000);
+    for (let n = 0; n < 4; n++) {
+      const w = h.waitForDialogue("choosing", undefined, 30000);
+      if (w.status !== "ok") { console.log(`SCREEN dialogue_${n}: not choosing (${String(w.detail).slice(0, 120)})`); break; }
+      wait(600);
+      const text = String(c({ verb: "dialogue", arg: "rows" }, 10000).detail);
+      const problems = lintParts(parseUiText(text.replace(/^rows=/, "")));
+      shot(`dialogue_${n}`);
+      record.push({ id: `dialogue_${n}`, kind: "screen", text, problems });
+      console.log(`SCREEN dialogue_${n}: ${problems.length} problem(s) :: ${text.slice(0, 300)}`);
+      for (const p of problems) console.log(`   LINT ${p.problem}: ${p.part} "${p.text}"`);
+      save();
+      c({ verb: "dialogue", arg: "pick", value: "0" }, 10000);
+      wait(1500);
+    }
+    c({ verb: "dialogue", arg: "bye" }, 10000);
+    wait(1500);
+    c({ verb: "input", action: "MenuBack" });
+  }
+
   // Phase screens that are not a world site: F2, F3, level cards, credits, welcome guide pages.
   const screens = [];
   if (!only || only.startsWith("!") || only.includes("f2")) {

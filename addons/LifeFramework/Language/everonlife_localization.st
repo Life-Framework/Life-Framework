@@ -5882,12 +5882,12 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{857383630EAB1A5D}" {
      Id "LF-Dialogue_HintChoose"
-     Target_en_us "Press the number, or Up, Down and Confirm: answer    0 or Back: goodbye"
+     Target_en_us "Press a number, or use Up, Down and Confirm. 0 or Back: goodbye."
      Comment "Conversation scene, small hint under the numbered replies."
     }
     CustomStringTableItem "{B3D8A9678B34F5A7}" {
      Id "LF-Dialogue_HintLine"
-     Target_en_us "Confirm: skip    0 or Back: goodbye"
+     Target_en_us "Confirm: skip the line. 0 or Back: goodbye."
      Comment "Conversation scene, small hint under the caption while the NPC speaks. Confirm and Back are the menu confirm and back keys."
     }
     CustomStringTableItem "{6456C75F481973C0}" {
