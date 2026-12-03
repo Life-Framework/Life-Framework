@@ -98,7 +98,7 @@
       "verb": "against wall",
       "offset": [
         -2.7,
-        2.7,
+        3.05,
         6.1
       ],
       "yaw": 0,
@@ -156,9 +156,9 @@
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        -3.4,
+        -3.3,
         0,
-        7.6
+        8.1
       ],
       "yaw": 20,
       "wall": "free",
@@ -174,7 +174,7 @@
       "offset": [
         -4.3,
         0,
-        8.5
+        8.9
       ],
       "yaw": 0,
       "wall": "free",
