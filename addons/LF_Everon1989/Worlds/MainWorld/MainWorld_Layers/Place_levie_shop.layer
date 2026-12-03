@@ -97,21 +97,9 @@ GenericEntity Fit_levie_shop_shop_shelf_2 : "{D6E93EF9D3232D16}Prefabs/Props/Com
  coords 7462.871 138.694 4710.893
  angleY -61
 }
-GenericEntity Fit_levie_shop_shop_goods_1_1 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
- coords 7461.281 139.775 4708.458
- angleY 29
-}
 GenericEntity Fit_levie_shop_shop_goods_1_2 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
  coords 7461.402 139.775 4708.677
  angleY 119
-}
-GenericEntity Fit_levie_shop_shop_goods_1_3 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
- coords 7461.523 139.775 4708.896
- angleY 29
-}
-GenericEntity Fit_levie_shop_shop_goods_1_4 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
- coords 7461.645 139.775 4709.114
- angleY -151
 }
 GenericEntity Fit_levie_shop_shop_goods_1_5 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
  coords 7461.766 139.775 4709.333
@@ -145,24 +133,8 @@ GenericEntity Fit_levie_shop_shop_goods_2_5 : "{302BF3A4DC8A58BD}Prefabs/Props/C
  coords 7462.701 139.775 4711.021
  angleY 119
 }
-GenericEntity Fit_levie_shop_shop_counter_goods_1 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
- coords 7459.987 139.734 4709.404
- angleY 49
-}
-GenericEntity Fit_levie_shop_shop_counter_goods_2 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
- coords 7461.005 139.734 4711.241
- angleY -11
-}
 GenericEntity Fit_levie_shop_shop_table_1 : "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et" {
  coords 7457.276 138.694 4710.907
- angleY 29
-}
-GenericEntity Fit_levie_shop_shop_table_1_fish : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
- coords 7457.227 139.604 4710.82
- angleY 59
-}
-GenericEntity Fit_levie_shop_shop_table_1_pickles : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
- coords 7457.504 139.604 4711.009
  angleY 29
 }
 GenericEntity Fit_levie_shop_shop_table_2 : "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et" {
@@ -172,10 +144,6 @@ GenericEntity Fit_levie_shop_shop_table_2 : "{DB56577F30DE9129}Prefabs/Props/Fur
 GenericEntity Fit_levie_shop_shop_table_2_tin : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
  coords 7458.241 139.604 4712.545
  angleY 29
-}
-GenericEntity Fit_levie_shop_shop_table_2_milk : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
- coords 7458.299 139.604 4712.855
- angleY 89
 }
 GenericEntity Fit_levie_shop_shop_plant : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
  coords 7457.89 138.694 4713.768
@@ -189,10 +157,6 @@ GenericEntity Fit_levie_shop_shop_box_safe : "{FDF16EF9B78A92F7}Prefabs/Props/Sa
   }
  }
  coords 7460.683 138.694 4707.875
- angleY 29
-}
-GenericEntity Fit_levie_shop_shop_crew_safe : "{2E50B235476B8A55}Prefabs/Props/Commercial/LF_CrewSafe.et" {
- coords 7459.794 138.694 4708.368
  angleY 29
 }
 GenericEntity Fit_levie_shop_shop_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
