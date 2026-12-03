@@ -137,7 +137,7 @@ GenericEntity Fit_powerplant_buyer_coal_sign : "{B7B489CA36A0E9F8}Prefabs/Props/
  coords 5866.5 4.547 9807.5
 }
 GenericEntity Fit_powerplant_buyer_coal_lamp_counter : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
- coords 5871.3 5.139 9801.1
+ coords 5871.3 5.127 9801.1
  angleY 20
 }
 GenericEntity Fit_powerplant_buyer_coal_glow_counter : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {

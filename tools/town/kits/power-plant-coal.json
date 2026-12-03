@@ -455,7 +455,7 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0.98
+      "lift": 0.968
     },
     {
       "id": "coal-glow-counter",
