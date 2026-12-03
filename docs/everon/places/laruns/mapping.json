@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b04",
+      "kit": "laruns-hall",
       "score": 0.813,
       "why": [
         "type house",

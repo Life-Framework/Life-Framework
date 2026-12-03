@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "laruns",
+  "slot": "hall",
+  "building": "b04",
+  "kit": "laruns-hall",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_laruns_hall.layer",
+  "kinds": [
+    "Hall",
+    "Clerk"
+  ],
+  "rows": 12,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_laruns_hall_Place"
+  },
+  "date": "2026-12-03"
+}
