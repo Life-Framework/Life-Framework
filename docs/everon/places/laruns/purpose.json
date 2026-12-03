@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "place": "laruns",
+ "generated": "2026-12-03",
+ "note": "Building purpose allocation for Laruns (#6223, island polish #6021; the Montignac table's shape, docs/everon/places/montignac/purpose.json). Every enterable building of the Laruns survey, once; scenery with no door is left out (b07, b08 and b12 are the door pieces of the shed b10, no interior of their own). A row with partOf is carried by its parent building's marker (a shed sold with its house). Slots follow mapping.json: hall b04 (#6221), board on the chapel b01 frontage (#6222), turf pole on the hostless plot p1 (no row). The real pub b02 has no slot in the village template; it is a planned pub, locked with the Opening soon sign until a pub card fits it. Homes get a tier from `tiers` (the Saint-Philippe table: a 1I04 village house T2, a 1I05 or 1I03 family house T3). The lock layer and the homes are card #6224.",
+ "tiers": {
+  "T1": {
+   "name": "cottage",
+   "price": 4000
+  },
+  "T2": {
+   "name": "village house",
+   "price": 8000
+  },
+  "T3": {
+   "name": "family house",
+   "price": 12000
+  },
+  "T4": {
+   "name": "town house",
+   "price": 15000
+  },
+  "T5": {
+   "name": "farmhouse",
+   "price": 20000
+  },
+  "T6": {
+   "name": "villa",
+   "price": 30000
+  }
+ },
+ "buildings": [
+  {
+   "id": "sp:b01",
+   "survey": "laruns",
+   "building": "b01",
+   "stem": "Chapel_01_base",
+   "type": "chapel",
+   "x": 7568,
+   "z": 5554.3,
+   "doors": 1,
+   "purpose": "d",
+   "use": "village chapel, open; the notice board stands on its frontage",
+   "status": "planned",
+   "card": "D1",
+   "issue": 6222
+  },
+  {
+   "id": "sp:b02",
+   "survey": "laruns",
+   "building": "b02",
+   "stem": "PubVillage_E_2L01_V2",
+   "type": "pub",
+   "x": 7539.6,
+   "z": 5508.4,
+   "doors": 10,
+   "purpose": "b",
+   "use": "village pub, planned: opens when a pub card fits it",
+   "status": "planned",
+   "card": "LAP",
+   "issue": 6223
+  },
+  {
+   "id": "sp:b03",
+   "survey": "laruns",
+   "building": "b03",
+   "stem": "Shed_01",
+   "type": "shed",
+   "x": 7535.4,
+   "z": 5579.7,
+   "doors": 1,
+   "purpose": "a",
+   "use": "garden shed (part of sp:b11, sold with it, 19 m)",
+   "status": "planned",
+   "card": "LAH",
+   "issue": 6224,
+   "partOf": "sp:b11"
+  },
+  {
+   "id": "sp:b04",
+   "survey": "laruns",
+   "building": "b04",
+   "stem": "House_Village_E_1L02t",
+   "type": "house",
+   "x": 7597.9,
+   "z": 5571.8,
+   "doors": 12,
+   "purpose": "d",
+   "use": "village hall (the hall slot)",
+   "status": "planned",
+   "card": "LAU1",
+   "issue": 6221
+  },
+  {
+   "id": "sp:b05",
+   "survey": "laruns",
+   "building": "b05",
+   "stem": "House_Village_E_1I04sr",
+   "type": "house",
+   "x": 7607.8,
+   "z": 5530.8,
+   "doors": 11,
+   "purpose": "a",
+   "use": "village house",
+   "tier": "T2",
+   "price": 8000,
+   "houseId": "laruns.home.sp-b05",
+   "homeName": "Laruns Village House",
+   "status": "planned",
+   "card": "LAH",
+   "issue": 6224
+  },
+  {
+   "id": "sp:b06",
+   "survey": "laruns",
+   "building": "b06",
+   "stem": "House_Village_E_1I05t",
+   "type": "house",
+   "x": 7581.6,
+   "z": 5586.1,
+   "doors": 8,
+   "purpose": "a",
+   "use": "family house",
+   "tier": "T3",
+   "price": 12000,
+   "houseId": "laruns.home.sp-b06",
+   "homeName": "Laruns Family House",
+   "status": "planned",
+   "card": "LAH",
+   "issue": 6224
+  },
+  {
+   "id": "sp:b09",
+   "survey": "laruns",
+   "building": "b09",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "x": 7512.3,
+   "z": 5508.9,
+   "doors": 2,
+   "purpose": "e",
+   "use": "lock-up garage: private property",
+   "status": "planned",
+   "card": "LAL",
+   "issue": 6224
+  },
+  {
+   "id": "sp:b10",
+   "survey": "laruns",
+   "building": "b10",
+   "stem": "HouseAddon_Shed_E_01",
+   "type": "shed",
+   "x": 7570.4,
+   "z": 5595.9,
+   "doors": 3,
+   "purpose": "a",
+   "use": "tool shed (part of sp:b06, sold with it, 15 m)",
+   "status": "planned",
+   "card": "LAH",
+   "issue": 6224,
+   "partOf": "sp:b06"
+  },
+  {
+   "id": "sp:b11",
+   "survey": "laruns",
+   "building": "b11",
+   "stem": "House_Village_E_1I03_Furniture",
+   "type": "house",
+   "x": 7540.2,
+   "z": 5597.8,
+   "doors": 9,
+   "purpose": "a",
+   "use": "family house",
+   "tier": "T3",
+   "price": 12000,
+   "houseId": "laruns.home.sp-b11",
+   "homeName": "Laruns Family House 2",
+   "status": "planned",
+   "card": "LAH",
+   "issue": 6224
+  }
+ ]
+}
