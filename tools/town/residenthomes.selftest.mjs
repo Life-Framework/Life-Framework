@@ -7,12 +7,13 @@
 //   - every plate hangs on the street side: no shell wall within 10 m in front of it (a fixture room and every committed plate, #3887), and none in a probed door's swing or walk-up;
 //   - every plate title is a row of the pack string table, and each plate's sign id is a row of the sign overlay file.
 // red-proof (#3887): with the generator seating on the first wall a ray finds, the committed ResidentPlate_saint_philippe_sp_b09 hung 3.7 m inside its house and the "plate faces open air" case printed FAIL.
+// red-proof (porch lights): with the four ResidentLight rows removed from Homes_montignac_resident.layer the "has a porch light" and "wall plane" cases printed FAIL for all four Montignac homes (8 failed, 2026-12-03).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
-import { HOMES_BY_PLACE, LAYER_DIR, SIGN_DIR, ST_FILE, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
+import { HOMES_BY_PLACE, LAYER_DIR, LIGHT_PREFAB, SIGN_DIR, ST_FILE, lightAt, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
 import { loadDoors } from "./homes.mjs";
 import { shellReader } from "./seat.mjs";
 import { main as locksMain } from "./locks.mjs";
@@ -47,6 +48,16 @@ for (const h of HOMES) {
     check(layer.includes(`m_sSignId "${signId(h)}"`), `${h.resident}: the layer has a plate`);
     check(layer.includes(`ResidentBench_${snake}_${h.row.replace(":", "_")} `) && layer.includes('m_sAnchorId "bench"'), `${h.resident}: the layer has a bench anchor outside the house`);
     check(layer.includes("LF_HouseManagerComponent"), "the markers are house markers");
+    // A home with `doorLight` has a porch light on the plate's wall plane: the lantern glow, 0.25 m out and 0.7 m up from the plate (an unseated glow fails the island audit).
+    const plate = layer.match(new RegExp(String.raw`GenericEntity ResidentPlate_${snake}_${h.row.replace(":", "_")} [^\n]*\{[\s\S]*?coords (\S+) (\S+) (\S+)\s+angleY (\S+)`));
+    const lamp = layer.match(new RegExp(String.raw`GenericEntity ResidentLight_${snake}_${h.row.replace(":", "_")} : "([^"]+)" \{\s+coords (\S+) (\S+) (\S+)`));
+    if (!h.doorLight) check(!lamp, `${h.resident}: no porch light was asked for`);
+    else if (!plate) check(false, `${h.resident}: the plate is found for its porch light`);
+    else {
+      check(lamp && lamp[1] === LIGHT_PREFAB, `${h.resident}: the layer has a porch light (the lantern glow) by the plate`);
+      const at = lightAt({ coords: [Number(plate[1]), Number(plate[2]), Number(plate[3])], yaw: Number(plate[4]) }).split(" ");
+      check(lamp && [2, 3, 4].every((i) => Math.abs(Number(lamp[i]) - Number(at[i - 2])) < 0.002), `${h.resident}: the porch light stands on the plate's wall plane (${at.join(" ")})`);
+    }
   }
   const at = conf.indexOf(`m_sId "${h.resident}"`);
   const next = conf.indexOf("m_sOp", at); // the next record starts at its own m_sOp

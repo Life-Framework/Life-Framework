@@ -49,10 +49,11 @@ export const HOMES_BY_PLACE = {
   ],
   // Montignac (#6155): the four occupied village houses of the purpose table (card MOP, #6141), each the home of one resident.
   montignac: [
-    { row: "sp:b146", resident: "montignac_fabre", key: "MontignacFabre", plate: "Mr. J. Fabre" },
-    { row: "sp:b151", resident: "montignac_vidal", key: "MontignacVidal", plate: "Mr. A. Vidal" },
-    { row: "sp:b155", resident: "montignac_costa", key: "MontignacCosta", plate: "Mr. H. Costa" },
-    { row: "sp:b159", resident: "montignac_perrin", key: "MontignacPerrin", plate: "Mr. L. Perrin" },
+    // `doorLight`: a porch light on the wall by the plate. The village has no street lamps, so at 22:00 the door and its plate were black (#6155 follow-up).
+    { row: "sp:b146", resident: "montignac_fabre", key: "MontignacFabre", plate: "Mr. J. Fabre", doorLight: true },
+    { row: "sp:b151", resident: "montignac_vidal", key: "MontignacVidal", plate: "Mr. A. Vidal", doorLight: true },
+    { row: "sp:b155", resident: "montignac_costa", key: "MontignacCosta", plate: "Mr. H. Costa", doorLight: true },
+    { row: "sp:b159", resident: "montignac_perrin", key: "MontignacPerrin", plate: "Mr. L. Perrin", doorLight: true },
   ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
@@ -62,6 +63,9 @@ export const signFileName = (place) => (place === "saint-philippe" ? "LF_Signs_R
 const PLATE_LIFT = 1.4; // metres over the ground: a name plate sits at about door-handle height
 const PLATE_SCALE = 0.5; // the vanilla 90 x 45 cm plate, halved
 const DOOR_OUT = 1.5; // the door anchor stands this far in front of the plate
+export const LIGHT_PREFAB = "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et"; // a warm point light, on from 18:00 to 06:00 (LF_NightLightComponent)
+export const LIGHT_OUT = 0.25; // the porch light stands this far off the wall plane: the audit calls a light more than 0.6 m from every surface unattached, and measures along the world axes, so a wall turned 45 degrees reads 1.4 times as far (0.4 m read 0.72 m on b146, yaw 46)
+export const LIGHT_LIFT = 0.7; // over the plate: about 2.1 m over the doorstep, the door's head height
 const BENCH_OUT = 3.2; // the bench anchor: further out on the street side, and to the side along the wall
 const BENCH_SIDE = 1.5;
 const SURVEYS = { sp: "", di: "-districts", dk: "-dock" };
@@ -136,7 +140,13 @@ export function plateProblem({ walls, host, doors = [], coords, yaw }) {
   return door ? door.text : null;
 }
 
-// Pure: the layer text for one home: the marker that is the House place, the plate and the door anchor.
+// Pure: where a home's porch light stands, from its plate ({ coords, yaw }): out along the plate's facing, up a little.
+export function lightAt(plate) {
+  const a = (plate.yaw * Math.PI) / 180;
+  return [r3(plate.coords[0] + Math.sin(a) * LIGHT_OUT), r3(plate.coords[1] + LIGHT_LIFT), r3(plate.coords[2] + Math.cos(a) * LIGHT_OUT)].join(" ");
+}
+
+// Pure: the layer text for one home: the marker that is the House place, the plate, the porch light (a home with `doorLight`) and the door anchor.
 export function renderHome({ place, h, marker, plate }) {
   const id = h.row;
   const a = (plate.yaw * Math.PI) / 180;
@@ -199,7 +209,13 @@ export function renderHome({ place, h, marker, plate }) {
     ` angleY ${plate.yaw}`,
     "}",
   ];
-  return [...marked, ...plated, ...doorstep, ...benchstep, ""].join(String.fromCharCode(10));
+  // The porch light: the plate's own wall plane, a little out and up, so it lights the plate and the doorstep and stays on the wall.
+  const lit = !h.doorLight ? [] : [
+    `GenericEntity ${entityName("ResidentLight", place, id)} : "${LIGHT_PREFAB}" {`,
+    ` coords ${lightAt(plate)}`,
+    "}",
+  ];
+  return [...marked, ...plated, ...lit, ...doorstep, ...benchstep, ""].join(String.fromCharCode(10));
 }
 
 // Pure: the sign rows (one per plate): the title only; the card shows just the name.
