@@ -178,6 +178,36 @@
       "attach": "table:newsagent-papers"
     },
     {
+      "id": "newsagent-fascia",
+      "name": "Newsagent_fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -1.15,
+        2.35,
+        -0.15
+      ],
+      "yaw": -90,
+      "scale": 0.52,
+      "wall": "-x",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.1,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"newsagent\"",
+            "m_vRimColor": "0.62 0.1 0.08",
+            "m_vPaintColor": "0.97 0.94 0.84",
+            "m_vTextColor": "0.62 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
       "id": "anchor-counter",
       "prefab": null,
       "free": true,
