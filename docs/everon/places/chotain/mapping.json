@@ -89,6 +89,7 @@
     },
     "garage": {
       "building": "b29",
+      "kit": "chotain-garage",
       "score": 0.877,
       "why": [
         "type garage (first choice)",

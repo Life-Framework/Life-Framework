@@ -1,0 +1,193 @@
+GenericEntity Fit_chotain_garage_Place {
+ components {
+  LF_PlaceComponent "{BBAB62D91A37E40E}" {
+   m_sKind "Garage"
+   m_sId "chotain.garage"
+  }
+  LF_FittedBuildingComponent "{EFC70965C158E7A7}" {
+  }
+ }
+ coords 7150 118.2 6078.4
+}
+GenericEntity Fit_chotain_garage_shop_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 7150 118.21 6078.4
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{9AA33D561FE4F951}" {
+   m_sShopName "#LF-Shop_Name_Mechanic"
+   m_sShopDescription "#LF-Shop_Desc_Mechanic"
+   m_sStockId "mechanic"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{4CA4725D850B4E7B}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{1656ECB098CE371A}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_ShopAction "{3595229CFA97493A}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{77F6A5C7AF587609}" {
+      Name "#LF-Shop_Open_Mechanic"
+      Description "#LF-Shop_OpenDesc_Mechanic"
+     }
+    }
+   }
+  }
+ }
+ coords 7150.198 119.25 6078.369
+ angleY 99
+}
+LF_NpcBaseEntity Fit_chotain_garage_mechanic : "{2C553E1AEE62231E}Prefabs/Characters/Npcs/Outfits/LF_Npc_Mechanic_1.et" {
+ coords 7151.383 118.21 6078.181
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_shelf_1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 7153.732 118.21 6076.695
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_tool_rack_1 : "{20C6CD91EBCF3AD5}Prefabs/Structures/BuildingParts/Industrial/ToolRack_01.et" {
+ coords 7153.737 120.2 6076.694
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "garage_chotain"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.35 0.12 0.1
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 7146.543 121.05 6078.948
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_garage_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7149.111 121.1 6078.541
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_garage_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7151.383 121.1 6078.181
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_garage_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7152.963 121.1 6077.931
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_parts_shelf : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 7154.253 118.21 6079.954
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_parts_oil_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7154.008 119.28 6079.689
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_parts_oil_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7153.945 119.28 6079.294
+ angleY -56
+}
+GenericEntity Fit_chotain_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 7154 118.8 6079.64
+ angleY 9
+}
+GenericEntity Fit_chotain_garage_parts_jerry_2 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 7153.922 118.8 6079.146
+ angleY 9
+}
+GenericEntity Fit_chotain_garage_tyre_1 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 7152.273 118.21 6079.964
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_tyre_2 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 7152.273 118.43 6079.964
+ angleY -46
+}
+GenericEntity Fit_chotain_garage_tyre_3 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 7152.273 118.65 6079.964
+ angleY -1
+}
+GenericEntity Fit_chotain_garage_air_tank : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 7152.073 118.21 6076.148
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_counter_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 7149.732 119.25 6077.987
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_livery_bay : "{837750C2B0CBF9D9}Prefabs/Props/LF_LiveryBay.et" {
+ components {
+  LF_PlaceComponent "{B52C0E829AC28E9F}" {
+   m_sId "chotain.livery-bay"
+  }
+  LF_VehicleSpawnPointComponent "{46E8DD1835EFCC42}" {
+   m_sShopId "chotain.livery-bay"
+   m_vOffset -4 0 0
+  }
+ }
+ coords 7143.08 118.194 6078.18
+ angleY 99
+}
+GenericEntity Fit_chotain_garage_bay_welder : "{50A752B7D5E679A2}Prefabs/Props/Industrial/Repair/GasWelder_01.et" {
+ coords 7143.589 118.222 6076.277
+ angleY 79
+}
+GenericEntity Fit_chotain_garage_bay_tank_1 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 7143.903 118.094 6080.176
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_bay_tank_2 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 7143.957 118.083 6080.521
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 7142.57 118.239 6076.236
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 7143.248 118.106 6079.874
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_bay_paint_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7143.008 119.344 6077.725
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_bay_paint_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7143.063 119.344 6078.071
+ angleY -31
+}
+GenericEntity Fit_chotain_garage_bay_paint_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 7143.149 119.344 6078.614
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_bay_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 7143.097 119.344 6078.926
+ angleY -71
+}
+GenericEntity Fit_chotain_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "respray"
+   m_vRimColor 1 1 1
+   m_vPaintColor 0.55 0.12 0.1
+   m_vTextColor 1 1 1
+  }
+ }
+ coords 7143.383 118.049 6081.372
+ angleY -81
+}
+GameEntity Fit_chotain_garage_bay_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 7142.932 119.394 6077.241
+ angleY -81
+}
+GenericEntity Fit_chotain_garage_bay_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7142.932 119.674 6077.241
+ angleY -81
+}
