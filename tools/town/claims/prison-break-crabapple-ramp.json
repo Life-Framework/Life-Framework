@@ -4,13 +4,13 @@
   "slot": "crabapple-ramp",
   "plot": "crabapple-ramp-p2",
   "hostless": true,
-  "kit": "extract-point",
+  "kit": "prison-break-crabapple-ramp",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison-break_crabapple-ramp.layer",
   "kinds": [],
-  "rows": 4,
+  "rows": 8,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-11-30"
+  "date": "2026-12-03"
 }
