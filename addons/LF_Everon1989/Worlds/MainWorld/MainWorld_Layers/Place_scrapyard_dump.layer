@@ -20,7 +20,7 @@ GenericEntity Fit_scrapyard_dump_dump_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Si
  angleY -90
 }
 GenericEntity Fit_scrapyard_dump_dump_wreck_469 : "{3386EAA823BE462E}Prefabs/Props/Wrecks/UAZ469_wreck/UAZ469_wreck_static.et" {
- coords 5036 28.469 10887
+ coords 5033 28.516 10884
  angleY 25
 }
 GenericEntity Fit_scrapyard_dump_dump_wreck_ural : "{AE300E34EA8FF40C}Prefabs/Props/Wrecks/Ural4320_wreck/Ural4320_wreck_static.et" {
@@ -102,17 +102,17 @@ GenericEntity Fit_scrapyard_dump_dump_container_1 : "{1B79BB823DC46F9D}Prefabs/P
  angleY 90
 }
 GenericEntity Fit_scrapyard_dump_dump_lamp_1 : "{90738F3F8BF3BA7B}Prefabs/Props/Lights/LF_LampIndustrial_NoShadow.et" {
- coords 5031 33.314 10909.5
+ coords 5031 33.054 10909.5
  angleY 90
 }
 GenericEntity Fit_scrapyard_dump_dump_lamp_2 : "{90738F3F8BF3BA7B}Prefabs/Props/Lights/LF_LampIndustrial_NoShadow.et" {
- coords 5095 30.575 10888
+ coords 5095 30.351 10888
 }
 GenericEntity Fit_scrapyard_dump_dump_container_3 : "{1B79BB823DC46F9D}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_green.et" {
  coords 5071 28.453 10910
  angleY 90
 }
 GenericEntity Fit_scrapyard_dump_dump_lamp_3 : "{90738F3F8BF3BA7B}Prefabs/Props/Lights/LF_LampIndustrial_NoShadow.et" {
- coords 5071 31.673 10910
+ coords 5071 31.413 10910
  angleY 90
 }
