@@ -24,13 +24,13 @@
         -11
       ],
       "max": [
-        0,
+        3.6,
         -8
       ]
     },
     "front": null,
     "counters": [],
-    "adapt": "Street kit cut for b01 of Meaux (the newspaper kiosk on the grass island in the middle of the square). Offsets are building-local, +z is the kiosk door side (north), so the south is -z. The rank stands inside the 8 m taxi margin on the south side: the stand pole sign and its pad on the cobbles west of the crosswalk, the yellow cab in the lay-by at the south kerb facing east, a lantern glow on the pole at 22:00. The pad row sits 0.7 m over the ground on the pole, so the interact key aimed at the pole offers Start a run, not the sign read row. Rows are rigid: shift, never stretch."
+    "adapt": "Street kit cut for b01 of Meaux (the newspaper kiosk on the grass island in the middle of the square). Offsets are building-local, +z is the kiosk door side (north), so the south is -z. The rank stands inside the 8 m taxi margin on the south side: the stand pole sign and its pad on the cobbles west of the crosswalk, the yellow cab in the lay-by at the south kerb 5 m east of the pole, past the crosswalk exit, facing east (at x -1.4 the cab stood on the crosswalk exit, and a townreach walker leaving the kiosk for the shop or the speed trap pressed against it, #6020), a lantern glow on the pole at 22:00. The pad row sits 0.7 m over the ground on the pole, so the interact key aimed at the pole offers Start a run, not the sign read row. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -97,7 +97,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -1.4,
+        3.6,
         -0.43,
         -10.5
       ],
