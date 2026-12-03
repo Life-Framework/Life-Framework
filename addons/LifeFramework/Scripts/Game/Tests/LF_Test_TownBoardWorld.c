@@ -1,3 +1,5 @@
+// red-proof: #6227 (2026-12-03): with the card contexts back on the mesh-less root (the old prefab) `tools\cli test --only LF_Test_TownBoardWorld --no-cache` fails
+// red-proof: on "the mesh-less root hosts no card contexts" and "a child of the board (the cork) has the actions manager"; green with the cork hosting them.
 // red-proof: [LFTEST] RED-OK townboard/board-world (fails with the hook on, 39 assertions) (tools/cli test --no-build --red, 2026-11-16)
 // red-proof: Observed 2026-11-16 with `tools\cli test --no-build --only LF_Test_TownBoardWorld --world Worlds/GridWorld/GridWorld.ent`
 // before the grid cell placed the post_office sign: `a card pointed at the post office sign finds it through LF_Places`. Green with the cell.

@@ -193,3 +193,19 @@ GenericEntity Fit_stillbarn_1_still_bed_radio : "{A8568D2A6C46B864}Prefabs/Atmos
  coords 5362.863 20.6 9905.796
  angleY 107
 }
+GenericEntity Fit_stillbarn_1_barn_lamp_barrel_door : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 5354.098 20.517 9898.333
+ angleY 137
+}
+GameEntity Fit_stillbarn_1_barn_lamp_door : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 5354.098 21.607 9898.333
+ angleY 107
+}
+GenericEntity Fit_stillbarn_1_barn_glow_door : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5354.098 21.887 9898.333
+ angleY 107
+}
+GenericEntity Fit_stillbarn_1_barn_crate_door : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
+ coords 5355.743 20.452 9903.372
+ angleY 122
+}

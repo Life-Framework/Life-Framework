@@ -6,7 +6,12 @@ and where it is from the board. Read a card for its detail on one sheet and set 
 ## In-world first
 
 The player walks up to the board (`Prefabs/Props/Signs/LF_TownBoard.et`: the case board's vanilla cork
-board on two vanilla sign posts). The cards are on the cork itself. Each card has its own F-key prompt,
+board on two vanilla sign posts). The cards are on the cork itself. The root has no mesh, so the world flattens its
+children into separate entities, and the engine's interaction pick (a sphere cast onto an entity's own collider) finds an
+actions manager only on the cork: the twelve card contexts and their actions sit on the cork entity, one metre above the
+root, never on the root (#6227: with them on the root `aim` was none at every card of the Saint-Philippe board).
+`LF_TownBoardCardAction.BoardOf` maps the cork back to the root for the sign id and the sheet. A new board prefab keeps
+its action contexts on an entity that has a mesh. Each card has its own F-key prompt,
 `Read: <card title>`, which opens the one sheet. The sheet is only for the detail list and the
 waypoint button.
 

@@ -79,7 +79,7 @@ GenericEntity HomeSign_montignac_sp_b25 : "{2F815241C89039BC}Prefabs/Props/Prope
    m_sHouseId "montignac.home.sp-b25"
   }
  }
- coords 4746.266 163.93 7015.531
+ coords 4746.266 163.623 7015.531
  angleY 170
 }
 GenericEntity Home_montignac_sp_b26 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -163,7 +163,7 @@ GenericEntity HomeSign_montignac_sp_b43 : "{2F815241C89039BC}Prefabs/Props/Prope
    m_sHouseId "montignac.home.sp-b43"
   }
  }
- coords 4838.464 170.23 7034.675
+ coords 4838.464 169.841 7034.675
  angleY -131
 }
 GenericEntity Home_montignac_sp_b46 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -247,7 +247,7 @@ GenericEntity HomeSign_montignac_sp_b52 : "{2F815241C89039BC}Prefabs/Props/Prope
    m_sHouseId "montignac.home.sp-b52"
   }
  }
- coords 4894.445 169.93 7061.528
+ coords 4894.445 170.873 7061.528
  angleY 137
 }
 GenericEntity Home_montignac_sp_b53 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -268,7 +268,7 @@ GenericEntity HomeSign_montignac_sp_b53 : "{2F815241C89039BC}Prefabs/Props/Prope
    m_sHouseId "montignac.home.sp-b53"
   }
  }
- coords 4674.594 160.33 7033.116
+ coords 4674.594 159.801 7033.116
  angleY -4
 }
 GenericEntity Home_montignac_sp_b57 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -289,7 +289,7 @@ GenericEntity HomeSign_montignac_sp_b57 : "{2F815241C89039BC}Prefabs/Props/Prope
    m_sHouseId "montignac.home.sp-b57"
   }
  }
- coords 4850.749 171.13 6997.244
+ coords 4850.749 170.809 6997.244
  angleY -127
 }
 GenericEntity Home_montignac_sp_b58 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -499,7 +499,7 @@ GenericEntity HomeSign_montignac_sp_b111 : "{2F815241C89039BC}Prefabs/Props/Prop
    m_sHouseId "montignac.home.sp-b111"
   }
  }
- coords 4785.208 168.23 6905.862
+ coords 4785.208 167.905 6905.862
  angleY -114
 }
 GenericEntity Home_montignac_sp_b125 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -520,6 +520,6 @@ GenericEntity HomeSign_montignac_sp_b125 : "{2F815241C89039BC}Prefabs/Props/Prop
    m_sHouseId "montignac.home.sp-b125"
   }
  }
- coords 4766.399 167.83 6899.671
+ coords 4766.399 167.607 6899.671
  angleY -108
 }
