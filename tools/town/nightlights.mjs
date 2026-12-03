@@ -51,6 +51,11 @@ export const FRONTS = [
   { id: "garage", sign: [4700.3, 10756.41], from: [4706.9, 10758.7], ground: 21 },
   { id: "carlot", sign: [4396.5, 10624.6], from: [4401.5, 10619.7], ground: 15.7, gap: 5, road: 3 },
   { id: "busstop_b32", sign: [4550.26, 10752.13], from: [4554.3, 10752.1], ground: 17.3 },
+  // 2026-12-04 night pass (#6101): the other three stops that stand 19 to 23 m from the nearest lit lamp (b12 by the housewares shop,
+  // b121 on the west road, b73 at the square's north corner); `from` is 4 m toward the nearest road, where a passenger approaches.
+  { id: "busstop_b12", sign: [4511.6, 10737.8], from: [4509, 10734.8], ground: 15.3 },
+  { id: "busstop_b121", sign: [4351.68, 10631.84], from: [4351.7, 10636], ground: 13.7, search: 8, road: 2.2, clear: 1.2 },
+  { id: "busstop_b73", sign: [4423.39, 10604.71], from: [4426.5, 10602.2], ground: 16.8 },
   // Night re-check 2026-11-25: the cafe door (its fascia is `cafe-fascia` in the cafe kit, on the west wall) and the gang registry cabin
   // (its plate is on the south wall, the door on the east end: the lamp stands off the south side, clear of the door's swing).
   { id: "cafe", sign: [4447.15, 10701.36], from: [4439.5, 10701.4], ground: 12.5 },

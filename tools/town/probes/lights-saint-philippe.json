@@ -1,6 +1,6 @@
 {
  "place": "saint-philippe",
- "at": "2026-12-02",
+ "at": "2026-12-03",
  "glows": {
   "Glow_sp_b03_0": {
    "x": 4460.61,
@@ -367,6 +367,21 @@
    "ty": 17.28,
    "on": "Eden"
   },
+  "Lamp_front_busstop_b12": {
+   "y": 14.91,
+   "ty": 14.91,
+   "on": "Eden"
+  },
+  "Lamp_front_busstop_b121": {
+   "y": 12.69,
+   "ty": 12.69,
+   "on": "Eden"
+  },
+  "Lamp_front_busstop_b73": {
+   "y": 16.78,
+   "ty": 16.78,
+   "on": "Eden"
+  },
   "Lamp_front_cafe": {
    "y": 12.38,
    "ty": 12.38,
@@ -414,6 +429,10 @@
   [
    4553.78,
    10755.1
+  ],
+  [
+   4348.7,
+   10636.35
   ]
  ]
 }
