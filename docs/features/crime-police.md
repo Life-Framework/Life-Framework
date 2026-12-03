@@ -1195,7 +1195,7 @@
 - ⏳ Not yet: the armory does not hand the kit out (the rank kits in `LF_Police.conf` and the pack conf are a follow-up), the red (blocked) ghost has no picture, and a set does not expire.
 
 ### `LF_SpikeStrips` — `Feature/Police/LF_SpikeStrip.c`, `Prefabs/Props/Roleplay/SpikeStrip/` (#646, 2026-11-13)
-- ✅ Police spike strip. Every rank's armory kit carries the folded strip (`SpikeStrip_Item.et`, 6 kg).
+- ✅ Police spike strip. Every rank's armory kit carries the folded strip (`SpikeStrip_Item.et`, 6 kg), modelled as the stinger in an olive-drab canvas carry bag with two webbing handles, the first folded plates and their spikes showing at the mouth (#6264).
   On the ground, Deploy spike strip (on-duty police only, `LF_RateLimit` SPAWN; through `LF_PlacementService.Confirm` since #1026, at the spot the officer's ghost showed) lays `SpikeStrip.et`
   (3.5 m) from 1 m in front of the officer: along their facing, or straight across the nearest road
   within 12 m when the AI road network has one. Its three ground points take the higher of terrain and

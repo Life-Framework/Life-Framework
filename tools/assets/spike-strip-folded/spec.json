@@ -1,0 +1,44 @@
+{
+  "slug": "spike-strip-folded",
+  "name": "SpikeStripFolded",
+  "kind": "gadget",
+  "roadmap": "#646",
+  "concept": "The police stinger as an officer carries it: folded accordion-style and slid into a long olive-drab canvas bag with two webbing handles, the first plates of the fold and their steel spikes showing at the open mouth. It is the carried form of the deployed strip (SpikeStrip, #6263): the officer takes it from the kit, lays it across the road and picks it up again.",
+  "prompt": "Modelled in Blender by model.py: a long olive-drab canvas bag with a reinforced base, two webbing carry handles on riveted bands, a buckle strap near the open mouth and a snap pocket on each side; four black rubber plates with short steel spikes and zinc hinge tubes show at the mouth. no text, no logos.",
+  "texture_prompt": "",
+  "size_m": {
+    "length": 0.584,
+    "height": 0.224,
+    "width": 0.202
+  },
+  "budget": {
+    "lod0_tris": 6000,
+    "lod_ratios": [
+      0.6,
+      0.35,
+      0.2
+    ],
+    "texture_px": 1024,
+    "credits": 0
+  },
+  "fit": {
+    "offset": [
+      0,
+      0,
+      0
+    ]
+  },
+  "parts": [],
+  "asset_dir": "Assets/Props/Roleplay/SpikeStrip",
+  "prefab_dir": "Prefabs/Props/Roleplay/SpikeStrip",
+  "prefab": false,
+  "materials": {
+    "default": "scanned",
+    "regions": [],
+    "classes": {}
+  },
+  "source": {
+    "blender": "model.py",
+    "textures": []
+  }
+}
