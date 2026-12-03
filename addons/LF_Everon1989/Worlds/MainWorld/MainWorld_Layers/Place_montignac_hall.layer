@@ -22,7 +22,7 @@ GenericEntity Fit_montignac_hall_town_hall_furniture_01 : "{73F7E5F730727D8C}Pre
  coords 4806.9 166.5 7082.1
  angleY -119
 }
-LF_NpcBaseEntity Fit_montignac_hall_town_hall_clerk : "{446165FE77D592AC}Prefabs/Characters/Npcs/Outfits/LF_Npc_Clerk_1.et" {
+LF_NpcBaseEntity Fit_montignac_hall_town_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
  coords 4801.049 166.7 7088.118
  angleY -119
 }
