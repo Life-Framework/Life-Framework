@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "place": "meaux",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "meaux",
+      "building": "b03"
+    },
+    {
+      "place": "meaux",
+      "building": "b06"
+    },
+    {
+      "place": "meaux",
+      "building": "b11"
+    },
+    {
+      "place": "meaux",
+      "building": "b21"
+    },
+    {
+      "place": "meaux",
+      "building": "b22"
+    },
+    {
+      "place": "meaux",
+      "building": "b30"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_meaux_parked-cars.layer",
+  "kinds": [],
+  "rows": 6,
+  "date": "2026-12-03"
+}
