@@ -1,0 +1,49 @@
+GenericEntity Fit_levie_house_Place {
+ components {
+  LF_PlaceComponent "{5610C5D5BA62E1CA}" {
+   m_sKind "House"
+   m_sId "levie.house"
+  }
+  LF_FittedBuildingComponent "{5FB9A5FF4F8AF1FA}" {
+  }
+ }
+ coords 7474.1 139.6 4700.2
+}
+GenericEntity Fit_levie_house_bench_1 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7474.975 138.683 4707.316
+ angleY 30
+}
+GenericEntity Fit_levie_house_bench_2 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7477.054 138.861 4706.116
+ angleY 30
+}
+GenericEntity Fit_levie_house_anchor_door {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 7480.734 139.6 4703.991
+ angleY 30
+}
+GenericEntity Fit_levie_house_anchor_bench {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 7476.214 139.6 4707.062
+ angleY 30
+}
+GenericEntity Fit_levie_house_porch_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 7478.522 138.921 4704.46
+ angleY 50
+}
+GameEntity Fit_levie_house_porch_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 7478.522 139.356 4704.46
+ angleY 30
+}
+GenericEntity Fit_levie_house_porch_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7478.522 139.656 4704.46
+ angleY 30
+}
