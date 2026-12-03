@@ -28,12 +28,12 @@
       ],
       "max": [
         3,
-        2.5
+        3
       ]
     },
     "front": null,
     "counters": [],
-    "adapt": "The turf-pole kit with the island-polish dressing (#6213): the pole stands on the plot's centre and rests on the probed ground (`--terrain`); a street lamp 2.5 m behind it lights the pole and its status row from 18:00 to 06:00, a street bench 2.2 m to the east faces it (the meeting point of the hamlet) and a trash bin stands beside the bench. Its id is the place slug (`{place}`), the row the pack's LF_TurfPoles_Everon1989.conf names; the pole's own radius attribute and the pack table decide the 30 m circle, so the kit holds no distance. Rows are rigid: shift, never stretch."
+    "adapt": "The turf-pole kit with the island-polish dressing (#6213): the pole stands on the plot's centre and rests on the probed ground (`--terrain`); a street lamp 2.5 m behind it lights the pole and its status row from 18:00 to 06:00, a street bench 2.2 m to the north faces it (its long side along the contour, so it sits level on the slope) (the meeting point of the hamlet) and a trash bin stands beside the bench. Its id is the place slug (`{place}`), the row the pack's LF_TurfPoles_Everon1989.conf names; the pole's own radius attribute and the pack table decide the 30 m circle, so the kit holds no distance. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -85,14 +85,13 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.2,
-        0.08,
-        0
+        0,
+        0.36,
+        2.2
       ],
-      "yaw": 270,
+      "yaw": 180,
       "wall": "free",
-      "floor": "f0",
-      "mount": "terrain"
+      "floor": "f0"
     },
     {
       "id": "turf-bin",
@@ -101,11 +100,11 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.2,
+        1.9,
         0,
-        1.8
+        2.2
       ],
-      "yaw": 270,
+      "yaw": 180,
       "wall": "free",
       "floor": "f0",
       "mount": "terrain"
