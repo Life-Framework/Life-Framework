@@ -19,7 +19,6 @@
     "Place_saint-philippe_newsagent.layer|Fit_saint_philippe_newsagent_newsagent_till|overhang",
     "Place_saint-philippe_org.layer|Fit_saint_philippe_org_registry_desk|blocks-door",
     "Place_saint-philippe_parcel.layer|Fit_saint_philippe_parcel_post_office_sign|blocks-door",
-    "Place_saint-philippe_pond.layer|Fit_saint_philippe_pond_bench|contact",
-    "Place_saint-philippe_taxi.layer|Fit_saint_philippe_taxi_job_taxi_pad|action-off-mesh"
+    "Place_saint-philippe_pond.layer|Fit_saint_philippe_pond_bench|contact"
   ]
 }

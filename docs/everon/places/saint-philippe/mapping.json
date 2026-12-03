@@ -207,6 +207,7 @@
     "taxi": {
       "building": "b39",
       "shared": true,
+      "kit": "saint-philippe-taxi",
       "why": [
         "House_Town_E_2I02_v2 (townhouse), 247.9 m2, 84.8 m from the scout centre, interior yes",
         "kerb on the square, beside the clinic house; the kit sets it against the kerb"

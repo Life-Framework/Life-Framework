@@ -64,6 +64,15 @@ export const PLANS = {
     b26: ["bench", "bin", "flowers", "lamp"],
     b43: ["flowers", "lamp"],
   },
+  // The default plan minus the b19 bench and flower box, which the island audit found standing through the house wall and the
+  // brick fence beside it (#6205): b19 keeps its bin and yard lamp.
+  chotain: {
+    b06: ["bench", "bin", "flowers", "lamp"],
+    b07: ["bench", "bin", "flowers", "lamp"],
+    b14: ["bench", "bin", "flowers", "lamp"],
+    b17: ["bench", "bin", "flowers", "lamp"],
+    b19: ["bin", "lamp"],
+  },
 };
 
 // A village home with no plan of its own: a bench and a bin at the door, flower boxes under the front wall and a lamp in the yard.

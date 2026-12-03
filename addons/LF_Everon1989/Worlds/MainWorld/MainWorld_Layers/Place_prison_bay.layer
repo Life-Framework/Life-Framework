@@ -18,3 +18,15 @@ GenericEntity Fit_prison_bay_prison_bay_lamp : "{E021E2FFF02ADF0C}Prefabs/Struct
  coords 7374.961 0 6711.967
  angleY 36
 }
+GenericEntity Fit_prison_bay_prison_bay_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "prison_bay"
+   m_vRimColor 0.1 0.1 0.12
+   m_vPaintColor 0.93 0.9 0.78
+   m_vTextColor 0.1 0.1 0.12
+  }
+ }
+ coords 7375.367 9.74 6710.312
+ angleY 36
+}

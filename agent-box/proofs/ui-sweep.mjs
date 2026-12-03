@@ -402,7 +402,33 @@ async function runUiSweep(args) {
   if (!only || only.startsWith("!") || only.includes("guide")) {
     for (let p = 1; p <= 9; p++) screens.push({ id: `guide_page${p}`, open: () => { c({ verb: "guide", words: ["open", String(p)] }); wait(1200); }, close: () => c({ verb: "guide", words: ["close"] }) });
   }
-  if (!only || only.startsWith("!") || only.includes("credits")) screens.push({ id: "credits", open: () => { c({ verb: "kit", step: "credits" }, 10000); wait(1800); }, close: () => c({ verb: "kit", step: "hide" }, 10000) });
+  if (!only || only.startsWith("!") || only.includes("credits")) {
+    screens.push({ id: "credits", open: () => { c({ verb: "kit", step: "credits" }, 10000); wait(1800); }, close: () => c({ verb: "kit", step: "hide" }, 10000) });
+    // #6306: the sheet pages. Page 2 after Next, and the last page after Previous from the first (it wraps).
+    screens.push({ id: "credits_page2", open: () => { c({ verb: "kit", step: "credits" }, 10000); wait(1800); c({ verb: "click", widget: "CreditsNext" }); wait(1200); }, close: () => c({ verb: "kit", step: "hide" }, 10000) });
+    screens.push({ id: "credits_last", open: () => { c({ verb: "kit", step: "credits" }, 10000); wait(1800); c({ verb: "click", widget: "CreditsPrev" }); wait(1200); }, close: () => c({ verb: "kit", step: "hide" }, 10000) });
+  }
+  // #6306: the pause menu with its Handbook button, the handbook's list and both pages (HandbookPage<n>_Action rows).
+  if (!only || only.startsWith("!") || only.includes("pause")) {
+    const pause = () => { c({ verb: "pausemenu", words: ["open"] }, 10000); wait(1500); };
+    screens.push({ id: "pause_menu", open: pause, close: () => c({ verb: "pausemenu", words: ["close"] }, 10000) });
+    // The previous screen's Back can leave the menu half shut: a button that is not found closes the menu and opens it again.
+    const handbook = () => {
+      pause();
+      wait(1500); // the Handbook button is added a tick after the menu opens, later when the last Back is still closing
+      if (c({ verb: "click", widget: "HandbookButton" }).status !== "ok") {
+        c({ verb: "pausemenu", words: ["close"] }, 10000);
+        wait(1000);
+        pause();
+        c({ verb: "click", widget: "HandbookButton" });
+      }
+      wait(1500);
+    };
+    screens.push({ id: "pause_handbook_list", open: handbook, close: () => {} });
+    for (const n of [0, 1]) {
+      screens.push({ id: `pause_handbook_page${n}`, open: () => { handbook(); c({ verb: "click", widget: `HandbookPage${n}_Action` }); wait(1200); }, close: () => {} });
+    }
+  }
 
   for (const s of screens) {
     s.open();

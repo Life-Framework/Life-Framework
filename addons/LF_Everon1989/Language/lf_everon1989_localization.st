@@ -8199,6 +8199,21 @@ StringTable {
      Target_en_us "An open seam in the ridge with coal rocks along its foot. Nobody is on shift here: bring your own pickaxe."
      Comment "Sign card for the East Rise coal seam plate, What section."
     }
+    CustomStringTableItem "{4B8E1D72A60C39F5}" {
+     Id "LF-Sign_EntreDeuxHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Entre-Deux town hall sign (island polish #6214)."
+    }
+    CustomStringTableItem "{C73A95E0182D4B6F}" {
+     Id "LF-Sign_EntreDeuxHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Entre-Deux town hall fascia on the street wall (island polish #6214). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{19D6F4B3E5A70C82}" {
+     Id "LF-Sign_EntreDeuxHall_What"
+     Target_en_us "The hamlet hall: the clerk keeps the register and the notices for Entre-Deux."
+     Comment "What line of the Entre-Deux town hall sign (island polish #6214)."
+    }
     CustomStringTableItem "{F962FB99DD0ED9A6}" {
      Id "LF-Sign_EveronSawmill_How"
      Target_en_us "*Saw logs into planks* or *Saw hardwood into boards* at a saw in the hall"
@@ -9603,6 +9618,16 @@ StringTable {
      Id "LF-Sign_PowerPlantCoal_What"
      Target_en_us "The power plant buys coal by the lump: 8 dollars each, up to a truck load, and it takes more as the day goes on. Bring coal from the East Rise seam."
      Comment "Sign card for the power plant coal yard plate, What section (#4491)."
+    }
+    CustomStringTableItem "{49E97E7E78C896E2}" {
+     Id "LF-Sign_PrisonBay_Title"
+     Target_en_us "TRANSFER BAY"
+     Comment "Pole plate at the prison transfer van bay (#6239). Printed on the sign and shown in the prompt as Read: TRANSFER BAY."
+    }
+    CustomStringTableItem "{8933EED403FB7C16}" {
+     Id "LF-Sign_PrisonBay_What"
+     Target_en_us "Correctional Center van bay. Prisoner transfers stop between the cones. Keep the lane clear."
+     Comment "Sign card for the prison transfer bay plate, What section (#6239)."
     }
     CustomStringTableItem "{A08C0371D174E097}" {
      Id "LF-Sign_PrisonVisit_Title"
