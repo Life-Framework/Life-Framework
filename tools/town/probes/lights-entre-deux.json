@@ -1,0 +1,37 @@
+{
+ "place": "entre-deux",
+ "at": "2026-12-03",
+ "glows": {},
+ "lamps": {
+  "Lamp_front_ed_sale_b08": {
+   "y": 213.43,
+   "ty": 213.43,
+   "on": "Eden"
+  },
+  "Lamp_front_ed_sale_b11": {
+   "y": 217.59,
+   "ty": 217.59,
+   "on": "RoadEntity"
+  },
+  "Lamp_front_ed_sale_b12": {
+   "y": 211.53,
+   "ty": 211.53,
+   "on": "Eden"
+  },
+  "Lamp_front_ed_sale_b24": {
+   "y": 217.52,
+   "ty": 217.52,
+   "on": "Eden"
+  }
+ },
+ "rejected": [
+  [
+   5735.24,
+   7056.68
+  ],
+  [
+   5734.24,
+   7059.68
+  ]
+ ]
+}

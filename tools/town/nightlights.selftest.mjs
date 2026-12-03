@@ -75,8 +75,9 @@ const gapLamps = all.lamps.filter((l) => !l.front);
 check(gapLamps.length + all.heads.length >= 10 && gapLamps.length + all.heads.length <= 15, `10 to 15 lamp pieces beside the front lamps (${gapLamps.length + all.heads.length})`);
 // Card C of the night sweep (2026-11-25): every dark front has its own lamp, within sight of its sign.
 const fronts = all.lamps.filter((l) => l.front);
-check(fronts.length === FRONTS.length, `every dark front has a lamp (${fronts.length} of ${FRONTS.length})`);
-for (const f of FRONTS) {
+const SP_FRONTS = FRONTS.filter((f) => (f.place ?? "saint-philippe") === "saint-philippe"); // another town's fronts are checked on its own layer below
+check(fronts.length === SP_FRONTS.length, `every dark front has a lamp (${fronts.length} of ${SP_FRONTS.length})`);
+for (const f of SP_FRONTS) {
   const l = fronts.find((q) => q.name === `Lamp_front_${f.id}`);
   if (!l) continue;
   const d = Math.hypot(l.x - f.sign[0], l.z - f.sign[1]);
@@ -90,6 +91,24 @@ const file = layerPath(ROOT, "saint-philippe");
 // the rows cannot be put in their frame, so the committed layer is compared where the paks are (every dev box, the main guard).
 if (gameVfsSync()) check(existsSync(file) && readFileSync(file, "utf8") === text, "Lights_saint-philippe.layer matches the script (rerun node tools/town/nightlights.mjs saint-philippe)");
 else console.log("note: no game install here: the committed Lights layer is not compared (its lamps' frame needs the paks)");
+
+// Entre-Deux (#6218): one lamp per for-sale plate and none doubled on the hall, whose kit carries its own window glows.
+{
+  const ed = loadPlace(ROOT, "entre-deux");
+  const edSeats = seatsPath(ROOT, "entre-deux");
+  const built = buildAll(ed, existsSync(edSeats) ? JSON.parse(readFileSync(edSeats, "utf8")) : null);
+  const edFronts = FRONTS.filter((f) => f.place === "entre-deux");
+  check(edFronts.length === 4 && built.errors.length === 0, `Entre-Deux lights build with a lamp for each of the four sale plates (${built.errors.join("; ")})`);
+  check(built.lamps.filter((l) => l.front).length === edFronts.length, "every Entre-Deux front has its lamp");
+  check(!built.glows.some((g) => g.id === "sp:b23"), "the hall's glows live in its kit: the generator writes none for it");
+  for (const f of edFronts) {
+    const l = built.lamps.find((q) => q.name === `Lamp_front_${f.id}`);
+    const d = l ? Math.hypot(l.x - f.sign[0], l.z - f.sign[1]) : 99;
+    check(d >= 2 && d <= 9, `the ${f.id} lamp stands within sight of its plate (${d.toFixed(1)} m)`);
+  }
+  const edFile = layerPath(ROOT, "entre-deux");
+  if (gameVfsSync()) check(existsSync(edFile) && readFileSync(edFile, "utf8") === renderLayer("entre-deux", frameRows(built)), "Lights_entre-deux.layer matches the script (rerun node tools/town/nightlights.mjs entre-deux)");
+}
 
 // A lamp whose ring meets a rock, stands on a wall, or sits on a steep bank is blocked; a lamp on level ground beside a kerb is not;
 // a rejected spot is skipped by the lamp builder (#3938: lamp 10 stood beside a granite rock).

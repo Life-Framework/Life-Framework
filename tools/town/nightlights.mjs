@@ -62,7 +62,17 @@ export const FRONTS = [
   { id: "atm_dock", sign: [4421.26, 11022.52], from: [4419.2, 11023.7], ground: 1.7, gap: 5 },
   { id: "harbour_office", sign: [4471.72, 11141.3], from: [4470.1, 11138.8], ground: 1.4, gap: 5, search: 8, road: 2.2, clear: 1.2 },
   { id: "quay_walk", sign: [4407.96, 11111.95], from: [4413, 11112], ground: 1.6, gap: 9 },
+  // 2026-12-04 Entre-Deux night fronts (#6218): the four for-sale plates (Homes_entre-deux.layer) have no light of their own, 9 to 20 m
+  // from the nearest lit post. (The town board and the hall fascia are already lit at 22:00: a 6 m street lamp pools on the board
+  // lawn and the hall's two glows light its fascia.) `from` is the road side a player reads a plate from.
+  { id: "ed_sale_b08", place: "entre-deux", sign: [5794.9, 7011.5], from: [5803, 7010], ground: 213.2, gap: 5 },
+  { id: "ed_sale_b11", place: "entre-deux", sign: [5733.8, 7052.3], from: [5738, 7056], ground: 217.7, gap: 5, search: 8 },
+  { id: "ed_sale_b12", place: "entre-deux", sign: [5751.9, 7005.6], from: [5758.5, 7003], ground: 211.1, gap: 5 },
+  { id: "ed_sale_b24", place: "entre-deux", sign: [5782.5, 7087.3], from: [5782, 7080], ground: 217.7, gap: 3, search: 5, road: 1.5, clear: 1 },
 ];
+// A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
+// so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2.
+export const KIT_LIT = { "entre-deux": ["sp:b23"] };
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
 export const FRONT_SEARCH = 4; // candidate spots within this of that point, every metre
@@ -174,6 +184,7 @@ export function buildGlows({ purpose, buildings, roads }) {
   const errors = [];
   for (const r of purpose.buildings ?? []) {
     if (!occupied(r)) continue;
+    if ((KIT_LIT[purpose.place] ?? []).includes(r.id)) continue;
     const b = buildings.get(r.id);
     if (!b) {
       errors.push(`${r.id}: no building in the dossier`);
