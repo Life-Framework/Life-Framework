@@ -1,0 +1,68 @@
+GenericEntity Fit_levie_street_life_bench_b25 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7410.094 136.219 4728.586
+ angleY 12
+}
+SCR_DestructibleEntity Fit_levie_street_life_bin_b25 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7417.14 136.2 4726.574
+ angleY 12
+}
+SCR_DestructibleEntity Fit_levie_street_life_flowers_b25 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 7407.286 136.184 4729.043
+ angleY 12
+}
+GenericEntity Fit_levie_street_life_bench_b24 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7417.815 136.17 4753.203
+ angleY 101
+}
+GenericEntity Fit_levie_street_life_lamp_b24 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 7415.939 0 4746.936
+ angleY -169
+}
+GenericEntity Fit_levie_street_life_bench_b32 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7537.138 138.616 4710.158
+ angleY 90
+}
+SCR_DestructibleEntity Fit_levie_street_life_bin_b32 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7536.73 138.5 4717.425
+ angleY 90
+}
+SCR_DestructibleEntity Fit_levie_street_life_flowers_b32 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 7537.121 138.609 4715.895
+ angleY 90
+}
+GenericEntity Fit_levie_street_life_lamp_b32 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 7545.503 0 4723.28
+ angleY 0
+}
+GenericEntity Fit_levie_street_life_bench_b34 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7495.23 141.435 4676.305
+ angleY -142
+}
+SCR_DestructibleEntity Fit_levie_street_life_bin_b34 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7499.193 141.3 4673.739
+ angleY -142
+}
+SCR_DestructibleEntity Fit_levie_street_life_flowers_b34 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 7499.927 141.438 4672.669
+ angleY -142
+}
+GenericEntity Fit_levie_street_life_lamp_b34 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 7495.097 0 4672.516
+ angleY -142
+}
+GenericEntity Fit_levie_street_life_bench_b51 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7565.561 138.068 4735.839
+ angleY -2
+}
+SCR_DestructibleEntity Fit_levie_street_life_bin_b51 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7555.025 138.2 4736.612
+ angleY -2
+}
+SCR_DestructibleEntity Fit_levie_street_life_flowers_b51 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 7562.938 138.037 4735.734
+ angleY -2
+}
+GenericEntity Fit_levie_street_life_lamp_b51 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 7567.215 0 4739.796
+ angleY -2
+}
