@@ -19,11 +19,11 @@
     "vanilla": "{B2172573ED15AA82}Prefabs/Structures/Houses/Village/House_Village_E_1L03/House_Village_E_1L03t.et"
   },
   "anchoring": {
-    "floorY": 0.455,
+    "floorY": 0.444,
     "floors": [
       {
         "id": "f0",
-        "y": 0.455
+        "y": 0.444
       }
     ],
     "footprint": {
@@ -71,22 +71,8 @@
       "verb": "on floor",
       "offset": [
         1.95,
-        0.455,
+        0.444,
         -1
-      ],
-      "yaw": -90,
-      "floor": "f0",
-      "wall": "free"
-    },
-    {
-      "id": "shop-counter-2",
-      "prefab": "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et",
-      "role": "counter",
-      "verb": "on floor",
-      "offset": [
-        1.95,
-        0.455,
-        0.5
       ],
       "yaw": -90,
       "floor": "f0",
@@ -100,7 +86,7 @@
       "verb": "on shop-counter-1",
       "offset": [
         1.95,
-        1.495,
+        1.484,
         -0.5
       ],
       "yaw": -90,
@@ -142,7 +128,7 @@
       "verb": "on floor",
       "offset": [
         2.87,
-        0.455,
+        0.444,
         -0.2
       ],
       "yaw": -90,
@@ -158,7 +144,7 @@
       "verb": "against wall",
       "offset": [
         3.75,
-        0.455,
+        0.444,
         -0.555
       ],
       "yaw": -90,
@@ -172,7 +158,7 @@
       "verb": "against wall",
       "offset": [
         3.75,
-        0.455,
+        0.444,
         1.4
       ],
       "yaw": -90,
@@ -186,7 +172,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        1.098,
+        1.087,
         -1.78
       ],
       "yaw": 0,
@@ -199,7 +185,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        1.115,
+        1.104,
         -1.54
       ],
       "yaw": 0,
@@ -212,7 +198,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        1.126,
+        1.115,
         -1.3
       ],
       "yaw": 0,
@@ -225,7 +211,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        1.046,
+        1.035,
         -1.06
       ],
       "yaw": 90,
@@ -238,7 +224,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        1.069,
+        1.058,
         -0.82
       ],
       "yaw": 0,
@@ -251,7 +237,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        1.536,
+        1.525,
         -1.78
       ],
       "yaw": 90,
@@ -264,7 +250,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        1.536,
+        1.525,
         -1.54
       ],
       "yaw": 90,
@@ -277,7 +263,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        1.552,
+        1.541,
         -1.3
       ],
       "yaw": 0,
@@ -290,7 +276,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        1.542,
+        1.531,
         -1.06
       ],
       "yaw": 0,
@@ -303,7 +289,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        1.536,
+        1.525,
         -0.82
       ],
       "yaw": 90,
@@ -316,7 +302,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        2.029,
+        2.018,
         -1.78
       ],
       "yaw": 90,
@@ -329,7 +315,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        2.03,
+        2.019,
         -1.54
       ],
       "yaw": 90,
@@ -342,7 +328,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        2.029,
+        2.018,
         -1.3
       ],
       "yaw": 90,
@@ -355,7 +341,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        2.029,
+        2.018,
         -1.06
       ],
       "yaw": 90,
@@ -368,7 +354,7 @@
       "verb": "on shop-shelf-1",
       "offset": [
         3.54,
-        2.029,
+        2.018,
         -0.82
       ],
       "yaw": 90,
@@ -381,7 +367,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        1.126,
+        1.115,
         0.18
       ],
       "yaw": 0,
@@ -394,7 +380,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        1.069,
+        1.058,
         0.42
       ],
       "yaw": 0,
@@ -407,7 +393,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        1.098,
+        1.087,
         0.66
       ],
       "yaw": 0,
@@ -420,7 +406,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        1.115,
+        1.104,
         0.9
       ],
       "yaw": 0,
@@ -433,7 +419,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        1.043,
+        1.032,
         1.14
       ],
       "yaw": 90,
@@ -446,7 +432,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        1.536,
+        1.525,
         0.18
       ],
       "yaw": 90,
@@ -459,7 +445,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        1.552,
+        1.541,
         0.42
       ],
       "yaw": 0,
@@ -472,7 +458,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        1.536,
+        1.525,
         0.66
       ],
       "yaw": 90,
@@ -485,7 +471,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        1.542,
+        1.531,
         0.9
       ],
       "yaw": 0,
@@ -498,7 +484,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        1.539,
+        1.528,
         1.14
       ],
       "yaw": 90,
@@ -511,7 +497,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        2.03,
+        2.019,
         0.18
       ],
       "yaw": 90,
@@ -524,7 +510,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        2.029,
+        2.018,
         0.42
       ],
       "yaw": 90,
@@ -537,7 +523,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        2.029,
+        2.018,
         0.66
       ],
       "yaw": 90,
@@ -550,7 +536,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        2.029,
+        2.018,
         0.9
       ],
       "yaw": 90,
@@ -563,7 +549,7 @@
       "verb": "on shop-shelf-2",
       "offset": [
         3.54,
-        2.029,
+        2.018,
         1.14
       ],
       "yaw": 90,
@@ -575,8 +561,8 @@
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        -1.15,
-        0.455,
+        -1.55,
+        0.444,
         -1.3
       ],
       "yaw": 0,
@@ -588,9 +574,9 @@
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        -1.15,
-        0.455,
-        0.7
+        -1.55,
+        0.444,
+        1
       ],
       "yaw": 0,
       "floor": "f0"
@@ -602,7 +588,7 @@
       "verb": "on shop-table-1",
       "offset": [
         -1.4,
-        1.433,
+        1.422,
         -1.5
       ],
       "yaw": 0,
@@ -615,7 +601,7 @@
       "verb": "on shop-table-1",
       "offset": [
         -1,
-        1.444,
+        1.433,
         -1.55
       ],
       "yaw": 0,
@@ -628,7 +614,7 @@
       "verb": "on shop-table-1",
       "offset": [
         -1.35,
-        1.416,
+        1.405,
         -1.1
       ],
       "yaw": 0,
@@ -641,7 +627,7 @@
       "verb": "on shop-table-1",
       "offset": [
         -0.95,
-        1.377,
+        1.366,
         -1.15
       ],
       "yaw": 30,
@@ -654,7 +640,7 @@
       "verb": "on shop-table-2",
       "offset": [
         -1.35,
-        1.361,
+        1.35,
         0.5
       ],
       "yaw": 90,
@@ -667,7 +653,7 @@
       "verb": "on shop-table-2",
       "offset": [
         -0.95,
-        1.364,
+        1.353,
         0.5
       ],
       "yaw": 90,
@@ -680,7 +666,7 @@
       "verb": "on shop-table-2",
       "offset": [
         -1.35,
-        1.361,
+        1.35,
         0.9
       ],
       "yaw": 90,
@@ -693,7 +679,7 @@
       "verb": "on shop-table-2",
       "offset": [
         -0.95,
-        1.361,
+        1.35,
         0.9
       ],
       "yaw": 90,
@@ -733,8 +719,8 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        0.4,
-        2.901,
+        1.2,
+        2.89,
         -0.3
       ],
       "yaw": 0,
@@ -748,7 +734,7 @@
       "verb": "on floor",
       "offset": [
         0.9,
-        2.761,
+        2.75,
         -0.3
       ],
       "yaw": 0,
@@ -762,7 +748,7 @@
       "verb": "on floor",
       "offset": [
         -1.5,
-        2.761,
+        2.75,
         -1.7
       ],
       "yaw": 0,
@@ -776,7 +762,7 @@
       "verb": "on floor",
       "offset": [
         -1.5,
-        2.761,
+        2.75,
         1.1
       ],
       "yaw": 0,
@@ -790,7 +776,7 @@
       "verb": "on floor",
       "offset": [
         3.1,
-        2.761,
+        2.75,
         -0.3
       ],
       "yaw": 0,

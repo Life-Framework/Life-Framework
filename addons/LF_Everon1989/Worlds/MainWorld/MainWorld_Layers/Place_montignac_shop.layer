@@ -34,11 +34,7 @@ GenericEntity Fit_montignac_shop_clear {
  coords 4763.4 164.7 7069.9
 }
 GenericEntity Fit_montignac_shop_shop_counter_1 : "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et" {
- coords 4763.291 165.155 7072.089
- angleY 150
-}
-GenericEntity Fit_montignac_shop_shop_counter_2 : "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et" {
- coords 4761.992 165.155 7071.339
+ coords 4763.291 165.144 7072.089
  angleY 150
 }
 GenericEntity Fit_montignac_shop_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
@@ -84,179 +80,179 @@ GenericEntity Fit_montignac_shop_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Co
    }
   }
  }
- coords 4762.858 166.195 7071.839
+ coords 4762.858 166.184 7071.839
  angleY 150
 }
 LF_NpcBaseEntity Fit_montignac_shop_shop_clerk : "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et" {
- coords 4762.138 165.155 7072.485
+ coords 4762.138 165.144 7072.485
  angleY 150
 }
 GenericEntity Fit_montignac_shop_shop_shelf_1 : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
- coords 4762.006 165.155 7073.425
+ coords 4762.006 165.144 7073.425
  angleY 150
 }
 GenericEntity Fit_montignac_shop_shop_shelf_2 : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
- coords 4760.313 165.155 7072.448
+ coords 4760.313 165.144 7072.448
  angleY 150
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_11 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
- coords 4763.172 165.798 7073.856
+ coords 4763.172 165.787 7073.856
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_12 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
- coords 4762.964 165.815 7073.736
+ coords 4762.964 165.804 7073.736
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_13 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
- coords 4762.756 165.826 7073.616
+ coords 4762.756 165.815 7073.616
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_14 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
- coords 4762.548 165.746 7073.496
+ coords 4762.548 165.735 7073.496
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_15 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
- coords 4762.34 165.769 7073.376
+ coords 4762.34 165.758 7073.376
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_21 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4763.172 166.236 7073.856
+ coords 4763.172 166.225 7073.856
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_22 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
- coords 4762.964 166.236 7073.736
+ coords 4762.964 166.225 7073.736
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_23 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
- coords 4762.756 166.252 7073.616
+ coords 4762.756 166.241 7073.616
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_24 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
- coords 4762.548 166.242 7073.496
+ coords 4762.548 166.231 7073.496
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_25 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
- coords 4762.34 166.236 7073.376
+ coords 4762.34 166.225 7073.376
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_31 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
- coords 4763.172 166.729 7073.856
+ coords 4763.172 166.718 7073.856
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_32 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
- coords 4762.964 166.73 7073.736
+ coords 4762.964 166.719 7073.736
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_33 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
- coords 4762.756 166.729 7073.616
+ coords 4762.756 166.718 7073.616
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_34 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4762.548 166.729 7073.496
+ coords 4762.548 166.718 7073.496
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_1_35 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
- coords 4762.34 166.729 7073.376
+ coords 4762.34 166.718 7073.376
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_11 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
- coords 4761.474 165.826 7072.876
+ coords 4761.474 165.815 7072.876
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_12 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
- coords 4761.266 165.769 7072.756
+ coords 4761.266 165.758 7072.756
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_13 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
- coords 4761.058 165.798 7072.636
+ coords 4761.058 165.787 7072.636
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_14 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
- coords 4760.851 165.815 7072.516
+ coords 4760.851 165.804 7072.516
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_15 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4760.643 165.743 7072.396
+ coords 4760.643 165.732 7072.396
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_21 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
- coords 4761.474 166.236 7072.876
+ coords 4761.474 166.225 7072.876
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_22 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
- coords 4761.266 166.252 7072.756
+ coords 4761.266 166.241 7072.756
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_23 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
- coords 4761.058 166.236 7072.636
+ coords 4761.058 166.225 7072.636
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_24 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
- coords 4760.851 166.242 7072.516
+ coords 4760.851 166.231 7072.516
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_25 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
- coords 4760.643 166.239 7072.396
+ coords 4760.643 166.228 7072.396
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_31 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
- coords 4761.474 166.73 7072.876
+ coords 4761.474 166.719 7072.876
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_32 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
- coords 4761.266 166.729 7072.756
+ coords 4761.266 166.718 7072.756
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_33 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
- coords 4761.058 166.729 7072.636
+ coords 4761.058 166.718 7072.636
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_34 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4760.851 166.729 7072.516
+ coords 4760.851 166.718 7072.516
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_goods_2_35 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
- coords 4760.643 166.729 7072.396
+ coords 4760.643 166.718 7072.396
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_table_1 : "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et" {
- coords 4765.101 165.155 7069.554
+ coords 4765.301 165.144 7069.208
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_table_2 : "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et" {
- coords 4763.369 165.155 7068.554
+ coords 4763.309 165.144 7068.058
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_table_1_1 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
- coords 4765.399 166.133 7069.438
+ coords 4765.399 166.122 7069.438
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_table_1_2 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
- coords 4765.242 166.144 7069.809
+ coords 4765.242 166.133 7069.809
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_table_1_3 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
- coords 4765.028 166.116 7069.281
+ coords 4765.028 166.105 7069.281
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_table_1_4 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
- coords 4764.871 166.077 7069.652
+ coords 4764.871 166.066 7069.652
  angleY -90
 }
 GenericEntity Fit_montignac_shop_shop_table_2_1 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4763.642 166.061 7068.481
+ coords 4763.642 166.05 7068.481
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_table_2_2 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
- coords 4763.442 166.064 7068.827
+ coords 4763.442 166.053 7068.827
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_table_2_3 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
- coords 4763.296 166.061 7068.281
+ coords 4763.296 166.05 7068.281
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_table_2_4 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
- coords 4763.096 166.061 7068.627
+ coords 4763.096 166.05 7068.627
  angleY -30
 }
 GenericEntity Fit_montignac_shop_shop_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
@@ -272,22 +268,22 @@ GenericEntity Fit_montignac_shop_shop_fascia : "{4697D9464B596C24}Prefabs/Props/
  angleY 60
 }
 GenericEntity Fit_montignac_shop_shop_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4766.321 167.601 7072.048
+ coords 4765.921 167.59 7072.741
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
- coords 4763.21 167.461 7070.829
+ coords 4763.21 167.45 7070.829
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
- coords 4765.622 167.461 7069.451
+ coords 4765.622 167.45 7069.451
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_fill_3 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
- coords 4763.197 167.461 7068.051
+ coords 4763.197 167.45 7068.051
  angleY -120
 }
 GenericEntity Fit_montignac_shop_shop_fill_4 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
- coords 4762.11 167.461 7072.735
+ coords 4762.11 167.45 7072.735
  angleY -120
 }
