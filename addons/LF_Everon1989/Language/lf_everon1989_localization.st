@@ -8089,6 +8089,31 @@ StringTable {
      Target_en_us "Calls waiting for this service, newest first."
      Comment "Dispatch board sign card: what it is."
     }
+    CustomStringTableItem "{4B7E19C2D3A85F06}" {
+     Id "LF-Sign_DockLockers_How"
+     Target_en_us "Use the *Rent a locker* action on the steel bank beside the door. If your rent lapses, your things wait in the lost-and-found box until you pay to take them back."
+     Comment "Sign card for the Saint-Philippe harbour lockers fascia, How section. Capitalized phrases are the action names the player sees."
+    }
+    CustomStringTableItem "{C8265D0E91B74A3F}" {
+     Id "LF-Sign_DockLockers_Needs"
+     Target_en_us "$100 a week, paid ahead"
+     Comment "Sign card for the Saint-Philippe harbour lockers fascia, Needs section; keep in step with rentPrice in LF_Lockers.conf."
+    }
+    CustomStringTableItem "{19F3A7B5E60C4D82}" {
+     Id "LF-Sign_DockLockers_Next"
+     Target_en_us "Keep your gear dry here, then walk down the quay to fish."
+     Comment "Sign card for the Saint-Philippe harbour lockers fascia, Next section."
+    }
+    CustomStringTableItem "{E50D8C3174AB2F96}" {
+     Id "LF-Sign_DockLockers_Title"
+     Target_en_us "Harbor Lockers"
+     Comment "Title of the painted fascia over the locker bank on the Saint-Philippe quay (Everon 1989 pack, #6112). Printed on the sign and shown in the prompt as Read: Harbor Lockers."
+    }
+    CustomStringTableItem "{7A92F0D4B8C13E65}" {
+     Id "LF-Sign_DockLockers_What"
+     Target_en_us "A bank of steel lockers where dockhands and fishers keep their gear."
+     Comment "Sign card for the Saint-Philippe harbour lockers fascia, What section."
+    }
     CustomStringTableItem "{8A3D51F7C20E64B9}" {
      Id "LF-Sign_EastRiseSeam_How"
      Target_en_us "Swing a pickaxe at the black coal rocks (not the gray granite) and pick up the coal lumps. The dock's coal freighter takes coal on export orders."

@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-dock-lockers",
+  "system": "lockers",
+  "source": {
+    "file": "tools/town/kits/bank.json",
+    "origin": "building",
+    "frame": "building-local",
+    "also": [
+      "tools/town/kits/saint-philippe-dock-dock.json",
+      "tools/town/kits/saint-philippe-dock-fish-counter.json"
+    ]
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{CF7E43120709D9BE}Prefabs/Structures/Industrial/Houses/Workshop_02/Workshop_02_grey.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -4.4,
+        6.1
+      ],
+      "max": [
+        -1,
+        8.1
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "Street furniture on the front of the quay workshop Workshop_02_grey (b03, 8.9 x 15.5 m, origin 1.5 m behind its door end, the shop door in the +z end wall near x 1.2, which stays clear for the chandler; a bus-stop board of another slot stands on the far side of the door). The locker bank stands against the wall west of the door with a painted fascia over it, the lost-and-found box west of the door, a lobster trap and a barrel by the corner, and a lantern post by the kerb. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "lf-locker-bank",
+      "name": "DockLockers_Bank",
+      "prefab": "{271A5DA917F4DF47}Prefabs/Props/Lockers/LF_LockerBank.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        -1.6,
+        1.05,
+        6.4
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_LockerBankComponent",
+          "set": {
+            "m_sSiteId": "\"saint_philippe_dock\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "-z",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "lost-found",
+      "name": "DockLockers_LostFound",
+      "prefab": "{6C0E8D3B1A5F9247}Prefabs/Props/Lockers/LF_LostAndFoundBox.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        -3.2,
+        0.5,
+        6.4
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_LostAndFoundBoxComponent",
+          "set": {
+            "m_sSiteId": "\"saint_philippe_dock\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "-z",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "lf-sign-fascia",
+      "name": "DockLockers_Fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -2.5,
+        2.7,
+        6.1
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"dock-lockers\"",
+            "m_vRimColor": "0.9 0.78 0.35",
+            "m_vPaintColor": "0.12 0.27 0.36",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0"
+    },
+    {
+      "id": "front-glow",
+      "name": "DockLockers_FrontGlow",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.6,
+        2.3,
+        7
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lost-glow",
+      "name": "DockLockers_LostGlow",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -3.2,
+        2.1,
+        7
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "trap",
+      "name": "DockLockers_Trap",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -3.4,
+        0,
+        7.6
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "mount": "terrain",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel",
+      "name": "DockLockers_Barrel",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -4.2,
+        0,
+        7.9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "mount": "terrain",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern",
+      "name": "DockLockers_Lantern",
+      "prefab": "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        0,
+        7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "mount": "terrain",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern-glow",
+      "name": "DockLockers_LanternGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        1.5,
+        7
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "clear": []
+}
