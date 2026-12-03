@@ -19,7 +19,7 @@ GenericEntity Fit_saint_philippe_dock_parcel_drops_drop_b24 : "{CF8596F431D9EE52
  scale 1
 }
 GenericEntity Fit_saint_philippe_dock_parcel_drops_glow_b24 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4462.333 7.73 11185.146
+ coords 4462.682 7.73 11185.165
  angleY -93
 }
 GenericEntity Fit_saint_philippe_dock_parcel_drops_drop_b35 : "{CF8596F431D9EE52}Prefabs/Props/Roleplay/LF_ParcelDrop.et" {
@@ -28,6 +28,6 @@ GenericEntity Fit_saint_philippe_dock_parcel_drops_drop_b35 : "{CF8596F431D9EE52
  scale 1
 }
 GenericEntity Fit_saint_philippe_dock_parcel_drops_glow_b35 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4468.43 7.93 11229.763
+ coords 4468.081 7.93 11229.744
  angleY 87
 }
