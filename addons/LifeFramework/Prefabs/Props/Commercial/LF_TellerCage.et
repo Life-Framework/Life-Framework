@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "769B6728620613DC"
+ components {
+  MeshObject "{6BDDE430F5161070}" {
+   Object "{8E1A7BF31BE062C5}Assets/Props/Roleplay/TellerCage/TellerCage.xob"
+  }
+  RigidBody "{8799FEC3D40DA760}" {
+   Mass 10
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ coords 0 0 0
+}
