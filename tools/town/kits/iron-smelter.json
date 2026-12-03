@@ -376,6 +376,156 @@
       "floor": "f0",
       "mount": "terrain",
       "lift": 0.75
+    },
+    {
+      "id": "smelter-glow-furnace",
+      "name": "Smelter_Glow_Furnace",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -3.5,
+        0,
+        12.7
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.9
+    },
+    {
+      "id": "smelter-glow-bay",
+      "name": "Smelter_Glow_Bay",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        9.2,
+        0,
+        15.8
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 1.45
+    },
+    {
+      "id": "smelter-lamp-bay",
+      "name": "Smelter_Lamp_Bay",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.2,
+        0,
+        15.8
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 1.12
+    },
+    {
+      "id": "smelter-pallet-box",
+      "name": "Smelter_PalletBox",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.6,
+        0,
+        11.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-crate-green",
+      "name": "Smelter_CrateGreen",
+      "prefab": "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3,
+        0,
+        11.4
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-crate-brown",
+      "name": "Smelter_CrateBrown",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.1,
+        0,
+        12.5
+      ],
+      "yaw": -10,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-barrel-a",
+      "name": "Smelter_Barrel_A",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.2,
+        0,
+        14.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-barrel-b",
+      "name": "Smelter_Barrel_B",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.2,
+        0,
+        15.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smelter-tires",
+      "name": "Smelter_Tires",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -10,
+        0,
+        18.5
+      ],
+      "yaw": 30,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
     }
   ]
 }

@@ -109,3 +109,39 @@ GenericEntity Fit_eastcompound_smelter_smelter_glow_sign : "{86D9B6CC9F81ADAF}Pr
  coords 6439.239 162.993 6494.312
  angleY -21
 }
+GenericEntity Fit_eastcompound_smelter_smelter_glow_furnace : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6442.051 163.101 6490.892
+ angleY -21
+}
+GenericEntity Fit_eastcompound_smelter_smelter_glow_bay : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6452.797 163.818 6498.338
+ angleY -21
+}
+GameEntity Fit_eastcompound_smelter_smelter_lamp_bay : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 6452.797 163.492 6498.338
+ angleY -21
+}
+GenericEntity Fit_eastcompound_smelter_smelter_pallet_box : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 6447.35 162.321 6491.319
+ angleY -21
+}
+GenericEntity Fit_eastcompound_smelter_smelter_crate_green : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+ coords 6448.585 162.26 6492.008
+ angleY -6
+}
+GenericEntity Fit_eastcompound_smelter_smelter_crate_brown : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 6448.284 162.275 6493.071
+ angleY -31
+}
+GenericEntity Fit_eastcompound_smelter_smelter_barrel_a : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 6453.227 162.372 6497.217
+ angleY -21
+}
+GenericEntity Fit_eastcompound_smelter_smelter_barrel_b : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 6452.797 162.396 6498.338
+ angleY -21
+}
+GenericEntity Fit_eastcompound_smelter_smelter_tires : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 6433.904 162.186 6493.978
+ angleY 9
+}
