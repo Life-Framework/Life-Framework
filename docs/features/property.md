@@ -228,7 +228,9 @@
   under every sign (one island server boot; `--no-ground` skips it), keeps a sign whose origin is within -0.4 to +0.45 m of the terrain (a planted
   post) and resets any other to terrain + 0.25 m. The probe is committed as `tools/town/terrain/<place>-homes.json`; the homes selftest checks every
   committed sign against it. Saint-Philippe: eight signs reset (b108 2.8 m, b75 and b112 about 1.2 m, b72, b92, b40, b110, dk-b45 0.6 to 0.9 m).
-  Montignac has the same cause (b65 1.3 m, b52 buried 0.7 m, b53) and is regenerated from its own `town-draft-montignac-homes-*` branch.
+  Montignac had the same cause and is regenerated (`town homes montignac`, probe `tools/town/terrain/montignac-homes.json`): eight signs reset
+  (b65 floated 1.33 m, b52 stood 0.69 m in the ground, b53 0.78 m, b43 and b57 0.64 m, b25 0.56 m, b111 0.57 m, b125 0.47 m); the other 17 stay byte for
+  byte. The homes selftest now applies the ground rule to every Homes layer. Aimed at in an island session, all eight offer the LF_Sign context.
 - 🟡 Prices by tier (a courier earns about $600 an hour, `tools\cli economy`): cottage 4000, village house 6000, family house 8000,
   town house 10000, farmhouse 13000, villa 20000. Selftest `node tools/town/homes.selftest.mjs`; in-game `houses/house-marker`.
 - 🟡 The cottage's door stage asks for a door kit (`Prefabs/Items/Resources/LF_DoorKit.et`, #3172), not the structure door

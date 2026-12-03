@@ -16,6 +16,7 @@ import { doorsOfOut, nearSpots } from "./doorprobe.mjs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONF_DIR, GROUND_BAND, KEY_FOR_SALE, KEY_OWNED, LAYER_DIR, TIERS, doorHit, homeRows, loadDoors, noProbeWarning, outbuildingRows, renderOverlay, settleSignY, signBox } from "./homes.mjs";
+// red-proof (#6098, 2026-12-03, Montignac): with the pre-fix Homes_montignac.layer back, "HomeSign_montignac_sp_b65: stands on the ground (origin 1.33 m over the terrain, ...)" and the same case for sp_b52 (-0.69), sp_b53, sp_b43, sp_b57, sp_b25, sp_b111 and sp_b125 printed FAIL.
 import { pinKey } from "./terrain.mjs";
 import { main as locksMain } from "./locks.mjs";
 
@@ -131,6 +132,22 @@ if (existsSync(pinFile)) {
   const signs = [...layer.matchAll(/GenericEntity (HomeSign_\S+) :[\s\S]*?coords ([-\d.]+) ([-\d.]+) ([-\d.]+)/g)];
   check(signs.length === rows.length, `a sign per home (${signs.length} of ${rows.length})`);
   for (const m of signs) {
+    const g = pins[pinKey(+m[2], +m[4])];
+    const gap = +m[3] - g;
+    check(Number.isFinite(g), `${m[1]}: the ground probe has its spot`);
+    check(Number.isFinite(g) && gap >= GROUND_BAND.min - 0.001 && gap <= GROUND_BAND.max + 0.001, `${m[1]}: stands on the ground (origin ${Math.round(gap * 100) / 100} m over the terrain, band ${GROUND_BAND.min} to ${GROUND_BAND.max})`);
+  }
+}
+// #6098: the same ground rule for every other place's Homes layer (Montignac: b65 floated 1.33 m, b52 stood 0.69 m in the ground).
+for (const f of readdirSync(join(ROOT, LAYER_DIR)).filter((n) => /^Homes_.+\.layer$/.test(n) && !/_resident\.layer$/.test(n))) {
+  const p = f.replace(/^Homes_/, "").replace(/\.layer$/, "");
+  if (p === place) continue;
+  const pf = join(ROOT, "tools/town/terrain", `${p}-homes.json`);
+  check(existsSync(pf), `every Homes layer has a ground probe: ${f} needs tools/town/terrain/${p}-homes.json (tools\\cli town homes ${p})`);
+  if (!existsSync(pf)) continue;
+  const pins = JSON.parse(readFileSync(pf, "utf8")).points ?? {};
+  const text = readFileSync(join(ROOT, LAYER_DIR, f), "utf8");
+  for (const m of text.matchAll(/GenericEntity (HomeSign_\S+) :[\s\S]*?coords ([-\d.]+) ([-\d.]+) ([-\d.]+)/g)) {
     const g = pins[pinKey(+m[2], +m[4])];
     const gap = +m[3] - g;
     check(Number.isFinite(g), `${m[1]}: the ground probe has its spot`);
