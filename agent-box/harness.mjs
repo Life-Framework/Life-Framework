@@ -40,6 +40,11 @@ const MENU_ACTIONS = new Set([
   "VehicleLightsToggle",
   "CarLightsHiBeamToggle",
   "Inventory",
+  // The stack split key of the inventory screen (#6305), pressed on the focused slot.
+  "LF_Inventory_SplitQuantity",
+  // The chat key (#6305): opens the chat line the way Enter does, so the chat HUD can be photographed.
+  "ChatToggle",
+  "ChatEscape",
   "SwitchWeaponCategory1",
   "SwitchWeaponCategory2",
   "SwitchWeaponCategory3",

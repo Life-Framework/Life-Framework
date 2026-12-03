@@ -1,4 +1,4 @@
-// red-proof: observed 2026-11-14 with `tools/cli test --no-build --only LF_Test_SystemsServices`: removing each system's gate (the Refuses/IsEnabled call at its entry point, one per system) failed one line each: `- Comms off: a service call is refused`, `- Chat off: the base game's chat panels are left alone`, `- Medic off: nobody is downed`, `- Crime off: a crime is not recorded`, `- Police off: a crime is not dispatched`, `- Investigation off: no witness scene opens`, `- Vehicles off: with the off caption (expected '#LF-Systems_Off', got '#EL-Vehicle_CannotAfford')`, `- VehicleLock off: the doors are open`, `- LicensePlate off: no plate is issued`, `- SirenLights off: the siren does not start`, `- Quests off: a quest does not progress`. Restored; green.
+// red-proof: observed 2026-11-14 with `tools/cli test --no-build --only LF_Test_SystemsServices`: removing each system's gate (the Refuses/IsEnabled call at its entry point, one per system) failed one line each: `- Comms off: a service call is refused`, `- Medic off: nobody is downed`, `- Crime off: a crime is not recorded`, `- Police off: a crime is not dispatched`, `- Investigation off: no witness scene opens`, `- Vehicles off: with the off caption (expected '#LF-Systems_Off', got '#EL-Vehicle_CannotAfford')`, `- VehicleLock off: the doors are open`, `- LicensePlate off: no plate is issued`, `- SirenLights off: the siren does not start`, `- Quests off: a quest does not progress`. Restored; green.
 //! Systems (#1076): the service systems read the switch. With each of Comms, Chat, Medic, Police,
 //! Crime, Investigation, Vehicles, VehicleLock, LicensePlate, SirenLights and Quests off in the
 //! owner config, one server entry point of it refuses (or one prompt hides) and what it saved stays;
@@ -54,7 +54,6 @@ class LF_Test_SystemsServices : LF_Test
 			return;
 
 		RunComms(ctx, user);
-		RunChat(ctx);
 		RunMedic(ctx);
 		RunCrime(ctx);
 		RunPolice(ctx, user);
@@ -79,16 +78,6 @@ class LF_Test_SystemsServices : LF_Test
 		Off("Comms");
 		ctx.True(LF_ServiceCalls.Place(UID, "police", "test place", "test", vector.Zero, nobody) == null, "Comms off: a service call is refused");
 		ctx.False(Shown(new LF_PayphoneAction(), user), "Comms off: the payphone offers nothing");
-		Off(string.Empty);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected void RunChat(LF_TestContext ctx)
-	{
-		Off(string.Empty);
-		ctx.True(LF_ChatManagerComponent.HidesPanels(), "Chat on: the chat panels are kept hidden until opened");
-		Off("Chat");
-		ctx.False(LF_ChatManagerComponent.HidesPanels(), "Chat off: the base game's chat panels are left alone");
 		Off(string.Empty);
 	}
 

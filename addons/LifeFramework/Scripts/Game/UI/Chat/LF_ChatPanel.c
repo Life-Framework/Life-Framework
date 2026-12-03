@@ -62,6 +62,55 @@ modded class SCR_ChatPanel
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! What a player sees of this panel, for the harness `chatstate` verb (#6305):
+	//! "open=<0|1> shown=<0|1> edit=<opacity> history=<opacity> lines=<visible lines>".
+	//! shown is 0 when the panel root or any parent widget is hidden.
+	string LF_DescribeState()
+	{
+		bool shown = m_wRoot != null;
+		Widget w = m_wRoot;
+		while (w)
+		{
+			if (!w.IsVisible())
+				shown = false;
+
+			w = w.GetParent();
+		}
+
+		int lines = 0;
+		foreach (SCR_ChatMessageLineComponent line : m_aMessageLines)
+		{
+			if (line && line.GetRootWidget() && line.GetRootWidget().IsVisible())
+				lines++;
+		}
+
+		float edit = -1;
+		float history = -1;
+		if (m_Widgets && m_Widgets.m_EditOverlay)
+			edit = m_Widgets.m_EditOverlay.GetOpacity();
+
+		if (m_Widgets && m_Widgets.m_MessageHistory)
+			history = m_Widgets.m_MessageHistory.GetOpacity();
+
+		string path = "";
+		Widget p = m_wRoot;
+		while (p)
+		{
+			path = p.GetName() + "/" + path;
+			p = p.GetParent();
+		}
+
+		float x, y, sx, sy;
+		if (m_wRoot)
+		{
+			m_wRoot.GetScreenPos(x, y);
+			m_wRoot.GetScreenSize(sx, sy);
+		}
+
+		return string.Format("open=%1 shown=%2 edit=%3 history=%4 lines=%5 at=%6,%7 size=%8x%9", m_bOpen, shown, edit, history, lines, x, y, sx, sy) + " path=" + path;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected SCR_ChatMessageStyle StyleFor(LF_ERoleplayChatStyle kind)
 	{
 		if (kind == LF_ERoleplayChatStyle.GLOBAL)
