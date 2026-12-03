@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { arrive, clientBox, sessionDir } from "../session.mjs";
+import { arrive, clientBox, passQuiz, sessionDir } from "../session.mjs";
 
 // The UI sweep (2026-11-27, docs/playtest/ui-sweep-2026-11-27.md): opens every player-facing list, desk and sheet
 // on one island client, reads the screen text with `ui text`, lints it for what the morning playtest found (a cut-off
@@ -129,6 +129,38 @@ async function runUiSweep(args) {
   const save = () => writeFileSync(join(outDir, `${phase}.json`), JSON.stringify(record, null, 1));
   const shot = (name) => c({ verb: "capture", mode: "ui", name: `sweep_${phase}_${name}` }, 25000);
 
+  // `character` (#6303): the first screens a player sees. The registration form is photographed as it opens and again
+  // with a refusal on it (an age no clerk accepts), then signed; the barber's sheet and the death screen follow below.
+  // Pictures `sweep_<phase>_character_*`.
+  const characterOnly = only.includes("character");
+  const lintScreen = (id, text, extra = {}) => {
+    const parts = parseUiText(text);
+    const problems = lintParts(parts);
+    record.push({ id, kind: "screen", text, problems, ...extra });
+    console.log(`SCREEN ${id}: ${parts.length} parts, ${problems.length} problem(s) :: ${text.replace(/\s+/g, " ").slice(0, 400)}`);
+    for (const p of problems) console.log(`   LINT ${p.problem}: ${p.part} "${p.text}"`);
+    save();
+  };
+  if (characterOnly) {
+    passQuiz(on, 1, wait);
+    wait(1500);
+    const form = String(c({ verb: "ui", mode: "text" }, 12000).detail);
+    if (/RegFirstName/.test(form)) {
+      shot("character_registration");
+      lintScreen("character_registration", form);
+      c({ verb: "type", widget: "RegFirstName", text: "Pat" });
+      c({ verb: "type", widget: "RegLastName", text: "Player" });
+      c({ verb: "type", widget: "RegAge", text: "3" });
+      wait(400);
+      c({ verb: "click", widget: "SignButton" });
+      wait(1800);
+      const refused = String(c({ verb: "ui", mode: "text" }, 12000).detail);
+      shot("character_registration_refused");
+      lintScreen("character_registration_refused", refused);
+    } else {
+      console.log(`SCREEN character_registration: not on screen (${form.slice(0, 120)})`);
+    }
+  }
   arrive(on, 1, wait);
   wait(6000);
   c({ verb: "guide", words: ["close"] });
@@ -258,6 +290,44 @@ async function runUiSweep(args) {
     c({ verb: "input", action: "MenuBack" });
   }
 
+  if (characterOnly) {
+    // The barber's sheet: sit in the chair (the action shows only to the sitter), open it, try the next look, close.
+    // `emote sit` is the engine's own perform path and answers which chair took the sitter (the nearer of the two).
+    c({ verb: "click", widget: "BillClose" }, 8000);	// a bill left from an earlier death sits behind the sheet
+    let chair = "Fit_saint_philippe_barber_barber_chair_1";
+    c({ verb: "stand", entityName: chair, side: "s1" }, 15000);
+    wait(2000);
+    const sat = c({ verb: "emote", arg: "sit" }, 10000);
+    chair = (/performed on (\S+)/.exec(String(sat.detail)) || [0, chair])[1];
+    wait(3000);
+    const opened = c({ verb: "use", className: "LF_BarberAction", entityName: chair }, 10000);
+    wait(2000);
+    if (opened.status === "ok") {
+      lintScreen("character_barber", readScreen());
+      shot("character_barber");
+      c({ verb: "click", widget: "BarberNext" });
+      wait(1200);
+      lintScreen("character_barber_next", readScreen());
+      shot("character_barber_next");
+      c({ verb: "click", widget: "BarberClose" });
+      wait(1000);
+    } else {
+      console.log(`SCREEN character_barber: not opened (${opened.status} ${String(opened.detail).slice(0, 160)})`);
+      record.push({ id: "character_barber", kind: "screen", text: "", problems: [{ part: "barber", problem: "sheet not opened", text: String(opened.detail).slice(0, 120) }] });
+    }
+    c({ verb: "emote", arg: "sit" }, 10000);
+    wait(1500);
+    // The death screen: die for real, read and photograph it, press Respawn.
+    c({ verb: "die" }, 15000);
+    wait(6000);
+    const dead = readScreen();
+    lintScreen("character_death", dead);
+    shot("character_death");
+    c({ verb: "click", widget: "RespawnButton" });
+    wait(8000);
+    save();
+  }
+
   // Phase screens that are not a world site: F2, F3, level cards, credits, welcome guide pages.
   const screens = [];
   if (!only || only.startsWith("!") || only.includes("f2")) {
@@ -363,7 +433,9 @@ async function runUiSweep(args) {
     // The classes the F key lists here, in the order a player would pick.
     const classes = [...new Set(offered.split(",").map((x) => x.split("@")[0].trim()).filter((x) => /^LF_\w+Action/.test(x)))];
     const prefer = ["LF_VehicleBuyAction", "LF_VehicleLotAction", "LF_ShopAction", "LF_StoreTillAction", "LF_ATMQuickAction", "LF_ATMAction", "LF_LicenceDeskAction", "LF_QuestAction", "LF_TraderSellAction", "LF_PriceBoardReadAction", "LF_OrganizationDeskAction", "LF_OrgWarBoardReadAction", "LF_PhoneDialAction", "LF_JailBailAction", "LF_DutyAction", "LF_ExportBoardTakeAction", "LF_RankBoardReadAction", "LF_WantedBoardReadAction", "LF_SignReadAction"];
-    const pick = prefer.find((p) => classes.includes(p)) || classes[0];
+    // A price board stage reads the board: the trader beside it offers a sell row only to a player carrying something
+    // it buys, and a bare press answers `cannot_perform` (#6303: a player with an apple sells fine, aimed at the trader).
+    const pick = (id.startsWith("price_board") && classes.includes("LF_PriceBoardReadAction") ? "LF_PriceBoardReadAction" : "") || prefer.find((p) => classes.includes(p)) || classes[0];
     const hostRow = offered.split(",").find((x) => x.startsWith(`${pick}@`));
     const host = hostRow ? hostRow.split("@")[1].trim() : entity;
     const money = () => { const st = String(c({ verb: "state" }, 10000).detail); return { cash: Number((/ cash=(\d+)/.exec(st) || [0, NaN])[1]), bank: Number((/ bank=(\d+)/.exec(st) || [0, NaN])[1]), toast: (/ toast=(\S+)/.exec(st) || [0, ""])[1] }; };

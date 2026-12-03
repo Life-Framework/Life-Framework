@@ -11,6 +11,7 @@ class LF_BarberSheet
 	static const string PART_NEXT = "BarberNext";
 	static const string PART_PAY = "BarberPay";
 	static const string PART_CLOSE = "BarberClose";
+	static const float SHEET_HEIGHT = 360;	// lf-fixed: resting card height; it grows to fit its lines
 	//! The sheet closes when the sitter is this far from the chair.
 	static const float CLOSE_DISTANCE = 3.0;	// lf-fixed: a seated body is within a metre of its chair; walking away closes the sheet
 
@@ -72,7 +73,10 @@ class LF_BarberSheet
 		if (sheet.m_iLook < 0)
 			sheet.m_iLook = 0;
 
-		sheet.m_Screen = LF_UIScreen.Open(BuildParts(fee));
+		// The paper sheet at its content's height: the layout's 900 left a third of the card empty under four rows.
+		LF_UISkin skin = LF_UISkin.Paper();
+		skin.m_fHeight = SHEET_HEIGHT;
+		sheet.m_Screen = LF_UIScreen.Open(BuildParts(fee), skin);
 		if (!sheet.m_Screen)
 			return null;
 
