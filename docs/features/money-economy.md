@@ -89,6 +89,9 @@
   machine. `LF_ATMAction` runs PerformAction only on the acting machine
   (`HasLocalEffectOnlyScript`) and opens only when the user is this machine's
   character (`LF_CounterAccess.IsLocalActor`).
+- ✅ (2026-12-03, #6299) **Reads at a glance at 1280x720**: the terminal and its transfer page open on
+  `LF_ATMTerminal.Skin()` (the terminal theme, type at 1.2x, sheet 780 reference px wide so TRANSFER and DEPOSIT are
+  not cut off and the prompt stays on one line). `ui-sweep rich bank` lints clean; test `atm/screen-skin`.
 - ✅ (2026-11-08) **Refusals say why, on the screen**: the server replies
   `LF_EATMRefusal` (amount, cash short, balance short, pockets full, not at an
   ATM, no account) with the new balance and carried cash; no toast (the old
