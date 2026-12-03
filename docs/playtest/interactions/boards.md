@@ -14,7 +14,7 @@ node agent-box/session.mjs level-set-proof                   # the labour counte
 supply boards, every payphone, and the labour office counter and sign. The police boards and the jail and prison phones stay
 in `police.md`. The sweep also found why the town map boards were missing from every earlier `--list`: the board root has no
 mesh and its 12 card contexts sit on the cork child (#6227), so `resolveChain` finds none and `discover` dropped it. It is now
-kept as a row by its prefab (`LF_TownBoard.et`).
+kept as a row by `CHILD_CONTEXT` in the proof.
 
 ## Offered: 37 PASS, 0 FAIL, 6 SKIP
 

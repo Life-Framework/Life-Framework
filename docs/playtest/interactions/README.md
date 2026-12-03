@@ -29,7 +29,7 @@ A layer entity in `addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_
    instead (`aim none` or another entity's row), or why `reach` found no spot (`no_spot ... clear= sight=`).
    **SKIP** for a row offered only in a state (a cuffed suspect, a job, a sentence, a running event): `aim none` there
    means "no state", not a hidden row. The skip patterns are `STATE` in `agent-box/proofs/island-actions.mjs`.
-   `--as prisoner|inmate|police` (#6286 follow-up) puts the proof character in that state and aims at the rows it gates, each
+   `--as prisoner|inmate|police|medic` (#6286 follow-up, #6287) puts the proof character in that state and aims at the rows it gates, each
    required to offer its own action (`MUST_OFFER`); `inmate` and the prison visit phone use client 2 (`up --clients 2`). Results: `police.md`.
 
 It builds on `interaction-points-proof` (the look-down at desks), `prop-reach-proof` (the pitch scan) and
@@ -58,6 +58,7 @@ The table is `AREAS` in the proof.
 | `civic` | not an area: a place filter (`CIVIC_PLACES`, minus lamps, glows, fills, benches, chairs) for the Saint-Philippe town hall, the five village halls, the bank and its ATMs and the airfield flight desk; results in `civic.md` |
 | `police` | not an area: a place filter (`POLICE_PLACES`) for the station, motor pool, town jail and the Correctional Center gate, cells, visit, work and bay; results in `police.md` |
 | `boards` | not an area: a selection (`BOARDS_PLACES`, `BOARDS_ENTITY`) of the eight town map boards, job, price, depot and supply boards, every payphone and the labour counter; results in `boards.md` (#6288) |
+| `medic` | not an area: a place filter (`MEDIC_PLACES`, the clinic) plus the duty desk (`CHILD_CONTEXT`); `--as medic` clocks in for the beds and the fleet board; results in `medic.md` |
 | `outlying` | everything else (mines, outposts, supply drops, turf, depots, lighthouse, ...) |
 
 ## Proof of the proof (2026-12-02, island session, lowspec)
