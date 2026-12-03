@@ -13,7 +13,7 @@
   "slots": {
     "airfield-pulloff": {
       "plot": "airfield-pulloff-p3",
-      "kit": "prison-break-airfield-pulloff",
+      "kit": "extract-point",
       "hostless": true,
       "why": [
         "a coastal track along a dry-stone wall on the north-east shore, 460 m beyond the airfield's east edge (clear of every airfield building); scout centre 5216, 12120, 1520 m NNE (bearing 26) of the Saint-Philippe jail",
