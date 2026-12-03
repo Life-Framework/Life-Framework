@@ -30,7 +30,7 @@
     },
     "front": null,
     "counters": [],
-    "adapt": "Spring Pond lies 62 m from the barn b64, which is only the anchor (the kit keeps the barn's own yaw). The pond is a lake shape whose surface is 15.0 m, 2.5 m above its bed at the centre: the fishing spot marker (table pond, radius 22 m) stands on the east bank at the water's edge, between the jetty root and the bench (it was on the bed, under the water), and the rest is on the east bank, whose shore line runs north-south at x about 4690.7. A vanilla wooden pier (Pier_Wood_Long_01, 9.2 m, long axis east-west) is the jetty: its east end rests on the bank and its deck is 0.3 m above the water (mount free, y 2.75 under the barn's ground). A street bench on the bank south of the jetty faces the water, and a pole plate sign (id spring-pond) stands north of the jetty facing the road. Rows are rigid: shift, never stretch."
+    "adapt": "Spring Pond lies 62 m from the barn b64, which is only the anchor (the kit keeps the barn's own yaw). The pond is a lake shape whose surface is 15.0 m, 2.5 m above its bed at the centre: the fishing spot marker (table pond, radius 22 m) stands on the east bank at the water's edge, between the jetty root and the bench (it was on the bed, under the water), and the rest is on the east bank, whose shore line runs north-south at x about 4690.7. A vanilla wooden pier (Pier_Wood_Long_01, 9.2 m, long axis east-west) is the jetty: its east end rests on the bank and its deck is 0.3 m above the water (mount free, y 2.75 under the barn's ground). A street bench on the bank south of the jetty faces the water, and a pole plate sign (id spring-pond) stands north of the jetty facing the road. Night dressing (#6051): a stool with a military lantern and LF_LanternGlow beside the fishing spot and a second beside the pole plate sign (the lamp sits 0.53 m and 0.81 m over the stool top; a bare lantern is lost in the bank grass), so the spot, the jetty root and the plate can be found at 22:00, and a lobster trap and a blue barrel on the bank so the spot reads as used. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -119,6 +119,136 @@
           "blocks": []
         }
       ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel",
+      "name": "Pond_Barrel",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -66.11,
+        0,
+        33.26
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "spot-lamp-stool",
+      "name": "Pond_Spot_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -63.74,
+        0,
+        29.17
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "spot-lamp-lamp",
+      "name": "Pond_Spot_Lamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on spot-lamp-stool",
+      "offset": [
+        -63.74,
+        0.53,
+        29.17
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "spot-lamp-glow",
+      "name": "Pond_Spot_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on spot-lamp-lamp",
+      "offset": [
+        -63.74,
+        0.81,
+        29.17
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sign-lamp-stool",
+      "name": "Pond_Sign_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -67.27,
+        0,
+        35.37
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "sign-lamp-lamp",
+      "name": "Pond_Sign_Lamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on sign-lamp-stool",
+      "offset": [
+        -67.27,
+        0.53,
+        35.37
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sign-lamp-glow",
+      "name": "Pond_Sign_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-lamp-lamp",
+      "offset": [
+        -67.27,
+        0.81,
+        35.37
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "trap",
+      "name": "Pond_LobsterTrap",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -65.36,
+        0,
+        29.87
+      ],
+      "yaw": 70,
       "wall": "free",
       "floor": "f0"
     }

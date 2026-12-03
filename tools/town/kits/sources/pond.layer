@@ -34,3 +34,16 @@ GenericEntity Pond_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePla
  coords -68.8 0 35.95
  angleY 246
 }
+GenericEntity Pond_LobsterTrap : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords -65.36 0 29.87
+ angleY 70
+}
+GenericEntity Pond_Stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords -63.74 0 29.17
+}
+GenericEntity Pond_Lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords -63.74 0.53 29.17
+}
+GenericEntity Pond_Barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords -66.11 0 33.26
+}
