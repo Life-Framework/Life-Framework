@@ -38,6 +38,6 @@ GenericEntity Fit_roadfuel_fuel_light : "{E021E2FFF02ADF0C}Prefabs/Structures/In
  angleY -73
 }
 GenericEntity Fit_roadfuel_fuel_light_drop : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
- coords 5302.3 0.368 9831.948
+ coords 5303.257 0.368 9831.656
  angleY 40
 }
