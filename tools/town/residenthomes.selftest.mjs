@@ -9,6 +9,7 @@
 // red-proof (#3887): with the generator seating on the first wall a ray finds, the committed ResidentPlate_saint_philippe_sp_b09 hung 3.7 m inside its house and the "plate faces open air" case printed FAIL.
 // red-proof (porch lights): with the four ResidentLight rows removed from Homes_montignac_resident.layer the "has a porch light" and "wall plane" cases printed FAIL for all four Montignac homes (8 failed, 2026-12-03).
 // red-proof (#6191): before Levie was listed, `town residenthomes levie` printed `REFUSE  no resident homes listed for levie`, and with Homes_levie_resident.layer moved away the selftest died on the missing layer (2026-12-03).
+// red-proof (#6208): before Chotain was listed, `town residenthomes chotain` printed `REFUSE  no resident homes listed for chotain`; with Homes_chotain_resident.layer moved away the selftest died on the missing layer (2026-12-03).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

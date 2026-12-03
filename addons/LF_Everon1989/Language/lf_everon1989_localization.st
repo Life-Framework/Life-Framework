@@ -8769,6 +8769,11 @@ StringTable {
      Target_en_us "Mr. O. Marchand"
      Comment "Brass name plate beside the door of cafe_owner's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme O. Marchand."
     }
+    CustomStringTableItem "{AD9E5C5C8492DE9A}" {
+     Id "LF-Sign_Home_ChotainBesson_Title"
+     Target_en_us "The Bessons"
+     Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
+    }
     CustomStringTableItem "{B8809F13954005C6}" {
      Id "LF-Sign_Home_LevieFaure_Title"
      Target_en_us "Mr. M. Faure"
