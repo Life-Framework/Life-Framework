@@ -1,0 +1,88 @@
+GenericEntity Fit_levie_hall_Place {
+ components {
+  LF_PlaceComponent "{9A511FEB162095AA}" {
+   m_sKind "Hall"
+   m_sId "levie.hall"
+  }
+  LF_FittedBuildingComponent "{14E785A0F7697845}" {
+  }
+ }
+ coords 7374.7 135.9 4732.7
+}
+GenericEntity Fit_levie_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{A11F2577223E07E8}" {
+   m_sKind "Clerk"
+   m_sId "levie.hall"
+  }
+ }
+ coords 7374.7 135.9 4732.7
+}
+GenericEntity Fit_levie_hall_clear {
+ components {
+  LF_BaseWorldClearComponent "{5FDC376FB359897C}" {
+   m_sBuilding "{B2172573ED15AA82}Prefabs/Structures/Houses/Village/House_Village_E_1L03/House_Village_E_1L03t.et"
+   m_aPrefabs {
+    "{183080E8479F2893}Prefabs/Props/Furniture/Piano_01_black.et"
+    "{1ED9E780B8829B78}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_A.et"
+    "{23EDC2B8CDEE124F}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_F.et"
+    "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et"
+    "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et"
+    "{A0A76057A66049D0}Prefabs/Props/Furniture/Sofa_02/Sofa_02_orange.et"
+    "{AA25BAA17DCF0A0A}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_D.et"
+    "{B60865AB934AB9A6}Prefabs/Props/Furniture/StoolPiano_01.et"
+    "{B6E5F2361DD0A2D8}Prefabs/Props/Furniture/BenchWooden_03_base.et"
+    "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et"
+    "{E3382F292BA2A27D}Prefabs/Props/Furniture/TableCoffee_01.et"
+    "{EE22BB8259C1A594}Prefabs/Props/Furniture/Armchair_03.et"
+   }
+  }
+ }
+ coords 7374.7 135.9 4732.7
+}
+GenericEntity Fit_levie_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
+ coords 7374 136.315 4733.7
+ angleY -90
+}
+GenericEntity Fit_levie_hall_hall_chair_1 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
+ coords 7374.6 136.315 4732
+ angleY 180
+}
+GenericEntity Fit_levie_hall_hall_chair_2 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
+ coords 7372.5 136.315 4732
+ angleY 180
+}
+GenericEntity Fit_levie_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7376.2 138.8 4733.7
+ angleY 180
+}
+GenericEntity Fit_levie_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7371.7 138.8 4733.7
+ angleY 180
+}
+GenericEntity Fit_levie_hall_hall_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7374.2 138.7 4735.9
+ angleY 180
+}
+GenericEntity Fit_levie_hall_hall_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7373.7 138.7 4730.2
+ angleY 180
+}
+GenericEntity Fit_levie_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_levie"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 7372.1 138.9 4737.19
+}
+LF_NpcBaseEntity Fit_levie_hall_hall_clerk : "{446165FE77D592AC}Prefabs/Characters/Npcs/Outfits/LF_Npc_Clerk_1.et" {
+ coords 7372.9 136.315 4733.7
+ angleY 90
+}
+GenericEntity Fit_levie_hall_hall_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7376.2 135.732 4739.9
+}
