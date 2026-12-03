@@ -259,7 +259,7 @@
       "verb": "on crate-3",
       "offset": [
         3.1,
-        0.22,
+        0.012,
         6.3
       ],
       "yaw": 0,
@@ -275,7 +275,7 @@
       "verb": "on mast-lamp-crate",
       "offset": [
         3.1,
-        0.5,
+        0.29,
         6.3
       ],
       "yaw": 0,
