@@ -677,7 +677,7 @@ const githubOut = { ...githubRest, latestPulls: pulls.slice(0, 5), playtestRelea
 
 const gallery = await buildGallery({ site, github, repoUrl: `https://github.com/${GITHUB_REPO}` });
 fs.writeFileSync(path.join(dataDir, "gallery.json"), JSON.stringify(gallery));
-console.log(`[content] gallery: ${gallery.count} pictures`);
+console.log(`[content] gallery: ${gallery.count} pictures, ${gallery.pairs.length} before/after pairs`);
 
 // The config page renders its form from this file, so it cannot drift from the schema.
 // It also carries the presets (the real files tools\cli config-harness checks, #289) and what the
