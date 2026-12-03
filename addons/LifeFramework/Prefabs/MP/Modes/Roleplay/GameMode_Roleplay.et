@@ -9,8 +9,6 @@ LF_GameModeRoleplay {
   }
   LF_NotificationManagerComponent "{D3CF726AEB541890}" {
   }
-  LF_ChatManagerComponent "{69981C1CC6E0B7F7}" {
-  }
   LF_WhitelistRespawnHandlerComponent "{021F92C15CC91F1E}" {
   }
   LF_ShopManagerComponent "{11CD207B75F53961}" {
