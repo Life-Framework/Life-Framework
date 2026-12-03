@@ -2,6 +2,7 @@
 // LF_VehicleLot.Shortfall comparing bank > price:
 // [LFTEST]   - a $1,000 car is buyable with $1,000 in the bank (expected '', got 'needs $1,000 in the bank')
 // Restored to >=; green.
+// red-proof (list height): observed 2026-12-03, `test --no-build --red LF_Test_VehicleLotSheet` (RED-OK) puts the fixed eight-row height on the three- and seven-row lots and fails both height assertions.
 // red-proof (truck license hint): observed 2026-11-27 with `tools\cli test --no-build --red LF_Test_VehicleLotSheet`:
 // red-proof (harness read-back): observed 2026-11-27 with `tools\cli test --no-build --red LF_Test_VehicleLotSheet`:
 // RED-OK vehicles/lot-sheet (25 assertions); red: a row with no Buy button reads back as no button (expected 'Car1=Ural-4320 (needs truck license) | $12,000 | no button', got 'no row line')
@@ -24,6 +25,20 @@ class LF_Test_VehicleLotSheet : LF_Test
 		ctx.False(LF_VehicleLot.Shortfall(1000, 500, 5000, 650).IsEmpty(), "$650 in the bank does not buy a $1,000 car, whatever the cash");
 		ctx.EqualStr("", LF_VehicleLot.Shortfall(400, 500, 400, 0), "a car under the cash ceiling is paid in cash");
 		ctx.False(LF_VehicleLot.Shortfall(400, 500, 100, 5000).IsEmpty(), "a cheap car needs the cash in hand, not the bank");
+
+		// The list is as tall as its rows: a truck yard (two trucks and the locks row) leaves no blank gap, a long lot stops at eight rows.
+		float truckYardHeight = LF_VehicleLotSheet.ListHeightFor(3);
+		float carLotHeight = LF_VehicleLotSheet.ListHeightFor(7);
+		float longHeight = LF_VehicleLotSheet.ListHeightFor(20);
+		if (RedProof())
+		{
+			truckYardHeight = LF_VehicleLotSheet.LIST_HEIGHT;
+			carLotHeight = LF_VehicleLotSheet.LIST_HEIGHT;
+		}
+
+		ctx.EqualFloat(4 * LF_UIScreen.COMPACT_ROW_PITCH, truckYardHeight, 0.01, "a three-row lot gets the four-row floor, not eight rows");
+		ctx.EqualFloat(7 * LF_UIScreen.COMPACT_ROW_PITCH, carLotHeight, 0.01, "a seven-row lot is exactly seven rows tall");
+		ctx.EqualFloat(LF_VehicleLotSheet.LIST_HEIGHT, longHeight, 0.01, "a long lot stops at the eight-row cap");
 
 		ctx.Equal(0, LF_VehicleLotSheet.RowIndex("Car0"), "row Car0 is offer 0");
 		ctx.Equal(12, LF_VehicleLotSheet.RowIndex("Car12"), "row Car12 is offer 12");

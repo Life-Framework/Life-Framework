@@ -221,6 +221,7 @@ class LF_VehicleLotSheet
 	//! The change-locks row (#2411). Not ROW_PREFIX, so RowIndex never reads it as an offer.
 	static const string LOCKS_ROW = "ChangeLocks";
 	static const float LIST_HEIGHT = 312;	// lf-fixed: eight compact rows of 39 (UI sweep 2026-11-27)
+	static const int MIN_ROWS = 4;
 
 	protected static ref LF_UIScreen s_Screen;
 	protected static RplId s_LotId;
@@ -237,6 +238,16 @@ class LF_VehicleLotSheet
 			button = "no button";
 
 		return rowName + "=" + label + " | " + status + " | " + button;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: the list height for this many rows. A short lot (the truck yard's two trucks and the
+	//! locks row) keeps the Leave button under its rows instead of a blank gap; a long one stops at
+	//! LIST_HEIGHT (eight rows) and scrolls. Never under MIN_ROWS rows, so a sheet does not collapse.
+	static float ListHeightFor(int rowCount)
+	{
+		int rows = LF_Utils.ClampInt(rowCount, MIN_ROWS, Math.Round(LIST_HEIGHT / LF_UIScreen.COMPACT_ROW_PITCH));
+		return rows * LF_UIScreen.COMPACT_ROW_PITCH;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -299,7 +310,11 @@ class LF_VehicleLotSheet
 			return;
 		}
 
-		s_Screen.SetListHeight(LIST, LIST_HEIGHT);
+		int shownRows = Math.Min(nameKeys.Count(), prices.Count());
+		if (locksPrice > 0)
+			shownRows++;
+
+		s_Screen.SetListHeight(LIST, ListHeightFor(shownRows));
 		s_Screen.CloseOnDeath();
 		s_Screen.CloseWhenUncontrolled();
 		if (lot)

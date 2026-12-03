@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b02",
+      "kit": "montignac-hall",
       "score": 0.861,
       "why": [
         "type government (first choice)",
