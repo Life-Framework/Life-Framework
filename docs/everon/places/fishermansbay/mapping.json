@@ -21,7 +21,7 @@
     },
     "supply-drop": {
       "plot": "p2",
-      "kit": "lighthouse-drop",
+      "kit": "fishermansbay-supply-drop",
       "hostless": true,
       "why": [
         "#5720 (0.5.0 supply board, #5719): the fishing camp's supply drop, place id fishermansbay_supply-drop. Free plot p2 (88 x 20 m, ground 2.8 to 6.6 m) 17 m from the E-W road r02 and 51 m from the house b01: a truck pulls off the road onto the strip and a helicopter lands on the open grass; it is about 90 m east of the cove plot p7, so the cove kit's bench and lantern stay clear",

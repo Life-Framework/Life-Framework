@@ -39,8 +39,8 @@
    "x": 7468.6,
    "z": 4757.9,
    "doors": 7,
-   "purpose": "e",
-   "use": "house behind the town board and the taxi rank: Propriété privée",
+   "purpose": "c",
+   "use": "resident home (Mr. M. Faure), the house behind the town board and the taxi rank; locked to players, a brass name plate on the entrance wall",
    "status": "planned",
    "card": "LEU6",
    "issue": 6186
@@ -99,7 +99,7 @@
    "z": 4700.2,
    "doors": 10,
    "purpose": "c",
-   "use": "resident home (the house slot)",
+   "use": "resident home (Mr. R. Garnier, the house slot); locked to players, a brass name plate on the entrance wall",
    "status": "planned",
    "card": "LEU5H",
    "issue": 6184
