@@ -5,6 +5,9 @@
 // repo: a check is skipped only when its declared inputs are untouched since its last green run,
 // and every kind of change (edit, add, delete, rename, its own script, a baseline) re-runs it.
 //
+// red-proof: 2026-12-03 (prose inputs headers), with validate-no-conflict-markers ("every tracked file"), validate-terms ("(terms files)") and
+// validate-npc-lines-voiced ("the string tables") on their old headers the run printed three `FAIL validate-<name>.mjs: inputs header has a glob
+// with a space ...` lines (the first had let a stray diff3 marker reach main, since a glob that names no file never re-runs its check); fixed, it passes.
 // red-proof: 2026-11-18 (#3189, CI green set), with loadShared() ignoring the file's `tool` hash the run printed `FAIL a green set written by
 // another validate tool must run everything`, `FAIL a green set with no tool hash must run everything` and `FAIL a green set made by a different
 // validate tool ...`; with it keeping non-list entries plan() threw `TypeError: state.shared?.[s]?.includes is not a function`; restored, it passes.
@@ -20,7 +23,7 @@ import { execGit } from "../lib/git-retry.mjs";
 import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { baseChanges, ciGreenFile, globToRegExp, incrementalOff, loadState, parseInputs, plan, publishShared, saveState, sharedFile, snapshotFiles, toolHash, touches, ttlOf } from "../lib/validate-incremental.mjs";
+import { badInputGlobs, baseChanges, ciGreenFile, globToRegExp, incrementalOff, loadState, parseInputs, plan, publishShared, saveState, sharedFile, snapshotFiles, toolHash, touches, ttlOf } from "../lib/validate-incremental.mjs";
 import { scratchDir } from "../lib/scratch.mjs";
 import { useHermeticGit } from "../lib/selftest-git.mjs";
 
@@ -272,6 +275,19 @@ try {
   check(allRun().length === 0, "a green set made by a different validate tool must run everything (tool hash moved)");
 } finally {
   rmSync(root, { recursive: true, force: true });
+}
+
+// A header whose glob is prose never matches a file, so its check is skipped on every PR (2026-12-03).
+check(badInputGlobs(["every tracked file", ".gitattributes"]).length === 1, "a prose glob must be flagged");
+check(badInputGlobs(["a/**/*.conf (terms files)"]).length === 1, "a glob with a trailing note must be flagged");
+check(badInputGlobs(["a/**/*.c", "b.md", "imports", "ttl=300"]).length === 0, "real globs and tokens must pass");
+{
+  const vdir = join(dirname(fileURLToPath(import.meta.url)));
+  for (const f of readdirSync(vdir)) {
+    if (!/^validate-.*\.(mjs|ps1)$/.test(f)) continue;
+    const bad = badInputGlobs(parseInputs(readFileSync(join(vdir, f), "utf8")));
+    check(bad.length === 0, `${f}: inputs header has a glob with a space (prose never matches a file, so the check is skipped on every PR): ${bad.join(" | ")}; use a real glob, or "inputs: always"`);
+  }
 }
 
 if (failures.length) {
