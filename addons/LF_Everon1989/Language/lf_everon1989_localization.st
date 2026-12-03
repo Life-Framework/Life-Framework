@@ -3719,6 +3719,31 @@ StringTable {
      Target_en_us "If you need a bandage and I am not here, the general store keeps dressings by the counter."
      Comment "Pack patch of the role_medic dialogue's line where (voiced; tools/assets/dialogue/role_medic_everon). Changing it needs: tools\\cli asset dialogue role_medic_everon"
     }
+    CustomStringTableItem "{1F95B723F12B16DC}" {
+     Id "LF-Dialogue_RoleOfficeEveron_Bye"
+     Target_en_us "Good day to you."
+     Comment "Pack patch of the role_office dialogue's line bye (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
+    CustomStringTableItem "{244548C93380B4FB}" {
+     Id "LF-Dialogue_RoleOfficeEveron_Greet"
+     Target_en_us "Good day. The town hall is open. What do you need?"
+     Comment "Pack patch of the role_office dialogue's line greet (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
+    CustomStringTableItem "{A0B05A00097383E1}" {
+     Id "LF-Dialogue_RoleOfficeEveron_Rumour"
+     Target_en_us "More people arrive every week with no papers. The registry cannot keep up."
+     Comment "Pack patch of the role_office dialogue's line rumour (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
+    CustomStringTableItem "{2E7FB5ABC585967D}" {
+     Id "LF-Dialogue_RoleOfficeEveron_What"
+     Target_en_us "I handle the paperwork here. Forms, records, keys and permits. Everything has a stamp, and nothing is quick."
+     Comment "Pack patch of the role_office dialogue's line what (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
+    CustomStringTableItem "{0CF80C906537AA79}" {
+     Id "LF-Dialogue_RoleOfficeEveron_Where"
+     Target_en_us "The town board on the square in Saint-Philippe lists every office and who is hiring. The post office is next to the bank."
+     Comment "Pack patch of the role_office dialogue's line where (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
     CustomStringTableItem "{8F41F510FD79F3BE}" {
      Id "LF-Dialogue_RolePoliceEveron_Bye"
      Target_en_us "Stay out of trouble."
@@ -9093,6 +9118,21 @@ StringTable {
      Id "LF-Sign_MontignacPub_What"
      Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the road."
      Comment "What line of the Montignac pub sign (#6145)."
+    }
+    CustomStringTableItem "{A3D6F0B18E5C2947}" {
+     Id "LF-Sign_MontignacShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Montignac general store sign (#6146)."
+    }
+    CustomStringTableItem "{58E1B9C47A02D3F6}" {
+     Id "LF-Sign_MontignacShop_Title"
+     Target_en_us "Montignac General Store"
+     Comment "Title painted on the Montignac general store fascia on the street wall (#6146). Shown in the prompt as Read: Montignac General Store."
+    }
+    CustomStringTableItem "{B07C42E9D1A8F563}" {
+     Id "LF-Sign_MontignacShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Montignac general store sign (#6146)."
     }
     CustomStringTableItem "{2C369D85CBC200FE}" {
      Id "LF-Sign_Orchard_How"

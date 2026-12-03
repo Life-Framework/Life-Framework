@@ -17,6 +17,12 @@ class LF_ATMTerminal
 	//! A request with no reply after this long tells the player instead of hanging.
 	// lf-fixed: client wait for a server reply, a protocol mechanic, not a balance value
 	static const int REPLY_TIMEOUT_MS = 5000;
+	//! Multiplies every font size on the screen (1 is the kit's size).
+	// lf-fixed: UI type scale, a readability constant, not a balance value
+	static const float TYPE_SCALE = 1.2;
+	//! The screen's width in reference pixels (the kit's terminal is 640).
+	// lf-fixed: UI sheet width, a layout constant, not a balance value
+	static const float SHEET_WIDTH = 780;
 
 	static const string DEPOSIT = "DepositButton";
 	static const string WITHDRAW = "WithdrawButton";
@@ -105,6 +111,18 @@ class LF_ATMTerminal
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The phosphor tube's skin, shared with the transfer page: the terminal theme with the type at
+	//! TYPE_SCALE (at 1280x720 the kit's 10 px lines were hard to read at a glance, UI sweep 2026-12-03).
+	static LF_UISkin Skin()
+	{
+		LF_UISkin skin = LF_UISkin.Terminal();
+		skin.m_fTypeScale = TYPE_SCALE;
+		// A button label carries the kit's left inset: at TYPE_SCALE TRANSFER needs the wider sheet.
+		skin.m_fWidth = SHEET_WIDTH;
+		return skin;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The parts of the terminal, top to bottom.
 	static array<ref LF_UIPart> BuildParts()
 	{
@@ -146,7 +164,7 @@ class LF_ATMTerminal
 	//------------------------------------------------------------------------------------------------
 	protected bool Build(IEntity machine)
 	{
-		m_Screen = LF_UIScreen.Open(BuildParts(), LF_UISkin.Terminal());
+		m_Screen = LF_UIScreen.Open(BuildParts(), Skin());
 		if (!m_Screen)
 		{
 			LF_Debug.Error("ATM", "terminal failed to open");

@@ -141,6 +141,11 @@ class LF_DialogueScene
 		if (verb == "shown")
 			return "shown=" + s_sLastCaption;
 
+		// The text of the speaker, caption, reply rows and hint as the widgets hold them: the scene's widgets are
+		// not in `ui text`, so the UI sweep lints this (`kind:name=text` parts, like `ui text`).
+		if (verb == "rows")
+			return Text();
+
 		if (verb == "caption")
 			return "caption=" + LF_DialogueOverrides.Text(value) + " overrides=" + LF_DialogueOverrides.Count();
 
@@ -151,6 +156,36 @@ class LF_DialogueScene
 		}
 
 		return string.Format("%1 lines=%2 mouthframes=%3", Describe(), LF_DialogueVoice.PlayedCount(), LF_DialogueVoice.MouthFrames());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! What the scene's text widgets hold now, as `text:Name=value | text:Name=value` (visible ones only).
+	static string Text()
+	{
+		if (!s_wRoot)
+			return "closed";
+
+		array<string> names = {"Speaker", "Caption"};
+		for (int i = 0; i <= LF_DialogueFlow.MAX_OPTIONS; i++)
+			names.Insert("Option" + i);
+
+		names.Insert("Hint");
+		string result;
+		foreach (string name : names)
+		{
+			Widget w = s_wRoot.FindAnyWidget(name);
+			TextWidget text = TextWidget.Cast(w);
+			if (!text || !text.IsVisible())
+				continue;
+
+			string value = Display(text.GetText());
+			if (!result.IsEmpty())
+				result += " | ";
+
+			result += "text:" + name + "=" + value;
+		}
+
+		return result;
 	}
 
 	//------------------------------------------------------------------------------------------------

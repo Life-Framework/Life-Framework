@@ -6,10 +6,10 @@ fails on a tunable constant that is neither baselined nor marked fixed (#277).
 
 ## Counts
 
-- Config roots (a `.conf` file whose root class is script-defined): **170**
-- Config attributes (`[Attribute(` in the root's script file): **1994**
-- Numeric constants in `Feature/`: **2361**; tunable **1344**, fixed **318**, unclassified **699**
-- Tunables that are config defaults or marked `// lf-fixed:`: **1259**; baselined debt for #284: **85**
+- Config roots (a `.conf` file whose root class is script-defined): **171**
+- Config attributes (`[Attribute(` in the root's script file): **2019**
+- Numeric constants in `Feature/`: **2457**; tunable **1407**, fixed **322**, unclassified **728**
+- Tunables that are config defaults or marked `// lf-fixed:`: **1322**; baselined debt for #284: **85**
 
 A constant is **tunable** when its name holds a time, range, price, cap or rate word
 (`_MS`, `_RADIUS`, `_FINE`, `MAX_`, ...). It is **fixed** when it holds a structural word
@@ -44,6 +44,7 @@ A constant is **tunable** when its name holds a time, range, price, cap or rate 
 | `LF_DialogueConfig` | unrouted | core | 21 | `Configs/Dialogue/LF_Dialogue_RoleFence.conf` | `Scripts/Game/Feature/Dialogue/LF_DialogueConfig.c` |
 | `LF_DialogueConfig` | unrouted | core | 21 | `Configs/Dialogue/LF_Dialogue_RoleMechanic.conf` | `Scripts/Game/Feature/Dialogue/LF_DialogueConfig.c` |
 | `LF_DialogueConfig` | unrouted | core | 21 | `Configs/Dialogue/LF_Dialogue_RoleMedic.conf` | `Scripts/Game/Feature/Dialogue/LF_DialogueConfig.c` |
+| `LF_DialogueConfig` | unrouted | core | 21 | `Configs/Dialogue/LF_Dialogue_RoleOffice.conf` | `Scripts/Game/Feature/Dialogue/LF_DialogueConfig.c` |
 | `LF_DialogueConfig` | unrouted | core | 21 | `Configs/Dialogue/LF_Dialogue_RolePolice.conf` | `Scripts/Game/Feature/Dialogue/LF_DialogueConfig.c` |
 | `LF_DialogueConfig` | unrouted | core | 21 | `Configs/Dialogue/LF_Dialogue_RoleStoreClerk.conf` | `Scripts/Game/Feature/Dialogue/LF_DialogueConfig.c` |
 | `LF_DialogueConfig` | unrouted | core | 21 | `Configs/Dialogue/LF_Dialogue_RoleTeller.conf` | `Scripts/Game/Feature/Dialogue/LF_DialogueConfig.c` |
@@ -119,7 +120,7 @@ A constant is **tunable** when its name holds a time, range, price, cap or rate 
 | `LF_PrefabSlotsConfig` | unrouted | core | 4 | `Configs/Tests/LF_E2E_CashSlotSwap.conf` | `Scripts/Game/Core/Config/LF_PrefabSlots.c` |
 | `LF_PrefabSlotsConfig` | unrouted | core | 4 | `Configs/Tests/LF_Test_PrefabSlotsOverlay.conf` | `Scripts/Game/Core/Config/LF_PrefabSlots.c` |
 | `LF_PrefabSlotsConfig` | unrouted | core | 4 | `Configs/Tests/LF_Test_PrefabSlotsSwapOverlay.conf` | `Scripts/Game/Core/Config/LF_PrefabSlots.c` |
-| `LF_PrisonBreakConfig` | crime | core | 15 | `Configs/Police/LF_PrisonBreak.conf` | `Scripts/Game/Feature/Police/LF_PrisonBreakRules.c` |
+| `LF_PrisonBreakConfig` | crime | core | 17 | `Configs/Police/LF_PrisonBreak.conf` | `Scripts/Game/Feature/Police/LF_PrisonBreakRules.c` |
 | `LF_PropertyConfig` | unrouted | core | 20 | `Configs/Property/LF_Property.conf` | `Scripts/Game/Feature/Property/LF_PropertyConfig.c` |
 | `LF_PropertyConfig` | unrouted | core | 20 | `Configs/Tests/LF_Test_PropertyOverlay.conf` | `Scripts/Game/Feature/Property/LF_PropertyConfig.c` |
 | `LF_QualificationConfig` | unrouted | core | 7 | `Configs/Qualifications/LF_Qualifications.conf` | `Scripts/Game/Feature/Qualifications/LF_QualificationConfig.c` |
@@ -152,8 +153,8 @@ A constant is **tunable** when its name holds a time, range, price, cap or rate 
 | `LF_ShopPricesConfig` | shops | split | 11 | `Configs/Tests/LF_Test_ShopPricesOverlay.conf` | `Scripts/Game/Feature/Shop/LF_ShopPricesConfig.c` |
 | `LF_ShopPricesConfig` | shops | split | 11 | `Configs/Tests/LF_Test_ShopPricesOverlay2.conf` | `Scripts/Game/Feature/Shop/LF_ShopPricesConfig.c` |
 | `LF_ShopStockConfig` | shops | core | 11 | `Configs/Shop/LF_ShopStock.conf` | `Scripts/Game/Feature/Shop/LF_ShopStock.c` |
-| `LF_SignConfig` | zones | core | 14 | `Configs/Signs/LF_Signs.conf` | `Scripts/Game/Feature/Signs/LF_SignCatalog.c` |
-| `LF_SignConfig` | zones | core | 14 | `Configs/Tests/LF_Test_SignsOverlay.conf` | `Scripts/Game/Feature/Signs/LF_SignCatalog.c` |
+| `LF_SignConfig` | zones | core | 15 | `Configs/Signs/LF_Signs.conf` | `Scripts/Game/Feature/Signs/LF_SignCatalog.c` |
+| `LF_SignConfig` | zones | core | 15 | `Configs/Tests/LF_Test_SignsOverlay.conf` | `Scripts/Game/Feature/Signs/LF_SignCatalog.c` |
 | `LF_SignStyleConfig` | zones | core | 28 | `Configs/Signs/LF_SignStyles.conf` | `Scripts/Game/Feature/Signs/LF_SignStyle.c` |
 | `LF_SignStyleConfig` | zones | core | 28 | `Configs/Signs/LF_SignStyles_Livery.conf` | `Scripts/Game/Feature/Signs/LF_SignStyle.c` |
 | `LF_SignStyleConfig` | zones | core | 28 | `Configs/Signs/LF_SignStyles_Plate.conf` | `Scripts/Game/Feature/Signs/LF_SignStyle.c` |
@@ -195,23 +196,23 @@ A constant is **tunable** when its name holds a time, range, price, cap or rate 
 
 | Section | Tunable | Baselined debt |
 |---|---|---|
-| jobs | 228 | 19 |
+| jobs | 235 | 19 |
 | shops | 47 | 4 |
-| crime | 360 | 36 |
+| crime | 397 | 36 |
 | licences | 19 | 2 |
-| vehicles | 44 | 4 |
-| zones | 51 | 5 |
-| persistence | 42 | 0 |
-| unrouted | 553 | 15 |
+| vehicles | 45 | 4 |
+| zones | 55 | 5 |
+| persistence | 43 | 0 |
+| unrouted | 566 | 15 |
 
 ## Tunable constants by feature area
 
 | Area | Section | Tunable | Baselined debt |
 |---|---|---|---|
 | ATM | shops | 19 | 0 |
-| Account | persistence | 8 | 0 |
+| Account | persistence | 9 | 0 |
 | Activities | unrouted | 4 | 0 |
-| AgentHarness | unrouted | 82 | 0 |
+| AgentHarness | unrouted | 85 | 0 |
 | AssetAnim | unrouted | 1 | 0 |
 | Atmosphere | unrouted | 29 | 0 |
 | Carry | unrouted | 4 | 0 |
@@ -220,9 +221,9 @@ A constant is **tunable** when its name holds a time, range, price, cap or rate 
 | Character | persistence | 23 | 0 |
 | CharacterCreation | persistence | 11 | 0 |
 | Chess | unrouted | 6 | 0 |
-| Comms | unrouted | 19 | 5 |
+| Comms | unrouted | 21 | 5 |
 | Credits | unrouted | 1 | 0 |
-| Crime | crime | 82 | 26 |
+| Crime | crime | 99 | 26 |
 | Debug | unrouted | 5 | 1 |
 | Dialogue | unrouted | 19 | 0 |
 | Emote | unrouted | 3 | 0 |
@@ -238,7 +239,7 @@ A constant is **tunable** when its name holds a time, range, price, cap or rate 
 | Identity | unrouted | 8 | 0 |
 | Interaction | unrouted | 7 | 3 |
 | Investigation | crime | 28 | 1 |
-| Jobs | jobs | 89 | 2 |
+| Jobs | jobs | 91 | 2 |
 | Laundering | unrouted | 5 | 0 |
 | Law | unrouted | 7 | 0 |
 | Level | unrouted | 14 | 0 |
@@ -248,18 +249,18 @@ A constant is **tunable** when its name holds a time, range, price, cap or rate 
 | Loot | unrouted | 1 | 0 |
 | Lumber | unrouted | 21 | 0 |
 | Map | unrouted | 52 | 0 |
-| Market | unrouted | 14 | 0 |
+| Market | unrouted | 16 | 0 |
 | Medic | jobs | 31 | 4 |
 | Mining | jobs | 6 | 2 |
 | Moderation | zones | 25 | 1 |
 | Money | shops | 5 | 1 |
 | Npc | unrouted | 3 | 0 |
 | Ops | unrouted | 13 | 0 |
-| Organizations | jobs | 59 | 0 |
+| Organizations | jobs | 64 | 0 |
 | Outposts | unrouted | 8 | 0 |
 | Placement | unrouted | 14 | 0 |
 | PlayerMenu | unrouted | 4 | 0 |
-| Police | crime | 235 | 8 |
+| Police | crime | 255 | 8 |
 | Processing | jobs | 2 | 0 |
 | Property | unrouted | 8 | 0 |
 | Quantity | unrouted | 1 | 0 |
@@ -270,9 +271,9 @@ A constant is **tunable** when its name holds a time, range, price, cap or rate 
 | Residents | unrouted | 21 | 0 |
 | Rules | unrouted | 9 | 0 |
 | Shop | shops | 20 | 3 |
-| Signs | zones | 21 | 4 |
+| Signs | zones | 25 | 4 |
 | SirenLights | vehicles | 2 | 0 |
-| Sites | unrouted | 33 | 0 |
+| Sites | unrouted | 38 | 0 |
 | Survival | unrouted | 3 | 0 |
 | Systems | unrouted | 1 | 0 |
 | TownBoard | unrouted | 7 | 0 |
@@ -281,8 +282,8 @@ A constant is **tunable** when its name holds a time, range, price, cap or rate 
 | Travel | unrouted | 19 | 0 |
 | UIKit | unrouted | 5 | 1 |
 | VehicleLock | vehicles | 3 | 1 |
-| Vehicles | vehicles | 39 | 3 |
-| World | unrouted | 4 | 0 |
+| Vehicles | vehicles | 40 | 3 |
+| World | unrouted | 5 | 0 |
 
 ## Tunable constants
 
@@ -310,6 +311,7 @@ Owner is core for every row until the M3 move.
 | `ATM/LF_BankTransferConfig.c` | `DEFAULT_FEE` | `0` | shops | config default |
 | `ATM/LF_BankTransferConfig.c` | `DEFAULT_FEE_PERCENT` | `0` | shops | config default |
 | `Account/LF_AccountReplication.c` | `REFRESH_INTERVAL_MS` | `10000` | persistence | fixed (marked) |
+| `Account/LF_AccountReplication.c` | `REFRESH_SLICE_BUDGET_MS` | `2` | persistence | fixed (marked) |
 | `Account/LF_CharacterConfig.c` | `DEFAULT_MAX_AGE` | `80` | persistence | config default |
 | `Account/LF_CharacterConfig.c` | `DEFAULT_MAX_PER_ACCOUNT` | `1` | persistence | config default |
 | `Account/LF_CharacterConfig.c` | `DEFAULT_MIN_AGE` | `18` | persistence | config default |
@@ -340,7 +342,7 @@ Owner is core for every row until the M3 move.
 | `AgentHarness/LF_AgentHarness_Seen.c` | `MAX_ENTRIES` | `8` | unrouted | fixed (marked) |
 | `AgentHarness/LF_AgentHarness_Seen.c` | `MAX_RADIUS` | `60` | unrouted | fixed (marked) |
 | `AgentHarness/LF_AimHarness.c` | `PITCH_LIMIT_DEG` | `85` | unrouted | fixed (marked) |
-| `AgentHarness/LF_CheckpointVerb.c` | `MAX_HOUR` | `25` | unrouted | fixed (marked) |
+| `AgentHarness/LF_CheckpointVerb.c` | `MAX_HOUR` | `35` | unrouted | fixed (marked) |
 | `AgentHarness/LF_DriveHarness.c` | `APPROACH_REACH_M` | `320` | unrouted | fixed (marked) |
 | `AgentHarness/LF_DriveHarness.c` | `BACKUP_MAX_KMH` | `6` | unrouted | fixed (marked) |
 | `AgentHarness/LF_DriveHarness.c` | `CLEAR_REACH_M` | `200` | unrouted | fixed (marked) |
@@ -390,9 +392,12 @@ Owner is core for every row until the M3 move.
 | `AgentHarness/LF_ParkAtHarness.c` | `DEFAULT_BESIDE_METRES` | `4` | unrouted | fixed (marked) |
 | `AgentHarness/LF_ParkAtHarness.c` | `DEFAULT_METRES` | `8` | unrouted | fixed (marked) |
 | `AgentHarness/LF_ParkBrakeHarness.c` | `WAKE_MS` | `1000` | unrouted | fixed (marked) |
+| `AgentHarness/LF_ReachHarness.c` | `MAX_CONTEXTS` | `16` | unrouted | fixed (marked) |
+| `AgentHarness/LF_ReachHarness.c` | `MAX_REACH_M` | `2.6` | unrouted | fixed (marked) |
 | `AgentHarness/LF_RpcStringProbe.c` | `MAX_CHARS` | `262144` | unrouted | fixed (marked) |
 | `AgentHarness/LF_SpikeStripHarness.c` | `SPEED` | `14` | unrouted | fixed (marked) |
 | `AgentHarness/LF_SpikeStripHarness.c` | `WHERE_RADIUS` | `6` | unrouted | fixed (marked) |
+| `AgentHarness/LF_TipCarHarness.c` | `RADIUS` | `10` | unrouted | fixed (marked) |
 | `AgentHarness/LF_TownReachHarness.c` | `DEFAULT_RATIO` | `3` | unrouted | fixed (marked) |
 | `AgentHarness/LF_TownReachHarness.c` | `MAX_TICKS` | `24` | unrouted | fixed (marked) |
 | `AgentHarness/LF_TownReachHarness.c` | `MIN_WALK_M` | `3` | unrouted | fixed (marked) |
@@ -496,6 +501,8 @@ Owner is core for every row until the M3 move.
 | `Chess/LF_ChessTableComponent.c` | `RESULT_HOLD_MS` | `60000` | unrouted | fixed (marked) |
 | `Chess/LF_ChessTableComponent.c` | `SEAT_RANGE` | `4.0` | unrouted | fixed (marked) |
 | `Chess/LF_ChessTableComponent.c` | `TICK_MS` | `1000` | unrouted | fixed (marked) |
+| `Comms/LF_GangRadioTurf.c` | `LINE_SECONDS` | `6.0` | unrouted | fixed (marked) |
+| `Comms/LF_GangRadioTurf.c` | `POLL_MS` | `5000` | unrouted | fixed (marked) |
 | `Comms/LF_HandsetCall.c` | `DEFAULT_FEE` | `5` | unrouted | fixed (marked) |
 | `Comms/LF_PhoneCalls.c` | `TICK_MS` | `1000` | unrouted | fixed (marked) |
 | `Comms/LF_PhoneConfig.c` | `DEFAULT_CALL_BACK_OFFER_SECONDS` | `120` | unrouted | config default |
@@ -524,6 +531,8 @@ Owner is core for every row until the M3 move.
 | `Crime/LF_BreachTargetComponent.c` | `SWING_SECONDS` | `3.0` | crime | fixed (marked) |
 | `Crime/LF_BreachTargetComponent.c` | `SWING_SETTLE_MS` | `2000` | crime | fixed (marked) |
 | `Crime/LF_BreachTargetComponent.c` | `SWING_STEP_MS` | `16` | crime | fixed (marked) |
+| `Crime/LF_CashVanStallHarness.c` | `POST_MS` | `4000` | crime | fixed (marked) |
+| `Crime/LF_CashVanStallHarness.c` | `PRE_MS` | `1000` | crime | fixed (marked) |
 | `Crime/LF_ChopShop.c` | `FALLBACK_CAP` | `3000` | crime | to move (#284) |
 | `Crime/LF_ChopShop.c` | `FALLBACK_COOLDOWN` | `300` | crime | to move (#284) |
 | `Crime/LF_ClinicShortage.c` | `MAX_PRICE_PERCENT` | `300` | crime | fixed (marked) |
@@ -579,6 +588,21 @@ Owner is core for every row until the M3 move.
 | `Crime/LF_Lockpick.c` | `SNAP_PER_SKILL` | `0.025` | crime | to move (#284) |
 | `Crime/LF_Lockpick.c` | `SUCCESS_PER_SKILL` | `0.04` | crime | to move (#284) |
 | `Crime/LF_Lockpick.c` | `TICK_SECONDS` | `0.5` | crime | fixed (marked) |
+| `Crime/LF_ReserveCashBox.c` | `REACH_M` | `4` | crime | fixed (marked) |
+| `Crime/LF_ReserveCashBox.c` | `SAFE_DISTANCE_M` | `300` | crime | fixed (marked) |
+| `Crime/LF_ReserveCashBoxSlot.c` | `TICK_MS` | `60000` | crime | fixed (marked) |
+| `Crime/LF_ReserveGuards.c` | `TICK_SECONDS` | `2` | crime | fixed (marked) |
+| `Crime/LF_ReserveRota.c` | `DEFAULT_MIN_TIER` | `3` | crime | fixed (marked) |
+| `Crime/LF_ReserveRota.c` | `DEFAULT_PRICE` | `1500` | crime | fixed (marked) |
+| `Crime/LF_ReserveRota.c` | `DEFAULT_VALID_DAYS` | `7` | crime | fixed (marked) |
+| `Crime/LF_ReserveRota.c` | `OUTPOST_RANGE` | `80` | crime | fixed (marked) |
+| `Crime/LF_ReserveRota.c` | `SECONDS_PER_DAY` | `86400` | crime | fixed (marked) |
+| `Crime/LF_ReserveRotaSheet.c` | `CLOSE_DISTANCE` | `4.0` | crime | fixed (marked) |
+| `Crime/LF_ReserveRun.c` | `TICK_MS` | `2000` | crime | fixed (marked) |
+| `Crime/LF_ReserveSavePayload.c` | `ANNOUNCE_DELAY_S` | `90` | crime | fixed (marked) |
+| `Crime/LF_ReserveStandIns.c` | `MAX_PER_ASK` | `8` | crime | fixed (marked) |
+| `Crime/LF_ReserveSubstation.c` | `DELAY_SECONDS` | `60` | crime | fixed (marked) |
+| `Crime/LF_ReserveVault.c` | `DEFAULT_DOOR_FUSE` | `20` | crime | fixed (marked) |
 | `Crime/LF_RobHold.c` | `TICK_MS` | `250` | crime | fixed (marked) |
 | `Crime/LF_RobHold.c` | `TILL_REACH` | `8.0` | crime | fixed (marked) |
 | `Crime/LF_RobHoldHud.c` | `RESULT_SHOW_MS` | `5000` | crime | fixed (marked) |
@@ -833,6 +857,8 @@ Owner is core for every row until the M3 move.
 | `Jobs/LF_PostalRun.c` | `MIN_DISTANCE_LOW` | `50` | jobs | fixed (marked) |
 | `Jobs/LF_PostalRun.c` | `SPOT_MAX_STEP` | `0.6` | jobs | fixed (marked) |
 | `Jobs/LF_PostalRun.c` | `WATCH_MS` | `5000` | jobs | fixed (marked) |
+| `Jobs/LF_SupplyBoard.c` | `NUMBERS_PER_RUN` | `2` | jobs | fixed (marked) |
+| `Jobs/LF_SupplyBoard.c` | `RUNS_PER_DAY` | `3` | jobs | fixed (marked) |
 | `Jobs/LF_SupplyRun.c` | `DAY_SECONDS` | `86400` | jobs | fixed (marked) |
 | `Jobs/LF_SupplyRun.c` | `REACH_M` | `6.0` | jobs | fixed (marked) |
 | `Jobs/LF_SupplyRunConfig.c` | `DEFAULT_MIN_LEVEL` | `15` | jobs | fixed (marked) |
@@ -984,6 +1010,8 @@ Owner is core for every row until the M3 move.
 | `Market/LF_PriceCurve.c` | `MAX_BULK_UNITS` | `60000` | unrouted | fixed (marked) |
 | `Market/LF_PriceCurve.c` | `MAX_CASH` | `10000000` | unrouted | fixed (marked) |
 | `Market/LF_PriceCurve.c` | `SECONDS_PER_HOUR` | `3600` | unrouted | fixed (marked) |
+| `Market/LF_SellPartialAction.c` | `ASK_GAP_MS` | `1000` | unrouted | fixed (marked) |
+| `Market/LF_SellPartialAction.c` | `REFRESH_MS` | `8000` | unrouted | fixed (marked) |
 | `Market/LF_StallComponent.c` | `LAPSE_CHECK_MS` | `30000` | unrouted | fixed (marked) |
 | `Market/LF_StallComponent.c` | `MAX_NAME` | `32` | unrouted | fixed (marked) |
 | `Market/LF_StallComponent.c` | `REACH` | `5.0` | unrouted | fixed (marked) |
@@ -1101,6 +1129,11 @@ Owner is core for every row until the M3 move.
 | `Organizations/LF_OrgConfig.c` | `OFFER_MS_MIN` | `5000` | jobs | fixed (marked) |
 | `Organizations/LF_OrgFlagWall.c` | `REGISTRAR_REACH_M` | `25.0` | jobs | fixed (marked) |
 | `Organizations/LF_OrgFlagWall.c` | `SPAWN_DELAY_MS` | `500` | jobs | fixed (marked) |
+| `Organizations/LF_OrgInactivity.c` | `DAY_SECONDS` | `86400` | jobs | fixed (marked) |
+| `Organizations/LF_OrgInactivity.c` | `LAPSE_SECONDS` | `604800` | jobs | fixed (marked) |
+| `Organizations/LF_OrgInactivity.c` | `LOAD_GRACE_SECONDS` | `86400` | jobs | fixed (marked) |
+| `Organizations/LF_OrgInactivity.c` | `NOTICE_SECONDS` | `12.0` | jobs | fixed (marked) |
+| `Organizations/LF_OrgInactivity.c` | `SWEEP_MS` | `60000` | jobs | fixed (marked) |
 | `Organizations/LF_OrgLedger.c` | `CLOSE_RANGE` | `4.0` | jobs | fixed (marked) |
 | `Organizations/LF_OrgLiveMarks.c` | `INTERVAL_MS` | `5000` | jobs | fixed (marked) |
 | `Organizations/LF_OrgMapMarks.c` | `CAP` | `20` | jobs | fixed (marked) |
@@ -1170,6 +1203,11 @@ Owner is core for every row until the M3 move.
 | `Police/LF_Cuffing.c` | `MAX_SECONDS` | `8` | crime | fixed (marked) |
 | `Police/LF_Cuffing.c` | `PINNED_SECONDS` | `600` | crime | fixed (marked) |
 | `Police/LF_Cuffing.c` | `WATCH_MS` | `250` | crime | fixed (marked) |
+| `Police/LF_CustodyRules.c` | `CELL_FALLBACK_CAP_SECONDS` | `900` | crime | fixed (marked) |
+| `Police/LF_CustodyRules.c` | `CELL_MAX_SECONDS` | `600` | crime | fixed (marked) |
+| `Police/LF_CustodyRules.c` | `PRISON_CAP_SECONDS` | `1800` | crime | fixed (marked) |
+| `Police/LF_CustodyRules.c` | `TRANSFER_WAIT_SECONDS` | `300` | crime | fixed (marked) |
+| `Police/LF_CustodyRules.c` | `WORK_OFF_MAX_PERCENT` | `40` | crime | fixed (marked) |
 | `Police/LF_DebugJailMe.c` | `SENTENCE_SECONDS` | `60` | crime | to move (#284) |
 | `Police/LF_DisconnectRules.c` | `CONTACT_WINDOW_MAX` | `3600` | crime | fixed (marked) |
 | `Police/LF_DisconnectRules.c` | `FINE_MAX` | `10000000` | crime | fixed (marked) |
@@ -1181,9 +1219,12 @@ Owner is core for every row until the M3 move.
 | `Police/LF_DutyBonus.c` | `BOOKING_AMOUNT` | `10` | crime | fixed (marked) |
 | `Police/LF_DutyBonus.c` | `CALL_RESOLVED_AMOUNT` | `15` | crime | fixed (marked) |
 | `Police/LF_DutyBonus.c` | `PATIENT_DELIVERED_AMOUNT` | `15` | crime | fixed (marked) |
+| `Police/LF_DutyBonus.c` | `POLICE_TOW_AMOUNT` | `50` | crime | fixed (marked) |
 | `Police/LF_DutyBonus.c` | `PRISON_RECAPTURE_AMOUNT` | `50` | crime | fixed (marked) |
+| `Police/LF_DutyBonus.c` | `PRISON_TRANSFER_AMOUNT` | `25` | crime | fixed (marked) |
 | `Police/LF_DutyBonus.c` | `REVIVE_AMOUNT` | `10` | crime | fixed (marked) |
 | `Police/LF_DutyBonus.c` | `STOLEN_CAR_AMOUNT` | `20` | crime | fixed (marked) |
+| `Police/LF_DutyBonus.c` | `TURF_TAKEDOWN_AMOUNT` | `100` | crime | fixed (marked) |
 | `Police/LF_DutyBonus.c` | `WINDOW_SECONDS` | `3600` | crime | fixed (marked) |
 | `Police/LF_DutyIdle.c` | `SAMPLE_MS` | `30000` | crime | fixed (marked) |
 | `Police/LF_FineTicket.c` | `STAGE_WANTED` | `2` | crime | to move (#284) |
@@ -1312,11 +1353,14 @@ Owner is core for every row until the M3 move.
 | `Police/LF_PoliceConfig.c` | `TICKET_RATE_WINDOW_MIN` | `1` | crime | fixed (marked) |
 | `Police/LF_PoliceConfig.c` | `TRIAL_SWEEP_MAX` | `3600` | crime | fixed (marked) |
 | `Police/LF_PoliceConfig.c` | `TRIAL_SWEEP_MIN` | `10` | crime | fixed (marked) |
+| `Police/LF_PoliceHeli.c` | `REACH_METRES` | `5` | crime | fixed (marked) |
+| `Police/LF_PoliceHeli.c` | `RECALL_TICK_MS` | `5000` | crime | fixed (marked) |
 | `Police/LF_PoliceMenu.c` | `MAX_FINE` | `5000` | crime | to move (#284) |
 | `Police/LF_PoliceRanks.c` | `DUTY_SECONDS` | `3600` | crime | to move (#284) |
 | `Police/LF_PoliceRanks.c` | `PATROL_FINE_CAP` | `1000` | crime | to move (#284) |
 | `Police/LF_PoliceRanks.c` | `PROMOTE_RADIUS` | `5` | crime | to move (#284) |
 | `Police/LF_PoliceRosterNotice.c` | `MAX_SENT` | `64` | crime | fixed (marked) |
+| `Police/LF_PoliceTow.c` | `TICK_MS` | `2000` | crime | fixed (marked) |
 | `Police/LF_PrisonBreakContact.c` | `REACH` | `4.0` | crime | fixed (marked) |
 | `Police/LF_PrisonBreakEvent.c` | `STALE_GRACE_SECONDS` | `60` | crime | fixed (marked) |
 | `Police/LF_PrisonBreakExtract.c` | `DRIVER_DELAY_SECONDS` | `300` | crime | fixed (marked) |
@@ -1354,6 +1398,12 @@ Owner is core for every row until the M3 move.
 | `Police/LF_PrisonBreakTrack.c` | `REACH_METRES` | `4` | crime | fixed (marked) |
 | `Police/LF_PrisonBreakTrack.c` | `SAMPLE_SECONDS` | `30` | crime | fixed (marked) |
 | `Police/LF_PrisonBreakTrack.c` | `TICK_MS` | `5000` | crime | fixed (marked) |
+| `Police/LF_PrisonNumber.c` | `MIN_NUMBER` | `1000` | crime | fixed (marked) |
+| `Police/LF_PrisonPhone.c` | `MAX_SLOTS` | `8` | crime | fixed (marked) |
+| `Police/LF_PrisonTransfer.c` | `AWAY_LIMIT_SECONDS` | `15` | crime | fixed (marked) |
+| `Police/LF_PrisonTransfer.c` | `OFFICER_RANGE_METRES` | `30` | crime | fixed (marked) |
+| `Police/LF_PrisonTransfer.c` | `RUN_LIMIT_SECONDS` | `1200` | crime | fixed (marked) |
+| `Police/LF_PrisonTransfer.c` | `UNSEATED_LIMIT_SECONDS` | `300` | crime | fixed (marked) |
 | `Police/LF_RadarGun.c` | `DEFAULT_LIMIT_KMH` | `50` | crime | fixed (marked) |
 | `Police/LF_RadarGun.c` | `MINOR_MAX` | `15` | crime | fixed (marked) |
 | `Police/LF_RadarGun.c` | `RANGE` | `150` | crime | fixed (marked) |
@@ -1374,6 +1424,9 @@ Owner is core for every row until the M3 move.
 | `Police/LF_SpikeStripActions.c` | `PROPOSAL_MS` | `3000` | crime | fixed (marked) |
 | `Police/LF_SpikeStripPreview.c` | `TICK_MS` | `50` | crime | fixed (marked) |
 | `Police/LF_StunBuzz.c` | `MAX_MS` | `30000` | crime | fixed (marked) |
+| `Police/LF_TowCalls.c` | `MIN_WAIT_SECONDS` | `60` | crime | fixed (marked) |
+| `Police/LF_TowCalls.c` | `ROAD_WAIT_SECONDS` | `300` | crime | fixed (marked) |
+| `Police/LF_TowCalls.c` | `SCAN_MS` | `30000` | crime | fixed (marked) |
 | `Police/LF_UnitStatusAction.c` | `REACH` | `6.0` | crime | fixed (marked) |
 | `Police/LF_VehicleSearchGoods.c` | `PENDING_MS` | `300000` | crime | fixed (marked) |
 | `Police/LF_WantedPosterBoard.c` | `DUMMY_RELEASE_MS` | `33000` | crime | fixed (marked) |
@@ -1500,7 +1553,11 @@ Owner is core for every row until the M3 move.
 | `Signs/LF_NewspaperEdition.c` | `PUBLISH_DELAY_MS` | `30000` | zones | fixed (marked) |
 | `Signs/LF_NewspaperEdition.c` | `SEED_MAX_LINES` | `4` | zones | fixed (marked) |
 | `Signs/LF_NewspaperEdition.c` | `WEEK_SECONDS` | `604800` | zones | fixed (marked) |
+| `Signs/LF_NewspaperEditionPrison.c` | `MAX_FACTS` | `200` | zones | fixed (marked) |
+| `Signs/LF_NewspaperEditionReserve.c` | `MAX_FACTS` | `8` | zones | fixed (marked) |
 | `Signs/LF_NewspaperEditionShops.c` | `MAX_LINES` | `5` | zones | fixed (marked) |
+| `Signs/LF_NewspaperEditionTurf.c` | `MAX_FACTS` | `48` | zones | fixed (marked) |
+| `Signs/LF_NewspaperEditionTurf.c` | `MAX_LINES` | `4` | zones | fixed (marked) |
 | `Signs/LF_NewspaperSavePayload.c` | `MAX_ISSUES` | `8` | zones | fixed (marked) |
 | `Signs/LF_ShortageNotice.c` | `POLL_MS` | `2000` | zones | fixed (marked) |
 | `Signs/LF_SignCard.c` | `CLOSE_DISTANCE` | `4` | zones | fixed (marked) |
@@ -1549,6 +1606,11 @@ Owner is core for every row until the M3 move.
 | `Sites/LF_SitesConfig.c` | `RENT_MIN` | `0` | unrouted | fixed (marked) |
 | `Sites/LF_SitesConfig.c` | `WINDOW_MAX` | `86400` | unrouted | fixed (marked) |
 | `Sites/LF_SitesConfig.c` | `WINDOW_MIN` | `1` | unrouted | fixed (marked) |
+| `Sites/LF_StreetTax.c` | `DAILY_CAP` | `1500` | unrouted | fixed (marked) |
+| `Sites/LF_StreetTax.c` | `SECONDS_PER_DAY` | `86400` | unrouted | fixed (marked) |
+| `Sites/LF_TurfPoles.c` | `RAISE_SECONDS` | `1800` | unrouted | fixed (marked) |
+| `Sites/LF_TurfPoles.c` | `SWEEP_MS` | `5000` | unrouted | fixed (marked) |
+| `Sites/LF_TurfPoles.c` | `SWEEP_SECONDS` | `5` | unrouted | fixed (marked) |
 | `Survival/LF_FoodThrow.c` | `COOLDOWN_MS` | `600` | unrouted | fixed (marked) |
 | `Survival/LF_FoodThrow.c` | `LAUNCH_DELAY_MS` | `250` | unrouted | fixed (marked) |
 | `Survival/LF_FoodThrow.c` | `SPEED` | `7.5` | unrouted | fixed (marked) |
@@ -1617,6 +1679,7 @@ Owner is core for every row until the M3 move.
 | `Vehicles/LF_ParkedCarMarker.c` | `SWEEP_MS` | `30000` | vehicles | fixed (marked) |
 | `Vehicles/LF_RepairKit.c` | `REACH_METRES` | `5.0` | vehicles | fixed (marked) |
 | `Vehicles/LF_RepairKit.c` | `TICK_SECONDS` | `0.5` | vehicles | fixed (marked) |
+| `Vehicles/LF_TrunkGiveHarness.c` | `MAX_COUNT` | `400` | vehicles | fixed (marked) |
 | `Vehicles/LF_VehicleHandover.c` | `HAZARD_MS` | `8000` | vehicles | fixed (marked) |
 | `Vehicles/LF_VehicleHandover.c` | `MARK_MS` | `30000` | vehicles | fixed (marked) |
 | `Vehicles/LF_VehicleLotHarness.c` | `MAX_TICKS` | `25` | vehicles | fixed (marked) |
@@ -1634,3 +1697,4 @@ Owner is core for every row until the M3 move.
 | `World/LF_Cleanup.c` | `DISTANCE_MAX` | `100000` | unrouted | fixed (marked) |
 | `World/LF_Cleanup.c` | `INTERVAL_MAX` | `86400` | unrouted | fixed (marked) |
 | `World/LF_Cleanup.c` | `PERCENT_MAX` | `100` | unrouted | fixed (marked) |
+| `World/LF_Cleanup.c` | `SLICE_BUDGET_MS` | `2` | unrouted | fixed (marked) |

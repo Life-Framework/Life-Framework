@@ -272,13 +272,29 @@
       "floor": "f1"
     },
     {
+      "id": "bank-teller-cage",
+      "name": "Bank_Teller_Cage",
+      "prefab": "{6BB3E5BFA7379ED5}Prefabs/Props/Commercial/LF_TellerCage.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.325,
+        2.055,
+        4.45
+      ],
+      "yaw": 180,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
       "id": "bank-teller",
       "name": "Bank_Teller",
       "prefab": "{5B2A1E072C8DD6B7}Prefabs/Characters/Npcs/Outfits/LF_Npc_Teller_2.et",
       "role": "npc",
       "verb": "on floor",
       "offset": [
-        1.7,
+        -1.325,
         1.053,
         5
       ],

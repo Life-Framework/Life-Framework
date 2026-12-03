@@ -108,7 +108,7 @@ export function loadPlace(root, place) {
       if (p.kind === "street-lamp") lamps.push(p);
     }
   }
-  return { purpose, buildings, roads, allRoads, lamps, props };
+  return { place, purpose, buildings, roads, allRoads, lamps, props };
 }
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -248,7 +248,7 @@ const grow = (corners, c, m) =>
     return [q[0] + ((q[0] - c[0]) / d) * m, q[1] + ((q[1] - c[1]) / d) * m];
   });
 
-export function buildLamps({ buildings, roads, allRoads = roads, lamps, props }, rejected = []) {
+export function buildLamps({ place = "saint-philippe", buildings, roads, allRoads = roads, lamps, props }, rejected = []) {
   const errors = [];
   const out = [];
   // Existing lights a new post must keep away from.
@@ -295,7 +295,8 @@ export function buildLamps({ buildings, roads, allRoads = roads, lamps, props },
   }
   // The dark fronts, after the gap lamps so those keep their places.
   const fpolys = [...buildings.values()].filter((b) => b.footprint?.corners?.length === 4).map((b) => grow(b.footprint.corners, [b.footprint.cx, b.footprint.cz], FRONT_GROW));
-  for (const f of FRONTS) {
+  // A front belongs to one place (`place`, default the Saint-Philippe the sweep covered): another town's layer never gets its lamps.
+  for (const f of FRONTS.filter((q) => (q.place ?? "saint-philippe") === place)) {
     const d = dist(f.from, f.sign) || 1;
     const u = [(f.from[0] - f.sign[0]) / d, (f.from[1] - f.sign[1]) / d];
     let best = null;
