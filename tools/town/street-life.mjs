@@ -73,6 +73,15 @@ export const PLANS = {
     b23: ["bench", "bin", "lamp"],
     b29: ["bench", "bin", "lamp"],
   },
+  // Levie (#6188): the default plan minus what the strict island audit refused on the real ground: the b24 flower box stood through
+  // the wooden wall beside the house, its bin floated 0.48 m over the slope, and the b25 yard lamp stood 0.35 m in a fence gate's swing.
+  levie: {
+    b25: ["bench", "bin", "flowers"],
+    b24: ["bench", "lamp"],
+    b32: ["bench", "bin", "flowers", "lamp"],
+    b34: ["bench", "bin", "flowers", "lamp"],
+    b51: ["bench", "bin", "flowers", "lamp"],
+  },
   // The default plan minus the b19 bench and flower box, which the island audit found standing through the house wall and the
   // brick fence beside it (#6205): b19 keeps its bin and yard lamp.
   chotain: {

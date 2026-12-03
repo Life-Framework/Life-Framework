@@ -29,8 +29,10 @@ A layer entity in `addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_
    instead (`aim none` or another entity's row), or why `reach` found no spot (`no_spot ... clear= sight=`).
    **SKIP** for a row offered only in a state (a cuffed suspect, a job, a sentence, a running event): `aim none` there
    means "no state", not a hidden row. The skip patterns are `STATE` in `agent-box/proofs/island-actions.mjs`.
-   `--as prisoner|inmate|police` (#6286 follow-up) puts the proof character in that state and aims at the rows it gates, each
+   `--as prisoner|inmate|police|medic` (#6286 follow-up, #6287) puts the proof character in that state and aims at the rows it gates, each
    required to offer its own action (`MUST_OFFER`); `inmate` and the prison visit phone use client 2 (`up --clients 2`). Results: `police.md`.
+   `--area npcs` (#6289) is the people: each runs the four-sides talk check, `stand` 1 m east, west, north and south then `aim`, and
+   passes on a selected Talk, Quest, Trade or Check row, never on Witness or a limb. Results: `npcs.md`.
 
 It builds on `interaction-points-proof` (the look-down at desks), `prop-reach-proof` (the pitch scan) and
 `npc-talk-reach-proof` (residents); a prop those cover gets the same answer here.
@@ -57,6 +59,11 @@ The table is `AREAS` in the proof.
 | `processing` | not an area: a selection (`PROCESSING_PLACES`, `PROCESSING_ENTITY`) of every processor and chain station (juicer, smelter, still barn, smokehouse, saws, racks, recycler); results in `processing.md` |
 | `civic` | not an area: a place filter (`CIVIC_PLACES`, minus lamps, glows, fills, benches, chairs) for the Saint-Philippe town hall, the five village halls, the bank and its ATMs and the airfield flight desk; results in `civic.md` |
 | `police` | not an area: a place filter (`POLICE_PLACES`) for the station, motor pool, town jail and the Correctional Center gate, cells, visit, work and bay; results in `police.md` |
+| `boards` | not an area: a selection (`BOARDS_PLACES`, `BOARDS_ENTITY`) of the eight town map boards, job, price, depot and supply boards, every payphone and the labour counter; results in `boards.md` (#6288) |
+| `medic` | not an area: a place filter (`MEDIC_PLACES`, the clinic) plus the duty desk (`CHILD_CONTEXT`); `--as medic` clocks in for the beds and the fleet board; results in `medic.md` |
+| `outlaw` | not an area: a place filter (`OUTLAW_PLACES`, `OUTLAW_ENTITY`, minus lamps and benches) for the fence yard and chop shop, both outposts, the hideouts, the six turf poles, the reserve depot, the organisation registry and every robbery row; results in `outlaw.md` |
+| `npcs` | not an area: every placed person except the clothing mannequins (`r.person`), across all areas; results in `npcs.md` |
+| `deliveries` | not an area: a place filter (`DELIVERY_PLACES`) for the market square, the courier depot and drops, the postal points and the five taxi ranks; results with `--area transport` in `transport.md` |
 | `outlying` | everything else (mines, outposts, supply drops, turf, depots, lighthouse, ...) |
 
 ## Proof of the proof (2026-12-02, island session, lowspec)
