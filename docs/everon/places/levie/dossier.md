@@ -9,7 +9,7 @@ Generated 2026-11-23 by `tools\cli scout`. Do not edit by hand; run `tools\cli s
 
 ## At a glance
 
-56 buildings (10 homes, 0 civic, 11 ruins), 25 enterable (a door entity below them), 51 entrances from outside among 126 door entities; 11 road(s), 6 junction(s); 39 notable props; 1582 trees, bushes and other generated vegetation; 8 free plot(s).
+56 buildings (10 homes, 0 civic, 11 ruins), 25 enterable (a door entity below them), 52 entrances from outside among 126 door entities; 11 road(s), 6 junction(s); 39 notable props; 1582 trees, bushes and other generated vegetation; 8 free plot(s).
 
 | Type | Count |
 | --- | --- |
@@ -125,7 +125,7 @@ _none_
 | b42 | farm | Barn_E_01 | 7488 | 4653.7 | 34 | NE | 15.1 x 10.8 (163.1 m2) | 0 | unknown | 4 | - |
 | b43 | shed | Shed_02_square | 7470 | 4828.1 | -178 | S | 4.4 x 3.7 (16.3 m2) | 2 | yes | 1 | - |
 | b44 | farm-small | Henhouse_01 | 7548.1 | 4707.2 | -179 | S | 3.3 x 1.2 (4 m2) | - | no | - | - |
-| b45 | house | House_Village_E_1L03t | 7374.7 | 4732.7 | -180 | S | 25.9 x 25.6 (663 m2) | 2 | yes | - | - |
+| b45 | house | House_Village_E_1L03t | 7374.7 | 4732.7 | -180 | S | 25.9 x 25.6 (663 m2) | 2 | yes | 1 | - |
 | b46 | ruin | HouseRuin_01_BrickPile_Big | 7382.6 | 4695.1 | -76 | W | 4.9 x 4.6 (22.6 m2) | 0 | no | - | - |
 | b47 | ruin | HouseRuin_01_BrickPile_Big | 7381.1 | 4696.6 | 120 | SE | 4.9 x 4.6 (22.1 m2) | 0 | no | - | - |
 | b48 | ruin | HouseRuin_01_BrickPile_Big | 7381.1 | 4692.7 | -179 | S | 5 x 4.7 (23.5 m2) | 0 | no | - | - |

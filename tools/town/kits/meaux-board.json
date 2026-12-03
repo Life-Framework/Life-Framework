@@ -21,16 +21,16 @@
       "source": "rows",
       "min": [
         9.6,
-        0.8
+        -1.6
       ],
       "max": [
         9.6,
-        0.8
+        -1.6
       ]
     },
     "front": null,
     "counters": [],
-    "adapt": "Street kit cut for b01 of Meaux (the newspaper kiosk on the grass island in the middle of the square). Offsets are building-local, +z is the kiosk's door side (north). The board stands on the grass 9.6 m east of the kiosk, past the conifer where the whole square can read it, facing the square, with a green bench beside it and a night light above it. Rows are rigid: shift, never stretch."
+    "adapt": "Street kit cut for b01 of Meaux (the newspaper kiosk on the grass island in the middle of the square). Offsets are building-local, +z is the kiosk's door side (north). The board stands on the grass 9.6 m east of the kiosk and 1.6 m south of its centre line, past the conifer where the whole square can read it, facing the square, with a green bench beside it and a night light above it. It stays off the line a walker takes from the kiosk door (north side, z +2.6) to the east of the square: at z +0.8 the sign stood on that line and a townreach walker pressed against it (#6020). Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -42,7 +42,7 @@
       "offset": [
         9.6,
         -0.4,
-        0.8
+        -1.6
       ],
       "yaw": 0,
       "config": [
@@ -66,7 +66,7 @@
       "offset": [
         11.4,
         0.28,
-        1.2
+        -1.2
       ],
       "yaw": 0,
       "wall": "free",
@@ -81,7 +81,7 @@
       "offset": [
         8,
         1.9,
-        0.2
+        -2.2
       ],
       "yaw": 0,
       "class": "GenericEntity",

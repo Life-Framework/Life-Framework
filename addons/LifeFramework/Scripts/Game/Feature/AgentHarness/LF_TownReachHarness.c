@@ -292,10 +292,14 @@ class LF_TownReachHarness
 		if (run.m_iTicks % 6 == 0)
 		{
 			float toTarget = -1;
+			vector at = vector.Zero;
 			if (person)
-				toTarget = vector.DistanceXZ(person.GetOrigin(), run.m_vTo);
+			{
+				at = person.GetOrigin();
+				toTarget = vector.DistanceXZ(at, run.m_vTo);
+			}
 
-			LF_Debug.Info(FEATURE, string.Format("townreach tick %1: agent %2 (%3 pts), group %4 (%5 pts), walker %6 m from the target", run.m_iTicks, agent != null, agentPoints, groupLength, groupPoints, toTarget));
+			LF_Debug.Info(FEATURE, string.Format("townreach tick %1: agent %2 (%3 pts), group %4 (%5 pts), walker %6 m from the target, at %7", run.m_iTicks, agent != null, agentPoints, groupLength, groupPoints, toTarget, at));
 		}
 
 		if (agentLength >= 0)
