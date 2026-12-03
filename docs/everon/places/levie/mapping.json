@@ -113,6 +113,7 @@
     },
     "depot": {
       "building": "b42",
+      "kit": "levie-depot",
       "score": 0.67,
       "why": [
         "type farm",
