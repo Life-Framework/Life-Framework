@@ -11,7 +11,7 @@ import { arrive, clientBox, sessionDir } from "../session.mjs";
 const ACTION = "LF_ShiftBoardReadAction";
 const SITES = {
   mine: { board: "Fit_coalmans_brow_mine_mine_board", job: "MINER", trade: "Mining", xp: 1500 },
-  sawmill: { board: "Mapper_everon_sawmill_yard_M1", job: "LUMBERJACK", trade: "Lumber", xp: 900 },
+  sawmill: { board: "Fit_everon_sawmill_yard_shift_board_m1", job: "LUMBERJACK", trade: "Lumber", xp: 900 },
 };
 
 async function runShiftBoardProof(args) {

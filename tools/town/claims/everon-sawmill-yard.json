@@ -8,11 +8,11 @@
   "kinds": [
     "Workplace"
   ],
-  "rows": 17,
+  "rows": 26,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_everon_sawmill_yard_Place"
   },
-  "date": "2026-11-19"
+  "date": "2026-12-03"
 }
