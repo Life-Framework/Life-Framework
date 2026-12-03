@@ -1,0 +1,19 @@
+{
+  "slug": "evidence-statement",
+  "about": "The witness statement evidence piece (Investigation/LF_EvidenceStatement.et): a carbon-copy statement form, three sheets (white original, canary and pink copies, each ledge stepped 3 mm back) folded once into a flat packet, its printed front reading WITNESS STATEMENT with name, date, case number and signature lines. It replaces the vanilla floor-litter document it borrowed. US English, no brand, no place name. Built by build.py in headless Blender (kitlib) with procedural textures; own work, no credit needed. No vanilla or CC0 carbon-copy form exists (the vanilla folded map is a printed map). Meshy is reserved for fish and masks.",
+  "asset_dir": "Assets/Items/Roleplay/EvidenceStatement",
+  "prefab_dir": "Prefabs/Investigation",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, y up, lying flat on the ground: the packet is 21.6 cm wide (x) and 9.3 cm deep (z), 7 mm thick. The spine (the fold) is on the -z side, the stepped copy ledges on the +z side. The origin sits at the middle of the packet on the ground.",
+    "half_width": 0.108,
+    "half_depth": 0.0465,
+    "layer": 0.0022,
+    "top_layer": 0.0026,
+    "step": 0.003
+  },
+  "texture_px": {"form": [512, 256]},
+  "colliders": {
+    "EvidenceStatement": {"layerPreset": "ItemFireView", "gamemat": "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"}
+  }
+}
