@@ -128,6 +128,14 @@ GenericEntity Fit_ne_compound_truckyard_sign_gate : "{B7B489CA36A0E9F8}Prefabs/P
  coords 5024.116 28.072 10848.3
  angleY -90
 }
+GenericEntity Fit_ne_compound_truckyard_hut_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5084.593 0 10842.378
+ angleY -5
+}
+GenericEntity Fit_ne_compound_truckyard_examiner_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5077.515 0 10842.964
+ angleY -5
+}
 LF_NpcBaseEntity Fit_ne_compound_truckyard_examiner : "{194B8115D8E97886}Prefabs/Characters/Npcs/Outfits/LF_Npc_TruckExaminer_1.et" {
  coords 5075.997 27.383 10840
  angleY -95

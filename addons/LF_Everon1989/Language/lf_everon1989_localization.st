@@ -7739,6 +7739,21 @@ StringTable {
      Target_en_us "The cafe on the square: bottled drinks and a bite to eat at the counter."
      Comment "What line of the square cafe sign (night re-check 2026-11-25)."
     }
+     CustomStringTableItem "{20237D9A34A3E51A}" {
+     Id "LF-Sign_ChotainGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Chotain garage sign (#6201)."
+    }
+    CustomStringTableItem "{3658116C387EFCA8}" {
+     Id "LF-Sign_ChotainGarage_Title"
+     Target_en_us "Chotain Garage"
+     Comment "Title painted on the Chotain garage fascia on the front wall (#6201). Shown in the prompt as Read: Chotain Garage."
+    }
+    CustomStringTableItem "{B7926A967D138845}" {
+     Id "LF-Sign_ChotainGarage_What"
+     Target_en_us "The village lock-up garage: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Chotain garage sign (#6201)."
+    }
     CustomStringTableItem "{6D9328D1565FFCD0}" {
      Id "LF-Sign_ChotainHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
@@ -8103,6 +8118,31 @@ StringTable {
      Id "LF-Sign_DockChandler_What"
      Target_en_us "Rods, bait tins, rope and nets for the quay. The chandler sells to anyone with a few dollars."
      Comment "Sign card for the harbor chandler fascia, What section."
+    }
+    CustomStringTableItem "{4B7E19C2D3A85F06}" {
+     Id "LF-Sign_DockLockers_How"
+     Target_en_us "Use the *Rent a locker* action on the steel bank beside the door. If your rent lapses, your things wait in the lost-and-found box until you pay to take them back."
+     Comment "Sign card for the Saint-Philippe harbour lockers fascia, How section. Capitalized phrases are the action names the player sees."
+    }
+    CustomStringTableItem "{C8265D0E91B74A3F}" {
+     Id "LF-Sign_DockLockers_Needs"
+     Target_en_us "$100 a week, paid ahead"
+     Comment "Sign card for the Saint-Philippe harbour lockers fascia, Needs section; keep in step with rentPrice in LF_Lockers.conf."
+    }
+    CustomStringTableItem "{19F3A7B5E60C4D82}" {
+     Id "LF-Sign_DockLockers_Next"
+     Target_en_us "Keep your gear dry here, then walk down the quay to fish."
+     Comment "Sign card for the Saint-Philippe harbour lockers fascia, Next section."
+    }
+    CustomStringTableItem "{E50D8C3174AB2F96}" {
+     Id "LF-Sign_DockLockers_Title"
+     Target_en_us "Harbor Lockers"
+     Comment "Title of the painted fascia over the locker bank on the Saint-Philippe quay (Everon 1989 pack, #6112). Printed on the sign and shown in the prompt as Read: Harbor Lockers."
+    }
+    CustomStringTableItem "{7A92F0D4B8C13E65}" {
+     Id "LF-Sign_DockLockers_What"
+     Target_en_us "A bank of steel lockers where dockhands and fishers keep their gear."
+     Comment "Sign card for the Saint-Philippe harbour lockers fascia, What section."
     }
     CustomStringTableItem "{8A3D51F7C20E64B9}" {
      Id "LF-Sign_EastRiseSeam_How"
@@ -11704,5 +11744,5 @@ StringTable {
      Target_en_us "Alpha: progress can be wiped, with 24 hours' notice on Discord"
      Comment "Join notice toast at a player's first spawn of the session (#1448); the joinNotice.key of the flagship."
     }
- }
+}
 }

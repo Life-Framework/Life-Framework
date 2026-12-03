@@ -1129,6 +1129,8 @@ class LF_PlacementAudit
 		s_aDoorIds = {};
 		array<EntityID> doneRoots = {};
 		BaseWorld world = GetGame().GetWorld();
+		// The sphere sits on the ground: a circle at y 0 reached no door of a town 215 m up (Entre-Deux, #6217).
+		center[1] = world.GetSurfaceY(center[0], center[2]);
 		world.QueryEntitiesBySphere(center, radius, CollectDoor, null, EQueryEntitiesFlags.ALL);
 		foreach (EntityID id : s_aDoorIds)
 		{

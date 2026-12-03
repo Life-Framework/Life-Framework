@@ -1,0 +1,49 @@
+GenericEntity Fit_chotain_house_Place {
+ components {
+  LF_PlaceComponent "{E761AC87348DE125}" {
+   m_sKind "House"
+   m_sId "chotain.house"
+  }
+  LF_FittedBuildingComponent "{72590CC927FBA4E8}" {
+  }
+ }
+ coords 7078.5 117 5975.2
+}
+GenericEntity Fit_chotain_house_bench_1 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7081.644 116.802 5981.643
+ angleY 49
+}
+GenericEntity Fit_chotain_house_bench_2 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7083.219 116.783 5979.832
+ angleY 49
+}
+GenericEntity Fit_chotain_house_anchor_door {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 7086.007 117 5976.624
+ angleY 49
+}
+GenericEntity Fit_chotain_house_anchor_bench {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 7082.733 117 5981
+ angleY 49
+}
+GenericEntity Fit_chotain_house_porch_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 7084.068 116.788 5977.788
+ angleY 69
+}
+GameEntity Fit_chotain_house_porch_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 7084.068 117.241 5977.788
+ angleY 49
+}
+GenericEntity Fit_chotain_house_porch_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7084.068 117.55 5977.788
+ angleY 49
+}
