@@ -44,6 +44,36 @@ GenericEntity Fit_leaf_clearing_2_plot_leaf_drying_rack : "{58C1E9A07D3B4F26}Pre
  coords 6534.8 79.066 4992.2
  angleY 90
 }
+GameEntity Fit_leaf_clearing_2_plot_leaf_barrel_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 6545.2 78.595 4986.6
+}
+GenericEntity Fit_leaf_clearing_2_plot_leaf_barrel_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6545.2 78.875 4986.6
+}
+GenericEntity Fit_leaf_clearing_2_plot_leaf_wheelbarrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords 6540 78.538 4992.6
+ angleY 35
+}
+GenericEntity Fit_leaf_clearing_2_plot_leaf_rack_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 6536.6 78.942 4993.6
+ angleY -160
+}
+GameEntity Fit_leaf_clearing_2_plot_leaf_rack_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 6536.6 79.447 4993.6
+}
+GenericEntity Fit_leaf_clearing_2_plot_leaf_rack_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6536.6 79.727 4993.6
+}
+GenericEntity Fit_leaf_clearing_2_plot_leaf_watch_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 6531.4 79.833 5001.1
+ angleY -60
+}
+GameEntity Fit_leaf_clearing_2_plot_leaf_watch_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 6531.4 80.338 5001.1
+}
+GenericEntity Fit_leaf_clearing_2_plot_leaf_watch_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6531.4 80.618 5001.1
+}
 LF_NpcBaseEntity Fit_leaf_clearing_2_plot_leaf_watcher_farmer : "{3C91D5E0B47A8F26}Prefabs/Characters/Residents/LF_Watcher_Farmer.et" {
  coords 6530 80.031 5003
  angleY 90
