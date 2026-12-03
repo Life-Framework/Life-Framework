@@ -37,6 +37,11 @@
       "line": "what",
       "options": [
         {
+          "text": "browse",
+          "condition": "OpenShop",
+          "action": "OpenShop"
+        },
+        {
           "text": "more",
           "next": "menu"
         },
@@ -101,6 +106,7 @@
     "where": "Can you point me somewhere?",
     "rumour": "Heard anything lately?",
     "more": "One more thing.",
-    "bye": "Goodbye."
+    "bye": "Goodbye.",
+    "browse": "Show me what you've got."
   }
 }

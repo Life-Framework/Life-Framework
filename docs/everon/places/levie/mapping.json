@@ -84,6 +84,7 @@
     },
     "garage": {
       "building": "b53",
+      "kit": "levie-garage",
       "score": 0.836,
       "why": [
         "type garage (first choice)",

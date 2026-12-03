@@ -68,6 +68,24 @@ GenericEntity Fit_levie_hall_hall_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Ligh
  coords 7373.7 138.7 4730.2
  angleY 180
 }
+GenericEntity Fit_levie_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 7373.8 138 4737.5
+ angleY 180
+}
+GenericEntity Fit_levie_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 7371.4 138 4737.5
+ angleY 180
+}
 GenericEntity Fit_levie_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
  components {
   LF_SignComponent "{6E3FF3980D87CACE}" {
@@ -79,7 +97,7 @@ GenericEntity Fit_levie_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Sign
  }
  coords 7372.1 138.9 4737.19
 }
-LF_NpcBaseEntity Fit_levie_hall_hall_clerk : "{446165FE77D592AC}Prefabs/Characters/Npcs/Outfits/LF_Npc_Clerk_1.et" {
+LF_NpcBaseEntity Fit_levie_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
  coords 7372.9 136.315 4733.7
  angleY 90
 }

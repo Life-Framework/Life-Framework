@@ -29,6 +29,9 @@
     ]
   },
   "parts": [],
+  "collider": {
+    "gamemat": "{3B2D2687F56BB4EF}Common/Materials/Game/WeaponParts/weapon_metal.gamemat"
+  },
   "asset_dir": "Assets/Items/Roleplay/Handcuffs",
   "prefab_dir": "Prefabs/Items/Roleplay",
   "gadget": {

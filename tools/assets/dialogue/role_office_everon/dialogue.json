@@ -19,6 +19,11 @@
   },
   "budget_chars": 600,
   "lines": {
+    "show_goods_reply": {
+      "for_key": "#LF-Shopkeeper_ShowGoodsReply",
+      "key_pin": "b32a83e9",
+      "text": "Take a look. Cash only."
+    },
     "greet": {
       "text": "Good day. The town hall is open. What do you need?"
     },

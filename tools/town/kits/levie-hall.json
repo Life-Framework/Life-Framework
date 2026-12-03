@@ -165,6 +165,56 @@
       "free": true
     },
     {
+      "id": "hall-glow-1",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0.9,
+        2.1,
+        -4.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-glow-1",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-glow-2",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3.3,
+        2.1,
+        -4.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-glow-2",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
       "id": "hall-fascia",
       "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
       "role": "sign",
@@ -193,7 +243,7 @@
     {
       "id": "hall-clerk",
       "name": "Levie_Hall_Clerk",
-      "prefab": "{446165FE77D592AC}Prefabs/Characters/Npcs/Outfits/LF_Npc_Clerk_1.et",
+      "prefab": "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et",
       "role": "npc",
       "verb": "on floor",
       "offset": [
