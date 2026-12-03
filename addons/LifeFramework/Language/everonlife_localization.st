@@ -5097,7 +5097,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{864246B648D44A9E}" {
      Id "LF-Credits_33"
-     Target_en_us "Meshy text-to-image, then Meshy image-to-3D, generated with Meshy"
+     Target_en_us "Modeled in Blender (the first version was generated with Meshy), textures baked from procedural nodes plus the ambientCG Metal038 set (CC0)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C23117FC3D0CE6E0}" {
@@ -12423,13 +12423,13 @@ CustomStringTableItem "{44869271883D0402}" {
      Comment "Price board line when the market is off or lists no goods."
     }
     CustomStringTableItem "{E3A1B2C4D5F6071A}" {
-     Id "LF-Market_Price"
-     Target_en_us "%1  %2"
+     Id "LF-Market_PriceCash"
+     Target_en_us "%1  {currency:sym}%2"
      Comment "Price board line: %1 good name, %2 price."
     }
     CustomStringTableItem "{E3A1B2C4D5F6071B}" {
-     Id "LF-Market_PriceDown"
-     Target_en_us "%1  %2 %3"
+     Id "LF-Market_PriceCashDown"
+     Target_en_us "%1  {currency:sym}%2 %3"
      Comment "Price board line for a good below its base: %1 name, %2 price, %3 down arrow."
     }
     CustomStringTableItem "{E3A1B2C4D5F6071C}" {

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "levie",
+  "slot": "house",
+  "building": "b10",
+  "kit": "levie-house",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_levie_house.layer",
+  "kinds": [
+    "House"
+  ],
+  "rows": 7,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_levie_house_Place"
+  },
+  "date": "2026-12-03"
+}

@@ -29,7 +29,7 @@
     },
     "supply-drop": {
       "plot": "p8",
-      "kit": "lighthouse-drop",
+      "kit": "highstone-supply-drop",
       "hostless": true,
       "why": [
         "#5720 (0.5.0 supply board, #5719): the quarry office's supply drop, place id highstone_supply-drop. Free plot p8 (26 x 34 m, ground 95.1 to 100.1 m) beside the road r05, 19.6 m from its centre line: a truck pulls off the road onto the pad and a helicopter has open ground on all sides; it is about 115 m down the hill from the mine plot p6, so the drop pallet and the ore-face kit never share ground",

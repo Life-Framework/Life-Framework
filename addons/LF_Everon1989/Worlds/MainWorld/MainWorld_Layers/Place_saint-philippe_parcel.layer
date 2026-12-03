@@ -74,20 +74,23 @@ GenericEntity Fit_saint_philippe_parcel_post_office_sign : "{884DF4029C8307DB}Pr
    m_vTextColor 0.1 0.1 0.1
   }
  }
- coords 4426.778 12.9 10752.455
+ coords 4427.09 12.9 10754.227
  angleY 100
 }
 GenericEntity Fit_saint_philippe_parcel_anchor_counter {
- components {
-  LF_ResidentAnchorComponent "{89FC49FE09ABB12B}" {
-   m_sAnchorId "counter"
-   m_sPlaceId "saint-philippe.parcel"
-  }
- }
  coords 4424.35 10.4 10754.2
- angleY 280
+ angleY -80
 }
 GenericEntity Fit_saint_philippe_parcel_parcel_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4424.900 13.050 10753.700
+ coords 4424.9 13.05 10753.7
+ angleY 100
+}
+GenericEntity Fit_saint_philippe_parcel_front_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4427.518 12.5 10754.152
  angleY 100
 }
