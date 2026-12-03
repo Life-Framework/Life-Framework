@@ -270,6 +270,11 @@
       "why": "The Montignac town map board is the LF_TownBoard carrier, as at Meaux and Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement of r03 in front of the shop, and `aim` from 1.4 m in front offers LF_TownCard9 (island-actions PASS, look place:montignac/board, 22:00 too, #6150)."
     },
     {
+      "match": "^Fit_entre_deux_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Entre-Deux town map board is the LF_TownBoard carrier, as at Montignac and Meaux: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the lawn by the main street (look place:entre-deux/board, board close-up, 22:00 too), and `aim` offers LF_TownCard9 from 5771.2,213.57,7025.35 (island-actions PASS, #6215)."
+    },
+    {
       "match": "^Fit_chotain_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The village's town map board is the LF_TownBoard carrier, as at Provins and Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement outside the pub's garden gate (look place:chotain/board, board close-up, 22:00 too, #6203)."

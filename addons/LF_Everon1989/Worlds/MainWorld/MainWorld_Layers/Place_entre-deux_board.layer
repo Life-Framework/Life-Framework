@@ -19,6 +19,6 @@ GenericEntity Fit_entre_deux_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Pr
  angleY -90
 }
 GenericEntity Fit_entre_deux_board_board_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 5770.501 214.07 7028.797
+ coords 5770.501 213.91 7028.797
  angleY -90
 }

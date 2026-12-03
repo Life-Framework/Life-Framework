@@ -73,7 +73,7 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0.06
+      "lift": -0.1
     }
   ]
 }
