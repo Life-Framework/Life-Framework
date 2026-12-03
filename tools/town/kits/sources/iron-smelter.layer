@@ -92,3 +92,33 @@ GameEntity Smelter_Lamp_Sign : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKer
 GenericEntity Smelter_Glow_Sign : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
  coords -4.9 0 16.9
 }
+GenericEntity Smelter_Glow_Furnace : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords -3.5 0.9 12.7
+}
+GenericEntity Smelter_Glow_Bay : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9.2 1.45 15.8
+}
+GameEntity Smelter_Lamp_Bay : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 9.2 1.12 15.8
+}
+GenericEntity Smelter_PalletBox : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 1.6 0 11.2
+}
+GenericEntity Smelter_CrateGreen : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+ coords 3 0 11.4
+ angleY 15
+}
+GenericEntity Smelter_CrateBrown : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 3.1 0 12.5
+ angleY -10
+}
+GenericEntity Smelter_Barrel_A : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 9.2 0 14.6
+}
+GenericEntity Smelter_Barrel_B : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 9.2 0 15.8
+}
+GenericEntity Smelter_Tires : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords -10 0 18.5
+ angleY 30
+}
