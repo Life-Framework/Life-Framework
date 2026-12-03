@@ -51,6 +51,7 @@ The table is `AREAS` in the proof.
 | `dock` | every `saint-philippe-dock_*` place, `saint-philippe_harbour` |
 | `transport` | `saint-philippe-districts_garage`, `saint-philippe_` carlot, bus-stops, helipads, parked-cars, payphones; `airfield_*` |
 | `vehicles` | not an area: a place filter (`VEHICLE_PLACES`) for every place that sells, stores, locks or impounds a vehicle; results in `vehicles.md` |
+| `gathering` | not an area: a place filter (`GATHERING_PLACES`, minus lamps, floods, benches) for the farm, orchard, wheatfield, woodlot, timber yard, sawmill, the three mines and the fishing quays; results in `gathering.md` |
 | `processing` | not an area: a selection (`PROCESSING_PLACES`, `PROCESSING_ENTITY`) of every processor and chain station (juicer, smelter, still barn, smokehouse, saws, racks, recycler); results in `processing.md` |
 | `outlying` | everything else (mines, outposts, supply drops, turf, depots, lighthouse, ...) |
 

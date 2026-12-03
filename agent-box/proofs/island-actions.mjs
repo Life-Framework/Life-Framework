@@ -42,6 +42,12 @@ export const PROCESSING_PLACES = /^(stillbarn_\d+|eastcompound_smelter|everon-sa
 export const PROCESSING_ENTITY = /(juicer|furnace|_saw$|honey_kitchen|drying_rack|smoker|smoking_fire|recycler_bench)/;
 export function isProcessing(r) { return PROCESSING_PLACES.test(r.place) || PROCESSING_ENTITY.test(r.entity); }
 
+// A cross-cutting selection (#6283): the places where a player gathers (orchard, farm plots, wheat, woodlot, sawmill, the three
+// mines, the fishing quays and cove) and the rows that sell the haul at them. `--area gathering`; lamps, benches and floodlights
+// are left to their own area sweep (GATHERING_NOT).
+export const GATHERING_PLACES = /^(saint-philippe_(farm|orchard|wheatfield|woodlot|merchant-timber)|coalmans-brow_mine|eastrise_mine|highstone_mine|everon-sawmill_yard|saint-philippe-dock_(fishing-quay|quay-fishing)|fishermansbay_cove)$/;
+export const GATHERING_NOT = /(_lamp|_flood|_lantern|_bench|_bus_stop)/;
+
 export function areaOf(place) {
   for (const [name, re] of AREAS) if (re.test(place)) return name;
   return "outlying";
@@ -145,9 +151,9 @@ async function runProof() {
   const all = discover();
   let rows;
   if (named.length) rows = named.map((e) => all.find((r) => r.entity === e) ?? { place: "?", area: "named", entity: e, mesh: null, person: false, prefab: null, skip: null });
-  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area) || (areas.includes("vehicles") && VEHICLE_PLACES.test(r.place)) || (areas.includes("processing") && isProcessing(r)));
+  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area) || (areas.includes("vehicles") && VEHICLE_PLACES.test(r.place)) || (areas.includes("gathering") && GATHERING_PLACES.test(r.place) && !GATHERING_NOT.test(r.entity)) || (areas.includes("processing") && isProcessing(r)));
   else {
-    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "vehicles", "processing", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
+    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "vehicles", "gathering", "processing", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
     return 1;
   }
   const offset = Number(flag("--offset", "0"));

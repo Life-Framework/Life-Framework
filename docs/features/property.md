@@ -172,6 +172,13 @@
   `planned` rows with their cards, the fuel depot b95 as `exists`, 25 homes for sale with a tier and a `houseId`
   (`montignac.home.sp-bNN`), 27 outbuildings sold with them, and the rest locked. Church and chapel stay locked ("Fermé")
   until a slot opens them. The lock and home layers come from cards #6154 and #6156.
+- 🟡 (2026-12-03, #6160) Meaux has its own table, `docs/everon/places/meaux/purpose.json` (49 enterable buildings, the
+  Saint-Philippe shape and tiers): the mapping's slots (hall b03, pub b06, shop b04, garage b35, house b02, the kiosk b01
+  that carries the board and taxi) as `planned` rows with their cards, 12 homes for sale with a tier and a `houseId`
+  (`meaux.home.sp-bNN`), 11 outbuildings sold with them, and the rest locked; the police villa b07 and the church b17 stay
+  locked. No building slot has a layer on main yet, so no row reads `exists`. `node tools/town/locks.mjs meaux --check`
+  reads the table with no error and stays red only until the lock layer exists (card #6174); `town homes meaux --dry`
+  plans all 12 homes (the door probe comes with card #6172).
 - 🟡 (2026-12-03, #6223) Laruns has its table, `docs/everon/places/laruns/purpose.json` (9 enterable buildings): the hall b04
   (slot, `planned`), the chapel b01 (D1, stays open), the pub b02 (no pub slot in the village template: planned, locked
   "Opening soon"), three homes for sale with a tier and a `houseId` (`laruns.home.sp-bNN`: b05 T2, b06 and b11 T3), two
