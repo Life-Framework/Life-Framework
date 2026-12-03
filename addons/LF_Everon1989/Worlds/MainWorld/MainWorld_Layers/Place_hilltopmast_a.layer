@@ -74,16 +74,16 @@ GenericEntity Fit_hilltopmast_a_hideout_fill : "{48C71AB2F68AE20A}Prefabs/Props/
  coords 9946.1 317.5 2283.4
  angleY 90
 }
-GenericEntity Fit_hilltopmast_a_crate_3 : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
- coords 9952.2 315.135 2280.3
- angleY 98
-}
-GameEntity Fit_hilltopmast_a_mast_lamp_crate : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 9952.2 315.147 2280.3
+GenericEntity Fit_hilltopmast_a_lamp_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 9952.2 315.13 2280.3
  angleY 90
 }
-GenericEntity Fit_hilltopmast_a_mast_glow_crate : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 9952.2 315.425 2280.3
+GameEntity Fit_hilltopmast_a_mast_lamp_stool : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 9952.2 315.633 2280.3
+ angleY 90
+}
+GenericEntity Fit_hilltopmast_a_mast_glow_stool : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9952.2 315.91 2280.3
  angleY 90
 }
 GameEntity Fit_hilltopmast_a_mast_lamp_barrel : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {

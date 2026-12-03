@@ -236,9 +236,9 @@
       "floor": "f0"
     },
     {
-      "id": "crate-3",
-      "name": "HilltopMast_Crate_3",
-      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "id": "lamp-stool",
+      "name": "HilltopMast_LampStool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
       "role": "dressing",
       "verb": "on floor",
       "mount": "terrain",
@@ -247,19 +247,19 @@
         0,
         6.3
       ],
-      "yaw": 8,
+      "yaw": 0,
       "wall": "free",
       "floor": "f0"
     },
     {
-      "id": "mast-lamp-crate",
-      "name": "Mast_Lamp_Crate",
+      "id": "mast-lamp-stool",
+      "name": "Mast_Lamp_Stool",
       "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
       "role": "dressing",
-      "verb": "on crate-3",
+      "verb": "on lamp-stool",
       "offset": [
         3.1,
-        0.012,
+        0.503,
         6.3
       ],
       "yaw": 0,
@@ -268,14 +268,14 @@
       "floor": "f0"
     },
     {
-      "id": "mast-glow-crate",
-      "name": "Mast_Glow_Crate",
+      "id": "mast-glow-stool",
+      "name": "Mast_Glow_Stool",
       "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
       "role": "light",
-      "verb": "on mast-lamp-crate",
+      "verb": "on mast-lamp-stool",
       "offset": [
         3.1,
-        0.29,
+        0.78,
         6.3
       ],
       "yaw": 0,
