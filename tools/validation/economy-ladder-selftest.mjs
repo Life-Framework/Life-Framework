@@ -3,7 +3,7 @@
 // ($480 to $560, at most $600 with the bonus cap), and the report flags a police rank above the entry rung or over the
 // $520 mid-tier floor with its bonus, a medic rank off the mid-tier rung or over $600 with its bonus, and a civilian loop
 // below the Cadet shift. On the shipped configs only stone on foot is flagged ("you'll want a truck").
-// inputs: tools/lib/economy-lumber.mjs, tools/lib/economy-mining.mjs, tools/lib/economy-wheat.mjs, tools/lib/economy.mjs, tools/commands/economy.mjs, addons/LF_Everon1989/Configs/Police/LF_Police_Everon1989.conf, addons/LF_Everon1989/Configs/Medic/LF_Medic_Everon1989.conf, tools/validation/economy-ladder-selftest.mjs, server/flagship/config.json
+// inputs: tools/lib/economy-lumber.mjs, tools/lib/economy-mining.mjs, tools/lib/economy-wheat.mjs, tools/lib/economy.mjs, tools/commands/economy.mjs, addons/LF_Everon1989/Configs/Police/LF_Police_Everon1989.conf, addons/LF_Everon1989/Configs/Medic/LF_Medic_Everon1989.conf, tools/validation/economy-ladder-selftest.mjs, server/flagship/config.json, addons/LF_Everon1989/Configs/Crime/*.conf, addons/LifeFramework/Configs/Crime/*.conf, addons/LF_Everon1989/Configs/Market/*.conf, addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/*.layer
 // red-proof: written first against the 1.5 to 2.5x band configs (police 0.25 to 0.35/s, medic 0.22 to 0.34/s); it
 // printed "FAIL police shifts" ($900 to $1260), "FAIL medic shifts" and "FAIL the ladder exports" (no LADDER,
 // dutyLadder, renderDutyLadder); with the retuned rows and the rung checks it prints "economy-ladder-selftest: OK".
