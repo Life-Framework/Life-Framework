@@ -82,44 +82,6 @@ GenericEntity Fit_saint_philippe_seed_feed_seed_feed_lamp_3 : "{0E2929AAD09289D1
  coords 4518.181 18.8 10651.706
  angleY 171
 }
-GenericEntity Fit_saint_philippe_seed_feed_seed_feed_shelf_1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
- coords 4523.572 16.047 10649.622
- angleY -9
-}
-GenericEntity Fit_saint_philippe_seed_feed_seed_feed_shelf_2 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
- coords 4520.915 16.047 10649.146
- angleY -9
-}
-GenericEntity Fit_saint_philippe_seed_feed_seed_feed_goods_1 : "{6CA7A8C9FEC0AB6F}Prefabs/Props/Commercial/LF_ShelfGoods_Bucket.et" {
- coords 4524.111 16.439 10650.063
- angleY -9
- scale 0.75
-}
-GenericEntity Fit_saint_philippe_seed_feed_seed_feed_goods_2 : "{AC0ED863CB545106}Prefabs/Props/Commercial/LF_ShelfGoods_CementBag.et" {
- coords 4523.518 16.439 10649.969
- angleY -9
- scale 0.75
-}
-GenericEntity Fit_saint_philippe_seed_feed_seed_feed_goods_3 : "{AF6D5745FCBF47AE}Prefabs/Props/Commercial/LF_ShelfGoods_CardboardBox.et" {
- coords 4522.925 16.439 10649.876
- angleY -9
- scale 0.75
-}
-GenericEntity Fit_saint_philippe_seed_feed_seed_feed_goods_4 : "{6CA7A8C9FEC0AB6F}Prefabs/Props/Commercial/LF_ShelfGoods_Bucket.et" {
- coords 4523.814 16.831 10650.016
- angleY -9
- scale 0.75
-}
-GenericEntity Fit_saint_philippe_seed_feed_seed_feed_goods_5 : "{AC0ED863CB545106}Prefabs/Props/Commercial/LF_ShelfGoods_CementBag.et" {
- coords 4521.246 16.439 10649.61
- angleY -9
- scale 0.75
-}
-GenericEntity Fit_saint_philippe_seed_feed_seed_feed_goods_6 : "{6CA7A8C9FEC0AB6F}Prefabs/Props/Commercial/LF_ShelfGoods_Bucket.et" {
- coords 4520.555 16.831 10649.5
- angleY -9
- scale 0.75
-}
 GenericEntity Fit_saint_philippe_seed_feed_seed_feed_pallet_1 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
  coords 4520.982 16.05 10652.555
  angleY 171
@@ -127,5 +89,4 @@ GenericEntity Fit_saint_philippe_seed_feed_seed_feed_pallet_1 : "{D7F69BF7D2DCA0
 GenericEntity Fit_saint_philippe_seed_feed_seed_feed_sacks_1 : "{662766254306EE2D}PrefabLibrary/DefaultLibrary/Props/Agricultural/SackUniversal_01_Pile.et" {
  coords 4520.982 16.2 10652.555
  angleY 171
- scale 0.6
 }
