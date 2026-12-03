@@ -1,6 +1,6 @@
 {
   "slug": "seed-packet",
-  "about": "The cabbage seed packet (Items/Seeds/CabbageSeeds.et): a small printed paper envelope, 9 x 14 cm, with a painted savoy cabbage on a cream ground, CABBAGE / SEEDS lettering, a green band and a folded, glued flap on the back with planting notes. US English, no brand, no place name. Built by build.py in headless Blender (kitlib) with a procedural print atlas; replaces the vanilla Papers_Personal folded papers stand-in. Meshy is reserved for fish and masks.",
+  "about": "The seed packets: the cabbage packet (Items/Seeds/CabbageSeeds.et) and the tobacco packet (LF_TobaccoSeeds.et, #6269). Each is a small printed paper envelope, 9 x 14 cm, with a painted crop (savoy cabbage, or a broad tobacco leaf on a brown band) on a cream ground, CABBAGE or TOBACCO / SEEDS lettering, a coloured band and a folded, glued flap on the back with planting notes. US English, no brand, no place name. Built by build.py in headless Blender (kitlib) with a procedural print atlas; replaces the vanilla Papers_Personal folded papers stand-in. Meshy is reserved for fish and masks.",
   "asset_dir": "Assets/Items/Seeds/SeedPacket",
   "prefab_dir": "Prefabs/Items/Seeds",
   "script": "build.py",
@@ -12,6 +12,7 @@
   },
   "texture_px": {"atlas": [512, 512]},
   "colliders": {
-    "SeedPacket": {"layerPreset": "ItemFireView", "gamemat": "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"}
+    "SeedPacket": {"layerPreset": "ItemFireView", "gamemat": "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"},
+    "TobaccoSeedPacket": {"layerPreset": "ItemFireView", "gamemat": "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"}
   }
 }

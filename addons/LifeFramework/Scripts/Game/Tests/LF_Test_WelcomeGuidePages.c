@@ -1,4 +1,5 @@
 // red-proof: 2026-12-01 `tools/cli test --no-build --red LF_Test_WelcomeGuidePages`: RED-OK quests/welcome-guide-pages (fails with the hook on, 37 assertions): the prison cap reads one minute high ("at most 31 minutes online" is not on the page). Green with `--only`.
+// red-proof: 2026-12-03 #6295 `test --no-build --red LF_Test_WelcomeGuidePages`: RED-OK quests/welcome-guide-pages (41 assertions); with the hook on `the guide sheet has a resting height under the tall default` and `reads larger than the kit default` fail.
 //! The four 0.5.0 welcome guide pages (#5742: prison, turf, the reserve, towing) say what the rules say. Each
 //! number on a page is read from the rule's own constant or config, so a changed rule fails here until the
 //! page text follows. The pages sit between ON DUTY and MORE HELP, and every key is in the string table.
@@ -42,6 +43,13 @@ class LF_Test_WelcomeGuidePages : LF_Test
 	{
 		int hook = Math.Round(LF_PoliceTow.HOOK_METRES);
 		int arrive = Math.Round(LF_PoliceTow.ARRIVE_METRES);
+		// #6295: the sheet has a resting height and larger type, not the kit's tall blank card at 10 px.
+		LF_UISkin skin = LF_WelcomeGuideSheet.Skin();
+		if (RedProof())
+			skin = LF_UISkin.Paper();
+
+		ctx.True(skin.m_fHeight > 0 && skin.m_fHeight < 900, "the guide sheet has a resting height under the tall default");
+		ctx.True(skin.m_fTypeScale > 1, "the guide sheet reads larger than the kit default");
 		ctx.Equal(9, LF_WelcomeGuideSheet.PageCount(), "five old pages and four new ones");
 		ctx.EqualStr("#LF-WelcomeGuide_Head4", LF_WelcomeGuideSheet.PageKeys(3)[0], "ON DUTY stays page 4");
 		ctx.EqualStr("#LF-WelcomeGuide_Head5", LF_WelcomeGuideSheet.PageKeys(8)[0], "MORE HELP is still the last page");
