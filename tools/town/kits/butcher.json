@@ -5,6 +5,9 @@
   "source": {
     "file": "tools/town/kits/sources/butcher.layer",
     "group": "Butcher_*",
+    "also": [
+      "tools/town/kits/sources/police.layer"
+    ],
     "origin": "building",
     "frame": "building-local"
   },
@@ -395,6 +398,22 @@
       "yaw": 90,
       "floor": "f0",
       "attach": "table:butcher-chiller-1"
+    },
+    {
+      "id": "butcher-clock",
+      "name": "Butcher_clock",
+      "prefab": "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -5.6,
+        2.1,
+        2.2
+      ],
+      "yaw": 90,
+      "wall": "-x",
+      "floor": "f0",
+      "attach": "wall"
     },
     {
       "id": "butcher-fascia",

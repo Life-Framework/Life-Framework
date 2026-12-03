@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{34CF40EED20DC5C0}Assets/Items/Roleplay/Pager/Data/Pager_BCR.edds"
+ Name "{7BABE239658D60EB}Assets/Items/Roleplay/Pager/Data/PG_Face_BCR.edds"
  Configurations {
   TIFFResourceClass PC : "{EAB5DE3219F9CBA8}Configs/System/ResourceTypes/PC/TextureColorMap.conf" {
   }

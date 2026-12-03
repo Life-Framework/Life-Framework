@@ -236,6 +236,7 @@ class LF_IdRequestSheet
 {
 	static const string SHOW = "IdRequestShowButton";
 	static const string REFUSE = "IdRequestRefuseButton";
+	static const float SHEET_HEIGHT = 330;	// lf-fixed: resting card height in reference pixels: title, one line, two buttons, in the middle of the screen
 
 	protected static ref LF_UIScreen s_Screen;
 	protected static bool s_bAnswered;
@@ -262,7 +263,10 @@ class LF_IdRequestSheet
 		// reads as the answer to the NEW request, and the officer hears "refused" (#2413).
 		Dismiss();
 		s_bAnswered = false;
-		s_Screen = LF_UIScreen.Open(BuildParts(), LF_UISkin.IdCheck());
+		LF_UISkin skin = LF_UISkin.IdCheck();
+		skin.m_bCentered = true;
+		skin.m_fHeight = SHEET_HEIGHT;
+		s_Screen = LF_UIScreen.Open(BuildParts(), skin);
 		if (!s_Screen)
 		{
 			LF_Debug.Error(LF_PhotoIdCard.FEATURE, "ID request sheet failed to open");
@@ -359,6 +363,34 @@ class LF_IdRequestSheet
 	static LF_UIScreen Current()
 	{
 		return s_Screen;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Harness `idsheet open|close` (#6304): the officer's ID question on this client's screen for the session
+//! picture. Closing it by the harness sends no answer (Dismiss); a real sheet's Show or Refuse does.
+modded class LF_AgentHarnessVerbs
+{
+	override bool Handle(LF_AgentCommand cmd)
+	{
+		if (cmd.Verb != "idsheet")
+			return super.Handle(cmd);
+
+		if (cmd.Arg1 == "close")
+		{
+			LF_IdRequestSheet.Dismiss();
+			LF_AgentHarness.Answer(cmd.Id, "ok", "closed");
+			return true;
+		}
+
+		if (!LF_IdRequestSheet.Open())
+		{
+			LF_AgentHarness.Answer(cmd.Id, "error", "not_opened");
+			return true;
+		}
+
+		LF_AgentHarness.Answer(cmd.Id, "ok", "opened");
+		return true;
 	}
 }
 
