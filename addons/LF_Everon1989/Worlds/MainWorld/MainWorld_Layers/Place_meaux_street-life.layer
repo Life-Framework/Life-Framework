@@ -1,0 +1,68 @@
+GenericEntity Fit_meaux_street_life_bench_b10 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4569.235 14.078 9422.865
+ angleY 180
+}
+SCR_DestructibleEntity Fit_meaux_street_life_bin_b10 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4561.388 14.2 9427.7
+ angleY -90
+}
+SCR_DestructibleEntity Fit_meaux_street_life_flowers_b10 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 4571.455 14.207 9422.885
+ angleY 180
+}
+GenericEntity Fit_meaux_street_life_lamp_b10 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4579.331 0 9446.225
+ angleY 0
+}
+GenericEntity Fit_meaux_street_life_bench_b21 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4570.313 17.748 9518.176
+ angleY -85
+}
+SCR_DestructibleEntity Fit_meaux_street_life_bin_b21 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4569.965 17.9 9509.44
+ angleY -85
+}
+GenericEntity Fit_meaux_street_life_lamp_b21 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4570.228 0 9537.729
+ angleY -85
+}
+GenericEntity Fit_meaux_street_life_bench_b22 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4480.621 15.411 9532.2
+ angleY 90
+}
+SCR_DestructibleEntity Fit_meaux_street_life_bin_b22 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4480.21 15.4 9534.037
+ angleY 90
+}
+SCR_DestructibleEntity Fit_meaux_street_life_flowers_b22 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 4480.6 15.516 9535.545
+ angleY 90
+}
+GenericEntity Fit_meaux_street_life_lamp_b22 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4483.065 0 9538.644
+ angleY 90
+}
+GenericEntity Fit_meaux_street_life_bench_b23 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4510.526 9.434 9401.635
+ angleY -31
+}
+SCR_DestructibleEntity Fit_meaux_street_life_bin_b23 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4506.367 9.4 9398.651
+ angleY -31
+}
+GenericEntity Fit_meaux_street_life_lamp_b23 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4506.73 0 9403.001
+ angleY -31
+}
+GenericEntity Fit_meaux_street_life_bench_b29 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4572.914 18.391 9548.417
+ angleY -85
+}
+SCR_DestructibleEntity Fit_meaux_street_life_bin_b29 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4571.439 18.2 9524.997
+ angleY -175
+}
+GenericEntity Fit_meaux_street_life_lamp_b29 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4569.792 0 9545.447
+ angleY -85
+}

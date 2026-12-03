@@ -64,6 +64,15 @@ export const PLANS = {
     b26: ["bench", "bin", "flowers", "lamp"],
     b43: ["flowers", "lamp"],
   },
+  // Meaux (#6170): the default plan minus the b21 and b23 flower boxes, which the strict island audit found standing through the
+  // house wall (b21) and the brick wall beside it (b23); b29's box already finds no clear spot on its steps.
+  meaux: {
+    b10: ["bench", "bin", "flowers", "lamp"],
+    b21: ["bench", "bin", "lamp"],
+    b22: ["bench", "bin", "flowers", "lamp"],
+    b23: ["bench", "bin", "lamp"],
+    b29: ["bench", "bin", "lamp"],
+  },
   // The default plan minus the b19 bench and flower box, which the island audit found standing through the house wall and the
   // brick fence beside it (#6205): b19 keeps its bin and yard lamp.
   chotain: {
