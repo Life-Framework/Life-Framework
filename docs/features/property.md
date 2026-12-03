@@ -179,6 +179,12 @@
   locked. No building slot has a layer on main yet, so no row reads `exists`. `node tools/town/locks.mjs meaux --check`
   reads the table with no error and stays red only until the lock layer exists (card #6174); `town homes meaux --dry`
   plans all 12 homes (the door probe comes with card #6172).
+- 🟡 (2026-12-03, #6223) Laruns has its table, `docs/everon/places/laruns/purpose.json` (9 enterable buildings): the hall b04
+  (slot, `planned`), the chapel b01 (D1, stays open), the pub b02 (no pub slot in the village template: planned, locked
+  "Opening soon"), three homes for sale with a tier and a `houseId` (`laruns.home.sp-bNN`: b05 T2, b06 and b11 T3), two
+  sheds sold with them (b03 with b11, b10 with b06) and the lock-up garage b09 (private). The door pieces b07, b08 and b12
+  belong to the shed b10 and have no row. `node tools/town/locks.mjs laruns --check` reads it with no ERROR line (8 locks);
+  the lock layer and the homes come from card #6224.
 - 🟡 (2026-12-02, #6154) `tools\cli town homes montignac` ran from `ws/town-draft-montignac-homes`: all 25 homes for sale have a
   house marker, a night-lit For sale sign on the entrance wall, a price row in `LF_Property_Homes_Montignac.conf` and an
   entry in `docs/everon/places/montignac/homes.json`; the 27 outbuildings are named as sold with their home. Strict audit clean on
@@ -189,6 +195,13 @@
   (54 Private property, 24 For sale soon, 5 Opening soon, 4 Staff only, 6 Closed); `--check` is the acceptance. The 24 For sale
   soon markers are the homes whose house markers (#6154, `homes.json`) have not landed: when that card merges, rerun the
   script and the markers under the new house markers drop out.
+- 🟡 (2026-12-03, #6216) Entre-Deux has its own table, `docs/everon/places/entre-deux/purpose.json` (16 enterable buildings, the
+  Montignac shape and tiers): the town hall b23 as the one `planned` slot (card ED2, #6214), four homes for sale with a tier
+  and a `houseId` (`entre-deux.home.sp-bNN`: farmhouse b08, family house b24, village house b12, cottage b11), a shed and a
+  garage sold with them (b06, b14), and the rest locked: the chapel b16 ("Fermé" until a chapel slot opens it), the occupied
+  house b18, a barn, two greenhouses and three sheds. The board b01 is a door entity and the turf pole stands on a hostless
+  plot, so neither has a row. `node tools/town/locks.mjs entre-deux --check` reads it with no error (16 lock markers computed:
+  Private 11, For sale soon 4, Closed 1); the lock layer and the home signs come from card #6217.
 
 ### Homes for sale in the real town — `LF_HouseMarker.et`, `tools/town/homes.mjs` (2026-11-19, #3584, chapter #3201)
 - 🟡 `Prefabs/Systems/Houses/LF_HouseMarker.et` is the lock marker plus an `LF_HouseManagerComponent` (and an `RplComponent`): dropped inside a

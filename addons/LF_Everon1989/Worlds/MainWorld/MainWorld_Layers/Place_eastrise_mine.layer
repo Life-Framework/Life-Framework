@@ -203,3 +203,70 @@ GameEntity Fit_eastrise_mine_mine_lamp_sign : "{2CB0AA2A87842C18}Prefabs/Props/C
 GenericEntity Fit_eastrise_mine_mine_glow_sign : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
  coords 6685.4 150.4 7913.6
 }
+GenericEntity Fit_eastrise_mine_mine_barrow : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+ coords 6691.6 148.725 7922.4
+ angleY 70
+}
+GenericEntity Fit_eastrise_mine_mine_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 6687.6 148.708 7927.2
+}
+GenericEntity Fit_eastrise_mine_mine_cart_2 : "{852265665B92CD53}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_wheelbase_cargo_rusty.et" {
+ coords 6677.5 149.281 7928
+ angleY 90
+}
+GenericEntity Fit_eastrise_mine_mine_logs : "{4D1517866E9C2362}Prefabs/Props/Forest/WoodPile/WoodPile_02_A.et" {
+ coords 6675.8 149.994 7918.8
+ angleY 90
+}
+GenericEntity Fit_eastrise_mine_mine_barrel_1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 6675.6 150.242 7915.6
+}
+GenericEntity Fit_eastrise_mine_mine_barrel_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 6675.6 150.292 7914.6
+}
+GameEntity Fit_eastrise_mine_mine_barrel_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 6675.6 151.332 7915.6
+}
+GenericEntity Fit_eastrise_mine_mine_glow_barrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6675.6 151.582 7915.6
+}
+GenericEntity Fit_eastrise_mine_mine_bench : "{090B9013CF776866}Prefabs/Props/Furniture/TableLong_01/TableLong_01_base.et" {
+ coords 6690.8 149.157 7916.6
+ angleY 90
+}
+GenericEntity Fit_eastrise_mine_mine_bench_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 6690.8 150.057 7916.2
+ angleY 90
+}
+GameEntity Fit_eastrise_mine_mine_bench_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 6690.83 150.06 7916.9
+}
+GenericEntity Fit_eastrise_mine_mine_glow_bench : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6690.83 150.31 7916.9
+}
+DecalEntity Fit_eastrise_mine_mine_pad_a : "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et" {
+ coords 6685 0 7924.2
+}
+DecalEntity Fit_eastrise_mine_mine_pad_b : "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et" {
+ coords 6685.2 0 7919.2
+ angleY 90
+}
+DecalEntity Fit_eastrise_mine_mine_pad_c : "{4932978A48FA10B0}Prefabs/Decals/Dirt/Decal_Dirt_Patch_05.et" {
+ coords 6685.5 0 7927.6
+ angleY 90
+}
+DecalEntity Fit_eastrise_mine_mine_pad_d : "{C0FAEF93F8DB08F5}Prefabs/Decals/Dirt/Decal_Dirt_Patch_07.et" {
+ coords 6677.5 0 7926.6
+ angleY 160
+}
+DecalEntity Fit_eastrise_mine_mine_pad_e : "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et" {
+ coords 6684.2 0 7915.4
+ angleY 30
+}
+DecalEntity Fit_eastrise_mine_mine_steps_a : "{FC56FA6166DEE7B7}Prefabs/Decals/Dirt/Decal_Dirt_Footprints_01.et" {
+ coords 6685.2 0 7917
+}
+DecalEntity Fit_eastrise_mine_mine_steps_b : "{FC56FA6166DEE7B7}Prefabs/Decals/Dirt/Decal_Dirt_Footprints_01.et" {
+ coords 6685.4 0 7923
+ angleY 5
+}
