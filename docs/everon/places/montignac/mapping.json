@@ -206,15 +206,15 @@
     },
     "parked-cars": {
       "drops": [
-        { "place": "montignac", "building": "b02", "nudge": [-1, 1] },
         { "place": "montignac", "building": "b38", "nudge": [-1.8, -0.9] },
-        { "place": "montignac", "building": "b26" },
+        { "place": "montignac", "building": "b18" },
         { "place": "montignac", "building": "b43" },
-        { "place": "montignac", "building": "b11", "nudge": [0.8, -0.6] },
-        { "place": "montignac", "building": "b14" }
+        { "place": "montignac", "building": "b53" },
+        { "place": "montignac", "building": "b71" },
+        { "place": "montignac", "building": "b16" }
       ],
       "why": [
-        "island polish #6017, card #6140: six parked-car markers on six buildings: the kerb of the hall (b02) and of the pub (b38), the driveways of four homes (b26, b43, b11, b14), so the square and its side streets are not empty; b03 and b04 were tried first and their cars stood in a gate swing and a wooden wall (strict audit), so b26 and b43 replace them; b02, b38 and b11 carry a nudge a refit keeps",
+        "island polish #6017, card #6140: six parked-car markers on six buildings: the kerb of the pub (b38), the greenhouse yard (b18), the shed yard (b16) and the driveways of three homes (b43, b53, b71), so the square and its side streets are not empty; b03 and b04 were tried first and their cars stood in a gate swing and a wooden wall (strict audit); the hall (b02), b26, b11 and b14 were tried next and the strict runtime audit flagged them (the b02 and b14 cars hang 0.25 to 0.33 m off the edge of the terrain, the b26 car clips a static model because the dossier ground under its marker is 6 m below the real one), so b18, b16, b53 and b71 replace them, each on level ground the island probe agrees with; b38 carries a nudge a refit keeps",
         "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the taxi rank (b01 frontage), the board kerb or a door, which the fit card's contact check enforces"
       ]
     }
