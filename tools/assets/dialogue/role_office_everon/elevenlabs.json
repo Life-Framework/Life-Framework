@@ -66,6 +66,19 @@
       "request_id": "WRMJREtvaolh2theocDA",
       "seconds": 0.88,
       "mouth": "017459933697621000"
+    },
+    "show_goods_reply": {
+      "hash": "f8e53d54f0a824de",
+      "date": "2026-12-03",
+      "voice_id": "XvE13Da9dSLvpuCLoEBV",
+      "voice_name": "Benji - Calm Historical Narrator",
+      "model": "eleven_multilingual_v2",
+      "text": "Take a look. Cash only.",
+      "chars": 23,
+      "chars_total": 9,
+      "request_id": "jUcGmzQiUm4JFhp8J5SZ",
+      "seconds": 1.63,
+      "mouth": "694999722211000288546654431101100"
     }
   },
   "voice": {

@@ -3734,6 +3734,11 @@ StringTable {
      Target_en_us "More people arrive every week with no papers. The registry cannot keep up."
      Comment "Pack patch of the role_office dialogue's line rumour (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
     }
+    CustomStringTableItem "{8E344EA20B031F2D}" {
+     Id "LF-Dialogue_RoleOfficeEveron_ShowGoodsReply"
+     Target_en_us "Take a look. Cash only."
+     Comment "Pack patch of the role_office dialogue's line show_goods_reply (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
     CustomStringTableItem "{2E7FB5ABC585967D}" {
      Id "LF-Dialogue_RoleOfficeEveron_What"
      Target_en_us "I handle the paperwork here. Forms, records, keys and permits. Everything has a stamp, and nothing is quick."
@@ -8879,6 +8884,21 @@ StringTable {
      Target_en_us "You are entering the quarry, the one lawless area on Everon. The server rules about starting a fight do not apply here. Gangs and contraband work this ground."
      Comment "Lawless area sign card, What section."
     }
+    CustomStringTableItem "{D55F024FC5821BE4}" {
+     Id "LF-Sign_LevieGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out on the grass."
+     Comment "How line of the Levie garage sign (island polish #6183)."
+    }
+    CustomStringTableItem "{2A05743428D2155E}" {
+     Id "LF-Sign_LevieGarage_Title"
+     Target_en_us "Levie Garage"
+     Comment "Title painted on the Levie garage fascia above the roll-up doors (island polish #6183). Shown in the prompt as Read: Levie Garage."
+    }
+    CustomStringTableItem "{59D2A5E31ACCC1FD}" {
+     Id "LF-Sign_LevieGarage_What"
+     Target_en_us "The village garage: car parts over the counter, tires and tools along the walls, and a respray bench outside."
+     Comment "What line of the Levie garage sign (island polish #6183)."
+    }
     CustomStringTableItem "{ED742D4B1DB4F746}" {
      Id "LF-Sign_LevieHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
@@ -9103,6 +9123,21 @@ StringTable {
      Id "LF-Sign_Mining_What"
      Target_en_us "Iron ore in the rocks here. The furnace stands next to them."
      Comment "Mining sign card, What section."
+    }
+    CustomStringTableItem "{15989AD6ACCBDD13}" {
+     Id "LF-Sign_MontignacHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Montignac town hall sign (island polish #6144)."
+    }
+    CustomStringTableItem "{16F7F7B63D84D459}" {
+     Id "LF-Sign_MontignacHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Montignac town hall fascia over the entrance (island polish #6144). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{C1DA46B712A065A6}" {
+     Id "LF-Sign_MontignacHall_What"
+     Target_en_us "The town hall: the clerk keeps the register, the licenses and the notices for Montignac."
+     Comment "What line of the Montignac town hall sign (island polish #6144)."
     }
     CustomStringTableItem "{1C6E83A09D47B25F}" {
      Id "LF-Sign_MontignacPub_How"

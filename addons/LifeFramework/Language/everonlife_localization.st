@@ -5097,7 +5097,7 @@ CustomStringTableItem "{44869271883D0402}" {
     }
     CustomStringTableItem "{864246B648D44A9E}" {
      Id "LF-Credits_33"
-     Target_en_us "Meshy text-to-image, then Meshy image-to-3D, generated with Meshy"
+     Target_en_us "Modeled in Blender (the first version was generated with Meshy), textures baked from procedural nodes plus the ambientCG Metal038 set (CC0)"
      Comment "Generated from docs/credits.md by tools\cli credits (#481)"
     }
     CustomStringTableItem "{C23117FC3D0CE6E0}" {
@@ -6174,6 +6174,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Id "LF-Dialogue_RoleOffice_Rumour"
      Target_en_us "More people arrive every week with no papers. The registry cannot keep up."
      Comment "Dialogue caption, spoken by the role_office NPC (text only; tools/assets/dialogue/role_office). Changing it needs: tools\\cli asset dialogue role_office"
+    }
+    CustomStringTableItem "{77F83F7DC52016E3}" {
+     Id "LF-Dialogue_RoleOffice_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_office NPC."
     }
     CustomStringTableItem "{B2D6F6170AE646BB}" {
      Id "LF-Dialogue_RoleOffice_SayBye"

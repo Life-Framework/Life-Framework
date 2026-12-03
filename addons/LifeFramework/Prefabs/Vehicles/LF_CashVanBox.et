@@ -2,7 +2,7 @@ GenericEntity {
  ID "A908E60A6B28E16B"
  components {
   MeshObject "{DD1430401517CCCD}" {
-   Object "{68BDC4DAC1963093}Assets/Props/Roleplay/CashStrongbox/CashStrongbox.xob"
+   Object "{86FF4285413C3221}Assets/Props/Money/CashVanBox/CashVanBox.xob"
   }
   LF_LockComponent "{9AC0E5A619840D55}" {
    m_bDebugLocked 1
@@ -12,7 +12,7 @@ GenericEntity {
     UserActionContext "{4583EEE8E8892ABA}" {
      ContextName "default"
      Position PointInfo "{64F6E2D9902BAD68}" {
-      Offset 0 0.4 0
+      Offset 0 0.5 0
      }
      Radius 2.5
     }
