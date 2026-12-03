@@ -163,7 +163,7 @@
     "turf": {
       "plot": "p5",
       "hostless": true,
-      "kit": "turf-pole",
+      "kit": "montignac-turf",
       "why": [
         "free plot p5 (92 x 46 m, ground 159.7 to 164.2 m) is 28.5 m off the N-S road r47 and 26 m from the chapel b144; the tool's proposal, kept. The finder offers no plot nearer: the closest is p8 (145 m out, 46 m off a road), and the hall b02 stands 36 m from the centre with no free ground around it",
         "RISK for the fit card: p5 is 176 m from the survey centre, not on the hall square; the fit card measures open ground nearer the hall with `tools\\cli place` and moves the anchor, or reports it",

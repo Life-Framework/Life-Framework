@@ -4,15 +4,15 @@
   "slot": "turf",
   "plot": "p5",
   "hostless": true,
-  "kit": "turf-pole",
+  "kit": "montignac-turf",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_montignac_turf.layer",
   "kinds": [
     "turf-pole"
   ],
-  "rows": 1,
+  "rows": 5,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-12-01"
+  "date": "2026-12-03"
 }

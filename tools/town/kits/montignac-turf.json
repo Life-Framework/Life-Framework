@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "kit": "montignac-turf",
+  "system": "turf-pole",
+  "source": {
+    "file": "addons/LF_Everon1989/Worlds/Everon1989Grid/Everon1989Grid_Layers/Grid_slice_tu_8.layer",
+    "group": "Grid_slice_tu_8_R0_1",
+    "origin": "Grid_slice_tu_8_R0_1",
+    "frame": "origin-entity",
+    "also": [
+      "tools/town/kits/sources/meaux-turf-props.txt"
+    ]
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -0.5,
+        -3
+      ],
+      "max": [
+        5,
+        5.5
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The turf-pole kit for Montignac's free plot p5 (#6143): the pole as in the shared kit, plus what makes the corner read as a place at 22:00. A street lamp (lit 18:00 to 06:00) stands 3 m from the pole so the pole and its radius are found in the dark, a green street bench with two sit places and a trash bin sit on the pole's east side, and a message board stands behind the pole for the crew's notices. Hostless: the kit never turns, rows rest on the probed ground (--terrain). The pole's id is the place slug ({place}). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "turf-pole",
+      "name": "Turf_Pole",
+      "prefab": "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_TurfPoleComponent",
+          "set": {
+            "m_sPoleId": "\"{place}\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "turf-lamp",
+      "name": "Turf_Lamp",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3,
+        0,
+        -2.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "turf-bench",
+      "name": "Turf_Bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        4.5,
+        0,
+        1.5
+      ],
+      "yaw": 270,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.06
+    },
+    {
+      "id": "turf-bin",
+      "name": "Turf_Bin",
+      "prefab": "{5E99DD1E8377D27F}Prefabs/Props/Garbage/Bins/TrashBin_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.5,
+        0,
+        3.5
+      ],
+      "yaw": 270,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "turf-board",
+      "name": "Turf_Board",
+      "prefab": "{8DBE697AA61EA7E3}Prefabs/Structures/Civilian/MessageBoard/MessageBoardSmall_01/MessageBoardSmall_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        5.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}

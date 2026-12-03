@@ -37,7 +37,7 @@
     },
     "south": {
       "plot": "south-p4",
-      "kit": "lighthouse-drop",
+      "kit": "lighthouse-drop-south",
       "hostless": true,
       "why": [
         "free plot p4 (42 x 26 m, ground 1.7 to 4.7 m) on the point 29 m north of the south lighthouse (the LightBeacon on the rocks at 6103, 3352, 58 m east of the scout label); p8 sat 58 m up the hill amid bushes, p4 is the nearest open ground; helicopter and truck both reach it"
