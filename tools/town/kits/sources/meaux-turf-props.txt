@@ -1,0 +1,5 @@
+Vanilla props the Meaux turf kit adds around the pole (#6162): a lit street lamp for 22:00, a street bench, a trash bin and a message board. GUIDs resolved from the game's own prefab index, listed because the kit check wants every vanilla GUID in a source file.
+{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et
+{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et
+{5E99DD1E8377D27F}Prefabs/Props/Garbage/Bins/TrashBin_02.et
+{8DBE697AA61EA7E3}Prefabs/Structures/Civilian/MessageBoard/MessageBoardSmall_01/MessageBoardSmall_01.et

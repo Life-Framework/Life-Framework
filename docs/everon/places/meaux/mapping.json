@@ -87,7 +87,7 @@
     "turf": {
       "plot": "p3",
       "hostless": true,
-      "kit": "turf-pole",
+      "kit": "meaux-turf",
       "why": [
         "free plot p3 (28 x 24 m, ground 13.9 to 14.9 m) is 10 m from the survey centre and 16.9 m off the E-W road r14, beside the newspaper kiosk b01: open ground on the square, the nearest plot to the centre the finder offers",
         "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
