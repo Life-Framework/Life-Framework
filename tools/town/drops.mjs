@@ -18,7 +18,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CLAIMS_DIR, LAYER_DIR, claimNameOf, layerNameOf } from "./check.mjs";
-import { anchorFor, framedRows, planFitSeated } from "./fit.mjs";
+import { PARKED_CARS_KIT, anchorFor, framedRows, planFitSeated } from "./fit.mjs";
 import { toLocal, toWorld } from "./kit.mjs";
 import { checkMapping, loadTemplate } from "./map.mjs";
 import { shellReader } from "./seat.mjs";
@@ -293,6 +293,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     const template = loadTemplate(mapping.template, root);
     const slot = template.slots.find((s) => s.id === slotId);
     if (!slot || slot.host !== "outposts") throw new Error(`the ${template.kind} template has no outposts slot '${slotId}'`);
+    if (slot.kit === PARKED_CARS_KIT) throw new Error(`slot ${slotId} is a parked-cars slot: run tools\\cli town parked-cars ${place}${slotId === PARKED_CARS_KIT ? "" : ` --slot ${slotId}`} (town drops would overwrite its markers with parcel drops)`);
     slotKit = slot.kit;
     const entry = mapping.slots?.[slotId];
     if (!entry || entry.none) throw new Error(`slot ${slotId} is not mapped (an entry with "drops": [{ place, building }])`);

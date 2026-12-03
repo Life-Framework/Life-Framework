@@ -5,15 +5,7 @@
   "drops": [
     {
       "place": "montignac",
-      "building": "b02"
-    },
-    {
-      "place": "montignac",
       "building": "b38"
-    },
-    {
-      "place": "montignac",
-      "building": "b26"
     },
     {
       "place": "montignac",
@@ -21,11 +13,19 @@
     },
     {
       "place": "montignac",
-      "building": "b11"
+      "building": "b49"
     },
     {
       "place": "montignac",
-      "building": "b14"
+      "building": "b53"
+    },
+    {
+      "place": "montignac",
+      "building": "b69"
+    },
+    {
+      "place": "montignac",
+      "building": "b71"
     }
   ],
   "kit": "parked-cars",
