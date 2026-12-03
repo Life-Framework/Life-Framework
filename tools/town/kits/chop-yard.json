@@ -42,6 +42,7 @@
       "prefab": null,
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         3.8,
         0.1,
@@ -75,6 +76,7 @@
       "prefab": null,
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         -6.6,
         0.1,
@@ -108,6 +110,7 @@
       "prefab": null,
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         -6.8,
         0.1,
@@ -141,6 +144,7 @@
       "prefab": null,
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         -2.6,
         0.1,
@@ -174,6 +178,7 @@
       "prefab": null,
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         -4.6,
         0.1,
@@ -208,7 +213,7 @@
       "verb": "on workbench-01",
       "offset": [
         5,
-        1.08,
+        1.12,
         13.6
       ],
       "yaw": -90,
@@ -232,6 +237,7 @@
       "prefab": "{5CA44F8D9F7491ED}Prefabs/Props/VehicleParts/Tires/Tire_M151A2_pile.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         4.7,
         0.1,
@@ -246,6 +252,7 @@
       "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         4.8,
         0.1,
@@ -260,6 +267,7 @@
       "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         3.9,
         0.1,
@@ -274,6 +282,7 @@
       "prefab": "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         5.05,
         0.1,
@@ -289,6 +298,7 @@
       "prefab": "{9C2E4A7B1D5F8036}Prefabs/Crime/LF_ChopBench.et",
       "role": "interactable",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         0,
         0.1,
@@ -312,6 +322,7 @@
       "prefab": "{A81F99C793D11875}Prefabs/Props/VehicleParts/Tires/Tire_M151A2.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         3.5,
         0.1,
@@ -326,6 +337,7 @@
       "prefab": "{A81F99C793D11875}Prefabs/Props/VehicleParts/Tires/Tire_M151A2.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         3.6,
         0.1,
@@ -340,6 +352,7 @@
       "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         2.2,
         0.1,
@@ -354,6 +367,7 @@
       "prefab": "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         4.8,
         0.1,
@@ -368,6 +382,7 @@
       "prefab": "{EB084C400AABD1D3}Prefabs/Props/Wrecks/M151A2_wreck/M151A2_wreck.et",
       "role": "dressing",
       "verb": "on floor",
+      "mount": "terrain",
       "offset": [
         -4.6,
         0.1,
@@ -385,7 +400,7 @@
       "verb": "on workbench-01",
       "offset": [
         5.05,
-        1.08,
+        1.12,
         12.85
       ],
       "yaw": 0,
@@ -401,7 +416,7 @@
       "verb": "on chop-lamp-bench",
       "offset": [
         5.05,
-        1.36,
+        1.4,
         12.85
       ],
       "yaw": 0,
@@ -435,6 +450,143 @@
         4.8,
         1.465,
         8.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "engine-crane-01",
+      "prefab": "{90A74133C1DC6226}Prefabs/Props/Industrial/Repair/EngineCrane_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -1.2,
+        0.1,
+        17.2
+      ],
+      "yaw": 160,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "air-compressor-01",
+      "prefab": "{5D31850B326BA246}Prefabs/Props/Industrial/AirCompressor_01/AirCompressor_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        5.4,
+        0.1,
+        10.3
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "gas-tank-01-blue",
+      "prefab": "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        5.7,
+        0.1,
+        14.9
+      ],
+      "yaw": 30,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "jerrycan-01-a",
+      "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        2.6,
+        0.1,
+        8.9
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "jerrycan-01-b",
+      "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        2.1,
+        0.1,
+        9.3
+      ],
+      "yaw": -50,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "tool-box-01-red",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -3.4,
+        0.1,
+        15.8
+      ],
+      "yaw": 70,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-metal-01-rust",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -1.8,
+        0.1,
+        10.2
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chop-lamp-wreck",
+      "name": "Chop_Lamp_Wreck",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on barrel-metal-01-rust",
+      "offset": [
+        -1.8,
+        1.172,
+        10.2
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chop-glow-wreck",
+      "name": "Chop_Glow_Wreck",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on chop-lamp-wreck",
+      "offset": [
+        -1.8,
+        1.452,
+        10.2
       ],
       "yaw": 0,
       "class": "GenericEntity",
