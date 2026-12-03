@@ -8851,7 +8851,7 @@ StringTable {
     }
     CustomStringTableItem "{59D2A5E31ACCC1FD}" {
      Id "LF-Sign_LevieGarage_What"
-     Target_en_us "The village garage: car parts over the counter, tyres and tools along the walls, and a respray bench outside."
+     Target_en_us "The village garage: car parts over the counter, tires and tools along the walls, and a respray bench outside."
      Comment "What line of the Levie garage sign (island polish #6183)."
     }
     CustomStringTableItem "{ED742D4B1DB4F746}" {

@@ -396,7 +396,7 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        6.3,
+        5.6,
         0,
         0
       ],
@@ -428,7 +428,7 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        5.4,
+        4.9,
         0,
         -3
       ],
@@ -443,7 +443,7 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        5.4,
+        4.9,
         0,
         1.9
       ],
@@ -458,7 +458,7 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        5.5,
+        4.9,
         0,
         -1.4
       ],
@@ -473,7 +473,7 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        5.85,
+        5.25,
         0,
         -1.4
       ],
@@ -488,7 +488,7 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        7.3,
+        6,
         0,
         -2.2
       ],
@@ -503,7 +503,7 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        5.3,
+        4.8,
         0,
         -2.4
       ],
@@ -517,7 +517,7 @@
       "role": "dressing",
       "verb": "on livery-bay",
       "offset": [
-        6.3,
+        5.6,
         1.15,
         -0.5
       ],
@@ -530,7 +530,7 @@
       "role": "dressing",
       "verb": "on livery-bay",
       "offset": [
-        6.3,
+        5.6,
         1.15,
         -0.15
       ],
@@ -543,7 +543,7 @@
       "role": "dressing",
       "verb": "on livery-bay",
       "offset": [
-        6.3,
+        5.6,
         1.15,
         0.35
       ],
@@ -556,7 +556,7 @@
       "role": "dressing",
       "verb": "on livery-bay",
       "offset": [
-        6.3,
+        5.6,
         1.15,
         0.75
       ],
@@ -571,7 +571,7 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        6.3,
+        5.6,
         0,
         2
       ],
@@ -597,9 +597,9 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        7.6,
+        5.4,
         0,
-        2.8
+        2.9
       ],
       "yaw": 0,
       "wall": "free",
