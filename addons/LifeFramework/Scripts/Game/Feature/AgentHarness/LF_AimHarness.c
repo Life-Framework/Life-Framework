@@ -60,6 +60,10 @@ class LF_AimHarness
 		if (scripted)
 			owner = scripted.GetOwner();
 
+		// A town board's card rows sit on its cork child; the board is named by its layer entity (#6227).
+		if (LF_TownBoardCardAction.Cast(action))
+			owner = LF_TownBoardCardAction.BoardOf(owner);
+
 		return Describe(action.Type().ToString(), owner);
 	}
 
