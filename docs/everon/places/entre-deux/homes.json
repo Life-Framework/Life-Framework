@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "place": "entre-deux",
+ "homes": [
+  {
+   "id": "sp:b08",
+   "houseId": "entre-deux.home.sp-b08",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b11",
+   "houseId": "entre-deux.home.sp-b11",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b12",
+   "houseId": "entre-deux.home.sp-b12",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b24",
+   "houseId": "entre-deux.home.sp-b24",
+   "tier": "T3",
+   "price": 8000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b06",
+   "type": "shed",
+   "partOf": "sp:b08",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b14",
+   "type": "garage",
+   "partOf": "sp:b24",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}
