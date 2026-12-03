@@ -9164,6 +9164,21 @@ StringTable {
      Target_en_us "Iron ore in the rocks here. The furnace stands next to them."
      Comment "Mining sign card, What section."
     }
+    CustomStringTableItem "{B2B2371A984CD8CD}" {
+     Id "LF-Sign_MontignacFactory_How"
+     Target_en_us "Ask the clerk at the desk inside the front door. The office is open on weekdays."
+     Comment "How line of the Montignac factory sign (island polish #6149)."
+    }
+    CustomStringTableItem "{57506E8EAD9CAD5B}" {
+     Id "LF-Sign_MontignacFactory_Title"
+     Target_en_us "Montignac Works"
+     Comment "Title painted on the Montignac factory fascia over the front door (island polish #6149). Shown in the prompt as Read: Montignac Works."
+    }
+    CustomStringTableItem "{F7553F5587D3A701}" {
+     Id "LF-Sign_MontignacFactory_What"
+     Target_en_us "The works office: the clerk keeps the shift rota and the stock list for the Montignac factory."
+     Comment "What line of the Montignac factory sign (island polish #6149)."
+    }
     CustomStringTableItem "{7B5B1975220AD67E}" {
      Id "LF-Sign_MontignacGarage_How"
      Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."

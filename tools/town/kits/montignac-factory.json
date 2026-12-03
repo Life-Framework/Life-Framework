@@ -1,0 +1,686 @@
+{
+  "schema": 1,
+  "kit": "montignac-factory",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/montignac-factory.json",
+    "origin": "authored",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{51F233A0BA73532A}Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 1.054
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -9,
+        -5
+      ],
+      "max": [
+        11,
+        16
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The Montignac works office (b41, Office_E_01, #6149), the same prefab as the prison gate, so its ground floor is y 1.054 and spans x -8.4..7.9, z -7.2..6.3 with the basement stair (x -4.9..-2.7, z 3.2..4.1) and the front door (x -4.4) and east door (x 7.8, z -0.8) kept clear. The hall holds a foreman's desk with a clerk, two staff desks, the shift rota board and clock, and a loading corner of pallets and crates at the back; five ceiling lamps and four window glows light it for 22:00; a Factory fascia hangs over the front door. The street side has a pallet and drum yard, a bin and bench, and two lanterns on the drums. No till, no safe, no work desk (the gathering jobs are the only desk jobs). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "foreman-desk",
+      "prefab": "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        -2.6,
+        1.054,
+        -1.6
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "foreman-clerk",
+      "name": "Montignac_Factory_Clerk",
+      "prefab": "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -1.7,
+        1.054,
+        -1.6
+      ],
+      "yaw": 90,
+      "class": "LF_NpcBaseEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "foreman-chair",
+      "prefab": "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        1.054,
+        -2.6
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "foreman-typewriter",
+      "prefab": "{4DBA189750F6F017}Prefabs/Props/Civilian/Typewriter_01/Typewriter_01_grey.et",
+      "role": "dressing",
+      "verb": "on foreman-desk",
+      "offset": [
+        -2.6,
+        2.009,
+        -1.9
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "visitor-chair",
+      "prefab": "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -3.5,
+        1.054,
+        -1.6
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "rota-board",
+      "prefab": "{E7AD7B406C39CD56}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V2.et",
+      "role": "board",
+      "verb": "against wall",
+      "offset": [
+        7.72,
+        2.6,
+        -4
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "shift-clock",
+      "prefab": "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        7.72,
+        3.3,
+        -2
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-bench",
+      "prefab": "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -8.1,
+        1.054,
+        0
+      ],
+      "yaw": 90,
+      "wall": "-x",
+      "floor": "f0"
+    },
+    {
+      "id": "west-desk-1",
+      "prefab": "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        1.054,
+        -2.6
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "west-chair-1",
+      "prefab": "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -5.2,
+        1.054,
+        -2.6
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "west-desk-2",
+      "prefab": "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        1.054,
+        -0.9
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "west-chair-2",
+      "prefab": "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -5.2,
+        1.054,
+        -0.9
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stock-pallet-1",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5.6,
+        1.054,
+        -3.9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "stock-crate-1",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "on stock-pallet-1",
+      "offset": [
+        5.6,
+        1.054,
+        -3.9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stock-pallet-2",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.8,
+        1.054,
+        -3.9
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "stock-crate-2",
+      "prefab": "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et",
+      "role": "dressing",
+      "verb": "on stock-pallet-2",
+      "offset": [
+        3.8,
+        1.054,
+        -3.9
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stock-palletbox",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6.9,
+        1.054,
+        -3.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stock-boxes",
+      "prefab": "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2,
+        1.054,
+        -3.9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "factory-lamp-1",
+      "name": "Montignac_Factory_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        3.6,
+        -1.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "factory-lamp-2",
+      "name": "Montignac_Factory_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.8,
+        3.6,
+        -1.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "factory-lamp-3",
+      "name": "Montignac_Factory_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -3.9,
+        3.6,
+        -3.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "factory-lamp-4",
+      "name": "Montignac_Factory_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3.5,
+        3.6,
+        -3.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "factory-lamp-5",
+      "name": "Montignac_Factory_Lamp_5",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        6.2,
+        3.6,
+        -3.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "factory-glow-1",
+      "name": "Montignac_Factory_Glow_1",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -7.4,
+        2.4,
+        6.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "factory-glow-2",
+      "name": "Montignac_Factory_Glow_2",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.2,
+        2.4,
+        6.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "factory-glow-3",
+      "name": "Montignac_Factory_Glow_3",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.4,
+        2.4,
+        6.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "factory-glow-4",
+      "name": "Montignac_Factory_Glow_4",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        5.4,
+        2.4,
+        6.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "factory-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -4.4,
+        3.9,
+        6.62
+      ],
+      "yaw": 0,
+      "wall": "+z",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"factory_montignac\"",
+            "m_vRimColor": "0.2 0.2 0.2",
+            "m_vPaintColor": "0.16 0.2 0.28",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "yard-pallet-1",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2,
+        0,
+        9.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true,
+      "mount": "terrain"
+    },
+    {
+      "id": "yard-palletbox",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.6,
+        0,
+        9.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "yard-pallet-pile",
+      "prefab": "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1,
+        0,
+        11.2
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "yard-drum-1",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.6,
+        0,
+        4.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "yard-drum-2",
+      "prefab": "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10.4,
+        0,
+        4.7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "yard-drum-3",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10,
+        0,
+        5.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "yard-bin",
+      "prefab": "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -1,
+        0,
+        8.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "yard-bench",
+      "prefab": "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -8,
+        0,
+        8.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "lantern-drum1-lamp",
+      "name": "Montignac_Factory_lantern-drum1",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        9.6,
+        1.09,
+        4.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "lantern-drum1-glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        9.6,
+        1.37,
+        4.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "lantern-drum2-lamp",
+      "name": "Montignac_Factory_lantern-drum2",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10.4,
+        1.09,
+        4.7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "lantern-drum2-glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        10.4,
+        1.37,
+        4.7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}

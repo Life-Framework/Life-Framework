@@ -1,0 +1,199 @@
+GenericEntity Fit_montignac_factory_Place {
+ components {
+  LF_PlaceComponent "{F07C766C81574F00}" {
+   m_sKind "Workplace"
+   m_sId "montignac.factory"
+  }
+  LF_FittedBuildingComponent "{BB90E9F596CFFD46}" {
+  }
+ }
+ coords 4687.2 162.3 7069.1
+}
+GenericEntity Fit_montignac_factory_foreman_desk : "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et" {
+ coords 4688.461 162.254 7071.88
+ angleY -124
+}
+LF_NpcBaseEntity Fit_montignac_factory_foreman_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 4687.715 162.254 7071.377
+ angleY -124
+}
+GenericEntity Fit_montignac_factory_foreman_chair : "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et" {
+ coords 4686.99 162.254 7072.094
+ angleY -34
+}
+GenericEntity Fit_montignac_factory_foreman_typewriter : "{4DBA189750F6F017}Prefabs/Props/Civilian/Typewriter_01/Typewriter_01_grey.et" {
+ coords 4688.293 163.209 7072.129
+ angleY 56
+}
+GenericEntity Fit_montignac_factory_visitor_chair : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 4689.207 162.254 7072.384
+ angleY 56
+}
+GenericEntity Fit_montignac_factory_rota_board : "{E7AD7B406C39CD56}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V2.et" {
+ coords 4678.581 163.8 7068.111
+ angleY 56
+}
+GenericEntity Fit_montignac_factory_shift_clock : "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et" {
+ coords 4679.725 164.5 7066.471
+ angleY 56
+}
+GenericEntity Fit_montignac_factory_hall_bench : "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et" {
+ coords 4693.915 162.254 7073.629
+ angleY -124
+}
+GenericEntity Fit_montignac_factory_west_desk_1 : "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et" {
+ coords 4690.72 162.254 7074.611
+ angleY -124
+}
+GenericEntity Fit_montignac_factory_west_chair_1 : "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et" {
+ coords 4690.057 162.254 7074.163
+ angleY 56
+}
+GenericEntity Fit_montignac_factory_west_desk_2 : "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et" {
+ coords 4691.671 162.254 7073.201
+ angleY -124
+}
+GenericEntity Fit_montignac_factory_west_chair_2 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 4691.008 162.254 7072.754
+ angleY 56
+}
+GenericEntity Fit_montignac_factory_stock_pallet_1 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 4680.377 162.254 7069.202
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_stock_crate_1 : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 4680.377 162.254 7069.202
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_stock_pallet_2 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 4681.869 162.254 7070.208
+ angleY -124
+}
+GenericEntity Fit_montignac_factory_stock_crate_2 : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+ coords 4681.869 162.254 7070.208
+ angleY -124
+}
+GenericEntity Fit_montignac_factory_stock_palletbox : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 4679.355 162.275 7068.392
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_stock_boxes : "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et" {
+ coords 4683.361 162.254 7071.215
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_factory_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4691.335 164.8 7073.699
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_factory_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4688.683 164.8 7071.909
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_factory_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4688.42 164.8 7074.265
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_factory_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4682.173 164.8 7070.293
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_factory_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4679.935 164.8 7068.783
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_factory_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4696.914 163.6 7067.932
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_factory_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4692.603 163.6 7065.024
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_factory_glow_3 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4689.618 163.6 7063.011
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_factory_glow_4 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4686.302 163.6 7060.775
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_factory_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "factory_montignac"
+   m_vRimColor 0.2 0.2 0.2
+   m_vPaintColor 0.16 0.2 0.28
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4694.546 165.1 7066.079
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_yard_pallet_1 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 4690.798 161.2 7060.189
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_yard_palletbox : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 4689.472 160.99 7059.294
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_yard_pallet_pile : "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et" {
+ coords 4692.634 160.968 7059.256
+ angleY 166
+}
+GenericEntity Fit_montignac_factory_yard_drum_1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4681.59 160.986 7060.25
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_yard_drum_2 : "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et" {
+ coords 4681.206 160.971 7059.388
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_yard_drum_3 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4682.041 160.962 7058.865
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_yard_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4692.726 160.969 7062.695
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_yard_bench : "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et" {
+ coords 4698.53 161.087 7066.61
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_lantern_drum1_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4681.59 160.968 7060.25
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_lantern_drum1_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4681.59 160.966 7060.25
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_lantern_drum2_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4681.206 160.933 7059.388
+ angleY 146
+}
+GenericEntity Fit_montignac_factory_lantern_drum2_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4681.206 160.928 7059.388
+ angleY 146
+}

@@ -154,6 +154,7 @@
     },
     "factory": {
       "building": "b41",
+      "kit": "montignac-factory",
       "score": 0.744,
       "why": [
         "type industrial (first choice)",
