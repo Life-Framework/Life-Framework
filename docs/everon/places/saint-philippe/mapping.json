@@ -155,6 +155,7 @@
     },
     "range": {
       "building": "b95",
+      "kit": "saint-philippe-range",
       "alternatives": [
         {
           "building": "b102"
@@ -214,7 +215,7 @@
     "parcel-drops": {
       "drops": [
         { "place": "saint-philippe-districts", "building": "b34" },
-        { "place": "saint-philippe-dock", "building": "b05", "turn": 2, "sideways": 0, "dy": 0.111 },
+        { "place": "saint-philippe-dock", "building": "b05", "turn": 0, "sideways": 0 },
         { "place": "saint-philippe-dock", "building": "b14" },
         { "place": "saint-philippe-dock", "building": "b24" },
         { "place": "saint-philippe-dock", "building": "b35" }
