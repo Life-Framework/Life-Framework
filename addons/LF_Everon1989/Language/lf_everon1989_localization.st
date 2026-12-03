@@ -7739,6 +7739,21 @@ StringTable {
      Target_en_us "The cafe on the square: bottled drinks and a bite to eat at the counter."
      Comment "What line of the square cafe sign (night re-check 2026-11-25)."
     }
+     CustomStringTableItem "{20237D9A34A3E51A}" {
+     Id "LF-Sign_ChotainGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Chotain garage sign (#6201)."
+    }
+    CustomStringTableItem "{3658116C387EFCA8}" {
+     Id "LF-Sign_ChotainGarage_Title"
+     Target_en_us "Chotain Garage"
+     Comment "Title painted on the Chotain garage fascia on the front wall (#6201). Shown in the prompt as Read: Chotain Garage."
+    }
+    CustomStringTableItem "{B7926A967D138845}" {
+     Id "LF-Sign_ChotainGarage_What"
+     Target_en_us "The village lock-up garage: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Chotain garage sign (#6201)."
+    }
     CustomStringTableItem "{6D9328D1565FFCD0}" {
      Id "LF-Sign_ChotainHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
@@ -11729,5 +11744,5 @@ StringTable {
      Target_en_us "Alpha: progress can be wiped, with 24 hours' notice on Discord"
      Comment "Join notice toast at a player's first spawn of the session (#1448); the joinNotice.key of the flagship."
     }
- }
+}
 }
