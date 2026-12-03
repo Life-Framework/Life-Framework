@@ -111,6 +111,7 @@
     },
     "house": {
       "building": "b05",
+      "kit": "chotain-house",
       "score": 0.856,
       "why": [
         "type house (first choice)",
