@@ -206,15 +206,15 @@
     },
     "parked-cars": {
       "drops": [
-        { "place": "montignac", "building": "b02" },
-        { "place": "montignac", "building": "b38" },
-        { "place": "montignac", "building": "b03" },
-        { "place": "montignac", "building": "b04" },
-        { "place": "montignac", "building": "b11" },
+        { "place": "montignac", "building": "b02", "nudge": [-1, 1] },
+        { "place": "montignac", "building": "b38", "nudge": [-1.8, -0.9] },
+        { "place": "montignac", "building": "b26" },
+        { "place": "montignac", "building": "b43" },
+        { "place": "montignac", "building": "b11", "nudge": [0.8, -0.6] },
         { "place": "montignac", "building": "b14" }
       ],
       "why": [
-        "island polish #6017, card #6140: six parked-car markers on six buildings: the kerb of the hall (b02) and of the pub (b38), the driveways of four homes (b03, b04, b11, b14), so the square and its side streets are not empty",
+        "island polish #6017, card #6140: six parked-car markers on six buildings: the kerb of the hall (b02) and of the pub (b38), the driveways of four homes (b26, b43, b11, b14), so the square and its side streets are not empty; b03 and b04 were tried first and their cars stood in a gate swing and a wooden wall (strict audit), so b26 and b43 replace them; b02, b38 and b11 carry a nudge a refit keeps",
         "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the taxi rank (b01 frontage), the board kerb or a door, which the fit card's contact check enforces"
       ]
     }
