@@ -48,6 +48,7 @@ async function run() {
     const s = on({ verb: "stand", entityName: pad, side }, 30000);
     if (s.status !== "ok") { console.log(`${side}: stand ${String(s.detail).slice(0, 80)}`); if (/entity_not_found/.test(String(s.detail))) break; continue; }
     stoodSides++;
+    wait(1500); // the pole streams in after a stand: the first read on a fresh spot can be `none`
     for (const pitch of PITCHES) {
       on({ verb: "input", action: "CharacterPitch", value: pitch }, 8000);
       const aim = String(on({ verb: "aim", words: [] }, 10000).detail);

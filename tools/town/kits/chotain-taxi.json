@@ -30,7 +30,7 @@
     },
     "front": "+z",
     "counters": [],
-    "adapt": "Variant of the taxi kit for Chotain's b01 (a 527 m2 U-shaped house whose garage wing is where the generic offsets land): the rank stands on the paved apron just east of the house's east corner, 17 to 20 m from its centre toward the front, the cab parked beside the stand sign. Rows are rigid: shift, never stretch."
+    "adapt": "Variant of the taxi kit for Chotain's b01 (a 527 m2 U-shaped house whose garage wing is where the generic offsets land): the rank stands on the paved apron just east of the house's east corner, 17 to 20 m from its centre toward the front, the cab parked beside the stand sign. The pad row sits on the stand pole 1.5 m over the apron (the pad has no mesh: the engine finds it only when the aim ray ends on a solid within 0.6 m of its origin, #6685). Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -40,8 +40,8 @@
       "role": "interactable",
       "verb": "on floor",
       "offset": [
-        -13.6,
-        -0.45,
+        -13.84,
+        1.05,
         17.12
       ],
       "yaw": 0,
