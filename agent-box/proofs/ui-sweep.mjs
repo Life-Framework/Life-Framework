@@ -267,7 +267,7 @@ async function runUiSweep(args) {
     }
     // The classes the F key lists here, in the order a player would pick.
     const classes = [...new Set(offered.split(",").map((x) => x.split("@")[0].trim()).filter((x) => /^LF_\w+Action/.test(x)))];
-    const prefer = ["LF_VehicleLotAction", "LF_ShopAction", "LF_StoreTillAction", "LF_ATMQuickAction", "LF_LicenceDeskAction", "LF_QuestAction", "LF_TraderSellAction", "LF_PriceBoardReadAction", "LF_OrganizationDeskAction", "LF_OrgWarBoardReadAction", "LF_PhoneDialAction", "LF_JailBailAction", "LF_DutyAction", "LF_ExportBoardTakeAction", "LF_RankBoardReadAction", "LF_WantedBoardReadAction", "LF_SignReadAction"];
+    const prefer = ["LF_VehicleLotAction", "LF_ShopAction", "LF_StoreTillAction", "LF_ATMQuickAction", "LF_ATMAction", "LF_LicenceDeskAction", "LF_QuestAction", "LF_TraderSellAction", "LF_PriceBoardReadAction", "LF_OrganizationDeskAction", "LF_OrgWarBoardReadAction", "LF_PhoneDialAction", "LF_JailBailAction", "LF_DutyAction", "LF_ExportBoardTakeAction", "LF_RankBoardReadAction", "LF_WantedBoardReadAction", "LF_SignReadAction"];
     const pick = prefer.find((p) => classes.includes(p)) || classes[0];
     const hostRow = offered.split(",").find((x) => x.startsWith(`${pick}@`));
     const host = hostRow ? hostRow.split("@")[1].trim() : entity;
