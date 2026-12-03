@@ -11,3 +11,37 @@ GenericEntity AirfieldHangar_DealerChair : "{0DC4F830876C6671}Prefabs/Props/Furn
 SCR_ChimeraCharacter AirfieldHangar_Dealer : "{6C15AD6764DB04FB}Prefabs/Characters/Airfield/LF_Npc_HeliDealer.et" {
  coords 0.4 0.17 7.8
 }
+GenericEntity AirfieldHangar_Stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 1.5 0.17 7.8
+}
+GenericEntity AirfieldHangar_Workbench : "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et" {
+ coords -8 0.17 14
+ angleY 90
+}
+GenericEntity AirfieldHangar_ToolBox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords -6 0.17 13.2
+}
+GenericEntity AirfieldHangar_Barrel1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords -11 0.17 11
+}
+GenericEntity AirfieldHangar_Barrel2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords -11 0.17 12.2
+}
+GenericEntity AirfieldHangar_Jerrycan : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords -9.8 0.17 11.4
+}
+GenericEntity AirfieldHangar_Tires : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords -7 0.17 10
+}
+GenericEntity AirfieldHangar_Pallet : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 8 0.17 13
+}
+GenericEntity AirfieldHangar_PalletBox : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 8 0.17 10.5
+}
+GenericEntity AirfieldHangar_Crate1 : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+ coords 10.4 0.17 12.2
+}
+GenericEntity AirfieldHangar_Crate2 : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 10.4 0.17 13.8
+}

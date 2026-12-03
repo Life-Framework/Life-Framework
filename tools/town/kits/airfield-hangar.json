@@ -20,12 +20,12 @@
     "footprint": {
       "source": "rows",
       "min": [
-        -0.9,
+        -11,
         7.8
       ],
       "max": [
-        0.4,
-        9
+        10.4,
+        14
       ]
     },
     "front": null,
@@ -76,6 +76,219 @@
       ],
       "yaw": 0,
       "class": "SCR_ChimeraCharacter",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-stool",
+      "name": "AirfieldHangar_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        0,
+        7.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-workbench",
+      "name": "AirfieldHangar_Workbench",
+      "prefab": "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -8,
+        0,
+        14
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-toolbox",
+      "name": "AirfieldHangar_ToolBox",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        13.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-barrel-1",
+      "name": "AirfieldHangar_Barrel1",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -11,
+        0,
+        11
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-barrel-2",
+      "name": "AirfieldHangar_Barrel2",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -11,
+        0,
+        12.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-jerrycan",
+      "name": "AirfieldHangar_Jerrycan",
+      "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -9.8,
+        0,
+        11.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-tires",
+      "name": "AirfieldHangar_Tires",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -7,
+        0,
+        10
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-pallet",
+      "name": "AirfieldHangar_Pallet",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        8,
+        0,
+        13
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-pallet-box",
+      "name": "AirfieldHangar_PalletBox",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        8,
+        0,
+        10.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-crate-1",
+      "name": "AirfieldHangar_Crate1",
+      "prefab": "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10.4,
+        0,
+        12.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-crate-2",
+      "name": "AirfieldHangar_Crate2",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10.4,
+        0,
+        13.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-fill-table",
+      "name": "AirfieldHangar_FillTable",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        3.2,
+        8.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-fill-bench",
+      "name": "AirfieldHangar_FillBench",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -8,
+        3.2,
+        12
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-hangar-fill-stock",
+      "name": "AirfieldHangar_FillStock",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        9,
+        3.2,
+        12
+      ],
+      "yaw": 0,
+      "free": true,
       "wall": "free",
       "floor": "f0"
     }

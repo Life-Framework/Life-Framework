@@ -8,11 +8,11 @@
   "kinds": [
     "HeliDealer"
   ],
-  "rows": 3,
+  "rows": 17,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_airfield_hangar_Place"
   },
-  "date": "2026-11-30"
+  "date": "2026-12-03"
 }
