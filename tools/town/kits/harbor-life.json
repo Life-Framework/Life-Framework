@@ -112,6 +112,112 @@
       ]
     },
     {
+      "id": "lamp-pier",
+      "name": "HarborLife_Lamp_Pier",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -21.6,
+        0,
+        -20.6
+      ],
+      "yaw": 0,
+      "lift": 0,
+      "class": "GameEntity"
+    },
+    {
+      "id": "glow-pier",
+      "name": "HarborLife_Glow_Pier",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -21.6,
+        0,
+        -20.6
+      ],
+      "yaw": 0,
+      "lift": 0.25,
+      "class": "GenericEntity"
+    },
+    {
+      "id": "lamp-apron",
+      "name": "HarborLife_Lamp_Apron",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -17.2,
+        0,
+        -19.4
+      ],
+      "yaw": 0,
+      "lift": 0,
+      "class": "GameEntity"
+    },
+    {
+      "id": "glow-apron",
+      "name": "HarborLife_Glow_Apron",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -17.2,
+        0,
+        -19.4
+      ],
+      "yaw": 0,
+      "lift": 0.25,
+      "class": "GenericEntity"
+    },
+    {
+      "id": "barrel-gull",
+      "name": "HarborLife_Barrel",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -22,
+        0,
+        -19.2
+      ],
+      "yaw": 20,
+      "lift": 0.04
+    },
+    {
+      "id": "trap-gull",
+      "name": "HarborLife_Trap",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -21.1,
+        0,
+        -19
+      ],
+      "yaw": 65,
+      "lift": 0.02
+    },
+    {
       "id": "ship-horn",
       "prefab": "{4A360B5CEDDC0855}Prefabs/Atmosphere/LF_ShipHorn.et",
       "role": "dressing",
