@@ -152,7 +152,7 @@ GenericEntity Fit_meaux_garage_livery_bay : "{837750C2B0CBF9D9}Prefabs/Props/LF_
  angleY 88
 }
 GenericEntity Fit_meaux_garage_bay_welder : "{50A752B7D5E679A2}Prefabs/Props/Industrial/Repair/GasWelder_01.et" {
- coords 4607.512 17.876 9462.282
+ coords 4607.812 17.876 9462.292
  angleY 68
 }
 GenericEntity Fit_meaux_garage_bay_tank_1 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
@@ -164,11 +164,11 @@ GenericEntity Fit_meaux_garage_bay_tank_2 : "{10C5A45290A9EEED}Prefabs/Props/Ind
  angleY -92
 }
 GenericEntity Fit_meaux_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
- coords 4606.42 17.892 9462.044
+ coords 4606.819 17.892 9462.058
  angleY -92
 }
 GenericEntity Fit_meaux_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
- coords 4606.091 17.876 9465.735
+ coords 4606.79 17.876 9465.759
  angleY -92
 }
 GenericEntity Fit_meaux_garage_bay_paint_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
@@ -196,7 +196,7 @@ GenericEntity Fit_meaux_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Props/S
    m_vTextColor 1 1 1
   }
  }
- coords 4605.75 17.871 9464.022
+ coords 4606.638 17.875 9467.255
  angleY -92
 }
 GameEntity Fit_meaux_garage_bay_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
