@@ -564,6 +564,7 @@
     },
     "parcel": {
       "building": "b21",
+      "kit": "saint-philippe-parcel",
       "alternatives": [
         {
           "building": "b13"

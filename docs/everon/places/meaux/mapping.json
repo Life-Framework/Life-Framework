@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b03",
+      "kit": "meaux-hall",
       "why": [
         "Mix rule (D9): the vanilla municipal office (type government, 429 m2, 3 floors, interior yes) is the town hall; the tool proposed the church b17, which the village template ranks by type only",
         "26.6 m from the centre"
