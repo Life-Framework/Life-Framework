@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{43F7DBADD0A89700}Configs/Signs/LF_Signs_Everon1989/LF_Signs_SaintPhilippeDock_Dock.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

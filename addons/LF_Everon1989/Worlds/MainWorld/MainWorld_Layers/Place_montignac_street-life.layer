@@ -1,0 +1,56 @@
+GenericEntity Fit_montignac_street_life_bench_b03 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4799.595 163.557 7116.968
+ angleY -119
+}
+SCR_DestructibleEntity Fit_montignac_street_life_bin_b03 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4796.495 163.5 7123.598
+ angleY -119
+}
+SCR_DestructibleEntity Fit_montignac_street_life_flowers_b03 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 4801.096 163.557 7114.544
+ angleY -119
+}
+GenericEntity Fit_montignac_street_life_bench_b04 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4731.425 161.443 7105.568
+ angleY -112
+}
+GenericEntity Fit_montignac_street_life_lamp_b04 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4725.009 0 7111.51
+ angleY -112
+}
+GenericEntity Fit_montignac_street_life_bench_b14 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4783.5 166.623 7044.124
+ angleY 63
+}
+SCR_DestructibleEntity Fit_montignac_street_life_flowers_b14 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 4782.612 166.603 7045.826
+ angleY 63
+}
+GenericEntity Fit_montignac_street_life_lamp_b14 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4776.54 0 7047.918
+ angleY -27
+}
+GenericEntity Fit_montignac_street_life_bench_b26 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4726.193 160.02 7163.541
+ angleY -10
+}
+SCR_DestructibleEntity Fit_montignac_street_life_bin_b26 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4724.087 160.2 7162.956
+ angleY -10
+}
+SCR_DestructibleEntity Fit_montignac_street_life_flowers_b26 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 4727.046 160.122 7160.716
+ angleY 80
+}
+GenericEntity Fit_montignac_street_life_lamp_b26 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4730.482 0 7167.073
+ angleY -10
+}
+SCR_DestructibleEntity Fit_montignac_street_life_flowers_b43 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 4851.345 170.161 7046.554
+ angleY -41
+}
+GenericEntity Fit_montignac_street_life_lamp_b43 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4842.122 0 7022.599
+ angleY -131
+}

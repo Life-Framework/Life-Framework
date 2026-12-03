@@ -15,3 +15,19 @@ GenericEntity Fit_laruns_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/
  }
  coords 7580 81.813 5523
 }
+GenericEntity Fit_laruns_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7576.6 82.235 5523.4
+ angleY 90
+}
+GenericEntity Fit_laruns_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7576.5 82.238 5525.6
+}
+GenericEntity Fit_laruns_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7583.2 0 5520
+}
+GenericEntity Fit_laruns_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 7576.5 82.195 5521.5
+}
+GenericEntity Fit_laruns_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 7583.9 81.204 5521.4
+}

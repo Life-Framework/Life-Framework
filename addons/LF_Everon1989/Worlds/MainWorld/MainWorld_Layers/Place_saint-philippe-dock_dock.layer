@@ -13,3 +13,71 @@ GenericEntity Fit_saint_philippe_dock_dock_crane_spot : "{897C2A6F02D75762}Prefa
  coords 4407.964 1.626 11111.945
  angleY 81
 }
+GenericEntity Fit_saint_philippe_dock_dock_stage_box : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 4412.966 1.64 11114.945
+ angleY 89
+}
+GenericEntity Fit_saint_philippe_dock_dock_stage_mars : "{0B0479E79F7D60D5}Prefabs/Props/Industrial/Pallets/MarsBox_01_blue.et" {
+ coords 4414.464 1.624 11115.141
+ angleY -179
+}
+GenericEntity Fit_saint_philippe_dock_dock_stage_crate : "{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et" {
+ coords 4413.359 1.621 11116.748
+ angleY 101
+}
+GenericEntity Fit_saint_philippe_dock_dock_stage_cardboard : "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et" {
+ coords 4415.062 1.625 11116.542
+ angleY 121
+}
+GenericEntity Fit_saint_philippe_dock_dock_stage_jack : "{4BF528DF7A469909}Prefabs/Props/Construction/PalletJack_01.et" {
+ coords 4410.663 1.613 11113.446
+ angleY 151
+}
+GenericEntity Fit_saint_philippe_dock_dock_stage_pile : "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et" {
+ coords 4416.363 1.624 11114.146
+ angleY 96
+}
+GenericEntity Fit_saint_philippe_dock_dock_barrel_a : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4415.565 1.642 11109.342
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_dock_dock_barrel_b : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4416.467 1.642 11109.849
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_dock_dock_net : "{71B834B133AA3DB3}Prefabs/Props/Naval/FishingNet_01.et" {
+ coords 4408.968 1.65 11106.951
+ angleY 111
+}
+GenericEntity Fit_saint_philippe_dock_dock_rope : "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et" {
+ coords 4410.861 1.632 11106.441
+ angleY -159
+}
+GenericEntity Fit_saint_philippe_dock_dock_trap_a : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 4408.166 1.625 11105.042
+ angleY 96
+}
+GenericEntity Fit_saint_philippe_dock_dock_trap_b : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 4409.363 1.625 11104.644
+ angleY 161
+}
+GenericEntity Fit_saint_philippe_dock_dock_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+ coords 4411.962 1.627 11112.143
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_dock_dock_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4411.962 1.627 11112.143
+ angleY 81
+}
+GenericEntity Fit_saint_philippe_dock_dock_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "export-crane"
+   m_vRimColor 0.12 0.1 0.08
+   m_vPaintColor 0.9 0.86 0.74
+   m_vTextColor 0.12 0.1 0.08
+  }
+ }
+ coords 4409.561 1.594 11114.841
+ angleY 90
+}

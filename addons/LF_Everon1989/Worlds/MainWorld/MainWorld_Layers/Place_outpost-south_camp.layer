@@ -71,6 +71,22 @@ Vehicle Fit_outpost_south_camp_so2_truck : "{1449105FD658EDFB}Prefabs/Vehicles/W
  coords 6354 81.07 4772.04
  angleY -36
 }
+GenericEntity Fit_outpost_south_camp_so2_barrel_a : "{4BE795374BE3D67E}Prefabs/Props/Industrial/BarrelFuel_01_closed.et" {
+ coords 6350.5 81.174 4774.5
+ angleY 20
+}
+GenericEntity Fit_outpost_south_camp_so2_barrel_b : "{4BE795374BE3D67E}Prefabs/Props/Industrial/BarrelFuel_01_closed.et" {
+ coords 6351.3 81.446 4775.2
+ angleY 75
+}
+GenericEntity Fit_outpost_south_camp_so2_stool_c : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 6341.2 80.719 4775.2
+ angleY 40
+}
+GenericEntity Fit_outpost_south_camp_so2_crate_d : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 6330.9 80.727 4774.2
+ angleY -40
+}
 GenericEntity Fit_outpost_south_camp_so2_rack_corner : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
  coords 6325.5 81.486 4786.04
  angleY 144

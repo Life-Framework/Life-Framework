@@ -1,0 +1,24 @@
+# The gathering rows of #6283, pressed (not only offered) by one client on a dedicated island session:
+#   orchard Gather, the juicer, a mine's sack fill, the saw. Run on a character past the clerk:
+#   node agent-box/harness.mjs --client 1 flow island-gathering-performed
+step g1 orchard: pick apples and plums
+stand Fit_saint_philippe_orchard_orchard_apple_1
+wait 2000
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_1
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_2
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_3
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_apple_4
+wait 900
+use LF_GatherAction Fit_saint_philippe_orchard_orchard_plum_1
+wait 1500
+expect item Apple
+
+step g2 orchard: the juicer presses
+stand Fit_saint_philippe_orchard_orchard_juicer
+wait 2000
+use LF_ProcessAction Fit_saint_philippe_orchard_orchard_juicer
+wait 6000
+expect item AppleJuice

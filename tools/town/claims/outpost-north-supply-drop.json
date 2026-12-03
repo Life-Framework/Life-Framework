@@ -4,13 +4,13 @@
   "slot": "supply-drop",
   "plot": "p4",
   "hostless": true,
-  "kit": "lighthouse-drop",
+  "kit": "lighthouse-drop-outpost-north",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_outpost-north_supply-drop.layer",
   "kinds": [],
-  "rows": 2,
+  "rows": 6,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-12-01"
+  "date": "2026-12-03"
 }

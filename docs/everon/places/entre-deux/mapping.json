@@ -37,7 +37,7 @@
     "turf": {
       "plot": "p1",
       "hostless": true,
-      "kit": "turf-pole",
+      "kit": "entre-deux-turf",
       "why": [
         "p1 (20 x 24 m, ground 215.3 to 218.2 m, next to the house b18) is the only free plot of the survey, 48 m west of the centre and 28 m off the NW-SE road r07, flat",
         "the scout's preferred spot is the grass triangle at the r07/r01 road fork (5760, 7024), 11 m from the centre, which the free-plot finder misses (it keeps 4.5 m off a road's centre line): the fit card measures it with `tools\\cli place` and moves the anchor there (docs/everon/places/entre-deux/README.md)",

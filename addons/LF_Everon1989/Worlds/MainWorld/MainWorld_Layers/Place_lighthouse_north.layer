@@ -14,3 +14,12 @@ GenericEntity Fit_lighthouse_north_drop_board : "{7863BDC6872929FF}Prefabs/Props
  }
  coords 6728.8 5.144 9617.6
 }
+GenericEntity Fit_lighthouse_north_drop_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 6729.9 4.8 9619.3
+}
+GameEntity Fit_lighthouse_north_drop_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 6729.9 5.33 9619.3
+}
+GenericEntity Fit_lighthouse_north_drop_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6729.9 5.61 9619.3
+}

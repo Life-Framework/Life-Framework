@@ -95,35 +95,6 @@
       "floor": "f0"
     },
     {
-      "id": "pallet-3",
-      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -7.5,
-        0,
-        -1.2
-      ],
-      "yaw": 0,
-      "wall": "free",
-      "floor": "f0",
-      "mount": "terrain"
-    },
-    {
-      "id": "crate-3-a",
-      "prefab": "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et",
-      "role": "dressing",
-      "verb": "on pallet-3",
-      "offset": [
-        -7.5,
-        0.14,
-        -1.2
-      ],
-      "yaw": 0,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
       "id": "pallet-4",
       "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
       "role": "dressing",
@@ -194,11 +165,11 @@
       "yaw": 90,
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "free": true
     },
     {
       "id": "crate-6-a",
-      "prefab": "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et",
+      "prefab": "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et",
       "role": "dressing",
       "verb": "on pallet-6",
       "offset": [
@@ -338,6 +309,138 @@
       "yaw": 0,
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "lamp-1",
+      "name": "Warehouse_Lamp_1",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on crate-1-a",
+      "offset": [
+        -11,
+        0.34,
+        -2.2
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "glow-1",
+      "name": "Warehouse_Glow_1",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lamp-1",
+      "offset": [
+        -11,
+        0.62,
+        -2.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-2",
+      "name": "Warehouse_Lamp_2",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on crate-4-a",
+      "offset": [
+        -3.5,
+        0.34,
+        1.2
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "glow-2",
+      "name": "Warehouse_Glow_2",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lamp-2",
+      "offset": [
+        -3.5,
+        0.62,
+        1.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-3",
+      "name": "Warehouse_Lamp_3",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on crate-6-a",
+      "offset": [
+        3,
+        0.34,
+        2.2
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "glow-3",
+      "name": "Warehouse_Glow_3",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lamp-3",
+      "offset": [
+        3,
+        0.62,
+        2.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "board-stool",
+      "name": "Warehouse_Board_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.8,
+        0,
+        10.2
+      ],
+      "yaw": 20,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.02
+    },
+    {
+      "id": "board-glow",
+      "name": "Warehouse_Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.8,
+        0,
+        10.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
     }
   ]
 }
