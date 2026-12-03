@@ -225,10 +225,10 @@ GenericEntity Fit_eastrise_mine_mine_barrel_2 : "{7D52C517720EF2F5}Prefabs/Props
  coords 6675.6 150.292 7914.6
 }
 GameEntity Fit_eastrise_mine_mine_barrel_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
- coords 6675.6 151.35 7915.6
+ coords 6675.6 151.332 7915.6
 }
 GenericEntity Fit_eastrise_mine_mine_glow_barrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 6675.6 151.6 7915.6
+ coords 6675.6 151.582 7915.6
 }
 GenericEntity Fit_eastrise_mine_mine_bench : "{090B9013CF776866}Prefabs/Props/Furniture/TableLong_01/TableLong_01_base.et" {
  coords 6690.8 149.157 7916.6

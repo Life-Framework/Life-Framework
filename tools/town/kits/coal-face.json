@@ -858,7 +858,7 @@
         -5.4
       ],
       "yaw": 0,
-      "lift": 1.15,
+      "lift": 1.132,
       "class": "GameEntity"
     },
     {
@@ -876,7 +876,7 @@
         -5.4
       ],
       "yaw": 0,
-      "lift": 1.4,
+      "lift": 1.382,
       "class": "GenericEntity"
     },
     {
