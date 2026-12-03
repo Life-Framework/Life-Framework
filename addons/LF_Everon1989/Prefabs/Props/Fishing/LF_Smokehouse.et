@@ -13,7 +13,7 @@ GenericEntity : "{8594DC1E8A135607}Prefabs/Processor/ItemProcessor_Base.et" {
     }
    }
    additionalActions {
-    LF_ProcessAction "{9334BD30620A6430}" {
+    LF_ProcessAction "{598F21A877BE6DEE}" {
      ParentContextList {
       "default"
      }

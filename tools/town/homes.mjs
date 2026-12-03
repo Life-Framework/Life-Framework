@@ -11,6 +11,7 @@
 //        addons/LF_Everon1989/Configs/Property/LF_Property_Everon1989/LF_Property_Homes_<Place>.conf (+ .meta)
 //          per home: an `m_aHouses` row (tier label and price by tier, TIERS below, display name from the row's `homeName`), in its own file of the overlay folder (#3555);
 //        docs/everon/places/<place>/homes.json   the homes done; `town locks` reads it and drops their ForSaleSoon lock marker.
+// Each sign is then stood on the terrain under it (one server boot, --no-ground skips it): the seat height is the host's floor, which a slope leaves metres off (#6098).
 // A home whose sign cannot be seated is left out whole (it keeps its ForSaleSoon lock), never half done. Rerun the script, never hand-edit.
 // Branch rule as `town drops`: the island layer is written only from ws/town-draft-<place>-homes (or --dry / --out-dir).
 import { createHash } from "node:crypto";
@@ -23,6 +24,7 @@ import { planDrop } from "./drops.mjs";
 import { toWorld } from "./kit.mjs";
 import { main as locksMain } from "./locks.mjs";
 import { shellReader } from "./seat.mjs";
+import { pinKey, writePins } from "./terrain.mjs";
 
 export const help = "homes <place> [--dry] [--only ids] [--no-audit]   the homes for sale of a place: a house marker (owner and key pass the doors), a For sale sign on the entrance wall, a price row in the pack's property overlay, no ForSaleSoon lock; writes the layer, the overlay file and homes.json";
 
@@ -68,6 +70,31 @@ export function signBox(coords, yaw) {
     h: [0, 1, 2].map((i) => (b.max[i] - b.min[i]) / 2),
     a: [[Math.cos(k), 0, -Math.sin(k)], [0, 1, 0], [Math.sin(k), 0, Math.cos(k)]],
   };
+}
+
+// The sign is seated on the host's wall at the host building's dossier height (its floor), but the ground at the entrance wall can
+// stand metres under or over that floor on a slope: sp-b108 floated 2.8 m, so no player could aim at it (#6098). After the seat, the
+// terrain under each sign (`probeSignGround`, one server boot) says where the post really stands. The origin sits 0.5 m over the
+// post's foot (SIGN_BOUNDS), so a gap (origin minus ground) from a buried hand's width to a post's foot just clear is a planted sign
+// and is left alone; any other is reset to GROUND_GAP over the ground (the post foot about 0.25 m in the ground).
+export const GROUND_BAND = { min: -0.4, max: 0.45 };
+export const GROUND_GAP = 0.25;
+
+// Pure: the sign's seated height `y` kept when it is within GROUND_BAND of the terrain `ground`, else the ground plus GROUND_GAP.
+// No probed ground (null) keeps the seated height.
+export function settleSignY(y, ground) {
+  if (!Number.isFinite(ground)) return y;
+  const gap = y - ground;
+  if (gap >= GROUND_BAND.min && gap <= GROUND_BAND.max) return y;
+  return r3(ground + GROUND_GAP);
+}
+
+// The terrain height under each point of `points` ([x, z]) as { "x,z": y }: one boot of the island's test server (pool). The layer
+// the signs were just written to must be on disk. A point the probe cannot answer is absent from the result.
+export async function probeSignGround(points, { layerName, aroundY }) {
+  const { probeTerrain } = await import("./terrain.mjs");
+  const pins = await probeTerrain(points, { layerName, aroundY });
+  return pins.points;
 }
 
 // Pure: the first door whose swing (the leaf pushed 1 m both ways) or ground-level walk-up (3 m) the box stands in, or null.
@@ -188,16 +215,16 @@ function parseArgs(args) {
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === "--out-dir" || a === "--only") flags[a.slice(2)] = args[++i];
-    else if (["--dry", "--no-audit", "--help"].includes(a)) flags[a.slice(2)] = true;
+    else if (["--dry", "--no-audit", "--no-ground", "--help"].includes(a)) flags[a.slice(2)] = true;
     else if (a.startsWith("--")) bad.push(a);
     else pos.push(a);
   }
   return { flags, pos, bad };
 }
 
-const USAGE = "usage: tools\\cli town homes <place> [--dry] [--only sp:b01,di:b05] [--no-audit] [--out-dir d]";
+const USAGE = "usage: tools\\cli town homes <place> [--dry] [--only sp:b01,di:b05] [--no-audit] [--no-ground] [--out-dir d]";
 
-export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
+export async function main(args, { root = ROOT, shell: ctxShell = null, ground: ctxGround = null } = {}) {
   const { flags, pos, bad } = parseArgs(args);
   if (flags.help || bad.length || pos.length !== 1 || !SLUG_RX.test(pos[0])) {
     console.log(bad.length ? `unknown flag ${bad.join(", ")}\n${USAGE}` : USAGE);
@@ -237,7 +264,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
   if (noProbe) for (const l of noProbeWarning(place)) console.log(l);
   const done = [];
   const refused = [];
-  let layerText = "";
+  const entries = [];
   for (const row of rows) {
     const prefix = row.id.split(":")[0];
     const dossier = dossiers[prefix];
@@ -270,7 +297,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     // Off the wall by a hair along the sign's facing, as a drop (the wall it was seated on is behind it).
     const a = (e.yaw * Math.PI) / 180;
     const coords = [r3(e.coords[0] + Math.sin(a) * 0.05), e.coords[1], r3(e.coords[2] + Math.cos(a) * 0.05)];
-    layerText += renderHome({ place, row, marker, sign: { coords, yaw: e.yaw } });
+    entries.push({ place, row, marker, sign: { coords, yaw: e.yaw } });
     done.push(row);
     console.log(`home  ${row.id} ${row.houseId} ${TIERS[row.tier].label} $${TIERS[row.tier].price}: sign ${coords.join(" ")} yaw ${e.yaw}`);
   }
@@ -290,7 +317,36 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     return refused.length ? 1 : 0;
   }
   for (const f of [layerFile, confFile, homesFile]) mkdirSync(dirname(f), { recursive: true });
-  writeFileSync(layerFile, layerText);
+  writeFileSync(layerFile, entries.map(renderHome).join(""));
+  // Stand each sign on the ground it really has (#6098): the layer is on disk, so the island's server can probe under every sign.
+  let groundNote = "";
+  if (entries.length && !flags["out-dir"] && !flags["no-ground"]) {
+    const probe = ctxGround ?? probeSignGround;
+    let ground = null;
+    try {
+      ground = await probe(entries.map((en) => [en.sign.coords[0], en.sign.coords[2], en.sign.coords[1]]),{ layerName: `Homes_${place}.layer`, aroundY: entries[0].sign.coords[1] });
+    } catch (err) {
+      console.log(`WARN  ground probe failed (${err.message}); the signs keep their seated height`);
+    }
+    let lowered = 0;
+    let missing = 0;
+    for (const en of entries) {
+      const g = ground?.[pinKey(en.sign.coords[0], en.sign.coords[2])];
+      if (!Number.isFinite(g)) {
+        missing++;
+        continue;
+      }
+      const y = settleSignY(en.sign.coords[1], g);
+      if (y === en.sign.coords[1]) continue;
+      console.log(`ground  ${en.row.id} sign y ${en.sign.coords[1]} -> ${y} (terrain ${g})`);
+      en.sign.coords = [en.sign.coords[0], y, en.sign.coords[2]];
+      lowered++;
+    }
+    writeFileSync(layerFile, entries.map(renderHome).join(""));
+    // The probed ground is kept (tools/town/terrain/<place>-homes.json) so the selftest checks every committed sign against it offline.
+    if (ground) writePins(root, place, "homes", ground, new Date().toISOString().slice(0, 10));
+    groundNote = `; ground ${lowered} reset${missing ? `, ${missing} unprobed` : ""}`;
+  }
   writeFileSync(confFile, renderOverlay(done));
   writeFileSync(`${confFile}.meta`, metaText(`${guid(`home-conf:${place}`)}Configs/Property/LF_Property_Everon1989/${confName}`));
   const homes = done.map((r) => ({ id: r.id, houseId: r.houseId, tier: r.tier, price: TIERS[r.tier].price }));
@@ -309,7 +365,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
       ok = false;
     }
   }
-  console.log(`SUMMARY town-homes ${ok ? "ok" : "fail"} ${place}: ${done.length} of ${rows.length} home(s), ${shown(layerFile)}, ${shown(confFile)}${steps.length ? `; ${steps.join(", ")}` : "; audit skipped"}${noProbe ? "; WARN NO DOOR PROBE (signs not checked against doors)" : ""}`);
+  console.log(`SUMMARY town-homes ${ok ? "ok" : "fail"} ${place}: ${done.length} of ${rows.length} home(s), ${shown(layerFile)}, ${shown(confFile)}${steps.length ? `; ${steps.join(", ")}` : "; audit skipped"}${groundNote}${noProbe ? "; WARN NO DOOR PROBE (signs not checked against doors)" : ""}`);
   if (noProbe) for (const l of noProbeWarning(place)) console.log(l);
   return ok ? 0 : 1;
 }

@@ -21,7 +21,7 @@
     },
     "supply-drop": {
       "plot": "p4",
-      "kit": "lighthouse-drop",
+      "kit": "lighthouse-drop-outpost-north",
       "hostless": true,
       "why": [
         "#5720 (0.5.0 supply board, #5719): the north outpost's supply drop, place id outpost-north_supply-drop. Free plot p4 (64 x 18 m, ground 15.0 to 17.3 m) at the south end of the free strip p2 the camp's own car route uses, 107 m from the scout centre and about 160 m south of the camp plot p1: a truck follows the strip down onto the pad and a helicopter has open ground on the plateau; the camp's gate and mechanic canopy are not on it",

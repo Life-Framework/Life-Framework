@@ -16,3 +16,6 @@ GenericEntity Source_BrineBarrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/B
 GenericEntity Source_Kindling : "{BA8BCF7C77F24A56}Prefabs/Props/Civilian/WoodKindling_01.et" {
  coords 0 0 0
 }
+GenericEntity Source_Lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 0 0 0
+}

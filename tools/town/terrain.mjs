@@ -44,16 +44,22 @@ export function terrainFromPins(pins) {
   };
 }
 
-const uniq = (points) => [...new Map(points.map((p) => [pinKey(p[0], p[1]), [r3(p[0]), r3(p[1])]])).values()];
+const uniq = (points) => [...new Map(points.map((p) => [pinKey(p[0], p[1]), Number.isFinite(p[2]) ? [r3(p[0]), r3(p[1]), p[2]] : [r3(p[0]), r3(p[1])]])).values()];
 
 // One vertical ray per distinct point: from aroundY + REACH down to aroundY - REACH. The answer's `sy` is the terrain.
+// A point may carry its own anchor height as a third element ([x, z, y]): the ray then runs from y + REACH_OWN down to y - REACH, so a point
+// beside a house is not answered by the roof above it (a sale sign's post stood on a platform the roof ray never reached, #6098).
+const REACH_OWN = 2;
 export function probeLines(points, aroundY) {
-  return uniq(points).map((p, i) => `ray t${i} ${p[0]} ${r3(aroundY + REACH)} ${p[1]} ${p[0]} ${r3(aroundY - REACH)} ${p[1]}`);
+  return uniq(points).map((p, i) => {
+    const own = Number.isFinite(p[2]);
+    return `ray t${i} ${p[0]} ${r3(own ? p[2] + REACH_OWN : aroundY + REACH)} ${p[1]} ${p[0]} ${r3((own ? p[2] : aroundY) - REACH)} ${p[1]}`;
+  });
 }
 
 // A paved surface laid on the terrain (asphalt, a pavement slab, cobbles) is the ground a prop stands on: the terrain's own height is
 // 10 cm under it (the residents' benches stood 10.9 cm into AsphaltPavement_01_Narrow_4m_A, #3888).
-export const SURFACE_HIT = /^(Asphalt|Pavement|Road|Cobble|Kerb|Curb|Sidewalk)/i;
+export const SURFACE_HIT = /^(Asphalt|Pavement|Road|Cobble|Kerb|Curb|Sidewalk|Entry_Block_Platform)/i;
 
 export function pinsFromRays(points, rays) {
   const out = {};

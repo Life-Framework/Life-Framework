@@ -12,7 +12,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CLAIMS_DIR, LAYER_DIR, claimNameOf, layerNameOf } from "./check.mjs";
+import { frameOf, gameVfsSync } from "../lib/height-frame.mjs";
+import { CLAIMS_DIR,LAYER_DIR, claimNameOf, layerNameOf } from "./check.mjs";
 import { dropKit, DROP_KITS } from "./drops.mjs";
 import { planFitSeated } from "./fit.mjs";
 import { checkMapping, loadTemplate } from "./map.mjs";
@@ -52,6 +53,16 @@ export const PLANS = {
     b17: ["bench", "bin"],
     b50: ["flowers", "line"],
     b47: ["bin", "flowers", "line"],
+  },
+  // The default plan minus the props the island placement audit refused on the real ground (#6152): a bin sunk 0.23 m into the
+  // slope at b04 and floating 0.15 m at b43, a flower box on the sack pile at b04, a bench through the fence at b43, and the
+  // b03 lamp on the asphalt apron (a RELATIVE_Y lamp reads y over the bare terrain, the asphalt prop sits above it).
+  montignac: {
+    b03: ["bench", "bin", "flowers"],
+    b04: ["bench", "lamp"],
+    b14: ["bench", "flowers", "lamp"],
+    b26: ["bench", "bin", "flowers", "lamp"],
+    b43: ["flowers", "lamp"],
   },
 };
 
@@ -434,7 +445,10 @@ export async function main(args, { root = ROOT } = {}) {
     counts[r.kind] = (counts[r.kind] ?? 0) + 1;
     const name = `Fit_${place.replaceAll("-", "_")}_street_life_${r.kind.replaceAll("-", "_")}_${r.building}`;
     console.log(`prop  ${r.building} ${r.kind}: ${r.e.coords.join(" ")} yaw ${r.e.yaw}${r.unprobed ? " (ground not probed: run with --terrain before the real fit)" : ""}`);
-    layerParts.push(entityLine(r.e, name, PROPS[r.kind].cls));
+    // A prefab with RELATIVE_Y (the lamp) reads y over the terrain: a ground-seated one is written at height 0 (height-frame.mjs).
+    let row = r.e;
+    if (PROPS[r.kind].ground && !r.unprobed && frameOf(root, gameVfsSync(), row.ref) === "terrain") row = { ...row, coords: [row.coords[0], 0, row.coords[2]] };
+    layerParts.push(entityLine(row, name, PROPS[r.kind].cls));
   }
   if (failed) {
     console.log(`SUMMARY town-street-life fail ${place}: ${failed} of ${results.length} prop(s) refused`);

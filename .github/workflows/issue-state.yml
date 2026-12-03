@@ -1,14 +1,21 @@
 # Release gates (#401): a merged PR is built, not verified. Move the issues it refs
-# to in-dev / needs-playtest and keep them open (this also reverses a legacy
-# "Closes #N" from an older CLI).
+# to in-dev / needs-playtest, drop `agent:working`, and keep them open (this also
+# reverses a legacy "Closes #N" from an older CLI).
 # pull_request_target runs the base branch's code, never the PR's; the script only
 # reads the PR through the API and edits issue labels.
+# The schedule is the catch-up: on 2026-12-02 every pull_request_target run ended in
+# startup_failure (no job, no log) for hours and ~30 merged slice cards kept
+# `agent:working`, which `slice list --ready` counts as running. The sweep re-reads the
+# recent merged PRs and fixes only open issues still stuck (tools/issue-state.mjs --sweep).
 name: issue-state
 
 on:
   pull_request_target:
     types: [closed]
     branches: [main]
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,19 +24,26 @@ permissions:
 
 jobs:
   state:
-    if: github.event.pull_request.merged == true
+    if: github.event_name != 'pull_request_target' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          ref: ${{ github.event.pull_request.base.ref || 'main' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Move referenced issues to in-dev or needs-playtest
+        if: github.event_name == 'pull_request_target'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: node tools/issue-state.mjs "$PR_NUMBER"
+      - name: Sweep merged PRs whose issues are still stuck
+        if: github.event_name != 'pull_request_target'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node tools/issue-state.mjs --sweep

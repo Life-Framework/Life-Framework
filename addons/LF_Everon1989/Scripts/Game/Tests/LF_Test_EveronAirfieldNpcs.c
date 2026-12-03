@@ -1,4 +1,4 @@
-// red-proof: observed 2026-11-30 (#5292) with `tools\cli test --no-build --red LF_Test_EveronAirfieldNpcs`: RedProof() skips the spawn and the index lookup, so `- the helicopter dealer spawns` and `- the helicopter dealer's dialogue id heli_dealer resolves through the pack index` fail, RED PROOF OK. Green without the hook (pack leg, worlds=LF_Everon1989_Test).
+// red-proof: 2026-12-03 (#6248, Talk radius): with the instructor prefab at the old `Radius 3` `--only LF_Test_EveronAirfieldNpcs` fails `- the flight instructor's Talk context stays within a person's reach (radius 3)`; at 0.6 it passes. Earlier: observed 2026-11-30 (#5292) with `tools\cli test --no-build --red LF_Test_EveronAirfieldNpcs`: RedProof() skips the spawn and the index lookup, so `- the helicopter dealer spawns` and `- the helicopter dealer's dialogue id heli_dealer resolves through the pack index` fail, RED PROOF OK. Green without the hook (pack leg, worlds=LF_Everon1989_Test).
 //! #5292 in game: under the Everon 1989 header (the pack leg of `tools\cli test`), the flight instructor
 //! (Pete Harlan) and the helicopter dealer (Walter Vance) each spawn as a person with a name, the
 //! `townsfolk` role, a place id and the authored clothes, reach a voiced dialogue by id through the pack's
@@ -44,6 +44,25 @@ class LF_Test_EveronAirfieldNpcs : LF_Test
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Radius of the NPC's "Talk" action context, 0 when it has none.
+	protected static float TalkRadius(IEntity npc)
+	{
+		BaseActionsManagerComponent manager = BaseActionsManagerComponent.Cast(npc.FindComponent(BaseActionsManagerComponent));
+		if (!manager)
+			return 0;
+
+		array<UserActionContext> contexts = {};
+		manager.GetContextList(contexts);
+		foreach (UserActionContext context : contexts)
+		{
+			if (context && context.GetContextName() == "Talk")
+				return context.GetRadius();
+		}
+
+		return 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected void CheckPerson(LF_TestContext ctx, ResourceName prefab, string who, string fullName, string id, array<string> clothes, array<string> lineIds)
 	{
 		// The act: spawn the NPC, and resolve its dialogue by id.
@@ -65,6 +84,11 @@ class LF_Test_EveronAirfieldNpcs : LF_Test
 
 			ctx.True(actual.IndexOf(fullName) != -1, who + " has the name " + fullName + " (is: " + actual + ")");
 			ctx.EqualStr("townsfolk", LF_Roles.RoleOf(npc), who + " has the townsfolk role");
+
+			// A Talk sphere wider than a person swallows the props beside the NPC: at 3 m the flight instructor's Talk row won
+			// the aim over the flight desk's own rows (#6248, f49e0e35a), so the desk could not be used from any side.
+			float talkRadius = TalkRadius(npc);
+			ctx.True(talkRadius > 0 && talkRadius <= 1.0, who + "'s Talk context stays within a person's reach (radius " + talkRadius + ")");
 
 			LF_PlaceComponent place = LF_PlaceComponent.Cast(npc.FindComponent(LF_PlaceComponent));
 			ctx.NotNull(place, who + " has a place component");
