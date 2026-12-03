@@ -7799,6 +7799,21 @@ StringTable {
      Target_en_us "The inmate commissary. Spend work tokens at the hatch for coffee and cigarettes."
      Comment "Sign card for the prison commissary plate, What section (#5939)."
     }
+    CustomStringTableItem "{FF6469EEB364B4A8}" {
+     Id "LF-Sign_ContainerYard_How"
+     Target_en_us "Ask Marcel at the yellow hut for the key, pay him in cash, then open container nine with it"
+     Comment "Sign card for the Container Yard plate, How section."
+    }
+    CustomStringTableItem "{F5902728D3F5D15C}" {
+     Id "LF-Sign_ContainerYard_Title"
+     Target_en_us "Container Yard"
+     Comment "Title of the pole plate at the gate of the Saint-Philippe harbor container yard (Everon 1989 pack, #6106). Printed on the sign and shown in the prompt as Read: Container Yard."
+    }
+    CustomStringTableItem "{1BF259C8BAB1120D}" {
+     Id "LF-Sign_ContainerYard_What"
+     Target_en_us "The harbor container yard. Marcel, the tally clerk, keeps the key to container nine."
+     Comment "Sign card for the Container Yard plate, What section."
+    }
     CustomStringTableItem "{155AD337C15BEB65}" {
      Id "LF-Sign_ConvoyDrop_How"
      Target_en_us "Park here, carry the crate to the empty crate cage, and Deliver contraband."
@@ -8798,6 +8813,21 @@ StringTable {
      Id "LF-Sign_LeviePub_What"
      Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the road."
      Comment "What line of the Levie pub sign (villages sweep 2026-11-27)."
+    }
+    CustomStringTableItem "{F48A3FABCAE6270D}" {
+     Id "LF-Sign_LevieShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Levie general store sign (island polish #6182)."
+    }
+    CustomStringTableItem "{C767DDF9A44DFEB8}" {
+     Id "LF-Sign_LevieShop_Title"
+     Target_en_us "Levie General Store"
+     Comment "Title painted on the Levie general store fascia on the street wall (island polish #6182). Shown in the prompt as Read: Levie General Store."
+    }
+    CustomStringTableItem "{2C581D4EC160E2EE}" {
+     Id "LF-Sign_LevieShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Levie general store sign (island polish #6182)."
     }
     CustomStringTableItem "{7100C834F7E9CEAF}" {
      Id "LF-Sign_Livery_Ambulance_Title"

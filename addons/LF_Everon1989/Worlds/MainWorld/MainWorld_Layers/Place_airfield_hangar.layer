@@ -21,3 +21,58 @@ SCR_ChimeraCharacter Fit_airfield_hangar_airfield_hangar_dealer : "{6C15AD6764DB
  coords 4923.3 28.6 11762.2
  angleY -90
 }
+GenericEntity Fit_airfield_hangar_airfield_hangar_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4923.3 28.577 11763.3
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_workbench : "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et" {
+ coords 4917.1 28.578 11753.8
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 4917.9 28.578 11755.8
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_barrel_1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4920.1 28.6 11750.8
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_barrel_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4918.9 28.6 11750.8
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_jerrycan : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 4919.7 28.577 11752
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_tires : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 4921.1 28.578 11754.8
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_pallet : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 4918.1 28.58 11769.8
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_pallet_box : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 4920.6 28.6 11769.8
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_crate_1 : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+ coords 4918.9 28.6 11772.2
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_crate_2 : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 4917.3 28.6 11772.2
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_fill_table : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4922.6 31.8 11761.8
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_fill_bench : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4919.1 31.8 11753.8
+ angleY -90
+}
+GenericEntity Fit_airfield_hangar_airfield_hangar_fill_stock : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4919.1 31.8 11770.8
+ angleY -90
+}

@@ -1,0 +1,193 @@
+GenericEntity Fit_levie_shop_Place {
+ components {
+  LF_PlaceComponent "{4B7D42095C5952D3}" {
+   m_sKind "StoreCounter"
+   m_sId "levie.shop"
+  }
+  LF_FittedBuildingComponent "{EA22453ABCA69158}" {
+  }
+ }
+ coords 7457.7 138.5 4709.3
+}
+GenericEntity Fit_levie_shop_clear {
+ components {
+  LF_BaseWorldClearComponent "{EB0C7787FD87C962}" {
+   m_sBuilding "{1E6FF35236AFF31C}Prefabs/Structures/Houses/Village/House_Village_E_1I04/House_Village_E_1I04t_red.et"
+   m_aPrefabs {
+    "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et"
+    "{108B2B2A04700231}Prefabs/Props/Furniture/ClockFloor_01.et"
+    "{208028C4307E3772}Prefabs/Props/Furniture/ShelfDecorative_01_barewood.et"
+    "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et"
+    "{451120716704276F}Prefabs/Props/Decorations/Paintings/PaintingSmall_01_V2.et"
+    "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et"
+    "{4BE33BD4C315C615}Prefabs/Props/Civilian/Ashtray_01_Full_base.et"
+    "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et"
+    "{67C2A2742A183D89}Prefabs/Props/Furniture/PhoneTable_01_red.et"
+    "{728DD36004461456}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_B.et"
+    "{76E3962626F4B633}Prefabs/Props/Furniture/CoatRack_02.et"
+    "{814ADF7834151561}Prefabs/Props/Furniture/BenchKitchen_01/BenchKitchen_01_Green.et"
+    "{AA25BAA17DCF0A0A}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_D.et"
+    "{CFF3A41D0D674C93}Prefabs/Props/Civilian/VacuumCleaner_01/VacuumCleaner_01_blue.et"
+    "{D8B02CE6A9F8E165}Prefabs/Props/Civilian/AlarmClock_01/AlarmClock_01_base.et"
+    "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et"
+   }
+  }
+ }
+ coords 7457.7 138.5 4709.3
+}
+GenericEntity Fit_levie_shop_shop_counter_1 : "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et" {
+ coords 7460.133 138.694 4709.667
+ angleY -61
+}
+GenericEntity Fit_levie_shop_shop_counter_2 : "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et" {
+ coords 7460.86 138.694 4710.978
+ angleY -61
+}
+GenericEntity Fit_levie_shop_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "FilmTill"
+   m_sId "street"
+  }
+  LF_ShopComponent "{6B3C1D2E4F5A7081}" {
+   m_sShopName "#LF-Shop_Name_General"
+   m_sShopDescription "#LF-Shop_Desc_General"
+   m_sStockId "general_store"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{5A4B0B84C86E4846}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{5A4B0B84C86E4847}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_StoreTillAction "{5A4B0B84C86E4848}" {
+     m_sStoreKey "general_store"
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5A4B0B84C86E4849}" {
+      Name "#LF-Store_Pay"
+     }
+    }
+    LF_ShopAction "{6B3C1D2E4F5A7082}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{6B3C1D2E4F5A7083}" {
+      Name "#LF-Shop_Open_General"
+      Description "#LF-Shop_OpenDesc_General"
+     }
+    }
+   }
+  }
+ }
+ coords 7460.375 139.734 4710.104
+ angleY -61
+}
+GenericEntity Fit_levie_shop_shop_shelf_1 : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 7461.923 138.694 4709.183
+ angleY -61
+}
+GenericEntity Fit_levie_shop_shop_shelf_2 : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 7462.871 138.694 4710.893
+ angleY -61
+}
+GenericEntity Fit_levie_shop_shop_goods_1_2 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7461.402 139.775 4708.677
+ angleY 119
+}
+GenericEntity Fit_levie_shop_shop_goods_1_5 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 7461.766 139.775 4709.333
+ angleY 119
+}
+GenericEntity Fit_levie_shop_shop_goods_1_6 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 7461.887 139.775 4709.552
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_goods_1_7 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 7462.008 139.775 4709.77
+ angleY 119
+}
+GenericEntity Fit_levie_shop_shop_goods_2_1 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 7462.275 139.775 4710.251
+ angleY 119
+}
+GenericEntity Fit_levie_shop_shop_goods_2_2 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 7462.381 139.775 4710.444
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_goods_2_3 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 7462.488 139.775 4710.636
+ angleY 119
+}
+GenericEntity Fit_levie_shop_shop_goods_2_4 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 7462.595 139.775 4710.829
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_goods_2_5 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 7462.701 139.775 4711.021
+ angleY 119
+}
+GenericEntity Fit_levie_shop_shop_table_1 : "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et" {
+ coords 7457.276 138.694 4710.907
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_table_2 : "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et" {
+ coords 7458.246 138.694 4712.656
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_table_2_tin : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7458.241 139.604 4712.545
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_plant : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+ coords 7457.89 138.694 4713.768
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_box_safe : "{FDF16EF9B78A92F7}Prefabs/Props/Safes/LF_StoreBox.et" {
+ components {
+  LF_HeistVaultComponent "{6E1B3A7C95D2040B}" {
+   m_iStock 1
+   m_fRefillSeconds 2700
+  }
+ }
+ coords 7460.683 138.694 4707.875
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "shop_levie"
+   m_vRimColor 0.9 0.82 0.55
+   m_vPaintColor 0.1 0.28 0.17
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 7460.639 141.4 4713.262
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7459.116 141.14 4711.03
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7459.554 141 4710.788
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7456.776 141 4710.727
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_fill_3 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7458.133 141 4713.176
+ angleY 29
+}
+GenericEntity Fit_levie_shop_shop_fill_4 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7461.478 141 4709.721
+ angleY 29
+}

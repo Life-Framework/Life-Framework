@@ -1067,6 +1067,114 @@
       ],
       "yaw": 5,
       "class": "DecalEntity"
+    },
+    {
+      "id": "mine-stool-oel",
+      "name": "Mine_Stool_OreL",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.2,
+        0,
+        7.2
+      ],
+      "yaw": 40,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.02
+    },
+    {
+      "id": "mine-lamp-oel",
+      "name": "Mine_Lamp_OreL",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.2,
+        0,
+        7.2
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.52
+    },
+    {
+      "id": "mine-glow-oel",
+      "name": "Mine_Glow_OreL",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.2,
+        0,
+        7.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
+    },
+    {
+      "id": "mine-stool-oer",
+      "name": "Mine_Stool_OreR",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.9,
+        0,
+        7.2
+      ],
+      "yaw": -50,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.02
+    },
+    {
+      "id": "mine-lamp-oer",
+      "name": "Mine_Lamp_OreR",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        12.9,
+        0,
+        7.2
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.52
+    },
+    {
+      "id": "mine-glow-oer",
+      "name": "Mine_Glow_OreR",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        12.9,
+        0,
+        7.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
     }
   ]
 }

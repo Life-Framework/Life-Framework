@@ -55,6 +55,7 @@
     },
     "shop": {
       "building": "b02",
+      "kit": "levie-shop",
       "score": 0.776,
       "why": [
         "type house",
