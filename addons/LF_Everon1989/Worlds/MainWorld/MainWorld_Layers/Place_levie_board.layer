@@ -23,6 +23,6 @@ GenericEntity Fit_levie_board_street_bench : "{BE839ACB6CB2726A}Prefabs/Props/Se
  angleY 180
 }
 GenericEntity Fit_levie_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7483.296 139.078 4752.556
+ coords 7483.595 139.078 4752.561
  angleY -91
 }
