@@ -179,9 +179,9 @@
     },
     "parked-cars": {
       "drops": [
-        { "place": "levie", "building": "b03" },
+        { "place": "levie", "building": "b03", "nudge": [0.5, 1] },
         { "place": "levie", "building": "b02" },
-        { "place": "levie", "building": "b10" },
+        { "place": "levie", "building": "b10", "nudge": [0.5, -0.4] },
         { "place": "levie", "building": "b25" },
         { "place": "levie", "building": "b45" }
       ],
