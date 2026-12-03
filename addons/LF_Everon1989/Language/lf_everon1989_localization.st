@@ -8979,6 +8979,21 @@ StringTable {
      Target_en_us "%1 %2"
      Comment "Price board title at the vehicle lot (#540): %1 is the car name, %2 the price read from the lot's price list in config."
     }
+    CustomStringTableItem "{3B6E91D4A07C5E28}" {
+     Id "LF-Sign_MeauxHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Meaux town hall sign (#6163)."
+    }
+    CustomStringTableItem "{8D20F5A9C1473B6E}" {
+     Id "LF-Sign_MeauxHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Meaux town hall plate beside the front door (#6163). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{A5174C0E9B82D3F6}" {
+     Id "LF-Sign_MeauxHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Meaux."
+     Comment "What line of the Meaux town hall sign (#6163)."
+    }
     CustomStringTableItem "{C6FD8DA49D666422}" {
      Id "LF-Sign_MeauxPub_How"
      Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
