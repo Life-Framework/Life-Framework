@@ -73,8 +73,8 @@
       "verb": "against wall",
       "offset": [
         -3.2,
-        0.5,
-        6.4
+        0.48,
+        6.6
       ],
       "yaw": 0,
       "config": [
@@ -97,7 +97,7 @@
       "role": "sign",
       "verb": "against wall",
       "offset": [
-        -2.5,
+        -2.7,
         2.7,
         6.1
       ],
@@ -126,7 +126,7 @@
       "offset": [
         -1.6,
         2.3,
-        7
+        6.5
       ],
       "yaw": 0,
       "free": true,
@@ -142,7 +142,7 @@
       "offset": [
         -3.2,
         2.1,
-        7
+        6.5
       ],
       "yaw": 0,
       "free": true,
@@ -172,9 +172,9 @@
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        -4.2,
+        -4.3,
         0,
-        7.9
+        8.5
       ],
       "yaw": 0,
       "wall": "free",

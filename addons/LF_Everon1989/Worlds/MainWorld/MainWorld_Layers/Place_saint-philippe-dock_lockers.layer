@@ -24,7 +24,7 @@ GenericEntity Fit_saint_philippe_dock_lockers_lost_found : "{6C0E8D3B1A5F9247}Pr
    m_sSiteId "saint_philippe_dock"
   }
  }
- coords 4419.171 1.697 11045.957
+ coords 4419.071 1.693 11045.784
  angleY -150
 }
 GenericEntity Fit_saint_philippe_dock_lockers_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
@@ -36,15 +36,15 @@ GenericEntity Fit_saint_philippe_dock_lockers_lf_sign_fascia : "{4697D9464B596C2
    m_vTextColor 0.96 0.93 0.82
   }
  }
- coords 4418.743 4.4 11046.615
+ coords 4418.916 4.4 11046.515
  angleY -150
 }
 GenericEntity Fit_saint_philippe_dock_lockers_front_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- coords 4417.486 4 11046.238
+ coords 4417.736 4 11046.671
  angleY -150
 }
 GenericEntity Fit_saint_philippe_dock_lockers_lost_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- coords 4418.871 3.8 11045.438
+ coords 4419.121 3.8 11045.871
  angleY -150
 }
 GenericEntity Fit_saint_philippe_dock_lockers_trap : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
@@ -52,7 +52,7 @@ GenericEntity Fit_saint_philippe_dock_lockers_trap : "{93737DC0B2AB7E62}Prefabs/
  angleY -130
 }
 GenericEntity Fit_saint_philippe_dock_lockers_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
- coords 4419.287 1.676 11044.158
+ coords 4419.074 1.673 11043.589
  angleY -150
 }
 GenericEntity Fit_saint_philippe_dock_lockers_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
