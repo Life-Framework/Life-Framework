@@ -1,0 +1,76 @@
+{
+  "id": "role_office_everon",
+  "service": "ElevenLabs text-to-speech",
+  "lines": {
+    "greet": {
+      "hash": "50f03773e3a3e0f2",
+      "date": "2026-12-03",
+      "voice_id": "XvE13Da9dSLvpuCLoEBV",
+      "voice_name": "Benji - Calm Historical Narrator",
+      "model": "eleven_multilingual_v2",
+      "text": "Good day. The town hall is open. What do you need?",
+      "chars": 50,
+      "chars_total": 20,
+      "request_id": "HsKWbksK3IGXB53lqeT6",
+      "seconds": 2.39,
+      "mouth": "069598443488757877569526631110079435899997321100"
+    },
+    "what": {
+      "hash": "d7fdb187abb0af16",
+      "date": "2026-12-03",
+      "voice_id": "XvE13Da9dSLvpuCLoEBV",
+      "voice_name": "Benji - Calm Historical Narrator",
+      "model": "eleven_multilingual_v2",
+      "text": "I handle the paperwork here. Forms, records, keys and permits. Everything has a stamp, and nothing is quick.",
+      "chars": 108,
+      "chars_total": 43,
+      "request_id": "Uw7iOnwfJ5bjpYMMm3aN",
+      "seconds": 7.31,
+      "mouth": "577799978956339937868622399952111100015998753698247533122888736553249889823520111100006995723866687455445417776421455666974156543212631110000001000"
+    },
+    "where": {
+      "hash": "1c2e4f4df8f44217",
+      "date": "2026-12-03",
+      "voice_id": "XvE13Da9dSLvpuCLoEBV",
+      "voice_name": "Benji - Calm Historical Narrator",
+      "model": "eleven_multilingual_v2",
+      "text": "The town board on the square in Saint-Philippe lists every office and who is hiring. The post office is next to the bank.",
+      "chars": 121,
+      "chars_total": 48,
+      "request_id": "cF18BoDqoYpMjLpY5Idb",
+      "seconds": 7.49,
+      "mouth": "741499976499999865543279995555538631365652111111005995412442039936948874145331554358797421135666664211100000001219832586234346435742311433274321100000"
+    },
+    "rumour": {
+      "hash": "aae733bfd59a293e",
+      "date": "2026-12-03",
+      "voice_id": "XvE13Da9dSLvpuCLoEBV",
+      "voice_name": "Benji - Calm Historical Narrator",
+      "model": "eleven_multilingual_v2",
+      "text": "More people arrive every week with no papers. The registry cannot keep up.",
+      "chars": 74,
+      "chars_total": 30,
+      "request_id": "ZHwmOH4PtPhHuCZ3s922",
+      "seconds": 4.43,
+      "mouth": "59993367267886999748646469622755897368524433210000001549944542266215554112413310100000000"
+    },
+    "bye": {
+      "hash": "1e45a529b6e9cb5f",
+      "date": "2026-12-03",
+      "voice_id": "XvE13Da9dSLvpuCLoEBV",
+      "voice_name": "Benji - Calm Historical Narrator",
+      "model": "eleven_multilingual_v2",
+      "text": "Good day to you.",
+      "chars": 16,
+      "chars_total": 6,
+      "request_id": "WRMJREtvaolh2theocDA",
+      "seconds": 0.88,
+      "mouth": "017459933697621000"
+    }
+  },
+  "voice": {
+    "id": "XvE13Da9dSLvpuCLoEBV",
+    "name": "Benji - Calm Historical Narrator",
+    "source": "voice library"
+  }
+}
