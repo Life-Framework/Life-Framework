@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{5B8BF74F69B3B676}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Laruns_Hall.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

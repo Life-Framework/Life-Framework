@@ -8989,6 +8989,21 @@ StringTable {
      Target_en_us "The labor office counter in the town hall. Pick a trade perk here at levels 10 and 20, or change it for a fee."
      Comment "Sign card for the labor office plate, What section."
     }
+    CustomStringTableItem "{7A41D2B09E5C3F68}" {
+     Id "LF-Sign_LarunsHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Laruns town hall sign (island polish #6221)."
+    }
+    CustomStringTableItem "{C33467572605EF60}" {
+     Id "LF-Sign_LarunsHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Laruns town hall fascia on the street wall (island polish #6221). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{FCE67B5D1AA122B2}" {
+     Id "LF-Sign_LarunsHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Laruns."
+     Comment "What line of the Laruns town hall sign (island polish #6221)."
+    }
     CustomStringTableItem "{9651118BDCD77FA5}" {
      Id "LF-Sign_LawlessZone_How"
      Target_en_us "Stay out if you came for a quiet day. Carry only what you can afford to lose. Bring friends."
