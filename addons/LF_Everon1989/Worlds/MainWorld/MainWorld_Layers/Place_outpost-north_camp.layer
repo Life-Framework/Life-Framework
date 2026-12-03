@@ -233,35 +233,74 @@ GenericEntity Fit_outpost_north_camp_outpost_bed_wind : "{A8568D2A6C46B864}Prefa
  coords 7661 16 8397
 }
 GameEntity Fit_outpost_north_camp_outpost_lamp_table : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
- coords 7655.9 16.83 8397.2
+ coords 7655.9 16.832 8397.2
 }
 GenericEntity Fit_outpost_north_camp_outpost_glow_table : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7655.9 17.05 8397.2
+ coords 7655.9 17.02 8397.2
 }
 GenericEntity Fit_outpost_north_camp_outpost_stool_board : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
- coords 7658.1 16.06 8392.4
+ coords 7658.1 16.058 8392.4
  angleY -90
 }
 GameEntity Fit_outpost_north_camp_outpost_lamp_board : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 7658.1 16.56 8392.4
+ coords 7658.1 16.53 8392.4
 }
 GenericEntity Fit_outpost_north_camp_outpost_glow_board : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7658.1 16.84 8392.4
+ coords 7658.1 16.81 8392.4
 }
 GameEntity Fit_outpost_north_camp_outpost_lamp_gate_s : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 7664.177 17.53 8388.691
+ coords 7664.177 17.5 8388.691
 }
 GenericEntity Fit_outpost_north_camp_outpost_glow_gate_s : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7664.177 17.81 8388.691
+ coords 7664.177 17.78 8388.691
 }
 GameEntity Fit_outpost_north_camp_outpost_lamp_gate_n : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 7656.577 17.39 8388.691
+ coords 7656.577 17.36 8388.691
 }
 GenericEntity Fit_outpost_north_camp_outpost_glow_gate_n : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7656.577 17.67 8388.691
+ coords 7656.577 17.64 8388.691
 }
 ParticleEffectEntity Fit_outpost_north_camp_outpost_flame_fire : "{670141A8D29E85F2}Prefabs/Props/Lights/LF_CampFlame.et" {
- coords 7661.48 16.37 8395.645
+ coords 7661.48 16.34 8395.645
+}
+GenericEntity Fit_outpost_north_camp_outpost_stool_qm : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 7662.8 15.906 8400
+ angleY -90
+}
+GameEntity Fit_outpost_north_camp_outpost_lamp_qm : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 7662.8 16.409 8400
+}
+GenericEntity Fit_outpost_north_camp_outpost_glow_qm : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7662.8 16.689 8400
+}
+GenericEntity Fit_outpost_north_camp_outpost_stool_buyer : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 7667.4 15.972 8397.9
+ angleY -90
+}
+GameEntity Fit_outpost_north_camp_outpost_lamp_buyer : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 7667.4 16.475 8397.9
+}
+GenericEntity Fit_outpost_north_camp_outpost_glow_buyer : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7667.4 16.755 8397.9
+}
+GameEntity Fit_outpost_north_camp_outpost_lamp_mechanic : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 7664.4 16.92 8401.302
+}
+GenericEntity Fit_outpost_north_camp_outpost_glow_mechanic : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7664.4 17.2 8401.302
+}
+GenericEntity Fit_outpost_north_camp_outpost_marsbox_1 : "{88A1A9164B53E2E5}Prefabs/Props/Industrial/Pallets/MarsBox_01_green.et" {
+ coords 7652.6 15.766 8399.2
+ angleY -90
+}
+GenericEntity Fit_outpost_north_camp_outpost_gastank_1 : "{0712799E7E8A0D56}Prefabs/Props/Industrial/GasTank_02_rusty.et" {
+ coords 7652.6 15.834 8395.8
+}
+GenericEntity Fit_outpost_north_camp_outpost_barrel_2 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 7669.6 16.152 8392.9
+}
+GenericEntity Fit_outpost_north_camp_outpost_toolbox_1 : "{174E332EF84362B2}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_base.et" {
+ coords 7662.8 15.806 8404.1
 }
 GenericEntity Fit_outpost_north_camp_approach_lamp_1 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 7466 0 8292

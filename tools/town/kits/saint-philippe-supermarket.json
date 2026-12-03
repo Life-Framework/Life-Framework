@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-supermarket",
+  "system": "store",
+  "source": {
+    "file": "addons/LF_Everon1989/Prefabs/Buildings/Supermarket/Supermarket_Store.et",
+    "group": "*",
+    "origin": "prefab",
+    "frame": "building-local",
+    "also": [
+      "addons/LF_Everon1989/Prefabs/Buildings/Supermarket/Supermarket.et",
+      "addons/LF_Everon1989/Prefabs/Buildings/Supermarket/Supermarket_Base.et",
+      "addons/LF_Everon1989/Worlds/Everon1989Town/Everon1989Town_Layers/Village_Buildings.layer"
+    ]
+  },
+  "scope": "building",
+  "building": {
+    "mode": "override",
+    "via": "{BD5FE43FC26CAF21}Prefabs/Buildings/Supermarket/Supermarket.et",
+    "vanilla": "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et"
+  },
+  "store": {
+    "prefab": "{416686D8F5FBEAF2}Prefabs/Buildings/Supermarket/Supermarket_Till.et",
+    "config": []
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "store-boundary",
+      "min": [
+        -8.6,
+        -6.6
+      ],
+      "max": [
+        8.6,
+        6.6
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "supermarket-till",
+      "prefab": "{416686D8F5FBEAF2}Prefabs/Buildings/Supermarket/Supermarket_Till.et",
+      "role": "till",
+      "verb": "on floor",
+      "offset": [
+        10.3,
+        1.04,
+        2.5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-shelves",
+      "prefab": "{5153D03AA99A065A}Prefabs/Buildings/Supermarket/Supermarket_Shelves.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lf-sign-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        9.8,
+        2.8,
+        6.3
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"supermarket\"",
+            "m_vRimColor": "0.92 0.86 0.6",
+            "m_vPaintColor": "0.1 0.24 0.46",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0"
+    },
+    {
+      "id": "electricity-box-small-01",
+      "prefab": "{CDE4035B661F9555}Prefabs/Structures/BuildingParts/Eletrical/ElectricityBoxes/ElectricityBox_small_01.et",
+      "role": "alarm",
+      "verb": "against wall",
+      "offset": [
+        8.1,
+        2.0,
+        6.3
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_AlarmMountComponent",
+          "set": {
+            "m_vOffset": "0 0.167 0.065",
+            "m_fReach": "10"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-box-safe",
+      "name": "Shop_Supermarket_BoxSafe",
+      "prefab": "{FDF16EF9B78A92F7}Prefabs/Props/Safes/LF_StoreBox.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        9.4,
+        0.1,
+        4.6
+      ],
+      "yaw": 90,
+      "config": [
+        {
+          "component": "LF_HeistVaultComponent",
+          "set": {
+            "m_iStock": "1",
+            "m_fRefillSeconds": "2700"
+          },
+          "blocks": []
+        }
+      ],
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-crew-safe",
+      "name": "Shop_Supermarket_CrewSafe",
+      "prefab": "{2E50B235476B8A55}Prefabs/Props/Commercial/LF_CrewSafe.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        9.4,
+        0,
+        0.2
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "village-supermarket-shopkeeper",
+      "name": "Village_Supermarket_Shopkeeper",
+      "prefab": "{AB73D0036F42E73E}Prefabs/Characters/Npcs/LF_Shopkeeper.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        9.4,
+        0.1,
+        2.5
+      ],
+      "yaw": 90,
+      "class": "LF_NpcBaseEntity",
+      "from": "Village_Buildings.layer",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-1",
+      "name": "Supermarket_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        3.4,
+        -7.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-2",
+      "name": "Supermarket_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        6,
+        3.4,
+        -7.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-3",
+      "name": "Supermarket_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -7.5,
+        3.4,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-4",
+      "name": "Supermarket_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        3.4,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-5",
+      "name": "Supermarket_Lamp_5",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        6,
+        3.4,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "supermarket-lamp-6",
+      "name": "Supermarket_Lamp_6",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        9,
+        3.4,
+        3
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "porch-bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        6.8,
+        -0.042,
+        7.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

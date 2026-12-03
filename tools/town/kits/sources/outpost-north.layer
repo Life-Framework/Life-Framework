@@ -231,7 +231,20 @@ GenericEntity Outpost_Glow_GateN : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_La
 ParticleEffectEntity Outpost_Flame_Fire : "{670141A8D29E85F2}Prefabs/Props/Lights/LF_CampFlame.et" {
  coords 356.945 0.34 80.92
 }
-GenericEntity Approach_Lamp_1 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+GenericEntity Outpost_MarsBox_1 : "{88A1A9164B53E2E5}Prefabs/Props/Industrial/Pallets/MarsBox_01_green.et" {
+ coords 346.401 0 86.1
+ angleY 90
+}
+GenericEntity Outpost_GasTank_1 : "{0712799E7E8A0D56}Prefabs/Props/Industrial/GasTank_02_rusty.et" {
+ coords 346.401 0 82.7
+}
+GenericEntity Outpost_Barrel_2 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 363.401 0 79.8
+}
+GenericEntity Outpost_ToolBox_1 : "{174E332EF84362B2}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_base.et" {
+ coords 356.601 0 91
+}
+GenericEntity Approach_Lamp_1 :"{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 161.465 0 -22.725
 }
 ParticleEffectEntity Approach_Fire_1 : "{670141A8D29E85F2}Prefabs/Props/Lights/LF_CampFlame.et" {
