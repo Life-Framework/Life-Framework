@@ -22,7 +22,7 @@ GenericEntity Fit_meaux_hall_town_hall_furniture_01 : "{73F7E5F730727D8C}Prefabs
  coords 4509.8 14.3 9492.4
  angleY 180
 }
-LF_NpcBaseEntity Fit_meaux_hall_town_hall_clerk : "{446165FE77D592AC}Prefabs/Characters/Npcs/Outfits/LF_Npc_Clerk_1.et" {
+LF_NpcBaseEntity Fit_meaux_hall_town_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
  coords 4501.7 14.5 9490.2
  angleY 180
 }

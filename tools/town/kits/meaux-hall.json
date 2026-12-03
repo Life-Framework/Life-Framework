@@ -37,7 +37,7 @@
     },
     "front": "+z",
     "counters": [],
-    "adapt": "The Meaux town hall (b03, #6163): the vanilla municipal office dressed with the same furniture set and clerk as the Saint-Philippe town hall (arrival kit), a Town Hall fascia over the porch door, window glows and ceiling lamps over the lobby, the counter and the clerk for 22:00. No licence desk and no labour counter: those stay in Saint-Philippe. Rows are rigid: shift, never stretch."
+    "adapt": "The Meaux town hall (b03, #6163): the vanilla municipal office dressed with the same furniture set as the Saint-Philippe town hall (arrival kit) and a voiced `office` official (`LF_Npc_Office_1`, not the first-steps `clerk` role), a Town Hall fascia over the porch door, window glows and ceiling lamps over the lobby, the counter and the clerk for 22:00. No licence desk and no labour counter: those stay in Saint-Philippe. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "town-hall-clerk",
       "name": "Meaux_Hall_Clerk",
-      "prefab": "{446165FE77D592AC}Prefabs/Characters/Npcs/Outfits/LF_Npc_Clerk_1.et",
+      "prefab": "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et",
       "role": "npc",
       "verb": "on floor",
       "offset": [
