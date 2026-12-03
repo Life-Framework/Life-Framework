@@ -120,4 +120,118 @@ class LF_HarnessChat
 		LF_Debug.Info(FEATURE, string.Format("chat sent on %1 (%2): %3", channelName, channelId, text));
 		return string.Format("ok sent %1 %2", channelName, text);
 	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client: what the player sees of each registered chat panel (#6305), joined with " | ".
+	static string State()
+	{
+		SCR_ChatPanelManager manager = SCR_ChatPanelManager.GetInstance();
+		if (!manager)
+			return "no_chat_manager";
+
+		array<SCR_ChatPanel> panels = manager.LF_Panels();
+		string text = string.Format("panels=%1", panels.Count());
+		foreach (SCR_ChatPanel panel : panels)
+		{
+			if (panel)
+				text = text + " | " + panel.LF_DescribeState();
+		}
+
+		// Every chat panel widget on screen, registered or not: a panel the manager does not know never fades.
+		array<string> found = {};
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		if (workspace)
+			FindPanels(workspace.GetChildren(), found);
+
+		text = text + string.Format(" || widgets=%1", found.Count());
+		foreach (string f : found)
+		{
+			text = text + " || " + f;
+		}
+
+		return text;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Each drawn text of a chat panel: "  name='text' a=<effective opacity>".
+	protected static void DumpTexts(Widget w, float opacity, notnull array<string> found)
+	{
+		while (w)
+		{
+			if (w.IsVisible())
+			{
+				float a = opacity * w.GetOpacity();
+				TextWidget tw = TextWidget.Cast(w);
+				if (tw && a > 0.01)
+					found.Insert(string.Format("  %1='%2' a=%3", w.GetName(), tw.GetText(), a));
+
+				ImageWidget iw = ImageWidget.Cast(w);
+				if (iw && a > 0.01)
+					found.Insert(string.Format("  img %1 a=%2", w.GetName(), a));
+
+				DumpTexts(w.GetChildren(), a, found);
+			}
+
+			w = w.GetSibling();
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void FindPanels(Widget w, notnull array<string> found)
+	{
+		while (w)
+		{
+			SCR_ChatPanel panel = SCR_ChatPanel.Cast(w.FindHandler(SCR_ChatPanel));
+			if (panel)
+			{
+				bool shown = true;
+				Widget p = w;
+				while (p)
+				{
+					if (!p.IsVisible())
+						shown = false;
+
+					p = p.GetParent();
+				}
+
+				string parentName = "none";
+				if (w.GetParent())
+					parentName = w.GetParent().GetName();
+
+				found.Insert(string.Format("%1 shown=%2 opacity=%3 parent=%4", w.GetName(), shown, w.GetOpacity(), parentName));
+				DumpTexts(w.GetChildren(), w.GetOpacity(), found);
+			}
+
+			FindPanels(w.GetChildren(), found);
+			w = w.GetSibling();
+		}
+	}
 }
+
+//------------------------------------------------------------------------------------------------
+//! The registered chat panels, read by the harness `chatstate` verb.
+[BaseContainerProps(configRoot: true)]
+modded class SCR_ChatPanelManager
+{
+	array<SCR_ChatPanel> LF_Panels()
+	{
+		return m_aChatPanels;
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Harness `chatstate`: "ok panels=N | open=.. shown=.. edit=.. history=.. lines=.." per chat panel.
+modded class LF_AgentHarnessVerbs
+{
+	override bool Handle(LF_AgentCommand cmd)
+	{
+		if (cmd.Verb != "chatstate")
+			return super.Handle(cmd);
+
+		string state = LF_HarnessChat.State();
+		LF_Debug.Info(LF_HarnessChat.FEATURE, "chatstate " + state);
+		LF_AgentHarness.Answer(cmd.Id, "ok", state);
+		return true;
+	}
+}
+
