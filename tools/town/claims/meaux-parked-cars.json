@@ -9,14 +9,6 @@
     },
     {
       "place": "meaux",
-      "building": "b06"
-    },
-    {
-      "place": "meaux",
-      "building": "b11"
-    },
-    {
-      "place": "meaux",
       "building": "b21"
     },
     {
@@ -26,6 +18,14 @@
     {
       "place": "meaux",
       "building": "b30"
+    },
+    {
+      "place": "meaux",
+      "building": "b09"
+    },
+    {
+      "place": "meaux",
+      "building": "b45"
     }
   ],
   "kit": "parked-cars",
