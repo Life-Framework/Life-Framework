@@ -8,9 +8,18 @@ class LF_NotificationToastUI : ScriptedWidgetComponent
 	static const string ROOT_NAME = "NotificationToast";
 	static const float FADE_SECONDS = 0.3;
 	static const int TICK_MS = 50;
-	//! Vertical step between stacked slips, in pixels (slip height + gap).
-	static const float STACK_STEP = 128;
+	//! Top of the first slip, in layout pixels.
 	static const float STACK_TOP = 140;
+	//! Space between stacked slips.
+	static const float STACK_GAP = 8;
+	//! A slip is as tall as its words need: padding, a title row when there is one, and a line per
+	//! CHARS_PER_LINE characters of message (a word-wrapped line holds fewer than the slip's width allows).
+	static const float SLIP_MIN_HEIGHT = 64;
+	static const float SLIP_MAX_HEIGHT = 240;
+	static const float SLIP_PADDING = 28;
+	static const float TITLE_HEIGHT = 30;
+	static const float LINE_HEIGHT = 24;
+	static const int CHARS_PER_LINE = 40;
 
 	protected Widget m_wRoot;
 	protected ImageWidget m_wIcon;
@@ -48,9 +57,8 @@ class LF_NotificationToastUI : ScriptedWidgetComponent
 		if (m_wIcon)
 			m_wIcon.SetVisible(false);
 
-		// Start invisible for the fade-in.
+		// Start invisible for the fade-in. The slip is sized and placed in Show, once its words are known.
 		m_wRoot.SetOpacity(0);
-		StackBelowSiblings();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -61,31 +69,82 @@ class LF_NotificationToastUI : ScriptedWidgetComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Slips that arrive while others are still up stack downwards instead of overlapping.
-	protected void StackBelowSiblings()
+	//! Pure sizing rule shared with the test: how tall a slip is for its words.
+	static float HeightFor(string title, string message)
 	{
-		Widget parent = m_wRoot.GetParent();
-		if (!parent)
-			return;
+		int lines = message.Length() / CHARS_PER_LINE;
+		if (lines * CHARS_PER_LINE < message.Length())
+			lines++;
 
-		int earlier = 0;
-		Widget sibling = parent.GetChildren();
-		while (sibling)
+		if (lines < 1)
+			lines = 1;
+
+		float height = SLIP_PADDING + lines * LINE_HEIGHT;
+		if (!title.IsEmpty())
+			height = height + TITLE_HEIGHT;
+
+		// lf-float: layout pixels, a few hundred at most.
+		return Math.Clamp(height, SLIP_MIN_HEIGHT, SLIP_MAX_HEIGHT);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure stacking rule shared with the test: the top of the first place a slip of this height fits without touching
+	//! a slip already up (tops and heights are parallel). A slip that arrives after an earlier one has left takes the
+	//! free place instead of the one a count of the slips still up would give, which landed on top of a later slip.
+	static float FreeTop(notnull array<float> tops, notnull array<float> heights, float height)
+	{
+		float top = STACK_TOP;
+		bool moved = true;
+		int guard = 0;
+		while (moved && guard < 64)
 		{
-			if (sibling != m_wRoot && sibling.GetName() == ROOT_NAME)
-				earlier++;
-
-			sibling = sibling.GetSibling();
+			moved = false;
+			guard++;
+			for (int i = 0; i < tops.Count(); i++)
+			{
+				if (top < tops[i] + heights[i] + STACK_GAP && tops[i] < top + height + STACK_GAP)
+				{
+					top = tops[i] + heights[i] + STACK_GAP;
+					moved = true;
+				}
+			}
 		}
 
-		// The slip is authored with a frame slot (top right); move it down one step per earlier slip.
-		if (earlier > 0)
-			FrameSlot.SetPos(m_wRoot, FrameSlot.GetPosX(m_wRoot), STACK_TOP + earlier * STACK_STEP);
+		return top;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Sizes this slip for its words and puts it in the first free place below the slips still up.
+	protected void PlaceInStack(string title, string message)
+	{
+		float height = HeightFor(title, message);
+		FrameSlot.SetSizeY(m_wRoot, height);
+
+		array<float> tops = {};
+		array<float> heights = {};
+		Widget parent = m_wRoot.GetParent();
+		if (parent)
+		{
+			Widget sibling = parent.GetChildren();
+			while (sibling)
+			{
+				if (sibling != m_wRoot && sibling.GetName() == ROOT_NAME)
+				{
+					tops.Insert(FrameSlot.GetPosY(sibling));
+					heights.Insert(FrameSlot.GetSizeY(sibling));
+				}
+
+				sibling = sibling.GetSibling();
+			}
+		}
+
+		FrameSlot.SetPos(m_wRoot, FrameSlot.GetPosX(m_wRoot), FreeTop(tops, heights, height));
 	}
 
 	//------------------------------------------------------------------------------------------------
 	void Show(string title, string message, LF_ENotificationType type, float duration = 5.0)
 	{
+		PlaceInStack(title, message);
 		m_fDisplayTime = duration;
 		m_iShownAtMs = System.GetTickCount();
 		m_bFadingOut = false;
