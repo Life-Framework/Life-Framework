@@ -10,6 +10,14 @@ GenericEntity : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
   }
   LF_HouseSaleComponent "{59380F11830D8A96}" {
   }
+  LF_NightLightComponent "{7B2D94E0C15A63F8}" {
+   m_fHourOn 18
+   m_fHourOff 23
+   m_vColor 1 0.8 0.55
+   m_fLV 3
+   m_fRadius 4
+   m_vLightOffset 0 1.9 0.4
+  }
   ActionsManagerComponent "{C2AEC892676B4809}" {
    additionalActions {
     LF_HouseSaleBuyAction "{D19BA6C8F31C9004}" {
