@@ -6175,6 +6175,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "More people arrive every week with no papers. The registry cannot keep up."
      Comment "Dialogue caption, spoken by the role_office NPC (text only; tools/assets/dialogue/role_office). Changing it needs: tools\\cli asset dialogue role_office"
     }
+    CustomStringTableItem "{77F83F7DC52016E3}" {
+     Id "LF-Dialogue_RoleOffice_SayBrowse"
+     Target_en_us "Show me what you've got."
+     Comment "Dialogue reply the player can pick when talking to the role_office NPC."
+    }
     CustomStringTableItem "{B2D6F6170AE646BB}" {
      Id "LF-Dialogue_RoleOffice_SayBye"
      Target_en_us "Goodbye."
