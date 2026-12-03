@@ -1,0 +1,121 @@
+GenericEntity Fit_saint_philippe_dock_chandler_Place {
+ components {
+  LF_PlaceComponent "{7A70DA6258167516}" {
+   m_sKind "Chandler"
+   m_sId "saint-philippe-dock.chandler"
+  }
+  LF_FittedBuildingComponent "{B0FCC012E04BD3D8}" {
+  }
+ }
+ coords 4419.6 2.2 11053.1
+}
+GenericEntity Fit_saint_philippe_dock_chandler_clear {
+ components {
+  LF_BaseWorldClearComponent "{32C8E0E94C021E35}" {
+   m_sBuilding "{CF7E43120709D9BE}Prefabs/Structures/Industrial/Houses/Workshop_02/Workshop_02_grey.et"
+   m_aPrefabs {
+    "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et"
+    "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et"
+    "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et"
+    "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et"
+    "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et"
+    "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et"
+    "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et"
+    "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et"
+    "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et"
+    "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et"
+    "{CFB893B8084ECD2B}Prefabs/Props/Furniture/Armchair_01.et"
+    "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et"
+    "{D416ECE78FF7078E}Prefabs/Props/Furniture/TableSmall_01/TableSmall_01_LightWood.et"
+    "{E521AEA6D14589B1}Prefabs/Props/Military/AmmoBoxes/AmmoBox_545x39_2160rnd.et"
+    "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et"
+    "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et"
+   }
+  }
+ }
+ coords 4419.6 1.7 11053.1
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_counter : "{B4D3E8205A917C6F}Prefabs/Props/Commercial/LF_Chandler.et" {
+ coords 4418.3 2.158 11050.848
+ angleY -150
+}
+LF_NpcBaseEntity Fit_saint_philippe_dock_chandler_chandler_clerk : "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et" {
+ coords 4418.85 2.152 11051.801
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_shelf_w1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 4421.83 2.196 11050.392
+ angleY -60
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_shelf_w2 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 4423.045 2.196 11052.497
+ angleY -60
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_shelf_e1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 4416.455 2.196 11054.223
+ angleY 120
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_shelf_e2 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 4417.755 2.196 11056.475
+ angleY 120
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_net_a : "{996DC070C5A96B7B}Prefabs/Props/Naval/NetHanger_01_short.et" {
+ coords 4423.089 2.199 11056.744
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_net_b : "{996DC070C5A96B7B}Prefabs/Props/Naval/NetHanger_01_short.et" {
+ coords 4421.011 2.199 11057.944
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_trap_a : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 4423.815 2.2 11055.401
+ angleY -135
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_trap_b : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 4423.365 2.2 11054.621
+ angleY -160
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_gear : "{19968B13AD8B3115}Prefabs/Props/Naval/FishingGear_01.et" {
+ coords 4419.145 2.2 11048.513
+ angleY -170
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_rope : "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et" {
+ coords 4415.718 2.2 11050.376
+ angleY -130
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_crate_a : "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et" {
+ coords 4414.612 2.2 11049.86
+ angleY -138
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4419.288 2.2 11047.16
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4421.1 4.4 11055.698
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4419.6 4.4 11053.1
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4418.1 4.4 11050.502
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "dock-chandler"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.1 0.28 0.32
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4417.877 4.7 11047.115
+ angleY -150
+}
+GenericEntity Fit_saint_philippe_dock_chandler_chandler_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4417.649 4.3 11046.721
+ angleY -150
+}

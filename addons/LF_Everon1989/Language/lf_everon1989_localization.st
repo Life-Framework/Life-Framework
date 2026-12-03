@@ -8044,6 +8044,21 @@ StringTable {
      Target_en_us "Calls waiting for this service, newest first."
      Comment "Dispatch board sign card: what it is."
     }
+    CustomStringTableItem "{00CD0F3A31FEC79E}" {
+     Id "LF-Sign_DockChandler_How"
+     Target_en_us "Buy a rod and a can of bait at the counter, then cast from the quay edge. Sell your catch at the fish counter."
+     Comment "Sign card for the harbor chandler fascia, How section."
+    }
+    CustomStringTableItem "{DD7132FD4AE3BB95}" {
+     Id "LF-Sign_DockChandler_Title"
+     Target_en_us "Harbor Chandler"
+     Comment "Title of the fascia over the harbor chandler on the Saint-Philippe quay road (Everon 1989 pack, #6111)."
+    }
+    CustomStringTableItem "{257CA23F52407E4F}" {
+     Id "LF-Sign_DockChandler_What"
+     Target_en_us "Rods, bait tins, rope and nets for the quay. The chandler sells to anyone with a few dollars."
+     Comment "Sign card for the harbor chandler fascia, What section."
+    }
     CustomStringTableItem "{8A3D51F7C20E64B9}" {
      Id "LF-Sign_EastRiseSeam_How"
      Target_en_us "Swing a pickaxe at the black coal rocks (not the gray granite) and pick up the coal lumps. The dock's coal freighter takes coal on export orders."
