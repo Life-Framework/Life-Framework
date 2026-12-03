@@ -3734,6 +3734,11 @@ StringTable {
      Target_en_us "More people arrive every week with no papers. The registry cannot keep up."
      Comment "Pack patch of the role_office dialogue's line rumour (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
     }
+    CustomStringTableItem "{8E344EA20B031F2D}" {
+     Id "LF-Dialogue_RoleOfficeEveron_ShowGoodsReply"
+     Target_en_us "Take a look. Cash only."
+     Comment "Pack patch of the role_office dialogue's line show_goods_reply (voiced; tools/assets/dialogue/role_office_everon). Changing it needs: tools\\cli asset dialogue role_office_everon"
+    }
     CustomStringTableItem "{2E7FB5ABC585967D}" {
      Id "LF-Dialogue_RoleOfficeEveron_What"
      Target_en_us "I handle the paperwork here. Forms, records, keys and permits. Everything has a stamp, and nothing is quick."
