@@ -36,19 +36,13 @@ GenericEntity Fit_chotain_shop_chotain_shop_till : "{4E4E1620C6B02E1F}Prefabs/Pr
       Name "#LF-Store_Pay"
      }
     }
-    LF_RobAction "{5A4B0B84C86E484A}" {
-     m_sAlarmKind "shopbell"
-     m_iMoneyAmount 150
-     m_iMinPayout 150
-     m_iMaxPayout 150
-     m_fCooldown 60
-     m_iMinPoliceOnDuty 0
+    LF_ShopAction "{6B3C1D2E4F5A7082}" {
      ParentContextList {
       "default"
      }
-     UIInfo UIInfo "{5A4B0B84C86E484B}" {
-      Name "#EL-Fuel_Till_Rob"
-      Description "#EL-Fuel_Till_Rob_Desc"
+     UIInfo UIInfo "{6B3C1D2E4F5A7083}" {
+      Name "#LF-Shop_Open_General"
+      Description "#LF-Shop_OpenDesc_General"
      }
     }
    }
@@ -60,7 +54,7 @@ GenericEntity Fit_chotain_shop_chotain_shop_till : "{4E4E1620C6B02E1F}Prefabs/Pr
 GenericEntity Fit_chotain_shop_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
  components {
   LF_SignComponent "{6E3FF3980D87CACE}" {
-   m_sSignId "supermarket"
+   m_sSignId "shop_chotain"
    m_vRimColor 0.92 0.86 0.6
    m_vPaintColor 0.1 0.24 0.46
    m_vTextColor 0.96 0.93 0.82
@@ -101,5 +95,489 @@ GenericEntity Fit_chotain_shop_supermarket_lamp_5 : "{0E2929AAD09289D1}Prefabs/P
 }
 GenericEntity Fit_chotain_shop_supermarket_lamp_6 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 7023.169 120.15 6014.876
+ angleY 49
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_11 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 7021.283 119.216 6009.202
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_12 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 7021.465 119.233 6009.36
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_13 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 7021.646 119.244 6009.517
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_14 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 7021.827 119.164 6009.675
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_15 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 7022.008 119.187 6009.832
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_21 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7021.283 119.654 6009.202
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_22 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 7021.465 119.654 6009.36
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_23 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 7021.646 119.67 6009.517
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_24 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 7021.827 119.66 6009.675
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_25 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 7022.008 119.654 6009.832
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_31 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 7021.283 120.147 6009.202
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_32 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 7021.465 120.148 6009.36
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_33 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 7021.646 120.147 6009.517
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_34 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 7021.827 120.202 6009.675
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e1_35 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 7022.008 120.219 6009.832
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_11 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 7022.365 119.244 6010.142
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_12 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 7022.546 119.164 6010.3
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_13 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 7022.727 119.187 6010.457
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_14 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7022.908 119.161 6010.615
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_15 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 7023.089 119.161 6010.772
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_21 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 7022.365 119.67 6010.142
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_22 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 7022.546 119.66 6010.3
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_23 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 7022.727 119.654 6010.457
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_24 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 7022.908 119.654 6010.615
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_25 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 7023.089 119.655 6010.772
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_31 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 7022.365 120.147 6010.142
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_32 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 7022.546 120.202 6010.3
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_33 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 7022.727 120.219 6010.457
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_34 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 7022.908 120.23 6010.615
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e2_35 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 7023.089 120.15 6010.772
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_11 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 7023.441 119.187 6011.078
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_12 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7023.622 119.161 6011.235
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_13 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 7023.803 119.161 6011.393
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_14 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 7023.984 119.177 6011.55
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_15 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 7024.166 119.167 6011.708
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_21 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 7023.441 119.654 6011.078
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_22 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 7023.622 119.654 6011.235
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_23 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 7023.803 119.655 6011.393
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_24 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 7023.984 119.654 6011.55
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_25 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 7024.166 119.709 6011.708
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_31 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 7023.441 120.219 6011.078
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_32 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 7023.622 120.23 6011.235
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_33 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 7023.803 120.15 6011.393
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_34 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 7023.984 120.173 6011.55
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e3_35 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7024.166 120.147 6011.708
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_11 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 7024.524 119.161 6012.019
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_12 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 7024.705 119.177 6012.177
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_13 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 7024.886 119.167 6012.334
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_14 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 7025.067 119.161 6012.492
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_15 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 7025.249 119.161 6012.649
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_21 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 7024.524 119.655 6012.019
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_22 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 7024.705 119.654 6012.177
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_23 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 7024.886 119.709 6012.334
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_24 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 7025.067 119.726 6012.492
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_25 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 7025.249 119.737 6012.649
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_31 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 7024.524 120.15 6012.019
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_32 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 7024.705 120.173 6012.177
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_33 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7024.886 120.147 6012.334
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_34 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 7025.067 120.147 6012.492
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_e4_35 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 7025.249 120.163 6012.649
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_11 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 7018.624 119.007 6017.051
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_12 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 7018.896 119.001 6017.287
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_13 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 7019.167 119.001 6017.523
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_14 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 7019.439 119.002 6017.759
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_15 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 7019.711 119.001 6017.995
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_16 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 7019.982 119.056 6018.232
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_21 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 7018.654 119.465 6017.016
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_22 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 7018.926 119.476 6017.252
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_23 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 7019.198 119.396 6017.488
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_24 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 7019.469 119.419 6017.725
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_25 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7019.741 119.393 6017.961
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_26 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 7020.013 119.393 6018.197
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_31 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 7018.673 119.766 6016.994
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_32 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 7018.945 119.756 6017.23
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_33 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 7019.217 119.75 6017.466
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_34 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 7019.488 119.75 6017.703
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_35 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 7019.76 119.751 6017.939
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_gw_36 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 7020.032 119.75 6018.175
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_11 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 7020.386 119.134 6017.875
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_12 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 7020.114 119.151 6017.638
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_13 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 7019.842 119.162 6017.402
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_14 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 7019.571 119.082 6017.166
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_15 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 7019.299 119.105 6016.93
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_16 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7019.027 119.079 6016.694
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_21 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 7020.355 119.471 6017.909
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_22 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 7020.084 119.487 6017.673
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_23 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 7019.812 119.477 6017.437
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_24 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 7019.54 119.471 6017.201
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_25 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 7019.269 119.471 6016.965
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_26 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 7018.997 119.472 6016.728
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_31 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 7020.336 119.75 6017.931
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_32 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 7020.065 119.805 6017.695
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_33 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 7019.793 119.822 6017.459
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_34 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 7019.521 119.833 6017.223
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_35 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 7019.25 119.753 6016.986
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_ge_36 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 7018.978 119.776 6016.75
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_11 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7017.032 119.001 6015.666
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_12 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 7017.303 119.001 6015.903
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_13 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 7017.575 119.017 6016.139
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_14 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 7017.847 119.007 6016.375
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_21 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 7017.062 119.393 6015.632
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_22 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 7017.333 119.393 6015.868
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_23 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 7017.605 119.394 6016.104
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_24 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 7017.877 119.393 6016.34
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_31 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 7017.081 119.805 6015.61
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_32 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 7017.352 119.822 6015.846
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_33 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 7017.624 119.833 6016.082
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_hw_34 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 7017.896 119.753 6016.318
+ angleY -41
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_11 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 7018.25 119.1 6016.018
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_12 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 7017.978 119.074 6015.782
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_13 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 7017.706 119.074 6015.546
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_14 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 7017.435 119.017 6015.309
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_21 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 7018.22 119.399 6016.053
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_22 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 7017.948 119.393 6015.816
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_23 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 7017.676 119.393 6015.58
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_24 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 7017.405 119.394 6015.344
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_31 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 7018.201 119.75 6016.074
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_32 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 7017.929 119.805 6015.838
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_33 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 7017.657 119.822 6015.602
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_goods_he_34 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 7017.386 119.833 6015.366
+ angleY 139
+}
+GenericEntity Fit_chotain_shop_chotain_shop_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7026.174 120.873 6016.296
  angleY 49
 }
