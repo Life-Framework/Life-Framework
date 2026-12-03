@@ -18,13 +18,12 @@ does not pass for an officer who cannot pin to it.
 | Mode | The proof character | Rows | Result |
 |---|---|---|---|
 | `--as police` | client 1 signs up at the duty desk (the flagship owner config approves on submit) and clocks in | 4 | **4 PASS**: `police_cars_board` (`LF_PoliceCarPoolDrawAction`), `police_kit_armory` (`LF_ArmoryDrawAction`), `police_kit_case_board` (`LF_CaseBoardPinAction`), `police_kit_booking_desk` (`LF_BookingDeskBookAction`) |
-| `--as prisoner` | client 1 serves a 540 s sentence in the town jail cell (`prisonbreak jail`, no arrest) | 4 | **3 PASS, 1 FAIL**: `jail_laundry_tub`, `jail_kitchen_sink` (`LF_JailWorkAction`), `jail_cell_phone` (`LF_JailCallCrewAction`) PASS; `jail_yard_broom` FAIL, see below |
+| `--as prisoner` | client 1 serves a 540 s sentence in the town jail cell (`prisonbreak jail`, no arrest) | 4 | **4 PASS**: `jail_laundry_tub`, `jail_kitchen_sink`, `jail_yard_broom` (`LF_JailWorkAction`), `jail_cell_phone` (`LF_JailCallCrewAction`) |
 | `--as inmate` | client 1 serves 1200 s: the sentence books the transfer, client 2 (the officer, on duty) signs the transfer log and `prisonbreak transfer` takes the run to the gate (a jailed body walked there by `stand` is pulled back to the cell) | 8 | **8 PASS**: `visit_phone` (`LF_PrisonPhoneAction`, client 2 is the friend it calls), `visit_door_sign`, the laundry, kitchen and workshop stations (`LF_PrisonWorkAction`), `hatch` (`LF_CommissaryHatchAction`), `hatch_sign`, `prison_bay_sign` |
 
-**FAIL: `jail_yard_broom`** (#6657). From the cell spawn the broom is in the `look` list, but every ray at it (its context,
-its mesh, 0.5 m either side, pitch -45 to +40) picks the cell door (`SCR_DoorUserAction` or `LF_BreachRepairAction`); one
-earlier run passed it by a lucky facing, four later runs failed. A harness `stand` does not move a jailed body, so another spot
-could not be tried. Filed as an issue: the fix is a placement or context offset on a town-jail slot card.
+**Fixed: `jail_yard_broom`** (#6657). The broom stood inside the kitchen sink's cabinet and 2.6 m from the cell origin, outside
+the cell's 2 m zone, so every aim at it hit the cabinet or the cell door and the proof's `reach` spot was pulled back to the cell
+spawn. The kit row now leans it on the north wall inside the zone (`tools/town/kits/jail.json`); three runs in a row PASS.
 
 The town jail's two cell doors, its outer door, outer wing 2 and the bail phone are public rows (a vanilla door action, and
 `LF_JailBailAction` shown to anyone): they are aimed at as a free player now and PASS (the door, the doors' break charges and
@@ -70,8 +69,7 @@ family (column "Pressed"), or listed as not pressed.
 | `jail_cell_door`, `jail_outer_door`, `jail_outer_wing_2` | PASS as a free player; `jail_outer_wing` SKIP (second leaf of the pair, 0.28 m from `_2`) | `island-jail-breach-proof` PASS (14 steps): the cell names its door and outer door, the outer door refuses a charge while no break runs, blows in the escape phase, the cells are refused while it stands, then blow and the sentence is kept |
 | `jail_bail_phone` | PASS as a free player (`LF_JailBailAction`, Police switch only) | |
 | `jail_cell_phone` | PASS `--as prisoner` (`LF_JailCallCrewAction`) | |
-| `jail_laundry_tub`, `jail_kitchen_sink` | PASS `--as prisoner` (`LF_JailWorkAction`) | `jail-work-proof` drives the DebugWorld copies |
-| `jail_yard_broom` | **FAIL** `--as prisoner` | #6657: the cell door's contexts win every pick from the cell |
+| `jail_laundry_tub`, `jail_kitchen_sink`, `jail_yard_broom` | PASS `--as prisoner` (`LF_JailWorkAction`) | `jail-work-proof` drives the DebugWorld copies; the broom moved off the sink cabinet (#6657) |
 
 ## Correctional Center (`prison_gate`, `prison_cells`)
 
@@ -97,6 +95,5 @@ its two wings (`SCR_DoorUserAction`), the getaway markers and cars west and sout
 
 ## Not pressed
 
-- `jail_yard_broom` (#6657, FAIL above).
 - The booking desk's two answer rows and the town jail's break charges are pressed by `booking-desk-proof` and
   `island-jail-breach-proof`, not by `island-actions`.
