@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{AE4F2E79FE7F8C3D}Assets/Props/Roleplay/TellerCage/Data/TC_Plate_BCR.edds"
+ NMOMap "{B9C056D9A86A7524}Assets/Props/Roleplay/TellerCage/Data/TC_Plate_NMO.edds"
+}

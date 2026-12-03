@@ -1,4 +1,5 @@
 // red-proof: RED-OK everon/guide-text, observed 2026-11-22 with `tools\cli test --no-build --red LF_Test_EveronGuideText` (pack leg): with the hook on the guide shows the raw row, so `the guide's money paragraph names the starting bank` and `has its figure filled in` fail; green with `--only`.
+// red-proof: 2026-12-03 #6295 `test --no-build --red LF_Test_EveronGuideText`: RED-OK everon/guide-text (18 assertions); with the hook on `page 1 does not put the garage beside the town hall` fails.
 //! The Everon pack's first-2-hours text (review A4, A5, A9): the welcome guide's money paragraph names the
 //! live starting bank ($2,000 under this header) in the HUD's format and never a figure of its own, page 1
 //! teaches the route clerk, car, orchard, press, market, page 2 sends the player to F2 What to do next, and
@@ -28,6 +29,12 @@ class LF_Test_EveronGuideText : LF_Test
 
 		string route = LF_Terms.Text("#LF-WelcomeGuide_Body1b");
 		ctx.True(route.Contains("garage") && route.Contains("orchard") && route.Contains("juice") && route.Contains("market"), "page 1 teaches the real route: garage, orchard, juice, market");
+		// #6295: the garage counter is in the car lot, a walk from the hall, not "beside" it.
+		if (RedProof())
+			route = route + " beside the town hall";
+
+		ctx.True(route.Contains("car lot"), "page 1 names the car lot for the garage counter");
+		ctx.False(route.Contains("beside the town hall"), "page 1 does not put the garage beside the town hall");
 		string next = LF_Terms.Text("#LF-WelcomeGuide_Body2b");
 		ctx.True(next.Contains("F2") && next.Contains("What to do next"), "page 2 points at F2 What to do next");
 		ctx.False(next.Contains("courier run"), "the guide no longer sends the newcomer to the courier run first");

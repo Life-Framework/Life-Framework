@@ -21,6 +21,8 @@ class LF_WelcomeGuideSheet
 	static const string PART_DISMISS = "WelcomeGuideDismissButton";
 	static const string PART_CLOSE = "WelcomeGuideCloseButton";
 	static const float SHEET_WIDTH = 640;
+	static const float SHEET_HEIGHT = 560; // lf-fixed: resting height in reference pixels, the sheet grows past it
+	static const float TYPE_SCALE = 1.2; // lf-fixed: UI type size on the sheet
 	//! The first look after the server's "show": the bed wake runs first (LF_FirstSpawnBeds).
 	static const int AUTO_DELAY_MS = 4000; // lf-fixed: UI pacing after the bed wake, not a server tunable
 	static const int AUTO_RETRY_MS = 2000; // lf-fixed: UI poll step
@@ -192,6 +194,19 @@ class LF_WelcomeGuideSheet
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The sheet's face: paper, a little larger type than the kit's default (a page is read at a glance at
+	//! 1280x720, where the default body text is about 10 px) and a resting height of its own, so a
+	//! short page is not a tall blank card; the sheet grows from SHEET_HEIGHT to fit a long page.
+	static LF_UISkin Skin()
+	{
+		LF_UISkin skin = LF_UISkin.Paper();
+		skin.m_fWidth = SHEET_WIDTH;
+		skin.m_fHeight = SHEET_HEIGHT;
+		skin.m_fTypeScale = TYPE_SCALE;
+		return skin;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Opens the guide on a page (the key, the harness, the auto open).
 	static LF_UIScreen Open(int page = 0)
 	{
@@ -257,10 +272,8 @@ class LF_WelcomeGuideSheet
 			s_Screen = null;
 		}
 
-		LF_UISkin skin = LF_UISkin.Paper();
-		skin.m_fWidth = SHEET_WIDTH;
 		s_bShownDone = ArrivalDone();
-		LF_UIScreen screen = LF_UIScreen.Open(BuildParts(s_iPage, s_bShownDone), skin);
+		LF_UIScreen screen = LF_UIScreen.Open(BuildParts(s_iPage, s_bShownDone), Skin());
 		if (!screen)
 		{
 			LF_Debug.Error(LF_WelcomeGuide.FEATURE, "welcome guide sheet failed to open");
