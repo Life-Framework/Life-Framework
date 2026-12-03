@@ -99,3 +99,23 @@ GenericEntity Fit_prison_work_prison_work_lamp_hatch : "{48C71AB2F68AE20A}Prefab
  coords 7410.056 13.7 6757.974
  angleY 127
 }
+GenericEntity Fit_prison_work_prison_work_workshop_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 7397.575 9.76 6757.863
+ angleY 147
+}
+GenericEntity Fit_prison_work_prison_work_workshop_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 7397.4 9.76 6760.123
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_hatch_bench_a : "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et" {
+ coords 7412.542 9.76 6760.609
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_hatch_bench_b : "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et" {
+ coords 7408.209 9.76 6754.858
+ angleY 127
+}
+GenericEntity Fit_prison_work_prison_work_lamp_mid : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7401.663 13.7 6761.293
+ angleY 127
+}

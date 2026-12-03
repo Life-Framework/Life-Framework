@@ -360,6 +360,78 @@
             "free": true,
             "wall": "free",
             "floor": "f0"
+        },
+        {
+            "id": "prison-work-workshop-stool",
+            "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                7.6,
+                0.06,
+                -6.7
+            ],
+            "yaw": 20,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-workshop-toolbox",
+            "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                5.9,
+                0.06,
+                -8.2
+            ],
+            "yaw": 0,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-hatch-bench-a",
+            "prefab": "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                -3.6,
+                0.06,
+                3.6
+            ],
+            "yaw": 0,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-hatch-bench-b",
+            "prefab": "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et",
+            "role": "furniture",
+            "verb": "on floor",
+            "offset": [
+                3.6,
+                0.06,
+                3.6
+            ],
+            "yaw": 0,
+            "wall": "free",
+            "floor": "f0"
+        },
+        {
+            "id": "prison-work-lamp-mid",
+            "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+            "role": "light",
+            "verb": "on floor",
+            "offset": [
+                2.4,
+                4,
+                -5.5
+            ],
+            "yaw": 0,
+            "name": "Prison_Work_Lamp_mid",
+            "free": true,
+            "wall": "free",
+            "floor": "f0"
         }
     ]
 }
