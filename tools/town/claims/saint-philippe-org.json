@@ -3,16 +3,16 @@
   "place": "saint-philippe",
   "slot": "org",
   "building": "b49",
-  "kit": "org",
+  "kit": "saint-philippe-org",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe_org.layer",
   "kinds": [
     "OrgDesk"
   ],
-  "rows": 9,
+  "rows": 10,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_saint_philippe_org_Place"
   },
-  "date": "2026-11-25"
+  "date": "2026-12-03"
 }
