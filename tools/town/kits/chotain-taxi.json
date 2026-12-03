@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "kit": "chotain-taxi",
+  "system": "taxi",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Jobs.layer",
+    "group": "Roadmap_Job_TaxiPad",
+    "origin": "Roadmap_Job_TaxiPad",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -14,
+        13.77
+      ],
+      "max": [
+        -13.6,
+        17.12
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "Variant of the taxi kit for Chotain's b01 (a 527 m2 U-shaped house whose garage wing is where the generic offsets land): the rank stands on the paved apron just east of the house's east corner, 17 to 20 m from its centre toward the front, the cab parked beside the stand sign. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "job-taxi-pad",
+      "name": "Roadmap_Job_TaxiPad",
+      "prefab": null,
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -13.6,
+        -0.45,
+        17.12
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_JobSiteComponent",
+          "set": {
+            "m_eSite": "TAXI"
+          },
+          "blocks": []
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        },
+        {
+          "component": "RplComponent",
+          "set": {
+            "Enabled": "1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "taxi-stand-sign",
+      "name": "TaxiStand_Sign",
+      "prefab": "{2FD0DE951C3DC94E}Prefabs/Jobs/LF_TaxiStand.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        -13.84,
+        -0.45,
+        17.12
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "taxi-cab",
+      "name": "Roadmap_Job_TaxiPad_Cab",
+      "prefab": "{E84B8E35FC8F4B7B}Prefabs/Vehicles/Liveries/LF_S105_Taxi.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -14,
+        -0.45,
+        13.77
+      ],
+      "yaw": -1,
+      "class": "Vehicle",
+      "floor": "f0",
+      "wall": "free",
+      "config": [
+        {
+          "component": "LF_VehicleLockComponent",
+          "guid": "54D6FBC0EA806FE5",
+          "set": {
+            "m_bDebugLocked": "1",
+            "m_bJobCar": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "taxi-stand-glow",
+      "name": "TaxiStand_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -13.84,
+        1.85,
+        17.12
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}
