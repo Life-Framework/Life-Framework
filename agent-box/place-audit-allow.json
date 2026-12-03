@@ -255,6 +255,16 @@
       "why": "The square's town map board is the LF_TownBoard carrier: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render (look place:saint-philippe/board, board close-up, #6029)."
     },
     {
+      "match": "^Fit_meaux_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The square's town map board is the LF_TownBoard carrier, as at Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the kiosk island, and `aim` from 1.4 m in front offers LF_TownCard9 (island-actions PASS, look place:meaux/board, #6168)."
+    },
+    {
+      "match": "^Fit_meaux_board_board_glow ",
+      "kind": "unattached-light",
+      "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Provins board: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board lit from beside and above (look place:meaux/board --hour 22, #6168)."
+    },
+    {
       "match": "^Fit_chotain_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The village's town map board is the LF_TownBoard carrier, as at Provins and Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement outside the pub's garden gate (look place:chotain/board, board close-up, 22:00 too, #6203)."
