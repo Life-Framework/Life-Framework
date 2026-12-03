@@ -64,7 +64,7 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0
+      "lift": 0.136
     },
     {
       "id": "crew-till",
@@ -142,7 +142,7 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0.231
+      "lift": 0.368
     }
   ]
 }
