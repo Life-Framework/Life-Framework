@@ -15,3 +15,14 @@ GenericEntity Fit_entre_deux_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/T
  }
  coords 5718.8 216.8 7041.6
 }
+GenericEntity Fit_entre_deux_turf_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5718.8 0 7039.1
+}
+GenericEntity Fit_entre_deux_turf_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5721 216.794 7041.6
+ angleY -90
+}
+GenericEntity Fit_entre_deux_turf_turf_bin : "{5E99DD1E8377D27F}Prefabs/Props/Garbage/Bins/TrashBin_02.et" {
+ coords 5721 217.019 7043.4
+ angleY -90
+}
