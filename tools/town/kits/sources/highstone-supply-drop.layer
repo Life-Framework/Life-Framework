@@ -1,0 +1,24 @@
+// Source of the `highstone-supply-drop` kit (#6124): the lighthouse-drop pallet and board plus a lit barrel and a crate, so the Highstone quarry pad is findable at 22:00.
+// Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned). The pallet's place id is the kit's config row.
+// No world coordinates.
+GenericEntity Drop_Pallet : "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et" {
+ coords 0 0 0
+}
+GenericEntity Drop_Board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
+ coords 2.2 0 0.4
+ angleY 180
+}
+GenericEntity Drop_Barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords -1.4 0 0.9
+ angleY 20
+}
+GenericEntity Drop_Crate : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords -1.5 0 -0.4
+ angleY -15
+}
+GameEntity Drop_Lamp_Barrel : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords -1.4 1.217 0.9
+}
+GenericEntity Drop_Glow_Barrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords -1.4 1.497 0.9
+}

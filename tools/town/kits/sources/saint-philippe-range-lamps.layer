@@ -1,0 +1,9 @@
+// Source of the vanilla lamp rows of the `saint-philippe-range` kit (tools/town/kits/saint-philippe-range.json): `source.also` of that kit, so the kit check finds the vanilla GUIDs. The lane itself comes from the grid layer.
+GenericEntity Range_Stool_sign : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords -4.4 0 -2.5
+ angleY 30
+}
+GenericEntity Range_Lamp_sign : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords -4.4 0 -2.5
+ angleY 30
+}

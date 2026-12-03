@@ -41,6 +41,7 @@
     },
     "chandler": {
       "building": "b03",
+      "kit": "saint-philippe-dock-chandler",
       "alternatives": [
         {
           "building": "b25"

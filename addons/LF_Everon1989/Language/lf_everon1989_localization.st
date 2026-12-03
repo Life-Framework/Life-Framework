@@ -8089,6 +8089,21 @@ StringTable {
      Target_en_us "Calls waiting for this service, newest first."
      Comment "Dispatch board sign card: what it is."
     }
+    CustomStringTableItem "{00CD0F3A31FEC79E}" {
+     Id "LF-Sign_DockChandler_How"
+     Target_en_us "Buy a rod and a can of bait at the counter, then cast from the quay edge. Sell your catch at the fish counter."
+     Comment "Sign card for the harbor chandler fascia, How section."
+    }
+    CustomStringTableItem "{DD7132FD4AE3BB95}" {
+     Id "LF-Sign_DockChandler_Title"
+     Target_en_us "Harbor Chandler"
+     Comment "Title of the fascia over the harbor chandler on the Saint-Philippe quay road (Everon 1989 pack, #6111)."
+    }
+    CustomStringTableItem "{257CA23F52407E4F}" {
+     Id "LF-Sign_DockChandler_What"
+     Target_en_us "Rods, bait tins, rope and nets for the quay. The chandler sells to anyone with a few dollars."
+     Comment "Sign card for the harbor chandler fascia, What section."
+    }
     CustomStringTableItem "{4B7E19C2D3A85F06}" {
      Id "LF-Sign_DockLockers_How"
      Target_en_us "Use the *Rent a locker* action on the steel bank beside the door. If your rent lapses, your things wait in the lost-and-found box until you pay to take them back."
@@ -9024,6 +9039,21 @@ StringTable {
      Target_en_us "%1 %2"
      Comment "Price board title at the vehicle lot (#540): %1 is the car name, %2 the price read from the lot's price list in config."
     }
+    CustomStringTableItem "{3B6E91D4A07C5E28}" {
+     Id "LF-Sign_MeauxHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Meaux town hall sign (#6163)."
+    }
+    CustomStringTableItem "{8D20F5A9C1473B6E}" {
+     Id "LF-Sign_MeauxHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Meaux town hall plate beside the front door (#6163). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{A5174C0E9B82D3F6}" {
+     Id "LF-Sign_MeauxHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Meaux."
+     Comment "What line of the Meaux town hall sign (#6163)."
+    }
     CustomStringTableItem "{C6FD8DA49D666422}" {
      Id "LF-Sign_MeauxPub_How"
      Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
@@ -9133,6 +9163,21 @@ StringTable {
      Id "LF-Sign_Mining_What"
      Target_en_us "Iron ore in the rocks here. The furnace stands next to them."
      Comment "Mining sign card, What section."
+    }
+    CustomStringTableItem "{7B5B1975220AD67E}" {
+     Id "LF-Sign_MontignacGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Montignac garage sign (#6147)."
+    }
+    CustomStringTableItem "{960D8D132FF25BE9}" {
+     Id "LF-Sign_MontignacGarage_Title"
+     Target_en_us "Montignac Garage"
+     Comment "Title painted on the Montignac garage fascia on the front wall (#6147). Shown in the prompt as Read: Montignac Garage."
+    }
+    CustomStringTableItem "{6D72E354E896B284}" {
+     Id "LF-Sign_MontignacGarage_What"
+     Target_en_us "The village lock-up garage: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Montignac garage sign (#6147)."
     }
     CustomStringTableItem "{15989AD6ACCBDD13}" {
      Id "LF-Sign_MontignacHall_How"
