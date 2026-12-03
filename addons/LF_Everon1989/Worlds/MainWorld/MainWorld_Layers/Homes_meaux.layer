@@ -1,0 +1,252 @@
+GenericEntity Home_meaux_sp_b05 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b05"
+  }
+ }
+ coords 4565.8 14.4 9456.5
+}
+GenericEntity HomeSign_meaux_sp_b05 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b05"
+  }
+ }
+ coords 4575.05 14.43 9450.51
+ angleY 91
+}
+GenericEntity Home_meaux_sp_b10 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b10"
+  }
+ }
+ coords 4566.46 14.2 9433.4
+}
+GenericEntity HomeSign_meaux_sp_b10 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b10"
+  }
+ }
+ coords 4561.345 13.587 9427.7
+ angleY -90
+}
+GenericEntity Home_meaux_sp_b11 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b11"
+  }
+ }
+ coords 4574 17.7 9495.4
+}
+GenericEntity HomeSign_meaux_sp_b11 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b11"
+  }
+ }
+ coords 4570.337 17.73 9505.212
+ angleY 5
+}
+GenericEntity Home_meaux_sp_b21 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b21"
+  }
+ }
+ coords 4575.56 17.9 9514.69
+}
+GenericEntity HomeSign_meaux_sp_b21 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b21"
+  }
+ }
+ coords 4569.922 17.93 9509.443
+ angleY -85
+}
+GenericEntity Home_meaux_sp_b22 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b22"
+  }
+ }
+ coords 4475.15 15.4 9526.5
+}
+GenericEntity HomeSign_meaux_sp_b22 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b22"
+  }
+ }
+ coords 4480.255 15.43 9532.2
+ angleY 90
+}
+GenericEntity Home_meaux_sp_b23 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b23"
+  }
+ }
+ coords 4513.4 9.4 9391.9
+}
+GenericEntity HomeSign_meaux_sp_b23 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b23"
+  }
+ }
+ coords 4504.67 9.43 9397.686
+ angleY -31
+}
+GenericEntity Home_meaux_sp_b29 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b29"
+  }
+ }
+ coords 4577.5 18.2 9536.86
+}
+GenericEntity HomeSign_meaux_sp_b29 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b29"
+  }
+ }
+ coords 4571.435 18.23 9524.951
+ angleY -175
+}
+GenericEntity Home_meaux_sp_b30 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b30"
+  }
+ }
+ coords 4475.7 15.5 9545.8
+}
+GenericEntity HomeSign_meaux_sp_b30 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b30"
+  }
+ }
+ coords 4480.2 15.53 9536.345
+ angleY 180
+}
+GenericEntity Home_meaux_sp_b45 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b45"
+  }
+ }
+ coords 4579.71 12.7 9387.41
+}
+GenericEntity HomeSign_meaux_sp_b45 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b45"
+  }
+ }
+ coords 4574.842 12.73 9382.945
+ angleY 178
+}
+GenericEntity Home_meaux_sp_b50 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b50"
+  }
+ }
+ coords 4418.1 9.2 9459
+}
+GenericEntity HomeSign_meaux_sp_b50 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b50"
+  }
+ }
+ coords 4409.475 9.23 9464.938
+ angleY -30
+}
+GenericEntity Home_meaux_sp_b55 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b55"
+  }
+ }
+ coords 4408.59 9.2 9475.74
+}
+GenericEntity HomeSign_meaux_sp_b55 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b55"
+  }
+ }
+ coords 4410.329 9.23 9483.223
+ angleY 61
+}
+GenericEntity Home_meaux_sp_b61 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "meaux.home.sp-b61"
+  }
+ }
+ coords 4551.23 10.7 9354.31
+}
+GenericEntity HomeSign_meaux_sp_b61 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "meaux.home.sp-b61"
+  }
+ }
+ coords 4554.217 10.73 9360.268
+ angleY 41
+}
