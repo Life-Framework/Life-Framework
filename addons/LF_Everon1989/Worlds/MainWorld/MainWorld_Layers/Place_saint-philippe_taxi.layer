@@ -55,6 +55,6 @@ Vehicle Fit_saint_philippe_taxi_taxi_cab : "{E84B8E35FC8F4B7B}Prefabs/Vehicles/L
  angleY -118
 }
 GenericEntity Fit_saint_philippe_taxi_taxi_stand_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4432.237 12.85 10773.966
+ coords 4432.502 12.85 10774.107
  angleY 152
 }
