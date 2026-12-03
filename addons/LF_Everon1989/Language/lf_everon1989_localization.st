@@ -8249,6 +8249,31 @@ StringTable {
      Target_en_us "The island sawmill: saw hardwood and softwood logs into boards, posts and firewood."
      Comment "Sign card for the Everon sawmill, What section."
     }
+    CustomStringTableItem "{3C7E9A1D5B2F8046}" {
+     Id "LF-Sign_EveronScrapyardDump_How"
+     Target_en_us "*Search* a heap and give it a few seconds, then take what turns up."
+     Comment "Sign card for the scrapyard dump, How section. Capitalized phrases are the exact action names the player sees."
+    }
+    CustomStringTableItem "{B41D6E8A0C93F527}" {
+     Id "LF-Sign_EveronScrapyardDump_Needs"
+     Target_en_us "Room in your pockets. Keep the lane clear: trucks leave this way."
+     Comment "Sign card for the scrapyard dump, You need section."
+    }
+    CustomStringTableItem "{5E92A7C3D1084BF6}" {
+     Id "LF-Sign_EveronScrapyardDump_Next"
+     Target_en_us "Break scrap down at the recycler bench and sell the parts at the yard cabin."
+     Comment "Sign card for the scrapyard dump, Next section."
+    }
+    CustomStringTableItem "{D70B3F8E4A6C1295}" {
+     Id "LF-Sign_EveronScrapyardDump_Title"
+     Target_en_us "Scrap Dump"
+     Comment "Title of the sign at the scrapyard dump (Everon 1989 pack, #6139). Printed on the sign and shown in the prompt as Read: Décharge."
+    }
+    CustomStringTableItem "{19F4B6A2E8D3C705}" {
+     Id "LF-Sign_EveronScrapyardDump_What"
+     Target_en_us "The yard's dump: wrecks, tyre heaps and scrap piles left to rot, free for anyone to pick over."
+     Comment "Sign card for the scrapyard dump, What section."
+    }
     CustomStringTableItem "{F868DCD01EFFA837}" {
      Id "LF-Sign_EveronScrapyard_How"
      Target_en_us "*Load the recycler*, then *Break it down*, then *Collect the parts*. Sell the parts at the cabin."

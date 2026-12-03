@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "scrapyard",
+  "slot": "dump",
+  "plot": "p3",
+  "hostless": true,
+  "kit": "scrapyard-dump",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_scrapyard_dump.layer",
+  "kinds": [
+    "ScrapDump"
+  ],
+  "rows": 26,
+  "destruction": {
+    "mode": "none",
+    "reason": "hostless plot: no building stands in the slot"
+  },
+  "date": "2026-12-03"
+}

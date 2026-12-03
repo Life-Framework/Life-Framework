@@ -1,0 +1,478 @@
+{
+  "schema": 1,
+  "kit": "scrapyard-dump",
+  "system": "processing",
+  "source": {
+    "file": "tools/town/kits/sources/scrapyard.layer",
+    "group": "*",
+    "origin": "Source_Scrapyard_Origin",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -41,
+        -16
+      ],
+      "max": [
+        36,
+        15
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The scrapyard dump on the open plot north-east of the yard (hostless: no building, the kit keeps the dossier yaw). Every row rests on the probed ground (--terrain). Wrecks, tyre heaps and the six searchable scrap piles stand on the south side, the plough, a wreck and two lamp containers on the north strip, and the lane between them (dz 0 to 9) stays clear end to end for the truck yard's road route (#5053). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "dump-sign",
+      "name": "ScrapyardDump_Dump_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -40,
+        0,
+        -2.5
+      ],
+      "yaw": 270,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"everon_scrapyard_dump\"",
+            "m_vRimColor": "0.1 0.1 0.1",
+            "m_vPaintColor": "0.82 0.55 0.12",
+            "m_vTextColor": "0.1 0.1 0.1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-wreck-469",
+      "name": "ScrapyardDump_Dump_Wreck_469",
+      "prefab": "{3386EAA823BE462E}Prefabs/Props/Wrecks/UAZ469_wreck/UAZ469_wreck_static.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -31,
+        0,
+        -10
+      ],
+      "yaw": 25,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-wreck-ural",
+      "name": "ScrapyardDump_Dump_Wreck_Ural",
+      "prefab": "{AE300E34EA8FF40C}Prefabs/Props/Wrecks/Ural4320_wreck/Ural4320_wreck_static.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -18,
+        0,
+        -10
+      ],
+      "yaw": 100,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-wreck-452",
+      "name": "ScrapyardDump_Dump_Wreck_452",
+      "prefab": "{56FFF0C990358ED2}Prefabs/Props/Wrecks/UAZ452_wreck/UAZ452_wreck_static.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -5,
+        0,
+        -8
+      ],
+      "yaw": -20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-cultivator",
+      "name": "ScrapyardDump_Dump_Cultivator",
+      "prefab": "{DE59CB05202006E8}Prefabs/Props/Agriculture/CultivatorWreck_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        6,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-wreck-151",
+      "name": "ScrapyardDump_Dump_Wreck_151",
+      "prefab": "{EB084C400AABD1D3}Prefabs/Props/Wrecks/M151A2_wreck/M151A2_wreck.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        11,
+        0,
+        -5
+      ],
+      "yaw": 160,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.028
+    },
+    {
+      "id": "dump-container-2",
+      "name": "ScrapyardDump_Dump_Container_2",
+      "prefab": "{35E211705F8FED68}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_40ft_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        28,
+        0,
+        -9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.25
+    },
+    {
+      "id": "dump-pile-1",
+      "name": "ScrapyardDump_Dump_Pile_1",
+      "prefab": "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -24,
+        0,
+        -3.5
+      ],
+      "yaw": -74,
+      "lift": 0.212,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-pile-2",
+      "name": "ScrapyardDump_Dump_Pile_2",
+      "prefab": "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -11,
+        0,
+        -3.5
+      ],
+      "yaw": 56,
+      "lift": 0.115,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-pile-3",
+      "name": "ScrapyardDump_Dump_Pile_3",
+      "prefab": "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        1,
+        0,
+        -4.5
+      ],
+      "yaw": -24,
+      "lift": 0.1,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-pile-4",
+      "name": "ScrapyardDump_Dump_Pile_4",
+      "prefab": "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        18,
+        0,
+        -4
+      ],
+      "yaw": 106,
+      "lift": 0.081,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-pile-5",
+      "name": "ScrapyardDump_Dump_Pile_5",
+      "prefab": "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -13,
+        0,
+        -14.5
+      ],
+      "yaw": 6,
+      "lift": 0.1,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-pile-6",
+      "name": "ScrapyardDump_Dump_Pile_6",
+      "prefab": "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        20,
+        0,
+        -14
+      ],
+      "yaw": -94,
+      "lift": 0.175,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-tyres-1",
+      "name": "ScrapyardDump_Dump_Tyres_1",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -29,
+        0,
+        -4.5
+      ],
+      "yaw": -94,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-tyres-2",
+      "name": "ScrapyardDump_Dump_Tyres_2",
+      "prefab": "{5CA44F8D9F7491ED}Prefabs/Props/VehicleParts/Tires/Tire_M151A2_pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        14,
+        0,
+        -14
+      ],
+      "yaw": -44,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-tyres-3",
+      "name": "ScrapyardDump_Dump_Tyres_3",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        34,
+        0,
+        -3
+      ],
+      "yaw": 36,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-tyres-4",
+      "name": "ScrapyardDump_Dump_Tyres_4",
+      "prefab": "{5CA44F8D9F7491ED}Prefabs/Props/VehicleParts/Tires/Tire_M151A2_pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -8,
+        0,
+        -14.5
+      ],
+      "yaw": -84,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-drum-1",
+      "name": "ScrapyardDump_Dump_Drum_1",
+      "prefab": "{6FD54E69CFDD6B07}Prefabs/Props/Industrial/BarrelFuel_01_closed_old.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -1,
+        0,
+        -13.5
+      ],
+      "yaw": -94,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-drum-2",
+      "name": "ScrapyardDump_Dump_Drum_2",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.4,
+        0,
+        -14.3
+      ],
+      "yaw": -34,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-wreck-s105",
+      "name": "ScrapyardDump_Dump_Wreck_S105",
+      "prefab": "{1A1CE09F7BCA6650}Prefabs/Props/Wrecks/S105_wreck/S105_wreck_static.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -24,
+        0,
+        12.5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-plow",
+      "name": "ScrapyardDump_Dump_Plow",
+      "prefab": "{A98BA618430E9BAA}Prefabs/Props/Agriculture/PlowWreck_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -9,
+        0,
+        12.5
+      ],
+      "yaw": 80,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-container-1",
+      "name": "ScrapyardDump_Dump_Container_1",
+      "prefab": "{1B79BB823DC46F9D}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -36,
+        0,
+        12.5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.25
+    },
+    {
+      "id": "dump-lamp-1",
+      "name": "ScrapyardDump_Dump_Lamp_1",
+      "prefab": "{90738F3F8BF3BA7B}Prefabs/Props/Lights/LF_LampIndustrial_NoShadow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -36,
+        0,
+        12.5
+      ],
+      "yaw": 90,
+      "lift": 2.97,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-lamp-2",
+      "name": "ScrapyardDump_Dump_Lamp_2",
+      "prefab": "{90738F3F8BF3BA7B}Prefabs/Props/Lights/LF_LampIndustrial_NoShadow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        28,
+        0,
+        -9
+      ],
+      "yaw": 0,
+      "lift": 2.934,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dump-container-3",
+      "name": "ScrapyardDump_Dump_Container_3",
+      "prefab": "{1B79BB823DC46F9D}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4,
+        0,
+        13
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.25
+    },
+    {
+      "id": "dump-lamp-3",
+      "name": "ScrapyardDump_Dump_Lamp_3",
+      "prefab": "{90738F3F8BF3BA7B}Prefabs/Props/Lights/LF_LampIndustrial_NoShadow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4,
+        0,
+        13
+      ],
+      "yaw": 90,
+      "lift": 2.97,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

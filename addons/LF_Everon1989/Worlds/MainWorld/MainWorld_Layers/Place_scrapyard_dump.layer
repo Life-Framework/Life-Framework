@@ -1,0 +1,118 @@
+GenericEntity Fit_scrapyard_dump_Place {
+ components {
+  LF_PlaceComponent "{06C158F812E66710}" {
+   m_sKind "ScrapDump"
+   m_sId "scrapyard.dump"
+  }
+ }
+ coords 5067 29 10897
+}
+GenericEntity Fit_scrapyard_dump_dump_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "everon_scrapyard_dump"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.82 0.55 0.12
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 5027 29.43 10894.5
+ angleY -90
+}
+GenericEntity Fit_scrapyard_dump_dump_wreck_469 : "{3386EAA823BE462E}Prefabs/Props/Wrecks/UAZ469_wreck/UAZ469_wreck_static.et" {
+ coords 5036 28.469 10887
+ angleY 25
+}
+GenericEntity Fit_scrapyard_dump_dump_wreck_ural : "{AE300E34EA8FF40C}Prefabs/Props/Wrecks/Ural4320_wreck/Ural4320_wreck_static.et" {
+ coords 5049 28.344 10887
+ angleY 100
+}
+GenericEntity Fit_scrapyard_dump_dump_wreck_452 : "{56FFF0C990358ED2}Prefabs/Props/Wrecks/UAZ452_wreck/UAZ452_wreck_static.et" {
+ coords 5062 28.391 10889
+ angleY -20
+}
+GenericEntity Fit_scrapyard_dump_dump_cultivator : "{DE59CB05202006E8}Prefabs/Props/Agriculture/CultivatorWreck_01.et" {
+ coords 5073 28.172 10885
+}
+GenericEntity Fit_scrapyard_dump_dump_wreck_151 : "{EB084C400AABD1D3}Prefabs/Props/Wrecks/M151A2_wreck/M151A2_wreck.et" {
+ coords 5078 28.128 10892
+ angleY 160
+}
+GenericEntity Fit_scrapyard_dump_dump_container_2 : "{35E211705F8FED68}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_40ft_blue.et" {
+ coords 5095 27.391 10888
+}
+GenericEntity Fit_scrapyard_dump_dump_pile_1 : "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et" {
+ coords 5043 28.735 10893.5
+ angleY -74
+}
+GenericEntity Fit_scrapyard_dump_dump_pile_2 : "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et" {
+ coords 5056 28.576 10893.5
+ angleY 56
+}
+GenericEntity Fit_scrapyard_dump_dump_pile_3 : "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et" {
+ coords 5068 28.577 10892.5
+ angleY -24
+}
+GenericEntity Fit_scrapyard_dump_dump_pile_4 : "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et" {
+ coords 5085 28.112 10893
+ angleY 106
+}
+GenericEntity Fit_scrapyard_dump_dump_pile_5 : "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et" {
+ coords 5054 28.42 10882.5
+ angleY 6
+}
+GenericEntity Fit_scrapyard_dump_dump_pile_6 : "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et" {
+ coords 5087 27.878 10883
+ angleY -94
+}
+GenericEntity Fit_scrapyard_dump_dump_tyres_1 : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 5038 28.617 10892.5
+ angleY -94
+}
+GenericEntity Fit_scrapyard_dump_dump_tyres_2 : "{5CA44F8D9F7491ED}Prefabs/Props/VehicleParts/Tires/Tire_M151A2_pile.et" {
+ coords 5081 27.766 10883
+ angleY -44
+}
+GenericEntity Fit_scrapyard_dump_dump_tyres_3 : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 5101 27.516 10894
+ angleY 36
+}
+GenericEntity Fit_scrapyard_dump_dump_tyres_4 : "{5CA44F8D9F7491ED}Prefabs/Props/VehicleParts/Tires/Tire_M151A2_pile.et" {
+ coords 5059 28.273 10882.5
+ angleY -84
+}
+GenericEntity Fit_scrapyard_dump_dump_drum_1 : "{6FD54E69CFDD6B07}Prefabs/Props/Industrial/BarrelFuel_01_closed_old.et" {
+ coords 5066 28.25 10883.5
+ angleY -94
+}
+GenericEntity Fit_scrapyard_dump_dump_drum_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 5064.6 28.211 10882.7
+ angleY -34
+}
+GenericEntity Fit_scrapyard_dump_dump_wreck_s105 : "{1A1CE09F7BCA6650}Prefabs/Props/Wrecks/S105_wreck/S105_wreck_static.et" {
+ coords 5043 29.391 10909.5
+ angleY 90
+}
+GenericEntity Fit_scrapyard_dump_dump_plow : "{A98BA618430E9BAA}Prefabs/Props/Agriculture/PlowWreck_01.et" {
+ coords 5058 28.617 10909.5
+ angleY 80
+}
+GenericEntity Fit_scrapyard_dump_dump_container_1 : "{1B79BB823DC46F9D}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_green.et" {
+ coords 5031 30.094 10909.5
+ angleY 90
+}
+GenericEntity Fit_scrapyard_dump_dump_lamp_1 : "{90738F3F8BF3BA7B}Prefabs/Props/Lights/LF_LampIndustrial_NoShadow.et" {
+ coords 5031 33.314 10909.5
+ angleY 90
+}
+GenericEntity Fit_scrapyard_dump_dump_lamp_2 : "{90738F3F8BF3BA7B}Prefabs/Props/Lights/LF_LampIndustrial_NoShadow.et" {
+ coords 5095 30.575 10888
+}
+GenericEntity Fit_scrapyard_dump_dump_container_3 : "{1B79BB823DC46F9D}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_green.et" {
+ coords 5071 28.453 10910
+ angleY 90
+}
+GenericEntity Fit_scrapyard_dump_dump_lamp_3 : "{90738F3F8BF3BA7B}Prefabs/Props/Lights/LF_LampIndustrial_NoShadow.et" {
+ coords 5071 31.673 10910
+ angleY 90
+}
