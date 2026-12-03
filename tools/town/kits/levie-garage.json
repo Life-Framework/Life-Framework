@@ -118,8 +118,8 @@
       "role": "dressing",
       "verb": "against wall",
       "offset": [
-        0.9,
-        2.35,
+        2.3,
+        1.5,
         -2.2
       ],
       "yaw": 0,
@@ -243,19 +243,6 @@
       "floor": "f0"
     },
     {
-      "id": "parts-oil-3",
-      "prefab": "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et",
-      "role": "dressing",
-      "verb": "on parts-shelf",
-      "offset": [
-        -0.2,
-        1.27,
-        -2
-      ],
-      "yaw": 0,
-      "floor": "f0"
-    },
-    {
       "id": "parts-jerry-1",
       "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
       "role": "dressing",
@@ -279,45 +266,6 @@
         -2
       ],
       "yaw": 90,
-      "floor": "f0"
-    },
-    {
-      "id": "parts-toolbox",
-      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
-      "role": "dressing",
-      "verb": "on parts-shelf",
-      "offset": [
-        0.15,
-        1.76,
-        -2
-      ],
-      "yaw": 0,
-      "floor": "f0"
-    },
-    {
-      "id": "parts-oil-4",
-      "prefab": "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et",
-      "role": "dressing",
-      "verb": "on parts-shelf",
-      "offset": [
-        0.65,
-        1.76,
-        -2
-      ],
-      "yaw": 0,
-      "floor": "f0"
-    },
-    {
-      "id": "parts-oil-5",
-      "prefab": "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et",
-      "role": "dressing",
-      "verb": "on parts-shelf",
-      "offset": [
-        -0.3,
-        1.76,
-        -2
-      ],
-      "yaw": 40,
       "floor": "f0"
     },
     {

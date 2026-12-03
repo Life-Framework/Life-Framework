@@ -51,7 +51,7 @@ LF_NpcBaseEntity Fit_levie_garage_mechanic : "{2C553E1AEE62231E}Prefabs/Characte
  angleY -1
 }
 GenericEntity Fit_levie_garage_tool_rack_1 : "{20C6CD91EBCF3AD5}Prefabs/Structures/BuildingParts/Industrial/ToolRack_01.et" {
- coords 7359.438 138.55 4703.399
+ coords 7360.838 137.7 4703.424
  angleY -1
 }
 GenericEntity Fit_levie_garage_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
@@ -90,10 +90,6 @@ GenericEntity Fit_levie_garage_parts_oil_2 : "{5152F05C17652ADB}Prefabs/Props/Ci
  coords 7358.735 137.47 4703.604
  angleY 24
 }
-GenericEntity Fit_levie_garage_parts_oil_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
- coords 7358.335 137.47 4703.597
- angleY -1
-}
 GenericEntity Fit_levie_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
  coords 7359.085 136.98 4703.61
  angleY 89
@@ -101,18 +97,6 @@ GenericEntity Fit_levie_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/
 GenericEntity Fit_levie_garage_parts_jerry_2 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
  coords 7358.585 136.98 4703.601
  angleY 89
-}
-GenericEntity Fit_levie_garage_parts_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
- coords 7358.685 137.96 4703.603
- angleY -1
-}
-GenericEntity Fit_levie_garage_parts_oil_4 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
- coords 7359.185 137.96 4703.612
- angleY -1
-}
-GenericEntity Fit_levie_garage_parts_oil_5 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
- coords 7358.235 137.96 4703.595
- angleY 39
 }
 GenericEntity Fit_levie_garage_tyre_1 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
  coords 7356.379 136.39 4706.763
