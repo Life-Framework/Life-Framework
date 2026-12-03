@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b12",
+      "kit": "chotain-hall",
       "score": 0.825,
       "why": [
         "type house",
@@ -60,6 +61,7 @@
     },
     "shop": {
       "building": "b18",
+      "kit": "chotain-shop",
       "score": 0.788,
       "why": [
         "type shop (first choice)",

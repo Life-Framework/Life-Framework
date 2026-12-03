@@ -6,3 +6,17 @@ GenericEntity Fit_boat_contact_south_cove_spot : "{1B527B5CA1EDF18F}Prefabs/Syst
  }
  coords 6399 0.594 4476
 }
+GameEntity Fit_boat_contact_south_cove_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 6400.4 0.616 4477.4
+}
+GenericEntity Fit_boat_contact_south_cove_lamp_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6400.4 0.866 4477.4
+}
+GenericEntity Fit_boat_contact_south_cove_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 6397.7 0.613 4477.9
+ angleY 20
+}
+GenericEntity Fit_boat_contact_south_cove_trap : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 6401.6 0.694 4478.3
+ angleY 70
+}
