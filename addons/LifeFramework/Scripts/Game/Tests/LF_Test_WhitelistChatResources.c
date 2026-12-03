@@ -18,9 +18,7 @@ class LF_Test_WhitelistChatResources : LF_Test
 		array<string> resources = {
 			"{E67EAC45379783C0}Prefabs/MP/Modes/Roleplay/Chat_Roleplay.et",
 			"{C6940227F886B8EF}Prefabs/Props/Signs/EL_WhitelistSign.et",
-			"{D89BBA18F99053D6}UI/Layouts/HUD/Chat/ChatHud.layout",
 			"{28C54D576A8997CF}UI/Layouts/HUD/Chat/ChatPanel.layout",
-			"{973C90F6B6135A50}UI/Layouts/HUD/Chat/ChatMessageLine.layout",
 			"{5980F59BAAC4DDDB}Configs/Chat/AdminChannel.conf",
 			"{A054AAB5A57BE2DD}Configs/Chat/GlobalChannel.conf",
 			"{4B57F6B08155F18A}Configs/Chat/GlobalOocChannel.conf",

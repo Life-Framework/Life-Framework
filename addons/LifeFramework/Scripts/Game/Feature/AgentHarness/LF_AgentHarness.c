@@ -1140,6 +1140,12 @@ class LF_AgentCommand
 		// The inventory key: opens the inventory screen, a menu.
 		if (actionName == "Inventory")
 			return true;
+		// The stack split key of the inventory screen (#6305), pressed on the focused slot.
+		if (actionName == "LF_Inventory_SplitQuantity")
+			return true;
+		// The chat key and its escape (#6305): open the chat line like Enter, so the chat HUD can be photographed.
+		if (actionName == "ChatToggle" || actionName == "ChatEscape")
+			return true;
 		// Draw the tool from a weapon slot, and the first/third person camera key.
 		if (actionName == "SwitchWeaponCategory1" || actionName == "SwitchWeaponCategory2" || actionName == "SwitchWeaponCategory3")
 			return true;
