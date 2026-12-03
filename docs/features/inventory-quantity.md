@@ -13,6 +13,11 @@
   while it writes. The layout's title override pointed at a widget the base dialog no longer has, so the header read
   "Title"; `OnMenuOpen` now sets it to `#EL-SplitQuantityDialog_Name` ("Split Stack"). Proof: `ui-sweep rich chat`
   opens the dialog with `invstore split LF_Lockpick` and photographs it.
+- 🔧 (2026-12-03, #6305, in-dev) **Release 0.5.0 / 0.4.0 port: the split dialog opens without a stack overflow and has
+  its title.** Same fix as main (#6608): `LF_SplitQuantityDialog.WriteAmounts` holds OnChange off while it writes the
+  Keep and Split-off boxes, and `BindWidgets` (called from `OnMenuOpen`) sets the header to
+  `#EL-SplitQuantityDialog_Name`. Pin test `quantity/split-dialog` (`LF_Test_SplitQuantityDialog`) loads the real
+  layout, makes the dialog the handler of both boxes and counts OnChange re-entries.
 - ✅ **In-inventory split mint closed** (verified 2026-11-07): the
   split stack is sized and marked keep-separate before `TryInsertItemInStorage`,
   so `HandleOnItemAdded` no longer merges the spawned init quantity (100 for

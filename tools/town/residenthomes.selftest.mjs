@@ -7,6 +7,7 @@
 //   - every plate hangs on the street side: no shell wall within 10 m in front of it (a fixture room and every committed plate, #3887), and none in a probed door's swing or walk-up;
 //   - every plate title is a row of the pack string table, and each plate's sign id is a row of the sign overlay file.
 // red-proof (#3887): with the generator seating on the first wall a ray finds, the committed ResidentPlate_saint_philippe_sp_b09 hung 3.7 m inside its house and the "plate faces open air" case printed FAIL.
+// red-proof (#6191): before Levie was listed, `town residenthomes levie` printed `REFUSE  no resident homes listed for levie`, and with Homes_levie_resident.layer moved away the selftest died on the missing layer (2026-12-03).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -34,9 +35,9 @@ for (const place of Object.keys(HOMES_BY_PLACE)) {
 const HOMES = HOMES_BY_PLACE[place];
 const snake = place.replace(/-/g, "_");
 const layer = read(`${LAYER_DIR}/Homes_${place}_resident.layer`);
-// A home that keeps its slot's House place: Saint-Philippe's residents slot, Meaux's house slot (the slot layer that holds the place id).
+// A home that keeps its slot's House place: Saint-Philippe's residents slot, Levie's house slot (`existingLayer`), Meaux's house slot (the slot layer that holds the place id).
 const slotLayers = readdirSync(join(ROOT, LAYER_DIR)).filter((f) => f.startsWith(`Place_${place}_`)).map((f) => read(`${LAYER_DIR}/${f}`)).join("\n");
-const shared = HOMES.some((h) => h.existing) ? slotLayers : "";
+const sharedOf = (h) => (h.existingLayer ? read(`${LAYER_DIR}/${h.existingLayer}`) : slotLayers);
 const conf = confAll;
 const signs = read(`${SIGN_DIR}/${signFileName(place)}`);
 const st = read(ST_FILE);
@@ -44,7 +45,7 @@ check(new Set(HOMES.map((h) => placeIdOf(place, h))).size >= HOMES.length - 1, "
 for (const h of HOMES) {
   const id = placeIdOf(place, h);
   if (h.existing) {
-    check(shared.includes(`m_sId "${id}"`), `${h.resident}: the slot places ${id}`);
+    check(sharedOf(h).includes(`m_sId "${id}"`), `${h.resident}: the slot places ${id}`);
     check(layer.includes(`m_sSignId "${signId(h)}"`), `${h.resident}: the layer has a plate`);
     if (h.lock) check(layer.includes("LF_BuildingLock.et") && layer.includes('m_sSignKey "#LF-Everon-Lock_Private"'), `${h.resident}: the layer locks the house (the slot has no lock)`);
     if (h.lock) check(!layer.includes("LF_HouseMarker"), `${h.resident}: no second House place beside the slot's ${id}`);
@@ -69,6 +70,12 @@ for (const h of HOMES) {
 check(!/m_sOwner/.test(layer), "no resident home has an owner");
 check(withTitles(st, HOMES) === st, "the string table already holds every plate title (the generator adds nothing)");
 check(existsSync(join(ROOT, "docs/everon/places", place, "resident-homes.json")), "resident-homes.json is committed");
+// Every home with a glow (#6191): a lit window glow on the plate's wall, on from 18:00 and still on at 22:00.
+for (const h of HOMES) {
+  const glow = layer.match(new RegExp(String.raw`ResidentGlow_${snake}_${h.row.replace(":", "_")} [^\n]*\{[\s\S]*?m_fHourOff (\d+)`));
+  if (h.glow) check(glow && Number(glow[1]) >= 23, `${h.resident}: a doorstep glow that is still on at 22:00`);
+  else check(!glow, `${h.resident}: no glow row without the flag`);
+}
 const hasLocks = existsSync(join(ROOT, LAYER_DIR, `Locks_${place}.layer`)); // Meaux's lock card has not run yet: its resident house carries its own lock
 if (hasLocks) check(locksMain([place, "--check"], { root: ROOT }) === 0, "`town locks --check` agrees with the committed layer");
 const locks = hasLocks ? read(`${LAYER_DIR}/Locks_${place}.layer`) : "";

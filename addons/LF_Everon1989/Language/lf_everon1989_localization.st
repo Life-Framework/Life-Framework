@@ -7189,6 +7189,16 @@ StringTable {
      Target_en_us "Odilon Ferrand"
      Comment "Saint-Philippe resident gossip_odile: display name (#4228)."
     }
+    CustomStringTableItem "{6191B00000000002}" {
+     Id "LF-Resident_levie_faure_Name"
+     Target_en_us "Marcel Faure"
+     Comment "Levie resident levie_faure: display name (#6191)."
+    }
+    CustomStringTableItem "{6191B00000000001}" {
+     Id "LF-Resident_levie_garnier_Name"
+     Target_en_us "Rene Garnier"
+     Comment "Levie resident levie_garnier: display name (#6191)."
+    }
     CustomStringTableItem "{6173B00000000001}" {
      Id "LF-Resident_meaux_garnier_Name"
      Target_en_us "Auguste Garnier"
@@ -8743,6 +8753,16 @@ StringTable {
      Id "LF-Sign_Home_CafeOwner_Title"
      Target_en_us "Mr. O. Marchand"
      Comment "Brass name plate beside the door of cafe_owner's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme O. Marchand."
+    }
+    CustomStringTableItem "{B8809F13954005C6}" {
+     Id "LF-Sign_Home_LevieFaure_Title"
+     Target_en_us "Mr. M. Faure"
+     Comment "Brass name plate beside the door of levie_faure's home on Levie (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. M. Faure."
+    }
+    CustomStringTableItem "{43700100DEFFA9D3}" {
+     Id "LF-Sign_Home_LevieGarnier_Title"
+     Target_en_us "Mr. R. Garnier"
+     Comment "Brass name plate beside the door of levie_garnier's home on Levie (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. R. Garnier."
     }
     CustomStringTableItem "{D01BAAA4D434F0AF}" {
      Id "LF-Sign_Home_MeauxGarnier_Title"

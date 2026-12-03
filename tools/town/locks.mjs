@@ -70,7 +70,8 @@ export function loadPlace(root, place) {
   const homes = new Set(existsSync(homesFile) ? (JSON.parse(readFileSync(homesFile, "utf8")).homes ?? []).map((h) => h.id) : []);
   // The resident homes `tools\cli town residenthomes` gave a house marker (#3233): the marker locks the building (nobody owns it), so no Private lock marker too.
   const residentFile = join(root, "docs/everon/places", place, "resident-homes.json");
-  if (existsSync(residentFile)) for (const h of JSON.parse(readFileSync(residentFile, "utf8")).homes ?? []) homes.add(h.id);
+  // `keepLock`: the home is a fitted house slot with no house marker of its own (Levie b10, #6191), so its Private lock marker stays.
+  if (existsSync(residentFile)) for (const h of JSON.parse(readFileSync(residentFile, "utf8")).homes ?? []) if (!h.keepLock) homes.add(h.id);
   return { purpose, dossier, homes };
 }
 
