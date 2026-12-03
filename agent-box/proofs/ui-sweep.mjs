@@ -359,7 +359,7 @@ async function runUiSweep(args) {
       lintScreen("character_barber", readScreen());
       shot("character_barber");
       c({ verb: "click", widget: "BarberNext" });
-      wait(1200);
+      wait(3500);	// the new head's skin streams in; a shorter wait photographs the placeholder (chrome face)
       lintScreen("character_barber_next", readScreen());
       shot("character_barber_next");
       c({ verb: "click", widget: "BarberClose" });
