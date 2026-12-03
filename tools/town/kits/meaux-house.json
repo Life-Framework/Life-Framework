@@ -119,16 +119,17 @@
       "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
       "role": "dressing",
       "verb": "on floor",
-      "offset": [-3.1,
+      "offset": [
+        -3.1,
         0,
-        6.9
+        6.5
       ],
       "yaw": 20,
       "class": "GenericEntity",
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0.008
+      "lift": -0.182
     },
     {
       "id": "porch-lantern",
@@ -136,16 +137,17 @@
       "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
       "role": "dressing",
       "verb": "on floor",
-      "offset": [-3.1,
+      "offset": [
+        -3.1,
         0,
-        6.9
+        6.5
       ],
       "yaw": 0,
       "class": "GameEntity",
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0.46
+      "lift": 0.27
     },
     {
       "id": "porch-glow",
@@ -153,16 +155,17 @@
       "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
       "role": "light",
       "verb": "on floor",
-      "offset": [-3.1,
+      "offset": [
+        -3.1,
         0,
-        6.9
+        6.5
       ],
       "yaw": 0,
       "class": "GenericEntity",
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",
-      "lift": 0.77
+      "lift": 0.58
     }
   ]
 }

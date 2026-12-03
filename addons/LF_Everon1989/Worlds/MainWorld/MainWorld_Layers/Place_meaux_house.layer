@@ -36,14 +36,14 @@ GenericEntity Fit_meaux_house_anchor_bench {
  angleY 180
 }
 GenericEntity Fit_meaux_house_porch_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
- coords 4538.3 14.722 9483.2
+ coords 4538.3 14.532 9483.6
  angleY -160
 }
 GameEntity Fit_meaux_house_porch_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 4538.3 14.991 9483.2
+ coords 4538.3 14.801 9483.6
  angleY 180
 }
 GenericEntity Fit_meaux_house_porch_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4538.3 15.301 9483.2
+ coords 4538.3 15.111 9483.6
  angleY 180
 }
