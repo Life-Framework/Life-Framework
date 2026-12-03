@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{4C673D0ED8AC20C0}Assets/Props/Roleplay/EvidenceMarker/Data/EvidenceMarker_BCR.edds"
+ Name "{954D2828170F1A10}Assets/Items/Roleplay/EvidenceMarker/Data/EM_Card_BCR.edds"
  Configurations {
   TIFFResourceClass PC : "{EAB5DE3219F9CBA8}Configs/System/ResourceTypes/PC/TextureColorMap.conf" {
   }
