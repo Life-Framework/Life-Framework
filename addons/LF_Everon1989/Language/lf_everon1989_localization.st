@@ -11546,7 +11546,7 @@ StringTable {
     }
     CustomStringTableItem "{00525C5563FD0152}" {
      Id "LF-WelcomeGuide_Body1b"
-     Target_en_us "Then the route is: take your car out at the garage counter beside the town hall, drive to the orchard east of town and pick six apples, press them into juice at the stall, and sell the juice at the market. A waypoint with the distance shows the way to each step. For your first minutes nobody can rob you."
+     Target_en_us "Then the route is: take your car out at the garage counter in the car lot, a short walk from the town hall, drive to the orchard east of town and pick six apples, press them into juice at the stall, and sell the juice at the market. A waypoint with the distance shows the way to each step. For your first minutes nobody can rob you."
      Comment "Everon pack override of the welcome guide page 1 second paragraph: the arrival route clerk, car, orchard, press, market (first-2-hours review A5)."
     }
     CustomStringTableItem "{90AC4E70357D8828}" {

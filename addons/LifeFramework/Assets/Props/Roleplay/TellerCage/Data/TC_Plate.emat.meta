@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4E6FF0EA7B0D88A4}Assets/Props/Roleplay/TellerCage/Data/TC_Plate.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+ }
+}

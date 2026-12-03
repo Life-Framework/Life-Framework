@@ -1,0 +1,26 @@
+{
+  "slug": "teller-cage",
+  "about": "The 1989 bank teller cage (#6270): a dark mahogany counter-top screen, 1.3 x 0.8 x 0.3 m, with brass grille bars either side of a central cash wicket, a brass deal tray in the sill, a brass TELLER nameplate on the top rail and a brass service bell. It stands on the bank's own counter so the clerk reads as working behind a cage instead of leaning over a bare post-office counter. Built by build.py in headless Blender (kitlib) with procedural wood, brass and a nameplate atlas. Vanilla has no grille or teller window (asset source search teller, grille, ticket window, kiosk, booth: nothing), so this is our own build. Meshy is reserved for fish and masks. All printed text is US English, no brand, no place name.",
+  "asset_dir": "Assets/Props/Roleplay/TellerCage",
+  "prefab_dir": "Prefabs/Props/Commercial",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, x right, y up, z forward. The origin is the centre of the base on the counter top; the customer side (the deal tray, the nameplate) is +z, the clerk stands on the -z side.",
+    "half_width": 0.65,
+    "height": 0.8,
+    "half_depth": 0.15,
+    "wicket_half": 0.2,
+    "wicket_bottom": 0.2,
+    "wicket_top": 0.56
+  },
+  "texture_px": {
+    "tile": 256,
+    "plate": [256, 64]
+  },
+  "colliders": {
+    "TellerCage": {
+      "layerPreset": "PropFireView",
+      "gamemat": "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+    }
+  }
+}
