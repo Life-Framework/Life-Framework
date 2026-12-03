@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "kit": "lighthouse-depot",
+  "system": "supply-run",
+  "source": {
+    "file": "tools/town/kits/sources/lighthouse-depot.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -0.8,
+        -1.8
+      ],
+      "max": [
+        2.9,
+        1.4
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The lighthouse supply depot (#5301, #5299, #6256): hostless on the airfield's east plot beside the N-S road, no building, so the kit never turns past the dossier yaw, and every row rests on the probed ground (`--terrain`). The pallet carries four crates and the Take row and registers as place kind supply_depot (`depot`). The board stands 2.4 m east of it facing it. A stool with a military lantern and LF_LanternGlow stands 1.3 m east and 1.3 m north on the grass, off the line between pallet and board, so the depot reads at 22:00. Rows are rigid: shift, never stretch. The lamp and glow sit 0.53 m and 0.81 m over the stool top (flat ground, stool ground = plot anchor)."
+  },
+  "rows": [
+    {
+      "id": "depot-pallet",
+      "name": "Depot_Pallet",
+      "prefab": "{FAECFB5101428A56}Prefabs/Jobs/LF_SupplyDepot.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "depot-board",
+      "name": "Depot_Board",
+      "prefab": "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        2.4,
+        0,
+        0.6
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"supply_depot\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "depot-stool",
+      "name": "Depot_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.3,
+        0,
+        -1.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "depot-lamp",
+      "name": "Depot_Lamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on depot-stool",
+      "offset": [
+        1.3,
+        0.53,
+        -1.3
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "depot-glow",
+      "name": "Depot_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on depot-lamp",
+      "offset": [
+        1.3,
+        0.81,
+        -1.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

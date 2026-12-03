@@ -1,0 +1,57 @@
+// Grid cell c32r5 for slice-6270: written by tools\cli grid place (docs/architecture/world-zones.md). Debug zone: low look bar.
+SCR_DestructibleEntity Grid_slice_6270_Fence_1 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 407 0 83
+}
+SCR_DestructibleEntity Grid_slice_6270_Fence_2 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 412 0 83
+}
+SCR_DestructibleEntity Grid_slice_6270_Fence_3 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 417 0 83
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_6270_Fence_4 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 417 0 88
+ angleY 270
+}
+SCR_DestructibleEntity Grid_slice_6270_Fence_5 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 417 0 93
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_6270_Fence_6 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 412 0 93
+ angleY 180
+}
+SCR_DestructibleEntity Grid_slice_6270_Fence_7 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 407 0 93
+ angleY 90
+}
+GenericEntity Grid_slice_6270_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "grid:slice-6270"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 406.2 0.505 83.6
+ angleY -90
+}
+GenericEntity Grid_slice_6270_Spawn {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "GridCell"
+   m_sId "slice-6270"
+  }
+ }
+ coords 406.3 0 85.5
+ angleY 90
+}
+GenericEntity Grid_slice_6270_R0 : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 414.536 0.001 88
+ angleY -90
+}
+GenericEntity Grid_slice_6270_Cage : "{6BB3E5BFA7379ED5}Prefabs/Props/Commercial/LF_TellerCage.et" {
+ coords 414.515 1.041 88
+ angleY -90
+}
