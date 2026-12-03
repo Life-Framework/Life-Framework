@@ -109,7 +109,7 @@ GenericEntity Fit_saint_philippe_dock_chandler_chandler_door_glow : "{86D9B6CC9F
  angleY -150
 }
 GenericEntity Fit_saint_philippe_dock_chandler_chandler_glow_hall : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4416.704 4.4 11048.883
+ coords 4416.554 4.4 11048.623
  angleY -150
 }
 GenericEntity Fit_saint_philippe_dock_chandler_chandler_glow_strip : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
