@@ -137,9 +137,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -1.2,
-        0.215,
-        -2.55
+        -1.15,
+        0.205,
+        -3.6
       ],
       "yaw": 0,
       "free": true,
@@ -154,8 +154,8 @@
       "verb": "on floor",
       "offset": [
         -1.3,
-        0.215,
-        -3.1
+        0.205,
+        -2.8
       ],
       "yaw": 0,
       "free": true,
@@ -170,7 +170,7 @@
       "verb": "on floor",
       "offset": [
         -1.15,
-        0.215,
+        0.205,
         -4.3
       ],
       "yaw": 0,
