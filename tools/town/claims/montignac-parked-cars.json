@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "place": "montignac",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "montignac",
+      "building": "b38"
+    },
+    {
+      "place": "montignac",
+      "building": "b43"
+    },
+    {
+      "place": "montignac",
+      "building": "b49"
+    },
+    {
+      "place": "montignac",
+      "building": "b53"
+    },
+    {
+      "place": "montignac",
+      "building": "b69"
+    },
+    {
+      "place": "montignac",
+      "building": "b71"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_montignac_parked-cars.layer",
+  "kinds": [],
+  "rows": 6,
+  "date": "2026-12-03"
+}

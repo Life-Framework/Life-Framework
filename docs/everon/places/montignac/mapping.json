@@ -206,15 +206,15 @@
     },
     "parked-cars": {
       "drops": [
-        { "place": "montignac", "building": "b02" },
-        { "place": "montignac", "building": "b38" },
-        { "place": "montignac", "building": "b03" },
-        { "place": "montignac", "building": "b04" },
-        { "place": "montignac", "building": "b11" },
-        { "place": "montignac", "building": "b14" }
+        { "place": "montignac", "building": "b38", "nudge": [-1.8, -0.9] },
+        { "place": "montignac", "building": "b43" },
+        { "place": "montignac", "building": "b49" },
+        { "place": "montignac", "building": "b53" },
+        { "place": "montignac", "building": "b69" },
+        { "place": "montignac", "building": "b71" }
       ],
       "why": [
-        "island polish #6017, card #6140: six parked-car markers on six buildings: the kerb of the hall (b02) and of the pub (b38), the driveways of four homes (b03, b04, b11, b14), so the square and its side streets are not empty",
+        "island polish #6017, card #6140: six parked-car markers on six buildings: the kerb of the pub (b38) and the driveways of five homes (b43, b49, b53, b69, b71), so the streets are not empty; b38 carries a nudge a refit keeps; b03, b04, b02 (hall kerb), b26 and b11 were tried and the strict runtime audit refused them: a gate swing, a wooden wall, a retaining wall and pipe railing at the hall kerb, a static model clipping the b26 car and a steep slope under the b11 car, and b14 and b48 left a corner hanging off the ground with one of the two random car models, so b49, b53, b69 and b71 (level ground, clear of walls, clean with both models) replace them",
         "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the taxi rank (b01 frontage), the board kerb or a door, which the fit card's contact check enforces"
       ]
     }

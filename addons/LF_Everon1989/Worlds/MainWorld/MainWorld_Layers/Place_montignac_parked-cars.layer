@@ -1,0 +1,24 @@
+GenericEntity Fit_montignac_parked_cars_car_b38 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4815.775 167.65 7033.707
+ angleY 152
+}
+GenericEntity Fit_montignac_parked_cars_car_b43 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4856.706 171.05 7020.588
+ angleY 48
+}
+GenericEntity Fit_montignac_parked_cars_car_b49 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4692.077 160.15 7020.892
+ angleY 176
+}
+GenericEntity Fit_montignac_parked_cars_car_b53 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4691.52 160.15 7031.881
+ angleY -171
+}
+GenericEntity Fit_montignac_parked_cars_car_b69 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4633.894 159.55 7013.379
+ angleY 90
+}
+GenericEntity Fit_montignac_parked_cars_car_b71 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4702.597 162.15 6949.728
+ angleY 53
+}

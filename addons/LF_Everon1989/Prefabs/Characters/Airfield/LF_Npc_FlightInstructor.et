@@ -39,9 +39,9 @@ SCR_ChimeraCharacter : "{9B443DD4C1F6DCAD}Prefabs/Characters/Factions/CIV/Charac
     UserActionContext "{1C27EE0132116160}" {
      ContextName "Talk"
      Position PointInfo "{367009A1AE36D758}" {
-      PivotID "Spine5"
+      PivotID "Head"
      }
-     Radius 0.6
+     Radius 0.9
     }
    }
    additionalActions + {
