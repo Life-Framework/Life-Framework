@@ -7,10 +7,10 @@
   "kit": "extract-point",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison-break_powerplant-pulloff.layer",
   "kinds": [],
-  "rows": 4,
+  "rows": 8,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-11-30"
+  "date": "2026-12-03"
 }
