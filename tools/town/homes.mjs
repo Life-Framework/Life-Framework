@@ -324,7 +324,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null, ground: 
     const probe = ctxGround ?? probeSignGround;
     let ground = null;
     try {
-      ground = await probe(entries.map((en) => [en.sign.coords[0], en.sign.coords[2]]), { layerName: `Homes_${place}.layer`, aroundY: entries[0].sign.coords[1] });
+      ground = await probe(entries.map((en) => [en.sign.coords[0], en.sign.coords[2], en.sign.coords[1]]),{ layerName: `Homes_${place}.layer`, aroundY: entries[0].sign.coords[1] });
     } catch (err) {
       console.log(`WARN  ground probe failed (${err.message}); the signs keep their seated height`);
     }

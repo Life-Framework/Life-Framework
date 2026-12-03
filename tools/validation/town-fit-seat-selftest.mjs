@@ -326,6 +326,12 @@ const ctx = { root: ROOT, run: noGit, shell: reader(shells) };
   check(pinned.points["1,2"] === 100.123 && pinned.missing.length === 1 && pinned.missing[0] === "3,4", `pinsFromRays: ${JSON.stringify(pinned)}`);
   const paved = terr.pinsFromRays([[1, 2], [3, 4]], new Map([["t0", { sy: 12.2, hit: "AsphaltPavement_01_Narrow_4m_A", p: [1, 12.31, 2] }], ["t1", { sy: 12.2, hit: "BoxWooden_01", p: [3, 12.9, 4] }]]));
   check(paved.points["1,2"] === 12.31 && paved.points["3,4"] === 12.2, `pinsFromRays: paving counts as the ground, a crate does not: ${JSON.stringify(paved)}`);
+  // #6098: a point with its own anchor height ([x, z, y]) starts its ray 2 m over that height, not 60 m over the slot's (the roof beside a sale
+  // sign answered first); the entry platform a sign stands on counts as the ground. Red: with the old probeLines the first line was `ray t0 1 160 2 1 40 2`.
+  const own = terr.probeLines([[1, 2, 169.73], [3, 4]], 100);
+  check(own[0] === "ray t0 1 171.73 2 1 109.73 2" && own[1] === "ray t1 3 160 4 3 40 4", `probeLines: a point's own anchor: ${JSON.stringify(own)}`);
+  const plat = terr.pinsFromRays([[1, 2]], new Map([["t0", { sy: 168.4, hit: "Entry_Block_Platform_01_3x12", p: [1, 169.729, 2] }]]));
+  check(plat.points["1,2"] === 169.729, `pinsFromRays: the entry platform counts as the ground: ${JSON.stringify(plat)}`);
   const lookup = terr.terrainFromPins(pinned);
   check(lookup.at(1, 2) === 100.123 && lookup.at(3, 4) === null && terr.terrainFromPins(null) === null, "terrainFromPins: a probed point answers, an unprobed one is null");
   let asked = [];
