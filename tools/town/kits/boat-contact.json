@@ -21,16 +21,16 @@
       "source": "rows",
       "min": [
         -16,
-        -2.5
+        -0.5
       ],
       "max": [
-        -12,
+        -11,
         2.5
       ]
     },
     "front": null,
     "counters": [],
-    "adapt": "The cove spot of the weekly smuggler's boat (#5287, SO-15), hostless on a free plot of shore a vehicle can reach: no building, so the kit never turns past the dossier yaw, and the marker rests on the probed ground (`--terrain`). One row: the invisible LF_BoatContactSpot (place kind boat_contact) 14 m west of the plot centre, where the beach meets the open grass a vehicle crosses from the cove road (the stand of trees east of it hides the strand from the road). Its id is the pack schedule's `south_cove` (LF_BoatContact_Everon1989.conf), written here on the row because the slot id uses a hyphen. No sign and no map marker. Night dressing (#6234): a kerosene lamp with LF_LanternGlow 1.4 m from the spot so a crew finds the landing at 22:00, and a rusted barrel, a lobster trap and a heap of net on the strand so it reads as a landing place, not bare rock. All rows rest on the probed ground."
+    "adapt": "The cove spot of the weekly smuggler's boat (#5287, SO-15), hostless on a free plot of shore a vehicle can reach: no building, so the kit never turns past the dossier yaw, and the marker rests on the probed ground (`--terrain`). One row: the invisible LF_BoatContactSpot (place kind boat_contact) 14 m west of the plot centre, where the beach meets the open grass a vehicle crosses from the cove road (the stand of trees east of it hides the strand from the road). Its id is the pack schedule's `south_cove` (LF_BoatContact_Everon1989.conf), written here on the row because the slot id uses a hyphen. No sign and no map marker. Night dressing (#6234): a kerosene lamp with LF_LanternGlow 1.4 m from the spot so a crew finds the landing at 22:00, and a rusted barrel and a lobster trap on the strand so it reads as a landing place, not bare rock. All rows rest on the probed ground."
   },
   "rows": [
     {
@@ -110,7 +110,7 @@
         1.9
       ],
       "yaw": 20,
-      "lift": 0
+      "lift": 0.03
     },
     {
       "id": "trap",
@@ -122,28 +122,11 @@
       "wall": "free",
       "floor": "f0",
       "offset": [
-        -12.4,
+        -11.4,
         0,
-        -1.6
+        2.3
       ],
       "yaw": 70,
-      "lift": 0
-    },
-    {
-      "id": "net",
-      "name": "BoatContact_Net",
-      "prefab": "{71B834B133AA3DB3}Prefabs/Props/Naval/FishingNet_01.et",
-      "role": "furniture",
-      "verb": "on floor",
-      "mount": "terrain",
-      "wall": "free",
-      "floor": "f0",
-      "offset": [
-        -15.4,
-        0,
-        -1.9
-      ],
-      "yaw": 110,
       "lift": 0
     }
   ]
