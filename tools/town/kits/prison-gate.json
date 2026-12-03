@@ -475,23 +475,6 @@
                      "mount":  "terrain"
                  },
                  {
-                     "id":  "prison-gate-compound-lamp-w",
-                     "name":  "Prison_CompoundLampW",
-                     "prefab":  "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
-                     "role":  "light",
-                     "verb":  "on floor",
-                     "offset":  [
-                                    -13.2,
-                                    0,
-                                    -36.6
-                                ],
-                     "yaw":  0,
-                     "class":  "GenericEntity",
-                     "wall":  "free",
-                     "floor":  "f0",
-                     "mount":  "terrain"
-                 },
-                 {
                      "id":  "prison-gate-compound-lamp-e",
                      "name":  "Prison_CompoundLampE",
                      "prefab":  "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
