@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "place": "montignac",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "montignac",
+      "building": "b03"
+    },
+    {
+      "place": "montignac",
+      "building": "b04"
+    },
+    {
+      "place": "montignac",
+      "building": "b14"
+    },
+    {
+      "place": "montignac",
+      "building": "b26"
+    },
+    {
+      "place": "montignac",
+      "building": "b43"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_montignac_street-life.layer",
+  "kinds": [],
+  "rows": 19,
+  "date": "2026-12-03"
+}
