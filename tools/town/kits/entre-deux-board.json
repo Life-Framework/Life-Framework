@@ -20,17 +20,17 @@
     "footprint": {
       "source": "rows",
       "min": [
-        -8.84,
-        14.17
+        -5.52,
+        -18.31
       ],
       "max": [
-        -6.1,
-        14.75
+        -2.79,
+        -17.68
       ]
     },
     "front": null,
     "counters": [],
-    "adapt": "Street kit for Entre-Deux b01 (#6215). b01 is a shed door (yaw -78, facing W) 20 m east of the main street r01; the shared board kit assumes the street is 10 m out at +z and dropped the board on the dirt path under the trees, dark at 22:00 and not on any road. Here the board stands on the lawn corner between r01 and the path to the house, facing the road, 6 m from the vanilla street lamp (LampStreet_E_01_6m at 5767.5, 7018.8, lit by the engine at night) and the green mailbox, with a green bench 2.8 m north of it. Offsets are b01-local (world = b01 + rotation by -78 deg). Rows are rigid: shift, never stretch."
+    "adapt": "Street kit for Entre-Deux b08 (#6215), the large house on the lawn east of the main street (yaw 103). The shared board kit assumes the street is 10 m out at +z of its host; on b01, a 1.7 m shed door 20 m from r01, it dropped the board on the dirt path under the trees (dark at 22:00, not on any road) and the lawn is over the board slot's 10 m margin from that door. Here the board stands on the lawn corner between r01 and the path to the house (about 5 m off b08's west wall), facing the road, 6 m from the vanilla street lamp (LampStreet_E_01_6m at 5767.5, 7018.8, lit by the engine at night) and the green mailbox, with a green bench 2.8 m north of it. Offsets are b08-local (world = b08 + rotation by 103 deg). Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -40,11 +40,11 @@
       "role": "board",
       "verb": "on floor",
       "offset": [
-        -8.84,
+        -2.79,
         0,
-        14.17
+        -17.68
       ],
-      "yaw": -12,
+      "yaw": 167,
       "config": [
         {
           "component": "LF_SignComponent",
@@ -65,11 +65,11 @@
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        -6.1,
+        -5.52,
         0,
-        14.75
+        -18.31
       ],
-      "yaw": -12,
+      "yaw": 167,
       "wall": "free",
       "floor": "f0",
       "mount": "terrain",

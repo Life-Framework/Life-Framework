@@ -7,7 +7,7 @@ GenericEntity Fit_entre_deux_board_Place {
   LF_FittedBuildingComponent "{38B57F5927C25ACF}" {
   }
  }
- coords 5786.2 213.5 7031.7
+ coords 5787.1 213.2 7019.3
 }
 GenericEntity Fit_entre_deux_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
  components {
@@ -15,10 +15,10 @@ GenericEntity Fit_entre_deux_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Pr
    m_sSignId "town_map"
   }
  }
- coords 5770.502 213.641 7025.999
+ coords 5770.501 213.64 7025.996
  angleY -90
 }
 GenericEntity Fit_entre_deux_board_board_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 5770.504 214.07 7028.8
+ coords 5770.501 214.07 7028.797
  angleY -90
 }
