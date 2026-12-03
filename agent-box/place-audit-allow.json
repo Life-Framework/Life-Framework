@@ -2,6 +2,11 @@
   "_note": "Placements that are meant to look this way. tools\\cli audit placement skips a problem whose kind matches and whose name or prefab matches the regex (docs/placement-audit.md). Give the reason a reviewer can check in a shot.",
   "allow": [
     {
+      "match": "^Fit_prison_break_powerplant_pulloff_extract_(marker|lamp_stool|jerrycan) ",
+      "kind": "contact",
+      "why": "The powerplant pull-off (#6673) stands on a sloping shore track: the crate marker, the lantern stool and the jerrycan rest on the ground the server probed under their centres (town fit --terrain), and the grass-covered terrain varies 4 to 19 cm under their 3x3 footprints, so the uphill edge reads 2 to 12 cm into the turf. They stand on the ground; the contact sheet's close-ups show the crate and the stool in the grass."
+    },
+    {
       "match": "^Fit_prison_visit_visit_phone ",
       "kind": "floating",
       "why": "The visitor wall phone of the Correctional Center (#5675) hangs on the inside of b14's +x end wall 1.4 m up; the audit reads the floor clutter (barrels, cement mixer) under it as its support, 0.45 m below. The phone close-up in the PR shows it on the plaster, with the seat tool's wall plane contact."
