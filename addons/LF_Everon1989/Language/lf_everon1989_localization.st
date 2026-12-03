@@ -8271,7 +8271,7 @@ StringTable {
     }
     CustomStringTableItem "{19F4B6A2E8D3C705}" {
      Id "LF-Sign_EveronScrapyardDump_What"
-     Target_en_us "The yard's dump: wrecks, tyre heaps and scrap piles left to rot, free for anyone to pick over."
+     Target_en_us "The yard's dump: wrecks, tire heaps and scrap piles left to rot, free for anyone to pick over."
      Comment "Sign card for the scrapyard dump, What section."
     }
     CustomStringTableItem "{F868DCD01EFFA837}" {
