@@ -102,3 +102,9 @@ GenericEntity Truckyard_Sign_Gate : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Si
   }
  }
 }
+GenericEntity Truckyard_Hut_Lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords -8 0 6.4
+}
+GenericEntity Truckyard_Examiner_Lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords -15 0 7.6
+}

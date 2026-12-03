@@ -217,8 +217,8 @@
         { "place": "saint-philippe-districts", "building": "b34" },
         { "place": "saint-philippe-dock", "building": "b05", "turn": 0, "sideways": 0 },
         { "place": "saint-philippe-dock", "building": "b14" },
-        { "place": "saint-philippe-dock", "building": "b24" },
-        { "place": "saint-philippe-dock", "building": "b35" }
+        { "place": "saint-philippe-dock", "building": "b24", "glow": true },
+        { "place": "saint-philippe-dock", "building": "b35", "glow": true }
       ],
       "why": [
         "the run pays only 300 m or more from where it starts (runMinDistance, never lowered), and no building of this survey is that far from the depot kiosk b21 (the survey radius is 170 m)",
@@ -424,8 +424,8 @@
     },
     "postal-drops": {
       "drops": [
-        { "place": "saint-philippe", "building": "b21", "sideways": 1.1, "lift": 0.3 },
-        { "place": "meaux", "building": "b01", "turn": 1 }
+        { "place": "saint-philippe", "building": "b21", "sideways": 1.1, "lift": 0.3, "glow": true },
+        { "place": "meaux", "building": "b01", "turn": 1, "glow": true }
       ],
       "why": [
         "The postal van run (maintainer, 2026-11-22): a post office stand at each end. sp:b21 is the parcel depot kiosk, the home office where the van is lent and the run is handed in; meaux:b01 is the newspaper kiosk on the Meaux square, 7.6 m from its centre and the same booth family as the depot, about 1.3 km south: the far office.",

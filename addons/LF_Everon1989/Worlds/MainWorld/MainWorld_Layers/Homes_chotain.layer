@@ -1,0 +1,168 @@
+GenericEntity Home_chotain_sp_b06 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "chotain.home.sp-b06"
+  }
+ }
+ coords 7108.5 116.9 5980.1
+}
+GenericEntity HomeSign_chotain_sp_b06 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "chotain.home.sp-b06"
+  }
+ }
+ coords 7104.553 116.93 5984.804
+ angleY -40
+}
+GenericEntity Home_chotain_sp_b07 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "chotain.home.sp-b07"
+  }
+ }
+ coords 7049.15 117.9 5987.3
+}
+GenericEntity HomeSign_chotain_sp_b07 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "chotain.home.sp-b07"
+  }
+ }
+ coords 7044.009 117.93 5993.426
+ angleY -40
+}
+GenericEntity Home_chotain_sp_b09 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "chotain.home.sp-b09"
+  }
+ }
+ coords 7051.3 119.6 6049.3
+}
+GenericEntity HomeSign_chotain_sp_b09 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "chotain.home.sp-b09"
+  }
+ }
+ coords 7056.154 119.63 6041.168
+ angleY 134
+}
+GenericEntity Home_chotain_sp_b14 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "chotain.home.sp-b14"
+  }
+ }
+ coords 7034.6 116.9 5979.9
+}
+GenericEntity HomeSign_chotain_sp_b14 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "chotain.home.sp-b14"
+  }
+ }
+ coords 7023.209 116.93 5977.745
+ angleY -126
+}
+GenericEntity Home_chotain_sp_b17 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "chotain.home.sp-b17"
+  }
+ }
+ coords 7128.9 119 6069.4
+}
+GenericEntity HomeSign_chotain_sp_b17 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "chotain.home.sp-b17"
+  }
+ }
+ coords 7125.437 118.784 6074.405
+ angleY -75
+}
+GenericEntity Home_chotain_sp_b19 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "chotain.home.sp-b19"
+  }
+ }
+ coords 7087.82 119.8 6088.29
+}
+GenericEntity HomeSign_chotain_sp_b19 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "chotain.home.sp-b19"
+  }
+ }
+ coords 7077.735 119.83 6080.817
+ angleY -150
+}
+GenericEntity Home_chotain_sp_b27 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "chotain.home.sp-b27"
+  }
+ }
+ coords 7139.3 114.2 5941.4
+}
+GenericEntity HomeSign_chotain_sp_b27 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "chotain.home.sp-b27"
+  }
+ }
+ coords 7133.458 114.23 5943.109
+ angleY -114
+}
+GenericEntity Home_chotain_sp_b31 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "chotain.home.sp-b31"
+  }
+ }
+ coords 6993.7 117.1 5996.5
+}
+GenericEntity HomeSign_chotain_sp_b31 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "chotain.home.sp-b31"
+  }
+ }
+ coords 6987.097 117.13 5996.847
+ angleY -36
+}

@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kit": "chotain-house",
+  "system": "residents",
+  "source": {
+    "file": "tools/town/kits/sources/chotain-house.layer",
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -4,
+        4.8
+      ],
+      "max": [
+        6.5,
+        7.4
+      ]
+    },
+    "front": "+x",
+    "counters": [],
+    "adapt": "The doorstep of Chotain's resident house (b05, House_Village_E_1I08t, 18.9 x 10.2 m), in the kit frame of its street facade: the kit is turned so +z is the north-east long wall, the side of the two front doors (at about x 2.1 and x 5.6, 0.7 m inside the facade) and of the road. The residents kit's doorstep, shifted to this house: the `door` anchor on the pavement in front of the arched gate, two street benches to its left (kept clear of the gate) with the `bench` anchor in front of them, and a porch lantern (a vanilla lantern on a stool beside the arched gate, with the pack's `LF_LanternGlow`, 18:00 to 06:00) so the doorstep is findable at 22:00. The house is a shared home: the place marker is the slot's `House`; its resident lines resolve to the two anchors. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "bench-1",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -2.8,
+        0,
+        6.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "bench-2",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -0.4,
+        0,
+        6.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "anchor-door",
+      "prefab": null,
+      "free": true,
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        3.85,
+        0,
+        6.6
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_ResidentAnchorComponent",
+          "set": {
+            "m_sAnchorId": "\"door\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "anchor-bench",
+      "prefab": null,
+      "free": true,
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -1.6,
+        0,
+        7
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_ResidentAnchorComponent",
+          "set": {
+            "m_sAnchorId": "\"bench\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "porch-stool",
+      "name": "ChotainHouse_PorchStool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.7,
+        0,
+        5.9
+      ],
+      "yaw": 20,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.008
+    },
+    {
+      "id": "porch-lantern",
+      "name": "ChotainHouse_PorchLantern",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.7,
+        0,
+        5.9
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.46
+    },
+    {
+      "id": "porch-glow",
+      "name": "ChotainHouse_PorchGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.7,
+        0,
+        5.9
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
+    }
+  ]
+}

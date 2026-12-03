@@ -1,0 +1,80 @@
+{
+ "schema": 1,
+ "place": "levie",
+ "homes": [
+  {
+   "id": "sp:b24",
+   "houseId": "levie.home.sp-b24",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b25",
+   "houseId": "levie.home.sp-b25",
+   "tier": "T4",
+   "price": 10000
+  },
+  {
+   "id": "sp:b32",
+   "houseId": "levie.home.sp-b32",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b34",
+   "houseId": "levie.home.sp-b34",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b51",
+   "houseId": "levie.home.sp-b51",
+   "tier": "T3",
+   "price": 8000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b16",
+   "type": "shed",
+   "partOf": "sp:b25",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b20",
+   "type": "shed",
+   "partOf": "sp:b34",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b28",
+   "type": "shed",
+   "partOf": "sp:b34",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b31",
+   "type": "farm-small",
+   "partOf": "sp:b25",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b36",
+   "type": "garage",
+   "partOf": "sp:b25",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b37",
+   "type": "shed",
+   "partOf": "sp:b24",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b55",
+   "type": "farm-small",
+   "partOf": "sp:b51",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}

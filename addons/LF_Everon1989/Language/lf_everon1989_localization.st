@@ -7189,6 +7189,26 @@ StringTable {
      Target_en_us "Odilon Ferrand"
      Comment "Saint-Philippe resident gossip_odile: display name (#4228)."
     }
+    CustomStringTableItem "{6155B00000000003}" {
+     Id "LF-Resident_montignac_costa_Name"
+     Target_en_us "Hector Costa"
+     Comment "Montignac resident montignac_costa: display name (#6155)."
+    }
+    CustomStringTableItem "{6155B00000000001}" {
+     Id "LF-Resident_montignac_fabre_Name"
+     Target_en_us "Jules Fabre"
+     Comment "Montignac resident montignac_fabre: display name (#6155)."
+    }
+    CustomStringTableItem "{6155B00000000004}" {
+     Id "LF-Resident_montignac_perrin_Name"
+     Target_en_us "Lucien Perrin"
+     Comment "Montignac resident montignac_perrin: display name (#6155)."
+    }
+    CustomStringTableItem "{6155B00000000002}" {
+     Id "LF-Resident_montignac_vidal_Name"
+     Target_en_us "Aurelien Vidal"
+     Comment "Montignac resident montignac_vidal: display name (#6155)."
+    }
     CustomStringTableItem "{C506DE77282216DB}" {
      Id "LF-Resident_neighbour_anselme_Name"
      Target_en_us "Anselme Caron"
@@ -7738,6 +7758,21 @@ StringTable {
      Id "LF-Sign_CafeSquare_What"
      Target_en_us "The cafe on the square: bottled drinks and a bite to eat at the counter."
      Comment "What line of the square cafe sign (night re-check 2026-11-25)."
+    }
+     CustomStringTableItem "{20237D9A34A3E51A}" {
+     Id "LF-Sign_ChotainGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Chotain garage sign (#6201)."
+    }
+    CustomStringTableItem "{3658116C387EFCA8}" {
+     Id "LF-Sign_ChotainGarage_Title"
+     Target_en_us "Chotain Garage"
+     Comment "Title painted on the Chotain garage fascia on the front wall (#6201). Shown in the prompt as Read: Chotain Garage."
+    }
+    CustomStringTableItem "{B7926A967D138845}" {
+     Id "LF-Sign_ChotainGarage_What"
+     Target_en_us "The village lock-up garage: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Chotain garage sign (#6201)."
     }
     CustomStringTableItem "{6D9328D1565FFCD0}" {
      Id "LF-Sign_ChotainHall_How"
@@ -8698,6 +8733,26 @@ StringTable {
      Id "LF-Sign_Home_CafeOwner_Title"
      Target_en_us "Mr. O. Marchand"
      Comment "Brass name plate beside the door of cafe_owner's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme O. Marchand."
+    }
+    CustomStringTableItem "{8DD43879E183CD84}" {
+     Id "LF-Sign_Home_MontignacCosta_Title"
+     Target_en_us "Mr. H. Costa"
+     Comment "Brass name plate beside the door of montignac_costa's home on Montignac (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. H. Costa."
+    }
+    CustomStringTableItem "{5C0DFF627EBA9965}" {
+     Id "LF-Sign_Home_MontignacFabre_Title"
+     Target_en_us "Mr. J. Fabre"
+     Comment "Brass name plate beside the door of montignac_fabre's home on Montignac (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. J. Fabre."
+    }
+    CustomStringTableItem "{FEFF896ACE697D4A}" {
+     Id "LF-Sign_Home_MontignacPerrin_Title"
+     Target_en_us "Mr. L. Perrin"
+     Comment "Brass name plate beside the door of montignac_perrin's home on Montignac (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. L. Perrin."
+    }
+    CustomStringTableItem "{F648C9A2FC6B5C64}" {
+     Id "LF-Sign_Home_MontignacVidal_Title"
+     Target_en_us "Mr. A. Vidal"
+     Comment "Brass name plate beside the door of montignac_vidal's home on Montignac (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. A. Vidal."
     }
     CustomStringTableItem "{B1D02944F6C717F6}" {
      Id "LF-Sign_Home_NightShift_Title"

@@ -1,0 +1,184 @@
+GenericEntity ResidentHome_montignac_sp_b146 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{0D4A0C480514E2D8}" {
+   m_sKind "House"
+   m_sId "montignac.home.montignac_fabre"
+  }
+ }
+ coords 4723.4 164.1 6896.2
+}
+GenericEntity ResidentPlate_montignac_sp_b146 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_montignac_fabre"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 4731.656 165.5 6900.729
+ angleY 46
+ scale 0.5
+}
+GenericEntity ResidentDoor_montignac_sp_b146 {
+ components {
+  LF_ResidentAnchorComponent "{524608AA70D64D33}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4732.735 164.1 6901.771
+ angleY 46
+}
+GenericEntity ResidentBench_montignac_sp_b146 {
+ components {
+  LF_ResidentAnchorComponent "{F2044348290092A5}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 4735 164.1 6901.873
+ angleY 46
+}
+GenericEntity ResidentHome_montignac_sp_b151 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{26FBC7C870E84B1C}" {
+   m_sKind "House"
+   m_sId "montignac.home.montignac_vidal"
+  }
+ }
+ coords 4682.8 159.6 7285.1
+}
+GenericEntity ResidentPlate_montignac_sp_b151 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_montignac_vidal"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 4686.909 161 7290.3
+ angleY 90
+ scale 0.5
+}
+GenericEntity ResidentDoor_montignac_sp_b151 {
+ components {
+  LF_ResidentAnchorComponent "{694F0209591BF0E5}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4688.409 159.6 7290.3
+ angleY 90
+}
+GenericEntity ResidentBench_montignac_sp_b151 {
+ components {
+  LF_ResidentAnchorComponent "{2B77E63EB09797E1}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 4690.109 159.6 7288.8
+ angleY 90
+}
+GenericEntity ResidentHome_montignac_sp_b155 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{F4C0FA128DB9B834}" {
+   m_sKind "House"
+   m_sId "montignac.home.montignac_costa"
+  }
+ }
+ coords 4662.3 160.8 6897.3
+}
+GenericEntity ResidentPlate_montignac_sp_b155 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_montignac_costa"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 4669.854 162.2 6907.984
+ angleY 20
+ scale 0.5
+}
+GenericEntity ResidentDoor_montignac_sp_b155 {
+ components {
+  LF_ResidentAnchorComponent "{A77751CAA4B70CC2}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4670.367 160.8 6909.394
+ angleY 20
+}
+GenericEntity ResidentBench_montignac_sp_b155 {
+ components {
+  LF_ResidentAnchorComponent "{31C406E7EDF1D6C9}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 4672.358 160.8 6910.478
+ angleY 20
+}
+GenericEntity ResidentHome_montignac_sp_b159 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{4851E133556C679B}" {
+   m_sKind "House"
+   m_sId "montignac.home.montignac_perrin"
+  }
+ }
+ coords 4688.1 160.4 7330.8
+}
+GenericEntity ResidentPlate_montignac_sp_b159 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_montignac_perrin"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 4692.038 161.8 7335.39
+ angleY 0
+ scale 0.5
+}
+GenericEntity ResidentDoor_montignac_sp_b159 {
+ components {
+  LF_ResidentAnchorComponent "{BE26FC5AEFEA7F0B}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4692.038 160.4 7336.89
+ angleY 0
+}
+GenericEntity ResidentBench_montignac_sp_b159 {
+ components {
+  LF_ResidentAnchorComponent "{F5187F626DBF139D}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 4693.538 160.4 7338.59
+ angleY 0
+}
