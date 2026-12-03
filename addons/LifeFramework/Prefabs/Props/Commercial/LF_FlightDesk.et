@@ -9,9 +9,9 @@ GenericEntity : "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et" {
     UserActionContext "{E4102AB7AA7F6924}" {
      ContextName "LF_FlightDesk"
      Position PointInfo "{66C90E6E6729D4B6}" {
-      Offset 0 1.05 0
+      Offset -0.85 1.05 0.37
      }
-     Radius 1.8
+     Radius 2.2
     }
    }
    additionalActions {
