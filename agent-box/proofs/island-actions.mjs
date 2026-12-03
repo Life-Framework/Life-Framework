@@ -62,6 +62,27 @@ export const POLICE_PLACES = /^(saint-philippe_(police|police-cars|jail)|prison_
 export const CIVIC_PLACES = /^(saint-philippe_(arrival|bank|atms)|(chotain|entre-deux|levie|meaux|montignac)_hall|airfield_desk)$/;
 export const CIVIC_NOT = /(_lamp|_flood|_glow|_fill|_bench|_chair)/;
 
+// A cross-cutting selection (#6288): every board, payphone and the labour counter a player reads or presses: the town map
+// boards, the job, mine, outpost, depot, price and supply boards, the roadside and town payphones and the labour office.
+// `--area boards`. The police boards and the jail and prison phones stay with `police` (state rows).
+export const BOARDS_PLACES = /^(saint-philippe_(labour|board|payphones)|saint-philippe-(districts|dock)_payphones|[a-z0-9-]+_board)$/;
+export const BOARDS_ENTITY = /(town_map|_board$|payphone|labour_(counter|sign))/i;
+export const BOARDS_NOT = /(_lamp|_flood|_glow|_fill|_bench|_chair|police|jail|prison)/i;
+export function isBoards(r) { return (BOARDS_PLACES.test(r.place) || BOARDS_ENTITY.test(r.entity)) && !BOARDS_NOT.test(r.entity) && !BOARDS_NOT.test(r.place); }
+
+// A cross-cutting selection (#6291): the market square, the courier depot and its drops, the postal points and every taxi
+// rank (Saint-Philippe and the four villages). `--area deliveries`; the bus stops, payphones and garage stay in `transport`.
+export const DELIVERY_PLACES = /^(saint-philippe_(market|parcel|parcel-drops|postal-drops|taxi)|(chotain|levie|meaux|montignac)_taxi)$/;
+
+// A cross-cutting selection (#6290): the crime and outlaw rows. The fence yard and chop shop, both outposts, the hideouts (still
+// barn, bunker, farm compound barn, hilltop mast), the six turf poles, the reserve depot, the organisation registry and every
+// robbery row (fuel and crew tills, shop crew safes, bank vault, cash van). `--area outlaw`; lamps, benches and floodlights
+// are left to their own area sweep (OUTLAW_NOT).
+export const OUTLAW_PLACES = /^(saint-philippe_(fence|org)|chopyard_yard|outpost-(north|south)_.*|bunker_1|farmcompound_compound|hilltopmast_a|stillbarn_1|[a-z-]+_turf|reserve-depot_.*|roadfuel_fuel)$/;
+export const OUTLAW_ENTITY = /(crew_till|crew_safe|fuel_till$|lf_bank_vault$|cashvan_(Van|Box)$)/;
+export const OUTLAW_NOT = /(_lamp|_flood|_lantern|turf_bench$|garage_bench$|^Fit_laruns_turf_bench$)/;
+export function isOutlaw(r) { return !OUTLAW_NOT.test(r.entity) && (OUTLAW_PLACES.test(r.place) || OUTLAW_ENTITY.test(r.entity)); }
+
 // The states `--as` can put the proof character in (a STATE row names the one it needs).
 export const AS_MODES = ["prisoner", "inmate", "police", "medic"];
 // A cross-cutting selection (#6287): the clinic (medic duty desk, till, cabinet, beds, motor pool board, dispatch board, doctor,
@@ -70,7 +91,8 @@ export const MEDIC_PLACES = /^saint-philippe_clinic$/;
 export const MEDIC_DESK = "Fit_saint_philippe_clinic_lf_medic_duty_desk";
 // A workplace desk's duty clock is a child entity of its prefab, so `resolveChain` sees no context on the layer entity and
 // `discover` would drop the row; these desks are rows anyway (`ctxs` lists the child's context).
-export const CHILD_CONTEXT = /^Fit_saint_philippe_clinic_lf_medic_duty_desk$/;
+// The town map boards (#6288, #6227) are the same: no mesh on the root, the 12 card contexts sit on the cork child.
+export const CHILD_CONTEXT = /^(Fit_saint_philippe_clinic_lf_medic_duty_desk|Fit_[a-z0-9_]+_board_sign_town_map)$/;
 // A sentence short enough to stay in the town jail cell (LF_CustodyRules.CELL_MAX_SECONDS is 600) and long enough for a row.
 export const PRISONER_SECONDS = 540;
 // The Correctional Center tier starts above 10 minutes (LF_CustodyRules.CELL_MAX_SECONDS).
@@ -213,9 +235,9 @@ async function runProof() {
   const all = discover();
   let rows;
   if (named.length) rows = named.map((e) => all.find((r) => r.entity === e) ?? { place: "?", area: "named", entity: e, mesh: null, person: false, prefab: null, skip: null });
-  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area) || (areas.includes("vehicles") && VEHICLE_PLACES.test(r.place)) || (areas.includes("gathering") && GATHERING_PLACES.test(r.place) && !GATHERING_NOT.test(r.entity)) || (areas.includes("processing") && isProcessing(r)) || (areas.includes("civic") && CIVIC_PLACES.test(r.place) && !CIVIC_NOT.test(r.entity)) || (areas.includes("police") && POLICE_PLACES.test(r.place)) || (areas.includes("medic") && MEDIC_PLACES.test(r.place)) || (areas.includes("npcs") && r.person && !/_lf_mannequin_/i.test(r.entity)));
+  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area) || (areas.includes("vehicles") && VEHICLE_PLACES.test(r.place)) || (areas.includes("gathering") && GATHERING_PLACES.test(r.place) && !GATHERING_NOT.test(r.entity)) || (areas.includes("processing") && isProcessing(r)) || (areas.includes("civic") && CIVIC_PLACES.test(r.place) && !CIVIC_NOT.test(r.entity)) || (areas.includes("police") && POLICE_PLACES.test(r.place)) || (areas.includes("medic") && MEDIC_PLACES.test(r.place)) || (areas.includes("boards") && isBoards(r)) || (areas.includes("outlaw") && isOutlaw(r)) || (areas.includes("npcs") && r.person && !/_lf_mannequin_/i.test(r.entity)) || (areas.includes("deliveries") && DELIVERY_PLACES.test(r.place)));
   else {
-    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "vehicles", "gathering", "processing", "civic", "police", "medic", "npcs", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
+    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "vehicles", "gathering", "processing", "civic", "police", "medic", "boards", "outlaw", "npcs", "deliveries", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
     return 1;
   }
   if (as && !named.length) rows = rows.filter((r) => r.needs === as);
