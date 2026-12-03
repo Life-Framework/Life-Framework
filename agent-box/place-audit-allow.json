@@ -216,6 +216,12 @@
       "why": "The b16 bench stands on a pavement edge that falls 9 cm under its 1.6 m seat; it is seated on the highest of five probed points (street-life.mjs benchGround), so the low side shows a 1.4 cm gap at one foot."
     },
     {
+      "match": "^Fit_meaux_street_life_(bench_b21|bench_b29|flowers_b10) ",
+      "kind": "contact",
+      "layer": "Place_meaux_street-life.layer",
+      "why": "Meaux yard ground slopes 8 to 13 cm under these footprints (b29's bench also straddles an Eden surface): the b21 bench and b10 flower box sink 1.5 cm and the b29 bench 4.4 cm on their uphill side, seated on the probed terrain (tools/town/terrain/meaux-street-life.json) the way any prop on a bank is; the shot shows the seat on the grass with no gap."
+    },
+    {
       "match": "^Fit_coalmans_brow_mine_mine_(furnace|desk|picks|flood) ",
       "kind": "contact",
       "layer": "Place_coalmans-brow_mine.layer",
