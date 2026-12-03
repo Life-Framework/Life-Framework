@@ -108,6 +108,7 @@
     },
     "taxi": {
       "building": "b01",
+      "kit": "meaux-taxi",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (kiosk), 7.6 m from the centre; the kit sets it against the kerb"
