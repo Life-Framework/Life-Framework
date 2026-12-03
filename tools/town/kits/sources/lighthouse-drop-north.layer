@@ -1,0 +1,17 @@
+// Source of the `lighthouse-drop-north` kit (#5301, #6375, #6252): the north lighthouse's drop spot, the `lighthouse-drop` rows with the board west of the pallet, plus a stool, a lantern and its night glow so the pallet and the board read at 22:00.
+// Coordinates are offsets from the centre of the hostless plot the slot anchors on. No world coordinates.
+GenericEntity Drop_Pallet : "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et" {
+ coords 0 0 0
+}
+GenericEntity Drop_Board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
+ coords -2.2 0 -0.4
+}
+GenericEntity Drop_Stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords -1.1 0 1.3
+}
+GameEntity Drop_Lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords -1.1 0.53 1.3
+}
+GenericEntity Drop_Glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords -1.1 0.81 1.3
+}

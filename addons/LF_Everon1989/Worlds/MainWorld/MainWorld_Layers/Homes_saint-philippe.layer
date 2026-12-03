@@ -100,7 +100,7 @@ GenericEntity HomeSign_saint_philippe_sp_b40 : "{2F815241C89039BC}Prefabs/Props/
    m_sHouseId "saint-philippe.home.sp-b40"
   }
  }
- coords 4563.213 18.53 10719.715
+ coords 4563.213 18.154 10719.715
  angleY -9
 }
 GenericEntity Home_saint_philippe_sp_b44 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -226,7 +226,7 @@ GenericEntity HomeSign_saint_philippe_sp_b72 : "{2F815241C89039BC}Prefabs/Props/
    m_sHouseId "saint-philippe.home.sp-b72"
   }
  }
- coords 4552.687 17.43 10816.259
+ coords 4552.687 16.786 10816.259
  angleY 80
 }
 GenericEntity Home_saint_philippe_sp_b74 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -268,7 +268,7 @@ GenericEntity HomeSign_saint_philippe_sp_b75 : "{2F815241C89039BC}Prefabs/Props/
    m_sHouseId "saint-philippe.home.sp-b75"
   }
  }
- coords 4356.747 10.23 10722.059
+ coords 4356.747 9.242 10722.059
  angleY -10
 }
 GenericEntity Home_saint_philippe_sp_b81 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -352,7 +352,7 @@ GenericEntity HomeSign_saint_philippe_sp_b92 : "{2F815241C89039BC}Prefabs/Props/
    m_sHouseId "saint-philippe.home.sp-b92"
   }
  }
- coords 4389.057 16.23 10597.888
+ coords 4389.057 15.813 10597.888
  angleY -98
 }
 GenericEntity Home_saint_philippe_sp_b101 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -415,7 +415,7 @@ GenericEntity HomeSign_saint_philippe_sp_b108 : "{2F815241C89039BC}Prefabs/Props
    m_sHouseId "saint-philippe.home.sp-b108"
   }
  }
- coords 4534.884 15.73 10842.585
+ coords 4534.884 13.156 10842.585
  angleY 171
 }
 GenericEntity Home_saint_philippe_sp_b110 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -436,7 +436,7 @@ GenericEntity HomeSign_saint_philippe_sp_b110 : "{2F815241C89039BC}Prefabs/Props
    m_sHouseId "saint-philippe.home.sp-b110"
   }
  }
- coords 4430.838 9.13 10872.819
+ coords 4430.838 8.782 10872.819
  angleY -15
 }
 GenericEntity Home_saint_philippe_sp_b111 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -478,7 +478,7 @@ GenericEntity HomeSign_saint_philippe_sp_b112 : "{2F815241C89039BC}Prefabs/Props
    m_sHouseId "saint-philippe.home.sp-b112"
   }
  }
- coords 4368.172 15.63 10598.165
+ coords 4368.172 14.627 10598.165
  angleY -103
 }
 GenericEntity Home_saint_philippe_sp_b114 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -667,6 +667,6 @@ GenericEntity HomeSign_saint_philippe_dk_b45 : "{2F815241C89039BC}Prefabs/Props/
    m_sHouseId "saint-philippe.home.dk-b45"
   }
  }
- coords 4474.417 9.63 10971.134
+ coords 4474.417 9.094 10971.134
  angleY 154
 }

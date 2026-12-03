@@ -3,7 +3,7 @@
   "kit": "lighthouse-drop-north",
   "system": "supply-run",
   "source": {
-    "file": "tools/town/kits/sources/lighthouse-drop.layer",
+    "file": "tools/town/kits/sources/lighthouse-drop-north.layer",
     "group": "*",
     "origin": "0,0,0",
     "frame": "origin-entity"
@@ -82,6 +82,55 @@
           "blocks": []
         }
       ]
+    },
+    {
+      "id": "drop-stool",
+      "name": "Drop_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -3.1,
+        0,
+        3.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "drop-lamp",
+      "name": "Drop_Lamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on drop-stool",
+      "offset": [
+        -3.1,
+        0.88,
+        3.3
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "drop-glow",
+      "name": "Drop_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on drop-lamp",
+      "offset": [
+        -3.1,
+        1.16,
+        3.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
     }
   ]
 }

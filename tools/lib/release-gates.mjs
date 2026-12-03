@@ -96,9 +96,30 @@ export function planMerged(issue, manual) {
   return { add, remove, reopen, target };
 }
 
+// An open issue a merged PR refs that the issue-state run never reached: still `agent:working`, or no state label.
+export function isStuck(issue) {
+  const labels = issue.labels ?? [];
+  if (issue.state !== "open" || labels.includes("verified")) return false;
+  return labels.includes(WORKING) || !STATE_LABELS.some((l) => labels.includes(l));
+}
+
+// The catch-up for a run that never started (2026-12-02: every pull_request_target run ended in
+// startup_failure from 22:45Z, so ~30 merged slice cards kept `agent:working` and blocked `slice list --ready`).
+// `prs` are merged PRs (gh.listMerged); each is re-read in sweep mode. Safe to re-run.
+export async function sweepMerged(gh, prs, log = () => {}) {
+  const done = [];
+  for (const pr of prs) {
+    if (!pr.mergedAt || (pr.baseRefName && pr.baseRefName !== "main")) continue;
+    done.push(...(await onPrMerged(gh, pr.number, log, { sweep: true })));
+  }
+  return done;
+}
+
 // A merged PR (base main): move every issue it refs to in-dev / needs-playtest.
 // A merged "Reverts #P" PR sends that PR's issues back to open + regression.
-export async function onPrMerged(gh, prNumber, log = () => {}) {
+// `{ sweep: true }` is the catch-up pass: it touches only an OPEN issue that isStuck and ignores "Reverts #P",
+// so re-reading an old PR never undoes a later `regression`, `verified` or human close.
+export async function onPrMerged(gh, prNumber, log = () => {}, { sweep = false } = {}) {
   const pr = await gh.getPr(prNumber);
   if (!pr) throw new Error(`PR #${prNumber} not found`);
   if (!pr.mergedAt) {
@@ -117,6 +138,7 @@ export async function onPrMerged(gh, prNumber, log = () => {}) {
       log(`#${n}: not found (PR #${prNumber} refs it)`);
       continue;
     }
+    if (sweep && !isStuck(issue)) continue;
     const plan = planMerged(issue, manual);
     if (plan.skip) {
       log(`#${n}: ${plan.skip}; left alone`);
@@ -128,7 +150,7 @@ export async function onPrMerged(gh, prNumber, log = () => {}) {
     log(`#${n}: ${plan.target}${plan.reopen ? " (reopened)" : ""}`);
     done.push({ issue: n, state: plan.target, reopened: plan.reopen });
   }
-  for (const reverted of parseReverts(pr.body)) {
+  for (const reverted of sweep ? [] : parseReverts(pr.body)) {
     const old = await gh.getPr(reverted);
     for (const n of parseRefs(old?.body)) {
       if (await gh.isPullRequest(n)) {
@@ -440,6 +462,12 @@ export function realGh(cwd) {
           }
         }
       }
+    },
+    // Merged PRs into main, newest first (the sweep's input); they fill the PR cache.
+    async listMerged(limit = 200) {
+      const list = json(["pr", "list", "--state", "merged", "--base", "main", "--limit", String(limit), "--json", "number,title,body,mergedAt,baseRefName,url"]) ?? [];
+      for (const p of list) prs.set(p.number, p);
+      return list;
     },
     async getPr(n) {
       if (!prs.has(n)) {

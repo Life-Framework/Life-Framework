@@ -50,9 +50,10 @@ for (const id of Object.keys(PLANS["saint-philippe"])) {
   const p = planFor("saint-philippe", { id, home: true });
   check(p.kinds === PLANS["saint-philippe"][id] && p.dflt === false, `saint-philippe ${id} keeps its own plan`);
 }
-const home = planFor("montignac", { id: "b03", type: "townhouse", home: true });
-check(home.dflt === true && home.kinds === DEFAULT_PLAN, "a Montignac home gets the default plan");
-check(planFor("montignac", { id: "b10", home: true }).dflt === true, "Montignac's b10 is not Saint-Philippe's b10 (the plan is keyed by place)");
+const home = planFor("levie", { id: "b03", type: "townhouse", home: true });
+check(home.dflt === true && home.kinds === DEFAULT_PLAN, "a home of a place with no table gets the default plan");
+check(planFor("montignac", { id: "b03", home: true }).dflt === false, "Montignac's houses keep their own plan (#6152)");
+check(planFor("levie", { id: "b10", home: true }).dflt === true, "Levie's b10 is not Saint-Philippe's b10 (the plan is keyed by place)");
 check(planFor("montignac", { id: "b02", type: "government", home: false }).why, "a building that is no home gets no default plan");
 check(planFor("montignac", { id: "b99", type: "house", home: true, ruin: true }).why, "a ruin gets no default plan");
 check(DEFAULT_PLAN.every((k) => PROPS[k]), "every default prop is a known prop");
