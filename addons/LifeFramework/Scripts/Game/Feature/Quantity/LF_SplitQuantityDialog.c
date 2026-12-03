@@ -4,12 +4,27 @@ class LF_SplitQuantityDialog : DialogUI
 	protected EditBoxWidget m_wKeepAmount;
 	protected EditBoxWidget m_wSplitAmount;
 	protected ref LF_ThinSliderWidget m_wSlider;
+	protected bool m_bWritingText;
 
 	//------------------------------------------------------------------------------------------------
 	override void OnMenuOpen()
 	{
 		super.OnMenuOpen();
-		Widget w = GetRootWidget();
+		BindWidgets(GetRootWidget());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Finds the boxes and the slider under `w`. Split out of OnMenuOpen so a test can bind a dialog to a layout it
+	//! instantiated itself.
+	void BindWidgets(Widget w)
+	{
+		// The layout's title override points at a widget the base dialog layout no longer has (the game update logs
+		// "Overridden prefab member ... no longer exists"), so the header read "Title". Set it here.
+		TextWidget title = TextWidget.Cast(w.FindAnyWidget("Title"));
+		if (title)
+			title.SetText(WidgetManager.Translate("#EL-SplitQuantityDialog_Name"));
+		else
+			LF_Debug.Warn("Quantity", "split dialog layout has no Title widget");
 		m_wKeepAmount = EditBoxWidget.Cast(w.FindAnyWidget("KeepAmount"));
 		m_wSplitAmount = EditBoxWidget.Cast(w.FindAnyWidget("SplitAmount"));
 		Widget sliderRoot = w.FindAnyWidget("AmountSlider");
@@ -61,7 +76,9 @@ class LF_SplitQuantityDialog : DialogUI
 	//------------------------------------------------------------------------------------------------
 	override bool OnChange(Widget w, bool finished)
 	{
-		if (!SourceAlive())
+		// SetText on an edit box fires OnChange again: without this guard the two SetText calls below recursed until
+		// the stack overflowed (VME in the console on every open of the dialog, found by the #6305 proof).
+		if (m_bWritingText || !SourceAlive())
 			return super.OnChange(w, finished);
 
 		if ((w == m_wKeepAmount || w == m_wSplitAmount) && m_wKeepAmount.GetText() && m_wSplitAmount.GetText())
@@ -80,8 +97,7 @@ class LF_SplitQuantityDialog : DialogUI
 				keepAmount = quantity - splitAmount;
 			}
 
-			m_wKeepAmount.SetText(keepAmount.ToString());
-			m_wSplitAmount.SetText(splitAmount.ToString());
+			WriteAmounts(keepAmount, splitAmount);
 			m_wSlider.SetCurrent(splitAmount - 1);
 		}
 
@@ -95,8 +111,17 @@ class LF_SplitQuantityDialog : DialogUI
 			return;
 
 		int splitSize = value + 1;
-		m_wKeepAmount.SetText(string.Format("%1", m_pQuantitySource.GetQuantity() - splitSize));
-		m_wSplitAmount.SetText(string.Format("%1", splitSize));
+		WriteAmounts(m_pQuantitySource.GetQuantity() - splitSize, splitSize);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Both edit boxes in one go, with OnChange held off (SetText fires it).
+	void WriteAmounts(int keepAmount, int splitAmount)
+	{
+		m_bWritingText = true;
+		m_wKeepAmount.SetText(keepAmount.ToString());
+		m_wSplitAmount.SetText(splitAmount.ToString());
+		m_bWritingText = false;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -106,8 +131,7 @@ class LF_SplitQuantityDialog : DialogUI
 		int quantity = quantitySource.GetQuantity();
 		int half = quantity / 2;
 		m_wSlider.Configure(0, quantity - 2, 1, half - 1);
-		m_wKeepAmount.SetText(string.Format("%1", quantity - half));
-		m_wSplitAmount.SetText(string.Format("%1", half));
+		WriteAmounts(quantity - half, half);
 	}
 
 	//------------------------------------------------------------------------------------------------
