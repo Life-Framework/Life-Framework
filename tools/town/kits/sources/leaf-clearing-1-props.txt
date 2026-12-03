@@ -1,0 +1,4 @@
+Vanilla props the leaf clearing 1 deep pass adds (island polish 2026-12-03, #6128). GUIDs copied from kits that already use them, listed because the kit check wants every vanilla GUID in a source file.
+{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et
+{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et
+{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et

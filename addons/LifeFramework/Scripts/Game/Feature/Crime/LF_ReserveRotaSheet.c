@@ -18,6 +18,8 @@ class LF_ReserveRotaSheet
 {
 	static const float CLOSE_DISTANCE = 4.0; // lf-fixed: walk this far from the quartermaster and the papers close
 
+	static const float SHEET_HEIGHT = 440; // lf-fixed: resting card height in reference pixels; it grows to fit the shifts
+
 	protected static ref LF_UIScreen s_Screen;
 
 	//------------------------------------------------------------------------------------------------
@@ -40,7 +42,20 @@ class LF_ReserveRotaSheet
 	//! One shift line: "06:00 to 14:00, 2 guards".
 	static string ShiftLine(notnull LF_ReserveRotaShift shift)
 	{
+		if (shift.m_iGuards == 1)
+			return WidgetManager.Translate("#LF-ReserveRota_ShiftOne", Hour(shift.m_iStartHour), Hour(shift.m_iEndHour));
+
 		return WidgetManager.Translate("#LF-ReserveRota_Shift", Hour(shift.m_iStartHour), Hour(shift.m_iEndHour), shift.m_iGuards);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! "Good for 5 more days." / "Good for 1 more day.".
+	static string ValidLine(int daysLeft)
+	{
+		if (daysLeft == 1)
+			return WidgetManager.Translate("#LF-ReserveRota_PaperValidOne");
+
+		return WidgetManager.Translate("#LF-ReserveRota_PaperValid", daysLeft);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -64,7 +79,7 @@ class LF_ReserveRotaSheet
 		}
 
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.RULE, "RotaRule2", ""));
-		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "RotaValid", WidgetManager.Translate("#LF-ReserveRota_PaperValid", data.m_iDaysLeft)));
+		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.LINE, "RotaValid", ValidLine(data.m_iDaysLeft)));
 		parts.Insert(LF_UIPart.Create(LF_EUIPartKind.CLOSE, "RotaClose", "#LF-ReserveRota_PaperClose"));
 		return parts;
 	}
@@ -74,7 +89,7 @@ class LF_ReserveRotaSheet
 	static LF_UIScreen Open(notnull LF_ReserveRotaSheetData data, IEntity trader)
 	{
 		Hide();
-		s_Screen = LF_UIScreen.Open(BuildParts(data), LF_UISkin.Paper());
+		s_Screen = LF_UIScreen.Open(BuildParts(data), LF_UISkin.Arrival(SHEET_HEIGHT));
 		if (!s_Screen)
 		{
 			LF_Debug.Error(LF_ReserveRota.FEATURE, "rota papers failed to open");
@@ -113,6 +128,40 @@ class LF_ReserveRotaSheet_StaticResetHook : LF_StaticResetHook
 	override void Apply()
 	{
 		LF_ReserveRotaSheet.ResetStatics();
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Harness `rotasheet open [days]|close` (#6304): the rota papers on this client's screen for the session
+//! picture (three stand-in shifts, no quartermaster, nothing sent).
+modded class LF_AgentHarnessVerbs
+{
+	override bool Handle(LF_AgentCommand cmd)
+	{
+		if (cmd.Verb != "rotasheet")
+			return super.Handle(cmd);
+
+		if (cmd.Arg1 == "close")
+		{
+			LF_ReserveRotaSheet.Hide();
+			LF_AgentHarness.Answer(cmd.Id, "ok", "closed");
+			return true;
+		}
+
+		LF_ReserveRotaSheetData data = new LF_ReserveRotaSheetData();
+		data.m_sShifts = "6-14-2;14-22-2;22-6-1";
+		data.m_iDaysLeft = 5;
+		if (cmd.Arg1 == "open" && cmd.Arg2 != "")
+			data.m_iDaysLeft = cmd.Arg2.ToInt();
+
+		if (!LF_ReserveRotaSheet.Open(data, null))
+		{
+			LF_AgentHarness.Answer(cmd.Id, "error", "not_opened");
+			return true;
+		}
+
+		LF_AgentHarness.Answer(cmd.Id, "ok", "opened");
+		return true;
 	}
 }
 

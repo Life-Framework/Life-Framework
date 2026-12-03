@@ -54,6 +54,7 @@
     },
     "lockers": {
       "building": "b03",
+      "kit": "saint-philippe-dock-lockers",
       "shared": true,
       "why": [
         "Workshop_02_grey (garage), 138 m2, interior yes, 55.5 m south-east of the dock's scout centre: street furniture on its frontage, sharing the building with the chandler slot (the chess-on-the-pub pattern, #3078)",

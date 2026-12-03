@@ -1,0 +1,200 @@
+GenericEntity Fit_levie_depot_Place {
+ components {
+  LF_PlaceComponent "{95B81B1376069D12}" {
+   m_sKind "FuelDepot"
+   m_sId "levie.depot"
+  }
+  LF_FittedBuildingComponent "{3DBE6D7398DB14A2}" {
+  }
+ }
+ coords 7488 142.8 4653.7
+}
+SCR_DestructibleBuildingEntity Fit_levie_depot_tank_grey : "{389D6DF9941FF22D}Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_grey.et" {
+ coords 7486.678 0 4640.117
+ angleY -146
+}
+SCR_DestructibleBuildingEntity Fit_levie_depot_tank_rust : "{AD207D3DE43922D8}Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_rust.et" {
+ coords 7484.162 0 4636.386
+ angleY -146
+}
+SCR_DestructibleBuildingEntity Fit_levie_depot_pump_tank : "{2D4B0333F2858BDD}Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_02/FuelTank_02_Pump_grey.et" {
+ coords 7482.533 0 4642.913
+ angleY -146
+}
+Vehicle Fit_levie_depot_tanker : "{4A59DAEFE645E8A0}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker_CIV_orange.et" {
+ components {
+  LF_VehicleLockComponent "{54D6FBC0EA806FE5}" {
+   m_bDebugLocked 1
+  }
+ }
+ coords 7476.315 142.548 4647.107
+ angleY -56
+}
+GenericEntity Fit_levie_depot_depot_load : "{3330A0000000F001}Prefabs/Props/Fuel/LF_FuelDepot.et" {
+ coords 7480.615 142.766 4647.222
+ angleY -146
+}
+GenericEntity Fit_levie_depot_drum_blue_1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 7484.294 142.927 4645.344
+ angleY -126
+}
+GenericEntity Fit_levie_depot_drum_blue_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 7483.268 142.906 4645.433
+ angleY -66
+}
+GenericEntity Fit_levie_depot_drum_base_1 : "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et" {
+ coords 7483.9 143.029 4644.403
+ angleY -6
+}
+GenericEntity Fit_levie_depot_drum_base_2 : "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et" {
+ coords 7482.875 143.141 4644.492
+ angleY -136
+}
+GenericEntity Fit_levie_depot_pallet_1 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 7476.489 142.586 4653.624
+ angleY -146
+}
+GenericEntity Fit_levie_depot_pallet_box : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 7477.816 142.699 4652.729
+ angleY -138
+}
+SCR_DestructibleBuildingEntity Fit_levie_depot_hut : "{B9F18808252E22C3}Prefabs/Structures/Industrial/Houses/PortableCabin_E_01/PortableCabin_E_01_yellow.et" {
+ coords 7472.604 0 4653.229
+ angleY 124
+}
+GenericEntity Fit_levie_depot_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "fuel_depot"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 7477.678 143.326 4637.503
+ angleY -146
+}
+GenericEntity Fit_levie_depot_board : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
+ components {
+  LF_SignComponent "{C8DC6C24E38F2C19}" {
+   m_sSignId "fuel_depot_price"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.95 0.78 0.1
+   m_vTextColor 0.1 0.1 0.1
+  }
+ }
+ coords 7469.972 143.279 4643.424
+ angleY -146
+}
+GenericEntity Fit_levie_depot_barrel_fuel_1 : "{4BE795374BE3D67E}Prefabs/Props/Industrial/BarrelFuel_01_closed.et" {
+ coords 7475.881 143.007 4643.781
+ angleY 54
+}
+GenericEntity Fit_levie_depot_barrel_fuel_2 : "{6FD54E69CFDD6B07}Prefabs/Props/Industrial/BarrelFuel_01_closed_old.et" {
+ coords 7474.69 143.036 4643.981
+ angleY 144
+}
+GenericEntity Fit_levie_depot_jerrycan_1 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 7485.173 143.088 4643.786
+ angleY 69
+}
+GenericEntity Fit_levie_depot_jerrycan_2 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 7485.308 143.142 4643.092
+ angleY 154
+}
+GenericEntity Fit_levie_depot_drum_rust_1 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 7477.665 143.235 4640.166
+ angleY -76
+}
+GenericEntity Fit_levie_depot_drum_grey_1 : "{7D52C517720EF2F6}Prefabs/Props/Industrial/BarrelMetal_01_grey.et" {
+ coords 7476.695 143.195 4640.337
+ angleY 74
+}
+GenericEntity Fit_levie_depot_pallet_pile : "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et" {
+ coords 7479.94 142.668 4650.693
+ angleY -151
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_1 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7485.107 0 4631.527
+ angleY -56
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_2 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7481.79 0 4633.764
+ angleY -56
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_3 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7478.474 0 4636.001
+ angleY -56
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_4 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7468.526 0 4642.711
+ angleY -56
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_5 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7465.21 0 4644.948
+ angleY -56
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_6 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7491.817 0 4641.476
+ angleY -146
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_7 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7470.262 0 4656.015
+ angleY -146
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_8 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7489.58 0 4638.16
+ angleY -146
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_9 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7468.025 0 4652.699
+ angleY -146
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_10 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7487.343 0 4634.843
+ angleY -146
+}
+SCR_DestructibleEntity Fit_levie_depot_fence_11 : "{57873EAF69D5450E}Prefabs/Structures/Walls/Net/NetFence_01/NetFence_01_4m.et" {
+ coords 7465.788 0 4649.382
+ angleY -146
+}
+GameEntity Fit_levie_depot_depot_lamp_drum : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 7484.294 144.017 4645.344
+ angleY 34
+}
+GenericEntity Fit_levie_depot_depot_glow_drum : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7484.294 144.297 4645.344
+ angleY 34
+}
+GameEntity Fit_levie_depot_depot_lamp_gate : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 7476.695 144.285 4640.337
+ angleY 34
+}
+GenericEntity Fit_levie_depot_depot_glow_gate : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7476.695 144.565 4640.337
+ angleY 34
+}
+GenericEntity Fit_levie_depot_drum_grey_2 : "{7D52C517720EF2F6}Prefabs/Props/Industrial/BarrelMetal_01_grey.et" {
+ coords 7479.983 142.743 4648.252
+ angleY 109
+}
+GameEntity Fit_levie_depot_depot_lamp_load : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 7479.983 143.815 4648.252
+ angleY 34
+}
+GenericEntity Fit_levie_depot_depot_glow_load : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7479.983 144.095 4648.252
+ angleY 34
+}
+GenericEntity Fit_levie_depot_drum_rust_2 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 7471.526 143.212 4643.582
+ angleY -26
+}
+GameEntity Fit_levie_depot_depot_lamp_board : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 7471.526 144.302 4643.582
+ angleY 34
+}
+GenericEntity Fit_levie_depot_depot_glow_board : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7471.526 144.582 4643.582
+ angleY 34
+}
