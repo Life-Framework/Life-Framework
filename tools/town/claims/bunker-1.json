@@ -8,11 +8,11 @@
   "kinds": [
     "Bunker"
   ],
-  "rows": 7,
+  "rows": 11,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_bunker_1_Place"
   },
-  "date": "2026-11-30"
+  "date": "2026-12-03"
 }

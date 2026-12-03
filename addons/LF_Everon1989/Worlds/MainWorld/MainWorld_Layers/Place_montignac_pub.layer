@@ -1,0 +1,83 @@
+GenericEntity Fit_montignac_pub_Place {
+ components {
+  LF_PlaceComponent "{4BCC3B26806328CF}" {
+   m_sKind "PubBar"
+   m_sId "montignac.pub"
+  }
+  LF_FittedBuildingComponent "{CB9691FF18B7842A}" {
+  }
+ }
+ coords 4830.7 169.8 7027.3
+}
+GenericEntity Fit_montignac_pub_pub_till : "{DAABD19F1B6C0FD9}Prefabs/Props/Commercial/LF_CafeCounter.et" {
+ coords 4824.055 170.818 7029.913
+ angleY 63
+}
+GenericEntity Fit_montignac_pub_pub_till_coffee_tin : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 4824.235 170.888 7029.561
+ angleY 153
+ scale 1.3
+}
+LF_NpcBaseEntity Fit_montignac_pub_bar_barkeeper : "{4439B0A5C0000003}Configs/Npcs/LF_Npc_Townsfolk_Barkeeper.et" {
+ components {
+  LF_CounterOutletComponent "{4439B0A5C4000001}" {
+   m_sBuyerId "bar_montignac"
+  }
+ }
+ coords 4824.676 169.8 7031.413
+ angleY -117
+}
+GenericEntity Fit_montignac_pub_anchor_door {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4833.007 169.8 7017.926
+ angleY 153
+}
+GenericEntity Fit_montignac_pub_street_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4831.271 169.8 7016.929
+ angleY 153
+}
+GenericEntity Fit_montignac_pub_anchor_bench {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 4831.543 169.8 7016.394
+ angleY 63
+}
+GenericEntity Fit_montignac_pub_pub_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "pub_montignac"
+   m_vRimColor 0.45 0.25 0.12
+   m_vPaintColor 0.96 0.9 0.74
+   m_vTextColor 0.45 0.25 0.12
+  }
+ }
+ coords 4832.436 172.8 7019.048
+ angleY 153
+}
+GenericEntity Fit_montignac_pub_pub_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4823.967 173 7030.603
+ angleY 63
+}
+GenericEntity Fit_montignac_pub_pub_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4823.992 173 7027.249
+ angleY 63
+}
+GenericEntity Fit_montignac_pub_pub_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4828.657 173 7031.31
+ angleY 63
+}
+GenericEntity Fit_montignac_pub_pub_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4830.044 173 7025.283
+ angleY 63
+}
+GenericEntity Fit_montignac_pub_pub_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4828.733 173 7021.248
+ angleY 63
+}

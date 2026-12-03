@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "kit": "montignac-pub",
+  "system": "cafe",
+  "source": {
+    "file": "tools/town/kits/sources/cafe.layer",
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{C7B11EF2ABFDF49F}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_V2.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -7,
+        -4.7
+      ],
+      "max": [
+        9.5,
+        -1.5
+      ]
+    },
+    "front": "+x",
+    "counters": [],
+    "adapt": "The vanilla village pub (PubVillage_E_2L01 family) is already furnished: a bar along local z -4.5 from x -8.5 to -4.4, tables and chairs on the -z side, the kitchen (stove, fridge, sink) behind the bar on the +z side, a street door on the +x wall at about z -2 and a back door on the -z wall. The kit adds the café counter (`LF_CafeCounter`, a mesh-less entity on the pub's own cashier at local -5.345 1.018 -4.734: it sells the pack's `cafe` stock and has no rob action, so the crime economy counts no extra till) and what the residents system reads: the `counter` anchor behind the bar (the owner serves there, facing the room) and the `door` anchor on the pavement outside the +x door (a resident loitering between rounds), and a street bench (`LF_Seat_BenchStreet_01_green`, two sit places) on the pavement by that door at local 9.5 -4.2 facing the street, with the `bench` anchor in front of it, so an evening resident's `sit` line finds a real seat within 2.5 m of the anchor (the pub's own chairs are plain props with no sit action, and the pack's `LF_Seat_Chair_01_*` finds no action manager on the server). The slot's marker is the CafeTable place. Rows are rigid: shift, never stretch. Montignac variant (#6145): the pub of b38 (PubVillage_E_2L01_V2, the same room as the cafe). The barkeeper stands behind the bar at the counter anchor and serves the bar buyer; the fascia reads Montignac Pub."
+  },
+  "rows": [
+    {
+      "id": "pub-till",
+      "prefab": "{DAABD19F1B6C0FD9}Prefabs/Props/Commercial/LF_CafeCounter.et",
+      "role": "till",
+      "verb": "on floor",
+      "offset": [
+        -5.345,
+        1.018,
+        -4.734
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "pub-till-coffee-tin",
+      "name": "Cafe_till_coffee_tin",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.95,
+        1.088,
+        -4.734
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "bar-barkeeper",
+      "prefab": "{4439B0A5C0000003}Configs/Npcs/LF_Npc_Townsfolk_Barkeeper.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -6.4,
+        0,
+        -3.5
+      ],
+      "yaw": 180,
+      "class": "LF_NpcBaseEntity",
+      "config": [
+        {
+          "component": "LF_CounterOutletComponent",
+          "set": {
+            "m_sBuyerId": "\"bar_montignac\""
+          },
+          "blocks": []
+        }
+      ],
+      "floor": "f0"
+    },
+    {
+      "id": "anchor-door",
+      "prefab": null,
+      "free": true,
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        9.4,
+        0,
+        -2.2
+      ],
+      "yaw": 90,
+      "config": [
+        {
+          "component": "LF_ResidentAnchorComponent",
+          "set": {
+            "m_sAnchorId": "\"door\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "street-bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        9.5,
+        0,
+        -4.2
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "anchor-bench",
+      "prefab": null,
+      "free": true,
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        10.1,
+        0,
+        -4.2
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_ResidentAnchorComponent",
+          "set": {
+            "m_sAnchorId": "\"bench\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-fascia",
+      "name": "Cafe_fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        8.6,
+        3,
+        -2.2
+      ],
+      "yaw": 90,
+      "wall": "+x",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.12,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"pub_montignac\"",
+            "m_vRimColor": "0.45 0.25 0.12",
+            "m_vPaintColor": "0.96 0.9 0.74",
+            "m_vTextColor": "0.45 0.25 0.12"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "pub-lamp-1",
+      "name": "Cafe_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        3.2,
+        -4.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-2",
+      "name": "Cafe_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -3,
+        3.2,
+        -6
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-3",
+      "name": "Cafe_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.5,
+        3.2,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-4",
+      "name": "Cafe_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        3.2,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-5",
+      "name": "Cafe_Lamp_5",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.5,
+        3.2,
+        -4.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

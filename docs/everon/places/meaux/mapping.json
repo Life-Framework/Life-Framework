@@ -25,6 +25,7 @@
     },
     "pub": {
       "building": "b06",
+      "kit": "meaux-pub",
       "score": 0.858,
       "why": [
         "type pub (first choice)",

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "meaux",
+  "slot": "pub",
+  "building": "b06",
+  "kit": "meaux-pub",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_meaux_pub.layer",
+  "kinds": [
+    "PubBar"
+  ],
+  "rows": 7,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_meaux_pub_Place"
+  },
+  "date": "2026-12-03"
+}

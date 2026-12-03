@@ -3,7 +3,7 @@
 // full-perks hourly drops under the floor of the rung it sits on or passes the crime band of that rung. A planted loop
 // that drops, one that passes crime and a sound one prove the three outcomes; the shipped configs flag nothing new
 // (stone on foot already has its own flag and keeps it out of the perks flags).
-// inputs: tools/lib/economy-perks.mjs, tools/lib/economy.mjs, tools/commands/economy.mjs, tools/validation/economy-perks-selftest.mjs, addons/LifeFramework/Scripts/Game/Feature/Level/LF_PerkEffects.c, addons/LifeFramework/Scripts/Game/Feature/Level/LF_PerkPrice.c
+// inputs: tools/lib/economy-perks.mjs, tools/lib/economy.mjs, tools/commands/economy.mjs, tools/validation/economy-perks-selftest.mjs, addons/LifeFramework/Scripts/Game/Feature/Level/LF_PerkEffects.c, addons/LifeFramework/Scripts/Game/Feature/Level/LF_PerkPrice.c, addons/LF_Everon1989/Configs/Crime/*.conf, addons/LifeFramework/Configs/Crime/*.conf, addons/LF_Everon1989/Configs/Market/*.conf, addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/*.layer
 // red-proof: written first, before tools/lib/economy-perks.mjs existed: the import failed and it printed no "OK" line;
 // with a stub that returned no lines it printed "FAIL the full-perks line is printed per chain", "FAIL a loop that drops
 // under its rung is flagged" and "FAIL a loop that passes crime is flagged". With the lib it prints

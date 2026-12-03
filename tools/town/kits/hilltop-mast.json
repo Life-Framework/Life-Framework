@@ -236,6 +236,54 @@
       "floor": "f0"
     },
     {
+      "id": "lamp-stool",
+      "name": "HilltopMast_LampStool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.1,
+        0,
+        6.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mast-lamp-stool",
+      "name": "Mast_Lamp_Stool",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on lamp-stool",
+      "offset": [
+        3.1,
+        0.503,
+        6.3
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "mast-glow-stool",
+      "name": "Mast_Glow_Stool",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on mast-lamp-stool",
+      "offset": [
+        3.1,
+        0.78,
+        6.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
       "id": "mast-lamp-barrel",
       "name": "Mast_Lamp_Barrel",
       "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",

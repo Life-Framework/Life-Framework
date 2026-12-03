@@ -202,6 +202,182 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-fuel-barrel-a",
+      "name": "AirfieldApron_FuelBarrelA",
+      "prefab": "{4BE795374BE3D67E}Prefabs/Props/Industrial/BarrelFuel_01_closed.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        15.5,
+        0,
+        -17
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-fuel-barrel-b",
+      "name": "AirfieldApron_FuelBarrelB",
+      "prefab": "{4BE795374BE3D67E}Prefabs/Props/Industrial/BarrelFuel_01_closed.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        16.5,
+        0,
+        -17.4
+      ],
+      "yaw": 40,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-fuel-pallet",
+      "name": "AirfieldApron_FuelPallet",
+      "prefab": "{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        13.2,
+        0,
+        -20
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-toolbox",
+      "name": "AirfieldApron_Toolbox",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        11.6,
+        0,
+        -16.4
+      ],
+      "yaw": 25,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-tire-pile",
+      "name": "AirfieldApron_TirePile",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        17.6,
+        0,
+        -21
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-cone-n",
+      "name": "AirfieldApron_ConeN",
+      "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        11.2,
+        0,
+        -9.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-cone-s",
+      "name": "AirfieldApron_ConeS",
+      "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        10.6,
+        0,
+        -16.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "airfield-apron-lamp-barrel",
+      "name": "AirfieldApron_LampBarrel",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on airfield-apron-fuel-barrel-a",
+      "offset": [
+        15.5,
+        0.994,
+        -17
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-apron-glow-barrel",
+      "name": "AirfieldApron_GlowBarrel",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on airfield-apron-lamp-barrel",
+      "offset": [
+        15.5,
+        1.274,
+        -17
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-apron-lamp-desk",
+      "name": "AirfieldApron_LampDesk",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on airfield-apron-hangar-pad",
+      "offset": [
+        13,
+        1.007,
+        -13.8
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "airfield-apron-glow-desk",
+      "name": "AirfieldApron_GlowDesk",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on airfield-apron-lamp-desk",
+      "offset": [
+        13,
+        1.287,
+        -13.8
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
     }
   ]
 }
