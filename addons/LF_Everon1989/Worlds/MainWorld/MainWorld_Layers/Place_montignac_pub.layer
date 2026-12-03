@@ -9,7 +9,7 @@ GenericEntity Fit_montignac_pub_Place {
  }
  coords 4830.7 169.8 7027.3
 }
-GenericEntity Fit_montignac_pub_pub_till : "{EEFD19AAC8216449}Prefabs/Props/Commercial/LF_CafeTill.et" {
+GenericEntity Fit_montignac_pub_pub_till : "{DAABD19F1B6C0FD9}Prefabs/Props/Commercial/LF_CafeCounter.et" {
  coords 4824.055 170.818 7029.913
  angleY 63
 }

@@ -1,0 +1,3 @@
+Vanilla props the bunker dressing rows add (island polish, #6233). GUIDs resolved from the game's own prefab index, listed because the kit check wants every vanilla GUID in a source file.
+{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et
+{530C3C02C09C6B68}Prefabs/Props/Furniture/CabinetMetal_01_Base.et
