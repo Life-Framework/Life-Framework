@@ -2,10 +2,11 @@
   "about": "Every piece of text this slug's build script paints onto its texture; checked by tools/validation/validate-us-english.mjs. Regenerate: node tools/validation/validate-us-english.mjs --update",
   "scripts": {
     "build.py": [
-      "CABBAGE",
       "SEEDS",
       "NET WT 2 G",
       "PLANTING GUIDE",
+      "SP_Print",
+      "CABBAGE",
       "SOW IN SPRING",
       "OR LATE SUMMER",
       "DEPTH 1/2 IN",
@@ -14,9 +15,17 @@
       "HARVEST IN",
       "ABOUT 90 DAYS",
       "SEASON 1989",
-      "SP_Print",
+      "SP_Tobacco",
+      "TOBACCO",
+      "START IN MARCH",
+      "SET OUT IN MAY",
+      "DEPTH 1/4 IN",
+      "ROWS 3 FT APART",
+      "CURE IN LATE",
+      "SUMMER SHADE",
       "seed_L%d",
       "SeedPacket",
+      "TobaccoSeedPacket",
       "seed-packet"
     ]
   }

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F8AF6975EEB77211}Assets/Props/Money/ReserveCashBox/Data/RCB_Dark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+ }
+}

@@ -124,11 +124,7 @@
     {
       "id": "office", "name": "Official", "base": "default",
       "outfits": [["suit_black", "boots_us"], ["suit_brown", "boots_us"], ["turtle_grey", "trousers_brown", "boots_us"]],
-      "greet": "Good day. The office is open. What do you need?",
-      "what": "I handle the paperwork here. Forms, records, keys and permits. Everything has a stamp, and nothing is quick.",
-      "where": "The {town} board on the square lists every office and who is hiring. The post office is next to the bank.",
-      "rumour": "More people arrive every week with no papers. The registry cannot keep up.",
-      "bye": "Good day to you."
+      "dialogue": "role_office"
     },
     {
       "id": "ranger", "name": "Ranger", "base": "default",

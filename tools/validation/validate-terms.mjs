@@ -1,5 +1,5 @@
 // tools/validation/validate-terms.mjs
-// inputs: addons/**/Language/*.st, addons/**/Configs/**/*.conf (terms files), tools/validation/terms-baseline.json
+// inputs: addons/**/Language/*.st, addons/**/Configs/**/*.conf, tools/validation/terms-baseline.json
 //
 // The terms layer (#958). Core text names a term in a placeholder ({police}, {Town}, {currency:sym})
 // so a pack or an owner can rename it in every language. Two rules:

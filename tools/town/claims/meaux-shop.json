@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "meaux",
+  "slot": "shop",
+  "building": "b04",
+  "kit": "meaux-shop",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_meaux_shop.layer",
+  "kinds": [
+    "StoreCounter"
+  ],
+  "rows": 39,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_meaux_shop_Place"
+  },
+  "date": "2026-12-03"
+}

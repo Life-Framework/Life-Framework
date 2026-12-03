@@ -53,7 +53,7 @@ class LF_RolesTable
 		role.AddOutfit("{2C553E1AEE62231E}Prefabs/Characters/Npcs/Outfits/LF_Npc_Mechanic_1.et", true);
 		role.AddOutfit("{009A8952A2537BB4}Prefabs/Characters/Npcs/Outfits/LF_Npc_Mechanic_2.et", true);
 		roles.Insert(role);
-		role = new LF_RoleDef("office", false, "");
+		role = new LF_RoleDef("office", false, "role_office");
 		role.AddOutfit("{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et", true);
 		role.AddOutfit("{F1903A1C3E20A040}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_2.et", true);
 		role.AddOutfit("{62D7A4464B742AF9}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_3.et", true);
