@@ -268,10 +268,10 @@ GenericEntity Fit_outpost_north_camp_outpost_stool_qm : "{BC77A0CE72611DC3}Prefa
  angleY -90
 }
 GameEntity Fit_outpost_north_camp_outpost_lamp_qm : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 7662.8 16.53 8400
+ coords 7662.8 16.409 8400
 }
 GenericEntity Fit_outpost_north_camp_outpost_glow_qm : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7662.8 16.81 8400
+ coords 7662.8 16.689 8400
 }
 GenericEntity Fit_outpost_north_camp_outpost_stool_buyer : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
  coords 7667.4 15.972 8397.9
