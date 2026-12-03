@@ -51,7 +51,7 @@ Vehicle Fit_meaux_taxi_taxi_cab : "{E84B8E35FC8F4B7B}Prefabs/Vehicles/Liveries/L
    m_bJobCar 1
   }
  }
- coords 4511.676 13.769 9457.377
+ coords 4511.683 13.77 9456.977
  angleY 89
 }
 GenericEntity Fit_meaux_taxi_taxi_stand_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
