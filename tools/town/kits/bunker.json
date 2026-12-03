@@ -163,9 +163,9 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        0.25,
         0,
-        -1.85
+        0,
+        -0.9
       ],
       "yaw": 0,
       "class": "GameEntity",
@@ -179,9 +179,9 @@
       "role": "light",
       "verb": "on bunker-back-lamp",
       "offset": [
-        0.25,
+        0,
         0.28,
-        -1.85
+        -0.9
       ],
       "yaw": 0,
       "floor": "f0"

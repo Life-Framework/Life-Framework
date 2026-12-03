@@ -49,11 +49,11 @@ GenericEntity Fit_bunker_1_source_bunker_board : "{E006370F901A09E2}Prefabs/Hide
  angleY -46
 }
 GameEntity Fit_bunker_1_bunker_back_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
- coords 4033.004 8.7 9117.895
+ coords 4032.147 8.7 9118.375
  angleY -46
 }
 GenericEntity Fit_bunker_1_bunker_back_lamp_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4033.004 8.98 9117.895
+ coords 4032.147 8.98 9118.375
  angleY -46
 }
 GenericEntity Fit_bunker_1_bunker_crate : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
