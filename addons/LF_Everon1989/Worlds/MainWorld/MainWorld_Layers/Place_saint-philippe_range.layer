@@ -78,10 +78,10 @@ GenericEntity Fit_saint_philippe_range_range_stool_targets : "{BC77A0CE72611DC3}
  angleY -166
 }
 GenericEntity Fit_saint_philippe_range_range_lamp_targets : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
- coords 4448.097 20.446 10560.552
+ coords 4448.097 20.461 10560.552
  angleY -166
 }
 GenericEntity Fit_saint_philippe_range_range_glow_targets : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4448.097 20.685 10560.552
+ coords 4448.097 20.7 10560.552
  angleY -6
 }

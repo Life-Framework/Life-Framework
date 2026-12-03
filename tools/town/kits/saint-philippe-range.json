@@ -320,7 +320,7 @@
       "yaw": 200,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.49
+      "lift": 0.505
     },
     {
       "id": "range-glow-targets",
@@ -338,7 +338,7 @@
       "class": "GenericEntity",
       "wall": "free",
       "floor": "f0",
-      "lift": 0.74
+      "lift": 0.755
     }
   ]
 }
