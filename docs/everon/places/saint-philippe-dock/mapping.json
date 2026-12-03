@@ -100,6 +100,7 @@
     },
     "shipment": {
       "building": "b06",
+      "kit": "saint-philippe-dock-shipment",
       "shared": true,
       "why": [
         "street furniture between the quay and the harbour warehouse b06 (Warehouse_01_Office, 735 m2, which holds the warehouse slot): the scene markers of the shipment docks event (#3439, card #3766): three spawn markers and the truck spot on the open quay strip beside the quay road r18, four waypoints east over the open ground to the road r05, and the target on the warehouse's north-west face",
