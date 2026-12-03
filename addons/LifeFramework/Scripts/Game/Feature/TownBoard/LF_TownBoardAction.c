@@ -14,7 +14,39 @@ class LF_TownBoardCardAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Sign = LF_Component<LF_SignComponent>.Find(pOwnerEntity);
+		m_Sign = LF_Component<LF_SignComponent>.Find(BoardOf(pOwnerEntity));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The card contexts live on the cork child of the board prefab: it has the mesh and collider the
+	//! engine's interaction pick finds (a mesh-less root offered nothing to a player, #6227), so the
+	//! action's owner is the cork and the board proper (sign id, face, origin) is its parent.
+	static IEntity BoardOf(IEntity owner)
+	{
+		if (owner && owner.GetParent())
+			return owner.GetParent();
+
+		return owner;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The entity that hosts the card actions of a town board root: its cork child. The root itself when
+	//! it is no board or the child is not there (a dedicated server has no cork). Harness lookups use it.
+	static IEntity HostOf(IEntity board)
+	{
+		if (!board || !board.FindComponent(LF_TownBoardComponent) || board.FindComponent(BaseActionsManagerComponent))
+			return board;
+
+		IEntity child = board.GetChildren();
+		while (child)
+		{
+			if (child.FindComponent(BaseActionsManagerComponent))
+				return child;
+
+			child = child.GetSibling();
+		}
+
+		return board;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -71,7 +103,7 @@ class LF_TownBoardCardAction : ScriptedUserAction
 			return;
 		}
 
-		LF_TownBoardSheet.Open(card, pOwnerEntity);
+		LF_TownBoardSheet.Open(card, BoardOf(pOwnerEntity));
 		ReportRead(pUserEntity);
 	}
 

@@ -14,6 +14,19 @@ class LF_Test_TownBoardWorld : LF_Test
 		return "townboard/board-world";
 	}
 
+	protected static BaseContainer FindContext(BaseContainerList contexts, string name)
+	{
+		for (int i = 0; i < contexts.Count(); i++)
+		{
+			string have;
+			contexts.Get(i).Get("ContextName", have);
+			if (have == name)
+				return contexts.Get(i);
+		}
+
+		return null;
+	}
+
 	override void Run(LF_TestContext ctx)
 	{
 		LF_TownBoardConfig config = new LF_TownBoardConfig();
@@ -39,43 +52,68 @@ class LF_Test_TownBoardWorld : LF_Test
 
 		LF_TownBoardComponent face = LF_TownBoardComponent.Cast(board.FindComponent(LF_TownBoardComponent));
 		ctx.True(face != null, "the board draws a face");
-		BaseActionsManagerComponent manager = BaseActionsManagerComponent.Cast(board.FindComponent(BaseActionsManagerComponent));
-		ctx.True(manager != null, "the board has an actions manager");
+		// The cards are read through the cork child, not the mesh-less root: the engine's interaction pick finds an actions
+		// manager only on an entity with its own mesh and collider (the aim ray hit the cork, and the root's twelve contexts
+		// were never offered on Saint-Philippe or Provins, #6227). A headless server builds no cork child, so the placement is
+		// read from the prefab data, which is what every rendering client instantiates.
+		ctx.True(board.FindComponent(BaseActionsManagerComponent) == null, "the mesh-less root hosts no card contexts");
+		Resource resource = Resource.Load(PREFAB);
+		IEntitySource root;
+		if (resource && resource.IsValid())
+			root = resource.GetResource().ToEntitySource();
+
+		ctx.True(root != null, "the town board prefab loads");
+		IEntityComponentSource manager;
+		vector corkAt;
+		if (root)
+		{
+			for (int c = 0; c < root.GetNumChildren() && !manager; c++)
+			{
+				IEntitySource child = root.GetChild(c);
+				for (int k = 0; k < child.GetComponentCount() && !manager; k++)
+				{
+					if (child.GetComponent(k).GetClassName() == "ActionsManagerComponent")
+					{
+						manager = child.GetComponent(k);
+						child.Get("coords", corkAt);
+					}
+				}
+			}
+		}
+
+		ctx.True(manager != null, "a child of the board (the cork) has the actions manager");
 		if (face && manager)
 		{
-			array<UserActionContext> contexts = {};
-			manager.GetContextList(contexts);
-			int cards = 0;
+			BaseContainerList contexts = manager.GetObjectArray("ActionContexts");
+			BaseContainerList actions = manager.GetObjectArray("additionalActions");
+			ctx.Equal(LF_TownBoard.MAX_CARDS, contexts.Count(), "a context for every slot");
+			ctx.Equal(LF_TownBoard.MAX_CARDS, actions.Count(), "a read action for every slot");
 			int shown = 0;
-			foreach (UserActionContext context : contexts)
+			for (int i2 = 0; i2 < actions.Count(); i2++)
 			{
-				if (!context.GetContextName().StartsWith("LF_TownCard"))
+				BaseContainer action = actions.Get(i2);
+				int slot;
+				action.Get("m_iSlot", slot);
+				array<string> parents = {};
+				action.Get("ParentContextList", parents);
+				ctx.True(parents.Count() == 1 && parents[0] == "LF_TownCard" + slot.ToString(), "the action reads its own context's slot " + slot.ToString());
+				BaseContainer context = FindContext(contexts, "LF_TownCard" + slot.ToString());
+				ctx.True(context != null, "slot " + slot.ToString() + " has its context");
+				if (!context)
 					continue;
 
-				array<BaseUserAction> actions = {};
-				context.GetActionsList(actions);
-				LF_TownBoardCardAction read;
-				if (actions.Count() == 1)
-					read = LF_TownBoardCardAction.Cast(actions[0]);
-
-				ctx.True(read != null, "context " + context.GetContextName() + " carries one card read action");
-				if (!read)
-					continue;
-
-				cards++;
-				int slot = read.GetSlot();
-				ctx.EqualStr("LF_TownCard" + slot.ToString(), context.GetContextName(), "the action reads its own context's slot");
-				vector mat[4];
-				context.GetTransformationModel(mat);
+				vector offset;
+				context.GetObject("Position").Get("Offset", offset);
+				// In the board's own space: the contexts are on the cork child, the face offset is the board's.
+				vector atBoard = corkAt + offset;
 				vector expected = face.GetFaceOffset() + LF_TownBoardFace.SlotCentreMeters(slot, face.GetFaceScale());
-				float off = vector.Distance(Vector(mat[3][0], mat[3][1], 0), Vector(expected[0], expected[1], 0));
+				float off = vector.Distance(Vector(atBoard[0], atBoard[1], 0), Vector(expected[0], expected[1], 0));
 				ctx.True(off < 0.02, string.Format("card %1's context sits on its card (%2 m off)", slot, off));
-				ctx.True(mat[3][2] < face.GetFaceOffset()[2], "card " + slot.ToString() + "'s context is in front of the cork");
-				if (read.CanBeShownScript(null))
+				ctx.True(atBoard[2] < face.GetFaceOffset()[2], "card " + slot.ToString() + "'s context is in front of the cork");
+				if (LF_TownBoard.CardAt(slot) != null)
 					shown++;
 			}
 
-			ctx.Equal(LF_TownBoard.MAX_CARDS, cards, "a context for every slot");
 			ctx.Equal(3, shown, "three cards offer three reads; the empty slots offer nothing");
 		}
 

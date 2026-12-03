@@ -412,6 +412,16 @@ modded class LF_AgentHarnessVerbs
 				return true;
 			}
 
+			// A part only the client has (the town board's cork child, which hosts its card rows and is not on a dedicated
+			// server, #6227) is listed from this client's own world; anything else is the server's answer.
+			string localError;
+			string localList = LF_ReachHarness.ListContexts(cmd.Arg1, localError);
+			if (!localList.IsEmpty() && !localList.Contains(" c=none") && LF_TownBoardCardAction.HostOf(LF_AgentHarness.ResolveNamed(cmd.Arg1)) != LF_AgentHarness.ResolveNamed(cmd.Arg1))
+			{
+				LF_AgentHarness.Answer(cmd.Id, "ok", localList);
+				return true;
+			}
+
 			character.LF_AskHarnessReach(cmd.Id, "ctxs", cmd.Arg1, vector.Zero, 0);
 			return true;
 		}
