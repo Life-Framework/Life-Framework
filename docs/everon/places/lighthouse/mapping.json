@@ -21,7 +21,7 @@
     },
     "west": {
       "plot": "west-p1",
-      "kit": "lighthouse-drop",
+      "kit": "lighthouse-drop-west",
       "hostless": true,
       "why": [
         "free plot p1 (14 x 20 m, ground 6.2 to 7.6 m) beside the keeper's workshop b01 (15 m) at the foot of the lighthouse on the north-west point; 12 m from the track r01 that a truck follows to the point"
