@@ -159,9 +159,9 @@ class LF_PriceBoard
 	{
 		string good = LF_WantedBoard.ResolveKey(name);
 		if (belowBase != 0)
-			return WidgetManager.Translate("#LF-Market_PriceDown", good, price.ToString(), ARROW_DOWN);
+			return LF_Terms.Text("#LF-Market_PriceDown", good, price.ToString(), ARROW_DOWN);
 
-		return WidgetManager.Translate("#LF-Market_Price", good, price.ToString());
+		return LF_Terms.Text("#LF-Market_Price", good, price.ToString());
 	}
 }
 
