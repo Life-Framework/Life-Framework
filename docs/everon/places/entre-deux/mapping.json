@@ -47,6 +47,7 @@
     },
     "board": {
       "building": "b01",
+      "kit": "entre-deux-board",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (shed), 19.8 m from the centre; the kit sets it against the kerb"

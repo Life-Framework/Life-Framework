@@ -1,0 +1,24 @@
+GenericEntity Fit_entre_deux_board_Place {
+ components {
+  LF_PlaceComponent "{1E1AEAC1BE5D3864}" {
+   m_sKind "TownBoard"
+   m_sId "entre-deux.board"
+  }
+  LF_FittedBuildingComponent "{38B57F5927C25ACF}" {
+  }
+ }
+ coords 5786.2 213.5 7031.7
+}
+GenericEntity Fit_entre_deux_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 5770.502 213.641 7025.999
+ angleY -90
+}
+GenericEntity Fit_entre_deux_board_board_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5770.504 214.07 7028.8
+ angleY -90
+}
