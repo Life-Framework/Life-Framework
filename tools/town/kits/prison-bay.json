@@ -110,6 +110,33 @@
       "wall": "free",
       "floor": "f0",
       "mount": "terrain"
+    },
+    {
+      "id": "prison-bay-sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        9.9,
+        0,
+        3.5
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"prison_bay\"",
+            "m_vRimColor": "0.1 0.1 0.12",
+            "m_vPaintColor": "0.93 0.9 0.78",
+            "m_vTextColor": "0.1 0.1 0.12"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
     }
   ]
 }

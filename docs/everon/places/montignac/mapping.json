@@ -177,6 +177,7 @@
     },
     "board": {
       "building": "b01",
+      "kit": "montignac-board",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (house), 26.7 m from the centre; the kit sets it against the kerb"

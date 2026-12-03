@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kit": "montignac-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity",
+    "also": [
+      "tools/town/kits/sources/meaux-turf-props.txt"
+    ]
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        3.5,
+        -16.6
+      ],
+      "max": [
+        7.8,
+        -15.8
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit for Montignac b01 (#6150). The shared board kit assumes the street is at +z; b01 (yaw -120) faces road r03 on its -z side (the shop fascia is at z -5.5, yaw 180) and +z is the fenced back garden, so the first fit put the board among the pumpkins. Here the board stands on the kerb of r03 (the road axis is 22 m out along local -z, parallel to the facade), facing the street, with a lit street lamp and a green bench east of it so the map is found and read at 22:00 (the first look left the kerb black). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        3.5,
+        0,
+        -16.2
+      ],
+      "yaw": 180,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-lamp",
+      "name": "Lamp_Board",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        5.9,
+        0,
+        -16.2
+      ],
+      "yaw": 180,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-bench",
+      "name": "Bench_Board",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        7.8,
+        0,
+        -16.2
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.06
+    }
+  ]
+}
