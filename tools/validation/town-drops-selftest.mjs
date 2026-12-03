@@ -104,7 +104,7 @@ for (const d of real.slots["parcel-drops"]?.drops ?? []) {
 // A drop with "glow" in its mapping entry gets a warm LF_LanternGlow 0.7 m in front of the prop and 1.9 m over its foot (#6046, #6047).
 const glow = glowLine({ name: "Fit_x_parcel_drops_drop_b9", coords: [100, 10, 200], yaw: 90 });
 check(glow.includes("Fit_x_parcel_drops_glow_b9") && glow.includes(GLOW_PREFAB), "the glow takes the drop's name with _glow_ and the LF_LanternGlow prefab");
-check(glow.includes("coords 100.35 11.9 200"), `the glow stands 0.35 m in front (+x at yaw 90) and 1.9 m up, got: ${glow.replace(/\s+/g, " ")}`);
+check(glow.includes("coords 100.15 11.9 200"), `the glow stands 0.15 m in front (+x at yaw 90) and 1.9 m up, got: ${glow.replace(/\s+/g, " ")}`);
 
 if (fails.length) {
   for (const f of fails) console.log(`FAIL  ${f}`);

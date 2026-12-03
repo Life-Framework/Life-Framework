@@ -238,7 +238,7 @@ ${drop.glow ? glowLine(f.rowEnts[0]) : ""}`;
 // A drop with `"glow": true` in its mapping entry also gets a warm night light (LF_LanternGlow: 18:00 to 06:00, 7 m, no shadow)
 // just in front of the prop and above it, so a mailbox or post stand with no street lamp beside it can be found at 22:00 (#6046).
 export const GLOW_PREFAB = "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et";
-export const GLOW_OUT = 0.35; // metres in front of the prop's face: the island audit wants a light within 0.6 m of a surface
+export const GLOW_OUT = 0.15; // metres in front of the prop's face: the island audit wants a light within 0.6 m of a surface
 export const GLOW_UP = 1.9; // metres over the prop's foot
 export function glowLine(drop) {
   const a = (drop.yaw * Math.PI) / 180;
