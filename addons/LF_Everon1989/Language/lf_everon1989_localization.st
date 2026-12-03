@@ -9024,6 +9024,21 @@ StringTable {
      Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the road."
      Comment "What line of the Montignac pub sign (#6145)."
     }
+    CustomStringTableItem "{A3D6F0B18E5C2947}" {
+     Id "LF-Sign_MontignacShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Montignac general store sign (#6146)."
+    }
+    CustomStringTableItem "{58E1B9C47A02D3F6}" {
+     Id "LF-Sign_MontignacShop_Title"
+     Target_en_us "Montignac General Store"
+     Comment "Title painted on the Montignac general store fascia on the street wall (#6146). Shown in the prompt as Read: Montignac General Store."
+    }
+    CustomStringTableItem "{B07C42E9D1A8F563}" {
+     Id "LF-Sign_MontignacShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Montignac general store sign (#6146)."
+    }
     CustomStringTableItem "{2C369D85CBC200FE}" {
      Id "LF-Sign_Orchard_How"
      Target_en_us "*Gather Apple* or *Gather Plum* from a tree, then *Make 1 apple juice with 3 apples* at the juicer under the lean-to"

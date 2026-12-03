@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "montignac",
+  "slot": "shop",
+  "building": "b01",
+  "kit": "montignac-shop",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_montignac_shop.layer",
+  "kinds": [
+    "StoreCounter"
+  ],
+  "rows": 52,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_montignac_shop_Place"
+  },
+  "date": "2026-12-03"
+}
