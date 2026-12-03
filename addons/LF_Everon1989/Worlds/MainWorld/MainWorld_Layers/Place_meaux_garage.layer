@@ -71,15 +71,15 @@ GenericEntity Fit_meaux_garage_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props
  angleY -92
 }
 GenericEntity Fit_meaux_garage_garage_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4611.701 20.9 9465.53
+ coords 4612.801 20.9 9465.569
  angleY -92
 }
 GenericEntity Fit_meaux_garage_garage_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4614.5 20.9 9465.628
+ coords 4615.099 20.9 9465.649
  angleY -92
 }
 GenericEntity Fit_meaux_garage_garage_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4616.498 20.9 9465.698
+ coords 4616.698 20.9 9465.705
  angleY -92
 }
 GenericEntity Fit_meaux_garage_parts_shelf : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
@@ -94,10 +94,6 @@ GenericEntity Fit_meaux_garage_parts_oil_2 : "{5152F05C17652ADB}Prefabs/Props/Ci
  coords 4617.402 19.08 9467.23
  angleY -67
 }
-GenericEntity Fit_meaux_garage_parts_oil_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
- coords 4617.416 19.08 9466.83
- angleY -92
-}
 GenericEntity Fit_meaux_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
  coords 4617.39 18.6 9467.58
  angleY -2
@@ -105,18 +101,6 @@ GenericEntity Fit_meaux_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/
 GenericEntity Fit_meaux_garage_parts_jerry_2 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
  coords 4617.408 18.6 9467.08
  angleY -2
-}
-GenericEntity Fit_meaux_garage_parts_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
- coords 4617.404 19.57 9467.18
- angleY -92
-}
-GenericEntity Fit_meaux_garage_parts_oil_4 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
- coords 4617.387 19.57 9467.68
- angleY -92
-}
-GenericEntity Fit_meaux_garage_parts_oil_5 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
- coords 4617.42 19.57 9466.73
- angleY -52
 }
 GenericEntity Fit_meaux_garage_tyre_1 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
  coords 4615.632 18.01 9467.569
