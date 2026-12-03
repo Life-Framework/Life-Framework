@@ -64,9 +64,9 @@
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        12.6,
+        11.4,
         0.28,
-        1.4
+        1.2
       ],
       "yaw": 0,
       "wall": "free",

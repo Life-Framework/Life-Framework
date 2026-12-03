@@ -19,7 +19,7 @@ GenericEntity Fit_meaux_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/S
  angleY -1
 }
 GenericEntity Fit_meaux_board_street_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 4525.474 14.38 9469.12
+ coords 4524.277 14.38 9468.899
  angleY -1
 }
 GenericEntity Fit_meaux_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
