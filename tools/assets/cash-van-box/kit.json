@@ -1,0 +1,26 @@
+{
+  "slug": "cash-van-box",
+  "about": "The cash van box (#6273, island polish C12): the locked steel cash-in-transit box the armoured van carries, LF_CashVanBox.et. A gunmetal steel case with vertical stiffening ribs on the sides, a hinged lid with a reinforced hinge strip along the back, a brass key cylinder in a steel lock plate on the front with a red tamper seal, steel corner guards, and one steel carry handle on top. It replaces the Meshy mesh the prefab borrowed (Assets/Props/Roleplay/CashStrongbox) and keeps the same 0.6 x 0.45 x 0.42 m footprint so the van mount does not move. Vanilla has no cash box (checked 2026-12-01, see tools/assets/armored-cash-box), so this is our own Blender build: simple geometry and procedural textures, no outside source. It reads differently from the reserve box (banded blued strongbox, tools/assets/reserve-cash-box): taller, ribbed, one top handle, a red seal. Core asset: no printed text, no place name, no brand. Built by build.py in headless Blender with kitlib.",
+  "asset_dir": "Assets/Props/Money/CashVanBox",
+  "prefab_dir": "Prefabs/Vehicles",
+  "script": "build.py",
+  "layout_m": {
+    "about": "Enfusion metres, x right, y up, z forward. Origin at the middle of the underside; the lock plate and seal on the front (+z), the hinge strip at the back (-z), the carry handle across the top along x.",
+    "half_length": 0.30,
+    "half_depth": 0.225,
+    "foot": 0.03,
+    "body_top": 0.33,
+    "lid_top": 0.40,
+    "rib_x": [-0.21, -0.07, 0.07, 0.21]
+  },
+  "lod_ratios": [0.5, 0.2],
+  "texture_px": {
+    "tile": 512
+  },
+  "colliders": {
+    "CashVanBox": {
+      "layerPreset": "PropFireView",
+      "gamemat": "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+  }
+}
