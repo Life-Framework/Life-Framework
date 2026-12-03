@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "place": "chotain",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "chotain",
+      "building": "b12"
+    },
+    {
+      "place": "chotain",
+      "building": "b06"
+    },
+    {
+      "place": "chotain",
+      "building": "b07"
+    },
+    {
+      "place": "chotain",
+      "building": "b14"
+    },
+    {
+      "place": "chotain",
+      "building": "b19"
+    },
+    {
+      "place": "chotain",
+      "building": "b27"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_chotain_parked-cars.layer",
+  "kinds": [],
+  "rows": 6,
+  "date": "2026-12-03"
+}
