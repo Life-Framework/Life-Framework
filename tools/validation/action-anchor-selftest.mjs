@@ -1,6 +1,6 @@
 // Proves the anchor math and the reach check on fixed bounds (no game files needed).
 // inputs: tools/**, agent-box/**, .githooks/**
-import { customerDistance } from "../actions/counter-npc.mjs";
+import { customerDistance, isCounterName, isBesideNotBehind } from "../actions/counter-npc.mjs";
 import { anchorPoint, suggestRadius, gapToBounds, reachDistance, isCharacterMesh } from "../actions/action-anchor.mjs";
 
 const min = [-1, 0, -0.5];
@@ -24,6 +24,15 @@ eq(Math.round(across.distance * 100), 180, "customer stands 1.8 m from a clerk a
 eq(across.distance > 0.6 && across.distance <= 2.4, true, "0.6 m fails and 2.4 m reaches across the counter");
 eq(customerDistance({ x: 0, z: 0, yaw: 0 }, box(0, -1, 0.6, 0.45), [0, -1]), null, "a counter behind the clerk is not between clerk and customer");
 eq(customerDistance({ x: 0, z: 0, yaw: 90 }, box(1, 0, 0.45, 0.6), [1, 0]) !== null, true, "yaw 90 faces +X");
+// A slot called `desk` must not turn every row of the kit into a counter (#6248: the fill light of `airfield_desk` stood
+// 1.1 m in front of the instructor and the check forced his Talk sphere to 3 m, which then won the aim over the desk).
+eq(isCounterName("Fit_airfield_desk_airfield_school_fill_1", "airfield_desk"), false, "a fill light of the desk slot is not a counter");
+eq(isCounterName("Fit_airfield_desk_airfield_school_flight_desk", "airfield_desk"), true, "the flight desk row is still a counter");
+eq(isCounterName("Fit_saint_philippe_cafe_cafe_counter", "saint-philippe_cafe"), true, "a counter row of a dashed slot is a counter");
+eq(isCounterName("Fit_saint_philippe_cafe_cafe_stool", "saint-philippe_cafe"), false, "a stool is not");
+eq(isCounterName("Roadmap_Bank_Till", ""), true, "a name without a slot is read whole");
+eq(isBesideNotBehind("LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_airfield_desk.layer#Fit_airfield_desk_airfield_school_instructor"), true, "the flight instructor stands beside the desk");
+eq(isBesideNotBehind("x.layer#Fit_saint_philippe_cafe_cafe_clerk"), false, "a clerk is still held to the counter reach");
 eq(isCharacterMesh("Assets/Characters/Basebody/Basebody_Male_01.xob"), true, "a character body is skipped by the radius check");
 eq(isCharacterMesh("Basebody_Male_01.xob"), true, "a bare body name too");
 eq(isCharacterMesh("Assets/Props/Furniture/Chair_02.xob"), false, "a chair keeps the radius check");
