@@ -8,11 +8,11 @@
   "kinds": [
     "TruckLot"
   ],
-  "rows": 13,
+  "rows": 15,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_ne_compound_truckyard_Place"
   },
-  "date": "2026-11-25"
+  "date": "2026-12-03"
 }
