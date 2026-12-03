@@ -591,6 +591,67 @@
       "floor": "f0"
     },
     {
+      "id": "lamp-barrel-garage",
+      "name": "Farm_Lamp_Barrel_Garage",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [7.6, 0, 33.6],
+      "yaw": 30,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.02
+    },
+    {
+      "id": "farm-lamp-garage",
+      "name": "Farm_Lamp_Garage",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on lamp-barrel-garage",
+      "offset": [7.6, 1.09, 33.6],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "farm-glow-garage",
+      "name": "Farm_Glow_Garage",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on farm-lamp-garage",
+      "offset": [7.6, 1.37, 33.6],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-crate-a",
+      "name": "Farm_Garage_Crate_A",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [4.6, 0, 35.2],
+      "yaw": 8,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-pallet",
+      "name": "Farm_Garage_Pallet",
+      "prefab": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [14.8, 0, 32.2],
+      "yaw": 92,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
       "id": "farm-bed-dog",
       "name": "Hideout_Bed_dog",
       "prefab": "{A8568D2A6C46B864}Prefabs/Atmosphere/LF_AmbientEmitter.et",
