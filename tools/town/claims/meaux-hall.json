@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "meaux",
+  "slot": "hall",
+  "building": "b03",
+  "kit": "meaux-hall",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_meaux_hall.layer",
+  "kinds": [
+    "Hall",
+    "Clerk"
+  ],
+  "rows": 10,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_meaux_hall_Place"
+  },
+  "date": "2026-12-03"
+}

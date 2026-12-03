@@ -1,0 +1,78 @@
+GenericEntity Fit_meaux_hall_Place {
+ components {
+  LF_PlaceComponent "{01D01ECED31692EB}" {
+   m_sKind "Hall"
+   m_sId "meaux.hall"
+  }
+  LF_FittedBuildingComponent "{78A5E00EFD36020A}" {
+  }
+ }
+ coords 4509.8 14.5 9492.4
+}
+GenericEntity Fit_meaux_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{0C242FF0B84BDE5C}" {
+   m_sKind "Clerk"
+   m_sId "meaux.hall"
+  }
+ }
+ coords 4509.8 14.5 9492.4
+}
+GenericEntity Fit_meaux_hall_town_hall_furniture_01 : "{73F7E5F730727D8C}Prefabs/Buildings/TownHall/Furniture/TownHall_furniture_01.et" {
+ coords 4509.8 14.3 9492.4
+ angleY 180
+}
+LF_NpcBaseEntity Fit_meaux_hall_town_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 4501.7 14.5 9490.2
+ angleY 180
+}
+GenericEntity Fit_meaux_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4509.3 17.25 9493.1
+ angleY 180
+}
+GenericEntity Fit_meaux_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4512.6 17.25 9493.1
+ angleY 180
+}
+GenericEntity Fit_meaux_hall_hall_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4506.2 17.25 9493.1
+ angleY 180
+}
+GenericEntity Fit_meaux_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_meaux"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4509.8 17.7 9484.667
+ angleY 180
+}
+GenericEntity Fit_meaux_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4515.8 16.4 9485.2
+ angleY 180
+}
+GenericEntity Fit_meaux_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4503.3 16.4 9485.2
+ angleY 180
+}
+GenericEntity Fit_meaux_hall_hall_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4502.3 17.25 9489.9
+ angleY 180
+}
+GenericEntity Fit_meaux_hall_hall_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4504.3 17.25 9486.5
+ angleY 180
+}

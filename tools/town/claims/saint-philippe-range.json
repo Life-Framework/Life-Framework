@@ -3,16 +3,16 @@
   "place": "saint-philippe",
   "slot": "range",
   "building": "b95",
-  "kit": "range",
+  "kit": "saint-philippe-range",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe_range.layer",
   "kinds": [
     "RangeLane"
   ],
-  "rows": 11,
+  "rows": 17,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_saint_philippe_range_Place"
   },
-  "date": "2026-11-19"
+  "date": "2026-12-03"
 }
