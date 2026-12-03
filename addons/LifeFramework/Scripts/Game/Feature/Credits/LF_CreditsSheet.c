@@ -1,6 +1,18 @@
 //------------------------------------------------------------------------------------------------
-//! The in-game credits screen (#481). One kit sheet per credits section: a title, the section
-//! heading, the section's entries in a wrapping RICH part, Previous, Next and Close.
+//! One heading of docs/credits.md with its entries, read from the rows before they are paged.
+class LF_CreditsSection
+{
+	string m_sHead;
+	ref array<string> m_aLines = {};
+	ref array<int> m_aNeed = {};
+	//! Body lines the entries take together.
+	int m_iNeed;
+}
+
+//------------------------------------------------------------------------------------------------
+//! The in-game credits screen (#481). One kit sheet per page of credits: a title, the page's first
+//! section heading, its entries in a wrapping RICH part (short sections share a page, #6306),
+//! Previous, Next and Close.
 //! Every row is a string key from LF_CreditsData, generated from docs/credits.md by
 //! tools\cli credits, so the screen, the website and the README read one source.
 //! Opened by the /credits chat command (LF_CreditsCommand.c). Local to the player; nothing is sent.
@@ -34,8 +46,7 @@ class LF_CreditsSheet
 		m_aHeads.Clear();
 		m_aBodies.Clear();
 		int read = 0;
-		int used = 0;
-		string heading = string.Empty;
+		ref array<ref LF_CreditsSection> sections = {};
 		foreach (string row : rows)
 		{
 			array<string> cells = {};
@@ -51,18 +62,14 @@ class LF_CreditsSheet
 			string label = WidgetManager.Translate(cells[1]);
 			if (cells[0] == "H")
 			{
-				heading = label;
-				used = 0;
-				m_aHeads.Insert(label);
-				m_aBodies.Insert(string.Empty);
+				LF_CreditsSection opened = new LF_CreditsSection();
+				opened.m_sHead = label;
+				sections.Insert(opened);
 				continue;
 			}
 
-			if (m_aHeads.Count() == 0)
-			{
-				m_aHeads.Insert(string.Empty);
-				m_aBodies.Insert(string.Empty);
-			}
+			if (sections.Count() == 0)
+				sections.Insert(new LF_CreditsSection());
 
 			string line = label;
 			if (cells.Count() > 2 && !cells[2].IsEmpty())
@@ -75,20 +82,57 @@ class LF_CreditsSheet
 			if (need < 1)
 				need = 1;
 
+			LF_CreditsSection current = sections[sections.Count() - 1];
+			current.m_aLines.Insert(line);
+			current.m_aNeed.Insert(need);
+			current.m_iNeed += need;
+		}
+
+		Pack(sections);
+		return read;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Lays the sections out on pages (#6306). A short section shares a page with the one before it
+	//! when it fits whole (its heading goes into the body, bold, after a blank line), so 26 sections
+	//! no longer mean 26 pages of two lines; a section too long for one page continues on the next
+	//! page under the same heading.
+	protected void Pack(array<ref LF_CreditsSection> sections)
+	{
+		int used = 0;
+		foreach (LF_CreditsSection section : sections)
+		{
 			int last = m_aBodies.Count() - 1;
-			if (used > 0 && used + need > MAX_BODY_LINES)
+			// The blank line and the heading line a section costs when it joins a page.
+			int joinCost = section.m_iNeed + 2;
+			if (last >= 0 && used > 0 && !section.m_sHead.IsEmpty() && used + joinCost <= MAX_BODY_LINES)
 			{
-				m_aHeads.Insert(heading);
+				m_aBodies.Set(last, m_aBodies[last] + "<br/><b>" + section.m_sHead + "</b><br/>");
+				used += 2;
+			}
+			else
+			{
+				m_aHeads.Insert(section.m_sHead);
 				m_aBodies.Insert(string.Empty);
 				last++;
 				used = 0;
 			}
 
-			used += need;
-			m_aBodies.Set(last, m_aBodies[last] + line + "<br/>");
-		}
+			foreach (int i, string line : section.m_aLines)
+			{
+				int need = section.m_aNeed[i];
+				if (used > 0 && used + need > MAX_BODY_LINES)
+				{
+					m_aHeads.Insert(section.m_sHead);
+					m_aBodies.Insert(string.Empty);
+					last++;
+					used = 0;
+				}
 
-		return read;
+				used += need;
+				m_aBodies.Set(last, m_aBodies[last] + line + "<br/>");
+			}
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
