@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{39F0F3E91DDA3098}Assets/Props/Money/CashVanBox/Data/CVB_Seal_BCR.edds"
+ NMOMap "{DF10190F345C5E25}Assets/Props/Money/CashVanBox/Data/CVB_Seal_NMO.edds"
+}
