@@ -54,7 +54,7 @@ GenericEntity Fit_chotain_shop_chotain_shop_till : "{4E4E1620C6B02E1F}Prefabs/Pr
    }
   }
  }
- coords 7022.578 119.49 6012.507
+ coords 7022.578 119.612 6012.507
  angleY 139
 }
 GenericEntity Fit_chotain_shop_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {

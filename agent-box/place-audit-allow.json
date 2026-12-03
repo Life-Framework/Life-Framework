@@ -522,6 +522,11 @@
       "why": "The chop yard (#6231) stands on open grass; the ground under the 2.6 m workbench and the 4 m wreck varies 4 to 6 cm, the fit seats them on the probed terrain mean, so one edge reads 1.3 to 1.8 cm clear of the grass. The oblique and the wreck close-up in the PR show both resting on the ground."
     },
     {
+      "match": "^Fit_chotain_shop_supermarket_lamp_",
+      "kind": "floating",
+      "why": "The Chotain shop lamps are ceiling chandeliers hung 2.4 to 2.55 m up inside the hall; the audit reads the vanilla shelf tops (1.76 m) under them as their support and calls the 0.6 to 0.8 m gap floating. The night interior look in the PR shows each one hanging from the ceiling and lighting the room (#6200)."
+    },
+    {
       "match": "^Fit_chopyard_yard_chop_shop_(scrap|door_2) ",
       "kind": "contact",
       "why": "A scrap pile and a car door laid in the grass of the chop yard (#6231): the pile mesh and the door settle 5 to 8 cm into the turf and the vanilla cultivator wreck under the door, as scrap does. Both are unmeasured mesh rows; the oblique and top shots in the PR show them lying on the ground, not sunk through it."
