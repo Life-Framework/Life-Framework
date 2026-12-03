@@ -9604,6 +9604,16 @@ StringTable {
      Target_en_us "The power plant buys coal by the lump: 8 dollars each, up to a truck load, and it takes more as the day goes on. Bring coal from the East Rise seam."
      Comment "Sign card for the power plant coal yard plate, What section (#4491)."
     }
+    CustomStringTableItem "{49E97E7E78C896E2}" {
+     Id "LF-Sign_PrisonBay_Title"
+     Target_en_us "TRANSFER BAY"
+     Comment "Pole plate at the prison transfer van bay (#6239). Printed on the sign and shown in the prompt as Read: TRANSFER BAY."
+    }
+    CustomStringTableItem "{8933EED403FB7C16}" {
+     Id "LF-Sign_PrisonBay_What"
+     Target_en_us "Correctional Center van bay. Prisoner transfers stop between the cones. Keep the lane clear."
+     Comment "Sign card for the prison transfer bay plate, What section (#6239)."
+    }
     CustomStringTableItem "{A08C0371D174E097}" {
      Id "LF-Sign_PrisonVisit_Title"
      Target_en_us "VISITORS"

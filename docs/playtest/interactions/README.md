@@ -53,6 +53,7 @@ The table is `AREAS` in the proof.
 | `vehicles` | not an area: a place filter (`VEHICLE_PLACES`) for every place that sells, stores, locks or impounds a vehicle; results in `vehicles.md` |
 | `gathering` | not an area: a place filter (`GATHERING_PLACES`, minus lamps, floods, benches) for the farm, orchard, wheatfield, woodlot, timber yard, sawmill, the three mines and the fishing quays; results in `gathering.md` |
 | `processing` | not an area: a selection (`PROCESSING_PLACES`, `PROCESSING_ENTITY`) of every processor and chain station (juicer, smelter, still barn, smokehouse, saws, racks, recycler); results in `processing.md` |
+| `civic` | not an area: a place filter (`CIVIC_PLACES`, minus lamps, glows, fills, benches, chairs) for the Saint-Philippe town hall, the five village halls, the bank and its ATMs and the airfield flight desk; results in `civic.md` |
 | `police` | not an area: a place filter (`POLICE_PLACES`) for the station, motor pool, town jail and the Correctional Center gate, cells, visit, work and bay; results in `police.md` |
 | `outlying` | everything else (mines, outposts, supply drops, turf, depots, lighthouse, ...) |
 
