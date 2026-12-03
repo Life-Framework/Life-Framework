@@ -555,6 +555,26 @@
       "match": "^Fit_montignac_factory_factory_fascia ",
       "kind": "unreachable",
       "why": "The Montignac Works fascia hangs on the facade of the two-storey Office_E_01 over the front door, about 3 m up; a fascia is read from the pavement, not reached, and the audit counts the walk from its edge. The day and 22:00 exterior shots in the PR show it lit and readable from the yard (#6149)."
+    },
+    {
+      "match": "^Fit_laruns_hall_hall_fascia ",
+      "kind": "unreachable",
+      "why": "The Laruns hall fascia hangs on the street facade of the House_Village_E_1L02t over the front door, about 3 m up; a fascia is read from the lawn path, not reached, and the audit counts the walk from its edge. The 22:00 exterior shot in the PR shows it lit under the window glow (#6221)."
+    },
+    {
+      "match": "^Fit_laruns_hall_hall_lamp_\\d",
+      "kind": "floating",
+      "why": "The Laruns hall lamps are ceiling chandeliers (LF_LightCeiling_Interior) hung from the slab of the village hall; the audit reads the floor, or the waiting chair under one, 0.7 to 1.7 m below its hanging bottom. The 22:00 interior shot in the PR shows each one hanging from the ceiling and lighting the room (#6221)."
+    },
+    {
+      "match": "^Fit_laruns_hall_hall_lamp_\\d",
+      "kind": "contact",
+      "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a bare floor with nothing under its bounds: the audit reads the gap as hovering. It is hung from the slab by its rod, as the Levie and Chotain hall lamps (#6221)."
+    },
+    {
+      "match": "^Fit_laruns_hall_hall_lamp_\\d",
+      "kind": "overhang",
+      "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a bare floor or a chair with nothing under its bounds: the audit reads the gap as hanging off its support. It is hung from the slab by its rod, as the Levie and Chotain hall lamps (#6221)."
     }
   ]
 }
