@@ -743,6 +743,330 @@
       "floor": "f0",
       "mount": "terrain",
       "lift": 0.75
+    },
+    {
+      "id": "mine-barrow",
+      "name": "Mine_Barrow",
+      "prefab": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        10.6,
+        0,
+        1.4
+      ],
+      "yaw": 70
+    },
+    {
+      "id": "mine-bucket",
+      "name": "Mine_Bucket",
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        6.6,
+        0,
+        6.2
+      ],
+      "yaw": 0,
+      "lift": 0.021
+    },
+    {
+      "id": "mine-cart-2",
+      "name": "Mine_Cart2",
+      "prefab": "{852265665B92CD53}Prefabs/Props/Industrial/Mine/Mine_01_cart/Mine_01_cart_wheelbase_cargo_rusty.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -3.5,
+        0,
+        7
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "mine-logs",
+      "name": "Mine_Logs",
+      "prefab": "{4D1517866E9C2362}Prefabs/Props/Forest/WoodPile/WoodPile_02_A.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -5.2,
+        0,
+        -2.2
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "mine-barrel-1",
+      "name": "Mine_Barrel1",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -5.4,
+        0,
+        -5.4
+      ],
+      "yaw": 0,
+      "lift": 0.042
+    },
+    {
+      "id": "mine-barrel-2",
+      "name": "Mine_Barrel2",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -5.4,
+        0,
+        -6.4
+      ],
+      "yaw": 0,
+      "lift": 0.045
+    },
+    {
+      "id": "mine-barrel-lamp",
+      "name": "Mine_BarrelLamp",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -5.4,
+        0,
+        -5.4
+      ],
+      "yaw": 0,
+      "lift": 1.15,
+      "class": "GameEntity"
+    },
+    {
+      "id": "mine-glow-barrel",
+      "name": "Mine_Glow_Barrel",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -5.4,
+        0,
+        -5.4
+      ],
+      "yaw": 0,
+      "lift": 1.4,
+      "class": "GenericEntity"
+    },
+    {
+      "id": "mine-bench",
+      "name": "Mine_Bench",
+      "prefab": "{090B9013CF776866}Prefabs/Props/Furniture/TableLong_01/TableLong_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        9.8,
+        0,
+        -4.4
+      ],
+      "yaw": 90,
+      "lift": 0.06
+    },
+    {
+      "id": "mine-bench-toolbox",
+      "name": "Mine_BenchToolbox",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        9.8,
+        0,
+        -4.8
+      ],
+      "yaw": 90,
+      "lift": 0.941
+    },
+    {
+      "id": "mine-bench-lamp",
+      "name": "Mine_BenchLamp",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        9.83,
+        0,
+        -4.1
+      ],
+      "yaw": 0,
+      "lift": 0.98,
+      "class": "GameEntity"
+    },
+    {
+      "id": "mine-glow-bench",
+      "name": "Mine_Glow_Bench",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        9.83,
+        0,
+        -4.1
+      ],
+      "yaw": 0,
+      "lift": 1.23,
+      "class": "GenericEntity"
+    },
+    {
+      "id": "mine-pad-a",
+      "name": "Mine_PadA",
+      "prefab": "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        4,
+        0,
+        3.2
+      ],
+      "yaw": 0,
+      "class": "DecalEntity"
+    },
+    {
+      "id": "mine-pad-b",
+      "name": "Mine_PadB",
+      "prefab": "{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        4.2,
+        0,
+        -1.8
+      ],
+      "yaw": 90,
+      "class": "DecalEntity"
+    },
+    {
+      "id": "mine-pad-c",
+      "name": "Mine_PadC",
+      "prefab": "{4932978A48FA10B0}Prefabs/Decals/Dirt/Decal_Dirt_Patch_05.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        4.5,
+        0,
+        6.6
+      ],
+      "yaw": 90,
+      "class": "DecalEntity"
+    },
+    {
+      "id": "mine-pad-d",
+      "name": "Mine_PadD",
+      "prefab": "{C0FAEF93F8DB08F5}Prefabs/Decals/Dirt/Decal_Dirt_Patch_07.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        -3.5,
+        0,
+        5.6
+      ],
+      "yaw": 160,
+      "class": "DecalEntity"
+    },
+    {
+      "id": "mine-pad-e",
+      "name": "Mine_PadE",
+      "prefab": "{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        3.2,
+        0,
+        -5.6
+      ],
+      "yaw": 30,
+      "class": "DecalEntity"
+    },
+    {
+      "id": "mine-steps-a",
+      "name": "Mine_StepsA",
+      "prefab": "{FC56FA6166DEE7B7}Prefabs/Decals/Dirt/Decal_Dirt_Footprints_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        4.2,
+        0,
+        -4
+      ],
+      "yaw": 0,
+      "class": "DecalEntity"
+    },
+    {
+      "id": "mine-steps-b",
+      "name": "Mine_StepsB",
+      "prefab": "{FC56FA6166DEE7B7}Prefabs/Decals/Dirt/Decal_Dirt_Footprints_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "offset": [
+        4.4,
+        0,
+        2
+      ],
+      "yaw": 5,
+      "class": "DecalEntity"
     }
   ]
 }
