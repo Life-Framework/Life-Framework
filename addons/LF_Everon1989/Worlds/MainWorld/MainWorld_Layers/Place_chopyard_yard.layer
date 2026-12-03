@@ -20,7 +20,7 @@ GenericEntity Fit_chopyard_yard_chop_shop_welder {
    Static 1
   }
  }
- coords 5371.091 20.633 9893.033
+ coords 5371.091 20.626 9893.033
  angleY -53
 }
 GenericEntity Fit_chopyard_yard_chop_shop_door_1 {
@@ -34,7 +34,7 @@ GenericEntity Fit_chopyard_yard_chop_shop_door_1 {
    Static 1
   }
  }
- coords 5377.574 20.569 9901.926
+ coords 5377.574 20.565 9901.926
  angleY 7
 }
 GenericEntity Fit_chopyard_yard_chop_shop_door_2 {
@@ -48,7 +48,7 @@ GenericEntity Fit_chopyard_yard_chop_shop_door_2 {
    Static 1
   }
  }
- coords 5375.242 20.592 9902.848
+ coords 5375.242 20.537 9902.848
  angleY 27
 }
 GenericEntity Fit_chopyard_yard_chop_shop_jack {
@@ -62,7 +62,7 @@ GenericEntity Fit_chopyard_yard_chop_shop_jack {
    Static 1
   }
  }
- coords 5376.405 20.633 9898.101
+ coords 5376.405 20.63 9898.101
  angleY -43
 }
 GenericEntity Fit_chopyard_yard_chop_shop_scrap {
@@ -76,31 +76,31 @@ GenericEntity Fit_chopyard_yard_chop_shop_scrap {
    Static 1
   }
  }
- coords 5372.017 20.593 9901.534
+ coords 5372.017 20.508 9901.534
  angleY -73
 }
 GenericEntity Fit_chopyard_yard_tool_box_01_base : "{174E332EF84362B2}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_base.et" {
- coords 5372.844 21.698 9891.242
+ coords 5372.844 21.717 9891.242
  angleY 17
 }
 GenericEntity Fit_chopyard_yard_workbench_vice_01 : "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et" {
- coords 5371.299 21.804 9891.662
+ coords 5371.299 21.817 9891.662
  angleY 17
 }
 GenericEntity Fit_chopyard_yard_tire_m151_a2_pile : "{5CA44F8D9F7491ED}Prefabs/Props/VehicleParts/Tires/Tire_M151A2_pile.et" {
- coords 5375.992 20.7 9890.594
+ coords 5375.992 20.752 9890.594
  angleY -53
 }
 GenericEntity Fit_chopyard_yard_barrel_metal_01_blue : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 5368.025 20.632 9892.925
+ coords 5368.025 20.635 9892.925
  angleY -73
 }
 GenericEntity Fit_chopyard_yard_barrel_metal_01_blue_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 5368.766 20.621 9893.639
+ coords 5368.766 20.624 9893.639
  angleY -73
 }
 GenericEntity Fit_chopyard_yard_workbench_01 : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
- coords 5372.064 20.684 9891.428
+ coords 5372.064 20.697 9891.428
  angleY 17
 }
 GenericEntity Fit_chopyard_yard_chop_shop : "{9C2E4A7B1D5F8036}Prefabs/Crime/LF_ChopBench.et" {
@@ -109,42 +109,78 @@ GenericEntity Fit_chopyard_yard_chop_shop : "{9C2E4A7B1D5F8036}Prefabs/Crime/LF_
    m_sShopId "chopyard-yard"
   }
  }
- coords 5374.688 20.655 9895.907
+ coords 5374.688 20.663 9895.907
  angleY 107
 }
 GenericEntity Fit_chopyard_yard_tire_m151_a2 : "{A81F99C793D11875}Prefabs/Props/VehicleParts/Tires/Tire_M151A2.et" {
- coords 5375.96 20.7 9891.858
+ coords 5375.96 20.734 9891.858
  angleY -73
 }
 GenericEntity Fit_chopyard_yard_tire_m151_a2_2 : "{A81F99C793D11875}Prefabs/Props/VehicleParts/Tires/Tire_M151A2.et" {
- coords 5374.783 20.7 9892.113
+ coords 5374.783 20.71 9892.113
  angleY -33
 }
 GenericEntity Fit_chopyard_yard_crate_01_brown : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
- coords 5370.794 20.601 9894.797
+ coords 5370.794 20.603 9894.797
  angleY -63
 }
 GenericEntity Fit_chopyard_yard_barrel_metal_01_base : "{B6B2AD00E71AD0B5}Prefabs/Props/Industrial/BarrelMetal_01_Base.et" {
- coords 5368.886 20.636 9892.661
+ coords 5368.886 20.639 9892.661
  angleY -73
 }
 GenericEntity Fit_chopyard_yard_m151_a2_wreck : "{EB084C400AABD1D3}Prefabs/Props/Wrecks/M151A2_wreck/M151A2_wreck.et" {
- coords 5375.842 20.339 9900.364
+ coords 5375.842 20.357 9900.364
  angleY -73
 }
 GameEntity Fit_chopyard_yard_chop_lamp_bench : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 5372.07 21.698 9891.45
- angleY -3
+ coords 5372.112 21.717 9891.414
+ angleY 107
 }
 GenericEntity Fit_chopyard_yard_chop_glow_bench : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 5372.07 21.978 9891.45
- angleY -3
+ coords 5372.112 21.997 9891.414
+ angleY 107
 }
 GameEntity Fit_chopyard_yard_chop_lamp_barrel : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 5368.025 21.717 9892.925
- angleY -3
+ coords 5368.025 21.72 9892.925
+ angleY 107
 }
 GenericEntity Fit_chopyard_yard_chop_glow_barrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 5368.025 21.997 9892.925
- angleY -3
+ coords 5368.025 22 9892.925
+ angleY 107
+}
+GenericEntity Fit_chopyard_yard_engine_crane_01 : "{90A74133C1DC6226}Prefabs/Props/Industrial/Repair/EngineCrane_01.et" {
+ coords 5378.099 20.7 9896.119
+ angleY -93
+}
+GenericEntity Fit_chopyard_yard_air_compressor_01 : "{5D31850B326BA246}Prefabs/Props/Industrial/AirCompressor_01/AirCompressor_01.et" {
+ coords 5369.571 20.64 9891.825
+ angleY 17
+}
+GenericEntity Fit_chopyard_yard_gas_tank_01_blue : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 5373.882 20.718 9890.193
+ angleY 137
+}
+GenericEntity Fit_chopyard_yard_jerrycan_01_a : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 5369.051 20.582 9894.911
+ angleY 127
+}
+GenericEntity Fit_chopyard_yard_jerrycan_01_b : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 5369.58 20.577 9895.273
+ angleY 57
+}
+GenericEntity Fit_chopyard_yard_tool_box_01_red : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 5377.404 20.643 9898.632
+ angleY 177
+}
+GenericEntity Fit_chopyard_yard_barrel_metal_01_rust : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 5371.581 20.576 9898.739
+ angleY 127
+}
+GameEntity Fit_chopyard_yard_chop_lamp_wreck : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 5371.581 21.661 9898.739
+ angleY 107
+}
+GenericEntity Fit_chopyard_yard_chop_glow_wreck : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5371.581 21.941 9898.739
+ angleY 107
 }
