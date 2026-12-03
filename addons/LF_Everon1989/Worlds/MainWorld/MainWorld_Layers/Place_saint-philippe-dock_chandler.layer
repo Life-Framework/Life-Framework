@@ -40,7 +40,7 @@ GenericEntity Fit_saint_philippe_dock_chandler_chandler_counter : "{B4D3E8205A91
  angleY -150
 }
 LF_NpcBaseEntity Fit_saint_philippe_dock_chandler_chandler_clerk : "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et" {
- coords 4418.85 2.152 11051.801
+ coords 4418.85 2.234 11051.801
  angleY -150
 }
 GenericEntity Fit_saint_philippe_dock_chandler_chandler_shelf_w1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
@@ -60,19 +60,19 @@ GenericEntity Fit_saint_philippe_dock_chandler_chandler_shelf_e2 : "{B7669B7F8B7
  angleY 120
 }
 GenericEntity Fit_saint_philippe_dock_chandler_chandler_net_a : "{996DC070C5A96B7B}Prefabs/Props/Naval/NetHanger_01_short.et" {
- coords 4423.089 2.199 11056.744
+ coords 4423.089 2.28 11056.744
  angleY -150
 }
 GenericEntity Fit_saint_philippe_dock_chandler_chandler_net_b : "{996DC070C5A96B7B}Prefabs/Props/Naval/NetHanger_01_short.et" {
- coords 4421.011 2.199 11057.944
+ coords 4421.011 2.28 11057.944
  angleY -150
 }
 GenericEntity Fit_saint_philippe_dock_chandler_chandler_trap_a : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
- coords 4423.815 2.2 11055.401
+ coords 4423.815 2.239 11055.401
  angleY -135
 }
 GenericEntity Fit_saint_philippe_dock_chandler_chandler_trap_b : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
- coords 4423.365 2.2 11054.621
+ coords 4423.365 2.239 11054.621
  angleY -160
 }
 GenericEntity Fit_saint_philippe_dock_chandler_chandler_gear : "{19968B13AD8B3115}Prefabs/Props/Naval/FishingGear_01.et" {
