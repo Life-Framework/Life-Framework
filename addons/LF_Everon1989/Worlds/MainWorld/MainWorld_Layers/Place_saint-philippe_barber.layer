@@ -29,6 +29,18 @@ GenericEntity Fit_saint_philippe_barber_barber_basin : "{49012FE1DEF653EE}Prefab
  coords 4411.326 9.806 10775.463
  angleY 62
 }
+GenericEntity Fit_saint_philippe_barber_barber_plant : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+ coords 4411.462 10.215 10776.215
+ angleY 152
+}
+GenericEntity Fit_saint_philippe_barber_barber_waiting_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4411.292 10.215 10776.747
+ angleY 152
+}
+GenericEntity Fit_saint_philippe_barber_barber_coat_rack : "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et" {
+ coords 4410.597 10.215 10777.737
+ angleY 152
+}
 GenericEntity Fit_saint_philippe_barber_barber_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
  components {
   LF_SignComponent "{6E3FF3980D87CACE}" {
