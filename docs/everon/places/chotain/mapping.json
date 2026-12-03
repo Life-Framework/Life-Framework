@@ -145,7 +145,7 @@
     "turf": {
       "plot": "p1",
       "hostless": true,
-      "kit": "turf-pole",
+      "kit": "chotain-turf",
       "why": [
         "free plot p1 (48 x 38 m, ground 116.8 to 119.1 m) is the plot nearest the survey centre (62 m) and 31 m off the NW-SE road r06; the tool proposed p4 (68 m out, 48 x 16 m), p1 is closer and wider",
         "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"

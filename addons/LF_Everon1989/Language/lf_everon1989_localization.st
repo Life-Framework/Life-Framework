@@ -8104,6 +8104,21 @@ StringTable {
      Target_en_us "The north-east truck yard: civilian Ural trucks for sale at the hut counter."
      Comment "Sign card for the truck yard, What section."
     }
+    CustomStringTableItem "{DBAC032EE591B4C9}" {
+     Id "LF-Sign_ExportCrane_How"
+     Target_en_us "Take an export order, load the goods onto a van and back it up to the crane spot, then hand in the order"
+     Comment "Sign card for the Export Crane plate, How section."
+    }
+    CustomStringTableItem "{3A1842F18FF485EB}" {
+     Id "LF-Sign_ExportCrane_Title"
+     Target_en_us "Export Crane"
+     Comment "Title of the pole plate at the export crane hand-in spot on the Saint-Philippe quay (Everon 1989 pack, #6105). Printed on the sign and shown in the prompt as Read: Export Crane."
+    }
+    CustomStringTableItem "{4614A240D9B8DC50}" {
+     Id "LF-Sign_ExportCrane_What"
+     Target_en_us "Export orders leave the island from the harbor crane. Park a loaded van beside the crate cage and hand the order in for your pay."
+     Comment "Sign card for the Export Crane plate, What section."
+    }
     CustomStringTableItem "{4E7B1C9A2D8F5036}" {
      Id "LF-Sign_FarmCompound_What"
      Target_en_us "Abandoned farm. Whoever holds the yard longest holds the barn."

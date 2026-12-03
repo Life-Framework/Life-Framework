@@ -40,6 +40,7 @@ The table is `AREAS` in the proof.
 
 | Area | Places |
 |---|---|
+| `houses` | every `Homes_<town>.layer` (place name `homes-<town>`): house sale signs and resident plates (#6282, `houses.md`) |
 | `hostel` | `saint-philippe_hostel`, `saint-philippe_residents` |
 | `square` | `saint-philippe_` arrival, board, anniversary, square-*, street-life, safe-zone, church, chapel*, chess, pond, czech-signs, road-signs, hours-plates, fence |
 | `shops` | `saint-philippe_` bakery, butcher, cafe, clothing, furniture, general-store, hardware, market, newsagent, pharmacy, supermarket, seed-feed, farm-supply, merchant-timber, gun-counter, fuel, bar, barber |
@@ -50,6 +51,7 @@ The table is `AREAS` in the proof.
 | `dock` | every `saint-philippe-dock_*` place, `saint-philippe_harbour` |
 | `transport` | `saint-philippe-districts_garage`, `saint-philippe_` carlot, bus-stops, helipads, parked-cars, payphones; `airfield_*` |
 | `vehicles` | not an area: a place filter (`VEHICLE_PLACES`) for every place that sells, stores, locks or impounds a vehicle; results in `vehicles.md` |
+| `gathering` | not an area: a place filter (`GATHERING_PLACES`, minus lamps, floods, benches) for the farm, orchard, wheatfield, woodlot, timber yard, sawmill, the three mines and the fishing quays; results in `gathering.md` |
 | `outlying` | everything else (mines, outposts, supply drops, turf, depots, lighthouse, ...) |
 
 ## Proof of the proof (2026-12-02, island session, lowspec)

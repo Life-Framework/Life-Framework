@@ -21,6 +21,7 @@ import { ROOT, entitySpans, isHandheld, resolveChain } from "../../tools/actions
 // Area name -> a test on the layer's place name (`Place_<place>.layer`). The first area that matches wins; the rest is `outlying`.
 // Keep docs/playtest/interactions/README.md "Areas" in step.
 export const AREAS = [
+  ["houses", /^homes-/],
   ["hostel", /^saint-philippe_(hostel|residents)$/],
   ["square", /^saint-philippe_(arrival|board|anniversary|square-.*|street-life|safe-zone|church|chapel.*|chess|pond|czech-signs|road-signs|hours-plates|fence)$/],
   ["shops", /^saint-philippe_(bakery|butcher|cafe|clothing|furniture|general-store|hardware|market|newsagent|pharmacy|supermarket|seed-feed|farm-supply|merchant-timber|gun-counter|fuel|bar|barber)$/],
@@ -34,6 +35,12 @@ export const AREAS = [
 
 // A cross-cutting selection, not an area: every place that sells, stores, locks or impounds a vehicle (#6281). `--area vehicles`.
 export const VEHICLE_PLACES = /^(saint-philippe_carlot|saint-philippe-districts_garage|ne-compound_truckyard|airfield_(apron|hangar)|chopyard_yard)$/;
+
+// A cross-cutting selection (#6283): the places where a player gathers (orchard, farm plots, wheat, woodlot, sawmill, the three
+// mines, the fishing quays and cove) and the rows that sell the haul at them. `--area gathering`; lamps, benches and floodlights
+// are left to their own area sweep (GATHERING_NOT).
+export const GATHERING_PLACES = /^(saint-philippe_(farm|orchard|wheatfield|woodlot|merchant-timber)|coalmans-brow_mine|eastrise_mine|highstone_mine|everon-sawmill_yard|saint-philippe-dock_(fishing-quay|quay-fishing)|fishermansbay_cove)$/;
+export const GATHERING_NOT = /(_lamp|_flood|_lantern|_bench|_bus_stop)/;
 
 export function areaOf(place) {
   for (const [name, re] of AREAS) if (re.test(place)) return name;
@@ -108,8 +115,9 @@ export function discover(root = ROOT) {
   const dir = join(root, "addons", "LF_Everon1989", "Worlds", "MainWorld", "MainWorld_Layers");
   if (!existsSync(dir)) return [];
   const rows = [];
-  for (const file of readdirSync(dir).filter((n) => /^Place_.*\.layer$/.test(n)).sort()) {
-    const place = file.replace(/^Place_/, "").replace(/\.layer$/, "");
+  for (const file of readdirSync(dir).filter((n) => /^(Place|Homes)_.*\.layer$/.test(n)).sort()) {
+    // A Homes_<town>.layer (house sale signs, lock markers) is the `houses` area; its place name is `homes-<town>` (#6282).
+    const place = file.replace(/^Place_/, "").replace(/^Homes_/, "homes-").replace(/\.layer$/, "");
     const text = readFileSync(join(dir, file), "utf8");
     for (const span of entitySpans(text, true)) {
       const m = span.text.split(/\r?\n/, 1)[0].match(/^[ \t]*\w+\s+([A-Za-z0-9_]+)\s*(?::|\{)/);
@@ -137,9 +145,9 @@ async function runProof() {
   const all = discover();
   let rows;
   if (named.length) rows = named.map((e) => all.find((r) => r.entity === e) ?? { place: "?", area: "named", entity: e, mesh: null, person: false, prefab: null, skip: null });
-  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area) || (areas.includes("vehicles") && VEHICLE_PLACES.test(r.place)));
+  else if (areas.length) rows = areas.includes("all") ? all : all.filter((r) => areas.includes(r.area) || (areas.includes("vehicles") && VEHICLE_PLACES.test(r.place)) || (areas.includes("gathering") && GATHERING_PLACES.test(r.place) && !GATHERING_NOT.test(r.entity)));
   else {
-    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "vehicles", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
+    console.log(`island-actions: name an area (${[...AREAS.map((a) => a[0]), "outlying", "vehicles", "gathering", "all"].join(", ")}) or --entity <name>; --list shows the rows`);
     return 1;
   }
   const offset = Number(flag("--offset", "0"));
