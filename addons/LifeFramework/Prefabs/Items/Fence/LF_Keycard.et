@@ -16,7 +16,7 @@ GenericEntity : "{8B993DEBBF41116C}Prefabs/Items/Core/RoleplayItem_Base.et" {
      Weight 0.1
      SizeSetupStrategy Volume
      ItemVolume 40
-     RestingUP Forward
+     RestingUP Up
     }
     ItemAnimationAttributes ItemAnimationAttributes "{6BD27321C1406B52}" {
      AnimationAttachments {
@@ -29,10 +29,17 @@ GenericEntity : "{8B993DEBBF41116C}Prefabs/Items/Core/RoleplayItem_Base.et" {
      HandAdditiveRotation -65 -60 -60
      HandAdditiveTranslation -0.07 0.03 -0.01
     }
+    CustomAttributes {
+     PreviewRenderAttributes "{6C2E9A41D8B35F07}" {
+      CameraOrbitAngles -55 -30 0
+      CameraDistanceToItem 0.28
+      FOV 20
+     }
+    }
    }
   }
   MeshObject "{5A4ACD10B8DA304F}" {
-   Object "{46A5E009BCE3233E}Assets/Items/Roleplay/IDCard/IdCard.xob"
+   Object "{43CEEB1AD0C640F9}Assets/Items/Fence/Keycard/Keycard.xob"
   }
   ActionsManagerComponent "{508AB5952B584B2E}" {
    additionalActions {
