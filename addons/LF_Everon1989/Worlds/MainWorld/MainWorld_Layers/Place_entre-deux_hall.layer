@@ -41,7 +41,7 @@ GenericEntity Fit_entre_deux_hall_clear {
  coords 5795.1 217.3 7087.2
 }
 GenericEntity Fit_entre_deux_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
- coords 5795.492 217.715 7085.947
+ coords 5795.236 217.715 7085.73
  angleY 113
 }
 GenericEntity Fit_entre_deux_hall_hall_chair_1 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
@@ -99,10 +99,10 @@ GenericEntity Fit_entre_deux_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props
  angleY -157
 }
 LF_NpcBaseEntity Fit_entre_deux_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
- coords 5796.366 217.715 7085.576
+ coords 5796.249 217.715 7085.3
  angleY -67
 }
 GenericEntity Fit_entre_deux_hall_hall_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 5790.906 217.118 7081.158
+ coords 5790.906 217.148 7081.158
  angleY -157
 }
