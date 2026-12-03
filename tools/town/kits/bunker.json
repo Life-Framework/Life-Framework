@@ -6,7 +6,10 @@
     "file": "tools/town/kits/sources/bunker.layer",
     "group": "*",
     "origin": "Source_Bunker_Origin",
-    "frame": "origin-entity"
+    "frame": "origin-entity",
+    "also": [
+      "tools/town/kits/sources/bunker-dressing-props.txt"
+    ]
   },
   "scope": "room",
   "anchoring": {
@@ -151,6 +154,66 @@
       ],
       "yaw": 0,
       "wall": "-z",
+      "floor": "f0"
+    },
+    {
+      "id": "bunker-back-lamp",
+      "name": "Bunker_BackLamp",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        -0.9
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "floor": "f0",
+      "wall": "free"
+    },
+    {
+      "id": "bunker-back-lamp-glow",
+      "name": "Bunker_BackLampGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on bunker-back-lamp",
+      "offset": [
+        0,
+        0.28,
+        -0.9
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "bunker-crate",
+      "name": "Bunker_Crate",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -0.6,
+        0,
+        1.1
+      ],
+      "yaw": 90,
+      "wall": "-x",
+      "floor": "f0"
+    },
+    {
+      "id": "bunker-locker",
+      "name": "Bunker_Locker",
+      "prefab": "{530C3C02C09C6B68}Prefabs/Props/Furniture/CabinetMetal_01_Base.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -0.6,
+        0,
+        0.1
+      ],
+      "yaw": 90,
+      "wall": "-x",
       "floor": "f0"
     },
     {

@@ -60,6 +60,7 @@
     },
     "shop": {
       "building": "b18",
+      "kit": "chotain-shop",
       "score": 0.788,
       "why": [
         "type shop (first choice)",

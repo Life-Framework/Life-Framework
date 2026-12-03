@@ -1,0 +1,43 @@
+{
+  "slug": "keycard",
+  "name": "Keycard",
+  "kind": "gadget",
+  "roadmap": "#6267",
+  "concept": "The access card of the police armory and the fence's vault: a credit-card-size plastic card of 1989, off-white PVC with a red band across the face, a foil patch and a printed bar block, a black magnetic stripe on the back and a slot punched at the top for a lanyard clip. Swiped or held to open a keycard-or-charge store (#275).",
+  "prompt": "Modelled in Blender by model.py: a rounded-corner credit-card-size plastic access card, 85.6 x 54 mm and about 1.8 mm thick, with a punched lanyard slot, a raised red band, a silver foil patch and a bar block on the face and a black magnetic stripe on the back. no text, no logos.",
+  "texture_prompt": "",
+  "size_m": {
+    "length": 0.0856,
+    "height": 0.0024,
+    "width": 0.054
+  },
+  "budget": {
+    "lod0_tris": 2400,
+    "lod_ratios": [
+      0.6,
+      0.3
+    ],
+    "texture_px": 1024,
+    "credits": 0
+  },
+  "fit": {
+    "offset": [
+      0,
+      0,
+      0
+    ]
+  },
+  "parts": [],
+  "asset_dir": "Assets/Items/Fence/Keycard",
+  "prefab_dir": "Prefabs/Items/Fence",
+  "prefab": false,
+  "materials": {
+    "default": "scanned",
+    "regions": [],
+    "classes": {}
+  },
+  "source": {
+    "blender": "model.py",
+    "textures": []
+  }
+}

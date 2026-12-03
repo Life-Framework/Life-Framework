@@ -834,9 +834,9 @@
     [0.03, -0.15, 0.15, -1.75, 1.75]
    ]
   },
-  "Assets/Props/Roleplay/SpikeStrip/SpikeStrip_Folded.xob": {
+  "Assets/Props/Roleplay/SpikeStrip/SpikeStripFolded.xob": {
    "surfaces": [
-    [0.422, -0.15, 0.15, -0.25, 0.25]
+    [0.112, -0.105, 0.105, -0.292, 0.292]
    ]
   },
   "Assets/Props/Services/Healthcare/BedMedical_01/BedMedical_01.xob": {

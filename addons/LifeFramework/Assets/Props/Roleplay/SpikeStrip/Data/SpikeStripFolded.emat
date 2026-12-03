@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{E60E7358B0029422}Assets/Props/Roleplay/SpikeStrip/Data/SpikeStripFolded_BCR.edds"
+ NMOMap "{5AFF88408877C5AC}Assets/Props/Roleplay/SpikeStrip/Data/SpikeStripFolded_NMO.edds"
+}

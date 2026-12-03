@@ -8824,6 +8824,21 @@ StringTable {
      Target_en_us "You are entering the quarry, the one lawless area on Everon. The server rules about starting a fight do not apply here. Gangs and contraband work this ground."
      Comment "Lawless area sign card, What section."
     }
+    CustomStringTableItem "{ED742D4B1DB4F746}" {
+     Id "LF-Sign_LevieHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Levie town hall sign (island polish #6181)."
+    }
+    CustomStringTableItem "{9E30C745604EEA8F}" {
+     Id "LF-Sign_LevieHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Levie town hall fascia on the street wall (island polish #6181). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{3E4A44FCBEAAE543}" {
+     Id "LF-Sign_LevieHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Levie."
+     Comment "What line of the Levie town hall sign (island polish #6181)."
+    }
     CustomStringTableItem "{8D3F52A7C16E04B9}" {
      Id "LF-Sign_LeviePub_How"
      Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
@@ -8908,6 +8923,21 @@ StringTable {
      Id "LF-Sign_LotPrice_Title"
      Target_en_us "%1 %2"
      Comment "Price board title at the vehicle lot (#540): %1 is the car name, %2 the price read from the lot's price list in config."
+    }
+    CustomStringTableItem "{C6FD8DA49D666422}" {
+     Id "LF-Sign_MeauxPub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar. Open every day."
+     Comment "How line of the Meaux pub sign (#6164)."
+    }
+    CustomStringTableItem "{23AD562CFFF7DAFB}" {
+     Id "LF-Sign_MeauxPub_Title"
+     Target_en_us "Meaux Pub"
+     Comment "Title painted on the Meaux pub fascia by the street door (#6164). Shown in the prompt as Read: Meaux Pub."
+    }
+    CustomStringTableItem "{7DE3D0EB0E876CBA}" {
+     Id "LF-Sign_MeauxPub_What"
+     Target_en_us "The village pub: beer and bottles over the bar, and the barkeeper hears the talk of the road."
+     Comment "What line of the Meaux pub sign (#6164)."
     }
     CustomStringTableItem "{832AC83992CD1389}" {
      Id "LF-Sign_Mechanic_How"

@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b45",
+      "kit": "levie-hall",
       "score": 0.842,
       "why": [
         "type house",
