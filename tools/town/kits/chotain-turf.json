@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "kit": "chotain-turf",
+  "system": "turf-pole",
+  "source": {
+    "file": "addons/LF_Everon1989/Worlds/Everon1989Grid/Everon1989Grid_Layers/Grid_slice_tu_8.layer",
+    "group": "Grid_slice_tu_8_R0_1",
+    "origin": "Grid_slice_tu_8_R0_1",
+    "frame": "origin-entity",
+    "also": [
+      "tools/town/kits/coal-face.json",
+      "tools/town/kits/clinic.json"
+    ]
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -3.5,
+        -2.5
+      ],
+      "max": [
+        3.5,
+        2.5
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "A village's turf pole (#5688, TU-11 to TU-16): hostless on the free plot nearest the square, no building, so the kit never turns. The pole stands on the plot's centre and rests on the probed ground (`--terrain`). Its id is the place slug (`{place}`), the row the pack's LF_TurfPoles_Everon1989.conf names; the pole's own radius attribute and the pack table decide the 30 m circle, so the kit holds no distance. Rows are rigid: shift, never stretch. Chotain variant (#6198): a kerosene lamp on a stool at the pole's foot so the pole and its action are found at 22:00, and a bench for the crew."
+  },
+  "rows": [
+    {
+      "id": "turf-pole",
+      "name": "Turf_Pole",
+      "prefab": "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_TurfPoleComponent",
+          "set": {
+            "m_sPoleId": "\"{place}\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "turf-stool",
+      "name": "Turf_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.8,
+        0,
+        1.2
+      ],
+      "yaw": 20,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.008
+    },
+    {
+      "id": "turf-lamp",
+      "name": "Turf_Lamp",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.8,
+        0,
+        1.2
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.52
+    },
+    {
+      "id": "turf-glow",
+      "name": "Turf_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.8,
+        0,
+        1.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
+    },
+    {
+      "id": "turf-bench",
+      "name": "Turf_Bench",
+      "prefab": "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.6,
+        0,
+        1.6
+      ],
+      "yaw": 90,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.023
+    }
+  ]
+}

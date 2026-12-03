@@ -15,3 +15,17 @@ GenericEntity Fit_chotain_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf
  }
  coords 7144.1 118.35 6035.3
 }
+GenericEntity Fit_chotain_turf_turf_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 7145.9 118.278 6036.5
+ angleY 20
+}
+GameEntity Fit_chotain_turf_turf_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 7145.9 118.79 6036.5
+}
+GenericEntity Fit_chotain_turf_turf_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 7145.9 119.04 6036.5
+}
+GenericEntity Fit_chotain_turf_turf_bench : "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et" {
+ coords 7141.5 118.582 6036.9
+ angleY 90
+}
