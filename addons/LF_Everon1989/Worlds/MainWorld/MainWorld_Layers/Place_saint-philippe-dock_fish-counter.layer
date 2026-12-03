@@ -1,0 +1,104 @@
+GenericEntity Fit_saint_philippe_dock_fish_counter_Place {
+ components {
+  LF_PlaceComponent "{62BDBB2CF1080F6C}" {
+   m_sKind "FishCounter"
+   m_sId "saint-philippe-dock.fish-counter"
+  }
+  LF_FittedBuildingComponent "{7F43673231A702A7}" {
+  }
+ }
+ coords 4391.9 6.2 10966.2
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_clear {
+ components {
+  LF_BaseWorldClearComponent "{638194F704454C4E}" {
+   m_sBuilding "{CFF7F6F7042AFFEF}Prefabs/Structures/Industrial/Houses/Workshop_01/Workshop_01_Main.et"
+   m_aPrefabs {
+    "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et"
+    "{148E2BA12B48CFBA}Prefabs/Props/Furniture/PlantRoom_04.et"
+    "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et"
+    "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et"
+    "{8AC23039E7EC0375}Prefabs/Props/Furniture/TowelRack_01.et"
+    "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et"
+    "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et"
+   }
+  }
+ }
+ coords 4391.9 6 10966.2
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_fish_counter : "{2F5749F913C9B23D}Prefabs/Props/Commercial/LF_FishCounter.et" {
+ coords 4388.8 6.235 10966.034
+ angleY -18
+}
+LF_NpcBaseEntity Fit_saint_philippe_dock_fish_counter_fishmonger : "{BA9D931A066C1997}Prefabs/Characters/Npcs/Outfits/LF_Npc_Trader_1.et" {
+ coords 4389.232 6.157 10964.702
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_stall : "{D8B83A318AE3611E}Prefabs/Props/Commercial/MarketStand_01.et" {
+ coords 4392.766 6.2 10967.743
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_stall_trout : "{B53ED78726EE7B92}Prefabs/Props/Market/LF_FishCrate_Trout.et" {
+ coords 4392.385 7.23 10967.619
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_stall_perch : "{205372D08C3BE977}Prefabs/Props/Market/LF_FishCrate_Perch.et" {
+ coords 4393.146 7.23 10967.867
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_stall_bass : "{BD66C45C63DFAC81}Prefabs/Props/Market/LF_FishDecor_Bass.et" {
+ coords 4392.673 7.307 10968.028
+ angleY 72
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_stall_tuna : "{8A1CDDD1EB92D7E7}Prefabs/Props/Market/LF_FishDecor_TunaSmall.et" {
+ coords 4392.858 7.301 10967.458
+ angleY 72
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_stall_scale : "{2A0C495C5BB7E833}Prefabs/Props/Commercial/ScaleShop_01/ScaleShop_01_Base.et" {
+ coords 4393.764 7.23 10968.067
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 4390.012 6.2 10967.479
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_price_board : "{B47D2C9E5A1F8036}Prefabs/Props/Market/LF_PriceBoard.et" {
+ coords 4389.784 6.319 10970.77
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_trap_a : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 4395.554 6.2 10964.338
+ angleY -3
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_trap_b : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 4395.939 6.2 10965.094
+ angleY 62
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4396.757 6.2 10964.519
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "fish-counter"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.12 0.27 0.36
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4387.259 8.5 10968.509
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_front_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 4387.099 8.1 10969.004
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_hall_glow_back : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 4389.912 8.3 10962.61
+ angleY -18
+}
+GenericEntity Fit_saint_philippe_dock_fish_counter_hall_glow_front : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 4392.209 8.3 10969.455
+ angleY -18
+}
