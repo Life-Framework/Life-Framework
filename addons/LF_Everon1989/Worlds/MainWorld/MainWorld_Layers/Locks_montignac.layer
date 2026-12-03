@@ -6,14 +6,6 @@ GenericEntity Lock_montignac_sp_b01 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/
  }
  coords 4763.4 164.7 7069.9
 }
-GenericEntity Lock_montignac_sp_b02 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 4806.9 166.5 7082.1
-}
 GenericEntity Lock_montignac_sp_b08 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -173,14 +165,6 @@ GenericEntity Lock_montignac_sp_b37 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/
   }
  }
  coords 4734.27 160.2 7172.97
-}
-GenericEntity Lock_montignac_sp_b38 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_OpeningSoon"
-  }
- }
- coords 4829.41 169.8 7027.22
 }
 GenericEntity Lock_montignac_sp_b40 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
@@ -438,14 +422,6 @@ GenericEntity Lock_montignac_sp_b144 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses
  }
  coords 4740.7 163.3 7295.9
 }
-GenericEntity Lock_montignac_sp_b146 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 4723.4 164.1 6896.2
-}
 GenericEntity Lock_montignac_sp_b150 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -453,14 +429,6 @@ GenericEntity Lock_montignac_sp_b150 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses
   }
  }
  coords 4799.4 167.2 6887.9
-}
-GenericEntity Lock_montignac_sp_b151 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 4682.8 159.6 7285.1
 }
 GenericEntity Lock_montignac_sp_b152 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
@@ -486,14 +454,6 @@ GenericEntity Lock_montignac_sp_b154 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses
  }
  coords 4584.6 155.4 6977.9
 }
-GenericEntity Lock_montignac_sp_b155 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 4662.3 160.8 6897.3
-}
 GenericEntity Lock_montignac_sp_b156 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -509,14 +469,6 @@ GenericEntity Lock_montignac_sp_b157 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses
   }
  }
  coords 4648.4 160.7 6891.4
-}
-GenericEntity Lock_montignac_sp_b159 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 4688.1 160.4 7330.8
 }
 GenericEntity Lock_montignac_sp_b160 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {

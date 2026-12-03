@@ -112,6 +112,7 @@
     },
     "raid": {
       "building": "b06",
+      "kit": "saint-philippe-dock-raid",
       "shared": true,
       "why": [
         "street furniture on the open ground in front of the harbour warehouse b06's loading dock: the scene markers of the shipment raid event (#3443, card #3786): two spawn markers on the east edge of the road r05, two short waypoints south over open ground, and the target at the dock's front, a few metres from the sliding doors (the door entities stand in pairs about 5 m in from the footprint's west face)",
