@@ -55,6 +55,11 @@
 - ⚠️ Not yet felt in game: set survival to 10 in the DebugMenu and sprint.
 
 ### `LF_BetaHud` subtle HUD — `HUD/LF_BetaHud.c`, `HUD/LF_HudLogic.c`, `HUD/LF_HudBankMirror.c`
+- 🔧 (2026-12-03, #6305, in-dev) The cash box and the "Next:" line are hidden while the inventory screen is open
+  (`LF_HudLogic.CornerVisible`, polled in `LF_BetaHud.Poll`): at 1280x720 they covered the weight text and the Pants
+  panel. The pack shows the cash stack and its weight itself; both come back when the screen closes. The map keeps
+  the cash box as before (so the older "full while the inventory or map is open" line below now means the map).
+  Test `hud/subtle-rules`; pictures `website/public/docs-images/6305/`.
 - ✅ (2026-11-22) The bottom-centre site URL is gone. Small brand mark top-left (`LF_HudBrandMark.imageset`, 32 %
   opacity); cash and bank stacked top-right with a sliding "+$100"/"-$18" delta, dimmed to 40 % after 5 s idle and full
   while the inventory or map is open; up to five wanted badges (`LF_HudWantedBadge.imageset`, our own shield glyph)

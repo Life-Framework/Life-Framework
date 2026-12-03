@@ -7,6 +7,8 @@
 //   invstore pickup <part>      perform the vanilla pick-up action on the nearest loose matching item (F)
 //   invstore aim <part>         start "Place where I aim" on the nearest loose matching placeable; finish
 //                               with `spikeaim state|turn|place|cancel`, which drive the same aim mode
+//   invstore open|close         open or close the inventory screen the way the Tab key does (#6305)
+//   invstore split <part>      open the split-quantity dialog on the first carried stack matching <part> (#6305)
 //   invstore act <part> <Class> start the named action of a carried item (LF_GangRadioTuneAction)
 // Replies `ok ...` or `error <why>`; a move answers at once and lands a moment later (read `list` again).
 
@@ -126,6 +128,23 @@ class LF_InvStoreHarness
 		if (mode == "act")
 			return ActCarried(user, manager, part, cls);
 
+		if (mode == "split")
+			return SplitCarried(manager, part);
+
+		// The Tab key held a few frames too long reads as the quick-slot hold and opens no screen (a 300 ms
+		// harness press on a 25 fps client); the screen call the key makes is the reliable way to photograph it.
+		if (mode == "open")
+		{
+			manager.OpenInventory();
+			return "ok open";
+		}
+
+		if (mode == "close")
+		{
+			manager.CloseInventory();
+			return "ok close";
+		}
+
 		LF_InvStoreNear near = new LF_InvStoreNear(user, part, true);
 		GetGame().GetWorld().QueryEntitiesBySphere(user.GetOrigin(), RADIUS, near.Collect, null, EQueryEntitiesFlags.ALL);
 		BaseInventoryStorageComponent storage = StorageOf(near.m_Hit);
@@ -176,6 +195,36 @@ class LF_InvStoreHarness
 		}
 
 		return "error unknown_mode " + mode;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! `split <part>`: opens the split-quantity dialog on the first carried stack of two or more whose prefab
+	//! path contains <part>, the call the inventory screen makes for the split key on a focused slot (#6305).
+	//! A hand-pressed key needs a focused slot, which a proof cannot give; this reaches the same dialog.
+	protected static string SplitCarried(SCR_InventoryStorageManagerComponent manager, string part)
+	{
+		if (part == "")
+			return "error need_item_name";
+
+		array<IEntity> carried = {};
+		manager.GetItems(carried);
+		foreach (IEntity item : carried)
+		{
+			if (!PrefabOf(item).Contains(part))
+				continue;
+
+			LF_QuantityComponent quantity = LF_Component<LF_QuantityComponent>.Find(item);
+			if (!quantity || quantity.GetQuantity() < 2)
+				continue;
+
+			LF_SplitQuantityDialog dialog = LF_SplitQuantityDialog.CreateSplitQuantityDialog(quantity);
+			if (!dialog)
+				return "error dialog_not_opened " + PrefabOf(item);
+
+			return string.Format("ok split %1 quantity=%2", PrefabOf(item), quantity.GetQuantity());
+		}
+
+		return "error no_stack_carried " + part;
 	}
 
 	//------------------------------------------------------------------------------------------------
