@@ -9,11 +9,11 @@
     "Workplace",
     "plant"
   ],
-  "rows": 19,
+  "rows": 28,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_eastcompound_smelter_Place"
   },
-  "date": "2026-11-26"
+  "date": "2026-12-03"
 }
