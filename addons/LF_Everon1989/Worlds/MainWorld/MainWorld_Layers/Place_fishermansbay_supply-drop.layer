@@ -1,3 +1,17 @@
+GenericEntity Fit_fishermansbay_supply_drop_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{ACF4F0C19F61C9C6}" {
+   m_vBoxHalfM 5.25 0 4.8
+   m_fBoxHeightM 12
+   m_fBoxBelowM 4
+   m_fRepeatS 5
+   m_aPrefabs {
+    "{932E56F57F6F0C9A}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_salix_cinerea_1w.et"
+   }
+  }
+ }
+ coords 4108.45 4.7 10673
+}
 GenericEntity Fit_fishermansbay_supply_drop_drop_pallet : "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et" {
  components {
   LF_SupplyDropComponent "{42364424FD0B56A1}" {
@@ -14,4 +28,25 @@ GenericEntity Fit_fishermansbay_supply_drop_drop_board : "{7863BDC6872929FF}Pref
  }
  coords 4110.2 3.778 10673.4
  angleY 180
+}
+GenericEntity Fit_fishermansbay_supply_drop_drop_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4106.6 3.495 10673.9
+ angleY 20
+}
+GenericEntity Fit_fishermansbay_supply_drop_drop_crate : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 4106.5 3.731 10672.6
+ angleY -15
+}
+GenericEntity Fit_fishermansbay_supply_drop_drop_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 4109.3 3.603 10674.2
+}
+GenericEntity Fit_fishermansbay_supply_drop_drop_sacks : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
+ coords 4107.7 3.956 10671.4
+ angleY 35
+}
+GameEntity Fit_fishermansbay_supply_drop_drop_lamp : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4106.6 4.752 10673.9
+}
+GenericEntity Fit_fishermansbay_supply_drop_drop_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4106.6 5.032 10673.9
 }

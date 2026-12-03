@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "kit": "fishermansbay-supply-drop",
+  "system": "supply-run",
+  "source": {
+    "file": "tools/town/kits/sources/fishermansbay-supply-drop.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -1.8,
+        -1.8
+      ],
+      "max": [
+        2.7,
+        1.8
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The fishing camp's drop spot on Fisherman's Bay (#6135): the lighthouse-drop kit (pallet plus board) dressed for the strip above the cove. A rusty metal barrel with a military lantern and its LF_LanternGlow stands west of the pallet so the pad and the Hand-in row can be found at 22:00 (the 12-03 night look of the bare pad was pitch black), with a brown crate, a bucket and a sack pile around the pallet so it reads as a used drop spot. Every row rests on the probed ground (--terrain); a pin the audit reads as sunk is the probe plus 2 to 4 cm. Rows are rigid: shift, never stretch. The lantern and glow rows are plain offsets from the plot centre (4.7 m), not the probed ground, so their y is the barrel pin (3.495) minus the plot centre plus the barrel top (1.257): 0.052 and 0.332."
+  },
+  "rows": [
+    {
+      "id": "drop-pallet",
+      "name": "Drop_Pallet",
+      "prefab": "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SupplyDropComponent",
+          "set": {
+            "m_sPlaceId": "\"{place}_{slot}\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "drop-board",
+      "name": "Drop_Board",
+      "prefab": "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        2.2,
+        0,
+        0.4
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"supply_drop\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "drop-barrel",
+      "name": "Drop_Barrel",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.4,
+        0,
+        0.9
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "drop-crate",
+      "name": "Drop_Crate",
+      "prefab": "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        0,
+        -0.4
+      ],
+      "yaw": -15,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "drop-bucket",
+      "name": "Drop_Bucket",
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.3,
+        0,
+        1.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "drop-sacks",
+      "name": "Drop_Sacks",
+      "prefab": "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -0.3,
+        0,
+        -1.6
+      ],
+      "yaw": 35,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "drop-lamp",
+      "name": "Drop_Lamp_Barrel",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on drop-barrel",
+      "offset": [
+        -1.4,
+        0.052,
+        0.9
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "drop-glow",
+      "name": "Drop_Glow_Barrel",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on drop-lamp",
+      "offset": [
+        -1.4,
+        0.332,
+        0.9
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{932E56F57F6F0C9A}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_salix_cinerea_1w.et",
+      "box": {
+        "offset": [
+          0.45,
+          0
+        ],
+        "half": [
+          5.25,
+          4.8
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    }
+  ]
+}
