@@ -19,6 +19,6 @@ GenericEntity Fit_prison_visit_visit_door_sign : "{B7B489CA36A0E9F8}Prefabs/Prop
  angleY 38
 }
 GenericEntity Fit_prison_visit_visit_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 7448.709 10.6 6742.267
+ coords 7448.555 10.6 6742.07
  angleY 38
 }
