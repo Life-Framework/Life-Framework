@@ -9,7 +9,7 @@ Generated 2026-11-17 by `tools\cli scout`. Do not edit by hand; run `tools\cli s
 
 ## At a glance
 
-61 buildings (13 homes, 5 civic, 3 ruins), 46 enterable (a door entity below them), 111 entrances from outside among 236 door entities; 21 road(s), 13 junction(s); 81 notable props; 3017 trees, bushes and other generated vegetation; 8 free plot(s).
+61 buildings (13 homes, 5 civic, 3 ruins), 46 enterable (a door entity below them), 112 entrances from outside among 236 door entities; 21 road(s), 13 junction(s); 81 notable props; 3017 trees, bushes and other generated vegetation; 8 free plot(s).
 
 | Type | Count |
 | --- | --- |
@@ -101,7 +101,7 @@ Public-facing buildings a town plan would use (church, chapel, government, polic
 
 | Id | Type | Vanilla prefab | Distance | Footprint | Floors | Interior | Entrances |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| b03 | government | MunicipalOffice_E_01 | 26.6 m NW | 24.1 x 17.8 m (429 m2) | 3 | yes | - |
+| b03 | government | MunicipalOffice_E_01 | 26.6 m NW | 24.1 x 17.8 m (429 m2) | 3 | yes | front/S |
 | b04 | shop | ShopModern_E_01 | 37.7 m S | 24.4 x 19.8 m (483.1 m2) | 2 | yes | right/NE |
 | b06 | pub | PubVillage_E_2L01_V3_UCeperu | 47.4 m W | 17.9 x 17 m (304.3 m2) | 3 | yes | right/E, back/S |
 | b07 | police | Villa_E_2I01_Police | 47.8 m W | 15.3 x 12.7 m (194.3 m2) | 5 | yes | back/W |
@@ -169,7 +169,7 @@ Public-facing buildings a town plan would use (church, chapel, government, polic
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | b01 | kiosk | NewspaperBooth_E_01_redwhite | 4512.9 | 9467.5 | -1 | N | 4.1 x 5 (20.5 m2) | 2 | yes | 1 | - |
 | b02 | townhouse | House_Town_E_2I03 | 4535.2 | 9490.1 | -180 | S | 20.3 x 12.6 (255.8 m2) | 3 | yes | 2 | - |
-| b03 | government | MunicipalOffice_E_01 | 4509.8 | 9492.4 | 180 | S | 24.1 x 17.8 (429 m2) | 3 | yes | - | - |
+| b03 | government | MunicipalOffice_E_01 | 4509.8 | 9492.4 | 180 | S | 24.1 x 17.8 (429 m2) | 3 | yes | 1 | - |
 | b04 | shop | ShopModern_E_01 | 4519.4 | 9430.3 | 2 | N | 24.4 x 19.8 (483.1 m2) | 2 | yes | 1 | - |
 | b05 | house | House_Village_E_1L03t | 4565.8 | 9456.5 | 91 | E | 25.9 x 25.6 (663 m2) | 2 | yes | - | - |
 | b06 | pub | PubVillage_E_2L01_V3_UCeperu | 4474.1 | 9458.3 | -3 | N | 17.9 x 17 (304.3 m2) | 3 | yes | 2 | - |
