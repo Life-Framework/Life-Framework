@@ -216,6 +216,12 @@
       "why": "The b16 bench stands on a pavement edge that falls 9 cm under its 1.6 m seat; it is seated on the highest of five probed points (street-life.mjs benchGround), so the low side shows a 1.4 cm gap at one foot."
     },
     {
+      "match": "^Fit_meaux_street_life_(bench_b21|bench_b29|flowers_b10) ",
+      "kind": "contact",
+      "layer": "Place_meaux_street-life.layer",
+      "why": "Meaux yard ground slopes 8 to 13 cm under these footprints (b29's bench also straddles an Eden surface): the b21 bench and b10 flower box sink 1.5 cm and the b29 bench 4.4 cm on their uphill side, seated on the probed terrain (tools/town/terrain/meaux-street-life.json) the way any prop on a bank is; the shot shows the seat on the grass with no gap."
+    },
+    {
       "match": "^Fit_coalmans_brow_mine_mine_(furnace|desk|picks|flood) ",
       "kind": "contact",
       "layer": "Place_coalmans-brow_mine.layer",
@@ -268,6 +274,11 @@
       "match": "^Fit_montignac_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The Montignac town map board is the LF_TownBoard carrier, as at Meaux and Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement of r03 in front of the shop, and `aim` from 1.4 m in front offers LF_TownCard9 (island-actions PASS, look place:montignac/board, 22:00 too, #6150)."
+    },
+    {
+      "match": "^Fit_entre_deux_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Entre-Deux town map board is the LF_TownBoard carrier, as at Montignac and Meaux: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the lawn by the main street (look place:entre-deux/board, board close-up, 22:00 too), and `aim` offers LF_TownCard9 from 5771.2,213.57,7025.35 (island-actions PASS, #6215)."
     },
     {
       "match": "^Fit_chotain_board_sign_town_map ",

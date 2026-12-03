@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "place": "meaux",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "meaux",
+      "building": "b10"
+    },
+    {
+      "place": "meaux",
+      "building": "b21"
+    },
+    {
+      "place": "meaux",
+      "building": "b22"
+    },
+    {
+      "place": "meaux",
+      "building": "b23"
+    },
+    {
+      "place": "meaux",
+      "building": "b29"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_meaux_street-life.layer",
+  "kinds": [],
+  "rows": 17,
+  "date": "2026-12-03"
+}
