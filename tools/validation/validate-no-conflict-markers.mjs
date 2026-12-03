@@ -1,6 +1,6 @@
 // No committed git conflict markers in any tracked text file (AGENTS.md: a rule that keeps getting
 // broken becomes a check).
-// inputs: every tracked file, .gitattributes
+// inputs: always
 //
 // A line that starts with an ours, base or theirs marker (7 `<`, `|` or `>` plus a space) or is
 // exactly 7 `=` is what git leaves in a file it could not merge. On 2026-11-18 a site-rent merge
