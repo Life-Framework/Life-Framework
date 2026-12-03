@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{1093AA8049B1BE51}Assets/Items/Seeds/SeedPacket/Data/SP_Tobacco_BCR.edds"
+ NMOMap "{120B499484AD77DD}Assets/Items/Seeds/SeedPacket/Data/SP_Tobacco_NMO.edds"
+}

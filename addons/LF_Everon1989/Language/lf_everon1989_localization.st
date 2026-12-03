@@ -7739,6 +7739,21 @@ StringTable {
      Target_en_us "The village pub: beer and bottles over the bar, and the barkeeper hears the talk of the road."
      Comment "What line of the Chotain pub sign (#4902)."
     }
+    CustomStringTableItem "{66F512B681F02E5F}" {
+     Id "LF-Sign_ChotainShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Chotain general store sign (island polish #6200)."
+    }
+    CustomStringTableItem "{BFF636DC059BE640}" {
+     Id "LF-Sign_ChotainShop_Title"
+     Target_en_us "Chotain General Store"
+     Comment "Title painted on the Chotain general store fascia on the street wall (island polish #6200). Shown in the prompt as Read: Chotain General Store."
+    }
+    CustomStringTableItem "{089C4A22FC19677C}" {
+     Id "LF-Sign_ChotainShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Chotain general store sign (island polish #6200)."
+    }
     CustomStringTableItem "{6A1C42D90B7E35F8}" {
      Id "LF-Sign_Clinic_Title"
      Target_en_us "Clinic"
@@ -8953,6 +8968,21 @@ StringTable {
      Id "LF-Sign_MeauxPub_What"
      Target_en_us "The village pub: beer and bottles over the bar, and the barkeeper hears the talk of the road."
      Comment "What line of the Meaux pub sign (#6164)."
+    }
+    CustomStringTableItem "{A4C91E0D37B258F6}" {
+     Id "LF-Sign_MeauxShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Meaux general store sign (island polish #6165)."
+    }
+    CustomStringTableItem "{6F0B83D2A19C4E75}" {
+     Id "LF-Sign_MeauxShop_Title"
+     Target_en_us "Meaux General Store"
+     Comment "Title painted on the Meaux general store fascia on the street wall (island polish #6165). Shown in the prompt as Read: Meaux General Store."
+    }
+    CustomStringTableItem "{D2518A7E04F3B96C}" {
+     Id "LF-Sign_MeauxShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Meaux general store sign (island polish #6165)."
     }
     CustomStringTableItem "{832AC83992CD1389}" {
      Id "LF-Sign_Mechanic_How"
