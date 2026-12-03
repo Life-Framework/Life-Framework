@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "place": "levie",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "levie",
+      "building": "b25"
+    },
+    {
+      "place": "levie",
+      "building": "b24"
+    },
+    {
+      "place": "levie",
+      "building": "b32"
+    },
+    {
+      "place": "levie",
+      "building": "b34"
+    },
+    {
+      "place": "levie",
+      "building": "b51"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_levie_street-life.layer",
+  "kinds": [],
+  "rows": 17,
+  "date": "2026-12-03"
+}
