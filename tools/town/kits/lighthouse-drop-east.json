@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "kit": "lighthouse-drop-east",
+  "system": "supply-run",
+  "source": {
+    "file": "tools/town/kits/sources/lighthouse-drop-east.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -0.8,
+        -0.8
+      ],
+      "max": [
+        2.7,
+        2.2
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The east lighthouse's drop spot (#6254): the lighthouse-drop kit plus a stool, a military lantern on it and LF_LanternGlow, south-east of the pallet between it and the board but off the line between them, so the pallet and the board read at 22:00 (the slot was pitch black). The stool rests on the probed ground (`--terrain`); the lamp and glow offsets are measured from the plot anchor (68.55 m, the plot mean), so they sit 0.53 m and 0.81 m over the stool top (stool ground 69.41 m). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "drop-pallet",
+      "name": "Drop_Pallet",
+      "prefab": "{4642351EEB538BFE}Prefabs/Jobs/LF_SupplyDrop.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SupplyDropComponent",
+          "set": {
+            "m_sPlaceId": "\"{place}_{slot}\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "drop-board",
+      "name": "Drop_Board",
+      "prefab": "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        2.2,
+        0,
+        0.4
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"supply_drop\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "drop-stool",
+      "name": "Drop_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.1,
+        0,
+        1.6
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "drop-lamp",
+      "name": "Drop_Lamp",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on drop-stool",
+      "offset": [
+        1.1,
+        1.39,
+        1.6
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "drop-glow",
+      "name": "Drop_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on drop-lamp",
+      "offset": [
+        1.1,
+        1.67,
+        1.6
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}
