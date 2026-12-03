@@ -24,7 +24,7 @@
       "source": "rows",
       "min": [
         -0.5,
-        -3
+        -0.5
       ],
       "max": [
         5,
@@ -33,7 +33,7 @@
     },
     "front": null,
     "counters": [],
-    "adapt": "The turf-pole kit for Montignac's free plot p5 (#6143): the pole as in the shared kit, plus what makes the corner read as a place at 22:00. A street lamp (lit 18:00 to 06:00) stands 3 m from the pole so the pole and its radius are found in the dark, a green street bench with two sit places and a trash bin sit on the pole's east side, and a message board stands behind the pole for the crew's notices. Hostless: the kit never turns, rows rest on the probed ground (--terrain). The pole's id is the place slug ({place}). Rows are rigid: shift, never stretch."
+    "adapt": "The turf-pole kit for Montignac's free plot p5 (#6143): the pole as in the shared kit, plus what makes the corner read as a place at 22:00. A street lamp (lit 18:00 to 06:00) stands in the middle of the group, 3.7 m from the pole, 3 m from the board and 2.4 m from the bench, so the pole, its radius and the crew's board are all found in the dark (the first look left the board black), a green street bench with two sit places and a trash bin sit on the pole's east side, and a message board stands behind the pole for the crew's notices. Hostless: the kit never turns, rows rest on the probed ground (--terrain). The pole's id is the place slug ({place}). Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -68,9 +68,9 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        3,
+        2.2,
         0,
-        -2.5
+        3
       ],
       "yaw": 0,
       "class": "GenericEntity",
@@ -122,7 +122,7 @@
         0,
         5.5
       ],
-      "yaw": 0,
+      "yaw": 180,
       "wall": "free",
       "floor": "f0",
       "mount": "terrain"
