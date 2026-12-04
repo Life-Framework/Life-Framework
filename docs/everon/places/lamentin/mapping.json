@@ -2,7 +2,7 @@
   "schema": 1,
   "template": "village",
   "place": "lamentin",
-  "status": "proposed",
+  "status": "approved",
   "note": "Card #6946 (island polish #6021) proposes the village template's required slots (hall, board), the shop, a garage, the turf pole and the street-life and parked-cars drops. The tool's own proposal put a pub on the shop b03, a shop on the house b01, a depot on the barn b39 and farm and speedtrap plots 77 to 79 m out; Lamentin has no pub (its civic buildings are a municipal office, a modern shop, a church and a kiosk), no fuel station, yard or factory inside the 120 m survey, so the pub, fuel, house, depot, factory, farm-plot, speedtrap and taxi slots stay unmapped and the houses are homes. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map lamentin --check --template village` passes.",
   "dossier": {
     "schema": 1,
