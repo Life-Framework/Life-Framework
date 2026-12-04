@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "place": "saint-philippe",
+  "slot": "bins",
+  "drops": [
+    {
+      "place": "saint-philippe-districts",
+      "building": "b51"
+    },
+    {
+      "place": "saint-philippe-districts",
+      "building": "b56"
+    },
+    {
+      "place": "saint-philippe-districts",
+      "building": "b73"
+    },
+    {
+      "place": "saint-philippe-districts",
+      "building": "b43"
+    },
+    {
+      "place": "saint-philippe-districts",
+      "building": "b50"
+    },
+    {
+      "place": "saint-philippe-districts",
+      "building": "b66"
+    },
+    {
+      "place": "saint-philippe-districts",
+      "building": "b27"
+    },
+    {
+      "place": "saint-philippe-districts",
+      "building": "b49"
+    },
+    {
+      "place": "saint-philippe-districts",
+      "building": "b11"
+    }
+  ],
+  "kit": "bins",
+  "size": "medium",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe_bins.layer",
+  "kinds": [],
+  "rows": 9,
+  "date": "2026-12-04"
+}

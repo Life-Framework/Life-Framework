@@ -36,6 +36,8 @@ export const DROP_KITS = {
   "postal-drops": { prefab: "{BEEEAB7F4544E89C}Prefabs/Props/Roleplay/LF_PostalPoint_Everon.et", source: "addons/LF_Everon1989/Prefabs/Props/Roleplay/LF_PostalPoint_Everon.et" },
   "fuel-drops": { prefab: "{3E8B5A27C94D61F0}Prefabs/Props/Roleplay/LF_FuelDrop.et", source: "addons/LF_Everon1989/Prefabs/Props/Roleplay/LF_FuelDrop.et" },
   "buyer-spots": { prefab: "{208688EDE535B6A4}Prefabs/Systems/Laundering/LF_BuyerSpot.et", source: "addons/LifeFramework/Prefabs/Systems/Laundering/LF_BuyerSpot.et" },
+  // The street bins of the garbage round (#6093): the mod's LF_StreetBin (vanilla BinStreet_01 with LF_BinComponent), back to the kerb-side wall like a mailbox.
+  bins: { prefab: "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et", source: "addons/LifeFramework/Prefabs/Props/Bins/LF_StreetBin.et" },
   // The placeable ATM (#3352, #3355): each machine overrides the prefab's place id (`placeComp` is the prefab's own LF_PlaceComponent GUID) so the ATMs are told apart in LF_Places.
   atms: { prefab: "{7070D89FFB6DC880}Prefabs/Props/Money/LF_ATM.et", source: "addons/LifeFramework/Prefabs/Props/Money/LF_ATM.et", placeComp: "{7070D89FFB6DC889}", placeId: (dr) => `atm.${dr.place}.${dr.building}` },
   // A payphone booth at a kerb beside a building (#3358): back to the wall, front to the street, like a mailbox.
