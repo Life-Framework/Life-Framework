@@ -1,0 +1,40 @@
+GenericEntity Glow_lemoule_sp_b04_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 2643.16 93.19 5345
+}
+GenericEntity Glow_lemoule_sp_b10_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 2640.37 92.73 5324.11
+}
+GenericEntity Glow_lemoule_sp_b13_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 2555.16 96.54 5409.67
+}
+GenericEntity Lamp_lemoule_front_lm_sale_b01 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 2592.71 0 5345.24
+ angleY 57.4
+}
+GenericEntity Lamp_lemoule_front_lm_sale_b06 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 2596.57 0 5433.69
+ angleY 96.55
+}
+GenericEntity Lamp_lemoule_front_lm_sale_b21 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 2581.73 0 5493.37
+ angleY 115.42
+}
+GenericEntity Lamp_lemoule_front_lm_hall : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 2580.71 0 5386.35
+ angleY -76.6
+}

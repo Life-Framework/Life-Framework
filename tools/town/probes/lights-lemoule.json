@@ -1,0 +1,47 @@
+{
+ "place": "lemoule",
+ "at": "2026-12-04",
+ "glows": {
+  "Glow_sp_b04_0": {
+   "x": 2643.16,
+   "y": 93.19,
+   "z": 5345,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b10_0": {
+   "x": 2640.37,
+   "y": 92.73,
+   "z": 5324.11,
+   "on": "Garage_E_01"
+  },
+  "Glow_sp_b13_0": {
+   "x": 2555.16,
+   "y": 96.54,
+   "z": 5409.67,
+   "on": "House_Wooden_E_1I01"
+  }
+ },
+ "lamps": {
+  "Lamp_front_lm_sale_b01": {
+   "y": 89.77,
+   "ty": 89.77,
+   "on": "Eden"
+  },
+  "Lamp_front_lm_sale_b06": {
+   "y": 95.91,
+   "ty": 95.91,
+   "on": "Eden"
+  },
+  "Lamp_front_lm_sale_b21": {
+   "y": 101.98,
+   "ty": 101.98,
+   "on": "Eden"
+  },
+  "Lamp_front_lm_hall": {
+   "y": 92.16,
+   "ty": 92.16,
+   "on": "Eden"
+  }
+ },
+ "rejected": []
+}
