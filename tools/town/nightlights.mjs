@@ -69,6 +69,12 @@ export const FRONTS = [
   { id: "atm_dock", sign: [4421.26, 11022.52], from: [4419.2, 11023.7], ground: 1.7, gap: 5 },
   { id: "harbour_office", sign: [4471.72, 11141.3], from: [4470.1, 11138.8], ground: 1.4, gap: 5, search: 8, road: 2.2, clear: 1.2 },
   { id: "quay_walk", sign: [4407.96, 11111.95], from: [4413, 11112], ground: 1.6, gap: 9 },
+  // 2026-12-04 night pass (#6835, #6065, #6085): three fronts the deep passes found black at 22:00. The church tower-end door wall
+  // (kit row flowers-door, west face; a free-hung lantern there failed the audit's 0.6 m rule three times), the fence workshop b33's
+  // east door (entrance `right`, facing E) and the districts payphone booth b26 (yaw 170, faces south) at the edge of a lamp pool.
+  { id: "church_tower", sign: [4431.52, 10736.65], from: [4425.5, 10736.7], ground: 12.6 },
+  { id: "fence_east", sign: [4551.3, 10669.5], from: [4556.5, 10669.2], ground: 16.9 },
+  { id: "payphone_b26", sign: [4588.78, 10746.46], from: [4589.4, 10742.5], ground: 18.3, gap: 5 },
   // 2026-12-04 Gravette night fronts (#6765): the three for-sale plates light themselves (checked at 22:00 in an island session); the pub
   // door and the shop stand within 10 m of a lit post. The workshop b06's front door (west wall, entrance at 4159.2, 7780.3) is 25 m from the
   // nearest one and black, so the garage gets one lamp on the verge between its door and the road r01.
