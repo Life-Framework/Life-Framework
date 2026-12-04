@@ -2,7 +2,7 @@
   "schema": 1,
   "template": "village",
   "place": "lemoule",
-  "status": "proposed",
+  "status": "approved",
   "note": "Card #6926 (island polish #6021) proposes the village template's required slots (hall, board), a garage, the turf pole and the street-life and parked-cars drops, so the crossroads and the church read as lived-in. The tool's own proposal put the hall in the church b03, a pub on b01 and a shop on b02; Le Moule has no pub and no shop house (its civic building is a church, the rest are homes and farm outbuildings), so the pub, shop, fuel, house, depot, factory, farm-plot, speedtrap and taxi slots stay unmapped and the houses are homes. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map lemoule --check --template village` passes.",
   "dossier": {
     "schema": 1,
