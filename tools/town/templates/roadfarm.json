@@ -1,12 +1,17 @@
 {
   "schema": 1,
   "kind": "roadfarm",
-  "about": "A working farm off the main road: the machine shed of a vanilla farm yard gets a fuel drop tank beside it, and a payphone and the farm's name sign stand at the gate. One slot, no map marker (the payphone carries its own point of interest). Same shape as town.json, including `poi`. Tooling data: no coordinates and no place names.",
+  "about": "A working farm off the main road: the machine shed of a vanilla farm yard gets a fuel drop tank beside it, and a payphone and the farm's name sign stand at the gate. One main slot, no map marker (the payphone carries its own point of interest); the optional `kiosk` slot holds the English cover plates of the redyellow newspaper booth on the farm road (#6967). Same shape as town.json, including `poi`. Tooling data: no coordinates and no place names.",
   "slots": [
     {
       "id": "a", "required": true, "kit": "roadfarm", "host": "building", "poi": "none", "margin": 24,
       "needs": { "interior": "optional", "minArea": 40, "prefer": "near", "types": ["garage"] },
       "places": ["RoadFarm"]
+    },
+    {
+      "id": "kiosk", "required": false, "kit": "roadfarm-kiosk", "host": "street", "poi": "none",
+      "needs": { "interior": "optional", "prefer": "near", "maxDistance": 120 },
+      "places": []
     }
   ]
 }
