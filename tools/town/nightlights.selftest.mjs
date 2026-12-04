@@ -112,6 +112,26 @@ else console.log("note: no game install here: the committed Lights layer is not 
   if (gameVfsSync()) check(existsSync(lrFile) && readFileSync(lrFile, "utf8") === renderLayer("laruns", frameRows(built)), "Lights_laruns.layer matches the script (rerun node tools/town/nightlights.mjs laruns)");
 }
 
+// Gravette (#6765): the sale plates light themselves, so the only front is the workshop's west door; the resident home b03's window
+// glows come from the survey. The lamp stays within sight of the door and off the carriageway.
+{
+  const gr = loadPlace(ROOT, "gravette");
+  const grSeats = seatsPath(ROOT, "gravette");
+  const built = buildAll(gr, existsSync(grSeats) ? JSON.parse(readFileSync(grSeats, "utf8")) : null);
+  const grFronts = FRONTS.filter((f) => f.place === "gravette");
+  check(grFronts.length === 1 && built.errors.length === 0, `Gravette lights build with a lamp for the garage door (${built.errors.join("; ")})`);
+  check(built.lamps.filter((l) => l.front).length === grFronts.length, "every Gravette front has its lamp");
+  check(built.glows.every((g) => g.id === "sp:b03"), "only the resident home gets window glows (the pub b02 is kit-lit)");
+  for (const f of grFronts) {
+    const l = built.lamps.find((q) => q.name === `Lamp_front_${f.id}`);
+    const d = l ? Math.hypot(l.x - f.sign[0], l.z - f.sign[1]) : 99;
+    check(d >= 2 && d <= 9, `the ${f.id} lamp stands within sight of its door (${d.toFixed(1)} m)`);
+    check(l && nearestRoad(gr.allRoads, [l.x, l.z]).d >= 3.6 - 1e-9, `the ${f.id} lamp is off the carriageway`);
+  }
+  const grFile = layerPath(ROOT, "gravette");
+  if (gameVfsSync()) check(existsSync(grFile) && readFileSync(grFile, "utf8") === renderLayer("gravette", frameRows(built)), "Lights_gravette.layer matches the script (rerun node tools/town/nightlights.mjs gravette)");
+}
+
 // Entre-Deux (#6218): one lamp per for-sale plate and none doubled on the hall, whose kit carries its own window glows.
 {
   const ed = loadPlace(ROOT, "entre-deux");

@@ -1,0 +1,24 @@
+GenericEntity Fit_gravette_board_Place {
+ components {
+  LF_PlaceComponent "{B99089200AAB0642}" {
+   m_sKind "TownBoard"
+   m_sId "gravette.board"
+  }
+  LF_FittedBuildingComponent "{EF8C355B276F3966}" {
+  }
+ }
+ coords 4117 34.8 7818.1
+}
+GenericEntity Fit_gravette_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 4109.783 34.099 7811.871
+ angleY -146
+}
+GenericEntity Fit_gravette_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4109.503 37.2 7811.456
+ angleY -56
+}
