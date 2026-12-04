@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "place": "gravette",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "gravette",
+      "building": "b03"
+    },
+    {
+      "place": "gravette",
+      "building": "b07"
+    },
+    {
+      "place": "gravette",
+      "building": "b14"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_gravette_street-life.layer",
+  "kinds": [],
+  "rows": 10,
+  "date": "2026-12-04"
+}

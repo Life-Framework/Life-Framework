@@ -91,6 +91,13 @@ export const PLANS = {
     b17: ["bench", "bin", "flowers", "lamp"],
     b19: ["bin", "lamp"],
   },
+  // Gravette (#6805): the default plan minus the b03 bench and flower box, which the strict island audit found standing through the
+  // brick gate of the house beside it and in its door swing (0.25 m and 0.2 m): b03 keeps its bin and yard lamp.
+  gravette: {
+    b03: ["bin", "lamp"],
+    b07: ["bench", "bin", "flowers", "lamp"],
+    b14: ["bench", "bin", "flowers", "lamp"],
+  },
 };
 
 // A village home with no plan of its own: a bench and a bin at the door, flower boxes under the front wall and a lamp in the yard.
