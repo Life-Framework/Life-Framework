@@ -8459,6 +8459,21 @@ StringTable {
      Target_en_us "Dirt plots to grow cabbages, a greenhouse, and an orchard."
      Comment "Sign card for the farm north of the square, What section."
     }
+    CustomStringTableItem "{CA2BEC8D5DA6DAB1}" {
+     Id "LF-Sign_FigariHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Figari town hall sign (island polish #6860)."
+    }
+    CustomStringTableItem "{60CB9C55F1B34BA6}" {
+     Id "LF-Sign_FigariHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Figari town hall fascia on the street wall (island polish #6860). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{6DA9A11879FE29E4}" {
+     Id "LF-Sign_FigariHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Figari."
+     Comment "What line of the Figari town hall sign (island polish #6860)."
+    }
     CustomStringTableItem "{81340A56101D5A65}" {
      Id "LF-Sign_FishCounter_How"
      Target_en_us "Walk in from the quay and open the *Fish Counter* to sell your catch or buy bait and ice."
