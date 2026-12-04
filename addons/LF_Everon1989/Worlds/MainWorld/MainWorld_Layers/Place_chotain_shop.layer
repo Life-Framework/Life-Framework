@@ -9,6 +9,18 @@ GenericEntity Fit_chotain_shop_Place {
  }
  coords 7015 117.6 6019.7
 }
+GenericEntity Fit_chotain_shop_clear {
+ components {
+  LF_BaseWorldClearComponent "{46B460CFB9DF5C77}" {
+   m_sBuilding "{CFE8511B2B7E8AAA}Prefabs/Structures/Commercial/Shops/ShopModern_E_01/ShopModern_E_01.et"
+   m_aPrefabs {
+    "{1A299FE9842C8DB3}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_GroceryStore.et"
+    "{A4E5DD7DD0BCCDBD}Prefabs/Structures/BuildingParts/Signs/SignWall3D_01/SignWall3D_GroceryStore_01.et"
+   }
+  }
+ }
+ coords 7015 117.6 6019.7
+}
 GenericEntity Fit_chotain_shop_chotain_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
  components {
   LF_ShopComponent "{6B3C1D2E4F5A7081}" {
