@@ -6,14 +6,6 @@ GenericEntity Lock_morton_sp_b01 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_
  }
  coords 5159.7 14.7 3992.7
 }
-GenericEntity Lock_morton_sp_b02 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 5129.4 14.3 4043
-}
 GenericEntity Lock_morton_sp_b03 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -45,14 +37,6 @@ GenericEntity Lock_morton_sp_b08 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_
   }
  }
  coords 5081.31 14.8 4021.01
-}
-GenericEntity Lock_morton_sp_b09 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 5081.9 14.3 3996.4
 }
 GenericEntity Lock_morton_sp_b11 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
@@ -118,14 +102,6 @@ GenericEntity Lock_morton_sp_b24 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_
  }
  coords 5061.3 14.9 4014.6
 }
-GenericEntity Lock_morton_sp_b25 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 5169.8 13.3 3945.4
-}
 GenericEntity Lock_morton_sp_b26 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -141,14 +117,6 @@ GenericEntity Lock_morton_sp_b27 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_
   }
  }
  coords 5165.9 11.6 3938.7
-}
-GenericEntity Lock_morton_sp_b28 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 5078.45 14.4 3953.04
 }
 GenericEntity Lock_morton_sp_b30 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
