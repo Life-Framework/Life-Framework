@@ -75,7 +75,7 @@
    "doors": 8,
    "purpose": "b",
    "use": "village shop (the shop slot): general store counter, clerk and shelves",
-   "status": "planned",
+   "status": "exists",
    "card": "LAS",
    "issue": 6951
   },
@@ -543,7 +543,7 @@
    "doors": 3,
    "purpose": "b",
    "use": "village garage (the garage slot): mechanic and respray bay",
-   "status": "planned",
+   "status": "flight",
    "card": "LAG",
    "issue": 6952
   },

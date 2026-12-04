@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{F27A4D91E3C60B58}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Lemoule_Hall.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
