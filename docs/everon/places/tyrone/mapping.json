@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "tyrone",
+  "status": "proposed",
+  "note": "Card #6762 (island polish #6021) proposes the village template's required slots (hall, board), the `turf` slot the pole needs, and the street-life and parked-cars drops so the village reads as lived-in. Pub, shop, fuel, garage, house, depot, factory, farm-plot, speedtrap and taxi stay unmapped: Tyrone has no civic or commercial building (eight houses, a townhouse, two garages, sheds and greenhouses), so the houses are homes for sale, residents' homes or locked (purpose.json). Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map tyrone --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-04",
+    "buildings": 40,
+    "freePlots": 6
+  },
+  "slots": {
+    "hall": {
+      "building": "b23",
+      "score": 0.839,
+      "why": [
+        "type house",
+        "large: 663 m2, 60.7 m out",
+        "interior yes",
+        "the one house big enough for a hall: House_Village_E_1L03t, 663 m2, 13 door entities, 60.7 m south of the centre on the main street r02 (every other house is under 530 m2)"
+      ],
+      "alternatives": [
+        {
+          "building": "b35",
+          "score": 0.788
+        },
+        {
+          "building": "b28",
+          "score": 0.727
+        },
+        {
+          "building": "b10",
+          "score": 0.71
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p1",
+      "hostless": true,
+      "why": [
+        "p1 (42 x 32 m, ground 36 to 38 m, flat) is the one open lawn of the survey big enough for a pole: 66 m south-east of the centre on the east side of the main street r02, 25.7 m off its centre line and 53 m from the hall b23, so a crew standing there is in plain view from the road and the hall front",
+        "the tool proposed p5 (46 x 10 m, 11.8 m off the road r15): a strip along a road, no room for a pole and its ring, so it is not used",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "tyrone",
+          "building": "b02"
+        },
+        {
+          "place": "tyrone",
+          "building": "b03"
+        },
+        {
+          "place": "tyrone",
+          "building": "b08"
+        },
+        {
+          "place": "tyrone",
+          "building": "b10"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6762: benches, bins, flower boxes and washing lines on the village's homes, one drop per house: b02 (25.9 m out, east of the crossroads), b03 (31.3 m, west), b08 (39.6 m, the small cottage on the east road) and b10 (47.4 m, the west farmhouse), all within 60 m of the survey centre, so the props read as lived-in street life",
+        "none hosts another slot (b23 holds the hall, b01 the board, p1 the turf pole), so the props never crowd the hall front, the board kerb or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "tyrone",
+          "building": "b02"
+        },
+        {
+          "place": "tyrone",
+          "building": "b03"
+        },
+        {
+          "place": "tyrone",
+          "building": "b11"
+        },
+        {
+          "place": "tyrone",
+          "building": "b08"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6762: four parked-car markers: the main-street kerb of b02, the driveways of b03 and b08 and the garage b11, so the crossroads and the east and west roads are not empty",
+        "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the board kerb (b01 frontage), the turf pole's lawn or a door, which the fit card's contact check enforces"
+      ]
+    },
+    "board": {
+      "building": "b01",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01 (townhouse), 24.7 m from the centre; the kit sets it against the kerb"
+      ]
+    }
+  }
+}
