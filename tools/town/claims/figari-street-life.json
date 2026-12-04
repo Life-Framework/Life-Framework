@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "figari",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "figari",
+      "building": "b03"
+    },
+    {
+      "place": "figari",
+      "building": "b04"
+    },
+    {
+      "place": "figari",
+      "building": "b05"
+    },
+    {
+      "place": "figari",
+      "building": "b13"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_figari_street-life.layer",
+  "kinds": [],
+  "rows": 13,
+  "date": "2026-12-04"
+}
