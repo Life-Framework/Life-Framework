@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "gravette",
+  "slot": "shop",
+  "building": "b01",
+  "kit": "gravette-shop",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_gravette_shop.layer",
+  "kinds": [
+    "StoreCounter"
+  ],
+  "rows": 42,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_gravette_shop_Place"
+  },
+  "date": "2026-12-04"
+}

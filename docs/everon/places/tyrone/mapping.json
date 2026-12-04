@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b23",
+      "kit": "tyrone-hall",
       "score": 0.839,
       "why": [
         "type house",
@@ -38,6 +39,7 @@
     "turf": {
       "plot": "p1",
       "hostless": true,
+      "kit": "tyrone-turf",
       "why": [
         "p1 (42 x 32 m, ground 36 to 38 m, flat) is the one open lawn of the survey big enough for a pole: 66 m south-east of the centre on the east side of the main street r02, 25.7 m off its centre line and 53 m from the hall b23, so a crew standing there is in plain view from the road and the hall front",
         "the tool proposed p5 (46 x 10 m, 11.8 m off the road r15): a strip along a road, no room for a pole and its ring, so it is not used",
@@ -76,7 +78,8 @@
         },
         {
           "place": "tyrone",
-          "building": "b03"
+          "building": "b03",
+          "nudge": [-0.8, 0.6]
         },
         {
           "place": "tyrone",
@@ -94,6 +97,7 @@
     },
     "board": {
       "building": "b01",
+      "kit": "tyrone-board",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (townhouse), 24.7 m from the centre; the kit sets it against the kerb"

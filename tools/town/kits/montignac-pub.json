@@ -82,6 +82,13 @@
       "class": "LF_NpcBaseEntity",
       "config": [
         {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"barkeeper_montignac\""
+          },
+          "blocks": []
+        },
+        {
           "component": "LF_CounterOutletComponent",
           "set": {
             "m_sBuyerId": "\"bar_montignac\""

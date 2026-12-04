@@ -1,0 +1,11 @@
+{
+ "schema": 1,
+ "place": "gravette",
+ "homes": [
+  {
+   "id": "sp:b03",
+   "resident": "gravette_lambert",
+   "placeId": "gravette.home.gravette_lambert"
+  }
+ ]
+}

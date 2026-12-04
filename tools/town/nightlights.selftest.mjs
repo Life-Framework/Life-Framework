@@ -112,6 +112,26 @@ else console.log("note: no game install here: the committed Lights layer is not 
   if (gameVfsSync()) check(existsSync(lrFile) && readFileSync(lrFile, "utf8") === renderLayer("laruns", frameRows(built)), "Lights_laruns.layer matches the script (rerun node tools/town/nightlights.mjs laruns)");
 }
 
+// Gravette (#6765): the sale plates light themselves, so the only front is the workshop's west door; the resident home b03's window
+// glows come from the survey. The lamp stays within sight of the door and off the carriageway.
+{
+  const gr = loadPlace(ROOT, "gravette");
+  const grSeats = seatsPath(ROOT, "gravette");
+  const built = buildAll(gr, existsSync(grSeats) ? JSON.parse(readFileSync(grSeats, "utf8")) : null);
+  const grFronts = FRONTS.filter((f) => f.place === "gravette");
+  check(grFronts.length === 1 && built.errors.length === 0, `Gravette lights build with a lamp for the garage door (${built.errors.join("; ")})`);
+  check(built.lamps.filter((l) => l.front).length === grFronts.length, "every Gravette front has its lamp");
+  check(built.glows.every((g) => g.id === "sp:b03"), "only the resident home gets window glows (the pub b02 is kit-lit)");
+  for (const f of grFronts) {
+    const l = built.lamps.find((q) => q.name === `Lamp_front_${f.id}`);
+    const d = l ? Math.hypot(l.x - f.sign[0], l.z - f.sign[1]) : 99;
+    check(d >= 2 && d <= 9, `the ${f.id} lamp stands within sight of its door (${d.toFixed(1)} m)`);
+    check(l && nearestRoad(gr.allRoads, [l.x, l.z]).d >= 3.6 - 1e-9, `the ${f.id} lamp is off the carriageway`);
+  }
+  const grFile = layerPath(ROOT, "gravette");
+  if (gameVfsSync()) check(existsSync(grFile) && readFileSync(grFile, "utf8") === renderLayer("gravette", frameRows(built)), "Lights_gravette.layer matches the script (rerun node tools/town/nightlights.mjs gravette)");
+}
+
 // Entre-Deux (#6218): one lamp per for-sale plate and none doubled on the hall, whose kit carries its own window glows.
 {
   const ed = loadPlace(ROOT, "entre-deux");
@@ -128,6 +148,27 @@ else console.log("note: no game install here: the committed Lights layer is not 
   }
   const edFile = layerPath(ROOT, "entre-deux");
   if (gameVfsSync()) check(existsSync(edFile) && readFileSync(edFile, "utf8") === renderLayer("entre-deux", frameRows(built)), "Lights_entre-deux.layer matches the script (rerun node tools/town/nightlights.mjs entre-deux)");
+}
+
+// Tyrone (#6763): the sale plates light themselves, so the only front is the hall's road-side wall; the townhouse's two glows and the
+// three dead posts' heads come from the survey. The lamp stays within sight of the hall wall and off the carriageway.
+{
+  const ty = loadPlace(ROOT, "tyrone");
+  const tySeats = seatsPath(ROOT, "tyrone");
+  const built = buildAll(ty, existsSync(tySeats) ? JSON.parse(readFileSync(tySeats, "utf8")) : null);
+  const tyFronts = FRONTS.filter((f) => f.place === "tyrone");
+  check(tyFronts.length === 1 && built.errors.length === 0, `Tyrone lights build with a lamp for the hall front (${built.errors.join("; ")})`);
+  check(built.lamps.filter((l) => l.front).length === tyFronts.length, "every Tyrone front has its lamp");
+  check(built.heads.length === 3, `the three dead posts get a lamp head (${built.heads.length})`);
+  check(built.glows.length > 0 && built.glows.every((g) => g.id === "sp:b01" || g.id === "sp:b28"), "only the two resident homes get window glows");
+  for (const f of tyFronts) {
+    const l = built.lamps.find((q) => q.name === `Lamp_front_${f.id}`);
+    const d = l ? Math.hypot(l.x - f.sign[0], l.z - f.sign[1]) : 99;
+    check(d >= 2 && d <= 9, `the ${f.id} lamp stands within sight of its wall (${d.toFixed(1)} m)`);
+    check(l && nearestRoad(ty.allRoads, [l.x, l.z]).d >= 3.6 - 1e-9, `the ${f.id} lamp is off the carriageway`);
+  }
+  const tyFile = layerPath(ROOT, "tyrone");
+  if (gameVfsSync()) check(existsSync(tyFile) && readFileSync(tyFile, "utf8") === renderLayer("tyrone", frameRows(built)), "Lights_tyrone.layer matches the script (rerun node tools/town/nightlights.mjs tyrone)");
 }
 
 // A lamp whose ring meets a rock, stands on a wall, or sits on a steep bank is blocked; a lamp on level ground beside a kerb is not;

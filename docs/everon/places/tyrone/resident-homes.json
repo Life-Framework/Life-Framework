@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "place": "tyrone",
+ "homes": [
+  {
+   "id": "sp:b01",
+   "resident": "tyrone_roux",
+   "placeId": "tyrone.home.tyrone_roux"
+  },
+  {
+   "id": "sp:b28",
+   "resident": "tyrone_moreau",
+   "placeId": "tyrone.home.tyrone_moreau"
+  }
+ ]
+}

@@ -54,9 +54,10 @@
    "z": 7794.3,
    "doors": 10,
    "purpose": "b",
-   "use": "village pub (the pub slot): opens when the pub card fits it",
-   "status": "planned",
-   "card": "GRP"
+   "use": "village pub (the pub slot): fitted, the barkeeper and counter serve it",
+   "status": "exists",
+   "card": "GRP",
+   "issue": 6794
   },
   {
    "id": "sp:b03",
@@ -147,7 +148,7 @@
    "doors": 13,
    "purpose": "d",
    "use": "village hall (the hall slot): clerk and licence desk",
-   "status": "planned",
+   "status": "exists",
    "card": "GRU"
   },
   {

@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b09",
+      "kit": "gravette-hall",
       "score": 0.839,
       "why": [
         "type house",
@@ -37,6 +38,7 @@
     },
     "pub": {
       "building": "b02",
+      "kit": "gravette-pub",
       "score": 0.871,
       "why": [
         "type pub (first choice)",
@@ -61,6 +63,7 @@
     },
     "shop": {
       "building": "b01",
+      "kit": "gravette-shop",
       "score": 0.758,
       "why": [
         "type house",
@@ -85,6 +88,7 @@
     },
     "garage": {
       "building": "b06",
+      "kit": "gravette-garage",
       "score": 0.79,
       "why": [
         "type garage (first choice)",
@@ -161,6 +165,7 @@
     },
     "board": {
       "building": "b01",
+      "kit": "gravette-board",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (house), 22.2 m from the centre; the kit sets it against the kerb"
