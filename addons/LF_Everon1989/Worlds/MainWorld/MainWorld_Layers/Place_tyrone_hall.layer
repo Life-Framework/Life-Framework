@@ -98,6 +98,14 @@ GenericEntity Fit_tyrone_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Sig
  coords 4908.277 39.2 9155.76
  angleY 13
 }
+GameEntity Fit_tyrone_hall_hall_front_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4906.848 36.229 9158.46
+ angleY -167
+}
+GenericEntity Fit_tyrone_hall_hall_front_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4906.848 36.626 9158.46
+ angleY -167
+}
 LF_NpcBaseEntity Fit_tyrone_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
  coords 4908.339 36.653 9152.472
  angleY 103
