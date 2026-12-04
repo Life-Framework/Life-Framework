@@ -30,7 +30,7 @@ GenericEntity Fit_saint_philippe_harbour_harbour_fill_door : "{48C71AB2F68AE20A}
  angleY 122
 }
 GenericEntity Fit_saint_philippe_harbour_harbour_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4474.407 4.1 11141.833
+ coords 4474.026 3.7 11142.072
  angleY 122
 }
 GenericEntity Fit_saint_philippe_harbour_harbour_rope : "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et" {
@@ -54,6 +54,6 @@ GenericEntity Fit_saint_philippe_harbour_harbour_trap_2 : "{93737DC0B2AB7E62}Pre
  angleY -138
 }
 GenericEntity Fit_saint_philippe_harbour_harbour_crate : "{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et" {
- coords 4473.347 1.531 11145.798
+ coords 4473.771 1.531 11146.476
  angleY 127
 }
