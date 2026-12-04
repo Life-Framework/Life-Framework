@@ -8459,6 +8459,21 @@ StringTable {
      Target_en_us "Dirt plots to grow cabbages, a greenhouse, and an orchard."
      Comment "Sign card for the farm north of the square, What section."
     }
+    CustomStringTableItem "{9CD86E80D04B95D2}" {
+     Id "LF-Sign_FigariGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Figari garage sign (#6862)."
+    }
+    CustomStringTableItem "{54ECF255A2F09D48}" {
+     Id "LF-Sign_FigariGarage_Title"
+     Target_en_us "Figari Garage"
+     Comment "Title painted on the Figari garage fascia on the front wall (#6862). Shown in the prompt as Read: Figari Garage."
+    }
+    CustomStringTableItem "{F11F22CFBA5A3D24}" {
+     Id "LF-Sign_FigariGarage_What"
+     Target_en_us "The lock-up garage at the north gate: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Figari garage sign (#6862)."
+    }
     CustomStringTableItem "{81340A56101D5A65}" {
      Id "LF-Sign_FishCounter_How"
      Target_en_us "Walk in from the quay and open the *Fish Counter* to sell your catch or buy bait and ice."
