@@ -1,0 +1,81 @@
+GenericEntity Fit_saint_philippe_districts_bins_drop_b51 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {
+ coords 4664.218 17.33 10574.356
+ angleY 26
+ scale 1
+}
+GenericEntity Fit_saint_philippe_districts_bins_glow_b51 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4664.284 19.23 10574.491
+ angleY 26
+}
+GenericEntity Fit_saint_philippe_districts_bins_drop_b56 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {
+ coords 4506.232 14.83 10718.499
+ angleY -98
+ scale 1
+}
+GenericEntity Fit_saint_philippe_districts_bins_glow_b56 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4506.083 16.73 10718.478
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_districts_bins_drop_b73 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {
+ coords 4504.645 14.93 10736.963
+ angleY 171
+ scale 1
+}
+GenericEntity Fit_saint_philippe_districts_bins_glow_b73 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4504.668 16.83 10736.815
+ angleY 171
+}
+GenericEntity Fit_saint_philippe_districts_bins_drop_b43 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {
+ coords 4536.425 16.43 10722.949
+ angleY -8
+ scale 1
+}
+GenericEntity Fit_saint_philippe_districts_bins_glow_b43 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4536.404 18.33 10723.098
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_districts_bins_drop_b50 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {
+ coords 4531.471 16.03 10740.771
+ angleY 171
+ scale 1
+}
+GenericEntity Fit_saint_philippe_districts_bins_glow_b50 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4531.494 17.93 10740.623
+ angleY 171
+}
+GenericEntity Fit_saint_philippe_districts_bins_drop_b66 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {
+ coords 4516.513 15.33 10738.475
+ angleY 171
+ scale 1
+}
+GenericEntity Fit_saint_philippe_districts_bins_glow_b66 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4516.536 17.23 10738.327
+ angleY 171
+}
+GenericEntity Fit_saint_philippe_districts_bins_drop_b27 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {
+ coords 4566.379 18.53 10699.732
+ angleY 171
+ scale 1
+}
+GenericEntity Fit_saint_philippe_districts_bins_glow_b27 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4566.402 20.43 10699.584
+ angleY 171
+}
+GenericEntity Fit_saint_philippe_districts_bins_drop_b49 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {
+ coords 4543.823 17.43 10761.462
+ angleY 80
+ scale 1
+}
+GenericEntity Fit_saint_philippe_districts_bins_glow_b49 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4543.971 19.33 10761.488
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_districts_bins_drop_b11 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {
+ coords 4648.258 20.03 10750.987
+ angleY 92
+ scale 1
+}
+GenericEntity Fit_saint_philippe_districts_bins_glow_b11 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4648.408 21.93 10750.982
+ angleY 92
+}
