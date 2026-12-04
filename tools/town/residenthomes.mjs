@@ -81,6 +81,14 @@ export const HOMES_BY_PLACE = {
   gravette: [
     { row: "sp:b03", resident: "gravette_lambert", key: "GravetteLambert", plate: "Mr. P. Lambert", doorLight: true },
   ],
+  // Figari (#6868): the three resident homes of the purpose table (card FGR, #6854): the townhouse b04 south-west of the square (Mme. L. Garnier), the
+  // main-street house b05 (Mr. G. Perrin) and the west-road house b13 (Mr. H. Duval). The village has no street lamps, so each home carries a porch
+  // light (`doorLight`) for the 22:00 look.
+  figari: [
+    { row: "sp:b04", resident: "figari_garnier", key: "FigariGarnier", plate: "Mme. L. Garnier", doorLight: true },
+    { row: "sp:b05", resident: "figari_perrin", key: "FigariPerrin", plate: "Mr. G. Perrin", doorLight: true, lightOut: 0.12, lightLift: 0.5 },
+    { row: "sp:b13", resident: "figari_duval", key: "FigariDuval", plate: "Mr. H. Duval", doorLight: true },
+  ],
   // Tyrone (#6807): the two resident homes of the purpose table (card TYL, #6763): the townhouse b01 behind the town board (Mrs. C. Roux) and the
   // north-road house b28 (Mr. J. Moreau). The hamlet has no street lamps, so each home carries a porch light (`doorLight`) for the 22:00 look.
   tyrone: [
@@ -89,7 +97,7 @@ export const HOMES_BY_PLACE = {
   ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", figari: "Figari" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";
@@ -206,9 +214,12 @@ export function anchorSpots(h, plate, ground = null) {
 }
 
 // Pure: where a home's porch light stands, from its plate ({ coords, yaw }): out along the plate's facing, up a little.
-export function lightAt(plate) {
+// A home may set `lightOut` / `lightLift` when the default reads unattached on its wall (the audit measures along the world axes, #6868).
+export function lightAt(plate, h = {}) {
   const a = (plate.yaw * Math.PI) / 180;
-  return [r3(plate.coords[0] + Math.sin(a) * LIGHT_OUT), r3(plate.coords[1] + LIGHT_LIFT), r3(plate.coords[2] + Math.cos(a) * LIGHT_OUT)].join(" ");
+  const out = h.lightOut ?? LIGHT_OUT;
+  const lift = h.lightLift ?? LIGHT_LIFT;
+  return [r3(plate.coords[0] + Math.sin(a) * out), r3(plate.coords[1] + lift), r3(plate.coords[2] + Math.cos(a) * out)].join(" ");
 }
 
 // Pure: the layer text for one home: the marker that is the House place, the plate, the porch light (a home with `doorLight`) and the door anchor.
@@ -303,7 +314,7 @@ export function renderHome({ place, h, marker, plate, ground = null }) {
   // The porch light: the plate's own wall plane, a little out and up, so it lights the plate and the doorstep and stays on the wall.
   const lit = !h.doorLight ? [] : [
     `GenericEntity ${entityName("ResidentLight", place, id)} : "${LIGHT_PREFAB}" {`,
-    ` coords ${lightAt(plate)}`,
+    ` coords ${lightAt(plate, h)}`,
     "}",
   ];
   const glowAt = [r3(plate.coords[0] + Math.sin(a) * GLOW_OUT), r3(plate.coords[1] + GLOW_UP), r3(plate.coords[2] + Math.cos(a) * GLOW_OUT)];

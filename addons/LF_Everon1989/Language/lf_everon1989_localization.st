@@ -7174,6 +7174,21 @@ StringTable {
      Target_en_us "Marcel Roux"
      Comment "Saint-Philippe dock cast (harbour master, #4466): display name."
     }
+    CustomStringTableItem "{6868B00000000003}" {
+     Id "LF-Resident_figari_duval_Name"
+     Target_en_us "Henri Duval"
+     Comment "Figari resident figari_duval: display name (#6868)."
+    }
+    CustomStringTableItem "{6868B00000000001}" {
+     Id "LF-Resident_figari_garnier_Name"
+     Target_en_us "Louise Garnier"
+     Comment "Figari resident figari_garnier: display name (#6868)."
+    }
+    CustomStringTableItem "{6868B00000000002}" {
+     Id "LF-Resident_figari_perrin_Name"
+     Target_en_us "Gilbert Perrin"
+     Comment "Figari resident figari_perrin: display name (#6868)."
+    }
     CustomStringTableItem "{5C2B8E41A9D07F36}" {
      Id "LF-Resident_foreman_coalmans_brow_Name"
      Target_en_us "Bruno Faure"
@@ -8953,6 +8968,21 @@ StringTable {
      Id "LF-Sign_Home_ChotainBesson_Title"
      Target_en_us "The Bessons"
      Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
+    }
+    CustomStringTableItem "{F52525F008F80492}" {
+     Id "LF-Sign_Home_FigariDuval_Title"
+     Target_en_us "Mr. H. Duval"
+     Comment "Brass name plate beside the door of figari_duval's home on Figari (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. H. Duval."
+    }
+    CustomStringTableItem "{286E2BA217ADEEAB}" {
+     Id "LF-Sign_Home_FigariGarnier_Title"
+     Target_en_us "Mme. L. Garnier"
+     Comment "Brass name plate beside the door of figari_garnier's home on Figari (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme. L. Garnier."
+    }
+    CustomStringTableItem "{FF18DA5A8D5AB190}" {
+     Id "LF-Sign_Home_FigariPerrin_Title"
+     Target_en_us "Mr. G. Perrin"
+     Comment "Brass name plate beside the door of figari_perrin's home on Figari (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. G. Perrin."
     }
     CustomStringTableItem "{F72510FC1FC70CBF}" {
      Id "LF-Sign_Home_GravetteLambert_Title"
