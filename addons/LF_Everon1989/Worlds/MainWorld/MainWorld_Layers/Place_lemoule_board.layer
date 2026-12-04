@@ -1,0 +1,24 @@
+GenericEntity Fit_lemoule_board_Place {
+ components {
+  LF_PlaceComponent "{306E5B5A98EBC663}" {
+   m_sKind "TownBoard"
+   m_sId "lemoule.board"
+  }
+  LF_FittedBuildingComponent "{8869B966061FCF51}" {
+  }
+ }
+ coords 2650.8 94.6 5401.7
+}
+GenericEntity Fit_lemoule_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 2670.085 94.455 5393.417
+ angleY 129
+}
+GenericEntity Fit_lemoule_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 2669.815 97 5392.607
+ angleY 129
+}
