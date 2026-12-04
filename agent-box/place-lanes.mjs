@@ -291,8 +291,11 @@ export function laneRows(list, doors, kids = [], { allow = [], bounds = {} } = {
     const obst = obstaclesOf(room, list, kids);
     const targets = targetsOf(room, list);
     const problems = [];
-    const used = obst.reduce((s, o) => s + footprintArea(o.f), 0);
-    const area = furnishedArea(room, obst);
+    // The building prefab's own children (`kid:` ids) are not furniture anyone placed: an unfurnished barn is not "crowded" by the two
+    // props baked into it (#6758). They still block lanes below; a room with an LF prop in it is judged over every prop, as before.
+    const hasPlaced = obst.some((o) => !String(o.id).startsWith("kid:"));
+    const used = hasPlaced ? obst.reduce((s, o) => s + footprintArea(o.f), 0) : 0;
+    const area = hasPlaced ? furnishedArea(room, obst) : 0;
     const ratio = area > 0 ? used / area : 0;
     if (ratio > LANE_LIMITS.crowding) problems.push({ kind: "crowded", amount: ratio, text: `props cover ${Math.round(ratio * 100)}% of the furnished floor (${r2(used)} of ${r2(area)} m2; limit ${Math.round(LANE_LIMITS.crowding * 100)}%): ${obst.length} props in ${room.name}` });
     const wide = laneMap(room, obst.map((o) => o.f), LANE_LIMITS.shopLane / 2);
@@ -513,6 +516,18 @@ export function selftest(fail = (m) => {
   const lane = (kids) => laneRows(paneList, paneDoors, kids, { bounds: paneBounds }).some((r) => r.problems.some((p) => p.kind === "lane"));
   if (!lane([cabinetKid])) fail("door pane: a cabinet in the doorway no longer closes it");
   if (lane([paneKid])) fail("door pane: lane row for the building's own door pane");
+  // #6758: the two props baked into a barn prefab are not "crowded" furniture; the same room with an LF kit in it is still judged.
+  // red-proof: 2026-12-04, with every obstacle counted the selftest printed "FAILED barn: crowded by its own prefab props"; restored, OK.
+  const barnBounds = { "Barn_Own@100,100": { min: [100, 100], max: [106, 106] } };
+  const barnDoors = [{ name: "Door", root: "Barn_Own", rp: [100, 10, 100], box: ob([103, 11, 100], [0.7, 1.2, 0.1]), clip: [] }];
+  const barnKids = [
+    { name: "GenericEntity", root: "Barn_Own", box: ob([102, 10.8, 103], [1.2, 1.0, 1.2]) },
+    { name: "GenericEntity", root: "Barn_Own", box: ob([104.5, 10.8, 103], [1.2, 1.0, 1.2]) },
+  ];
+  const barnCrowded = (list, kids) => laneRows(list, barnDoors, kids, { bounds: barnBounds }).some((r) => r.problems.some((p) => p.kind === "crowded"));
+  if (barnCrowded([], barnKids)) fail("barn: crowded by its own prefab props");
+  const barnKit = [mk("Crate_A", ob([102, 10.5, 105], [1.2, 0.5, 1.2])), mk("Crate_B", ob([104.5, 10.5, 105], [1.2, 0.5, 1.2]))];
+  if (!barnCrowded(barnKit, barnKids)) fail("barn: an LF kit that fills the floor is no longer judged");
   const wallRows = [
     { name: "Wardrobe_1", layer: "t.layer", x: 108, y: 11, z: 108, problems: [{ kind: "through-wall", amount: 1, text: "stands through Office" }] },
     { name: "Bed_1", layer: "t.layer", x: 109, y: 11, z: 109, problems: [{ kind: "overlaps", amount: 1, text: "overlaps Wardrobe_1 by 0.3 m" }] },
