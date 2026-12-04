@@ -60,3 +60,15 @@ GenericEntity Fit_saint_philippe_church_church_fill_nave : "{48C71AB2F68AE20A}Pr
  coords 4449.341 15.9 10735.618
  angleY -98
 }
+GenericEntity Fit_saint_philippe_church_church_fill_rear : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4440.428 15.9 10734.365
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_church_candle_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4458.451 14.3 10736.898
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_church_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4430.237 15.5 10736.467
+ angleY -98
+}
