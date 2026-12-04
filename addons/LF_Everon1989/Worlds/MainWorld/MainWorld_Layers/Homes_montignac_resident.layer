@@ -35,7 +35,7 @@ GenericEntity ResidentDoor_montignac_sp_b146 {
    m_sAnchorId "door"
   }
  }
- coords 4732.735 164.1 6901.771
+ coords 4732.735 164.753 6901.771
  angleY 46
 }
 GenericEntity ResidentBench_montignac_sp_b146 {
@@ -44,7 +44,7 @@ GenericEntity ResidentBench_montignac_sp_b146 {
    m_sAnchorId "bench"
   }
  }
- coords 4735 164.1 6901.873
+ coords 4735 164.965 6901.873
  angleY 46
 }
 GenericEntity ResidentHome_montignac_sp_b151 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -133,7 +133,7 @@ GenericEntity ResidentDoor_montignac_sp_b155 {
    m_sAnchorId "door"
   }
  }
- coords 4670.367 160.8 6909.394
+ coords 4670.367 161.018 6909.394
  angleY 20
 }
 GenericEntity ResidentBench_montignac_sp_b155 {
@@ -142,7 +142,7 @@ GenericEntity ResidentBench_montignac_sp_b155 {
    m_sAnchorId "bench"
   }
  }
- coords 4672.358 160.8 6910.478
+ coords 4672.358 161.083 6910.478
  angleY 20
 }
 GenericEntity ResidentHome_montignac_sp_b159 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {

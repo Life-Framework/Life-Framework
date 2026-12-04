@@ -244,7 +244,7 @@ export function obstaclesOf(room, list, kids = []) {
   };
   for (const { idx, e, m } of list) if (!String(idx).startsWith("shelf:")) keep(e, m, idx);
   for (const k of kids) {
-    if (!ownKid(room, k)) continue;
+    if (!ownKid(room, k) || isDoorPane(room, k)) continue;
     const e = { name: k.name, prefab: k.name };
     keep(e, { box: k.box, bmin: [0, 0, 0], bmax: [0, 0, 0] }, `kid:${k.name}`);
   }
@@ -252,6 +252,22 @@ export function obstaclesOf(room, list, kids = []) {
 }
 
 const ownKid = (room, k) => room.name === k.root;
+
+// A building prefab bakes a glazed or panelled pane into its door: a thin child (at most 0.2 m thick) lying on an entrance leaf, the
+// same way round and within 0.35 m of its centre (the fuel kiosk shed's 1.6 x 2.55 m pane, 0.12 m off the leaf). The pane is the door
+// itself, not furniture in front of it: it must not close the entrance cell of the lane map (#6752).
+const PANE_CENTRE = 0.35;
+const PANE_THICK = 0.2;
+export function isDoorPane(room, k) {
+  const kf = footprint(k.box);
+  const [thinAxis, thick] = kf.hu <= kf.hv ? [kf.u, kf.hu] : [kf.v, kf.hv];
+  if (2 * thick > PANE_THICK) return false;
+  return room.entrances.some((d) => {
+    const df = footprint(d.box);
+    const dThin = df.hu <= df.hv ? df.u : df.v;
+    return Math.hypot(kf.c[0] - df.c[0], kf.c[1] - df.c[1]) <= PANE_CENTRE && Math.abs(dot2(thinAxis, dThin)) > 0.9;
+  });
+}
 
 const targetsOf = (room, list) => {
   const t = [];
@@ -485,6 +501,18 @@ export function selftest(fail = (m) => {
   const boothList = [mk("Crate_Booth", ob([100.6, 10.5, 100.6], [0.5, 0.5, 0.5]))];
   const boothDoors = [{ name: "Door", root: "Booth_1", rp: [100, 10, 100], box: ob([100.6, 11, 100], [0.4, 1.0, 0.05]), clip: [] }];
   if (laneRows(boothList, boothDoors, [], { bounds: { "Booth_1@100,100": { min: [100, 100], max: [101.2, 101.2] } } }).length) fail("booth: a room row for a 1.2 m booth");
+  // #6752: a pane baked into the building's own door leaf is the door, not a prop in the doorway; a cabinet baked in front of it still is.
+  // red-proof: 2026-12-04, with isDoorPane returning false the selftest printed "FAILED door pane: lane row for the building's own door pane"; restored, OK.
+  const paneAtm = mk("Atm_Pane", ob([105.2, 10.9, 101], [0.3, 0.9, 0.25]));
+  paneAtm.e.actions = ["LF_AtmAction"];
+  const paneList = [paneAtm];
+  const paneDoors = [{ name: "Door", root: "Shed_Pane", rp: [100, 10, 100], box: ob([103, 11, 100], [0.7, 1.2, 0.1]), clip: [] }];
+  const paneBounds = { "Shed_Pane@100,100": { min: [100, 100], max: [106, 106] } };
+  const paneKid = { name: "GenericEntity", root: "Shed_Pane", box: ob([103.05, 11, 100.08], [0.8, 1.2, 0.08]) };
+  const cabinetKid = { name: "GenericEntity", root: "Shed_Pane", box: ob([103, 10.8, 100.35], [0.8, 1.0, 0.5]) };
+  const lane = (kids) => laneRows(paneList, paneDoors, kids, { bounds: paneBounds }).some((r) => r.problems.some((p) => p.kind === "lane"));
+  if (!lane([cabinetKid])) fail("door pane: a cabinet in the doorway no longer closes it");
+  if (lane([paneKid])) fail("door pane: lane row for the building's own door pane");
   const wallRows = [
     { name: "Wardrobe_1", layer: "t.layer", x: 108, y: 11, z: 108, problems: [{ kind: "through-wall", amount: 1, text: "stands through Office" }] },
     { name: "Bed_1", layer: "t.layer", x: 109, y: 11, z: 109, problems: [{ kind: "overlaps", amount: 1, text: "overlaps Wardrobe_1 by 0.3 m" }] },
