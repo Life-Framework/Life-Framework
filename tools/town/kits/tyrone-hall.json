@@ -7,7 +7,8 @@
     "also": [
       "docs/everon/catalog-props.json",
       "tools/town/kits/arrival.json",
-      "tools/town/kits/levie-turf.json"
+      "tools/town/kits/levie-turf.json",
+      "tools/town/kits/chess.json"
     ],
     "origin": "building",
     "frame": "building-local"
@@ -239,6 +240,42 @@
           "blocks": []
         }
       ]
+    },
+    {
+      "id": "hall-front-lamp",
+      "name": "Tyrone_Hall_Front_Lamp",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.6,
+        0,
+        -6.8
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "mount": "ground",
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.013
+    },
+    {
+      "id": "hall-front-glow",
+      "name": "Tyrone_Hall_Front_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.6,
+        0,
+        -6.8
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "mount": "ground",
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.4
     },
     {
       "id": "hall-clerk",
