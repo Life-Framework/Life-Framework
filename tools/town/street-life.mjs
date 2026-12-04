@@ -41,6 +41,9 @@ export const PROPS = {
   line: { prefab: "{801E1CA69F368C44}Prefabs/Structures/Civilian/ClotheslineFrame_01.et", source: VANILLA_SOURCE, wall: false, gap: 2.5, rear: 3.2, doors: true, half: 1.2, optional: true },
   // The vanilla street lamp of the village dressing layer: free-standing in the front yard, on probed level ground, clear of doors and of the next house.
   lamp: { prefab: "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et", source: VANILLA_SOURCE, wall: false, gap: 3, rear: 2.5, doors: true, ground: true, rotate: false, half: 0.3, optional: true },
+  // The same lamp, but only where it stands within `near` metres of the house's bench, so the bench sits in its pool at 22:00 (Le Moule #6934;
+  // the plain lamp took the first clear spot, 12 to 26 m from the bench on Villeneuf, Figari and Morton). A house with no such spot goes without.
+  "lamp-near": { prefab: "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et", source: VANILLA_SOURCE, wall: false, gap: 3, rear: 2.5, doors: true, ground: true, rotate: false, half: 0.3, optional: true, near: 6 },
 };
 
 // One house, its props in order, per place. A bench and a bin sit at the door, flower boxes under the front windows, a washing line behind.
@@ -135,6 +138,13 @@ export const PLANS = {
     b09: ["bench", "bin", "flowers", "lamp"],
     b10: ["bench", "bin", "flowers", "lamp"],
     b19: ["bin", "lamp"],
+  },
+  // Le Moule (#6934): each home keeps a yard lamp within 6 m of its bench (`lamp-near`), so the bench stands in the lamp's pool at 22:00.
+  // Props the strict island audit refuses are dropped below.
+  lemoule: {
+    b01: ["bench", "bin", "flowers", "lamp-near"],
+    b04: ["bench", "bin", "flowers", "lamp-near"],
+    b06: ["bench", "bin", "flowers", "lamp-near"],
   },
 };
 
@@ -271,6 +281,13 @@ async function planProp({ kind, building, dossier, root, shell, readGame, others
       refusals[why] = 1;
       continue;
     }
+    if (prop.near) {
+      const bench = others.find((o) => o.kind === "bench" || o.kind === "bench-red");
+      if (bench && Math.hypot(bench.x - e.coords[0], bench.z - e.coords[2]) > prop.near) {
+        refusals[`more than ${prop.near} m from the bench`] = 1;
+        continue;
+      }
+    }
     if (prop.wall) {
       const a = (e.yaw * Math.PI) / 180;
       const out = prop.out ?? 0.05; // a long planter needs more than the bench's 5 cm: b16's stood through the house wall (#3888)
@@ -357,7 +374,7 @@ export function withoutBenches(text) {
       else blocks.push([line]);
       return blocks;
     }, [])
-    .filter((b) => !/^\w+ Fit_\w+_(bench|flowers|lamp)\w*_b\d+ /.test(b[0]))
+    .filter((b) => !/^\w+ Fit_\w+_(bench|flowers|lamp)\w*_b\d+ /.test(b[0])) // lamp\w* also takes lamp_near
     .map((b) => b.join("\n"))
     .join("\n");
 }
@@ -475,7 +492,7 @@ export async function main(args, { root = ROOT } = {}) {
           const res = await planProp({ kind, building, dossier, root, shell, readGame, others, pins, need, provisional });
           res.dflt = plan.dflt;
           out.push(res);
-          if (res.ok) others.push({ x: res.e.coords[0], z: res.e.coords[2], gap: res.gap });
+          if (res.ok) others.push({ x: res.e.coords[0], z: res.e.coords[2], gap: res.gap, kind });
         }
       }
       return out;
