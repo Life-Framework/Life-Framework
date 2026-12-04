@@ -257,7 +257,7 @@
       "mount": "ground",
       "wall": "free",
       "floor": "f0",
-      "lift": 0.013
+      "lift": 0.001
     },
     {
       "id": "hall-front-glow",

@@ -99,7 +99,7 @@ GenericEntity Fit_tyrone_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Sig
  angleY 13
 }
 GameEntity Fit_tyrone_hall_hall_front_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
- coords 4906.848 36.241 9158.46
+ coords 4906.848 36.229 9158.46
  angleY -167
 }
 GenericEntity Fit_tyrone_hall_hall_front_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
