@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{B0644D40439D6679}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Villeneuf_Hall.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
