@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "lamentin",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "lamentin",
+      "building": "b01"
+    },
+    {
+      "place": "lamentin",
+      "building": "b04"
+    },
+    {
+      "place": "lamentin",
+      "building": "b06"
+    },
+    {
+      "place": "lamentin",
+      "building": "b12"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_lamentin_parked-cars.layer",
+  "kinds": [],
+  "rows": 4,
+  "date": "2026-12-04"
+}

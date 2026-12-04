@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "place": "lamentin",
+ "homes": [
+  {
+   "id": "sp:b04",
+   "resident": "lamentin_lefevre",
+   "placeId": "lamentin.home.lamentin_lefevre"
+  },
+  {
+   "id": "sp:b17",
+   "resident": "lamentin_aubert",
+   "placeId": "lamentin.home.lamentin_aubert"
+  },
+  {
+   "id": "sp:b34",
+   "resident": "lamentin_giraud",
+   "placeId": "lamentin.home.lamentin_giraud"
+  }
+ ]
+}
