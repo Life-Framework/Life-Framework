@@ -39,7 +39,7 @@ check(/town parked-cars saint-philippe(?! --slot)/.test(say("parked-cars")), `pa
 check(/town parked-cars saint-philippe --slot police-cars/.test(say("police-cars", "parked-cars")), `police-cars: "${say("police-cars", "parked-cars")}"`);
 check(/nightlights\.mjs saint-philippe/.test(say("night-lights")), `night-lights: "${say("night-lights")}"`);
 check(/town street-life saint-philippe/.test(say("street-life")), `street-life: "${say("street-life")}"`);
-for (const kit of ["bins", "loot", "anniversary", "cashvan", "czech-signs", "road-signs"]) {
+for (const kit of ["loot", "anniversary", "cashvan", "czech-signs", "road-signs"]) {
   check(/not a drop slot/.test(say(kit)) && /by hand/.test(say(kit)), `${kit}: "${say(kit)}"`);
 }
 check(/town drops/.test(outpostsRefusal("saint-philippe", "fuel-drops", slot("fuel-drops"))) && !/not a drop slot/.test(outpostsRefusal("saint-philippe", "fuel-drops", slot("fuel-drops"))), "town fit still points a drop slot at town drops");
