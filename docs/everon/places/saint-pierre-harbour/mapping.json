@@ -2,7 +2,7 @@
   "schema": 1,
   "template": "harbour",
   "place": "saint-pierre-harbour",
-  "status": "proposed",
+  "status": "approved",
   "note": "A proposal (card #7082, island polish #6021), hand-edited from the tool's output; the lead approves it. `tools\\cli town map saint-pierre-harbour --template harbour --check` passes. The quay the world bible gives Saint-Pierre (fishing, the fish counter, nets, lamps at night) is mapped with what the survey already has: the guard house at the gate is the harbour master's office (the town mapping's `harbour` slot points at it), the small workshop on the quay road is the fish counter, the open metal shed is the smokehouse, the nearest big warehouse holds the M7 shipment shed. The street slots share the office b01, the building nearest the quay (24.6 m from the survey centre; the pier row lies 43 to 130 m south). Slots that would duplicate a one-site feature of the Saint-Philippe dock (the wholesale warehouse, the shipment scene, the raid, the container yard, the cove fishing spot) are set to none; the chandler's shelf is in the town's general store (card #7059).",
   "dossier": {
     "schema": 1,
