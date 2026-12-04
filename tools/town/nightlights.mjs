@@ -137,14 +137,35 @@ export const FRONTS = [
   { id: "vl_hall", place: "villeneuf", sign: [2812.3, 6324.2], from: [2811.3, 6329.1], ground: 87.3, gap: 5, search: 5, road: 1.5 },
   { id: "vl_garage", place: "villeneuf", sign: [2821, 6285.6], from: [2818.4, 6281.3], ground: 87.3, gap: 5, search: 5 },
   { id: "vl_board", place: "villeneuf", sign: [2845.3, 6369.5], from: [2840.3, 6368.5], ground: 86.2, gap: 5, search: 5 },
+  // 2026-12-04 Morton night fronts (#7009, #7008): the twelve for-sale plates (Homes_morton.layer) light themselves, but the ground round
+  // them is black at 22:00 (checked with `look place:morton/* --hour 22`); `sign` is the plate, `from` is 4 m out along its facing. The hall
+  // fascia and glows (Fit_morton_hall_hall_glow_1/2), the pub fascia and lit windows, the shop fascia and the street lamp over its door, the
+  // garage fascia (the bay lantern) and the board (a street lamp beside the kiosk) are lit by their kits and the island's posts, so they get
+  // nothing. The b09 and b10 street-life benches and bins (Place_morton_street-life.layer) stand outside their yard lamps' pools (the b10
+  // lamp is 18 m from its bench, the b09 lamp 9 m, #7008), so each bench gets a front of its own: `sign` is the bench, `from` is 4 m out
+  // along its facing (yaw 85, toward the street).
+  { id: "mo_sale_b10", place: "morton", sign: [5086.76, 4012.02], from: [5090.7, 4012.4], ground: 14.53 },
+  { id: "mo_sale_b17", place: "morton", sign: [5123.561, 3950.379], from: [5124.3, 3954.3], ground: 13.83 },
+  { id: "mo_sale_b19", place: "morton", sign: [5089.023, 3956.58], from: [5085.1, 3957.3], ground: 14.43 },
+  { id: "mo_sale_b21", place: "morton", sign: [5172.096, 4082.142], from: [5176.0, 4082.8], ground: 14.83 },
+  { id: "mo_sale_b29", place: "morton", sign: [5145.255, 4095.664], from: [5149.2, 4096.2], ground: 17.13 },
+  { id: "mo_sale_b34", place: "morton", sign: [5227.56, 3992.838], from: [5230.8, 3995.1], ground: 15.53 },
+  { id: "mo_sale_b36", place: "morton", sign: [5212.748, 4046.669], from: [5213.4, 4042.7], ground: 17.53 },
+  { id: "mo_sale_b46", place: "morton", sign: [5204.557, 3919.507], from: [5206.1, 3915.8], ground: 7.03 },
+  { id: "mo_sale_b47", place: "morton", sign: [5129.376, 3890.474], from: [5130.8, 3886.7], ground: 6.83, search: 8, clear: 1.2 },
+  { id: "mo_sale_b51", place: "morton", sign: [5011.593, 3994.337], from: [5015.6, 3993.8], ground: 16.03 },
+  { id: "mo_sale_b52", place: "morton", sign: [5010.249, 3957.399], from: [5009.3, 3953.5], ground: 14.881 },
+  { id: "mo_sale_b53", place: "morton", sign: [5089.599, 3876.125], from: [5090.8, 3872.3], ground: 6.72, search: 8, clear: 1.2 },
+  { id: "mo_bench_b09", place: "morton", sign: [5088.82, 3992.83], from: [5092.7, 3993.2], ground: 14.38, gap: 5, search: 5 },
+  { id: "mo_bench_b10", place: "morton", sign: [5087.46, 4008.97], from: [5091.4, 4009.3], ground: 14.5, gap: 5, search: 5 },
 ];
 // A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
 // so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2;
 // Chotain hall: Fit_chotain_hall_hall_glow_1/2. Chotain pub (b01) is skipped too: the fascia and bar lamps already light it and its only
 // wall seat was a plum tree. Gravette pub (b02, #6794) is skipped for the same reason: its fascia and ceiling lamps light it and no
 // glow was probed on its wall. Tyrone hall: Fit_tyrone_hall_hall_glow_1/2. Gravette hall (b09): Fit_gravette_hall_hall_glow_1/2. Villeneuf hall (b06): Fit_villeneuf_hall_hall_glow_1/2.
-// Figari hall (b02): Fit_figari_hall_hall_glow_1/2; the shop b11: Fit_figari_shop_shop_glow_1/2.
-export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"], gravette: ["sp:b02", "sp:b09"], tyrone: ["sp:b23"], villeneuf: ["sp:b06"], figari: ["sp:b02", "sp:b11"] };
+// Figari hall (b02): Fit_figari_hall_hall_glow_1/2; the shop b11: Fit_figari_shop_shop_glow_1/2. Morton hall (b05): Fit_morton_hall_hall_glow_1/2.
+export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"], gravette: ["sp:b02", "sp:b09"], tyrone: ["sp:b23"], villeneuf: ["sp:b06"], figari: ["sp:b02", "sp:b11"], morton: ["sp:b05"] };
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
 export const FRONT_SEARCH = 4; // candidate spots within this of that point, every metre
