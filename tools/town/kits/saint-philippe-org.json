@@ -11,7 +11,7 @@
       "addons/LifeFramework/Worlds/GridWorld/GridWorld_Layers/Grid_slice_2677.layer",
       "addons/LF_Everon1989/Prefabs/Buildings/Bank/Furniture/Bank_furniture_01.et"
     ],
-    "note": "variant of org for the Saint-Philippe b49 cabin (#6052): the desk, chair, registrar and board moved 0.35 m away from the door so the swing and the 1.2 m lane stay clear, a glow over the door for 22:00"
+    "note": "variant of org for the Saint-Philippe b49 cabin (#6052): the desk (pivot at its door-side end, 1.7 m long) sits centred on the chair with its door end 2 m from the door leaf, the board beside the aisle, so the entrance cell and the 1.2 m lane stay clear (#6850), a glow over the door for 22:00"
   },
   "scope": "room",
   "building": {
@@ -47,7 +47,7 @@
       "prefab": "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et",
       "role": "interactable",
       "verb": "on floor",
-      "offset": [-0.9, 0, 0.35],
+      "offset": [-0.9, 0, -0.7],
       "yaw": 90,
       "config": [
         {
@@ -68,7 +68,7 @@
       "prefab": "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et",
       "role": "furniture",
       "verb": "on floor",
-      "offset": [-0.1, 0, 0.15],
+      "offset": [0.15, 0, 0.15],
       "yaw": -90,
       "wall": "free",
       "floor": "f0",
@@ -80,7 +80,7 @@
       "prefab": "{C0DFDD43EA7E58CB}Prefabs/Organizations/LF_OrgWarBoard.et",
       "role": "board",
       "verb": "against wall",
-      "offset": [-1.6, 0, -0.35],
+      "offset": [-1.6, 0, -1.45],
       "yaw": 90,
       "wall": "-x",
       "floor": "f0",
@@ -115,7 +115,7 @@
       "prefab": "{A93B5D07E21C4F86}Configs/Npcs/LF_Npc_Townsfolk_Registrar.et",
       "role": "npc",
       "verb": "on floor",
-      "offset": [0.55, 0.451, 0.15],
+      "offset": [0.8, 0.451, 0.15],
       "yaw": -90,
       "class": "LF_NpcBaseEntity",
       "wall": "free",
