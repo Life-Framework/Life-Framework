@@ -312,6 +312,50 @@
       "free": true,
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "town-hall-plate",
+      "name": "TownHall_Name_Plate",
+      "prefab": "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        -0.15,
+        4.05,
+        8.73
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_hall\"",
+            "m_vRimColor": "0.9 0.88 0.82",
+            "m_vPaintColor": "0.1 0.25 0.45",
+            "m_vTextColor": "0.96 0.94 0.88"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1,
+      "free": true
+    },
+    {
+      "id": "town-hall-plate-glow",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -0.15,
+        4.15,
+        8.95
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
     }
   ]
 }

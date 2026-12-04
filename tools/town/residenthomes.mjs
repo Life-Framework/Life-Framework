@@ -43,10 +43,11 @@ export const KEY_PRIVATE = "#LF-Everon-Lock_Private";
 export const HOMES_BY_PLACE = {
   "saint-philippe": [
     { row: "sp:b15", resident: "cafe_owner", key: "CafeOwner", plate: "Mr. O. Marchand", existing: "{place}.residents" },
-    { row: "sp:b17", resident: "old_man", key: "OldMan", plate: "Mr. G. Lenoir" },
-    { row: "sp:b117", resident: "night_shift", key: "NightShift", plate: "Mr. R. Duval" },
-    { row: "sp:b50", resident: "teller", key: "Teller", plate: "Mrs. C. Girard" },
-    { row: "sp:b09", resident: "store_clerk", key: "StoreClerk", plate: "Mr. P. Roche" },
+    // `doorLight`: a porch light by the plate; the 22:00 look showed these doorsteps and plates black (#6100). b15 got its own in the residents kit (#6071).
+    { row: "sp:b17", resident: "old_man", key: "OldMan", plate: "Mr. G. Lenoir", doorLight: true },
+    { row: "sp:b117", resident: "night_shift", key: "NightShift", plate: "Mr. R. Duval", doorLight: true },
+    { row: "sp:b50", resident: "teller", key: "Teller", plate: "Mrs. C. Girard", doorLight: true },
+    { row: "sp:b09", resident: "store_clerk", key: "StoreClerk", plate: "Mr. P. Roche", doorLight: true },
   ],
   // Montignac (#6155): the four occupied village houses of the purpose table (card MOP, #6141), each the home of one resident.
   montignac: [
