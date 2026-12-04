@@ -75,7 +75,8 @@
       ],
       "yaw": 25,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.3
     },
     {
       "id": "dump-wreck-ural",
@@ -133,14 +134,14 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        11,
+        9,
         0,
-        -5
+        -6.5
       ],
       "yaw": 160,
       "wall": "free",
       "floor": "f0",
-      "lift": -0.028
+      "lift": -0.2
     },
     {
       "id": "dump-container-2",
@@ -172,7 +173,7 @@
         -3.5
       ],
       "yaw": -74,
-      "lift": 0.212,
+      "lift": 0.169,
       "wall": "free",
       "floor": "f0"
     },
@@ -189,7 +190,7 @@
         -3.5
       ],
       "yaw": 56,
-      "lift": 0.115,
+      "lift": 0.091,
       "wall": "free",
       "floor": "f0"
     },
@@ -206,7 +207,7 @@
         -4.5
       ],
       "yaw": -24,
-      "lift": 0.1,
+      "lift": 0.07,
       "wall": "free",
       "floor": "f0"
     },
@@ -223,7 +224,7 @@
         -4
       ],
       "yaw": 106,
-      "lift": 0.081,
+      "lift": 0.099,
       "wall": "free",
       "floor": "f0"
     },
@@ -240,7 +241,7 @@
         -14.5
       ],
       "yaw": 6,
-      "lift": 0.1,
+      "lift": 0.073,
       "wall": "free",
       "floor": "f0"
     },
@@ -252,12 +253,12 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        20,
+        13,
         0,
-        -14
+        13.5
       ],
       "yaw": -94,
-      "lift": 0.175,
+      "lift": 0.099,
       "wall": "free",
       "floor": "f0"
     },
@@ -285,9 +286,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        14,
+        9.5,
         0,
-        -14
+        -14.5
       ],
       "yaw": -44,
       "wall": "free",
@@ -339,7 +340,8 @@
       ],
       "yaw": -94,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.015
     },
     {
       "id": "dump-drum-2",
@@ -355,7 +357,8 @@
       ],
       "yaw": -34,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.031
     },
     {
       "id": "dump-wreck-s105",
