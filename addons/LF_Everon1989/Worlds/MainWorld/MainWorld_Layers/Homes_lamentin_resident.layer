@@ -1,0 +1,147 @@
+GenericEntity ResidentHome_lamentin_sp_b04 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{A207BC435A5986A2}" {
+   m_sKind "House"
+   m_sId "lamentin.home.lamentin_lefevre"
+  }
+ }
+ coords 1246.9 36.6 5965.4
+}
+GenericEntity ResidentPlate_lamentin_sp_b04 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_lamentin_lefevre"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 1249.559 38 5971.687
+ angleY 67
+ scale 0.5
+}
+GenericEntity ResidentLight_lamentin_sp_b04 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 1249.789 38.7 5971.785
+}
+GenericEntity ResidentDoor_lamentin_sp_b04 {
+ components {
+  LF_ResidentAnchorComponent "{539286849AE294F0}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 1250.94 36.6 5972.273
+ angleY 67
+}
+GenericEntity ResidentBench_lamentin_sp_b04 {
+ components {
+  LF_ResidentAnchorComponent "{C7F73DAD0D2C53C1}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 1253.091 36.6 5971.557
+ angleY 67
+}
+GenericEntity ResidentHome_lamentin_sp_b17 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{0B88AFFC736F89E6}" {
+   m_sKind "House"
+   m_sId "lamentin.home.lamentin_aubert"
+  }
+ }
+ coords 1311.1 38.7 6003.9
+}
+GenericEntity ResidentPlate_lamentin_sp_b17 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_lamentin_aubert"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 1309.74 40.1 6011.146
+ angleY -45
+ scale 0.5
+}
+GenericEntity ResidentLight_lamentin_sp_b17 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 1309.563 40.8 6011.323
+}
+GenericEntity ResidentDoor_lamentin_sp_b17 {
+ components {
+  LF_ResidentAnchorComponent "{16BAA0CCBFCFBF86}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 1308.679 38.7 6012.207
+ angleY -45
+}
+GenericEntity ResidentBench_lamentin_sp_b17 {
+ components {
+  LF_ResidentAnchorComponent "{1E7437F642A43707}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 1308.538 38.7 6014.469
+ angleY -45
+}
+GenericEntity ResidentHome_lamentin_sp_b34 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{44FD806B09705D31}" {
+   m_sKind "House"
+   m_sId "lamentin.home.lamentin_giraud"
+  }
+ }
+ coords 1214.7 35.3 6011.05
+}
+GenericEntity ResidentPlate_lamentin_sp_b34 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_lamentin_giraud"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 1222.938 36.7 6009.39
+ angleY 82
+ scale 0.5
+}
+GenericEntity ResidentLight_lamentin_sp_b34 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 1223.186 37.4 6009.425
+}
+GenericEntity ResidentDoor_lamentin_sp_b34 {
+ components {
+  LF_ResidentAnchorComponent "{9C42F961068EFFB4}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 1224.423 35.3 6009.599
+ angleY 82
+}
+GenericEntity ResidentBench_lamentin_sp_b34 {
+ components {
+  LF_ResidentAnchorComponent "{1B48088712B717E6}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 1226.316 35.593 6008.35
+ angleY 82
+}
