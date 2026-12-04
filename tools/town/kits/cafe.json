@@ -114,7 +114,8 @@
         }
       ],
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "terrain"
     },
     {
       "id": "street-bench",
@@ -153,7 +154,8 @@
         }
       ],
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "terrain"
     },
     {
       "id": "cafe-fascia",
