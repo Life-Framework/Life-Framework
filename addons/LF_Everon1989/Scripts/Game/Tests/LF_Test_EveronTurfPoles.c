@@ -1,6 +1,6 @@
-// red-proof: RedProof() skips the last 5 seconds of the raise, so the CAPTURED and holder assertions fail (run `tools\cli test --no-build --red LF_Test_EveronTurfPoles`).
+// red-proof: RedProof() skips the last 5 seconds of the raise, so the CAPTURED and holder assertions fail (run `tools\cli test --no-build --red LF_Test_EveronTurfPoles`). Table rows (#7015): with the table as on main (six rows) `--only LF_Test_EveronTurfPoles` printed `[LFTEST] FAIL everon/turf-poles` (no row for tyrone); with the thirteen rows it passes.
 //! The pack's turf pole table and prop (#5685, turf chapter #5645, D17), pack leg. The table
-//! `Configs/Sites/LF_TurfPoles_Everon1989.conf` names the six villages by place slug with no
+//! `Configs/Sites/LF_TurfPoles_Everon1989.conf` names the thirteen villages by place slug with no
 //! coordinates, each a 30 m pole (an LF_SitesConfig overlay read through LF_SitesConfig.For). The pack's
 //! pole prop, placed by the pack grid cell slice-tu-8, registers with LF_Places under kind `turf-pole`, reports the
 //! table-or-attribute radius, and a gang's members at it feed the scoring loop (LF_TurfPoles.SweepPole,
@@ -22,8 +22,9 @@ class LF_Test_EveronTurfPoles : LF_Test
 	//------------------------------------------------------------------------------------------------
 	override void Run(LF_TestContext ctx)
 	{
-		// The table: six villages by place slug, each with its pole radius.
-		array<string> slugs = {"meaux", "levie", "chotain", "montignac", "laruns", "entre-deux"};
+		// The table: every village that has a pole, by place slug, each with its pole radius (a pole placed on
+		// the island with no row here fails the validator validate-turf-pole-rows).
+		array<string> slugs = {"meaux", "levie", "chotain", "montignac", "laruns", "entre-deux", "tyrone", "gravette", "figari", "villeneuf", "morton", "lamentin", "lemoule"};
 		array<string> ids = {};
 		LF_SitesConfig.SiteIds(ids);
 		foreach (string slug : slugs)
