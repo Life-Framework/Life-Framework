@@ -93,7 +93,7 @@ export const HOMES_BY_PLACE = {
   villeneuf: [
     { row: "sp:b15", resident: "villeneuf_lefort", key: "VilleneufLefort", plate: "Mr. A. Lefort", doorLight: true },
     { row: "sp:b21", resident: "villeneuf_rousseau", key: "VilleneufRousseau", plate: "Mrs. C. Rousseau", doorLight: true },
-    { row: "sp:b28", resident: "villeneuf_marchand", key: "VilleneufMarchand", plate: "Mr. J. Marchand", doorLight: true },
+    { row: "sp:b28", resident: "villeneuf_marchand", key: "VilleneufMarchand", plate: "Mr. J. Marchand", doorLight: true, lightOut: 0.1 },
   ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
@@ -214,9 +214,9 @@ export function anchorSpots(h, plate, ground = null) {
 }
 
 // Pure: where a home's porch light stands, from its plate ({ coords, yaw }): out along the plate's facing, up a little.
-export function lightAt(plate) {
+export function lightAt(plate, out = LIGHT_OUT) {
   const a = (plate.yaw * Math.PI) / 180;
-  return [r3(plate.coords[0] + Math.sin(a) * LIGHT_OUT), r3(plate.coords[1] + LIGHT_LIFT), r3(plate.coords[2] + Math.cos(a) * LIGHT_OUT)].join(" ");
+  return [r3(plate.coords[0] + Math.sin(a) * out), r3(plate.coords[1] + LIGHT_LIFT), r3(plate.coords[2] + Math.cos(a) * out)].join(" ");
 }
 
 // Pure: the layer text for one home: the marker that is the House place, the plate, the porch light (a home with `doorLight`) and the door anchor.
@@ -311,7 +311,7 @@ export function renderHome({ place, h, marker, plate, ground = null }) {
   // The porch light: the plate's own wall plane, a little out and up, so it lights the plate and the doorstep and stays on the wall.
   const lit = !h.doorLight ? [] : [
     `GenericEntity ${entityName("ResidentLight", place, id)} : "${LIGHT_PREFAB}" {`,
-    ` coords ${lightAt(plate)}`,
+    ` coords ${lightAt(plate, h.lightOut ?? LIGHT_OUT)}`,
     "}",
   ];
   const glowAt = [r3(plate.coords[0] + Math.sin(a) * GLOW_OUT), r3(plate.coords[1] + GLOW_UP), r3(plate.coords[2] + Math.cos(a) * GLOW_OUT)];

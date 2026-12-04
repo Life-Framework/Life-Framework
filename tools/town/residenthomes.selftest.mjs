@@ -20,7 +20,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
 import { pinKey } from "./terrain.mjs";
-import { ANCHOR_BAND, HOMES_BY_PLACE, LAYER_DIR, anchorSpots, settleAnchorY, LIGHT_PREFAB, SIGN_DIR, ST_FILE, lightAt, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
+import { ANCHOR_BAND, HOMES_BY_PLACE, LAYER_DIR, anchorSpots, settleAnchorY, LIGHT_OUT, LIGHT_PREFAB, SIGN_DIR, ST_FILE, lightAt, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
 import { loadDoors } from "./homes.mjs";
 import { shellReader } from "./seat.mjs";
 import { main as locksMain } from "./locks.mjs";
@@ -73,7 +73,7 @@ for (const h of HOMES) {
     else if (!plate) check(false, `${h.resident}: the plate is found for its porch light`);
     else {
       check(lamp && lamp[1] === LIGHT_PREFAB, `${h.resident}: the layer has a porch light (the lantern glow) by the plate`);
-      const at = lightAt({ coords: [Number(plate[1]), Number(plate[2]), Number(plate[3])], yaw: Number(plate[4]) }).split(" ");
+      const at = lightAt({ coords: [Number(plate[1]), Number(plate[2]), Number(plate[3])], yaw: Number(plate[4]) }, h.lightOut ?? LIGHT_OUT).split(" ");
       check(lamp && [2, 3, 4].every((i) => Math.abs(Number(lamp[i]) - Number(at[i - 2])) < 0.002), `${h.resident}: the porch light stands on the plate's wall plane (${at.join(" ")})`);
     }
   }

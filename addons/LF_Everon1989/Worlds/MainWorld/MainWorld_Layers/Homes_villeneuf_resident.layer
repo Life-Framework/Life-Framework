@@ -125,7 +125,7 @@ GenericEntity ResidentPlate_villeneuf_sp_b28 : "{9182BD264965878C}Prefabs/Props/
  scale 0.5
 }
 GenericEntity ResidentLight_villeneuf_sp_b28 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 2805.227 84.7 6421.946
+ coords 2805.1 84.7 6421.867
 }
 GenericEntity ResidentDoor_villeneuf_sp_b28 {
  components {
