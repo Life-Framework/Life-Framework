@@ -70,6 +70,7 @@ export const LAYER_READERS_KEPT_HARD = {
   "validate-activity-places.mjs": "a late F2 row whose place no island layer registers shows a blank distance: a broken reference, not a position (#5241)",
   "validate-island-place-ids.mjs": "two island places sharing a kind and id: the game refuses the second at boot, a broken registration not a position (#6768)",
   "validate-locks-fresh.mjs": "a lock marker left on a fitted building locks its doors for every player: a gameplay bug, not a position (#6923)",
+  "validate-turf-pole-rows.mjs": "a turf pole in a layer with no row in the pack's pole table: a config gap (the table is the tuning place), not a position (#7015)",
   "validate-rumor-places.mjs":"a rumor that names a place no layer registers marks nothing on the map: a broken reference, not a position (#4569)",
 };
 
