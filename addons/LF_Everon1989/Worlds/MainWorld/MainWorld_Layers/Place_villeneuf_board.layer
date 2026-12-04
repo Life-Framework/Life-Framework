@@ -22,3 +22,16 @@ GenericEntity Fit_villeneuf_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/
  coords 2846.29 88.5 6366.643
  angleY -105
 }
+GenericEntity Fit_villeneuf_board_kiosk_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "newsstand_villeneuf"
+   m_vRimColor 0.55 0.1 0.08
+   m_vPaintColor 0.78 0.16 0.12
+   m_vTextColor 0.98 0.94 0.8
+  }
+ }
+ coords 2847.879 88.58 6368.208
+ angleY 165
+ scale 0.6
+}

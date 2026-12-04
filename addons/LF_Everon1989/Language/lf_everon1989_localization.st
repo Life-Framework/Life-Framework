@@ -9294,6 +9294,21 @@ StringTable {
      Target_en_us "The labor office counter in the town hall. Pick a trade perk here at levels 10 and 20, or change it for a fee."
      Comment "Sign card for the labor office plate, What section."
     }
+    CustomStringTableItem "{0197044C26FBD32D}" {
+     Id "LF-Sign_LamentinHall_How"
+     Target_en_us "Walk in and ask the clerk at the counter. Open every day."
+     Comment "How line of the Lamentin village hall sign (island polish #6950)."
+    }
+    CustomStringTableItem "{8E3A8B1CC2B4EAE6}" {
+     Id "LF-Sign_LamentinHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Lamentin village hall fascia over the door (island polish #6950). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{599F62307A84697B}" {
+     Id "LF-Sign_LamentinHall_What"
+     Target_en_us "The town hall: the clerk keeps the register and the notices for Lamentin."
+     Comment "What line of the Lamentin village hall sign (island polish #6950)."
+    }
     CustomStringTableItem "{2112922338018019}" {
      Id "LF-Sign_LamentinShop_How"
      Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
@@ -9694,6 +9709,21 @@ StringTable {
      Target_en_us "The town hall: the clerk keeps the register and the notices for Morton."
      Comment "What line of the Morton town hall sign (island polish #6913)."
     }
+    CustomStringTableItem "{9EDB20B7AA769B7B}" {
+     Id "LF-Sign_MortonPub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
+     Comment "How line of the Morton pub sign (#6914)."
+    }
+    CustomStringTableItem "{B7FE836B0D86F003}" {
+     Id "LF-Sign_MortonPub_Title"
+     Target_en_us "Mortonka Pub"
+     Comment "Title painted on the Morton pub fascia on the street wall (#6914). Shown in the prompt as Read: Mortonka Pub."
+    }
+    CustomStringTableItem "{AA70BD9D1DE9A8D4}" {
+     Id "LF-Sign_MortonPub_What"
+     Target_en_us "The town's own pub on the square: a bottle over the bar, and the barkeeper hears the talk of the whole valley."
+     Comment "What line of the Morton pub sign (#6914)."
+    }
     CustomStringTableItem "{0C00671CFA8E6EDA}" {
      Id "LF-Sign_MortonShop_How"
      Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
@@ -9723,6 +9753,21 @@ StringTable {
      Id "LF-Sign_Newsagent_What"
      Target_en_us "The newsstand kiosk by the pub: papers, postcards, stationery and the tourist map."
      Comment "What line of the newsagent kiosk sign (island polish #6050)."
+    }
+    CustomStringTableItem "{CA76E33F708C12D8}" {
+     Id "LF-Sign_NewsstandVilleneuf_How"
+     Target_en_us "The shutters are down. Ask in the village for the day's paper."
+     Comment "How line of the Villeneuf newsstand fascia (#6967)."
+    }
+    CustomStringTableItem "{FBAABE6B818F6A5D}" {
+     Id "LF-Sign_NewsstandVilleneuf_Title"
+     Target_en_us "Newsstand"
+     Comment "Title painted on the plate over the kiosk window on the square of Villeneuf (#6967): covers the vanilla Czech fascia lettering of the booth. Shown in the prompt as Read: Newsstand."
+    }
+    CustomStringTableItem "{EA7C0AF33F69BE09}" {
+     Id "LF-Sign_NewsstandVilleneuf_What"
+     Target_en_us "The newspaper kiosk on the south side of the village square."
+     Comment "What line of the Villeneuf newsstand fascia (#6967)."
     }
     CustomStringTableItem "{2C369D85CBC200FE}" {
      Id "LF-Sign_Orchard_How"
