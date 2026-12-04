@@ -35,7 +35,7 @@ export const KEYS = {
 
 // The sign key for a purpose row, or null when the row needs no lock. `byId` finds a row's parent.
 export function keyFor(row, byId) {
-  if (SKIP.has(row.id)) return null;
+  if (SKIP.has(row.id) && (!row.survey || row.survey === "saint-philippe")) return null; // sp:b49 of OTHER places is a plain building
   if (row.status === "exists" || row.status === "flight") return null;
   if (row.card === "D1") return null;
   const parent = row.partOf ? byId.get(row.partOf) : null;
