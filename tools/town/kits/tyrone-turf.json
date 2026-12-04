@@ -140,7 +140,7 @@
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.015
+      "lift": 0
     },
     {
       "id": "flowers-b",
@@ -157,7 +157,7 @@
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.02
+      "lift": 0
     }
   ]
 }

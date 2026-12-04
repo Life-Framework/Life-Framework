@@ -30,8 +30,8 @@ GenericEntity Fit_tyrone_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infra
  coords 4966.2 0 9145.9
 }
 GenericEntity Fit_tyrone_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
- coords 4959.5 36.654 9147.4
+ coords 4959.5 36.639 9147.4
 }
 GenericEntity Fit_tyrone_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
- coords 4966.9 36.784 9147.3
+ coords 4966.9 36.764 9147.3
 }
