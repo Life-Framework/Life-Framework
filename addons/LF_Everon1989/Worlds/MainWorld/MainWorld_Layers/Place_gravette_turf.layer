@@ -16,8 +16,8 @@ GenericEntity Fit_gravette_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Tur
  coords 4133.8 36.591 7834.2
 }
 GenericEntity Fit_gravette_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 4130.4 36.236 7834.6
- angleY 90
+ coords 4130.9 35.994 7832
+ angleY 52
 }
 GenericEntity Fit_gravette_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
  coords 4130.3 36.409 7836.8
@@ -26,8 +26,8 @@ GenericEntity Fit_gravette_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Inf
  coords 4137 0 7831.2
 }
 GenericEntity Fit_gravette_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
- coords 4130.3 35.967 7832.7
+ coords 4129.3 35.923 7833.6
 }
 GenericEntity Fit_gravette_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
- coords 4137.7 37.026 7832.6
+ coords 4137.7 37.006 7832.6
 }

@@ -10,8 +10,8 @@ GenericEntity Turf_Pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" 
  coords 0 0 0
 }
 GenericEntity Turf_Bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords -3.4 0 0.4
- angleY 90
+ coords -2.9 0 -2.2
+ angleY 52
 }
 GenericEntity Turf_Bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
  coords -3.5 0 2.6
@@ -20,7 +20,7 @@ GenericEntity Turf_Lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/L
  coords 3.2 0 -3
 }
 GenericEntity Turf_Flowers_A : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
- coords -3.5 0 -1.5
+ coords -4.5 0 -0.6
 }
 GenericEntity Turf_Flowers_B : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
  coords 3.9 0 -1.6

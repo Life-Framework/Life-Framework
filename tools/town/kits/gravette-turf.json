@@ -30,7 +30,7 @@
     },
     "front": null,
     "counters": [],
-    "adapt": "Gravette's turf pole on free plot p4 (26 x 16 m), the grass strip south of the coast road with the shop house and the pub in sight, dressed as the gathering corner the village crew claims (the shared `turf-pole` kit stands the pole alone on open grass, #5688). Hostless: no building, so the kit never turns, and every row rests on the probed ground (`--terrain`). The pole stands on the plot's centre; its action context is a 1 m radius at 1.2 m, so nothing stands within 1.5 m of it. A street lamp (self-lit through its glass child) marks the corner at 22:00, a green street bench with its two sit places faces the pole from the west with a street bin and a pot of begonias beside it, and a second pot stands by the lamp. Rows are rigid: shift, never stretch."
+    "adapt": "Gravette's turf pole on free plot p4 (26 x 16 m), the grass strip south of the coast road with the shop house and the pub in sight, dressed as the gathering corner the village crew claims (the shared `turf-pole` kit stands the pole alone on open grass, #5688). Hostless: no building, so the kit never turns, and every row rests on the probed ground (`--terrain`). The pole stands on the plot's centre; its action context is a 1 m radius at 1.2 m, so nothing stands within 1.5 m of it. A street lamp (self-lit through its glass child) marks the corner at 22:00, a green street bench with its two sit places faces the pole from the south-west, turned along the slope's contour so its legs stand level with a street bin and a pot of begonias beside it, and a second pot stands by the lamp. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -66,14 +66,14 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -3.4,
+        -2.9,
         0,
-        0.4
+        -2.2
       ],
-      "yaw": 90,
+      "yaw": 52,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.12
+      "lift": 0.017
     },
     {
       "id": "bin",
@@ -116,14 +116,14 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -3.5,
+        -4.5,
         0,
-        -1.5
+        -0.6
       ],
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.015
+      "lift": 0
     },
     {
       "id": "flowers-b",
@@ -140,7 +140,7 @@
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.02
+      "lift": 0
     }
   ]
 }
