@@ -1,0 +1,147 @@
+GenericEntity Home_villeneuf_sp_b02 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "villeneuf.home.sp-b02"
+  }
+ }
+ coords 2860.08 87.3 6322.21
+}
+GenericEntity HomeSign_villeneuf_sp_b02 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "villeneuf.home.sp-b02"
+  }
+ }
+ coords 2872.352 87.33 6319.708
+ angleY 78
+}
+GenericEntity Home_villeneuf_sp_b08 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "villeneuf.home.sp-b08"
+  }
+ }
+ coords 2868.8 86.2 6371.6
+}
+GenericEntity HomeSign_villeneuf_sp_b08 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "villeneuf.home.sp-b08"
+  }
+ }
+ coords 2878.719 86.23 6373.707
+ angleY 78
+}
+GenericEntity Home_villeneuf_sp_b10 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "villeneuf.home.sp-b10"
+  }
+ }
+ coords 2881.4 87.6 6325.3
+}
+GenericEntity HomeSign_villeneuf_sp_b10 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "villeneuf.home.sp-b10"
+  }
+ }
+ coords 2890.775 87.63 6329.961
+ angleY 89
+}
+GenericEntity Home_villeneuf_sp_b16 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "villeneuf.home.sp-b16"
+  }
+ }
+ coords 2888.5 86.5 6374.5
+}
+GenericEntity HomeSign_villeneuf_sp_b16 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "villeneuf.home.sp-b16"
+  }
+ }
+ coords 2899.444 86.53 6370.669
+ angleY 84
+}
+GenericEntity Home_villeneuf_sp_b22 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "villeneuf.home.sp-b22"
+  }
+ }
+ coords 2917.1 92.1 6305.5
+}
+GenericEntity HomeSign_villeneuf_sp_b22 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "villeneuf.home.sp-b22"
+  }
+ }
+ coords 2909.726 92.13 6299.561
+ angleY -144
+}
+GenericEntity Home_villeneuf_sp_b25 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "villeneuf.home.sp-b25"
+  }
+ }
+ coords 2926.4 88.2 6348.6
+}
+GenericEntity HomeSign_villeneuf_sp_b25 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "villeneuf.home.sp-b25"
+  }
+ }
+ coords 2934.81 88.23 6338.51
+ angleY 125
+}
+GenericEntity Home_villeneuf_sp_b34 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "villeneuf.home.sp-b34"
+  }
+ }
+ coords 2836.4 81.9 6438
+}
+GenericEntity HomeSign_villeneuf_sp_b34 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "villeneuf.home.sp-b34"
+  }
+ }
+ coords 2829.828 81.93 6438.908
+ angleY -31
+}
