@@ -49,6 +49,8 @@
     },
     "dump": {
       "plot": "p3",
+      "hostless": true,
+      "kit": "scrapyard-dump",
       "prefab": {
         "type": "industrial",
         "stem": "ShedMetal_02_short_nowalls"
