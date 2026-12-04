@@ -8514,6 +8514,21 @@ StringTable {
      Target_en_us "The village hall: the clerk keeps the register and the notices for Figari."
      Comment "What line of the Figari town hall sign (island polish #6860)."
     }
+    CustomStringTableItem "{5F3A82D1C7B4096E}" {
+     Id "LF-Sign_FigariShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Figari food store sign (#6861)."
+    }
+    CustomStringTableItem "{A92D6E40B1F37C85}" {
+     Id "LF-Sign_FigariShop_Title"
+     Target_en_us "Figari Food Store"
+     Comment "Title painted on the Figari food store fascia on the street wall (#6861). Shown in the prompt as Read: Figari Food Store."
+    }
+    CustomStringTableItem "{3E8B15F7D0A62C94}" {
+     Id "LF-Sign_FigariShop_What"
+     Target_en_us "The village food store: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Figari food store sign (#6861)."
+    }
     CustomStringTableItem "{81340A56101D5A65}" {
      Id "LF-Sign_FishCounter_How"
      Target_en_us "Walk in from the quay and open the *Fish Counter* to sell your catch or buy bait and ice."
