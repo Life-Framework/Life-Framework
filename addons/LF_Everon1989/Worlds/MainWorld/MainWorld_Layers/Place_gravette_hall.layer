@@ -98,8 +98,12 @@ GenericEntity Fit_gravette_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/S
  coords 4076.862 35.6 7825.085
  angleY 41
 }
+GameEntity Fit_gravette_hall_hall_front_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4076.79 32.471 7828.05
+ angleY -139
+}
 GenericEntity Fit_gravette_hall_hall_front_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4078.365 35 7826.813
+ coords 4076.79 32.856 7828.05
  angleY -139
 }
 LF_NpcBaseEntity Fit_gravette_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
