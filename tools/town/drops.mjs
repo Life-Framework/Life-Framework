@@ -227,22 +227,22 @@ export async function planDrop({ drop, slotId, dossier, root, shell, readGame, k
     const f = framedRows([e], { root, frameOfRef: shell?.frameOf ?? null });
     if (f.pending.length) plan = { ...plan, ok: false, errors: [...(plan.errors ?? []), `${e.ref} reads y over the terrain (RELATIVE_Y): a wall drop is planned in world heights`] };
     else plan.layerText = `${entityLine(f.rowEnts[0])}
-${drop.glow ? glowLine(f.rowEnts[0]) : ""}`;
+${drop.glow ? glowLine(f.rowEnts[0], drop.glowUp) : ""}`;
   } else if (e && drop.glow && plan?.ok && plan.layerText) {
     // A stand with no wall to sit on (the postal stand beside its kiosk) keeps the planner's own line; the glow follows it.
-    plan.layerText += glowLine(e);
+    plan.layerText += glowLine(e, drop.glowUp);
   }
   return plan;
 }
 
 // A drop with `"glow": true` in its mapping entry also gets a warm night light (LF_LanternGlow: 18:00 to 06:00, 7 m, no shadow)
-// just in front of the prop and above it, so a mailbox or post stand with no street lamp beside it can be found at 22:00 (#6046).
+// just in front of the prop and above it (`"glowUp": m` lowers it: a cone on open ground has no wall for a 1.9 m light to hang near), so a mailbox or post stand with no street lamp beside it can be found at 22:00 (#6046).
 export const GLOW_PREFAB = "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et";
 export const GLOW_OUT = 0.15; // metres in front of the prop's face: the island audit wants a light within 0.6 m of a surface
 export const GLOW_UP = 1.9; // metres over the prop's foot
-export function glowLine(drop) {
+export function glowLine(drop, up = GLOW_UP) {
   const a = (drop.yaw * Math.PI) / 180;
-  const coords = [r3(drop.coords[0] + Math.sin(a) * GLOW_OUT), r3(drop.coords[1] + GLOW_UP), r3(drop.coords[2] + Math.cos(a) * GLOW_OUT)];
+  const coords = [r3(drop.coords[0] + Math.sin(a) * GLOW_OUT), r3(drop.coords[1] + (Number.isFinite(up) ? up : GLOW_UP)), r3(drop.coords[2] + Math.cos(a) * GLOW_OUT)];
   return `${entityLine({ name: String(drop.name).replace("_drop_", "_glow_"), ref: GLOW_PREFAB, coords, yaw: drop.yaw })}
 `;
 }

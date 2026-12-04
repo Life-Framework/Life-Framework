@@ -105,6 +105,8 @@ for (const d of real.slots["parcel-drops"]?.drops ?? []) {
 const glow = glowLine({ name: "Fit_x_parcel_drops_drop_b9", coords: [100, 10, 200], yaw: 90 });
 check(glow.includes("Fit_x_parcel_drops_glow_b9") && glow.includes(GLOW_PREFAB), "the glow takes the drop's name with _glow_ and the LF_LanternGlow prefab");
 check(glow.includes("coords 100.15 11.9 200"), `the glow stands 0.15 m in front (+x at yaw 90) and 1.9 m up, got: ${glow.replace(/\s+/g, " ")}`);
+const lowGlow = glowLine({ name: "Fit_x_buyer_spots_drop_b9", coords: [100, 10, 200], yaw: 90 }, 0.9);
+check(lowGlow.includes("coords 100.15 10.9 200"), `a "glowUp" of 0.9 puts the glow 0.9 m up (a cone on open ground), got: ${lowGlow.replace(/\s+/g, " ")}`);
 
 if (fails.length) {
   for (const f of fails) console.log(`FAIL  ${f}`);
