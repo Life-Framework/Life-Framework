@@ -1,6 +1,6 @@
 {
   "note": "Island places that share a (kind, id) today (2026-12-04); LF_Places refuses every one after the first at boot. The baseline only shrinks (validate-island-place-ids.mjs): lower a row's count or delete it when a place gets its own m_sId. Never add a row. LiveryBay saint-philippe-districts.livery-bay (Meaux garage, #6761) was fixed before this check landed.",
   "rows": [
-    { "kind": "FilmTill", "id": "street", "count": 3, "why": "the village shop tills copy the general store's; FilmTill only serves filming" }
+    { "kind": "FilmTill", "id": "street", "count": 2, "why": "the village shop tills copy the general store's; FilmTill only serves filming" }
   ]
 }
