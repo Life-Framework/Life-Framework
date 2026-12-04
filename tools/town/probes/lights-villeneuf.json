@@ -1,0 +1,88 @@
+{
+ "place": "villeneuf",
+ "at": "2026-12-04",
+ "glows": {
+  "Glow_sp_b15_0": {
+   "x": 2832.29,
+   "y": 87.09,
+   "z": 6398.79,
+   "on": "House_Wooden_E_1I01"
+  },
+  "Glow_sp_b21_0": null,
+  "Glow_sp_b21_1": null,
+  "Glow_sp_b28_0": {
+   "x": 2793.91,
+   "y": 84.9,
+   "z": 6410.76,
+   "on": "House_Village_E_1I02_Furniture"
+  },
+  "Glow_sp_b28_1": {
+   "x": 2803.1,
+   "y": 88.07,
+   "z": 6418.11,
+   "on": "House_Village_E_1I02_Furniture"
+  }
+ },
+ "lamps": {
+  "Lamp_front_vl_sale_b02": {
+   "y": 87.47,
+   "ty": 87.47,
+   "on": "Eden"
+  },
+  "Lamp_front_vl_sale_b08": {
+   "y": 86.2,
+   "ty": 86.2,
+   "on": "Eden"
+  },
+  "Lamp_front_vl_sale_b10": {
+   "y": 87.23,
+   "ty": 87.23,
+   "on": "Eden"
+  },
+  "Lamp_front_vl_sale_b16": {
+   "y": 86.92,
+   "ty": 86.92,
+   "on": "Eden"
+  },
+  "Lamp_front_vl_sale_b22": {
+   "y": 93.04,
+   "ty": 93.04,
+   "on": "Eden"
+  },
+  "Lamp_front_vl_sale_b25": {
+   "y": 89.32,
+   "ty": 89.32,
+   "on": "Eden"
+  },
+  "Lamp_front_vl_sale_b34": {
+   "y": 82.23,
+   "ty": 82.23,
+   "on": "Eden"
+  },
+  "Lamp_front_vl_hall": {
+   "y": 86.15,
+   "ty": 86.15,
+   "on": "Eden"
+  },
+  "Lamp_front_vl_garage": {
+   "y": 87.33,
+   "ty": 87.33,
+   "on": "Eden"
+  },
+  "Lamp_front_vl_board": {
+   "y": 86.1,
+   "ty": 86.1,
+   "on": "Eden"
+  }
+ },
+ "rejected": [
+  [
+   2933.95,
+   6332.04
+  ],
+  [
+   2821.76,
+   6281.05
+  ]
+ ]
+}

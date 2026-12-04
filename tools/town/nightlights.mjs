@@ -106,6 +106,20 @@ export const FRONTS = [
   // checked at 22:00 in an island session, lit within 35 s). What is black is the hall b23's front on the main street r02: the nearest lit
   // post is 24 m off across the road. `sign` is the middle of its road-side (east) wall; `from` is the verge between wall and road.
   { id: "ty_hall", place: "tyrone", sign: [4922.4, 9147.9], from: [4930, 9147.5], ground: 36.4, gap: 5, search: 5 },
+  // 2026-12-04 Villeneuf night fronts (#6904): the seven for-sale plates (Homes_villeneuf.layer, #6903) stand 11 to 41 m from the nearest of
+  // the village's seven vanilla posts. `sign` is the plate; `from` is 4 m out along its facing. The three unfitted slots are black too, the
+  // hall b06 (40 m from a post; `sign` the middle of its north wall, the street wall the generator picks, on the track r19), the garage b13
+  // (49 m; its front door at the south-west corner, entrance `front`) and the board on the kiosk b04's frontage (40 m; the kiosk door on its west end).
+  { id: "vl_sale_b02", place: "villeneuf", sign: [2872.352, 6319.708], from: [2876.3, 6320.5], ground: 87.33 },
+  { id: "vl_sale_b08", place: "villeneuf", sign: [2878.719, 6373.707], from: [2882.6, 6374.5], ground: 86.23 },
+  { id: "vl_sale_b10", place: "villeneuf", sign: [2890.775, 6329.961], from: [2894.8, 6330.0], ground: 87.63 },
+  { id: "vl_sale_b16", place: "villeneuf", sign: [2899.444, 6370.669], from: [2903.4, 6371.1], ground: 86.53 },
+  { id: "vl_sale_b22", place: "villeneuf", sign: [2909.726, 6299.561], from: [2907.4, 6296.3], ground: 92.13 },
+  { id: "vl_sale_b25", place: "villeneuf", sign: [2934.81, 6338.51], from: [2938.1, 6336.2], ground: 88.23 },
+  { id: "vl_sale_b34", place: "villeneuf", sign: [2829.828, 6438.908], from: [2827.8, 6442.3], ground: 81.93 },
+  { id: "vl_hall", place: "villeneuf", sign: [2812.3, 6324.2], from: [2811.3, 6329.1], ground: 87.3, gap: 5, search: 5, road: 1.5 },
+  { id: "vl_garage", place: "villeneuf", sign: [2821, 6285.6], from: [2818.4, 6281.3], ground: 87.3, gap: 5, search: 5 },
+  { id: "vl_board", place: "villeneuf", sign: [2845.3, 6369.5], from: [2840.3, 6368.5], ground: 86.2, gap: 5, search: 5 },
 ];
 // A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
 // so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2;
