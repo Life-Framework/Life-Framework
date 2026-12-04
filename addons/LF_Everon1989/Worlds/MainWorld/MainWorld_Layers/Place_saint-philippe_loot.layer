@@ -31,7 +31,7 @@ GenericEntity Fit_saint_philippe_districts_loot_drop_b63 : "{A42103AE580868E6}Pr
  scale 1
 }
 GenericEntity Fit_saint_philippe_districts_loot_glow_b63 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4614.566 19.575 10560.088
+ coords 4614.566 18.875 10560.088
  angleY -162
 }
 GenericEntity Fit_saint_philippe_districts_loot_drop_b76 : "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et" {
