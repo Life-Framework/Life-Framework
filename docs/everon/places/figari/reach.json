@@ -1,0 +1,9 @@
+{
+  "turf": {
+    "why": "From the board the navmesh runs the turf walk NW through the gap between the hall b02 and b03; it is a pocket: solid walls 0.45 to 0.8 m away on the W, NW and N at every height from the ground to 3 m, so the walker (and a player) stops at (5252.9, 5360.3). A player reaches the turf by the road: west along r16, then north up the track r18 (#6971).",
+    "via": [
+      { "x": 5217.5, "y": 63.4, "z": 5341.7 },
+      { "x": 5223.5, "y": 60.9, "z": 5374.6 }
+    ]
+  }
+}
