@@ -329,7 +329,9 @@ export function claimOfBase(c, { branch, place, slot }) {
 
 // The blob ids claim file `file` has had on `ref`: a sibling worktree whose copy is one of these is cut from some main, not a rival.
 export function mainClaimBlobs(exec, file, ref = "origin/main") {
-  const log = exec("git", ["log", ref, "--format=%H", "--", file]);
+  // --full-history: a plain log prunes the side branch that held a version (the general store's older claim, 2026-12-04), and
+  // every worktree cut from that version then looked like a rival under --refit.
+  const log = exec("git", ["log", ref, "--full-history", "--format=%H", "--", file]);
   if (log.status !== 0) return new Set();
   const blobs = new Set();
   for (const sha of String(log.stdout).split(/\r?\n/).filter(Boolean)) {
