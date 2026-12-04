@@ -45,16 +45,37 @@ export function boardSignPoint(layerText) {
   return c ? { x: Number(c[1]), y: Number(c[2]), z: Number(c[3]) } : null;
 }
 
+// Pure: the spot a player reads the board from, `metres` in front of the sign (Enfusion yaw: forward is sin, cos in x, z), or null.
+// A walker spawned on the sign's own point wedged in its posts (Gravette: 0.5 m in 41 s; the same walk from the road 7 m away arrived).
+export function boardFrontPoint(layerText, metres = 2.5) {
+  const sign = boardSignPoint(layerText);
+  const m = /^\w+ Fit_[\w-]+_board_sign_town_map\b[^\n]*\{([\s\S]*?)\n\}/m.exec(String(layerText ?? ""));
+  if (!sign || !m) return null;
+  const yaw = /^ angleY (\S+)/m.exec(m[1]);
+  const a = yaw ? (Number(yaw[1]) * Math.PI) / 180 : 0;
+  return { x: r1(sign.x + Math.sin(a) * metres), y: sign.y, z: r1(sign.z + Math.cos(a) * metres) };
+}
+
+// Pure: the survey ids of the buildings a player is never meant to enter (purpose a for sale, c resident, e locked), from purpose.json.
+export function lockedBuildings(purpose) {
+  return new Set((purpose?.buildings ?? []).filter((b) => ["a", "c", "e"].includes(b.purpose)).map((b) => b.building));
+}
+
 // The board sign the village's kit set on the kerb. The board slot's building is often a house with no entrance in the dossier,
 // so its point was the house centre: in Levie and Montignac the walker started inside a closed house and never got out.
 function boardSign(place) {
   const f = join(ROOT, "addons", "LF_Everon1989", "Worlds", "MainWorld", "MainWorld_Layers", `Place_${place}_board.layer`);
-  return existsSync(f) ? boardSignPoint(readFileSync(f, "utf8")) : null;
+  return existsSync(f) ? boardFrontPoint(readFileSync(f, "utf8")) : null;
+}
+
+function lockedOf(place) {
+  const f = join(ROOT, "docs", "everon", "places", place, "purpose.json");
+  return existsSync(f) ? lockedBuildings(JSON.parse(readFileSync(f, "utf8"))) : new Set();
 }
 
 // Pure: [{ slot, origin, from, to }] - the arrival slot's entrance to each other mapped slot's entrance (a plot slot uses the plot
 // centre). `board`, when given, is where a village's board slot starts (its sign), in place of the board building's point.
-export function slotTargets(dossier, mapping, board = null) {
+export function slotTargets(dossier, mapping, board = null, locked = new Set()) {
   const byId = new Map((dossier.buildings ?? []).map((b) => [b.id, b]));
   // A scout dossier holds freePlots as { plots: [...] } (a count elsewhere); an older one held the bare array.
   const plotList = Array.isArray(dossier.freePlots) ? dossier.freePlots : (dossier.freePlots?.plots ?? []);
@@ -78,7 +99,9 @@ export function slotTargets(dossier, mapping, board = null) {
   // Only a board building with no entrance (whose point is its centre, inside the house) starts at the sign: in Meaux the walker
   // wedged between the sign, its bench and the kiosk and moved 1 m, where the kiosk's entrance walked every slot.
   const originBuilding = origin && origin[1].building ? byId.get(origin[1].building) : null;
-  if (from && board && origin[0] === "board" && originBuilding && !(originBuilding.entrances ?? []).length) from = { x: board.x, y: board.y, z: board.z };
+  // A board house locked to players (Tyrone b01, a resident home) has a door the walker cannot use: from its entrance a 10 m hop to the
+  // road walked 5.3 m and closed 0 m, while the same walks from the road arrived (2026-12-04). That door is no place a player stands.
+  if (from && board && origin[0] === "board" && originBuilding && (!(originBuilding.entrances ?? []).length || locked.has(originBuilding.id))) from = { x: board.x, y: board.y, z: board.z };
   if (!from) throw new Error("the mapping has no arrival or board slot with an entrance");
   return slots.filter(([id]) => id !== origin[0]).map(([id, e]) => ({ slot: id, origin: origin[0], from, to: pointOf(e) })).filter((t) => t.to);
 }
@@ -115,7 +138,7 @@ async function run(args) {
   const results = [];
   if (place) {
     const { dossier, mapping } = readPlace(place);
-    const targets = slotTargets(dossier, mapping, boardSign(place));
+    const targets = slotTargets(dossier, mapping, boardSign(place), lockedOf(place));
     if (!targets.length) fails.push(`${place}: no mapped slot besides arrival to walk to`);
     const stand = observerStand(place, targets);
     if (stand) {
