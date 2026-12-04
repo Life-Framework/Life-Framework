@@ -1,0 +1,175 @@
+{
+ "place": "morton",
+ "at": "2026-12-04",
+ "glows": {
+  "Glow_sp_b02_0": {
+   "x": 5125.45,
+   "y": 16.6,
+   "z": 4035.67,
+   "on": "House_Town_E_2I02_v2"
+  },
+  "Glow_sp_b02_1": {
+   "x": 5136.44,
+   "y": 19.72,
+   "z": 4038.61,
+   "on": "House_Town_E_2I02_v2"
+  },
+  "Glow_sp_b04_0": {
+   "x": 5104.15,
+   "y": 16.76,
+   "z": 4029.64,
+   "on": "PubVillage_E_2L01_V5_Mortonka"
+  },
+  "Glow_sp_b04_1": {
+   "x": 5109.17,
+   "y": 19.91,
+   "z": 4031.23,
+   "on": "PubVillage_E_2L01_V5_Mortonka"
+  },
+  "Glow_sp_b04_2": {
+   "x": 5113.75,
+   "y": 16.67,
+   "z": 4032.2,
+   "on": "PubVillage_E_2L01_V5_Mortonka"
+  },
+  "Glow_sp_b05_0": {
+   "x": 5171.53,
+   "y": 16.38,
+   "z": 4038.03,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b05_1": {
+   "x": 5173.06,
+   "y": 19.58,
+   "z": 4032.29,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b05_2": {
+   "x": 5175.15,
+   "y": 16.44,
+   "z": 4024.43,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b09_0": {
+   "x": 5088.37,
+   "y": 16.35,
+   "z": 3992.08,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b09_1": {
+   "x": 5087.74,
+   "y": 19.56,
+   "z": 4002.18,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b25_0": {
+   "x": 5160.26,
+   "y": 14.7,
+   "z": 3948.61,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b25_1": {
+   "x": 5160.67,
+   "y": 17.08,
+   "z": 3941.6,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b28_0": {
+   "x": 5085.25,
+   "y": 16.32,
+   "z": 3957.26,
+   "on": "House_Village_E_1I04t_green"
+  },
+  "Glow_sp_b28_1": null
+ },
+ "lamps": {
+  "Lamp_front_mo_sale_b10": {
+   "y": 14.68,
+   "ty": 14.54,
+   "on": "AsphaltPavement_01_Narrow_4m_A"
+  },
+  "Lamp_front_mo_sale_b17": {
+   "y": 14.09,
+   "ty": 14.09,
+   "on": "Eden"
+  },
+  "Lamp_front_mo_sale_b19": {
+   "y": 14.51,
+   "ty": 14.51,
+   "on": "Eden"
+  },
+  "Lamp_front_mo_sale_b21": {
+   "y": 15.06,
+   "ty": 15.06,
+   "on": "Eden"
+  },
+  "Lamp_front_mo_sale_b29": {
+   "y": 17.31,
+   "ty": 17.31,
+   "on": "Eden"
+  },
+  "Lamp_front_mo_sale_b34": {
+   "y": 15.84,
+   "ty": 15.84,
+   "on": "Eden"
+  },
+  "Lamp_front_mo_sale_b36": {
+   "y": 17.71,
+   "ty": 17.71,
+   "on": "Eden"
+  },
+  "Lamp_front_mo_sale_b46": {
+   "y": 7.03,
+   "ty": 6.86,
+   "on": "AsphaltPavement_01_Narrow_4m_A"
+  },
+  "Lamp_front_mo_sale_b47": {
+   "y": 6.84,
+   "ty": 6.84,
+   "on": "RoadEntity"
+  },
+  "Lamp_front_mo_sale_b51": {
+   "y": 15.67,
+   "ty": 15.67,
+   "on": "Eden"
+  },
+  "Lamp_front_mo_sale_b52": {
+   "y": 14.19,
+   "ty": 14.19,
+   "on": "Eden"
+  },
+  "Lamp_front_mo_sale_b53": {
+   "y": 6.36,
+   "ty": 6.36,
+   "on": "RoadEntity"
+  },
+  "Lamp_front_mo_bench_b09": {
+   "y": 14.4,
+   "ty": 14.25,
+   "on": "AsphaltPavement_01_Narrow_4m_A"
+  },
+  "Lamp_front_mo_bench_b10": {
+   "y": 14.41,
+   "ty": 14.26,
+   "on": "AsphaltPavement_01_Narrow_4m_A"
+  }
+ },
+ "rejected": [
+  [
+   5175.05,
+   4085.68
+  ],
+  [
+   5012.34,
+   3953.29
+  ],
+  [
+   5006.51,
+   3954.71
+  ],
+  [
+   5012.34,
+   3950.29
+  ]
+ ]
+}
