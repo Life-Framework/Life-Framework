@@ -1,72 +1,64 @@
-# Figari: survey, purpose table and slot mapping for island polish
+# Figari: what a player finds there
 
-Slice card #6854 under the island-polish epic #6021. Nothing is placed and no world file changed. The machine survey is
-[dossier.md](dossier.md) / [dossier.json](dossier.json) (`tools\cli scout Figari --radius 120 --template village`,
-Everon build 26639613, centre (5251, 5338) from the map's own `Figari` label). The radius is 120 m, the scout default,
-not the 90 m of [Gravette](../gravette/README.md) and [Tyrone](../tyrone/README.md): Figari is a long north-south street
-and the north gate with its chapel, garage and the 663 m2 house b27 sits 98 to 119 m from the centre, so 90 m would have
-cut off six buildings. The pictures are `look` shots of vanilla `CoreOnEveron`, including the shop's and the chapel's
-interiors (`interior-b11-*`, `interior-b21-*`); [overview-top-labelled.jpg](img/overview-top-labelled.jpg) marks the
-mapped buildings and slots.
-
-## What is there
-
-A road village 785 m south of Provins (5486, 6087) on the road south, and 5.5 km from the Saint-Philippe safe zone
-(4503, 10772), so there is no overlap. Along the N-S main street r02: a newspaper kiosk b01 on the square
-beside a well, a soldier statue and benches, the big 663 m2 house b02 beside it, a food shop-house b11 (3 floors, 14 doors)
-at the south end of the street, a wayside chapel b21 and a lock-up garage b31 at the north gate, and twelve houses
-(village houses, a townhouse, two farmhouses, a mountain cottage) on the main street and the west and east roads.
-34 buildings in 120 m (13 homes, the shop house, the kiosk, the chapel, 4 garages, a barn and 13 sheds, no ruins), 33
-enterable. 34 roads, 27 junctions, 8 free plots. The ground falls 3.7 degrees to the north-west (23 m of relief). A pond
-lies 98 m to the south-west.
+Ready gate #6948 under the island-polish chapter #6012. Figari is a road village on the real Everon map, 785 m south of
+Provins on the road south and 5.5 km from the Saint-Philippe safe zone (survey [dossier.md](dossier.md), slot mapping
+[mapping.json](mapping.json), building purposes [purpose.json](purpose.json); the pictures in `img/` are the survey's
+`look` shots, the map is [overview-top-labelled.jpg](img/overview-top-labelled.jpg)). `tools\cli town check figari
+--complete` passes (7 of 7 mapped slots fitted), `tools\cli town doors figari` passes (33 enterable buildings, each with
+a purpose and a carrier), and every action row listed below was aimed at in an island session (`island-actions`, 30 of
+30 rows offered).
 
 ![from above, north up, mapped buildings and slots labelled](img/overview-top-labelled.jpg)
 
-![the food shop-house from the front](img/civic-b11-wide.jpg)
+## Arrival and the walk
 
-## The mapping (`mapping.json`, status `proposed`)
+A village has no arrival desk: a player comes by the road from Provins and starts at the **town board** on the square,
+on the frontage of the red-and-white newspaper kiosk b01, beside a well, a soldier statue and benches. From there the
+hall is 20 m west, the shop 50 m south-east, the garage 100 m north at the north gate and the turf 70 m north-west.
+`town-reach --place figari` (a civilian walker paths from the board to each slot) walks the shop and the garage, and
+fails two walks, both filed (see "Checks and known gaps").
 
-`tools\cli town map figari --check --template village` passes. Seven entries: the two required slots (hall, board), the
-shop the village really has, a garage, the turf pole and the two outposts drops, the shape of
-[Gravette](../gravette/mapping.json) without a pub.
+## The slots
 
-| Slot | Where | Why |
+| Slot | Building | What is there |
 |---|---|---|
-| hall | b02, `House_Village_E_1L03t` (5239.7, 5351.6) | The big house on the square (663 m2, 13 doors), 18 m from the well and the statue. The tool's own first pick was b27, the same house 98 m out at the north gate; it is better a home for sale. |
-| shop | b11, `ShopHouse_E_2I01t_foodstore` (5287.1, 5298.3) | The village's one shop house (208 m2, 3 floors). The tool had put the shop on the hall house and a pub on this building; Figari has no pub. A shop kit is cut for this prefab by the shop card. |
-| garage | b31, `Garage_E_01` (5306.4, 5430.4) | The same lock-up shell as the Meaux, Chotain and Montignac garages, at the north gate where the road from Provins comes in. |
-| board | b01 frontage (shared) | The kiosk kerb on the square, beside the well, the statue and the benches. |
-| turf | free plot p1, hostless (5221.8, 5404.8) | 34 x 30 m, the largest free plot within the slot's 80 m reach, 24 m off the road r18. |
-| street-life | drops on b03, b04, b05, b13 | One bench, bin or flower-box drop per home within 60 m of the centre. |
-| parked-cars | drops on b11, b06, b14, b13 | The shop kerb and the driveways of three homes. |
+| hall | b02, the big house on the square (663 m2) | Village hall: a clerk behind a desk, chairs, a carpet, shelves and a bench on the grass strip along its north-east wall. Lit fascia and window glows at 22:00. |
+| shop | b11, the three-storey food shop-house | Figari Food Store: shelves, a counter, a till and a shopkeeper. Lit fascia, door glow and window glow at 22:00, so it is the brightest front on the street. |
+| garage | b31, the lock-up at the north gate | Figari Garage: the mechanic, a till, a livery bay for repaints, a respray sign and a bay lantern; the fascia is lit at 22:00. |
+| board | kiosk b01 frontage | Town board (map card) on the square, with a lantern glow. |
+| turf | open plot p1, north-west of the square | A turf pole on the grass with two benches, a bin, flowers and a lit lamp, so it is found at 22:00. |
+| street-life, parked-cars | homes and kerbs | Benches, bins and flower boxes on the fronts of the three resident homes; cars parked at the shop kerb and on three driveways. |
 
-Left unmapped on purpose: pub, fuel, house, depot (the barn b22 stays a locked barn), factory, farm-plot (no yard worth
-a plot beside Provins), speedtrap and taxi. No building is a pub or a station, so no slot invents one; the houses are homes.
+## Homes and locks
 
-## The purpose table (`purpose.json`)
+Nine homes are for sale, each with a For sale sign on the entrance wall: b25 and b28 cottages $4,000; b03, b06, b14 and
+b29 village and mountain houses $6,000; b30 family house $8,000; b10 farmhouse and b27 estate house $13,000. Their garage
+and sheds (b09, b20, b24, b32, b33) sell with them. Three homes have residents, each with a brass name plate on the
+entrance wall: Mme. L. Garnier (b04 townhouse), Mr. G. Perrin (b05) and Mr. H. Duval (b13). The wayside chapel b21 is
+closed (fermé), the kiosk b01 is closed (the board stands on its frontage) and the barn b22 and the other sheds read as
+private property. Nothing in the village is an open house.
 
-Every enterable building has one row, so no door is left open and empty (`tools\cli town doors figari --planned`:
-33 buildings, 0 errors; the carriers are #6867's job, so each row warns `NO CARRIER` until then). b15 (a shed with no
-door) is left out.
+## Checks and known gaps
 
-| Purpose | Buildings | Notes |
-|---|---|---|
-| a, for sale | b03 village house T2 $8000, b06 village house T2 $8000, b14 village house T2 $8000, b29 mountain cottage T2 $8000, b25 cottage T1 $4000, b28 cottage T1 $4000, b30 family house T3 $12000, b10 farmhouse T5 $20000, b27 estate house T5 $20000 | Nine homes nobody lives in. The garage b20 and the sheds b09, b24, b32 and b33 are sold with b25, b03, b14, b30 and b28. |
-| b, slot | shop b11 with its store room b08, garage b31 | All `planned`: a slot card fits each. |
-| c, resident | b04 townhouse (Mme. L. Garnier), b05 (Mr. G. Perrin), b13 (Mr. H. Duval) | Locked to players, a brass name plate on the entrance wall. |
-| d, civic | b02 village hall, b21 wayside chapel | The hall slot; the chapel is fermé until a chapel slot opens it, as at Entre-Deux and Montignac. |
-| e, locked | kiosk b01 (fermé, the board stands on its frontage), barn b22, sheds b07, b12, b16, b17, b18, b19, b23, b26, b34 | Propriété privée. |
+- 22:00 looks (`look place:figari/<slot> --hour 22`) for hall, shop, garage, board, turf and street-life: fascias, the
+  board, the turf pole, the resident plates and the for-sale signs are findable in the dark. The night lamps for the nine
+  sale plates, the garage door and the b13 yard came with #6925.
+- `island-actions`: 12 of 12 home and resident plates, 18 of 18 slot rows (board card, garage till, mechanic, fascia,
+  livery bay, respray sign and bay lantern, hall fascia, clerk and bench, shop till, clerk and fascia, two street-life
+  benches, turf pole and two turf benches).
+- `town-reach --place figari`: NOT green. Hall: the dossier gives the house no entrance, so the walker aims at its
+  centre; it enters by a door and stalls 5 m short, while the points just outside the door arrive in 13 to 17 m of walk
+  (#6970). Turf: the walker stops in the grass strip between the hall's north-east wall and a vanilla fence, 20 m into
+  the walk, and holds still; a player takes the road (#6971). The shop and garage walks arrive.
+- The six place-kind warnings of `town check` (Hall, Clerk, StoreCounter, Garage, turf-pole, TownBoard in no system's
+  `m_aPlaces`) are the pack's kinds, found by their own components; they predate this gate.
 
-Tiers and prices come from the Saint-Philippe table in the file. Home names are neutral descriptions (pack strings come
-with the homes card). Nine of twelve homes for sale is deliberate: Figari sits beside Provins, where players already
-work, so it is where they live.
+## How the place was chosen
 
-## Hand-off
-
-Nine cards are filed `hold` (release them when the mapping is approved):
-
-- Fit cards under #6012: hall #6860, shop #6861, garage #6862, board #6863, turf #6864, street-life #6865, parked-cars #6866.
-- Under #6021: homes and locks #6867 (`town homes figari`, `locks.mjs figari`, `town doorprobe figari`), residents #6868.
-- The lead approves `mapping.json` (flip `status` to `approved`, a reviewed PR holding only that file, label `town-mapping`),
-  then releases the cards, one slot per branch.
-- The shop b11 and the garage b31 each need a kit cut for their prefab (`brief town`, "A kit is cut for one building prefab").
+The scout used a 120 m radius (not the 90 m of [Gravette](../gravette/README.md) and [Tyrone](../tyrone/README.md)):
+Figari is a long north-south street and its north gate sits 98 to 119 m from the centre, so 90 m would have cut off six
+buildings (34 buildings, 13 homes, the shop house, the kiosk, the chapel, 4 garages, a barn and 13 sheds). The mapping
+puts the hall on the big house by the square (the tool's first pick, b27 at the north gate, is a better home for sale),
+the shop in the village's one shop house, the garage in the lock-up at the north gate and the turf on the largest free
+plot in reach. Pub, fuel, depot, factory, farm-plot, speedtrap and taxi are unmapped on purpose: Figari sits beside
+Provins, where players already work, so it is where they live (nine of twelve homes are for sale).
