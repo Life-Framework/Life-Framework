@@ -371,9 +371,10 @@ const inspect = async (prefab) => {
 {
   const island = join(ROOT, "addons", "LF_Everon1989", "Worlds", "MainWorld", "MainWorld_Layers", "Place_blacklake_shore.layer");
   const text = existsSync(island) ? readFileSync(island, "utf8") : "";
-  check((text.match(/^GenericEntity Mapper_blacklake_shore_M\d+ : "\{[0-9A-F]{16}\}Prefabs\//gm) || []).length === 4, "the Black Lake slot should hold the 4 imported props, each with a {GUID}path ref");
+  // The four props became kit rows of lake-shore (#6136): a refit names them Fit_blacklake_shore_shore_<id>.
+  check((text.match(/^GenericEntity Fit_blacklake_shore_shore_(bench_2|bucket|kindling_crate|barrel) : "\{[0-9A-F]{16}\}Prefabs\//gm) || []).length === 4, "the Black Lake slot should hold the 4 imported props, each with a {GUID}path ref");
   check(!/(coords|angleY)\s+"/.test(text), "no vector in the island slot is quoted");
-  check(/Mapper_blacklake_shore_M1 : "[^"]*BenchStreet_01_green[^"]*" \{\n coords [\d.]+ [\d.]+ [\d.]+\n angleY -90\n/.test(text), "the committed bench keeps Mapper's yaw 270 as angleY -90");
+  check(/Fit_blacklake_shore_shore_bench_2 : "[^"]*BenchStreet_01_green[^"]*" \{\n coords [\d.]+ [\d.]+ [\d.]+\n angleY -90\n/.test(text), "the committed bench keeps Mapper's yaw 270 as angleY -90");
 }
 
 if (failed) {

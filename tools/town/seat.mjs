@@ -296,9 +296,11 @@ export function footprintPoints(coords, yaw, info, scale = null) {
 export function mountOf(src) {
   const tags = [].concat(src.tags ?? [], src.kind ?? []).map(String);
   const verb = String(src.verb ?? "");
+  // An explicit `terrain` beats `free`: a bare marker outside the building (the cafe's `door` and `bench` resident anchors,
+  // #6078) is free of the footprint check but must stand on the pavement, not on the building's floor height.
+  if (src.mount === "terrain") return { mount: "terrain" };
   if (src.free || src.mount === "free") return { mount: "free" };
   if (src.mount === "ground" || src.mount === "relative") return { mount: "ground" };
-  if (src.mount === "terrain") return { mount: "terrain" };
   if (src.on === "wall" || src.mount === "wall" || tags.includes("wall") || tags.includes("wall-mounted") || isHung(src.prefab) || src.role === "sign") return { mount: "wall" };
   if (verb.startsWith("on ") && verb !== "on floor") return { mount: "stack", on: verb.slice(3) };
   return { mount: "floor", against: verb === "against wall" };

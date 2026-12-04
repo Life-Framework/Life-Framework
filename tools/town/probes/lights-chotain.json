@@ -1,0 +1,65 @@
+{
+ "place": "chotain",
+ "at": "2026-12-04",
+ "glows": {
+  "Glow_sp_b01_0": null,
+  "Glow_sp_b01_1": {
+   "x": 7051.75,
+   "y": 123.42,
+   "z": 6007.67,
+   "on": "t_prunus_domestica_2s"
+  },
+  "Glow_sp_b05_0": {
+   "x": 7085.52,
+   "y": 118.88,
+   "z": 5974.29,
+   "on": "House_Village_E_1I08t"
+  },
+  "Glow_sp_b05_1": null,
+  "Glow_sp_b18_0": {
+   "x": 7018.4,
+   "y": 119.93,
+   "z": 6005.44,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b18_1": null
+ },
+ "lamps": {
+  "Lamp_front_ch_sale_b06": {
+   "y": 117.17,
+   "ty": 117.07,
+   "on": "AsphaltPavement_01_Narrow_4m_A"
+  },
+  "Lamp_front_ch_sale_b07": {
+   "y": 117.69,
+   "ty": 117.56,
+   "on": "ConcreteBridge_01_Pillar_narrow"
+  },
+  "Lamp_front_ch_sale_b14": {
+   "y": 116.84,
+   "ty": 116.84,
+   "on": "Eden"
+  },
+  "Lamp_front_ch_sale_b17": {
+   "y": 118.67,
+   "ty": 118.67,
+   "on": "Eden"
+  },
+  "Lamp_front_ch_sale_b19": {
+   "y": 120.45,
+   "ty": 120.41,
+   "on": "Doorstep_02_5m"
+  },
+  "Lamp_front_ch_sale_b27": {
+   "y": 114.04,
+   "ty": 114.04,
+   "on": "Eden"
+  },
+  "Lamp_front_ch_sale_b31": {
+   "y": 116.74,
+   "ty": 116.74,
+   "on": "Eden"
+  }
+ },
+ "rejected": []
+}

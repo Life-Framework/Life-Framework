@@ -60,12 +60,20 @@ class LF_ResidentSpawner
 	//! ... and looks this far below it (an anchor written a little high).
 	static const float FLOOR_DOWN_M = 1.5; // lf-fixed: a typed anchor is never further off the ground than a body is tall
 
+	//! A standing body further than this over the floor under it hovers (#6078); no stance or step is that high.
+	static const float ADRIFT_MIN_M = 0.45; // lf-fixed: a doorstep is 0.2 m, a loiter lean or a serve pose keeps the feet down
+	//! The floor under a hovering body is looked for this far below it.
+	static const float ADRIFT_REACH_M = 4; // lf-fixed: a body left on a bench pose is under 2 m up; room beyond that
+	//! A resident put back on the floor takes its activity again after this long.
+	static const int ADRIFT_AGAIN_MS = 1500; // lf-fixed: the time a teleport needs to settle before a loiter starts
+
 	protected static ref map<string, ref LF_ResidentLive> s_mLive;
 	protected static ref set<string> s_mCapped;
 	protected static bool s_bScheduled;
 	protected static int s_iSpawned;
 	protected static int s_iDespawned;
 	protected static int s_iCapWarns;
+	protected static int s_iAdrift;
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: starts the sweep. Idempotent. A client or a world with no call queue does nothing.
@@ -231,6 +239,7 @@ class LF_ResidentSpawner
 		s_iSpawned = 0;
 		s_iDespawned = 0;
 		s_iCapWarns = 0;
+		s_iAdrift = 0;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -256,6 +265,70 @@ class LF_ResidentSpawner
 			return null;
 
 		return GetGame().GetWorld().FindEntityByID(live.m_Entity);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Pure: true when a standing body's feet are further over the floor under them than any real stance
+	//! allows (#6078). A seated body is not asked: a bench puts the pelvis 0.45 m up.
+	static bool IsAdrift(float originY, float floorY)
+	{
+		return originY - floorY > ADRIFT_MIN_M;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A resident placed on a bench by a clock jump (LF_ResidentWalk.PlaceNow: teleport, then the sit at
+	//! once) lost the loiter a few seconds later and stayed where the pose left the body, 1.6 m over the
+	//! pavement, in the air beside the cafe wall for good (#6078). A live resident that is not walking or
+	//! seated and stands further than ADRIFT_MIN_M over the floor under it is put back on that floor and
+	//! given its activity again a moment later (the loiter needs the body to have settled first).
+	protected static void KeepOnFloor(string id, notnull IEntity entity, notnull LF_ResidentLive live)
+	{
+		SCR_ChimeraCharacter character = SCR_ChimeraCharacter.Cast(entity);
+		if (!character || LF_ResidentWalk.IsWalking(id) || LF_ResidentActivity.IsSeated(entity))
+			return;
+
+		vector at = entity.GetOrigin();
+		IEntity hit;
+		float floorY = LF_PlaceSnap.Down(null, at + Vector(0, FLOOR_UP_M, 0), FLOOR_UP_M + ADRIFT_REACH_M, -1, hit);
+		if (floorY < -1e8 || !IsAdrift(at[1], floorY))
+			return;
+
+		LF_Debug.Warn(FEATURE, string.Format("resident '%1' hovered %2 m over the floor at %3; put back on it", id, at[1] - floorY, at));
+		LF_ResidentActivity.Release(entity);
+		vector mat[4];
+		entity.GetWorldTransform(mat);
+		mat[3] = Vector(at[0], floorY, at[2]);
+		character.Teleport(mat);
+		s_iAdrift++;
+		GetGame().GetCallqueue().CallLater(ApplyAgain, ADRIFT_AGAIN_MS, false, id);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Gives a resident put back on the floor its activity again, on the spot it stands on.
+	protected static void ApplyAgain(string id)
+	{
+		LF_ResidentLive live;
+		if (!s_mLive || !s_mLive.Find(id, live))
+			return;
+
+		IEntity entity = Entity(live);
+		if (!entity || LF_ResidentWalk.IsWalking(id))
+			return;
+
+		vector mat[4];
+		entity.GetWorldTransform(mat);
+		LF_ResidentSpot spot = new LF_ResidentSpot();
+		spot.m_vOrigin = mat[3];
+		spot.m_vAngles = Math3D.MatrixToAngles(mat);
+		spot.m_bAnchored = true;
+		LF_ResidentActivity.Apply(entity, live.m_sActivity, spot);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! How many hovering residents were put back on the floor since world start (tests read it).
+	static int AdriftCount()
+	{
+		return s_iAdrift;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -298,6 +371,7 @@ class LF_ResidentSpawner
 			}
 
 			live.m_sActivity = slot.m_sActivity;
+			KeepOnFloor(id, entity, live);
 			if (!AnyWithin(where, entity.GetOrigin(), despawnSq))
 			{
 				LF_Debug.Info(FEATURE, string.Format("resident '%1' despawned: no player within the despawn radius", id));
