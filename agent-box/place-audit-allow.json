@@ -253,6 +253,12 @@
       "why": "Tyrone yard ground varies 4 to 14 cm under these footprints (the b08 bench and b10 box also straddle an Eden surface): the b08 bench hovers 1.2 cm on its downhill foot, the b03 flower box sinks 4.5 cm and the b10 box 1.3 cm on their uphill side, seated on the probed terrain (tools/town/terrain/tyrone-street-life.json) the way any prop on a bank is; the contact sheet shows each on the grass or step with no visible gap."
     },
     {
+      "match": "^Fit_figari_street_life_(bench_b05|flowers_b13) ",
+      "kind": "contact",
+      "layer": "Place_figari_street-life.layer",
+      "why": "Figari yard ground varies 8 to 10 cm under these footprints (the b05 bench also straddles an Eden surface): the b05 bench hovers 1.1 cm on its downhill foot and the b13 flower box sinks 1.8 cm on its uphill side, seated on the probed terrain (tools/town/terrain/figari-street-life.json) the way any prop on a bank is; the contact sheet shows each on the grass with no visible gap."
+    },
+    {
       "match": "^Fit_coalmans_brow_mine_mine_(furnace|desk|picks|flood) ",
       "kind": "contact",
       "layer": "Place_coalmans-brow_mine.layer",
