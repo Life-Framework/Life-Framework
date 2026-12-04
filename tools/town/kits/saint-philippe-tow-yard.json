@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-tow-yard",
+  "system": "police",
+  "source": {
+    "file": "tools/town/kits/saint-philippe-tow-yard.json",
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et"
+  },
+  "anchoring": {
+    "floorY": 0.01,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.01
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -8,
+        -9
+      ],
+      "max": [
+        8,
+        16.4
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "Garage_E_01 (4.9 x 9.9 m lock-up, origin at its centre, +z the front end, a side door each side near the front): the police tow yard hut (b29, #6090). A yard officer stands inside by the door, a workbench on the back wall. A 16 x 24 m fenced yard surrounds the hut with an 8 m gate gap on the +z side (cones at its posts), four towed wrecks along the side fences, tyre piles, drums and pallets at the back, three street lamps and a pole-plate sign by the gate. Every outside row rests on the probed ground (mount terrain). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "fence-w-1",
+      "name": "TowYard_FenceW1",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -8,
+        0,
+        -5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "class": "SCR_DestructibleEntity"
+    },
+    {
+      "id": "fence-e-1",
+      "name": "TowYard_FenceE1",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        8,
+        0,
+        -5
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "class": "SCR_DestructibleEntity"
+    },
+    {
+      "id": "fence-w-2",
+      "name": "TowYard_FenceW2",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -8,
+        0,
+        3
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "class": "SCR_DestructibleEntity"
+    },
+    {
+      "id": "fence-e-2",
+      "name": "TowYard_FenceE2",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        8,
+        0,
+        3
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "class": "SCR_DestructibleEntity"
+    },
+    {
+      "id": "fence-w-3",
+      "name": "TowYard_FenceW3",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -8,
+        0,
+        11
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "class": "SCR_DestructibleEntity"
+    },
+    {
+      "id": "fence-e-3",
+      "name": "TowYard_FenceE3",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        8,
+        0,
+        11
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "class": "SCR_DestructibleEntity"
+    },
+    {
+      "id": "fence-back-1",
+      "name": "TowYard_FenceBack1",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4,
+        0,
+        -9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "class": "SCR_DestructibleEntity"
+    },
+    {
+      "id": "fence-back-2",
+      "name": "TowYard_FenceBack2",
+      "prefab": "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4,
+        0,
+        -9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "class": "SCR_DestructibleEntity"
+    },
+    {
+      "id": "fence-front-1",
+      "name": "TowYard_FenceFront1",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -6,
+        0,
+        15
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "class": "SCR_DestructibleEntity"
+    },
+    {
+      "id": "fence-front-2",
+      "name": "TowYard_FenceFront2",
+      "prefab": "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        6,
+        0,
+        15
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "class": "SCR_DestructibleEntity"
+    },
+    {
+      "id": "wreck-uaz-1",
+      "name": "TowYard_WreckUaz1",
+      "prefab": "{3386EAA823BE462E}Prefabs/Props/Wrecks/UAZ469_wreck/UAZ469_wreck_static.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -5.5,
+        0,
+        6
+      ],
+      "yaw": 8,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "wreck-s105-1",
+      "name": "TowYard_WreckS1051",
+      "prefab": "{1A1CE09F7BCA6650}Prefabs/Props/Wrecks/S105_wreck/S105_wreck_static.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -5.5,
+        0,
+        11.5
+      ],
+      "yaw": -6,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "wreck-s105-2",
+      "name": "TowYard_WreckS1052",
+      "prefab": "{1A1CE09F7BCA6650}Prefabs/Props/Wrecks/S105_wreck/S105_wreck_static.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        5.5,
+        0,
+        7
+      ],
+      "yaw": -10,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "wreck-uaz-2",
+      "name": "TowYard_WreckUaz2",
+      "prefab": "{3386EAA823BE462E}Prefabs/Props/Wrecks/UAZ469_wreck/UAZ469_wreck_static.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        5.5,
+        0,
+        12
+      ],
+      "yaw": 5,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "tyres-1",
+      "name": "TowYard_Tyres1",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -5.5,
+        0,
+        -7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "tyres-2",
+      "name": "TowYard_Tyres2",
+      "prefab": "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.6,
+        0,
+        -7.4
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pallets",
+      "name": "TowYard_Pallets",
+      "prefab": "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.4,
+        0,
+        -7.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-1",
+      "name": "TowYard_Barrel1",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        5.9,
+        0,
+        -7.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-2",
+      "name": "TowYard_Barrel2",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        6.7,
+        0,
+        -6.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "cone-1",
+      "name": "TowYard_Cone1",
+      "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4.4,
+        0,
+        15.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "cone-2",
+      "name": "TowYard_Cone2",
+      "prefab": "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4.4,
+        0,
+        15.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-1",
+      "name": "TowYard_Lamp1",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -7.2,
+        0,
+        -4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-2",
+      "name": "TowYard_Lamp2",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        7.2,
+        0,
+        2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-3",
+      "name": "TowYard_Lamp3",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -7.2,
+        0,
+        14
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sign",
+      "name": "TowYard_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        5.8,
+        0,
+        16.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"everon_tow_yard\"",
+            "m_vRimColor": "0.1 0.1 0.1",
+            "m_vPaintColor": "0.1 0.18 0.42",
+            "m_vTextColor": "0.95 0.95 0.95"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "TowYard_Bench",
+      "prefab": "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        0,
+        0.01,
+        -3.9
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "-z"
+    },
+    {
+      "id": "bench-toolbox",
+      "name": "TowYard_BenchToolbox",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on bench",
+      "offset": [
+        -0.6,
+        1.2,
+        -3.9
+      ],
+      "yaw": 10,
+      "floor": "f0"
+    },
+    {
+      "id": "keeper",
+      "name": "TowYard_Keeper",
+      "prefab": "{61CE39AA52347555}Prefabs/Characters/Npcs/Outfits/LF_Npc_Police_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        0.4,
+        0.01,
+        0.6
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "free"
+    },
+    {
+      "id": "hut-lamp-1",
+      "name": "TowYard_HutLamp1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.9,
+        1.5
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "free"
+    },
+    {
+      "id": "hut-lamp-2",
+      "name": "TowYard_HutLamp2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.9,
+        -2
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "free"
+    }
+  ]
+}
