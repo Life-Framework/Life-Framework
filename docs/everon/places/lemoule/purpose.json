@@ -60,7 +60,7 @@
    "doors": 13,
    "purpose": "b",
    "use": "village hall (the hall slot): clerk's desk and notice counter",
-   "status": "planned",
+   "status": "exists",
    "card": "LMH",
    "issue": 6930
   },

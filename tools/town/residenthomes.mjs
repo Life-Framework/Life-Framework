@@ -103,9 +103,18 @@ export const HOMES_BY_PLACE = {
     { row: "sp:b21", resident: "villeneuf_rousseau", key: "VilleneufRousseau", plate: "Mrs. C. Rousseau", doorLight: true },
     { row: "sp:b28", resident: "villeneuf_marchand", key: "VilleneufMarchand", plate: "Mr. J. Marchand", doorLight: true, lightOut: 0.1 },
   ],
+  // Morton (#6924): the four resident homes of the purpose table (card MTR, #6911): the townhouse b02 north of the fountain (Mrs. H. Girard), the
+  // townhouse b09 on the west road (Mr. P. Dubois), the village house b25 on the south-east road (Mr. L. Fontaine) and the village house b28 on the
+  // south-west lane (Mrs. S. Bernard). The town has no street lamps at its edges, so each home carries a porch light (`doorLight`) for the 22:00 look.
+  morton: [
+    { row: "sp:b02", resident: "morton_girard", key: "MortonGirard", plate: "Mrs. H. Girard", doorLight: true },
+    { row: "sp:b09", resident: "morton_dubois", key: "MortonDubois", plate: "Mr. P. Dubois", doorLight: true },
+    { row: "sp:b25", resident: "morton_fontaine", key: "MortonFontaine", plate: "Mr. L. Fontaine", doorLight: true },
+    { row: "sp:b28", resident: "morton_bernard", key: "MortonBernard", plate: "Mrs. S. Bernard", doorLight: true },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";
