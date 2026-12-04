@@ -1,0 +1,48 @@
+GenericEntity Fit_saint_philippe_memorial_Place {
+ components {
+  LF_PlaceComponent "{D75DE596F544F151}" {
+   m_sKind "Memorial"
+   m_sId "saint-philippe.memorial"
+  }
+  LF_FittedBuildingComponent "{95BB626277DDC3B7}" {
+  }
+ }
+ coords 4446.37 12.7 10735.2
+}
+GenericEntity Fit_saint_philippe_memorial_memorial_plaque : "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et" {
+ components {
+  LF_SignComponent "{C8DC6C24E38F2C19}" {
+   m_sSignId "memorial"
+  }
+ }
+ coords 4427.103 12.514 10726.433
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_memorial_memorial_candle_1 : "{F5B5608E37C75332}Prefabs/Props/Civilian/CandleHolderDecorative_01/CandleHolderDecorative_01.et" {
+ coords 4428.161 12.466 10725.37
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_memorial_memorial_candle_2 : "{F5B5608E37C75332}Prefabs/Props/Civilian/CandleHolderDecorative_01/CandleHolderDecorative_01.et" {
+ coords 4427.994 12.522 10726.558
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_memorial_memorial_candle_3 : "{F5B5608E37C75332}Prefabs/Props/Civilian/CandleHolderDecorative_01/CandleHolderDecorative_01.et" {
+ coords 4427.827 12.557 10727.747
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_memorial_memorial_flowers_pink : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 4428.102 12.406 10724.352
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_memorial_memorial_flowers_red : "{8393B4106B8D45A0}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_red.et" {
+ coords 4427.49 12.575 10728.709
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_memorial_memorial_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4425.221 12.558 10726.169
+ angleY 82
+}
+GenericEntity Fit_saint_philippe_memorial_memorial_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4426.53 0 10723.323
+ angleY -98
+}
