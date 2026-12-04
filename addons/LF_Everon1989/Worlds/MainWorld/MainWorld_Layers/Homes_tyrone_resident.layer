@@ -1,0 +1,98 @@
+GenericEntity ResidentHome_tyrone_sp_b01 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{D7AF4BC4DABA87FE}" {
+   m_sKind "House"
+   m_sId "tyrone.home.tyrone_roux"
+  }
+ }
+ coords 4927.8 37.1 9068.2
+}
+GenericEntity ResidentPlate_tyrone_sp_b01 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_tyrone_roux"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 4921.951 38.5 9070.059
+ angleY -50
+ scale 0.5
+}
+GenericEntity ResidentLight_tyrone_sp_b01 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4921.759 39.2 9070.22
+}
+GenericEntity ResidentDoor_tyrone_sp_b01 {
+ components {
+  LF_ResidentAnchorComponent "{5853609CFDF9C262}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4920.802 37.1 9071.023
+ angleY -50
+}
+GenericEntity ResidentBench_tyrone_sp_b01 {
+ components {
+  LF_ResidentAnchorComponent "{7D7E5BA11C32AF56}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 4920.464 36.891 9073.265
+ angleY -50
+}
+GenericEntity ResidentHome_tyrone_sp_b28 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{76336C7DD9113E67}" {
+   m_sKind "House"
+   m_sId "tyrone.home.tyrone_moreau"
+  }
+ }
+ coords 4901.6 41.1 9024.4
+}
+GenericEntity ResidentPlate_tyrone_sp_b28 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_tyrone_moreau"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 4893.592 42.5 9034.748
+ angleY -53
+ scale 0.5
+}
+GenericEntity ResidentLight_tyrone_sp_b28 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4893.392 43.2 9034.898
+}
+GenericEntity ResidentDoor_tyrone_sp_b28 {
+ components {
+  LF_ResidentAnchorComponent "{5ED01E6C0C2FD54B}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4892.394 39.14 9035.651
+ angleY -53
+}
+GenericEntity ResidentBench_tyrone_sp_b28 {
+ components {
+  LF_ResidentAnchorComponent "{EE56A0478A86D6D2}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 4891.939 38.912 9037.872
+ angleY -53
+}

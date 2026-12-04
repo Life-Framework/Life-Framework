@@ -7309,6 +7309,16 @@ StringTable {
      Target_en_us "Lucien Roux"
      Comment "Saint-Philippe resident teller: display name (#2906)."
     }
+    CustomStringTableItem "{6807B00000000002}" {
+     Id "LF-Resident_tyrone_moreau_Name"
+     Target_en_us "Jean Moreau"
+     Comment "Tyrone resident tyrone_moreau: display name (#6807)."
+    }
+    CustomStringTableItem "{6807B00000000001}" {
+     Id "LF-Resident_tyrone_roux_Name"
+     Target_en_us "Colette Roux"
+     Comment "Tyrone resident tyrone_roux: display name (#6807)."
+    }
     CustomStringTableItem "{3441F00000000002}" {
      Id "LF-Rumour_Shipment_CafeOwner_Reported"
      Target_en_us "They say someone carried a crate off the quay straight to the gendarmes. The dockers have not touched a drink here all week. Whoever it was, keep your head down."
@@ -8639,6 +8649,21 @@ StringTable {
      Target_en_us "Food and supplies."
      Comment "Sign card for the general store counter, What section."
     }
+    CustomStringTableItem "{8D2F6B10C4E37A95}" {
+     Id "LF-Sign_GravettePub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
+     Comment "How line of the Gravette pub sign (#6794)."
+    }
+    CustomStringTableItem "{4A7C93E1B58D02F6}" {
+     Id "LF-Sign_GravettePub_Title"
+     Target_en_us "Gravette Pub"
+     Comment "Title painted on the Gravette pub fascia on the street wall (#6794). Shown in the prompt as Read: Gravette Pub."
+    }
+    CustomStringTableItem "{B15E08D7A3C9462F}" {
+     Id "LF-Sign_GravettePub_What"
+     Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the coast road."
+     Comment "What line of the Gravette pub sign (#6794)."
+    }
     CustomStringTableItem "{E78F26E6B9E7D646}" {
      Id "LF-Sign_GunStore_How"
      Target_en_us "Guns, magazines, scopes and holsters: *Buy guns and ammunition* at the gun counter|Hats and field gear: take them off the wall shelves and *Pay for goods* at the till on the counter"
@@ -8873,6 +8898,16 @@ StringTable {
      Id "LF-Sign_Home_Teller_Title"
      Target_en_us "Mrs. C. Girard"
      Comment "Brass name plate beside the door of teller's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme C. Girard."
+    }
+    CustomStringTableItem "{343DB2E6A4B35565}" {
+     Id "LF-Sign_Home_TyroneMoreau_Title"
+     Target_en_us "Mr. J. Moreau"
+     Comment "Brass name plate beside the door of tyrone_moreau's home on Tyrone (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. J. Moreau."
+    }
+    CustomStringTableItem "{D40C42D0665567F3}" {
+     Id "LF-Sign_Home_TyroneRoux_Title"
+     Target_en_us "Mrs. C. Roux"
+     Comment "Brass name plate beside the door of tyrone_roux's home on Tyrone (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. C. Roux."
     }
     CustomStringTableItem "{DFFD828F05D29321}" {
      Id "LF-Sign_HospitalBay_How"
