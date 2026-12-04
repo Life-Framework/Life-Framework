@@ -8239,6 +8239,21 @@ StringTable {
      Target_en_us "An open seam in the ridge with coal rocks along its foot. Nobody is on shift here: bring your own pickaxe."
      Comment "Sign card for the East Rise coal seam plate, What section."
     }
+    CustomStringTableItem "{544C761440F4AFBE}" {
+     Id "LF-Sign_ElementarySchool_How"
+     Target_en_us "The doors stay locked until classes start again in the fall."
+     Comment "How line of the elementary school plate (#6082)."
+    }
+    CustomStringTableItem "{47E10CE6419977D8}" {
+     Id "LF-Sign_ElementarySchool_Title"
+     Target_en_us "Elementary School"
+     Comment "Title of the plate beside the school door on Saint-Philippe (#6082): replaces the hidden vanilla Czech wall sign. Printed on the plate and shown in the prompt as Read: Elementary School."
+    }
+    CustomStringTableItem "{A9BE5ADDA30F3E31}" {
+     Id "LF-Sign_ElementarySchool_What"
+     Target_en_us "The village elementary school, shut for the summer holidays."
+     Comment "What line of the elementary school plate (#6082)."
+    }
     CustomStringTableItem "{4B8E1D72A60C39F5}" {
      Id "LF-Sign_EntreDeuxHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
@@ -8328,6 +8343,31 @@ StringTable {
      Id "LF-Sign_EveronScrapyard_What"
      Target_en_us "The island scrapyard: wrecks to pick over, a recycler bench and a dealer in the cabin."
      Comment "Sign card for the scrapyard, What section."
+    }
+    CustomStringTableItem "{EF1EA00AB00791E8}" {
+     Id "LF-Sign_EveronTowYard_How"
+     Target_en_us "Officers on duty use *Hook car* on the tow truck and drive it into the yard. Owners collect at the impound desk."
+     Comment "Sign card for the police tow yard, How section. Capitalized phrases are the exact action names the player sees."
+    }
+    CustomStringTableItem "{254244C28841D6FC}" {
+     Id "LF-Sign_EveronTowYard_Needs"
+     Target_en_us "To tow: be on duty with the tow truck. To collect: the tow fee in cash, and the car's key or papers."
+     Comment "Sign card for the police tow yard, You need section."
+    }
+    CustomStringTableItem "{68EE4E4835F4EDED}" {
+     Id "LF-Sign_EveronTowYard_Next"
+     Target_en_us "The impound desk beside the town garage hands the car back once the fee is paid."
+     Comment "Sign card for the police tow yard, Next section."
+    }
+    CustomStringTableItem "{2EB4CA45420F5BA9}" {
+     Id "LF-Sign_EveronTowYard_Title"
+     Target_en_us "Police Tow Yard"
+     Comment "Title of the sign at the Saint-Philippe police tow yard (Everon 1989 pack, #6090)."
+    }
+    CustomStringTableItem "{66B525CC8D67B2E6}" {
+     Id "LF-Sign_EveronTowYard_What"
+     Target_en_us "Cars the police tow off the street wait behind this fence until the owner pays the tow fee."
+     Comment "Sign card for the police tow yard, What section."
     }
     CustomStringTableItem "{548E74052ADE4A34}" {
      Id "LF-Sign_EveronTruckYard_How"
@@ -8443,6 +8483,21 @@ StringTable {
      Id "LF-Sign_Farm_What"
      Target_en_us "Dirt plots to grow cabbages, a greenhouse, and an orchard."
      Comment "Sign card for the farm north of the square, What section."
+    }
+    CustomStringTableItem "{CA2BEC8D5DA6DAB1}" {
+     Id "LF-Sign_FigariHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Figari town hall sign (island polish #6860)."
+    }
+    CustomStringTableItem "{60CB9C55F1B34BA6}" {
+     Id "LF-Sign_FigariHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Figari town hall fascia on the street wall (island polish #6860). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{6DA9A11879FE29E4}" {
+     Id "LF-Sign_FigariHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Figari."
+     Comment "What line of the Figari town hall sign (island polish #6860)."
     }
     CustomStringTableItem "{81340A56101D5A65}" {
      Id "LF-Sign_FishCounter_How"
@@ -8623,6 +8678,21 @@ StringTable {
      Id "LF-Sign_Garage_What"
      Target_en_us "Keep your vehicle across server restarts."
      Comment "Sign card for the garage where owners park vehicles, What section."
+    }
+    CustomStringTableItem "{7C2E94A1D05B38F6}" {
+     Id "LF-Sign_GardenPub_How"
+     Target_en_us "Tables are out in the garden when the weather holds."
+     Comment "How line of the garden pub plate (#6082)."
+    }
+    CustomStringTableItem "{12FDB71892968F00}" {
+     Id "LF-Sign_GardenPub_Title"
+     Target_en_us "Garden Pub"
+     Comment "Title painted on the plate over the door of the garden pub at the north end of Saint-Philippe (#6082): replaces the hidden vanilla Czech pub signs. Shown in the prompt as Read: Garden Pub."
+    }
+    CustomStringTableItem "{3B6A0D52C9E1F847}" {
+     Id "LF-Sign_GardenPub_What"
+     Target_en_us "The pub with the beer garden at the north end of the village."
+     Comment "What line of the garden pub plate (#6082)."
     }
     CustomStringTableItem "{9A2459E811183285}" {
      Id "LF-Sign_GeneralStore_How"
@@ -9358,6 +9428,21 @@ StringTable {
      Id "LF-Sign_Mechanic_What"
      Target_en_us "The village garage: car parts at the workshop counter. The ramp beside it is where the mechanic works."
      Comment "Sign card for the village garage, What section."
+    }
+    CustomStringTableItem "{C4144765039788BF}" {
+     Id "LF-Sign_Memorial_How"
+     Target_en_us "Stand at the memorial at noon on the day to hear the priest and be counted among the town. The bench is for anyone who wants to sit a while."
+     Comment "Sign card for the church memorial plaque, How section (#6092)."
+    }
+    CustomStringTableItem "{6C5B6DF7E04A1291}" {
+     Id "LF-Sign_Memorial_Title"
+     Target_en_us "In Memory"
+     Comment "Title of the memorial plaque on the church forecourt in Saint-Philippe (Everon 1989 pack, #6092)."
+    }
+    CustomStringTableItem "{4E4719E052740040}" {
+     Id "LF-Sign_Memorial_What"
+     Target_en_us "Candles and flowers for the people of Saint-Philippe we have lost. The town gathers here every year at noon on the anniversary."
+     Comment "Sign card for the church memorial plaque, What section (#6092)."
     }
     CustomStringTableItem "{3B335C0E2FA32B9B}" {
      Id "LF-Sign_MerchantTimber_Board"

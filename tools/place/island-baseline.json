@@ -1,7 +1,6 @@
 {
   "note": "Island placement findings that existed when the gate went on (#3888). May only shrink: `tools\\cli audit placement --world MainWorld --baseline-shrink` drops fixed rows; placement-gate-selftest fails a branch that adds one.",
   "rows": [
-    "(shop lanes)|Room_PortableCabin_E_01_white|lane",
     "(shop lanes)|Room_SCR_DestructibleBuildingEntity|room-clips",
     "Place_everon-sawmill_yard.layer|Fit_everon_sawmill_yard_source_sawmill_boards_2|clips",
     "Place_roadfuel_fuel.layer|Fit_roadfuel_fuel_payphone|clips",

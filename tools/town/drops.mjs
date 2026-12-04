@@ -36,6 +36,8 @@ export const DROP_KITS = {
   "postal-drops": { prefab: "{BEEEAB7F4544E89C}Prefabs/Props/Roleplay/LF_PostalPoint_Everon.et", source: "addons/LF_Everon1989/Prefabs/Props/Roleplay/LF_PostalPoint_Everon.et" },
   "fuel-drops": { prefab: "{3E8B5A27C94D61F0}Prefabs/Props/Roleplay/LF_FuelDrop.et", source: "addons/LF_Everon1989/Prefabs/Props/Roleplay/LF_FuelDrop.et" },
   "buyer-spots": { prefab: "{208688EDE535B6A4}Prefabs/Systems/Laundering/LF_BuyerSpot.et", source: "addons/LifeFramework/Prefabs/Systems/Laundering/LF_BuyerSpot.et" },
+  // The street bins of the garbage round (#6093): the mod's LF_StreetBin (vanilla BinStreet_01 with LF_BinComponent), back to the kerb-side wall like a mailbox.
+  bins: { prefab: "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et", source: "addons/LifeFramework/Prefabs/Props/Bins/LF_StreetBin.et" },
   // The placeable ATM (#3352, #3355): each machine overrides the prefab's place id (`placeComp` is the prefab's own LF_PlaceComponent GUID) so the ATMs are told apart in LF_Places.
   atms: { prefab: "{7070D89FFB6DC880}Prefabs/Props/Money/LF_ATM.et", source: "addons/LifeFramework/Prefabs/Props/Money/LF_ATM.et", placeComp: "{7070D89FFB6DC889}", placeId: (dr) => `atm.${dr.place}.${dr.building}` },
   // A payphone booth at a kerb beside a building (#3358): back to the wall, front to the street, like a mailbox.
@@ -64,6 +66,10 @@ export const DROP_KITS = {
     prefab: "{379F4E8692F36269}Prefabs/Props/Signs/LF_Sign_HoursPlate.et", source: "addons/LifeFramework/Prefabs/Props/Signs/LF_Sign_HoursPlate.et",
     lift: 0.25, dy: 1.25, scale: 1.0, bounds: { min: [-0.467, -0.225, -0.002], max: [0.433, 0.225, 0.034] },
   },
+  // The searchable spots of the loot slot (#3341, #6094): the red tool chest at a shed door, the junk pile at a garage or workshop. A
+  // mapping drop names `"prop": "loot-scrap"` for the pile; the chest is the slot's own kit.
+  loot: { prefab: "{38318F0369D1959B}Prefabs/Props/Loot/LF_LootToolChest.et", source: "addons/LF_Everon1989/Prefabs/Props/Loot/LF_LootToolChest.et" },
+  "loot-scrap": { prefab: "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et", source: "addons/LF_Everon1989/Prefabs/Props/Loot/LF_LootScrapPile.et" },
   "house-sale": { prefab: "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et", source: "addons/LifeFramework/Prefabs/Props/Property/LF_HouseSaleSign.et" },
 };
 const OUTSIDE = 1.0; // the mailbox starts this far outside the footprint; the wall seat slides it the rest of the way
@@ -178,7 +184,8 @@ export function boxAt(bounds, ent, dy, scale = 1) {
 }
 
 // One drop's plan: the shared town-fit planner, with an in-memory mapping and template for the drop's own place.
-export async function planDrop({ drop, slotId, dossier, root, shell, readGame, kitName = "parcel-drops", accept = null }) {
+export async function planDrop({ drop, slotId, dossier, root, shell, readGame, kitName: slotKit = "parcel-drops", accept = null }) {
+  const kitName = drop.prop ?? slotKit; // a mapping drop may name another prop of DROP_KITS than its slot's kit (the loot slot's scrap pile)
   const building = dossier.buildings.find((b) => b.id === drop.building);
   if (!building) return { ok: false, errors: [`${drop.place}: building ${drop.building} is not in its dossier`], warnings: [] };
   const template = { schema: 1, kind: "drops", slots: [{ id: slotId, required: false, kit: kitName, host: "building", needs: { interior: "optional" }, places: [] }] };

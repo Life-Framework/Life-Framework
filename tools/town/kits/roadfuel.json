@@ -40,14 +40,14 @@
       "role": "interactable",
       "verb": "on floor",
       "offset": [
-        4.8382,
-        0.391,
-        -3.8539
+        -1,
+        0,
+        -4.9
       ],
       "yaw": 90,
       "wall": "free",
       "floor": "f0",
-      "free": true
+      "mount": "terrain"
     },
     {
       "id": "fuel-drop",
