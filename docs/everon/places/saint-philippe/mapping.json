@@ -120,7 +120,8 @@
       "why": [
         "ShopHouse_E_2I01t_drugstore (shop), 208.3 m2, 93.8 m from the scout centre, interior yes",
         "lead-approved: the east drugstore shop-house beside the police villa (4553, 10774); the north drugstore b88 stays the drug store"
-      ]
+      ],
+      "kit": "saint-philippe-gun-counter"
     },
     "fuel": {
       "building": "b107",
