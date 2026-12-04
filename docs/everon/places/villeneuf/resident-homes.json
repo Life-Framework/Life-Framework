@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "place": "villeneuf",
+ "homes": [
+  {
+   "id": "sp:b15",
+   "resident": "villeneuf_lefort",
+   "placeId": "villeneuf.home.villeneuf_lefort"
+  },
+  {
+   "id": "sp:b21",
+   "resident": "villeneuf_rousseau",
+   "placeId": "villeneuf.home.villeneuf_rousseau"
+  },
+  {
+   "id": "sp:b28",
+   "resident": "villeneuf_marchand",
+   "placeId": "villeneuf.home.villeneuf_marchand"
+  }
+ ]
+}

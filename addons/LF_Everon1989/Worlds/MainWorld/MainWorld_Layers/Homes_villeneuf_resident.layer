@@ -1,0 +1,147 @@
+GenericEntity ResidentHome_villeneuf_sp_b15 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{9C93AD5661354D6A}" {
+   m_sKind "House"
+   m_sId "villeneuf.home.villeneuf_lefort"
+  }
+ }
+ coords 2825.69 85 6396.88
+}
+GenericEntity ResidentPlate_villeneuf_sp_b15 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_villeneuf_lefort"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 2820.078 86.4 6393.897
+ angleY -118
+ scale 0.5
+}
+GenericEntity ResidentLight_villeneuf_sp_b15 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 2819.857 87.1 6393.78
+}
+GenericEntity ResidentDoor_villeneuf_sp_b15 {
+ components {
+  LF_ResidentAnchorComponent "{8F2FC32D5F968B71}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 2818.754 85 6393.193
+ angleY -118
+}
+GenericEntity ResidentBench_villeneuf_sp_b15 {
+ components {
+  LF_ResidentAnchorComponent "{DC6F38322117A589}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 2816.548 85 6393.719
+ angleY -118
+}
+GenericEntity ResidentHome_villeneuf_sp_b21 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{103751436C9A0FEC}" {
+   m_sKind "House"
+   m_sId "villeneuf.home.villeneuf_rousseau"
+  }
+ }
+ coords 2757.6 81.7 6358.7
+}
+GenericEntity ResidentPlate_villeneuf_sp_b21 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_villeneuf_rousseau"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 2763.645 83.1 6358.528
+ angleY 51
+ scale 0.5
+}
+GenericEntity ResidentLight_villeneuf_sp_b21 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 2763.839 83.8 6358.685
+}
+GenericEntity ResidentDoor_villeneuf_sp_b21 {
+ components {
+  LF_ResidentAnchorComponent "{1666B3E8E6C82391}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 2764.811 81.454 6359.472
+ angleY 51
+}
+GenericEntity ResidentBench_villeneuf_sp_b21 {
+ components {
+  LF_ResidentAnchorComponent "{47702D177B1D4AF6}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 2767.076 81.438 6359.376
+ angleY 51
+}
+GenericEntity ResidentHome_villeneuf_sp_b28 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{015CC45CC4858466}" {
+   m_sKind "House"
+   m_sId "villeneuf.home.villeneuf_marchand"
+  }
+ }
+ coords 2796 82.6 6419.1
+}
+GenericEntity ResidentPlate_villeneuf_sp_b28 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_villeneuf_marchand"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 2805.015 84 6421.814
+ angleY 58
+ scale 0.5
+}
+GenericEntity ResidentLight_villeneuf_sp_b28 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 2805.1 84.7 6421.867
+}
+GenericEntity ResidentDoor_villeneuf_sp_b28 {
+ components {
+  LF_ResidentAnchorComponent "{5ED01E6C0C2FD54B}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 2806.287 82.6 6422.609
+ angleY 58
+}
+GenericEntity ResidentBench_villeneuf_sp_b28 {
+ components {
+  LF_ResidentAnchorComponent "{EE56A0478A86D6D2}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 2808.524 82.6 6422.238
+ angleY 58
+}

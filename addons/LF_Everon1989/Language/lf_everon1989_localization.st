@@ -7334,6 +7334,21 @@ StringTable {
      Target_en_us "Colette Roux"
      Comment "Tyrone resident tyrone_roux: display name (#6807)."
     }
+    CustomStringTableItem "{6881B00000000001}" {
+     Id "LF-Resident_villeneuf_lefort_Name"
+     Target_en_us "Armand Lefort"
+     Comment "Villeneuf resident villeneuf_lefort: display name (#6881)."
+    }
+    CustomStringTableItem "{6881B00000000003}" {
+     Id "LF-Resident_villeneuf_marchand_Name"
+     Target_en_us "Jules Marchand"
+     Comment "Villeneuf resident villeneuf_marchand: display name (#6881)."
+    }
+    CustomStringTableItem "{6881B00000000002}" {
+     Id "LF-Resident_villeneuf_rousseau_Name"
+     Target_en_us "Claire Rousseau"
+     Comment "Villeneuf resident villeneuf_rousseau: display name (#6881)."
+    }
     CustomStringTableItem "{3441F00000000002}" {
      Id "LF-Rumour_Shipment_CafeOwner_Reported"
      Target_en_us "They say someone carried a crate off the quay straight to the gendarmes. The dockers have not touched a drink here all week. Whoever it was, keep your head down."
@@ -9083,6 +9098,21 @@ StringTable {
      Id "LF-Sign_Home_TyroneRoux_Title"
      Target_en_us "Mrs. C. Roux"
      Comment "Brass name plate beside the door of tyrone_roux's home on Tyrone (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. C. Roux."
+    }
+    CustomStringTableItem "{5F06FEADC81D8CDB}" {
+     Id "LF-Sign_Home_VilleneufLefort_Title"
+     Target_en_us "Mr. A. Lefort"
+     Comment "Brass name plate beside the door of villeneuf_lefort's home on Villeneuf (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. A. Lefort."
+    }
+    CustomStringTableItem "{4DC3E099B8E43953}" {
+     Id "LF-Sign_Home_VilleneufMarchand_Title"
+     Target_en_us "Mr. J. Marchand"
+     Comment "Brass name plate beside the door of villeneuf_marchand's home on Villeneuf (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. J. Marchand."
+    }
+    CustomStringTableItem "{DB2FE19485416122}" {
+     Id "LF-Sign_Home_VilleneufRousseau_Title"
+     Target_en_us "Mrs. C. Rousseau"
+     Comment "Brass name plate beside the door of villeneuf_rousseau's home on Villeneuf (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. C. Rousseau."
     }
     CustomStringTableItem "{DFFD828F05D29321}" {
      Id "LF-Sign_HospitalBay_How"
