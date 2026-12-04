@@ -8,7 +8,7 @@
   "kinds": [
     "ScrapRecycler"
   ],
-  "rows": 15,
+  "rows": 17,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
