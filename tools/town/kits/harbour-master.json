@@ -194,22 +194,6 @@
       "yaw": 100,
       "wall": "free",
       "floor": "f0"
-    },
-    {
-      "id": "harbour-crate",
-      "name": "Harbour_Crate",
-      "prefab": "{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "mount": "terrain",
-      "offset": [
-        -3.6,
-        0,
-        0.9
-      ],
-      "yaw": 5,
-      "wall": "free",
-      "floor": "f0"
     }
   ]
 }
