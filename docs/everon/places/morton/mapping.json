@@ -2,7 +2,7 @@
   "schema": 1,
   "template": "village",
   "place": "morton",
-  "status": "proposed",
+  "status": "approved",
   "note": "Card #6911 (island polish #6021) proposes Morton's slots on the village template: the hall on the municipal office, the pub on its own Mortonka pub, the shop on the modern shop house, a garage, the turf pole, the board on the kiosk kerb, and the street-life and parked-cars drops. The tool's own proposal put the hall in the church b22, the garage 99 m out in b41 and a depot in the barn b50; all corrected. Morton has real pub and shop buildings, so unlike Villeneuf nothing here is invented. The fuel, factory, farm-plot, speedtrap, house, depot and taxi slots stay unmapped (README). Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map morton --check --template village` passes.",
   "dossier": {
     "schema": 1,
