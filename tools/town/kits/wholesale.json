@@ -425,15 +425,16 @@
     },
     {
       "id": "lf-sign-fascia",
-      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "prefab": "{884DF4029C8307DB}Prefabs/Props/Signs/LF_Sign_Plate.et",
       "role": "sign",
       "verb": "against wall",
       "offset": [
-        0,
-        3,
-        9.3
+        0.22,
+        2.4,
+        9.5
       ],
       "yaw": 0,
+      "scale": 0.85,
       "config": [
         {
           "component": "LF_SignComponent",
@@ -447,7 +448,8 @@
         }
       ],
       "wall": "+z",
-      "floor": "f0"
+      "floor": "f0",
+      "standoff": 0.2
     },
     {
       "id": "bench-east",

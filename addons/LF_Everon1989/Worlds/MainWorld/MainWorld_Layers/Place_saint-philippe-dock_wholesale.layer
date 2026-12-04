@@ -151,17 +151,18 @@ GenericEntity Fit_saint_philippe_dock_wholesale_work_light_3 : "{8F17372BAB5A9CF
  coords 4472.392 9 11207.643
  angleY 177
 }
-GenericEntity Fit_saint_philippe_dock_wholesale_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+GenericEntity Fit_saint_philippe_dock_wholesale_lf_sign_fascia : "{884DF4029C8307DB}Prefabs/Props/Signs/LF_Sign_Plate.et" {
  components {
-  LF_SignComponent "{6E3FF3980D87CACE}" {
+  LF_SignComponent "{0F52A6E4DA40DB6F}" {
    m_sSignId "wholesale"
    m_vRimColor 0.85 0.72 0.3
    m_vPaintColor 0.16 0.2 0.18
    m_vTextColor 0.95 0.92 0.8
   }
  }
- coords 4462.864 8.8 11193.616
+ coords 4462.676 8.2 11193.827
  angleY -93
+ scale 0.85
 }
 GenericEntity Fit_saint_philippe_dock_wholesale_bench_east : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
  coords 4474.852 5.849 11206.561
