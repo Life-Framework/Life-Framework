@@ -6,10 +6,6 @@ SCR_DestructibleEntity Fit_lemoule_street_life_bin_b01 : "{32CDE9FE3FB35D51}Pref
  coords 2595.923 90.1 5342.54
  angleY -82
 }
-SCR_DestructibleEntity Fit_lemoule_street_life_flowers_b01 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
- coords 2596.469 90.094 5349.407
- angleY -82
-}
 GenericEntity Fit_lemoule_street_life_lamp_b01 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
  coords 2592.221 0 5349.215
  angleY -82
@@ -18,31 +14,7 @@ GenericEntity Fit_lemoule_street_life_bench_b04 : "{BE839ACB6CB2726A}Prefabs/Pro
  coords 2635.761 90.666 5334.736
  angleY -84
 }
-SCR_DestructibleEntity Fit_lemoule_street_life_bin_b04 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
- coords 2643.873 90.8 5344.906
- angleY 6
-}
-SCR_DestructibleEntity Fit_lemoule_street_life_flowers_b04 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
- coords 2636.559 90.916 5342.196
- angleY -84
-}
 GenericEntity Fit_lemoule_street_life_lamp_b04 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
  coords 2632.594 0 5339.783
  angleY -84
-}
-GenericEntity Fit_lemoule_street_life_bench_b06 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 2600.85 95.806 5432.965
- angleY -124
-}
-SCR_DestructibleEntity Fit_lemoule_street_life_bin_b06 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
- coords 2605.775 95.9 5423.623
- angleY -124
-}
-SCR_DestructibleEntity Fit_lemoule_street_life_flowers_b06 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
- coords 2606.692 95.893 5437.924
- angleY -34
-}
-GenericEntity Fit_lemoule_street_life_lamp_b06 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
- coords 2596.615 0 5432.268
- angleY -124
 }

@@ -136,12 +136,14 @@ export const PLANS = {
     b10: ["bench", "bin", "flowers", "lamp"],
     b19: ["bin", "lamp"],
   },
-  // Le Moule (#6934): the default plan; every home keeps a yard lamp within 6 m of its bench (the lamp's `near`), so the bench stands in the
-  // lamp's pool at 22:00. The strict island audit refused nothing, so no prop is dropped.
+  // Le Moule (#6934): the default plan minus what the island placement gate refused on the real ground: the b01 flower box overlapped
+  // its bench by 9 cm, the b04 bin sat 0.39 m sunk into the slope and its flower box clipped a TrashBin_02, and at b06 the bench stood
+  // through a fence and the house wall, its bin floated 0.43 m and its flower box sank 4.4 cm, so b06 goes without. Each bench keeps a
+  // yard lamp within 6 m (the lamp's `near`), so it stands in the lamp's pool at 22:00.
   lemoule: {
-    b01: ["bench", "bin", "flowers", "lamp"],
-    b04: ["bench", "bin", "flowers", "lamp"],
-    b06: ["bench", "bin", "flowers", "lamp"],
+    b01: ["bench", "bin", "lamp"],
+    b04: ["bench", "lamp"],
+    b06: [],
   },
   // Lamentin (#6955): the default plan minus what the strict island audit warned on at b06: the bench stood through the house wall and
   // clipped a TrashBin_02, the bin sat 0.2 m sunk into the slope. the b06 flower box then clipped the same bin and wall. b06 goes without (a lone yard lamp would stand 9 m off the house with nothing to light, its 25 m wall leaves no clear spot). b01 has no wall for a bin.
