@@ -121,7 +121,7 @@ else console.log("note: no game install here: the committed Lights layer is not 
   const grFronts = FRONTS.filter((f) => f.place === "gravette");
   check(grFronts.length === 1 && built.errors.length === 0, `Gravette lights build with a lamp for the garage door (${built.errors.join("; ")})`);
   check(built.lamps.filter((l) => l.front).length === grFronts.length, "every Gravette front has its lamp");
-  check(built.glows.every((g) => g.id === "sp:b03"), "only the resident home gets window glows");
+  check(built.glows.every((g) => g.id === "sp:b03"), "only the resident home gets window glows (the pub b02 is kit-lit)");
   for (const f of grFronts) {
     const l = built.lamps.find((q) => q.name === `Lamp_front_${f.id}`);
     const d = l ? Math.hypot(l.x - f.sign[0], l.z - f.sign[1]) : 99;
