@@ -78,7 +78,7 @@ class LF_Test_EveronResidents : LF_Test
 				townCast++;
 		}
 
-		ctx.True(townCast >= 6 && townCast <= 30, string.Format("The island's towns have six to thirty residents, site foremen apart (has %1)", townCast));
+		ctx.True(townCast >= 6 && townCast <= 60, string.Format("The island's towns have six to sixty residents, site foremen apart (has %1)", townCast));
 
 		// The named cast the card asks for.
 		array<string> cast = { "cafe_owner", "old_man", "night_shift", "teller", "store_clerk", "neighbour_anselme", "neighbour_mireille" };

@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{C7A256A35131B64F}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Villeneuf_ResidentHomes.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
