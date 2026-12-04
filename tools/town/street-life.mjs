@@ -143,6 +143,14 @@ export const PLANS = {
     b04: ["bench", "bin", "flowers", "lamp"],
     b06: [],
   },
+  // Laruns (#7034): the default plan minus what the strict island audit warned on at b06: the bench and flower box stood through
+  // the hall b04's wall (the two houses share a lane), so b06 keeps its bin. b11's yard lamp finds no clear spot (both lanes are
+  // carriageway), so its bench reads dark at 22:00 (follow-up).
+  laruns: {
+    b05: ["bench", "bin", "flowers", "lamp"],
+    b06: ["bin"],
+    b11: ["bench", "bin", "flowers"],
+  },
 };
 
 // A village home with no plan of its own: a bench and a bin at the door, flower boxes under the front wall and a lamp in the yard.
