@@ -9294,6 +9294,21 @@ StringTable {
      Target_en_us "The labor office counter in the town hall. Pick a trade perk here at levels 10 and 20, or change it for a fee."
      Comment "Sign card for the labor office plate, What section."
     }
+    CustomStringTableItem "{0197044C26FBD32D}" {
+     Id "LF-Sign_LamentinHall_How"
+     Target_en_us "Walk in and ask the clerk at the counter. Open every day."
+     Comment "How line of the Lamentin village hall sign (island polish #6950)."
+    }
+    CustomStringTableItem "{8E3A8B1CC2B4EAE6}" {
+     Id "LF-Sign_LamentinHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Lamentin village hall fascia over the door (island polish #6950). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{599F62307A84697B}" {
+     Id "LF-Sign_LamentinHall_What"
+     Target_en_us "The town hall: the clerk keeps the register and the notices for Lamentin."
+     Comment "What line of the Lamentin village hall sign (island polish #6950)."
+    }
     CustomStringTableItem "{7A41D2B09E5C3F68}" {
      Id "LF-Sign_LarunsHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
