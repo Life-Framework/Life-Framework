@@ -13,6 +13,7 @@
 // red-proof (#6208 reland): on the reverted #6662 (no LF-Resident_chotain_besson_Name rows) the "display name is a pack string" case printed FAIL for chotain_besson and chotain_besson_wife, and the game test everon/residents failed `chotain_besson name key resolves` (2026-12-03).
 // red-proof (#6808): before Gravette was listed, `town residenthomes gravette` printed `REFUSE  no resident homes listed for gravette`; with Homes_gravette_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof (#6807): before Tyrone was listed, `town residenthomes tyrone` printed `REFUSE  no resident homes listed for tyrone`; with Homes_tyrone_resident.layer moved away the selftest died on the missing layer (2026-12-04).
+// red-proof (#6868): before Figari was listed, `town residenthomes figari` printed `REFUSE  no resident homes listed for figari`; with Homes_figari_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -72,7 +73,7 @@ for (const h of HOMES) {
     else if (!plate) check(false, `${h.resident}: the plate is found for its porch light`);
     else {
       check(lamp && lamp[1] === LIGHT_PREFAB, `${h.resident}: the layer has a porch light (the lantern glow) by the plate`);
-      const at = lightAt({ coords: [Number(plate[1]), Number(plate[2]), Number(plate[3])], yaw: Number(plate[4]) }).split(" ");
+      const at = lightAt({ coords: [Number(plate[1]), Number(plate[2]), Number(plate[3])], yaw: Number(plate[4]) }, h).split(" ");
       check(lamp && [2, 3, 4].every((i) => Math.abs(Number(lamp[i]) - Number(at[i - 2])) < 0.002), `${h.resident}: the porch light stands on the plate's wall plane (${at.join(" ")})`);
     }
   }
