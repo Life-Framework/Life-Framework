@@ -61,7 +61,9 @@ export const FRONTS = [
   { id: "cafe", sign: [4447.15, 10701.36], from: [4439.5, 10701.4], ground: 12.5 },
   { id: "registry", sign: [4503.49, 10621.95], from: [4503.5, 10615.5], ground: 16 },
   // 2026-12-02 atms deep pass (#6033): the fuel-station cash machine (atm.saint-philippe.b97, on the kiosk's south wall) is a screen with no light of its own.
-  { id: "atm_fuel", sign: [4614.79, 10666.74], from: [4615.1, 10664.4], ground: 18.8, gap: 5 },
+  // #6784 moved the machine to the far end of the entrance wall (4617.17, 10667.16), 2.6 m east of the door: the lamp follows it and stands
+  // off its east side, clear of the doorway lane.
+  { id: "atm_fuel", sign: [4617.17, 10667.16], from: [4617.4, 10664.8], ground: 18.8, gap: 5 },
   // 2026-12-02 night pass (#6029): the harbour. The dock cash machine (atm.saint-philippe-dock.b08, yaw -60, faces north-west), the harbour
   // office plate (yaw -148, a pole plate with no light of its own) and the quay walk by the export crane spot, 20 m from the nearest quay lamp.
   { id: "atm_dock", sign: [4421.26, 11022.52], from: [4419.2, 11023.7], ground: 1.7, gap: 5 },
