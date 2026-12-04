@@ -1,65 +1,71 @@
-# Villeneuf: survey, purpose table and slot mapping for island polish
+# Villeneuf: what a player finds there
 
-Slice card #6855 under the island-polish epic #6021. Nothing is placed and no world file changed. The machine survey is
-[dossier.md](dossier.md) / [dossier.json](dossier.json) (`tools\cli scout Villeneuve --slug villeneuf --radius 120
---template village`, Everon build 26639613, centre (2838.7, 6339.8) from the map's own `Villeneuve` label; the folder
-keeps the project's spelling `villeneuf`). The radius is 120 m, as at [Figari](../figari/README.md): the village is a
-loose spread of farms along two roads and 90 m would have cut off the east workshop yard and the south-west cottages.
-The pictures are `look` shots of vanilla `CoreOnEveron`; the chapel interior shot failed (the pool had no Workbench slot
-left), which costs nothing because the chapel stays fermé. [overview-top-labelled.jpg](img/overview-top-labelled.jpg)
-marks the mapped buildings and slots; the blue boxes are the alternatives the mapping lists.
+Ready gate #6947 under the island-polish epic #6012. Villeneuf is a road village down the coast road from
+[Gravette](../gravette/README.md) on the real Everon map (survey [dossier.md](dossier.md), approved slot mapping
+[mapping.json](mapping.json), building purposes [purpose.json](purpose.json), homes [homes.json](homes.json); the
+folder keeps the project's spelling `villeneuf`). `tools\cli town check villeneuf --complete` passes (6 of 6 mapped
+slots fitted), `tools\cli town doors villeneuf` passes (31 enterable buildings, each with a purpose and a carrier),
+`town-reach --place villeneuf` passed on its first run, and every action row listed below was aimed at in an island
+session (`island-actions`, 24 of 24 rows offered).
 
-## What is there
+![from above, north up](img/overview-top.jpg)
 
-A road village down the coast road from [Gravette](../gravette/README.md), 4.7 km from the Saint-Philippe safe
-zone (4503, 10772), so there is no overlap. A small plaza with a wayside chapel b01 (22 m2) on its west edge; a phone booth, mailboxes,
-a notice board and a fountain on its south side; the newspaper kiosk b04 30 m south of it on the main road r04; and the
-big 663 m2 house b06 on the lane south-west of the plaza. 41 buildings in 120 m (11 houses, six garages and workshops,
-the kiosk, the chapel, a barn, a portable cabin, three henhouses and 17 sheds, no ruins), 31 with a door and an interior
-that is not ruled out. 18 roads, 11 junctions, 8 free plots. The ground falls 4.2 degrees to the north-west (23 m of
-relief). A pond, Lake_Villeneuve, lies 164 m to the north-east.
+## Arrival and the walk
 
-![from above, north up, mapped buildings and slots labelled](img/overview-top-labelled.jpg)
+There is no desk to arrive at. A player comes by road or on foot to the **town board** on the paved kerb in front of
+the newspaper kiosk, just north of the small plaza (the map card), with a phone booth, mailboxes, a notice board and
+a fountain a few steps south. `town-reach --place villeneuf` walks from the board to the other slots in one run:
 
-## The mapping (`mapping.json`, status `proposed`)
-
-`tools\cli town map villeneuf --check --template village` passes. Six entries: the two required slots (hall, board), a
-garage, the turf pole and the two outposts drops, the shape of [Figari](../figari/mapping.json).
-
-| Slot | Where | Why |
+| Walk | Walked | Straight line |
 |---|---|---|
-| hall | b06, `House_Village_E_1L03t` (2815.0, 6311.7) | The village's one big house (663 m2, 13 doors), 24 m from the chapel. The same prefab as the Gravette, Tyrone, Figari and Entre-Deux halls, so the kit is a cut of `gravette-hall`. Matches the tool. |
-| garage | b13, `Workshop_01_Main` (2823.3, 6289.4) | 93 m2, five doors, on the lane west of the square, the shell the Gravette garage kit is cut for. The tool picked b39, a 31 m2 side bay 110 m out. |
-| board | b04 kiosk kerb (shared) | The kiosk is where people stand, on the main road south of the phone booth, mailboxes and notice board. The tool picked the chapel b01, a 22 m2 wayside chapel off the square. |
-| turf | free plot p7, hostless (2787.7, 6369.8) | 26 x 24 m, the largest free plot inside the slot's 80 m reach, 20 m off the road r04. Matches the tool. |
-| street-life | drops on b02, b08, b10, b15 | One bench, bin or flower-box drop per home within 60 m of the centre. |
-| parked-cars | drops on b02, b16, b25, b34 | The south-east lane, the east road and the bus stop at the north-east end of the main road. |
+| board to the hall door | 143 m | 65 m |
+| board to the garage | 111 m | 87 m |
+| board to the turf pole plot | 64 m | 58 m |
 
-Left unmapped on purpose: pub, shop, fuel, house, depot, factory, farm-plot, speedtrap and taxi. The tool put a pub on b02
-and a shop on b10, but Villeneuf has neither: the one commercial building is a newspaper booth, so no slot invents a
-business and the houses are homes. If the lead wants a shop, b10 (193 m2, three floors, 45 m out) is the best host and
-it would come out of the homes for sale. The barn b14 stays a locked barn (no depot) and the taxi stand has no building to
-stand at.
+The hall walk is the longest detour (2.2 times the straight line, following the roads), but all three arrive in one
+run; nothing stalls on a prop.
 
-## The purpose table (`purpose.json`)
+## The slots
 
-Every enterable building has one row, so no door is left open and empty (`tools\cli town doors villeneuf --planned`:
-31 buildings, 0 errors; the carriers are #6880's job, so each row warns `NO CARRIER` until then). Ten door-less
-buildings (the henhouses, one open shed, six shed door entities) are left out.
-
-| Purpose | Buildings | Notes |
+| Slot | Building | What is there |
 |---|---|---|
-| a, for sale | b02 family house T3 $12000, b25 family house T3 $12000, b08 farmhouse T5 $20000, b10 T2 $8000, b16 T2 $8000, b22 T2 $8000, b34 cottage T1 $4000 | Seven homes nobody lives in. The garage b11, workshop b20, garage b17 and sheds b12 and b41 are sold with b02, b25, b08, b10 and b34. |
-| b, slot | garage b13 | `planned`: the garage card fits it. |
-| c, resident | b15 wooden cottage (Mr. A. Lefort), b21 mountain cottage (Mme. C. Rousseau), b28 village house (Mr. J. Marchand) | Locked to players, a brass name plate on the entrance wall. |
-| d, civic | b06 village hall, b01 wayside chapel | The hall slot; the chapel is fermé until a chapel slot opens it. |
-| e, locked | kiosk b04 (fermé, the board stands on its kerb), barn b14, the east workshop yard b37, b39 and b40, garage b35, cabin b27, sheds b03, b05, b19, b26, b31, b36 | Propriété privée. |
+| board | kiosk b04 kerb | The town board with the map card, one lantern glow over it and a street lamp at the kiosk's west end. The kiosk itself is closed. |
+| hall | b06, the big 663 m2 house across from the chapel | Town hall: a clerk (voiced, talk row) behind a long desk, two waiting chairs, two ceiling lamps, a bench by the door, a green "Town Hall" fascia lit from two window glows. No till, no safe. |
+| garage | b13, the workshop on the lane west of the plaza | Garage with a mechanic behind the counter, a plain shop till, parts shelves, a tool rack, tyres, four ceiling lamps, a respray livery bay in the yard with its sign, and a fascia reading `VILLENEUF`. |
+| turf | free plot p7, the grass beside the barn b14, west of the plaza | A turf pole with Status and Take-down rows, a green bench with two sit places, a street bin, two begonia pots and a street lamp that lights all of it. |
+| street-life | houses b02, b08, b10, b15 | 12 props: three benches (b02, b08, b10), two bins (b02, b15), three flower boxes (b02, b08, b10) and four yard lamps. The benches carry the Sit row. |
+| parked-cars | b02, b16, b25, b34 drives | Four parked cars along the south-east lane, the east road and the bus stop, each with a yard lamp 3.8 m past it so it reads lit at 22:00. |
 
-Tiers and prices come from the Saint-Philippe table in the file. Home names are neutral descriptions (pack strings come
-with the homes card).
+## Homes, residents and locks
 
-## Cards filed
+Seven homes for sale, each with a For sale sign on the entrance wall and its price on the sign's own action row:
+cottage b34 $4,000; village houses b10, b16 and b22 $6,000; family houses b02 and b25 $8,000; farmhouse b08 $13,000.
+Their garages, workshop and sheds (b11, b12, b17, b20, b41) sell with them.
 
-All labelled `hold` until the mapping is approved (the lead flips `status` to `approved`). Fit cards under #6012: hall
-#6874, garage #6875, board #6876, turf #6877, street-life #6878 (after #6865), parked-cars #6879 (after #6866). Under
-#6021: homes and locks #6880, residents #6881.
+Three homes have a resident, a locked door, a brass name plate on the entrance wall and a porch light:
+b15 the wooden cottage by the well (Armand Lefort), b21 the mountain cottage on the west road (Claire Rousseau) and
+b28 the village house at the south-west end of the main road (Jules Marchand). Each has a day of door and bench lines.
+
+The chapel b01 and the kiosk b04 are closed; the barn b14, the east workshop yard, the lock-up garages and sheds read
+as private property. Nothing in the village is an open house.
+
+## At 22:00
+
+Eleven street lamps stand beside the seven sale plates, the hall's north wall, the garage's front door, the kiosk's
+west end and the b02 lawn bench; the two resident homes with walls to light carry window glows. The look at 22:00
+(`look place:villeneuf/<slot> --hour 22`) finds every front and sign: the pictures are
+[hall](img/night-hall.jpg), [garage](img/night-garage.jpg), [turf](img/night-turf.jpg), [board](img/night-board.jpg)
+and [homes, street life and cars](img/night-homes-cars.jpg). The wide shots flag DARK because the village is a loose
+spread of farms and the lamps are small pools; every front a player walks to is lit.
+
+## Checks and known gaps
+
+- Aimed actions (`island-actions --entity <every row>`): sale signs b02, b08, b10, b16, b22, b25, b34; resident plates
+  b15, b21, b28; board map card; garage till, mechanic, fascia, livery bay, respray sign; hall fascia, clerk, bench;
+  street-life benches b02, b08, b10; turf pole and turf bench. 24 of 24 offered.
+- The kiosk b04 still shows its base-game fascia text `OBCERSTVENI` (Czech for refreshments), against the US English
+  rule; filed as #6967.
+- The five place-kind warnings of `town check` (Hall, Clerk, Garage, turf-pole, TownBoard in no system's `m_aPlaces`)
+  are the pack's kinds, found by their own components; they predate this gate.
+- A shop would fit in b10 (193 m2, three floors) if the lead wants one: Villeneuf has none on purpose, the one
+  commercial building is a newspaper booth (see `mapping.json`).
