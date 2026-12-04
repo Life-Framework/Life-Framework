@@ -50,7 +50,7 @@ Every enterable building has one row, so no door is left open and empty (`tools\
 |---|---|---|
 | a, for sale | b01 village house T2 $8000, b06 village house T2 $8000, b21 farmhouse T5 $20000 | Three homes nobody lives in. The sheds b08, b07 and b20 are sold with b01, b06 and b21. |
 | b, slot | hall b02, garage b10 | `planned`: the hall and garage cards fit them. |
-| c, resident | b04 cottage (Mr. E. Bertrand), b13 wooden cottage (Mme. A. Chevalier) | Locked to players, a brass name plate on the entrance wall. |
+| c, resident | b04 cottage (Mr. E. Bertrand), b13 wooden cottage (Mrs. A. Chevalier) | Locked to players, a brass name plate on the entrance wall. |
 | d, civic | church b03 | Fermé until a chapel slot opens it; the board stands on its kerb. |
 | e, locked | barn b12, greenhouses b16 and b18, sheds b05, b15, b17 | Propriété privée. |
 
