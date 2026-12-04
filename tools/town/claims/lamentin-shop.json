@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "lamentin",
+  "slot": "shop",
+  "building": "b03",
+  "kit": "lamentin-shop",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_lamentin_shop.layer",
+  "kinds": [
+    "StoreCounter"
+  ],
+  "rows": 54,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_lamentin_shop_Place"
+  },
+  "date": "2026-12-04"
+}

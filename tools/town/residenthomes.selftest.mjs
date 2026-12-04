@@ -14,6 +14,7 @@
 // red-proof (#6808): before Gravette was listed, `town residenthomes gravette` printed `REFUSE  no resident homes listed for gravette`; with Homes_gravette_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof (#6807): before Tyrone was listed, `town residenthomes tyrone` printed `REFUSE  no resident homes listed for tyrone`; with Homes_tyrone_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof (#6881): before Villeneuf was listed, `town residenthomes villeneuf` printed `REFUSE  no resident homes listed for villeneuf`; with Homes_villeneuf_resident.layer moved away the selftest died on the missing layer (2026-12-04).
+// red-proof (#6924): before Morton was listed, `town residenthomes morton` printed `REFUSE  no resident homes listed for morton`; with Homes_morton_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof (#6868): before Figari was listed, `town residenthomes figari` printed `REFUSE  no resident homes listed for figari`; with Homes_figari_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
