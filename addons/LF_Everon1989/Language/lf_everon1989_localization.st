@@ -10189,6 +10189,21 @@ StringTable {
      Target_en_us "Stalls that buy fruit, vegetables, and other goods for cash."
      Comment "Sign card for the market stalls that buy produce, What section."
     }
+    CustomStringTableItem "{6FE6EDEDDCC9D2CC}" {
+     Id "LF-Sign_TyroneHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Tyrone town hall sign (island polish #6792)."
+    }
+    CustomStringTableItem "{E319B285106B1081}" {
+     Id "LF-Sign_TyroneHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Tyrone town hall fascia on the street wall (island polish #6792). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{482714526D0D2158}" {
+     Id "LF-Sign_TyroneHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Tyrone."
+     Comment "What line of the Tyrone town hall sign (island polish #6792)."
+    }
     CustomStringTableItem "{54D0C3DA3D5B0349}" {
      Id "LF-Sign_VehicleLot_How"
      Target_en_us "*Buy vehicle* at the counter|It waits for you on the lot|Cut an extra key for $25"
