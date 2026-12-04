@@ -75,9 +75,15 @@ export const HOMES_BY_PLACE = {
   chotain: [
     { row: "sp:b05", resident: "chotain_besson", key: "ChotainBesson", plate: "The Bessons", existing: "chotain.house", lock: true, glow: true, also: ["chotain_besson_wife"] },
   ],
+  // Tyrone (#6807): the two resident homes of the purpose table (card TYL, #6763): the townhouse b01 behind the town board (Mrs. C. Roux) and the
+  // north-road house b28 (Mr. J. Moreau). The hamlet has no street lamps, so each home carries a porch light (`doorLight`) for the 22:00 look.
+  tyrone: [
+    { row: "sp:b01", resident: "tyrone_roux", key: "TyroneRoux", plate: "Mrs. C. Roux", doorLight: true },
+    { row: "sp:b28", resident: "tyrone_moreau", key: "TyroneMoreau", plate: "Mr. J. Moreau", doorLight: true },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";
