@@ -16,6 +16,14 @@ GenericEntity Fit_scrapyard_recycler_recycler_drum_1 : "{7D52C517720EF2F5}Prefab
  coords 5036.599 28.106 10856.202
  angleY 20
 }
+GameEntity Fit_scrapyard_recycler_recycler_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 5036.599 29.196 10856.202
+ angleY 94
+}
+GenericEntity Fit_scrapyard_recycler_recycler_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5036.599 29.476 10856.202
+ angleY 94
+}
 GenericEntity Fit_scrapyard_recycler_recycler_drum_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
  coords 5037.504 28.077 10857.402
  angleY 75
@@ -40,8 +48,8 @@ GenericEntity Fit_scrapyard_recycler_recycler_tyres : "{CEA239D9E1899899}Prefabs
  angleY 40
 }
 GenericEntity Fit_scrapyard_recycler_dealer_lamp : "{90738F3F8BF3BA7B}Prefabs/Props/Lights/LF_LampIndustrial_NoShadow.et" {
- coords 5007.195 31.752 10867.501
- angleY 94
+ coords 5010.502 30.994 10867.199
+ angleY 90
 }
 GenericEntity Fit_scrapyard_recycler_dealer_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
@@ -55,11 +63,11 @@ GenericEntity Fit_scrapyard_recycler_dealer_sign : "{B7B489CA36A0E9F8}Prefabs/Pr
  coords 5013.603 28.519 10870.401
 }
 GenericEntity Fit_scrapyard_recycler_dealer_crate_1 : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
- coords 5008.398 28.664 10872.8
+ coords 5011.903 28.643 10872.605
  angleY 14
 }
 GenericEntity Fit_scrapyard_recycler_dealer_crate_2 : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
- coords 5006.205 28.641 10872.402
+ coords 5011.397 28.569 10871.397
  angleY -6
 }
 GenericEntity Fit_scrapyard_recycler_dealer_drum : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {

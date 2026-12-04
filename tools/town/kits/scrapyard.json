@@ -6,7 +6,10 @@
     "file": "tools/town/kits/sources/scrapyard.layer",
     "group": "*",
     "origin": "Source_Scrapyard_Origin",
-    "frame": "origin-entity"
+    "frame": "origin-entity",
+    "also": [
+      "tools/town/kits/sources/airfield-apron.layer"
+    ]
   },
   "scope": "room",
   "anchoring": {
@@ -62,6 +65,38 @@
         20.95
       ],
       "yaw": -74,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "recycler-lantern",
+      "name": "Scrapyard_Recycler_Lantern",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on recycler-drum-1",
+      "offset": [
+        1.44,
+        1.09,
+        20.95
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "recycler-glow",
+      "name": "Scrapyard_Recycler_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on recycler-drum-1",
+      "offset": [
+        1.44,
+        1.37,
+        20.95
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
       "wall": "free",
       "floor": "f0"
     },
@@ -172,12 +207,12 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -7.78,
+        -7.71,
         0,
-        -9.17
+        -5.85
       ],
-      "yaw": 0,
-      "lift": 3.462,
+      "yaw": -4,
+      "lift": 2.7,
       "wall": "free",
       "floor": "f0"
     },
@@ -217,9 +252,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -13.15,
+        -13.2,
         0,
-        -8.34
+        -4.83
       ],
       "yaw": -80,
       "wall": "free",
@@ -233,9 +268,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -12.6,
+        -11.96,
         0,
-        -10.5
+        -5.25
       ],
       "yaw": -100,
       "wall": "free",
