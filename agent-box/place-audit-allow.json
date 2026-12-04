@@ -331,6 +331,16 @@
       "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Laruns and Meaux boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board and the shop house front lit (look place:gravette/board --hour 22, #6797)."
     },
     {
+      "match": "^Fit_tyrone_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Tyrone town map board is the LF_TownBoard carrier, as at Laruns and Montignac: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the kerb in front of the townhouse b01 (look place:tyrone/board, 22:00 too, #6795), and `aim` offers LF_TownCard9 from in front of it (island-actions PASS)."
+    },
+    {
+      "match": "^Fit_tyrone_board_board_glow ",
+      "kind": "unattached-light",
+      "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Laruns and Meaux boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board, bench and townhouse front lit (look place:tyrone/board --hour 22, #6795)."
+    },
+    {
       "match": "^Fit_provins_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The village's town map board is the LF_TownBoard carrier, as at Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement beside the bus stop (look place:provins/board, #6227)."
@@ -458,7 +468,7 @@
       "why": "The same bird flock (SCR_Bird) the engine moves: the seagull flock spawns at its row on the dock apron (y 1.59, 0 m over the ground) and the probe finds the flock entity wherever it has wandered (#4586)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|gravette_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "floating",
       "why": "A ceiling fixture (LF_LightCeiling_Interior, a chandelier hung from the slab of the island host building) has nothing under it but the room: the audit reads the counter or floor 0.4 to 0.9 m below its hanging bottom. The kit row is a free mount at the ceiling height (#4718)."
     },
@@ -603,6 +613,11 @@
       "match": "^Fit_saint_philippe_districts_garage_lf_sign_fascia ",
       "kind": "unreachable",
       "why": "The districts garage fascia hangs on the front wall of Workshop_01_Main over the shop door, about 3.4 m up; a fascia is read from the street, not reached, and the audit counts the walk from its edge. Its refit seat (wall back -0.27 m) moved it 0.15 m onto the wall and the finding followed. The 22:00 exterior shot in the PR shows it lit and readable (#6116)."
+    },
+    {
+      "match": "^Fit_saint_philippe_newsagent_newsagent_till ",
+      "kind": "unreachable",
+      "why": "The newsagent's till stands on the counter top (0.9 m up) of the 1.9 m wide NewspaperBooth kiosk (#6753). The audit wants a standing spot within 0.7 m of the till's own height with 1.4 m of air over it; the only floor is the booth floor 0.9 m below, and over the counter top the booth ceiling leaves 1.2 m. A customer stands on the booth floor at the counter, as at any shop counter; the aim proof (interaction-points-proof) offers its Shop action."
     },
     {
       "match": "^Fit_laruns_hall_hall_fascia ",

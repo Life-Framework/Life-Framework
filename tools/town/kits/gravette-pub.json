@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "kit": "gravette-pub",
+  "system": "cafe",
+  "source": {
+    "file": "tools/town/kits/sources/cafe.layer",
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{1B68F3EE279C97A1}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_V1.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -7,
+        -4.7
+      ],
+      "max": [
+        9.5,
+        -1.5
+      ]
+    },
+    "front": "+x",
+    "counters": [],
+    "adapt": "Gravette's pub (b02, PubVillage_E_2L01_V1, the village's own pub) is the cafe's building family and already furnished: a bar along local z -4.5 from x -8.5 to -4.4, tables and chairs on the -z side, the kitchen behind the bar on the +z side, the street door on the +x wall at about z -2. The kit adds the café counter (`LF_CafeCounter`, a mesh-less entity on the pub's own cashier: it sells the pack's `cafe` stock and has no rob action, so the crime economy counts no extra till), the barkeeper behind the bar (the pack's barkeeper with his own place id barkeeper_gravette and buyer id bar_gravette), ceiling lamps so the room is lit at 22:00, and the fascia on the street wall by the +x door. Rows are rigid: shift, never stretch. Gravette variant (#6794)."
+  },
+  "rows": [
+    {
+      "id": "pub-till",
+      "prefab": "{DAABD19F1B6C0FD9}Prefabs/Props/Commercial/LF_CafeCounter.et",
+      "role": "till",
+      "verb": "on floor",
+      "offset": [
+        -5.345,
+        1.018,
+        -4.734
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "pub-till-coffee-tin",
+      "name": "Cafe_till_coffee_tin",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.95,
+        1.132,
+        -4.734
+      ],
+      "yaw": 90,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "scale": 1.3
+    },
+    {
+      "id": "bar-barkeeper",
+      "name": "Bar_Barkeeper",
+      "prefab": "{4439B0A5C0000003}Configs/Npcs/LF_Npc_Townsfolk_Barkeeper.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -6.4,
+        0,
+        -3.6
+      ],
+      "yaw": 180,
+      "class": "LF_NpcBaseEntity",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"barkeeper_gravette\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_CounterOutletComponent",
+          "set": {
+            "m_sBuyerId": "\"bar_gravette\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "pub-fascia",
+      "name": "Pub_fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        8.6,
+        3,
+        -2.2
+      ],
+      "yaw": 90,
+      "wall": "+x",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.12,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"pub_gravette\"",
+            "m_vRimColor": "0.45 0.25 0.12",
+            "m_vPaintColor": "0.96 0.9 0.74",
+            "m_vTextColor": "0.45 0.25 0.12"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "pub-lamp-1",
+      "name": "Pub_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        3.2,
+        -4.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-2",
+      "name": "Pub_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -3,
+        3.2,
+        -6
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-3",
+      "name": "Pub_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.5,
+        3.2,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-4",
+      "name": "Pub_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        3.2,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pub-lamp-5",
+      "name": "Pub_Lamp_5",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.5,
+        3.2,
+        -4.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}
