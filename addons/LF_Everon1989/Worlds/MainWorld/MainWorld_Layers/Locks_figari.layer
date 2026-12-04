@@ -6,30 +6,6 @@ GenericEntity Lock_figari_sp_b01 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_
  }
  coords 5256.4 63.2 5341.3
 }
-GenericEntity Lock_figari_sp_b02 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 5239.7 62.7 5351.6
-}
-GenericEntity Lock_figari_sp_b04 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 5229.3 64.4 5313.6
-}
-GenericEntity Lock_figari_sp_b05 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 5247.3 64.6 5297.7
-}
 GenericEntity Lock_figari_sp_b07 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -69,14 +45,6 @@ GenericEntity Lock_figari_sp_b12 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_
   }
  }
  coords 5211.4 63.7 5298.9
-}
-GenericEntity Lock_figari_sp_b13 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 5192.5 63.3 5339.4
 }
 GenericEntity Lock_figari_sp_b16 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {

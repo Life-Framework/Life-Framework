@@ -109,6 +109,15 @@ export const PLANS = {
     b10: ["bench", "flowers", "lamp"],
     b15: ["bin", "lamp"],
   },
+  // Figari (#6865): the default plan minus the b03 bench, which the strict island audit found standing through the brick wall
+  // beside the house, and the b03 yard lamp, which stood 0.18 m in the asphalt apron: b03 keeps its bin and flower box. The b13 bench
+  // had no reachable spot in an island session (island-actions: no line of sight to its Sit row), so b13 keeps bin, flowers and lamp.
+  figari: {
+    b03: ["bin", "flowers"],
+    b04: ["bench", "bin", "flowers", "lamp"],
+    b05: ["bench", "bin", "flowers", "lamp"],
+    b13: ["bin", "flowers", "lamp"],
+  },
   // Tyrone (#6803): the default plan minus what the strict island audit warned on: the b02 flower box overlapped its bench by 9 cm
   // (both lay inside the shop-lane box of the house) and the b08 yard lamp stood 0.27 m in an entry platform block. The b02 bench
   // also stood behind the island's elder bushes at 22:00 (the look showed only leaves), so b02 keeps its bin and lamp.
