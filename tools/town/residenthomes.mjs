@@ -75,9 +75,14 @@ export const HOMES_BY_PLACE = {
   chotain: [
     { row: "sp:b05", resident: "chotain_besson", key: "ChotainBesson", plate: "The Bessons", existing: "chotain.house", lock: true, glow: true, also: ["chotain_besson_wife"] },
   ],
+  // Gravette (#6808): the one purpose "c" row is b03, the house south-west of the pub (Mr. P. Lambert). The hamlet has no street lamps, so the home
+  // carries a porch light (`doorLight`) for the 22:00 look.
+  gravette: [
+    { row: "sp:b03", resident: "gravette_lambert", key: "GravetteLambert", plate: "Mr. P. Lambert", doorLight: true },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", gravette: "Gravette" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";

@@ -7199,6 +7199,11 @@ StringTable {
      Target_en_us "Odilon Ferrand"
      Comment "Saint-Philippe resident gossip_odile: display name (#4228)."
     }
+    CustomStringTableItem "{6808B00000000001}" {
+     Id "LF-Resident_gravette_lambert_Name"
+     Target_en_us "Pierre Lambert"
+     Comment "Gravette resident gravette_lambert: display name (#6808)."
+    }
     CustomStringTableItem "{6191B00000000002}" {
      Id "LF-Resident_levie_faure_Name"
      Target_en_us "Marcel Faure"
@@ -8808,6 +8813,11 @@ StringTable {
      Id "LF-Sign_Home_ChotainBesson_Title"
      Target_en_us "The Bessons"
      Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
+    }
+    CustomStringTableItem "{F72510FC1FC70CBF}" {
+     Id "LF-Sign_Home_GravetteLambert_Title"
+     Target_en_us "Mr. P. Lambert"
+     Comment "Brass name plate beside the door of gravette_lambert's home on Gravette (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. P. Lambert."
     }
     CustomStringTableItem "{B8809F13954005C6}" {
      Id "LF-Sign_Home_LevieFaure_Title"

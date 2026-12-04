@@ -11,6 +11,7 @@
 // red-proof (#6191): before Levie was listed, `town residenthomes levie` printed `REFUSE  no resident homes listed for levie`, and with Homes_levie_resident.layer moved away the selftest died on the missing layer (2026-12-03).
 // red-proof (#6208): before Chotain was listed, `town residenthomes chotain` printed `REFUSE  no resident homes listed for chotain`; with Homes_chotain_resident.layer moved away the selftest died on the missing layer (2026-12-03).
 // red-proof (#6208 reland): on the reverted #6662 (no LF-Resident_chotain_besson_Name rows) the "display name is a pack string" case printed FAIL for chotain_besson and chotain_besson_wife, and the game test everon/residents failed `chotain_besson name key resolves` (2026-12-03).
+// red-proof (#6808): before Gravette was listed, `town residenthomes gravette` printed `REFUSE  no resident homes listed for gravette`; with Homes_gravette_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
