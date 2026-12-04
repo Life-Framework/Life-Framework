@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "place": "morton",
+ "homes": [
+  {
+   "id": "sp:b02",
+   "resident": "morton_girard",
+   "placeId": "morton.home.morton_girard"
+  },
+  {
+   "id": "sp:b09",
+   "resident": "morton_dubois",
+   "placeId": "morton.home.morton_dubois"
+  },
+  {
+   "id": "sp:b25",
+   "resident": "morton_fontaine",
+   "placeId": "morton.home.morton_fontaine"
+  },
+  {
+   "id": "sp:b28",
+   "resident": "morton_bernard",
+   "placeId": "morton.home.morton_bernard"
+  }
+ ]
+}

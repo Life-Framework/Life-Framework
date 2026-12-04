@@ -7259,6 +7259,26 @@ StringTable {
      Target_en_us "Aurelien Vidal"
      Comment "Montignac resident montignac_vidal: display name (#6155)."
     }
+    CustomStringTableItem "{6924B00000000004}" {
+     Id "LF-Resident_morton_bernard_Name"
+     Target_en_us "Solange Bernard"
+     Comment "Morton resident morton_bernard: display name (#6924)."
+    }
+    CustomStringTableItem "{6924B00000000002}" {
+     Id "LF-Resident_morton_dubois_Name"
+     Target_en_us "Pierre Dubois"
+     Comment "Morton resident morton_dubois: display name (#6924)."
+    }
+    CustomStringTableItem "{6924B00000000003}" {
+     Id "LF-Resident_morton_fontaine_Name"
+     Target_en_us "Lucien Fontaine"
+     Comment "Morton resident morton_fontaine: display name (#6924)."
+    }
+    CustomStringTableItem "{6924B00000000001}" {
+     Id "LF-Resident_morton_girard_Name"
+     Target_en_us "Hélène Girard"
+     Comment "Morton resident morton_girard: display name (#6924)."
+    }
     CustomStringTableItem "{C506DE77282216DB}" {
      Id "LF-Resident_neighbour_anselme_Name"
      Target_en_us "Anselme Caron"
@@ -9068,6 +9088,26 @@ StringTable {
      Id "LF-Sign_Home_MontignacVidal_Title"
      Target_en_us "Mr. A. Vidal"
      Comment "Brass name plate beside the door of montignac_vidal's home on Montignac (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. A. Vidal."
+    }
+    CustomStringTableItem "{89D73161C2BEA808}" {
+     Id "LF-Sign_Home_MortonBernard_Title"
+     Target_en_us "Mrs. S. Bernard"
+     Comment "Brass name plate beside the door of morton_bernard's home on Morton (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. S. Bernard."
+    }
+    CustomStringTableItem "{AE537F6FBED1DF87}" {
+     Id "LF-Sign_Home_MortonDubois_Title"
+     Target_en_us "Mr. P. Dubois"
+     Comment "Brass name plate beside the door of morton_dubois's home on Morton (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. P. Dubois."
+    }
+    CustomStringTableItem "{67A182FA3E8729B3}" {
+     Id "LF-Sign_Home_MortonFontaine_Title"
+     Target_en_us "Mr. L. Fontaine"
+     Comment "Brass name plate beside the door of morton_fontaine's home on Morton (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. L. Fontaine."
+    }
+    CustomStringTableItem "{C11488A9E58D7AA5}" {
+     Id "LF-Sign_Home_MortonGirard_Title"
+     Target_en_us "Mrs. H. Girard"
+     Comment "Brass name plate beside the door of morton_girard's home on Morton (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. H. Girard."
     }
     CustomStringTableItem "{B1D02944F6C717F6}" {
      Id "LF-Sign_Home_NightShift_Title"
