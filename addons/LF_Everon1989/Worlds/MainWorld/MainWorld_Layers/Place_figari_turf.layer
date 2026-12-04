@@ -1,0 +1,51 @@
+GenericEntity Fit_figari_turf_Place {
+ components {
+  LF_PlaceComponent "{773BA73C80C6A3FD}" {
+   m_sKind "turf-pole"
+   m_sId "figari.turf"
+  }
+ }
+ coords 5221.8 58.25 5404.8
+}
+GenericEntity Fit_figari_turf_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{DEF83A7ED29BB28B}" {
+   m_vBoxHalfM 5.5 0 5
+   m_fBoxHeightM 12
+   m_fBoxBelowM 4
+   m_fRepeatS 5
+   m_aPrefabs {
+    "{FA0813CCD98B815B}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_malus_domestica_2s.et"
+   }
+  }
+ }
+ coords 5221.8 58.25 5404.55
+}
+GenericEntity Fit_figari_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "figari"
+  }
+ }
+ coords 5221.8 57.738 5404.8
+}
+GenericEntity Fit_figari_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5218.4 57.71 5405.2
+ angleY 90
+}
+GenericEntity Fit_figari_turf_bench_east : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5224.8 57.863 5403.8
+ angleY -90
+}
+GenericEntity Fit_figari_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 5218.3 57.516 5407.4
+}
+GenericEntity Fit_figari_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5225 0 5401.8
+}
+GenericEntity Fit_figari_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 5218.3 57.878 5403.3
+}
+GenericEntity Fit_figari_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 5225.8 58.094 5401.5
+}
