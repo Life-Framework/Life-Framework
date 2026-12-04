@@ -1,0 +1,49 @@
+GenericEntity Fit_montignac_house_Place {
+ components {
+  LF_PlaceComponent "{470AD6E4AA29C265}" {
+   m_sKind "House"
+   m_sId "montignac.house"
+  }
+  LF_FittedBuildingComponent "{0018E922D391C71B}" {
+  }
+ }
+ coords 4727.5 161.3 7133.2
+}
+GenericEntity Fit_montignac_house_bench_1 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4733.089 160.939 7135.115
+ angleY 74
+}
+GenericEntity Fit_montignac_house_bench_2 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4732.51 160.908 7137.133
+ angleY 74
+}
+GenericEntity Fit_montignac_house_anchor_door {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4733.846 160.938 7132.835
+ angleY 164
+}
+GenericEntity Fit_montignac_house_anchor_bench {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 4733.857 160.9 7136.427
+ angleY 164
+}
+GenericEntity Fit_montignac_house_porch_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4734.219 160.777 7131.173
+ angleY -176
+}
+GameEntity Fit_montignac_house_porch_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4734.219 161.226 7131.173
+ angleY 164
+}
+GenericEntity Fit_montignac_house_porch_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4734.219 161.534 7131.173
+ angleY 164
+}
