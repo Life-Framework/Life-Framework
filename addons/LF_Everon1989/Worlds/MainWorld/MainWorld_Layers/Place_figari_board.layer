@@ -1,0 +1,24 @@
+GenericEntity Fit_figari_board_Place {
+ components {
+  LF_PlaceComponent "{010804C1420FF930}" {
+   m_sKind "TownBoard"
+   m_sId "figari.board"
+  }
+  LF_FittedBuildingComponent "{5769ABE272A60B42}" {
+  }
+ }
+ coords 5256.4 63.2 5341.3
+}
+GenericEntity Fit_figari_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 5261.714 63.271 5340.955
+ angleY -50
+}
+GenericEntity Fit_figari_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5261.19 65.6 5341.746
+ angleY 38
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kit": "figari-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        4.4,
+        3
+      ],
+      "max": [
+        4.4,
+        3
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit cut for b01 of Figari (NewspaperBooth_E_01_redwhite, yaw 38, #6863). The kiosk stays locked (fermé); its door is on local +z at x -0.3. The board stands on the lawn corner beside the kiosk where the paved path leaves its east side (local x 4.4, z 3, about 2.4 m clear of the wall), turned to face the square so a player coming from the well or the hall house reads it, and the soldier statue, the well and the existing street bench stay clear. A lantern glow hangs over it: the kiosk corner was dark at 22:00 and the nearest street lamp is 10 m off. Offsets are b01-local (world = b01 + rotation by 38 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        4.4,
+        0,
+        3
+      ],
+      "yaw": -88,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-glow",
+      "name": "Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-town-map",
+      "offset": [
+        3.5,
+        2.4,
+        3.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}
