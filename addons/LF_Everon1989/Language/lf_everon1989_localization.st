@@ -9664,6 +9664,21 @@ StringTable {
      Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
      Comment "What line of the Montignac general store sign (#6146)."
     }
+    CustomStringTableItem "{C3FA03C423F41CDC}" {
+     Id "LF-Sign_MortonHall_How"
+     Target_en_us "Walk in and ask the clerk at the counter. Open every day."
+     Comment "How line of the Morton town hall sign (island polish #6913)."
+    }
+    CustomStringTableItem "{C24564E13142A582}" {
+     Id "LF-Sign_MortonHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Morton town hall fascia over the door (island polish #6913). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{78133D20E7810B8D}" {
+     Id "LF-Sign_MortonHall_What"
+     Target_en_us "The town hall: the clerk keeps the register and the notices for Morton."
+     Comment "What line of the Morton town hall sign (island polish #6913)."
+    }
     CustomStringTableItem "{0C00671CFA8E6EDA}" {
      Id "LF-Sign_MortonShop_How"
      Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
