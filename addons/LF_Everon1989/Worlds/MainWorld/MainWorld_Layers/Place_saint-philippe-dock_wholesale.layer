@@ -160,7 +160,7 @@ GenericEntity Fit_saint_philippe_dock_wholesale_lf_sign_fascia : "{4697D9464B596
    m_vTextColor 0.95 0.92 0.8
   }
  }
- coords 4462.867 11.1 11193.616
+ coords 4462.864 8.8 11193.616
  angleY -93
 }
 GenericEntity Fit_saint_philippe_dock_wholesale_bench_east : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
