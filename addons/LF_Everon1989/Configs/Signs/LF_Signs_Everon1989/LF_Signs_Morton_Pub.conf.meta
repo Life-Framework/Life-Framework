@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{4381029D9981F57F}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Morton_Pub.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

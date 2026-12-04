@@ -9664,6 +9664,21 @@ StringTable {
      Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
      Comment "What line of the Montignac general store sign (#6146)."
     }
+    CustomStringTableItem "{9EDB20B7AA769B7B}" {
+     Id "LF-Sign_MortonPub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
+     Comment "How line of the Morton pub sign (#6914)."
+    }
+    CustomStringTableItem "{B7FE836B0D86F003}" {
+     Id "LF-Sign_MortonPub_Title"
+     Target_en_us "Mortonka Pub"
+     Comment "Title painted on the Morton pub fascia on the street wall (#6914). Shown in the prompt as Read: Mortonka Pub."
+    }
+    CustomStringTableItem "{AA70BD9D1DE9A8D4}" {
+     Id "LF-Sign_MortonPub_What"
+     Target_en_us "The town's own pub on the square: a bottle over the bar, and the barkeeper hears the talk of the whole valley."
+     Comment "What line of the Morton pub sign (#6914)."
+    }
     CustomStringTableItem "{C94D2A71B6E80F35}" {
      Id "LF-Sign_Newsagent_How"
      Target_en_us "Step up to the counter. Open 7 AM to 7 PM."
