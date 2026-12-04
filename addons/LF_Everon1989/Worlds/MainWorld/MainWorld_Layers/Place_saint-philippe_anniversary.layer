@@ -188,3 +188,7 @@ GenericEntity Fit_saint_philippe_anniversary_gather_target : "{F716FD32069F2BE8}
  }
  coords 4444.5 12.438 10701.5
 }
+GenericEntity Fit_saint_philippe_anniversary_mayor_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4417.5 0 10664.3
+ angleY 0
+}
