@@ -9334,6 +9334,21 @@ StringTable {
      Target_en_us "The labor office counter in the town hall. Pick a trade perk here at levels 10 and 20, or change it for a fee."
      Comment "Sign card for the labor office plate, What section."
     }
+    CustomStringTableItem "{08774251C2884280}" {
+     Id "LF-Sign_LamentinGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Lamentin garage sign (#6952)."
+    }
+    CustomStringTableItem "{3C39F7DF94ACDAC9}" {
+     Id "LF-Sign_LamentinGarage_Title"
+     Target_en_us "Lamentin"
+     Comment "Title painted on the Lamentin garage fascia (#6952). Village name only: 'Lamentin Garage' clips on the 4.2 m fascia (as Villeneuf did, #6907). Shown in the prompt as Read: Lamentin."
+    }
+    CustomStringTableItem "{67BEA2EF8DE40681}" {
+     Id "LF-Sign_LamentinGarage_What"
+     Target_en_us "The Lamentin garage on the main street: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Lamentin garage sign (#6952)."
+    }
     CustomStringTableItem "{0197044C26FBD32D}" {
      Id "LF-Sign_LamentinHall_How"
      Target_en_us "Walk in and ask the clerk at the counter. Open every day."
@@ -9403,6 +9418,21 @@ StringTable {
      Id "LF-Sign_LawlessZone_What"
      Target_en_us "You are entering the quarry, the one lawless area on Everon. The server rules about starting a fight do not apply here. Gangs and contraband work this ground."
      Comment "Lawless area sign card, What section."
+    }
+    CustomStringTableItem "{3B71C5E0A94D2F68}" {
+     Id "LF-Sign_LemouleHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Le Moule town hall sign (island polish #6930)."
+    }
+    CustomStringTableItem "{8D2F60B4E7A1C935}" {
+     Id "LF-Sign_LemouleHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Le Moule town hall fascia on the street wall (island polish #6930). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{C94E1A7D52B8F036}" {
+     Id "LF-Sign_LemouleHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Le Moule."
+     Comment "What line of the Le Moule town hall sign (island polish #6930)."
     }
     CustomStringTableItem "{D55F024FC5821BE4}" {
      Id "LF-Sign_LevieGarage_How"

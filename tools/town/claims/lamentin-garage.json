@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "lamentin",
+  "slot": "garage",
+  "building": "b47",
+  "kit": "lamentin-garage",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_lamentin_garage.layer",
+  "kinds": [
+    "Garage"
+  ],
+  "rows": 32,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_lamentin_garage_Place"
+  },
+  "date": "2026-12-04"
+}
