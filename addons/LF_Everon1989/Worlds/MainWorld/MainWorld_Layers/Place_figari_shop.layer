@@ -1,0 +1,239 @@
+GenericEntity Fit_figari_shop_Place {
+ components {
+  LF_PlaceComponent "{43F2BE0AE7DF9B04}" {
+   m_sKind "StoreCounter"
+   m_sId "figari.shop"
+  }
+  LF_FittedBuildingComponent "{029790039A39A93C}" {
+  }
+ }
+ coords 5287.1 65.1 5298.3
+}
+GenericEntity Fit_figari_shop_clear {
+ components {
+  LF_BaseWorldClearComponent "{E46DC956A73B6F01}" {
+   m_sBuilding "{2F830B9B3A7D4855}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_foodstore.et"
+   m_aPrefabs {
+    "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et"
+    "{CBE2BA7FF0914514}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_FoodStore.et"
+   }
+  }
+ }
+ coords 5287.1 64.9 5298.3
+}
+GenericEntity Fit_figari_shop_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "FilmTill"
+   m_sId "street_figari"
+  }
+  LF_ShopComponent "{6B3C1D2E4F5A7081}" {
+   m_sShopName "#LF-Shop_Name_General"
+   m_sShopDescription "#LF-Shop_Desc_General"
+   m_sStockId "general_store"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{5A4B0B84C86E4846}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{5A4B0B84C86E4847}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_StoreTillAction "{5A4B0B84C86E4848}" {
+     m_sStoreKey "general_store"
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5A4B0B84C86E4849}" {
+      Name "#LF-Store_Pay"
+     }
+    }
+    LF_ShopAction "{6B3C1D2E4F5A7082}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{6B3C1D2E4F5A7083}" {
+      Name "#LF-Shop_Open_General"
+      Description "#LF-Shop_OpenDesc_General"
+     }
+    }
+   }
+  }
+ }
+ coords 5287.885 66.138 5299.214
+ angleY 115
+}
+LF_NpcBaseEntity Fit_figari_shop_shop_clerk : "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et" {
+ coords 5288.806 65.099 5299.237
+ angleY -65
+}
+GenericEntity Fit_figari_shop_shop_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "shop_figari"
+   m_vRimColor 0.9 0.82 0.55
+   m_vPaintColor 0.1 0.28 0.17
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 5280.963 67.93 5304.306
+ angleY -65
+}
+GenericEntity Fit_figari_shop_shop_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 5282.207 67.52 5297.272
+ angleY -65
+}
+GenericEntity Fit_figari_shop_shop_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 5284.743 67.52 5302.709
+ angleY -65
+}
+GenericEntity Fit_figari_shop_shop_fill_3 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 5285.379 67.52 5295.792
+ angleY -65
+}
+GenericEntity Fit_figari_shop_shop_fill_4 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 5287.262 67.52 5302.197
+ angleY -65
+}
+GenericEntity Fit_figari_shop_shop_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5278.854 67 5298.835
+ angleY -65
+}
+GenericEntity Fit_figari_shop_shop_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5281.389 67 5304.273
+ angleY -65
+}
+GenericEntity Fit_figari_shop_shop_goods_a_11 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 5290.041 65.742 5298.111
+ angleY 25
+}
+GenericEntity Fit_figari_shop_shop_goods_a_12 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 5290.142 65.759 5298.329
+ angleY 25
+}
+GenericEntity Fit_figari_shop_shop_goods_a_13 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 5290.244 65.77 5298.547
+ angleY 25
+}
+GenericEntity Fit_figari_shop_shop_goods_a_14 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 5290.345 65.69 5298.764
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_a_15 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 5290.447 65.713 5298.982
+ angleY 25
+}
+GenericEntity Fit_figari_shop_shop_goods_a_21 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 5290.041 66.18 5298.111
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_a_22 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 5290.142 66.18 5298.329
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_a_23 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 5290.244 66.196 5298.547
+ angleY 25
+}
+GenericEntity Fit_figari_shop_shop_goods_a_24 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 5290.345 66.186 5298.764
+ angleY 25
+}
+GenericEntity Fit_figari_shop_shop_goods_a_25 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 5290.447 66.18 5298.982
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_a_31 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 5290.041 66.673 5298.111
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_a_32 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 5290.142 66.674 5298.329
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_a_33 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 5290.244 66.673 5298.547
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_a_34 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 5290.345 66.673 5298.764
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_a_35 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 5290.447 66.673 5298.982
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_b_11 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 5282.568 65.742 5298.985
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_b_12 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 5282.786 65.759 5298.884
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_b_13 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 5283.003 65.77 5298.783
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_b_14 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 5283.221 65.69 5298.681
+ angleY -155
+}
+GenericEntity Fit_figari_shop_shop_goods_b_15 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 5283.438 65.713 5298.58
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_b_21 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 5282.568 66.18 5298.985
+ angleY -155
+}
+GenericEntity Fit_figari_shop_shop_goods_b_22 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 5282.786 66.18 5298.884
+ angleY -155
+}
+GenericEntity Fit_figari_shop_shop_goods_b_23 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 5283.003 66.196 5298.783
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_b_24 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 5283.221 66.186 5298.681
+ angleY 115
+}
+GenericEntity Fit_figari_shop_shop_goods_b_25 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 5283.438 66.18 5298.58
+ angleY -155
+}
+GenericEntity Fit_figari_shop_shop_goods_b_31 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 5282.568 66.673 5298.985
+ angleY -155
+}
+GenericEntity Fit_figari_shop_shop_goods_b_32 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 5282.786 66.674 5298.884
+ angleY -155
+}
+GenericEntity Fit_figari_shop_shop_goods_b_33 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 5283.003 66.673 5298.783
+ angleY -155
+}
+GenericEntity Fit_figari_shop_shop_goods_b_34 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 5283.221 66.673 5298.681
+ angleY -155
+}
+GenericEntity Fit_figari_shop_shop_goods_b_35 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 5283.438 66.673 5298.58
+ angleY -155
+}
