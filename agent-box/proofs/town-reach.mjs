@@ -66,7 +66,10 @@ export function slotTargets(dossier, mapping, board = null) {
       return e ? { x: e.x, y: e.y, z: e.z } : { x: b.x, y: b.y, z: b.z };
     }
     const p = entry.plot ? plots.get(entry.plot) : null;
-    return p ? { x: p.x, y: p.y ?? 0, z: p.z } : null;
+    // A scout plot has no y but its ground range: aim at the ground's middle, not y 0 (the Chotain turf walker stalled 20 m into
+    // an 85 m walk toward a point 118 m under it, and reached the same plot at y 118, 2026-12-04).
+    const gy = p && p.ground && Number.isFinite(p.ground.min) && Number.isFinite(p.ground.max) ? Math.round(((p.ground.min + p.ground.max) / 2) * 10) / 10 : 0;
+    return p ? { x: p.x, y: p.y ?? gy, z: p.z } : null;
   };
   const slots = Object.entries(mapping?.slots ?? {});
   // The walk starts at the arrival slot (Saint-Philippe); a village has none, so it starts at the town board on the green, then the first slot with a point.

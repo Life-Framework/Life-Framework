@@ -1,0 +1,189 @@
+GenericEntity Home_figari_sp_b03 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "figari.home.sp-b03"
+  }
+ }
+ coords 5254.4 62.3 5369.3
+}
+GenericEntity HomeSign_figari_sp_b03 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "figari.home.sp-b03"
+  }
+ }
+ coords 5265.245 62.33 5373.401
+ angleY 44
+}
+GenericEntity Home_figari_sp_b06 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "figari.home.sp-b06"
+  }
+ }
+ coords 5208.7 64.3 5327.9
+}
+GenericEntity HomeSign_figari_sp_b06 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "figari.home.sp-b06"
+  }
+ }
+ coords 5203.131 63.645 5338.067
+ angleY -54
+}
+GenericEntity Home_figari_sp_b10 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "figari.home.sp-b10"
+  }
+ }
+ coords 5302.4 63.1 5340.7
+}
+GenericEntity HomeSign_figari_sp_b10 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "figari.home.sp-b10"
+  }
+ }
+ coords 5307.309 63.13 5350.764
+ angleY 26
+}
+GenericEntity Home_figari_sp_b14 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "figari.home.sp-b14"
+  }
+ }
+ coords 5277.84 65.4 5284.95
+}
+GenericEntity HomeSign_figari_sp_b14 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "figari.home.sp-b14"
+  }
+ }
+ coords 5270.706 65.43 5282.054
+ angleY -64
+}
+GenericEntity Home_figari_sp_b25 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "figari.home.sp-b25"
+  }
+ }
+ coords 5264.7 66.4 5256.1
+}
+GenericEntity HomeSign_figari_sp_b25 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "figari.home.sp-b25"
+  }
+ }
+ coords 5267.364 66.43 5249.97
+ angleY -152
+}
+GenericEntity Home_figari_sp_b27 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "figari.home.sp-b27"
+  }
+ }
+ coords 5316.8 62.7 5410.8
+}
+GenericEntity HomeSign_figari_sp_b27 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "figari.home.sp-b27"
+  }
+ }
+ coords 5312.305 62.73 5420.861
+ angleY -56
+}
+GenericEntity Home_figari_sp_b28 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "figari.home.sp-b28"
+  }
+ }
+ coords 5256.8 55.7 5437.1
+}
+GenericEntity HomeSign_figari_sp_b28 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "figari.home.sp-b28"
+  }
+ }
+ coords 5254.772 55.73 5443.487
+ angleY 34
+}
+GenericEntity Home_figari_sp_b29 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "figari.home.sp-b29"
+  }
+ }
+ coords 5159.8 59.1 5382.3
+}
+GenericEntity HomeSign_figari_sp_b29 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "figari.home.sp-b29"
+  }
+ }
+ coords 5158.256 59.13 5388.188
+ angleY -55
+}
+GenericEntity Home_figari_sp_b30 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "figari.home.sp-b30"
+  }
+ }
+ coords 5341.1 63.1 5388
+}
+GenericEntity HomeSign_figari_sp_b30 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "figari.home.sp-b30"
+  }
+ }
+ coords 5347.63 63.13 5398.866
+ angleY 31
+}

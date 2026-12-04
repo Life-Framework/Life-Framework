@@ -8344,6 +8344,31 @@ StringTable {
      Target_en_us "The island scrapyard: wrecks to pick over, a recycler bench and a dealer in the cabin."
      Comment "Sign card for the scrapyard, What section."
     }
+    CustomStringTableItem "{EF1EA00AB00791E8}" {
+     Id "LF-Sign_EveronTowYard_How"
+     Target_en_us "Officers on duty use *Hook car* on the tow truck and drive it into the yard. Owners collect at the impound desk."
+     Comment "Sign card for the police tow yard, How section. Capitalized phrases are the exact action names the player sees."
+    }
+    CustomStringTableItem "{254244C28841D6FC}" {
+     Id "LF-Sign_EveronTowYard_Needs"
+     Target_en_us "To tow: be on duty with the tow truck. To collect: the tow fee in cash, and the car's key or papers."
+     Comment "Sign card for the police tow yard, You need section."
+    }
+    CustomStringTableItem "{68EE4E4835F4EDED}" {
+     Id "LF-Sign_EveronTowYard_Next"
+     Target_en_us "The impound desk beside the town garage hands the car back once the fee is paid."
+     Comment "Sign card for the police tow yard, Next section."
+    }
+    CustomStringTableItem "{2EB4CA45420F5BA9}" {
+     Id "LF-Sign_EveronTowYard_Title"
+     Target_en_us "Police Tow Yard"
+     Comment "Title of the sign at the Saint-Philippe police tow yard (Everon 1989 pack, #6090)."
+    }
+    CustomStringTableItem "{66B525CC8D67B2E6}" {
+     Id "LF-Sign_EveronTowYard_What"
+     Target_en_us "Cars the police tow off the street wait behind this fence until the owner pays the tow fee."
+     Comment "Sign card for the police tow yard, What section."
+    }
     CustomStringTableItem "{548E74052ADE4A34}" {
      Id "LF-Sign_EveronTruckYard_How"
      Target_en_us "Walk up to the counter at the sales hut and browse the trucks. The bought truck waits in the bay on the lane."
@@ -8458,6 +8483,36 @@ StringTable {
      Id "LF-Sign_Farm_What"
      Target_en_us "Dirt plots to grow cabbages, a greenhouse, and an orchard."
      Comment "Sign card for the farm north of the square, What section."
+    }
+    CustomStringTableItem "{9CD86E80D04B95D2}" {
+     Id "LF-Sign_FigariGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Figari garage sign (#6862)."
+    }
+    CustomStringTableItem "{54ECF255A2F09D48}" {
+     Id "LF-Sign_FigariGarage_Title"
+     Target_en_us "Figari Garage"
+     Comment "Title painted on the Figari garage fascia on the front wall (#6862). Shown in the prompt as Read: Figari Garage."
+    }
+    CustomStringTableItem "{F11F22CFBA5A3D24}" {
+     Id "LF-Sign_FigariGarage_What"
+     Target_en_us "The lock-up garage at the north gate: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Figari garage sign (#6862)."
+    }
+    CustomStringTableItem "{CA2BEC8D5DA6DAB1}" {
+     Id "LF-Sign_FigariHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Figari town hall sign (island polish #6860)."
+    }
+    CustomStringTableItem "{60CB9C55F1B34BA6}" {
+     Id "LF-Sign_FigariHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Figari town hall fascia on the street wall (island polish #6860). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{6DA9A11879FE29E4}" {
+     Id "LF-Sign_FigariHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Figari."
+     Comment "What line of the Figari town hall sign (island polish #6860)."
     }
     CustomStringTableItem "{81340A56101D5A65}" {
      Id "LF-Sign_FishCounter_How"

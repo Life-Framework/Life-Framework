@@ -353,6 +353,16 @@
       "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Laruns and Meaux boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board, bench and townhouse front lit (look place:tyrone/board --hour 22, #6795)."
     },
     {
+      "match": "^Fit_figari_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Figari town map board is the LF_TownBoard carrier, as at Tyrone and Gravette: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the lawn corner beside the b01 kiosk (look place:figari/board, 22:00 too, #6863), and `aim` offers LF_TownCard9 from in front of it (island-actions PASS)."
+    },
+    {
+      "match": "^Fit_figari_board_board_glow ",
+      "kind": "unattached-light",
+      "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Tyrone and Gravette boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board and the kiosk corner lit (look place:figari/board --hour 22, #6863)."
+    },
+    {
       "match": "^Fit_provins_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The village's town map board is the LF_TownBoard carrier, as at Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement beside the bus stop (look place:provins/board, #6227)."
@@ -480,17 +490,17 @@
       "why": "The same bird flock (SCR_Bird) the engine moves: the seagull flock spawns at its row on the dock apron (y 1.59, 0 m over the ground) and the probe finds the flock entity wherever it has wandered (#4586)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|gravette_|tyrone_|villeneuf_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "floating",
       "why": "A ceiling fixture (LF_LightCeiling_Interior, a chandelier hung from the slab of the island host building) has nothing under it but the room: the audit reads the counter or floor 0.4 to 0.9 m below its hanging bottom. The kit row is a free mount at the ceiling height (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|gravette_|tyrone_|villeneuf_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "contact",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|gravette_|tyrone_|villeneuf_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "overhang",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
@@ -545,6 +555,11 @@
       "match": "^Fit_gravette_garage_parts_(oil_[45]|toolbox) ",
       "kind": "floating",
       "why": "The cans and the toolbox on the top board of the Gravette garage parts shelf rest on that board (the vanilla ShelfUniversal_01_wide, as in the Saint-Philippe districts garage, #4904). The trace down reads the cans on the middle board 0.19 m below them and calls it floating; the board between them is the shelf mesh (look place:gravette/garage, parts close-ups, #6799)."
+    },
+    {
+      "match": "^Fit_figari_garage_garage_lamp_[1-3] ",
+      "kind": "floating",
+      "why": "The three ceiling chandeliers (LF_LightCeiling_Interior) of the Figari garage hang from the Garage_E_01 roof (#6862); the audit measures a hung fitting against whatever the trace hits under it (the counter, the mechanic, a bush through the wall) and reads a drop of 0.3 to 1.5 m. Same ceiling-fixture case as the Gravette garage and the Saint-Philippe lamp rows (#6799, #4718); the interior look shows them hanging and lit."
     },
     {
       "match": "^Fit_gravette_garage_garage_lamp_[1-4] ",
