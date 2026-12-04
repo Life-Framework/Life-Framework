@@ -1,0 +1,29 @@
+GenericEntity Glow_tyrone_sp_b01_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 2
+  }
+ }
+ coords 4926.83 38.83 9076.28
+}
+GenericEntity Glow_tyrone_sp_b01_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 2
+  }
+ }
+ coords 4919.73 42.36 9067.75
+}
+GenericEntity LampHead_tyrone_1 : "{E8943F7063E1262D}Prefabs/Props/Lights/LF_LampHeadNight.et" {
+ coords 4946.1 40.05 9122.9
+}
+GenericEntity LampHead_tyrone_2 : "{E8943F7063E1262D}Prefabs/Props/Lights/LF_LampHeadNight.et" {
+ coords 4946.5 40.25 9151.4
+}
+GenericEntity LampHead_tyrone_3 : "{E8943F7063E1262D}Prefabs/Props/Lights/LF_LampHeadNight.et" {
+ coords 4873.4 43.55 9039.3
+}
+GenericEntity Lamp_tyrone_front_ty_hall : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4926.05 0 9150.71
+ angleY -127.59
+}
