@@ -20,14 +20,17 @@ GenericEntity Fit_fishermansbay_cove_spot : "{E8C5BD1716B703E0}Prefabs/Systems/F
  coords 4021 0.891 10699
 }
 GenericEntity Fit_fishermansbay_cove_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 4016.5 1.014 10698.2
+ coords 4016.5 1.054 10698.2
  angleY 20
 }
-GenericEntity Fit_fishermansbay_cove_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+GenericEntity Fit_fishermansbay_cove_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
  coords 4018.3 0.923 10698
 }
+GenericEntity Fit_fishermansbay_cove_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+ coords 4018.3 1.43 10698
+}
 GenericEntity Fit_fishermansbay_cove_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4018.3 1.55 10698
+ coords 4018.3 2.06 10698
 }
 GenericEntity Fit_fishermansbay_cove_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
@@ -38,6 +41,20 @@ GenericEntity Fit_fishermansbay_cove_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Sig
    m_vTextColor 0.12 0.1 0.08
   }
  }
- coords 4012 1.188 10695.5
+ coords 4015.4 1.131 10696.2
  angleY -160
+}
+GenericEntity Fit_fishermansbay_cove_crate : "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et" {
+ coords 4019.6 0.887 10697.2
+ angleY 15
+}
+GenericEntity Fit_fishermansbay_cove_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4014.4 1.154 10697.4
+}
+GenericEntity Fit_fishermansbay_cove_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 4022.4 0.913 10698
+}
+GenericEntity Fit_fishermansbay_cove_sacks : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
+ coords 4020.4 0.919 10695.8
+ angleY 40
 }
