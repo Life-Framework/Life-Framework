@@ -96,7 +96,7 @@
           "component": "LF_PlaceComponent",
           "set": {
             "m_sKind": "\"FilmTill\"",
-            "m_sId": "\"street\""
+            "m_sId": "\"street_montignac\""
           },
           "blocks": []
         },

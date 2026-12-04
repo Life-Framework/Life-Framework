@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kit": "tyrone-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        3.5,
+        10.2
+      ],
+      "max": [
+        6.3,
+        10.2
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit cut for b01 of Tyrone (House_Town_E_2I03, yaw -50, #6795). The facade and the door face the main street r02 on local +z; the front door stands at local x -0.7 and the existing green street bench at x -6. The board stands on the kerb 3.9 m out from the facade and 4.2 m right of the door axis, facing the road, so the door stays clear and a player coming down the street sees it; a green bench sits 2.8 m beside it toward the crossroads and a lantern glow hangs over the pair (the kerb in front of b01 was dark at 22:00; the nearest street lamp is 14 m off). Offsets are b01-local (world = b01 + rotation by -50 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        3.5,
+        0,
+        10.2
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-bench",
+      "name": "Bench_Board",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        6.3,
+        0,
+        10.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": -0.1
+    },
+    {
+      "id": "board-glow",
+      "name": "Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-town-map",
+      "offset": [
+        4.9,
+        2.4,
+        10.6
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}

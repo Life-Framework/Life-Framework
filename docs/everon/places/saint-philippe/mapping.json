@@ -600,6 +600,7 @@
     },
     "newsagent": {
       "building": "b13",
+      "kit": "saint-philippe-newsagent",
       "why": [
         "NewspaperBooth_E_01_redwhite (kiosk), 21 m2, 2 floors, 1 door, the booth beside the pub",
         "D10 pick (#3217), allocation S4 #3222: newsagent and tabac kiosk (tourist map, papers); b13 is also an alternative of the parcel slot, which keeps b21"
