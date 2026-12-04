@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "place": "lamentin",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "lamentin",
+      "building": "b01"
+    },
+    {
+      "place": "lamentin",
+      "building": "b04"
+    },
+    {
+      "place": "lamentin",
+      "building": "b06"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_lamentin_street-life.layer",
+  "kinds": [],
+  "rows": 7,
+  "date": "2026-12-04"
+}

@@ -1,0 +1,193 @@
+GenericEntity Fit_lemoule_garage_Place {
+ components {
+  LF_PlaceComponent "{EF25EAB35A577160}" {
+   m_sKind "Garage"
+   m_sId "lemoule.garage"
+  }
+  LF_FittedBuildingComponent "{FDA7074C50E411A4}" {
+  }
+ }
+ coords 2642.4 91 5326.7
+}
+GenericEntity Fit_lemoule_garage_shop_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 2642.4 91.01 5326.7
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{9AA33D561FE4F951}" {
+   m_sShopName "#LF-Shop_Name_Mechanic"
+   m_sShopDescription "#LF-Shop_Desc_Mechanic"
+   m_sStockId "mechanic"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{4CA4725D850B4E7B}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{1656ECB098CE371A}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_ShopAction "{3595229CFA97493A}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{77F6A5C7AF587609}" {
+      Name "#LF-Shop_Open_Mechanic"
+      Description "#LF-Shop_OpenDesc_Mechanic"
+     }
+    }
+   }
+  }
+ }
+ coords 2642.201 92.05 5326.721
+ angleY -84
+}
+LF_NpcBaseEntity Fit_lemoule_garage_mechanic : "{2C553E1AEE62231E}Prefabs/Characters/Npcs/Outfits/LF_Npc_Mechanic_1.et" {
+ coords 2641.008 91.01 5326.846
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_shelf_1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 2638.584 91.01 5328.207
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_tool_rack_1 : "{20C6CD91EBCF3AD5}Prefabs/Structures/BuildingParts/Industrial/ToolRack_01.et" {
+ coords 2638.579 93 5328.208
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "garage_lemoule"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.35 0.12 0.1
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 2645.881 93.85 5326.334
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_garage_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 2643.295 93.9 5326.606
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_garage_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 2641.008 93.9 5326.846
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_garage_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 2639.416 93.9 5327.014
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_parts_shelf : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 2638.234 91.01 5324.926
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_parts_oil_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2638.464 92.08 5325.203
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_parts_oil_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2638.506 92.08 5325.601
+ angleY 121
+}
+GenericEntity Fit_lemoule_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 2638.469 91.6 5325.253
+ angleY -174
+}
+GenericEntity Fit_lemoule_garage_parts_jerry_2 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 2638.521 91.6 5325.75
+ angleY -174
+}
+GenericEntity Fit_lemoule_garage_tyre_1 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 2640.212 91.01 5325.019
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_tyre_2 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 2640.212 91.23 5325.019
+ angleY 131
+}
+GenericEntity Fit_lemoule_garage_tyre_3 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 2640.212 91.45 5325.019
+ angleY 176
+}
+GenericEntity Fit_lemoule_garage_air_tank : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 2640.212 91.01 5328.84
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_counter_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 2642.646 92.05 5327.127
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_livery_bay : "{837750C2B0CBF9D9}Prefabs/Props/LF_LiveryBay.et" {
+ components {
+  LF_PlaceComponent "{B52C0E829AC28E9F}" {
+   m_sId "lemoule.livery-bay"
+  }
+  LF_VehicleSpawnPointComponent "{46E8DD1835EFCC42}" {
+   m_sShopId "lemoule.livery-bay"
+   m_vOffset -4 0 0
+  }
+ }
+ coords 2649.299 90.669 5327.282
+ angleY -84
+}
+GenericEntity Fit_lemoule_garage_bay_welder : "{50A752B7D5E679A2}Prefabs/Props/Industrial/Repair/GasWelder_01.et" {
+ coords 2648.691 90.657 5329.156
+ angleY -104
+}
+GenericEntity Fit_lemoule_garage_bay_tank_1 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 2648.582 90.625 5325.246
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_bay_tank_2 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 2648.545 90.625 5324.898
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 2649.707 90.736 5329.25
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 2649.22 90.626 5325.581
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_bay_paint_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2649.347 91.819 5327.74
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_bay_paint_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2649.31 91.819 5327.391
+ angleY 146
+}
+GenericEntity Fit_lemoule_garage_bay_paint_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2649.253 91.819 5326.844
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_bay_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 2649.321 91.819 5326.536
+ angleY 106
+}
+GenericEntity Fit_lemoule_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "respray"
+   m_vRimColor 1 1 1
+   m_vPaintColor 0.55 0.12 0.1
+   m_vTextColor 1 1 1
+  }
+ }
+ coords 2649.163 90.625 5324.079
+ angleY 96
+}
+GameEntity Fit_lemoule_garage_bay_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 2649.398 91.869 5328.227
+ angleY 96
+}
+GenericEntity Fit_lemoule_garage_bay_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 2649.398 92.149 5328.227
+ angleY 96
+}

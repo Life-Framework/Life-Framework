@@ -608,6 +608,11 @@
       "why": "The three ceiling chandeliers (LF_LightCeiling_Interior) of the Figari garage hang from the Garage_E_01 roof (#6862); the audit measures a hung fitting against whatever the trace hits under it (the counter, the mechanic, a bush through the wall) and reads a drop of 0.3 to 1.5 m. Same ceiling-fixture case as the Gravette garage and the Saint-Philippe lamp rows (#6799, #4718); the interior look shows them hanging and lit."
     },
     {
+      "match": "^Fit_lemoule_garage_garage_lamp_[1-3] ",
+      "kind": "floating",
+      "why": "The three ceiling chandeliers (LF_LightCeiling_Interior) of the Le Moule garage hang from the Garage_E_01 roof (#6931); the audit measures a hung fitting against whatever the trace hits under it (the roof shell, the mechanic) and reads a drop of 0.3 to 2.1 m. Same ceiling-fixture case as the Figari garage (#6862); the interior look shows them hanging and lit."
+    },
+    {
       "match": "^Fit_gravette_garage_garage_lamp_[1-4] ",
       "kind": "floating",
       "why": "The four ceiling chandeliers (LF_LightCeiling_Interior) of the Gravette garage hang from the workshop roof 2.9 m over its floor (#6799); the audit measures a hung fitting against whatever the trace hits under it (the shell floor, the counter, a shelf top) and reads a drop of 0.5 to 2.1 m. Same ceiling-fixture case as the Saint-Philippe lamp rows (#4718); the interior look shows them hanging and lit."

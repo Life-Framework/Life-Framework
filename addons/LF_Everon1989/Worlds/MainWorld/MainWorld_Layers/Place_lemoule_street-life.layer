@@ -10,7 +10,7 @@ SCR_DestructibleEntity Fit_lemoule_street_life_flowers_b01 : "{06ABA7878E8CC278}
  coords 2596.469 90.094 5349.407
  angleY -82
 }
-GenericEntity Fit_lemoule_street_life_lamp_near_b01 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+GenericEntity Fit_lemoule_street_life_lamp_b01 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
  coords 2592.221 0 5349.215
  angleY -82
 }
@@ -26,7 +26,7 @@ SCR_DestructibleEntity Fit_lemoule_street_life_flowers_b04 : "{06ABA7878E8CC278}
  coords 2636.559 90.916 5342.196
  angleY -84
 }
-GenericEntity Fit_lemoule_street_life_lamp_near_b04 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+GenericEntity Fit_lemoule_street_life_lamp_b04 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
  coords 2632.594 0 5339.783
  angleY -84
 }
@@ -42,7 +42,7 @@ SCR_DestructibleEntity Fit_lemoule_street_life_flowers_b06 : "{06ABA7878E8CC278}
  coords 2606.692 95.893 5437.924
  angleY -34
 }
-GenericEntity Fit_lemoule_street_life_lamp_near_b06 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+GenericEntity Fit_lemoule_street_life_lamp_b06 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
  coords 2596.615 0 5432.268
  angleY -124
 }
