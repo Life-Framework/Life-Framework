@@ -379,6 +379,16 @@
       "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Figari, Tyrone and Gravette boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board and the kiosk corner lit (look place:villeneuf/board --hour 22, #6876)."
     },
     {
+      "match": "^Fit_morton_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Morton town map board is the LF_TownBoard carrier, as at Villeneuf, Gravette and Tyrone: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it (the 43 m it reports is the nearest building mesh). The panel and its posts render in the kerb railing south of the b01 kiosk, facing the pavement (look place:morton/board, 22:00 too, #6917), and `aim` offers a town card from in front of it (island-actions)."
+    },
+    {
+      "match": "^Fit_morton_board_board_glow ",
+      "kind": "unattached-light",
+      "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Villeneuf, Gravette and Tyrone boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board face lit beside the kiosk corner (look place:morton/board --hour 22, #6917)."
+    },
+    {
       "match": "^Fit_provins_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The village's town map board is the LF_TownBoard carrier, as at Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement beside the bus stop (look place:provins/board, #6227)."
