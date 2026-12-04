@@ -9419,6 +9419,21 @@ StringTable {
      Target_en_us "You are entering the quarry, the one lawless area on Everon. The server rules about starting a fight do not apply here. Gangs and contraband work this ground."
      Comment "Lawless area sign card, What section."
     }
+    CustomStringTableItem "{E957F1B2FEA67928}" {
+     Id "LF-Sign_LemouleGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Le Moule garage sign (#6931)."
+    }
+    CustomStringTableItem "{64E2DD51D0F60B0F}" {
+     Id "LF-Sign_LemouleGarage_Title"
+     Target_en_us "Le Moule"
+     Comment "Title painted on the Le Moule garage fascia (#6931). Village name only: 'Le Moule Garage' is 15 characters and would clip like Villeneuf Garage did (#6907). Shown in the prompt as Read: Le Moule."
+    }
+    CustomStringTableItem "{24C6531E984F1EB9}" {
+     Id "LF-Sign_LemouleGarage_What"
+     Target_en_us "The Le Moule garage on the east road: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Le Moule garage sign (#6931)."
+    }
     CustomStringTableItem "{D55F024FC5821BE4}" {
      Id "LF-Sign_LevieGarage_How"
      Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out on the grass."
