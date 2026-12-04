@@ -96,7 +96,7 @@ export const PLANS = {
   // also stood behind the island's elder bushes at 22:00 (the look showed only leaves), so b02 keeps its bin and lamp.
   tyrone: {
     b02: ["bin", "lamp"],
-    b03: ["bench", "bin", "flowers", "lamp"],
+    b03: ["bench", "bin", "flowers"],
     b08: ["bench", "bin", "flowers"],
     b10: ["bench", "flowers", "lamp"],
   },

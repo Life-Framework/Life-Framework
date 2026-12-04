@@ -18,10 +18,6 @@ SCR_DestructibleEntity Fit_tyrone_street_life_flowers_b03 : "{06ABA7878E8CC278}P
  coords 4891.709 36.459 9076.287
  angleY -141
 }
-GenericEntity Fit_tyrone_street_life_lamp_b03 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
- coords 4920.242 0 9104.461
- angleY 129
-}
 GenericEntity Fit_tyrone_street_life_bench_b08 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
  coords 4959.203 37.261 9083.918
  angleY -59
