@@ -6,14 +6,6 @@ GenericEntity Lock_lemoule_sp_b03 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF
  }
  coords 2650.8 94.4 5401.7
 }
-GenericEntity Lock_lemoule_sp_b04 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 2641 90.8 5338.9
-}
 GenericEntity Lock_lemoule_sp_b05 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -45,14 +37,6 @@ GenericEntity Lock_lemoule_sp_b12 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF
   }
  }
  coords 2596.8 88.6 5319
-}
-GenericEntity Lock_lemoule_sp_b13 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 2559.21 94.5 5410.17
 }
 GenericEntity Lock_lemoule_sp_b15 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {

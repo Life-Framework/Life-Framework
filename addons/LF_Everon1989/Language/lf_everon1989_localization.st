@@ -7234,6 +7234,16 @@ StringTable {
      Target_en_us "Thierry Lefevre"
      Comment "Lamentin resident lamentin_lefevre: display name (#6958)."
     }
+    CustomStringTableItem "{6938B00000000001}" {
+     Id "LF-Resident_lemoule_bertrand_Name"
+     Target_en_us "Émile Bertrand"
+     Comment "Le Moule resident lemoule_bertrand: display name (#6938)."
+    }
+    CustomStringTableItem "{6938B00000000002}" {
+     Id "LF-Resident_lemoule_chevalier_Name"
+     Target_en_us "Adèle Chevalier"
+     Comment "Le Moule resident lemoule_chevalier: display name (#6938)."
+    }
     CustomStringTableItem "{6191B00000000002}" {
      Id "LF-Resident_levie_faure_Name"
      Target_en_us "Marcel Faure"
@@ -9083,6 +9093,16 @@ StringTable {
      Id "LF-Sign_Home_LamentinLefevre_Title"
      Target_en_us "Mr. T. Lefevre"
      Comment "Brass name plate beside the door of lamentin_lefevre's home on Lamentin (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. T. Lefevre."
+    }
+    CustomStringTableItem "{F8193457BD3B1FD3}" {
+     Id "LF-Sign_Home_LemouleBertrand_Title"
+     Target_en_us "Mr. E. Bertrand"
+     Comment "Brass name plate beside the door of lemoule_bertrand's home on Le Moule (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. E. Bertrand."
+    }
+    CustomStringTableItem "{983F0BB5398BAE85}" {
+     Id "LF-Sign_Home_LemouleChevalier_Title"
+     Target_en_us "Mrs. A. Chevalier"
+     Comment "Brass name plate beside the door of lemoule_chevalier's home on Le Moule (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. A. Chevalier."
     }
     CustomStringTableItem "{B8809F13954005C6}" {
      Id "LF-Sign_Home_LevieFaure_Title"

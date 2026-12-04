@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "place": "lemoule",
+ "homes": [
+  {
+   "id": "sp:b04",
+   "resident": "lemoule_bertrand",
+   "placeId": "lemoule.home.lemoule_bertrand"
+  },
+  {
+   "id": "sp:b13",
+   "resident": "lemoule_chevalier",
+   "placeId": "lemoule.home.lemoule_chevalier"
+  }
+ ]
+}

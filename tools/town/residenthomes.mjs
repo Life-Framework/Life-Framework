@@ -120,9 +120,16 @@ export const HOMES_BY_PLACE = {
     { row: "sp:b17", resident: "lamentin_aubert", key: "LamentinAubert", plate: "Mrs. N. Aubert", doorLight: true },
     { row: "sp:b34", resident: "lamentin_giraud", key: "LamentinGiraud", plate: "Mr. D. Giraud", doorLight: true },
   ],
+  // Le Moule (#6938): the two resident homes of the purpose table (card LMR, #6926): the cottage b04 by the bus stop on the east road (Mr. E. Bertrand)
+  // and the wooden cottage b13 on the west lane (Mrs. A. Chevalier). The village has no street lamps, so each home carries a porch light (`doorLight`)
+  // for the 22:00 look.
+  lemoule: [
+    { row: "sp:b04", resident: "lemoule_bertrand", key: "LemouleBertrand", plate: "Mr. E. Bertrand", doorLight: true },
+    { row: "sp:b13", resident: "lemoule_chevalier", key: "LemouleChevalier", plate: "Mrs. A. Chevalier", doorLight: true },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton", lamentin: "Lamentin" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton", lamentin: "Lamentin", lemoule: "Le Moule" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";
