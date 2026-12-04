@@ -7219,6 +7219,21 @@ StringTable {
      Target_en_us "Pierre Lambert"
      Comment "Gravette resident gravette_lambert: display name (#6808)."
     }
+    CustomStringTableItem "{6958B00000000002}" {
+     Id "LF-Resident_lamentin_aubert_Name"
+     Target_en_us "Nadine Aubert"
+     Comment "Lamentin resident lamentin_aubert: display name (#6958)."
+    }
+    CustomStringTableItem "{6958B00000000003}" {
+     Id "LF-Resident_lamentin_giraud_Name"
+     Target_en_us "Denis Giraud"
+     Comment "Lamentin resident lamentin_giraud: display name (#6958)."
+    }
+    CustomStringTableItem "{6958B00000000001}" {
+     Id "LF-Resident_lamentin_lefevre_Name"
+     Target_en_us "Thierry Lefevre"
+     Comment "Lamentin resident lamentin_lefevre: display name (#6958)."
+    }
     CustomStringTableItem "{6191B00000000002}" {
      Id "LF-Resident_levie_faure_Name"
      Target_en_us "Marcel Faure"
@@ -9053,6 +9068,21 @@ StringTable {
      Id "LF-Sign_Home_GravetteLambert_Title"
      Target_en_us "Mr. P. Lambert"
      Comment "Brass name plate beside the door of gravette_lambert's home on Gravette (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. P. Lambert."
+    }
+    CustomStringTableItem "{6F14F7DB75E5C99C}" {
+     Id "LF-Sign_Home_LamentinAubert_Title"
+     Target_en_us "Mrs. N. Aubert"
+     Comment "Brass name plate beside the door of lamentin_aubert's home on Lamentin (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. N. Aubert."
+    }
+    CustomStringTableItem "{8F78EAC1D8E99ABA}" {
+     Id "LF-Sign_Home_LamentinGiraud_Title"
+     Target_en_us "Mr. D. Giraud"
+     Comment "Brass name plate beside the door of lamentin_giraud's home on Lamentin (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. D. Giraud."
+    }
+    CustomStringTableItem "{A0761D3A3B6DCDC7}" {
+     Id "LF-Sign_Home_LamentinLefevre_Title"
+     Target_en_us "Mr. T. Lefevre"
+     Comment "Brass name plate beside the door of lamentin_lefevre's home on Lamentin (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. T. Lefevre."
     }
     CustomStringTableItem "{B8809F13954005C6}" {
      Id "LF-Sign_Home_LevieFaure_Title"

@@ -1,0 +1,24 @@
+GenericEntity Fit_lamentin_board_Place {
+ components {
+  LF_PlaceComponent "{45DF9F7A8A8942DC}" {
+   m_sKind "TownBoard"
+   m_sId "lamentin.board"
+  }
+  LF_FittedBuildingComponent "{986648019E31BD06}" {
+  }
+ }
+ coords 1255.7 37.3 5947.5
+}
+GenericEntity Fit_lamentin_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 1267.945 37.057 5954.287
+ angleY 81
+}
+GenericEntity Fit_lamentin_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 1268.44 39.7 5954.219
+ angleY -119
+}
