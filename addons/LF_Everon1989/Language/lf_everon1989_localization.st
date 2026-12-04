@@ -8991,8 +8991,8 @@ StringTable {
     }
     CustomStringTableItem "{286E2BA217ADEEAB}" {
      Id "LF-Sign_Home_FigariGarnier_Title"
-     Target_en_us "Mme. L. Garnier"
-     Comment "Brass name plate beside the door of figari_garnier's home on Figari (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme. L. Garnier."
+     Target_en_us "Mrs. L. Garnier"
+     Comment "Brass name plate beside the door of figari_garnier's home on Figari (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. L. Garnier."
     }
     CustomStringTableItem "{FF18DA5A8D5AB190}" {
      Id "LF-Sign_Home_FigariPerrin_Title"

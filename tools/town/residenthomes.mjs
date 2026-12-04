@@ -81,11 +81,11 @@ export const HOMES_BY_PLACE = {
   gravette: [
     { row: "sp:b03", resident: "gravette_lambert", key: "GravetteLambert", plate: "Mr. P. Lambert", doorLight: true },
   ],
-  // Figari (#6868): the three resident homes of the purpose table (card FGR, #6854): the townhouse b04 south-west of the square (Mme. L. Garnier), the
+  // Figari (#6868): the three resident homes of the purpose table (card FGR, #6854): the townhouse b04 south-west of the square (Mrs. L. Garnier), the
   // main-street house b05 (Mr. G. Perrin) and the west-road house b13 (Mr. H. Duval). The village has no street lamps, so each home carries a porch
   // light (`doorLight`) for the 22:00 look.
   figari: [
-    { row: "sp:b04", resident: "figari_garnier", key: "FigariGarnier", plate: "Mme. L. Garnier", doorLight: true },
+    { row: "sp:b04", resident: "figari_garnier", key: "FigariGarnier", plate: "Mrs. L. Garnier", doorLight: true },
     { row: "sp:b05", resident: "figari_perrin", key: "FigariPerrin", plate: "Mr. G. Perrin", doorLight: true, lightOut: 0.12, lightLift: 0.5 },
     { row: "sp:b13", resident: "figari_duval", key: "FigariDuval", plate: "Mr. H. Duval", doorLight: true },
   ],
