@@ -716,6 +716,11 @@
       "match": "^Fit_saint_philippe_newsagent_newsagent_fascia ",
       "kind": "odd-scale",
       "why": "The kiosk's NEWS fascia (#6050) is a shop-front plate sized to the 2.4 m booth: LF_Sign_Fascia is 4.3 m wide at scale 1, so scale 0.52 makes it 2.2 m. The night close-up in the PR shows it over the street windows, inside the roof edge (the audit exempts only names that start with Sign_)."
+    },
+    {
+      "match": "^Fit_saint_philippe_parcel_kiosk_fascia(_rear|_door|_back)? ",
+      "kind": "odd-scale",
+      "why": "The parcel kiosk's Post office plate (#6967) covers the vanilla Czech fascia decal: LF_Sign_Fascia is 4.3 m wide at scale 1, so scale 0.6 makes it 2.6 m to fit the 4.7 m booth's window front. The 22:00 close-up in the PR shows it over the band, inside the roof edge (the audit exempts only names that start with Sign_)."
     }
   ]
 }

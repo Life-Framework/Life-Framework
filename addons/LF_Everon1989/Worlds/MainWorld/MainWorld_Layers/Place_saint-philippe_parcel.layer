@@ -94,3 +94,55 @@ GenericEntity Fit_saint_philippe_parcel_front_glow : "{E24B79E78F3A5685}Prefabs/
  coords 4427.518 12.5 10754.152
  angleY 100
 }
+GenericEntity Fit_saint_philippe_parcel_kiosk_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "post_office"
+   m_vRimColor 0.55 0.1 0.08
+   m_vPaintColor 0.78 0.16 0.12
+   m_vTextColor 0.98 0.94 0.8
+  }
+ }
+ coords 4425.127 12.88 10755.792
+ angleY 10
+ scale 0.6
+}
+GenericEntity Fit_saint_philippe_parcel_kiosk_fascia_rear : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "post_office"
+   m_vRimColor 0.55 0.1 0.08
+   m_vPaintColor 0.78 0.16 0.12
+   m_vTextColor 0.98 0.94 0.8
+  }
+ }
+ coords 4424.446 12.88 10751.932
+ angleY -170
+ scale 0.6
+}
+GenericEntity Fit_saint_philippe_parcel_kiosk_fascia_door : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "post_office"
+   m_vRimColor 0.55 0.1 0.08
+   m_vPaintColor 0.78 0.16 0.12
+   m_vTextColor 0.98 0.94 0.8
+  }
+ }
+ coords 4427.054 12.88 10753.879
+ angleY 100
+ scale 0.7
+}
+GenericEntity Fit_saint_philippe_parcel_kiosk_fascia_back : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "post_office"
+   m_vRimColor 0.55 0.1 0.08
+   m_vPaintColor 0.78 0.16 0.12
+   m_vTextColor 0.98 0.94 0.8
+  }
+ }
+ coords 4422.59 12.88 10754.249
+ angleY -80
+ scale 0.6
+}
