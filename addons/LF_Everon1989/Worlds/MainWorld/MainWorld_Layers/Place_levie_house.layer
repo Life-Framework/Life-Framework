@@ -23,7 +23,7 @@ GenericEntity Fit_levie_house_anchor_door {
    m_sAnchorId "door"
   }
  }
- coords 7480.734 139.6 4703.991
+ coords 7480.734 139.062 4703.991
  angleY 30
 }
 GenericEntity Fit_levie_house_anchor_bench {
@@ -32,7 +32,7 @@ GenericEntity Fit_levie_house_anchor_bench {
    m_sAnchorId "bench"
   }
  }
- coords 7476.214 139.6 4707.062
+ coords 7476.214 138.672 4707.062
  angleY 30
 }
 GenericEntity Fit_levie_house_porch_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {

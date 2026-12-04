@@ -370,14 +370,14 @@
         {
           "component": "LF_PlaceComponent",
           "set": {
-            "m_sId": "\"saint-philippe-districts.livery-bay\""
+            "m_sId": "\"meaux.livery-bay\""
           },
           "blocks": []
         },
         {
           "component": "LF_VehicleSpawnPointComponent",
           "set": {
-            "m_sShopId": "\"saint-philippe-districts.livery-bay\"",
+            "m_sShopId": "\"meaux.livery-bay\"",
             "m_vOffset": "-4 0 0"
           },
           "blocks": []
