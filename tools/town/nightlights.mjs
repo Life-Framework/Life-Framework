@@ -69,6 +69,10 @@ export const FRONTS = [
   { id: "atm_dock", sign: [4421.26, 11022.52], from: [4419.2, 11023.7], ground: 1.7, gap: 5 },
   { id: "harbour_office", sign: [4471.72, 11141.3], from: [4470.1, 11138.8], ground: 1.4, gap: 5, search: 8, road: 2.2, clear: 1.2 },
   { id: "quay_walk", sign: [4407.96, 11111.95], from: [4413, 11112], ground: 1.6, gap: 9 },
+  // 2026-12-04 Gravette night fronts (#6765): the three for-sale plates light themselves (checked at 22:00 in an island session); the pub
+  // door and the shop stand within 10 m of a lit post. The workshop b06's front door (west wall, entrance at 4159.2, 7780.3) is 25 m from the
+  // nearest one and black, so the garage gets one lamp on the verge between its door and the road r01.
+  { id: "gr_garage", place: "gravette", sign: [4159.2, 7780.3], from: [4153.5, 7780.8], ground: 38, gap: 5, search: 5 },
   // 2026-12-04 Laruns night fronts (#6225): the hall fascia (two kit glows) and the board (kit lantern) are lit; b05's plate stands 9 m
   // from a vanilla post. The b06 plate (24 m, faces the hall's west lawn), the b11 plate (36 m, faces the lane r06) and the locked
   // pub's front door (16 m, a north-east entrance) were black.
