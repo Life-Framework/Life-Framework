@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "kit": "fishermansbay-cove",
+  "system": "fishing",
+  "source": {
+    "file": "tools/town/kits/sources/fishermansbay-cove.layer",
+    "group": "*",
+    "also": [
+      "addons/LF_Everon1989/Prefabs/Props/Fishing/LF_LakeLantern.et"
+    ],
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -7.5,
+        9.5
+      ],
+      "max": [
+        5.5,
+        14.5
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The cove of Fisherman's Bay (#6134): the cove-shore kit as a lived-in fishing station. A hostless plot above a sea cove, every row on the probed ground (`--terrain`) inside the plot's 2 m margin. The tall beach grass hid the lantern and the spot, so the lantern and its glow now stand on a stool, the sign moved into the lantern's light, and a crate, a barrel, a bucket and a sack pile mark the station. The stool, lantern and glow y are plain offsets from the plot centre (1.55 m). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "spot",
+      "name": "Cove_Spot",
+      "prefab": "{E8C5BD1716B703E0}Prefabs/Systems/Fishing/LF_FishingSpot.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3,
+        0,
+        14
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_FishingSpotComponent",
+          "set": {
+            "m_sId": "\"fishermans-bay\"",
+            "m_sTable": "\"cove\"",
+            "m_fRadius": "30",
+            "m_iStock": "14",
+            "m_fRegrowSeconds": "90"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bench",
+      "name": "Cove_Bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -1.5,
+        0,
+        13.2
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.04
+    },
+    {
+      "id": "stool",
+      "name": "Cove_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        0.3,
+        0,
+        13
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern",
+      "name": "Cove_Lantern",
+      "prefab": "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "role": "light",
+      "verb": "on stool",
+      "offset": [
+        0.3,
+        -0.12,
+        13
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern-glow",
+      "name": "Cove_Lantern_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lantern",
+      "offset": [
+        0.3,
+        0.51,
+        13
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sign",
+      "name": "Cove_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.6,
+        0,
+        11.2
+      ],
+      "yaw": 200,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"fishermans-bay\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "crate",
+      "name": "Cove_Crate",
+      "prefab": "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        1.6,
+        0,
+        12.2
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel",
+      "name": "Cove_Barrel",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -3.6,
+        0,
+        12.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.026
+    },
+    {
+      "id": "bucket",
+      "name": "Cove_Bucket",
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4.4,
+        0,
+        13
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.013
+    },
+    {
+      "id": "sacks",
+      "name": "Cove_Sacks",
+      "prefab": "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        2.4,
+        0,
+        10.8
+      ],
+      "yaw": 40,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

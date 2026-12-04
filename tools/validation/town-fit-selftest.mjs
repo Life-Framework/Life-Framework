@@ -314,6 +314,10 @@ try {
   const blobs = fitMod.mainClaimBlobs(fakeExec, "tools/town/claims/x.json");
   check(blobs.has("blobOld") && blobs.has("blobNew") && !blobs.has("blobEdited"), "main's claim-file history was not read as a set of blobs");
   check(fitMod.mainClaimBlobs(() => ({ status: 1, stdout: "" }), "x").size === 0, "a failed git log did not give an empty set");
+  // red-proof: 2026-12-04, `town fit saint-philippe general-store --refit` printed 13 REFUSE lines: a plain `git log -- <file>` hid the claim blob a merge brought in.
+  let logArgs = [];
+  fitMod.mainClaimBlobs((cmd, args) => { if (args[0] === "log") logArgs = args; return { status: 1, stdout: "" }; }, "x");
+  check(logArgs.includes("--full-history"), "the claim-file history was read without --full-history, so side-branch versions were missed");
 }
 
 // ---- a hostless plot (#3666): a lake, a pond or a field has no building; the kit stands on a dossier plot's open ground
