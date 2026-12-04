@@ -29,7 +29,7 @@
     },
     "front": null,
     "counters": [],
-    "adapt": "The fuel-run job's yard at the Saint-Philippe fuel station (b107, shared with the fuel slot). The kit keeps the station's own frame (front +z is the forecourt, the pumps stand 4 m out), so the yard lies off the building's south end, past the canopy post, out of the pump lane: the LF_FuelPickup pallet of jerrycans (the FUEL site and the start-run action), two blue drums and a wooden pallet crate beside it, and a lantern on a drum with an LF_LanternGlow so the yard reads at 22:00. The station's US English fascia ('Fuel station', sign id fuel_station) hangs on the forecourt wall: the vanilla Czech wall sign 'Pohona' and the GasStation plate are hidden by the czech-signs slot (#6082). Rows are rigid: shift, never stretch."
+    "adapt": "The fuel-run job's yard at the Saint-Philippe fuel station (b107, shared with the fuel slot). The kit keeps the station's own frame (front +z is the forecourt, the pumps stand 4 m out), so the yard lies off the building's south end, past the canopy post, out of the pump lane: the LF_FuelPickup pallet of jerrycans (the FUEL site and the start-run action), two blue drums and a wooden pallet crate beside it, and a lantern on a drum with an LF_LanternGlow so the yard reads at 22:00. The station's US English fascia ('Fuel station', sign id fuel_station) hangs on the forecourt wall, off to the door end so the canopy post does not cross the lettering: the vanilla Czech wall sign 'Pohona' and the GasStation plate are hidden by the czech-signs slot (#6082). Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -110,9 +110,8 @@
       "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
       "role": "sign",
       "verb": "against wall",
-      "offset": [-0.5, 2.9, 2.5],
+      "offset": [2.6, 2.9, 2.5],
       "yaw": 0,
-      "scale": 0.6,
       "config": [
         {
           "component": "LF_SignComponent",
