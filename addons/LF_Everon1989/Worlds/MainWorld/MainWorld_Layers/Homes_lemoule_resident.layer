@@ -1,0 +1,98 @@
+GenericEntity ResidentHome_lemoule_sp_b04 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{3D672E43EB453545}" {
+   m_sKind "House"
+   m_sId "lemoule.home.lemoule_bertrand"
+  }
+ }
+ coords 2641 90.8 5338.9
+}
+GenericEntity ResidentPlate_lemoule_sp_b04 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_lemoule_bertrand"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 2641.655 92.2 5345.132
+ angleY 6
+ scale 0.5
+}
+GenericEntity ResidentLight_lemoule_sp_b04 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 2641.681 92.9 5345.381
+}
+GenericEntity ResidentDoor_lemoule_sp_b04 {
+ components {
+  LF_ResidentAnchorComponent "{539286849AE294F0}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 2641.812 91.323 5346.624
+ angleY 6
+}
+GenericEntity ResidentBench_lemoule_sp_b04 {
+ components {
+  LF_ResidentAnchorComponent "{C7F73DAD0D2C53C1}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 2643.481 91.452 5348.158
+ angleY 6
+}
+GenericEntity ResidentHome_lemoule_sp_b13 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{0E62090F40691DC8}" {
+   m_sKind "House"
+   m_sId "lemoule.home.lemoule_chevalier"
+  }
+ }
+ coords 2559.21 94.5 5410.17
+}
+GenericEntity ResidentPlate_lemoule_sp_b13 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_lemoule_chevalier"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 2562.869 95.9 5404.945
+ angleY 145
+ scale 0.5
+}
+GenericEntity ResidentLight_lemoule_sp_b13 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 2563.012 96.6 5404.74
+}
+GenericEntity ResidentDoor_lemoule_sp_b13 {
+ components {
+  LF_ResidentAnchorComponent "{B4ABEEF6BF8527D4}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 2563.729 93.958 5403.716
+ angleY 145
+}
+GenericEntity ResidentBench_lemoule_sp_b13 {
+ components {
+  LF_ResidentAnchorComponent "{88A2115B8DFBBB68}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 2563.476 93.599 5401.463
+ angleY 145
+}
