@@ -9664,6 +9664,21 @@ StringTable {
      Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
      Comment "What line of the Montignac general store sign (#6146)."
     }
+    CustomStringTableItem "{0C00671CFA8E6EDA}" {
+     Id "LF-Sign_MortonShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Morton general store sign (#6915)."
+    }
+    CustomStringTableItem "{0D18D21D29886E7F}" {
+     Id "LF-Sign_MortonShop_Title"
+     Target_en_us "Morton General Store"
+     Comment "Title painted on the Morton general store fascia on the street wall (#6915). Shown in the prompt as Read: Morton General Store."
+    }
+    CustomStringTableItem "{EAC321B4432FDDE4}" {
+     Id "LF-Sign_MortonShop_What"
+     Target_en_us "The town general store: food, tins and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Morton general store sign (#6915)."
+    }
     CustomStringTableItem "{C94D2A71B6E80F35}" {
      Id "LF-Sign_Newsagent_How"
      Target_en_us "Step up to the counter. Open 7 AM to 7 PM."
