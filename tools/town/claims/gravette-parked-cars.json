@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "gravette",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "gravette",
+      "building": "b02"
+    },
+    {
+      "place": "gravette",
+      "building": "b03"
+    },
+    {
+      "place": "gravette",
+      "building": "b07"
+    },
+    {
+      "place": "gravette",
+      "building": "b05"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_gravette_parked-cars.layer",
+  "kinds": [],
+  "rows": 4,
+  "date": "2026-12-04"
+}
