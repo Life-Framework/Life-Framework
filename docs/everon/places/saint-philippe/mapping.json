@@ -58,6 +58,7 @@
     "jail": {
       "building": "b32",
       "shared": true,
+      "kit": "saint-philippe-jail",
       "why": [
         "the villa's own barred cell, ground floor west: the jail cell rides in the police slot's building (b32)"
       ]
