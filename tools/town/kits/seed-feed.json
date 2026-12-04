@@ -236,31 +236,15 @@
                      "floor":  "f0"
                  },
                  {
-                     "id":  "seed-feed-pallet-1",
-                     "name":  "Seed_feed_pallet_1",
-                     "prefab":  "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et",
-                     "role":  "dressing",
-                     "verb":  "on floor",
-                     "offset":  [
-                                    1.6,
-                                    0.187,
-                                    0.4
-                                ],
-                     "yaw":  0,
-                     "free":  true,
-                     "wall":  "free",
-                     "floor":  "f0"
-                 },
-                 {
                      "id":  "seed-feed-sacks-1",
                      "name":  "Seed_feed_sacks_1",
                      "prefab":  "{662766254306EE2D}PrefabLibrary/DefaultLibrary/Props/Agricultural/SackUniversal_01_Pile.et",
                      "role":  "dressing",
-                     "verb":  "on seed-feed-pallet-1",
+                     "verb":  "on floor",
                      "offset":  [
-                                    1.6,
-                                    0.337,
-                                    0.4
+                                    0.8,
+                                    0.057,
+                                    1.9
                                 ],
                      "yaw":  0,
                      "free":  true,
