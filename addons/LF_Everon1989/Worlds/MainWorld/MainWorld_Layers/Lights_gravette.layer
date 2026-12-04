@@ -1,0 +1,12 @@
+GenericEntity Glow_gravette_sp_b03_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 0
+  }
+ }
+ coords 4126.67 41.91 7761.42
+}
+GenericEntity Lamp_gravette_front_gr_garage : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4152.45 0 7778.62
+ angleY 76
+}
