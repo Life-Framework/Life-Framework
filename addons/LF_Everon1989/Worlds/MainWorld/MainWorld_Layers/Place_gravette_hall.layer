@@ -95,8 +95,12 @@ GenericEntity Fit_gravette_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/S
    m_vTextColor 0.96 0.93 0.82
   }
  }
- coords 4076.783 35.6 7824.995
+ coords 4076.862 35.6 7825.085
  angleY 41
+}
+GenericEntity Fit_gravette_hall_hall_front_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4078.365 35 7826.813
+ angleY -139
 }
 LF_NpcBaseEntity Fit_gravette_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
  coords 4075.294 33.09 7822.062

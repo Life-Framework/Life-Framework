@@ -9,7 +9,7 @@
     "Hall",
     "Clerk"
   ],
-  "rows": 12,
+  "rows": 13,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
