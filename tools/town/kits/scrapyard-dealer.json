@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "kit": "scrapyard-dealer",
+  "system": "processing",
+  "source": {
+    "file": "tools/town/kits/sources/airfield-hangar.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "building-local",
+    "also": [
+      "tools/town/kits/sources/police.layer",
+      "tools/town/kits/sources/hostel.layer",
+      "tools/town/kits/sources/outpost-south.layer"
+    ]
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -1.9,
+        -0.2
+      ],
+      "max": [
+        -0.5,
+        1
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The dealer site cabin (b11, PortableCabin_E_01_white, about 3.8 x 6.4 m) keeps its own desk, chair, bunk bed, cabinet, coat rack and bin; the kit adds the west-wall work bench with a toolbox and a radio, a stool and one ceiling fill light, so the cabin glows at night. No till and no safe: the garage mechanic buys scrap, the cabin is where the yard keeps its books. The yard round the cabin (sign, work lamp, crates, tyres) belongs to the recycler kit. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "dealer-bench",
+      "name": "ScrapyardDealer_Bench",
+      "prefab": "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -1.4,
+        0,
+        0.4
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.067
+    },
+    {
+      "id": "dealer-toolbox",
+      "name": "ScrapyardDealer_ToolBox",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on dealer-bench",
+      "offset": [
+        -1.4,
+        0.961,
+        -0.2
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dealer-radio",
+      "name": "ScrapyardDealer_Radio",
+      "prefab": "{2F2BBFDA3A2C73D4}Prefabs/Props/Civilian/RadioSmall_01_black.et",
+      "role": "dressing",
+      "verb": "on dealer-bench",
+      "offset": [
+        -1.4,
+        0.961,
+        1
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "dealer-stool",
+      "name": "ScrapyardDealer_Stool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -0.55,
+        0,
+        0.5
+      ],
+      "yaw": 30,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.065
+    },
+    {
+      "id": "dealer-fill",
+      "name": "ScrapyardDealer_Fill",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.2,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}
