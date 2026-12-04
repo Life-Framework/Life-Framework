@@ -7259,6 +7259,26 @@ StringTable {
      Target_en_us "Aurelien Vidal"
      Comment "Montignac resident montignac_vidal: display name (#6155)."
     }
+    CustomStringTableItem "{6924B00000000004}" {
+     Id "LF-Resident_morton_bernard_Name"
+     Target_en_us "Solange Bernard"
+     Comment "Morton resident morton_bernard: display name (#6924)."
+    }
+    CustomStringTableItem "{6924B00000000002}" {
+     Id "LF-Resident_morton_dubois_Name"
+     Target_en_us "Pierre Dubois"
+     Comment "Morton resident morton_dubois: display name (#6924)."
+    }
+    CustomStringTableItem "{6924B00000000003}" {
+     Id "LF-Resident_morton_fontaine_Name"
+     Target_en_us "Lucien Fontaine"
+     Comment "Morton resident morton_fontaine: display name (#6924)."
+    }
+    CustomStringTableItem "{6924B00000000001}" {
+     Id "LF-Resident_morton_girard_Name"
+     Target_en_us "Hélène Girard"
+     Comment "Morton resident morton_girard: display name (#6924)."
+    }
     CustomStringTableItem "{C506DE77282216DB}" {
      Id "LF-Resident_neighbour_anselme_Name"
      Target_en_us "Anselme Caron"
@@ -9069,6 +9089,26 @@ StringTable {
      Target_en_us "Mr. A. Vidal"
      Comment "Brass name plate beside the door of montignac_vidal's home on Montignac (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. A. Vidal."
     }
+    CustomStringTableItem "{89D73161C2BEA808}" {
+     Id "LF-Sign_Home_MortonBernard_Title"
+     Target_en_us "Mrs. S. Bernard"
+     Comment "Brass name plate beside the door of morton_bernard's home on Morton (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. S. Bernard."
+    }
+    CustomStringTableItem "{AE537F6FBED1DF87}" {
+     Id "LF-Sign_Home_MortonDubois_Title"
+     Target_en_us "Mr. P. Dubois"
+     Comment "Brass name plate beside the door of morton_dubois's home on Morton (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. P. Dubois."
+    }
+    CustomStringTableItem "{67A182FA3E8729B3}" {
+     Id "LF-Sign_Home_MortonFontaine_Title"
+     Target_en_us "Mr. L. Fontaine"
+     Comment "Brass name plate beside the door of morton_fontaine's home on Morton (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. L. Fontaine."
+    }
+    CustomStringTableItem "{C11488A9E58D7AA5}" {
+     Id "LF-Sign_Home_MortonGirard_Title"
+     Target_en_us "Mrs. H. Girard"
+     Comment "Brass name plate beside the door of morton_girard's home on Morton (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. H. Girard."
+    }
     CustomStringTableItem "{B1D02944F6C717F6}" {
      Id "LF-Sign_Home_NightShift_Title"
      Target_en_us "Mr. R. Duval"
@@ -9293,6 +9333,21 @@ StringTable {
      Id "LF-Sign_LabourOffice_What"
      Target_en_us "The labor office counter in the town hall. Pick a trade perk here at levels 10 and 20, or change it for a fee."
      Comment "Sign card for the labor office plate, What section."
+    }
+    CustomStringTableItem "{08774251C2884280}" {
+     Id "LF-Sign_LamentinGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Lamentin garage sign (#6952)."
+    }
+    CustomStringTableItem "{3C39F7DF94ACDAC9}" {
+     Id "LF-Sign_LamentinGarage_Title"
+     Target_en_us "Lamentin"
+     Comment "Title painted on the Lamentin garage fascia (#6952). Village name only: 'Lamentin Garage' clips on the 4.2 m fascia (as Villeneuf did, #6907). Shown in the prompt as Read: Lamentin."
+    }
+    CustomStringTableItem "{67BEA2EF8DE40681}" {
+     Id "LF-Sign_LamentinGarage_What"
+     Target_en_us "The Lamentin garage on the main street: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Lamentin garage sign (#6952)."
     }
     CustomStringTableItem "{0197044C26FBD32D}" {
      Id "LF-Sign_LamentinHall_How"

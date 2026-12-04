@@ -1,0 +1,196 @@
+GenericEntity ResidentHome_morton_sp_b02 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{96944BA53DA49CB2}" {
+   m_sKind "House"
+   m_sId "morton.home.morton_girard"
+  }
+ }
+ coords 5129.4 14.3 4043
+}
+GenericEntity ResidentPlate_morton_sp_b02 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_morton_girard"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 5130.976 15.7 4037.12
+ angleY 165
+ scale 0.5
+}
+GenericEntity ResidentLight_morton_sp_b02 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5131.041 16.4 4036.879
+}
+GenericEntity ResidentDoor_morton_sp_b02 {
+ components {
+  LF_ResidentAnchorComponent "{C2DC81B8121C719A}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 5131.364 14.591 4035.671
+ angleY 165
+}
+GenericEntity ResidentBench_morton_sp_b02 {
+ components {
+  LF_ResidentAnchorComponent "{931BF6487258FACF}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 5130.355 14.3 4033.641
+ angleY 165
+}
+GenericEntity ResidentHome_morton_sp_b09 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{F1EBDE2DBAA4C384}" {
+   m_sKind "House"
+   m_sId "morton.home.morton_dubois"
+  }
+ }
+ coords 5081.9 14.3 3996.4
+}
+GenericEntity ResidentPlate_morton_sp_b09 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_morton_dubois"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 5088.326 15.7 3992.783
+ angleY 85
+ scale 0.5
+}
+GenericEntity ResidentLight_morton_sp_b09 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5088.575 16.4 3992.805
+}
+GenericEntity ResidentDoor_morton_sp_b09 {
+ components {
+  LF_ResidentAnchorComponent "{2F2A5529D2EBD28F}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 5089.82 14.3 3992.914
+ angleY 85
+}
+GenericEntity ResidentBench_morton_sp_b09 {
+ components {
+  LF_ResidentAnchorComponent "{8F6303CA099A22BB}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 5091.645 14.3 3991.568
+ angleY 85
+}
+GenericEntity ResidentHome_morton_sp_b25 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{3E2BC30A7324D07F}" {
+   m_sKind "House"
+   m_sId "morton.home.morton_fontaine"
+  }
+ }
+ coords 5169.8 13.3 3945.4
+}
+GenericEntity ResidentPlate_morton_sp_b25 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_morton_fontaine"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 5160.598 14.7 3947.397
+ angleY -93
+ scale 0.5
+}
+GenericEntity ResidentLight_morton_sp_b25 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5160.348 15.4 3947.384
+}
+GenericEntity ResidentDoor_morton_sp_b25 {
+ components {
+  LF_ResidentAnchorComponent "{63A3AA393C9F7BE8}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 5159.1 12.253 3947.318
+ angleY -93
+}
+GenericEntity ResidentBench_morton_sp_b25 {
+ components {
+  LF_ResidentAnchorComponent "{F28BF53351763C4C}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 5157.324 12.361 3948.727
+ angleY -93
+}
+GenericEntity ResidentHome_morton_sp_b28 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{D692FFC6B6DD8674}" {
+   m_sKind "House"
+   m_sId "morton.home.morton_bernard"
+  }
+ }
+ coords 5078.45 14.4 3953.04
+}
+GenericEntity ResidentPlate_morton_sp_b28 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_morton_bernard"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 5089.192 15.8 3956.35
+ angleY 99
+ scale 0.5
+}
+GenericEntity ResidentLight_morton_sp_b28 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5089.439 16.5 3956.311
+}
+GenericEntity ResidentDoor_morton_sp_b28 {
+ components {
+  LF_ResidentAnchorComponent "{5ED01E6C0C2FD54B}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 5090.674 14.4 3956.115
+ angleY 99
+}
+GenericEntity ResidentBench_morton_sp_b28 {
+ components {
+  LF_ResidentAnchorComponent "{EE56A0478A86D6D2}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 5092.118 14.4 3954.368
+ angleY 99
+}
