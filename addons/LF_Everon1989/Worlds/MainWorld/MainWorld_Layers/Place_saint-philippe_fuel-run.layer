@@ -1,0 +1,48 @@
+GenericEntity Fit_saint_philippe_fuel_run_Place {
+ components {
+  LF_PlaceComponent "{1D9562676B4E16AA}" {
+   m_sKind "FuelPickup"
+   m_sId "saint-philippe.fuel-run"
+  }
+  LF_FittedBuildingComponent "{19D1A46452C8C7FF}" {
+  }
+ }
+ coords 4616.82 18.8 10658.35
+}
+GenericEntity Fit_saint_philippe_fuel_run_pickup : "{7A3C91E5B2D40F18}Prefabs/Props/Roleplay/LF_FuelPickup.et" {
+ coords 4617.132 18.658 10649.672
+ angleY -10
+}
+GenericEntity Fit_saint_philippe_fuel_run_drum_blue_1 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4616.291 18.673 10648.103
+ angleY 100
+}
+GenericEntity Fit_saint_philippe_fuel_run_drum_blue_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 4617.195 18.673 10648.16
+ angleY 160
+}
+GenericEntity Fit_saint_philippe_fuel_run_pallet_box : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 4618.904 18.677 10649.985
+ angleY -92
+}
+GameEntity Fit_saint_philippe_fuel_run_lamp_drum : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4617.195 19.763 10648.16
+ angleY -100
+}
+GenericEntity Fit_saint_philippe_fuel_run_glow_drum : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4617.195 20.043 10648.16
+ angleY -100
+}
+GenericEntity Fit_saint_philippe_fuel_run_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "fuel_station"
+   m_vRimColor 0.95 0.95 0.95
+   m_vPaintColor 0.75 0.1 0.08
+   m_vTextColor 1 1 1
+  }
+ }
+ coords 4616.096 21.7 10657.714
+ angleY -100
+ scale 0.6
+}

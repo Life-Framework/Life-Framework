@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-fuel-run",
+  "system": "fuel",
+  "source": {
+    "file": "tools/town/kits/saint-philippe-fuel-run.json",
+    "origin": "authored",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -10.6,
+        -1.6
+      ],
+      "max": [
+        2,
+        3
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The fuel-run job's yard at the Saint-Philippe fuel station (b107, shared with the fuel slot). The kit keeps the station's own frame (front +z is the forecourt, the pumps stand 4 m out), so the yard lies off the building's south end, past the canopy post, out of the pump lane: the LF_FuelPickup pallet of jerrycans (the FUEL site and the start-run action), two blue drums and a wooden pallet crate beside it, and a lantern on a drum with an LF_LanternGlow so the yard reads at 22:00. The station's US English fascia ('Fuel station', sign id fuel_station) hangs on the forecourt wall: the vanilla Czech wall sign 'Pohona' and the GasStation plate are hidden by the czech-signs slot (#6082). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "pickup",
+      "name": "FuelRun_Pickup",
+      "prefab": "{7A3C91E5B2D40F18}Prefabs/Props/Roleplay/LF_FuelPickup.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [-8.6, 0, 1.2],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "drum-blue-1",
+      "name": "FuelRun_Drum_1",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [-10, 0, 2.3],
+      "yaw": 200,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "drum-blue-2",
+      "name": "FuelRun_Drum_2",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [-10.1, 0, 1.4],
+      "yaw": 260,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "pallet-box",
+      "name": "FuelRun_PalletBox",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [-8.6, 0, -0.6],
+      "yaw": 8,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp-drum",
+      "name": "FuelRun_Lamp_Drum",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on drum-blue-2",
+      "offset": [-10.1, 1.09, 1.4],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "glow-drum",
+      "name": "FuelRun_Glow_Drum",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lamp-drum",
+      "offset": [-10.1, 1.37, 1.4],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "fascia",
+      "name": "FuelRun_Fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [-0.5, 2.9, 2.5],
+      "yaw": 0,
+      "scale": 0.6,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"fuel_station\"",
+            "m_vRimColor": "0.95 0.95 0.95",
+            "m_vPaintColor": "0.75 0.1 0.08",
+            "m_vTextColor": "1 1 1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.04
+    }
+  ]
+}
