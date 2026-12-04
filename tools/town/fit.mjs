@@ -418,7 +418,7 @@ export const PARKED_CARS_KIT = "parked-cars";
 // The outposts kits `town drops` really serves (one prop per drop, DROP_KITS in drops.mjs). Any other outposts slot is written by its
 // own tool or by hand, and `town drops` would overwrite its layer with props of the wrong kind: the eight dusk-walker event markers of
 // `square-evening` became five parcel drops (2026-12-04), `night-lights` would have become seven mailboxes (#6096), parked cars were wiped.
-export const DROP_SLOT_KITS = ["parcel-drops", "postal-drops", "fuel-drops", "buyer-spots", "atms", "payphones", "hours-plates", "bus-stops"];
+export const DROP_SLOT_KITS = ["parcel-drops", "postal-drops", "fuel-drops", "buyer-spots", "atms", "payphones", "hours-plates", "bus-stops", "loot"];
 // Where each known non-drop outposts kit is written instead; a kit missing here is authored by hand.
 const OTHER_OWNER = {
   [PARKED_CARS_KIT]: (place, slotId) => `run tools\\cli town parked-cars ${place}${slotId === PARKED_CARS_KIT ? "" : ` --slot ${slotId}`}`,

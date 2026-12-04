@@ -38,6 +38,6 @@
 ### Everon 1989 loot props — `LF_Everon1989/Prefabs/Props/Loot/` (2026-11-19, #3345, framework #1020)
 - 🟡 Three searchable props over vanilla models, each with `LF_LootContainerComponent`, storage and the Search and Open actions of the core crate:
   `LF_LootToolChest` (a red toolbox, kind `shed`), `LF_LootKitchenCupboard` (the old cupboard, kind `home`) and `LF_LootScrapPile` (the large junk pile, kind `dump`).
-  Names are pack strings (`LF-Loot_ToolChestName`, `LF-Loot_KitchenCupboardName`, `LF-Loot_ScrapPileName`). Not placed anywhere yet: the island fit cards place them.
+  Names are pack strings (`LF-Loot_ToolChestName`, `LF-Loot_KitchenCupboardName`, `LF-Loot_ScrapPileName`). The Saint-Philippe `loot` slot (#6094, `town drops saint-philippe loot`) seats a tool chest at the door of each east-ring shed (`di:b03`, `b18`, `b37`) and the dock workshop (`dk:b31`), and a junk pile at the back-room workshop and the two garages (`di:b63`, `di:b76`, `dk:b11`; a mapping drop's `"prop": "loot-scrap"`), each against the wall with a night glow.
   The toolbox and the pile carry an explicit `RplComponent` (their vanilla chain has none at runtime, so the storage component refused the prefab).
   Proof (pack leg): `LF_Test_EveronLootTables` spawns each, checks the kind names a pack table and one search fills it.
