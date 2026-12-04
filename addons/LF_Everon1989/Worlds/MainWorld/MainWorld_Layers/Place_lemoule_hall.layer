@@ -52,23 +52,23 @@ GenericEntity Fit_lemoule_hall_clear {
  coords 2580.2 92.5 5395.9
 }
 GenericEntity Fit_lemoule_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
- coords 2573.552 92.5 5391.44
+ coords 2574.594 92.466 5388.984
+ angleY -36
+}
+GenericEntity Fit_lemoule_hall_hall_chair_1 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 2571.669 92.477 5389.949
  angleY 54
 }
-GenericEntity Fit_lemoule_hall_hall_chair_1 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
- coords 2573.186 92.5 5395.006
- angleY 144
-}
-GenericEntity Fit_lemoule_hall_hall_chair_2 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
- coords 2572.053 92.5 5394.183
- angleY 144
+GenericEntity Fit_lemoule_hall_hall_chair_2 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 2571.081 92.477 5390.758
+ angleY 54
 }
 GenericEntity Fit_lemoule_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 2574.205 95 5389.69
  angleY -36
 }
 GenericEntity Fit_lemoule_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 2574.464 95 5393.587
+ coords 2574.802 95 5393.462
  angleY -36
 }
 GenericEntity Fit_lemoule_hall_hall_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
@@ -110,6 +110,6 @@ GenericEntity Fit_lemoule_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Si
  angleY 144
 }
 LF_NpcBaseEntity Fit_lemoule_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
- coords 2572.662 92.5 5390.794
- angleY 54
+ coords 2574.007 92.466 5389.793
+ angleY 144
 }

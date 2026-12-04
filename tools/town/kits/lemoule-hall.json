@@ -18,22 +18,22 @@
     "vanilla": "{BEF9077AF9F93AE7}Prefabs/Structures/Houses/Village/House_Mountain_E_1I01/House_Mountain_E_1I01.et"
   },
   "anchoring": {
-    "floorY": 0,
+    "floorY": -0.034,
     "floors": [
       {
         "id": "f0",
-        "y": 0
+        "y": -0.034
       }
     ],
     "footprint": {
       "source": "rows",
       "min": [
-        -11,
-        -4.5
+        -10,
+        -2
       ],
       "max": [
-        -3.5,
-        4
+        -3.8,
+        1
       ]
     },
     "front": "-z",
@@ -72,9 +72,24 @@
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        -8,
-        0,
-        0.3
+        -8.6,
+        -0.034,
+        -2.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "hall-chair-1",
+      "prefab": "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -10.4,
+        -0.023,
+        0.2
       ],
       "yaw": 90,
       "wall": "free",
@@ -82,31 +97,16 @@
       "free": true
     },
     {
-      "id": "hall-chair-1",
-      "prefab": "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et",
-      "role": "furniture",
-      "verb": "on floor",
-      "offset": [
-        -6.2,
-        0,
-        3.4
-      ],
-      "yaw": 180,
-      "wall": "free",
-      "floor": "f0",
-      "free": true
-    },
-    {
       "id": "hall-chair-2",
-      "prefab": "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et",
+      "prefab": "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
       "role": "furniture",
       "verb": "on floor",
       "offset": [
-        -7.6,
-        0,
-        3.4
+        -10.4,
+        -0.023,
+        1.2
       ],
-      "yaw": 180,
+      "yaw": 90,
       "wall": "free",
       "floor": "f0",
       "free": true
@@ -133,9 +133,9 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        -6,
+        -5.8,
         2.5,
-        1.5
+        1.2
       ],
       "yaw": 0,
       "wall": "free",
@@ -258,11 +258,11 @@
       "role": "npc",
       "verb": "on floor",
       "offset": [
-        -9.1,
-        0,
-        0.3
+        -8.6,
+        -0.034,
+        -1.3
       ],
-      "yaw": 90,
+      "yaw": 180,
       "class": "LF_NpcBaseEntity",
       "free": true,
       "wall": "free",
