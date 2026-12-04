@@ -1,0 +1,147 @@
+GenericEntity ResidentHome_figari_sp_b04 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{91BB7BCE6EC3394E}" {
+   m_sKind "House"
+   m_sId "figari.home.figari_garnier"
+  }
+ }
+ coords 5229.3 64.4 5313.6
+}
+GenericEntity ResidentPlate_figari_sp_b04 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_figari_garnier"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 5235.948 65.8 5316.789
+ angleY 30
+ scale 0.5
+}
+GenericEntity ResidentLight_figari_sp_b04 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5236.073 66.5 5317.006
+}
+GenericEntity ResidentDoor_figari_sp_b04 {
+ components {
+  LF_ResidentAnchorComponent "{539286849AE294F0}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 5236.698 64.4 5318.088
+ angleY 30
+}
+GenericEntity ResidentBench_figari_sp_b04 {
+ components {
+  LF_ResidentAnchorComponent "{C7F73DAD0D2C53C1}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 5238.847 64.4 5318.81
+ angleY 30
+}
+GenericEntity ResidentHome_figari_sp_b05 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{8077DB875C59EDE0}" {
+   m_sKind "House"
+   m_sId "figari.home.figari_perrin"
+  }
+ }
+ coords 5247.3 64.6 5297.7
+}
+GenericEntity ResidentPlate_figari_sp_b05 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_figari_perrin"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 5240.731 66 5290.954
+ angleY -151
+ scale 0.5
+}
+GenericEntity ResidentLight_figari_sp_b05 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5240.673 66.5 5290.849
+}
+GenericEntity ResidentDoor_figari_sp_b05 {
+ components {
+  LF_ResidentAnchorComponent "{86B56DFED64D8066}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 5240.004 64.6 5289.642
+ angleY -151
+}
+GenericEntity ResidentBench_figari_sp_b05 {
+ components {
+  LF_ResidentAnchorComponent "{E9A786F3B46585C5}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 5237.868 64.6 5288.882
+ angleY -151
+}
+GenericEntity ResidentHome_figari_sp_b13 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{AB3723D3497AD1C1}" {
+   m_sKind "House"
+   m_sId "figari.home.figari_duval"
+  }
+ }
+ coords 5192.5 63.3 5339.4
+}
+GenericEntity ResidentPlate_figari_sp_b13 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_figari_duval"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 5202.75 64.7 5337.513
+ angleY 126
+ scale 0.5
+}
+GenericEntity ResidentLight_figari_sp_b13 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5202.952 65.4 5337.366
+}
+GenericEntity ResidentDoor_figari_sp_b13 {
+ components {
+  LF_ResidentAnchorComponent "{B4ABEEF6BF8527D4}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 5203.964 63.718 5336.631
+ angleY 126
+}
+GenericEntity ResidentBench_figari_sp_b13 {
+ components {
+  LF_ResidentAnchorComponent "{88A2115B8DFBBB68}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 5204.457 63.929 5334.419
+ angleY 126
+}

@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "morton",
+  "status": "approved",
+  "note": "Card #6911 (island polish #6021) proposes Morton's slots on the village template: the hall on the municipal office, the pub on its own Mortonka pub, the shop on the modern shop house, a garage, the turf pole, the board on the kiosk kerb, and the street-life and parked-cars drops. The tool's own proposal put the hall in the church b22, the garage 99 m out in b41 and a depot in the barn b50; all corrected. Morton has real pub and shop buildings, so unlike Villeneuf nothing here is invented. The fuel, factory, farm-plot, speedtrap, house, depot and taxi slots stay unmapped (README). Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map morton --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-04",
+    "buildings": 54,
+    "freePlots": 8
+  },
+  "slots": {
+    "hall": {
+      "building": "b05",
+      "kit": "morton-hall",
+      "score": 0.867,
+      "why": [
+        "type government",
+        "large: 429 m2, 50.8 m out",
+        "interior yes",
+        "MunicipalOffice_E_01, 429 m2, 14 door entities, 51 m north-east of the centre on the main road r03: the town's own municipal office, the same prefab as the Montignac and Meaux halls, so the hall kit is cut from montignac-hall. The tool's pick, the church b22 (676 m2, 73 m out), is a church and stays a civic building of its own"
+      ],
+      "alternatives": [
+        {
+          "building": "b22",
+          "score": 0.896
+        },
+        {
+          "building": "b29",
+          "score": 0.713
+        },
+        {
+          "building": "b19",
+          "score": 0.662
+        }
+      ]
+    },
+    "pub": {
+      "building": "b04",
+      "kit": "morton-pub",
+      "score": 0.898,
+      "why": [
+        "type pub (first choice)",
+        "near: 304.3 m2, 39 m out",
+        "interior yes",
+        "PubVillage_E_2L01_V5_Mortonka, 304 m2, three floors, on the square 39 m north-west of the fountain: the town's own pub (the 'Mortonka' variant), the same house as the Gravette and Montignac pubs, so the kit is a cut of montignac-pub"
+      ],
+      "alternatives": [
+        {
+          "building": "b03",
+          "score": 0.813
+        },
+        {
+          "building": "b45",
+          "score": 0.703
+        },
+        {
+          "building": "b21",
+          "score": 0.657
+        }
+      ]
+    },
+    "shop": {
+      "building": "b45",
+      "kit": "morton-shop",
+      "score": 0.793,
+      "why": [
+        "type shop",
+        "far: 483.1 m2, 108.1 m out",
+        "interior yes",
+        "ShopModern_E_01, 483 m2, eight door entities, on the south-west road: the same prefab the Meaux shop kit is cut for, so the kit needs only the cut. The tool's pick, b03, is the ShopHouse_E_2I01t clothes store 38 m from the fountain (the clothing-store kit is already cut for that very house): it stays fermé here, one call for the lead (README)"
+      ],
+      "alternatives": [
+        {
+          "building": "b03",
+          "score": 0.903
+        },
+        {
+          "building": "b21",
+          "score": 0.702
+        },
+        {
+          "building": "b25",
+          "score": 0.689
+        }
+      ]
+    },
+    "garage": {
+      "building": "b12",
+      "kit": "morton-garage",
+      "why": [
+        "type garage",
+        "near: 48.5 m2, 59.4 m out",
+        "Garage_E_01, 4.9 x 9.9 m, two doors, on the north lane 59 m from the fountain beside a well and benches, with its twin b14 five metres east: the same lock-up the Montignac and Meaux garage kits are cut for, so the kit needs only the cut. The tool's pick, b41, stands 99 m out on the north-west road with no street life around it"
+      ],
+      "alternatives": [
+        {
+          "building": "b14"
+        },
+        {
+          "building": "b24",
+          "score": 0.766
+        },
+        {
+          "building": "b13",
+          "score": 0.763
+        },
+        {
+          "building": "b18",
+          "score": 0.76
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p8",
+      "kit": "morton-turf",
+      "hostless": true,
+      "why": [
+        "p8 (22 x 26 m, 572 m2, ground 14.6 to 15.3 m, nearly flat) is the free plot on the west road r03 within the slot's reach, 79 m from the fountain and 20 m off the road, clear of the square. p4 (840 m2) is bigger and flat but is the square's own lawn, 29 m from the fountain, where a gang pole would crowd the benches and the paths",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "morton",
+          "building": "b02"
+        },
+        {
+          "place": "morton",
+          "building": "b09"
+        },
+        {
+          "place": "morton",
+          "building": "b10"
+        },
+        {
+          "place": "morton",
+          "building": "b19"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6911: benches, bins, flower boxes and washing lines on the town houses nearest the fountain, one drop per house: b02 (32 m out, north of the square), b09 (55 m, west), b10 (56 m, west) and b19 (72 m, south), all along the roads the benches already line",
+        "none hosts another slot (b05 holds the hall, b04 the pub, b45 the shop, b12 the garage, b01 the board kerb, p8 the turf pole), so the props never crowd a counter, the board or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "morton",
+          "building": "b04"
+        },
+        {
+          "place": "morton",
+          "building": "b21"
+        },
+        {
+          "place": "morton",
+          "building": "b25"
+        },
+        {
+          "place": "morton",
+          "building": "b36"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6911: four parked-car markers: the pub kerb on the square (b04), the cottage b21 to the north-east and the houses b25 and b36 on the east roads, so neither the square nor the east roads read empty",
+        "the 14 m margin covers a driveway; none may stand on the board kerb (b01 frontage), the turf pole's plot or a door, which the fit card's contact check enforces"
+      ]
+    },
+    "board": {
+      "building": "b01",
+      "kit": "morton-board",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01 (the newspaper kiosk), 31.1 m from the centre on the main road r03 south-east of the fountain, 16 m from the phone booth and 27 m from the bus shelter; the kit sets it against the kerb"
+      ]
+    }
+  }
+}

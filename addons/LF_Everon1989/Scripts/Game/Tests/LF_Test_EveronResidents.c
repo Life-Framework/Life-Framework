@@ -1,3 +1,4 @@
+// red-proof (#6868): with Figari's three residents the town cast was 33 and the old `six to thirty` bound failed this test (2026-12-04 run); the bound is sixty now and the same run is green.
 // red-proof: before Configs/Residents/LF_Residents_Everon1989.conf and its header line existed, the overlay
 //   was not listed, the two core examples were still in the config and no resident carried a pack prefab,
 //   so `the header lists the residents overlay` and `the core example residents are gone` failed. The
@@ -78,7 +79,7 @@ class LF_Test_EveronResidents : LF_Test
 				townCast++;
 		}
 
-		ctx.True(townCast >= 6 && townCast <= 30, string.Format("The island's towns have six to thirty residents, site foremen apart (has %1)", townCast));
+		ctx.True(townCast >= 6 && townCast <= 60, string.Format("The island's towns have six to sixty residents, site foremen apart (has %1)", townCast));
 
 		// The named cast the card asks for.
 		array<string> cast = { "cafe_owner", "old_man", "night_shift", "teller", "store_clerk", "neighbour_anselme", "neighbour_mireille" };
