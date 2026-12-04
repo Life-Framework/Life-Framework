@@ -1,63 +1,27 @@
 GenericEntity Fit_saint_philippe_districts_loot_drop_b03 : "{38318F0369D1959B}Prefabs/Props/Loot/LF_LootToolChest.et" {
- coords 4655.083 22.23 10712.72
+ coords 4655.083 22.319 10712.72
  angleY 86
  scale 1
 }
 GenericEntity Fit_saint_philippe_districts_loot_glow_b03 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4655.233 24.13 10712.73
+ coords 4655.233 24.219 10712.73
  angleY 86
 }
 GenericEntity Fit_saint_philippe_districts_loot_drop_b18 : "{38318F0369D1959B}Prefabs/Props/Loot/LF_LootToolChest.et" {
- coords 4646.924 20.33 10767.363
+ coords 4646.924 20.253 10767.363
  angleY -177
  scale 1
 }
 GenericEntity Fit_saint_philippe_districts_loot_glow_b18 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4646.916 22.23 10767.213
+ coords 4646.916 22.153 10767.213
  angleY -177
 }
 GenericEntity Fit_saint_philippe_districts_loot_drop_b37 : "{38318F0369D1959B}Prefabs/Props/Loot/LF_LootToolChest.et" {
- coords 4647.813 20.33 10804.287
+ coords 4647.813 20.176 10804.287
  angleY -61
  scale 1
 }
 GenericEntity Fit_saint_philippe_districts_loot_glow_b37 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4647.682 22.23 10804.36
+ coords 4647.682 22.076 10804.36
  angleY -61
-}
-GenericEntity Fit_saint_philippe_districts_loot_drop_b63 : "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et" {
- coords 4614.612 17.43 10560.231
- angleY -162
- scale 1
-}
-GenericEntity Fit_saint_philippe_districts_loot_glow_b63 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4614.566 19.33 10560.088
- angleY -162
-}
-GenericEntity Fit_saint_philippe_districts_loot_drop_b76 : "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et" {
- coords 4608.326 17.43 10545.346
- angleY -72
- scale 1
-}
-GenericEntity Fit_saint_philippe_districts_loot_glow_b76 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4608.183 19.33 10545.392
- angleY -72
-}
-GenericEntity Fit_saint_philippe_dock_loot_drop_b11 : "{A42103AE580868E6}Prefabs/Props/Loot/LF_LootScrapPile.et" {
- coords 4445.316 1.93 11034.912
- angleY -60
- scale 1
-}
-GenericEntity Fit_saint_philippe_dock_loot_glow_b11 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4445.186 3.83 11034.987
- angleY -60
-}
-GenericEntity Fit_saint_philippe_dock_loot_drop_b31 : "{38318F0369D1959B}Prefabs/Props/Loot/LF_LootToolChest.et" {
- coords 4388.044 6.03 10958.338
- angleY -108
- scale 1
-}
-GenericEntity Fit_saint_philippe_dock_loot_glow_b31 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4387.901 7.93 10958.292
- angleY -108
 }

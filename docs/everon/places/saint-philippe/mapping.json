@@ -249,16 +249,13 @@
     },
     "loot": {
       "drops": [
-        { "place": "saint-philippe-districts", "building": "b03", "glow": true },
-        { "place": "saint-philippe-districts", "building": "b18", "glow": true },
-        { "place": "saint-philippe-districts", "building": "b37", "glow": true },
-        { "place": "saint-philippe-districts", "building": "b63", "prop": "loot-scrap", "glow": true },
-        { "place": "saint-philippe-districts", "building": "b76", "prop": "loot-scrap", "glow": true },
-        { "place": "saint-philippe-dock", "building": "b11", "prop": "loot-scrap", "glow": true },
-        { "place": "saint-philippe-dock", "building": "b31", "glow": true }
+        { "place": "saint-philippe-districts", "building": "b03", "dy": 0.089, "glow": true },
+        { "place": "saint-philippe-districts", "building": "b18", "dy": -0.077, "glow": true },
+        { "place": "saint-philippe-districts", "building": "b37", "dy": -0.154, "glow": true }
       ],
       "why": [
         "D10 pick (#3314), loot cards #3344 and #3345: sheds and back rooms with a real interior that hold the tool chest, the kitchen cupboard and the dump pile: the east ring's small sheds di:b03, di:b18 and di:b37, the back-room workshop di:b63 (HouseAddon_Workshop_E_01) and the south garage di:b76, and at the dock the garage dk:b11 and the side workshop dk:b31",
+        "#6094 fitted the three east-ring sheds (chest at the door, `dy` from the island audit's contact gap). di:b63, di:b76 and dk:b11 (junk piles, `\"prop\": \"loot-scrap\"`) and dk:b31 (chest) are listed in tmp/handoff of that card and not here: the island audit finds the pile sunk or hovering 0.1 to 0.2 m, clipping a fence and a vegetable bed, or in a door's swing, and a per-building `dy`/`turn`/`sideways` search is the follow-up",
         "the loot kit reads the interior, so only buildings with `interior: yes` are listed; the containers on the dump pile stand at di:b51 (the bins slot's depot), so it is not repeated here"
       ]
     },

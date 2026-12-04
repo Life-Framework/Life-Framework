@@ -14,28 +14,12 @@
     {
       "place": "saint-philippe-districts",
       "building": "b37"
-    },
-    {
-      "place": "saint-philippe-districts",
-      "building": "b63"
-    },
-    {
-      "place": "saint-philippe-districts",
-      "building": "b76"
-    },
-    {
-      "place": "saint-philippe-dock",
-      "building": "b11"
-    },
-    {
-      "place": "saint-philippe-dock",
-      "building": "b31"
     }
   ],
   "kit": "loot",
-  "size": "medium",
+  "size": "small",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe_loot.layer",
   "kinds": [],
-  "rows": 7,
+  "rows": 3,
   "date": "2026-12-04"
 }
