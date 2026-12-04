@@ -1,0 +1,52 @@
+GenericEntity Fit_roadfarm_kiosk_kiosk_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "newsstand_roadside"
+   m_vRimColor 0.55 0.1 0.08
+   m_vPaintColor 0.78 0.16 0.12
+   m_vTextColor 0.98 0.94 0.8
+  }
+ }
+ coords 5028.601 177.18 7047.854
+ angleY 42
+ scale 0.6
+}
+GenericEntity Fit_roadfarm_kiosk_kiosk_fascia_rear : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "newsstand_roadside"
+   m_vRimColor 0.55 0.1 0.08
+   m_vPaintColor 0.78 0.16 0.12
+   m_vTextColor 0.98 0.94 0.8
+  }
+ }
+ coords 5025.978 177.18 7044.941
+ angleY -138
+ scale 0.6
+}
+GenericEntity Fit_roadfarm_kiosk_kiosk_fascia_door : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "newsstand_roadside"
+   m_vRimColor 0.55 0.1 0.08
+   m_vPaintColor 0.78 0.16 0.12
+   m_vTextColor 0.98 0.94 0.8
+  }
+ }
+ coords 5029.221 177.18 7045.21
+ angleY 132
+ scale 0.7
+}
+GenericEntity Fit_roadfarm_kiosk_kiosk_fascia_back : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "newsstand_roadside"
+   m_vRimColor 0.55 0.1 0.08
+   m_vPaintColor 0.78 0.16 0.12
+   m_vTextColor 0.98 0.94 0.8
+  }
+ }
+ coords 5025.632 177.18 7047.89
+ angleY -48
+ scale 0.6
+}
