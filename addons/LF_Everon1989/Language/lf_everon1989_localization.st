@@ -10409,6 +10409,21 @@ StringTable {
      Target_en_us "Cars and trucks for sale. Each comes locked, with one key and its own plates."
      Comment "Sign card for the vehicle lot counter, What section."
     }
+    CustomStringTableItem "{2E2BD05042E08F2E}" {
+     Id "LF-Sign_VilleneufGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bay is behind the workshop."
+     Comment "How line of the Villeneuf garage sign (island polish #6875)."
+    }
+    CustomStringTableItem "{E642702E0929EA91}" {
+     Id "LF-Sign_VilleneufGarage_Title"
+     Target_en_us "Villeneuf"
+     Comment "Title painted on the Villeneuf garage fascia (island polish #6875). Kept to the village name: the 4.2 m fascia clips 'Villeneuf Garage' to 'VILLENEUF G'. Shown in the prompt as Read: Villeneuf."
+    }
+    CustomStringTableItem "{C65EECA5DA9A51B6}" {
+     Id "LF-Sign_VilleneufGarage_What"
+     Target_en_us "The village garage: car parts over the counter, tires and tools along the walls, and a respray bay out back."
+     Comment "What line of the Villeneuf garage sign (island polish #6875)."
+    }
     CustomStringTableItem "{625D3FF872550C4A}" {
      Id "LF-Sign_VilleneufHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
