@@ -9419,6 +9419,21 @@ StringTable {
      Target_en_us "You are entering the quarry, the one lawless area on Everon. The server rules about starting a fight do not apply here. Gangs and contraband work this ground."
      Comment "Lawless area sign card, What section."
     }
+    CustomStringTableItem "{3B71C5E0A94D2F68}" {
+     Id "LF-Sign_LemouleHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Le Moule town hall sign (island polish #6930)."
+    }
+    CustomStringTableItem "{8D2F60B4E7A1C935}" {
+     Id "LF-Sign_LemouleHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Le Moule town hall fascia on the street wall (island polish #6930). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{C94E1A7D52B8F036}" {
+     Id "LF-Sign_LemouleHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Le Moule."
+     Comment "What line of the Le Moule town hall sign (island polish #6930)."
+    }
     CustomStringTableItem "{D55F024FC5821BE4}" {
      Id "LF-Sign_LevieGarage_How"
      Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out on the grass."
