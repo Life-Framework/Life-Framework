@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "tyrone",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "tyrone",
+      "building": "b02"
+    },
+    {
+      "place": "tyrone",
+      "building": "b03"
+    },
+    {
+      "place": "tyrone",
+      "building": "b08"
+    },
+    {
+      "place": "tyrone",
+      "building": "b10"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_tyrone_street-life.layer",
+  "kinds": [],
+  "rows": 12,
+  "date": "2026-12-04"
+}

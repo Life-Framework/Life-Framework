@@ -1,0 +1,48 @@
+SCR_DestructibleEntity Fit_tyrone_street_life_bin_b02 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4945.67 36.6 9097.422
+ angleY -163
+}
+GenericEntity Fit_tyrone_street_life_lamp_b02 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4946.68 0 9092.252
+ angleY -163
+}
+GenericEntity Fit_tyrone_street_life_bench_b03 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4885.637 36.281 9081.18
+ angleY -141
+}
+SCR_DestructibleEntity Fit_tyrone_street_life_bin_b03 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4887.602 36.3 9080.115
+ angleY -141
+}
+SCR_DestructibleEntity Fit_tyrone_street_life_flowers_b03 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 4891.709 36.459 9076.287
+ angleY -141
+}
+GenericEntity Fit_tyrone_street_life_lamp_b03 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4920.242 0 9104.461
+ angleY 129
+}
+GenericEntity Fit_tyrone_street_life_bench_b08 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4959.203 37.261 9083.918
+ angleY -59
+}
+SCR_DestructibleEntity Fit_tyrone_street_life_bin_b08 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4963.844 37.4 9088.815
+ angleY 31
+}
+SCR_DestructibleEntity Fit_tyrone_street_life_flowers_b08 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 4958.321 37.429 9082.139
+ angleY -59
+}
+GenericEntity Fit_tyrone_street_life_bench_b10 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4875.48 36.818 9071.295
+ angleY -51
+}
+SCR_DestructibleEntity Fit_tyrone_street_life_flowers_b10 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 4891.454 36.976 9071.4
+ angleY 129
+}
+GenericEntity Fit_tyrone_street_life_lamp_b10 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 4867.966 0 9070.658
+ angleY -141
+}
