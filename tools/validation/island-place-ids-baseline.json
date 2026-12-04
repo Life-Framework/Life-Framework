@@ -1,0 +1,7 @@
+{
+  "note": "Island places that share a (kind, id) today (2026-12-04); LF_Places refuses every one after the first at boot. The baseline only shrinks (validate-island-place-ids.mjs): lower a row's count or delete it when a place gets its own m_sId. Never add a row. LiveryBay saint-philippe-districts.livery-bay (Meaux garage, #6761) was fixed before this check landed.",
+  "rows": [
+    { "kind": "Townsfolk", "id": "barkeeper", "count": 2, "why": "the village pubs (Chotain, Meaux, Montignac) use LF_Npc_Townsfolk_Barkeeper.et, whose prefab m_sId is barkeeper; each pub slot needs its own id" },
+    { "kind": "FilmTill", "id": "street", "count": 3, "why": "the village shop tills copy the general store's; FilmTill only serves filming" }
+  ]
+}

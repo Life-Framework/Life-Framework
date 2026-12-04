@@ -11,6 +11,9 @@ GenericEntity Fit_meaux_pub_Place {
 }
 LF_NpcBaseEntity Fit_meaux_pub_bar_barkeeper : "{4439B0A5C0000003}Configs/Npcs/LF_Npc_Townsfolk_Barkeeper.et" {
  components {
+  LF_PlaceComponent "{9586E9865DD637CE}" {
+   m_sId "barkeeper_meaux"
+  }
   LF_CounterOutletComponent "{4439B0A5C4000001}" {
    m_sBuyerId "bar_meaux"
   }
