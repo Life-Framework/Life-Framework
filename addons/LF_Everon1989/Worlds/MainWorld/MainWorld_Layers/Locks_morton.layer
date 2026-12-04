@@ -22,14 +22,6 @@ GenericEntity Lock_morton_sp_b03 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_
  }
  coords 5143.6 14.5 4048.5
 }
-GenericEntity Lock_morton_sp_b04 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_OpeningSoon"
-  }
- }
- coords 5105.98 14.9 4039.33
-}
 GenericEntity Lock_morton_sp_b06 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
