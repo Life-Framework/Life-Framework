@@ -2,9 +2,29 @@
   "_note": "Placements that are meant to look this way. tools\\cli audit placement skips a problem whose kind matches and whose name or prefab matches the regex (docs/placement-audit.md). Give the reason a reviewer can check in a shot.",
   "allow": [
     {
+      "match": "^Fit_scrapyard_recycler_dealer_lamp ",
+      "kind": "floating",
+      "why": "The dealer cabin's work lamp (an exterior wall lamp) hangs on the cabin's east wall over the door (#6137), 2.7 m over the gravel; the audit traces straight down past the wall and reads the gap to the ground. The 22:00 close-up (c09 dealer_lamp in the contact sheet) shows it on the door wall."
+    },
+    {
+      "match": "^Fit_prison_break_powerplant_pulloff_extract_(marker|lamp_stool|jerrycan) ",
+      "kind": "contact",
+      "why": "The powerplant pull-off (#6673) stands on a sloping shore track: the crate marker, the lantern stool and the jerrycan rest on the ground the server probed under their centres (town fit --terrain), and the grass-covered terrain varies 4 to 19 cm under their 3x3 footprints, so the uphill edge reads 2 to 12 cm into the turf. They stand on the ground; the contact sheet's close-ups show the crate and the stool in the grass."
+    },
+    {
+      "match": "^Fit_prison_break_airfield_pulloff_extract_(marker|lamp_stool) ",
+      "kind": "contact",
+      "why": "The crate marker and the lantern stool of the airfield pull-off (#6673) rest on the ground the server probed under their centres (town fit --terrain); the grass-covered verge varies 4 to 9 cm under their 3x3 footprints, so the uphill edge reads 2 to 6 cm into the turf. Same case as the powerplant and meaux pull-offs above; added by the resident hover-guard backport (#6078) because the finding blocked its ship preflight on release-0.5.0."
+    },
+    {
       "match": "^Fit_prison_visit_visit_phone ",
       "kind": "floating",
       "why": "The visitor wall phone of the Correctional Center (#5675) hangs on the inside of b14's +x end wall 1.4 m up; the audit reads the floor clutter (barrels, cement mixer) under it as its support, 0.45 m below. The phone close-up in the PR shows it on the plaster, with the seat tool's wall plane contact."
+    },
+    {
+      "match": "^Fit_prison_break_airfield_pulloff_extract_(marker|lamp_stool) ",
+      "kind": "contact",
+      "why": "The crate marker and the lantern stool of the airfield pull-off (#6673) rest on the ground the server probed under their centres (town fit --terrain); the shingle and grass of the shore track vary 4 to 9 cm under their 3x3 footprints, so the uphill edge reads 2 to 6 cm into the ground. They stand on the ground; the contact sheet's close-ups show the crate and the stool on the shingle."
     },
     {
       "match": "^Fit_prison_cells_cell_(w[1-5]|e[1-3]) ",
@@ -25,6 +45,11 @@
       "match": "^Fit_prison_gate_prison_gate_lamp_1 ",
       "kind": "blocks-door",
       "why": "Lamp 1 hangs 2.6 m over the hall floor; a door swing is a floor-plan test and a ceiling fitting cannot block one (#5672)."
+    },
+    {
+      "match": "^Fit_prison_break_meaux_farm_track_extract_marker ",
+      "kind": "contact",
+      "why": "The crate marker of the meaux farm-track pull-off (#6673) rests on the ground the server probed under its centre (town fit --terrain); the grass-covered track varies 4 cm under its 3x3 footprint, so the uphill edge reads 4 cm into the turf. It stands on the ground; the contact sheet's marker close-up shows it in the grass."
     },
     {
       "match": "^Fit_prison_gate_prison_gate_(hall_bench|warden_visitor_chair|rules_board) ",
@@ -222,6 +247,12 @@
       "why": "Meaux yard ground slopes 8 to 13 cm under these footprints (b29's bench also straddles an Eden surface): the b21 bench and b10 flower box sink 1.5 cm and the b29 bench 4.4 cm on their uphill side, seated on the probed terrain (tools/town/terrain/meaux-street-life.json) the way any prop on a bank is; the shot shows the seat on the grass with no gap."
     },
     {
+      "match": "^Fit_tyrone_street_life_(bench_b08|flowers_b03|flowers_b10) ",
+      "kind": "contact",
+      "layer": "Place_tyrone_street-life.layer",
+      "why": "Tyrone yard ground varies 4 to 14 cm under these footprints (the b08 bench and b10 box also straddle an Eden surface): the b08 bench hovers 1.2 cm on its downhill foot, the b03 flower box sinks 4.5 cm and the b10 box 1.3 cm on their uphill side, seated on the probed terrain (tools/town/terrain/tyrone-street-life.json) the way any prop on a bank is; the contact sheet shows each on the grass or step with no visible gap."
+    },
+    {
       "match": "^Fit_coalmans_brow_mine_mine_(furnace|desk|picks|flood) ",
       "kind": "contact",
       "layer": "Place_coalmans-brow_mine.layer",
@@ -296,6 +327,26 @@
       "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Meaux and Chotain boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board, bench and chapel front lit from above (look place:laruns/board --hour 22, #6222)."
     },
     {
+      "match": "^Fit_gravette_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Gravette town map board is the LF_TownBoard carrier, as at Laruns and Montignac: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the kerb in front of the shop house b01 (look place:gravette/board, 22:00 too, #6797), and `aim` offers LF_TownCard9 from in front of it (island-actions PASS)."
+    },
+    {
+      "match": "^Fit_gravette_board_board_glow ",
+      "kind": "unattached-light",
+      "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Laruns and Meaux boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board and the shop house front lit (look place:gravette/board --hour 22, #6797)."
+    },
+    {
+      "match": "^Fit_tyrone_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Tyrone town map board is the LF_TownBoard carrier, as at Laruns and Montignac: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the kerb in front of the townhouse b01 (look place:tyrone/board, 22:00 too, #6795), and `aim` offers LF_TownCard9 from in front of it (island-actions PASS)."
+    },
+    {
+      "match": "^Fit_tyrone_board_board_glow ",
+      "kind": "unattached-light",
+      "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Laruns and Meaux boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board, bench and townhouse front lit (look place:tyrone/board --hour 22, #6795)."
+    },
+    {
       "match": "^Fit_provins_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The village's town map board is the LF_TownBoard carrier, as at Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement beside the bus stop (look place:provins/board, #6227)."
@@ -342,24 +393,6 @@
       "kind": "blocks-door",
       "layer": "Place_scrapyard_recycler.layer",
       "why": "A low scrap heap (1 m) 8 m wide in the dealer yard, wedged between the compound wall and a base-map tin-wall gate that is not used as a door; moving it 1 m either way clipped the wall or the gate more (tried 2026-11-21)."
-    },
-    {
-      "match": "^Fit_scrapyard_recycler_dump_wreck_151 ",
-      "kind": "clips",
-      "layer": "Place_scrapyard_recycler.layer",
-      "why": "A wreck lying among the base-map junk at the dump edge; it touches a vanilla metal bin and moving it 1-3 m along the fence only swapped which clutter it touches (tried 2026-11-21)."
-    },
-    {
-      "match": "^Fit_scrapyard_recycler_dump_pile_6 ",
-      "kind": "clips",
-      "layer": "Place_scrapyard_recycler.layer",
-      "why": "The last scrap heap of the dump (7 m wide) sits between base-map tyre piles on one side and a birch and the blue container on the other; every shift of 0.7-2 m along the row only swapped which of them it touches (3 tries, 2026-11-21). A low heap among the dump clutter reads as intended."
-    },
-    {
-      "match": "^Fit_scrapyard_recycler_dump_pile_6 ",
-      "kind": "overhang",
-      "layer": "Place_scrapyard_recycler.layer",
-      "why": "The last scrap heap of the dump (7 m wide) sits between base-map tyre piles on one side and a birch and the blue container on the other; every shift of 0.7-2 m along the row only swapped which of them it touches (3 tries, 2026-11-21). A low heap among the dump clutter reads as intended."
     },
     {
       "match": "^Fit_saint_philippe_wheatfield_wheat_field_unload ",
@@ -441,17 +474,17 @@
       "why": "The same bird flock (SCR_Bird) the engine moves: the seagull flock spawns at its row on the dock apron (y 1.59, 0 m over the ground) and the probe finds the flock entity wherever it has wandered (#4586)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|gravette_|tyrone_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "floating",
       "why": "A ceiling fixture (LF_LightCeiling_Interior, a chandelier hung from the slab of the island host building) has nothing under it but the room: the audit reads the counter or floor 0.4 to 0.9 m below its hanging bottom. The kit row is a free mount at the ceiling height (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|gravette_|tyrone_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "contact",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|gravette_|tyrone_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "overhang",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
@@ -501,6 +534,16 @@
       "match": "^Fit_saint_philippe_districts_garage_parts_(oil_[45]|toolbox) ",
       "kind": "floating",
       "why": "The cans and the toolbox on the top board of the garage parts shelf (#4904) rest on that board (the vanilla ShelfUniversal_01_wide, board at 1.574 m over its floor, which the layer contact settle hit). The trace down reads the cans on the middle board 0.19 m below them and calls it floating; the board between them is the shelf mesh."
+    },
+    {
+      "match": "^Fit_gravette_garage_parts_(oil_[45]|toolbox) ",
+      "kind": "floating",
+      "why": "The cans and the toolbox on the top board of the Gravette garage parts shelf rest on that board (the vanilla ShelfUniversal_01_wide, as in the Saint-Philippe districts garage, #4904). The trace down reads the cans on the middle board 0.19 m below them and calls it floating; the board between them is the shelf mesh (look place:gravette/garage, parts close-ups, #6799)."
+    },
+    {
+      "match": "^Fit_gravette_garage_garage_lamp_[1-4] ",
+      "kind": "floating",
+      "why": "The four ceiling chandeliers (LF_LightCeiling_Interior) of the Gravette garage hang from the workshop roof 2.9 m over its floor (#6799); the audit measures a hung fitting against whatever the trace hits under it (the shell floor, the counter, a shelf top) and reads a drop of 0.5 to 2.1 m. Same ceiling-fixture case as the Saint-Philippe lamp rows (#4718); the interior look shows them hanging and lit."
     },
     {
       "match": "^Fit_leaf_clearing_[12]_plot_leaf_water_(barrel|bucket) ",
@@ -581,6 +624,16 @@
       "match": "^Fit_montignac_factory_factory_fascia ",
       "kind": "unreachable",
       "why": "The Montignac Works fascia hangs on the facade of the two-storey Office_E_01 over the front door, about 3 m up; a fascia is read from the pavement, not reached, and the audit counts the walk from its edge. The day and 22:00 exterior shots in the PR show it lit and readable from the yard (#6149)."
+    },
+    {
+      "match": "^Fit_saint_philippe_districts_garage_lf_sign_fascia ",
+      "kind": "unreachable",
+      "why": "The districts garage fascia hangs on the front wall of Workshop_01_Main over the shop door, about 3.4 m up; a fascia is read from the street, not reached, and the audit counts the walk from its edge. Its refit seat (wall back -0.27 m) moved it 0.15 m onto the wall and the finding followed. The 22:00 exterior shot in the PR shows it lit and readable (#6116)."
+    },
+    {
+      "match": "^Fit_saint_philippe_newsagent_newsagent_till ",
+      "kind": "unreachable",
+      "why": "The newsagent's till stands on the counter top (0.9 m up) of the 1.9 m wide NewspaperBooth kiosk (#6753). The audit wants a standing spot within 0.7 m of the till's own height with 1.4 m of air over it; the only floor is the booth floor 0.9 m below, and over the counter top the booth ceiling leaves 1.2 m. A customer stands on the booth floor at the counter, as at any shop counter; the aim proof (interaction-points-proof) offers its Shop action."
     },
     {
       "match": "^Fit_laruns_hall_hall_fascia ",

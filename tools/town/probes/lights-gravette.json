@@ -1,0 +1,26 @@
+{
+ "place": "gravette",
+ "at": "2026-12-04",
+ "glows": {
+  "Glow_sp_b03_0": {
+   "x": 4126.67,
+   "y": 41.91,
+   "z": 7761.42,
+   "on": "House_Village_E_1I08t"
+  },
+  "Glow_sp_b03_1": null
+ },
+ "lamps": {
+  "Lamp_front_gr_garage": {
+   "y": 38.2,
+   "ty": 38.2,
+   "on": "Eden"
+  }
+ },
+ "rejected": [
+  [
+   4155.45,
+   7777.62
+  ]
+ ]
+}

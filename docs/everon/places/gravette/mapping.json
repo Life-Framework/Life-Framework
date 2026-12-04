@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "gravette",
+  "status": "approved",
+  "note": "Card #6764 (island polish #6021) proposes the village template's required slots (hall, board), the pub, shop and garage the village really has (the pub b02, the shop house b01, the workshop b06), the `turf` slot the pole needs, and the street-life and parked-cars drops so the village reads as lived-in. Fuel, house, depot, factory, farm-plot, speedtrap and taxi stay unmapped (no station, barn or farm fits them; the houses are homes, purpose.json). Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map gravette --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-04",
+    "buildings": 33,
+    "freePlots": 7
+  },
+  "slots": {
+    "hall": {
+      "building": "b09",
+      "score": 0.839,
+      "why": [
+        "type house",
+        "large: 663 m2, 50.9 m out",
+        "interior yes",
+        "the one house big enough for a hall: House_Village_E_1L03t, 663 m2, 13 door entities, 51 m west of the centre on the coast road; every other house is under 280 m2"
+      ],
+      "alternatives": [
+        {
+          "building": "b07",
+          "score": 0.663
+        },
+        {
+          "building": "b01",
+          "score": 0.659
+        },
+        {
+          "building": "b03",
+          "score": 0.658
+        }
+      ]
+    },
+    "pub": {
+      "building": "b02",
+      "kit": "gravette-pub",
+      "score": 0.871,
+      "why": [
+        "type pub (first choice)",
+        "near: 304.3 m2, 30.2 m out",
+        "interior yes",
+        "the village's own pub (PubVillage_E_2L01_V1, 304 m2, 10 doors, interior shot by the scout), 30 m east of the centre beside the notice board; it is the slot template's own plot prefab, so the pub kit is cut for it by the pub card"
+      ],
+      "alternatives": [
+        {
+          "building": "b01",
+          "score": 0.713
+        },
+        {
+          "building": "b03",
+          "score": 0.688
+        },
+        {
+          "building": "b09",
+          "score": 0.645
+        }
+      ]
+    },
+    "shop": {
+      "building": "b01",
+      "score": 0.758,
+      "why": [
+        "type house",
+        "near: 225.5 m2, 22.2 m out",
+        "interior yes",
+        "the 'shop house': House_Village_E_1I02_Furniture, 225 m2, at the village's one crossroads, 22 m from the centre; the shop slot takes a house, and no other building is near enough"
+      ],
+      "alternatives": [
+        {
+          "building": "b03",
+          "score": 0.733
+        },
+        {
+          "building": "b09",
+          "score": 0.69
+        },
+        {
+          "building": "b07",
+          "score": 0.684
+        }
+      ]
+    },
+    "garage": {
+      "building": "b06",
+      "kit": "gravette-garage",
+      "score": 0.79,
+      "why": [
+        "type garage (first choice)",
+        "far: 92.7 m2, 45.4 m out",
+        "Workshop_01 (b06 main hall, with b04 its side bay 8 m away) is the village's real workshop, 45 m east of the centre by the pub"
+      ],
+      "alternatives": [
+        {
+          "building": "b21",
+          "score": 0.778
+        },
+        {
+          "building": "b05",
+          "score": 0.775
+        },
+        {
+          "building": "b15",
+          "score": 0.773
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p4",
+      "hostless": true,
+      "why": [
+        "p4 (26 x 16 m, flat) is the free plot nearest the centre, 40 m south-west of the pub on the south side of the coast road r05 (18.8 m off its centre line), the shop b01 22 m north-east and the notice board in sight",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "gravette",
+          "building": "b03"
+        },
+        {
+          "place": "gravette",
+          "building": "b07"
+        },
+        {
+          "place": "gravette",
+          "building": "b14"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6764: benches, bins, flower boxes and washing lines on the village's homes, one drop per house: b03 (35 m out, south-west), b07 (49.6 m, east of the coast road) and b14 (59.2 m, south), all within 60 m of the survey centre, so the props read as lived-in street life",
+        "none hosts another slot (b09 holds the hall, b02 the pub, b01 the shop and the board, b06 the garage, p4 the turf pole), so the props never crowd a counter, the board kerb or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "gravette",
+          "building": "b02"
+        },
+        {
+          "place": "gravette",
+          "building": "b03"
+        },
+        {
+          "place": "gravette",
+          "building": "b07"
+        },
+        {
+          "place": "gravette",
+          "building": "b05"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6764: four parked-car markers: the pub kerb (b02), the driveways of b03 and b07 and the lock-up garage b05, so the coast road and the crossroads are not empty",
+        "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the board kerb (b01 frontage), the turf pole's plot or a door, which the fit card's contact check enforces"
+      ]
+    },
+    "board": {
+      "building": "b01",
+      "kit": "gravette-board",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01 (house), 22.2 m from the centre; the kit sets it against the kerb"
+      ]
+    }
+  }
+}

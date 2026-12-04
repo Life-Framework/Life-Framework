@@ -31,6 +31,7 @@
     },
     "dealer": {
       "building": "b11",
+      "kit": "scrapyard-dealer",
       "score": 0.771,
       "why": [
         "PortableCabin_E_01_white (type industrial), 24 m2 with a door and an interior, the site cabin next to the plant on the road side, so the first stop for a car that drives in",
@@ -48,6 +49,8 @@
     },
     "dump": {
       "plot": "p3",
+      "hostless": true,
+      "kit": "scrapyard-dump",
       "prefab": {
         "type": "industrial",
         "stem": "ShedMetal_02_short_nowalls"

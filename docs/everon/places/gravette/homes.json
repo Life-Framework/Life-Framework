@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "place": "gravette",
+ "homes": [
+  {
+   "id": "sp:b07",
+   "houseId": "gravette.home.sp-b07",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b14",
+   "houseId": "gravette.home.sp-b14",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b23",
+   "houseId": "gravette.home.sp-b23",
+   "tier": "T2",
+   "price": 6000
+  }
+ ]
+}

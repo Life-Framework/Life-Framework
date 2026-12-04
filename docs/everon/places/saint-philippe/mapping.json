@@ -120,7 +120,8 @@
       "why": [
         "ShopHouse_E_2I01t_drugstore (shop), 208.3 m2, 93.8 m from the scout centre, interior yes",
         "lead-approved: the east drugstore shop-house beside the police villa (4553, 10774); the north drugstore b88 stays the drug store"
-      ]
+      ],
+      "kit": "saint-philippe-gun-counter"
     },
     "fuel": {
       "building": "b107",
@@ -327,7 +328,7 @@
     "atms": {
       "drops": [
         { "place": "saint-philippe", "building": "b79", "sideways": -0.8 },
-        { "place": "saint-philippe", "building": "b97", "sideways": 0.8 },
+        { "place": "saint-philippe", "building": "b97", "sideways": -0.5 },
         { "place": "saint-philippe-dock", "building": "b08", "lift": -0.27 }
       ],
       "why": [
@@ -473,22 +474,6 @@
         "Wheat harvest epic #3282, card H11 #3300: one LF_WheatField (60 x 40 m, a flat open box off the roads) on the open pasture east of this barn, inside free plot p1 of the farmwest scout (about 4403 to 4463 by 10500 to 10570: 60 x 70 m, ground 18.5 to 25.1 m, grass, not the terrain wheat clutter surface). The barn is the implement shed: the cart, sacks and yard dressing stand beside it and along the field (kind WheatField; the 85 m margin covers the box and its fence). The card's first idea, the south-west cluster (cow shed 4522, 10379 and the weighbridge at 4552, 10403, outside every Saint-Philippe survey), has only a 30 m strip and a 32 x 34 m plot of open ground, too small for the box; the weighbridge stays the granary unload (#3294)"
       ]
     },
-    "night-lights": {
-      "drops": [
-        { "place": "saint-philippe", "building": "b03" },
-        { "place": "saint-philippe", "building": "b06" },
-        { "place": "saint-philippe", "building": "b09" },
-        { "place": "saint-philippe", "building": "b12" },
-        { "place": "saint-philippe", "building": "b14" },
-        { "place": "saint-philippe", "building": "b16" },
-        { "place": "saint-philippe", "building": "b18" },
-        { "place": "saint-philippe", "building": "b38" }
-      ],
-      "why": [
-        "D10 pick (#3346), card X22 #3392: lit windows and lamps on the square's row: the pub b03, the bakery b06, the clerk's home b09, the general store b12, the hostel b14, the town houses b16 and b18 and the clothes shop b38, eight buildings within 85 m of the square so a newcomer walking in at dusk sees a lived-in village",
-        "the 6 m margin keeps a lamp at the facade; the lights count against the place's 24-light limit (docs/architecture/performance.md), which `town check` reports"
-      ]
-    },
     "square-evening": {
       "drops": [
         { "place": "saint-philippe", "building": "b03" },
@@ -559,6 +544,7 @@
     },
     "org": {
       "building": "b49",
+      "kit": "saint-philippe-org",
       "why": [
         "PortableCabin_E_01_white (industrial), 24.3 m2, 1 door, interior yes, 93.9 m south-east of the scout centre beside the workshop row, a small office",
         "D10 pick (#3346), card X33 #3410: the organisation registry desk and the war board in a small office near the square; the cabin was planned as the locked site cabin 'Chantier' (L0 #3204), so its purpose row becomes 'org registry' and the lock layer leaves it alone"
@@ -602,7 +588,8 @@
       "why": [
         "Workshop_02 (garage), 138 m2, 1 floor, 4 doors, the workshop yard on the south-east road beside the fence workshop b33",
         "D10 pick (#3217), allocation S2 #3220 (lead 2026-11-18): the hardware store, tools, build materials, flashlight, radio and the miner's supply counter, in place of the planned builders' merchant; b59 is also an alternative of the fence slot, which keeps b33"
-      ]
+      ],
+      "kit": "saint-philippe-hardware"
     },
     "pharmacy": {
       "building": "b88",
@@ -613,6 +600,7 @@
     },
     "newsagent": {
       "building": "b13",
+      "kit": "saint-philippe-newsagent",
       "why": [
         "NewspaperBooth_E_01_redwhite (kiosk), 21 m2, 2 floors, 1 door, the booth beside the pub",
         "D10 pick (#3217), allocation S4 #3222: newsagent and tabac kiosk (tourist map, papers); b13 is also an alternative of the parcel slot, which keeps b21"

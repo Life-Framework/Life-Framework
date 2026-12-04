@@ -33,15 +33,15 @@ GenericEntity Fit_saint_philippe_org_registry_desk : "{6B7B7CCC74AACA67}Prefabs/
    }
   }
  }
- coords 4501.957 16.478 10624.425
+ coords 4501.802 16.478 10624.517
  angleY 177
 }
 GenericEntity Fit_saint_philippe_org_registry_chair : "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et" {
- coords 4501.994 16.478 10623.726
+ coords 4501.645 16.478 10623.708
  angleY -3
 }
 GenericEntity Fit_saint_philippe_org_war_board : "{C0DFDD43EA7E58CB}Prefabs/Organizations/LF_OrgWarBoard.et" {
- coords 4501.416 16.478 10625.198
+ coords 4501.066 16.478 10625.199
  angleY 177
 }
 GenericEntity Fit_saint_philippe_org_registry_sign : "{884DF4029C8307DB}Prefabs/Props/Signs/LF_Sign_Plate.et" {
@@ -57,7 +57,7 @@ GenericEntity Fit_saint_philippe_org_registry_sign : "{884DF4029C8307DB}Prefabs/
  angleY 177
 }
 LF_NpcBaseEntity Fit_saint_philippe_org_registrar : "{A93B5D07E21C4F86}Configs/Npcs/LF_Npc_Townsfolk_Registrar.et" {
- coords 4502.028 16.451 10623.077
+ coords 4501.679 16.451 10623.059
  angleY -3
 }
 GenericEntity Fit_saint_philippe_org_flag_wall : "{E0EE8DD048907D65}Prefabs/Organizations/LF_OrgFlagWall.et" {
@@ -65,14 +65,23 @@ GenericEntity Fit_saint_philippe_org_flag_wall : "{E0EE8DD048907D65}Prefabs/Orga
  angleY -3
 }
 GenericEntity Fit_saint_philippe_org_org_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4501.500 19.150 10623.600
+ coords 4501.2 19 10623.584
  angleY 87
 }
 GenericEntity Fit_saint_philippe_org_org_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
- coords 4502.315 18.7 10623.342
+ coords 4501.715 18.7 10623.311
  angleY 87
 }
 GenericEntity Fit_saint_philippe_org_org_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
- coords 4500.57 18.7 10624.152
+ coords 4499.971 18.7 10624.121
+ angleY 87
+}
+GenericEntity Fit_saint_philippe_org_front_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4504.99 18.3 10623.883
  angleY 87
 }

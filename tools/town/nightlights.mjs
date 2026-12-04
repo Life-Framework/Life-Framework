@@ -51,18 +51,62 @@ export const FRONTS = [
   { id: "garage", sign: [4700.3, 10756.41], from: [4706.9, 10758.7], ground: 21 },
   { id: "carlot", sign: [4396.5, 10624.6], from: [4401.5, 10619.7], ground: 15.7, gap: 5, road: 3 },
   { id: "busstop_b32", sign: [4550.26, 10752.13], from: [4554.3, 10752.1], ground: 17.3 },
+  // 2026-12-04 night pass (#6101): the other three stops that stand 19 to 23 m from the nearest lit lamp (b12 by the housewares shop,
+  // b121 on the west road, b73 at the square's north corner); `from` is 4 m toward the nearest road, where a passenger approaches.
+  { id: "busstop_b12", sign: [4511.6, 10737.8], from: [4509, 10734.8], ground: 15.3 },
+  { id: "busstop_b121", sign: [4351.68, 10631.84], from: [4351.7, 10636], ground: 13.7, search: 8, road: 2.2, clear: 1.2 },
+  { id: "busstop_b73", sign: [4423.39, 10604.71], from: [4426.5, 10602.2], ground: 16.8 },
   // Night re-check 2026-11-25: the cafe door (its fascia is `cafe-fascia` in the cafe kit, on the west wall) and the gang registry cabin
   // (its plate is on the south wall, the door on the east end: the lamp stands off the south side, clear of the door's swing).
   { id: "cafe", sign: [4447.15, 10701.36], from: [4439.5, 10701.4], ground: 12.5 },
   { id: "registry", sign: [4503.49, 10621.95], from: [4503.5, 10615.5], ground: 16 },
   // 2026-12-02 atms deep pass (#6033): the fuel-station cash machine (atm.saint-philippe.b97, on the kiosk's south wall) is a screen with no light of its own.
-  { id: "atm_fuel", sign: [4614.79, 10666.74], from: [4615.1, 10664.4], ground: 18.8, gap: 5 },
+  // #6784 moved the machine to the far end of the entrance wall (4617.17, 10667.16), 2.6 m east of the door: the lamp follows it and stands
+  // off its east side, clear of the doorway lane.
+  { id: "atm_fuel", sign: [4617.17, 10667.16], from: [4617.4, 10664.8], ground: 18.8, gap: 5 },
   // 2026-12-02 night pass (#6029): the harbour. The dock cash machine (atm.saint-philippe-dock.b08, yaw -60, faces north-west), the harbour
   // office plate (yaw -148, a pole plate with no light of its own) and the quay walk by the export crane spot, 20 m from the nearest quay lamp.
   { id: "atm_dock", sign: [4421.26, 11022.52], from: [4419.2, 11023.7], ground: 1.7, gap: 5 },
   { id: "harbour_office", sign: [4471.72, 11141.3], from: [4470.1, 11138.8], ground: 1.4, gap: 5, search: 8, road: 2.2, clear: 1.2 },
   { id: "quay_walk", sign: [4407.96, 11111.95], from: [4413, 11112], ground: 1.6, gap: 9 },
+  // 2026-12-04 Gravette night fronts (#6765): the three for-sale plates light themselves (checked at 22:00 in an island session); the pub
+  // door and the shop stand within 10 m of a lit post. The workshop b06's front door (west wall, entrance at 4159.2, 7780.3) is 25 m from the
+  // nearest one and black, so the garage gets one lamp on the verge between its door and the road r01.
+  { id: "gr_garage", place: "gravette", sign: [4159.2, 7780.3], from: [4153.5, 7780.8], ground: 38, gap: 5, search: 5 },
+  // 2026-12-04 Laruns night fronts (#6225): the hall fascia (two kit glows) and the board (kit lantern) are lit; b05's plate stands 9 m
+  // from a vanilla post. The b06 plate (24 m, faces the hall's west lawn), the b11 plate (36 m, faces the lane r06) and the locked
+  // pub's front door (16 m, a north-east entrance) were black.
+  { id: "lr_sale_b06", place: "laruns", sign: [7587.25, 5574.57], from: [7582.5, 5570.5], ground: 80.1, gap: 5, search: 6, clear: 1.2 },
+  { id: "lr_sale_b11", place: "laruns", sign: [7528.81, 5592.24], from: [7523.4, 5589.6], ground: 80.8, gap: 5, search: 6 },
+  { id: "lr_pub", place: "laruns", sign: [7547.2, 5511], from: [7552, 5508], ground: 83.1, gap: 5, search: 6 },
+  // 2026-12-04 Entre-Deux night fronts (#6218): the four for-sale plates (Homes_entre-deux.layer) have no light of their own, 9 to 20 m
+  // from the nearest lit post. (The town board and the hall fascia are already lit at 22:00: a 6 m street lamp pools on the board
+  // lawn and the hall's two glows light its fascia.) `from` is the road side a player reads a plate from.
+  { id: "ed_sale_b08", place: "entre-deux", sign: [5794.9, 7011.5], from: [5803, 7010], ground: 213.2, gap: 5 },
+  { id: "ed_sale_b11", place: "entre-deux", sign: [5733.8, 7052.3], from: [5738, 7056], ground: 217.7, gap: 5, search: 8 },
+  { id: "ed_sale_b12", place: "entre-deux", sign: [5751.9, 7005.6], from: [5758.5, 7003], ground: 211.1, gap: 5 },
+  { id: "ed_sale_b24", place: "entre-deux", sign: [5782.5, 7087.3], from: [5782, 7080], ground: 217.7, gap: 3, search: 5, road: 1.5, clear: 1 },
+  // 2026-12-04 Chotain night fronts (#6210): seven of the eight for-sale plates (Homes_chotain.layer) stand 13 to 70 m from the nearest lit
+  // post (b09 is 11 m from a tall lamp and keeps none). `sign` is the plate; `from` is 4 m out along its facing (away from the house).
+  // The pub fascia, the town board, the taxi sign and the shop door carry kit glows already (Place_chotain_*.layer).
+  { id: "ch_sale_b06", place: "chotain", sign: [7104.553, 5984.804], from: [7102, 5987.9], ground: 116.93 },
+  { id: "ch_sale_b07", place: "chotain", sign: [7044.009, 5993.426], from: [7041.4, 5996.5], ground: 117.93 },
+  { id: "ch_sale_b14", place: "chotain", sign: [7023.209, 5977.745], from: [7020, 5975.4], ground: 116.93 },
+  { id: "ch_sale_b17", place: "chotain", sign: [7125.437, 6074.405], from: [7121.6, 6075.4], ground: 118.784 },
+  { id: "ch_sale_b19", place: "chotain", sign: [7077.735, 6080.817], from: [7075.7, 6077.4], ground: 119.83, search: 8, road: 2, clear: 1.2 },
+  { id: "ch_sale_b27", place: "chotain", sign: [7133.458, 5943.109], from: [7129.8, 5941.5], ground: 114.23 },
+  { id: "ch_sale_b31", place: "chotain", sign: [6987.097, 5996.847], from: [6984.7, 6000.1], ground: 117.13 },
+  // 2026-12-04 Tyrone night fronts (#6763): the five for-sale plates light themselves (LF_HouseSaleSign carries an LF_NightLightComponent:
+  // checked at 22:00 in an island session, lit within 35 s). What is black is the hall b23's front on the main street r02: the nearest lit
+  // post is 24 m off across the road. `sign` is the middle of its road-side (east) wall; `from` is the verge between wall and road.
+  { id: "ty_hall", place: "tyrone", sign: [4922.4, 9147.9], from: [4930, 9147.5], ground: 36.4, gap: 5, search: 5 },
 ];
+// A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
+// so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2;
+// Chotain hall: Fit_chotain_hall_hall_glow_1/2. Chotain pub (b01) is skipped too: the fascia and bar lamps already light it and its only
+// wall seat was a plum tree. Gravette pub (b02, #6794) is skipped for the same reason: its fascia and ceiling lamps light it and no
+// glow was probed on its wall. Tyrone hall: Fit_tyrone_hall_hall_glow_1/2.
+export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"], gravette: ["sp:b02"], tyrone: ["sp:b23"] };
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
 export const FRONT_SEARCH = 4; // candidate spots within this of that point, every metre
@@ -174,6 +218,7 @@ export function buildGlows({ purpose, buildings, roads }) {
   const errors = [];
   for (const r of purpose.buildings ?? []) {
     if (!occupied(r)) continue;
+    if ((KIT_LIT[purpose.place] ?? []).includes(r.id)) continue;
     const b = buildings.get(r.id);
     if (!b) {
       errors.push(`${r.id}: no building in the dossier`);

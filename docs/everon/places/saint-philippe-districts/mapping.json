@@ -13,6 +13,7 @@
   "slots": {
     "house": {
       "building": "b14",
+      "kit": "saint-philippe-districts-house",
       "score": 0.873,
       "why": [
         "type house (first choice): House_Village_E_1I04sr_green, 234.2 m2, 2 floors, interior yes, 7 furnished props; the districts home kit"
@@ -41,6 +42,7 @@
     },
     "garage": {
       "building": "b20",
+      "kit": "saint-philippe-districts-garage",
       "why": [
         "the east workshop (Workshop_01_Main, 92.7 m2, 4 doors, interior yes) with its side workshop b19 and the vehicle ramp b21 beside it: the village mechanic, selling car parts on the mechanic stock (#3224). Replaces the none entry: the b76 edge garage stays unused"
       ]

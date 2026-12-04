@@ -1,0 +1,44 @@
+GenericEntity Glow_chotain_sp_b05_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 2
+  }
+ }
+ coords 7085.52 118.88 5974.29
+}
+GenericEntity Glow_chotain_sp_b18_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 7018.4 119.93 6005.44
+}
+GenericEntity Lamp_chotain_front_ch_sale_b06 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7107.64 0.1 5989.41
+ angleY -146.18
+}
+GenericEntity Lamp_chotain_front_ch_sale_b07 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7039.46 0.13 5994.15
+ angleY 99.08
+}
+GenericEntity Lamp_chotain_front_ch_sale_b14 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7022.15 0 5973.26
+ angleY 13.24
+}
+GenericEntity Lamp_chotain_front_ch_sale_b17 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7121.3 0 6072.38
+ angleY 63.94
+}
+GenericEntity Lamp_chotain_front_ch_sale_b19 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7069.37 0.04 6083.34
+ angleY 106.81
+}
+GenericEntity Lamp_chotain_front_ch_sale_b27 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7131.46 0 5938.95
+ angleY 25.66
+}
+GenericEntity Lamp_chotain_front_ch_sale_b31 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 6982.61 0 5997.89
+ angleY 103.01
+}

@@ -9,16 +9,11 @@
   "kinds": [
     "StoreCounter"
   ],
-  "rows": 8,
+  "rows": 14,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_saint_philippe_farm_supply_Place"
   },
-  "date": "2026-11-21",
-  "stamp": {
-    "kit": "farm-supply",
-    "prefab": "{F5A2DC0597B53E19}Prefabs/Structures/Agriculture/Barn/Barn_E_02/Barn_E_02.et",
-    "layer": "903db18e012f"
-  }
+  "date": "2026-12-03"
 }

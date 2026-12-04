@@ -7199,6 +7199,11 @@ StringTable {
      Target_en_us "Odilon Ferrand"
      Comment "Saint-Philippe resident gossip_odile: display name (#4228)."
     }
+    CustomStringTableItem "{6808B00000000001}" {
+     Id "LF-Resident_gravette_lambert_Name"
+     Target_en_us "Pierre Lambert"
+     Comment "Gravette resident gravette_lambert: display name (#6808)."
+    }
     CustomStringTableItem "{6191B00000000002}" {
      Id "LF-Resident_levie_faure_Name"
      Target_en_us "Marcel Faure"
@@ -7303,6 +7308,16 @@ StringTable {
      Id "LF-Resident_teller_Name"
      Target_en_us "Lucien Roux"
      Comment "Saint-Philippe resident teller: display name (#2906)."
+    }
+    CustomStringTableItem "{6807B00000000002}" {
+     Id "LF-Resident_tyrone_moreau_Name"
+     Target_en_us "Jean Moreau"
+     Comment "Tyrone resident tyrone_moreau: display name (#6807)."
+    }
+    CustomStringTableItem "{6807B00000000001}" {
+     Id "LF-Resident_tyrone_roux_Name"
+     Target_en_us "Colette Roux"
+     Comment "Tyrone resident tyrone_roux: display name (#6807)."
     }
     CustomStringTableItem "{3441F00000000002}" {
      Id "LF-Rumour_Shipment_CafeOwner_Reported"
@@ -8249,6 +8264,31 @@ StringTable {
      Target_en_us "The island sawmill: saw hardwood and softwood logs into boards, posts and firewood."
      Comment "Sign card for the Everon sawmill, What section."
     }
+    CustomStringTableItem "{3C7E9A1D5B2F8046}" {
+     Id "LF-Sign_EveronScrapyardDump_How"
+     Target_en_us "*Search* a heap and give it a few seconds, then take what turns up."
+     Comment "Sign card for the scrapyard dump, How section. Capitalized phrases are the exact action names the player sees."
+    }
+    CustomStringTableItem "{B41D6E8A0C93F527}" {
+     Id "LF-Sign_EveronScrapyardDump_Needs"
+     Target_en_us "Room in your pockets. Keep the lane clear: trucks leave this way."
+     Comment "Sign card for the scrapyard dump, You need section."
+    }
+    CustomStringTableItem "{5E92A7C3D1084BF6}" {
+     Id "LF-Sign_EveronScrapyardDump_Next"
+     Target_en_us "Break scrap down at the recycler bench and sell the parts at the yard cabin."
+     Comment "Sign card for the scrapyard dump, Next section."
+    }
+    CustomStringTableItem "{D70B3F8E4A6C1295}" {
+     Id "LF-Sign_EveronScrapyardDump_Title"
+     Target_en_us "Scrap Dump"
+     Comment "Title of the sign at the scrapyard dump (Everon 1989 pack, #6139). Printed on the sign and shown in the prompt as Read: Décharge."
+    }
+    CustomStringTableItem "{19F4B6A2E8D3C705}" {
+     Id "LF-Sign_EveronScrapyardDump_What"
+     Target_en_us "The yard's dump: wrecks, tire heaps and scrap piles left to rot, free for anyone to pick over."
+     Comment "Sign card for the scrapyard dump, What section."
+    }
     CustomStringTableItem "{F868DCD01EFFA837}" {
      Id "LF-Sign_EveronScrapyard_How"
      Target_en_us "*Load the recycler*, then *Break it down*, then *Collect the parts*. Sell the parts at the cabin."
@@ -8609,6 +8649,21 @@ StringTable {
      Target_en_us "Food and supplies."
      Comment "Sign card for the general store counter, What section."
     }
+    CustomStringTableItem "{8D2F6B10C4E37A95}" {
+     Id "LF-Sign_GravettePub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
+     Comment "How line of the Gravette pub sign (#6794)."
+    }
+    CustomStringTableItem "{4A7C93E1B58D02F6}" {
+     Id "LF-Sign_GravettePub_Title"
+     Target_en_us "Gravette Pub"
+     Comment "Title painted on the Gravette pub fascia on the street wall (#6794). Shown in the prompt as Read: Gravette Pub."
+    }
+    CustomStringTableItem "{B15E08D7A3C9462F}" {
+     Id "LF-Sign_GravettePub_What"
+     Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the coast road."
+     Comment "What line of the Gravette pub sign (#6794)."
+    }
     CustomStringTableItem "{E78F26E6B9E7D646}" {
      Id "LF-Sign_GunStore_How"
      Target_en_us "Guns, magazines, scopes and holsters: *Buy guns and ammunition* at the gun counter|Hats and field gear: take them off the wall shelves and *Pay for goods* at the till on the counter"
@@ -8784,6 +8839,11 @@ StringTable {
      Target_en_us "The Bessons"
      Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
     }
+    CustomStringTableItem "{F72510FC1FC70CBF}" {
+     Id "LF-Sign_Home_GravetteLambert_Title"
+     Target_en_us "Mr. P. Lambert"
+     Comment "Brass name plate beside the door of gravette_lambert's home on Gravette (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. P. Lambert."
+    }
     CustomStringTableItem "{B8809F13954005C6}" {
      Id "LF-Sign_Home_LevieFaure_Title"
      Target_en_us "Mr. M. Faure"
@@ -8838,6 +8898,16 @@ StringTable {
      Id "LF-Sign_Home_Teller_Title"
      Target_en_us "Mrs. C. Girard"
      Comment "Brass name plate beside the door of teller's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme C. Girard."
+    }
+    CustomStringTableItem "{343DB2E6A4B35565}" {
+     Id "LF-Sign_Home_TyroneMoreau_Title"
+     Target_en_us "Mr. J. Moreau"
+     Comment "Brass name plate beside the door of tyrone_moreau's home on Tyrone (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. J. Moreau."
+    }
+    CustomStringTableItem "{D40C42D0665567F3}" {
+     Id "LF-Sign_Home_TyroneRoux_Title"
+     Target_en_us "Mrs. C. Roux"
+     Comment "Brass name plate beside the door of tyrone_roux's home on Tyrone (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. C. Roux."
     }
     CustomStringTableItem "{DFFD828F05D29321}" {
      Id "LF-Sign_HospitalBay_How"
@@ -10103,6 +10173,21 @@ StringTable {
      Id "LF-Sign_Traders_What"
      Target_en_us "Stalls that buy fruit, vegetables, and other goods for cash."
      Comment "Sign card for the market stalls that buy produce, What section."
+    }
+    CustomStringTableItem "{6FE6EDEDDCC9D2CC}" {
+     Id "LF-Sign_TyroneHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Tyrone town hall sign (island polish #6792)."
+    }
+    CustomStringTableItem "{E319B285106B1081}" {
+     Id "LF-Sign_TyroneHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Tyrone town hall fascia on the street wall (island polish #6792). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{482714526D0D2158}" {
+     Id "LF-Sign_TyroneHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Tyrone."
+     Comment "What line of the Tyrone town hall sign (island polish #6792)."
     }
     CustomStringTableItem "{54D0C3DA3D5B0349}" {
      Id "LF-Sign_VehicleLot_How"

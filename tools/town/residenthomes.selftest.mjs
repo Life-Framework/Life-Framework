@@ -11,12 +11,15 @@
 // red-proof (#6191): before Levie was listed, `town residenthomes levie` printed `REFUSE  no resident homes listed for levie`, and with Homes_levie_resident.layer moved away the selftest died on the missing layer (2026-12-03).
 // red-proof (#6208): before Chotain was listed, `town residenthomes chotain` printed `REFUSE  no resident homes listed for chotain`; with Homes_chotain_resident.layer moved away the selftest died on the missing layer (2026-12-03).
 // red-proof (#6208 reland): on the reverted #6662 (no LF-Resident_chotain_besson_Name rows) the "display name is a pack string" case printed FAIL for chotain_besson and chotain_besson_wife, and the game test everon/residents failed `chotain_besson name key resolves` (2026-12-03).
+// red-proof (#6808): before Gravette was listed, `town residenthomes gravette` printed `REFUSE  no resident homes listed for gravette`; with Homes_gravette_resident.layer moved away the selftest died on the missing layer (2026-12-04).
+// red-proof (#6807): before Tyrone was listed, `town residenthomes tyrone` printed `REFUSE  no resident homes listed for tyrone`; with Homes_tyrone_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
-import { HOMES_BY_PLACE, LAYER_DIR, LIGHT_PREFAB, SIGN_DIR, ST_FILE, lightAt, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
+import { pinKey } from "./terrain.mjs";
+import { ANCHOR_BAND, HOMES_BY_PLACE, LAYER_DIR, anchorSpots, settleAnchorY, LIGHT_PREFAB, SIGN_DIR, ST_FILE, lightAt, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
 import { loadDoors } from "./homes.mjs";
 import { shellReader } from "./seat.mjs";
 import { main as locksMain } from "./locks.mjs";
@@ -91,10 +94,38 @@ for (const h of HOMES) {
   if (h.glow) check(glow && Number(glow[1]) >= 23, `${h.resident}: a doorstep glow that is still on at 22:00`);
   else check(!glow, `${h.resident}: no glow row without the flag`);
 }
+// #6078: every door, door2 and bench anchor of a home stands on the ground the island's server probed under it (a place with no probe file has not been regenerated yet).
+const anchorPins = join(ROOT, "tools/town/terrain", `${place}-resident-homes.json`);
+if (existsSync(anchorPins)) {
+  const pins = JSON.parse(readFileSync(anchorPins, "utf8")).points ?? {};
+  let seen = 0;
+  for (const m of layer.matchAll(/GenericEntity (Resident(?:Door|Door2|Bench)_\S+) \{[\s\S]*?coords (\S+) (\S+) (\S+)/g)) {
+    const g = pins[pinKey(Number(m[2]), Number(m[4]))];
+    const gap = Number(m[3]) - g;
+    seen++;
+    check(Number.isFinite(g), `${m[1]}: the ground probe has its spot`);
+    check(Number.isFinite(g) && Math.abs(gap) <= ANCHOR_BAND + 0.001, `${m[1]}: stands on the ground (origin ${Math.round(gap * 100) / 100} m over the terrain, band +-${ANCHOR_BAND})`);
+  }
+  check(seen > 0, `${place}: the layer's anchors are found for the ground check`);
+}
 const hasLocks = existsSync(join(ROOT, LAYER_DIR, `Locks_${place}.layer`)); // Meaux's lock card has not run yet: its resident house carries its own lock
 if (hasLocks) check(locksMain([place, "--check"], { root: ROOT }) === 0, "`town locks --check` agrees with the committed layer");
 const locks = hasLocks ? read(`${LAYER_DIR}/Locks_${place}.layer`) : "";
 for (const h of HOMES) if (!h.existing) check(!locks.includes(`Lock_${snake}_${h.row.replace(":", "_")} `), `${place} ${h.row} keeps no Private lock marker`);
+}
+
+// #6078: an anchor stands on the probed ground (Montignac b146's door and bench stood 0.65 and 0.87 m under it, Saint-Philippe b117's bench 1.62 m over it).
+check(settleAnchorY(164.1, 164.75) === 164.75, "an anchor 0.65 m under the terrain is set to the ground");
+check(settleAnchorY(22.2, 20.576) === 20.576, "an anchor 1.62 m over the terrain is set to the ground");
+check(settleAnchorY(12.5, 12.4) === 12.5, "an anchor within the band keeps its height");
+check(settleAnchorY(5, null) === 5, "no probed ground keeps the seated height");
+{
+  const plate = { coords: [100, 11.7, 200], yaw: 0 };
+  const seated = anchorSpots({ row: "sp:b00" }, plate);
+  const ground = { [pinKey(seated.door[0], seated.door[2])]: 9.5, [pinKey(seated.bench[0], seated.bench[2])]: 10.2 };
+  const settled = anchorSpots({ row: "sp:b00" }, plate, ground);
+  check(seated.door[1] === 10.3 && settled.door[1] === 9.5 && settled.bench[1] === 10.3, "anchorSpots seats a door and a bench on the plate's floor, and settles each on its probed ground");
+  check(!anchorSpots({ row: "sp:b00", existing: "x.house" }, plate).door && !!anchorSpots({ row: "sp:b00", existing: "x.house", also: ["w"] }, plate).door2, "a home whose slot places the anchors writes only door2");
 }
 
 // A fixture room, 4 x 4 m and 3 m tall, centred on the origin: a plate on its outside face looks at open air, one on an inside face looks at the far wall.

@@ -84,7 +84,7 @@ GenericEntity Fit_saint_philippe_districts_garage_lf_sign_fascia : "{4697D9464B5
    m_vTextColor 0.96 0.93 0.82
   }
  }
- coords 4700.57 23.45 10758.6
+ coords 4700.419 23.45 10758.605
  angleY 93
 }
 GenericEntity Fit_saint_philippe_districts_garage_garage_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
@@ -190,6 +190,14 @@ GenericEntity Fit_saint_philippe_districts_garage_bay_tank_2 : "{10C5A45290A9EEE
 }
 GenericEntity Fit_saint_philippe_districts_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
  coords 4690.914 20.83 10749.79
+ angleY 93
+}
+GameEntity Fit_saint_philippe_districts_garage_bay_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4690.914 21.73 10749.79
+ angleY 93
+}
+GenericEntity Fit_saint_philippe_districts_garage_bay_lamp_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4690.914 21.98 10749.79
  angleY 93
 }
 GenericEntity Fit_saint_philippe_districts_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {

@@ -4,7 +4,7 @@
   "slot": "crabapple-ramp",
   "plot": "crabapple-ramp-p2",
   "hostless": true,
-  "kit": "prison-break-crabapple-ramp",
+  "kit": "extract-point",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_prison-break_crabapple-ramp.layer",
   "kinds": [],
   "rows": 8,

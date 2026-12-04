@@ -318,8 +318,14 @@ const ctx = { root: ROOT, run: noGit, shell: reader(shells) };
   // red-proof: 2026-11-21, with mountOf still reading class SCR_DestructibleEntity this printed "FAILED a class token alone ...".
   check(seat.mountOf({ verb: "on floor", class: "SCR_DestructibleEntity", prefab: FENCE }).mount === "floor", "a class token alone does not make a row a ground row");
 
+  // #6078: a bare marker outside the building (the cafe's resident `door` and `bench` anchors) is `free` of the footprint check but
+  // asks for `mount: terrain`; the free flag must not win, or it keeps the building's floor height (13.1 over a 12.45 pavement) and a
+  // resident displaced beside it snapped onto the window sill. Red: with `free` read first this printed "FAILED an explicit terrain mount ...".
+  check(seat.mountOf({ free: true, mount: "terrain", prefab: null }).mount === "terrain", "an explicit terrain mount beats the free flag");
+  check(seat.mountOf({ free: true, prefab: null }).mount === "free", "a free row with no mount stays free");
+
   // terrain.mjs: the answers are keyed by point; a missing ray is named, never guessed
-  const pts = [[1, 2], [3.0004, 4], [1, 2]];
+  const pts =[[1, 2], [3.0004, 4], [1, 2]];
   const lines = terr.probeLines(pts, 100);
   check(lines.length === 2 && lines[0] === "ray t0 1 160 2 1 40 2", `probeLines: ${JSON.stringify(lines)}`);
   const pinned = terr.pinsFromRays(pts, new Map([["t0", { sy: 100.1234 }]]));

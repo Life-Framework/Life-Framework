@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-newsagent",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/sources/newsagent.layer",
+    "group": "Newsagent_*",
+    "origin": "building",
+    "frame": "building-local",
+    "note": "variant of newsagent for the Saint-Philippe b13 booth (#6753): the till seated on the counter top inside its edges (it hung 0.3 m above it and 0.35 m past the end), the pen moved clear of it"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{B0C7B3A0C937328B}Prefabs/Structures/Commercial/Booth/NewspaperBooth_E_01/NewspaperBooth_E_01_redwhite.et"
+  },
+  "anchoring": {
+    "floorY": 0.051,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.051
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -0.45,
+        -1.706
+      ],
+      "max": [
+        1.45,
+        -1.5
+      ]
+    },
+    "front": null,
+    "counters": [
+      {
+        "id": "newsagent-counter",
+        "wall": "-x",
+        "edgeGap": 0
+      },
+      {
+        "id": "newsagent-till",
+        "wall": "-x",
+        "edgeGap": 0
+      }
+    ],
+    "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "newsagent-counter",
+      "name": "Newsagent_counter",
+      "prefab": "{28F9F4DC40089B51}Prefabs/Props/Services/Post/CounterPostOffice_01.et",
+      "role": "counter",
+      "verb": "against wall",
+      "offset": [
+        -0.45,
+        0.086,
+        -1.5
+      ],
+      "yaw": 0,
+      "wall": "-x",
+      "floor": "f0",
+      "attach": "wall",
+      "lift": 0.036
+    },
+    {
+      "id": "newsagent-till",
+      "name": "Newsagent_till",
+      "prefab": "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et",
+      "role": "till",
+      "verb": "on newsagent-counter",
+      "offset": [
+        -0.12,
+        0.993,
+        -1.62
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "counter:newsagent-counter",
+      "config": [
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sShopName": "\"#LF-Shop_Name_Newsagent\"",
+            "m_sShopDescription": "\"#LF-Shop_Desc_Newsagent\"",
+            "m_sStockId": "\"newsagent\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        }
+      ],
+      "scale": 0.8
+    },
+    {
+      "id": "newsagent-papers",
+      "name": "Newsagent_papers",
+      "prefab": "{EA34FD3A068E550A}Prefabs/Props/Commercial/NewspaperStand_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        1.45,
+        0.086,
+        -1.6
+      ],
+      "yaw": 0,
+      "wall": "+x",
+      "floor": "f0",
+      "attach": "wall",
+      "free": true,
+      "lift": 0.036
+    },
+    {
+      "id": "newsagent-postcard",
+      "name": "Newsagent_postcard",
+      "prefab": "{81809E8473F4B8EA}Prefabs/Props/Commercial/LF_NewsDisplay_Postcard.et",
+      "role": "dressing",
+      "verb": "on newsagent-counter",
+      "offset": [
+        0.434,
+        0.993,
+        -1.617
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "counter:newsagent-counter"
+    },
+    {
+      "id": "newsagent-pen",
+      "name": "Newsagent_pen",
+      "prefab": "{65224FC6E3525CFA}Prefabs/Props/Commercial/LF_NewsDisplay_Pen.et",
+      "role": "dressing",
+      "verb": "on newsagent-counter",
+      "offset": [
+        0.28,
+        1,
+        -1.599
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "counter:newsagent-counter"
+    },
+    {
+      "id": "newsagent-magazine",
+      "name": "Newsagent_magazine",
+      "prefab": "{CF65BDFA6DCBB555}Prefabs/Props/Commercial/LF_NewsDisplay_Magazine.et",
+      "role": "dressing",
+      "verb": "on newsagent-counter",
+      "offset": [
+        0.706,
+        0.993,
+        -1.599
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "counter:newsagent-counter"
+    },
+    {
+      "id": "newsagent-notebook",
+      "name": "Newsagent_notebook",
+      "prefab": "{C2C1CEA73A4D8779}Prefabs/Props/Civilian/Notebook_01_Stack.et",
+      "role": "dressing",
+      "verb": "on newsagent-papers",
+      "offset": [
+        0.866,
+        0.993,
+        -1.706
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "table:newsagent-papers"
+    },
+    {
+      "id": "newsagent-fascia",
+      "name": "Newsagent_fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -1.15,
+        2.35,
+        -0.15
+      ],
+      "yaw": -90,
+      "scale": 0.52,
+      "wall": "-x",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.1,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"newsagent\"",
+            "m_vRimColor": "0.62 0.1 0.08",
+            "m_vPaintColor": "0.97 0.94 0.84",
+            "m_vTextColor": "0.62 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "anchor-counter",
+      "prefab": null,
+      "free": true,
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -0.199,
+        0.05,
+        -0.675
+      ],
+      "yaw": -163,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_ResidentAnchorComponent",
+          "set": {
+            "m_sAnchorId": "\"counter\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "newsagent-lamp-1",
+      "name": "Newsagent_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.65,
+        0
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "newsagent-fill-1",
+      "name": "Newsagent_Fill_1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0.3,
+        2.5,
+        -1
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "stamp": {
+    "schema": 1,
+    "prefab": "{B0C7B3A0C937328B}Prefabs/Structures/Commercial/Booth/NewspaperBooth_E_01/NewspaperBooth_E_01_redwhite.et",
+    "lanes": [
+      {
+        "from": "entrance",
+        "to": "newsagent-counter",
+        "width": 1.2
+      },
+      {
+        "from": "entrance",
+        "to": "newsagent-till",
+        "width": 1.2
+      }
+    ],
+    "clear": []
+  }
+}

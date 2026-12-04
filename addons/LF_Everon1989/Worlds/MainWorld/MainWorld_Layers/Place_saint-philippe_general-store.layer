@@ -220,11 +220,6 @@ GenericEntity Fit_saint_philippe_general_store_general_store_host_w2_b1_4 : "{0E
  angleY -99
  scale 1.3
 }
-GenericEntity Fit_saint_philippe_general_store_general_store_host_w2_b1_7 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4517.07 16.089 10742.985
- angleY -99
- scale 1.3
-}
 GenericEntity Fit_saint_philippe_general_store_general_store_host_w2_b2_2 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
  coords 4517.2 16.582 10742.162
  angleY -99
@@ -242,11 +237,6 @@ GenericEntity Fit_saint_philippe_general_store_general_store_host_w2_b3_3 : "{4F
 GenericEntity Fit_saint_philippe_general_store_general_store_host_w2_b3_7 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
  coords 4517.07 17.183 10742.989
  angleY -99
- scale 1.3
-}
-GenericEntity Fit_saint_philippe_general_store_general_store_host_w3_b1_7 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4512.787 16.089 10748.448
- angleY 171
  scale 1.3
 }
 GenericEntity Fit_saint_philippe_general_store_general_store_host_w3_b2_3 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
@@ -269,11 +259,6 @@ GenericEntity Fit_saint_philippe_general_store_general_store_host_w5_b1_3 : "{9D
  angleY 81
  scale 1.3
 }
-GenericEntity Fit_saint_philippe_general_store_general_store_host_w5_b1_7 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
- coords 4509.762 16.089 10745.866
- angleY 81
- scale 1.3
-}
 GenericEntity Fit_saint_philippe_general_store_general_store_host_w5_b2_3 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
  coords 4509.662 16.582 10746.5
  angleY 81
@@ -282,9 +267,4 @@ GenericEntity Fit_saint_philippe_general_store_general_store_host_w5_b2_3 : "{00
 GenericEntity Fit_saint_philippe_general_store_general_store_host_w5_b3_3 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
  coords 4509.662 17.076 10746.497
  angleY 81
-}
-GenericEntity Fit_saint_philippe_general_store_general_store_host_w5_b3_7 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
- coords 4509.763 17.183 10745.862
- angleY 81
- scale 1.3
 }

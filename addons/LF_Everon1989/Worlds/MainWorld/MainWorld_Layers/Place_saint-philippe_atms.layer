@@ -6,6 +6,7 @@ GenericEntity Fit_saint_philippe_atms_drop_b79 : "{7070D89FFB6DC880}Prefabs/Prop
  }
  coords 4376.717 12.03 10649.882
  angleY 173
+ scale 1
 }
 GenericEntity Fit_saint_philippe_atms_drop_b97 : "{7070D89FFB6DC880}Prefabs/Props/Money/LF_ATM.et" {
  components {
@@ -13,8 +14,9 @@ GenericEntity Fit_saint_philippe_atms_drop_b97 : "{7070D89FFB6DC880}Prefabs/Prop
    m_sId "atm.saint-philippe.b97"
   }
  }
- coords 4614.793 18.83 10666.743
+ coords 4617.167 18.83 10667.162
  angleY 170
+ scale 1
 }
 GenericEntity Fit_saint_philippe_dock_atms_drop_b08 : "{7070D89FFB6DC880}Prefabs/Props/Money/LF_ATM.et" {
  components {
@@ -24,4 +26,5 @@ GenericEntity Fit_saint_philippe_dock_atms_drop_b08 : "{7070D89FFB6DC880}Prefabs
  }
  coords 4421.264 1.73 11022.524
  angleY -60
+ scale 1
 }
