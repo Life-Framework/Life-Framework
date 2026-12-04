@@ -7,11 +7,12 @@
 //   - a lock stands at the footprint centre with the dossier's ground height, and the layer overrides the prefab's component by GUID;
 //   - every sign key the layer names is a row of the pack string table;
 //   - the committed layer matches the script and `town doors saint-philippe --planned` reports 0 errors (the acceptance).
+// red-proof (Morton b49, #6923): with SKIP applied to every place the sp:b49 case printed FAIL (2026-12-04).
 // red-proof: with the exists/flight skips removed from keyFor, four cases printed FAIL (exists row, side shed, flight row, committed layer) (2026-11-18).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildLocks, COMPONENT_GUID, KEYS, layerPath, loadPlace, PREFAB, renderLayer } from "./locks.mjs";
+import { buildLocks, COMPONENT_GUID, keyFor, KEYS, layerPath, loadPlace, PREFAB, renderLayer } from "./locks.mjs";
 import { checkDoors, loadPlace as loadDoors } from "./doors.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -63,6 +64,7 @@ check(keyOf("sp:b09") === null, "an exists row has no lock");
 check(keyOf("sp:b10") === null, "a side shed of a fitted business has no lock");
 check(keyOf("sp:b11") === null, "a D1 chapel stays open");
 check(keyOf("sp:b49") === null, "sp:b49 (the org registry) has no lock");
+check(keyFor({ id: "sp:b49", survey: "morton", purpose: "e", use: "outbuilding (shed): Propriété privée", card: "MTM" }, new Map()) === KEYS.private, "another place's sp:b49 is a plain shed and gets a lock (Morton, #6923)");
 check(keyOf("sp:b12") === KEYS.private, "a shed sold with a home is private");
 check(keyOf("sp:b13") === KEYS.opening, "a side workshop of a planned shop is opening soon");
 check(keyOf("sp:b14") === KEYS.private, "a resident's home is private");
