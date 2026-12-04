@@ -92,6 +92,11 @@
    "y": 32.97,
    "ty": 32.97,
    "on": "Eden"
+  },
+  "Lamp_front_lm_bench_b01": {
+   "y": 37.12,
+   "ty": 37.12,
+   "on": "Eden"
   }
  },
  "rejected": [

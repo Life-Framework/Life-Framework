@@ -90,3 +90,7 @@ GenericEntity Lamp_lamentin_front_lm_sale_b49 : "{E021E2FFF02ADF0C}Prefabs/Struc
  coords 1220.35 0 6046.4
  angleY -147.74
 }
+GenericEntity Lamp_lamentin_front_lm_bench_b01 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1261.76 0 5934.87
+ angleY -69.94
+}
