@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "morton",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "morton",
+      "building": "b02"
+    },
+    {
+      "place": "morton",
+      "building": "b09"
+    },
+    {
+      "place": "morton",
+      "building": "b10"
+    },
+    {
+      "place": "morton",
+      "building": "b19"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_morton_street-life.layer",
+  "kinds": [],
+  "rows": 12,
+  "date": "2026-12-04"
+}
