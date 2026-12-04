@@ -8484,6 +8484,21 @@ StringTable {
      Target_en_us "Dirt plots to grow cabbages, a greenhouse, and an orchard."
      Comment "Sign card for the farm north of the square, What section."
     }
+    CustomStringTableItem "{9CD86E80D04B95D2}" {
+     Id "LF-Sign_FigariGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Figari garage sign (#6862)."
+    }
+    CustomStringTableItem "{54ECF255A2F09D48}" {
+     Id "LF-Sign_FigariGarage_Title"
+     Target_en_us "Figari Garage"
+     Comment "Title painted on the Figari garage fascia on the front wall (#6862). Shown in the prompt as Read: Figari Garage."
+    }
+    CustomStringTableItem "{F11F22CFBA5A3D24}" {
+     Id "LF-Sign_FigariGarage_What"
+     Target_en_us "The lock-up garage at the north gate: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Figari garage sign (#6862)."
+    }
     CustomStringTableItem "{CA2BEC8D5DA6DAB1}" {
      Id "LF-Sign_FigariHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
@@ -10229,6 +10244,21 @@ StringTable {
      Target_en_us "The village timber yard: saw logs into planks, boards and posts at the saw in the hall."
      Comment "Sign card for the Saint-Philippe timber yard, What section."
     }
+    CustomStringTableItem "{F760B6EF264BA890}" {
+     Id "LF-Sign_TownHall_How"
+     Target_en_us "Come in and speak to the clerk at the desk."
+     Comment "How line of the town hall plate (#6082)."
+    }
+    CustomStringTableItem "{1BA468E3B3310CB3}" {
+     Id "LF-Sign_TownHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title of the plate beside the town hall door on Saint-Philippe (#6082): replaces the hidden vanilla Czech wall sign. Printed on the plate and shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{4A62ED72FB96D212}" {
+     Id "LF-Sign_TownHall_What"
+     Target_en_us "The town hall: the clerk's desk for papers and licenses."
+     Comment "What line of the town hall plate (#6082)."
+    }
     CustomStringTableItem "{E2E6939EC03F1D07}" {
      Id "LF-Sign_TownMap_How"
      Target_en_us "Walking east, on your left: post office, bank and ATM, vehicle lot, garage, hospital, organization office, then an alley north to the back room and a walled yard|On your right: general store, market stalls, police station with the jail behind it, fuel station|The farm is north of this square|The quarry is south of the street|The barn is at the end of the dirt track east"
@@ -10348,6 +10378,21 @@ StringTable {
      Id "LF-Sign_VehicleLot_What"
      Target_en_us "Cars and trucks for sale. Each comes locked, with one key and its own plates."
      Comment "Sign card for the vehicle lot counter, What section."
+    }
+    CustomStringTableItem "{625D3FF872550C4A}" {
+     Id "LF-Sign_VilleneufHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Villeneuf town hall sign (island polish #6874)."
+    }
+    CustomStringTableItem "{F6BD97AACE0388C1}" {
+     Id "LF-Sign_VilleneufHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Villeneuf town hall fascia on the street wall (island polish #6874). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{97054AFC0AC7913A}" {
+     Id "LF-Sign_VilleneufHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Villeneuf."
+     Comment "What line of the Villeneuf town hall sign (island polish #6874)."
     }
     CustomStringTableItem "{7C1E5A2D9B3F4A03}" {
      Id "LF-Sign_Wholesale_How"

@@ -120,7 +120,7 @@
    "doors": 13,
    "purpose": "d",
    "use": "village hall (the hall slot): clerk and licence desk",
-   "status": "planned",
+   "status": "exists",
    "card": "VLH",
    "issue": 6874
   },
