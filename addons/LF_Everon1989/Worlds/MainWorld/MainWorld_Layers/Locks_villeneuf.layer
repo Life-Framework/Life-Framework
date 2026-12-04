@@ -1,0 +1,192 @@
+GenericEntity Lock_villeneuf_sp_b01 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Closed"
+  }
+ }
+ coords 2823.1 86 6333.5
+}
+GenericEntity Lock_villeneuf_sp_b03 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2831.1 87.4 6312.1
+}
+GenericEntity Lock_villeneuf_sp_b04 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Closed"
+  }
+ }
+ coords 2847.2 86.1 6370.2
+}
+GenericEntity Lock_villeneuf_sp_b05 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2840.1 85.8 6374.7
+}
+GenericEntity Lock_villeneuf_sp_b06 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2815 87.3 6311.7
+}
+GenericEntity Lock_villeneuf_sp_b11 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2868.9 88.4 6302.6
+}
+GenericEntity Lock_villeneuf_sp_b12 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2878.7 89 6308.2
+}
+GenericEntity Lock_villeneuf_sp_b13 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_OpeningSoon"
+  }
+ }
+ coords 2823.3 87.3 6289.4
+}
+GenericEntity Lock_villeneuf_sp_b14 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2784.5 83.5 6346.7
+}
+GenericEntity Lock_villeneuf_sp_b15 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2825.69 85 6396.88
+}
+GenericEntity Lock_villeneuf_sp_b17 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2860.28 86.1 6397.84
+}
+GenericEntity Lock_villeneuf_sp_b19 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2877.5 86.1 6397.8
+}
+GenericEntity Lock_villeneuf_sp_b20 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2912.92 87.8 6357.11
+}
+GenericEntity Lock_villeneuf_sp_b21 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2757.6 81.7 6358.7
+}
+GenericEntity Lock_villeneuf_sp_b26 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2880.22 84.6 6418.37
+}
+GenericEntity Lock_villeneuf_sp_b27 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2805.3 90.2 6257
+}
+GenericEntity Lock_villeneuf_sp_b28 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2796 82.6 6419.1
+}
+GenericEntity Lock_villeneuf_sp_b31 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2879.1 84.5 6422.5
+}
+GenericEntity Lock_villeneuf_sp_b35 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2805.2 82.4 6436
+}
+GenericEntity Lock_villeneuf_sp_b36 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2771.5 81.2 6417.4
+}
+GenericEntity Lock_villeneuf_sp_b37 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2937.6 87.8 6369.5
+}
+GenericEntity Lock_villeneuf_sp_b39 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2944.6 87.8 6369.8
+}
+GenericEntity Lock_villeneuf_sp_b40 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2950.7 87.8 6363
+}
+GenericEntity Lock_villeneuf_sp_b41 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 2841.2 82.1 6455
+}

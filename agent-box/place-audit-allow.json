@@ -490,17 +490,17 @@
       "why": "The same bird flock (SCR_Bird) the engine moves: the seagull flock spawns at its row on the dock apron (y 1.59, 0 m over the ground) and the probe finds the flock entity wherever it has wandered (#4586)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "floating",
       "why": "A ceiling fixture (LF_LightCeiling_Interior, a chandelier hung from the slab of the island host building) has nothing under it but the room: the audit reads the counter or floor 0.4 to 0.9 m below its hanging bottom. The kit row is a free mount at the ceiling height (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "contact",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "overhang",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
@@ -565,6 +565,26 @@
       "match": "^Fit_gravette_garage_garage_lamp_[1-4] ",
       "kind": "floating",
       "why": "The four ceiling chandeliers (LF_LightCeiling_Interior) of the Gravette garage hang from the workshop roof 2.9 m over its floor (#6799); the audit measures a hung fitting against whatever the trace hits under it (the shell floor, the counter, a shelf top) and reads a drop of 0.5 to 2.1 m. Same ceiling-fixture case as the Saint-Philippe lamp rows (#4718); the interior look shows them hanging and lit."
+    },
+    {
+      "match": "^Fit_villeneuf_garage_lf_sign_fascia ",
+      "kind": "unreachable",
+      "why": "The Villeneuf garage fascia hangs on the front wall of Workshop_01_Main over the shop door, about 2.9 m up (the same kit row as the Gravette garage, #6875); a fascia is read from the street, not reached, and the audit counts the walk from its edge to standing room. Same case as the districts garage fascia (#6116); the 22:00 exterior shot in the PR shows it lit."
+    },
+    {
+      "match": "^Fit_villeneuf_garage_tool_rack_1 ",
+      "kind": "overhang",
+      "why": "The wall-hung ToolRack_01 of the Villeneuf garage (the same kit row as the Gravette garage, #6875) is seated on the wall (fit --check: wall back -0.23 m, 0 clips); the audit measures one footprint corner against the shell's own furniture entity beside it and reads a 1.48 m drop. The rack is hung on the wall, not set on that furniture. The PR asks for a look at it in play."
+    },
+    {
+      "match": "^Fit_villeneuf_garage_parts_(oil_[45]|toolbox) ",
+      "kind": "floating",
+      "why": "The cans and the toolbox on the top board of the Villeneuf garage parts shelf rest on that board (the vanilla ShelfUniversal_01_wide, as in the Gravette and Saint-Philippe districts garages). The trace down reads the cans on the middle board 0.19 m below them and calls it floating; the board between them is the shelf mesh (look place:villeneuf/garage, parts close-ups, #6875)."
+    },
+    {
+      "match": "^Fit_villeneuf_garage_garage_lamp_[1-4] ",
+      "kind": "floating",
+      "why": "The four ceiling chandeliers (LF_LightCeiling_Interior) of the Villeneuf garage hang from the workshop roof 2.9 m over its floor (#6875); the audit measures a hung fitting against whatever the trace hits under it (the shell floor, the counter, a shelf top) and reads a drop of 0.5 to 2.1 m. Same ceiling-fixture case as the Gravette garage and the Saint-Philippe lamp rows (#4718); the interior look shows them hanging and lit."
     },
     {
       "match": "^Fit_leaf_clearing_[12]_plot_leaf_water_(barrel|bucket) ",

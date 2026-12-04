@@ -1,0 +1,80 @@
+{
+ "schema": 1,
+ "place": "villeneuf",
+ "homes": [
+  {
+   "id": "sp:b02",
+   "houseId": "villeneuf.home.sp-b02",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b08",
+   "houseId": "villeneuf.home.sp-b08",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b10",
+   "houseId": "villeneuf.home.sp-b10",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b16",
+   "houseId": "villeneuf.home.sp-b16",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b22",
+   "houseId": "villeneuf.home.sp-b22",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b25",
+   "houseId": "villeneuf.home.sp-b25",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b34",
+   "houseId": "villeneuf.home.sp-b34",
+   "tier": "T1",
+   "price": 4000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b11",
+   "type": "garage",
+   "partOf": "sp:b02",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b12",
+   "type": "shed",
+   "partOf": "sp:b10",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b17",
+   "type": "garage",
+   "partOf": "sp:b08",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b20",
+   "type": "shed",
+   "partOf": "sp:b25",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b41",
+   "type": "shed",
+   "partOf": "sp:b34",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}
