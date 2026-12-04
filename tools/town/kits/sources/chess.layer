@@ -1,0 +1,24 @@
+// Source of the `chess` kit (tools/town/kits/chess.json): the chess table and two seats on the Saint-Philippe plaza, plus the lamp, its stool and the pole plate (#6067).
+// `town fit` reads each row's prefab GUID from here; the offsets live in the kit.
+GenericEntity LF_ChessTable : "{33881F3E4E64549D}Prefabs/Props/Chess/LF_ChessTable.et" {
+ coords 0 0 0
+}
+GenericEntity LF_ChessSeat_White : "{3145FC3DB0E675E8}Prefabs/Buildings/Pub/Seats/LF_Seat_Chair_01_red.et" {
+ coords 0 0 0.8
+}
+GenericEntity LF_ChessSeat_Black : "{3145FC3DB0E675E8}Prefabs/Buildings/Pub/Seats/LF_Seat_Chair_01_red.et" {
+ coords 0 0 -0.8
+}
+GenericEntity LF_ChessStool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 1.25 0 0
+}
+GameEntity LF_ChessLamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 1.25 0.45 0
+}
+GenericEntity LF_ChessLamp_Glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 1.25 0.7 0
+}
+GenericEntity Sign_ChessTable : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ coords -1.45 0 0
+ angleY 90
+}

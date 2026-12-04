@@ -69,3 +69,5 @@
   nothing moves; a free sit at a staked table only watches.
   Tested by `LF_Test_ChessStake` (rules, charge, pot, refunds, conservation of cash). Not yet: stakes from a config file, the stake
   shown on the board sheet, the pack's own stakes.
+
+- ✅ **Saint-Philippe plaza table dressed (#6067).** The pub-plaza table (saint-philippe/chess, kit chess) gains a stool with a kerosene lamp that glows at 22:00 (LF_LanternGlow) and a `Chess` pole plate (sign `chess_table`, LF_Signs_SaintPhilippe_Chess.conf). The table's `Play chess` row was proven offered on an island session (island-actions, interaction-points-proof).

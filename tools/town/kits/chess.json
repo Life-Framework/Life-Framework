@@ -3,9 +3,9 @@
   "kit": "chess",
   "system": "chess",
   "source": {
-    "file": "addons/LifeFramework/Worlds/GridWorld/GridWorld_Layers/Grid_chess_table.layer",
-    "group": "LF_ChessTable_Grid",
-    "origin": "LF_ChessTable_Grid",
+    "file": "tools/town/kits/sources/chess.layer",
+    "group": "*",
+    "origin": "LF_ChessTable",
     "frame": "origin-entity"
   },
   "scope": "room",
@@ -75,6 +75,80 @@
         -13.7
       ],
       "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chess-stool",
+      "name": "LF_ChessStool",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        15.1,
+        -0.7,
+        -14.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chess-lamp",
+      "name": "LF_ChessLamp",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        15.1,
+        -0.195,
+        -14.5
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chess-lamp-glow",
+      "name": "LF_ChessLamp_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        15.1,
+        0.055,
+        -14.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "chess-sign",
+      "name": "Sign_ChessTable",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        12.4,
+        -0.7,
+        -14.5
+      ],
+      "yaw": 90,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"chess_table\"",
+            "m_vRimColor": "1 1 1",
+            "m_vPaintColor": "0.12 0.3 0.55",
+            "m_vTextColor": "1 1 1"
+          },
+          "blocks": []
+        }
+      ],
       "wall": "free",
       "floor": "f0"
     }
