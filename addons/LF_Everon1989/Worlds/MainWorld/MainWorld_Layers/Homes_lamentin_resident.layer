@@ -22,12 +22,12 @@ GenericEntity ResidentPlate_lamentin_sp_b04 : "{9182BD264965878C}Prefabs/Props/S
    m_vTextColor 0.1 0.07 0.03
   }
  }
- coords 1249.559 38 5971.687
+ coords 1248.115 38 5975.084
  angleY 67
  scale 0.5
 }
 GenericEntity ResidentLight_lamentin_sp_b04 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 1249.789 38.7 5971.785
+ coords 1248.345 38.7 5975.182
 }
 GenericEntity ResidentDoor_lamentin_sp_b04 {
  components {
@@ -35,7 +35,7 @@ GenericEntity ResidentDoor_lamentin_sp_b04 {
    m_sAnchorId "door"
   }
  }
- coords 1250.94 36.6 5972.273
+ coords 1249.496 36.6 5975.67
  angleY 67
 }
 GenericEntity ResidentBench_lamentin_sp_b04 {
@@ -44,7 +44,7 @@ GenericEntity ResidentBench_lamentin_sp_b04 {
    m_sAnchorId "bench"
   }
  }
- coords 1253.091 36.6 5971.557
+ coords 1251.647 36.6 5974.954
  angleY 67
 }
 GenericEntity ResidentHome_lamentin_sp_b17 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
