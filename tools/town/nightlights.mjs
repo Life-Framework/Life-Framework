@@ -106,13 +106,45 @@ export const FRONTS = [
   // checked at 22:00 in an island session, lit within 35 s). What is black is the hall b23's front on the main street r02: the nearest lit
   // post is 24 m off across the road. `sign` is the middle of its road-side (east) wall; `from` is the verge between wall and road.
   { id: "ty_hall", place: "tyrone", sign: [4922.4, 9147.9], from: [4930, 9147.5], ground: 36.4, gap: 5, search: 5 },
+  // 2026-12-04 Figari night fronts (#6925): the nine for-sale plates (Homes_figari.layer) light themselves, but the ground round them is black
+  // (the nearest lit post is 6 to 66 m off); `sign` is the plate, `from` is 4 m out along its facing. The hall fascia and glows, the shop
+  // fascia and glows, the board lantern and the garage fascia are lit by their kits. The garage's east door (b31) is 37 m from a post, and
+  // the b13 yard's bin and flower box (Place_figari_street-life.layer, PR #6912) stand 11 m from the yard lamp the door and fence pushed west. The yard lamp also lights the b06 plate (3 m off), which has no front of its own.
+  { id: "fg_sale_b03", place: "figari", sign: [5265.245, 5373.401], from: [5268.0, 5376.3], ground: 62.33, gap: 5 },
+  { id: "fg_sale_b10", place: "figari", sign: [5307.309, 5350.764], from: [5309.1, 5354.4], ground: 63.13, gap: 5 },
+  { id: "fg_sale_b14", place: "figari", sign: [5270.706, 5282.054], from: [5267.1, 5283.8], ground: 65.43, gap: 5 },
+  { id: "fg_sale_b25", place: "figari", sign: [5267.364, 5249.97], from: [5265.5, 5246.4], ground: 66.43, gap: 5 },
+  { id: "fg_sale_b27", place: "figari", sign: [5312.305, 5420.861], from: [5309.0, 5423.1], ground: 62.73, gap: 5 },
+  { id: "fg_sale_b28", place: "figari", sign: [5254.772, 5443.487], from: [5257.0, 5446.8], ground: 55.73, gap: 5 },
+  { id: "fg_sale_b29", place: "figari", sign: [5158.256, 5388.188], from: [5155.0, 5390.5], ground: 59.13, gap: 5 },
+  { id: "fg_sale_b30", place: "figari", sign: [5347.63, 5398.866], from: [5349.7, 5402.3], ground: 63.13, gap: 5 },
+  { id: "fg_garage", place: "figari", sign: [5309.8, 5430.2], from: [5316, 5431], ground: 62.2, gap: 5, search: 5 },
+  { id: "fg_b13_yard", place: "figari", sign: [5200.3, 5333.8], from: [5206.5, 5333.5], ground: 63.3, gap: 5, search: 5 },
+  // 2026-12-04 Villeneuf night fronts (#6904): the seven for-sale plates (Homes_villeneuf.layer, #6903) stand 11 to 41 m from the nearest of
+  // the village's seven vanilla posts. `sign` is the plate; `from` is 4 m out along its facing. The three unfitted slots are black too, the
+  // hall b06 (40 m from a post; `sign` the middle of its north wall, the street wall the generator picks, on the track r19), the garage b13
+  // (49 m; its front door at the south-west corner, entrance `front`) and the board on the kiosk b04's frontage (40 m; the kiosk door on its west end).
+  { id: "vl_sale_b02", place: "villeneuf", sign: [2872.352, 6319.708], from: [2876.3, 6320.5], ground: 87.33 },
+  { id: "vl_sale_b08", place: "villeneuf", sign: [2878.719, 6373.707], from: [2882.6, 6374.5], ground: 86.23 },
+  { id: "vl_sale_b10", place: "villeneuf", sign: [2890.775, 6329.961], from: [2894.8, 6330.0], ground: 87.63 },
+  { id: "vl_sale_b16", place: "villeneuf", sign: [2899.444, 6370.669], from: [2903.4, 6371.1], ground: 86.53, search: 7 },
+  { id: "vl_sale_b22", place: "villeneuf", sign: [2909.726, 6299.561], from: [2907.4, 6296.3], ground: 92.13 },
+  { id: "vl_sale_b25", place: "villeneuf", sign: [2934.81, 6338.51], from: [2938.1, 6336.2], ground: 88.23 },
+  { id: "vl_sale_b34", place: "villeneuf", sign: [2829.828, 6438.908], from: [2827.8, 6442.3], ground: 81.93 },
+  // The street-life benches (#6929): b08's stands 3.8 m from the b08 plate lamp above, so it is lit; b02's stands on the lawn 26 m from its
+  // yard lamp and 15 m from the nearest post. `sign` is the bench, `from` 4 m out along its facing (yaw 168).
+  { id: "vl_bench_b02", place: "villeneuf", sign: [2851.443, 6314.697], from: [2852.3, 6310.8], ground: 87.32, gap: 5, search: 5 },
+  { id: "vl_hall", place: "villeneuf", sign: [2812.3, 6324.2], from: [2811.3, 6329.1], ground: 87.3, gap: 5, search: 5, road: 1.5 },
+  { id: "vl_garage", place: "villeneuf", sign: [2821, 6285.6], from: [2818.4, 6281.3], ground: 87.3, gap: 5, search: 5 },
+  { id: "vl_board", place: "villeneuf", sign: [2845.3, 6369.5], from: [2840.3, 6368.5], ground: 86.2, gap: 5, search: 5 },
 ];
 // A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
 // so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2;
 // Chotain hall: Fit_chotain_hall_hall_glow_1/2. Chotain pub (b01) is skipped too: the fascia and bar lamps already light it and its only
 // wall seat was a plum tree. Gravette pub (b02, #6794) is skipped for the same reason: its fascia and ceiling lamps light it and no
-// glow was probed on its wall. Tyrone hall: Fit_tyrone_hall_hall_glow_1/2. Gravette hall (b09): Fit_gravette_hall_hall_glow_1/2.
-export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"], gravette: ["sp:b02", "sp:b09"], tyrone: ["sp:b23"] };
+// glow was probed on its wall. Tyrone hall: Fit_tyrone_hall_hall_glow_1/2. Gravette hall (b09): Fit_gravette_hall_hall_glow_1/2. Villeneuf hall (b06): Fit_villeneuf_hall_hall_glow_1/2.
+// Figari hall (b02): Fit_figari_hall_hall_glow_1/2; the shop b11: Fit_figari_shop_shop_glow_1/2.
+export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"], gravette: ["sp:b02", "sp:b09"], tyrone: ["sp:b23"], villeneuf: ["sp:b06"], figari: ["sp:b02", "sp:b11"] };
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
 export const FRONT_SEARCH = 4; // candidate spots within this of that point, every metre

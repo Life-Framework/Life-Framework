@@ -1,0 +1,90 @@
+{
+ "place": "figari",
+ "at": "2026-12-04",
+ "glows": {
+  "Glow_sp_b04_0": {
+   "x": 5236.5,
+   "y": 66.47,
+   "z": 5316.74,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b04_1": {
+   "x": 5226.61,
+   "y": 69.55,
+   "z": 5322.18,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b05_0": {
+   "x": 5248.7,
+   "y": 66.91,
+   "z": 5290.36,
+   "on": "House_Village_E_1I02_Furniture"
+  },
+  "Glow_sp_b05_1": null,
+  "Glow_sp_b13_0": {
+   "x": 5198.96,
+   "y": 65.32,
+   "z": 5340.55,
+   "on": "House_Village_E_1I08t"
+  },
+  "Glow_sp_b13_1": null
+ },
+ "lamps": {
+  "Lamp_front_fg_sale_b03": {
+   "y": 62,
+   "ty": 62,
+   "on": "Eden"
+  },
+  "Lamp_front_fg_sale_b10": {
+   "y": 62.57,
+   "ty": 62.57,
+   "on": "Eden"
+  },
+  "Lamp_front_fg_sale_b14": {
+   "y": 65.36,
+   "ty": 65.36,
+   "on": "Eden"
+  },
+  "Lamp_front_fg_sale_b25": {
+   "y": 66.8,
+   "ty": 66.8,
+   "on": "Eden"
+  },
+  "Lamp_front_fg_sale_b27": {
+   "y": 62.43,
+   "ty": 62.31,
+   "on": "Doorstep_01_5m"
+  },
+  "Lamp_front_fg_sale_b28": {
+   "y": 55.22,
+   "ty": 55.22,
+   "on": "Eden"
+  },
+  "Lamp_front_fg_sale_b29": {
+   "y": 58.62,
+   "ty": 58.62,
+   "on": "Eden"
+  },
+  "Lamp_front_fg_sale_b30": {
+   "y": 63.11,
+   "ty": 63.11,
+   "on": "Eden"
+  },
+  "Lamp_front_fg_garage": {
+   "y": 62.1,
+   "ty": 62.1,
+   "on": "Eden"
+  },
+  "Lamp_front_fg_b13_yard": {
+   "y": 63.63,
+   "ty": 63.63,
+   "on": "Eden"
+  }
+ },
+ "rejected": [
+  [
+   5153.67,
+   5387.77
+  ]
+ ]
+}

@@ -13,6 +13,7 @@
 // red-proof (#6208 reland): on the reverted #6662 (no LF-Resident_chotain_besson_Name rows) the "display name is a pack string" case printed FAIL for chotain_besson and chotain_besson_wife, and the game test everon/residents failed `chotain_besson name key resolves` (2026-12-03).
 // red-proof (#6808): before Gravette was listed, `town residenthomes gravette` printed `REFUSE  no resident homes listed for gravette`; with Homes_gravette_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof (#6807): before Tyrone was listed, `town residenthomes tyrone` printed `REFUSE  no resident homes listed for tyrone`; with Homes_tyrone_resident.layer moved away the selftest died on the missing layer (2026-12-04).
+// red-proof (#6881): before Villeneuf was listed, `town residenthomes villeneuf` printed `REFUSE  no resident homes listed for villeneuf`; with Homes_villeneuf_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof (#6868): before Figari was listed, `town residenthomes figari` printed `REFUSE  no resident homes listed for figari`; with Homes_figari_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
 import { existsSync, readFileSync } from "node:fs";
@@ -20,7 +21,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
 import { pinKey } from "./terrain.mjs";
-import { ANCHOR_BAND, HOMES_BY_PLACE, LAYER_DIR, anchorSpots, settleAnchorY, LIGHT_PREFAB, SIGN_DIR, ST_FILE, lightAt, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
+import { ANCHOR_BAND, HOMES_BY_PLACE, LAYER_DIR, anchorSpots, settleAnchorY, LIGHT_OUT, LIGHT_PREFAB, SIGN_DIR, ST_FILE, lightAt, placeIdOf, plateProblem, signFileName, signId, titleKey, wallInFront, withTitles } from "./residenthomes.mjs";
 import { loadDoors } from "./homes.mjs";
 import { shellReader } from "./seat.mjs";
 import { main as locksMain } from "./locks.mjs";
