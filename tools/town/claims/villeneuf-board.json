@@ -9,7 +9,7 @@
   "kinds": [
     "TownBoard"
   ],
-  "rows": 2,
+  "rows": 3,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",

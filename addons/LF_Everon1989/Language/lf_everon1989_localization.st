@@ -9694,6 +9694,21 @@ StringTable {
      Target_en_us "The town's own pub on the square: a bottle over the bar, and the barkeeper hears the talk of the whole valley."
      Comment "What line of the Morton pub sign (#6914)."
     }
+    CustomStringTableItem "{0C00671CFA8E6EDA}" {
+     Id "LF-Sign_MortonShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Morton general store sign (#6915)."
+    }
+    CustomStringTableItem "{0D18D21D29886E7F}" {
+     Id "LF-Sign_MortonShop_Title"
+     Target_en_us "Morton General Store"
+     Comment "Title painted on the Morton general store fascia on the street wall (#6915). Shown in the prompt as Read: Morton General Store."
+    }
+    CustomStringTableItem "{EAC321B4432FDDE4}" {
+     Id "LF-Sign_MortonShop_What"
+     Target_en_us "The town general store: food, tins and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Morton general store sign (#6915)."
+    }
     CustomStringTableItem "{C94D2A71B6E80F35}" {
      Id "LF-Sign_Newsagent_How"
      Target_en_us "Step up to the counter. Open 7 AM to 7 PM."
@@ -9708,6 +9723,21 @@ StringTable {
      Id "LF-Sign_Newsagent_What"
      Target_en_us "The newsstand kiosk by the pub: papers, postcards, stationery and the tourist map."
      Comment "What line of the newsagent kiosk sign (island polish #6050)."
+    }
+    CustomStringTableItem "{CA76E33F708C12D8}" {
+     Id "LF-Sign_NewsstandVilleneuf_How"
+     Target_en_us "The shutters are down. Ask in the village for the day's paper."
+     Comment "How line of the Villeneuf newsstand fascia (#6967)."
+    }
+    CustomStringTableItem "{FBAABE6B818F6A5D}" {
+     Id "LF-Sign_NewsstandVilleneuf_Title"
+     Target_en_us "Newsstand"
+     Comment "Title painted on the plate over the kiosk window on the square of Villeneuf (#6967): covers the vanilla Czech fascia lettering of the booth. Shown in the prompt as Read: Newsstand."
+    }
+    CustomStringTableItem "{EA7C0AF33F69BE09}" {
+     Id "LF-Sign_NewsstandVilleneuf_What"
+     Target_en_us "The newspaper kiosk on the south side of the village square."
+     Comment "What line of the Villeneuf newsstand fascia (#6967)."
     }
     CustomStringTableItem "{2C369D85CBC200FE}" {
      Id "LF-Sign_Orchard_How"
