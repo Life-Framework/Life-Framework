@@ -53,7 +53,7 @@ GenericEntity ResidentDoor_levie_sp_b01 {
    m_sAnchorId "door"
   }
  }
- coords 7457.974 136.9 4760.19
+ coords 7457.974 136.675 4760.19
  angleY -91
 }
 GenericEntity ResidentBench_levie_sp_b01 {
@@ -62,7 +62,7 @@ GenericEntity ResidentBench_levie_sp_b01 {
    m_sAnchorId "bench"
   }
  }
- coords 7456.248 136.9 4761.66
+ coords 7456.248 136.556 4761.66
  angleY -91
 }
 GenericEntity ResidentGlow_levie_sp_b01 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
