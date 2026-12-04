@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "lamentin",
+  "status": "approved",
+  "note": "Card #6946 (island polish #6021) proposes the village template's required slots (hall, board), the shop, a garage, the turf pole and the street-life and parked-cars drops. The tool's own proposal put a pub on the shop b03, a shop on the house b01, a depot on the barn b39 and farm and speedtrap plots 77 to 79 m out; Lamentin has no pub (its civic buildings are a municipal office, a modern shop, a church and a kiosk), no fuel station, yard or factory inside the 120 m survey, so the pub, fuel, house, depot, factory, farm-plot, speedtrap and taxi slots stay unmapped and the houses are homes. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map lamentin --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-04",
+    "buildings": 51,
+    "freePlots": 8
+  },
+  "slots": {
+    "hall": {
+      "building": "b05",
+      "kit": "lamentin-hall",
+      "score": 0.86,
+      "why": [
+        "type government (first choice)",
+        "large: 429 m2, 42.9 m out",
+        "interior yes",
+        "MunicipalOffice_E_01, 429 m2, three floors, 14 door entities, 43 m north of the crossroads on the main road beside the old notice board and the hose hanger b07: the village's real town office, so the hall kit is a cut of village-hall for this shell"
+      ],
+      "alternatives": [
+        {
+          "building": "b06",
+          "score": 0.823
+        },
+        {
+          "building": "b32",
+          "score": 0.775
+        },
+        {
+          "building": "b01",
+          "score": 0.77
+        }
+      ]
+    },
+    "shop": {
+      "building": "b03",
+      "kit": "lamentin-shop",
+      "score": 0.872,
+      "why": [
+        "type shop (first choice)",
+        "near: 483.1 m2, 32.8 m out",
+        "interior yes",
+        "ShopModern_E_01, 483 m2, two floors, eight door entities, 33 m south of the crossroads with a bench and the belfry shrine on its forecourt: the same prefab the Meaux and Morton shop kits are cut for, so the kit needs only the cut. The tool put a pub here (0.782) and the shop on the house b01; Lamentin has no pub, and the shop house is a shop"
+      ],
+      "alternatives": [
+        {
+          "building": "b01",
+          "score": 0.768
+        },
+        {
+          "building": "b04",
+          "score": 0.737
+        },
+        {
+          "building": "b06",
+          "score": 0.728
+        }
+      ]
+    },
+    "garage": {
+      "building": "b47",
+      "kit": "lamentin-garage",
+      "score": 0.889,
+      "why": [
+        "type garage (first choice)",
+        "far: 48.1 m2, 110.1 m out",
+        "Workshop_01_Garage, 8.3 x 5.8 m, three doors, on the main street at its busiest stretch (33 m from r07's busiest point) beside the greenhouse b48: the shell the Levie garage kit is cut for, so the fit card cuts a variant of levie-garage. The workshops b02 (26 m north of the crossroads, 17 m from the hall b05) and b50 (92.7 m2, the east edge) stay locked outbuildings, so no apron crowds the hall"
+      ],
+      "alternatives": [
+        {
+          "building": "b50",
+          "score": 0.863
+        },
+        {
+          "building": "b33",
+          "score": 0.834
+        },
+        {
+          "building": "b14",
+          "score": 0.811
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p5",
+      "kit": "lamentin-turf",
+      "hostless": true,
+      "why": [
+        "p5 (38 x 10 m, 380 m2, ground 37.7 to 40 m) is the nearest free plot to the crossroads (58.5 m) inside the slot's 80 m reach, 14 m off the road r20 and 10 m from the shed b15; the plots p3 and p1 are 77 to 79 m out and p3 sits among the east farm buildings",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "lamentin",
+          "building": "b01"
+        },
+        {
+          "place": "lamentin",
+          "building": "b04"
+        },
+        {
+          "place": "lamentin",
+          "building": "b06"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6946: benches, bins, flower boxes and washing lines on the three homes nearest the crossroads, one drop per house: b01 (25 m out, west), b04 (41 m, north-west) and b06 (44 m, east), all within 60 m of the survey centre",
+        "none hosts the hall (b05), the shop (b03) or the garage (b47), so the props never crowd a counter; the board shares the b01 frontage, which the fit card's contact check keeps clear"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "lamentin",
+          "building": "b01"
+        },
+        {
+          "place": "lamentin",
+          "building": "b04"
+        },
+        {
+          "place": "lamentin",
+          "building": "b06"
+        },
+        {
+          "place": "lamentin",
+          "building": "b12"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6946: four parked-car markers on the driveways of b01 (the west road), b04 (the north-west lane), b06 (the east road) and b12 (the south road, 58 m out), so none of the four approaches to the crossroads is empty",
+        "the 14 m margin covers a driveway; none may stand on the board kerb (b01 frontage), the turf pole's plot or a door, which the fit card's contact check enforces"
+      ]
+    },
+    "board": {
+      "building": "b01",
+      "kit": "lamentin-board",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01 (House_Village_E_1L02t), 25 m from the centre on the west side of the crossroads, where the roads r01, r02, r03 and r04 meet; the kit sets it against the kerb. Matches the tool. The old notice board stands by the hall (b05) and the church b32 is 92 m out"
+      ]
+    }
+  }
+}

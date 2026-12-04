@@ -7334,6 +7334,21 @@ StringTable {
      Target_en_us "Colette Roux"
      Comment "Tyrone resident tyrone_roux: display name (#6807)."
     }
+    CustomStringTableItem "{6881B00000000001}" {
+     Id "LF-Resident_villeneuf_lefort_Name"
+     Target_en_us "Armand Lefort"
+     Comment "Villeneuf resident villeneuf_lefort: display name (#6881)."
+    }
+    CustomStringTableItem "{6881B00000000003}" {
+     Id "LF-Resident_villeneuf_marchand_Name"
+     Target_en_us "Jules Marchand"
+     Comment "Villeneuf resident villeneuf_marchand: display name (#6881)."
+    }
+    CustomStringTableItem "{6881B00000000002}" {
+     Id "LF-Resident_villeneuf_rousseau_Name"
+     Target_en_us "Claire Rousseau"
+     Comment "Villeneuf resident villeneuf_rousseau: display name (#6881)."
+    }
     CustomStringTableItem "{3441F00000000002}" {
      Id "LF-Rumour_Shipment_CafeOwner_Reported"
      Target_en_us "They say someone carried a crate off the quay straight to the gendarmes. The dockers have not touched a drink here all week. Whoever it was, keep your head down."
@@ -9084,6 +9099,21 @@ StringTable {
      Target_en_us "Mrs. C. Roux"
      Comment "Brass name plate beside the door of tyrone_roux's home on Tyrone (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. C. Roux."
     }
+    CustomStringTableItem "{5F06FEADC81D8CDB}" {
+     Id "LF-Sign_Home_VilleneufLefort_Title"
+     Target_en_us "Mr. A. Lefort"
+     Comment "Brass name plate beside the door of villeneuf_lefort's home on Villeneuf (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. A. Lefort."
+    }
+    CustomStringTableItem "{4DC3E099B8E43953}" {
+     Id "LF-Sign_Home_VilleneufMarchand_Title"
+     Target_en_us "Mr. J. Marchand"
+     Comment "Brass name plate beside the door of villeneuf_marchand's home on Villeneuf (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. J. Marchand."
+    }
+    CustomStringTableItem "{DB2FE19485416122}" {
+     Id "LF-Sign_Home_VilleneufRousseau_Title"
+     Target_en_us "Mrs. C. Rousseau"
+     Comment "Brass name plate beside the door of villeneuf_rousseau's home on Villeneuf (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. C. Rousseau."
+    }
     CustomStringTableItem "{DFFD828F05D29321}" {
      Id "LF-Sign_HospitalBay_How"
      Target_en_us "A medic on duty takes a call at the board, drives out, then Loads the patient into the ambulance and drives them to a bed."
@@ -9648,6 +9678,21 @@ StringTable {
      Id "LF-Sign_MontignacShop_What"
      Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
      Comment "What line of the Montignac general store sign (#6146)."
+    }
+    CustomStringTableItem "{C3FA03C423F41CDC}" {
+     Id "LF-Sign_MortonHall_How"
+     Target_en_us "Walk in and ask the clerk at the counter. Open every day."
+     Comment "How line of the Morton town hall sign (island polish #6913)."
+    }
+    CustomStringTableItem "{C24564E13142A582}" {
+     Id "LF-Sign_MortonHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Morton town hall fascia over the door (island polish #6913). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{78133D20E7810B8D}" {
+     Id "LF-Sign_MortonHall_What"
+     Target_en_us "The town hall: the clerk keeps the register and the notices for Morton."
+     Comment "What line of the Morton town hall sign (island polish #6913)."
     }
     CustomStringTableItem "{C94D2A71B6E80F35}" {
      Id "LF-Sign_Newsagent_How"

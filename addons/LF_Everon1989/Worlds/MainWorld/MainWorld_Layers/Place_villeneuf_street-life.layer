@@ -1,0 +1,48 @@
+GenericEntity Fit_villeneuf_street_life_bench_b02 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 2851.443 87.323 6314.697
+ angleY 168
+}
+SCR_DestructibleEntity Fit_villeneuf_street_life_bin_b02 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 2872.308 87.3 6319.699
+ angleY 78
+}
+SCR_DestructibleEntity Fit_villeneuf_street_life_flowers_b02 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 2865.147 87.342 6317.63
+ angleY 168
+}
+GenericEntity Fit_villeneuf_street_life_lamp_b02 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 2877.743 0 6319.312
+ angleY 78
+}
+GenericEntity Fit_villeneuf_street_life_bench_b08 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 2877.743 86.088 6380.045
+ angleY 78
+}
+SCR_DestructibleEntity Fit_villeneuf_street_life_flowers_b08 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 2877.06 86.125 6383.171
+ angleY 78
+}
+GenericEntity Fit_villeneuf_street_life_lamp_b08 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 2865.411 0 6387.544
+ angleY -12
+}
+GenericEntity Fit_villeneuf_street_life_bench_b10 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 2891.173 87.442 6328.019
+ angleY 89
+}
+SCR_DestructibleEntity Fit_villeneuf_street_life_flowers_b10 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 2891.23 87.728 6323.943
+ angleY 89
+}
+GenericEntity Fit_villeneuf_street_life_lamp_b10 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 2894.349 0 6325.526
+ angleY 89
+}
+SCR_DestructibleEntity Fit_villeneuf_street_life_bin_b15 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 2820.866 85 6392.37
+ angleY -118
+}
+GenericEntity Fit_villeneuf_street_life_lamp_b15 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 2816.642 0 6392.069
+ angleY -118
+}

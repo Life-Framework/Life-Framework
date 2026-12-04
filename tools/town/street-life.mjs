@@ -100,6 +100,15 @@ export const PLANS = {
     b07: ["bench", "bin", "flowers", "lamp"],
     b14: ["bench", "bin", "flowers", "lamp"],
   },
+  // Villeneuf (#6878): the default plan minus what the strict island audit warned on: the b15 bench stood through a wooden wall and
+  // its flower box through the house wall, and the b10 bin sat 0.17 m sunk into the slope, and the b08 bin has no wall to stand against. b15 keeps its bin and yard lamp, b10 its
+  // bench, flower box and lamp.
+  villeneuf: {
+    b02: ["bench", "bin", "flowers", "lamp"],
+    b08: ["bench", "flowers", "lamp"],
+    b10: ["bench", "flowers", "lamp"],
+    b15: ["bin", "lamp"],
+  },
   // Figari (#6865): the default plan minus the b03 bench, which the strict island audit found standing through the brick wall
   // beside the house, and the b03 yard lamp, which stood 0.18 m in the asphalt apron: b03 keeps its bin and flower box. The b13 bench
   // had no reachable spot in an island session (island-actions: no line of sight to its Sit row), so b13 keeps bin, flowers and lamp.

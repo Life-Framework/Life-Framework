@@ -1,0 +1,72 @@
+GenericEntity Glow_figari_sp_b04_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 5236.5 66.47 5316.74
+}
+GenericEntity Glow_figari_sp_b04_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 5226.61 69.55 5322.18
+}
+GenericEntity Glow_figari_sp_b05_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 2
+  }
+ }
+ coords 5248.7 66.91 5290.36
+}
+GenericEntity Glow_figari_sp_b13_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 5198.96 65.32 5340.55
+}
+GenericEntity Lamp_figari_front_fg_sale_b03 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5265.48 0 5378
+ angleY -177.06
+}
+GenericEntity Lamp_figari_front_fg_sale_b10 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5306.16 0 5355.23
+ angleY 165.62
+}
+GenericEntity Lamp_figari_front_fg_sale_b14 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5266.25 0 5280.88
+ angleY 75.23
+}
+GenericEntity Lamp_figari_front_fg_sale_b25 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5268.4 0 5245.48
+ angleY -13.03
+}
+GenericEntity Lamp_figari_front_fg_sale_b27 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5306.72 0.12 5420.34
+ angleY 84.67
+}
+GenericEntity Lamp_figari_front_fg_sale_b28 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5254.24 0 5448.07
+ angleY 173.32
+}
+GenericEntity Lamp_figari_front_fg_sale_b29 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5157.14 0 5392.66
+ angleY 165.98
+}
+GenericEntity Lamp_figari_front_fg_sale_b30 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5346.87 0 5403.41
+ angleY 170.48
+}
+GenericEntity Lamp_figari_front_fg_garage : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5312.89 0 5433.62
+ angleY -137.95
+}
+GenericEntity Lamp_figari_front_fg_b13_yard : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5204.94 0 5338.63
+ angleY -136.13
+}

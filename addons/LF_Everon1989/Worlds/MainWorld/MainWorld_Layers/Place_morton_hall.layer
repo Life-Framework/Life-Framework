@@ -1,0 +1,78 @@
+GenericEntity Fit_morton_hall_Place {
+ components {
+  LF_PlaceComponent "{8C04F322E1C1AE6D}" {
+   m_sKind "Hall"
+   m_sId "morton.hall"
+  }
+  LF_FittedBuildingComponent "{3012260A778A3D57}" {
+  }
+ }
+ coords 5181.1 14.6 4033.6
+}
+GenericEntity Fit_morton_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{EEA8CA6ECC87450A}" {
+   m_sKind "Clerk"
+   m_sId "morton.hall"
+  }
+ }
+ coords 5181.1 14.6 4033.6
+}
+GenericEntity Fit_morton_hall_town_hall_furniture_01 : "{73F7E5F730727D8C}Prefabs/Buildings/TownHall/Furniture/TownHall_furniture_01.et" {
+ coords 5181.1 14.4 4033.6
+ angleY -105
+}
+LF_NpcBaseEntity Fit_morton_hall_town_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 5175.09 14.6 4039.029
+ angleY -105
+}
+GenericEntity Fit_morton_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 5181.647 17.35 4034.264
+ angleY -105
+}
+GenericEntity Fit_morton_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 5182.501 17.35 4031.077
+ angleY -105
+}
+GenericEntity Fit_morton_hall_hall_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 5180.844 17.35 4037.259
+ angleY -105
+}
+GenericEntity Fit_morton_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_morton"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 5173.63 17.8 4031.599
+ angleY -105
+}
+GenericEntity Fit_morton_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5175.698 16.5 4025.941
+ angleY -105
+}
+GenericEntity Fit_morton_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5172.463 16.5 4038.015
+ angleY -105
+}
+GenericEntity Fit_morton_hall_hall_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 5175.759 17.35 4039.623
+ angleY -105
+}
+GenericEntity Fit_morton_hall_hall_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 5173.978 17.35 4037.386
+ angleY -105
+}

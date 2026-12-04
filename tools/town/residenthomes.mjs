@@ -95,9 +95,17 @@ export const HOMES_BY_PLACE = {
     { row: "sp:b01", resident: "tyrone_roux", key: "TyroneRoux", plate: "Mrs. C. Roux", doorLight: true },
     { row: "sp:b28", resident: "tyrone_moreau", key: "TyroneMoreau", plate: "Mr. J. Moreau", doorLight: true },
   ],
+  // Villeneuf (#6881): the three resident homes of the purpose table (card VLL, #6855): the wooden cottage b15 by the well (Mr. A. Lefort), the mountain
+  // cottage b21 on the west road (Mrs. C. Rousseau) and the village house b28 at the south-west end of the main road (Mr. J. Marchand). The village has no
+  // street lamps, so each home carries a porch light (`doorLight`) for the 22:00 look.
+  villeneuf: [
+    { row: "sp:b15", resident: "villeneuf_lefort", key: "VilleneufLefort", plate: "Mr. A. Lefort", doorLight: true },
+    { row: "sp:b21", resident: "villeneuf_rousseau", key: "VilleneufRousseau", plate: "Mrs. C. Rousseau", doorLight: true },
+    { row: "sp:b28", resident: "villeneuf_marchand", key: "VilleneufMarchand", plate: "Mr. J. Marchand", doorLight: true, lightOut: 0.1 },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", figari: "Figari" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";
