@@ -4,7 +4,7 @@ GenericEntity Fit_saint_philippe_fuel_drops_drop_b120 : "{3E8B5A27C94D61F0}Prefa
  scale 1
 }
 GenericEntity Fit_saint_philippe_fuel_drops_glow_b120 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4321.429 8.644 10675.431
+ coords 4321.429 7.244 10675.431
  angleY 171
 }
 GenericEntity Fit_saint_philippe_fuel_drops_drop_b128 : "{3E8B5A27C94D61F0}Prefabs/Props/Roleplay/LF_FuelDrop.et" {
@@ -12,7 +12,7 @@ GenericEntity Fit_saint_philippe_fuel_drops_drop_b128 : "{3E8B5A27C94D61F0}Prefa
  angleY 74
 }
 GenericEntity Fit_saint_philippe_fuel_drops_glow_b128 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4409.601 9.715 10870.561
+ coords 4409.601 8.315 10870.561
  angleY 74
 }
 GenericEntity Fit_saint_philippe_dock_fuel_drops_drop_b23 : "{3E8B5A27C94D61F0}Prefabs/Props/Roleplay/LF_FuelDrop.et" {
@@ -20,7 +20,7 @@ GenericEntity Fit_saint_philippe_dock_fuel_drops_drop_b23 : "{3E8B5A27C94D61F0}P
  angleY 87
 }
 GenericEntity Fit_saint_philippe_dock_fuel_drops_glow_b23 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4439.903 7.713 11212.068
+ coords 4439.903 6.313 11212.068
  angleY 87
 }
 GenericEntity Fit_saint_philippe_dock_fuel_drops_drop_b27 : "{3E8B5A27C94D61F0}Prefabs/Props/Roleplay/LF_FuelDrop.et" {
@@ -28,6 +28,6 @@ GenericEntity Fit_saint_philippe_dock_fuel_drops_drop_b27 : "{3E8B5A27C94D61F0}P
  angleY 57
 }
 GenericEntity Fit_saint_philippe_dock_fuel_drops_glow_b27 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4327.71 3.494 10993.251
+ coords 4327.71 2.094 10993.251
  angleY 57
 }
