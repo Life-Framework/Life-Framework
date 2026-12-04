@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "figari",
+  "slot": "board",
+  "building": "b01",
+  "shared": true,
+  "kit": "figari-board",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_figari_board.layer",
+  "kinds": [
+    "TownBoard"
+  ],
+  "rows": 2,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_figari_board_Place"
+  },
+  "date": "2026-12-04"
+}
