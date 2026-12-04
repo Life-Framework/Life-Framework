@@ -180,21 +180,6 @@
       "attach": "wall"
     },
     {
-      "id": "furniture-sofa-2",
-      "name": "Furniture_sofa_2",
-      "prefab": "{A0A76057A66049D0}Prefabs/Props/Furniture/Sofa_02/Sofa_02_orange.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        0.7,
-        0.021,
-        -3.55
-      ],
-      "yaw": 0,
-      "floor": "f0",
-      "attach": "floor"
-    },
-    {
       "id": "furniture-bed-double",
       "name": "Furniture_bed_double",
       "prefab": "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et",

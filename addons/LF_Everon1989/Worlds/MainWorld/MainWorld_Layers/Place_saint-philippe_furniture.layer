@@ -62,10 +62,6 @@ GenericEntity Fit_saint_philippe_furniture_furniture_wardrobe_2 : "{FD47FF9699A5
  coords 4500.323 16.401 10644.677
  angleY -8
 }
-GenericEntity Fit_saint_philippe_furniture_furniture_sofa_2 : "{A0A76057A66049D0}Prefabs/Props/Furniture/Sofa_02/Sofa_02_orange.et" {
- coords 4502.487 16.421 10645.082
- angleY -8
-}
 GenericEntity Fit_saint_philippe_furniture_furniture_bed_double : "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et" {
  coords 4497.305 16.401 10645.313
  angleY -8
