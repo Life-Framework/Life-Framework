@@ -692,6 +692,8 @@
     }
   ],
   "clear": [
-    "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et"
+    "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et",
+    "{A4E5DD7DD0BCCDBD}Prefabs/Structures/BuildingParts/Signs/SignWall3D_01/SignWall3D_GroceryStore_01.et",
+    "{1A299FE9842C8DB3}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_GroceryStore.et"
   ]
 }
