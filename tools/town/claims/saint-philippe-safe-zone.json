@@ -4,11 +4,16 @@
   "slot": "safe-zone",
   "building": "b45",
   "shared": true,
-  "kit": "safe-zone",
+  "kit": "saint-philippe-safe-zone",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe_safe-zone.layer",
   "kinds": [
     "SafeZone"
   ],
-  "rows": 1,
-  "date": "2026-11-18"
+  "rows": 5,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_saint_philippe_safe_zone_Place"
+  },
+  "date": "2026-12-04"
 }

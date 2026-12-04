@@ -319,6 +319,7 @@
     },
     "safe-zone": {
       "building": "b45",
+      "kit": "saint-philippe-safe-zone",
       "shared": true,
       "why": [
         "MunicipalOffice_E_01 (government), 429 m2, the town hall south of the square that the arrival slot holds; the safe zone is a zone entity over the forecourt and the square where newcomers land, so it shares b45 as street furniture does",
