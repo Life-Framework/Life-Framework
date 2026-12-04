@@ -10244,6 +10244,21 @@ StringTable {
      Target_en_us "The village timber yard: saw logs into planks, boards and posts at the saw in the hall."
      Comment "Sign card for the Saint-Philippe timber yard, What section."
     }
+    CustomStringTableItem "{F760B6EF264BA890}" {
+     Id "LF-Sign_TownHall_How"
+     Target_en_us "Come in and speak to the clerk at the desk."
+     Comment "How line of the town hall plate (#6082)."
+    }
+    CustomStringTableItem "{1BA468E3B3310CB3}" {
+     Id "LF-Sign_TownHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title of the plate beside the town hall door on Saint-Philippe (#6082): replaces the hidden vanilla Czech wall sign. Printed on the plate and shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{4A62ED72FB96D212}" {
+     Id "LF-Sign_TownHall_What"
+     Target_en_us "The town hall: the clerk's desk for papers and licenses."
+     Comment "What line of the town hall plate (#6082)."
+    }
     CustomStringTableItem "{E2E6939EC03F1D07}" {
      Id "LF-Sign_TownMap_How"
      Target_en_us "Walking east, on your left: post office, bank and ATM, vehicle lot, garage, hospital, organization office, then an alley north to the back room and a walled yard|On your right: general store, market stalls, police station with the jail behind it, fuel station|The farm is north of this square|The quarry is south of the street|The barn is at the end of the dirt track east"
