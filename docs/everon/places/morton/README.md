@@ -1,81 +1,79 @@
-# Morton: survey, purpose table and slot mapping for island polish
+# Morton: what a player finds there
 
-Slice card #6911 under the island-polish epic #6021. Nothing is placed and no world file changed. The machine survey is
-[dossier.md](dossier.md) / [dossier.json](dossier.json) (`tools\cli scout Morton --radius 150 --template village`,
-Everon build 26639613, centre (5135.2, 4011.8) from the map's own `Morton` label). The radius is 150 m, wider than the
-villages': Morton is a harbour town and 120 m would have cut off the quay houses and the west end.
-[overview-top-labelled.jpg](img/overview-top-labelled.jpg) marks the mapped buildings and slots (yellow); the blue
-boxes are the alternatives the mapping lists. The pictures are `look` shots of vanilla `CoreOnEveron`: the civic and
-street shots and the two interior shots (the church b22 and the municipal office b05) failed because the pool had no
-Workbench slot left, so Morton has only the five overview views. The hall and the church interiors are looked at by
-their fit cards.
-
-## What is there
-
-A harbour town on the south coast, 6.8 km from the Saint-Philippe safe zone's centre (4503, 10772), so there is no
-overlap. A square with a fountain, benches, a notice board and a map board at its centre; the pub b04 on its north-west
-corner, the clothes store b03 and a townhouse b02 on the north side, the municipal office b05 to the north-east on the
-main road r03 and the church group b22 to the south-east; the newspaper kiosk b01 beside the phone booth and the bus
-shelter on the south-east corner. The harbour (22 pier and quay pieces, 137 to 151 m south of the square) is a separate
-job. 54 buildings in 150 m (12 houses, three townhouses, a villa, 8 garages and 20 sheds, two barns, two shops, a pub,
-a municipal office, the kiosk and a church with its addon and crypt), 46 of them with a door and an interior that is not
-ruled out. 33 roads, 15 junctions, 8 free plots. The ground falls 4 degrees to the south (31 m of relief).
+Ready gate #7026 under the island-polish epic #6012. Morton is the harbour town on the south coast of the real Everon
+map, 6.8 km from the Saint-Philippe safe zone (survey [dossier.md](dossier.md), approved slot mapping
+[mapping.json](mapping.json), building purposes [purpose.json](purpose.json), homes [homes.json](homes.json), resident
+homes [resident-homes.json](resident-homes.json)). `tools\cli town check morton --complete` passes (8 of 8 mapped slots
+fitted), `tools\cli town doors morton` passes (46 enterable buildings, each with a purpose and a carrier),
+`town-reach --place morton` passed on its first run, and 35 of the 36 action rows below were aimed at in an island
+session (`island-actions`). The 36th, the shop fascia, is out of reach from the street (#7030).
 
 ![from above, north up, mapped buildings and slots labelled](img/overview-top-labelled.jpg)
 
-## The mapping (`mapping.json`, status `proposed`)
+## Arrival and the walk
 
-`tools\cli town map morton --check --template village` passes. Eight entries: the hall, pub, shop and garage, the turf
-pole, the board and the two outposts drops.
+There is no desk to arrive at. A player comes by road or on foot to the **town board** on the kerb in front of the
+newspaper kiosk, south-east of the fountain square, beside the phone booth and the bus shelter (the map card).
+`town-reach --place morton` walks from the board to the other slots in one run:
 
-| Slot | Where | Why |
+| Walk | Walked | Straight line |
 |---|---|---|
-| hall | b05, `MunicipalOffice_E_01` (5181.1, 4033.6) | The town's own municipal office (429 m2, 14 doors) on the main road, the same prefab as the Montignac and Meaux halls, so the kit is a cut of `montignac-hall`. The tool picked the church b22; a church is not a town hall. |
-| pub | b04, `PubVillage_E_2L01_V5_Mortonka` (5107.3, 4039.1) | The town has a pub, 39 m from the fountain: the slot takes it. Matches the tool; the kit is a cut of `montignac-pub`. |
-| shop | b45, `ShopModern_E_01` (5042.9, 3955.5) | 483 m2 on the south-west road, the prefab the Meaux shop kit is cut for. The tool picked the clothes store b03 (see below). |
-| garage | b12, `Garage_E_01` (5135.4, 4071.2) | Next to a well and benches on the north lane, with its twin b14 beside it; the lock-up the Montignac, Meaux and Figari garage kits are cut for. The tool picked b41, 99 m out with nothing around it. |
-| board | b01 kiosk kerb (shared) | Matches the tool: the kiosk stands on the main road by the phone booth and the bus shelter. |
-| turf | free plot p8, hostless (5058.2, 3994.8) | 22 x 26 m, nearly flat, 79 m west-south-west of the fountain and 20 m off the road r03. p4 (840 m2) is flat and bigger but is the square's own lawn, 29 m from the fountain, where a gang pole would crowd the benches and the paths. |
-| street-life | drops on b02, b09, b10, b19 | One bench, bin or flower-box drop per town house nearest the fountain. |
-| parked-cars | drops on b04, b21, b25, b36 | The pub kerb on the square, the cottage b21 and the east roads. |
+| board to the hall door | 35 m | 35 m |
+| board to the pub | 106 m | 70 m |
+| board to the shop | 111 m | 109 m |
+| board to the garage | 100 m | 86 m |
+| board to the turf pole plot | 119 m | 102 m |
 
-Left unmapped on purpose:
+Five walks arrived, none stalled and none ran past 1.6 times its straight line; the pub walk follows the main road
+round the square. The turf plot has a wooden fence along the road side; the walk arrives, so a way in exists.
 
-- **taxi**: the board already owns the kiosk kerb (Villeneuf left its taxi unmapped too); a taxi stand for the harbour
-  can come with the harbour job.
-- **speedtrap**: the tool put it on p4, the square's own lawn; a speed trap there would crowd the benches and no police
-  card asks for one.
-- **house** (the resident doorstep slot): the four resident homes go through the residents card (#6924), as in
-  Villeneuf.
-- **depot**: the two barns b37 and b50 have door entities but no walkable floor (interior `unknown`), so they stay locked
-  barns. Nothing here has a fuel yard or a factory (the tool found none).
-- **fuel, factory, farm-plot**: no fitting building; the village template lists no farm-plot prefab.
+## The slots
 
-One call for the lead: the clothes store b03 (`ShopHouse_E_2I01t_clothesstore`, 208 m2, three floors, 38 m from the
-fountain on the square) is the most central shop in Morton and `clothing-store.json` is already cut for that very house.
-It stays fermé here because the village template has one shop slot and b45 is the general store; a second shop slot
-would open it. The harbour (piers, cement works #3251) is also a later, separate job.
-
-## The purpose table (`purpose.json`)
-
-Every enterable building has one row, so no door is left open and empty (`tools\cli town doors morton --planned`:
-46 buildings, 0 errors; the carriers are #6923's job, so each row warns `NO CARRIER` until then). Eight door-less
-buildings (the church addon b20 and crypt b23, the open sheds b15 and b35, four shed door entities) are left out.
-
-| Purpose | Buildings | Notes |
+| Slot | Building | What is there |
 |---|---|---|
-| a, for sale | b10 town house T4, b19 and b29 family houses T3, b17, b36, b46, b47, b51 and b53 village houses T2, b21 and b34 cottages T1, b52 villa T6 | Twelve homes nobody lives in, each with a `houseId`. The workshop b08 and garage b18 are sold with b10, the shed b26 with b17, the garage b13 and shed b32 with b21, the shed b42 with b34, b44 with b36, b48 with b46 and b54 with b53. |
-| b, slot | pub b04, shop b45, garage b12 (and its twin b14) | `planned`: the fit cards fill them. |
-| c, resident | b02 (Mme. H. Girard), b09 (Mr. P. Dubois), b25 (Mr. L. Fontaine), b28 (Mme. S. Bernard) | Locked to players, a brass name plate on the entrance wall. Two on the square roads, two on the outer ones. |
-| d, civic | b05 municipal office (the hall slot), b22 church | The hall slot; the church is fermé until a church slot opens it. |
-| e, locked | kiosk b01 (fermé, the board stands on its kerb), clothes store b03 (fermé), barns b37 and b50, the garages b07, b11, b24 and b41, the sheds b06, b16, b27, b30, b31, b43 and b49 | Propriété privée. |
+| board | kiosk b01 kerb | The town board with the map card and a lantern glow over it. The kiosk itself is closed. |
+| hall | b05, the municipal office on the main road | Town hall: a voiced clerk behind the long glazed counter, five ceiling lamps over the lobby and stairs, two window glows, a green "Town Hall" fascia lit from the wall. No till, no safe. |
+| pub | b04, `Mortonka`, on the north-west corner of the square | A bar with a till and a barkeeper, tables laid with cloths, five ceiling lamps, three window glows and the `MORTONKA PUB` fascia under the building's own yellow `MORTONKA` board. |
+| shop | b45, the modern shop house on the south-west road | General store: a till on the host's counter, a clerk, goods on the shelves, six ceiling lamps and a green `MORTON GENERAL STORE` fascia on the east wall. No safe, no robbable till. |
+| garage | b12, the lock-up on the north lane beside a well | Garage with a mechanic behind the counter, a plain shop till, parts shelves, tyres, three ceiling lamps, a respray livery bay in the yard with its sign and a bay lantern, and a red `MORTON GARAGE` fascia. |
+| turf | free plot p8, west-south-west of the fountain | A turf pole with Status and Take-down rows, a green bench with a Sit row, a street lamp, two flower tufts and a bin beside a log pile. |
+| street-life | houses b02, b09, b10, b19 | 12 props: three benches (b02, b09, b10), three bins (b09, b10, b19), two flower boxes (b09, b10) and four yard lamps. The benches carry the Sit row. |
+| parked-cars | b04, b21, b25, b34 drives | Four parked cars on the pub kerb, the cottage lane and the east roads, each with a street lamp beside it so it reads lit at 22:00. |
 
-Tiers come from the Saint-Philippe table in the file (a town house T4, a villa T6); the homes card (#6923) reads the
-prices it needs. Home names are neutral descriptions.
+## Homes, residents and locks
 
-## Cards filed
+Twelve homes for sale, each with a For sale sign on the entrance wall and its price on the sign's own action row:
+cottages b21 and b34 $4,000; village houses b17, b36, b46, b47, b51 and b53 $6,000; family houses b19 and b29 $8,000;
+town house b10 $10,000; villa b52 $20,000. Their garages, workshop and sheds sell with them.
 
-All labelled `hold` until the mapping is approved (the lead flips `status` to `approved`). Fit cards under #6012: hall
-#6913, pub #6914, shop #6915, garage #6916, board #6917, turf #6918, street-life #6920 (after #6878), parked-cars #6921
-(after #6879); the two "after" cards only queue behind Villeneuf's on the shared `street-life.mjs` and `parked-cars.mjs`.
-Under #6021: homes and locks #6923 and residents #6924.
+Four homes have a resident, a locked door, a brass name plate on the entrance wall and a porch light: b02 (Mrs. H.
+Girard), b09 (Mr. P. Dubois), b25 (Mr. L. Fontaine) and b28 (Mrs. S. Bernard). The church b22, the kiosk b01, the clothes
+store b03, the two barns b37 and b50 (no walkable floor), the lock-up garages and the other sheds read as private
+property. Nothing in the town is an open house.
+
+## At 22:00
+
+Street lamps stand beside the sale plates, the hall, pub, garage and shop fronts and the turf pole, the pub, hall and
+shop carry window glows, and the b09 and b10 benches have yard lamps. The look at 22:00 (`look place:morton/<slot>
+--hour 22`) finds every front and sign a player walks to: [hall](img/night-hall.jpg), [pub](img/night-pub.jpg),
+[shop](img/night-shop.jpg), [garage](img/night-garage.jpg), [turf](img/night-turf.jpg), [board](img/night-board.jpg),
+[homes and street life](img/night-homes-street-life.jpg) and [parked cars](img/night-cars.jpg). The wide and aerial
+shots flag DARK because the town is a loose spread of houses and every lamp is a small pool; the shop sheet's lamp
+close-ups say NOT-FOUND because a lamp is an invisible light, not a mesh. The shop fascia and the garage fascia read
+clearly lit in their close-ups.
+
+## Checks and known gaps
+
+- Aimed actions (`island-actions --entity <every row>`): sale signs b10, b17, b19, b21, b29, b34, b36, b46, b47, b51,
+  b52, b53; resident plates b02, b09, b25, b28; board map card; garage till, mechanic, fascia, livery bay, respray sign,
+  bay lantern; hall clerk and fascia; pub till, barkeeper and fascia; shop till and clerk; street-life benches b02, b09,
+  b10; turf pole and bench. 35 of 36 offered.
+- **The shop fascia's Read row cannot be reached from the street**: the plate is 3.55 m above the shop floor and the
+  road below it is lower, so all 96 standing spots are out of reach in height (`no_spot ... height=78 clear=18`). The
+  plate itself is visible and lit; filed as #7030.
+- The seven place-kind warnings of `town check` (Hall, Clerk, PubBar, StoreCounter, Garage, turf-pole, TownBoard in no
+  system's `m_aPlaces`) are the pack's kinds, found by their own components; they predate this gate.
+- The clothes store b03 on the square (208 m2, three floors, `clothing-store.json` is cut for it) stays closed: the
+  village template has one shop slot and b45 holds it. A second shop slot would open it.
+- The harbour (piers and quay, 137 to 151 m south of the square) and the cement works (#3251) are a separate job; there
+  is no taxi, speed trap, depot or fuel slot here (see the mapping's unmapped notes).

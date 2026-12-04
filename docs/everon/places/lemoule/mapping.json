@@ -97,7 +97,11 @@
         },
         {
           "place": "lemoule",
-          "building": "b13"
+          "building": "b13",
+          "nudge": [
+            -1.1,
+            -0.5
+          ]
         }
       ],
       "why": [
