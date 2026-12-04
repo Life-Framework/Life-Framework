@@ -9,6 +9,21 @@ GenericEntity Fit_montignac_depot_Place {
  }
  coords 4612.9 158.4 7012.3
 }
+GenericEntity Fit_montignac_depot_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{A1A47A5A9818F441}" {
+   m_vBoxHalfM 3.2 0 2.4
+   m_fBoxHeightM 8
+   m_fBoxBelowM 4
+   m_fRepeatS 5
+   m_aPrefabs {
+    "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et"
+   }
+  }
+ }
+ coords 4609.721 158.4 6994.609
+ angleY -3
+}
 SCR_DestructibleBuildingEntity Fit_montignac_depot_tank_grey : "{389D6DF9941FF22D}Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_grey.et" {
  coords 4620.019 0 7000.657
  angleY 177
@@ -196,5 +211,17 @@ GameEntity Fit_montignac_depot_depot_lamp_board : "{50E6A3845C9F20FD}Prefabs/Pro
 }
 GenericEntity Fit_montignac_depot_depot_glow_board : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
  coords 4605.832 159.423 6994.305
+ angleY -3
+}
+GenericEntity Fit_montignac_depot_drum_sign : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4616.616 158.506 6991.065
+ angleY 117
+}
+GameEntity Fit_montignac_depot_depot_lamp_sign : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4616.616 159.596 6991.065
+ angleY -3
+}
+GenericEntity Fit_montignac_depot_depot_glow_sign : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4616.616 159.876 6991.065
  angleY -3
 }

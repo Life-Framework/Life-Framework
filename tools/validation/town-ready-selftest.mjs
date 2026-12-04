@@ -5,7 +5,7 @@
 // red-proof: 2026-11-17 with verdict() returning [] this printed "FAIL not run counts as not ready: expected 2, got 0" and "a failed check is one problem"; restored, PASS.
 import { readFileSync } from "node:fs";
 import { switchOffLines, parseReach, verdict } from "../town/ready.mjs";
-import { acceptanceMarkers, boardFrontPoint, boardSignPoint, lockedBuildings, observerStand, outsideWall, slotTargets } from "../../agent-box/proofs/town-reach.mjs";
+import { acceptanceMarkers, boardFrontPoint, boardSignPoint, lockedBuildings, observerStand, outsideWall, slotTargets, viaOf } from "../../agent-box/proofs/town-reach.mjs";
 
 const fails = [];
 const eq = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) fails.push(`${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
@@ -65,6 +65,11 @@ eq(th[0].to, { x: 0, y: 5, z: 2.5 }, "an entrance-less building is aimed at 2.5 
 eq(outsideWall([[0, 5], [20, 5], [20, 15], [0, 15]], { x: 10, z: 0 }, 1), { x: 10, y: 1, z: 2.5 }, "a start straight south of the wall: 2.5 m out from its nearest point");
 eq(outsideWall(null, { x: 0, z: 0 }, 0), null, "no outline, no outside point (the centre stands)");
 eq(slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2, entrances: [{ side: "front", x: 5, y: 0, z: 6 }] }, { id: "b2", x: 9, y: 0, z: 9 }] }, { slots: { arrival: { building: "b1" }, shop: { building: "b2" } } })[0].to, { x: 9, y: 0, z: 9 }, "no outline keeps the centre");
+// red-proof: Figari's turf walk went NW into a pocket of house walls and stalled 17 m into 71 (#6971); without viaOf the walk had no waypoint and printed the stall.
+const reachFile = JSON.parse(readFileSync(new URL("../../docs/everon/places/figari/reach.json", import.meta.url), "utf8"));
+eq(viaOf(reachFile, "turf").length, 2, "Figari's turf walk goes through two road waypoints");
+eq(viaOf({ turf: { via: [{ x: 1, y: 2, z: 3 }, { x: "a" }] } }, "turf"), [{ x: 1, y: 2, z: 3 }], "a waypoint with no number is dropped");
+eq(viaOf({}, "hall"), [], "a slot with no entry has no waypoints");
 eq(observerStand("saint-philippe", t), null, "the arrival slot is where the player already stands");
 eq(observerStand("x", []), null, "no target, no stand");
 
