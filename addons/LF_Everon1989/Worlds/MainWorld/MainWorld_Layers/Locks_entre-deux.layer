@@ -86,11 +86,3 @@ GenericEntity Lock_entre_deux_sp_b22 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses
  }
  coords 5789.7 205.6 6982.6
 }
-GenericEntity Lock_entre_deux_sp_b23 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 5795.1 217.3 7087.2
-}
