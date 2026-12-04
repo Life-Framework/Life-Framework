@@ -13,6 +13,7 @@
   "slots": {
     "house": {
       "building": "b14",
+      "kit": "saint-philippe-districts-house",
       "score": 0.873,
       "why": [
         "type house (first choice): House_Village_E_1I04sr_green, 234.2 m2, 2 floors, interior yes, 7 furnished props; the districts home kit"
