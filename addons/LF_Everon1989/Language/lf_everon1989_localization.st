@@ -9709,6 +9709,21 @@ StringTable {
      Target_en_us "The newsstand kiosk by the pub: papers, postcards, stationery and the tourist map."
      Comment "What line of the newsagent kiosk sign (island polish #6050)."
     }
+    CustomStringTableItem "{CA76E33F708C12D8}" {
+     Id "LF-Sign_NewsstandVilleneuf_How"
+     Target_en_us "The shutters are down. Ask in the village for the day's paper."
+     Comment "How line of the Villeneuf newsstand fascia (#6967)."
+    }
+    CustomStringTableItem "{FBAABE6B818F6A5D}" {
+     Id "LF-Sign_NewsstandVilleneuf_Title"
+     Target_en_us "Newsstand"
+     Comment "Title painted on the plate over the kiosk window on the square of Villeneuf (#6967): covers the vanilla Czech fascia lettering of the booth. Shown in the prompt as Read: Newsstand."
+    }
+    CustomStringTableItem "{EA7C0AF33F69BE09}" {
+     Id "LF-Sign_NewsstandVilleneuf_What"
+     Target_en_us "The newspaper kiosk on the south side of the village square."
+     Comment "What line of the Villeneuf newsstand fascia (#6967)."
+    }
     CustomStringTableItem "{2C369D85CBC200FE}" {
      Id "LF-Sign_Orchard_How"
      Target_en_us "*Gather Apple* or *Gather Plum* from a tree, then *Make 1 apple juice with 3 apples* at the juicer under the lean-to"
