@@ -9,10 +9,10 @@
   "kinds": [
     "turf-pole"
   ],
-  "rows": 5,
+  "rows": 7,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-12-03"
+  "date": "2026-12-04"
 }
