@@ -39,6 +39,9 @@ GenericEntity ResidentPlate_saint_philippe_sp_b17 : "{9182BD264965878C}Prefabs/P
  angleY 170
  scale 0.5
 }
+GenericEntity ResidentLight_saint_philippe_sp_b17 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4472.281 17.5 10648.177
+}
 GenericEntity ResidentDoor_saint_philippe_sp_b17 {
  components {
   LF_ResidentAnchorComponent "{16BAA0CCBFCFBF86}" {
@@ -84,6 +87,9 @@ GenericEntity ResidentPlate_saint_philippe_sp_b117 : "{9182BD264965878C}Prefabs/
  coords 4644.497 23.6 10732.902
  angleY -3
  scale 0.5
+}
+GenericEntity ResidentLight_saint_philippe_sp_b117 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4644.484 24.3 10733.152
 }
 GenericEntity ResidentDoor_saint_philippe_sp_b117 {
  components {
@@ -131,6 +137,9 @@ GenericEntity ResidentPlate_saint_philippe_sp_b50 : "{9182BD264965878C}Prefabs/P
  angleY -1
  scale 0.5
 }
+GenericEntity ResidentLight_saint_philippe_sp_b50 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4386.536 12.4 10758.672
+}
 GenericEntity ResidentDoor_saint_philippe_sp_b50 {
  components {
   LF_ResidentAnchorComponent "{773CB7271FF2F550}" {
@@ -176,6 +185,9 @@ GenericEntity ResidentPlate_saint_philippe_sp_b09 : "{9182BD264965878C}Prefabs/P
  coords 4501.873 16.3 10736.625
  angleY 171
  scale 0.5
+}
+GenericEntity ResidentLight_saint_philippe_sp_b09 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4501.912 17 10736.378
 }
 GenericEntity ResidentDoor_saint_philippe_sp_b09 {
  components {
