@@ -1,0 +1,989 @@
+{
+  "schema": 1,
+  "kit": "gravette-shop",
+  "system": "store",
+  "source": {
+    "file": "tools/town/kits/sources/bakery.layer",
+    "also": [
+      "docs/everon/catalog-props.json",
+      "addons/LF_Everon1989/Prefabs/Buildings/GeneralStore/GeneralStore.et",
+      "tools/town/kits/sources/general-store.layer",
+      "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Shops.layer"
+    ],
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{1F0A3A2A077ED92F}Prefabs/Structures/Houses/Village/House_Village_E_1I02/Furniture/House_Village_E_1I02_Furniture.et"
+  },
+  "anchoring": {
+    "floorY": 0.487,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.487
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -1,
+        -0.2
+      ],
+      "max": [
+        5.1,
+        3.9
+      ]
+    },
+    "front": "-z",
+    "counters": [
+      {
+        "id": "shop-counter-1",
+        "wall": "free",
+        "edgeGap": 0
+      }
+    ],
+    "adapt": "A village general store in the middle rooms of a House_Village_E_1I02_Furniture house (Gravette b01, #6810): the bedroom and dining furniture of the front room is hidden by a box carrier, the counter runs along z with its finished front toward the customers on the -x side, the till on it (no safe, no robbable till: the film till opens the shop and pays), the clerk behind it, two goods shelves on the east wall stocked on measured board heights, ceiling fill lights for 22:00 and the shop_gravette fascia. Rows are rigid: shift, never stretch."
+  },
+  "clear": [
+    {
+      "prefab": "{990827BD66BE9397}Prefabs/Props/Furniture/Bed_02.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{473922A1279485A9}Prefabs/Props/Furniture/Carpet_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{148E2BA12B48CFBA}Prefabs/Props/Furniture/PlantRoom_04.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{1C531149AF99ACD1}Prefabs/Props/Furniture/TableDining_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{666D9AE790BA141C}Prefabs/Props/Civilian/Typewriter_01/Typewriter_01_Base.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{9C231B6AC1BD0A26}Prefabs/Props/Civilian/Broom_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{A84A73E9D9D4B20E}Prefabs/Props/Furniture/Shelf_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{CFB893B8084ECD2B}Prefabs/Props/Furniture/Armchair_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{CFF3A41D0D674C93}Prefabs/Props/Civilian/VacuumCleaner_01/VacuumCleaner_01_blue.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{D21DAFB24F46D64C}Prefabs/Props/Furniture/Nightstand_02.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{D62A80FF7E61B2FA}Prefabs/Props/Furniture/LightTable_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{F77F7F847CC6455F}Prefabs/Props/Furniture/Bookshelf_01/Bookshelf_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{FA81E4DDBA1189AF}Prefabs/Props/Furniture/LampInterior_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    },
+    {
+      "prefab": "{01E3612B337477CC}Prefabs/Props/Civilian/CoatHook_01.et",
+      "box": {
+        "offset": [
+          0.6,
+          1.9
+        ],
+        "half": [
+          5.3,
+          2.1
+        ],
+        "height": 4
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "shop-counter-1",
+      "prefab": "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        3.1499999999999995,
+        0.378,
+        2.3
+      ],
+      "yaw": -90,
+      "floor": "f0",
+      "wall": "free",
+      "mount": "free",
+      "free": true
+    },
+    {
+      "id": "shop-till",
+      "name": "Shop_GeneralStore_Till",
+      "prefab": "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et",
+      "role": "till",
+      "verb": "on shop-counter-1",
+      "offset": [
+        3.1499999999999995,
+        1.418,
+        2.8
+      ],
+      "yaw": -90,
+      "from": "Shops.layer",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sKind": "\"FilmTill\"",
+            "m_sId": "\"street_gravette\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sShopName": "\"#LF-Shop_Name_General\"",
+            "m_sShopDescription": "\"#LF-Shop_Desc_General\"",
+            "m_sStockId": "\"general_store\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        }
+      ],
+      "floor": "f0"
+    },
+    {
+      "id": "shop-clerk",
+      "name": "Gravette_Shop_clerk",
+      "prefab": "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        4.1499999999999995,
+        0.487,
+        3.0999999999999996
+      ],
+      "yaw": -90,
+      "class": "LF_NpcBaseEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "shop-shelf-1",
+      "prefab": "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        5.1,
+        0.487,
+        1.75
+      ],
+      "yaw": -90,
+      "floor": "f0",
+      "wall": "+x"
+    },
+    {
+      "id": "shop-shelf-2",
+      "prefab": "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        5.1,
+        0.487,
+        3.45
+      ],
+      "yaw": -90,
+      "floor": "f0",
+      "wall": "+x"
+    },
+    {
+      "id": "shop-goods-1-11",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        1.13,
+        0.525
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-12",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        1.147,
+        0.765
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-13",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        1.158,
+        1.005
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-14",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        1.078,
+        1.245
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-15",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        1.101,
+        1.485
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-21",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        1.568,
+        0.525
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-22",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        1.568,
+        0.765
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-23",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        1.584,
+        1.005
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-24",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        1.574,
+        1.245
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-25",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        1.568,
+        1.485
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-31",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        2.061,
+        0.525
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-32",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        2.062,
+        0.765
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-33",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        2.061,
+        1.005
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-34",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        2.061,
+        1.245
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-1-35",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-1",
+      "offset": [
+        4.89,
+        2.061,
+        1.485
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-11",
+      "prefab": "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        1.158,
+        2.23
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-12",
+      "prefab": "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        1.101,
+        2.47
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-13",
+      "prefab": "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        1.13,
+        2.71
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-14",
+      "prefab": "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        1.147,
+        2.95
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-15",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        1.075,
+        3.19
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-21",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        1.568,
+        2.23
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-22",
+      "prefab": "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        1.584,
+        2.47
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-23",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        1.568,
+        2.71
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-24",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        1.574,
+        2.95
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-25",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        1.571,
+        3.19
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-31",
+      "prefab": "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        2.062,
+        2.23
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-32",
+      "prefab": "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        2.061,
+        2.47
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-33",
+      "prefab": "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        2.061,
+        2.71
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-34",
+      "prefab": "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        2.061,
+        2.95
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-goods-2-35",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on shop-shelf-2",
+      "offset": [
+        4.89,
+        2.061,
+        3.19
+      ],
+      "yaw": 90,
+      "floor": "f0"
+    },
+    {
+      "id": "shop-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -4.6,
+        3.1,
+        1.8
+      ],
+      "yaw": -90,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"shop_gravette\"",
+            "m_vRimColor": "0.9 0.82 0.55",
+            "m_vPaintColor": "0.1 0.28 0.17",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "-x",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.12
+    },
+    {
+      "id": "shop-fill-1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3.2,
+        2.8,
+        0.9
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "free"
+    },
+    {
+      "id": "shop-fill-2",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.2,
+        2.8,
+        0.9
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "free"
+    },
+    {
+      "id": "shop-fill-3",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.2,
+        2.8,
+        3
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "free"
+    },
+    {
+      "id": "shop-fill-4",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3.2,
+        2.8,
+        3.2
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "free"
+    },
+    {
+      "id": "shop-glow-1",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.95,
+        2.1,
+        0.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "shop-glow-1",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "shop-glow-2",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.95,
+        2.1,
+        3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "shop-glow-2",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}

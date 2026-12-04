@@ -61,6 +61,7 @@
     },
     "shop": {
       "building": "b01",
+      "kit": "gravette-shop",
       "score": 0.758,
       "why": [
         "type house",
