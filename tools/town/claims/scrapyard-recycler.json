@@ -8,11 +8,11 @@
   "kinds": [
     "ScrapRecycler"
   ],
-  "rows": 38,
+  "rows": 15,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_scrapyard_recycler_Place"
   },
-  "date": "2026-11-21"
+  "date": "2026-12-04"
 }
