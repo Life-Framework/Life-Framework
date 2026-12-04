@@ -1,0 +1,343 @@
+{
+ "schema": 1,
+ "template": "town",
+ "place": "saint-pierre",
+ "status": "proposed",
+ "note": "A proposal for the lead to approve (#7040, island polish #6021). Approval is a reviewed PR holding only this file. `tools\\cli town map saint-pierre --template town --check` passes. Slots on the real buildings only; the harbour (250-330 m east) is a separate dossier and card.",
+ "dossier": {
+  "schema": 1,
+  "generated": "2026-12-04",
+  "buildings": 120,
+  "freePlots": 8
+ },
+ "slots": {
+  "arrival": {
+   "building": "b54",
+   "why": [
+    "MunicipalOffice_E_01 (government), 429 m2, 16 door entities, 115 m S of the scout centre (9712.7, 1445.8)",
+    "the town hall (government office) on the south road, the vanilla civic building: the clerk, the job counter and the town's first stop, as at Saint-Philippe b45"
+   ]
+  },
+  "hostel": {
+   "building": "b03",
+   "why": [
+    "House_Town_E_2I02 (townhouse), 247.9 m2, 15 door entities, 32 m W of the scout centre (9656.9, 1555)",
+    "a three-floor town house (15 doors) on the west side of the square, 32 m out: the rooms-to-let house of the town"
+   ]
+  },
+  "cafe": {
+   "building": "b46",
+   "why": [
+    "PubVillage_E_2L01_V6_Upirata (pub), 304.3 m2, 10 door entities, 111 m W of the scout centre (9578.7, 1548.3)",
+    "the vanilla village pub (PubVillage_E_2L01_V6_Upirata) on the west road: the town's one pub. The tool's pick was the drugstore b01; the pub stays the pub"
+   ]
+  },
+  "bank": {
+   "building": "b02",
+   "why": [
+    "House_Town_E_2I02_v2 (townhouse), 247.9 m2, 15 door entities, 27 m SW of the scout centre (9678.1, 1533.4)",
+    "the town house on the south corner of the square, 27 m out (the tool's first choice): a small branch with the ATM the world bible asks for; the vault room is a fitting question"
+   ]
+  },
+  "police": {
+   "building": "b09",
+   "why": [
+    "Villa_E_2I01_Police (police), 194.3 m2, 8 door entities, 55 m NW of the scout centre (9638.5, 1579.9)",
+    "the vanilla police villa (Villa_E_2I01_Police): the gendarmerie post of the world bible"
+   ]
+  },
+  "clinic": {
+   "building": "b01",
+   "why": [
+    "ShopHouse_E_2I01t_drugstore (shop), 208.3 m2, 14 door entities, 27 m SW of the scout centre (9666.7, 1543.5)",
+    "the vanilla drugstore shop house on the square (ShopHouse_E_2I01t_drugstore): the doctor's surgery and dispensary the world bible asks for. The tool's pick was the cottage b18 (124 m2): the drugstore already reads as a pharmacy front"
+   ]
+  },
+  "general-store": {
+   "building": "b25",
+   "why": [
+    "ShopModern_E_01 (shop), 483.1 m2, 9 door entities, 100 m E of the scout centre (9782.8, 1592.2)",
+    "the modern shop (ShopModern_E_01, 483 m2) on the east road towards the harbour: groceries plus the chandler's shelf (boat and fishing kit) of the world bible"
+   ]
+  },
+  "clothing": {
+   "building": "b16",
+   "why": [
+    "ShopHouse_E_2I01t_clothesstore (shop), 208.3 m2, 14 door entities, 79 m S of the scout centre (9708, 1481.6)",
+    "the vanilla clothes-store shop house south of the square"
+   ]
+  },
+  "hardware": {
+   "building": "b102",
+   "why": [
+    "ShopHouse_E_2I01t_householdwares (shop), 208.3 m2, 14 door entities, 169 m SE of the scout centre (9791.7, 1424)",
+    "the vanilla household-wares shop house on the south-east road: hardware and household goods"
+   ]
+  },
+  "gun-counter": {
+   "building": "b04",
+   "why": [
+    "House_Town_E_2I01 (townhouse), 208.3 m2, 13 door entities, 38 m S of the scout centre (9686.6, 1520.8)",
+    "the town house south of the square (208 m2): Saint-Pierre has no gun-shop building, so the counter goes in a ground-floor room as at Saint-Philippe; the template requires the slot"
+   ]
+  },
+  "fuel": {
+   "building": "b101",
+   "why": [
+    "FuelStation_E_01_building (fuel), 60 m2, 2 door entities, 169 m N of the scout centre (9705.4, 1726.8)",
+    "the vanilla fuel station on the north road (FuelStation_E_01_building, the tank b105 beside it)"
+   ]
+  },
+  "fence": {
+   "building": "b112",
+   "why": [
+    "Garage_E_01 (garage), 48.5 m2, 2 door entities, 185 m NE of the scout centre (9848.8, 1651.7)",
+    "a lone lock-up garage on the north-east edge (Garage_E_01), out of sight of the gendarmerie: the back-alley buyer"
+   ]
+  },
+  "newsagent": {
+   "building": "b19",
+   "why": [
+    "NewspaperBooth_E_01_redwhite (kiosk), 20.5 m2, 1 door entities, 86 m SE of the scout centre (9742.6, 1490.9)",
+    "the vanilla newspaper booth (NewspaperBooth_E_01_redwhite) on the south-east road"
+   ]
+  },
+  "church": {
+   "building": "b07",
+   "why": [
+    "ChurchSmall_E_01 (church), 345.7 m2, 8 door entities, 49 m N of the scout centre (9685.7, 1607.6)",
+    "the vanilla small church north of the square (ChurchSmall_E_01); the scout went inside"
+   ]
+  },
+  "chapel": {
+   "building": "b83",
+   "why": [
+    "Chapel_01_base (chapel), 22.1 m2, 1 door entities, 150 m E of the scout centre (9829.8, 1609.3)",
+    "the wayside chapel (Chapel_01_base) on the east road beside the fire station"
+   ]
+  },
+  "board": {
+   "building": "b54",
+   "shared": true,
+   "why": [
+    "street furniture on the frontage of b54 (MunicipalOffice_E_01), 115 m from the centre; the kit sets it against the kerb",
+    "the notice board on the town-hall kerb, beside the arrival counter. The tool's pick was the drugstore front b01, which holds the clinic"
+   ]
+  },
+  "labour": {
+   "building": "b54",
+   "shared": true,
+   "why": [
+    "street furniture on the frontage of b54 (MunicipalOffice_E_01), 115 m from the centre; the kit sets it against the kerb",
+    "the day-labour board beside the notice board at the town hall"
+   ]
+  },
+  "jail": {
+   "building": "b09",
+   "shared": true,
+   "why": [
+    "street furniture on the frontage of b09 (Villa_E_2I01_Police), 55 m from the centre; the kit sets it against the kerb",
+    "the holding cell at the gendarmerie post (shared with the police slot)"
+   ]
+  },
+  "square-life": {
+   "building": "b02",
+   "shared": true,
+   "why": [
+    "street furniture on the frontage of b02 (House_Town_E_2I02_v2), 27 m from the centre; the kit sets it against the kerb",
+    "benches, bins and flower boxes on the square between b01, b02 and b03"
+   ]
+  },
+  "bank-beat": {
+   "building": "b02",
+   "shared": true,
+   "why": [
+    "street furniture on the frontage of b02 (House_Town_E_2I02_v2), 27 m from the centre; the kit sets it against the kerb",
+    "the evening patrol point outside the bank on the square"
+   ]
+  },
+  "taxi": {
+   "building": "b03",
+   "shared": true,
+   "why": [
+    "street furniture on the frontage of b03 (House_Town_E_2I02), 32 m from the centre; the kit sets it against the kerb",
+    "the taxi stand on the square kerb beside the hostel"
+   ]
+  },
+  "fuel-run": {
+   "building": "b101",
+   "shared": true,
+   "why": [
+    "street furniture on the frontage of b101 (FuelStation_E_01_building), 169 m from the centre; the kit sets it against the kerb",
+    "the fuel delivery job starts at the fuel station"
+   ]
+  },
+  "street-life": {
+   "drops": [
+    {
+     "place": "saint-pierre",
+     "building": "b12"
+    },
+    {
+     "place": "saint-pierre",
+     "building": "b18"
+    },
+    {
+     "place": "saint-pierre",
+     "building": "b24"
+    },
+    {
+     "place": "saint-pierre",
+     "building": "b45"
+    }
+   ],
+   "why": [
+    "island polish #6021, card #7040: one bench, bin or flower-box drop on each of four homes within 100 m of the square (south, west, south-west), none of them a slot host"
+   ]
+  },
+  "parked-cars": {
+   "drops": [
+    {
+     "place": "saint-pierre",
+     "building": "b12"
+    },
+    {
+     "place": "saint-pierre",
+     "building": "b22"
+    },
+    {
+     "place": "saint-pierre",
+     "building": "b45"
+    },
+    {
+     "place": "saint-pierre",
+     "building": "b57"
+    }
+   ],
+   "why": [
+    "parked-car markers on the driveways of the south, north, west and south-east approaches; none on a slot frontage"
+   ]
+  },
+  "atms": {
+   "drops": [
+    {
+     "place": "saint-pierre",
+     "building": "b46"
+    },
+    {
+     "place": "saint-pierre",
+     "building": "b25"
+    }
+   ],
+   "why": [
+    "the world bible's ATM: one on the pub wall (west) and one by the modern shop (east, the harbour road); the bank b02 carries its own"
+   ]
+  },
+  "bus-stops": {
+   "drops": [
+    {
+     "place": "saint-pierre",
+     "building": "b54"
+    },
+    {
+     "place": "saint-pierre",
+     "building": "b07"
+    }
+   ],
+   "why": [
+    "a stop at the town hall (south) and one by the church (north), the two ends of the main street"
+   ]
+  },
+  "police-cars": {
+   "drops": [
+    {
+     "place": "saint-pierre",
+     "building": "b09"
+    }
+   ],
+   "why": [
+    "the gendarmerie's car on the villa drive"
+   ]
+  },
+  "harbour": {
+   "none": true,
+   "reason": "the harbour site 250-330 m east (16 garages, 5 industrial) is its own dossier, saint-pierre-harbour, mapped by the split card; the tool's pick (the shed b15) is a garden shed"
+  },
+  "market": {
+   "none": true,
+   "reason": "no market square: the fish counter and nets belong on the quay, mapped with the harbour"
+  },
+  "range": {
+   "none": true,
+   "reason": "no shooting range building: the tool's pick (the shed b93) is a 16 m2 garden shed"
+  },
+  "supermarket": {
+   "none": true,
+   "reason": "one grocer is enough: the modern shop b25 is the general store; the tool's pick b88 is a town house, kept as a home"
+  },
+  "seed-feed": {
+   "none": true,
+   "reason": "no farm trade in a fishing town; the tool's pick b05 is a lock-up garage"
+  },
+  "farm": {
+   "none": true,
+   "reason": "the barn b49 is an outbuilding of the north farm, locked"
+  },
+  "tow-yard": {
+   "none": true,
+   "reason": "no tow yard building; the tool's pick b08 is one of three lock-up garages by the square"
+  },
+  "carlot": {
+   "none": true,
+   "reason": "no car lot; the workshop b27 is a private workshop, locked"
+  },
+  "org": {
+   "none": true,
+   "reason": "no organisation office; the tool's pick b21 is a works cabin, locked"
+  },
+  "parcel": {
+   "none": true,
+   "reason": "no parcel depot building; the newspaper booth b19 holds the newsagent"
+  },
+  "residents": {
+   "none": true,
+   "reason": "residents live in the purpose.json rows c (the residents card), not one slot building"
+  },
+  "pond": {
+   "none": true,
+   "reason": "no pond in the survey; the tool's pick b119 is a shed"
+  },
+  "chess": {
+   "none": true,
+   "reason": "no park or square tables to stand them on"
+  },
+  "farm-supply": {
+   "none": true,
+   "reason": "no farm trade in a fishing town"
+  },
+  "merchant-timber": {
+   "none": true,
+   "reason": "no timber trade"
+  },
+  "memorial": {
+   "none": true,
+   "reason": "no memorial in the survey"
+  },
+  "safe-zone": {
+   "none": true,
+   "reason": "the safe zone is Saint-Philippe"
+  },
+  "bar": {
+   "none": true,
+   "reason": "the pub b46 (the cafe slot) is the bar"
+  },
+  "helipads": {
+   "none": true,
+   "reason": "no pad site in the town"
+  },
+  "chapel-pink": {
+   "none": true,
+   "reason": "one chapel only (b83)"
+  }
+ }
+}
