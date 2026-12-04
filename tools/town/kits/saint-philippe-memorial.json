@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-memorial",
+  "system": "events",
+  "source": {
+    "file": "tools/town/kits/sources/saint-philippe-memorial.layer",
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -9,
+        19.4
+      ],
+      "max": [
+        -2,
+        22.2
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit on the church forecourt: +z is the door side of b07 (the facade stands 16.9 m from the building centre), x runs along the front. A plaque board on posts faces the street with a row of pink and red begonia pots and three candle holders at its foot, a green bench faces it from the other side of the path, and a street lamp stands behind for the 22:00 noon-rite crowd. The slot's place marker is the `Memorial` kind. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "memorial-plaque",
+      "name": "Memorial_Plaque",
+      "prefab": "{7863BDC6872929FF}Prefabs/Props/Signs/LF_Sign_Posts.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        20.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"memorial\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "memorial-candle-1",
+      "name": "Memorial_Candle_1",
+      "prefab": "{F5B5608E37C75332}Prefabs/Props/Civilian/CandleHolderDecorative_01/CandleHolderDecorative_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -7.2,
+        0,
+        19.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "memorial-candle-2",
+      "name": "Memorial_Candle_2",
+      "prefab": "{F5B5608E37C75332}Prefabs/Props/Civilian/CandleHolderDecorative_01/CandleHolderDecorative_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        19.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "memorial-candle-3",
+      "name": "Memorial_Candle_3",
+      "prefab": "{F5B5608E37C75332}Prefabs/Props/Civilian/CandleHolderDecorative_01/CandleHolderDecorative_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.8,
+        0,
+        19.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "memorial-flowers-pink",
+      "name": "Memorial_Flowers_Pink",
+      "prefab": "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -8.2,
+        0,
+        19.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "memorial-flowers-red",
+      "name": "Memorial_Flowers_Red",
+      "prefab": "{8393B4106B8D45A0}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -3.8,
+        0,
+        19.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "memorial-bench",
+      "name": "Memorial_Bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -6,
+        0,
+        22.2
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": -0.016
+    },
+    {
+      "id": "memorial-lamp",
+      "name": "Memorial_Lamp",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -9,
+        0,
+        21.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "figari",
+  "status": "approved",
+  "note": "Card #6854 (island polish #6021) proposes the village template's required slots (hall, board), the shop the village really has (the food shop-house b11), the garage on a lock-up at the Provins road, the `turf` slot the pole needs, and the street-life and parked-cars drops so the square reads as lived-in. The tool's own proposal put the hall on the far house b27, the shop on the hall house and a pub on the food shop-house; Figari has no pub, so the pub slot, fuel, house, depot, factory, farm-plot, speedtrap and taxi stay unmapped (no station, pub or yard; the houses are homes, purpose.json). Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map figari --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-04",
+    "buildings": 34,
+    "freePlots": 8
+  },
+  "slots": {
+    "hall": {
+      "building": "b02",
+      "kit": "figari-hall",
+      "score": 0.832,
+      "why": [
+        "type house",
+        "large: 663 m2, 17.7 m out",
+        "interior yes",
+        "House_Village_E_1L03t, 663 m2, 13 door entities, on the square beside the well, the statue and the benches; the same prefab as the Gravette, Tyrone and Entre-Deux halls. The tool's first pick, b27 (the same house, 98 m out at the north gate), is better kept as a home for sale"
+      ],
+      "alternatives": [
+        {
+          "building": "b27",
+          "score": 0.838
+        },
+        {
+          "building": "b10",
+          "score": 0.724
+        }
+      ]
+    },
+    "shop": {
+      "building": "b11",
+      "kit": "figari-shop",
+      "score": 0.856,
+      "why": [
+        "type shop",
+        "near: 208.3 m2, 53.6 m out",
+        "interior yes",
+        "ShopHouse_E_2I01t_foodstore, the village's one shop house (3 floors, 14 door entities, the interior shot by the scout), on the main street south of the square; the shop kit is cut for it by the shop card (it is not a house, so the stock general-store kit does not fit)"
+      ],
+      "alternatives": [
+        {
+          "building": "b02",
+          "score": 0.794
+        },
+        {
+          "building": "b03",
+          "score": 0.763
+        }
+      ]
+    },
+    "garage": {
+      "building": "b31",
+      "kit": "figari-garage",
+      "score": 0.907,
+      "why": [
+        "type garage (first choice)",
+        "far: 48.5 m2, 108 m out",
+        "Garage_E_01, the same lock-up shell as the Meaux, Chotain and Montignac garages, at the north gate where the road from Provins comes in: the first work stop for a player arriving"
+      ],
+      "alternatives": [
+        {
+          "building": "b33",
+          "score": 0.875
+        },
+        {
+          "building": "b20",
+          "score": 0.817
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p1",
+      "hostless": true,
+      "kit": "figari-turf",
+      "why": [
+        "p1 (34 x 30 m, 1020 m2, flat) is the largest free plot within the slot's 80 m reach, 73 m north-west of the square and 18 m from the lock-up b09, 24 m off the road r18",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "figari",
+          "building": "b03"
+        },
+        {
+          "place": "figari",
+          "building": "b04"
+        },
+        {
+          "place": "figari",
+          "building": "b05"
+        },
+        {
+          "place": "figari",
+          "building": "b13"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6854: benches, bins, flower boxes and washing lines on the village's homes, one drop per house: b03 (31.7 m out, north), b04 (32.4 m, south-west), b05 (40.3 m, south) and b13 (58.3 m, west), all within 60 m of the survey centre, so the props read as lived-in street life",
+        "none hosts another slot (b02 holds the hall, b11 the shop, b31 the garage, b01 the board, p1 the turf pole), so the props never crowd a counter, the board kerb or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "figari",
+          "building": "b11"
+        },
+        {
+          "place": "figari",
+          "building": "b06"
+        },
+        {
+          "place": "figari",
+          "building": "b14"
+        },
+        {
+          "place": "figari",
+          "building": "b13"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6854: four parked-car markers: the shop kerb (b11) and the driveways of b06, b14 and b13, so the main street and the west road are not empty",
+        "the 14 m margin covers a driveway or a bay on the kerb; none may stand on the board kerb (b01 frontage), the turf pole's plot or a door, which the fit card's contact check enforces"
+      ]
+    },
+    "board": {
+      "building": "b01",
+      "kit": "figari-board",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01 (kiosk), 6.6 m from the centre, beside the well, the statue and the benches; the kit sets it against the kerb"
+      ]
+    }
+  }
+}

@@ -14,7 +14,7 @@ GameEntity : "{D9842C11742C00CF}Prefabs/Props/Civilian/Fireplace_01.et" {
      CanAggregate 1
      m_aProcessingInputs {
       LF_ProcessingInput "{61CF47288A545B58}" {
-       m_InputPrefab "{C9FFE295A79B6481}Prefabs/Items/Resources/log.et"
+       m_InputPrefab "{F96D821A8E47FBBA}Prefabs/Resources/WoodCutting/FirewoodBundle.et"
       }
      }
      m_aProcessingOutputs {

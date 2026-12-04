@@ -88,11 +88,11 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        5.2,
+        3.5,
         0,
-        -4.8
+        -2.6
       ],
-      "yaw": 90,
+      "yaw": 0,
       "wall": "free",
       "floor": "f0"
     },
@@ -386,7 +386,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        3,
+        6.8,
         0.094,
         -2.5
       ],

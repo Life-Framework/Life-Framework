@@ -45,7 +45,7 @@ check(nearFootprint(4394.74, 10735.6, b44, 0.5), "a point inside a footprint is 
 check(nearFootprint(4394, 10742.5, b44, 0.5) && !nearFootprint(4394, 10744, b44, 0.5), "a point within 0.5 m of an edge is refused, 1.7 m off is clear");
 
 // The plan is keyed by place (#6443): Saint-Philippe's six houses keep their props exactly, any other place's homes get the default plan.
-check(JSON.stringify(PLANS["saint-philippe"]) === JSON.stringify({ b10: ["bench", "bin"], b09: ["bench-red", "bin", "flowers"], b16: ["bench", "flowers"], b17: ["bench", "bin"], b50: ["flowers", "line"], b47: ["bin", "flowers", "line"] }), "Saint-Philippe's plan is unchanged by the keying");
+check(JSON.stringify(PLANS["saint-philippe"]) === JSON.stringify({ b10: ["bench", "bin", "lamp"], b09: ["bench-red", "bin", "flowers", "lamp"], b16: ["bench", "flowers", "lamp"], b17: ["bench", "bin", "lamp"], b50: ["flowers", "line", "lamp"], b47: ["bin", "flowers", "line", "lamp"] }), "Saint-Philippe's plan is the keyed one plus a yard lamp per house (#6080)");
 for (const id of Object.keys(PLANS["saint-philippe"])) {
   const p = planFor("saint-philippe", { id, home: true });
   check(p.kinds === PLANS["saint-philippe"][id] && p.dflt === false, `saint-philippe ${id} keeps its own plan`);
