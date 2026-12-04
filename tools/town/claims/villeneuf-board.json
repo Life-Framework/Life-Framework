@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "villeneuf",
+  "slot": "board",
+  "building": "b04",
+  "shared": true,
+  "kit": "villeneuf-board",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_villeneuf_board.layer",
+  "kinds": [
+    "TownBoard"
+  ],
+  "rows": 2,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_villeneuf_board_Place"
+  },
+  "date": "2026-12-04"
+}
