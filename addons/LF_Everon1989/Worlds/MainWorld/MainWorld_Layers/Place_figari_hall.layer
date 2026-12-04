@@ -41,15 +41,15 @@ GenericEntity Fit_figari_hall_clear {
  coords 5239.7 62.7 5351.6
 }
 GenericEntity Fit_figari_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
- coords 5241.155 63.19 5351.351
+ coords 5241.155 63.14 5351.351
  angleY 38
 }
 GenericEntity Fit_figari_hall_hall_chair_1 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
- coords 5239.21 63.19 5352.11
+ coords 5239.21 63.14 5352.11
  angleY -52
 }
 GenericEntity Fit_figari_hall_hall_chair_2 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
- coords 5240.503 63.19 5353.765
+ coords 5240.503 63.14 5353.765
  angleY -52
 }
 GenericEntity Fit_figari_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
@@ -99,10 +99,10 @@ GenericEntity Fit_figari_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Sig
  angleY 128
 }
 LF_NpcBaseEntity Fit_figari_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
- coords 5241.833 63.19 5352.218
+ coords 5241.833 63.14 5352.218
  angleY -142
 }
 GenericEntity Fit_figari_hall_hall_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 5244.45 62.992 5345.985
+ coords 5244.45 63.005 5345.985
  angleY 128
 }
