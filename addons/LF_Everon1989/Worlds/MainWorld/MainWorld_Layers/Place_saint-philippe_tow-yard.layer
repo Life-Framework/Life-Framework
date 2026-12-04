@@ -54,7 +54,7 @@ GenericEntity Fit_saint_philippe_tow_yard_wreck_uaz_1 : "{3386EAA823BE462E}Prefa
  angleY 88
 }
 GenericEntity Fit_saint_philippe_tow_yard_wreck_s105_1 : "{1A1CE09F7BCA6650}Prefabs/Props/Wrecks/S105_wreck/S105_wreck_static.et" {
- coords 4550.77 17.143 10770.313
+ coords 4539.937 16.777 10768.403
  angleY 74
 }
 GenericEntity Fit_saint_philippe_tow_yard_wreck_s105_2 : "{1A1CE09F7BCA6650}Prefabs/Props/Wrecks/S105_wreck/S105_wreck_static.et" {
@@ -62,7 +62,7 @@ GenericEntity Fit_saint_philippe_tow_yard_wreck_s105_2 : "{1A1CE09F7BCA6650}Pref
  angleY 70
 }
 GenericEntity Fit_saint_philippe_tow_yard_wreck_uaz_2 : "{3386EAA823BE462E}Prefabs/Props/Wrecks/UAZ469_wreck/UAZ469_wreck_static.et" {
- coords 4553.173 16.935 10759.567
+ coords 4542.832 16.75 10757.744
  angleY 85
 }
 GenericEntity Fit_saint_philippe_tow_yard_tyres_1 : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
