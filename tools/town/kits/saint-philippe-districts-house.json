@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "kit": "saint-philippe-districts-house",
+  "system": "residents",
+  "source": {
+    "file": "tools/town/kits/sources/saint-philippe-districts-house.layer",
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -7.9,
+        6.1
+      ],
+      "max": [
+        7.5,
+        6.9
+      ]
+    },
+    "front": "-x",
+    "counters": [],
+    "adapt": "(`front` is `-x` only so `town fit` turns the kit by 0 degrees: the dossier's first front door lies at 129 degrees, between east and south, and `+z` would turn the frame to the east wall; the rows below stay in the building's own frame.) The doorstep of the districts' terrace house (b14, House_Village_E_1I04sr_green, 21.1 x 11.1 m, #6117), in the building's own frame: +z is the south street facade, which stands about 4.5 m from the centre line of the main street (r10), so the pavement in front of it is under 1.5 m wide: no benches, only what hangs by the wall. Three street doors in that facade (at about x -4.7, 4.5 and 8.4). Two porch lanterns (a vanilla lantern on a stool against the wall, each with the pack's `LF_LanternGlow`, 18:00 to 06:00): one between the two doors at x 4.5 and 8.4, one east of the wide green door at x -4.7 (a stool in front of that barn door would block it), so every door is found at 22:00 (the house was pitch black). Private home: no till, no safe. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "porch-stool-r",
+      "name": "DistrictsHouse_PorchStool_R",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6.45,
+        0,
+        6.3
+      ],
+      "yaw": 20,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "porch-lantern-r",
+      "name": "DistrictsHouse_PorchLantern_R",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6.45,
+        0,
+        6.3
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.46
+    },
+    {
+      "id": "porch-glow-r",
+      "name": "DistrictsHouse_PorchGlow_R",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        6.45,
+        0,
+        6.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
+    },
+    {
+      "id": "porch-stool-l",
+      "name": "DistrictsHouse_PorchStool_L",
+      "prefab": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -7.4,
+        0,
+        6.3
+      ],
+      "yaw": -15,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "porch-lantern-l",
+      "name": "DistrictsHouse_PorchLantern_L",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -7.4,
+        0,
+        6.3
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.46
+    },
+    {
+      "id": "porch-glow-l",
+      "name": "DistrictsHouse_PorchGlow_L",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -7.4,
+        0,
+        6.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 0.77
+    }
+  ]
+}
