@@ -8,16 +8,11 @@
   "kinds": [
     "StoreCounter"
   ],
-  "rows": 19,
+  "rows": 23,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_saint_philippe_furniture_Place"
   },
-  "date": "2026-11-21",
-  "stamp": {
-    "kit": "furniture",
-    "prefab": "{99F6E8E52B71B137}Prefabs/Structures/Agriculture/Barn/Barn_E_01/Barn_E_01.et",
-    "layer": "6183f556732d"
-  }
+  "date": "2026-12-04"
 }
