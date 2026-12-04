@@ -9,10 +9,10 @@
   "kinds": [
     "FishingSpot"
   ],
-  "rows": 5,
+  "rows": 12,
   "destruction": {
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-11-26"
+  "date": "2026-12-04"
 }

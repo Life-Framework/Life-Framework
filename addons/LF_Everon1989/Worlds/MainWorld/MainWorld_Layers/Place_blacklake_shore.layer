@@ -24,12 +24,12 @@ GenericEntity Fit_blacklake_shore_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats
  angleY -57
 }
 GenericEntity Fit_blacklake_shore_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
- coords 9521.9 208.917 2996.9
+ coords 9521.9 208.905 2996.9
 }
 GenericEntity Fit_blacklake_shore_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 9521.9 209.544 2996.9
+ coords 9521.9 209.535 2996.9
 }
-GenericEntity Fit_blacklake_shore_sign :"{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+GenericEntity Fit_blacklake_shore_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
  components {
   LF_SignComponent "{026619B31213409D}" {
    m_sSignId "black-lake"
@@ -41,18 +41,28 @@ GenericEntity Fit_blacklake_shore_sign :"{B7B489CA36A0E9F8}Prefabs/Props/Signs/L
  coords 9520.1 208.58 2994.1
  angleY 123
 }
-GenericEntity Mapper_blacklake_shore_M1 : "{5BAA975FE04E94EF}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_green.et" {
- coords 9527.057 209.752 2989.899
+GenericEntity Fit_blacklake_shore_shore_bench_2 : "{5BAA975FE04E94EF}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_green.et" {
+ coords 9527.057 209.795 2989.899
  angleY -90
 }
-GenericEntity Mapper_blacklake_shore_M2 : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
- coords 9529 210.112 2991.1
+GenericEntity Fit_blacklake_shore_shore_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 9529 210.146 2991.1
  angleY 40
 }
-GenericEntity Mapper_blacklake_shore_M3 : "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et" {
- coords 9529.69 210.178 2988.697
+GenericEntity Fit_blacklake_shore_spot_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 9519.8 208.607 2996.9
+ angleY 115
+}
+GenericEntity Fit_blacklake_shore_camp_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+ coords 9528.4 209.983 2990.1
+}
+GenericEntity Fit_blacklake_shore_camp_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9528.4 210.613 2990.1
+}
+GenericEntity Fit_blacklake_shore_shore_kindling_crate : "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et" {
+ coords 9529.69 210.208 2988.697
  angleY 90
 }
-GenericEntity Mapper_blacklake_shore_M4 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 9525.3 209.433 2988.301
+GenericEntity Fit_blacklake_shore_shore_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 9525.3 209.477 2988.301
 }
