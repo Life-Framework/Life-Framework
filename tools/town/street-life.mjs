@@ -100,6 +100,15 @@ export const PLANS = {
     b07: ["bench", "bin", "flowers", "lamp"],
     b14: ["bench", "bin", "flowers", "lamp"],
   },
+  // Villeneuf (#6878): the default plan minus what the strict island audit warned on: the b15 bench stood through a wooden wall and
+  // its flower box through the house wall, and the b10 bin sat 0.17 m sunk into the slope, and the b08 bin has no wall to stand against. b15 keeps its bin and yard lamp, b10 its
+  // bench, flower box and lamp.
+  villeneuf: {
+    b02: ["bench", "bin", "flowers", "lamp"],
+    b08: ["bench", "flowers", "lamp"],
+    b10: ["bench", "flowers", "lamp"],
+    b15: ["bin", "lamp"],
+  },
   // Tyrone (#6803): the default plan minus what the strict island audit warned on: the b02 flower box overlapped its bench by 9 cm
   // (both lay inside the shop-lane box of the house) and the b08 yard lamp stood 0.27 m in an entry platform block. The b02 bench
   // also stood behind the island's elder bushes at 22:00 (the look showed only leaves), so b02 keeps its bin and lamp.
