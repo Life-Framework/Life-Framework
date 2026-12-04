@@ -48,7 +48,8 @@ drops and the general store's shelf; the fish counter goes on the quay with the 
 | street-life, parked-cars | drops on homes | b12, b18, b24, b45 / b12, b22, b45, b57. |
 | atms, bus-stops, police-cars | drops | ATMs on the pub and the general store; stops at the town hall and the church; the gendarmerie car. |
 
-Set to `none` with a reason: harbour (card #7082), market, range, supermarket, seed-feed, farm, tow-yard, carlot, org,
+The `harbour` slot is the harbour master's office in the gate house of the harbour survey (b02, card #7105). Set to
+`none` with a reason: market, range, supermarket, seed-feed, farm, tow-yard, carlot, org,
 parcel, residents, pond, and the farm, timber, chess, memorial, safe-zone, bar, helipad and second-chapel slots. The
 tool's picks for those were sheds, lock-ups and cabins; no slot invents a business.
 
@@ -72,4 +73,4 @@ All labelled `hold` until the lead approves the mapping (`status` to `approved`)
 general-store #7059, clothing #7060, hardware #7061, gun-counter #7062, fuel #7063, fence #7064, newsagent #7065, church
 #7066, chapel #7067. Street and drops: board #7068, labour #7069, jail #7070, square-life #7071, bank-beat #7072, taxi
 #7073, fuel-run #7074, street-life #7075, parked-cars #7076, atms #7077, bus-stops #7078, police-cars #7079. Homes and
-locks #7080, residents #7081. Split: the harbour survey and mapping #7082 (not on hold).
+locks #7080, residents #7081. Split: the harbour survey and mapping #7082, done: [saint-pierre-harbour](../saint-pierre-harbour/); its `harbour` slot (the harbour master in the gate house, harbour b02) is card #7105.
