@@ -35,8 +35,8 @@ GenericEntity Lamp_villeneuf_front_vl_sale_b10 : "{E021E2FFF02ADF0C}Prefabs/Stru
  angleY -131.16
 }
 GenericEntity Lamp_villeneuf_front_vl_sale_b16 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
- coords 2903.25 0 6368.07
- angleY -55.62
+ coords 2905.6 0 6375.03
+ angleY -125.32
 }
 GenericEntity Lamp_villeneuf_front_vl_sale_b22 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 2910.14 0 6294.97
@@ -49,6 +49,10 @@ GenericEntity Lamp_villeneuf_front_vl_sale_b25 : "{E021E2FFF02ADF0C}Prefabs/Stru
 GenericEntity Lamp_villeneuf_front_vl_sale_b34 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 2825.46 0 6440.37
  angleY 108.52
+}
+GenericEntity Lamp_villeneuf_front_vl_bench_b02 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 2855.12 0 6311.92
+ angleY -53
 }
 GenericEntity Lamp_villeneuf_front_vl_hall : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 2808.66 0 6327.03
