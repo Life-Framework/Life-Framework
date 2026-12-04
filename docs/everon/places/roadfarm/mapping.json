@@ -17,6 +17,14 @@
         "Workshop_02_grey (type garage), 138 m2, the yard's machine shed: one door on its north-east side, 29 m from the scout centre and 27 m from the lane r18 that leaves the yard to the east",
         "the cow sheds (b08, b14), the hayloft and the silos stand on the other side of the lane, so the shed is the farm's own machinery end and a fuel tank belongs beside it"
       ]
+    },
+    "kiosk": {
+      "building": "b20",
+      "kit": "roadfarm-kiosk",
+      "why": [
+        "NewspaperBooth_E_01_redyellow (kiosk), 20.5 m2, 106.7 m west of the scout centre on the farm road to Montignac (5027, 7046), a roadside booth that is in no other slot",
+        "#6967: its fascia decal reads OBCERSTVENI (Czech); this slot owns the English cover plates on its four faces. The booth stays shuttered, no interior, no NPC"
+      ]
     }
   }
 }

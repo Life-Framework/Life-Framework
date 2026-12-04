@@ -9769,6 +9769,21 @@ StringTable {
      Target_en_us "The newsstand kiosk by the pub: papers, postcards, stationery and the tourist map."
      Comment "What line of the newsagent kiosk sign (island polish #6050)."
     }
+    CustomStringTableItem "{B25E8DE66EDCD8CD}" {
+     Id "LF-Sign_NewsstandRoadside_How"
+     Target_en_us "The shutters are down. Papers are sold in the villages."
+     Comment "How line of the roadside newsstand fascia on the Montignac farm road (#6967)."
+    }
+    CustomStringTableItem "{4603DCEC34CBF04D}" {
+     Id "LF-Sign_NewsstandRoadside_Title"
+     Target_en_us "Newsstand"
+     Comment "Title painted on the plates over the kiosk on the Montignac farm road (#6967): covers the vanilla Czech fascia lettering of the booth. Shown in the prompt as Read: Newsstand."
+    }
+    CustomStringTableItem "{B64D99D4C0425989}" {
+     Id "LF-Sign_NewsstandRoadside_What"
+     Target_en_us "A shuttered newspaper kiosk on the farm road out of Montignac."
+     Comment "What line of the roadside newsstand fascia (#6967)."
+    }
     CustomStringTableItem "{CA76E33F708C12D8}" {
      Id "LF-Sign_NewsstandVilleneuf_How"
      Target_en_us "The shutters are down. Ask in the village for the day's paper."
