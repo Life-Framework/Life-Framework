@@ -413,11 +413,29 @@ function entityText({ cls = "GenericEntity", name, ref, comps = [], coords, yaw,
 // An outposts slot is fitted by a tool of its own, not by `town fit`. The parked-cars kit (parked-cars, police-cars) goes
 // through `town parked-cars`: `town drops` would overwrite its markers with parcel drops (it refuses them, see drops.mjs).
 export const PARKED_CARS_KIT = "parked-cars";
+// The outposts kits `town drops` really serves (one prop per drop, DROP_KITS in drops.mjs). Any other outposts slot is written by its
+// own tool or by hand, and `town drops` would overwrite its layer with props of the wrong kind: the eight dusk-walker event markers of
+// `square-evening` became five parcel drops (2026-12-04), `night-lights` would have become seven mailboxes (#6096), parked cars were wiped.
+export const DROP_SLOT_KITS = ["parcel-drops", "postal-drops", "fuel-drops", "buyer-spots", "atms", "payphones", "hours-plates", "bus-stops"];
+// Where each known non-drop outposts kit is written instead; a kit missing here is authored by hand.
+const OTHER_OWNER = {
+  [PARKED_CARS_KIT]: (place, slotId) => `run tools\\cli town parked-cars ${place}${slotId === PARKED_CARS_KIT ? "" : ` --slot ${slotId}`}`,
+  "street-life": (place) => `run tools\\cli town street-life ${place}`,
+  "night-lights": (place) => `run node tools/town/nightlights.mjs ${place}`,
+  "square-evening": () => "this slot is event markers for the dusk walkers: leave it",
+};
+// The refusal line for a non-drop outposts slot, naming the right command; null for a real drop slot.
+export function dropsRefusal(place, slotId, slot) {
+  const kit = slot?.kit;
+  if (DROP_SLOT_KITS.includes(kit)) return null;
+  if (kit === PARKED_CARS_KIT) return `slot ${slotId} is a parked-cars slot (markers on other places' kerbs and drives): ${OTHER_OWNER[kit](place, slotId)}, not town drops (it would overwrite them with parcel drops)`;
+  const head = `slot ${slotId} (kit ${kit ?? "none"}) is not a drop slot, so town drops would overwrite its layer with mailboxes`;
+  const owner = OTHER_OWNER[kit];
+  if (owner) return `${head}: ${owner(place, slotId)}`;
+  return `${head}: its layer is authored by hand, edit Place_${place}_${slotId}.layer directly`;
+}
 export function outpostsRefusal(place, slotId, slot) {
-  if (slot?.kit === PARKED_CARS_KIT) {
-    return `slot ${slotId} is a parked-cars slot (markers on other places' kerbs and drives): run tools\\cli town parked-cars ${place}${slotId === PARKED_CARS_KIT ? "" : ` --slot ${slotId}`}, not town drops (it would overwrite them with parcel drops)`;
-  }
-  return `slot ${slotId} stands in other places' buildings (an outposts slot): run tools\\cli town drops ${place} ${slotId}`;
+  return dropsRefusal(place, slotId, slot) ?? `slot ${slotId} stands in other places' buildings (an outposts slot): run tools\\cli town drops ${place} ${slotId}`;
 }
 
 // Pure but for the reads `ctx.run` makes (git, gh) and the prefab files componentGuid reads.
