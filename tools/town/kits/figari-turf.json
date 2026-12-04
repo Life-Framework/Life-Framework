@@ -73,7 +73,7 @@
       "yaw": 90,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.01
+      "lift": 0.058
     },
     {
       "id": "bench-east",
@@ -90,7 +90,7 @@
       "yaw": 270,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.01
+      "lift": 0.067
     },
     {
       "id": "bin",

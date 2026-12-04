@@ -30,11 +30,11 @@ GenericEntity Fit_figari_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/
  coords 5221.8 57.738 5404.8
 }
 GenericEntity Fit_figari_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 5218.4 57.71 5405.2
+ coords 5218.4 57.758 5405.2
  angleY 90
 }
 GenericEntity Fit_figari_turf_bench_east : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 5224.8 57.863 5403.8
+ coords 5224.8 57.92 5403.8
  angleY -90
 }
 GenericEntity Fit_figari_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
