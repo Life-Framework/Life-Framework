@@ -34,11 +34,8 @@
       ]
     },
     "fuel": {
-      "building": "b09",
-      "score": 0.714,
-      "why": [
-        "type fuel (first choice): FuelStation_E_01_building, 60 m2, interior yes, 53.1 m from the centre; the bible spacing rule wants fuel on the road east of the square"
-      ]
+      "none": true,
+      "reason": "same station as saint-philippe b107 (already fitted)"
     },
     "garage": {
       "building": "b20",
