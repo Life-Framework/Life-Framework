@@ -123,5 +123,5 @@ GenericEntity Fit_scrapyard_dump_dump_streetlamp_b : "{E021E2FFF02ADF0C}Prefabs/
  coords 5056 0 10888
 }
 GenericEntity Fit_scrapyard_dump_dump_streetlamp_c : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
- coords 5077 0 10895
+ coords 5074 0 10895
 }
