@@ -15,6 +15,55 @@ type System = {
   more?: Shot[];
 };
 
+// On the dev branch, not in a published build. Written from the merged village slot pull requests and
+// docs/everon/places/<village>/. Say what each village has, never when it ships.
+const DEV: System[] = [
+  {
+    id: "villages",
+    title: "The six villages",
+    lede: "Meaux, Montignac, Levie, Chotain, Entre-Deux and Laruns are being filled in one building at a time. This work is on the dev branch and comes in the next build.",
+    facts: [
+      {
+        head: "Every building has a purpose",
+        text: "Each enterable building in the villages is a home for sale, a shop, a resident's home, a civic building or locked, with a sign saying which. A home for sale has a house marker, a lit sale sign and a price. A building with no purpose is locked, with a sign.",
+      },
+      {
+        head: "Meaux",
+        text: "A town hall with a voiced office clerk behind the glass counter, a pub with a barkeeper, a general store, a lock-up garage with a bay lantern, a taxi rank, a town board with a bench, and a turf pole with a lamp, a bench and a bin. A resident townhouse has a name plate and a lit doorstep. Benches, bins, flowers and lamps line the street by five homes, and six parked cars stand around the village.",
+      },
+      {
+        head: "Montignac",
+        text: "A town hall with a clerk, a pub with a till and a barkeeper, a general store, a garage with a respray bay, a works office with desks and a clerk, a depot yard with lantern drums, a taxi rank, a town board and a dressed turf pole. 25 homes are for sale, four resident homes carry name plates, and the street has benches, lamps and six parked cars.",
+      },
+      {
+        head: "Levie",
+        text: "A town hall with a clerk, a pub with tables and a barkeeper, a general store with a clerk, a garage with a respray bay, a fuel depot lit for 22:00, a taxi rank, a town board on the main street and a turf corner with a bench, drums and a street lamp. Two resident homes have name plates and lit doorsteps. Homes are for sale with signs, and five parked cars stand along the street.",
+      },
+      {
+        head: "Chotain",
+        text: "A town hall with a clerk behind a desk, a pub with chairs and tables, a general store with goods on its shelves and no safe, a garage with a respray bay, a taxi rank, a town board and a turf pole with a lamp and a bench. A resident couple lives in the house slot, with a name plate and a lit doorstep. Homes are for sale, and six parked cars stand around the village.",
+      },
+      {
+        head: "Entre-Deux",
+        text: "A town hall with a voiced clerk, a desk, chairs and a Town Hall fascia, a lawn-side town board with a bench, a turf pole with a lamp, a bench and a bin, and homes for sale with signs and locks.",
+      },
+      {
+        head: "Laruns",
+        text: "A town hall with a voiced clerk, a chapel-square town board with a bench, a turf pole on the lawn with a bench, a bin, pots and a street lamp, and homes for sale with signs and locks.",
+      },
+      {
+        head: "After dark",
+        text: "Fascias, window glows, doorstep lanterns and bay lanterns are lit at 22:00, so a hall, a pub or a shop can be found at night. The gallery has before and after pictures.",
+      },
+    ],
+    shot: { file: "6164/pub-night-after", alt: "The Meaux pub at 22:00, with its fascia and windows lit.", small: true },
+    more: [
+      { file: "6163/night-wide-after", alt: "The Meaux town hall at 22:00, with its windows lit.", small: true },
+      { file: "6199/after-interior-day-after", alt: "Inside the Chotain town hall, with the clerk behind a desk.", small: true },
+    ],
+  },
+];
+
 const R050: System[] = [
   {
     id: "prison",
@@ -862,6 +911,7 @@ function SystemSection({ s, kicker }: { s: System; kicker: string }) {
 }
 
 const GROUPS: { id: string; kicker: string; label: string; systems: System[] }[] = [
+  { id: "dev", kicker: "On the dev branch", label: "On the dev branch, in the next build", systems: DEV },
   { id: "r050", kicker: "New in 0.5.0", label: "0.5.0: a contested island", systems: R050 },
   { id: "r040", kicker: "New in 0.4.0", label: "0.4.0: crews, hideouts and the air", systems: R040 },
   { id: "r030", kicker: "New in 0.3.0", label: "0.3.0: jobs, trucks and a town that lives", systems: R030 },
@@ -883,7 +933,7 @@ const Features = () => (
     <PageHeader kicker="Features" title="What the island does">
       <p>
         A life and roleplay game on 1989 Everon: real cash, keys in your pocket, police, medics, crews, prison and turf, in a world you
-        walk through instead of a menu. This page lists what is built, release by release, newest first. The{" "}
+        walk through instead of a menu. This page lists what is built, release by release, newest first. The first group is on the dev branch and comes in the next build. The{" "}
         <a href="/manual/" className="link">player manual</a> says how to play each part, and the{" "}
         <a href={DISCORD_URL} className="link">Discord</a> is where sessions are announced.
       </p>

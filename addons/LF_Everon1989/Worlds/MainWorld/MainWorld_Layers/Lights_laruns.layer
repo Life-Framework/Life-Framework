@@ -1,0 +1,12 @@
+GenericEntity Lamp_laruns_front_lr_sale_b06 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7582.64 0 5574.57
+ angleY 90.01
+}
+GenericEntity Lamp_laruns_front_lr_sale_b11 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7522.35 0 5597.4
+ angleY 128.62
+}
+GenericEntity Lamp_laruns_front_lr_pub : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7550.76 0 5511.69
+ angleY -100.96
+}
