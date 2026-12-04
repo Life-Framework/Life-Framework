@@ -85,8 +85,8 @@
    "z": 4039.1,
    "doors": 10,
    "purpose": "b",
-   "use": "the Mortonka pub (the pub slot): keeper, counter and tables",
-   "status": "planned",
+   "use": "the Mortonka pub (the pub slot): fitted, the barkeeper and counter serve it",
+   "status": "exists",
    "card": "MTP",
    "issue": 6914
   },

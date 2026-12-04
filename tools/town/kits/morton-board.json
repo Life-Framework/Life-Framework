@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kit": "morton-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -4,
+        1.5
+      ],
+      "max": [
+        -4,
+        1.5
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit cut for b01 of Morton (NewspaperBooth_E_01_redwhite, yaw -114, #6917), the same booth as Villeneuf's b04 and the same cut as villeneuf-board. The kiosk stays locked (ferme); its door is on local +z (south-west). The board stands on the -x side of the kiosk (local x -4, z 1.5, about 2 m clear of the wall), turned to face the road side so a player coming from the phone booth and the bus shelter reads it; the kiosk door stays clear, and the phone booth (16 m on +z), the bus shelter (27 m) and the street lamp (8 m on +z) are all outside the kit. A lantern glow hangs over it for 22:00. Offsets are b01-local (world = b01 + rotation by -114 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        -4,
+        0,
+        1.5
+      ],
+      "yaw": -75,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-glow",
+      "name": "Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-town-map",
+      "offset": [
+        -3.2,
+        2.4,
+        1.8
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}
