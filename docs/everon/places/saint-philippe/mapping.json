@@ -232,15 +232,15 @@
     },
     "bins": {
       "drops": [
-        { "place": "saint-philippe-districts", "building": "b51" },
-        { "place": "saint-philippe-districts", "building": "b56" },
-        { "place": "saint-philippe-districts", "building": "b73" },
-        { "place": "saint-philippe-districts", "building": "b43" },
-        { "place": "saint-philippe-districts", "building": "b50" },
-        { "place": "saint-philippe-districts", "building": "b66" },
-        { "place": "saint-philippe-districts", "building": "b27" },
-        { "place": "saint-philippe-districts", "building": "b49" },
-        { "place": "saint-philippe-districts", "building": "b11" }
+        { "place": "saint-philippe-districts", "building": "b51", "glow": true },
+        { "place": "saint-philippe-districts", "building": "b56", "glow": true },
+        { "place": "saint-philippe-districts", "building": "b73", "glow": true },
+        { "place": "saint-philippe-districts", "building": "b43", "glow": true },
+        { "place": "saint-philippe-districts", "building": "b50", "glow": true },
+        { "place": "saint-philippe-districts", "building": "b66", "glow": true },
+        { "place": "saint-philippe-districts", "building": "b27", "glow": true, "turn": 3 },
+        { "place": "saint-philippe-districts", "building": "b49", "glow": true, "sideways": 0.8 },
+        { "place": "saint-philippe-districts", "building": "b11", "glow": true }
       ],
       "why": [
         "D10 pick (#3314), garbage round card #3338: nine drops, each a building of the districts survey (an outposts drop cannot name this place's own survey, so the village buildings that the east-ring survey also covers go by their districts ids): the depot and tip at di:b51 (Shed_03, 26.5 m2, no interior) in the outbuilding cluster at the south-east edge, which is the dump because neither survey lists a dump or a landfill, and eight street bins at the kerbs of di:b56, b73, b43, b50, b66, b27, b49 and b11 (the square row east of the church, the east road, the police end and the eastern houses)",
