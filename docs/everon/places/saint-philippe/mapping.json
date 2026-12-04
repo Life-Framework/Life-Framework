@@ -252,7 +252,7 @@
         { "place": "saint-philippe-districts", "building": "b03", "dy": 0.089, "glow": true },
         { "place": "saint-philippe-districts", "building": "b18", "dy": -0.077, "glow": true },
         { "place": "saint-philippe-districts", "building": "b37", "dy": -0.154, "glow": true },
-        { "place": "saint-philippe-districts", "building": "b63", "prop": "loot-scrap", "dy": 0.245, "glow": true },
+        { "place": "saint-philippe-districts", "building": "b63", "prop": "loot-scrap", "dy": 0.245, "glow": true, "glowUp": 1.2 },
         { "place": "saint-philippe-districts", "building": "b76", "prop": "loot-scrap", "turn": 2, "dy": 0.16, "glow": true },
         { "place": "saint-philippe-dock", "building": "b11", "turn": 3, "dy": -0.09, "glow": true },
         { "place": "saint-philippe-dock", "building": "b31", "sideways": -0.45, "glow": true }
