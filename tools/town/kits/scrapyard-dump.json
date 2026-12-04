@@ -6,7 +6,10 @@
     "file": "tools/town/kits/sources/scrapyard.layer",
     "group": "*",
     "origin": "Source_Scrapyard_Origin",
-    "frame": "origin-entity"
+    "frame": "origin-entity",
+    "also": [
+      "tools/town/kits/sources/truckyard.layer"
+    ]
   },
   "scope": "room",
   "anchoring": {
@@ -476,6 +479,57 @@
       "lift": 2.71,
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "dump-streetlamp-a",
+      "name": "ScrapyardDump_Dump_StreetLamp_A",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -33,
+        0,
+        -1.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "dump-streetlamp-b",
+      "name": "ScrapyardDump_Dump_StreetLamp_B",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -11,
+        0,
+        -9
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "dump-streetlamp-c",
+      "name": "ScrapyardDump_Dump_StreetLamp_C",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        10,
+        0,
+        -2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
     }
   ]
 }

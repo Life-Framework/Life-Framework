@@ -116,3 +116,12 @@ GenericEntity Fit_scrapyard_dump_dump_lamp_3 : "{90738F3F8BF3BA7B}Prefabs/Props/
  coords 5071 31.413 10910
  angleY 90
 }
+GenericEntity Fit_scrapyard_dump_dump_streetlamp_a : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5034 0 10895.5
+}
+GenericEntity Fit_scrapyard_dump_dump_streetlamp_b : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5056 0 10888
+}
+GenericEntity Fit_scrapyard_dump_dump_streetlamp_c : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5077 0 10895
+}
