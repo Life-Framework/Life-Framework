@@ -21,3 +21,35 @@ GenericEntity Fit_saint_philippe_harbour_harbour_office_sign : "{9182BD264965878
  coords 4471.715 3.2 11141.299
  angleY -148
 }
+GenericEntity Fit_saint_philippe_harbour_harbour_fill_desk : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4469.658 3.7 11144.801
+ angleY 122
+}
+GenericEntity Fit_saint_philippe_harbour_harbour_fill_door : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4472.202 3.7 11143.211
+ angleY 122
+}
+GenericEntity Fit_saint_philippe_harbour_harbour_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4474.026 3.7 11142.072
+ angleY 122
+}
+GenericEntity Fit_saint_philippe_harbour_harbour_rope : "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et" {
+ coords 4471.235 1.858 11145.059
+ angleY 142
+}
+GenericEntity Fit_saint_philippe_harbour_harbour_gear : "{19968B13AD8B3115}Prefabs/Props/Naval/FishingGear_01.et" {
+ coords 4472.409 1.69 11144.674
+ angleY -163
+}
+GenericEntity Fit_saint_philippe_harbour_harbour_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4470.718 1.548 11147.44
+ angleY 122
+}
+GenericEntity Fit_saint_philippe_harbour_harbour_trap_1 : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 4471.651 1.531 11146.857
+ angleY -158
+}
+GenericEntity Fit_saint_philippe_harbour_harbour_trap_2 : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 4472.414 1.531 11146.381
+ angleY -138
+}
