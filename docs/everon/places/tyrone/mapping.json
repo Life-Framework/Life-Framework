@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b23",
+      "kit": "tyrone-hall",
       "score": 0.839,
       "why": [
         "type house",
@@ -76,7 +77,8 @@
         },
         {
           "place": "tyrone",
-          "building": "b03"
+          "building": "b03",
+          "nudge": [-0.8, 0.6]
         },
         {
           "place": "tyrone",
@@ -94,6 +96,7 @@
     },
     "board": {
       "building": "b01",
+      "kit": "tyrone-board",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (townhouse), 24.7 m from the centre; the kit sets it against the kerb"

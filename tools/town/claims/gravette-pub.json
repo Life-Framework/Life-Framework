@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "gravette",
+  "slot": "pub",
+  "building": "b02",
+  "kit": "gravette-pub",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_gravette_pub.layer",
+  "kinds": [
+    "PubBar"
+  ],
+  "rows": 9,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_gravette_pub_Place"
+  },
+  "date": "2026-12-04"
+}
