@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{3E8B25D1A6C47F90}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Gravette_Pub.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
