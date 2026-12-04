@@ -253,6 +253,12 @@
       "why": "Tyrone yard ground varies 4 to 14 cm under these footprints (the b08 bench and b10 box also straddle an Eden surface): the b08 bench hovers 1.2 cm on its downhill foot, the b03 flower box sinks 4.5 cm and the b10 box 1.3 cm on their uphill side, seated on the probed terrain (tools/town/terrain/tyrone-street-life.json) the way any prop on a bank is; the contact sheet shows each on the grass or step with no visible gap."
     },
     {
+      "match": "^Fit_figari_street_life_(bench_b05|flowers_b13) ",
+      "kind": "contact",
+      "layer": "Place_figari_street-life.layer",
+      "why": "Figari yard ground varies 8 to 10 cm under these footprints (the b05 bench also straddles an Eden surface): the b05 bench hovers 1.1 cm on its downhill foot and the b13 flower box sinks 1.8 cm on its uphill side, seated on the probed terrain (tools/town/terrain/figari-street-life.json) the way any prop on a bank is; the contact sheet shows each on the grass with no visible gap."
+    },
+    {
       "match": "^Fit_coalmans_brow_mine_mine_(furnace|desk|picks|flood) ",
       "kind": "contact",
       "layer": "Place_coalmans-brow_mine.layer",
@@ -361,6 +367,16 @@
       "match": "^Fit_figari_board_board_glow ",
       "kind": "unattached-light",
       "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Tyrone and Gravette boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board and the kiosk corner lit (look place:figari/board --hour 22, #6863)."
+    },
+    {
+      "match": "^Fit_villeneuf_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Villeneuf town map board is the LF_TownBoard carrier, as at Figari, Tyrone and Gravette: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the grass south of the b04 kiosk (look place:villeneuf/board, 22:00 too, #6876), and `aim` offers a town card from in front of it (island-actions)."
+    },
+    {
+      "match": "^Fit_villeneuf_board_board_glow ",
+      "kind": "unattached-light",
+      "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Figari, Tyrone and Gravette boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board and the kiosk corner lit (look place:villeneuf/board --hour 22, #6876)."
     },
     {
       "match": "^Fit_provins_board_sign_town_map ",
@@ -565,6 +581,26 @@
       "match": "^Fit_gravette_garage_garage_lamp_[1-4] ",
       "kind": "floating",
       "why": "The four ceiling chandeliers (LF_LightCeiling_Interior) of the Gravette garage hang from the workshop roof 2.9 m over its floor (#6799); the audit measures a hung fitting against whatever the trace hits under it (the shell floor, the counter, a shelf top) and reads a drop of 0.5 to 2.1 m. Same ceiling-fixture case as the Saint-Philippe lamp rows (#4718); the interior look shows them hanging and lit."
+    },
+    {
+      "match": "^Fit_villeneuf_garage_lf_sign_fascia ",
+      "kind": "unreachable",
+      "why": "The Villeneuf garage fascia hangs on the front wall of Workshop_01_Main over the shop door, about 2.9 m up (the same kit row as the Gravette garage, #6875); a fascia is read from the street, not reached, and the audit counts the walk from its edge to standing room. Same case as the districts garage fascia (#6116); the 22:00 exterior shot in the PR shows it lit."
+    },
+    {
+      "match": "^Fit_villeneuf_garage_tool_rack_1 ",
+      "kind": "overhang",
+      "why": "The wall-hung ToolRack_01 of the Villeneuf garage (the same kit row as the Gravette garage, #6875) is seated on the wall (fit --check: wall back -0.23 m, 0 clips); the audit measures one footprint corner against the shell's own furniture entity beside it and reads a 1.48 m drop. The rack is hung on the wall, not set on that furniture. The PR asks for a look at it in play."
+    },
+    {
+      "match": "^Fit_villeneuf_garage_parts_(oil_[45]|toolbox) ",
+      "kind": "floating",
+      "why": "The cans and the toolbox on the top board of the Villeneuf garage parts shelf rest on that board (the vanilla ShelfUniversal_01_wide, as in the Gravette and Saint-Philippe districts garages). The trace down reads the cans on the middle board 0.19 m below them and calls it floating; the board between them is the shelf mesh (look place:villeneuf/garage, parts close-ups, #6875)."
+    },
+    {
+      "match": "^Fit_villeneuf_garage_garage_lamp_[1-4] ",
+      "kind": "floating",
+      "why": "The four ceiling chandeliers (LF_LightCeiling_Interior) of the Villeneuf garage hang from the workshop roof 2.9 m over its floor (#6875); the audit measures a hung fitting against whatever the trace hits under it (the shell floor, the counter, a shelf top) and reads a drop of 0.5 to 2.1 m. Same ceiling-fixture case as the Gravette garage and the Saint-Philippe lamp rows (#4718); the interior look shows them hanging and lit."
     },
     {
       "match": "^Fit_leaf_clearing_[12]_plot_leaf_water_(barrel|bucket) ",

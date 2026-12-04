@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "villeneuf",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "villeneuf",
+      "building": "b02"
+    },
+    {
+      "place": "villeneuf",
+      "building": "b16"
+    },
+    {
+      "place": "villeneuf",
+      "building": "b25"
+    },
+    {
+      "place": "villeneuf",
+      "building": "b34"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_villeneuf_parked-cars.layer",
+  "kinds": [],
+  "rows": 4,
+  "date": "2026-12-04"
+}

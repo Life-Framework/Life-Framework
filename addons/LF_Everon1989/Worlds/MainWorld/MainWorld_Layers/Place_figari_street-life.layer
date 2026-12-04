@@ -1,0 +1,52 @@
+SCR_DestructibleEntity Fit_figari_street_life_bin_b03 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 5265.211 62.3 5373.367
+ angleY 44
+}
+SCR_DestructibleEntity Fit_figari_street_life_flowers_b03 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 5263.71 62.154 5371.309
+ angleY 134
+}
+GenericEntity Fit_figari_street_life_bench_b04 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5236.195 64.362 5317.217
+ angleY 30
+}
+SCR_DestructibleEntity Fit_figari_street_life_bin_b04 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 5228.408 64.4 5321.305
+ angleY 30
+}
+SCR_DestructibleEntity Fit_figari_street_life_flowers_b04 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 5238.604 64.398 5315.84
+ angleY 30
+}
+GenericEntity Fit_figari_street_life_lamp_b04 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 5239.342 0 5319.17
+ angleY 30
+}
+GenericEntity Fit_figari_street_life_bench_b05 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5245.104 64.654 5288.065
+ angleY -151
+}
+SCR_DestructibleEntity Fit_figari_street_life_bin_b05 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 5240.724 64.6 5290.941
+ angleY -151
+}
+SCR_DestructibleEntity Fit_figari_street_life_flowers_b05 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 5238.366 64.5 5291.792
+ angleY -151
+}
+GenericEntity Fit_figari_street_life_lamp_b05 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 5240.634 0 5285.674
+ angleY -151
+}
+SCR_DestructibleEntity Fit_figari_street_life_bin_b13 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 5198.618 63.3 5331.804
+ angleY 126
+}
+SCR_DestructibleEntity Fit_figari_street_life_flowers_b13 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 5201.926 63.343 5335.702
+ angleY 126
+}
+GenericEntity Fit_figari_street_life_lamp_b13 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 5187.446 0 5332.444
+ angleY -144
+}
