@@ -51,7 +51,8 @@
       ],
       "yaw": 90,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.067
     },
     {
       "id": "dealer-toolbox",
@@ -61,7 +62,7 @@
       "verb": "on dealer-bench",
       "offset": [
         -1.4,
-        0.74,
+        0.88,
         -0.2
       ],
       "yaw": 90,
@@ -76,7 +77,7 @@
       "verb": "on dealer-bench",
       "offset": [
         -1.4,
-        0.74,
+        0.88,
         1
       ],
       "yaw": 90,
@@ -96,7 +97,8 @@
       ],
       "yaw": 30,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": 0.065
     },
     {
       "id": "dealer-fill",
