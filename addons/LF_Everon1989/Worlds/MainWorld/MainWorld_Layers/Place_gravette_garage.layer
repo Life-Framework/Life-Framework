@@ -1,0 +1,230 @@
+GenericEntity Fit_gravette_garage_Place {
+ components {
+  LF_PlaceComponent "{4AFD9472103A45A6}" {
+   m_sKind "Garage"
+   m_sId "gravette.garage"
+  }
+  LF_FittedBuildingComponent "{A220C417D9F9635D}" {
+  }
+ }
+ coords 4163.6 38 7781
+}
+GenericEntity Fit_gravette_garage_clear {
+ components {
+  LF_BaseWorldClearComponent "{FD449C01E3656440}" {
+   m_sBuilding "{CFF7F6F7042AFFEF}Prefabs/Structures/Industrial/Houses/Workshop_01/Workshop_01_Main.et"
+   m_aPrefabs {
+    "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et"
+    "{148E2BA12B48CFBA}Prefabs/Props/Furniture/PlantRoom_04.et"
+    "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et"
+    "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et"
+    "{8AC23039E7EC0375}Prefabs/Props/Furniture/TowelRack_01.et"
+    "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et"
+    "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et"
+   }
+  }
+ }
+ coords 4163.6 37.8 7781
+}
+GenericEntity Fit_gravette_garage_shop_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 4165.472 37.957 7778.523
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{9AA33D561FE4F951}" {
+   m_sShopName "#LF-Shop_Name_Mechanic"
+   m_sShopDescription "#LF-Shop_Desc_Mechanic"
+   m_sStockId "mechanic"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{4CA4725D850B4E7B}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{1656ECB098CE371A}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_ShopAction "{3595229CFA97493A}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{77F6A5C7AF587609}" {
+      Name "#LF-Shop_Open_Mechanic"
+      Description "#LF-Shop_OpenDesc_Mechanic"
+     }
+    }
+   }
+  }
+ }
+ coords 4165.595 38.996 7778.68
+ angleY 38
+}
+LF_NpcBaseEntity Fit_gravette_garage_mechanic : "{2C553E1AEE62231E}Prefabs/Characters/Npcs/Outfits/LF_Npc_Mechanic_1.et" {
+ coords 4166.333 37.957 7779.626
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_shelf_1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 4169.408 38.029 7780.556
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_tool_rack_1 : "{20C6CD91EBCF3AD5}Prefabs/Structures/BuildingParts/Industrial/ToolRack_01.et" {
+ coords 4168.741 40 7781.083
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "mechanic"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.35 0.12 0.1
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4164.281 40.65 7775.861
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_garage_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4166.888 40.9 7780.335
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_garage_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4165.041 40.9 7777.971
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_garage_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4162.418 40.9 7781.923
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_garage_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4160.054 40.9 7783.77
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_parts_shelf : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 4166.494 37.99 7782.837
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_parts_oil_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 4166.608 39.07 7782.494
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_parts_oil_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 4166.923 39.07 7782.248
+ angleY -117
+}
+GenericEntity Fit_gravette_garage_parts_oil_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 4167.238 39.07 7782.002
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 4166.647 38.58 7782.464
+ angleY -52
+}
+GenericEntity Fit_gravette_garage_parts_jerry_2 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 4167.041 38.58 7782.156
+ angleY -52
+}
+GenericEntity Fit_gravette_garage_parts_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 4166.962 39.56 7782.217
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_parts_oil_4 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 4166.568 39.56 7782.525
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_parts_oil_5 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 4167.317 39.56 7781.94
+ angleY -102
+}
+GenericEntity Fit_gravette_garage_tyre_1 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 4165.591 37.99 7781.031
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_tyre_2 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 4165.591 38.22 7781.031
+ angleY -107
+}
+GenericEntity Fit_gravette_garage_tyre_3 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 4165.591 38.44 7781.031
+ angleY -62
+}
+GenericEntity Fit_gravette_garage_air_tank : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 4164.686 37.99 7780.278
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_counter_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 4165.813 39 7778.066
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_livery_bay : "{837750C2B0CBF9D9}Prefabs/Props/LF_LiveryBay.et" {
+ components {
+  LF_PlaceComponent "{B52C0E829AC28E9F}" {
+   m_sId "gravette.livery-bay"
+  }
+  LF_VehicleSpawnPointComponent "{46E8DD1835EFCC42}" {
+   m_sShopId "gravette.livery-bay"
+   m_vOffset -4 0 0
+  }
+ }
+ coords 4163.671 37.688 7787.036
+ angleY 38
+}
+GenericEntity Fit_gravette_garage_bay_rack : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
+ coords 4164.815 37.691 7785.317
+ angleY 38
+}
+GenericEntity Fit_gravette_garage_bay_welder : "{50A752B7D5E679A2}Prefabs/Props/Industrial/Repair/GasWelder_01.et" {
+ coords 4162.062 37.689 7787.722
+ angleY 58
+}
+GenericEntity Fit_gravette_garage_bay_tank_1 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 4164.15 37.688 7786.09
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_bay_tank_2 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 4163.875 37.688 7786.306
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4162.512 37.705 7788.703
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 4165.253 37.689 7786.689
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_bay_paint_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 4164.034 38.838 7786.753
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_bay_paint_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 4163.758 38.838 7786.968
+ angleY -92
+}
+GenericEntity Fit_gravette_garage_bay_paint_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 4163.324 38.838 7787.307
+ angleY -142
+}
+GenericEntity Fit_gravette_garage_bay_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 4163.026 38.838 7787.413
+ angleY -132
+}
+GenericEntity Fit_gravette_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "respray"
+   m_vRimColor 1 1 1
+   m_vPaintColor 0.55 0.12 0.1
+   m_vTextColor 1 1 1
+  }
+ }
+ coords 4166.268 37.688 7786.022
+ angleY 35
+}
+GenericEntity Fit_gravette_garage_bay_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4163.686 0 7788.42
+ angleY -142
+}
