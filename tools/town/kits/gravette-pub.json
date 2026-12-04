@@ -35,6 +35,9 @@
     "counters": [],
     "adapt": "Gravette's pub (b02, PubVillage_E_2L01_V1, the village's own pub) is the cafe's building family and already furnished: a bar along local z -4.5 from x -8.5 to -4.4, tables and chairs on the -z side, the kitchen behind the bar on the +z side, the street door on the +x wall at about z -2. The kit adds the café counter (`LF_CafeCounter`, a mesh-less entity on the pub's own cashier: it sells the pack's `cafe` stock and has no rob action, so the crime economy counts no extra till), the barkeeper behind the bar (the pack's barkeeper with his own place id barkeeper_gravette and buyer id bar_gravette), ceiling lamps so the room is lit at 22:00, and the fascia on the street wall by the +x door. Rows are rigid: shift, never stretch. Gravette variant (#6794)."
   },
+  "clear": [
+    "{234CF9A4AE06D5ED}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_02_Pub_V1.et"
+  ],
   "rows": [
     {
       "id": "pub-till",
@@ -109,7 +112,7 @@
       "verb": "against wall",
       "offset": [
         8.6,
-        3,
+        3.35,
         -2.2
       ],
       "yaw": 90,
