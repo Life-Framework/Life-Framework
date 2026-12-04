@@ -26,6 +26,8 @@ export const SLOT = "parked-cars";
 export const MARKER_PREFAB = "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et";
 // A slot whose mapping entry says "marker": "police" puts out the locked police-car marker (#3875) instead of the civilian one.
 export const MARKERS = { police: "{5D2B8E41A7C3906F}Prefabs/Systems/Vehicles/LF_PoliceCarMarker.et" };
+// Pure: the `Fit_` entries of a layer that are not car markers (a board, a lamp), so a rerun keeps what a hand seated.
+export const carriedRows = (layerText) => layerText.split(/^(?=\S+ Fit_)/m).filter((b) => /^\S+ Fit_/.test(b) && !/LF_(Parked|Police)CarMarker\.et/.test(b.split("\n")[0]));
 export const CAR = { half: [2.3, 1.05] }; // half length and half width of the keep-clear box around the marker, metres
 export const ROAD_HALF = 3.6; // a carriageway's half width, metres
 export const CLEAR = { building: 0.6, door: 3.5, road: 0.4, prop: 2.5, layer: 2.5, taxi: 9, marker: 6 };
@@ -486,8 +488,8 @@ export async function main(args, { root = ROOT } = {}) {
     date: new Date().toISOString().slice(0, 10),
   };
   const layerPath = join(root, LAYER_DIR, layerName);
-  // A rerun rewrites the layer; a hand-seated board (the police car pool board, its bay override) is not a marker and is carried over (#5736).
-  const carried = existsSync(layerPath) ? readFileSync(layerPath, "utf8").split(/^(?=\S+ Fit_)/m).filter((b) => /^\S+ Fit_\S*_board /.test(b)) : [];
+  // A rerun rewrites the layer; a hand-seated row (the police car pool board and its bay override #5736, the bay's street lamps #6087) is not a marker and is carried over.
+  const carried = existsSync(layerPath) ? carriedRows(readFileSync(layerPath, "utf8")) : [];
   const text = planned.out.map((p) => entityText(p.name, p.spot, MARKERS[mapping.slots[slot].marker] ?? MARKER_PREFAB)).join("") + carried.join("");
   if (flags.has("--dry")) {
     console.log(text);
