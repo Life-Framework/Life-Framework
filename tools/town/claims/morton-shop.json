@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "morton",
+  "slot": "shop",
+  "building": "b45",
+  "kit": "morton-shop",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_morton_shop.layer",
+  "kinds": [
+    "StoreCounter"
+  ],
+  "rows": 54,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_morton_shop_Place"
+  },
+  "date": "2026-12-04"
+}
