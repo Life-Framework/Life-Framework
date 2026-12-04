@@ -595,6 +595,11 @@
       "why": "The districts garage fascia hangs on the front wall of Workshop_01_Main over the shop door, about 3.4 m up; a fascia is read from the street, not reached, and the audit counts the walk from its edge. Its refit seat (wall back -0.27 m) moved it 0.15 m onto the wall and the finding followed. The 22:00 exterior shot in the PR shows it lit and readable (#6116)."
     },
     {
+      "match": "^Fit_saint_philippe_newsagent_newsagent_till ",
+      "kind": "unreachable",
+      "why": "The newsagent's till stands on the counter top (0.9 m up) of the 1.9 m wide NewspaperBooth kiosk (#6753). The audit wants a standing spot within 0.7 m of the till's own height with 1.4 m of air over it; the only floor is the booth floor 0.9 m below, and over the counter top the booth ceiling leaves 1.2 m. A customer stands on the booth floor at the counter, as at any shop counter; the aim proof (interaction-points-proof) offers its Shop action."
+    },
+    {
       "match": "^Fit_laruns_hall_hall_fascia ",
       "kind": "unreachable",
       "why": "The Laruns hall fascia hangs on the street facade of the House_Village_E_1L02t over the front door, about 3 m up; a fascia is read from the lawn path, not reached, and the audit counts the walk from its edge. The 22:00 exterior shot in the PR shows it lit under the window glow (#6221)."

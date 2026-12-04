@@ -108,3 +108,9 @@ GenericEntity Truckyard_Hut_Lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrast
 GenericEntity Truckyard_Examiner_Lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords -15 0 7.6
 }
+GenericEntity Truckyard_Course_Lamp_West : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords -61 0 16
+}
+GenericEntity Truckyard_Course_Lamp_East : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords -41 0 16
+}
