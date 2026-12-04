@@ -64,7 +64,7 @@ GenericEntity Fit_figari_shop_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Comme
    }
   }
  }
- coords 5287.885 66.138 5299.214
+ coords 5287.885 66.123 5299.214
  angleY 115
 }
 LF_NpcBaseEntity Fit_figari_shop_shop_clerk : "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et" {
@@ -80,7 +80,7 @@ GenericEntity Fit_figari_shop_shop_fascia : "{4697D9464B596C24}Prefabs/Props/Sig
    m_vTextColor 0.96 0.93 0.82
   }
  }
- coords 5280.963 67.93 5304.306
+ coords 5281.339 67.8 5304.131
  angleY -65
 }
 GenericEntity Fit_figari_shop_shop_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {

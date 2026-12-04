@@ -55,7 +55,7 @@
       "verb": "on floor",
       "offset": [
         1.16,
-        1.238,
+        1.223,
         -0.325
       ],
       "yaw": 180,
@@ -116,8 +116,8 @@
       "verb": "against wall",
       "offset": [
         2.85,
-        3.03,
-        8.1
+        2.9,
+        8.4
       ],
       "yaw": 0,
       "config": [
@@ -132,9 +132,10 @@
           "blocks": []
         }
       ],
+      "wall": "+z",
       "floor": "f0",
-      "mount": "free",
-      "free": true
+      "attach": "wall",
+      "standoff": 0.12
     },
     {
       "id": "shop-fill-1",
