@@ -1,0 +1,78 @@
+GenericEntity Fit_lamentin_hall_Place {
+ components {
+  LF_PlaceComponent "{2DF92F1C8A0183DD}" {
+   m_sKind "Hall"
+   m_sId "lamentin.hall"
+  }
+  LF_FittedBuildingComponent "{45294994CD626891}" {
+  }
+ }
+ coords 1286.3 37.4 5982.9
+}
+GenericEntity Fit_lamentin_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{025BC765E93307B9}" {
+   m_sKind "Clerk"
+   m_sId "lamentin.hall"
+  }
+ }
+ coords 1286.3 37.4 5982.9
+}
+GenericEntity Fit_lamentin_hall_town_hall_furniture_01 : "{73F7E5F730727D8C}Prefabs/Buildings/TownHall/Furniture/TownHall_furniture_01.et" {
+ coords 1286.3 37.2 5982.9
+ angleY -31
+}
+LF_NpcBaseEntity Fit_lamentin_hall_town_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 1289.863 37.4 5990.174
+ angleY -31
+}
+GenericEntity Fit_lamentin_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 1287.089 40.15 5982.558
+ angleY -31
+}
+GenericEntity Fit_lamentin_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 1284.26 40.15 5980.858
+ angleY -31
+}
+GenericEntity Fit_lamentin_hall_hall_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 1289.746 40.15 5984.154
+ angleY -31
+}
+GenericEntity Fit_lamentin_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_lamentin"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 1282.317 40.6 5989.529
+ angleY -31
+}
+GenericEntity Fit_lamentin_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 1277.449 39.3 5985.981
+ angleY -31
+}
+GenericEntity Fit_lamentin_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 1288.163 39.3 5992.419
+ angleY -31
+}
+GenericEntity Fit_lamentin_hall_hall_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 1290.617 40.15 5989.694
+ angleY -31
+}
+GenericEntity Fit_lamentin_hall_hall_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 1287.976 40.15 5990.79
+ angleY -31
+}
