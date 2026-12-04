@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "lemoule",
+  "slot": "garage",
+  "building": "b10",
+  "kit": "lemoule-garage",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_lemoule_garage.layer",
+  "kinds": [
+    "Garage"
+  ],
+  "rows": 32,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_lemoule_garage_Place"
+  },
+  "date": "2026-12-04"
+}
