@@ -5,7 +5,7 @@
 // red-proof: 2026-11-17 with verdict() returning [] this printed "FAIL not run counts as not ready: expected 2, got 0" and "a failed check is one problem"; restored, PASS.
 import { readFileSync } from "node:fs";
 import { switchOffLines, parseReach, verdict } from "../town/ready.mjs";
-import { acceptanceMarkers, boardSignPoint, observerStand, outsideWall, slotTargets } from "../../agent-box/proofs/town-reach.mjs";
+import { acceptanceMarkers, boardFrontPoint, boardSignPoint, lockedBuildings, observerStand, outsideWall, slotTargets } from "../../agent-box/proofs/town-reach.mjs";
 
 const fails = [];
 const eq = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) fails.push(`${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
@@ -49,6 +49,14 @@ const tb = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2 }, { id: "b2",
 eq(tb[0].from, sign, "a board building with no entrance starts at the sign");
 const te = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2, entrances: [{ side: "front", x: 5, y: 0, z: 6 }] }, { id: "b2", x: 9, y: 0, z: 9 }] }, { slots: { board: { building: "b1" }, pub: { building: "b2" } } }, sign);
 eq(te[0].from, { x: 5, y: 0, z: 6 }, "a board building with an entrance keeps it (Meaux's sign wedges the walker)");
+// red-proof: Tyrone's walker spawned at the locked b01's door and walked 5.3 m, closing 0 m, even to the road 10 m away; Gravette's spawned on the
+// sign and moved 0.5 m. Before: from was the entrance (Tyrone) or the sign point (Gravette). Now: a reading spot 2.5 m in front of the sign.
+const front = boardFrontPoint("GenericEntity Fit_g_board_sign_town_map : \"{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et\" {\n coords 4109.783 34.099 7811.871\n angleY -146\n}\n");
+eq(front, { x: 4108.4, y: 34.099, z: 7809.8 }, "the front point is 2.5 m ahead of the sign along its yaw (toward the road)");
+eq(boardFrontPoint("GenericEntity Fit_x_board_Place {\n coords 1 2 3\n}\n"), null, "no sign, no front point");
+const tl = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2, entrances: [{ side: "front", x: 5, y: 0, z: 6 }] }, { id: "b2", x: 9, y: 0, z: 9 }] }, { slots: { board: { building: "b1" }, pub: { building: "b2" } } }, front, lockedBuildings({ buildings: [{ building: "b1", purpose: "c" }, { building: "b2", purpose: "b" }] }));
+eq(tl[0].from, { x: front.x, y: front.y, z: front.z }, "a board house locked to players starts at the sign front, not its door");
+eq([...lockedBuildings({ buildings: [{ building: "b1", purpose: "a" }, { building: "b2", purpose: "b" }, { building: "b3", purpose: "e" }, { building: "b4", purpose: "d" }] })], ["b1", "b3"], "for sale and locked buildings are locked; slot and civic are not");
 eq(slotTargets(d, { slots: { arrival: { building: d.buildings[0].id }, b: { building: d.buildings[1].id } } }, sign)[0].from.x !== sign.x, true, "an arrival origin ignores the board sign");
 // red-proof: Figari's hall b02 has no entrance, so the walk aimed at the house centre inside it and the walker stalled 5 m short (#6970); with the old centre fallback `to` printed the centre (5239.7, 62.7, 5351.6).
 const hallDossier = { buildings: [{ id: "b1", x: 0, y: 0, z: 0, entrances: [{ side: "front", x: 0, y: 0, z: 0 }] }, { id: "b2", x: 10, y: 5, z: 10, footprint: { corners: [[0, 5], [20, 5], [20, 15], [0, 15]] } }] };
