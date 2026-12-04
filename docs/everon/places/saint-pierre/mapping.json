@@ -2,7 +2,7 @@
  "schema": 1,
  "template": "town",
  "place": "saint-pierre",
- "status": "proposed",
+ "status": "approved",
  "note": "A proposal for the lead to approve (#7040, island polish #6021). Approval is a reviewed PR holding only this file. `tools\\cli town map saint-pierre --template town --check` passes. Slots on the real buildings only; the harbour (250-330 m east) is a separate dossier and card.",
  "dossier": {
   "schema": 1,
