@@ -1,0 +1,25 @@
+GenericEntity SafeZoneSquare {
+ components {
+  LF_ZoneComponent "{5D2E8A47B13C9F61}" {
+   m_eRule SAFE
+   m_fRadius 52
+  }
+ }
+ coords 21.055 0 19.762
+}
+GenericEntity SafeZoneHostel {
+ components {
+  LF_PlaceComponent "{5D2E8A47B13C9F62}" {
+   m_sKind "SafeZone"
+   m_sId "saint-philippe.safe-zone-hostel"
+  }
+  LF_ZoneComponent "{5D2E8A47B13C9F63}" {
+   m_eRule SAFE
+   m_fRadius 25
+  }
+ }
+ coords 70.499 -0.2 105.717
+}
+SCR_SpawnPoint SafeZoneSpawn : "{260C1BEFBF9AA86B}Prefabs/MP/Spawn/SpawnPoint_LIFE.et" {
+ coords 9.327 -0.1 15.351
+}

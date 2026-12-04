@@ -128,6 +128,40 @@
       "wall": "free",
       "floor": "f0",
       "attach": "floor"
+    },
+    {
+      "id": "glow-altar",
+      "name": "Chapel_Glow_Altar",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        1.2,
+        -0.9
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "glow-door",
+      "name": "Chapel_Glow_Door",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.3,
+        2.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
     }
   ],
   "stamp": {
