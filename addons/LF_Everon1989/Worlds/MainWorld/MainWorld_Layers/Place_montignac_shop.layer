@@ -41,7 +41,7 @@ GenericEntity Fit_montignac_shop_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Co
  components {
   LF_PlaceComponent "{3C7B2E9A41D58F06}" {
    m_sKind "FilmTill"
-   m_sId "street"
+   m_sId "street_montignac"
   }
   LF_ShopComponent "{6B3C1D2E4F5A7081}" {
    m_sShopName "#LF-Shop_Name_General"

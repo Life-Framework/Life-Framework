@@ -38,6 +38,7 @@
     },
     "pub": {
       "building": "b02",
+      "kit": "gravette-pub",
       "score": 0.871,
       "why": [
         "type pub (first choice)",
@@ -161,6 +162,7 @@
     },
     "board": {
       "building": "b01",
+      "kit": "gravette-board",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (house), 22.2 m from the centre; the kit sets it against the kerb"

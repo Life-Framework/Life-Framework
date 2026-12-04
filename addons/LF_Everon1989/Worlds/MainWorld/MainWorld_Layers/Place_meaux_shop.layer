@@ -24,7 +24,7 @@ GenericEntity Fit_meaux_shop_general_store_till : "{4E4E1620C6B02E1F}Prefabs/Pro
  components {
   LF_PlaceComponent "{3C7B2E9A41D58F06}" {
    m_sKind "FilmTill"
-   m_sId "street"
+   m_sId "street_meaux"
   }
   LF_ShopComponent "{6B3C1D2E4F5A7081}" {
    m_sShopName "#LF-Shop_Name_General"

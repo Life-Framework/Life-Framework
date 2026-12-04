@@ -91,6 +91,15 @@ export const PLANS = {
     b17: ["bench", "bin", "flowers", "lamp"],
     b19: ["bin", "lamp"],
   },
+  // Tyrone (#6803): the default plan minus what the strict island audit warned on: the b02 flower box overlapped its bench by 9 cm
+  // (both lay inside the shop-lane box of the house) and the b08 yard lamp stood 0.27 m in an entry platform block. The b02 bench
+  // also stood behind the island's elder bushes at 22:00 (the look showed only leaves), so b02 keeps its bin and lamp.
+  tyrone: {
+    b02: ["bin", "lamp"],
+    b03: ["bench", "bin", "flowers"],
+    b08: ["bench", "bin", "flowers"],
+    b10: ["bench", "flowers", "lamp"],
+  },
 };
 
 // A village home with no plan of its own: a bench and a bin at the door, flower boxes under the front wall and a lamp in the yard.
