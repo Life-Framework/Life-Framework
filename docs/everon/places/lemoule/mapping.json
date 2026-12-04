@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "lemoule",
+  "status": "approved",
+  "note": "Card #6926 (island polish #6021) proposes the village template's required slots (hall, board), a garage, the turf pole and the street-life and parked-cars drops, so the crossroads and the church read as lived-in. The tool's own proposal put the hall in the church b03, a pub on b01 and a shop on b02; Le Moule has no pub and no shop house (its civic building is a church, the rest are homes and farm outbuildings), so the pub, shop, fuel, house, depot, factory, farm-plot, speedtrap and taxi slots stay unmapped and the houses are homes. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map lemoule --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-04",
+    "buildings": 21,
+    "freePlots": 8
+  },
+  "slots": {
+    "hall": {
+      "building": "b02",
+      "kit": "lemoule-hall",
+      "score": 0.799,
+      "why": [
+        "type house",
+        "large: 333.5 m2, 39.7 m out",
+        "interior yes",
+        "House_Mountain_E_1I01, 333.5 m2, 13 door entities, 40 m north-west of the crossroads, the village's one big house. The tool's pick was the church b03 (0.901); the church stays the church (fermé), so the hall kit is a cut of village-hall for the Mountain shell"
+      ],
+      "alternatives": [
+        {
+          "building": "b03",
+          "score": 0.901
+        },
+        {
+          "building": "b01",
+          "score": 0.73
+        },
+        {
+          "building": "b06",
+          "score": 0.721
+        }
+      ]
+    },
+    "garage": {
+      "building": "b10",
+      "kit": "lemoule-garage",
+      "score": 0.768,
+      "why": [
+        "type garage (first choice)",
+        "far: 48.5 m2, 58.4 m out",
+        "Garage_E_01, 2 door entities, on the east road south of the church: the only garage in the village and 7 m above the template's 25 m2 floor. The Gravette garage kit is cut for Workshop_01_Main, so the fit card cuts a variant for this shell. The barn b12 (163 m2) is the alternative: door entities but no walkable floor, so it cannot hold a bay"
+      ],
+      "alternatives": [
+        {
+          "building": "b12",
+          "score": 0.622
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p8",
+      "kit": "lemoule-turf",
+      "hostless": true,
+      "why": [
+        "p8 (58 x 10 m, 580 m2, ground 89 to 92 m) is the only free plot inside the slot's 80 m reach, 21 m south of the crossroads, 13 m off the road r11 and beside the house b01; every other plot is 86 m or more out",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "lemoule",
+          "building": "b01"
+        },
+        {
+          "place": "lemoule",
+          "building": "b04"
+        },
+        {
+          "place": "lemoule",
+          "building": "b06"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6926: benches, bins, flower boxes and washing lines on the three homes nearest the crossroads, one drop per house: b01 (36 m out, south), b04 (47 m, south-east, by the bus stop and notice board) and b06 (54 m, north), all within 60 m of the survey centre",
+        "none hosts another slot (b02 holds the hall, b10 the garage, b03 the board kerb, p8 the turf pole), so the props never crowd a counter, the board or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "lemoule",
+          "building": "b01"
+        },
+        {
+          "place": "lemoule",
+          "building": "b04"
+        },
+        {
+          "place": "lemoule",
+          "building": "b06"
+        },
+        {
+          "place": "lemoule",
+          "building": "b13"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #6926: four parked-car markers on the driveways of b01 (the south road), b04 (the east road by the bus stop), b06 (the north road) and the wooden cottage b13 (the west lane), so none of the four approaches is empty",
+        "the 14 m margin covers a driveway; none may stand on the board kerb (b03 frontage), the turf pole's plot or a door, which the fit card's contact check enforces"
+      ]
+    },
+    "board": {
+      "building": "b03",
+      "kit": "lemoule-board",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b03 (the church), 41.7 m from the centre on the south-east side, beside the well, a bench and the churchyard gate; the kit sets it against the kerb. The tool's pick was the house b01 (36 m, on the south road): the churchyard forecourt is where a hamlet gathers"
+      ]
+    }
+  }
+}

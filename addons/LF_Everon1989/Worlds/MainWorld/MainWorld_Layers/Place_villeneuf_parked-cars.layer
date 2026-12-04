@@ -1,0 +1,32 @@
+GenericEntity Fit_villeneuf_parked_cars_car_b02 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 2864.922 87.229 6333.051
+ angleY -95
+}
+GenericEntity Fit_villeneuf_parked_cars_car_b16 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 2889.5 86.182 6390.24
+ angleY 175
+}
+GenericEntity Fit_villeneuf_parked_cars_car_b25 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 2937.258 88.205 6355.215
+ angleY -46
+}
+GenericEntity Fit_villeneuf_parked_cars_car_b34 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 2844.226 81.953 6432.263
+ angleY 59
+}
+GenericEntity Fit_villeneuf_parked_cars_lamp_b02 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 2861.1 0 6332.7
+ angleY 0
+}
+GenericEntity Fit_villeneuf_parked_cars_lamp_b16 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 2889.8 0 6386.5
+ angleY 0
+}
+GenericEntity Fit_villeneuf_parked_cars_lamp_b25 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 2934.5 0 6357.9
+ angleY 0
+}
+GenericEntity Fit_villeneuf_parked_cars_lamp_b34 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 2841 0 6430.3
+ angleY 0
+}

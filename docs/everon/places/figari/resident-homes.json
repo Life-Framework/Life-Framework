@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "place": "figari",
+ "homes": [
+  {
+   "id": "sp:b04",
+   "resident": "figari_garnier",
+   "placeId": "figari.home.figari_garnier"
+  },
+  {
+   "id": "sp:b05",
+   "resident": "figari_perrin",
+   "placeId": "figari.home.figari_perrin"
+  },
+  {
+   "id": "sp:b13",
+   "resident": "figari_duval",
+   "placeId": "figari.home.figari_duval"
+  }
+ ]
+}
