@@ -1,0 +1,16 @@
+// Source of the `montignac-house` kit (tools/town/kits/montignac-house.json): the resident anchor component of the residents kit, and the
+// vanilla porch lantern the kit stands beside the front door (the glow above it is the pack's LF_LanternGlow).
+GenericEntity Source_ResidentAnchor {
+ components {
+  LF_ResidentAnchorComponent "{C21F185D2CE024A1}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 0 0 0
+}
+GameEntity Source_PorchLantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 0 0 0
+}
+GenericEntity Source_PorchStool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 0 0 0
+}
