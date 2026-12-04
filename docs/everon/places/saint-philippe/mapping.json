@@ -588,7 +588,8 @@
       "why": [
         "Workshop_02 (garage), 138 m2, 1 floor, 4 doors, the workshop yard on the south-east road beside the fence workshop b33",
         "D10 pick (#3217), allocation S2 #3220 (lead 2026-11-18): the hardware store, tools, build materials, flashlight, radio and the miner's supply counter, in place of the planned builders' merchant; b59 is also an alternative of the fence slot, which keeps b33"
-      ]
+      ],
+      "kit": "saint-philippe-hardware"
     },
     "pharmacy": {
       "building": "b88",
