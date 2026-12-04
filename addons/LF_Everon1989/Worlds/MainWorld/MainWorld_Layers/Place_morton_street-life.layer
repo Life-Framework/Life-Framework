@@ -1,0 +1,48 @@
+GenericEntity Fit_morton_street_life_bench_b02 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5119.295 14.281 4043.415
+ angleY -105
+}
+GenericEntity Fit_morton_street_life_lamp_b02 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 5117.084 0 4039.7
+ angleY -105
+}
+GenericEntity Fit_morton_street_life_bench_b09 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5088.819 14.383 3992.826
+ angleY 85
+}
+SCR_DestructibleEntity Fit_morton_street_life_bin_b09 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 5087.701 14.3 4001.551
+ angleY 85
+}
+SCR_DestructibleEntity Fit_morton_street_life_flowers_b09 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 5089.071 14.384 3990.063
+ angleY 85
+}
+GenericEntity Fit_morton_street_life_lamp_b09 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 5087.113 0 3984.182
+ angleY 175
+}
+GenericEntity Fit_morton_street_life_bench_b10 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5087.462 14.507 4008.97
+ angleY 85
+}
+SCR_DestructibleEntity Fit_morton_street_life_bin_b10 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 5087.234 14.5 4007.394
+ angleY 85
+}
+SCR_DestructibleEntity Fit_morton_street_life_flowers_b10 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 5087.255 14.559 4011.131
+ angleY 85
+}
+GenericEntity Fit_morton_street_life_lamp_b10 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 5069.248 0 4001.63
+ angleY 175
+}
+SCR_DestructibleEntity Fit_morton_street_life_bin_b19 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 5089.069 14.4 3956.571
+ angleY -80
+}
+GenericEntity Fit_morton_street_life_lamp_b19 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 5086.151 0 3958.676
+ angleY -80
+}

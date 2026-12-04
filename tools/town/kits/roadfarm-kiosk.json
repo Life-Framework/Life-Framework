@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "kit": "roadfarm-kiosk",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -2.1,
+        -2.37
+      ],
+      "max": [
+        1.82,
+        2.09
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Cover plates for the vanilla redyellow newspaper booth b20 on the farm road (NewspaperBooth_E_01_redyellow, yaw 132, #6967). The Czech word OBCERSTVENI is a decal on the booth mesh, so one English plate stands over the band on each face: window front -x, rear +x, door +z, back -z. Offsets are b20-local. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "kiosk-fascia",
+      "name": "Kiosk_Fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        -2.1,
+        2.48,
+        -0.14
+      ],
+      "yaw": -90,
+      "scale": 0.6,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"newsstand_roadside\"",
+            "m_vRimColor": "0.55 0.1 0.08",
+            "m_vPaintColor": "0.78 0.16 0.12",
+            "m_vTextColor": "0.98 0.94 0.8"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    },
+    {
+      "id": "kiosk-fascia-rear",
+      "name": "Kiosk_Fascia_Rear",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        1.82,
+        2.48,
+        -0.14
+      ],
+      "yaw": 90,
+      "scale": 0.6,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"newsstand_roadside\"",
+            "m_vRimColor": "0.55 0.1 0.08",
+            "m_vPaintColor": "0.78 0.16 0.12",
+            "m_vTextColor": "0.98 0.94 0.8"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    },
+    {
+      "id": "kiosk-fascia-door",
+      "name": "Kiosk_Fascia_Door",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        -0.55,
+        2.48,
+        2.09
+      ],
+      "yaw": 0,
+      "scale": 0.7,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"newsstand_roadside\"",
+            "m_vRimColor": "0.55 0.1 0.08",
+            "m_vPaintColor": "0.78 0.16 0.12",
+            "m_vTextColor": "0.98 0.94 0.8"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    },
+    {
+      "id": "kiosk-fascia-back",
+      "name": "Kiosk_Fascia_Back",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        -0.14,
+        2.48,
+        -2.37
+      ],
+      "yaw": 180,
+      "scale": 0.6,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"newsstand_roadside\"",
+            "m_vRimColor": "0.55 0.1 0.08",
+            "m_vPaintColor": "0.78 0.16 0.12",
+            "m_vTextColor": "0.98 0.94 0.8"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}

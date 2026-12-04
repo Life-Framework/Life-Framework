@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "lemoule",
+  "slot": "hall",
+  "building": "b02",
+  "kit": "lemoule-hall",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_lemoule_hall.layer",
+  "kinds": [
+    "Hall",
+    "Clerk"
+  ],
+  "rows": 11,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_lemoule_hall_Place"
+  },
+  "date": "2026-12-04"
+}

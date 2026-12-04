@@ -9434,6 +9434,21 @@ StringTable {
      Target_en_us "The Le Moule garage on the east road: car parts over the counter, tires and tools along the walls, and a respray bench out front."
      Comment "What line of the Le Moule garage sign (#6931)."
     }
+    CustomStringTableItem "{3B71C5E0A94D2F68}" {
+     Id "LF-Sign_LemouleHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Le Moule town hall sign (island polish #6930)."
+    }
+    CustomStringTableItem "{8D2F60B4E7A1C935}" {
+     Id "LF-Sign_LemouleHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Le Moule town hall fascia on the street wall (island polish #6930). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{C94E1A7D52B8F036}" {
+     Id "LF-Sign_LemouleHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Le Moule."
+     Comment "What line of the Le Moule town hall sign (island polish #6930)."
+    }
     CustomStringTableItem "{D55F024FC5821BE4}" {
      Id "LF-Sign_LevieGarage_How"
      Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out on the grass."
@@ -9838,6 +9853,21 @@ StringTable {
      Id "LF-Sign_Newsagent_What"
      Target_en_us "The newsstand kiosk by the pub: papers, postcards, stationery and the tourist map."
      Comment "What line of the newsagent kiosk sign (island polish #6050)."
+    }
+    CustomStringTableItem "{B25E8DE66EDCD8CD}" {
+     Id "LF-Sign_NewsstandRoadside_How"
+     Target_en_us "The shutters are down. Papers are sold in the villages."
+     Comment "How line of the roadside newsstand fascia on the Montignac farm road (#6967)."
+    }
+    CustomStringTableItem "{4603DCEC34CBF04D}" {
+     Id "LF-Sign_NewsstandRoadside_Title"
+     Target_en_us "Newsstand"
+     Comment "Title painted on the plates over the kiosk on the Montignac farm road (#6967): covers the vanilla Czech fascia lettering of the booth. Shown in the prompt as Read: Newsstand."
+    }
+    CustomStringTableItem "{B64D99D4C0425989}" {
+     Id "LF-Sign_NewsstandRoadside_What"
+     Target_en_us "A shuttered newspaper kiosk on the farm road out of Montignac."
+     Comment "What line of the roadside newsstand fascia (#6967)."
     }
     CustomStringTableItem "{CA76E33F708C12D8}" {
      Id "LF-Sign_NewsstandVilleneuf_How"
