@@ -1,0 +1,96 @@
+GenericEntity Glow_lamentin_sp_b04_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 1253.71 38.85 5962.53
+}
+GenericEntity Glow_lamentin_sp_b04_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 1248.14 41.77 5974.14
+}
+GenericEntity Glow_lamentin_sp_b17_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 1310.92 40.83 5994.79
+}
+GenericEntity Glow_lamentin_sp_b17_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 1318.8 44.06 6002.59
+}
+GenericEntity Glow_lamentin_sp_b34_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 0
+  }
+ }
+ coords 1223.09 37.54 6008.79
+}
+GenericEntity Glow_lamentin_sp_b34_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 0
+  }
+ }
+ coords 1222.24 40.35 6016.62
+}
+GenericEntity Glow_lamentin_sp_b47_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 1349.28 44.55 6024.57
+}
+GenericEntity Lamp_lamentin_front_lm_sale_b01 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1243.45 0 5956.95
+ angleY 94.53
+}
+GenericEntity Lamp_lamentin_front_lm_sale_b06 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1337.25 0 5947.96
+ angleY -154.34
+}
+GenericEntity Lamp_lamentin_front_lm_sale_b12 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1288 0 5897.52
+ angleY 94.98
+}
+GenericEntity Lamp_lamentin_front_lm_sale_b16 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1329.58 0 5920.21
+ angleY 86.74
+}
+GenericEntity Lamp_lamentin_front_lm_sale_b19 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1308.06 0 5886.61
+ angleY 173.64
+}
+GenericEntity Lamp_lamentin_front_lm_sale_b25 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1312.67 0.07 6019.69
+ angleY 94.5
+}
+GenericEntity Lamp_lamentin_front_lm_sale_b29 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1361.31 0.08 5894.39
+ angleY -2.45
+}
+GenericEntity Lamp_lamentin_front_lm_sale_b44 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1379.27 0 5877.87
+ angleY -5.86
+}
+GenericEntity Lamp_lamentin_front_lm_sale_b49 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1220.35 0 6046.4
+ angleY -147.74
+}
+GenericEntity Lamp_lamentin_front_lm_bench_b01 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 1261.76 0 5934.87
+ angleY -69.94
+}

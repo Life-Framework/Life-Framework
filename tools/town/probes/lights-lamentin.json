@@ -1,0 +1,120 @@
+{
+ "place": "lamentin",
+ "at": "2026-12-04",
+ "glows": {
+  "Glow_sp_b03_0": null,
+  "Glow_sp_b03_1": null,
+  "Glow_sp_b04_0": {
+   "x": 1253.71,
+   "y": 38.85,
+   "z": 5962.53,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b04_1": {
+   "x": 1248.14,
+   "y": 41.77,
+   "z": 5974.14,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b17_0": {
+   "x": 1310.92,
+   "y": 40.83,
+   "z": 5994.79,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b17_1": {
+   "x": 1318.8,
+   "y": 44.06,
+   "z": 6002.59,
+   "on": "SCR_DestructibleBuildingEntity"
+  },
+  "Glow_sp_b34_0": {
+   "x": 1223.09,
+   "y": 37.54,
+   "z": 6008.79,
+   "on": "House_Town_E_2I01"
+  },
+  "Glow_sp_b34_1": {
+   "x": 1222.24,
+   "y": 40.35,
+   "z": 6016.62,
+   "on": "House_Town_E_2I01"
+  },
+  "Glow_sp_b47_0": {
+   "x": 1349.28,
+   "y": 44.55,
+   "z": 6024.57,
+   "on": "Workshop_01_Garage"
+  }
+ },
+ "lamps": {
+  "Lamp_front_lm_sale_b01": {
+   "y": 36.72,
+   "ty": 36.72,
+   "on": "Eden"
+  },
+  "Lamp_front_lm_sale_b06": {
+   "y": 39.93,
+   "ty": 39.93,
+   "on": "Eden"
+  },
+  "Lamp_front_lm_sale_b12": {
+   "y": 38.75,
+   "ty": 38.75,
+   "on": "Eden"
+  },
+  "Lamp_front_lm_sale_b16": {
+   "y": 40.43,
+   "ty": 40.43,
+   "on": "Eden"
+  },
+  "Lamp_front_lm_sale_b19": {
+   "y": 39.99,
+   "ty": 39.99,
+   "on": "Eden"
+  },
+  "Lamp_front_lm_sale_b25": {
+   "y": 38.83,
+   "ty": 38.76,
+   "on": "AsphaltPavement_01_Wide_8m"
+  },
+  "Lamp_front_lm_sale_b29": {
+   "y": 42.46,
+   "ty": 42.38,
+   "on": "AsphaltPavement_01_Wide_4m_A"
+  },
+  "Lamp_front_lm_sale_b44": {
+   "y": 43.8,
+   "ty": 43.8,
+   "on": "Eden"
+  },
+  "Lamp_front_lm_sale_b49": {
+   "y": 32.97,
+   "ty": 32.97,
+   "on": "Eden"
+  },
+  "Lamp_front_lm_bench_b01": {
+   "y": 37.12,
+   "ty": 37.12,
+   "on": "Eden"
+  }
+ },
+ "rejected": [
+  [
+   1291,
+   5897.52
+  ],
+  [
+   1383.4,
+   5882.22
+  ],
+  [
+   1214.41,
+   6045.53
+  ],
+  [
+   1295.51,
+   5901.47
+  ]
+ ]
+}
