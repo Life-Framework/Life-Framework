@@ -159,5 +159,135 @@
       "floor": "f0",
       "lift": 0.08
     }
+  ],
+  "clear": [
+    {
+      "prefab": "{0A56ED2CC73ABB23}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_sambucus_nigra_2.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8.5,
+          7.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{5D51E831072581F3}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_0s.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8.5,
+          7.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{6602D9CC7BFE340D}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_sambucus_nigra_1.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8.5,
+          7.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{6813E89F9EF2BDAC}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_rosa_canina_1s.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8.5,
+          7.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{79BC4FC331405E37}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_0.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8.5,
+          7.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8.5,
+          7.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{B48B7DD4E1C5FE40}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8.5,
+          7.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{CF0A210B7AC7B329}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_2.et",
+      "box": {
+        "offset": [
+          0,
+          0
+        ],
+        "half": [
+          8.5,
+          7.5
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    }
   ]
 }
