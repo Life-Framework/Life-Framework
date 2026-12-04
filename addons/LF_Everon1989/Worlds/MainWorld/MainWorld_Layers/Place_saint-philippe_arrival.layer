@@ -118,3 +118,19 @@ GenericEntity Fit_saint_philippe_arrival_arrival_lamp_3 : "{0E2929AAD09289D1}Pre
  coords 4422.562 15.45 10647.308
  angleY -8
 }
+GenericEntity Fit_saint_philippe_arrival_town_hall_plate : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "town_hall"
+   m_vRimColor 0.9 0.88 0.82
+   m_vPaintColor 0.1 0.25 0.45
+   m_vTextColor 0.96 0.94 0.88
+  }
+ }
+ coords 4417.536 16.55 10656.124
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_arrival_town_hall_plate_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 4417.506 16.65 10656.342
+ angleY -8
+}
