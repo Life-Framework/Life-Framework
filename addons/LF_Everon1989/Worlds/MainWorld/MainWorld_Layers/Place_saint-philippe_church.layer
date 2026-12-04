@@ -68,7 +68,3 @@ GenericEntity Fit_saint_philippe_church_candle_glow : "{86D9B6CC9F81ADAF}Prefabs
  coords 4458.451 14.3 10736.898
  angleY -98
 }
-GenericEntity Fit_saint_philippe_church_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4430.237 15.5 10736.467
- angleY -98
-}
