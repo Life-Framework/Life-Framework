@@ -1,17 +1,25 @@
 GenericEntity Fit_saint_philippe_safe_zone_Place {
  components {
-  LF_PlaceComponent "{5D2E8A47B13C9F60}" {
+  LF_PlaceComponent "{FF55C91EFD0C6D33}" {
    m_sKind "SafeZone"
    m_sId "saint-philippe.safe-zone"
   }
+  LF_FittedBuildingComponent "{E3F014B381E3CAB5}" {
+  }
+ }
+ coords 4418.9 12.7 10647.5
+}
+GenericEntity Fit_saint_philippe_safe_zone_square_zone {
+ components {
   LF_ZoneComponent "{5D2E8A47B13C9F61}" {
    m_eRule SAFE
    m_fRadius 52
   }
  }
  coords 4437 12.7 10670
+ angleY -8
 }
-GenericEntity Fit_saint_philippe_safe_zone_hostel_Place {
+GenericEntity Fit_saint_philippe_safe_zone_hostel_zone {
  components {
   LF_PlaceComponent "{5D2E8A47B13C9F62}" {
    m_sKind "SafeZone"
@@ -23,7 +31,33 @@ GenericEntity Fit_saint_philippe_safe_zone_hostel_Place {
   }
  }
  coords 4474 12.5 10762
+ angleY -8
 }
 SCR_SpawnPoint Fit_saint_philippe_safe_zone_spawn : "{260C1BEFBF9AA86B}Prefabs/MP/Spawn/SpawnPoint_LIFE.et" {
  coords 4426 12.6 10664
+ angleY -8
+}
+GenericEntity Fit_saint_philippe_safe_zone_sign_spawn : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "safe_zone"
+   m_vRimColor 0.1 0.45 0.2
+   m_vPaintColor 0.97 0.97 0.97
+   m_vTextColor 0.1 0.45 0.2
+  }
+ }
+ coords 4429.135 12.491 10664.49
+ angleY -98
+}
+GenericEntity Fit_saint_philippe_safe_zone_sign_square : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "safe_zone"
+   m_vRimColor 0.1 0.45 0.2
+   m_vPaintColor 0.97 0.97 0.97
+   m_vTextColor 0.1 0.45 0.2
+  }
+ }
+ coords 4436.176 12.059 10676.184
+ angleY 172
 }

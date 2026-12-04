@@ -265,6 +265,12 @@
       "why": "The spoil heaps beside the mine mouth are the vanilla GravelPile_01_base (8.28 m across), the same prop the mine-entrance and coal-pile kits use; a mine spoil heap is meant to be that large."
     },
     {
+      "match": "^Fit_saint_philippe_jail_jail_bail_table ",
+      "kind": "size",
+      "layer": "Place_saint-philippe_jail.layer",
+      "why": "The bail phone's stand in the jail cell (#6066) is the vanilla TableSmall_01_DarkWood, a 0.7 m side table: a rotary phone sat on the cell floor before. A side table is meant to be that small; the bail-phone-night close-up in the PR shows it carrying the phone against the cell wall."
+    },
+    {
       "match": "^Fit_blacklake_shore_(bench|spot|lantern) ",
       "kind": "contact",
       "layer": "Place_blacklake_shore.layer",

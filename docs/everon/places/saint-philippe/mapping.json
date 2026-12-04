@@ -58,6 +58,7 @@
     "jail": {
       "building": "b32",
       "shared": true,
+      "kit": "saint-philippe-jail",
       "why": [
         "the villa's own barred cell, ground floor west: the jail cell rides in the police slot's building (b32)"
       ]
@@ -98,7 +99,8 @@
       "why": [
         "ShopHouse_E_2I01t_clothesstore (shop), 208.3 m2, 83.3 m from the scout centre, interior yes",
         "lead-approved: the clothes shop-house on the square (4441, 10789)"
-      ]
+      ],
+      "kit": "saint-philippe-clothing"
     },
     "residents": {
       "building": "b15",
@@ -262,9 +264,9 @@
     },
     "buyer-spots": {
       "drops": [
-        { "place": "saint-philippe-dock", "building": "b22", "dy": -0.04 },
-        { "place": "saint-philippe-districts", "building": "b21", "dy": 0.149 },
-        { "place": "saint-philippe-districts", "building": "b64", "dy": -0.387 }
+        { "place": "saint-philippe-dock", "building": "b22", "dy": -0.04, "glow": true },
+        { "place": "saint-philippe-districts", "building": "b21", "dy": 0.149, "glow": true, "glowUp": 0.5 },
+        { "place": "saint-philippe-districts", "building": "b64", "dy": -0.387, "glow": true }
       ],
       "why": [
         "D10 pick (#3314), buyer card #3400 (also #3416): three spots out of sight, one per place of the rotation: behind the dock warehouses (dk:b22, Warehouse_01_V3, 793 m2), a districts back lane (di:b21, the concrete vehicle ramp, a doorless prop north of the east road) and a lay-by at the town edge (di:b64, Barn_E_02, 139 m south of the districts centre)",
@@ -319,6 +321,7 @@
     },
     "safe-zone": {
       "building": "b45",
+      "kit": "saint-philippe-safe-zone",
       "shared": true,
       "why": [
         "MunicipalOffice_E_01 (government), 429 m2, the town hall south of the square that the arrival slot holds; the safe zone is a zone entity over the forecourt and the square where newcomers land, so it shares b45 as street furniture does",
@@ -436,10 +439,10 @@
     },
     "fuel-drops": {
       "drops": [
-        { "place": "saint-philippe", "building": "b120" },
-        { "place": "saint-philippe", "building": "b128" },
-        { "place": "saint-philippe-dock", "building": "b23" },
-        { "place": "saint-philippe-dock", "building": "b27" }
+        { "place": "saint-philippe", "building": "b120", "lift": 0.044, "glow": true },
+        { "place": "saint-philippe", "building": "b128", "lift": 0.215, "glow": true },
+        { "place": "saint-philippe-dock", "building": "b23", "lift": 0.013, "glow": true },
+        { "place": "saint-philippe-dock", "building": "b27", "lift": -0.006, "glow": true }
       ],
       "why": [
         "D10 pick (#3346), card X14 #3377: four fuel tanks at farm yards and outbuildings 300 m to 1.5 km from the fuel station b107: sp:b120 (Henhouse_01, 296 m west) and sp:b128 (Greenhouse_01, 296 m north-west) on the far edge of the village, and the open sheds dk:b23 and dk:b27 above the quay (560 m and 600 m away), the farms the survey radii allow; the districts survey centres on the fuel station, so nothing there is far enough",
