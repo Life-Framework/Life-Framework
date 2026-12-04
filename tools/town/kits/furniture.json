@@ -164,6 +164,67 @@
       "attach": "wall"
     },
     {
+      "id": "furniture-wardrobe-2",
+      "name": "Furniture_wardrobe_2",
+      "prefab": "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -1.9,
+        0.001,
+        -3.65
+      ],
+      "yaw": 0,
+      "wall": "-z",
+      "floor": "f0",
+      "attach": "wall"
+    },
+    {
+      "id": "furniture-rug-2",
+      "name": "Furniture_rug_2",
+      "prefab": "{2DD4D94957E1DC2B}Prefabs/Props/Furniture/Carpet_03_red.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0.4,
+        0.001,
+        -2.6
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "floor"
+    },
+    {
+      "id": "furniture-sofa-2",
+      "name": "Furniture_sofa_2",
+      "prefab": "{A0A76057A66049D0}Prefabs/Props/Furniture/Sofa_02/Sofa_02_orange.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0.4,
+        0.021,
+        -3.55
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "floor"
+    },
+    {
+      "id": "furniture-coffee-table-2",
+      "name": "Furniture_coffee_table_2",
+      "prefab": "{E3382F292BA2A27D}Prefabs/Props/Furniture/TableCoffee_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0.4,
+        0.021,
+        -2.45
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "floor"
+    },
+    {
       "id": "furniture-bed-double",
       "name": "Furniture_bed_double",
       "prefab": "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et",
