@@ -171,7 +171,7 @@
    "doors": 2,
    "purpose": "b",
    "use": "village garage (the garage slot): mechanic and respray bay",
-   "status": "planned",
+   "status": "flight",
    "card": "LMG",
    "issue": 6931
   },
