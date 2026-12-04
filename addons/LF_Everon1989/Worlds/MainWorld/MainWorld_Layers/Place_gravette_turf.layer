@@ -29,5 +29,5 @@ GenericEntity Fit_gravette_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Dec
  coords 4129.3 35.923 7833.6
 }
 GenericEntity Fit_gravette_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
- coords 4137.7 37.006 7832.6
+ coords 4137.7 37.018 7832.6
 }
