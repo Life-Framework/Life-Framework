@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "kit": "morton-turf",
+  "system": "turf-pole",
+  "source": {
+    "file": "tools/town/kits/sources/morton-turf.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -11.5,
+        -5.5
+      ],
+      "max": [
+        -3.5,
+        4
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Morton's turf pole on free plot p8 (22 x 26 m, nearly flat), the open grass 20 m off the east-west road r03 and 79 m west-south-west of the fountain, dressed as the gathering corner the village crew claims (the shared turf-pole kit stands the pole alone on open grass, #5688). Hostless: no building, so the kit never turns, and every row rests on the probed ground (--terrain). The garage b24 stands 15 m off the plot, so the dressing stays within 10 x 9 m of the plot centre. The plot centre lies on a gravel lane against a wooden fence 4 m to its west, so the dressing sits in the meadow west of that fence: the pole stands 6.5 m west of the plot centre, the whole cluster inside the plot; its action context is a 1 m radius at 1.2 m, so nothing stands within 1.5 m of it. A street lamp (self-lit through its glass child) marks the corner at 22:00, a green street bench with its two sit places faces the pole from the south-west, a street bin and a pot of begonias beside it, and a second pot stands by the lamp. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "turf-pole",
+      "name": "Turf_Pole",
+      "prefab": "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6.5,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_TurfPoleComponent",
+          "set": {
+            "m_sPoleId": "\"{place}\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "Turf_Bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -9.4,
+        0,
+        -2.2
+      ],
+      "yaw": 52,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.04
+    },
+    {
+      "id": "bin",
+      "name": "Turf_Bin",
+      "prefab": "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -10,
+        0,
+        2.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp",
+      "name": "Turf_Lamp",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -5.4,
+        0,
+        -3.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "flowers-a",
+      "name": "Turf_Flowers_A",
+      "prefab": "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -11,
+        0,
+        -0.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0
+    },
+    {
+      "id": "flowers-b",
+      "name": "Turf_Flowers_B",
+      "prefab": "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -6.8,
+        0,
+        -4.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.012
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{00C9C289A467E096}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_2f.et",
+      "box": {
+        "offset": [
+          -7.5,
+          -0.75
+        ],
+        "half": [
+          7,
+          7.75
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{AC43B039B67361F6}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_3s.et",
+      "box": {
+        "offset": [
+          -7.5,
+          -0.75
+        ],
+        "half": [
+          7,
+          7.75
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    },
+    {
+      "prefab": "{DB49D8B142D18E86}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2s.et",
+      "box": {
+        "offset": [
+          -7.5,
+          -0.75
+        ],
+        "half": [
+          7,
+          7.75
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    }
+  ]
+}
