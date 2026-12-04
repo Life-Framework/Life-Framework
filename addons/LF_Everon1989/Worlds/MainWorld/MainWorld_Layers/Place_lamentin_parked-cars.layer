@@ -1,0 +1,32 @@
+GenericEntity Fit_lamentin_parked_cars_car_b01 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 1271.74 37.517 5942.33
+ angleY -123
+}
+GenericEntity Fit_lamentin_parked_cars_car_b04 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 1258.158 36.936 5965.882
+ angleY -26
+}
+GenericEntity Fit_lamentin_parked_cars_car_b06 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 1318.1 39.225 5958.17
+ angleY 58
+}
+GenericEntity Fit_lamentin_parked_cars_car_b12 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 1304.382 39.34 5902.866
+ angleY -48
+}
+GenericEntity Fit_lamentin_parked_cars_lamp_b01 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 1268 0 5941
+ angleY 0
+}
+GenericEntity Fit_lamentin_parked_cars_lamp_b04 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 1256.6 0 5963.1
+ angleY 0
+}
+GenericEntity Fit_lamentin_parked_cars_lamp_b06 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 1321.6 0 5959.1
+ angleY 0
+}
+GenericEntity Fit_lamentin_parked_cars_lamp_b12 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 1305.2 0 5899.8
+ angleY 0
+}
