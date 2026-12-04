@@ -9389,6 +9389,21 @@ StringTable {
      Target_en_us "The village garage: car parts at the workshop counter. The ramp beside it is where the mechanic works."
      Comment "Sign card for the village garage, What section."
     }
+    CustomStringTableItem "{C4144765039788BF}" {
+     Id "LF-Sign_Memorial_How"
+     Target_en_us "Stand at the memorial at noon on the day to hear the priest and be counted among the town. The bench is for anyone who wants to sit a while."
+     Comment "Sign card for the church memorial plaque, How section (#6092)."
+    }
+    CustomStringTableItem "{6C5B6DF7E04A1291}" {
+     Id "LF-Sign_Memorial_Title"
+     Target_en_us "In Memory"
+     Comment "Title of the memorial plaque on the church forecourt in Saint-Philippe (Everon 1989 pack, #6092)."
+    }
+    CustomStringTableItem "{4E4719E052740040}" {
+     Id "LF-Sign_Memorial_What"
+     Target_en_us "Candles and flowers for the people of Saint-Philippe we have lost. The town gathers here every year at noon on the anniversary."
+     Comment "Sign card for the church memorial plaque, What section (#6092)."
+    }
     CustomStringTableItem "{3B335C0E2FA32B9B}" {
      Id "LF-Sign_MerchantTimber_Board"
      Target_en_us "Hardwood board"
