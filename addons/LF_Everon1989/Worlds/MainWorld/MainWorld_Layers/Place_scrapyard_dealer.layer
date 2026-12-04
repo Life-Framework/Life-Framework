@@ -14,11 +14,11 @@ GenericEntity Fit_scrapyard_dealer_dealer_bench : "{64A37FE9287F1A77}Prefabs/Pro
  angleY -176
 }
 GenericEntity Fit_scrapyard_dealer_dealer_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
- coords 5007.093 29.498 10868.834
+ coords 5007.093 29.579 10868.834
  angleY -176
 }
 GenericEntity Fit_scrapyard_dealer_dealer_radio : "{2F2BBFDA3A2C73D4}Prefabs/Props/Civilian/RadioSmall_01_black.et" {
- coords 5008.29 29.498 10868.75
+ coords 5008.29 29.579 10868.75
  angleY -176
 }
 GenericEntity Fit_scrapyard_dealer_dealer_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
