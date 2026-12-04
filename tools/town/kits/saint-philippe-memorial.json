@@ -151,7 +151,8 @@
       "yaw": 180,
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": -0.016
     },
     {
       "id": "memorial-lamp",
