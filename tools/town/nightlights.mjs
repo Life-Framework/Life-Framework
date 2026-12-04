@@ -67,6 +67,12 @@ export const FRONTS = [
   { id: "atm_dock", sign: [4421.26, 11022.52], from: [4419.2, 11023.7], ground: 1.7, gap: 5 },
   { id: "harbour_office", sign: [4471.72, 11141.3], from: [4470.1, 11138.8], ground: 1.4, gap: 5, search: 8, road: 2.2, clear: 1.2 },
   { id: "quay_walk", sign: [4407.96, 11111.95], from: [4413, 11112], ground: 1.6, gap: 9 },
+  // 2026-12-04 Laruns night fronts (#6225): the hall fascia (two kit glows) and the board (kit lantern) are lit; b05's plate stands 9 m
+  // from a vanilla post. The b06 plate (24 m, faces the hall's west lawn), the b11 plate (36 m, faces the lane r06) and the locked
+  // pub's front door (16 m, a north-east entrance) were black.
+  { id: "lr_sale_b06", place: "laruns", sign: [7587.25, 5574.57], from: [7582.5, 5570.5], ground: 80.1, gap: 5, search: 6, clear: 1.2 },
+  { id: "lr_sale_b11", place: "laruns", sign: [7528.81, 5592.24], from: [7523.4, 5589.6], ground: 80.8, gap: 5, search: 6 },
+  { id: "lr_pub", place: "laruns", sign: [7547.2, 5511], from: [7552, 5508], ground: 83.1, gap: 5, search: 6 },
   // 2026-12-04 Entre-Deux night fronts (#6218): the four for-sale plates (Homes_entre-deux.layer) have no light of their own, 9 to 20 m
   // from the nearest lit post. (The town board and the hall fascia are already lit at 22:00: a 6 m street lamp pools on the board
   // lawn and the hall's two glows light its fascia.) `from` is the road side a player reads a plate from.
@@ -86,8 +92,10 @@ export const FRONTS = [
   { id: "ch_sale_b31", place: "chotain", sign: [6987.097, 5996.847], from: [6984.7, 6000.1], ground: 117.13 },
 ];
 // A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
-// so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2.
-export const KIT_LIT = { "entre-deux": ["sp:b23"], chotain: ["sp:b01", "sp:b12"] }; // Chotain hall: Fit_chotain_hall_hall_glow_1/2; the pub fascia and bar lamps already light b01 (its only wall seat is a plum tree)
+// so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2;
+// Chotain hall: Fit_chotain_hall_hall_glow_1/2. Chotain pub (b01) is skipped too: the fascia and bar lamps already light it and its only
+// wall seat was a plum tree.
+export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"] };
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
 export const FRONT_SEARCH = 4; // candidate spots within this of that point, every metre

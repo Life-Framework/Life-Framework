@@ -1,0 +1,28 @@
+{
+ "place": "laruns",
+ "at": "2026-12-04",
+ "glows": {},
+ "lamps": {
+  "Lamp_front_lr_sale_b06": {
+   "y": 80.11,
+   "ty": 80.11,
+   "on": "Eden"
+  },
+  "Lamp_front_lr_sale_b11": {
+   "y": 80.84,
+   "ty": 80.84,
+   "on": "Eden"
+  },
+  "Lamp_front_lr_pub": {
+   "y": 82.78,
+   "ty": 82.78,
+   "on": "Eden"
+  }
+ },
+ "rejected": [
+  [
+   7525.35,
+   5595.4
+  ]
+ ]
+}

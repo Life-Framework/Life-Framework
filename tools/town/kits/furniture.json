@@ -164,6 +164,22 @@
       "attach": "wall"
     },
     {
+      "id": "furniture-wardrobe-2",
+      "name": "Furniture_wardrobe_2",
+      "prefab": "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -1.5,
+        0.001,
+        -3.65
+      ],
+      "yaw": 0,
+      "wall": "-z",
+      "floor": "f0",
+      "attach": "wall"
+    },
+    {
       "id": "furniture-bed-double",
       "name": "Furniture_bed_double",
       "prefab": "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et",

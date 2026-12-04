@@ -304,11 +304,6 @@
       "places": ["WheatField"]
     },
     {
-      "id": "night-lights", "required": false, "kit": "night-lights", "host": "outposts", "poi": "none", "margin": 6,
-      "needs": { "interior": "optional" },
-      "places": []
-    },
-    {
       "id": "square-evening", "required": false, "kit": "square-evening", "host": "outposts", "poi": "none", "margin": 25,
       "needs": { "interior": "optional" },
       "places": []
