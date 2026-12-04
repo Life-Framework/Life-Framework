@@ -8679,6 +8679,21 @@ StringTable {
      Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the coast road."
      Comment "What line of the Gravette pub sign (#6794)."
     }
+    CustomStringTableItem "{4D81B6A2E09C3F57}" {
+     Id "LF-Sign_GravetteShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Gravette general store sign (#6810)."
+    }
+    CustomStringTableItem "{C6F2A05B8D1E7934}" {
+     Id "LF-Sign_GravetteShop_Title"
+     Target_en_us "Gravette General Store"
+     Comment "Title painted on the Gravette general store fascia on the street wall (#6810). Shown in the prompt as Read: Gravette General Store."
+    }
+    CustomStringTableItem "{1B7E39D4A5C08F62}" {
+     Id "LF-Sign_GravetteShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Gravette general store sign (#6810)."
+    }
     CustomStringTableItem "{E78F26E6B9E7D646}" {
      Id "LF-Sign_GunStore_How"
      Target_en_us "Guns, magazines, scopes and holsters: *Buy guns and ammunition* at the gun counter|Hats and field gear: take them off the wall shelves and *Pay for goods* at the till on the counter"

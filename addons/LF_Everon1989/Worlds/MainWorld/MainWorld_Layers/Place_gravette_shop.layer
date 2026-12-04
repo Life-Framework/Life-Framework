@@ -1,0 +1,286 @@
+GenericEntity Fit_gravette_shop_Place {
+ components {
+  LF_PlaceComponent "{8782092FCB80610F}" {
+   m_sKind "StoreCounter"
+   m_sId "gravette.shop"
+  }
+  LF_FittedBuildingComponent "{264F9D0E59B995CC}" {
+  }
+ }
+ coords 4117 34.8 7818.1
+}
+GenericEntity Fit_gravette_shop_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{4F5FF7B34E1AC87E}" {
+   m_vBoxHalfM 5.3 0 2.1
+   m_fBoxHeightM 4
+   m_aPrefabs {
+    "{01E3612B337477CC}Prefabs/Props/Civilian/CoatHook_01.et"
+    "{148E2BA12B48CFBA}Prefabs/Props/Furniture/PlantRoom_04.et"
+    "{1C531149AF99ACD1}Prefabs/Props/Furniture/TableDining_01.et"
+    "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et"
+    "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et"
+    "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et"
+    "{473922A1279485A9}Prefabs/Props/Furniture/Carpet_01.et"
+    "{666D9AE790BA141C}Prefabs/Props/Civilian/Typewriter_01/Typewriter_01_Base.et"
+    "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et"
+    "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et"
+    "{990827BD66BE9397}Prefabs/Props/Furniture/Bed_02.et"
+    "{9C231B6AC1BD0A26}Prefabs/Props/Civilian/Broom_01.et"
+    "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et"
+    "{A84A73E9D9D4B20E}Prefabs/Props/Furniture/Shelf_01.et"
+    "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et"
+    "{CFB893B8084ECD2B}Prefabs/Props/Furniture/Armchair_01.et"
+    "{CFF3A41D0D674C93}Prefabs/Props/Civilian/VacuumCleaner_01/VacuumCleaner_01_blue.et"
+    "{D21DAFB24F46D64C}Prefabs/Props/Furniture/Nightstand_02.et"
+    "{D62A80FF7E61B2FA}Prefabs/Props/Furniture/LightTable_01.et"
+    "{F77F7F847CC6455F}Prefabs/Props/Furniture/Bookshelf_01/Bookshelf_01.et"
+    "{FA81E4DDBA1189AF}Prefabs/Props/Furniture/LampInterior_01.et"
+    "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et"
+   }
+  }
+ }
+ coords 4115.76 34.8 7819.66
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_clear_box2 {
+ components {
+  LF_BaseWorldClearComponent "{BEA1497A950AE4EC}" {
+   m_vBoxHalfM 1.6 0 1.6
+   m_fBoxHeightM 4
+   m_aPrefabs {
+    "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et"
+   }
+  }
+ }
+ coords 4113.848 34.8 7825.051
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_counter_1 : "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et" {
+ coords 4116.855 35.178 7821.998
+ angleY -146
+}
+GenericEntity Fit_gravette_shop_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_PlaceComponent "{3C7B2E9A41D58F06}" {
+   m_sKind "FilmTill"
+   m_sId "street_gravette"
+  }
+  LF_ShopComponent "{6B3C1D2E4F5A7081}" {
+   m_sShopName "#LF-Shop_Name_General"
+   m_sShopDescription "#LF-Shop_Desc_General"
+   m_sStockId "general_store"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{5A4B0B84C86E4846}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{5A4B0B84C86E4847}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_StoreTillAction "{5A4B0B84C86E4848}" {
+     m_sStoreKey "general_store"
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5A4B0B84C86E4849}" {
+      Name "#LF-Store_Pay"
+     }
+    }
+    LF_ShopAction "{6B3C1D2E4F5A7082}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{6B3C1D2E4F5A7083}" {
+      Name "#LF-Shop_Open_General"
+      Description "#LF-Shop_OpenDesc_General"
+     }
+    }
+   }
+  }
+ }
+ coords 4116.44 36.218 7822.277
+ angleY -146
+}
+LF_NpcBaseEntity Fit_gravette_shop_shop_clerk : "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et" {
+ coords 4116.751 35.178 7823.274
+ angleY -146
+}
+GenericEntity Fit_gravette_shop_shop_shelf_1 : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 4118.401 35.178 7823.307
+ angleY -146
+}
+GenericEntity Fit_gravette_shop_shop_shelf_2 : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 4116.992 35.178 7824.257
+ angleY -146
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_11 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 4119.299 35.821 7822.448
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_12 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 4119.1 35.838 7822.582
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_13 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 4118.901 35.849 7822.716
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_14 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 4118.702 35.769 7822.85
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_15 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 4118.503 35.792 7822.984
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_21 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 4119.299 36.259 7822.448
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_22 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 4119.1 36.259 7822.582
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_23 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 4118.901 36.275 7822.716
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_24 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 4118.702 36.265 7822.85
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_25 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 4118.503 36.259 7822.984
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_31 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 4119.299 36.752 7822.448
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_32 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 4119.1 36.753 7822.582
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_33 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 4118.901 36.752 7822.716
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_34 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 4118.702 36.752 7822.85
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_1_35 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 4118.503 36.752 7822.984
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_11 : "{0E8E11881BD65BCB}Prefabs/Props/Commercial/LF_ShelfGoods_MilkBottle.et" {
+ coords 4117.886 35.849 7823.401
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_12 : "{E9A105EFCA89A2FD}Prefabs/Props/Commercial/LF_ShelfGoods_CannedMeat.et" {
+ coords 4117.687 35.792 7823.535
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_13 : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 4117.488 35.821 7823.669
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_14 : "{9DD66E8B3652578E}Prefabs/Props/Commercial/LF_ShelfGoods_PickleJar.et" {
+ coords 4117.289 35.838 7823.804
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_15 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 4117.09 35.766 7823.938
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_21 : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 4117.886 36.259 7823.401
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_22 : "{4889BEEF366C19EA}Prefabs/Props/Commercial/LF_ShelfGoods_CannedFish.et" {
+ coords 4117.687 36.275 7823.535
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_23 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 4117.488 36.259 7823.669
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_24 : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 4117.289 36.265 7823.804
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_25 : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 4117.09 36.262 7823.938
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_31 : "{4F8D8A211A143C7F}Prefabs/Props/Commercial/LF_ShelfGoods_BeerBottle.et" {
+ coords 4117.886 36.753 7823.401
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_32 : "{302BF3A4DC8A58BD}Prefabs/Props/Commercial/LF_ShelfGoods_Cigarettes.et" {
+ coords 4117.687 36.752 7823.535
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_33 : "{00F91B36422DB578}Prefabs/Props/Commercial/LF_ShelfGoods_TinCanB.et" {
+ coords 4117.488 36.752 7823.669
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_34 : "{CF59FDE1CB3A8623}Prefabs/Props/Commercial/LF_ShelfGoods_TinCan.et" {
+ coords 4117.289 36.752 7823.804
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_goods_2_35 : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 4117.09 36.752 7823.938
+ angleY 34
+}
+GenericEntity Fit_gravette_shop_shop_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "shop_gravette"
+   m_vRimColor 0.9 0.82 0.55
+   m_vPaintColor 0.1 0.28 0.17
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4126.525 37.6 7812.278
+ angleY 124
+}
+GenericEntity Fit_gravette_shop_shop_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4118.043 37.6 7821.256
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4116.981 37.6 7819.681
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_fill_3 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4115.24 37.6 7820.855
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_fill_4 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4116.136 37.6 7822.542
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4113.735 36.9 7814.332
+ angleY -56
+}
+GenericEntity Fit_gravette_shop_shop_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4111.745 36.9 7815.674
+ angleY -56
+}
