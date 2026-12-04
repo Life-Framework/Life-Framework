@@ -1,0 +1,47 @@
+GenericEntity Fit_villeneuf_turf_Place {
+ components {
+  LF_PlaceComponent "{1081E53E2E49BF6C}" {
+   m_sKind "turf-pole"
+   m_sId "villeneuf.turf"
+  }
+ }
+ coords 2787.7 82.4 6369.8
+}
+GenericEntity Fit_villeneuf_turf_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{BCB7AB2150BDDAA7}" {
+   m_vBoxHalfM 8 0 7.25
+   m_fBoxHeightM 12
+   m_fBoxBelowM 4
+   m_fRepeatS 5
+   m_aPrefabs {
+    "{8520122192ED3D6C}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_prunus_domestica_2s.et"
+   }
+  }
+ }
+ coords 2787.7 82.4 6369.55
+}
+GenericEntity Fit_villeneuf_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "villeneuf"
+  }
+ }
+ coords 2787.7 82.02 6369.8
+}
+GenericEntity Fit_villeneuf_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 2784.8 81.94 6367.6
+ angleY 52
+}
+GenericEntity Fit_villeneuf_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 2784.2 81.794 6372.4
+}
+GenericEntity Fit_villeneuf_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 2790.9 0 6366.8
+}
+GenericEntity Fit_villeneuf_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 2783.2 81.775 6369.2
+}
+GenericEntity Fit_villeneuf_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 2791.6 82.296 6368.2
+}
