@@ -389,6 +389,16 @@
       "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Villeneuf, Gravette and Tyrone boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board face lit beside the kiosk corner (look place:morton/board --hour 22, #6917)."
     },
     {
+      "match": "^Fit_lamentin_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Lamentin town map board is the LF_TownBoard carrier, as at Morton, Villeneuf, Gravette and Tyrone: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it (the 30 m it reports is the nearest building mesh). The panel and its posts render on the cobbled frontage at the east end of the b01 farmhouse, facing the crossroads (look place:lamentin/board, 22:00 too, #6953), and `aim` offers the town card from 2.5 m in front of it (island-actions --entity Fit_lamentin_board_sign_town_map)."
+    },
+    {
+      "match": "^Fit_lamentin_board_board_glow ",
+      "kind": "unattached-light",
+      "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Morton, Villeneuf, Gravette and Tyrone boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board face and the cobbles around it lit (look place:lamentin/board --hour 22, #6953)."
+    },
+    {
       "match": "^Fit_provins_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The village's town map board is the LF_TownBoard carrier, as at Saint-Philippe: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it. The panel and its posts render on the pavement beside the bus stop (look place:provins/board, #6227)."
