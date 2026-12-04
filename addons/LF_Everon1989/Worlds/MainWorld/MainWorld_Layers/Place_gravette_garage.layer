@@ -225,6 +225,6 @@ GenericEntity Fit_gravette_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Prop
  angleY 35
 }
 GenericEntity Fit_gravette_garage_bay_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
- coords 4163.686 0 7788.42
+ coords 4163.502 0 7788.183
  angleY -142
 }
