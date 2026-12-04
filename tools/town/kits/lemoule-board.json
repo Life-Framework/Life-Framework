@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kit": "lemoule-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -5.7,
+        20.2
+      ],
+      "max": [
+        -5.7,
+        20.2
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit cut for b03 of Le Moule (ChurchSmall_E_01_weathered, yaw 129, #6932), the same board as Morton and Villeneuf. The church stays locked (ferme). The board stands on the verge outside the churchyard wall, south-east of the gate, turned to face the road so a villager coming from the crossroads reads it; the gate, the well and the bench inside the wall stay clear, and the old notice board, mailboxes and bus stop (12 to 15 m east at the r11 junction) are outside the kit. A lantern glow hangs over it for 22:00. Offsets are b03-local (world = b03 + rotation by 129 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        -5.7,
+        0,
+        20.2
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-glow",
+      "name": "Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-town-map",
+      "offset": [
+        -4.9,
+        2.4,
+        20.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}

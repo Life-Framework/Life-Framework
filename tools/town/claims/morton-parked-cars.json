@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "morton",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "morton",
+      "building": "b04"
+    },
+    {
+      "place": "morton",
+      "building": "b21"
+    },
+    {
+      "place": "morton",
+      "building": "b25"
+    },
+    {
+      "place": "morton",
+      "building": "b34"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_morton_parked-cars.layer",
+  "kinds": [],
+  "rows": 4,
+  "date": "2026-12-04"
+}

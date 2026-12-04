@@ -1,0 +1,49 @@
+GenericEntity Fit_morton_turf_Place {
+ components {
+  LF_PlaceComponent "{6A05BBB0676A9D21}" {
+   m_sKind "turf-pole"
+   m_sId "morton.turf"
+  }
+ }
+ coords 5058.2 14.95 3994.8
+}
+GenericEntity Fit_morton_turf_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{E64A975D0DD9B41F}" {
+   m_vBoxHalfM 7 0 7.75
+   m_fBoxHeightM 12
+   m_fBoxBelowM 4
+   m_fRepeatS 5
+   m_aPrefabs {
+    "{00C9C289A467E096}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_2f.et"
+    "{AC43B039B67361F6}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_3s.et"
+    "{DB49D8B142D18E86}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2s.et"
+   }
+  }
+ }
+ coords 5050.7 14.95 3994.05
+}
+GenericEntity Fit_morton_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "morton"
+  }
+ }
+ coords 5051.7 15.219 3994.8
+}
+GenericEntity Fit_morton_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5051.3 15.219 3998.5
+ angleY 180
+}
+GenericEntity Fit_morton_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 5048.2 15.219 3997.4
+}
+GenericEntity Fit_morton_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5052.8 0 3991.4
+}
+GenericEntity Fit_morton_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 5047.2 15.231 3994.2
+}
+GenericEntity Fit_morton_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 5051.4 15.219 3990.4
+}
