@@ -8484,6 +8484,21 @@ StringTable {
      Target_en_us "Dirt plots to grow cabbages, a greenhouse, and an orchard."
      Comment "Sign card for the farm north of the square, What section."
     }
+    CustomStringTableItem "{9CD86E80D04B95D2}" {
+     Id "LF-Sign_FigariGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Figari garage sign (#6862)."
+    }
+    CustomStringTableItem "{54ECF255A2F09D48}" {
+     Id "LF-Sign_FigariGarage_Title"
+     Target_en_us "Figari Garage"
+     Comment "Title painted on the Figari garage fascia on the front wall (#6862). Shown in the prompt as Read: Figari Garage."
+    }
+    CustomStringTableItem "{F11F22CFBA5A3D24}" {
+     Id "LF-Sign_FigariGarage_What"
+     Target_en_us "The lock-up garage at the north gate: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Figari garage sign (#6862)."
+    }
     CustomStringTableItem "{CA2BEC8D5DA6DAB1}" {
      Id "LF-Sign_FigariHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
@@ -10228,6 +10243,21 @@ StringTable {
      Id "LF-Sign_TimberYard_What"
      Target_en_us "The village timber yard: saw logs into planks, boards and posts at the saw in the hall."
      Comment "Sign card for the Saint-Philippe timber yard, What section."
+    }
+    CustomStringTableItem "{F760B6EF264BA890}" {
+     Id "LF-Sign_TownHall_How"
+     Target_en_us "Come in and speak to the clerk at the desk."
+     Comment "How line of the town hall plate (#6082)."
+    }
+    CustomStringTableItem "{1BA468E3B3310CB3}" {
+     Id "LF-Sign_TownHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title of the plate beside the town hall door on Saint-Philippe (#6082): replaces the hidden vanilla Czech wall sign. Printed on the plate and shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{4A62ED72FB96D212}" {
+     Id "LF-Sign_TownHall_What"
+     Target_en_us "The town hall: the clerk's desk for papers and licenses."
+     Comment "What line of the town hall plate (#6082)."
     }
     CustomStringTableItem "{E2E6939EC03F1D07}" {
      Id "LF-Sign_TownMap_How"

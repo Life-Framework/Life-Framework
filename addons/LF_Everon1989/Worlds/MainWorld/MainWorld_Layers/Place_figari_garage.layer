@@ -1,0 +1,193 @@
+GenericEntity Fit_figari_garage_Place {
+ components {
+  LF_PlaceComponent "{CB5B12C319440D2A}" {
+   m_sKind "Garage"
+   m_sId "figari.garage"
+  }
+  LF_FittedBuildingComponent "{21DFCF7D49CAF566}" {
+  }
+ }
+ coords 5306.4 62.2 5430.4
+}
+GenericEntity Fit_figari_garage_shop_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 5306.4 62.21 5430.4
+ angleY 123
+}
+GenericEntity Fit_figari_garage_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{9AA33D561FE4F951}" {
+   m_sShopName "#LF-Shop_Name_Mechanic"
+   m_sShopDescription "#LF-Shop_Desc_Mechanic"
+   m_sStockId "mechanic"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{4CA4725D850B4E7B}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{1656ECB098CE371A}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_ShopAction "{3595229CFA97493A}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{77F6A5C7AF587609}" {
+      Name "#LF-Shop_Open_Mechanic"
+      Description "#LF-Shop_OpenDesc_Mechanic"
+     }
+    }
+   }
+  }
+ }
+ coords 5306.232 63.25 5430.509
+ angleY -57
+}
+LF_NpcBaseEntity Fit_figari_garage_mechanic : "{2C553E1AEE62231E}Prefabs/Characters/Npcs/Outfits/LF_Npc_Mechanic_1.et" {
+ coords 5305.226 62.21 5431.162
+ angleY 123
+}
+GenericEntity Fit_figari_garage_shelf_1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 5303.684 62.21 5433.476
+ angleY 123
+}
+GenericEntity Fit_figari_garage_tool_rack_1 : "{20C6CD91EBCF3AD5}Prefabs/Structures/BuildingParts/Industrial/ToolRack_01.et" {
+ coords 5303.68 64.2 5433.478
+ angleY 123
+}
+GenericEntity Fit_figari_garage_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "garage_figari"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.35 0.12 0.1
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 5309.335 65.05 5428.494
+ angleY 123
+}
+GenericEntity Fit_figari_garage_garage_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 5307.155 65.1 5429.91
+ angleY 123
+}
+GenericEntity Fit_figari_garage_garage_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 5305.226 65.1 5431.162
+ angleY 123
+}
+GenericEntity Fit_figari_garage_garage_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 5303.884 65.1 5432.034
+ angleY 123
+}
+GenericEntity Fit_figari_garage_parts_shelf : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 5301.883 62.21 5430.71
+ angleY 123
+}
+GenericEntity Fit_figari_garage_parts_oil_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 5302.214 63.28 5430.853
+ angleY 123
+}
+GenericEntity Fit_figari_garage_parts_oil_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 5302.432 63.28 5431.188
+ angleY 148
+}
+GenericEntity Fit_figari_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 5302.241 62.8 5430.895
+ angleY -147
+}
+GenericEntity Fit_figari_garage_parts_jerry_2 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 5302.514 62.8 5431.314
+ angleY -147
+}
+GenericEntity Fit_figari_garage_tyre_1 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 5303.688 62.21 5429.896
+ angleY 123
+}
+GenericEntity Fit_figari_garage_tyre_2 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 5303.688 62.43 5429.896
+ angleY 158
+}
+GenericEntity Fit_figari_garage_tyre_3 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 5303.688 62.65 5429.896
+ angleY -157
+}
+GenericEntity Fit_figari_garage_air_tank : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 5305.422 62.21 5433.301
+ angleY 123
+}
+GenericEntity Fit_figari_garage_counter_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 5306.813 63.25 5430.668
+ angleY 123
+}
+GenericEntity Fit_figari_garage_livery_bay : "{837750C2B0CBF9D9}Prefabs/Props/LF_LiveryBay.et" {
+ components {
+  LF_PlaceComponent "{B52C0E829AC28E9F}" {
+   m_sId "figari.livery-bay"
+  }
+  LF_VehicleSpawnPointComponent "{46E8DD1835EFCC42}" {
+   m_sShopId "figari.livery-bay"
+   m_vOffset -4 0 0
+  }
+ }
+ coords 5312.811 62.299 5427.787
+ angleY -57
+}
+GenericEntity Fit_figari_garage_bay_welder : "{50A752B7D5E679A2}Prefabs/Props/Industrial/Repair/GasWelder_01.et" {
+ coords 5313.12 62.254 5429.732
+ angleY -77
+}
+GenericEntity Fit_figari_garage_bay_tank_1 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 5311.248 62.257 5426.298
+ angleY 123
+}
+GenericEntity Fit_figari_garage_bay_tank_2 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 5311.057 62.257 5426.004
+ angleY 123
+}
+GenericEntity Fit_figari_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 5314.068 62.345 5429.355
+ angleY 123
+}
+GenericEntity Fit_figari_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 5311.969 62.282 5426.307
+ angleY 123
+}
+GenericEntity Fit_figari_garage_bay_paint_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 5313.062 63.449 5428.173
+ angleY 123
+}
+GenericEntity Fit_figari_garage_bay_paint_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 5312.871 63.449 5427.879
+ angleY 173
+}
+GenericEntity Fit_figari_garage_bay_paint_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 5312.571 63.449 5427.418
+ angleY 123
+}
+GenericEntity Fit_figari_garage_bay_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 5312.492 63.449 5427.112
+ angleY 133
+}
+GenericEntity Fit_figari_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "respray"
+   m_vRimColor 1 1 1
+   m_vPaintColor 0.55 0.12 0.1
+   m_vTextColor 1 1 1
+  }
+ }
+ coords 5311.236 62.273 5424.994
+ angleY 123
+}
+GameEntity Fit_figari_garage_bay_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 5313.328 63.499 5428.583
+ angleY 123
+}
+GenericEntity Fit_figari_garage_bay_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5313.328 63.779 5428.583
+ angleY 123
+}
