@@ -463,3 +463,15 @@ GenericEntity Lamp_saint_philippe_front_quay_walk : "{E021E2FFF02ADF0C}Prefabs/S
  coords 4411.43 0 11114.98
  angleY -131.17
 }
+GenericEntity Lamp_saint_philippe_front_church_tower : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4427.05 0 10739.68
+ angleY 124.09
+}
+GenericEntity Lamp_saint_philippe_front_fence_east : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4554.97 0 10672.29
+ angleY -127.3
+}
+GenericEntity Lamp_saint_philippe_front_payphone_b26 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4586.36 0.09 10744.54
+ angleY 51.57
+}
