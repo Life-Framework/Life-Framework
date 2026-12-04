@@ -50,7 +50,8 @@
       "class": "GenericEntity",
       "wall": "free",
       "floor": "f0",
-      "mount": "terrain"
+      "mount": "terrain",
+      "lift": -0.17
     },
     {
       "id": "porch-lantern-r",
