@@ -198,6 +198,7 @@
       "role": "light",
       "verb": "on floor",
       "mount": "terrain",
+      "lift": 0.02,
       "offset": [
         0.9,
         0,

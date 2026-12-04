@@ -54,7 +54,7 @@ GenericEntity Fit_blacklake_shore_spot_bucket : "{BCE07A58672955B9}Prefabs/Props
  angleY 115
 }
 GenericEntity Fit_blacklake_shore_camp_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
- coords 9528.4 209.983 2990.1
+ coords 9528.4 210.003 2990.1
 }
 GenericEntity Fit_blacklake_shore_camp_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
  coords 9528.4 210.613 2990.1
