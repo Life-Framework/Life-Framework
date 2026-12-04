@@ -47,12 +47,14 @@ export const PROPS = {
 // A home the mapping names that is not listed here gets DEFAULT_PLAN (a refit of a listed house never changes).
 export const PLANS = {
   "saint-philippe": {
-    b10: ["bench", "bin"],
-    b09: ["bench-red", "bin", "flowers"],
-    b16: ["bench", "flowers"],
-    b17: ["bench", "bin"],
-    b50: ["flowers", "line"],
-    b47: ["bin", "flowers", "line"],
+    // Each house also gets the yard lamp (#6080): the six houses had none, so the benches and bins stood in the dark at 22:00.
+    // A lamp with no clear spot is skipped like any optional prop.
+    b10: ["bench", "bin", "lamp"],
+    b09: ["bench-red", "bin", "flowers", "lamp"],
+    b16: ["bench", "flowers", "lamp"],
+    b17: ["bench", "bin", "lamp"],
+    b50: ["flowers", "line", "lamp"],
+    b47: ["bin", "flowers", "line", "lamp"],
   },
   // The default plan minus the props the island placement audit refused on the real ground (#6152): a bin sunk 0.23 m into the
   // slope at b04 and floating 0.15 m at b43, a flower box on the sack pile at b04, a bench through the fence at b43, and the

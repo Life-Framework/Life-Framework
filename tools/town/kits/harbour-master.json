@@ -6,7 +6,13 @@
     "file": "addons/LF_Everon1989/Configs/Npcs/LF_Npc_Townsfolk_HarbourMaster.et",
     "group": "*",
     "origin": "prefab",
-    "frame": "building-local"
+    "frame": "building-local",
+    "also": [
+      "tools/town/kits/saint-philippe-dock-chandler.json",
+      "tools/town/kits/harbor-life.json",
+      "tools/town/kits/saint-philippe-dock-containers.json",
+      "tools/town/kits/boat-contact.json"
+    ]
   },
   "scope": "room",
   "anchoring": {
@@ -30,7 +36,7 @@
     },
     "front": "+z",
     "counters": [],
-    "adapt": "The harbour master's office: a small site cabin or shed with a door. The master is a resident (Marcel Roux, dock_harbour_master, #4466) who spawns from the HarbourMaster place on his timetable, so the kit places no body, only the office sign (#4646). Rows are rigid: shift, never stretch."
+    "adapt": "The harbour master's office: a small site cabin or shed with a door. The master is a resident (Marcel Roux, dock_harbour_master, #4466) who spawns from the HarbourMaster place on his timetable, so the kit places no body, only the office sign (#4646). Rows are rigid: shift, never stretch. Interior fixtures of the portable cabin (building-local): desk at z -2.7, bunk at x 1, cabinet, coat rack and bin by the door end (+z); the west side of the floor and the ground along the west wall are free."
   },
   "rows": [
     {
@@ -59,6 +65,135 @@
       "wall": "free",
       "floor": "f0",
       "free": true
+    },
+    {
+      "id": "harbour-fill-desk",
+      "name": "Harbour_FillDesk",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.3,
+        -1.7
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-fill-door",
+      "name": "Harbour_FillDoor",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.3,
+        1.3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-door-glow",
+      "name": "Harbour_DoorGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.3,
+        3.45
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-rope",
+      "name": "Harbour_Rope",
+      "prefab": "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.3,
+        0,
+        -0.5
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-gear",
+      "name": "Harbour_Gear",
+      "prefab": "{19968B13AD8B3115}Prefabs/Props/Naval/FishingGear_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -1.35,
+        0.29,
+        0.7
+      ],
+      "yaw": 75,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-barrel",
+      "name": "Harbour_Barrel",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.8,
+        0,
+        -2.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-trap-1",
+      "name": "Harbour_Trap1",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.8,
+        0,
+        -1.1
+      ],
+      "yaw": 80,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-trap-2",
+      "name": "Harbour_Trap2",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.8,
+        0,
+        -0.2
+      ],
+      "yaw": 100,
+      "wall": "free",
+      "floor": "f0"
     }
   ]
 }
