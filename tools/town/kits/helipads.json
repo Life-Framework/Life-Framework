@@ -66,6 +66,38 @@
       ],
       "yaw": 0,
       "lift": -0.116
+    },
+    {
+      "id": "heli-windsock-a",
+      "name": "HeliWindsockA",
+      "prefab": "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        74.878,
+        0,
+        16.108
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "heli-windsock-b",
+      "name": "HeliWindsockB",
+      "prefab": "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "offset": [
+        -10.969000000000001,
+        0,
+        -28.882
+      ],
+      "yaw": 0
     }
   ]
 }

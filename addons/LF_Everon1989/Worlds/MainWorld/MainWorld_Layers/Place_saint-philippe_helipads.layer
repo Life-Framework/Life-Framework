@@ -6,3 +6,11 @@ GenericEntity Fit_saint_philippe_helipads_heli_pad_b : "{7C3A9E15D2B64F80}Prefab
  coords 4472 13.181 10733
  angleY 172
 }
+GenericEntity Fit_saint_philippe_helipads_heli_windsock_a : "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et" {
+ coords 4383.843 11.711 10675.178
+ angleY 172
+}
+GenericEntity Fit_saint_philippe_helipads_heli_windsock_b : "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et" {
+ coords 4462.593 12.823 10731.678
+ angleY 172
+}

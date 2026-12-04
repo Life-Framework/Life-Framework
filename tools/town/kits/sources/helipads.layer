@@ -10,3 +10,11 @@ GenericEntity HeliPadB : "{7C3A9E15D2B64F80}Prefabs/Props/LF_LandingPad.et" {
  coords -20.469 0 -28.882
  angleY 0
 }
+GenericEntity HeliWindsockA : "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et" {
+ coords 74.878 0 16.108
+ angleY 0
+}
+GenericEntity HeliWindsockB : "{BA870412788ACBFC}Prefabs/Structures/Military/Flags/Windsock_01/Windsock_01_base.et" {
+ coords -10.969 0 -28.882
+ angleY 0
+}
