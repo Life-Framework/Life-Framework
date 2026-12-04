@@ -22,8 +22,8 @@ GenericEntity Fit_everon_sawmill_yard_source_sawmill_boards_1 : "{67B5336A6D63CC
  angleY 49
 }
 GenericEntity Fit_everon_sawmill_yard_source_sawmill_boards_2 : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
- coords 3099.774 118.5 5240.589
- angleY 49
+ coords 3097.047 118.5 5241.134
+ angleY -41
 }
 GenericEntity Fit_everon_sawmill_yard_source_sawmill_desk : "{F2DA01057E99744B}Prefabs/Jobs/LF_Workplace.et" {
  components {
@@ -108,7 +108,7 @@ GenericEntity Fit_everon_sawmill_yard_sawmill_yard_lamp_boards : "{E021E2FFF02AD
  angleY -41
 }
 GenericEntity Fit_everon_sawmill_yard_sawmill_yard_pallet_1 : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
- coords 3096.604 118.594 5240.881
+ coords 3099.472 118.594 5243.374
  angleY -41
 }
 GenericEntity Fit_everon_sawmill_yard_shift_board_m1 : "{A4E81D6C2F9B3057}Prefabs/Props/LF_ShiftBoard.et" {
