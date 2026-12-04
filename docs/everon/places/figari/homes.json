@@ -1,0 +1,92 @@
+{
+ "schema": 1,
+ "place": "figari",
+ "homes": [
+  {
+   "id": "sp:b03",
+   "houseId": "figari.home.sp-b03",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b06",
+   "houseId": "figari.home.sp-b06",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b10",
+   "houseId": "figari.home.sp-b10",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b14",
+   "houseId": "figari.home.sp-b14",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b25",
+   "houseId": "figari.home.sp-b25",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b27",
+   "houseId": "figari.home.sp-b27",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b28",
+   "houseId": "figari.home.sp-b28",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b29",
+   "houseId": "figari.home.sp-b29",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b30",
+   "houseId": "figari.home.sp-b30",
+   "tier": "T3",
+   "price": 8000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b09",
+   "type": "garage",
+   "partOf": "sp:b03",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b20",
+   "type": "garage",
+   "partOf": "sp:b25",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b24",
+   "type": "shed",
+   "partOf": "sp:b14",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b32",
+   "type": "shed",
+   "partOf": "sp:b30",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b33",
+   "type": "shed",
+   "partOf": "sp:b28",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}

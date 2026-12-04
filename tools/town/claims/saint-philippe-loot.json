@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "place": "saint-philippe",
+  "slot": "loot",
+  "drops": [
+    {
+      "place": "saint-philippe-districts",
+      "building": "b03"
+    },
+    {
+      "place": "saint-philippe-districts",
+      "building": "b18"
+    },
+    {
+      "place": "saint-philippe-districts",
+      "building": "b37"
+    }
+  ],
+  "kit": "loot",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe_loot.layer",
+  "kinds": [],
+  "rows": 3,
+  "date": "2026-12-04"
+}
