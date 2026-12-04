@@ -2,7 +2,7 @@
   "schema": 1,
   "template": "village",
   "place": "etoupe",
-  "status": "proposed",
+  "status": "approved",
   "note": "Card #7041 (island polish #6021) proposes the village template's required slots (hall, board), the turf pole and the street-life and parked-cars drops, so the first hamlet a new player drives through reads as lived-in. The tool's own proposal put the hall in the big house b10, a pub on b01, a garage in the shed row b36, a house slot on b35, a depot on the barn b41 and a fuel slot on the station shop b21. Etoupe has no pub, no shop and no garage that suits (a pub would invent a business for a hamlet of homes, the garage pick is a three-door lean-to with no walkable floor), and its fuel station already belongs to the `roadfuel` site (#3379, kiosk b32, the shop b21 stays vanilla), so those slots stay unmapped. The sites `chopyard` (#3403) and `stillbarn` (#3402) already stand on the barn b13 and keep it; this mapping leaves b13, b21 and b32 alone. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map etoupe --check --template village` passes.",
   "dossier": {
     "schema": 1,
