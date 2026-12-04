@@ -83,10 +83,10 @@ GenericEntity Fit_saint_philippe_seed_feed_seed_feed_lamp_3 : "{0E2929AAD09289D1
  angleY 171
 }
 GenericEntity Fit_saint_philippe_seed_feed_seed_feed_pallet_1 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
- coords 4520.982 16.05 10652.555
+ coords 4520.982 16.187 10652.555
  angleY 171
 }
 GenericEntity Fit_saint_philippe_seed_feed_seed_feed_sacks_1 : "{662766254306EE2D}PrefabLibrary/DefaultLibrary/Props/Agricultural/SackUniversal_01_Pile.et" {
- coords 4520.982 16.2 10652.555
+ coords 4520.982 16.337 10652.555
  angleY 171
 }
