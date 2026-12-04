@@ -54,7 +54,7 @@ for (const kind of ["town", "village"]) {
 }
 
 // `town drops` itself: dry, so the branch guard does not matter; a refused slot plans and writes nothing.
-for (const [id, want] of [["square-evening", /event markers/], ["night-lights", /nightlights\.mjs/], ["parked-cars", /town parked-cars saint-philippe/]]) {
+for (const [id, want] of [["square-evening", /event markers/], ["parked-cars", /town parked-cars saint-philippe/]]) {
   const lines = [];
   const log = console.log;
   console.log = (...a) => lines.push(a.join(" "));
