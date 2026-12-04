@@ -87,7 +87,8 @@
         }
       ],
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "terrain"
     },
     {
       "id": "anchor-bench",
@@ -111,7 +112,8 @@
         }
       ],
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "terrain"
     },
     {
       "id": "porch-stool",
