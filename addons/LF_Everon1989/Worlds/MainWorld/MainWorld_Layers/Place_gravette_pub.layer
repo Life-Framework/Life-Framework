@@ -1,0 +1,64 @@
+GenericEntity Fit_gravette_pub_Place {
+ components {
+  LF_PlaceComponent "{BDDE5C340567D444}" {
+   m_sKind "PubBar"
+   m_sId "gravette.pub"
+  }
+  LF_FittedBuildingComponent "{147522434088BD0B}" {
+  }
+ }
+ coords 4150.9 38.4 7794.3
+}
+GenericEntity Fit_gravette_pub_pub_till : "{DAABD19F1B6C0FD9}Prefabs/Props/Commercial/LF_CafeCounter.et" {
+ coords 4150.212 39.418 7801.407
+ angleY 126
+}
+GenericEntity Fit_gravette_pub_pub_till_coffee_tin : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 4149.98 39.532 7801.087
+ angleY -144
+ scale 1.3
+}
+LF_NpcBaseEntity Fit_gravette_pub_bar_barkeeper : "{4439B0A5C0000003}Configs/Npcs/LF_Npc_Townsfolk_Barkeeper.et" {
+ components {
+  LF_PlaceComponent "{9586E9865DD637CE}" {
+   m_sId "barkeeper_gravette"
+  }
+  LF_CounterOutletComponent "{4439B0A5C4000001}" {
+   m_sBuyerId "bar_gravette"
+  }
+ }
+ coords 4151.749 38.4 7801.594
+ angleY -54
+}
+GenericEntity Fit_gravette_pub_pub_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "pub_gravette"
+   m_vRimColor 0.45 0.25 0.12
+   m_vPaintColor 0.96 0.9 0.74
+   m_vTextColor 0.45 0.25 0.12
+  }
+ }
+ coords 4144.335 41.4 7789.007
+ angleY -144
+}
+GenericEntity Fit_gravette_pub_pub_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4150.786 41.6 7801.799
+ angleY 126
+}
+GenericEntity Fit_gravette_pub_pub_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4147.809 41.6 7800.254
+ angleY 126
+}
+GenericEntity Fit_gravette_pub_pub_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4153.545 41.6 7797.941
+ angleY 126
+}
+GenericEntity Fit_gravette_pub_pub_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4148.805 41.6 7793.968
+ angleY 126
+}
+GenericEntity Fit_gravette_pub_pub_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4144.614 41.6 7793.304
+ angleY 126
+}

@@ -112,6 +112,7 @@
     },
     "house": {
       "building": "b11",
+      "kit": "montignac-house",
       "score": 0.853,
       "why": [
         "type house (first choice)",

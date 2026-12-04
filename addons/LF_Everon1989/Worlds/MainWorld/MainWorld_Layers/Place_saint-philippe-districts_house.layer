@@ -1,0 +1,35 @@
+GenericEntity Fit_saint_philippe_districts_house_Place {
+ components {
+  LF_PlaceComponent "{033D634D47903310}" {
+   m_sKind "House"
+   m_sId "saint-philippe-districts.house"
+  }
+  LF_FittedBuildingComponent "{6C0E9B27271B1932}" {
+  }
+ }
+ coords 4617.6 19.3 10756
+}
+GenericEntity Fit_saint_philippe_districts_house_porch_stool_r : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4611.605 18.986 10749.265
+ angleY -164
+}
+GameEntity Fit_saint_philippe_districts_house_porch_lantern_r : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4611.605 19.451 10749.265
+ angleY 176
+}
+GenericEntity Fit_saint_philippe_districts_house_porch_glow_r : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4611.605 19.753 10749.265
+ angleY 176
+}
+GenericEntity Fit_saint_philippe_districts_house_porch_stool_l : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4625.421 19.585 10750.232
+ angleY 161
+}
+GameEntity Fit_saint_philippe_districts_house_porch_lantern_l : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4625.421 19.931 10750.232
+ angleY 176
+}
+GenericEntity Fit_saint_philippe_districts_house_porch_glow_l : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4625.421 20.237 10750.232
+ angleY 176
+}

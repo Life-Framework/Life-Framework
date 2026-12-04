@@ -150,3 +150,9 @@ GenericEntity Seed_feed_box_1 : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWoode
  coords 357.2 1.196 52.719
  angleY -90
 }
+GenericEntity Grid_author_seed_feed_Shelf_1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 349 0 51
+}
+GenericEntity Grid_author_seed_feed_Pallet_1 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 352 0 51
+}

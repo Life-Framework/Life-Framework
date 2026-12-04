@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{A97E1A4B67317C77}Configs/Property/LF_Property_Everon1989/LF_Property_Homes_Gravette.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

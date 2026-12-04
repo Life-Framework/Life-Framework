@@ -61,12 +61,18 @@ export const FRONTS = [
   { id: "cafe", sign: [4447.15, 10701.36], from: [4439.5, 10701.4], ground: 12.5 },
   { id: "registry", sign: [4503.49, 10621.95], from: [4503.5, 10615.5], ground: 16 },
   // 2026-12-02 atms deep pass (#6033): the fuel-station cash machine (atm.saint-philippe.b97, on the kiosk's south wall) is a screen with no light of its own.
-  { id: "atm_fuel", sign: [4614.79, 10666.74], from: [4615.1, 10664.4], ground: 18.8, gap: 5 },
+  // #6784 moved the machine to the far end of the entrance wall (4617.17, 10667.16), 2.6 m east of the door: the lamp follows it and stands
+  // off its east side, clear of the doorway lane.
+  { id: "atm_fuel", sign: [4617.17, 10667.16], from: [4617.4, 10664.8], ground: 18.8, gap: 5 },
   // 2026-12-02 night pass (#6029): the harbour. The dock cash machine (atm.saint-philippe-dock.b08, yaw -60, faces north-west), the harbour
   // office plate (yaw -148, a pole plate with no light of its own) and the quay walk by the export crane spot, 20 m from the nearest quay lamp.
   { id: "atm_dock", sign: [4421.26, 11022.52], from: [4419.2, 11023.7], ground: 1.7, gap: 5 },
   { id: "harbour_office", sign: [4471.72, 11141.3], from: [4470.1, 11138.8], ground: 1.4, gap: 5, search: 8, road: 2.2, clear: 1.2 },
   { id: "quay_walk", sign: [4407.96, 11111.95], from: [4413, 11112], ground: 1.6, gap: 9 },
+  // 2026-12-04 Gravette night fronts (#6765): the three for-sale plates light themselves (checked at 22:00 in an island session); the pub
+  // door and the shop stand within 10 m of a lit post. The workshop b06's front door (west wall, entrance at 4159.2, 7780.3) is 25 m from the
+  // nearest one and black, so the garage gets one lamp on the verge between its door and the road r01.
+  { id: "gr_garage", place: "gravette", sign: [4159.2, 7780.3], from: [4153.5, 7780.8], ground: 38, gap: 5, search: 5 },
   // 2026-12-04 Laruns night fronts (#6225): the hall fascia (two kit glows) and the board (kit lantern) are lit; b05's plate stands 9 m
   // from a vanilla post. The b06 plate (24 m, faces the hall's west lawn), the b11 plate (36 m, faces the lane r06) and the locked
   // pub's front door (16 m, a north-east entrance) were black.
@@ -90,12 +96,17 @@ export const FRONTS = [
   { id: "ch_sale_b19", place: "chotain", sign: [7077.735, 6080.817], from: [7075.7, 6077.4], ground: 119.83, search: 8, road: 2, clear: 1.2 },
   { id: "ch_sale_b27", place: "chotain", sign: [7133.458, 5943.109], from: [7129.8, 5941.5], ground: 114.23 },
   { id: "ch_sale_b31", place: "chotain", sign: [6987.097, 5996.847], from: [6984.7, 6000.1], ground: 117.13 },
+  // 2026-12-04 Tyrone night fronts (#6763): the five for-sale plates light themselves (LF_HouseSaleSign carries an LF_NightLightComponent:
+  // checked at 22:00 in an island session, lit within 35 s). What is black is the hall b23's front on the main street r02: the nearest lit
+  // post is 24 m off across the road. `sign` is the middle of its road-side (east) wall; `from` is the verge between wall and road.
+  { id: "ty_hall", place: "tyrone", sign: [4922.4, 9147.9], from: [4930, 9147.5], ground: 36.4, gap: 5, search: 5 },
 ];
 // A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
 // so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2;
 // Chotain hall: Fit_chotain_hall_hall_glow_1/2. Chotain pub (b01) is skipped too: the fascia and bar lamps already light it and its only
-// wall seat was a plum tree.
-export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"] };
+// wall seat was a plum tree. Gravette pub (b02, #6794) is skipped for the same reason: its fascia and ceiling lamps light it and no
+// glow was probed on its wall. Tyrone hall: Fit_tyrone_hall_hall_glow_1/2. Gravette hall (b09): Fit_gravette_hall_hall_glow_1/2.
+export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"], gravette: ["sp:b02", "sp:b09"], tyrone: ["sp:b23"] };
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
 export const FRONT_SEARCH = 4; // candidate spots within this of that point, every metre

@@ -1,0 +1,108 @@
+GenericEntity Fit_gravette_hall_Place {
+ components {
+  LF_PlaceComponent "{444D5EB0BC042FA2}" {
+   m_sKind "Hall"
+   m_sId "gravette.hall"
+  }
+  LF_FittedBuildingComponent "{3B419355678536D4}" {
+  }
+ }
+ coords 4075.8 32.6 7819.9
+}
+GenericEntity Fit_gravette_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{9C37049F61CAB3B3}" {
+   m_sKind "Clerk"
+   m_sId "gravette.hall"
+  }
+ }
+ coords 4075.8 32.6 7819.9
+}
+GenericEntity Fit_gravette_hall_clear {
+ components {
+  LF_BaseWorldClearComponent "{AD84D93D881C8DA7}" {
+   m_sBuilding "{B2172573ED15AA82}Prefabs/Structures/Houses/Village/House_Village_E_1L03/House_Village_E_1L03t.et"
+   m_aPrefabs {
+    "{183080E8479F2893}Prefabs/Props/Furniture/Piano_01_black.et"
+    "{1ED9E780B8829B78}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_A.et"
+    "{23EDC2B8CDEE124F}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_F.et"
+    "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et"
+    "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et"
+    "{A0A76057A66049D0}Prefabs/Props/Furniture/Sofa_02/Sofa_02_orange.et"
+    "{AA25BAA17DCF0A0A}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_D.et"
+    "{B60865AB934AB9A6}Prefabs/Props/Furniture/StoolPiano_01.et"
+    "{B6E5F2361DD0A2D8}Prefabs/Props/Furniture/BenchWooden_03_base.et"
+    "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et"
+    "{E3382F292BA2A27D}Prefabs/Props/Furniture/TableCoffee_01.et"
+    "{EE22BB8259C1A594}Prefabs/Props/Furniture/Armchair_03.et"
+   }
+  }
+ }
+ coords 4075.8 32.6 7819.9
+}
+GenericEntity Fit_gravette_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
+ coords 4076.125 33.09 7821.34
+ angleY -49
+}
+GenericEntity Fit_gravette_hall_hall_chair_1 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
+ coords 4075.265 33.09 7819.437
+ angleY -139
+}
+GenericEntity Fit_gravette_hall_hall_chair_2 : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
+ coords 4073.68 33.09 7820.815
+ angleY -139
+}
+GenericEntity Fit_gravette_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4077.588 35.5 7819.671
+ angleY -139
+}
+GenericEntity Fit_gravette_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 4074.192 35.5 7822.623
+ angleY -139
+}
+GenericEntity Fit_gravette_hall_hall_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4077.522 35.4 7822.643
+ angleY -139
+}
+GenericEntity Fit_gravette_hall_hall_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 4073.405 35.4 7818.669
+ angleY -139
+}
+GenericEntity Fit_gravette_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4078.27 34.7 7824.113
+ angleY -139
+}
+GenericEntity Fit_gravette_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 4076.459 34.7 7825.688
+ angleY -139
+}
+GenericEntity Fit_gravette_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_gravette"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 4076.783 35.6 7824.995
+ angleY 41
+}
+LF_NpcBaseEntity Fit_gravette_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 4075.294 33.09 7822.062
+ angleY 131
+}
+GenericEntity Fit_gravette_hall_hall_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4081.656 32.754 7824.35
+ angleY 41
+}

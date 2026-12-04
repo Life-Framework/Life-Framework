@@ -7199,6 +7199,11 @@ StringTable {
      Target_en_us "Odilon Ferrand"
      Comment "Saint-Philippe resident gossip_odile: display name (#4228)."
     }
+    CustomStringTableItem "{6808B00000000001}" {
+     Id "LF-Resident_gravette_lambert_Name"
+     Target_en_us "Pierre Lambert"
+     Comment "Gravette resident gravette_lambert: display name (#6808)."
+    }
     CustomStringTableItem "{6191B00000000002}" {
      Id "LF-Resident_levie_faure_Name"
      Target_en_us "Marcel Faure"
@@ -7303,6 +7308,16 @@ StringTable {
      Id "LF-Resident_teller_Name"
      Target_en_us "Lucien Roux"
      Comment "Saint-Philippe resident teller: display name (#2906)."
+    }
+    CustomStringTableItem "{6807B00000000002}" {
+     Id "LF-Resident_tyrone_moreau_Name"
+     Target_en_us "Jean Moreau"
+     Comment "Tyrone resident tyrone_moreau: display name (#6807)."
+    }
+    CustomStringTableItem "{6807B00000000001}" {
+     Id "LF-Resident_tyrone_roux_Name"
+     Target_en_us "Colette Roux"
+     Comment "Tyrone resident tyrone_roux: display name (#6807)."
     }
     CustomStringTableItem "{3441F00000000002}" {
      Id "LF-Rumour_Shipment_CafeOwner_Reported"
@@ -7788,6 +7803,21 @@ StringTable {
      Id "LF-Sign_CafeSquare_What"
      Target_en_us "The cafe on the square: bottled drinks and a bite to eat at the counter."
      Comment "What line of the square cafe sign (night re-check 2026-11-25)."
+    }
+    CustomStringTableItem "{D2F863A19B05E7C4}" {
+     Id "LF-Sign_ChessTable_How"
+     Target_en_us "Take a chair and pick Play chess at the table. The lamp stays lit after dark."
+     Comment "How line of the plaza chess sign (#6067)."
+    }
+    CustomStringTableItem "{3E9A51C7B2D84F06}" {
+     Id "LF-Sign_ChessTable_Title"
+     Target_en_us "Chess"
+     Comment "Title on the pole plate beside the pub-plaza chess table (#6067). Shown in the prompt as Read: Chess."
+    }
+    CustomStringTableItem "{A74D0B6E91C2385F}" {
+     Id "LF-Sign_ChessTable_What"
+     Target_en_us "A chess table on the plaza. Two seats, one server-checked game, and an optional stake."
+     Comment "What line of the plaza chess sign (#6067)."
     }
      CustomStringTableItem "{20237D9A34A3E51A}" {
      Id "LF-Sign_ChotainGarage_How"
@@ -8634,6 +8664,51 @@ StringTable {
      Target_en_us "Food and supplies."
      Comment "Sign card for the general store counter, What section."
     }
+    CustomStringTableItem "{55FFA81B9FA9FF0E}" {
+     Id "LF-Sign_GravetteHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Gravette town hall sign (island polish #6793)."
+    }
+    CustomStringTableItem "{EAB168B80846BC9B}" {
+     Id "LF-Sign_GravetteHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Gravette town hall fascia on the street wall (island polish #6793). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{D6B56B0726F53F51}" {
+     Id "LF-Sign_GravetteHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Gravette."
+     Comment "What line of the Gravette town hall sign (island polish #6793)."
+    }
+    CustomStringTableItem "{8D2F6B10C4E37A95}" {
+     Id "LF-Sign_GravettePub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
+     Comment "How line of the Gravette pub sign (#6794)."
+    }
+    CustomStringTableItem "{4A7C93E1B58D02F6}" {
+     Id "LF-Sign_GravettePub_Title"
+     Target_en_us "Gravette Pub"
+     Comment "Title painted on the Gravette pub fascia on the street wall (#6794). Shown in the prompt as Read: Gravette Pub."
+    }
+    CustomStringTableItem "{B15E08D7A3C9462F}" {
+     Id "LF-Sign_GravettePub_What"
+     Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the coast road."
+     Comment "What line of the Gravette pub sign (#6794)."
+    }
+    CustomStringTableItem "{4D81B6A2E09C3F57}" {
+     Id "LF-Sign_GravetteShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Gravette general store sign (#6810)."
+    }
+    CustomStringTableItem "{C6F2A05B8D1E7934}" {
+     Id "LF-Sign_GravetteShop_Title"
+     Target_en_us "Gravette General Store"
+     Comment "Title painted on the Gravette general store fascia on the street wall (#6810). Shown in the prompt as Read: Gravette General Store."
+    }
+    CustomStringTableItem "{1B7E39D4A5C08F62}" {
+     Id "LF-Sign_GravetteShop_What"
+     Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Gravette general store sign (#6810)."
+    }
     CustomStringTableItem "{E78F26E6B9E7D646}" {
      Id "LF-Sign_GunStore_How"
      Target_en_us "Guns, magazines, scopes and holsters: *Buy guns and ammunition* at the gun counter|Hats and field gear: take them off the wall shelves and *Pay for goods* at the till on the counter"
@@ -8809,6 +8884,11 @@ StringTable {
      Target_en_us "The Bessons"
      Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
     }
+    CustomStringTableItem "{F72510FC1FC70CBF}" {
+     Id "LF-Sign_Home_GravetteLambert_Title"
+     Target_en_us "Mr. P. Lambert"
+     Comment "Brass name plate beside the door of gravette_lambert's home on Gravette (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. P. Lambert."
+    }
     CustomStringTableItem "{B8809F13954005C6}" {
      Id "LF-Sign_Home_LevieFaure_Title"
      Target_en_us "Mr. M. Faure"
@@ -8863,6 +8943,16 @@ StringTable {
      Id "LF-Sign_Home_Teller_Title"
      Target_en_us "Mrs. C. Girard"
      Comment "Brass name plate beside the door of teller's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme C. Girard."
+    }
+    CustomStringTableItem "{343DB2E6A4B35565}" {
+     Id "LF-Sign_Home_TyroneMoreau_Title"
+     Target_en_us "Mr. J. Moreau"
+     Comment "Brass name plate beside the door of tyrone_moreau's home on Tyrone (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. J. Moreau."
+    }
+    CustomStringTableItem "{D40C42D0665567F3}" {
+     Id "LF-Sign_Home_TyroneRoux_Title"
+     Target_en_us "Mrs. C. Roux"
+     Comment "Brass name plate beside the door of tyrone_roux's home on Tyrone (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. C. Roux."
     }
     CustomStringTableItem "{DFFD828F05D29321}" {
      Id "LF-Sign_HospitalBay_How"
@@ -10128,6 +10218,21 @@ StringTable {
      Id "LF-Sign_Traders_What"
      Target_en_us "Stalls that buy fruit, vegetables, and other goods for cash."
      Comment "Sign card for the market stalls that buy produce, What section."
+    }
+    CustomStringTableItem "{6FE6EDEDDCC9D2CC}" {
+     Id "LF-Sign_TyroneHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Tyrone town hall sign (island polish #6792)."
+    }
+    CustomStringTableItem "{E319B285106B1081}" {
+     Id "LF-Sign_TyroneHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Tyrone town hall fascia on the street wall (island polish #6792). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{482714526D0D2158}" {
+     Id "LF-Sign_TyroneHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Tyrone."
+     Comment "What line of the Tyrone town hall sign (island polish #6792)."
     }
     CustomStringTableItem "{54D0C3DA3D5B0349}" {
      Id "LF-Sign_VehicleLot_How"

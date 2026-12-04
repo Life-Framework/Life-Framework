@@ -85,11 +85,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w1_b1_1 : "{C479F7
  angleY 170
  scale 0.85
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w1_b1_2 : "{D20EC546E28D520E}Prefabs/Props/Commercial/LF_ShelfGoods_HolsterPM.et" {
- coords 4550.519 18.603 10771.983
- angleY 80
- scale 1.2
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w1_b1_3 : "{5CB509B65223CE77}Prefabs/Props/Commercial/LF_ShelfGoods_MagM14.et" {
  coords 4550.579 18.585 10771.644
  angleY 170
@@ -105,11 +100,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w1_b2_2 : "{2796B5
  angleY 170
  scale 1.1
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w1_b2_3 : "{9501A124436280F1}Prefabs/Props/Commercial/LF_ShelfGoods_Optic4x20.et" {
- coords 4550.537 19.052 10771.882
- angleY 170
- scale 1.4
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w1_b2_4 : "{1793C42BDFA89D03}Prefabs/Props/Commercial/LF_ShelfGoods_Flashlight.et" {
  coords 4550.599 18.982 10771.53
  angleY 80
@@ -124,11 +114,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w1_b3_2 : "{F8E8B6
  coords 4550.456 19.573 10772.344
  angleY 170
  scale 1.6
-}
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w1_b3_3 : "{C479F760CE6A8039}Prefabs/Props/Commercial/LF_ShelfGoods_AmmoBoxSmall.et" {
- coords 4550.523 19.475 10771.963
- angleY 170
- scale 0.85
 }
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w1_b3_4 : "{0D85F35B99C0657F}Prefabs/Props/Commercial/LF_ShelfGoods_MagPouch.et" {
  coords 4550.596 19.475 10771.549
@@ -160,11 +145,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w2_b2_2 : "{105186
  angleY 80
  scale 0.9
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w2_b2_3 : "{1793C42BDFA89D03}Prefabs/Props/Commercial/LF_ShelfGoods_Flashlight.et" {
- coords 4559.392 18.982 10769.658
- angleY -10
- scale 1.4
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w2_b2_4 : "{F8E8B641FA788FA7}Prefabs/Props/Commercial/LF_ShelfGoods_MagPM.et" {
  coords 4559.671 19.08 10769.707
  angleY 80
@@ -180,11 +160,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w2_b3_2 : "{5CB509
  angleY 80
  scale 1.3
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w2_b3_3 : "{4FC881026281A382}Prefabs/Props/Commercial/LF_ShelfGoods_Binoculars.et" {
- coords 4559.317 19.53 10769.645
- angleY -10
- scale 1.2
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_w2_b3_4 : "{F8E8B641FA788FA7}Prefabs/Props/Commercial/LF_ShelfGoods_MagPM.et" {
  coords 4559.666 19.573 10769.706
  angleY 80
@@ -195,20 +170,10 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b1_1 : "{2796B5
  angleY 80
  scale 1.1
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b1_2 : "{9501A124436280F1}Prefabs/Props/Commercial/LF_ShelfGoods_Optic4x20.et" {
- coords 4556.754 18.399 10769.193
- angleY 80
- scale 1.4
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b1_3 : "{0D85F35B99C0657F}Prefabs/Props/Commercial/LF_ShelfGoods_MagPouch.et" {
  coords 4557.171 18.329 10769.266
  angleY -10
  scale 1.3
-}
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b1_4 : "{105186AF61EA51E8}Prefabs/Props/Commercial/LF_ShelfGoods_OpticArt.et" {
- coords 4557.635 18.343 10769.348
- angleY 80
- scale 0.9
 }
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b1_5 : "{1793C42BDFA89D03}Prefabs/Props/Commercial/LF_ShelfGoods_Flashlight.et" {
  coords 4558.08 18.329 10769.427
@@ -220,20 +185,10 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b2_1 : "{F8E8B6
  angleY 80
  scale 1.6
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b2_2 : "{C479F760CE6A8039}Prefabs/Props/Commercial/LF_ShelfGoods_AmmoBoxSmall.et" {
- coords 4556.71 18.721 10769.185
- angleY 80
- scale 0.85
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b2_3 : "{D20EC546E28D520E}Prefabs/Props/Commercial/LF_ShelfGoods_HolsterPM.et" {
  coords 4557.193 18.835 10769.27
  angleY -10
  scale 1.2
-}
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b2_4 : "{5CB509B65223CE77}Prefabs/Props/Commercial/LF_ShelfGoods_MagM14.et" {
- coords 4557.582 18.817 10769.339
- angleY 80
- scale 1.3
 }
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b2_5 : "{4FC881026281A382}Prefabs/Props/Commercial/LF_ShelfGoods_Binoculars.et" {
  coords 4558.002 18.776 10769.413
@@ -245,20 +200,10 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b3_1 : "{CC5073
  angleY -10
  scale 1.2
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b3_2 : "{2796B5E203D7D59D}Prefabs/Props/Commercial/LF_ShelfGoods_MagVz58.et" {
- coords 4556.677 19.245 10769.179
- angleY 80
- scale 1.1
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b3_3 : "{9501A124436280F1}Prefabs/Props/Commercial/LF_ShelfGoods_Optic4x20.et" {
  coords 4557.111 19.148 10769.256
  angleY 80
  scale 1.4
-}
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b3_4 : "{0D85F35B99C0657F}Prefabs/Props/Commercial/LF_ShelfGoods_MagPouch.et" {
- coords 4557.53 19.078 10769.329
- angleY -10
- scale 1.3
 }
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_g1_b3_5 : "{105186AF61EA51E8}Prefabs/Props/Commercial/LF_ShelfGoods_OpticArt.et" {
  coords 4557.993 19.092 10769.411
@@ -310,11 +255,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h1_b1_1 : "{C479F7
  angleY -100
  scale 0.85
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h1_b1_2 : "{D20EC546E28D520E}Prefabs/Props/Commercial/LF_ShelfGoods_HolsterPM.et" {
- coords 4556.455 18.603 10776.007
- angleY 170
- scale 1.2
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h1_b1_3 : "{5CB509B65223CE77}Prefabs/Props/Commercial/LF_ShelfGoods_MagM14.et" {
  coords 4556.115 18.585 10775.947
  angleY -100
@@ -329,11 +269,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h1_b2_2 : "{2796B5
  coords 4556.738 19.149 10776.057
  angleY -100
  scale 1.1
-}
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h1_b2_3 : "{9501A124436280F1}Prefabs/Props/Commercial/LF_ShelfGoods_Optic4x20.et" {
- coords 4556.353 19.052 10775.989
- angleY -100
- scale 1.4
 }
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h1_b2_4 : "{1793C42BDFA89D03}Prefabs/Props/Commercial/LF_ShelfGoods_Flashlight.et" {
  coords 4556.002 18.982 10775.927
@@ -350,11 +285,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h1_b3_2 : "{F8E8B6
  angleY -100
  scale 1.6
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h1_b3_3 : "{C479F760CE6A8039}Prefabs/Props/Commercial/LF_ShelfGoods_AmmoBoxSmall.et" {
- coords 4556.434 19.475 10776.004
- angleY -100
- scale 0.85
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h1_b3_4 : "{0D85F35B99C0657F}Prefabs/Props/Commercial/LF_ShelfGoods_MagPouch.et" {
  coords 4556.021 19.475 10775.931
  angleY 170
@@ -364,11 +294,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h3_b1_1 : "{4FC881
  coords 4558.382 18.544 10776.348
  angleY 170
  scale 1.2
-}
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h3_b1_2 : "{B417E4B5FE91F753}Prefabs/Props/Commercial/LF_ShelfGoods_AmmoBoxBig.et" {
- coords 4557.926 18.491 10776.268
- angleY 170
- scale 0.9
 }
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h3_b1_3 : "{CC507357A6B44405}Prefabs/Props/Commercial/LF_ShelfGoods_HolsterM12.et" {
  coords 4557.524 18.703 10776.197
@@ -385,11 +310,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h3_b2_2 : "{105186
  angleY -100
  scale 0.9
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h3_b2_3 : "{1793C42BDFA89D03}Prefabs/Props/Commercial/LF_ShelfGoods_Flashlight.et" {
- coords 4557.698 18.982 10776.228
- angleY 170
- scale 1.4
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h3_b2_4 : "{F8E8B641FA788FA7}Prefabs/Props/Commercial/LF_ShelfGoods_MagPM.et" {
  coords 4557.42 19.08 10776.178
  angleY -100
@@ -404,11 +324,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h3_b3_2 : "{5CB509
  coords 4558.145 19.571 10776.306
  angleY -100
  scale 1.3
-}
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h3_b3_3 : "{4FC881026281A382}Prefabs/Props/Commercial/LF_ShelfGoods_Binoculars.et" {
- coords 4557.773 19.53 10776.241
- angleY 170
- scale 1.2
 }
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_h3_b3_4 : "{F8E8B641FA788FA7}Prefabs/Props/Commercial/LF_ShelfGoods_MagPM.et" {
  coords 4557.425 19.573 10776.179
@@ -500,11 +415,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i1_b1_2 : "{D20EC5
  angleY 80
  scale 1.2
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i1_b1_3 : "{5CB509B65223CE77}Prefabs/Props/Commercial/LF_ShelfGoods_MagM14.et" {
- coords 4558.887 18.425 10772.724
- angleY 170
- scale 1.3
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i1_b1_4 : "{4FC881026281A382}Prefabs/Props/Commercial/LF_ShelfGoods_Binoculars.et" {
  coords 4558.97 18.384 10772.254
  angleY 80
@@ -520,11 +430,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i1_b2_2 : "{2796B5
  angleY 170
  scale 1.1
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i1_b2_3 : "{9501A124436280F1}Prefabs/Props/Commercial/LF_ShelfGoods_Optic4x20.et" {
- coords 4558.842 18.791 10772.978
- angleY 170
- scale 1.4
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i1_b2_4 : "{0D85F35B99C0657F}Prefabs/Props/Commercial/LF_ShelfGoods_MagPouch.et" {
  coords 4558.925 18.721 10772.51
  angleY 80
@@ -535,20 +440,10 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i2_b1_1 : "{1793C4
  angleY -100
  scale 1.4
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i2_b1_2 : "{F8E8B641FA788FA7}Prefabs/Props/Commercial/LF_ShelfGoods_MagPM.et" {
- coords 4558.41 18.427 10772.352
- angleY -10
- scale 1.6
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i2_b1_3 : "{C479F760CE6A8039}Prefabs/Props/Commercial/LF_ShelfGoods_AmmoBoxSmall.et" {
  coords 4558.325 18.329 10772.833
  angleY -10
  scale 0.85
-}
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i2_b1_4 : "{D20EC546E28D520E}Prefabs/Props/Commercial/LF_ShelfGoods_HolsterPM.et" {
- coords 4558.232 18.443 10773.365
- angleY -100
- scale 1.2
 }
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i2_b1_5 : "{5CB509B65223CE77}Prefabs/Props/Commercial/LF_ShelfGoods_MagM14.et" {
  coords 4558.155 18.425 10773.802
@@ -565,11 +460,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i2_b2_2 : "{B417E4
  angleY -100
  scale 0.9
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i2_b2_3 : "{CC507357A6B44405}Prefabs/Props/Commercial/LF_ShelfGoods_HolsterM12.et" {
- coords 4558.258 18.935 10773.218
- angleY -100
- scale 1.2
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i2_b2_4 : "{2796B5E203D7D59D}Prefabs/Props/Commercial/LF_ShelfGoods_MagVz58.et" {
  coords 4558.18 18.888 10773.658
  angleY -10
@@ -580,20 +470,10 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i3_b1_1 : "{0D85F3
  angleY 80
  scale 1.3
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i3_b1_2 : "{105186AF61EA51E8}Prefabs/Props/Commercial/LF_ShelfGoods_OpticArt.et" {
- coords 4556.333 18.343 10772.958
- angleY 170
- scale 0.9
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i3_b1_3 : "{1793C42BDFA89D03}Prefabs/Props/Commercial/LF_ShelfGoods_Flashlight.et" {
  coords 4556.421 18.329 10772.463
  angleY 80
  scale 1.4
-}
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i3_b1_4 : "{F8E8B641FA788FA7}Prefabs/Props/Commercial/LF_ShelfGoods_MagPM.et" {
- coords 4556.487 18.427 10772.086
- angleY 170
- scale 1.6
 }
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i3_b1_5 : "{D20EC546E28D520E}Prefabs/Props/Commercial/LF_ShelfGoods_HolsterPM.et" {
  coords 4556.56 18.443 10771.671
@@ -610,11 +490,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i3_b2_2 : "{5CB509
  angleY 170
  scale 1.3
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i3_b2_3 : "{4FC881026281A382}Prefabs/Props/Commercial/LF_ShelfGoods_Binoculars.et" {
- coords 4556.43 18.776 10772.412
- angleY 80
- scale 1.2
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i3_b2_4 : "{B417E4B5FE91F753}Prefabs/Props/Commercial/LF_ShelfGoods_AmmoBoxBig.et" {
  coords 4556.527 18.723 10771.858
  angleY 80
@@ -630,11 +505,6 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i4_b1_2 : "{9501A1
  angleY -10
  scale 1.4
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i4_b1_3 : "{0D85F35B99C0657F}Prefabs/Props/Commercial/LF_ShelfGoods_MagPouch.et" {
- coords 4555.846 18.329 10772.648
- angleY -100
- scale 1.3
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i4_b1_4 : "{105186AF61EA51E8}Prefabs/Props/Commercial/LF_ShelfGoods_OpticArt.et" {
  coords 4555.755 18.343 10773.162
  angleY -10
@@ -645,20 +515,10 @@ GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i4_b2_1 : "{F8E8B6
  angleY -10
  scale 1.6
 }
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i4_b2_2 : "{C479F760CE6A8039}Prefabs/Props/Commercial/LF_ShelfGoods_AmmoBoxSmall.et" {
- coords 4555.961 18.721 10771.995
- angleY -10
- scale 0.85
-}
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i4_b2_3 : "{D20EC546E28D520E}Prefabs/Props/Commercial/LF_ShelfGoods_HolsterPM.et" {
  coords 4555.867 18.835 10772.526
  angleY -100
  scale 1.2
-}
-GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i4_b2_4 : "{5CB509B65223CE77}Prefabs/Props/Commercial/LF_ShelfGoods_MagM14.et" {
- coords 4555.79 18.817 10772.964
- angleY -10
- scale 1.3
 }
 GenericEntity Fit_saint_philippe_gun_counter_gun_counter_host_i4_b2_5 : "{0D85F35B99C0657F}Prefabs/Props/Commercial/LF_ShelfGoods_MagPouch.et" {
  coords 4555.716 18.721 10773.382

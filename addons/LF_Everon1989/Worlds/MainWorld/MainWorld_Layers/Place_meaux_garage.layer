@@ -125,10 +125,10 @@ GenericEntity Fit_meaux_garage_counter_toolbox : "{2B26287DC5B7F9D0}Prefabs/Prop
 GenericEntity Fit_meaux_garage_livery_bay : "{837750C2B0CBF9D9}Prefabs/Props/LF_LiveryBay.et" {
  components {
   LF_PlaceComponent "{B52C0E829AC28E9F}" {
-   m_sId "saint-philippe-districts.livery-bay"
+   m_sId "meaux.livery-bay"
   }
   LF_VehicleSpawnPointComponent "{46E8DD1835EFCC42}" {
-   m_sShopId "saint-philippe-districts.livery-bay"
+   m_sShopId "meaux.livery-bay"
    m_vOffset -4 0 0
   }
  }

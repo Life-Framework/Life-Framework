@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "tyrone",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "tyrone",
+      "building": "b02"
+    },
+    {
+      "place": "tyrone",
+      "building": "b03"
+    },
+    {
+      "place": "tyrone",
+      "building": "b11"
+    },
+    {
+      "place": "tyrone",
+      "building": "b08"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_tyrone_parked-cars.layer",
+  "kinds": [],
+  "rows": 4,
+  "date": "2026-12-04"
+}

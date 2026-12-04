@@ -19,9 +19,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { planDrop } from "./drops.mjs";
-import { doorHit, loadDoors } from "./homes.mjs";
+import { doorHit, loadDoors, probeSignGround } from "./homes.mjs";
 import { toLocal } from "./kit.mjs";
 import { shellReader } from "./seat.mjs";
+import { pinKey, writePins } from "./terrain.mjs";
 
 export const help = "residenthomes <place> [--dry]   the resident cast's houses (#3233): a locked house marker that is an LF_Places House with its own id, a brass name plate on the entrance wall and a door anchor; writes the layer, the sign rows, the plate strings and resident-homes.json";
 
@@ -74,9 +75,20 @@ export const HOMES_BY_PLACE = {
   chotain: [
     { row: "sp:b05", resident: "chotain_besson", key: "ChotainBesson", plate: "The Bessons", existing: "chotain.house", lock: true, glow: true, also: ["chotain_besson_wife"] },
   ],
+  // Gravette (#6808): the one purpose "c" row is b03, the house south-west of the pub (Mr. P. Lambert). The hamlet has no street lamps, so the home
+  // carries a porch light (`doorLight`) for the 22:00 look.
+  gravette: [
+    { row: "sp:b03", resident: "gravette_lambert", key: "GravetteLambert", plate: "Mr. P. Lambert", doorLight: true },
+  ],
+  // Tyrone (#6807): the two resident homes of the purpose table (card TYL, #6763): the townhouse b01 behind the town board (Mrs. C. Roux) and the
+  // north-road house b28 (Mr. J. Moreau). The hamlet has no street lamps, so each home carries a porch light (`doorLight`) for the 22:00 look.
+  tyrone: [
+    { row: "sp:b01", resident: "tyrone_roux", key: "TyroneRoux", plate: "Mrs. C. Roux", doorLight: true },
+    { row: "sp:b28", resident: "tyrone_moreau", key: "TyroneMoreau", plate: "Mr. J. Moreau", doorLight: true },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";
@@ -167,6 +179,31 @@ export function plateProblem({ walls, host, doors = [], coords, yaw }) {
   return door ? door.text : null;
 }
 
+// ---- the anchors stand on the ground (#6078). The plate is seated on the host's wall at the building's dossier height (its floor), and the door and
+// bench anchors were that height minus the plate's lift. The ground a doorstep really has can be a metre either way: Montignac b146's anchors
+// stood 0.65 and 0.87 m under the terrain (the resident spawned in the ground) and Saint-Philippe b117's bench 1.62 m over it (a body in the
+// air). After the first write the island's server probes the terrain under every anchor (`probeSignGround`, one boot, `--no-ground` skips it);
+// an anchor within ANCHOR_BAND of it is left alone, any other is set to it. The residents' spawner snaps from 0.5 m over the anchor down 1.5 m.
+export const ANCHOR_BAND = 0.2;
+
+// Pure: the anchor's seated height `y` kept when it is within ANCHOR_BAND of the terrain `ground`, else the ground. No ground (null) keeps `y`.
+export function settleAnchorY(y, ground) {
+  if (!Number.isFinite(ground)) return y;
+  return Math.abs(y - ground) <= ANCHOR_BAND ? y : r3(ground);
+}
+
+// Pure: the anchors a home writes, { door, bench, door2 } as [x, y, z] (absent when the home's slot places it), from its plate ({ coords, yaw }).
+// `ground` is the probed terrain ({ "x,z": y }) or null: each anchor's height is settled on it.
+export function anchorSpots(h, plate, ground = null) {
+  const a = (plate.yaw * Math.PI) / 180;
+  const at = (x, z) => [x, settleAnchorY(r3(plate.coords[1] - PLATE_LIFT), ground?.[pinKey(x, z)]), z];
+  const spots = {};
+  if (!h.existing) spots.door = at(r3(plate.coords[0] + Math.sin(a) * DOOR_OUT), r3(plate.coords[2] + Math.cos(a) * DOOR_OUT));
+  if (h.also) spots.door2 = at(r3(plate.coords[0] + Math.sin(a) * DOOR2_OUT), r3(plate.coords[2] + Math.cos(a) * DOOR2_OUT));
+  if (!h.existing) spots.bench = at(r3(plate.coords[0] + Math.sin(a) * BENCH_OUT + Math.cos(a) * BENCH_SIDE), r3(plate.coords[2] + Math.cos(a) * BENCH_OUT - Math.sin(a) * BENCH_SIDE));
+  return spots;
+}
+
 // Pure: where a home's porch light stands, from its plate ({ coords, yaw }): out along the plate's facing, up a little.
 export function lightAt(plate) {
   const a = (plate.yaw * Math.PI) / 180;
@@ -174,10 +211,11 @@ export function lightAt(plate) {
 }
 
 // Pure: the layer text for one home: the marker that is the House place, the plate, the porch light (a home with `doorLight`) and the door anchor.
-export function renderHome({ place, h, marker, plate }) {
+export function renderHome({ place, h, marker, plate, ground = null }) {
   const id = h.row;
   const a = (plate.yaw * Math.PI) / 180;
-  const door = [r3(plate.coords[0] + Math.sin(a) * DOOR_OUT), r3(plate.coords[1] - PLATE_LIFT), r3(plate.coords[2] + Math.cos(a) * DOOR_OUT)];
+  const spots = anchorSpots(h, plate, ground);
+  const door = spots.door;
   // `lock`: the House place comes from the slot's own layer, which has no lock; the building lock is the one `town locks` writes (a Private key).
   const locked = h.existing && h.lock ? [
     `GenericEntity ${entityName("ResidentLock", place, id)} : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {`,
@@ -223,7 +261,7 @@ export function renderHome({ place, h, marker, plate }) {
   ];
   // The `bench` anchor stands outside too: without one a resident sits at the house marker origin, inside the shell, and the walk out is a
   // 34 s stuck timeout (teller, 2026-11-19). b15 keeps the residents slot anchors (door and bench); the others get both outside.
-  const benchAt = [r3(plate.coords[0] + Math.sin(a) * BENCH_OUT + Math.cos(a) * BENCH_SIDE), r3(plate.coords[1] - PLATE_LIFT), r3(plate.coords[2] + Math.cos(a) * BENCH_OUT - Math.sin(a) * BENCH_SIDE)];
+  const benchAt = spots.bench;
   const benchstep = h.existing ? [] : [
     `GenericEntity ${entityName("ResidentBench", place, id)} {`,
     " components {",
@@ -249,7 +287,7 @@ export function renderHome({ place, h, marker, plate }) {
   ];
   // A home with a second resident gets a `door2` anchor on the same doorstep, further out than the slot's `door` (two residents never share one
   // anchor: validate-npc-spots), as the residents slot's own `door2` does.
-  const door2At = [r3(plate.coords[0] + Math.sin(a) * DOOR2_OUT), r3(plate.coords[1] - PLATE_LIFT), r3(plate.coords[2] + Math.cos(a) * DOOR2_OUT)];
+  const door2At = spots.door2;
   const doorstep2 = h.also ? [
     `GenericEntity ${entityName("ResidentDoor2", place, id)} {`,
     " components {",
@@ -325,14 +363,14 @@ async function gameReader() {
   }
 }
 
-const USAGE = "usage: tools\\cli town residenthomes <place> [--dry] [--out-dir d]";
+const USAGE = "usage: tools\\cli town residenthomes <place> [--dry] [--no-ground] [--out-dir d]";
 
-export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
+export async function main(args, { root = ROOT, shell: ctxShell = null, ground: ctxGround = null } = {}) {
   const flags = {};
   const pos = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--out-dir") flags["out-dir"] = args[++i];
-    else if (args[i] === "--dry" || args[i] === "--help") flags[args[i].slice(2)] = true;
+    else if (args[i] === "--dry" || args[i] === "--no-ground" || args[i] === "--help") flags[args[i].slice(2)] = true;
     else pos.push(args[i]);
   }
   if (flags.help || pos.length !== 1 || !SLUG_RX.test(pos[0])) {
@@ -370,7 +408,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
   const doors = loadDoors(root, place);
   const done = [];
   const refused = [];
-  let layerText = "";
+  const placed = [];
   for (const h of homesOfPlace) {
     const row = (purpose.buildings ?? []).find((r) => r.id === h.row);
     if (!row || row.purpose !== "c") {
@@ -407,7 +445,7 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     }
     const a = (e.yaw * Math.PI) / 180;
     const coords = [r3(e.coords[0] + Math.sin(a) * 0.03), e.coords[1], r3(e.coords[2] + Math.cos(a) * 0.03)];
-    layerText += renderHome({ place, h, marker, plate: { coords, yaw: e.yaw } });
+    placed.push({ place, h, marker, plate: { coords, yaw: e.yaw } });
     done.push(h);
     console.log(`home  ${h.row} ${placeIdOf(place, h)} "${h.plate}": plate ${coords.join(" ")} yaw ${e.yaw}`);
   }
@@ -428,14 +466,44 @@ export async function main(args, { root = ROOT, shell: ctxShell = null } = {}) {
     return 1;
   }
   for (const f of [layerFile, signFile, homesFile]) mkdirSync(dirname(f), { recursive: true });
-  writeFileSync(layerFile, layerText);
+  const renderAll = (ground) => placed.map((p) => renderHome({ ...p, ground })).join("");
+  writeFileSync(layerFile, renderAll(null));
+  // Stand each door and bench anchor on the ground it really has (#6078): the layer is on disk, so the island's server can probe under every anchor.
+  let groundNote = "";
+  const spots = placed.flatMap((p) => Object.values(anchorSpots(p.h, p.plate)));
+  if (spots.length && !flags["out-dir"] && !flags["no-ground"]) {
+    const probe = ctxGround ?? probeSignGround;
+    let ground = null;
+    try {
+      ground = await probe(spots.map((s) => [s[0], s[2], s[1]]), { layerName: `Homes_${place}_resident.layer`, aroundY: spots[0][1] });
+    } catch (err) {
+      console.log(`WARN  ground probe failed (${err.message}); the anchors keep their seated height`);
+    }
+    let reset = 0;
+    let missing = 0;
+    for (const p of placed) {
+      const seated = anchorSpots(p.h, p.plate);
+      const settled = anchorSpots(p.h, p.plate, ground);
+      for (const [k, s] of Object.entries(seated)) {
+        if (!Number.isFinite(ground?.[pinKey(s[0], s[2])])) missing++;
+        else if (settled[k][1] !== s[1]) {
+          reset++;
+          console.log(`ground  ${p.h.row} ${k} y ${s[1]} -> ${settled[k][1]} (terrain ${ground[pinKey(s[0], s[2])]})`);
+        }
+      }
+    }
+    writeFileSync(layerFile, renderAll(ground));
+    // The probed ground is kept (tools/town/terrain/<place>-resident-homes.json) so the selftest checks every committed anchor against it offline.
+    if (ground) writePins(root, place, "resident-homes", ground, new Date().toISOString().slice(0, 10));
+    groundNote = `; ground ${reset} reset${missing ? `, ${missing} unprobed` : ""}`;
+  }
   writeFileSync(signFile, renderSigns(done));
   const metaSeed = place === "saint-philippe" ? "resident-homes-sign-conf" : `resident-homes-sign-conf:${place}`;
   writeFileSync(`${signFile}.meta`, metaText(`${guid(metaSeed)}Configs/Signs/LF_Signs_Everon1989/${signFileName(place)}`));
   if (existsSync(stFile)) writeFileSync(stFile, withTitles(readFileSync(stFile, "utf8"), done, PLACE_NAMES[place] ?? place));
   writeFileSync(homesFile, `${JSON.stringify({ schema: 1, place, homes: done.map((h) => ({ id: h.row, resident: h.resident, placeId: placeIdOf(place, h), ...(h.also ? { also: h.also } : {}), ...(h.keepLock ? { keepLock: true } : {}) })) }, null, 1)}
 `);
-  console.log(`SUMMARY town-residenthomes ok ${place}: ${done.length} home(s), ${shown(layerFile)}, ${shown(signFile)}`);
+  console.log(`SUMMARY town-residenthomes ok ${place}: ${done.length} home(s), ${shown(layerFile)}, ${shown(signFile)}${groundNote}`);
   return 0;
 }
 

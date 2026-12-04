@@ -106,6 +106,38 @@
       "lift": 0.032
     },
     {
+      "id": "glow-candle-1",
+      "name": "Chapel_glow_candle_1",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on candle-1",
+      "offset": [
+        -1.22,
+        0.62,
+        -1.22
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "glow-candle-2",
+      "name": "Chapel_glow_candle_2",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on candle-2",
+      "offset": [
+        1.22,
+        0.62,
+        -1.22
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
       "id": "flowers-pink",
       "name": "Chapel_flowers_pink",
       "prefab": "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et",

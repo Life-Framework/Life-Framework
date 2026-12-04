@@ -87,7 +87,8 @@
         }
       ],
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "terrain"
     },
     {
       "id": "anchor-bench",
@@ -111,7 +112,25 @@
         }
       ],
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "porch-light",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -0.7,
+        2.0,
+        5.85
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
     }
   ]
 }

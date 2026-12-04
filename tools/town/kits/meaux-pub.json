@@ -51,6 +51,13 @@
       "class": "LF_NpcBaseEntity",
       "config": [
         {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"barkeeper_meaux\""
+          },
+          "blocks": []
+        },
+        {
           "component": "LF_CounterOutletComponent",
           "set": {
             "m_sBuyerId": "\"bar_meaux\""

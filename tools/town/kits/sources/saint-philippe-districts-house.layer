@@ -1,0 +1,8 @@
+// Source of the `saint-philippe-districts-house` kit (tools/town/kits/saint-philippe-districts-house.json): the vanilla porch lantern and
+// stool the kit stands by the street doors (the glow above each is the pack's LF_LanternGlow).
+GameEntity Source_PorchLantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 0 0 0
+}
+GenericEntity Source_PorchStool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 0 0 0
+}

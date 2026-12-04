@@ -564,7 +564,7 @@
       "offset": [
         -1.261,
         0.844,
-        4.428
+        4.357
       ],
       "yaw": 90,
       "free": true,
@@ -580,7 +580,7 @@
       "offset": [
         -1.261,
         0.819,
-        4.214
+        4.048
       ],
       "yaw": 90,
       "free": true,
@@ -597,7 +597,7 @@
       "offset": [
         -1.261,
         0.819,
-        4.081
+        3.82
       ],
       "yaw": 90,
       "free": true,
@@ -614,30 +614,13 @@
       "offset": [
         -1.261,
         0.819,
-        3.861
+        3.504
       ],
       "yaw": 90,
       "free": true,
       "wall": "free",
       "floor": "f0",
       "scale": 1.3
-    },
-    {
-      "id": "pharmacy-host-w1-b1-5",
-      "name": "Pharmacy_host_w1_b1_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -1.261,
-        0.819,
-        3.64
-      ],
-      "yaw": 90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
     },
     {
       "id": "pharmacy-host-w1-b2-1",
@@ -648,7 +631,7 @@
       "offset": [
         -1.261,
         1.337,
-        4.428
+        4.357
       ],
       "yaw": 90,
       "free": true,
@@ -664,7 +647,7 @@
       "offset": [
         -1.261,
         1.312,
-        4.214
+        4.048
       ],
       "yaw": 90,
       "free": true,
@@ -681,7 +664,7 @@
       "offset": [
         -1.261,
         1.312,
-        3.994
+        3.732
       ],
       "yaw": 90,
       "free": true,
@@ -698,24 +681,7 @@
       "offset": [
         -1.261,
         1.312,
-        3.773
-      ],
-      "yaw": 90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-w1-b2-5",
-      "name": "Pharmacy_host_w1_b2_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -1.261,
-        1.312,
-        3.64
+        3.416
       ],
       "yaw": 90,
       "free": true,
@@ -732,7 +698,7 @@
       "offset": [
         -1.261,
         1.83,
-        4.428
+        4.357
       ],
       "yaw": 90,
       "free": true,
@@ -748,7 +714,7 @@
       "offset": [
         -1.261,
         1.805,
-        4.214
+        4.048
       ],
       "yaw": 90,
       "free": true,
@@ -765,7 +731,7 @@
       "offset": [
         -1.261,
         1.805,
-        4.081
+        3.82
       ],
       "yaw": 90,
       "free": true,
@@ -782,30 +748,13 @@
       "offset": [
         -1.261,
         1.805,
-        3.861
+        3.504
       ],
       "yaw": 90,
       "free": true,
       "wall": "free",
       "floor": "f0",
       "scale": 1.3
-    },
-    {
-      "id": "pharmacy-host-w1-b3-5",
-      "name": "Pharmacy_host_w1_b3_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -1.261,
-        1.805,
-        3.64
-      ],
-      "yaw": 90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
     },
     {
       "id": "pharmacy-host-w2-b1-1",
@@ -816,7 +765,7 @@
       "offset": [
         5.506,
         0.844,
-        -1.709
+        -1.638
       ],
       "yaw": -90,
       "free": true,
@@ -832,7 +781,7 @@
       "offset": [
         5.506,
         0.819,
-        -1.495
+        -1.329
       ],
       "yaw": -90,
       "free": true,
@@ -849,7 +798,7 @@
       "offset": [
         5.506,
         0.819,
-        -1.274
+        -1.013
       ],
       "yaw": -90,
       "free": true,
@@ -866,24 +815,7 @@
       "offset": [
         5.506,
         0.819,
-        -1.054
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-w2-b1-5",
-      "name": "Pharmacy_host_w2_b1_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.506,
-        0.819,
-        -0.921
+        -0.697
       ],
       "yaw": -90,
       "free": true,
@@ -900,7 +832,7 @@
       "offset": [
         5.506,
         1.337,
-        -1.709
+        -1.638
       ],
       "yaw": -90,
       "free": true,
@@ -916,7 +848,7 @@
       "offset": [
         5.506,
         1.312,
-        -1.495
+        -1.329
       ],
       "yaw": -90,
       "free": true,
@@ -933,7 +865,7 @@
       "offset": [
         5.506,
         1.312,
-        -1.362
+        -1.101
       ],
       "yaw": -90,
       "free": true,
@@ -950,30 +882,13 @@
       "offset": [
         5.506,
         1.312,
-        -1.142
+        -0.785
       ],
       "yaw": -90,
       "free": true,
       "wall": "free",
       "floor": "f0",
       "scale": 1.3
-    },
-    {
-      "id": "pharmacy-host-w2-b2-5",
-      "name": "Pharmacy_host_w2_b2_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.506,
-        1.312,
-        -0.921
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
     },
     {
       "id": "pharmacy-host-w2-b3-1",
@@ -984,7 +899,7 @@
       "offset": [
         5.506,
         1.83,
-        -1.709
+        -1.638
       ],
       "yaw": -90,
       "free": true,
@@ -1000,7 +915,7 @@
       "offset": [
         5.506,
         1.805,
-        -1.495
+        -1.329
       ],
       "yaw": -90,
       "free": true,
@@ -1017,7 +932,7 @@
       "offset": [
         5.506,
         1.805,
-        -1.274
+        -1.013
       ],
       "yaw": -90,
       "free": true,
@@ -1034,24 +949,7 @@
       "offset": [
         5.506,
         1.805,
-        -1.054
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-w2-b3-5",
-      "name": "Pharmacy_host_w2_b3_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.506,
-        1.805,
-        -0.921
+        -0.697
       ],
       "yaw": -90,
       "free": true,
@@ -1068,7 +966,7 @@
       "offset": [
         -1.262,
         0.844,
-        5.882
+        5.811
       ],
       "yaw": 90,
       "free": true,
@@ -1084,7 +982,7 @@
       "offset": [
         -1.262,
         0.819,
-        5.668
+        5.502
       ],
       "yaw": 90,
       "free": true,
@@ -1101,7 +999,7 @@
       "offset": [
         -1.262,
         0.819,
-        5.535
+        5.274
       ],
       "yaw": 90,
       "free": true,
@@ -1118,30 +1016,13 @@
       "offset": [
         -1.262,
         0.819,
-        5.315
+        4.958
       ],
       "yaw": 90,
       "free": true,
       "wall": "free",
       "floor": "f0",
       "scale": 1.3
-    },
-    {
-      "id": "pharmacy-host-w3-b1-5",
-      "name": "Pharmacy_host_w3_b1_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -1.262,
-        0.819,
-        5.094
-      ],
-      "yaw": 90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
     },
     {
       "id": "pharmacy-host-w3-b2-1",
@@ -1152,7 +1033,7 @@
       "offset": [
         -1.262,
         1.337,
-        5.882
+        5.811
       ],
       "yaw": 90,
       "free": true,
@@ -1168,7 +1049,7 @@
       "offset": [
         -1.262,
         1.312,
-        5.668
+        5.502
       ],
       "yaw": 90,
       "free": true,
@@ -1185,7 +1066,7 @@
       "offset": [
         -1.262,
         1.312,
-        5.448
+        5.186
       ],
       "yaw": 90,
       "free": true,
@@ -1202,24 +1083,7 @@
       "offset": [
         -1.262,
         1.312,
-        5.227
-      ],
-      "yaw": 90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-w3-b2-5",
-      "name": "Pharmacy_host_w3_b2_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -1.262,
-        1.312,
-        5.094
+        4.87
       ],
       "yaw": 90,
       "free": true,
@@ -1236,7 +1100,7 @@
       "offset": [
         -1.262,
         1.83,
-        5.882
+        5.811
       ],
       "yaw": 90,
       "free": true,
@@ -1252,7 +1116,7 @@
       "offset": [
         -1.262,
         1.805,
-        5.668
+        5.502
       ],
       "yaw": 90,
       "free": true,
@@ -1269,7 +1133,7 @@
       "offset": [
         -1.262,
         1.805,
-        5.535
+        5.274
       ],
       "yaw": 90,
       "free": true,
@@ -1286,7 +1150,7 @@
       "offset": [
         -1.262,
         1.805,
-        5.315
+        4.958
       ],
       "yaw": 90,
       "free": true,
@@ -1295,30 +1159,13 @@
       "scale": 1.3
     },
     {
-      "id": "pharmacy-host-w3-b3-5",
-      "name": "Pharmacy_host_w3_b3_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -1.262,
-        1.805,
-        5.094
-      ],
-      "yaw": 90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
       "id": "pharmacy-host-w4-b1-1",
       "name": "Pharmacy_host_w4_b1_1",
       "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.041,
+        1.112,
         0.844,
         -2.712
       ],
@@ -1334,7 +1181,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.255,
+        1.421,
         0.819,
         -2.712
       ],
@@ -1351,7 +1198,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.476,
+        1.737,
         0.819,
         -2.712
       ],
@@ -1368,24 +1215,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.696,
-        0.819,
-        -2.712
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-w4-b1-5",
-      "name": "Pharmacy_host_w4_b1_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        1.829,
+        2.053,
         0.819,
         -2.712
       ],
@@ -1402,7 +1232,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.041,
+        1.112,
         1.337,
         -2.712
       ],
@@ -1418,7 +1248,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.255,
+        1.421,
         1.312,
         -2.712
       ],
@@ -1435,7 +1265,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.388,
+        1.649,
         1.312,
         -2.712
       ],
@@ -1452,7 +1282,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.608,
+        1.965,
         1.312,
         -2.712
       ],
@@ -1463,30 +1293,13 @@
       "scale": 1.3
     },
     {
-      "id": "pharmacy-host-w4-b2-5",
-      "name": "Pharmacy_host_w4_b2_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        1.829,
-        1.312,
-        -2.712
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
       "id": "pharmacy-host-w4-b3-1",
       "name": "Pharmacy_host_w4_b3_1",
       "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.041,
+        1.112,
         1.83,
         -2.712
       ],
@@ -1502,7 +1315,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.255,
+        1.421,
         1.805,
         -2.712
       ],
@@ -1519,7 +1332,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.476,
+        1.737,
         1.805,
         -2.712
       ],
@@ -1536,24 +1349,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        1.696,
-        1.805,
-        -2.712
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-w4-b3-5",
-      "name": "Pharmacy_host_w4_b3_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        1.829,
+        2.053,
         1.805,
         -2.712
       ],
@@ -1572,7 +1368,7 @@
       "offset": [
         5.502,
         0.844,
-        4.801
+        4.872
       ],
       "yaw": -90,
       "free": true,
@@ -1588,7 +1384,7 @@
       "offset": [
         5.502,
         0.819,
-        5.015
+        5.181
       ],
       "yaw": -90,
       "free": true,
@@ -1605,7 +1401,7 @@
       "offset": [
         5.502,
         0.819,
-        5.148
+        5.409
       ],
       "yaw": -90,
       "free": true,
@@ -1622,30 +1418,13 @@
       "offset": [
         5.502,
         0.819,
-        5.368
+        5.725
       ],
       "yaw": -90,
       "free": true,
       "wall": "free",
       "floor": "f0",
       "scale": 1.3
-    },
-    {
-      "id": "pharmacy-host-w5-b1-5",
-      "name": "Pharmacy_host_w5_b1_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.502,
-        0.819,
-        5.589
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
     },
     {
       "id": "pharmacy-host-w5-b2-1",
@@ -1656,7 +1435,7 @@
       "offset": [
         5.502,
         1.337,
-        4.801
+        4.872
       ],
       "yaw": -90,
       "free": true,
@@ -1672,7 +1451,7 @@
       "offset": [
         5.502,
         1.312,
-        5.015
+        5.181
       ],
       "yaw": -90,
       "free": true,
@@ -1689,7 +1468,7 @@
       "offset": [
         5.502,
         1.312,
-        5.235
+        5.497
       ],
       "yaw": -90,
       "free": true,
@@ -1706,24 +1485,7 @@
       "offset": [
         5.502,
         1.312,
-        5.456
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-w5-b2-5",
-      "name": "Pharmacy_host_w5_b2_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.502,
-        1.312,
-        5.589
+        5.813
       ],
       "yaw": -90,
       "free": true,
@@ -1740,7 +1502,7 @@
       "offset": [
         5.502,
         1.83,
-        4.801
+        4.872
       ],
       "yaw": -90,
       "free": true,
@@ -1756,7 +1518,7 @@
       "offset": [
         5.502,
         1.805,
-        5.015
+        5.181
       ],
       "yaw": -90,
       "free": true,
@@ -1773,7 +1535,7 @@
       "offset": [
         5.502,
         1.805,
-        5.148
+        5.409
       ],
       "yaw": -90,
       "free": true,
@@ -1790,7 +1552,7 @@
       "offset": [
         5.502,
         1.805,
-        5.368
+        5.725
       ],
       "yaw": -90,
       "free": true,
@@ -1799,30 +1561,13 @@
       "scale": 1.3
     },
     {
-      "id": "pharmacy-host-w5-b3-5",
-      "name": "Pharmacy_host_w5_b3_5",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.502,
-        1.805,
-        5.589
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
       "id": "pharmacy-host-n1-b1-1",
       "name": "Pharmacy_host_n1_b1_1",
       "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.509,
+        2.682,
         0.847,
         -2.76
       ],
@@ -1838,41 +1583,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.723,
-        0.822,
-        -2.76
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-n1-b1-3",
-      "name": "Pharmacy_host_n1_b1_3",
-      "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        2.944,
-        0.822,
-        -2.76
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.3
-    },
-    {
-      "id": "pharmacy-host-n1-b1-4",
-      "name": "Pharmacy_host_n1_b1_4",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        3.164,
+        2.991,
         0.822,
         -2.76
       ],
@@ -1889,7 +1600,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.509,
+        2.682,
         1.344,
         -2.76
       ],
@@ -1905,7 +1616,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.723,
+        2.991,
         1.319,
         -2.76
       ],
@@ -1914,40 +1625,6 @@
       "wall": "free",
       "floor": "f0",
       "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-n1-b2-3",
-      "name": "Pharmacy_host_n1_b2_3",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        2.856,
-        1.319,
-        -2.76
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-n1-b2-4",
-      "name": "Pharmacy_host_n1_b2_4",
-      "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        3.077,
-        1.319,
-        -2.76
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.3
     },
     {
       "id": "pharmacy-host-n1-b3-1",
@@ -1956,7 +1633,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.509,
+        2.682,
         1.833,
         -2.76
       ],
@@ -1972,41 +1649,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2.723,
-        1.808,
-        -2.76
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-n1-b3-3",
-      "name": "Pharmacy_host_n1_b3_3",
-      "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        2.944,
-        1.808,
-        -2.76
-      ],
-      "yaw": 0,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.3
-    },
-    {
-      "id": "pharmacy-host-n1-b3-4",
-      "name": "Pharmacy_host_n1_b3_4",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        3.164,
+        2.991,
         1.808,
         -2.76
       ],
@@ -2025,7 +1668,7 @@
       "offset": [
         5.517,
         0.847,
-        -2.717
+        -2.544
       ],
       "yaw": -90,
       "free": true,
@@ -2041,47 +1684,13 @@
       "offset": [
         5.517,
         0.822,
-        -2.503
+        -2.235
       ],
       "yaw": -90,
       "free": true,
       "wall": "free",
       "floor": "f0",
       "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-n2-b1-3",
-      "name": "Pharmacy_host_n2_b1_3",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.517,
-        0.822,
-        -2.37
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-n2-b1-4",
-      "name": "Pharmacy_host_n2_b1_4",
-      "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.517,
-        0.822,
-        -2.149
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.3
     },
     {
       "id": "pharmacy-host-n2-b2-1",
@@ -2092,7 +1701,7 @@
       "offset": [
         5.517,
         1.344,
-        -2.717
+        -2.544
       ],
       "yaw": -90,
       "free": true,
@@ -2108,41 +1717,7 @@
       "offset": [
         5.517,
         1.319,
-        -2.503
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-n2-b2-3",
-      "name": "Pharmacy_host_n2_b2_3",
-      "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.517,
-        1.319,
-        -2.282
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.3
-    },
-    {
-      "id": "pharmacy-host-n2-b2-4",
-      "name": "Pharmacy_host_n2_b2_4",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.517,
-        1.319,
-        -2.062
+        -2.235
       ],
       "yaw": -90,
       "free": true,
@@ -2159,7 +1734,7 @@
       "offset": [
         5.517,
         1.833,
-        -2.717
+        -2.544
       ],
       "yaw": -90,
       "free": true,
@@ -2175,47 +1750,13 @@
       "offset": [
         5.517,
         1.808,
-        -2.503
+        -2.235
       ],
       "yaw": -90,
       "free": true,
       "wall": "free",
       "floor": "f0",
       "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-n2-b3-3",
-      "name": "Pharmacy_host_n2_b3_3",
-      "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.517,
-        1.808,
-        -2.37
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-n2-b3-4",
-      "name": "Pharmacy_host_n2_b3_4",
-      "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.517,
-        1.808,
-        -2.149
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.3
     },
     {
       "id": "pharmacy-host-c1-b2-1",
@@ -2252,22 +1793,6 @@
       "scale": 1.5
     },
     {
-      "id": "pharmacy-host-c1-b2-3",
-      "name": "Pharmacy_host_c1_b2_3",
-      "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.35,
-        1.341,
-        6.943
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
       "id": "pharmacy-host-c1-b3-1",
       "name": "Pharmacy_host_c1_b3_1",
       "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
@@ -2299,23 +1824,6 @@
       "wall": "free",
       "floor": "f0",
       "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-c1-b3-3",
-      "name": "Pharmacy_host_c1_b3_3",
-      "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        5.57,
-        1.805,
-        6.943
-      ],
-      "yaw": -90,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.3
     },
     {
       "id": "pharmacy-host-c2-b2-1",
@@ -2352,22 +1860,6 @@
       "scale": 1.5
     },
     {
-      "id": "pharmacy-host-c2-b2-3",
-      "name": "Pharmacy_host_c2_b2_3",
-      "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -1.193,
-        1.341,
-        6.82
-      ],
-      "yaw": 180,
-      "free": true,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
       "id": "pharmacy-host-c2-b3-1",
       "name": "Pharmacy_host_c2_b3_1",
       "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
@@ -2399,23 +1891,6 @@
       "wall": "free",
       "floor": "f0",
       "scale": 1.5
-    },
-    {
-      "id": "pharmacy-host-c2-b3-3",
-      "name": "Pharmacy_host_c2_b3_3",
-      "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        -1.193,
-        1.805,
-        7.04
-      ],
-      "yaw": 180,
-      "free": true,
-      "wall": "free",
-      "floor": "f0",
-      "scale": 1.3
     }
   ],
   "stamp": {
