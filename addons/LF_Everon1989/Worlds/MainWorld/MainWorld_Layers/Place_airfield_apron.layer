@@ -68,6 +68,15 @@ GenericEntity Fit_airfield_apron_airfield_apron_cone_n : "{25C8B889A777399D}Pref
 GenericEntity Fit_airfield_apron_airfield_apron_cone_s : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
  coords 4890.6 28.594 11758.6
 }
+GenericEntity Fit_airfield_apron_airfield_apron_night_lamp_lift : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4867 0 11755
+}
+GenericEntity Fit_airfield_apron_airfield_apron_night_lamp_hover : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4865 0 11769
+}
+GenericEntity Fit_airfield_apron_airfield_apron_night_lamp_cross : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4867 0 11787
+}
 GameEntity Fit_airfield_apron_airfield_apron_lamp_barrel : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
  coords 4895.5 29.594 11758
 }
