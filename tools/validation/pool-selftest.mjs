@@ -87,6 +87,8 @@ import { sessionBase } from "../lib/session-lease.mjs";
 import * as wtLib from "../wt.mjs";
 import { useHermeticGit } from "../lib/selftest-git.mjs";
 import { scratchDir } from "../lib/scratch.mjs";
+import { createWatchdog } from "../lib/check-budget.mjs";
+import { spawnWithBudget } from "../lib/spawn-budget.mjs";
 
 useHermeticGit(); // no machine git config or identity, no auto-gc beside the scratch repos (tools/lib/selftest-git.mjs)
 
@@ -128,6 +130,27 @@ pool.setHostnameForTest(hostname());
 const failures = [];
 const check = (ok, msg) => {
   if (!ok) failures.push(msg);
+};
+
+// A PowerShell probe (the holder's RAM gate, the thermal reader, the box-side clean). Never `spawnSync(..., { timeout })`:
+// that is a wall-clock timer, and on a runner that froze for minutes (CI 2026-12-04: "plus 334 s this process was frozen")
+// it expired on a healthy probe and returned empty output, which read as "the gate refused a test with RAM to spare".
+// spawnWithBudget counts only the probe's own time, minus every freeze (tools/lib/spawn-budget.mjs).
+const runPs = async (ps) => {
+  const r = await spawnWithBudget("powershell", ["-NoProfile", "-NonInteractive", "-Command", ps], { budgetMs: 120000 });
+  return { ...r, out: `${r.stdout ?? ""}${r.stderr ?? ""}` };
+};
+// The OS's RAM numbers the holder's gate reads (Get-CimInstance Win32_OperatingSystem, in KB): a function of the same
+// name shadows the cmdlet in the probe, so the gate runs its real code against 16 GB free of 32 GB, not this machine's
+// RAM and load at that moment (a CI runner or a busy PC moves several GB between two reads).
+const FAKE_FREE_MB = 16384;
+const FAKE_RAM_PS = `function Get-CimInstance { param($ClassName) [pscustomobject]@{ FreePhysicalMemory = ${FAKE_FREE_MB * 1024}; TotalVisibleMemorySize = ${2 * FAKE_FREE_MB * 1024}; FreeVirtualMemory = ${FAKE_FREE_MB * 1024} } }`;
+// A wait that does not count a freeze of this process (a Date.now() deadline would fire on a runner that stalled for minutes).
+const ownDeadline = (ms) => {
+  let over = false;
+  const dog = createWatchdog({ onTimeout: () => { over = true; } });
+  dog.start("wait", ms);
+  return { get over() { return over; }, stop: () => dog.stop() };
 };
 
 // Speed (2026-11-27): the pool selftest was one 1,500-line story of about 50 s. Its parts share no state beyond the isolation above, which every
@@ -415,10 +438,14 @@ try {
     // Wait on the queue tickets, not on fixed sleeps: under load a request can take longer than any fixed delay to
     // write its ticket, and the order assertions assume the tickets are there (and, below, how old they are).
     const ticketsAtLeast = async (n) => {
-      const end = Date.now() + 60000;
-      while (pool.liveTickets(rdir).length < n) {
-        if (Date.now() > end) throw new Error(`queue: ${n} ticket(s) never appeared`);
-        await new Promise((r) => setTimeout(r, 25));
+      const wait = ownDeadline(60000);
+      try {
+        while (pool.liveTickets(rdir).length < n) {
+          if (wait.over) throw new Error(`queue: ${n} ticket(s) never appeared`);
+          await new Promise((r) => setTimeout(r, 25));
+        }
+      } finally {
+        wait.stop();
       }
     };
     const pLow = run("low", "low");
@@ -985,15 +1012,14 @@ section("throughput: laptop verdicts, holder config and its RAM gate", async () 
   {
     const ld = scratchDir("lf-ramgate-");
     writeFileSync(join(ld, "server-test-1.lock"), JSON.stringify({ pid: process.pid, purpose: "test only", at: new Date().toISOString() }));
-    const gate = (reserveMb, floorMb) => {
+    const gate = async (reserveMb, floorMb) => {
       const cfg = { slots: [{ lock: "server-test-2" }], ram: { locks: ["server-test-1", "server-test-2"], floorMb, reserveMb, serverMb: 600, clientMb: 850 } };
-      const ps = ["$cfg = '" + JSON.stringify(cfg) + "' | ConvertFrom-Json", "$ld = '" + ld + "'", "$slots = @($cfg.slots)", "function Test-Alive($p) { if (-not $p) { return $false }; return [bool](Get-Process -Id $p -ErrorAction SilentlyContinue) }", pool.PS_RAM_GATE, "Write-Host 'lf-pool: pass'"].join(String.fromCharCode(10));
-      const r = spawnSync("powershell", ["-NoProfile", "-NonInteractive", "-Command", ps], { encoding: "utf8", windowsHide: true, timeout: 60000 });
-      return (r.stdout ?? "") + (r.stderr ?? "");
+      const ps = [FAKE_RAM_PS, "$cfg = '" + JSON.stringify(cfg) + "' | ConvertFrom-Json", "$ld = '" + ld + "'", "$slots = @($cfg.slots)", "function Test-Alive($p) { if (-not $p) { return $false }; return [bool](Get-Process -Id $p -ErrorAction SilentlyContinue) }", pool.PS_RAM_GATE, "Write-Host 'lf-pool: pass'"].join(String.fromCharCode(10));
+      return (await runPs(ps)).out;
     };
-    const refused = gate(0, 10 * 1024 * 1024);
+    const refused = await gate(0, 10 * 1024 * 1024);
     check(/lf-pool: ram \d+ \d+ 1/.test(refused) && !/pass/.test(refused), `the holder's RAM gate let a test start under the floor beside a running server (${refused.trim().slice(0, 200)})`);
-    check(/lf-pool: pass/.test(gate(0, 1)), "the holder's RAM gate refused a test with RAM to spare");
+    check(/lf-pool: pass/.test(await gate(0, 1)), "the holder's RAM gate refused a test with RAM to spare");
     rmSync(ld, { recursive: true, force: true });
   }
 }
@@ -1053,20 +1079,19 @@ section("throughput: burst starts", async () => {
     rmSync(tdir2, { recursive: true, force: true });
     // The holder's gate itself (PowerShell): the reserves in flight ahead and a test lock still booting.
     const ld = scratchDir("lf-burstgate-");
-    const gate = (aheadMb, booting) => {
+    const gate = async (aheadMb, booting) => {
       for (const n of ["server-test-1"]) rmSync(join(ld, n + ".lock"), { force: true });
       if (booting) writeFileSync(join(ld, "server-test-1.lock"), JSON.stringify({ pid: process.pid, purpose: "test fast", at: new Date().toISOString() }));
-      // The floor is set inside the gate's own PowerShell process, 4 GB under the free RAM read there a moment before the
-      // gate reads it again, and "more to find" is 8 GB. A separate process reading free RAM first took seconds under load,
-      // long enough for RAM to move past the old 1.5 GB margin (the pass case failed or the fail case passed).
+      // The floor is 4 GB under the free RAM the probe reads, and "more to find" is 8 GB. The probe's RAM is the fixed
+      // reading from FAKE_RAM_PS, so the margin cannot move between the floor read and the gate's read (on a live read it
+      // moved past the old 1.5 GB margin under load: the pass case failed or the fail case passed).
       const cfg = { slots: [{ lock: "server-test-2" }], ram: { locks: ["server-test-1", "server-test-2"], floorMb: 1, reserveMb: 0, serverMb: 600, clientMb: 850, testMb: booting ? 8192 : 0, testBootS: 60, aheadMb } };
-      const ps = ["$cfg = '" + JSON.stringify(cfg) + "' | ConvertFrom-Json", "$ld = '" + ld + "'", "$slots = @($cfg.slots)", "$cfg.ram.floorMb = [int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024) - 4000", "function Test-Alive($p) { if (-not $p) { return $false }; return [bool](Get-Process -Id $p -ErrorAction SilentlyContinue) }", pool.PS_RAM_GATE, "Write-Host 'lf-pool: pass'"].join(String.fromCharCode(10));
-      const r = spawnSync("powershell", ["-NoProfile", "-NonInteractive", "-Command", ps], { encoding: "utf8", windowsHide: true, timeout: 60000 });
-      return (r.stdout ?? "") + (r.stderr ?? "");
+      const ps = [FAKE_RAM_PS, "$cfg = '" + JSON.stringify(cfg) + "' | ConvertFrom-Json", "$ld = '" + ld + "'", "$slots = @($cfg.slots)", "$cfg.ram.floorMb = [int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024) - 4000", "function Test-Alive($p) { if (-not $p) { return $false }; return [bool](Get-Process -Id $p -ErrorAction SilentlyContinue) }", pool.PS_RAM_GATE, "Write-Host 'lf-pool: pass'"].join(String.fromCharCode(10));
+      return (await runPs(ps)).out;
     };
-    check(/lf-pool: pass/.test(gate(0, false)), "the holder's gate refused a start with room (no starts in flight)");
-    check(/lf-pool: ram /.test(gate(8192, false)), "the holder's gate let a burst start overshoot the floor (8 GB of starts in flight ahead ignored)");
-    check(/lf-pool: ram /.test(gate(0, true)), "the holder's gate ignored a test server still booting there");
+    check(/lf-pool: pass/.test(await gate(0, false)), "the holder's gate refused a start with room (no starts in flight)");
+    check(/lf-pool: ram /.test(await gate(8192, false)), "the holder's gate let a burst start overshoot the floor (8 GB of starts in flight ahead ignored)");
+    check(/lf-pool: ram /.test(await gate(0, true)), "the holder's gate ignored a test server still booting there");
     rmSync(ld, { recursive: true, force: true });
     // Old and new code share the lock dirs: both take a lane with an atomic create (the holder's
     // CreateNew, this PC's openSync "wx", unchanged since the pool began), so starts in flight together
@@ -1083,10 +1108,14 @@ section("throughput: burst starts", async () => {
     const racer = ["$ld = '" + rd + "'", "$rb = '" + rb + "'", "$enc = New-Object System.Text.UTF8Encoding($false)", "function Test-Alive($p) { if (-not $p) { return $false }; return [bool](Get-Process -Id $p -ErrorAction SilentlyContinue) }", "function Stop-Under($d) {}", "function Test-Server($d) { return $false }", "$cfg = [pscustomobject]@{ token = 'x'; slug = 's'; purpose = 'test'; origin = 'h'; originPid = 1 }", "$got = -1", "$slots = @(@{ lock = 'server-test-1'; dir = 'a' }, @{ lock = 'server-test-2'; dir = 'b' }, @{ lock = 'server-test-3'; dir = 'c' })", "Set-Content -LiteralPath (Join-Path $rb ('ready-' + $PID)) -Value 1", "while (-not (Test-Path -LiteralPath (Join-Path $rb 'go'))) { Start-Sleep -Milliseconds 10 }", loop, "$tmpf = Join-Path $rb ('tmp-' + $PID)", "if ($got -ge 0) { Set-Content -LiteralPath $tmpf -Value ('won ' + $slots[$got].lock) } else { Set-Content -LiteralPath $tmpf -Value 'lost' }", "Move-Item -LiteralPath $tmpf -Destination (Join-Path $rb ('result-' + $PID))", "while (-not (Test-Path -LiteralPath (Join-Path $rb 'done'))) { Start-Sleep -Milliseconds 20 }"].join(String.fromCharCode(10));
     const racerFiles = (prefix) => readdirSync(rb).filter((f) => f.startsWith(prefix));
     const until = async (what, fn) => {
-      const end = Date.now() + 180000;
-      while (!fn()) {
-        if (Date.now() > end) throw new Error("lock race: timed out waiting for " + what);
-        await new Promise((r) => setTimeout(r, 25));
+      const wait = ownDeadline(180000);
+      try {
+        while (!fn()) {
+          if (wait.over) throw new Error("lock race: timed out waiting for " + what);
+          await new Promise((r) => setTimeout(r, 25));
+        }
+      } finally {
+        wait.stop();
       }
     };
     const kids = Array.from({ length: 6 }, () => new Promise((res) => {
@@ -1189,15 +1218,16 @@ section("throughput: heat, idle sessions, a machine that goes away", async () =>
     const td = scratchDir("lf-thermal-");
     const csv = join(td, "thermal-2026-11-14.csv");
     writeFileSync(csv, ["time,thrm_c,cpu_load", "2026-11-14T20:54:28,88.0,38", "2026-11-14T20:55:16,93.1,37"].join(String.fromCharCode(13, 10)) + String.fromCharCode(13, 10));
-    const read = () => {
+    const read = async () => {
       const ps = ["$thermDir = '" + td + "'", pool.PS_THERMAL, "Write-Host ('therm=' + $thermC)"].join(String.fromCharCode(10));
-      const r = spawnSync("powershell", ["-NoProfile", "-NonInteractive", "-Command", ps], { encoding: "utf8", windowsHide: true, timeout: 60000 });
+      const r = await runPs(ps);
       return /therm=(\S*)/.exec(r.stdout ?? "")?.[1] ?? "?";
     };
-    check(read() === "93.1", `the thermal reader did not read the newest thrm_c (${read()})`);
+    const hotRead = await read();
+    check(hotRead === "93.1", `the thermal reader did not read the newest thrm_c (${hotRead})`);
     const old = new Date(Date.now() - 10 * 60000);
     utimesSync(csv, old, old);
-    check(read() === "", "a stale thermal log still holds jobs");
+    check((await read()) === "", "a stale thermal log still holds jobs");
     rmSync(td, { recursive: true, force: true });
   }
   const hcHot = pool.holderConfig(dir0(), { ...laptop, thermalLog: "C:/LF/thermal-log", thermalHoldC: 90 }, snap, { purpose: "test only", settings });
@@ -1531,8 +1561,7 @@ section("lane run folders and the rdb plan", async () => {
     symlinkSync(install, join(lane, "addons", "A", "gen", "core"), "junction");
     mkdirSync(join(lane, "tmp", "remote-in"), { recursive: true });
     const ps = [`$dir = '${lane.replace(/'/g, "''")}'`, "Set-Location -LiteralPath $dir", "$in = Join-Path $dir 'tmp\\remote-in'", ...tb.psCleanShared(), "Write-Host 'clean-ok'"].join("\n");
-    const r = spawnSync("powershell", ["-NoProfile", "-NonInteractive", "-Command", ps], { windowsHide: true, encoding: "utf8", timeout: 60000 });
-    const out = `${r.stdout}${r.stderr}`;
+    const out = (await runPs(ps)).out;
     check(/lf-remote: cleaned 2 untracked path/.test(out) && /clean-ok/.test(out), `the box-side clean did not run (${out.trim().split(/\r?\n/).slice(-3).join(" | ")})`);
     check(!existsSync(join(lane, "addons", "A", "Stray.c")) && !existsSync(join(lane, "addons", "A", "gen")), "the box-side clean left another worktree's files under addons/");
     check(existsSync(join(lane, "addons", "A", "resourceDatabase.rdb")) && existsSync(join(lane, "addons", "A", "Tracked.c")), "the box-side clean took the rdb or a tracked file");

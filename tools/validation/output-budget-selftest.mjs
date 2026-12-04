@@ -9,6 +9,7 @@
 // inside its budget" failed; with LF_VERBOSE=1 forced into the child environment, "validate stays
 // inside 14 lines" and "help stays inside 12 lines" failed. Both restored. With the RED-OK/RED PROOF OK
 // alternatives removed from KEEP_RE in quiet-run.mjs, "a passing --red run keeps its RED-OK lines" failed; restored.
+// red-proof 2026-12-04 (frozen runner): the fixture ran under spawnSync with a 60 s wall-clock timeout and failed on a frozen CI runner; it now runs under spawnWithBudget, whose freeze handling is proved red/green in check-budget-selftest.
 // red-proof 2026-11-27: on the old quiet-run.mjs (no verb-error bucket) the five proof checks failed ("failures=3" on a PASS proof).
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -18,6 +19,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { PASSTHROUGH, summarize } from "../lib/quiet-run.mjs";
 import { scratchDir } from "../lib/scratch.mjs";
 import { sections } from "../lib/selftest-sections.mjs";
+import { spawnWithBudget } from "../lib/spawn-budget.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 // Each part below is a section that runs in its own process, in parallel (tools/lib/selftest-sections.mjs): the
@@ -124,7 +126,7 @@ S.add("help budgets", () => {
 // 43 lines on a busy afternoon (2026-11-14) failed this check for a reason that is not a bug. The
 // budget is for a fixed pool state: a scratch checkout with only this PC, an empty hub, and a queue
 // of 30 waiting jobs (the per-lane cap of 4 must keep it short).
-S.add("pool status fixture", () => {
+S.add("pool status fixture", async () => {
   const fx = scratchDir("lf-pool-budget-");
   try {
     gitSync(["init", "-q", fx], { windowsHide: true });
@@ -139,7 +141,9 @@ for (let i = 0; i < jobs; i++) writeTicket(root, { pid: process.pid, at: new Dat
 cmdPoolStatus(root, false);
 `);
     for (const jobs of [0, 30]) {
-      const r = spawnSync(process.execPath, [script, fx, String(jobs)], { cwd: fx, encoding: "utf8", windowsHide: true, timeout: 60000, env: { ...process.env, LF_TESTBOX: "", LF_QUIET_CHILD: "1" } });
+      // Not spawnSync's wall-clock `timeout`: it expired on a healthy child when the CI runner froze for minutes (2026-12-04,
+      // "section 'pool status fixture' ended with exit 1 after 73221 ms"). spawnWithBudget counts the child's own time only.
+      const r = await spawnWithBudget(process.execPath, [script, fx, String(jobs)], { cwd: fx, budgetMs: 120000, env: { ...process.env, LF_TESTBOX: "", LF_QUIET_CHILD: "1" } });
       const lines = `${r.stdout}${r.stderr}`.split(/\r?\n/).filter((l, i, a) => l !== "" || i < a.length - 1);
       check(r.status === 0 && lines.some((l) => l.startsWith("queue: ")), `pool status (fixture, ${jobs} queued) ran (exit ${r.status}): ${lines.slice(0, 3).join(" | ")}`);
       check(lines.length <= 40, `pool status stays inside 40 lines with ${jobs} queued jobs (got ${lines.length})`);
