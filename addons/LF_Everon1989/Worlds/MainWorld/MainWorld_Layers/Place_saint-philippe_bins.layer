@@ -62,12 +62,12 @@ GenericEntity Fit_saint_philippe_districts_bins_glow_b27 : "{86D9B6CC9F81ADAF}Pr
  angleY 171
 }
 GenericEntity Fit_saint_philippe_districts_bins_drop_b49 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {
- coords 4543.174 17.43 10765.212
+ coords 4543.823 17.43 10761.462
  angleY 80
  scale 1
 }
 GenericEntity Fit_saint_philippe_districts_bins_glow_b49 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4543.322 19.33 10765.238
+ coords 4543.971 19.33 10761.488
  angleY 80
 }
 GenericEntity Fit_saint_philippe_districts_bins_drop_b11 : "{C53D93D86C6CD2EE}Prefabs/Props/Bins/LF_StreetBin.et" {

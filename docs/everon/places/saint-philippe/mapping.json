@@ -239,7 +239,7 @@
         { "place": "saint-philippe-districts", "building": "b50", "glow": true },
         { "place": "saint-philippe-districts", "building": "b66", "glow": true },
         { "place": "saint-philippe-districts", "building": "b27", "glow": true, "turn": 3 },
-        { "place": "saint-philippe-districts", "building": "b49", "glow": true },
+        { "place": "saint-philippe-districts", "building": "b49", "glow": true, "sideways": 0.8 },
         { "place": "saint-philippe-districts", "building": "b11", "glow": true }
       ],
       "why": [
