@@ -9664,6 +9664,21 @@ StringTable {
      Target_en_us "The village shop: tins, jars and bottles on the shelves, and the till on the counter."
      Comment "What line of the Montignac general store sign (#6146)."
     }
+    CustomStringTableItem "{83B11035C3E58C0D}" {
+     Id "LF-Sign_MortonGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Morton garage sign (#6916)."
+    }
+    CustomStringTableItem "{B488845E1BBCB72F}" {
+     Id "LF-Sign_MortonGarage_Title"
+     Target_en_us "Morton Garage"
+     Comment "Title painted on the Morton garage fascia on the front wall (#6916). Shown in the prompt as Read: Morton Garage."
+    }
+    CustomStringTableItem "{A1F27C03D5E94B68}" {
+     Id "LF-Sign_MortonGarage_What"
+     Target_en_us "The lock-up garage on the north lane by the well: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Morton garage sign (#6916)."
+    }
     CustomStringTableItem "{C3FA03C423F41CDC}" {
      Id "LF-Sign_MortonHall_How"
      Target_en_us "Walk in and ask the clerk at the counter. Open every day."
