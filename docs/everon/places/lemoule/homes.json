@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "place": "lemoule",
+ "homes": [
+  {
+   "id": "sp:b01",
+   "houseId": "lemoule.home.sp-b01",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b06",
+   "houseId": "lemoule.home.sp-b06",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b21",
+   "houseId": "lemoule.home.sp-b21",
+   "tier": "T5",
+   "price": 13000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b07",
+   "type": "shed",
+   "partOf": "sp:b06",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b08",
+   "type": "shed",
+   "partOf": "sp:b01",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b20",
+   "type": "shed",
+   "partOf": "sp:b21",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}
