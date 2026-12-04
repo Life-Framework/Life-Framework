@@ -37,6 +37,7 @@
     },
     "pub": {
       "building": "b02",
+      "kit": "gravette-pub",
       "score": 0.871,
       "why": [
         "type pub (first choice)",
