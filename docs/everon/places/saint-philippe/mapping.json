@@ -272,6 +272,7 @@
     },
     "tow-yard": {
       "building": "b29",
+      "kit": "saint-philippe-tow-yard",
       "alternatives": [
         {
           "building": "b36"

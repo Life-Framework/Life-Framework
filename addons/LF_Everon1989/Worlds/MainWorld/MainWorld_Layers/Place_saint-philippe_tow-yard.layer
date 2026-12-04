@@ -1,0 +1,79 @@
+GenericEntity Fit_saint_philippe_tow_yard_Place {
+ components {
+  LF_PlaceComponent "{7645D20305F7420A}" {
+   m_sKind "ImpoundYard"
+   m_sId "saint-philippe.tow-yard"
+  }
+  LF_FittedBuildingComponent "{CD8031025F72B6AA}" {
+  }
+ }
+ coords 4540.4 17.4 10762.9
+}
+GenericEntity Fit_saint_philippe_tow_yard_wreck_s105_1 : "{1A1CE09F7BCA6650}Prefabs/Props/Wrecks/S105_wreck/S105_wreck_static.et" {
+ coords 4548.422 17.25 10757.714
+ angleY 70
+}
+GenericEntity Fit_saint_philippe_tow_yard_wreck_uaz_1 : "{3386EAA823BE462E}Prefabs/Props/Wrecks/UAZ469_wreck/UAZ469_wreck_static.et" {
+ coords 4539.652 16.457 10758.503
+ angleY 85
+}
+GenericEntity Fit_saint_philippe_tow_yard_tyres_1 : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+ coords 4533.02 16.345 10760.989
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_pallets : "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et" {
+ coords 4533.703 16.368 10758.267
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_barrel_1 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4534.334 16.269 10755.839
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_barrel_2 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 4535.359 16.34 10755.208
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_barrel_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4534.334 17.341 10755.839
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_barrel_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4534.334 17.621 10755.839
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_lamp_1 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4543.62 0 10756.157
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "everon_tow_yard"
+   m_vRimColor 0.1 0.1 0.1
+   m_vPaintColor 0.1 0.18 0.42
+   m_vTextColor 0.95 0.95 0.95
+  }
+ }
+ coords 4547.322 17.094 10761.074
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_bench : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
+ coords 4536.988 17.441 10762.299
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_bench_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 4536.884 18.461 10762.89
+ angleY 90
+}
+GenericEntity Fit_saint_philippe_tow_yard_bench_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4537.11 18.455 10761.609
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_bench_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4537.11 18.735 10761.609
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_keeper : "{61CE39AA52347555}Prefabs/Characters/Npcs/Outfits/LF_Npc_Police_1.et" {
+ coords 4541.06 17.41 10762.61
+ angleY 80
+}
