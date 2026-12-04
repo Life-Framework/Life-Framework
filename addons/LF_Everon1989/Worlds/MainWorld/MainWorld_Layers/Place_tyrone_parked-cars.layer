@@ -1,0 +1,16 @@
+GenericEntity Fit_tyrone_parked_cars_car_b02 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4934.959 36.119 9103.519
+ angleY 10
+}
+GenericEntity Fit_tyrone_parked_cars_car_b03 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4907.685 37.312 9078.856
+ angleY 38
+}
+GenericEntity Fit_tyrone_parked_cars_car_b11 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4888.515 35.643 9109.676
+ angleY -55
+}
+GenericEntity Fit_tyrone_parked_cars_car_b08 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4971.798 37.227 9094.342
+ angleY 28
+}

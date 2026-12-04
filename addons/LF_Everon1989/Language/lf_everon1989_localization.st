@@ -7199,6 +7199,11 @@ StringTable {
      Target_en_us "Odilon Ferrand"
      Comment "Saint-Philippe resident gossip_odile: display name (#4228)."
     }
+    CustomStringTableItem "{6808B00000000001}" {
+     Id "LF-Resident_gravette_lambert_Name"
+     Target_en_us "Pierre Lambert"
+     Comment "Gravette resident gravette_lambert: display name (#6808)."
+    }
     CustomStringTableItem "{6191B00000000002}" {
      Id "LF-Resident_levie_faure_Name"
      Target_en_us "Marcel Faure"
@@ -8834,6 +8839,11 @@ StringTable {
      Target_en_us "The Bessons"
      Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
     }
+    CustomStringTableItem "{F72510FC1FC70CBF}" {
+     Id "LF-Sign_Home_GravetteLambert_Title"
+     Target_en_us "Mr. P. Lambert"
+     Comment "Brass name plate beside the door of gravette_lambert's home on Gravette (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. P. Lambert."
+    }
     CustomStringTableItem "{B8809F13954005C6}" {
      Id "LF-Sign_Home_LevieFaure_Title"
      Target_en_us "Mr. M. Faure"
@@ -10163,6 +10173,21 @@ StringTable {
      Id "LF-Sign_Traders_What"
      Target_en_us "Stalls that buy fruit, vegetables, and other goods for cash."
      Comment "Sign card for the market stalls that buy produce, What section."
+    }
+    CustomStringTableItem "{6FE6EDEDDCC9D2CC}" {
+     Id "LF-Sign_TyroneHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Tyrone town hall sign (island polish #6792)."
+    }
+    CustomStringTableItem "{E319B285106B1081}" {
+     Id "LF-Sign_TyroneHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Tyrone town hall fascia on the street wall (island polish #6792). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{482714526D0D2158}" {
+     Id "LF-Sign_TyroneHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Tyrone."
+     Comment "What line of the Tyrone town hall sign (island polish #6792)."
     }
     CustomStringTableItem "{54D0C3DA3D5B0349}" {
      Id "LF-Sign_VehicleLot_How"
