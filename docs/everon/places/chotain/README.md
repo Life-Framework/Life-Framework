@@ -12,9 +12,10 @@ action row listed below was aimed at in an island session (`island-actions`, 12 
 
 A player has no arrival desk here: they come by the taxi or on foot and start at the **town board** on the pub's
 frontage (the map card), with the **taxi rank** and its yellow cab beside it. The walk from the pub door to every
-other slot is `town-reach --place chotain`. The hall, shop, garage, house and turf each walked in at least two of
-three runs; the proof is flaky at its start (one walk per run wedges at the pub front, a different slot each time,
-filed as a card under #6020), so it has not yet passed in a single run.
+other slot is `town-reach --place chotain`, and it passed three runs in a row (#6896). Every walk from the pub door
+rounds the pub's east corner along the kerb, and the parked cab stood on that line: the walker bumped its hull and
+wedged at its nose beside the stand pole, one walk per run. The cab now stands in the lane, 3.4 m out from the
+kerb, so the pavement past the stand pole is clear for a player too.
 
 ## The slots
 
