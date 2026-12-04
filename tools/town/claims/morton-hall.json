@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "morton",
+  "slot": "hall",
+  "building": "b05",
+  "kit": "morton-hall",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_morton_hall.layer",
+  "kinds": [
+    "Hall",
+    "Clerk"
+  ],
+  "rows": 10,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_morton_hall_Place"
+  },
+  "date": "2026-12-04"
+}
