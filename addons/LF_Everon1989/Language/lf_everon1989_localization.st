@@ -7804,6 +7804,21 @@ StringTable {
      Target_en_us "The cafe on the square: bottled drinks and a bite to eat at the counter."
      Comment "What line of the square cafe sign (night re-check 2026-11-25)."
     }
+    CustomStringTableItem "{D2F863A19B05E7C4}" {
+     Id "LF-Sign_ChessTable_How"
+     Target_en_us "Take a chair and pick Play chess at the table. The lamp stays lit after dark."
+     Comment "How line of the plaza chess sign (#6067)."
+    }
+    CustomStringTableItem "{3E9A51C7B2D84F06}" {
+     Id "LF-Sign_ChessTable_Title"
+     Target_en_us "Chess"
+     Comment "Title on the pole plate beside the pub-plaza chess table (#6067). Shown in the prompt as Read: Chess."
+    }
+    CustomStringTableItem "{A74D0B6E91C2385F}" {
+     Id "LF-Sign_ChessTable_What"
+     Target_en_us "A chess table on the plaza. Two seats, one server-checked game, and an optional stake."
+     Comment "What line of the plaza chess sign (#6067)."
+    }
      CustomStringTableItem "{20237D9A34A3E51A}" {
      Id "LF-Sign_ChotainGarage_How"
      Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
