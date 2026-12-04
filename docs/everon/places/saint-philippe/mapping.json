@@ -120,7 +120,8 @@
       "why": [
         "ShopHouse_E_2I01t_drugstore (shop), 208.3 m2, 93.8 m from the scout centre, interior yes",
         "lead-approved: the east drugstore shop-house beside the police villa (4553, 10774); the north drugstore b88 stays the drug store"
-      ]
+      ],
+      "kit": "saint-philippe-gun-counter"
     },
     "fuel": {
       "building": "b107",
@@ -327,7 +328,7 @@
     "atms": {
       "drops": [
         { "place": "saint-philippe", "building": "b79", "sideways": -0.8 },
-        { "place": "saint-philippe", "building": "b97", "sideways": 0.8 },
+        { "place": "saint-philippe", "building": "b97", "sideways": -0.5 },
         { "place": "saint-philippe-dock", "building": "b08", "lift": -0.27 }
       ],
       "why": [
@@ -587,7 +588,8 @@
       "why": [
         "Workshop_02 (garage), 138 m2, 1 floor, 4 doors, the workshop yard on the south-east road beside the fence workshop b33",
         "D10 pick (#3217), allocation S2 #3220 (lead 2026-11-18): the hardware store, tools, build materials, flashlight, radio and the miner's supply counter, in place of the planned builders' merchant; b59 is also an alternative of the fence slot, which keeps b33"
-      ]
+      ],
+      "kit": "saint-philippe-hardware"
     },
     "pharmacy": {
       "building": "b88",
