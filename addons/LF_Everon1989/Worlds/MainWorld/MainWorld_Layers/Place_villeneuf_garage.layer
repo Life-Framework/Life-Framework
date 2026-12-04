@@ -1,0 +1,230 @@
+GenericEntity Fit_villeneuf_garage_Place {
+ components {
+  LF_PlaceComponent "{E629B5C7BD43D283}" {
+   m_sKind "Garage"
+   m_sId "villeneuf.garage"
+  }
+  LF_FittedBuildingComponent "{E557CBE219A2D5A0}" {
+  }
+ }
+ coords 2823.3 87.5 6289.4
+}
+GenericEntity Fit_villeneuf_garage_clear {
+ components {
+  LF_BaseWorldClearComponent "{923D81287A49EEE6}" {
+   m_sBuilding "{CFF7F6F7042AFFEF}Prefabs/Structures/Industrial/Houses/Workshop_01/Workshop_01_Main.et"
+   m_aPrefabs {
+    "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et"
+    "{148E2BA12B48CFBA}Prefabs/Props/Furniture/PlantRoom_04.et"
+    "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et"
+    "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et"
+    "{8AC23039E7EC0375}Prefabs/Props/Furniture/TowelRack_01.et"
+    "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et"
+    "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et"
+   }
+  }
+ }
+ coords 2823.3 87.3 6289.4
+}
+GenericEntity Fit_villeneuf_garage_shop_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 2826.401 87.457 6289.241
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{9AA33D561FE4F951}" {
+   m_sShopName "#LF-Shop_Name_Mechanic"
+   m_sShopDescription "#LF-Shop_Desc_Mechanic"
+   m_sStockId "mechanic"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{4CA4725D850B4E7B}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{1656ECB098CE371A}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_ShopAction "{3595229CFA97493A}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{77F6A5C7AF587609}" {
+      Name "#LF-Shop_Open_Mechanic"
+      Description "#LF-Shop_OpenDesc_Mechanic"
+     }
+    }
+   }
+  }
+ }
+ coords 2826.359 88.496 6289.437
+ angleY -12
+}
+LF_NpcBaseEntity Fit_villeneuf_garage_mechanic : "{2C553E1AEE62231E}Prefabs/Characters/Npcs/Outfits/LF_Npc_Mechanic_1.et" {
+ coords 2826.11 87.457 6290.611
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_shelf_1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 2827.373 87.529 6293.563
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_tool_rack_1 : "{20C6CD91EBCF3AD5}Prefabs/Structures/BuildingParts/Industrial/ToolRack_01.et" {
+ coords 2826.541 89.5 6293.391
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "garage_villeneuf"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.35 0.12 0.1
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 2827.674 90.15 6286.618
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_garage_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 2825.923 90.4 6291.491
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_garage_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 2826.546 90.4 6288.557
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_garage_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 2821.833 90.4 6289.088
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_garage_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 2818.898 90.4 6288.464
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_parts_shelf : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 2823.754 87.49 6292.798
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_parts_oil_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2824.089 88.57 6292.665
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_parts_oil_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2824.48 88.57 6292.748
+ angleY -167
+}
+GenericEntity Fit_villeneuf_garage_parts_oil_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2824.871 88.57 6292.831
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 2824.137 88.08 6292.675
+ angleY -102
+}
+GenericEntity Fit_villeneuf_garage_parts_jerry_2 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 2824.627 88.08 6292.779
+ angleY -102
+}
+GenericEntity Fit_villeneuf_garage_parts_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 2824.529 89.06 6292.758
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_parts_oil_4 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2824.04 89.06 6292.655
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_parts_oil_5 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2824.969 89.06 6292.852
+ angleY -152
+}
+GenericEntity Fit_villeneuf_garage_tyre_1 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 2824.556 87.49 6290.945
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_tyre_2 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 2824.556 87.72 6290.945
+ angleY -157
+}
+GenericEntity Fit_villeneuf_garage_tyre_3 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 2824.556 87.94 6290.945
+ angleY -112
+}
+GenericEntity Fit_villeneuf_garage_air_tank : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 2824.551 87.49 6289.768
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_counter_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 2826.97 88.5 6289.209
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_livery_bay : "{837750C2B0CBF9D9}Prefabs/Props/LF_LiveryBay.et" {
+ components {
+  LF_PlaceComponent "{B52C0E829AC28E9F}" {
+   m_sId "villeneuf.livery-bay"
+  }
+  LF_VehicleSpawnPointComponent "{46E8DD1835EFCC42}" {
+   m_sShopId "villeneuf.livery-bay"
+   m_vOffset -4 0 0
+  }
+ }
+ coords 2818.722 87.363 6293.334
+ angleY -12
+}
+GenericEntity Fit_villeneuf_garage_bay_rack : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
+ coords 2820.774 87.332 6293.106
+ angleY -12
+}
+GenericEntity Fit_villeneuf_garage_bay_welder : "{50A752B7D5E679A2}Prefabs/Props/Industrial/Repair/GasWelder_01.et" {
+ coords 2817.162 87.438 6292.543
+ angleY 8
+}
+GenericEntity Fit_villeneuf_garage_bay_tank_1 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 2819.755 87.313 6293.094
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_bay_tank_2 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 2819.412 87.313 6293.021
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 2816.7 87.452 6293.518
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 2820.005 87.322 6294.322
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_bay_paint_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2819.172 88.513 6293.43
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_bay_paint_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2818.83 88.513 6293.357
+ angleY -142
+}
+GenericEntity Fit_villeneuf_garage_bay_paint_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 2818.292 88.513 6293.243
+ angleY 168
+}
+GenericEntity Fit_villeneuf_garage_bay_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 2818.019 88.513 6293.082
+ angleY 178
+}
+GenericEntity Fit_villeneuf_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "respray"
+   m_vRimColor 1 1 1
+   m_vPaintColor 0.55 0.12 0.1
+   m_vTextColor 1 1 1
+  }
+ }
+ coords 2821.167 87.323 6294.672
+ angleY -15
+}
+GenericEntity Fit_villeneuf_garage_bay_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 2817.734 0 6293.942
+ angleY 168
+}

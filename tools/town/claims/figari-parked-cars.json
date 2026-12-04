@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "figari",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "figari",
+      "building": "b11"
+    },
+    {
+      "place": "figari",
+      "building": "b06"
+    },
+    {
+      "place": "figari",
+      "building": "b14"
+    },
+    {
+      "place": "figari",
+      "building": "b13"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_figari_parked-cars.layer",
+  "kinds": [],
+  "rows": 4,
+  "date": "2026-12-04"
+}

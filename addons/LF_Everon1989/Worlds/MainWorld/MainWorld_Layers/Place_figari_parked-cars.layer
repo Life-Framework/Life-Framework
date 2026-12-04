@@ -1,0 +1,20 @@
+GenericEntity Fit_figari_parked_cars_car_b11 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 5298.793 65.131 5309.619
+ angleY 114
+}
+GenericEntity Fit_figari_parked_cars_car_b06 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 5194.223 63.808 5319.194
+ angleY 128
+}
+GenericEntity Fit_figari_parked_cars_car_b14 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 5291.409 66.516 5272.739
+ angleY -73
+}
+GenericEntity Fit_figari_parked_cars_car_b13 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 5185.744 63.386 5326.883
+ angleY 128
+}
+GenericEntity Fit_figari_parked_cars_lamp_b06 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 5190 0 5323
+ angleY 128
+}

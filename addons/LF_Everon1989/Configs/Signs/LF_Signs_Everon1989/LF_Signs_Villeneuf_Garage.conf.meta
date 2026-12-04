@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{F6DE5E9F1FEF4637}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Villeneuf_Garage.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
