@@ -6,22 +6,6 @@ GenericEntity Lock_gravette_sp_b01 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/L
  }
  coords 4117 34.8 7818.1
 }
-GenericEntity Lock_gravette_sp_b02 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_OpeningSoon"
-  }
- }
- coords 4150.23 38.4 7795.4
-}
-GenericEntity Lock_gravette_sp_b03 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 4118.6 40 7761.3
-}
 GenericEntity Lock_gravette_sp_b04 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
