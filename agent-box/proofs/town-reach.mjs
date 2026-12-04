@@ -68,6 +68,19 @@ function boardSign(place) {
   return existsSync(f) ? boardFrontPoint(readFileSync(f, "utf8")) : null;
 }
 
+// Pure: the waypoints a slot's walk goes through, from `reach.json` ({ "<slot>": { "via": [{ x, y, z }], "why": "..." } }): [] for none.
+// Where the navmesh's straight route runs into solid walls a player cannot pass, the walk follows the road a player takes (#6971:
+// Figari's turf walk stalled in a pocket between two houses' walls, 0.5 m from a wall on three sides at every height).
+export function viaOf(reach, slot) {
+  const v = reach?.[slot]?.via;
+  return (Array.isArray(v) ? v : []).filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z)).map((p) => ({ x: p.x, y: p.y, z: p.z }));
+}
+
+function reachOf(place) {
+  const f = join(ROOT, "docs", "everon", "places", place, "reach.json");
+  return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
+}
+
 function lockedOf(place) {
   const f = join(ROOT, "docs", "everon", "places", place, "purpose.json");
   return existsSync(f) ? lockedBuildings(JSON.parse(readFileSync(f, "utf8"))) : new Set();
@@ -184,8 +197,18 @@ async function run(args) {
       if (st.status !== "ok") fails.push(`${place}: could not stand at ${stand} to watch the walks: ${st.detail}`);
       wait(10000);
     }
+    const reachJson = reachOf(place);
     for (const t of fails.length ? [] : targets) {
-      const r = reach(t.from, t.to);
+      // A slot with waypoints is walked leg by leg; the first failed leg is the slot's result.
+      const pts = [t.from, ...viaOf(reachJson, t.slot), t.to];
+      let r = null;
+      for (let i = 0; i + 1 < pts.length; i++) {
+        r = reach(pts[i], pts[i + 1]);
+        if (r.status !== "ok") {
+          if (pts.length > 2) r = { ...r, detail: `leg ${i + 1} of ${pts.length - 1}: ${r.detail}` };
+          break;
+        }
+      }
       results.push({ slot: t.slot, ok: r.status === "ok", detail: r.detail });
       if (r.status !== "ok") fails.push(`${place}.${t.slot}: ${r.detail}`);
     }

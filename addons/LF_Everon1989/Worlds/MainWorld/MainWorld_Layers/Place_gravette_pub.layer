@@ -9,6 +9,17 @@ GenericEntity Fit_gravette_pub_Place {
  }
  coords 4150.9 38.4 7794.3
 }
+GenericEntity Fit_gravette_pub_clear {
+ components {
+  LF_BaseWorldClearComponent "{F6C7002328A937B7}" {
+   m_sBuilding "{1B68F3EE279C97A1}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_V1.et"
+   m_aPrefabs {
+    "{234CF9A4AE06D5ED}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_02_Pub_V1.et"
+   }
+  }
+ }
+ coords 4150.9 38.4 7794.3
+}
 GenericEntity Fit_gravette_pub_pub_till : "{DAABD19F1B6C0FD9}Prefabs/Props/Commercial/LF_CafeCounter.et" {
  coords 4150.212 39.418 7801.407
  angleY 126
@@ -39,7 +50,7 @@ GenericEntity Fit_gravette_pub_pub_fascia : "{4697D9464B596C24}Prefabs/Props/Sig
    m_vTextColor 0.45 0.25 0.12
   }
  }
- coords 4144.335 41.4 7789.007
+ coords 4144.335 41.75 7789.007
  angleY -144
 }
 GenericEntity Fit_gravette_pub_pub_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {

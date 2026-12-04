@@ -8,11 +8,11 @@
   "kinds": [
     "FuelDepot"
   ],
-  "rows": 42,
+  "rows": 45,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_montignac_depot_Place"
   },
-  "date": "2026-12-03"
+  "date": "2026-12-04"
 }
