@@ -17,11 +17,11 @@ GenericEntity Fit_scrapyard_recycler_recycler_drum_1 : "{7D52C517720EF2F5}Prefab
  angleY 20
 }
 GameEntity Fit_scrapyard_recycler_recycler_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
- coords 5036.599 29.291 10856.202
+ coords 5036.599 29.196 10856.202
  angleY 94
 }
 GenericEntity Fit_scrapyard_recycler_recycler_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 5036.599 29.571 10856.202
+ coords 5036.599 29.476 10856.202
  angleY 94
 }
 GenericEntity Fit_scrapyard_recycler_recycler_drum_2 : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
