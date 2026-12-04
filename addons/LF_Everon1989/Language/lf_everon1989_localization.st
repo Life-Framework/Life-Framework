@@ -9334,6 +9334,21 @@ StringTable {
      Target_en_us "The labor office counter in the town hall. Pick a trade perk here at levels 10 and 20, or change it for a fee."
      Comment "Sign card for the labor office plate, What section."
     }
+    CustomStringTableItem "{08774251C2884280}" {
+     Id "LF-Sign_LamentinGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Lamentin garage sign (#6952)."
+    }
+    CustomStringTableItem "{3C39F7DF94ACDAC9}" {
+     Id "LF-Sign_LamentinGarage_Title"
+     Target_en_us "Lamentin"
+     Comment "Title painted on the Lamentin garage fascia (#6952). Village name only: 'Lamentin Garage' clips on the 4.2 m fascia (as Villeneuf did, #6907). Shown in the prompt as Read: Lamentin."
+    }
+    CustomStringTableItem "{67BEA2EF8DE40681}" {
+     Id "LF-Sign_LamentinGarage_What"
+     Target_en_us "The Lamentin garage on the main street: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Lamentin garage sign (#6952)."
+    }
     CustomStringTableItem "{0197044C26FBD32D}" {
      Id "LF-Sign_LamentinHall_How"
      Target_en_us "Walk in and ask the clerk at the counter. Open every day."
