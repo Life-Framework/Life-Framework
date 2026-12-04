@@ -52,8 +52,41 @@ function boardSign(place) {
   return existsSync(f) ? boardSignPoint(readFileSync(f, "utf8")) : null;
 }
 
+const DOOR_STEP_M = 2.5; // how far outside an entrance-less house's wall the walk aims
+
+// Pure: the point on a footprint outline (corners [[x,z],...]) nearest `from`, then DOOR_STEP_M further toward `from`, or null for no
+// outline. A house with no dossier entrance used to be aimed at by its centre, inside a 663 m2 two-floor Figari hall: the walker
+// entered by a door and stalled 5 m short of the middle (#6970). Outside its wall is a spot a player stands at to use the door.
+export function outsideWall(corners, from, y) {
+  const c = Array.isArray(corners) ? corners.filter((p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])) : [];
+  if (c.length < 3 || !from) return null;
+  let best = null;
+  for (let i = 0; i < c.length; i++) {
+    const [ax, az] = c[i];
+    const [bx, bz] = c[(i + 1) % c.length];
+    const dx = bx - ax;
+    const dz = bz - az;
+    const len2 = dx * dx + dz * dz;
+    const t = len2 ? Math.max(0, Math.min(1, ((from.x - ax) * dx + (from.z - az) * dz) / len2)) : 0;
+    const px = ax + t * dx;
+    const pz = az + t * dz;
+    const d = Math.hypot(from.x - px, from.z - pz);
+    if (!best || d < best.d) best = { x: px, z: pz, d };
+  }
+  // Away from the wall toward the start; a start on the outline itself (d 0) steps out along the centre-to-wall line.
+  let ux = from.x - best.x;
+  let uz = from.z - best.z;
+  if (best.d < 0.01) {
+    ux = best.x - c.reduce((s, p) => s + p[0], 0) / c.length;
+    uz = best.z - c.reduce((s, p) => s + p[1], 0) / c.length;
+  }
+  const n = Math.hypot(ux, uz) || 1;
+  return { x: r1(best.x + (ux / n) * DOOR_STEP_M), y, z: r1(best.z + (uz / n) * DOOR_STEP_M) };
+}
+
 // Pure: [{ slot, origin, from, to }] - the arrival slot's entrance to each other mapped slot's entrance (a plot slot uses the plot
-// centre). `board`, when given, is where a village's board slot starts (its sign), in place of the board building's point.
+// centre; a building with no entrance, the outline point nearest the start, 2.5 m outside it). `board`, when given, is where a
+// village's board slot starts (its sign), in place of the board building's point.
 export function slotTargets(dossier, mapping, board = null) {
   const byId = new Map((dossier.buildings ?? []).map((b) => [b.id, b]));
   // A scout dossier holds freePlots as { plots: [...] } (a count elsewhere); an older one held the bare array.
@@ -80,7 +113,12 @@ export function slotTargets(dossier, mapping, board = null) {
   const originBuilding = origin && origin[1].building ? byId.get(origin[1].building) : null;
   if (from && board && origin[0] === "board" && originBuilding && !(originBuilding.entrances ?? []).length) from = { x: board.x, y: board.y, z: board.z };
   if (!from) throw new Error("the mapping has no arrival or board slot with an entrance");
-  return slots.filter(([id]) => id !== origin[0]).map(([id, e]) => ({ slot: id, origin: origin[0], from, to: pointOf(e) })).filter((t) => t.to);
+  return slots.filter(([id]) => id !== origin[0]).map(([id, e]) => {
+    let to = pointOf(e);
+    const b = e.building ? byId.get(e.building) : null;
+    if (to && b && !(b.entrances ?? []).length) to = outsideWall(b.footprint?.corners, from, b.y) ?? to;
+    return { slot: id, origin: origin[0], from, to };
+  }).filter((t) => t.to);
 }
 
 // Pure: the layer entity the player stands at before a village's walks, or null when the walk starts where the player arrives.

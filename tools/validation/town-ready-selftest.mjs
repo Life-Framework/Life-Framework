@@ -5,7 +5,7 @@
 // red-proof: 2026-11-17 with verdict() returning [] this printed "FAIL not run counts as not ready: expected 2, got 0" and "a failed check is one problem"; restored, PASS.
 import { readFileSync } from "node:fs";
 import { switchOffLines, parseReach, verdict } from "../town/ready.mjs";
-import { acceptanceMarkers, boardSignPoint, observerStand, slotTargets } from "../../agent-box/proofs/town-reach.mjs";
+import { acceptanceMarkers, boardSignPoint, observerStand, outsideWall, slotTargets } from "../../agent-box/proofs/town-reach.mjs";
 
 const fails = [];
 const eq = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) fails.push(`${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
@@ -50,6 +50,13 @@ eq(tb[0].from, sign, "a board building with no entrance starts at the sign");
 const te = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2, entrances: [{ side: "front", x: 5, y: 0, z: 6 }] }, { id: "b2", x: 9, y: 0, z: 9 }] }, { slots: { board: { building: "b1" }, pub: { building: "b2" } } }, sign);
 eq(te[0].from, { x: 5, y: 0, z: 6 }, "a board building with an entrance keeps it (Meaux's sign wedges the walker)");
 eq(slotTargets(d, { slots: { arrival: { building: d.buildings[0].id }, b: { building: d.buildings[1].id } } }, sign)[0].from.x !== sign.x, true, "an arrival origin ignores the board sign");
+// red-proof: Figari's hall b02 has no entrance, so the walk aimed at the house centre inside it and the walker stalled 5 m short (#6970); with the old centre fallback `to` printed the centre (5239.7, 62.7, 5351.6).
+const hallDossier = { buildings: [{ id: "b1", x: 0, y: 0, z: 0, entrances: [{ side: "front", x: 0, y: 0, z: 0 }] }, { id: "b2", x: 10, y: 5, z: 10, footprint: { corners: [[0, 5], [20, 5], [20, 15], [0, 15]] } }] };
+const th = slotTargets(hallDossier, { slots: { arrival: { building: "b1" }, hall: { building: "b2" } } });
+eq(th[0].to, { x: 0, y: 5, z: 2.5 }, "an entrance-less building is aimed at 2.5 m outside its wall nearest the start, at its own y");
+eq(outsideWall([[0, 5], [20, 5], [20, 15], [0, 15]], { x: 10, z: 0 }, 1), { x: 10, y: 1, z: 2.5 }, "a start straight south of the wall: 2.5 m out from its nearest point");
+eq(outsideWall(null, { x: 0, z: 0 }, 0), null, "no outline, no outside point (the centre stands)");
+eq(slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2, entrances: [{ side: "front", x: 5, y: 0, z: 6 }] }, { id: "b2", x: 9, y: 0, z: 9 }] }, { slots: { arrival: { building: "b1" }, shop: { building: "b2" } } })[0].to, { x: 9, y: 0, z: 9 }, "no outline keeps the centre");
 eq(observerStand("saint-philippe", t), null, "the arrival slot is where the player already stands");
 eq(observerStand("x", []), null, "no target, no stand");
 
