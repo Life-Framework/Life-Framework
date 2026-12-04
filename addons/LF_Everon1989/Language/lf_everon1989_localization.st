@@ -9294,6 +9294,21 @@ StringTable {
      Target_en_us "The labor office counter in the town hall. Pick a trade perk here at levels 10 and 20, or change it for a fee."
      Comment "Sign card for the labor office plate, What section."
     }
+    CustomStringTableItem "{2112922338018019}" {
+     Id "LF-Sign_LamentinShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Lamentin general store sign (#6951)."
+    }
+    CustomStringTableItem "{A922FF03F3298695}" {
+     Id "LF-Sign_LamentinShop_Title"
+     Target_en_us "Lamentin General Store"
+     Comment "Title painted on the Lamentin general store fascia on the street wall (#6951). Shown in the prompt as Read: Lamentin General Store."
+    }
+    CustomStringTableItem "{8B8FC388AD1CBB96}" {
+     Id "LF-Sign_LamentinShop_What"
+     Target_en_us "The village general store: food, tins and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Lamentin general store sign (#6951)."
+    }
     CustomStringTableItem "{7A41D2B09E5C3F68}" {
      Id "LF-Sign_LarunsHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
