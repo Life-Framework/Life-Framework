@@ -43,3 +43,12 @@ GenericEntity Fit_saint_philippe_road_signs_jct_stillbarn : "{B7B489CA36A0E9F8}P
  coords 5333.7 21.2 9943.1
  angleY 285
 }
+GenericEntity Fit_saint_philippe_road_signs_entry_south_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4506.8 19.95 10560.4
+}
+GenericEntity Fit_saint_philippe_road_signs_entry_east_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4609.57 20.1 10604.01
+}
+GenericEntity Fit_saint_philippe_road_signs_jct_stillbarn_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5333.31 23.2 9943.2
+}
