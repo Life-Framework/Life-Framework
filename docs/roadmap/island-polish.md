@@ -35,7 +35,7 @@ takes its own before picture.
 
 | Area | Fitted slots | Mapped, not fitted | Homes / locks / night fronts | Open findings |
 |---|---|---|---|---|
-| Saint-Philippe (town, 128 buildings) | 63 | bins, loot, tow-yard (b29), memorial (b07), fuel-run (b107), night-lights | homes 32 of 55; locks, residents and night fronts layers exist | 1 budget error, 14 audit warnings, 4 slots "needs-hook" |
+| Saint-Philippe (town, 128 buildings) | 63 | bins, loot, tow-yard (b29), memorial (b07), fuel-run (b107) | homes 32 of 55; locks, residents and night fronts layers exist | 1 budget error, 14 audit warnings, 4 slots "needs-hook" |
 | Saint-Philippe harbour (47) | 8 | fish-counter, chandler, lockers, quay-fishing / fishing-quay, taxi | in Saint-Philippe's tables | 2 baseline findings |
 | Saint-Philippe districts (77) | 1 (garage) | house (b14), fuel (b09) | in Saint-Philippe's tables | |
 | Saint-Philippe farm west (51) | 0 | no mapping | none | |
@@ -291,7 +291,6 @@ Every other fitted slot of the town gets the same deep pass; the six mapped-but-
 | SU3: Saint-Philippe: fit the memorial slot (b07) | #6092 |  |
 | SU4: Saint-Philippe: fit the bins slot | #6093 |  |
 | SU5: Saint-Philippe: fit the loot slot | #6094 |  |
-| SU6: Saint-Philippe: fit the night-lights slot | #6096 |  |
 | SH1: Saint-Philippe: refresh the building purpose table | #6097 |  |
 | SH2: Saint-Philippe: every home row for sale | #6098 | #6097 |
 | SH3: Saint-Philippe: locks follow the purpose table | #6099 | #6098 |
