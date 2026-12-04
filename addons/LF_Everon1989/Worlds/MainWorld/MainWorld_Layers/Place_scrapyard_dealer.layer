@@ -1,0 +1,31 @@
+GenericEntity Fit_scrapyard_dealer_Place {
+ components {
+  LF_PlaceComponent "{714C61C27867577E}" {
+   m_sKind "ScrapDealer"
+   m_sId "scrapyard.dealer"
+  }
+  LF_FittedBuildingComponent "{6ED05CA4779351EA}" {
+  }
+ }
+ coords 5007.2 28.1 10867.5
+}
+GenericEntity Fit_scrapyard_dealer_dealer_bench : "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et" {
+ coords 5007.692 28.618 10868.792
+ angleY -176
+}
+GenericEntity Fit_scrapyard_dealer_dealer_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 5007.093 29.579 10868.834
+ angleY -176
+}
+GenericEntity Fit_scrapyard_dealer_dealer_radio : "{2F2BBFDA3A2C73D4}Prefabs/Props/Civilian/RadioSmall_01_black.et" {
+ coords 5008.29 29.579 10868.75
+ angleY -176
+}
+GenericEntity Fit_scrapyard_dealer_dealer_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 5007.737 28.616 10868.014
+ angleY 124
+}
+GenericEntity Fit_scrapyard_dealer_dealer_fill : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 5007.2 30.3 10867.5
+ angleY 94
+}

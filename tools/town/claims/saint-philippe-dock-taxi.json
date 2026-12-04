@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "saint-philippe-dock",
+  "slot": "taxi",
+  "building": "b01",
+  "shared": true,
+  "kit": "saint-philippe-dock-taxi",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe-dock_taxi.layer",
+  "kinds": [
+    "TaxiRank"
+  ],
+  "rows": 4,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_saint_philippe_dock_taxi_Place"
+  },
+  "date": "2026-12-04"
+}

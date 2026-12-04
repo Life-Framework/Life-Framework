@@ -33,7 +33,7 @@ GenericEntity Fit_saint_philippe_cafe_anchor_door {
    m_sAnchorId "door"
   }
  }
- coords 4445.785 13.1 10701.17
+ coords 4445.785 12.524 10701.17
  angleY -98
 }
 GenericEntity Fit_saint_philippe_cafe_street_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
@@ -46,7 +46,7 @@ GenericEntity Fit_saint_philippe_cafe_anchor_bench {
    m_sAnchorId "bench"
   }
  }
- coords 4444.814 13.1 10703.053
+ coords 4444.814 12.47 10703.053
  angleY 172
 }
 GenericEntity Fit_saint_philippe_cafe_cafe_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
