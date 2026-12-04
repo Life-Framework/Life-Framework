@@ -721,6 +721,71 @@
       "class": "GenericEntity",
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "drum-sign",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        2.6,
+        0,
+        -21.4
+      ],
+      "yaw": 120,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "depot-lamp-sign",
+      "name": "Depot_Lamp_sign",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on drum-sign",
+      "offset": [
+        2.6,
+        1.09,
+        -21.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "depot-glow-sign",
+      "name": "Depot_Glow_sign",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on depot-lamp-sign",
+      "offset": [
+        2.6,
+        1.37,
+        -21.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et",
+      "box": {
+        "offset": [
+          -4.1,
+          -17.5
+        ],
+        "half": [
+          3.2,
+          2.4
+        ],
+        "height": 8,
+        "below": 4,
+        "repeat": 5
+      }
     }
   ]
 }

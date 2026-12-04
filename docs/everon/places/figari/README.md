@@ -15,8 +15,11 @@ a purpose and a carrier), and every action row listed below was aimed at in an i
 A village has no arrival desk: a player comes by the road from Provins and starts at the **town board** on the square,
 on the frontage of the red-and-white newspaper kiosk b01, beside a well, a soldier statue and benches. From there the
 hall is 20 m west, the shop 50 m south-east, the garage 100 m north at the north gate and the turf 70 m north-west.
-`town-reach --place figari` (a civilian walker paths from the board to each slot) walks the shop and the garage, and
-fails two walks, both filed (see "Checks and known gaps").
+`town-reach --place figari` (a civilian walker paths from the board to each slot) walks all four slots and passes. The
+turf walk goes through two road waypoints (`reach.json`): the straight navmesh route runs NW up a gap between the hall b02
+and the house b03 that is a pocket, solid walls 0.45 to 0.8 m away on the west, north-west and north at every height up
+to 3 m, so neither the walker nor a player gets out of it at (5252.9, 5360.3). A player takes the road: west along r16,
+north up the track r18.
 
 ## The slots
 
@@ -46,10 +49,9 @@ private property. Nothing in the village is an open house.
 - `island-actions`: 12 of 12 home and resident plates, 18 of 18 slot rows (board card, garage till, mechanic, fascia,
   livery bay, respray sign and bay lantern, hall fascia, clerk and bench, shop till, clerk and fascia, two street-life
   benches, turf pole and two turf benches).
-- `town-reach --place figari`: NOT green. Hall: the dossier gives the house no entrance, so the walker aims at its
-  centre; it enters by a door and stalls 5 m short, while the points just outside the door arrive in 13 to 17 m of walk
-  (#6970). Turf: the walker stops in the grass strip between the hall's north-east wall and a vanilla fence, 20 m into
-  the walk, and holds still; a player takes the road (#6971). The shop and garage walks arrive.
+- `town-reach --place figari`: green twice in a row (2026-12-04). Hall: the proof aims at 2.5 m outside the wall when the
+  dossier has no entrance (#6970, PR #6974). Turf: the walk is routed over the road by `reach.json` (#6971); the strip
+  beside the hall is not a route, see "Arrival and the walk".
 - The six place-kind warnings of `town check` (Hall, Clerk, StoreCounter, Garage, turf-pole, TownBoard in no system's
   `m_aPlaces`) are the pack's kinds, found by their own components; they predate this gate.
 

@@ -7,6 +7,27 @@ GenericEntity Fit_levie_turf_Place {
  }
  coords 7478.4 135.1 4780.9
 }
+GenericEntity Fit_levie_turf_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{6D42A8246CBA3C16}" {
+   m_vBoxHalfM 8.5 0 7.5
+   m_fBoxHeightM 12
+   m_fBoxBelowM 4
+   m_fRepeatS 5
+   m_aPrefabs {
+    "{0A56ED2CC73ABB23}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_sambucus_nigra_2.et"
+    "{5D51E831072581F3}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_0s.et"
+    "{6602D9CC7BFE340D}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_sambucus_nigra_1.et"
+    "{6813E89F9EF2BDAC}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_rosa_canina_1s.et"
+    "{79BC4FC331405E37}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_0.et"
+    "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et"
+    "{B48B7DD4E1C5FE40}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0.et"
+    "{CF0A210B7AC7B329}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_2.et"
+   }
+  }
+ }
+ coords 7478.4 135.1 4780.9
+}
 GenericEntity Fit_levie_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
  components {
   LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
