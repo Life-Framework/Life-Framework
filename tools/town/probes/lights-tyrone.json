@@ -1,0 +1,28 @@
+{
+ "place": "tyrone",
+ "at": "2026-12-04",
+ "glows": {
+  "Glow_sp_b01_0": {
+   "x": 4926.83,
+   "y": 38.83,
+   "z": 9076.28,
+   "on": "House_Town_E_2I03"
+  },
+  "Glow_sp_b01_1": {
+   "x": 4919.73,
+   "y": 42.36,
+   "z": 9067.75,
+   "on": "House_Town_E_2I03"
+  },
+  "Glow_sp_b28_0": null,
+  "Glow_sp_b28_1": null
+ },
+ "lamps": {
+  "Lamp_front_ty_hall": {
+   "y": 36.25,
+   "ty": 36.25,
+   "on": "Eden"
+  }
+ },
+ "rejected": []
+}
