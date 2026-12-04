@@ -32,8 +32,8 @@ GenericEntity Fit_morton_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/
  coords 5051.7 15.219 3994.8
 }
 GenericEntity Fit_morton_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 5048.8 15.259 3992.6
- angleY 52
+ coords 5051.3 15.259 3998.5
+ angleY 180
 }
 GenericEntity Fit_morton_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
  coords 5048.2 15.219 3997.4
@@ -45,5 +45,5 @@ GenericEntity Fit_morton_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decor
  coords 5047.2 15.231 3994.2
 }
 GenericEntity Fit_morton_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
- coords 5051.4 15.231 3990.4
+ coords 5051.4 15.245 3990.4
 }

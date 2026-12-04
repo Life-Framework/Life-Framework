@@ -66,11 +66,11 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -9.4,
+        -6.9,
         0,
-        -2.2
+        3.7
       ],
-      "yaw": 52,
+      "yaw": 180,
       "wall": "free",
       "floor": "f0",
       "lift": 0.04
@@ -140,7 +140,7 @@
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.012
+      "lift": 0.026
     }
   ],
   "clear": [
