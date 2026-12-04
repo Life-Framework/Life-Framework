@@ -247,8 +247,8 @@ GenericEntity Fit_gravette_shop_shop_fascia : "{4697D9464B596C24}Prefabs/Props/S
    m_vTextColor 0.96 0.93 0.82
   }
  }
- coords 4112.955 37.9 7815.323
- angleY -146
+ coords 4126.525 37.6 7812.278
+ angleY 124
 }
 GenericEntity Fit_gravette_shop_shop_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
  coords 4118.043 37.6 7821.256

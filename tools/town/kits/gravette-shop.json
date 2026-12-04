@@ -875,11 +875,11 @@
       "role": "sign",
       "verb": "against wall",
       "offset": [
-        -4.6,
-        3.1,
-        1.8
+        0.5,
+        2.8,
+        -11
       ],
-      "yaw": -90,
+      "yaw": 180,
       "config": [
         {
           "component": "LF_SignComponent",
@@ -892,7 +892,7 @@
           "blocks": []
         }
       ],
-      "wall": "-x",
+      "wall": "-z",
       "floor": "f0",
       "attach": "wall",
       "standoff": 0.12
