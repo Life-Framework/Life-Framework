@@ -1,0 +1,53 @@
+// Source of the `fishermansbay-cove` kit (tools/town/kits/fishermansbay-cove.json, #6134): the cove-shore fishing place dressed as a lived-in station.
+// Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned). No world coordinates.
+GenericEntity Cove_Spot : "{E8C5BD1716B703E0}Prefabs/Systems/Fishing/LF_FishingSpot.et" {
+ components {
+  LF_FishingSpotComponent "{4A0F573235D2E074}" {
+   m_sId "fishermans-bay"
+   m_sTable "cove"
+   m_fRadius 30
+   m_iStock 14
+   m_fRegrowSeconds 90
+  }
+ }
+ coords 3 0 14
+}
+GenericEntity Cove_Bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords -1.5 0 13.2
+ angleY 20
+}
+GenericEntity Cove_Stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 0.3 0 13
+}
+GenericEntity Cove_Lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+ coords 0.3 -0.12 13
+}
+GenericEntity Cove_Lantern_Glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 0.3 0.51 13
+}
+GenericEntity Cove_Sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "fishermans-bay"
+   m_vRimColor 0.12 0.1 0.08
+   m_vPaintColor 0.9 0.86 0.74
+   m_vTextColor 0.12 0.1 0.08
+  }
+ }
+ coords -2.6 0 11.2
+ angleY 200
+}
+GenericEntity Cove_Crate : "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et" {
+ coords 1.6 0 12.2
+ angleY 15
+}
+GenericEntity Cove_Barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords -3.6 0 12.4
+}
+GenericEntity Cove_Bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 4.4 0 13
+}
+GenericEntity Cove_Sacks : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
+ coords 2.4 0 10.8
+ angleY 40
+}
