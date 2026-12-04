@@ -4,12 +4,14 @@
 //   - `town fit <place> parked-cars` (and --check) refuses with a line that names `town parked-cars`, not `town drops`;
 //   - a parcel-drops outposts slot still points at `town drops`;
 //   - `town drops <place> parked-cars` refuses and names `town parked-cars`, so it never overwrites the markers.
+//   - a parked-cars rerun carries hand-seated rows (board, lamps) over and rewrites only the markers (#6087).
 // red-proof: with PARKED_CARS_KIT pointed at a kit no slot uses (the guard off), four cases printed FAIL and
 // `town drops montignac parked-cars --dry` ran on to its parcel-drop plan (2026-12-03).
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { main as dropsMain } from "./drops.mjs";
 import { outpostsRefusal, planFit } from "./fit.mjs";
+import { carriedRows } from "./parked-cars.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 let failed = 0;
@@ -45,6 +47,16 @@ try {
   console.log = log;
 }
 check(code === 1 && lines.some((l) => /^REFUSE/.test(l) && /town parked-cars montignac/.test(l)), `town drops refuses a parked-cars slot (exit ${code}: ${lines.join(" | ").slice(0, 160)})`);
+
+// A rerun keeps a hand-seated board and the bay's street lamps, and drops the markers it rewrites (#6087).
+const layerText = [
+  'GenericEntity Fit_x_car_b32_1 : "{5D2B8E41A7C3906F}Prefabs/Systems/Vehicles/LF_PoliceCarMarker.et" {\n coords 1 2 3\n}\n',
+  'GenericEntity Fit_x_car_b09_1 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {\n coords 1 2 3\n}\n',
+  'GenericEntity Fit_x_board : "{AEFD}Prefabs/Props/Police/LF_PoliceCarPoolBoard.et" {\n coords 1 2 3\n}\n',
+  'GenericEntity Fit_x_lamp_1 : "{E021}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {\n coords 1 0.1 3\n}\n',
+].join("");
+const kept = carriedRows(layerText).map((b) => b.split(" ")[1]);
+check(kept.join(",") === "Fit_x_board,Fit_x_lamp_1", `a rerun carries the board and the lamp, not the markers (got ${kept.join(",")})`);
 
 if (failed) {
   console.log(`parked-cars-refusal selftest: ${failed} failed`);
