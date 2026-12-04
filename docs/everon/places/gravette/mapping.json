@@ -87,6 +87,7 @@
     },
     "garage": {
       "building": "b06",
+      "kit": "gravette-garage",
       "score": 0.79,
       "why": [
         "type garage (first choice)",
