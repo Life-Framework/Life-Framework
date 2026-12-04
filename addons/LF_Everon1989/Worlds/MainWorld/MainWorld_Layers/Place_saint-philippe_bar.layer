@@ -2,3 +2,31 @@ SCR_ChimeraCharacter Fit_saint_philippe_bar_bar_pascal : "{5327D0A1C4E7B2A1}Pref
  coords 4453.002 13.1 10702.992
  angleY 172
 }
+GenericEntity Fit_saint_philippe_bar_bar_backshelf : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 4459.53 13.1 10706.838
+ angleY 172
+}
+GenericEntity Fit_saint_philippe_bar_bar_backshelf_bottle_1 : "{88FAE04EF7115814}Prefabs/Props/Civilian/BeerBottle_01_green.et" {
+ coords 4460.451 14.181 10706.756
+ angleY 172
+}
+GenericEntity Fit_saint_philippe_bar_bar_backshelf_bottle_2 : "{88FAE04EF7115814}Prefabs/Props/Civilian/BeerBottle_01_green.et" {
+ coords 4460.154 14.181 10706.714
+ angleY -168
+}
+GenericEntity Fit_saint_philippe_bar_bar_backshelf_bottle_3 : "{88FAE04EF7115814}Prefabs/Props/Civilian/BeerBottle_01_green.et" {
+ coords 4459.857 14.181 10706.672
+ angleY 172
+}
+GenericEntity Fit_saint_philippe_bar_bar_counter_glass_1 : "{3F23DA7ACAC0ED90}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_01.et" {
+ coords 4459.098 14.118 10705.6
+ angleY -158
+}
+GenericEntity Fit_saint_philippe_bar_bar_counter_glass_2 : "{3F23DA7ACAC0ED90}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_01.et" {
+ coords 4459.461 14.118 10705.536
+ angleY 172
+}
+GenericEntity Fit_saint_philippe_bar_bar_counter_bottle : "{88FAE04EF7115814}Prefabs/Props/Civilian/BeerBottle_01_green.et" {
+ coords 4458.865 14.118 10705.466
+ angleY -128
+}

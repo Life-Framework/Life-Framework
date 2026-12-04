@@ -4,6 +4,9 @@
   "system": "bar",
   "source": {
     "file": "tools/town/kits/sources/cafe.layer",
+    "also": [
+      "docs/everon/catalog-props.json"
+    ],
     "origin": "building",
     "frame": "building-local"
   },
@@ -24,7 +27,7 @@
       "source": "rows",
       "min": [
         -7,
-        -4.7
+        -6.1
       ],
       "max": [
         9.5,
@@ -51,6 +54,108 @@
       "class": "SCR_ChimeraCharacter",
       "wall": "free",
       "floor": "f0"
+    },
+    {
+      "id": "bar-backshelf",
+      "name": "Bar_BackShelf",
+      "prefab": "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -5,
+        0,
+        -5.9
+      ],
+      "yaw": 0,
+      "wall": "-z",
+      "floor": "f0"
+    },
+    {
+      "id": "bar-backshelf-bottle-1",
+      "prefab": "{88FAE04EF7115814}Prefabs/Props/Civilian/BeerBottle_01_green.et",
+      "role": "dressing",
+      "verb": "on bar-backshelf",
+      "offset": [
+        -5.9,
+        1.081,
+        -5.69
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-backshelf-bottle-2",
+      "prefab": "{88FAE04EF7115814}Prefabs/Props/Civilian/BeerBottle_01_green.et",
+      "role": "dressing",
+      "verb": "on bar-backshelf",
+      "offset": [
+        -5.6,
+        1.081,
+        -5.69
+      ],
+      "yaw": 20,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-backshelf-bottle-3",
+      "prefab": "{88FAE04EF7115814}Prefabs/Props/Civilian/BeerBottle_01_green.et",
+      "role": "dressing",
+      "verb": "on bar-backshelf",
+      "offset": [
+        -5.3,
+        1.081,
+        -5.69
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "bar-counter-glass-1",
+      "prefab": "{3F23DA7ACAC0ED90}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.4,
+        1.018,
+        -4.734
+      ],
+      "yaw": 30,
+      "floor": "f0",
+      "wall": "free",
+      "mount": "free",
+      "free": true
+    },
+    {
+      "id": "bar-counter-glass-2",
+      "prefab": "{3F23DA7ACAC0ED90}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.75,
+        1.018,
+        -4.62
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "wall": "free",
+      "mount": "free",
+      "free": true
+    },
+    {
+      "id": "bar-counter-bottle",
+      "prefab": "{88FAE04EF7115814}Prefabs/Props/Civilian/BeerBottle_01_green.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.15,
+        1.018,
+        -4.634
+      ],
+      "yaw": 60,
+      "floor": "f0",
+      "wall": "free",
+      "mount": "free",
+      "free": true
     }
   ]
 }
