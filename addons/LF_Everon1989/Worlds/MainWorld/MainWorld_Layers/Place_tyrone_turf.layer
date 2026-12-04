@@ -1,0 +1,37 @@
+GenericEntity Fit_tyrone_turf_Place {
+ components {
+  LF_PlaceComponent "{919170C0D143B8CB}" {
+   m_sKind "turf-pole"
+   m_sId "tyrone.turf"
+  }
+ }
+ coords 4963 36.6 9148.9
+}
+GenericEntity Fit_tyrone_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "tyrone"
+  }
+ }
+ coords 4963 36.703 9148.9
+}
+GenericEntity Fit_tyrone_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4959.6 36.687 9149.3
+ angleY 90
+}
+GenericEntity Fit_tyrone_turf_bench_east : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4966.4 36.799 9150.1
+ angleY -90
+}
+GenericEntity Fit_tyrone_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4959.5 36.695 9151.5
+}
+GenericEntity Fit_tyrone_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4966.2 0 9145.9
+}
+GenericEntity Fit_tyrone_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 4959.5 36.639 9147.4
+}
+GenericEntity Fit_tyrone_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 4966.9 36.764 9147.3
+}

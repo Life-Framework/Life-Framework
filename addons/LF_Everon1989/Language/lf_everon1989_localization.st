@@ -8649,6 +8649,21 @@ StringTable {
      Target_en_us "Food and supplies."
      Comment "Sign card for the general store counter, What section."
     }
+    CustomStringTableItem "{55FFA81B9FA9FF0E}" {
+     Id "LF-Sign_GravetteHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Gravette town hall sign (island polish #6793)."
+    }
+    CustomStringTableItem "{EAB168B80846BC9B}" {
+     Id "LF-Sign_GravetteHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Gravette town hall fascia on the street wall (island polish #6793). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{D6B56B0726F53F51}" {
+     Id "LF-Sign_GravetteHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Gravette."
+     Comment "What line of the Gravette town hall sign (island polish #6793)."
+    }
     CustomStringTableItem "{8D2F6B10C4E37A95}" {
      Id "LF-Sign_GravettePub_How"
      Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
