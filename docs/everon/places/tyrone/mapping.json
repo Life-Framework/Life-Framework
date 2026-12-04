@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b23",
+      "kit": "tyrone-hall",
       "score": 0.839,
       "why": [
         "type house",
