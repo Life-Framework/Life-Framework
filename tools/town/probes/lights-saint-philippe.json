@@ -411,6 +411,21 @@
    "y": 1.61,
    "ty": 1.61,
    "on": "Eden"
+  },
+  "Lamp_front_church_tower": {
+   "y": 12.7,
+   "ty": 12.7,
+   "on": "Eden"
+  },
+  "Lamp_front_fence_east": {
+   "y": 17.36,
+   "ty": 17.36,
+   "on": "Eden"
+  },
+  "Lamp_front_payphone_b26": {
+   "y": 18.38,
+   "ty": 18.29,
+   "on": "AsphaltPavement_01_Wide_4m_A"
   }
  },
  "rejected": [
