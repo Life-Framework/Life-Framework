@@ -1,0 +1,16 @@
+GenericEntity Fit_gravette_parked_cars_car_b02 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4155.783 37.844 7808.608
+ angleY 36
+}
+GenericEntity Fit_gravette_parked_cars_car_b03 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4129.809 39.845 7766.757
+ angleY 156
+}
+GenericEntity Fit_gravette_parked_cars_car_b07 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4178.526 38.658 7808.734
+ angleY 7
+}
+GenericEntity Fit_gravette_parked_cars_car_b05 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 4103.114 35.039 7837.745
+ angleY 37
+}
