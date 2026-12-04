@@ -3,16 +3,16 @@
   "place": "saint-philippe-districts",
   "slot": "garage",
   "building": "b20",
-  "kit": "garage",
+  "kit": "saint-philippe-districts-garage",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-philippe-districts_garage.layer",
   "kinds": [
     "Garage"
   ],
-  "rows": 36,
+  "rows": 38,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
     "marker": "Fit_saint_philippe_districts_garage_Place"
   },
-  "date": "2026-11-24"
+  "date": "2026-12-04"
 }
