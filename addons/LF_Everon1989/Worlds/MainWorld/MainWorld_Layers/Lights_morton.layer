@@ -1,0 +1,136 @@
+GenericEntity Glow_morton_sp_b02_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5125.45 16.6 4035.67
+}
+GenericEntity Glow_morton_sp_b02_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5136.44 19.72 4038.61
+}
+GenericEntity Glow_morton_sp_b04_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 5104.15 16.76 4029.64
+}
+GenericEntity Glow_morton_sp_b04_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 5109.17 19.91 4031.23
+}
+GenericEntity Glow_morton_sp_b04_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 5113.75 16.67 4032.2
+}
+GenericEntity Glow_morton_sp_b09_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 2
+  }
+ }
+ coords 5088.37 16.35 3992.08
+}
+GenericEntity Glow_morton_sp_b09_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 2
+  }
+ }
+ coords 5087.74 19.56 4002.18
+}
+GenericEntity Glow_morton_sp_b25_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 2
+  }
+ }
+ coords 5160.26 14.7 3948.61
+}
+GenericEntity Glow_morton_sp_b25_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 2
+  }
+ }
+ coords 5160.67 17.08 3941.6
+}
+GenericEntity Glow_morton_sp_b28_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 1
+  }
+ }
+ coords 5085.25 16.32 3957.26
+}
+GenericEntity Lamp_morton_front_mo_sale_b10 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5087.96 0.14 4015.34
+ angleY -160.2
+}
+GenericEntity Lamp_morton_front_mo_sale_b17 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5121.26 0 3954.37
+ angleY 150.07
+}
+GenericEntity Lamp_morton_front_mo_sale_b19 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5086.12 0 3960.16
+ angleY 141
+}
+GenericEntity Lamp_morton_front_mo_sale_b21 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5176.05 0 4079.77
+ angleY -58.97
+}
+GenericEntity Lamp_morton_front_mo_sale_b29 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5148.32 0 4099.11
+ angleY -138.34
+}
+GenericEntity Lamp_morton_front_mo_sale_b34 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5228.71 0 3997.3
+ angleY -165.52
+}
+GenericEntity Lamp_morton_front_mo_sale_b36 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5216.28 0 4043.7
+ angleY -49.93
+}
+GenericEntity Lamp_morton_front_mo_sale_b46 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5208.67 0.17 3919.43
+ angleY -88.91
+}
+GenericEntity Lamp_morton_front_mo_sale_b47 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5134.42 0 3883.26
+ angleY -34.95
+}
+GenericEntity Lamp_morton_front_mo_sale_b51 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5015.46 0 3998.85
+ angleY -139.38
+}
+GenericEntity Lamp_morton_front_mo_sale_b52 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5003.51 0 3954.71
+ angleY 68.24
+}
+GenericEntity Lamp_morton_front_mo_sale_b53 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5094.51 0 3868.68
+ angleY -33.42
+}
+GenericEntity Lamp_morton_front_mo_bench_b09 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5090.02 0.15 3996.15
+ angleY -160.13
+}
+GenericEntity Lamp_morton_front_mo_bench_b10 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5089.2 0.15 4006.27
+ angleY -32.8
+}

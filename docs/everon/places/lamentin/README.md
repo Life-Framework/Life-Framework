@@ -51,7 +51,7 @@ henhouses and shed doors, and the hose hanger b07, have no door entity and are l
 |---|---|---|
 | a, for sale | b01 and b06 farmhouses T5 $20000; b12, b16, b29 and b44 village houses T2 $8000; b19 and b49 family houses T3 $12000; b25 town house T4 $15000 | Nine homes nobody lives in. Sold with them: the shed b15 (with b12), the garage b33 and shed b37 (b19), the shed b30 and greenhouse b48 (b25), the shed b41 (b29) and the workshop b50 (b44). |
 | b, slot | hall b05, shop b03, garage b47 | `planned`: the hall, shop and garage cards fit them. |
-| c, resident | b04 green cottage (Mr. T. Lefevre), b17 town house (Mme. N. Aubert), b34 town house (Mr. D. Giraud) | Locked to players, a brass name plate on the entrance wall. |
+| c, resident | b04 green cottage (Mr. T. Lefevre), b17 town house (Mrs. N. Aubert), b34 town house (Mr. D. Giraud) | Locked to players, a brass name plate on the entrance wall. |
 | d, civic | church b32 | Fermé until a chapel slot opens it. |
 | e, locked | kiosk b40 (fermé); workshops b02 and b14; barns b11, b27, b38, b39; greenhouses b18, b42; sheds b08, b45, b46, b51 | Propriété privée. |
 
