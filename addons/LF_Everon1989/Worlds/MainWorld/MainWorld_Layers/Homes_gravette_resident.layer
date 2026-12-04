@@ -1,0 +1,49 @@
+GenericEntity ResidentHome_gravette_sp_b03 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{4215B7BE0A056E4B}" {
+   m_sKind "House"
+   m_sId "gravette.home.gravette_lambert"
+  }
+ }
+ coords 4118.6 40 7761.3
+}
+GenericEntity ResidentPlate_gravette_sp_b03 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_gravette_lambert"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 4128.82 41.4 7759.24
+ angleY 127
+ scale 0.5
+}
+GenericEntity ResidentLight_gravette_sp_b03 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4129.02 42.1 7759.09
+}
+GenericEntity ResidentDoor_gravette_sp_b03 {
+ components {
+  LF_ResidentAnchorComponent "{F38F0988484B0DF4}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 4130.018 40 7758.337
+ angleY 127
+}
+GenericEntity ResidentBench_gravette_sp_b03 {
+ components {
+  LF_ResidentAnchorComponent "{03FDEF75D33190BB}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 4130.473 40 7756.116
+ angleY 127
+}
