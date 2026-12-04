@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "lemoule",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "lemoule",
+      "building": "b01"
+    },
+    {
+      "place": "lemoule",
+      "building": "b04"
+    },
+    {
+      "place": "lemoule",
+      "building": "b21"
+    },
+    {
+      "place": "lemoule",
+      "building": "b13"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_lemoule_parked-cars.layer",
+  "kinds": [],
+  "rows": 4,
+  "date": "2026-12-04"
+}
