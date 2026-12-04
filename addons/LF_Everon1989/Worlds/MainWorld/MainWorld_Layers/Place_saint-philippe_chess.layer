@@ -21,3 +21,27 @@ GenericEntity Fit_saint_philippe_chess_chess_seat_black : "{3145FC3DB0E675E8}Pre
  coords 4440.118 12.4 10713.188
  angleY -8
 }
+GenericEntity Fit_saint_philippe_chess_chess_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 4438.779 12.4 10713.807
+ angleY 172
+}
+GameEntity Fit_saint_philippe_chess_chess_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 4438.779 12.905 10713.807
+ angleY 172
+}
+GenericEntity Fit_saint_philippe_chess_chess_lamp_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4438.779 13.155 10713.807
+ angleY 172
+}
+GenericEntity Fit_saint_philippe_chess_chess_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "chess_table"
+   m_vRimColor 1 1 1
+   m_vPaintColor 0.12 0.3 0.55
+   m_vTextColor 1 1 1
+  }
+ }
+ coords 4441.453 12.4 10714.183
+ angleY -98
+}
