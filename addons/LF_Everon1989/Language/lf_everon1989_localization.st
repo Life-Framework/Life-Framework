@@ -8634,6 +8634,21 @@ StringTable {
      Target_en_us "Food and supplies."
      Comment "Sign card for the general store counter, What section."
     }
+    CustomStringTableItem "{8D2F6B10C4E37A95}" {
+     Id "LF-Sign_GravettePub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
+     Comment "How line of the Gravette pub sign (#6794)."
+    }
+    CustomStringTableItem "{4A7C93E1B58D02F6}" {
+     Id "LF-Sign_GravettePub_Title"
+     Target_en_us "Gravette Pub"
+     Comment "Title painted on the Gravette pub fascia on the street wall (#6794). Shown in the prompt as Read: Gravette Pub."
+    }
+    CustomStringTableItem "{B15E08D7A3C9462F}" {
+     Id "LF-Sign_GravettePub_What"
+     Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears the talk of the coast road."
+     Comment "What line of the Gravette pub sign (#6794)."
+    }
     CustomStringTableItem "{E78F26E6B9E7D646}" {
      Id "LF-Sign_GunStore_How"
      Target_en_us "Guns, magazines, scopes and holsters: *Buy guns and ammunition* at the gun counter|Hats and field gear: take them off the wall shelves and *Pay for goods* at the till on the counter"
