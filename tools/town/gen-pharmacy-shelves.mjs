@@ -68,12 +68,14 @@ const BOARD_Y = { wide: { 1: 0.819, 2: 1.312, 3: 1.805 }, narrow: { 1: 0.822, 2:
 // How far in front of the board's middle a package stands (the board is 0.37 m deep; a case is 0.12).
 const FORWARD = 0.03;
 const GAP = 0.025;
+const SPREAD_GAP = 0.12;
+const MAX_PER_BOARD = { wide: 4, narrow: 2, corner: 2 };
 // The order along a board. A board starts at a different place in the cycle so no two neighbours repeat.
 const CYCLE = ["MedKit", "Aspirin", "Aspirin", "GauzePack", "Aspirin", "MedKit", "Aspirin", "GauzePack", "Aspirin", "Aspirin"];
 
 // One corner board: the grid, a pack per cell in the corner cycle.
 export function cornerRows(c, board, start) {
-  return c.boards[board].map(([x, z], i) => {
+  return c.boards[board].slice(0, MAX_PER_BOARD.corner).map(([x, z], i) => {
     const k = CORNER_KINDS[(start + i) % CORNER_KINDS.length];
     const row = {
       id: `pharmacy-host-${c.id}-b${board}-${i + 1}`, name: `Pharmacy_host_${c.id}_b${board}_${i + 1}`, prefab: `{${GUIDS[k]}}${DIR}/${PACKS[k].file}`,
@@ -103,6 +105,14 @@ export function boardRows(unit, board, start) {
     used += (kinds.length ? GAP : 0) + w;
     kinds.push(k);
   }
+  // The cell holds 150 entities and the street around the pharmacy needs room for lights and dressing (#6757): a
+  // board carries at most MAX_PER_BOARD packs, spread along it with a wider gap (kept under SPREAD_GAP) so the
+  // shelf still reads stocked.
+  const max = unit.narrow ? MAX_PER_BOARD.narrow : MAX_PER_BOARD.wide;
+  if (kinds.length > max) kinds.length = max;
+  const sum = kinds.reduce((s, k) => s + widthOf(k), 0);
+  const gap = Math.max(GAP, Math.min(SPREAD_GAP, (unit.len - sum) / kinds.length));
+  used = sum + gap * (kinds.length - 1);
   const yaw = unit.yaw;
   const rad = (yaw * Math.PI) / 180;
   const along = [Math.cos(rad), -Math.sin(rad)]; // unit-local +x in the kit's (x, z)
@@ -112,7 +122,7 @@ export function boardRows(unit, board, start) {
   return kinds.map((k, i) => {
     const w = widthOf(k);
     const mid = t + w / 2;
-    t += w + GAP;
+    t += w + gap;
     const x = unit.at[0] + along[0] * mid + front[0] * FORWARD;
     const z = unit.at[1] + along[1] * mid + front[1] * FORWARD;
     const id = `pharmacy-host-${unit.id}-b${board}-${i + 1}`;
