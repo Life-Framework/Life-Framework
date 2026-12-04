@@ -80,10 +80,22 @@ export const FRONTS = [
   { id: "ed_sale_b11", place: "entre-deux", sign: [5733.8, 7052.3], from: [5738, 7056], ground: 217.7, gap: 5, search: 8 },
   { id: "ed_sale_b12", place: "entre-deux", sign: [5751.9, 7005.6], from: [5758.5, 7003], ground: 211.1, gap: 5 },
   { id: "ed_sale_b24", place: "entre-deux", sign: [5782.5, 7087.3], from: [5782, 7080], ground: 217.7, gap: 3, search: 5, road: 1.5, clear: 1 },
+  // 2026-12-04 Chotain night fronts (#6210): seven of the eight for-sale plates (Homes_chotain.layer) stand 13 to 70 m from the nearest lit
+  // post (b09 is 11 m from a tall lamp and keeps none). `sign` is the plate; `from` is 4 m out along its facing (away from the house).
+  // The pub fascia, the town board, the taxi sign and the shop door carry kit glows already (Place_chotain_*.layer).
+  { id: "ch_sale_b06", place: "chotain", sign: [7104.553, 5984.804], from: [7102, 5987.9], ground: 116.93 },
+  { id: "ch_sale_b07", place: "chotain", sign: [7044.009, 5993.426], from: [7041.4, 5996.5], ground: 117.93 },
+  { id: "ch_sale_b14", place: "chotain", sign: [7023.209, 5977.745], from: [7020, 5975.4], ground: 116.93 },
+  { id: "ch_sale_b17", place: "chotain", sign: [7125.437, 6074.405], from: [7121.6, 6075.4], ground: 118.784 },
+  { id: "ch_sale_b19", place: "chotain", sign: [7077.735, 6080.817], from: [7075.7, 6077.4], ground: 119.83, search: 8, road: 2, clear: 1.2 },
+  { id: "ch_sale_b27", place: "chotain", sign: [7133.458, 5943.109], from: [7129.8, 5941.5], ground: 114.23 },
+  { id: "ch_sale_b31", place: "chotain", sign: [6987.097, 5996.847], from: [6984.7, 6000.1], ground: 117.13 },
 ];
 // A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
-// so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2.
-export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"] };
+// so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2;
+// Chotain hall: Fit_chotain_hall_hall_glow_1/2. Chotain pub (b01) is skipped too: the fascia and bar lamps already light it and its only
+// wall seat was a plum tree.
+export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"] };
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
 export const FRONT_SEARCH = 4; // candidate spots within this of that point, every metre
