@@ -15,6 +15,12 @@ GenericEntity Fit_montignac_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Tu
  }
  coords 4741.5 163.286 7267.6
 }
+GenericEntity Fit_montignac_turf_turf_lamp_road : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4742.5 0 7258.6
+}
+GenericEntity Fit_montignac_turf_turf_lamp_far : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4741.5 0 7248.6
+}
 GenericEntity Fit_montignac_turf_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 4743.7 0 7270.6
 }
