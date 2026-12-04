@@ -95,7 +95,7 @@ export function buildLocks({ purpose, dossier, homes = new Set() }) {
   return { locks, errors };
 }
 
-const entityName = (place, id) => `Lock_${place.replace(/-/g, "_")}_${id.replace(":", "_")}`;
+export const entityName = (place, id) => `Lock_${place.replace(/-/g, "_")}_${id.replace(":", "_")}`;
 
 // The layer text. One entity per lock, component overridden by the prefab's own GUID.
 export function renderLayer(place, locks) {
@@ -116,6 +116,40 @@ export function renderLayer(place, locks) {
 }
 
 export const layerPath = (root, place) => join(root, LAYER_DIR, `Locks_${place}.layer`);
+
+// The entity blocks of a lock layer by name: Map name -> block text (renderLayer's one block per lock).
+const blocksOf = (text) => new Map([...text.matchAll(/^GenericEntity (\S+) : [\s\S]*?^}$/gm)].map((m) => [m[1], m[0]]));
+
+// The `--check` logic as data, for validate-locks-fresh: the same text comparison, plus what differs.
+// -> { ok, locks, errors, problems: [{ kind: "stale"|"missing"|"changed"|"unreadable", entity, id?, msg }] }
+// stale = a marker on disk the rules no longer want (a slot was fitted, a house marker or a D1 chapel took the building over);
+// missing = a marker the rules want that the layer lacks (a building lost its fitted status or a new row was added).
+export function checkPlace(root, place) {
+  let loaded;
+  try {
+    loaded = loadPlace(root, place);
+  } catch (e) {
+    return { ok: false, locks: 0, errors: [], problems: [{ kind: "unreadable", entity: "", msg: e.message }] };
+  }
+  const { locks, errors } = buildLocks(loaded);
+  const want = blocksOf(renderLayer(place, locks));
+  const file = layerPath(root, place);
+  const disk = existsSync(file) ? readFileSync(file, "utf8") : null;
+  const have = blocksOf(disk ?? "");
+  const idOf = new Map((loaded.purpose.buildings ?? []).map((r) => [entityName(place, r.id), r.id]));
+  const problems = [];
+  for (const e of errors) problems.push({ kind: "unreadable", entity: "", msg: e });
+  if (disk === null) problems.push({ kind: "unreadable", entity: "", msg: `${LAYER_DIR}/Locks_${place}.layer does not exist` });
+  for (const [name] of have) if (!want.has(name)) problems.push({ kind: "stale", entity: name, id: idOf.get(name), msg: `marker ${name}${idOf.has(name) ? ` (building ${idOf.get(name)})` : ""} is on disk but the rules no longer lock that building` });
+  for (const [name, block] of want) {
+    if (!have.has(name)) problems.push({ kind: "missing", entity: name, id: idOf.get(name), msg: `marker ${name} (building ${idOf.get(name)}) is wanted but the layer has none` });
+    else if (have.get(name) !== block) problems.push({ kind: "changed", entity: name, id: idOf.get(name), msg: `marker ${name} (building ${idOf.get(name)}) differs from what the rules write (sign key or position)` });
+  }
+  const same = disk !== null && disk === renderLayer(place, locks);
+  // A text difference no block explains (an extra line, a hand edit between blocks) still fails.
+  if (!same && disk !== null && !problems.length) problems.push({ kind: "changed", entity: "", msg: "the layer text differs from what the rules write (a hand edit outside the markers)" });
+  return { ok: same && !errors.length, locks: locks.length, errors, problems };
+}
 
 export function main(args, { root = ROOT } = {}) {
   const check = args.includes("--check");
