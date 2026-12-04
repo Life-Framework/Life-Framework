@@ -62,7 +62,7 @@ export const DROP_KITS = {
   // door's swing and walk-up (`bounds` is the body's box from `place bounds`, for the door test).
   "hours-plates": {
     prefab: "{379F4E8692F36269}Prefabs/Props/Signs/LF_Sign_HoursPlate.et", source: "addons/LifeFramework/Prefabs/Props/Signs/LF_Sign_HoursPlate.et",
-    lift: 0.25, dy: 1.25, scale: 0.8, bounds: { min: [-0.467, -0.225, -0.002], max: [0.433, 0.225, 0.034] },
+    lift: 0.25, dy: 1.25, scale: 1.0, bounds: { min: [-0.467, -0.225, -0.002], max: [0.433, 0.225, 0.034] },
   },
   "house-sale": { prefab: "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et", source: "addons/LifeFramework/Prefabs/Props/Property/LF_HouseSaleSign.et" },
 };
