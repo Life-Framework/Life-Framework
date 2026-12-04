@@ -7304,6 +7304,16 @@ StringTable {
      Target_en_us "Lucien Roux"
      Comment "Saint-Philippe resident teller: display name (#2906)."
     }
+    CustomStringTableItem "{6807B00000000002}" {
+     Id "LF-Resident_tyrone_moreau_Name"
+     Target_en_us "Jean Moreau"
+     Comment "Tyrone resident tyrone_moreau: display name (#6807)."
+    }
+    CustomStringTableItem "{6807B00000000001}" {
+     Id "LF-Resident_tyrone_roux_Name"
+     Target_en_us "Colette Roux"
+     Comment "Tyrone resident tyrone_roux: display name (#6807)."
+    }
     CustomStringTableItem "{3441F00000000002}" {
      Id "LF-Rumour_Shipment_CafeOwner_Reported"
      Target_en_us "They say someone carried a crate off the quay straight to the gendarmes. The dockers have not touched a drink here all week. Whoever it was, keep your head down."
@@ -8863,6 +8873,16 @@ StringTable {
      Id "LF-Sign_Home_Teller_Title"
      Target_en_us "Mrs. C. Girard"
      Comment "Brass name plate beside the door of teller's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mme C. Girard."
+    }
+    CustomStringTableItem "{343DB2E6A4B35565}" {
+     Id "LF-Sign_Home_TyroneMoreau_Title"
+     Target_en_us "Mr. J. Moreau"
+     Comment "Brass name plate beside the door of tyrone_moreau's home on Tyrone (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. J. Moreau."
+    }
+    CustomStringTableItem "{D40C42D0665567F3}" {
+     Id "LF-Sign_Home_TyroneRoux_Title"
+     Target_en_us "Mrs. C. Roux"
+     Comment "Brass name plate beside the door of tyrone_roux's home on Tyrone (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. C. Roux."
     }
     CustomStringTableItem "{DFFD828F05D29321}" {
      Id "LF-Sign_HospitalBay_How"
