@@ -9,100 +9,40 @@ GenericEntity Fit_saint_philippe_tow_yard_Place {
  }
  coords 4540.4 17.4 10762.9
 }
-SCR_DestructibleEntity Fit_saint_philippe_tow_yard_fence_w_1 : "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et" {
- coords 4534.087 0 10769.91
- angleY 170
-}
-SCR_DestructibleEntity Fit_saint_philippe_tow_yard_fence_e_1 : "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et" {
- coords 4536.865 0 10754.153
- angleY 170
-}
-SCR_DestructibleEntity Fit_saint_philippe_tow_yard_fence_w_2 : "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et" {
- coords 4541.965 0 10771.299
- angleY 170
-}
-SCR_DestructibleEntity Fit_saint_philippe_tow_yard_fence_e_2 : "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et" {
- coords 4544.744 0 10755.542
- angleY 170
-}
-SCR_DestructibleEntity Fit_saint_philippe_tow_yard_fence_w_3 : "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et" {
- coords 4549.844 0 10772.689
- angleY 170
-}
-SCR_DestructibleEntity Fit_saint_philippe_tow_yard_fence_e_3 : "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et" {
- coords 4552.622 0 10756.932
- angleY 170
-}
-SCR_DestructibleEntity Fit_saint_philippe_tow_yard_fence_back_1 : "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et" {
- coords 4530.842 0 10765.276
- angleY 80
-}
-SCR_DestructibleEntity Fit_saint_philippe_tow_yard_fence_back_2 : "{AB044B4917B05086}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_8m.et" {
- coords 4532.231 0 10757.398
- angleY 80
-}
-SCR_DestructibleEntity Fit_saint_philippe_tow_yard_fence_front_1 : "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et" {
- coords 4554.13 0 10771.414
- angleY 80
-}
-SCR_DestructibleEntity Fit_saint_philippe_tow_yard_fence_front_2 : "{4A9F6EFA33F8FBE0}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_4m.et" {
- coords 4556.214 0 10759.596
- angleY 80
-}
-GenericEntity Fit_saint_philippe_tow_yard_wreck_uaz_1 : "{3386EAA823BE462E}Prefabs/Props/Wrecks/UAZ469_wreck/UAZ469_wreck_static.et" {
- coords 4545.354 16.444 10769.358
- angleY 88
-}
 GenericEntity Fit_saint_philippe_tow_yard_wreck_s105_1 : "{1A1CE09F7BCA6650}Prefabs/Props/Wrecks/S105_wreck/S105_wreck_static.et" {
- coords 4539.937 16.777 10768.403
- angleY 74
-}
-GenericEntity Fit_saint_philippe_tow_yard_wreck_s105_2 : "{1A1CE09F7BCA6650}Prefabs/Props/Wrecks/S105_wreck/S105_wreck_static.et" {
- coords 4548.249 17.243 10758.699
+ coords 4548.422 17.25 10757.714
  angleY 70
 }
-GenericEntity Fit_saint_philippe_tow_yard_wreck_uaz_2 : "{3386EAA823BE462E}Prefabs/Props/Wrecks/UAZ469_wreck/UAZ469_wreck_static.et" {
- coords 4542.832 16.75 10757.744
+GenericEntity Fit_saint_philippe_tow_yard_wreck_uaz_1 : "{3386EAA823BE462E}Prefabs/Props/Wrecks/UAZ469_wreck/UAZ469_wreck_static.et" {
+ coords 4539.652 16.457 10758.503
  angleY 85
 }
 GenericEntity Fit_saint_philippe_tow_yard_tyres_1 : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
- coords 4532.551 16.25 10767.101
+ coords 4533.02 16.345 10760.989
  angleY 80
 }
-GenericEntity Fit_saint_philippe_tow_yard_tyres_2 : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
- coords 4532.661 16.32 10764.176
- angleY 100
-}
 GenericEntity Fit_saint_philippe_tow_yard_pallets : "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et" {
- coords 4533.703 16.395 10758.267
+ coords 4533.703 16.368 10758.267
  angleY 80
 }
 GenericEntity Fit_saint_philippe_tow_yard_barrel_1 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
- coords 4534.334 16.296 10755.839
+ coords 4534.334 16.269 10755.839
  angleY 80
 }
 GenericEntity Fit_saint_philippe_tow_yard_barrel_2 : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
- coords 4535.359 16.365 10755.208
+ coords 4535.359 16.34 10755.208
  angleY 80
 }
-GenericEntity Fit_saint_philippe_tow_yard_cone_1 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
- coords 4555.196 17.266 10769.977
+GenericEntity Fit_saint_philippe_tow_yard_barrel_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4534.334 17.341 10755.839
  angleY 80
 }
-GenericEntity Fit_saint_philippe_tow_yard_cone_2 : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
- coords 4556.724 17.283 10761.31
+GenericEntity Fit_saint_philippe_tow_yard_barrel_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4534.334 17.621 10755.839
  angleY 80
 }
 GenericEntity Fit_saint_philippe_tow_yard_lamp_1 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
- coords 4535.211 0 10769.296
- angleY 80
-}
-GenericEntity Fit_saint_philippe_tow_yard_lamp_2 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
  coords 4543.62 0 10756.157
- angleY 80
-}
-GenericEntity Fit_saint_philippe_tow_yard_lamp_3 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
- coords 4552.937 0 10772.422
  angleY 80
 }
 GenericEntity Fit_saint_philippe_tow_yard_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -114,26 +54,26 @@ GenericEntity Fit_saint_philippe_tow_yard_sign : "{B7B489CA36A0E9F8}Prefabs/Prop
    m_vTextColor 0.95 0.95 0.95
   }
  }
- coords 4557.558 17.281 10760.036
+ coords 4547.322 17.094 10761.074
  angleY 80
 }
 GenericEntity Fit_saint_philippe_tow_yard_bench : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
- coords 4536.988 17.41 10762.299
+ coords 4536.988 17.441 10762.299
  angleY 80
 }
 GenericEntity Fit_saint_philippe_tow_yard_bench_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
- coords 4536.884 18.6 10762.89
+ coords 4536.884 18.461 10762.89
  angleY 90
+}
+GenericEntity Fit_saint_philippe_tow_yard_bench_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 4537.11 18.455 10761.609
+ angleY 80
+}
+GenericEntity Fit_saint_philippe_tow_yard_bench_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 4537.11 18.735 10761.609
+ angleY 80
 }
 GenericEntity Fit_saint_philippe_tow_yard_keeper : "{61CE39AA52347555}Prefabs/Characters/Npcs/Outfits/LF_Npc_Police_1.et" {
  coords 4541.06 17.41 10762.61
- angleY 80
-}
-GenericEntity Fit_saint_philippe_tow_yard_hut_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4541.877 20.3 10763.16
- angleY 80
-}
-GenericEntity Fit_saint_philippe_tow_yard_hut_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 4538.43 20.3 10762.553
  angleY 80
 }
