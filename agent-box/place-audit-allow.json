@@ -2,6 +2,11 @@
   "_note": "Placements that are meant to look this way. tools\\cli audit placement skips a problem whose kind matches and whose name or prefab matches the regex (docs/placement-audit.md). Give the reason a reviewer can check in a shot.",
   "allow": [
     {
+      "match": "^Fit_scrapyard_recycler_dealer_lamp ",
+      "kind": "floating",
+      "why": "The dealer cabin's work lamp (an exterior wall lamp) hangs on the cabin's east wall over the door (#6137), 2.7 m over the gravel; the audit traces straight down past the wall and reads the gap to the ground. The 22:00 close-up (c09 dealer_lamp in the contact sheet) shows it on the door wall."
+    },
+    {
       "match": "^Fit_prison_break_powerplant_pulloff_extract_(marker|lamp_stool|jerrycan) ",
       "kind": "contact",
       "why": "The powerplant pull-off (#6673) stands on a sloping shore track: the crate marker, the lantern stool and the jerrycan rest on the ground the server probed under their centres (town fit --terrain), and the grass-covered terrain varies 4 to 19 cm under their 3x3 footprints, so the uphill edge reads 2 to 12 cm into the turf. They stand on the ground; the contact sheet's close-ups show the crate and the stool in the grass."

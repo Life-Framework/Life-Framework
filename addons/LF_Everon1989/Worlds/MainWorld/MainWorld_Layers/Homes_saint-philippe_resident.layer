@@ -91,7 +91,7 @@ GenericEntity ResidentDoor_saint_philippe_sp_b117 {
    m_sAnchorId "door"
   }
  }
- coords 4644.418 22.2 10734.4
+ coords 4644.418 21.733 10734.4
  angleY -3
 }
 GenericEntity ResidentBench_saint_philippe_sp_b117 {
@@ -100,7 +100,7 @@ GenericEntity ResidentBench_saint_philippe_sp_b117 {
    m_sAnchorId "bench"
   }
  }
- coords 4645.827 22.2 10736.176
+ coords 4645.827 20.576 10736.176
  angleY -3
 }
 GenericEntity ResidentHome_saint_philippe_sp_b50 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -137,7 +137,7 @@ GenericEntity ResidentDoor_saint_philippe_sp_b50 {
    m_sAnchorId "door"
   }
  }
- coords 4386.514 10.3 10759.922
+ coords 4386.514 9.491 10759.922
  angleY -1
 }
 GenericEntity ResidentBench_saint_philippe_sp_b50 {
@@ -146,7 +146,7 @@ GenericEntity ResidentBench_saint_philippe_sp_b50 {
    m_sAnchorId "bench"
   }
  }
- coords 4387.984 10.3 10761.648
+ coords 4387.984 9.866 10761.648
  angleY -1
 }
 GenericEntity ResidentHome_saint_philippe_sp_b09 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
@@ -183,7 +183,7 @@ GenericEntity ResidentDoor_saint_philippe_sp_b09 {
    m_sAnchorId "door"
   }
  }
- coords 4502.108 14.9 10735.143
+ coords 4502.108 14.315 10735.143
  angleY 171
 }
 GenericEntity ResidentBench_saint_philippe_sp_b09 {
@@ -192,6 +192,6 @@ GenericEntity ResidentBench_saint_philippe_sp_b09 {
    m_sAnchorId "bench"
   }
  }
- coords 4500.892 14.9 10733.23
+ coords 4500.892 13.978 10733.23
  angleY 171
 }
