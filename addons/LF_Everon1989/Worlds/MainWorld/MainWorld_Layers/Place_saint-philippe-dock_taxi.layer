@@ -37,11 +37,11 @@ GenericEntity Fit_saint_philippe_dock_taxi_job_taxi_pad {
    Enabled 1
   }
  }
- coords 4438.032 3 11092.145
+ coords 4436.55 3 11091.91
  angleY 81
 }
 GenericEntity Fit_saint_philippe_dock_taxi_taxi_stand_sign : "{2FD0DE951C3DC94E}Prefabs/Jobs/LF_TaxiStand.et" {
- coords 4438.032 1.7 11092.145
+ coords 4436.55 1.7 11091.91
  angleY 81
 }
 Vehicle Fit_saint_philippe_dock_taxi_taxi_cab : "{E84B8E35FC8F4B7B}Prefabs/Vehicles/Liveries/LF_S105_Taxi.et" {
@@ -51,10 +51,10 @@ Vehicle Fit_saint_philippe_dock_taxi_taxi_cab : "{E84B8E35FC8F4B7B}Prefabs/Vehic
    m_bJobCar 1
   }
  }
- coords 4442.646 1.18 11088.583
+ coords 4438.024 1.18 11088.357
  angleY 171
 }
 GenericEntity Fit_saint_philippe_dock_taxi_taxi_stand_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 4438.016 3.3 11092.244
+ coords 4436.534 3.3 11092.009
  angleY 81
 }
