@@ -14,7 +14,9 @@ GenericEntity Fit_meaux_shop_clear {
   LF_BaseWorldClearComponent "{B3DF6346C303E4BE}" {
    m_sBuilding "{CFE8511B2B7E8AAA}Prefabs/Structures/Commercial/Shops/ShopModern_E_01/ShopModern_E_01.et"
    m_aPrefabs {
+    "{1A299FE9842C8DB3}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_GroceryStore.et"
     "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et"
+    "{A4E5DD7DD0BCCDBD}Prefabs/Structures/BuildingParts/Signs/SignWall3D_01/SignWall3D_GroceryStore_01.et"
    }
   }
  }
