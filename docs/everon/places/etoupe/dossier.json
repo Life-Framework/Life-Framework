@@ -1,0 +1,4030 @@
+{
+ "schema": 1,
+ "place": {
+  "name": "Étoupe",
+  "key": "AR-MapLocation_Etoupe",
+  "kind": "urban",
+  "template": "village",
+  "source": "gazetteer",
+  "slug": "etoupe",
+  "x": 5357.94,
+  "y": 20.14,
+  "z": 9971.913
+ },
+ "radius": 190,
+ "generated": {
+  "at": "2026-12-04",
+  "tool": "tools\\cli scout",
+  "command": "tools\\cli scout \"Étoupe\" --radius 190",
+  "view": 60,
+  "gameBuild": "Arma Reforger build 26639613 (installed 2026-11-27)",
+  "world": "Worlds/CoreOnEveron/CoreOnEveron.ent"
+ },
+ "nearbyPlaces": [
+  {
+   "name": "farm",
+   "kind": "other",
+   "distance": 353,
+   "direction": "W"
+  },
+  {
+   "name": "power plant",
+   "kind": "urban",
+   "distance": 491,
+   "direction": "SE"
+  },
+  {
+   "name": "GALLOW'S HILL",
+   "kind": "natural",
+   "distance": 619,
+   "direction": "NW"
+  }
+ ],
+ "summary": {
+  "buildings": 45,
+  "byType": {
+   "house": 4,
+   "shed": 18,
+   "farm": 3,
+   "farm-small": 5,
+   "farmhouse": 1,
+   "ruin": 12,
+   "fuel": 2
+  },
+  "civic": 2,
+  "homes": 5,
+  "ruins": 12,
+  "enterable": 14,
+  "entrances": 25,
+  "doors": 73,
+  "props": 24,
+  "trees": 1849,
+  "roads": 10,
+  "junctions": 5,
+  "freePlots": 8,
+  "waterBodies": 1,
+  "walls": 295,
+  "otherEntities": 313,
+  "portPieces": 7
+ },
+ "terrain": {
+  "min": 14.4,
+  "max": 28.4,
+  "mean": 21.5,
+  "range": 14,
+  "flatShare": 0.49,
+  "gentleShare": 0.44,
+  "steepShare": 0.01,
+  "steepest": {
+   "deg": 18.9,
+   "x": 5427.9,
+   "z": 9936.9
+  },
+  "tilt": {
+   "deg": 1,
+   "fallsToward": "NE"
+  },
+  "waterShare": 0.02,
+  "nearestWater": {
+   "distance": 100.6,
+   "direction": "NE"
+  },
+  "notes": [
+   "ground 14.4 to 28.4 m (14 m of relief) within 190 m; mean 21.5 m",
+   "49% of the ground is under 3 degrees, 44% 3 to 8, 1% over 15",
+   "overall the ground falls 1 degrees toward the NE",
+   "steepest ground 18.9 degrees at 5427.9, 9936.9",
+   "open water (the sea or a lake) is 100.6 m away to the NE (2% of the circle is water)"
+  ]
+ },
+ "water": {
+  "bodies": [
+   {
+    "id": "w1",
+    "name": "Lake_NorthEast",
+    "kind": "pond",
+    "source": "named-spline",
+    "cx": 5426.9,
+    "cz": 10082.8,
+    "area": 2725,
+    "surfaceY": 15.8,
+    "distance": 130.6,
+    "outline": [
+     [
+      5440.5,
+      10116.4
+     ],
+     [
+      5443.6,
+      10102
+     ],
+     [
+      5461,
+      10053.3
+     ],
+     [
+      5400.7,
+      10060.6
+     ],
+     [
+      5399.9,
+      10104.8
+     ],
+     [
+      5424.4,
+      10114.1
+     ]
+    ]
+   }
+  ],
+  "shore": [
+   {
+    "water": "w1",
+    "x": 5397.8,
+    "z": 10082.7,
+    "y": 15.6,
+    "facing": "E",
+    "yaw": 90,
+    "distance": 117.8
+   },
+   {
+    "water": "w1",
+    "x": 5454.7,
+    "z": 10077.2,
+    "y": 16.8,
+    "facing": "W",
+    "yaw": 281,
+    "distance": 143
+   },
+   {
+    "water": "w1",
+    "x": 5411,
+    "z": 10111.6,
+    "y": 15.8,
+    "facing": "SE",
+    "yaw": 151,
+    "distance": 149.5
+   },
+   {
+    "water": "w1",
+    "x": 5443.3,
+    "z": 10111.4,
+    "y": 15.5,
+    "facing": "SW",
+    "yaw": 210,
+    "distance": 163.5
+   }
+  ],
+  "note": "lakes and ponds are the closed outlines of the dump's water shapes (the sea probe cannot see them); the grid, the terrain share and the free plots count the cells inside them as water. Shore points are dry ground 2.5 m outside an outline, not checked against trees or props"
+ },
+ "mainStreet": {
+  "road": "N-S road r01",
+  "roadId": "r01",
+  "buildingsAlong": 14,
+  "at": [
+   5355,
+   9973.3
+  ],
+  "runs": "N-S"
+ },
+ "roads": [
+  {
+   "id": "r01",
+   "name": "N-S road r01",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     5300.7,
+     9775.1
+    ],
+    [
+     5355,
+     9960.5
+    ],
+    [
+     5355,
+     10083.1
+    ],
+    [
+     5325.9,
+     10147.1
+    ],
+    [
+     5282.8,
+     10215.9
+    ]
+   ],
+   "length": 467.3
+  },
+  {
+   "id": "r02",
+   "name": "E-W road r02",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     5359.3,
+     9973
+    ],
+    [
+     5522.9,
+     9927.4
+    ],
+    [
+     5720.3,
+     9937.3
+    ]
+   ],
+   "length": 367.5
+  },
+  {
+   "id": "r03",
+   "name": "N-S road r03",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     5506.4,
+     9852.2
+    ],
+    [
+     5504.8,
+     9860.1
+    ],
+    [
+     5502.4,
+     9872.1
+    ],
+    [
+     5497.6,
+     9888.2
+    ],
+    [
+     5492.8,
+     9897.2
+    ],
+    [
+     5489.5,
+     9909.8
+    ],
+    [
+     5483.1,
+     9925.4
+    ]
+   ],
+   "length": 77.2
+  },
+  {
+   "id": "r04",
+   "name": "NE-SW road r04",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     5481.6,
+     9940.1
+    ],
+    [
+     5484.4,
+     9981.9
+    ],
+    [
+     5495.5,
+     10009.5
+    ],
+    [
+     5504.1,
+     10023.9
+    ],
+    [
+     5520.6,
+     10037.2
+    ],
+    [
+     5538.1,
+     10047
+    ]
+   ],
+   "length": 129.7
+  },
+  {
+   "id": "r05",
+   "name": "N-S SplineShapeEntity r05",
+   "cls": "SplineShapeEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     5424.9,
+     10112.7
+    ],
+    [
+     5424.9,
+     10121.2
+    ],
+    [
+     5427.6,
+     10144.6
+    ],
+    [
+     5434.7,
+     10165.2
+    ]
+   ],
+   "length": 53.8
+  },
+  {
+   "id": "r07",
+   "name": "NW-SE road r07",
+   "cls": "RoadEntity",
+   "runs": "NW-SE",
+   "points": [
+    [
+     5184.7,
+     10056.7
+    ],
+    [
+     5213.3,
+     9998.2
+    ],
+    [
+     5258.2,
+     9968.2
+    ],
+    [
+     5347.6,
+     9944.6
+    ]
+   ],
+   "length": 211.6
+  },
+  {
+   "id": "r08",
+   "name": "NW-SE road r08",
+   "cls": "RoadEntity",
+   "runs": "NW-SE",
+   "points": [
+    [
+     5562.4,
+     9902
+    ],
+    [
+     5533.5,
+     9926.5
+    ]
+   ],
+   "length": 37.9
+  },
+  {
+   "id": "r09",
+   "name": "NE-SW road r09",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     5356.6,
+     9967.6
+    ],
+    [
+     5364.7,
+     9971.1
+    ]
+   ],
+   "length": 8.8
+  },
+  {
+   "id": "r10",
+   "name": "N-S road r10",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     5346.9,
+     10002
+    ],
+    [
+     5346.8,
+     9996.7
+    ],
+    [
+     5346.8,
+     9990.9
+    ]
+   ],
+   "length": 11.1
+  },
+  {
+   "id": "r11",
+   "name": "N-S road r11",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     5343.8,
+     10001.8
+    ],
+    [
+     5343.7,
+     9996.7
+    ],
+    [
+     5343.5,
+     9991.4
+    ]
+   ],
+   "length": 10.4
+  }
+ ],
+ "junctions": [
+  {
+   "x": 5347.6,
+   "z": 9944.6,
+   "roads": [
+    "r07",
+    "r01"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 5356.6,
+   "z": 9967.6,
+   "roads": [
+    "r09",
+    "r01"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 5481.6,
+   "z": 9940.1,
+   "roads": [
+    "r04",
+    "r02"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 5533.5,
+   "z": 9926.5,
+   "roads": [
+    "r08",
+    "r02"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 5364.7,
+   "z": 9971.1,
+   "roads": [
+    "r09",
+    "r02"
+   ],
+   "arms": 2,
+   "kind": "bend-or-join"
+  }
+ ],
+ "buildings": [
+  {
+   "prefab": "{BEF9077AF9F93AE7}Prefabs/Structures/Houses/Village/House_Mountain_E_1I01/House_Mountain_E_1I01.et",
+   "path": "Prefabs/Structures/Houses/Village/House_Mountain_E_1I01/House_Mountain_E_1I01.et",
+   "stem": "House_Mountain_E_1I01",
+   "type": "house",
+   "civic": false,
+   "home": true,
+   "ruin": false,
+   "name": "",
+   "x": 5344.5,
+   "y": 18.8,
+   "z": 9977.1,
+   "yaw": 98,
+   "facing": "E",
+   "scale": 1,
+   "distance": 14.4,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 24.7,
+    "d": 13.5,
+    "h": 8.9,
+    "area": 333.5,
+    "cx": 5344.5,
+    "cz": 9977.1,
+    "corners": [
+     [
+      5339.53,
+      9990.27
+     ],
+     [
+      5336.1,
+      9965.81
+     ],
+     [
+      5349.47,
+      9963.93
+     ],
+     [
+      5352.9,
+      9988.39
+     ]
+    ]
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 5.9,
+   "height": 8.9,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 14 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 14,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b01"
+  },
+  {
+   "prefab": "{9D6C69116A1DE3B0}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_L_EXT_COV_01.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_L_EXT_COV_01.et",
+   "stem": "Door_HouseAddon_Shed_E_L_EXT_COV_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5373.6,
+   "y": 18.3,
+   "z": 9988.2,
+   "yaw": 0,
+   "facing": "N",
+   "scale": 1,
+   "distance": 22.6,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.9,
+    "d": 0.1,
+    "h": 2.7,
+    "area": 0.2,
+    "cx": 5373.6,
+    "cz": 9988.2,
+    "corners": [
+     [
+      5372.65,
+      9988.15
+     ],
+     [
+      5374.55,
+      9988.15
+     ],
+     [
+      5374.55,
+      9988.25
+     ],
+     [
+      5372.65,
+      9988.25
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b02"
+  },
+  {
+   "prefab": "{270728E69E8B2D7E}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_01.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_01.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5377,
+   "y": 18.3,
+   "z": 9988.2,
+   "yaw": 180,
+   "facing": "S",
+   "scale": 1,
+   "distance": 25.1,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.7,
+    "d": 0.1,
+    "h": 2.7,
+    "area": 0.2,
+    "cx": 5377,
+    "cz": 9988.2,
+    "corners": [
+     [
+      5377.85,
+      9988.25
+     ],
+     [
+      5376.15,
+      9988.25
+     ],
+     [
+      5376.15,
+      9988.15
+     ],
+     [
+      5377.85,
+      9988.15
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b03"
+  },
+  {
+   "prefab": "{4B531C06224FA250}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_02",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5378.4,
+   "y": 18.3,
+   "z": 9988.2,
+   "yaw": 0,
+   "facing": "N",
+   "scale": 1,
+   "distance": 26.2,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.6,
+    "d": 0.1,
+    "h": 2.5,
+    "area": 0.2,
+    "cx": 5378.4,
+    "cz": 9988.2,
+    "corners": [
+     [
+      5377.6,
+      9988.15
+     ],
+     [
+      5379.2,
+      9988.15
+     ],
+     [
+      5379.2,
+      9988.25
+     ],
+     [
+      5377.6,
+      9988.25
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b04"
+  },
+  {
+   "prefab": "{F5A2DC0597B53E19}Prefabs/Structures/Agriculture/Barn/Barn_E_02/Barn_E_02.et",
+   "path": "Prefabs/Structures/Agriculture/Barn/Barn_E_02/Barn_E_02.et",
+   "stem": "Barn_E_02",
+   "type": "farm",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5377.2,
+   "y": 18.3,
+   "z": 9992.3,
+   "yaw": 0,
+   "facing": "N",
+   "scale": 1,
+   "distance": 28.1,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 9.5,
+    "d": 8.5,
+    "h": 5.1,
+    "area": 80.8,
+    "cx": 5377.2,
+    "cz": 9992.3,
+    "corners": [
+     [
+      5372.45,
+      9988.05
+     ],
+     [
+      5381.95,
+      9988.05
+     ],
+     [
+      5381.95,
+      9996.55
+     ],
+     [
+      5372.45,
+      9996.55
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 3.2,
+   "height": 5.1,
+   "interior": {
+    "value": "unknown",
+    "basis": "door entities but no walkable floor level in the model: look at it (`look --interior`)"
+   },
+   "doors": 4,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5373.6,
+     "y": 18.3,
+     "z": 9988.2,
+     "side": "back",
+     "facing": "SW",
+     "edge": 0.2
+    },
+    {
+     "prefab": "",
+     "x": 5378.4,
+     "y": 18.3,
+     "z": 9988.2,
+     "side": "back",
+     "facing": "S",
+     "edge": 0.2
+    },
+    {
+     "prefab": "",
+     "x": 5375.8,
+     "y": 18.3,
+     "z": 9996.2,
+     "side": "front",
+     "facing": "N",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 5377,
+     "y": 18.3,
+     "z": 9988.2,
+     "side": "back",
+     "facing": "S",
+     "edge": 0.2
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b05"
+  },
+  {
+   "prefab": "{4B531C06224FA250}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_02",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5375.8,
+   "y": 18.3,
+   "z": 9996.2,
+   "yaw": 180,
+   "facing": "S",
+   "scale": 1,
+   "distance": 30.2,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.6,
+    "d": 0.1,
+    "h": 2.5,
+    "area": 0.2,
+    "cx": 5375.8,
+    "cz": 9996.2,
+    "corners": [
+     [
+      5376.6,
+      9996.25
+     ],
+     [
+      5375,
+      9996.25
+     ],
+     [
+      5375,
+      9996.15
+     ],
+     [
+      5376.6,
+      9996.15
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b06"
+  },
+  {
+   "prefab": "{3299E6F34CE40185}Prefabs/Structures/Agriculture/Greenhouse/Greenhouse_01/Greenhouse_01.et",
+   "path": "Prefabs/Structures/Agriculture/Greenhouse/Greenhouse_01/Greenhouse_01.et",
+   "stem": "Greenhouse_01",
+   "type": "farm-small",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5339.4,
+   "y": 19.3,
+   "z": 9999.4,
+   "yaw": -174,
+   "facing": "S",
+   "scale": 1,
+   "distance": 33.1,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.8,
+    "d": 4.2,
+    "h": 3,
+    "area": 16,
+    "cx": 5339.4,
+    "cz": 9999.4,
+    "corners": [
+     [
+      5341.51,
+      10001.29
+     ],
+     [
+      5337.73,
+      10001.69
+     ],
+     [
+      5337.29,
+      9997.51
+     ],
+     [
+      5341.07,
+      9997.11
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 0.1,
+   "basement": 0,
+   "height": 3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor (1 floor)"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5339.6,
+     "y": 19.5,
+     "z": 9997.3,
+     "side": "front",
+     "facing": "S",
+     "edge": 0
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b07"
+  },
+  {
+   "prefab": "{F08D8E78433D713A}Prefabs/Structures/Houses/Shed/Shed_01/Shed_01.et",
+   "path": "Prefabs/Structures/Houses/Shed/Shed_01/Shed_01.et",
+   "stem": "Shed_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5333.5,
+   "y": 19.9,
+   "z": 10000.7,
+   "yaw": -173,
+   "facing": "S",
+   "scale": 1,
+   "distance": 37.7,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.6,
+    "d": 2.7,
+    "h": 2.7,
+    "area": 9.7,
+    "cx": 5333.5,
+    "cz": 10000.7,
+    "corners": [
+     [
+      5335.45,
+      10001.82
+     ],
+     [
+      5331.88,
+      10002.26
+     ],
+     [
+      5331.55,
+      9999.58
+     ],
+     [
+      5335.12,
+      9999.14
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor (1 floor)"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5334.4,
+     "y": 20,
+     "z": 9999.5,
+     "side": "front",
+     "facing": "SE",
+     "edge": 0.2
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b08"
+  },
+  {
+   "prefab": "{E005876522A8CE1D}Prefabs/Structures/Agriculture/Henhouse/Henhouse_01/Henhouse_01.et",
+   "path": "Prefabs/Structures/Agriculture/Henhouse/Henhouse_01/Henhouse_01.et",
+   "stem": "Henhouse_01",
+   "type": "farm-small",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5331.3,
+   "y": 19.8,
+   "z": 10001,
+   "yaw": -84,
+   "facing": "W",
+   "scale": 1,
+   "distance": 39.4,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.3,
+    "d": 1.2,
+    "h": 1.9,
+    "area": 4,
+    "cx": 5331.23,
+    "cz": 10001.7,
+    "corners": [
+     [
+      5331.65,
+      10000
+     ],
+     [
+      5332,
+      10003.28
+     ],
+     [
+      5330.81,
+      10003.4
+     ],
+     [
+      5330.46,
+      10000.12
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 1.9,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b09"
+  },
+  {
+   "prefab": "{366759CF520BC4CA}Prefabs/Structures/Houses/Village/House_Village_E_1I03/Furniture/House_Village_E_1I03_Furniture.et",
+   "path": "Prefabs/Structures/Houses/Village/House_Village_E_1I03/Furniture/House_Village_E_1I03_Furniture.et",
+   "stem": "House_Village_E_1I03_Furniture",
+   "type": "house",
+   "civic": false,
+   "home": true,
+   "ruin": false,
+   "name": "",
+   "x": 5377.1,
+   "y": 17.6,
+   "z": 10020.3,
+   "yaw": 0,
+   "facing": "N",
+   "scale": 1,
+   "distance": 52.1,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 15.3,
+    "d": 25.5,
+    "h": 10.3,
+    "area": 390.2,
+    "cx": 5377.1,
+    "cz": 10020.3,
+    "corners": [
+     [
+      5369.45,
+      10007.55
+     ],
+     [
+      5384.75,
+      10007.55
+     ],
+     [
+      5384.75,
+      10033.05
+     ],
+     [
+      5369.45,
+      10033.05
+     ]
+    ]
+   },
+   "floors": 2,
+   "firstFloor": 0.3,
+   "basement": 5.9,
+   "height": 10.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 9 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 9,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b10"
+  },
+  {
+   "prefab": "{8597237EA3C59701}Prefabs/Structures/Houses/Shed/Shed_03/Shed_03.et",
+   "path": "Prefabs/Structures/Houses/Shed/Shed_03/Shed_03.et",
+   "stem": "Shed_03",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5401.6,
+   "y": 17.1,
+   "z": 10019.7,
+   "yaw": -87,
+   "facing": "W",
+   "scale": 1,
+   "distance": 64.8,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 6.8,
+    "d": 3.9,
+    "h": 3.7,
+    "area": 26.5,
+    "cx": 5401.6,
+    "cz": 10019.7,
+    "corners": [
+     [
+      5403.37,
+      10016.2
+     ],
+     [
+      5403.73,
+      10022.99
+     ],
+     [
+      5399.83,
+      10023.2
+     ],
+     [
+      5399.47,
+      10016.41
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 3.7,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b11"
+  },
+  {
+   "prefab": "{F08D8E78433D713A}Prefabs/Structures/Houses/Shed/Shed_01/Shed_01.et",
+   "path": "Prefabs/Structures/Houses/Shed/Shed_01/Shed_01.et",
+   "stem": "Shed_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5401.6,
+   "y": 17,
+   "z": 10023.8,
+   "yaw": 3,
+   "facing": "N",
+   "scale": 1,
+   "distance": 67.8,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.6,
+    "d": 2.7,
+    "h": 2.7,
+    "area": 9.7,
+    "cx": 5401.6,
+    "cz": 10023.8,
+    "corners": [
+     [
+      5399.73,
+      10022.55
+     ],
+     [
+      5403.33,
+      10022.36
+     ],
+     [
+      5403.47,
+      10025.05
+     ],
+     [
+      5399.87,
+      10025.24
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor (1 floor)"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5400.6,
+     "y": 17,
+     "z": 10025,
+     "side": "front",
+     "facing": "NW",
+     "edge": 0.2
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b12"
+  },
+  {
+   "prefab": "{99F6E8E52B71B137}Prefabs/Structures/Agriculture/Barn/Barn_E_01/Barn_E_01.et",
+   "path": "Prefabs/Structures/Agriculture/Barn/Barn_E_01/Barn_E_01.et",
+   "stem": "Barn_E_01",
+   "type": "farm",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5361.3,
+   "y": 20.6,
+   "z": 9900,
+   "yaw": 107,
+   "facing": "E",
+   "scale": 1,
+   "distance": 72,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 15.1,
+    "d": 10.8,
+    "h": 12.1,
+    "area": 163.1,
+    "cx": 5361.3,
+    "cz": 9900,
+    "corners": [
+     [
+      5358.34,
+      9908.8
+     ],
+     [
+      5353.93,
+      9894.36
+     ],
+     [
+      5364.26,
+      9891.2
+     ],
+     [
+      5368.67,
+      9905.64
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 4,
+   "height": 12.1,
+   "interior": {
+    "value": "unknown",
+    "basis": "door entities but no walkable floor level in the model: look at it (`look --interior`)"
+   },
+   "doors": 4,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5366.5,
+     "y": 24.9,
+     "z": 9899.4,
+     "side": "front",
+     "facing": "E",
+     "edge": 0.2
+    },
+    {
+     "prefab": "",
+     "x": 5356.1,
+     "y": 24.9,
+     "z": 9900.2,
+     "side": "back",
+     "facing": "W",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 5365.9,
+     "y": 24.9,
+     "z": 9897.2,
+     "side": "front",
+     "facing": "SE",
+     "edge": 0.2
+    },
+    {
+     "prefab": "",
+     "x": 5356.7,
+     "y": 24.9,
+     "z": 9902.4,
+     "side": "back",
+     "facing": "NW",
+     "edge": 0.3
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b13"
+  },
+  {
+   "prefab": "{F08D8E78433D713A}Prefabs/Structures/Houses/Shed/Shed_01/Shed_01.et",
+   "path": "Prefabs/Structures/Houses/Shed/Shed_01/Shed_01.et",
+   "stem": "Shed_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5400.3,
+   "y": 16,
+   "z": 10058.2,
+   "yaw": 0,
+   "facing": "N",
+   "scale": 1,
+   "distance": 96.2,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.6,
+    "d": 2.7,
+    "h": 2.7,
+    "area": 9.7,
+    "cx": 5400.3,
+    "cz": 10058.2,
+    "corners": [
+     [
+      5398.5,
+      10056.85
+     ],
+     [
+      5402.1,
+      10056.85
+     ],
+     [
+      5402.1,
+      10059.55
+     ],
+     [
+      5398.5,
+      10059.55
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor (1 floor)"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5399.2,
+     "y": 16,
+     "z": 10059.3,
+     "side": "front",
+     "facing": "NW",
+     "edge": 0.3
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b14"
+  },
+  {
+   "prefab": "{3299E6F34CE40185}Prefabs/Structures/Agriculture/Greenhouse/Greenhouse_01/Greenhouse_01.et",
+   "path": "Prefabs/Structures/Agriculture/Greenhouse/Greenhouse_01/Greenhouse_01.et",
+   "stem": "Greenhouse_01",
+   "type": "farm-small",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5390,
+   "y": 15.9,
+   "z": 10068.6,
+   "yaw": -13,
+   "facing": "N",
+   "scale": 1,
+   "distance": 101.9,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.8,
+    "d": 4.2,
+    "h": 3,
+    "area": 16,
+    "cx": 5390,
+    "cz": 10068.6,
+    "corners": [
+     [
+      5388.62,
+      10066.13
+     ],
+     [
+      5392.32,
+      10066.98
+     ],
+     [
+      5391.38,
+      10071.07
+     ],
+     [
+      5387.68,
+      10070.22
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 0.1,
+   "basement": 0,
+   "height": 3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor (1 floor)"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5389.1,
+     "y": 16.3,
+     "z": 10070.5,
+     "side": "front",
+     "facing": "NW",
+     "edge": 0
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b15"
+  },
+  {
+   "prefab": "{E005876522A8CE1D}Prefabs/Structures/Agriculture/Henhouse/Henhouse_01/Henhouse_01.et",
+   "path": "Prefabs/Structures/Agriculture/Henhouse/Henhouse_01/Henhouse_01.et",
+   "stem": "Henhouse_01",
+   "type": "farm-small",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5401.8,
+   "y": 15.3,
+   "z": 10083.6,
+   "yaw": -110,
+   "facing": "W",
+   "scale": 1,
+   "distance": 120,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.3,
+    "d": 1.2,
+    "h": 1.9,
+    "area": 4,
+    "cx": 5401.42,
+    "cz": 10084.25,
+    "corners": [
+     [
+      5402.55,
+      10082.9
+     ],
+     [
+      5401.42,
+      10086.01
+     ],
+     [
+      5400.29,
+      10085.6
+     ],
+     [
+      5401.42,
+      10082.49
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 1.9,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b16"
+  },
+  {
+   "prefab": "{87D032F62D9FF82F}Prefabs/Structures/Houses/Farm/FarmHouse_E_1L01/FarmHouse_E_1L01_Green.et",
+   "path": "Prefabs/Structures/Houses/Farm/FarmHouse_E_1L01/FarmHouse_E_1L01_Green.et",
+   "stem": "FarmHouse_E_1L01_Green",
+   "type": "farmhouse",
+   "civic": false,
+   "home": true,
+   "ruin": false,
+   "name": "",
+   "x": 5369.6,
+   "y": 16.6,
+   "z": 10100.2,
+   "yaw": -109,
+   "facing": "W",
+   "scale": 1,
+   "distance": 128.8,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 16.2,
+    "d": 21.2,
+    "h": 11.3,
+    "area": 343.4,
+    "cx": 5369.3,
+    "cz": 10097.7,
+    "corners": [
+     [
+      5381.96,
+      10093.49
+     ],
+     [
+      5376.69,
+      10108.81
+     ],
+     [
+      5356.63,
+      10101.91
+     ],
+     [
+      5361.91,
+      10086.59
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0.3,
+   "basement": 4.5,
+   "height": 11.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 7 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 7,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b17"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5453.8,
+   "y": 17.4,
+   "z": 10069.2,
+   "yaw": 120,
+   "facing": "SE",
+   "scale": 1,
+   "distance": 136.6,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 5,
+    "d": 4.7,
+    "h": 0.7,
+    "area": 23.5,
+    "cx": 5453.8,
+    "cz": 10069.2,
+    "corners": [
+     [
+      5453.01,
+      10072.54
+     ],
+     [
+      5450.51,
+      10068.21
+     ],
+     [
+      5454.59,
+      10065.86
+     ],
+     [
+      5457.09,
+      10070.19
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b18"
+  },
+  {
+   "prefab": "{8590602F727399F4}Prefabs/Structures/Houses/Shed/Shed_02/Shed_02_small.et",
+   "path": "Prefabs/Structures/Houses/Shed/Shed_02/Shed_02_small.et",
+   "stem": "Shed_02_small",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5364.2,
+   "y": 21.1,
+   "z": 9833.9,
+   "yaw": -88,
+   "facing": "W",
+   "scale": 1,
+   "distance": 138.1,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.5,
+    "d": 2.6,
+    "h": 2.7,
+    "area": 9.1,
+    "cx": 5364.2,
+    "cz": 9833.9,
+    "corners": [
+     [
+      5365.44,
+      9832.11
+     ],
+     [
+      5365.56,
+      9835.6
+     ],
+     [
+      5362.96,
+      9835.69
+     ],
+     [
+      5362.84,
+      9832.2
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 0.1,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor (1 floor)"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5364.6,
+     "y": 21.2,
+     "z": 9832.3,
+     "side": "left",
+     "facing": "S",
+     "edge": 0.2
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b19"
+  },
+  {
+   "prefab": "{AAB9EC1130878E02}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Corner.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Corner.et",
+   "stem": "HouseRuin_01_Corner",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5454.8,
+   "y": 16.7,
+   "z": 10070.4,
+   "yaw": 102,
+   "facing": "E",
+   "scale": 1,
+   "distance": 138.2,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 6.3,
+    "d": 5.1,
+    "h": 2.3,
+    "area": 32.1,
+    "cx": 5454.8,
+    "cz": 10070.4,
+    "corners": [
+     [
+      5452.96,
+      10074.01
+     ],
+     [
+      5451.65,
+      10067.85
+     ],
+     [
+      5456.64,
+      10066.79
+     ],
+     [
+      5457.95,
+      10072.95
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.3,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b20"
+  },
+  {
+   "prefab": "{00FD2B4A0BDEC271}Prefabs/Structures/Commercial/FuelStations/FuelStation_E_01/HouseAddons/FuelStation_E_01_building.et",
+   "path": "Prefabs/Structures/Commercial/FuelStations/FuelStation_E_01/HouseAddons/FuelStation_E_01_building.et",
+   "stem": "FuelStation_E_01_building",
+   "type": "fuel",
+   "civic": true,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5304,
+   "y": 21.5,
+   "z": 9843.6,
+   "yaw": 106,
+   "facing": "E",
+   "scale": 1,
+   "distance": 139.2,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 10.9,
+    "d": 5.5,
+    "h": 3.5,
+    "area": 60,
+    "cx": 5303.97,
+    "cz": 9843.96,
+    "corners": [
+     [
+      5302.83,
+      9849.96
+     ],
+     [
+      5299.82,
+      9839.48
+     ],
+     [
+      5305.11,
+      9837.96
+     ],
+     [
+      5308.12,
+      9848.44
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.5,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5303,
+     "y": 21.6,
+     "z": 9838.7,
+     "side": "right",
+     "facing": "S",
+     "edge": 0.1
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b21"
+  },
+  {
+   "prefab": "{E005876522A8CE1D}Prefabs/Structures/Agriculture/Henhouse/Henhouse_01/Henhouse_01.et",
+   "path": "Prefabs/Structures/Agriculture/Henhouse/Henhouse_01/Henhouse_01.et",
+   "stem": "Henhouse_01",
+   "type": "farm-small",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5274.9,
+   "y": 21.2,
+   "z": 9856.3,
+   "yaw": -174,
+   "facing": "S",
+   "scale": 1,
+   "distance": 142.3,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.3,
+    "d": 1.2,
+    "h": 1.9,
+    "area": 4,
+    "cx": 5274.14,
+    "cz": 9856.28,
+    "corners": [
+     [
+      5275.84,
+      9856.7
+     ],
+     [
+      5272.56,
+      9857.05
+     ],
+     [
+      5272.44,
+      9855.86
+     ],
+     [
+      5275.72,
+      9855.51
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 1.9,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b22"
+  },
+  {
+   "prefab": "{F7919E01B9B17B3E}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "stem": "HouseRuin_01_BrickPile_Small",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5468.8,
+   "y": 17.4,
+   "z": 10065.1,
+   "yaw": 111,
+   "facing": "E",
+   "scale": 0.93,
+   "distance": 144.9,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 2.8,
+    "d": 2.7,
+    "h": 0.5,
+    "area": 7.5,
+    "cx": 5468.8,
+    "cz": 10065.1,
+    "corners": [
+     [
+      5468.04,
+      10066.89
+     ],
+     [
+      5467.04,
+      10064.28
+     ],
+     [
+      5469.56,
+      10063.31
+     ],
+     [
+      5470.56,
+      10065.92
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.5,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b23"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5461.4,
+   "y": 17.4,
+   "z": 10074.2,
+   "yaw": 76,
+   "facing": "E",
+   "scale": 1,
+   "distance": 145.5,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 5,
+    "d": 4.7,
+    "h": 0.7,
+    "area": 23.5,
+    "cx": 5461.4,
+    "cz": 10074.2,
+    "corners": [
+     [
+      5458.52,
+      10076.06
+     ],
+     [
+      5459.72,
+      10071.21
+     ],
+     [
+      5464.28,
+      10072.34
+     ],
+     [
+      5463.08,
+      10077.19
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b24"
+  },
+  {
+   "prefab": "{9CFA6E8952B4E00D}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Wall.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Wall.et",
+   "stem": "HouseRuin_01_Wall",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5461.6,
+   "y": 17.5,
+   "z": 10073.9,
+   "yaw": 11,
+   "facing": "N",
+   "scale": 1,
+   "distance": 145.5,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 11.6,
+    "d": 0.7,
+    "h": 2.3,
+    "area": 8.1,
+    "cx": 5461.9,
+    "cz": 10073.8,
+    "corners": [
+     [
+      5456.14,
+      10074.56
+     ],
+     [
+      5467.53,
+      10072.35
+     ],
+     [
+      5467.66,
+      10073.04
+     ],
+     [
+      5456.27,
+      10075.25
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.3,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b25"
+  },
+  {
+   "prefab": "{4B2072D6C07CC8C1}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Chimney.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Chimney.et",
+   "stem": "HouseRuin_01_Chimney",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5461.2,
+   "y": 17.4,
+   "z": 10074.8,
+   "yaw": -30,
+   "facing": "NW",
+   "scale": 1,
+   "distance": 145.8,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.4,
+    "d": 1.3,
+    "h": 6,
+    "area": 1.8,
+    "cx": 5461.2,
+    "cz": 10074.8,
+    "corners": [
+     [
+      5460.92,
+      10073.89
+     ],
+     [
+      5462.13,
+      10074.59
+     ],
+     [
+      5461.48,
+      10075.71
+     ],
+     [
+      5460.27,
+      10075.01
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 6,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b26"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5459.7,
+   "y": 17.3,
+   "z": 10076.4,
+   "yaw": 15,
+   "facing": "N",
+   "scale": 1.06,
+   "distance": 145.9,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.3,
+    "d": 5,
+    "h": 0.7,
+    "area": 26.4,
+    "cx": 5459.7,
+    "cz": 10076.4,
+    "corners": [
+     [
+      5456.5,
+      10074.68
+     ],
+     [
+      5461.61,
+      10073.31
+     ],
+     [
+      5462.9,
+      10078.12
+     ],
+     [
+      5457.79,
+      10079.49
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b27"
+  },
+  {
+   "prefab": "{8C3EF42812208AB4}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Entry.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Entry.et",
+   "stem": "HouseRuin_01_Entry",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5462.1,
+   "y": 17.4,
+   "z": 10074.7,
+   "yaw": -78,
+   "facing": "W",
+   "scale": 1,
+   "distance": 146.4,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 10.9,
+    "d": 0.7,
+    "h": 3.4,
+    "area": 7.6,
+    "cx": 5461.72,
+    "cz": 10072.85,
+    "corners": [
+     [
+      5460.93,
+      10067.45
+     ],
+     [
+      5463.2,
+      10078.11
+     ],
+     [
+      5462.51,
+      10078.25
+     ],
+     [
+      5460.24,
+      10067.59
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 3.4,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b28"
+  },
+  {
+   "prefab": "{F7919E01B9B17B3E}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Small.et",
+   "stem": "HouseRuin_01_BrickPile_Small",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5463.2,
+   "y": 17.5,
+   "z": 10074.7,
+   "yaw": 59,
+   "facing": "NE",
+   "scale": 0.91,
+   "distance": 147.2,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 2.7,
+    "d": 2.6,
+    "h": 0.5,
+    "area": 7.2,
+    "cx": 5463.2,
+    "cz": 10074.7,
+    "corners": [
+     [
+      5461.37,
+      10075.19
+     ],
+     [
+      5462.77,
+      10072.85
+     ],
+     [
+      5465.03,
+      10074.21
+     ],
+     [
+      5463.63,
+      10076.55
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.5,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b29"
+  },
+  {
+   "prefab": "{AAB9EC1130878E02}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Corner.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Corner.et",
+   "stem": "HouseRuin_01_Corner",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5457.8,
+   "y": 16.8,
+   "z": 10080.3,
+   "yaw": -168,
+   "facing": "S",
+   "scale": 1,
+   "distance": 147.4,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 6.3,
+    "d": 5.1,
+    "h": 2.3,
+    "area": 32.1,
+    "cx": 5457.8,
+    "cz": 10080.3,
+    "corners": [
+     [
+      5461.41,
+      10082.14
+     ],
+     [
+      5455.25,
+      10083.45
+     ],
+     [
+      5454.19,
+      10078.46
+     ],
+     [
+      5460.35,
+      10077.15
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.3,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b30"
+  },
+  {
+   "prefab": "{3E7CF4C5E180F5D1}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Windows.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Windows.et",
+   "stem": "HouseRuin_01_Windows",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5470.7,
+   "y": 17.3,
+   "z": 10071,
+   "yaw": -79,
+   "facing": "W",
+   "scale": 1,
+   "distance": 150.1,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 10.7,
+    "d": 0.7,
+    "h": 3.9,
+    "area": 7.5,
+    "cx": 5470.9,
+    "cz": 10071.5,
+    "corners": [
+     [
+      5470.23,
+      10066.18
+     ],
+     [
+      5472.27,
+      10076.68
+     ],
+     [
+      5471.58,
+      10076.82
+     ],
+     [
+      5469.54,
+      10066.32
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 3.9,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b31"
+  },
+  {
+   "prefab": "{627FE49D4DC922AE}Prefabs/Structures/Commercial/FuelStations/FuelStation_E_01/HouseAddons/FuelStation_E_01_building_small.et",
+   "path": "Prefabs/Structures/Commercial/FuelStations/FuelStation_E_01/HouseAddons/FuelStation_E_01_building_small.et",
+   "stem": "FuelStation_E_01_building_small",
+   "type": "fuel",
+   "civic": true,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5299.2,
+   "y": 21.5,
+   "z": 9830.7,
+   "yaw": 107,
+   "facing": "E",
+   "scale": 1,
+   "distance": 152.9,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.8,
+    "d": 3.7,
+    "h": 3.5,
+    "area": 17.8,
+    "cx": 5299.2,
+    "cz": 9830.7,
+    "corners": [
+     [
+      5298.13,
+      9833.54
+     ],
+     [
+      5296.73,
+      9828.95
+     ],
+     [
+      5300.27,
+      9827.86
+     ],
+     [
+      5301.67,
+      9832.45
+     ]
+    ]
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.5,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor (2 floors)"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5301.2,
+     "y": 21.6,
+     "z": 9832.3,
+     "side": "left",
+     "facing": "NE",
+     "edge": 0.3
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b32"
+  },
+  {
+   "prefab": "{5A81BD9171FC3B07}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "path": "Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_BrickPile_Big.et",
+   "stem": "HouseRuin_01_BrickPile_Big",
+   "type": "ruin",
+   "civic": false,
+   "home": false,
+   "ruin": true,
+   "name": "",
+   "x": 5471.9,
+   "y": 18.3,
+   "z": 10078.8,
+   "yaw": 112,
+   "facing": "E",
+   "scale": 0.92,
+   "distance": 156.3,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.6,
+    "d": 4.3,
+    "h": 0.6,
+    "area": 19.9,
+    "cx": 5471.9,
+    "cz": 10078.8,
+    "corners": [
+     [
+      5470.76,
+      10081.74
+     ],
+     [
+      5469.03,
+      10077.48
+     ],
+     [
+      5473.04,
+      10075.86
+     ],
+     [
+      5474.77,
+      10080.12
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 0.7,
+   "interior": {
+    "value": "no",
+    "basis": "a ruin"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b33"
+  },
+  {
+   "prefab": "{9D6C69116A1DE3B0}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_L_EXT_COV_01.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_L_EXT_COV_01.et",
+   "stem": "Door_HouseAddon_Shed_E_L_EXT_COV_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5342.3,
+   "y": 20.5,
+   "z": 9808.4,
+   "yaw": 103,
+   "facing": "E",
+   "scale": 1,
+   "distance": 164.2,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.9,
+    "d": 0.1,
+    "h": 2.7,
+    "area": 0.2,
+    "cx": 5342.3,
+    "cz": 9808.4,
+    "corners": [
+     [
+      5342.46,
+      9809.34
+     ],
+     [
+      5342.04,
+      9807.49
+     ],
+     [
+      5342.14,
+      9807.46
+     ],
+     [
+      5342.56,
+      9809.31
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b34"
+  },
+  {
+   "prefab": "{AD57E850A575A54F}Prefabs/Structures/Houses/Village/House_Village_E_1I06/House_Village_E_1I06.et",
+   "path": "Prefabs/Structures/Houses/Village/House_Village_E_1I06/House_Village_E_1I06.et",
+   "stem": "House_Village_E_1I06",
+   "type": "house",
+   "civic": false,
+   "home": true,
+   "ruin": false,
+   "name": "",
+   "x": 5272.5,
+   "y": 21.6,
+   "z": 9829.2,
+   "yaw": -163,
+   "facing": "S",
+   "scale": 1,
+   "distance": 166.3,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 18.3,
+    "d": 14,
+    "h": 12.5,
+    "area": 256.2,
+    "cx": 5274.35,
+    "cz": 9830.03,
+    "corners": [
+     [
+      5285.15,
+      9834.04
+     ],
+     [
+      5267.65,
+      9839.39
+     ],
+     [
+      5263.55,
+      9826
+     ],
+     [
+      5281.05,
+      9820.65
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 4,
+   "height": 12.5,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 11 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 11,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5279.3,
+     "y": 21.6,
+     "z": 9834.8,
+     "side": "back",
+     "facing": "NE",
+     "edge": 1
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b35"
+  },
+  {
+   "prefab": "{325991D9993FA95B}Prefabs/Structures/Houses/Village/HouseAddon_Shed_E_01/HouseAddon_Shed_E_01.et",
+   "path": "Prefabs/Structures/Houses/Village/HouseAddon_Shed_E_01/HouseAddon_Shed_E_01.et",
+   "stem": "HouseAddon_Shed_E_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5345.9,
+   "y": 20.6,
+   "z": 9806,
+   "yaw": 103,
+   "facing": "E",
+   "scale": 1,
+   "distance": 166.3,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 8.5,
+    "h": 5.1,
+    "area": 41.7,
+    "cx": 5345.93,
+    "cz": 9806.33,
+    "corners": [
+     [
+      5342.34,
+      9809.67
+     ],
+     [
+      5341.24,
+      9804.9
+     ],
+     [
+      5349.52,
+      9802.99
+     ],
+     [
+      5350.62,
+      9807.77
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 2.9,
+   "height": 5.1,
+   "interior": {
+    "value": "unknown",
+    "basis": "door entities but no walkable floor level in the model: look at it (`look --interior`)"
+   },
+   "doors": 3,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5342.3,
+     "y": 20.6,
+     "z": 9808.4,
+     "side": "back",
+     "facing": "NW",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 5349.6,
+     "y": 20.6,
+     "z": 9804.4,
+     "side": "front",
+     "facing": "SE",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 5341.5,
+     "y": 20.6,
+     "z": 9805.1,
+     "side": "back",
+     "facing": "W",
+     "edge": 0.2
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b36"
+  },
+  {
+   "prefab": "{270728E69E8B2D7E}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_01.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_01.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5341.5,
+   "y": 20.5,
+   "z": 9805.1,
+   "yaw": -77,
+   "facing": "W",
+   "scale": 1,
+   "distance": 167.6,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.7,
+    "d": 0.1,
+    "h": 2.7,
+    "area": 0.2,
+    "cx": 5341.5,
+    "cz": 9805.1,
+    "corners": [
+     [
+      5341.36,
+      9804.26
+     ],
+     [
+      5341.74,
+      9805.92
+     ],
+     [
+      5341.64,
+      9805.94
+     ],
+     [
+      5341.26,
+      9804.28
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b37"
+  },
+  {
+   "prefab": "{4B531C06224FA250}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_02",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5349.6,
+   "y": 20.6,
+   "z": 9804.4,
+   "yaw": -77,
+   "facing": "W",
+   "scale": 1,
+   "distance": 167.7,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.6,
+    "d": 0.1,
+    "h": 2.5,
+    "area": 0.2,
+    "cx": 5349.6,
+    "cz": 9804.4,
+    "corners": [
+     [
+      5349.47,
+      9803.61
+     ],
+     [
+      5349.83,
+      9805.17
+     ],
+     [
+      5349.73,
+      9805.19
+     ],
+     [
+      5349.37,
+      9803.63
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b38"
+  },
+  {
+   "prefab": "{4B531C06224FA250}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_02",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5239,
+   "y": 22.9,
+   "z": 9852,
+   "yaw": -76,
+   "facing": "W",
+   "scale": 1,
+   "distance": 168.9,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.6,
+    "d": 0.1,
+    "h": 2.5,
+    "area": 0.2,
+    "cx": 5239,
+    "cz": 9852,
+    "corners": [
+     [
+      5238.85,
+      9851.21
+     ],
+     [
+      5239.24,
+      9852.76
+     ],
+     [
+      5239.15,
+      9852.79
+     ],
+     [
+      5238.76,
+      9851.24
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b39"
+  },
+  {
+   "prefab": "{270728E69E8B2D7E}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_01.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_01.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5238.7,
+   "y": 22.9,
+   "z": 9850.7,
+   "yaw": 104,
+   "facing": "E",
+   "scale": 1,
+   "distance": 170,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.7,
+    "d": 0.1,
+    "h": 2.7,
+    "area": 0.2,
+    "cx": 5238.7,
+    "cz": 9850.7,
+    "corners": [
+     [
+      5238.86,
+      9851.54
+     ],
+     [
+      5238.45,
+      9849.89
+     ],
+     [
+      5238.54,
+      9849.86
+     ],
+     [
+      5238.95,
+      9851.51
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b40"
+  },
+  {
+   "prefab": "{F5A2DC0597B53E19}Prefabs/Structures/Agriculture/Barn/Barn_E_02/Barn_E_02.et",
+   "path": "Prefabs/Structures/Agriculture/Barn/Barn_E_02/Barn_E_02.et",
+   "stem": "Barn_E_02",
+   "type": "farm",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5234.8,
+   "y": 23.1,
+   "z": 9851.9,
+   "yaw": -76,
+   "facing": "W",
+   "scale": 1,
+   "distance": 171.9,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 9.5,
+    "d": 8.5,
+    "h": 5.1,
+    "area": 80.8,
+    "cx": 5234.8,
+    "cz": 9851.9,
+    "corners": [
+     [
+      5237.77,
+      9846.26
+     ],
+     [
+      5240.07,
+      9855.48
+     ],
+     [
+      5231.83,
+      9857.54
+     ],
+     [
+      5229.53,
+      9848.32
+     ]
+    ]
+   },
+   "floors": 0,
+   "firstFloor": null,
+   "basement": 3.2,
+   "height": 5.1,
+   "interior": {
+    "value": "unknown",
+    "basis": "door entities but no walkable floor level in the model: look at it (`look --interior`)"
+   },
+   "doors": 4,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5237.9,
+     "y": 23.1,
+     "z": 9847.4,
+     "side": "back",
+     "facing": "SE",
+     "edge": 0.2
+    },
+    {
+     "prefab": "",
+     "x": 5239,
+     "y": 23.1,
+     "z": 9852,
+     "side": "back",
+     "facing": "E",
+     "edge": 0.2
+    },
+    {
+     "prefab": "",
+     "x": 5230.7,
+     "y": 23.1,
+     "z": 9851.5,
+     "side": "front",
+     "facing": "W",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 5238.7,
+     "y": 23.1,
+     "z": 9850.7,
+     "side": "back",
+     "facing": "E",
+     "edge": 0.2
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b41"
+  },
+  {
+   "prefab": "{9D6C69116A1DE3B0}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_L_EXT_COV_01.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_L_EXT_COV_01.et",
+   "stem": "Door_HouseAddon_Shed_E_L_EXT_COV_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5237.9,
+   "y": 22.9,
+   "z": 9847.4,
+   "yaw": -76,
+   "facing": "W",
+   "scale": 1,
+   "distance": 172.9,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.9,
+    "d": 0.1,
+    "h": 2.7,
+    "area": 0.2,
+    "cx": 5237.9,
+    "cz": 9847.4,
+    "corners": [
+     [
+      5237.72,
+      9846.47
+     ],
+     [
+      5238.18,
+      9848.31
+     ],
+     [
+      5238.08,
+      9848.33
+     ],
+     [
+      5237.62,
+      9846.49
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b42"
+  },
+  {
+   "prefab": "{4B531C06224FA250}Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "path": "Prefabs/Structures/BuildingParts/Doors/Door_HouseAddon_Shed_E_R_EXT_COV_02.et",
+   "stem": "Door_HouseAddon_Shed_E_R_EXT_COV_02",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5230.7,
+   "y": 23.3,
+   "z": 9851.5,
+   "yaw": 104,
+   "facing": "E",
+   "scale": 1,
+   "distance": 175.1,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 1.6,
+    "d": 0.1,
+    "h": 2.5,
+    "area": 0.2,
+    "cx": 5230.7,
+    "cz": 9851.5,
+    "corners": [
+     [
+      5230.85,
+      9852.29
+     ],
+     [
+      5230.46,
+      9850.74
+     ],
+     [
+      5230.55,
+      9850.71
+     ],
+     [
+      5230.94,
+      9852.26
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 2.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b43"
+  },
+  {
+   "prefab": "{1F0A3A2A077ED92F}Prefabs/Structures/Houses/Village/House_Village_E_1I02/Furniture/House_Village_E_1I02_Furniture.et",
+   "path": "Prefabs/Structures/Houses/Village/House_Village_E_1I02/Furniture/House_Village_E_1I02_Furniture.et",
+   "stem": "House_Village_E_1I02_Furniture",
+   "type": "house",
+   "civic": false,
+   "home": true,
+   "ruin": false,
+   "name": "",
+   "x": 5343.6,
+   "y": 20.3,
+   "z": 9793.2,
+   "yaw": -167,
+   "facing": "S",
+   "scale": 1,
+   "distance": 179.3,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 11,
+    "d": 20.5,
+    "h": 11.2,
+    "area": 225.5,
+    "cx": 5343.6,
+    "cz": 9793.2,
+    "corners": [
+     [
+      5351.26,
+      9801.95
+     ],
+     [
+      5340.55,
+      9804.42
+     ],
+     [
+      5335.94,
+      9784.45
+     ],
+     [
+      5346.65,
+      9781.98
+     ]
+    ]
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 6,
+   "height": 11.2,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 7 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 7,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b44"
+  },
+  {
+   "prefab": "{F08D8E78433D713A}Prefabs/Structures/Houses/Shed/Shed_01/Shed_01.et",
+   "path": "Prefabs/Structures/Houses/Shed/Shed_01/Shed_01.et",
+   "stem": "Shed_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 5245,
+   "y": 22.3,
+   "z": 9824.7,
+   "yaw": 16,
+   "facing": "N",
+   "scale": 1,
+   "distance": 185.5,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 3.6,
+    "d": 2.7,
+    "h": 2.7,
+    "area": 9.7,
+    "cx": 5245,
+    "cz": 9824.7,
+    "corners": [
+     [
+      5242.9,
+      9823.9
+     ],
+     [
+      5246.36,
+      9822.91
+     ],
+     [
+      5247.1,
+      9825.5
+     ],
+     [
+      5243.64,
+      9826.49
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 2.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor (1 floor)"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 5244.3,
+     "y": 22.4,
+     "z": 9826,
+     "side": "front",
+     "facing": "NW",
+     "edge": 0.3
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b45"
+  }
+ ],
+ "props": [
+  {
+   "prefab": "{1F1F3742A62A2DE2}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_yellow_red.et",
+   "stem": "BenchStreet_01_yellow_red",
+   "kind": "bench",
+   "x": 5349.2,
+   "y": 19,
+   "z": 9974.6,
+   "yaw": 99,
+   "distance": 9.1,
+   "size": [
+    1.1,
+    1,
+    2.1
+   ]
+  },
+  {
+   "prefab": "{B9003EF716A534D4}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_02/LampStreet_E_02_single.et",
+   "stem": "LampStreet_E_02_single",
+   "kind": "street-lamp",
+   "x": 5363.3,
+   "y": 18.7,
+   "z": 9982.1,
+   "yaw": -90.4,
+   "distance": 11.5,
+   "size": [
+    3,
+    8.9,
+    0.7
+   ]
+  },
+  {
+   "prefab": "{09277B76FF010FCB}Prefabs/Structures/Infrastructure/Waterworks/Well_02/Well_02_blue.et",
+   "stem": "Well_02_blue",
+   "kind": "well",
+   "x": 5341.1,
+   "y": 19,
+   "z": 9995.5,
+   "yaw": 162,
+   "distance": 29,
+   "size": [
+    2,
+    1.2,
+    2
+   ]
+  },
+  {
+   "prefab": "{B9003EF716A534D4}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_02/LampStreet_E_02_single.et",
+   "stem": "LampStreet_E_02_single",
+   "kind": "street-lamp",
+   "x": 5354.1,
+   "y": 20.2,
+   "z": 9935.6,
+   "yaw": -76.1,
+   "distance": 36.5,
+   "size": [
+    2.4,
+    8.8,
+    1.2
+   ]
+  },
+  {
+   "prefab": "{5BAA975FE04E94EF}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_green.et",
+   "stem": "BenchStreet_01_green",
+   "kind": "bench",
+   "x": 5371.1,
+   "y": 17.9,
+   "z": 10015.7,
+   "yaw": -90,
+   "distance": 45.7,
+   "size": [
+    0.9,
+    1.1,
+    2.1
+   ]
+  },
+  {
+   "prefab": "{B9003EF716A534D4}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_02/LampStreet_E_02_single.et",
+   "stem": "LampStreet_E_02_single",
+   "kind": "street-lamp",
+   "x": 5365.2,
+   "y": 17.4,
+   "z": 10030.5,
+   "yaw": -91.8,
+   "distance": 59.1,
+   "size": [
+    2.6,
+    8.8,
+    1
+   ]
+  },
+  {
+   "prefab": "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et",
+   "stem": "BenchStreet_02",
+   "kind": "bench",
+   "x": 5368.8,
+   "y": 17.3,
+   "z": 10039.6,
+   "yaw": -92.5,
+   "distance": 68.6,
+   "size": [
+    0.8,
+    1.1,
+    2.3
+   ]
+  },
+  {
+   "prefab": "{7FCD4E7C25D886A8}Prefabs/Structures/Signs/Traffic/SignBusStop_01.et",
+   "stem": "SignBusStop_01",
+   "kind": "bus-shelter",
+   "x": 5365.5,
+   "y": 16.9,
+   "z": 10043.8,
+   "yaw": -87.5,
+   "distance": 72.3,
+   "size": [
+    0.6,
+    2.9,
+    0.3
+   ]
+  },
+  {
+   "prefab": "{09277B76FF010FCB}Prefabs/Structures/Infrastructure/Waterworks/Well_02/Well_02_blue.et",
+   "stem": "Well_02_blue",
+   "kind": "well",
+   "x": 5385.1,
+   "y": 16.8,
+   "z": 10039.7,
+   "yaw": 31.7,
+   "distance": 73.1,
+   "size": [
+    2.2,
+    1.2,
+    2.1
+   ]
+  },
+  {
+   "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+   "stem": "LampStreet_E_01_4m",
+   "kind": "street-lamp",
+   "x": 5368.3,
+   "y": 17.1,
+   "z": 10044.8,
+   "yaw": 0,
+   "distance": 73.6,
+   "size": [
+    0.7,
+    4.3,
+    0.7
+   ]
+  },
+  {
+   "prefab": "{5BAA975FE04E94EF}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_green.et",
+   "stem": "BenchStreet_01_green",
+   "kind": "bench",
+   "x": 5399.1,
+   "y": 16.3,
+   "z": 10045.4,
+   "yaw": -164,
+   "distance": 84.2,
+   "size": [
+    2.2,
+    1.1,
+    1.4
+   ]
+  },
+  {
+   "prefab": "{09277B76FF010FCB}Prefabs/Structures/Infrastructure/Waterworks/Well_02/Well_02_blue.et",
+   "stem": "Well_02_blue",
+   "kind": "well",
+   "x": 5386.3,
+   "y": 15.9,
+   "z": 10074,
+   "yaw": 161,
+   "distance": 106,
+   "size": [
+    2,
+    1.2,
+    2
+   ]
+  },
+  {
+   "prefab": "{B9003EF716A534D4}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_02/LampStreet_E_02_single.et",
+   "stem": "LampStreet_E_02_single",
+   "kind": "street-lamp",
+   "x": 5358.3,
+   "y": 16.7,
+   "z": 10090.3,
+   "yaw": -105.1,
+   "distance": 118.4,
+   "size": [
+    2.9,
+    8.9,
+    1.6
+   ]
+  },
+  {
+   "prefab": "{E7E1B1B2B433F80A}Prefabs/Props/Furniture/BenchWooden_02_Worn.et",
+   "stem": "BenchWooden_02_Worn",
+   "kind": "bench",
+   "x": 5367.5,
+   "y": 16.9,
+   "z": 10096.6,
+   "yaw": 161.1,
+   "distance": 125.1,
+   "size": [
+    2.5,
+    1.1,
+    1.3
+   ]
+  },
+  {
+   "prefab": "{D8B83A318AE3611E}Prefabs/Props/Commercial/MarketStand_01.et",
+   "stem": "MarketStand_01",
+   "kind": "market-stand",
+   "x": 5371.9,
+   "y": 16.8,
+   "z": 10097.3,
+   "yaw": 71,
+   "distance": 126.2,
+   "size": [
+    2.1,
+    1,
+    2.9
+   ]
+  },
+  {
+   "prefab": "{B5963E922C972A4A}Prefabs/Structures/Infrastructure/Landlines/PhoneBooth_E/PhoneBooth_E_01.et",
+   "stem": "PhoneBooth_E_01",
+   "kind": "phone-booth",
+   "x": 5305.2,
+   "y": 21.5,
+   "z": 9843,
+   "yaw": -75,
+   "distance": 139.2,
+   "size": [
+    2,
+    3.4,
+    2.1
+   ]
+  },
+  {
+   "prefab": "{39262EA75ED8EF2A}Prefabs/Structures/Civilian/MessageBoard/Filled/MessageBoardSmall_01_pole_filled_V6.et",
+   "stem": "MessageBoardSmall_01_pole_filled_V6",
+   "kind": "notice-board",
+   "x": 5303.8,
+   "y": 21.4,
+   "z": 9840.3,
+   "yaw": 106,
+   "distance": 142.3,
+   "size": [
+    0.4,
+    2.4,
+    1.3
+   ]
+  },
+  {
+   "prefab": "{82CA8BB9553F9C28}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_02.et",
+   "stem": "PierWooden_01_pole_02",
+   "kind": "pier-or-dock",
+   "x": 5421.2,
+   "y": 13.5,
+   "z": 10102.8,
+   "yaw": -29.1,
+   "distance": 145.4,
+   "size": [
+    0.9,
+    14.8,
+    0.4
+   ]
+  },
+  {
+   "prefab": "{EE9EBF59E9FB1306}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_pole_01.et",
+   "stem": "PierWooden_01_pole_01",
+   "kind": "pier-or-dock",
+   "x": 5428,
+   "y": 13.8,
+   "z": 10104,
+   "yaw": -160.9,
+   "distance": 149.5,
+   "size": [
+    0.4,
+    15.7,
+    0.3
+   ]
+  },
+  {
+   "prefab": "{48023B0C1DCC8F0D}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_01_10m.et",
+   "stem": "PierWooden_01_10m",
+   "kind": "pier-or-dock",
+   "x": 5429.6,
+   "y": 13.6,
+   "z": 10106.2,
+   "yaw": 82,
+   "distance": 152.2,
+   "size": [
+    10.6,
+    16.3,
+    3
+   ]
+  },
+  {
+   "prefab": "{1F1F3742A62A2DE2}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_yellow_red.et",
+   "stem": "BenchStreet_01_yellow_red",
+   "kind": "bench",
+   "x": 5270.5,
+   "y": 21.2,
+   "z": 9838.5,
+   "yaw": 17.1,
+   "distance": 159.5,
+   "size": [
+    2.2,
+    1.1,
+    1.4
+   ]
+  },
+  {
+   "prefab": "{1F1F3742A62A2DE2}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_yellow_red.et",
+   "stem": "BenchStreet_01_yellow_red",
+   "kind": "bench",
+   "x": 5255.3,
+   "y": 21.7,
+   "z": 9834.1,
+   "yaw": 31.6,
+   "distance": 171.8,
+   "size": [
+    2.2,
+    1.1,
+    1.8
+   ]
+  },
+  {
+   "prefab": "{C9A6A89E58BE2A61}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_red.et",
+   "stem": "BenchStreet_01_red",
+   "kind": "bench",
+   "x": 5349.3,
+   "y": 20.4,
+   "z": 9796,
+   "yaw": 102.2,
+   "distance": 176.1,
+   "size": [
+    1.2,
+    1.1,
+    2.1
+   ]
+  },
+  {
+   "prefab": "{E7E1B1B2B433F80A}Prefabs/Props/Furniture/BenchWooden_02_Worn.et",
+   "stem": "BenchWooden_02_Worn",
+   "kind": "bench",
+   "x": 5337.4,
+   "y": 21.1,
+   "z": 9792.9,
+   "yaw": -77.1,
+   "distance": 180.2,
+   "size": [
+    1.2,
+    1.1,
+    2.5
+   ]
+  }
+ ],
+ "propCounts": {
+  "pier-or-dock": 3,
+  "well": 3,
+  "bench": 9,
+  "street-lamp": 5,
+  "market-stand": 1,
+  "bus-shelter": 1,
+  "phone-booth": 1,
+  "notice-board": 1
+ },
+ "freePlots": {
+  "plots": [
+   {
+    "id": "p1",
+    "x": 5257.9,
+    "z": 9904.9,
+    "width": 120,
+    "depth": 74,
+    "area": 8880,
+    "ground": {
+     "min": 19.1,
+     "max": 27.2
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r07",
+     "distance": 61.3
+    },
+    "nearestBuilding": {
+     "id": "b22",
+     "type": "farm-small",
+     "stem": "Henhouse_01",
+     "distance": 50
+    },
+    "distance": 120.4
+   },
+   {
+    "id": "p2",
+    "x": 5281.9,
+    "z": 10050.9,
+    "width": 132,
+    "depth": 66,
+    "area": 8712,
+    "ground": {
+     "min": 17,
+     "max": 26.9
+    },
+    "nearestRoad": {
+     "name": "N-S road r01",
+     "distance": 73.1
+    },
+    "nearestBuilding": {
+     "id": "b09",
+     "type": "farm-small",
+     "stem": "Henhouse_01",
+     "distance": 68.2
+    },
+    "distance": 109.6
+   },
+   {
+    "id": "p3",
+    "x": 5443.9,
+    "z": 10006.9,
+    "width": 72,
+    "depth": 74,
+    "area": 5328,
+    "ground": {
+     "min": 16.8,
+     "max": 21.2
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r04",
+     "distance": 46.9
+    },
+    "nearestBuilding": {
+     "id": "b11",
+     "type": "shed",
+     "stem": "Shed_03",
+     "distance": 41.6
+    },
+    "distance": 92.8
+   },
+   {
+    "id": "p4",
+    "x": 5433.9,
+    "z": 9886.9,
+    "width": 104,
+    "depth": 42,
+    "area": 4368,
+    "ground": {
+     "min": 20.6,
+     "max": 25.4
+    },
+    "nearestRoad": {
+     "name": "N-S road r03",
+     "distance": 59.6
+    },
+    "nearestBuilding": {
+     "id": "b13",
+     "type": "farm",
+     "stem": "Barn_E_01",
+     "distance": 67.9
+    },
+    "distance": 114
+   },
+   {
+    "id": "p5",
+    "x": 5521.9,
+    "z": 9973.9,
+    "width": 44,
+    "depth": 72,
+    "area": 3168,
+    "ground": {
+     "min": 20.6,
+     "max": 24.1
+    },
+    "nearestRoad": {
+     "name": "NE-SW road r04",
+     "distance": 37.8
+    },
+    "nearestBuilding": {
+     "id": "b23",
+     "type": "ruin",
+     "stem": "HouseRuin_01_BrickPile_Small",
+     "distance": 103.6
+    },
+    "distance": 164
+   },
+   {
+    "id": "p6",
+    "x": 5383.9,
+    "z": 10130.9,
+    "width": 72,
+    "depth": 42,
+    "area": 3024,
+    "ground": {
+     "min": 15.1,
+     "max": 17.8
+    },
+    "nearestRoad": {
+     "name": "N-S SplineShapeEntity r05",
+     "distance": 41.8
+    },
+    "nearestBuilding": {
+     "id": "b17",
+     "type": "farmhouse",
+     "stem": "FarmHouse_E_1L01_Green",
+     "distance": 23.2
+    },
+    "distance": 161.1
+   },
+   {
+    "id": "p7",
+    "x": 5303.9,
+    "z": 10115.9,
+    "width": 36,
+    "depth": 60,
+    "area": 2160,
+    "ground": {
+     "min": 18.9,
+     "max": 22.3
+    },
+    "nearestRoad": {
+     "name": "N-S road r01",
+     "distance": 32.9
+    },
+    "nearestBuilding": {
+     "id": "b17",
+     "type": "farmhouse",
+     "stem": "FarmHouse_E_1L01_Green",
+     "distance": 54.6
+    },
+    "distance": 153.8
+   },
+   {
+    "id": "p8",
+    "x": 5448.9,
+    "z": 9839.9,
+    "width": 62,
+    "depth": 28,
+    "area": 1736,
+    "ground": {
+     "min": 22.7,
+     "max": 25.3
+    },
+    "nearestRoad": {
+     "name": "N-S road r03",
+     "distance": 58.8
+    },
+    "nearestBuilding": {
+     "id": "b19",
+     "type": "shed",
+     "stem": "Shed_02_small",
+     "distance": 83.5
+    },
+    "distance": 160.3
+   }
+  ],
+  "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"
+ },
+ "pictures": [
+  {
+   "role": "overview",
+   "file": "img/overview-top.jpg",
+   "caption": "from above, north up"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-top-labelled.jpg",
+   "caption": "from above, north up, the mapped buildings labelled"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-wide.jpg",
+   "caption": "wide, from the south"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob270.jpg",
+   "caption": "from the west"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob000.jpg",
+   "caption": "from the north"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob090.jpg",
+   "caption": "from the east"
+  },
+  {
+   "role": "main-street",
+   "file": "img/main-street-wide.jpg",
+   "caption": "N-S road r01 (N-S), looking along it"
+  },
+  {
+   "role": "main-street",
+   "file": "img/main-street-ob090.jpg",
+   "caption": "from the east"
+  },
+  {
+   "role": "civic",
+   "building": "b21",
+   "file": "img/civic-b21-wide.jpg",
+   "caption": "fuel, from the front"
+  },
+  {
+   "role": "civic",
+   "building": "b21",
+   "file": "img/civic-b21-ob090.jpg",
+   "caption": "fuel, from the east"
+  },
+  {
+   "role": "civic",
+   "building": "b32",
+   "file": "img/civic-b32-wide.jpg",
+   "caption": "fuel, from the front"
+  },
+  {
+   "role": "civic",
+   "building": "b32",
+   "file": "img/civic-b32-ob090.jpg",
+   "caption": "fuel, from the east"
+  },
+  {
+   "role": "interior",
+   "building": "b21",
+   "file": "img/interior-b21-in000.jpg",
+   "caption": "fuel, inside (looking 000 deg)"
+  },
+  {
+   "role": "interior",
+   "building": "b21",
+   "file": "img/interior-b21-in090.jpg",
+   "caption": "fuel, inside (looking 090 deg)"
+  },
+  {
+   "role": "interior",
+   "building": "b21",
+   "file": "img/interior-b21-in270.jpg",
+   "caption": "fuel, inside (looking 270 deg)"
+  },
+  {
+   "role": "interior",
+   "building": "b21",
+   "file": "img/interior-b21-wide.jpg",
+   "caption": "fuel, inside (wide)"
+  },
+  {
+   "role": "interior",
+   "building": "b32",
+   "file": "img/interior-b32-in000.jpg",
+   "caption": "fuel, inside (looking 000 deg)"
+  },
+  {
+   "role": "interior",
+   "building": "b32",
+   "file": "img/interior-b32-in090.jpg",
+   "caption": "fuel, inside (looking 090 deg)"
+  },
+  {
+   "role": "interior",
+   "building": "b32",
+   "file": "img/interior-b32-in270.jpg",
+   "caption": "fuel, inside (looking 270 deg)"
+  },
+  {
+   "role": "interior",
+   "building": "b32",
+   "file": "img/interior-b32-wide.jpg",
+   "caption": "fuel, inside (wide)"
+  }
+ ],
+ "notes": [
+  "buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 31 of 45 matched an entity of the engine dump, which adds the door positions, and the other 14 have no entrances listed",
+  "7 quay, pier and waterworks pieces are counted, not listed"
+ ]
+}
