@@ -496,8 +496,8 @@ GenericEntity Fit_saint_philippe_czech_signs_pub_plate : "{884DF4029C8307DB}Pref
  angleY 180
 }
 GenericEntity Fit_saint_philippe_czech_signs_school_plate_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- coords 4583.05 19.9 10815.44
+ coords 4583.45 19.87 10815.51
 }
 GenericEntity Fit_saint_philippe_czech_signs_pub_plate_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- coords 4469.5 12.9 10893.3
+ coords 4469.5 12.85 10893.8
 }
