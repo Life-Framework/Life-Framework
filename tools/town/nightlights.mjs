@@ -137,6 +137,20 @@ export const FRONTS = [
   { id: "vl_hall", place: "villeneuf", sign: [2812.3, 6324.2], from: [2811.3, 6329.1], ground: 87.3, gap: 5, search: 5, road: 1.5 },
   { id: "vl_garage", place: "villeneuf", sign: [2821, 6285.6], from: [2818.4, 6281.3], ground: 87.3, gap: 5, search: 5 },
   { id: "vl_board", place: "villeneuf", sign: [2845.3, 6369.5], from: [2840.3, 6368.5], ground: 86.2, gap: 5, search: 5 },
+  // 2026-12-04 Lamentin night fronts (#7017): the nine for-sale plates (Homes_lamentin.layer, #6957) light themselves, but the ground round
+  // them is black. `sign` is the plate, `from` is 4 m out along its facing.
+  { id: "lm_sale_b01", place: "lamentin", sign: [1250.784, 5956.37], from: [1248.8, 5959.9], ground: 37.032, gap: 5 },
+  { id: "lm_sale_b06", place: "lamentin", sign: [1335.105, 5943.492], from: [1338.4, 5945.8], ground: 39.73, gap: 5 },
+  { id: "lm_sale_b12", place: "lamentin", sign: [1295.559, 5896.86], from: [1292.9, 5899.9], ground: 39.283, gap: 5 },
+  { id: "lm_sale_b16", place: "lamentin", sign: [1334.179, 5920.475], from: [1331, 5922.9], ground: 41.001, gap: 5 },
+  { id: "lm_sale_b19", place: "lamentin", sign: [1308.567, 5882.029], from: [1305.6, 5884.8], ground: 40.516, gap: 5 },
+  { id: "lm_sale_b25", place: "lamentin", sign: [1317.262, 6019.328], from: [1314.4, 6022.2], ground: 39.43, gap: 5 },
+  { id: "lm_sale_b29", place: "lamentin", sign: [1361.111, 5898.997], from: [1358.6, 5895.8], ground: 42.23, gap: 5 },
+  { id: "lm_sale_b44", place: "lamentin", sign: [1378.801, 5882.455], from: [1381.7, 5879.7], ground: 43.03, gap: 5 },
+  { id: "lm_sale_b49", place: "lamentin", sign: [1217.886, 6042.505], from: [1217.3, 6046.5], ground: 33.603, gap: 5 },
+  // The b01 street-life bench and flower box (Place_lamentin_street-life.layer, #6955): the slot's 6 m lamp stands 5 m east of the bench behind
+  // a bush, so the bench and the box (1.9 m east of it) stayed in shadow at 22:00. `sign` is the bench, `from` 4 m out along its facing (yaw 151).
+  { id: "lm_bench_b01", place: "lamentin", sign: [1257.431, 5936.453], from: [1259.4, 5932.95], ground: 37.246, gap: 5, search: 5 },
   // 2026-12-04 Morton night fronts (#7009, #7008): the twelve for-sale plates (Homes_morton.layer) light themselves, but the ground round
   // them is black at 22:00 (checked with `look place:morton/* --hour 22`); `sign` is the plate, `from` is 4 m out along its facing. The hall
   // fascia and glows (Fit_morton_hall_hall_glow_1/2), the pub fascia and lit windows, the shop fascia and the street lamp over its door, the
@@ -173,8 +187,9 @@ export const FRONTS = [
 // Chotain hall: Fit_chotain_hall_hall_glow_1/2. Chotain pub (b01) is skipped too: the fascia and bar lamps already light it and its only
 // wall seat was a plum tree. Gravette pub (b02, #6794) is skipped for the same reason: its fascia and ceiling lamps light it and no
 // glow was probed on its wall. Tyrone hall: Fit_tyrone_hall_hall_glow_1/2. Gravette hall (b09): Fit_gravette_hall_hall_glow_1/2. Villeneuf hall (b06): Fit_villeneuf_hall_hall_glow_1/2.
-// Figari hall (b02): Fit_figari_hall_hall_glow_1/2; the shop b11: Fit_figari_shop_shop_glow_1/2. Morton hall (b05): Fit_morton_hall_hall_glow_1/2. Le Moule hall (b02): Fit_lemoule_hall_hall_glow_1/2.
-export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"], gravette: ["sp:b02", "sp:b09"], tyrone: ["sp:b23"], villeneuf: ["sp:b06"], figari: ["sp:b02", "sp:b11"], morton: ["sp:b05"], lemoule: ["sp:b02"] };
+// Figari hall (b02): Fit_figari_hall_hall_glow_1/2; the shop b11: Fit_figari_shop_shop_glow_1/2. Morton hall (b05): Fit_morton_hall_hall_glow_1/2.
+// Lamentin hall (b05): Fit_lamentin_hall_hall_glow_1/2. Le Moule hall (b02): Fit_lemoule_hall_hall_glow_1/2.
+export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"], gravette: ["sp:b02", "sp:b09"], tyrone: ["sp:b23"], villeneuf: ["sp:b06"], figari: ["sp:b02", "sp:b11"], morton: ["sp:b05"], lamentin: ["sp:b05"], lemoule: ["sp:b02"] };
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
 export const FRONT_SEARCH = 4; // candidate spots within this of that point, every metre
