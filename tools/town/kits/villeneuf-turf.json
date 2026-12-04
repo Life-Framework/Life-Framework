@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "kit": "villeneuf-turf",
+  "system": "turf-pole",
+  "source": {
+    "file": "tools/town/kits/sources/villeneuf-turf.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -5,
+        -4.5
+      ],
+      "max": [
+        5,
+        4
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Villeneuf's turf pole on free plot p7 (26 x 24 m), the open grass beside the barn on the south-west road, dressed as the gathering corner the village crew claims (the shared `turf-pole` kit stands the pole alone on open grass, #5688). Hostless: no building, so the kit never turns, and every row rests on the probed ground (`--terrain`). The pole stands on the plot's centre; its action context is a 1 m radius at 1.2 m, so nothing stands within 1.5 m of it. A street lamp (self-lit through its glass child) marks the corner at 22:00, a green street bench with its two sit places faces the pole from the south-west, a street bin and a pot of begonias beside it, and a second pot stands by the lamp. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "turf-pole",
+      "name": "Turf_Pole",
+      "prefab": "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_TurfPoleComponent",
+          "set": {
+            "m_sPoleId": "\"{place}\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "Turf_Bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.9,
+        0,
+        -2.2
+      ],
+      "yaw": 52,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.04
+    },
+    {
+      "id": "bin",
+      "name": "Turf_Bin",
+      "prefab": "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -3.5,
+        0,
+        2.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp",
+      "name": "Turf_Lamp",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.2,
+        0,
+        -3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "flowers-a",
+      "name": "Turf_Flowers_A",
+      "prefab": "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4.5,
+        0,
+        -0.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0
+    },
+    {
+      "id": "flowers-b",
+      "name": "Turf_Flowers_B",
+      "prefab": "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.9,
+        0,
+        -1.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.012
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{8520122192ED3D6C}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_prunus_domestica_2s.et",
+      "box": {
+        "offset": [
+          0,
+          -0.25
+        ],
+        "half": [
+          8,
+          7.25
+        ],
+        "height": 12,
+        "below": 4,
+        "repeat": 5
+      }
+    }
+  ]
+}
