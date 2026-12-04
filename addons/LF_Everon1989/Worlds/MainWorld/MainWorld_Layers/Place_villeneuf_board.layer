@@ -1,0 +1,24 @@
+GenericEntity Fit_villeneuf_board_Place {
+ components {
+  LF_PlaceComponent "{44F74C27C3666B1A}" {
+   m_sKind "TownBoard"
+   m_sId "villeneuf.board"
+  }
+  LF_FittedBuildingComponent "{1E31D3DEE336099D}" {
+  }
+ }
+ coords 2847.2 86.1 6370.2
+}
+GenericEntity Fit_villeneuf_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 2846.786 86.126 6365.948
+ angleY 180
+}
+GenericEntity Fit_villeneuf_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 2846.29 88.5 6366.643
+ angleY -105
+}
