@@ -10394,6 +10394,21 @@ StringTable {
      Target_en_us "The village garage: car parts over the counter, tires and tools along the walls, and a respray bay out back."
      Comment "What line of the Villeneuf garage sign (island polish #6875)."
     }
+    CustomStringTableItem "{625D3FF872550C4A}" {
+     Id "LF-Sign_VilleneufHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Villeneuf town hall sign (island polish #6874)."
+    }
+    CustomStringTableItem "{F6BD97AACE0388C1}" {
+     Id "LF-Sign_VilleneufHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Villeneuf town hall fascia on the street wall (island polish #6874). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{97054AFC0AC7913A}" {
+     Id "LF-Sign_VilleneufHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Villeneuf."
+     Comment "What line of the Villeneuf town hall sign (island polish #6874)."
+    }
     CustomStringTableItem "{7C1E5A2D9B3F4A03}" {
      Id "LF-Sign_Wholesale_How"
      Target_en_us "Look at the counter and scroll: *Sell 1* of a good or *Sell all goods*, priced on the row; the clerk pays cash|Read the chalk board for today's prices"
