@@ -2,7 +2,7 @@
   "schema": 1,
   "template": "village",
   "place": "figari",
-  "status": "proposed",
+  "status": "approved",
   "note": "Card #6854 (island polish #6021) proposes the village template's required slots (hall, board), the shop the village really has (the food shop-house b11), the garage on a lock-up at the Provins road, the `turf` slot the pole needs, and the street-life and parked-cars drops so the square reads as lived-in. The tool's own proposal put the hall on the far house b27, the shop on the hall house and a pub on the food shop-house; Figari has no pub, so the pub slot, fuel, house, depot, factory, farm-plot, speedtrap and taxi stay unmapped (no station, pub or yard; the houses are homes, purpose.json). Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map figari --check --template village` passes.",
   "dossier": {
     "schema": 1,
