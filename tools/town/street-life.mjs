@@ -127,6 +127,15 @@ export const PLANS = {
     b08: ["bench", "bin", "flowers"],
     b10: ["bench", "flowers", "lamp"],
   },
+  // Morton (#6920): the default plan minus what the strict island audit warned on: the b19 bench stood through the house beside it
+  // (21 cm, and its flower box then took the same spot), and at b02 the flower box clipped a TrashBin_02 and the bin sat 0.2 m sunk
+  // into the slope. b19 keeps its bin and yard lamp, b02 its bench and lamp.
+  morton: {
+    b02: ["bench", "lamp"],
+    b09: ["bench", "bin", "flowers", "lamp"],
+    b10: ["bench", "bin", "flowers", "lamp"],
+    b19: ["bin", "lamp"],
+  },
 };
 
 // A village home with no plan of its own: a bench and a bin at the door, flower boxes under the front wall and a lamp in the yard.
