@@ -90,6 +90,10 @@ export const FRONTS = [
   { id: "ch_sale_b19", place: "chotain", sign: [7077.735, 6080.817], from: [7075.7, 6077.4], ground: 119.83, search: 8, road: 2, clear: 1.2 },
   { id: "ch_sale_b27", place: "chotain", sign: [7133.458, 5943.109], from: [7129.8, 5941.5], ground: 114.23 },
   { id: "ch_sale_b31", place: "chotain", sign: [6987.097, 5996.847], from: [6984.7, 6000.1], ground: 117.13 },
+  // 2026-12-04 Tyrone night fronts (#6763): the five for-sale plates light themselves (LF_HouseSaleSign carries an LF_NightLightComponent:
+  // checked at 22:00 in an island session, lit within 35 s). What is black is the hall b23's front on the main street r02: the nearest lit
+  // post is 24 m off across the road. `sign` is the middle of its road-side (east) wall; `from` is the verge between wall and road.
+  { id: "ty_hall", place: "tyrone", sign: [4922.4, 9147.9], from: [4930, 9147.5], ground: 36.4, gap: 5, search: 5 },
 ];
 // A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
 // so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2;
