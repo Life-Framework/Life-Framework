@@ -32,6 +32,9 @@ eq(t[0].to, { x: 9, y: 0, z: 9 }, "an entrance-less building uses its centre");
 const tp = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2 }], freePlots: { count: 1, plots: [{ id: "p1", x: 20, y: 3, z: 30 }] } }, { slots: { arrival: { building: "b1" }, camp: { plot: "p1" } } });
 eq(tp.length, 1, "a plot slot is a target when freePlots is { plots: [...] }");
 eq(tp[0].to, { x: 20, y: 3, z: 30 }, "a plot slot uses the plot centre");
+// red-proof: 2026-12-04 a scout plot with no y (only `ground`) was walked to at y 0, and the Chotain turf walker stalled; with the old `p.y ?? 0` this printed y 0.
+const tg = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2 }], freePlots: { count: 1, plots: [{ id: "p1", x: 20, z: 30, ground: { min: 116.8, max: 119.1 } }] } }, { slots: { arrival: { building: "b1" }, turf: { plot: "p1" } } });
+eq(tg[0].to, { x: 20, y: 118, z: 30 }, "a plot with only a ground range is walked to at its ground's middle, not y 0");
 // red-proof: a village mapping has no arrival slot; the proof threw "no arrival slot" for all four villages, so it now walks from the board.
 const tv = slotTargets({ buildings: [{ id: "b1", x: 1, y: 0, z: 2 }, { id: "b2", x: 9, y: 0, z: 9 }, { id: "b3", x: 4, y: 0, z: 4 }] }, { slots: { hall: { building: "b3" }, board: { building: "b1" }, pub: { building: "b2" }, turf: {} } });
 eq(tv.map((x) => x.slot), ["hall", "pub"], "a village walks from its board to every other slot with a point");
