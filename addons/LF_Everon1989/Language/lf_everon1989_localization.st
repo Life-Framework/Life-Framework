@@ -8329,21 +8329,6 @@ StringTable {
      Target_en_us "The island scrapyard: wrecks to pick over, a recycler bench and a dealer in the cabin."
      Comment "Sign card for the scrapyard, What section."
     }
-    CustomStringTableItem "{548E74052ADE4A34}" {
-     Id "LF-Sign_EveronTruckYard_How"
-     Target_en_us "Walk up to the counter at the sales hut and browse the trucks. The bought truck waits in the bay on the lane."
-     Comment "Sign card for the truck yard, How section."
-    }
-    CustomStringTableItem "{2EB4CA45420F5BA9}" {
-     Id "LF-Sign_EveronTowYard_Title"
-     Target_en_us "Police Tow Yard"
-     Comment "Title of the sign at the Saint-Philippe police tow yard (Everon 1989 pack, #6090)."
-    }
-    CustomStringTableItem "{66B525CC8D67B2E6}" {
-     Id "LF-Sign_EveronTowYard_What"
-     Target_en_us "Cars the police tow off the street wait behind this fence until the owner pays the tow fee."
-     Comment "Sign card for the police tow yard, What section."
-    }
     CustomStringTableItem "{EF1EA00AB00791E8}" {
      Id "LF-Sign_EveronTowYard_How"
      Target_en_us "Officers on duty use *Hook car* on the tow truck and drive it into the yard. Owners collect at the impound desk."
@@ -8358,6 +8343,21 @@ StringTable {
      Id "LF-Sign_EveronTowYard_Next"
      Target_en_us "The impound desk beside the town garage hands the car back once the fee is paid."
      Comment "Sign card for the police tow yard, Next section."
+    }
+    CustomStringTableItem "{2EB4CA45420F5BA9}" {
+     Id "LF-Sign_EveronTowYard_Title"
+     Target_en_us "Police Tow Yard"
+     Comment "Title of the sign at the Saint-Philippe police tow yard (Everon 1989 pack, #6090)."
+    }
+    CustomStringTableItem "{66B525CC8D67B2E6}" {
+     Id "LF-Sign_EveronTowYard_What"
+     Target_en_us "Cars the police tow off the street wait behind this fence until the owner pays the tow fee."
+     Comment "Sign card for the police tow yard, What section."
+    }
+    CustomStringTableItem "{548E74052ADE4A34}" {
+     Id "LF-Sign_EveronTruckYard_How"
+     Target_en_us "Walk up to the counter at the sales hut and browse the trucks. The bought truck waits in the bay on the lane."
+     Comment "Sign card for the truck yard, How section."
     }
     CustomStringTableItem "{9C2C73D2CEBEF284}" {
      Id "LF-Sign_EveronTruckYard_Needs"
