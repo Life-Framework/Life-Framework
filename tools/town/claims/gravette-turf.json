@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "gravette",
+  "slot": "turf",
+  "plot": "p4",
+  "hostless": true,
+  "kit": "gravette-turf",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_gravette_turf.layer",
+  "kinds": [
+    "turf-pole"
+  ],
+  "rows": 6,
+  "destruction": {
+    "mode": "none",
+    "reason": "hostless plot: no building stands in the slot"
+  },
+  "date": "2026-12-04"
+}

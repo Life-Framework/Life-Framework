@@ -1,0 +1,33 @@
+GenericEntity Fit_gravette_turf_Place {
+ components {
+  LF_PlaceComponent "{876A6FA4F444A364}" {
+   m_sKind "turf-pole"
+   m_sId "gravette.turf"
+  }
+ }
+ coords 4133.8 36.65 7834.2
+}
+GenericEntity Fit_gravette_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "gravette"
+  }
+ }
+ coords 4133.8 36.591 7834.2
+}
+GenericEntity Fit_gravette_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 4130.4 36.236 7834.6
+ angleY 90
+}
+GenericEntity Fit_gravette_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 4130.3 36.409 7836.8
+}
+GenericEntity Fit_gravette_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4137 0 7831.2
+}
+GenericEntity Fit_gravette_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 4130.3 35.967 7832.7
+}
+GenericEntity Fit_gravette_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 4137.7 37.026 7832.6
+}

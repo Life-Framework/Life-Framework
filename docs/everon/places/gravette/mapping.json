@@ -109,6 +109,7 @@
     "turf": {
       "plot": "p4",
       "hostless": true,
+      "kit": "gravette-turf",
       "why": [
         "p4 (26 x 16 m, flat) is the free plot nearest the centre, 40 m south-west of the pub on the south side of the coast road r05 (18.8 m off its centre line), the shop b01 22 m north-east and the notice board in sight",
         "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
