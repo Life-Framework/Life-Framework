@@ -161,11 +161,12 @@
         },
         {
           "place": "morton",
-          "building": "b36"
+          "building": "b34"
         }
       ],
       "why": [
-        "island polish #6021, card #6911: four parked-car markers: the pub kerb on the square (b04), the cottage b21 to the north-east and the houses b25 and b36 on the east roads, so neither the square nor the east roads read empty",
+        "island polish #6021, card #6911: four parked-car markers: the pub kerb on the square (b04), the cottage b21 to the north-east and the houses b25 and b34 on the east roads, so neither the square nor the east roads read empty",
+        "card #6921: b36 stands 22 m off the road on a slope (every probed spot is a bush or off level), so the fourth car moves to b34 beside the east road",
         "the 14 m margin covers a driveway; none may stand on the board kerb (b01 frontage), the turf pole's plot or a door, which the fit card's contact check enforces"
       ]
     },
