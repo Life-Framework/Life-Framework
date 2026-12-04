@@ -218,7 +218,7 @@
     },
     "parcel-drops": {
       "drops": [
-        { "place": "saint-philippe-districts", "building": "b34" },
+        { "place": "saint-philippe-districts", "building": "b34", "glow": true },
         { "place": "saint-philippe-dock", "building": "b05", "turn": 0, "sideways": 0 },
         { "place": "saint-philippe-dock", "building": "b14" },
         { "place": "saint-philippe-dock", "building": "b24", "glow": true },
