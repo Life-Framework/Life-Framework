@@ -1,0 +1,16 @@
+GenericEntity Lamp_entre_deux_front_ed_sale_b08 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5799.89 0 7013.81
+ angleY -114.87
+}
+GenericEntity Lamp_entre_deux_front_ed_sale_b11 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5739.41 0 7054.36
+ angleY -110.19
+}
+GenericEntity Lamp_entre_deux_front_ed_sale_b12 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5756.26 0 7007.11
+ angleY -109.1
+}
+GenericEntity Lamp_entre_deux_front_ed_sale_b24 : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5778.27 0 7084.01
+ angleY 52.17
+}

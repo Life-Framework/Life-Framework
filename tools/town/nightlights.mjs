@@ -51,6 +51,11 @@ export const FRONTS = [
   { id: "garage", sign: [4700.3, 10756.41], from: [4706.9, 10758.7], ground: 21 },
   { id: "carlot", sign: [4396.5, 10624.6], from: [4401.5, 10619.7], ground: 15.7, gap: 5, road: 3 },
   { id: "busstop_b32", sign: [4550.26, 10752.13], from: [4554.3, 10752.1], ground: 17.3 },
+  // 2026-12-04 night pass (#6101): the other three stops that stand 19 to 23 m from the nearest lit lamp (b12 by the housewares shop,
+  // b121 on the west road, b73 at the square's north corner); `from` is 4 m toward the nearest road, where a passenger approaches.
+  { id: "busstop_b12", sign: [4511.6, 10737.8], from: [4509, 10734.8], ground: 15.3 },
+  { id: "busstop_b121", sign: [4351.68, 10631.84], from: [4351.7, 10636], ground: 13.7, search: 8, road: 2.2, clear: 1.2 },
+  { id: "busstop_b73", sign: [4423.39, 10604.71], from: [4426.5, 10602.2], ground: 16.8 },
   // Night re-check 2026-11-25: the cafe door (its fascia is `cafe-fascia` in the cafe kit, on the west wall) and the gang registry cabin
   // (its plate is on the south wall, the door on the east end: the lamp stands off the south side, clear of the door's swing).
   { id: "cafe", sign: [4447.15, 10701.36], from: [4439.5, 10701.4], ground: 12.5 },
@@ -68,10 +73,17 @@ export const FRONTS = [
   { id: "lr_sale_b06", place: "laruns", sign: [7587.25, 5574.57], from: [7582.5, 5570.5], ground: 80.1, gap: 5, search: 6, clear: 1.2 },
   { id: "lr_sale_b11", place: "laruns", sign: [7528.81, 5592.24], from: [7523.4, 5589.6], ground: 80.8, gap: 5, search: 6 },
   { id: "lr_pub", place: "laruns", sign: [7547.2, 5511], from: [7552, 5508], ground: 83.1, gap: 5, search: 6 },
+  // 2026-12-04 Entre-Deux night fronts (#6218): the four for-sale plates (Homes_entre-deux.layer) have no light of their own, 9 to 20 m
+  // from the nearest lit post. (The town board and the hall fascia are already lit at 22:00: a 6 m street lamp pools on the board
+  // lawn and the hall's two glows light its fascia.) `from` is the road side a player reads a plate from.
+  { id: "ed_sale_b08", place: "entre-deux", sign: [5794.9, 7011.5], from: [5803, 7010], ground: 213.2, gap: 5 },
+  { id: "ed_sale_b11", place: "entre-deux", sign: [5733.8, 7052.3], from: [5738, 7056], ground: 217.7, gap: 5, search: 8 },
+  { id: "ed_sale_b12", place: "entre-deux", sign: [5751.9, 7005.6], from: [5758.5, 7003], ground: 211.1, gap: 5 },
+  { id: "ed_sale_b24", place: "entre-deux", sign: [5782.5, 7087.3], from: [5782, 7080], ground: 217.7, gap: 3, search: 5, road: 1.5, clear: 1 },
 ];
 // A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
-// so the facade is not lit twice. Laruns hall: Fit_laruns_hall_hall_glow_1/2.
-export const KIT_LIT = { laruns: ["sp:b04"] };
+// so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2.
+export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"] };
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
 export const FRONT_SEARCH = 4; // candidate spots within this of that point, every metre
