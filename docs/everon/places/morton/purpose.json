@@ -101,7 +101,7 @@
    "doors": 14,
    "purpose": "d",
    "use": "town hall (the hall slot): clerk and licence desk",
-   "status": "planned",
+   "status": "exists",
    "card": "MTH",
    "issue": 6913
   },
