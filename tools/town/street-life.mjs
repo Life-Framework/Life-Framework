@@ -1,4 +1,4 @@
-// tools/town/street-life.mjs - `tools\cli town street-life <place> [--dry] [--no-audit]`: fit the `street-life` outposts slot (#3360):
+﻿// tools/town/street-life.mjs - `tools\cli town street-life <place> [--dry] [--no-audit]`: fit the `street-life` outposts slot (#3360):
 // benches, street bins, flower boxes and washing lines on the residential houses the slot's mapping names.
 //
 // Reads  docs/everon/places/<place>/mapping.json (slot `street-life`: `drops: [{ place, building }]`) and each drop place's dossier.json.
@@ -40,7 +40,7 @@ export const PROPS = {
   flowers: { prefab: "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et", source: VANILLA_SOURCE, wall: true, gap: 1.2, cls: "SCR_DestructibleEntity", ground: true, optional: true, half: 0.5, out: 0.15 },
   line: { prefab: "{801E1CA69F368C44}Prefabs/Structures/Civilian/ClotheslineFrame_01.et", source: VANILLA_SOURCE, wall: false, gap: 2.5, rear: 3.2, doors: true, half: 1.2, optional: true },
   // The vanilla street lamp of the village dressing layer: free-standing in the front yard, on probed level ground, clear of doors and of the next house.
-  lamp: { prefab: "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et", source: VANILLA_SOURCE, wall: false, gap: 3, rear: 2.5, doors: true, ground: true, rotate: false, half: 0.3, optional: true },
+  lamp: { prefab: "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et", source: VANILLA_SOURCE, wall: false, gap: 3, rear: 2.5, doors: true, ground: true, rotate: false, half: 0.3, near: 6, optional: true },
 };
 
 // One house, its props in order, per place. A bench and a bin sit at the door, flower boxes under the front windows, a washing line behind.
@@ -135,6 +135,13 @@ export const PLANS = {
     b09: ["bench", "bin", "flowers", "lamp"],
     b10: ["bench", "bin", "flowers", "lamp"],
     b19: ["bin", "lamp"],
+  },
+  // Lamentin (#6955): the default plan minus what the strict island audit warned on at b06: the bench stood through the house wall and
+  // clipped a TrashBin_02, the bin sat 0.2 m sunk into the slope. the b06 flower box then clipped the same bin and wall. b06 goes without (a lone yard lamp would stand 9 m off the house with nothing to light, its 25 m wall leaves no clear spot). b01 has no wall for a bin.
+  lamentin: {
+    b01: ["bench", "flowers", "lamp"],
+    b04: ["bench", "bin", "flowers", "lamp"],
+    b06: [],
   },
 };
 
@@ -270,6 +277,15 @@ async function planProp({ kind, building, dossier, root, shell, readGame, others
     if (why) {
       refusals[why] = 1;
       continue;
+    }
+    // A yard lamp lights its house's bench: one that lands on another wall of a long house leaves the bench dark at 22:00 (Morton's
+    // stood 18 m away, #7008). Only a spot within `near` metres of the bench passes; none means the lamp is left out like any optional prop.
+    if (prop.near) {
+      const bench = others.find((o) => o.kind === "bench" || o.kind === "bench-red");
+      if (bench && Math.hypot(bench.x - e.coords[0], bench.z - e.coords[2]) > prop.near) {
+        refusals["far from the bench"] = 1;
+        continue;
+      }
     }
     if (prop.wall) {
       const a = (e.yaw * Math.PI) / 180;
@@ -475,7 +491,7 @@ export async function main(args, { root = ROOT } = {}) {
           const res = await planProp({ kind, building, dossier, root, shell, readGame, others, pins, need, provisional });
           res.dflt = plan.dflt;
           out.push(res);
-          if (res.ok) others.push({ x: res.e.coords[0], z: res.e.coords[2], gap: res.gap });
+          if (res.ok) others.push({ x: res.e.coords[0], z: res.e.coords[2], gap: res.gap, kind });
         }
       }
       return out;
