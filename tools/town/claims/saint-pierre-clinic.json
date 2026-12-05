@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "saint-pierre",
+  "slot": "clinic",
+  "building": "b01",
+  "kit": "saint-pierre-clinic",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-pierre_clinic.layer",
+  "kinds": [
+    "HospitalSite",
+    "MedicDesk"
+  ],
+  "rows": 12,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_saint_pierre_clinic_Place"
+  },
+  "date": "2026-12-05"
+}

@@ -1,0 +1,110 @@
+GenericEntity Fit_saint_pierre_clinic_Place {
+ components {
+  LF_PlaceComponent "{75D476394B04F621}" {
+   m_sKind "HospitalSite"
+   m_sId "saint-pierre.clinic"
+  }
+  LF_FittedBuildingComponent "{7290D17A82FC3896}" {
+  }
+ }
+ coords 9666.7 14.7 1543.5
+}
+GenericEntity Fit_saint_pierre_clinic_Place_MedicDesk {
+ components {
+  LF_PlaceComponent "{C862D699E9448D62}" {
+   m_sKind "MedicDesk"
+   m_sId "saint-pierre.clinic"
+  }
+ }
+ coords 9666.7 14.7 1543.5
+}
+GenericEntity Fit_saint_pierre_clinic_clear {
+ components {
+  LF_BaseWorldClearComponent "{5EFFC8A65E2FF440}" {
+   m_sBuilding "{FF48B5059EB0AC65}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_drugstore.et"
+   m_aPrefabs {
+    "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et"
+    "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et"
+    "{D24CDD53ECAA296C}Prefabs/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01_Base.et"
+    "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et"
+    "{EA34FD3A068E550A}Prefabs/Props/Commercial/NewspaperStand_01.et"
+    "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et"
+   }
+  }
+ }
+ coords 9666.7 14.5 1543.5
+}
+GenericEntity Fit_saint_pierre_clinic_lf_medic_duty_desk : "{A0B78CD65C661B15}Prefabs/Medic/LF_MedicDutyDesk.et" {
+ coords 9669.136 14.66 1540.311
+ angleY 48
+}
+LF_NpcBaseEntity Fit_saint_pierre_clinic_clinic_doctor : "{C001B9088678C653}Prefabs/Characters/Npcs/Outfits/LF_Npc_Medic_1.et" {
+ coords 9668.247 14.695 1539.914
+ angleY 48
+}
+GenericEntity Fit_saint_pierre_clinic_lf_hospital_till : "{2D106F570E87D5D9}Prefabs/Props/Commercial/LF_HospitalTill.et" {
+ components {
+  LF_HospitalTillComponent "{E11FD1BB36043573}" {
+   m_sTargetId "SaintPierre_Clinic_Till"
+  }
+ }
+ coords 9667.384 14.66 1542.067
+ angleY 48
+}
+GenericEntity Fit_saint_pierre_clinic_lf_hospital_cabinet : "{E9A69A99981C062C}Prefabs/Props/Commercial/LF_HospitalCabinet.et" {
+ components {
+  LF_BreachTargetComponent "{1CED7C398B3479F9}" {
+   m_sTargetId "SaintPhilippe_Clinic_Cabinet"
+  }
+  LF_HospitalCabinetComponent "{721529CA2232801E}" {
+   m_sTargetId "SaintPhilippe_Clinic_Cabinet"
+  }
+ }
+ coords 9673.984 14.71 1543.331
+ angleY -42
+}
+GenericEntity Fit_saint_pierre_clinic_lf_dispatch_board_medic : "{38D6A62C995DACCA}Prefabs/Comms/LF_DispatchBoard_Medic.et" {
+ coords 9672.034 16 1540.565
+ angleY -42
+}
+GenericEntity Fit_saint_pierre_clinic_lf_hospital_bed : "{B643FBB194A8C8D9}Prefabs/Medic/LF_HospitalBed.et" {
+ coords 9670.32 14.66 1540.974
+ angleY 138
+}
+GenericEntity Fit_saint_pierre_clinic_lf_hospital_bed_2 : "{B643FBB194A8C8D9}Prefabs/Medic/LF_HospitalBed.et" {
+ coords 9671.881 14.66 1542.379
+ angleY -42
+}
+GenericEntity Fit_saint_pierre_clinic_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "clinic"
+   m_vRimColor 0.1 0.3 0.18
+   m_vPaintColor 0.94 0.94 0.9
+   m_vTextColor 0.08 0.4 0.2
+  }
+ }
+ coords 9669.78 17.75 1551.386
+ angleY 48
+}
+GenericEntity Fit_saint_pierre_clinic_lf_clinic_shortage_notice : "{D747400072C9C9F6}Prefabs/Props/Signs/LF_ClinicShortageNotice.et" {
+ coords 9675.232 16.25 1543.438
+ angleY -42
+}
+GenericEntity Fit_saint_pierre_clinic_clinic_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9669.064 17.45 1541.323
+ angleY 48
+}
+GenericEntity Fit_saint_pierre_clinic_clinic_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9670.773 17.45 1542.862
+ angleY 48
+}
+GenericEntity Fit_saint_pierre_clinic_medic_fleet_board : "{7626F19FBE72C466}Prefabs/Props/Medic/LF_MedicCarPoolBoard.et" {
+ components {
+  LF_MedicCarPoolComponent "{9E78B20106799A72}" {
+   m_vBayOffset 9 -1 5
+  }
+ }
+ coords 9673.52 16 1541.903
+ angleY -42
+}
