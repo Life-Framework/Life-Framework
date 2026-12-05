@@ -1,0 +1,121 @@
+GenericEntity Fit_kermovan_hall_Place {
+ components {
+  LF_PlaceComponent "{7A8091E62CE85AF0}" {
+   m_sKind "Hall"
+   m_sId "kermovan.hall"
+  }
+  LF_FittedBuildingComponent "{FAB6CED8BF32BA80}" {
+  }
+ }
+ coords 6341.5 6.1 9672.2
+}
+GenericEntity Fit_kermovan_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{255C8FC046EFC9F7}" {
+   m_sKind "Clerk"
+   m_sId "kermovan.hall"
+  }
+ }
+ coords 6341.5 6.1 9672.2
+}
+GenericEntity Fit_kermovan_hall_clear {
+ components {
+  LF_BaseWorldClearComponent "{1DE268F0E3C0B10E}" {
+   m_sBuilding "{CD370ECB385DE67A}Prefabs/Structures/Houses/Farm/FarmHouse_E_1L01/FarmHouse_E_1L01.et"
+   m_aPrefabs {
+    "{23EDC2B8CDEE124F}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_F.et"
+    "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et"
+    "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et"
+    "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et"
+    "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et"
+    "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et"
+    "{660BD816AA043589}Prefabs/Props/Furniture/Piano_01_Base.et"
+    "{97119F9908A3833D}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_C.et"
+    "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et"
+    "{B60865AB934AB9A6}Prefabs/Props/Furniture/StoolPiano_01.et"
+    "{C0CCCB68B7147DEC}Prefabs/Props/Furniture/Chair_02/Chair_02_Base.et"
+    "{F76340CCD79DCC5A}Prefabs/Props/Civilian/RadioSmall_01_red.et"
+   }
+  }
+ }
+ coords 6341.5 5.8 9672.2
+}
+GenericEntity Fit_kermovan_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
+ coords 6346.723 6.067 9670.812
+ angleY 107
+}
+GenericEntity Fit_kermovan_hall_hall_chair_1 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 6349.069 6.078 9674.382
+ angleY -163
+}
+GenericEntity Fit_kermovan_hall_hall_chair_2 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 6350.025 6.078 9674.09
+ angleY -163
+}
+GenericEntity Fit_kermovan_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 6348.162 9 9671.418
+ angleY -73
+}
+GenericEntity Fit_kermovan_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 6346.776 9 9673.724
+ angleY -73
+}
+GenericEntity Fit_kermovan_hall_hall_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 6349.13 8.9 9673.214
+ angleY -73
+}
+GenericEntity Fit_kermovan_hall_hall_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 6345.179 8.9 9670.552
+ angleY -73
+}
+GenericEntity Fit_kermovan_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 6350.153 7.55 9671.771
+ angleY -73
+}
+GenericEntity Fit_kermovan_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 6348.916 7.55 9667.726
+ angleY -73
+}
+GenericEntity Fit_kermovan_hall_hall_glow_3 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 6348.005 7.55 9675.178
+ angleY -73
+}
+GenericEntity Fit_kermovan_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_kermovan"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 6349.555 8.8 9669.738
+ angleY 107
+}
+GameEntity Fit_kermovan_hall_hall_front_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
+ coords 6332.415 5.705 9671.213
+ angleY -73
+}
+GenericEntity Fit_kermovan_hall_hall_front_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6332.415 6.102 9671.213
+ angleY -73
+}
+LF_NpcBaseEntity Fit_kermovan_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 6348.258 6.078 9671.389
+ angleY -73
+}
