@@ -9,7 +9,7 @@
     "Bank",
     "BankCounter"
   ],
-  "rows": 13,
+  "rows": 12,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",

@@ -38,7 +38,7 @@
     },
     "front": "+z",
     "counters": [],
-    "adapt": "Saint-Pierre bank branch (b02, House_Town_E_2I02_v2, the townhouse on the south corner of the square; #7056). The stock bank kit is cut for the Office_E_01 shell (vault annex, heist site, locker, staff door), so this variant is a branch office with no vault: the front hall of the townhouse (house frame, +z the street front, the glazed street doors in the recess at x -3.9 to -0.9) becomes the banking hall. Two glazed post-office counter windows close the hall at z 1.7 from the east wall to the plant; the teller (LF_Npc_Teller_2, the account and ATM action) stands behind the west window and the LF_TellerCage on its sill. A waiting bench stands on the west wall. The fascia hangs over the street door and the LF_ATM stands on the front wall beside it. The bedroom, living-room and storage furniture (beds, wardrobe, sofa, crates) on the clear list is hidden house-wide (the kitchen, bathroom and workshop benches keep theirs as staff rooms). Rows are rigid: shift, never stretch. No vault, money bag, locker or heist rows: a branch office, not a second robbable bank."
+    "adapt": "Saint-Pierre bank branch (b02, House_Town_E_2I02_v2, the townhouse on the south corner of the square; #7056). The stock bank kit is cut for the Office_E_01 shell (vault annex, heist site, locker, staff door), so this variant is a branch office with no vault: the front hall of the townhouse (house frame, +z the street front, the glazed street doors in the recess at x -3.9 to -0.9) becomes the banking hall. Two glazed post-office counter windows close the hall at z 1.7 from the east wall to the plant; the teller (LF_Npc_Teller_2, the account and ATM action) stands behind the west window and the LF_TellerCage on its sill. A waiting bench stands on the west wall. The fascia hangs over the street door and the LF_ATM stands on the front wallbeside it. The bedroom, living-room and storage furniture (beds, wardrobe, sofa, crates) on the clear list is hidden house-wide (the kitchen, bathroom and workshop benches keep theirs as staff rooms). Rows are rigid: shift, never stretch. No vault, money bag, locker or heist rows: a branch office, not a second robbable bank."
   },
   "rows": [
     {
@@ -181,34 +181,6 @@
           "component": "LF_PlaceComponent",
           "set": {
             "m_sId": "\"atm.saint-pierre.b02\""
-          },
-          "blocks": []
-        }
-      ]
-    },
-    {
-      "id": "bank-atm-sign",
-      "name": "Bank_Atm_Sign",
-      "prefab": "{884DF4029C8307DB}Prefabs/Props/Signs/LF_Sign_Plate.et",
-      "role": "sign",
-      "verb": "against wall",
-      "offset": [
-        -0.1,
-        2.3,
-        6.3
-      ],
-      "yaw": 0,
-      "scale": 0.7,
-      "wall": "+z",
-      "floor": "f0",
-      "config": [
-        {
-          "component": "LF_SignComponent",
-          "set": {
-            "m_sSignId": "\"atm\"",
-            "m_vRimColor": "0.1 0.3 0.15",
-            "m_vPaintColor": "0.95 0.95 0.92",
-            "m_vTextColor": "0.1 0.3 0.15"
           },
           "blocks": []
         }

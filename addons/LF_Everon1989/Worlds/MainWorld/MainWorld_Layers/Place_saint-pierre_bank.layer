@@ -92,19 +92,6 @@ GenericEntity Fit_saint_pierre_bank_bank_atm : "{7070D89FFB6DC880}Prefabs/Props/
  coords 9682.957 13.63 1537.606
  angleY 50
 }
-GenericEntity Fit_saint_pierre_bank_bank_atm_sign : "{884DF4029C8307DB}Prefabs/Props/Signs/LF_Sign_Plate.et" {
- components {
-  LF_SignComponent "{0F52A6E4DA40DB6F}" {
-   m_sSignId "atm"
-   m_vRimColor 0.1 0.3 0.15
-   m_vPaintColor 0.95 0.95 0.92
-   m_vTextColor 0.1 0.3 0.15
-  }
- }
- coords 9682.638 15.9 1537.338
- angleY 50
- scale 0.7
-}
 GenericEntity Fit_saint_pierre_bank_bank_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
  coords 9679.928 17.05 1538.067
  angleY 50
