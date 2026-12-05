@@ -74,11 +74,13 @@
         },
         {
           "place": "etoupe",
-          "building": "b35"
+          "building": "b35",
+          "roadMax": 50
         },
         {
           "place": "etoupe",
-          "building": "b44"
+          "building": "b44",
+          "roadMax": 50
         }
       ],
       "why": [
