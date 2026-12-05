@@ -19,6 +19,7 @@
 // red-proof (#6958): before Lamentin was listed, `town residenthomes lamentin` printed `REFUSE  no resident homes listed for lamentin`; with Homes_lamentin_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof (#7081): before Saint-Pierre was listed, `town residenthomes saint-pierre` printed `REFUSE  no resident homes listed for saint-pierre`; with Homes_saint-pierre_resident.layer moved away the selftest died on the missing layer (2026-12-05).
 // red-proof (#7089): before Étoupe was listed, `town residenthomes etoupe` printed `REFUSE  no resident homes listed for etoupe`; with Homes_etoupe_resident.layer moved away the selftest died on the missing layer (2026-12-05).
+// red-proof (#7173): before Erquy was listed, `town residenthomes erquy` printed `REFUSE  no resident homes listed for erquy`; with Homes_erquy_resident.layer moved away the selftest died on the missing layer (2026-12-05).
 // red-proof (#6938): before Le Moule was listed, `town residenthomes lemoule` printed `REFUSE  no resident homes listed for lemoule`; with Homes_lemoule_resident.layer moved away the selftest died on the missing layer (2026-12-04).
 // red-proof (#7138): before Durras was listed, `town residenthomes durras` printed `REFUSE  no resident homes listed for durras`; with Homes_durras_resident.layer moved away the selftest died on the missing layer (2026-12-05).
 // red-proof: with resident-homes.json moved away the "resident-homes.json is committed" and "town locks --check" cases printed FAIL (2026-11-19).
