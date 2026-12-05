@@ -2,7 +2,7 @@
   "schema": 1,
   "kit": "saint-pierre-hardware",
   "system": "hardware",
-  "note": "Cut for the vanilla ShopHouse_E_2I01t_householdwares host (b102 of Saint-Pierre). The host already carries its own counter, cashier, shelves, racks and crates, so the kit adds the hardware price-list till on the host cashier spot, a second counter with the miners supply till, a clerk, the fascia and four ceiling lamps, in the frame of saint-pierre-clothing (same shop-house shell). The vanilla Czech DOMACI POTREBY plate is on the clear list. The tool bench and wall goods of the Saint-Philippe b59 kit are left out (the shell has no free wall for the bench).",
+  "note": "Cut for the vanilla ShopHouse_E_2I01t_householdwares host (b102 of Saint-Pierre). The host already carries its own counter, cashier, shelves, racks and crates, so the kit adds the hardware price-list till on the host cashier spot, a second counter with the miners supply till, a clerk, the fascia and four ceiling lamps, in the frame of saint-pierre-clothing (same shop-house shell). The vanilla Czech DOMACI POTREBY plate is on the clear list. The tool bench and wall goods of the Saint-Philippe b59 kit are left out (the shell has no free wall for the bench). The host CashierShop_01 is on the clear list so the till stands in its place.",
   "source": {
     "file": "tools/town/kits/sources/hardware.layer",
     "origin": "building",
@@ -18,7 +18,8 @@
     "vanilla": "{F51B9B9BD15BBE64}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_householdwares.et"
   },
   "clear": [
-    "{912A784B79C35318}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_HouseholdWares.et"
+    "{912A784B79C35318}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_HouseholdWares.et",
+    "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et"
   ],
   "anchoring": {
     "floorY": 0.199,

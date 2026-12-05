@@ -14,6 +14,7 @@ GenericEntity Fit_saint_pierre_hardware_clear {
   LF_BaseWorldClearComponent "{8833FC4CA5AB012F}" {
    m_sBuilding "{F51B9B9BD15BBE64}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_householdwares.et"
    m_aPrefabs {
+    "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et"
     "{912A784B79C35318}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_HouseholdWares.et"
    }
   }
