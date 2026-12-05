@@ -41,7 +41,7 @@
    "doors": 14,
    "purpose": "b",
    "use": "doctor's surgery and dispensary (the clinic slot)",
-   "status": "planned",
+   "status": "exists",
    "card": "SPRCLINIC",
    "issue": 7058
   },
@@ -56,7 +56,7 @@
    "doors": 15,
    "purpose": "b",
    "use": "bank branch with the ATM (the bank slot)",
-   "status": "planned",
+   "status": "exists",
    "card": "SPRBANK",
    "issue": 7056
   },
@@ -161,7 +161,7 @@
    "doors": 8,
    "purpose": "b",
    "use": "gendarmerie post (the police slot), the holding cell on its kerb",
-   "status": "planned",
+   "status": "exists",
    "card": "SPRPOLICE",
    "issue": 7057
   },
@@ -1045,7 +1045,7 @@
    "doors": 2,
    "purpose": "b",
    "use": "fuel station (the fuel slot)",
-   "status": "planned",
+   "status": "exists",
    "card": "SPRFUEL",
    "issue": 7063
   },
