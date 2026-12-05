@@ -1,0 +1,215 @@
+GenericEntity Fit_kermovan_garage_Place {
+ components {
+  LF_PlaceComponent "{AE880DFB215D16D1}" {
+   m_sKind "Garage"
+   m_sId "kermovan.garage"
+  }
+  LF_FittedBuildingComponent "{CA7B4BEB0EC817BC}" {
+  }
+ }
+ coords 6349.5 5.9 9624.1
+}
+GenericEntity Fit_kermovan_garage_clear {
+ components {
+  LF_BaseWorldClearComponent "{FA8C8A56DC7A183C}" {
+   m_sBuilding "{4DC0293EF161C898}Prefabs/Structures/Industrial/Houses/Workshop_02/Workshop_02.et"
+   m_aPrefabs {
+    "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et"
+    "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et"
+    "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et"
+    "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et"
+    "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et"
+    "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et"
+    "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et"
+    "{CFB893B8084ECD2B}Prefabs/Props/Furniture/Armchair_01.et"
+    "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et"
+    "{D416ECE78FF7078E}Prefabs/Props/Furniture/TableSmall_01/TableSmall_01_LightWood.et"
+    "{E521AEA6D14589B1}Prefabs/Props/Military/AmmoBoxes/AmmoBox_545x39_2160rnd.et"
+    "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et"
+   }
+  }
+ }
+ coords 6349.5 5.4 9624.1
+}
+GenericEntity Fit_kermovan_garage_shop_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 6351.15 5.858 9622.452
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{9AA33D561FE4F951}" {
+   m_sShopName "#LF-Shop_Name_Mechanic"
+   m_sShopDescription "#LF-Shop_Desc_Mechanic"
+   m_sStockId "mechanic"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{4CA4725D850B4E7B}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{1656ECB098CE371A}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_ShopAction "{3595229CFA97493A}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{77F6A5C7AF587609}" {
+      Name "#LF-Shop_Open_Mechanic"
+      Description "#LF-Shop_OpenDesc_Mechanic"
+     }
+    }
+   }
+  }
+ }
+ coords 6350.956 6.898 9622.5
+ angleY -76
+}
+LF_NpcBaseEntity Fit_kermovan_garage_mechanic : "{2C553E1AEE62231E}Prefabs/Characters/Npcs/Outfits/LF_Npc_Mechanic_1.et" {
+ coords 6349.792 5.852 9622.79
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_shelf_1 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 6344.943 5.896 9627.606
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_tool_rack_1 : "{20C6CD91EBCF3AD5}Prefabs/Structures/BuildingParts/Industrial/ToolRack_01.et" {
+ coords 6344.937 7.886 9627.608
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "garage_kermovan"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.35 0.12 0.1
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 6355.728 8.4 9624.093
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_garage_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 6352.896 8.5 9622.841
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_garage_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 6349.791 8.5 9623.615
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_garage_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 6346.88 8.5 9624.341
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_parts_shelf : "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et" {
+ coords 6340.589 5.896 9623.952
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_parts_oil_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 6340.856 6.966 9624.195
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_parts_oil_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 6340.952 6.966 9624.583
+ angleY 129
+}
+GenericEntity Fit_kermovan_garage_parts_jerry_1 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 6340.868 6.486 9624.243
+ angleY -166
+}
+GenericEntity Fit_kermovan_garage_parts_jerry_2 : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+ coords 6340.989 6.486 9624.728
+ angleY -166
+}
+GenericEntity Fit_kermovan_garage_tyre_1 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 6345.863 5.896 9622.739
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_tyre_2 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 6345.863 6.116 9622.739
+ angleY 139
+}
+GenericEntity Fit_kermovan_garage_tyre_3 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
+ coords 6345.863 6.336 9622.739
+ angleY -176
+}
+GenericEntity Fit_kermovan_garage_air_tank : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 6346.709 5.896 9627.785
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_counter_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 6351.453 6.898 9622.84
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_livery_bay : "{837750C2B0CBF9D9}Prefabs/Props/LF_LiveryBay.et" {
+ components {
+  LF_PlaceComponent "{B52C0E829AC28E9F}" {
+   m_sId "kermovan.livery-bay"
+  }
+  LF_VehicleSpawnPointComponent "{46E8DD1835EFCC42}" {
+   m_sShopId "kermovan.livery-bay"
+   m_vOffset -4 0 0
+  }
+ }
+ coords 6357.191 4.968 9620.224
+ angleY -76
+}
+GenericEntity Fit_kermovan_garage_bay_welder : "{50A752B7D5E679A2}Prefabs/Props/Industrial/Repair/GasWelder_01.et" {
+ coords 6356.85 4.971 9622.164
+ angleY -96
+}
+GenericEntity Fit_kermovan_garage_bay_tank_1 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 6356.198 4.708 9618.308
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_bay_tank_2 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
+ coords 6356.113 4.679 9617.968
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 6357.869 5.076 9622.117
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 6356.877 4.836 9618.551
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_bay_paint_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 6357.302 6.118 9620.671
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_bay_paint_2 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 6357.217 6.118 9620.331
+ angleY 154
+}
+GenericEntity Fit_kermovan_garage_bay_paint_3 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+ coords 6357.084 6.118 9619.797
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_bay_toolbox : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+ coords 6357.109 6.118 9619.482
+ angleY 114
+}
+GenericEntity Fit_kermovan_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "respray"
+   m_vRimColor 1 1 1
+   m_vPaintColor 0.55 0.12 0.1
+   m_vTextColor 1 1 1
+  }
+ }
+ coords 6357.697 5.374 9625.56
+ angleY 104
+}
+GameEntity Fit_kermovan_garage_bay_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 6357.421 6.168 9621.146
+ angleY 104
+}
+GenericEntity Fit_kermovan_garage_bay_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6357.421 6.448 9621.146
+ angleY 104
+}

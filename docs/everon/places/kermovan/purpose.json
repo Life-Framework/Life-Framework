@@ -90,7 +90,7 @@
    "doors": 4,
    "purpose": "b",
    "use": "village garage (the garage slot): mechanic and respray bay",
-   "status": "planned",
+   "status": "exists",
    "card": "KMG",
    "issue": 7118
   },
