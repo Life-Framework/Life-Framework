@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "erquy",
+  "slot": "garage",
+  "building": "b46",
+  "kit": "erquy-garage",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_erquy_garage.layer",
+  "kinds": [
+    "Garage"
+  ],
+  "rows": 32,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_erquy_garage_Place"
+  },
+  "date": "2026-12-05"
+}
