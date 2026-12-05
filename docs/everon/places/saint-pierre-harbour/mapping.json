@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "template": "harbour",
+  "place": "saint-pierre-harbour",
+  "status": "approved",
+  "note": "A proposal (card #7082, island polish #6021), hand-edited from the tool's output; the lead approves it. `tools\\cli town map saint-pierre-harbour --template harbour --check` passes. The quay the world bible gives Saint-Pierre (fishing, the fish counter, nets, lamps at night) is mapped with what the survey already has: the guard house at the gate is the harbour master's office (the town mapping's `harbour` slot points at it), the small workshop on the quay road is the fish counter, the open metal shed is the smokehouse, the nearest big warehouse holds the M7 shipment shed. The street slots share the office b01, the building nearest the quay (24.6 m from the survey centre; the pier row lies 43 to 130 m south). Slots that would duplicate a one-site feature of the Saint-Philippe dock (the wholesale warehouse, the shipment scene, the raid, the container yard, the cove fishing spot) are set to none; the chandler's shelf is in the town's general store (card #7059).",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-04",
+    "buildings": 31,
+    "freePlots": 3
+  },
+  "slots": {
+    "dock": {
+      "building": "b01",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01 (Office_E_01_ENP), 24.6 m from the centre, the building nearest the quay road; the kit sets the dock against the quay edge (the concrete pier pieces at 10013, 1498 and 10032, 1493 are props in the dossier, 43 m south)"
+      ]
+    },
+    "taxi": {
+      "building": "b01",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01, 24.6 m from the centre; the kit sets the stand against the kerb of the quay road, away from the quay edge where the dock stands (the bus shelter at 10022, 1599 is the village's own stop and stays)"
+      ]
+    },
+    "fish-counter": {
+      "building": "b04",
+      "alternatives": [
+        {
+          "building": "b16"
+        },
+        {
+          "building": "b28"
+        }
+      ],
+      "why": [
+        "HouseAddon_Workshop_E_01 (shed), 56.7 m2, 1 floor, 2 door entities, interior yes, 45.9 m east of the survey centre on the quay road, beside the garage hall b03",
+        "the world bible's fish counter on the Saint-Pierre quay (the counter that buys the catch, docs/architecture/fishing.md), the tool's first choice and the smallest ground-floor workshop nearest the water; b16 (Warehouse_01_Workshop, 100.9 m2) and b28 (Workshop_02, 138 m2) are the larger alternatives"
+      ]
+    },
+    "lockers": {
+      "building": "b01",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01, 24.6 m from the centre; the locker bank (LF_LockerBank) where fishers and dockhands keep their gear, set against the kerb clear of the office doors"
+      ]
+    },
+    "smokehouse": {
+      "building": "b05",
+      "alternatives": [
+        {
+          "building": "b30"
+        }
+      ],
+      "why": [
+        "ShedMetal_02_short_nowalls (industrial), 182.6 m2, open-sided with no door entity, 54.7 m south-east of the centre on the road r05, between the warehouse b09 and the gate",
+        "the fish smoker (kind Smokehouse, LF_ProcessAction, docs/architecture/fishing.md) needs only a roofed floor; a doorless shed has no other purpose, so no building is lost to it; b30 (the same shed type, west of the fuel tanks) is the alternative"
+      ]
+    },
+    "warehouse": {
+      "building": "b06",
+      "alternatives": [
+        {
+          "building": "b09"
+        },
+        {
+          "building": "b08"
+        }
+      ],
+      "why": [
+        "Warehouse_01_Office (industrial), 735.4 m2, 1 floor, 8 door entities, interior yes, 29 m ahead of the pier row on the north side of the quay road r20 (10084.5, 1529.2), the warehouse nearest the water",
+        "the shed of the M7 story 'The shipment' (docs/everon/story/the-shipment.md, kind Warehouse), the same prefab as the Saint-Philippe dock's warehouse b06; b09 (Warehouse_01_V3, 793 m2) and b08 stay locked staff-only sheds, b09 is the alternative"
+      ]
+    },
+    "fishing-quay": {
+      "building": "b01",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01, sharing it with the dock, taxi and lockers slots: one `LF_FishingSpot` (table harbour, radius 20 m) on the quay wall with its bench, lantern, nets, crate, barrel and pole plate, the 'nets on the quay' and 'boats out' of the world bible; the kit stands it clear of the dock marker"
+      ]
+    },
+    "harbor-life": {
+      "building": "b01",
+      "shared": true,
+      "why": [
+        "the quay's life on the frontage of b01: a seagull flock on the apron and the harbor day and night ambience emitters, all in the open air of the quay; with the lamps of the night pass this is the world bible's 'lamps on the quay' at night"
+      ]
+    },
+    "wholesale": {
+      "none": true,
+      "reason": "the wholesale warehouse is the island's one buyer for lumber, ore, metal and cement (the Saint-Philippe dock's b24, card #3273); a second one would be a new feature. The tool's pick, the garage hall b03 (Garage_E_02, 531 m2), stays locked"
+    },
+    "quay-fishing": {
+      "none": true,
+      "reason": "the cove-table fishing spot is the Saint-Philippe dock's second stretch of the same quay (#6113); this quay gets the one harbour-table spot (fishing-quay)"
+    },
+    "shipment": {
+      "none": true,
+      "reason": "the shipment docks event (#3439) is one scene with its truck spot and waypoints at the Saint-Philippe dock's warehouse; the warehouse slot here is the shed, and a second route would be a new event for the M7 chapter to decide"
+    },
+    "raid": {
+      "none": true,
+      "reason": "the dock raid and its gendarme follow-ups are the Saint-Philippe dock's crime feature; no second raid site is invented here"
+    },
+    "containers": {
+      "none": true,
+      "reason": "the container yard (crime B9, container nine and the tally clerk) is the Saint-Philippe dock's one yard; the survey's free plots (p1, p2, p3) stay open ground"
+    },
+    "chandler": {
+      "none": true,
+      "reason": "the chandler's shelf (boat and fishing kit) is in the town's general store b25 (card #7059); the tool's pick b06 holds the warehouse slot"
+    }
+  }
+}

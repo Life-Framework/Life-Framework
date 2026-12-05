@@ -1,5 +1,5 @@
 GenericEntity Fit_lemoule_parked_cars_car_b01 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
- coords 2591.602 89.669 5341.761
+ coords 2591.41 89.551 5340.4
  angleY 152
 }
 GenericEntity Fit_lemoule_parked_cars_car_b04 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
@@ -11,7 +11,7 @@ GenericEntity Fit_lemoule_parked_cars_car_b21 : "{C48202E5BB6761C0}Prefabs/Syste
  angleY -24
 }
 GenericEntity Fit_lemoule_parked_cars_car_b13 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
- coords 2551.282 94.873 5415.308
+ coords 2550.182 94.873 5414.808
  angleY -117
 }
 GenericEntity Fit_lemoule_parked_cars_lamp_b01 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
