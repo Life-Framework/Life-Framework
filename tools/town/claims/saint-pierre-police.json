@@ -3,7 +3,7 @@
   "place": "saint-pierre",
   "slot": "police",
   "building": "b09",
-  "kit": "police",
+  "kit": "saint-pierre-police",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-pierre_police.layer",
   "kinds": [
     "PoliceStation",

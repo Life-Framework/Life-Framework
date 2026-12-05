@@ -41,7 +41,7 @@ GenericEntity Fit_saint_pierre_police_police_kit_wanted_board : "{3F233EFE851CEB
  angleY 68
 }
 GenericEntity Fit_saint_pierre_police_police_kit_duty_desk : "{034D1397A95787DB}Prefabs/Police/LF_PoliceDutyDesk.et" {
- coords 9642.173 17.536 1580.953
+ coords 9642.173 17.478 1580.953
  angleY -22
 }
 GenericEntity Fit_saint_pierre_police_police_kit_armory {
@@ -112,7 +112,7 @@ GenericEntity Fit_saint_pierre_police_police_kit_case_board : "{C8B78C628082CA0D
  angleY 68
 }
 GenericEntity Fit_saint_pierre_police_police_kit_handcuffs : "{DE0B6FEBDCECC6FF}Prefabs/Items/Roleplay/Handcuffs.et" {
- coords 9641.319 18.46 1580.931
+ coords 9641.319 18.402 1580.931
  angleY -2
 }
 GenericEntity Fit_saint_pierre_police_police_kit_duty_clock_hall : "{E7EA9EA108001D70}Prefabs/Props/Civilian/ClockPunch_01.et" {
@@ -194,19 +194,19 @@ GenericEntity Fit_saint_pierre_police_police_kit_decor_1 : "{25B473F35DCBDA7A}Pr
  angleY -112
 }
 GenericEntity Fit_saint_pierre_police_police_kit_decor_6 : "{9BDAE42023AB3357}Prefabs/Comms/LF_DispatchPhone.et" {
- coords 9641.866 18.444 1581.044
+ coords 9641.866 18.386 1581.044
  angleY 138
 }
 GenericEntity Fit_saint_pierre_police_police_kit_decor_12 : "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et" {
- coords 9636.961 21.346 1579.17
+ coords 9636.961 21.288 1579.17
  angleY 158
 }
 GenericEntity Fit_saint_pierre_police_police_kit_decor_13 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
- coords 9637.636 21.346 1577.502
+ coords 9637.636 21.288 1577.502
  angleY -22
 }
 GenericEntity Fit_saint_pierre_police_police_kit_decor_15 : "{D62A80FF7E61B2FA}Prefabs/Props/Furniture/LightTable_01.et" {
- coords 9637.188 22.235 1578.076
+ coords 9637.188 22.177 1578.076
  angleY 38
 }
 GenericEntity Fit_saint_pierre_police_police_kit_decor_19 : "{E7AD7B406C39CD56}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V2.et" {
@@ -242,7 +242,7 @@ GenericEntity Fit_saint_pierre_police_police_kit_decor_22 : "{8F17372BAB5A9CF8}P
  angleY -22
 }
 GenericEntity Fit_saint_pierre_police_police_kit_decor_30 : "{CC26426052C1D1E6}Prefabs/Props/Furniture/PlantRoom_02.et" {
- coords 9640.153 17.535 1577.009
+ coords 9640.153 17.479 1577.009
  angleY 8
 }
 GenericEntity Fit_saint_pierre_police_police_kit_decor_31 : "{25ED9C1A5F68A573}Prefabs/Props/Garbage/Bins/BinInterior_01_green.et" {
@@ -266,35 +266,35 @@ GenericEntity Fit_saint_pierre_police_police_kit_sign_front : "{4697D9464B596C24
  angleY -22
 }
 GenericEntity Fit_saint_pierre_police_police_kit_street_bench : "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et" {
- coords 9638.547 17.5 1587.792
+ coords 9638.547 17.551 1587.792
  angleY -22
 }
 GenericEntity Fit_saint_pierre_police_police_kit_street_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
- coords 9637.072 17.5 1587.304
+ coords 9637.072 17.339 1587.304
  angleY -22
 }
 GenericEntity Fit_saint_pierre_police_police_kit_flowerpot_1 : "{FB5F6A6C2BC10787}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_octa_begonia_red.et" {
- coords 9632.668 17.5 1585.525
+ coords 9632.668 17.298 1585.525
  angleY -22
 }
 GenericEntity Fit_saint_pierre_police_police_kit_flowerpot_2 : "{FB5F6A6C2BC10787}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_octa_begonia_red.et" {
- coords 9636.192 17.5 1586.948
+ coords 9636.192 17.46 1586.948
  angleY -22
 }
 GenericEntity Fit_saint_pierre_police_police_kit_booking_desk : "{8C7B017B6B96B4DA}Prefabs/Props/Police/LF_BookingDesk.et" {
- coords 9637.052 17.536 1579.746
+ coords 9637.052 17.478 1579.746
  angleY 68
 }
 GenericEntity Fit_saint_pierre_police_police_kit_booking_inkwell : "{E73C26C2B63B5A06}Prefabs/Props/Civilian/InkwellDecorative_01/InkwellDecorative_01_base.et" {
- coords 9636.921 18.44 1580.071
+ coords 9636.921 18.382 1580.071
  angleY 68
 }
 GenericEntity Fit_saint_pierre_police_police_kit_booking_typewriter : "{4DBA189750F6F017}Prefabs/Props/Civilian/Typewriter_01/Typewriter_01_grey.et" {
- coords 9636.947 18.442 1580.997
+ coords 9636.947 18.384 1580.997
  angleY 68
 }
 GenericEntity Fit_saint_pierre_police_police_kit_law_book_lectern : "{A4C17E2B9D305F68}Prefabs/Props/Police/LF_LawBookLectern.et" {
- coords 9641.462 17.536 1586.272
+ coords 9641.462 17.66 1586.272
  angleY 68
 }
 GenericEntity Fit_saint_pierre_police_police_kit_rank_board : "{6F2A9C41B7D305E8}Prefabs/Props/Police/LF_RankBoard.et" {
