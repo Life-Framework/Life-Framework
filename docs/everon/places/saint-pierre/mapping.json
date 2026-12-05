@@ -88,6 +88,7 @@
   },
   "fuel": {
    "building": "b101",
+   "kit": "saint-pierre-fuel",
    "why": [
     "FuelStation_E_01_building (fuel), 60 m2, 2 door entities, 169 m N of the scout centre (9705.4, 1726.8)",
     "the vanilla fuel station on the north road (FuelStation_E_01_building, the tank b105 beside it)"
