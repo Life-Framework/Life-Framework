@@ -1,0 +1,42 @@
+GenericEntity Home_kermovan_sp_b11 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "kermovan.home.sp-b11"
+  }
+ }
+ coords 6376.49 6.3 9625.92
+}
+GenericEntity HomeSign_kermovan_sp_b11 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "kermovan.home.sp-b11"
+  }
+ }
+ coords 6380.665 5.632 9618.628
+ angleY 108
+}
+GenericEntity Home_kermovan_sp_b14 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "kermovan.home.sp-b14"
+  }
+ }
+ coords 6334.66 4.7 9629.17
+}
+GenericEntity HomeSign_kermovan_sp_b14 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "kermovan.home.sp-b14"
+  }
+ }
+ coords 6336.322 5.531 9635.372
+ angleY 15
+}
