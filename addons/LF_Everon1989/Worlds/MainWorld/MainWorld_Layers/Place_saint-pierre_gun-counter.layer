@@ -15,7 +15,7 @@ GenericEntity Fit_saint_pierre_gun_counter_lf_gun_counter : "{F7EEC900E44C3CCA}P
    m_sOutletId "gun_counter"
   }
  }
- coords 9685.713 13.107 1525.55
+ coords 9685.713 13.045 1525.55
  angleY 51
 }
 LF_NpcBaseEntity Fit_saint_pierre_gun_counter_gun_counter_clerk : "{7DF1D48E0AF60852}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_2.et" {
@@ -23,11 +23,11 @@ LF_NpcBaseEntity Fit_saint_pierre_gun_counter_gun_counter_clerk : "{7DF1D48E0AF6
  angleY 51
 }
 GenericEntity Fit_saint_pierre_gun_counter_lf_weapon_rack_stand_display_door : "{96114332715F34A3}Prefabs/Props/Commercial/LF_WeaponRackStand_Display.et" {
- coords 9684.027 13.107 1525.408
+ coords 9683.914 13.045 1525.547
  angleY 141
 }
 GenericEntity Fit_saint_pierre_gun_counter_gun_display_stand_door : "{AC4B253352965EE9}Prefabs/Buildings/GunStore/Furniture/GunStore_RackDisplay_Stand.et" {
- coords 9683.561 13.129 1525.03
+ coords 9683.447 13.129 1525.17
  angleY 141
 }
 GenericEntity Fit_saint_pierre_gun_counter_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {

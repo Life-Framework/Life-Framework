@@ -71,7 +71,8 @@
         }
       ],
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.062
     },
     {
       "id": "gun-counter-clerk",
@@ -96,13 +97,14 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -5.2,
+        -5.38,
         0.229,
         0.9
       ],
       "yaw": 90,
       "wall": "free",
-      "floor": "f0"
+      "floor": "f0",
+      "lift": -0.062
     },
     {
       "id": "gun-display-stand-door",
@@ -111,7 +113,7 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        -5.2,
+        -5.38,
         0.229,
         0.3
       ],
