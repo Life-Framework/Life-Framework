@@ -10394,6 +10394,21 @@ StringTable {
      Target_en_us "The town square is a safe zone. Within 30 meters of the fountain nobody can hurt anyone: a shot fired on, into, or out of the square does no harm."
      Comment "Safe zone sign card, What section."
     }
+    CustomStringTableItem "{B9B5D55D1FEF147E}" {
+     Id "LF-Sign_SaintPierreHall_How"
+     Target_en_us "Walk in and ask the clerk at the counter. Open every day."
+     Comment "How line of the Saint-Pierre town hall sign (island polish #7053)."
+    }
+    CustomStringTableItem "{A99834B7A85AB81D}" {
+     Id "LF-Sign_SaintPierreHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Saint-Pierre town hall fascia over the door (island polish #7053). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{457DB199C264CBD9}" {
+     Id "LF-Sign_SaintPierreHall_What"
+     Target_en_us "The town hall: the clerk keeps the register and the notices for Saint-Pierre."
+     Comment "What line of the Saint-Pierre town hall sign (island polish #7053)."
+    }
     CustomStringTableItem "{A67F5E5EC90DB73E}" {
      Id "LF-Sign_SeedFeed_How"
      Target_en_us "Walk in and ask the clerk at the counter. Open every day."
