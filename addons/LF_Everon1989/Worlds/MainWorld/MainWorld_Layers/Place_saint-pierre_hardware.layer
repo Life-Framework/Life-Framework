@@ -1,0 +1,124 @@
+GenericEntity Fit_saint_pierre_hardware_Place {
+ components {
+  LF_PlaceComponent "{325CBED015F0C223}" {
+   m_sKind "StoreCounter"
+   m_sId "saint-pierre.hardware"
+  }
+  LF_FittedBuildingComponent "{9E8DE6E84044A9D6}" {
+  }
+ }
+ coords 9791.7 5.8 1424
+}
+GenericEntity Fit_saint_pierre_hardware_clear {
+ components {
+  LF_BaseWorldClearComponent "{8833FC4CA5AB012F}" {
+   m_sBuilding "{F51B9B9BD15BBE64}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_householdwares.et"
+   m_aPrefabs {
+    "{912A784B79C35318}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_HouseholdWares.et"
+   }
+  }
+ }
+ coords 9791.7 5.6 1424
+}
+GenericEntity Fit_saint_pierre_hardware_hardware_shop_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{7C21A0B5D93E4F10}" {
+   m_sShopName "#LF-Shop_Name_Hardware"
+   m_sShopDescription "#LF-Shop_Desc_Hardware"
+   m_sStockId "hardware"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{7C21A0B5D93E4F11}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{7C21A0B5D93E4F12}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_ShopAction "{7C21A0B5D93E4F13}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{7C21A0B5D93E4F14}" {
+      Name "#LF-Shop_Open_Hardware"
+      Description "#LF-Shop_OpenDesc_Hardware"
+     }
+    }
+   }
+  }
+ }
+ coords 9791.812 6.838 1422.801
+ angleY -111
+}
+GenericEntity Fit_saint_pierre_hardware_hardware_miners_counter : "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et" {
+ coords 9794.916 5.789 1422.878
+ angleY 69
+}
+GenericEntity Fit_saint_pierre_hardware_hardware_miners_till : "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et" {
+ components {
+  LF_ShopComponent "{6B3C1D2E4F5A7091}" {
+   m_sShopName "#LF-Shop_Name_MinersSupply"
+   m_sShopDescription "#LF-Shop_Desc_MinersSupply"
+   m_sOutletId "miners_supply"
+  }
+  ActionsManagerComponent "{5A4B0B84C86E4845}" {
+   ActionContexts {
+    UserActionContext "{7C21A0B5D93E4F11}" {
+     ContextName "default"
+     Radius 1.6
+     Position PointInfo "{7C21A0B5D93E4F12}" {
+      Offset 0 0.3 0.35
+     }
+    }
+   }
+   additionalActions {
+    LF_ShopAction "{7C21A0B5D93E4F13}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{7C21A0B5D93E4F14}" {
+      Name "#LF-Shop_Open_Hardware"
+      Description "#LF-Shop_OpenDesc_Hardware"
+     }
+    }
+   }
+  }
+ }
+ coords 9794.772 6.828 1423.251
+ angleY -111
+}
+LF_NpcBaseEntity Fit_saint_pierre_hardware_hardware_clerk : "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et" {
+ coords 9790.941 5.799 1422.209
+ angleY 69
+}
+GenericEntity Fit_saint_pierre_hardware_hardware_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hardware"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.12 0.25 0.4
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 9799.821 8.63 1424.065
+ angleY 69
+}
+GenericEntity Fit_saint_pierre_hardware_hardware_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9791.375 9.45 1420.662
+ angleY 69
+}
+GenericEntity Fit_saint_pierre_hardware_hardware_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9793.638 9.45 1423.137
+ angleY 69
+}
+GenericEntity Fit_saint_pierre_hardware_hardware_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9796.976 9.45 1422.812
+ angleY 69
+}
+GenericEntity Fit_saint_pierre_hardware_hardware_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9797.839 9.45 1424.75
+ angleY 69
+}
