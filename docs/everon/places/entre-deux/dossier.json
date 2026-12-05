@@ -2259,6 +2259,30 @@
      "distance": 14.3
     },
     "distance": 48.4
+   },
+   {
+    "id": "p2",
+    "x": 5756,
+    "z": 7048,
+    "width": 10,
+    "depth": 12,
+    "area": 120,
+    "ground": {
+     "min": 215.5,
+     "max": 217
+    },
+    "nearestRoad": {
+     "name": "NW-SE road r07",
+     "distance": 8.5
+    },
+    "nearestBuilding": {
+     "id": "b11",
+     "type": "house",
+     "stem": "House_Village_E_1I04t_red",
+     "distance": 14
+    },
+    "distance": 20,
+    "note": "hand-added (#7144): the lawn in the triangle of r07, r01 and r02, the scout's preferred pole spot; the free-plot finder keeps 4.5 m off a road's centre line and misses it; p1 is fenced in on all four sides"
    }
   ],
   "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"
