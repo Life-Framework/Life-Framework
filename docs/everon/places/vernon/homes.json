@@ -1,0 +1,86 @@
+{
+ "schema": 1,
+ "place": "vernon",
+ "homes": [
+  {
+   "id": "sp:b04",
+   "houseId": "vernon.home.sp-b04",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b25",
+   "houseId": "vernon.home.sp-b25",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b41",
+   "houseId": "vernon.home.sp-b41",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b49",
+   "houseId": "vernon.home.sp-b49",
+   "tier": "T5",
+   "price": 13000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b05",
+   "type": "shed",
+   "partOf": "sp:b04",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b29",
+   "type": "shed",
+   "partOf": "sp:b25",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b30",
+   "type": "farm-small",
+   "partOf": "sp:b25",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b31",
+   "type": "farm-small",
+   "partOf": "sp:b41",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b32",
+   "type": "farm-small",
+   "partOf": "sp:b41",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b42",
+   "type": "shed",
+   "partOf": "sp:b49",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b43",
+   "type": "shed",
+   "partOf": "sp:b41",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b51",
+   "type": "farm",
+   "partOf": "sp:b49",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b52",
+   "type": "shed",
+   "partOf": "sp:b49",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}
