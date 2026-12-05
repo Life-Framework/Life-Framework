@@ -1,6 +1,6 @@
 {
  "place": "laruns",
- "at": "2026-12-04",
+ "at": "2026-12-05",
  "glows": {},
  "lamps": {
   "Lamp_front_lr_sale_b06": {
@@ -16,6 +16,11 @@
   "Lamp_front_lr_pub": {
    "y": 82.78,
    "ty": 82.78,
+   "on": "Eden"
+  },
+  "Lamp_front_lr_bench_b11": {
+   "y": 80.81,
+   "ty": 80.81,
    "on": "Eden"
   }
  },

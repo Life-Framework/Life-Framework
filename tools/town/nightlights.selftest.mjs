@@ -92,14 +92,14 @@ const file = layerPath(ROOT, "saint-philippe");
 if (gameVfsSync()) check(existsSync(file) && readFileSync(file, "utf8") === text, "Lights_saint-philippe.layer matches the script (rerun node tools/town/nightlights.mjs saint-philippe)");
 else console.log("note: no game install here: the committed Lights layer is not compared (its lamps' frame needs the paks)");
 
-// Laruns (#6225): a lamp for each dark front (two for-sale plates and the locked pub door), none doubled on the hall, whose kit
+// Laruns (#6225): a lamp for each dark front (two for-sale plates, the locked pub door and the b11 bench, #7145), none doubled on the hall, whose kit
 // carries its own window glows. The lamp stays within sight of its sign and off the carriageway.
 {
   const lr = loadPlace(ROOT, "laruns");
   const lrSeats = seatsPath(ROOT, "laruns");
   const built = buildAll(lr, existsSync(lrSeats) ? JSON.parse(readFileSync(lrSeats, "utf8")) : null);
   const lrFronts = FRONTS.filter((f) => f.place === "laruns");
-  check(lrFronts.length === 3 && built.errors.length === 0, `Laruns lights build with a lamp for each dark front (${built.errors.join("; ")})`);
+  check(lrFronts.length === 4 && built.errors.length === 0, `Laruns lights build with a lamp for each dark front (${built.errors.join("; ")})`);
   check(built.lamps.filter((l) => l.front).length === lrFronts.length, "every Laruns front has its lamp");
   check(!built.glows.some((g) => g.name.includes("b04")), "the hall's glows live in its kit: the generator writes none for it");
   for (const f of lrFronts) {
@@ -138,7 +138,7 @@ else console.log("note: no game install here: the committed Lights layer is not 
   const edSeats = seatsPath(ROOT, "entre-deux");
   const built = buildAll(ed, existsSync(edSeats) ? JSON.parse(readFileSync(edSeats, "utf8")) : null);
   const edFronts = FRONTS.filter((f) => f.place === "entre-deux");
-  check(edFronts.length === 4 && built.errors.length === 0, `Entre-Deux lights build with a lamp for each of the four sale plates (${built.errors.join("; ")})`);
+  check(edFronts.length === 5 && built.errors.length === 0, `Entre-Deux lights build with a lamp for each of the four sale plates and the board bench (${built.errors.join("; ")})`);
   check(built.lamps.filter((l) => l.front).length === edFronts.length, "every Entre-Deux front has its lamp");
   check(!built.glows.some((g) => g.id === "sp:b23"), "the hall's glows live in its kit: the generator writes none for it");
   for (const f of edFronts) {
