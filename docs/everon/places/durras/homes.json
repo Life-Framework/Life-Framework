@@ -1,0 +1,80 @@
+{
+ "schema": 1,
+ "place": "durras",
+ "homes": [
+  {
+   "id": "sp:b05",
+   "houseId": "durras.home.sp-b05",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b09",
+   "houseId": "durras.home.sp-b09",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b12",
+   "houseId": "durras.home.sp-b12",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b17",
+   "houseId": "durras.home.sp-b17",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b30",
+   "houseId": "durras.home.sp-b30",
+   "tier": "T5",
+   "price": 13000
+  },
+  {
+   "id": "sp:b40",
+   "houseId": "durras.home.sp-b40",
+   "tier": "T2",
+   "price": 6000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b07",
+   "type": "shed",
+   "partOf": "sp:b05",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b10",
+   "type": "shed",
+   "partOf": "sp:b12",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b11",
+   "type": "shed",
+   "partOf": "sp:b05",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b24",
+   "type": "shed",
+   "partOf": "sp:b17",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b32",
+   "type": "farm",
+   "partOf": "sp:b30",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b42",
+   "type": "shed",
+   "partOf": "sp:b40",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}
