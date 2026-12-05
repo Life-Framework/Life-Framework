@@ -1,0 +1,27 @@
+// Source of the `regina-turf` kit (tools/town/kits/regina-turf.json, #7153): Régina's turf pole on free plot p5 (north-centre, in a north-south line across the slope), dressed. `town fit` reads each row's prefab and
+// component GUIDs from here. Coordinates are offsets from the centre of the hostless plot the slot anchors on (frame: the plot, unturned).
+// The pole is the pack prefab LF_TurfPole.et (its id is the place slug, the row in the pack's LF_TurfPoles_Everon1989.conf); the rest is vanilla.
+GenericEntity Turf_Pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "regina"
+  }
+ }
+ coords 0 0 12
+}
+GenericEntity Turf_Bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords -3.2 0 12
+ angleY 90
+}
+GenericEntity Turf_Bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 3 0 9.2
+}
+GenericEntity Turf_Lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 4.2 0 15.6
+}
+GenericEntity Turf_Flowers_A : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords -3.6 0 15.2
+}
+GenericEntity Turf_Flowers_B : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 3.4 0 12.2
+}

@@ -1,0 +1,33 @@
+GenericEntity Fit_regina_turf_Place {
+ components {
+  LF_PlaceComponent "{9A277599BA9211D2}" {
+   m_sKind "turf-pole"
+   m_sId "regina.turf"
+  }
+ }
+ coords 7102.9 145.3 2271.2
+}
+GenericEntity Fit_regina_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "regina"
+  }
+ }
+ coords 7102.9 144.13 2283.2
+}
+GenericEntity Fit_regina_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7099.7 144.578 2283.2
+ angleY 90
+}
+GenericEntity Fit_regina_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7105.9 143.889 2280.4
+}
+GenericEntity Fit_regina_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 7107.1 0 2286.8
+}
+GenericEntity Fit_regina_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 7099.3 144.454 2286.4
+}
+GenericEntity Fit_regina_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 7106.3 143.641 2283.4
+}
