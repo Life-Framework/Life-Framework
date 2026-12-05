@@ -73,7 +73,7 @@
       "yaw": 128,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.285
+      "lift": 0.015
     },
     {
       "id": "bin",
@@ -140,7 +140,7 @@
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.045
+      "lift": 0
     }
   ]
 }
