@@ -13,6 +13,7 @@
  "slots": {
   "arrival": {
    "building": "b54",
+   "kit": "saint-pierre-arrival",
    "why": [
     "MunicipalOffice_E_01 (government), 429 m2, 16 door entities, 115 m S of the scout centre (9712.7, 1445.8)",
     "the town hall (government office) on the south road, the vanilla civic building: the clerk, the job counter and the town's first stop, as at Saint-Philippe b45"
