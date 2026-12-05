@@ -556,19 +556,24 @@
       "why": "The same bird flock (SCR_Bird) the engine moves: the seagull flock spawns at its row on the dock apron (y 1.59, 0 m over the ground) and the probe finds the flock entity wherever it has wandered (#4586)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|durras_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|erquy_|morton_|lamentin_|lemoule_|etoupe_|kermovan_|saint_pierre_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_[a-z0-9_]+?_([a-z0-9]+(?:_[a-z0-9]+)*)_\\1_lamp_\\d+ [^ ]*LF_LightCeiling_Interior\\.et",
       "kind": "floating",
-      "why": "A ceiling fixture (LF_LightCeiling_Interior, a chandelier hung from the slab of the island host building) has nothing under it but the room: the audit reads the counter or floor 0.4 to 0.9 m below its hanging bottom. The kit row is a free mount at the ceiling height (#4718)."
+      "why": "A ceiling fixture (LF_LightCeiling_Interior, a chandelier hung from the slab of the island host building) has nothing under it but the room: the audit reads the counter or floor 0.4 to 0.9 m below its hanging bottom. The kit row is a free mount at the ceiling height (#4718). The pattern is any place's `Fit_<place>_<slot>_<slot>_lamp_<n>` row on that one prefab, so a new village adds no line here."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|durras_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|erquy_|morton_|lamentin_|lemoule_|etoupe_|kermovan_|saint_pierre_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_[a-z0-9_]+?_([a-z0-9]+(?:_[a-z0-9]+)*)_\\1_lamp_\\d+ [^ ]*LF_LightCeiling_Interior\\.et",
       "kind": "contact",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|durras_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|erquy_|morton_|lamentin_|lemoule_|etoupe_|kermovan_|saint_pierre_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_[a-z0-9_]+?_([a-z0-9]+(?:_[a-z0-9]+)*)_\\1_lamp_\\d+ [^ ]*LF_LightCeiling_Interior\\.et",
       "kind": "overhang",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
+    },
+    {
+      "match": "^Fit_meaux_speedtrap_speedtrap_lamp_\\d ",
+      "kind": "floating",
+      "why": "The two street lamps of the Meaux speed-trap lay-by (LampStreet_E_01_4m, a terrain-frame row) stood under the old per-place ceiling-lamp pattern, which matched them by name only; kept as its own row when that pattern became prefab-specific (#4778)."
     },
     {
       "match": "^Fit_outpost_north_camp_outpost_gate_sandbag_",
@@ -801,6 +806,11 @@
       "match": "^Fit_etoupe_hall_hall_(?:desk|chair_[12])",
       "kind": "through-wall",
       "why": "The Etoupe hall's clerk desk and waiting chairs stand on the parquet of the House_Mountain_E_1I01 big room (look place:etoupe/hall --interior auto, the desk and chair close-ups of the contact sheet): the island shell's floor mesh varies 2 to 10 cm under them, so the audit reads a few centimetres of gap or sink, and the shell's collision box counts as the surface they stand in. The rows are the Le Moule hall's kit rows; nothing is visibly floating or buried in the pictures."
+    },
+    {
+      "match": "^Fit_regina_hall_hall_(?:chair_[12])",
+      "kind": "contact",
+      "why": "The Regina hall's two waiting chairs stand on the parquet of the House_Town_E_2I03 east room (look place:regina/hall --interior auto, the chair close-ups of the contact sheet): the island shell's floor mesh varies a centimetre under them, so the audit reads 1.0 cm of sink; both chairs sit flat on the boards in the pictures."
     }
   ]
 }

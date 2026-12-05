@@ -9,6 +9,17 @@ GenericEntity Fit_meaux_pub_Place {
  }
  coords 4474.1 13.8 9458.3
 }
+GenericEntity Fit_meaux_pub_clear {
+ components {
+  LF_BaseWorldClearComponent "{9F049D234E6D2AEC}" {
+   m_sBuilding "{7BFECEE28B046E72}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_V3_UCeperu.et"
+   m_aPrefabs {
+    "{234CF9A4AE06D5ED}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_02_Pub_V1.et"
+   }
+  }
+ }
+ coords 4474.1 13.8 9458.3
+}
 LF_NpcBaseEntity Fit_meaux_pub_bar_barkeeper : "{4439B0A5C0000003}Configs/Npcs/LF_Npc_Townsfolk_Barkeeper.et" {
  components {
   LF_PlaceComponent "{9586E9865DD637CE}" {
