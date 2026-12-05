@@ -110,22 +110,6 @@ GenericEntity Lock_saint_pierre_sp_b27 : "{9D4A2E6B1F83C570}Prefabs/Systems/Hous
  }
  coords 9783.85 1 1526.82
 }
-GenericEntity Lock_saint_pierre_sp_b31 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9590.9 23.6 1600.76
-}
-GenericEntity Lock_saint_pierre_sp_b36 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9630.24 24.4 1467.55
-}
 GenericEntity Lock_saint_pierre_sp_b44 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -141,30 +125,6 @@ GenericEntity Lock_saint_pierre_sp_b49 : "{9D4A2E6B1F83C570}Prefabs/Systems/Hous
   }
  }
  coords 9617.6 22.6 1644.5
-}
-GenericEntity Lock_saint_pierre_sp_b51 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9634.02 24.4 1457.96
-}
-GenericEntity Lock_saint_pierre_sp_b56 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9776.1 12.3 1636.4
-}
-GenericEntity Lock_saint_pierre_sp_b57 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9749.07 10.7 1454.47
 }
 GenericEntity Lock_saint_pierre_sp_b59 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
@@ -197,14 +157,6 @@ GenericEntity Lock_saint_pierre_sp_b62 : "{9D4A2E6B1F83C570}Prefabs/Systems/Hous
   }
  }
  coords 9811.1 1.6 1527.2
-}
-GenericEntity Lock_saint_pierre_sp_b68 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9803.3 10 1625.1
 }
 GenericEntity Lock_saint_pierre_sp_b69 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
@@ -270,14 +222,6 @@ GenericEntity Lock_saint_pierre_sp_b77 : "{9D4A2E6B1F83C570}Prefabs/Systems/Hous
  }
  coords 9781.9 5.4 1447.7
 }
-GenericEntity Lock_saint_pierre_sp_b79 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9624.13 23.7 1425.9
-}
 GenericEntity Lock_saint_pierre_sp_b81 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -293,14 +237,6 @@ GenericEntity Lock_saint_pierre_sp_b83 : "{9D4A2E6B1F83C570}Prefabs/Systems/Hous
   }
  }
  coords 9829.8 8.3 1609.3
-}
-GenericEntity Lock_saint_pierre_sp_b85 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9808.49 10.8 1653.52
 }
 GenericEntity Lock_saint_pierre_sp_b87 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
@@ -326,14 +262,6 @@ GenericEntity Lock_saint_pierre_sp_b90 : "{9D4A2E6B1F83C570}Prefabs/Systems/Hous
  }
  coords 9845.7 7.7 1573.2
 }
-GenericEntity Lock_saint_pierre_sp_b91 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9640.34 23.9 1405.8
-}
 GenericEntity Lock_saint_pierre_sp_b93 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -341,22 +269,6 @@ GenericEntity Lock_saint_pierre_sp_b93 : "{9D4A2E6B1F83C570}Prefabs/Systems/Hous
   }
  }
  coords 9847.9 7.7 1591.8
-}
-GenericEntity Lock_saint_pierre_sp_b94 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9828.21 9.7 1643.07
-}
-GenericEntity Lock_saint_pierre_sp_b95 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9530 31.1 1593.4
 }
 GenericEntity Lock_saint_pierre_sp_b96 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
@@ -445,22 +357,6 @@ GenericEntity Lock_saint_pierre_sp_b113 : "{9D4A2E6B1F83C570}Prefabs/Systems/Hou
   }
  }
  coords 9801.7 5.2 1411.3
-}
-GenericEntity Lock_saint_pierre_sp_b115 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9873.3 6.9 1597.1
-}
-GenericEntity Lock_saint_pierre_sp_b117 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 9869.59 7.5 1625.51
 }
 GenericEntity Lock_saint_pierre_sp_b118 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {

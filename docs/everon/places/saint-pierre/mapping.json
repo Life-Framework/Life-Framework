@@ -78,6 +78,7 @@
   },
   "hardware": {
    "building": "b102",
+   "kit": "saint-pierre-hardware",
    "why": [
     "ShopHouse_E_2I01t_householdwares (shop), 208.3 m2, 14 door entities, 169 m SE of the scout centre (9791.7, 1424)",
     "the vanilla household-wares shop house on the south-east road: hardware and household goods"

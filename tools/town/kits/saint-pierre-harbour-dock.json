@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "kit": "saint-pierre-harbour-dock",
+  "system": "jobs",
+  "source": {
+    "file": "addons/LifeFramework/Prefabs/Props/LF_ExportCraneSpot.et",
+    "group": "*",
+    "also": [
+      "addons/LF_Everon1989/Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "tools/town/kits/sources/saint-philippe-dock-dock-props.txt"
+    ],
+    "origin": "prefab",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        39.43,
+        37.22
+      ],
+      "max": [
+        44.53,
+        49.82
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "The export crane hand-in spot on the open quay apron of the Saint-Pierre harbour, on the paving between the two crane rails east of the harbour crane (the lane is 6 m wide, so the Saint-Philippe dock kit's cargo dressing is laid out along the quay instead of across it): the pallet, crate and cardboard staging pile and the pallet jack to the east of the spot, two oil drums, a lantern with its night glow and a pole plate beside it, a second lantern lighting the east end so the staging and the net are not lost at 22:00, and a net heap, rope coil and two lobster pots at the east end. The frame is the harbour office b01 (Office_E_01_ENP, yaw 105); the apron lies 50 m south-east of it. The 4 m west of the spot stays clear so a van can back up within 3 m. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "crane-spot",
+      "name": "Dock_CraneSpot",
+      "prefab": "{897C2A6F02D75762}Prefabs/Props/LF_ExportCraneSpot.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        41.93,
+        0,
+        37.22
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-box",
+      "name": "Dock_StageBox",
+      "prefab": "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        40.73,
+        0,
+        43.02
+      ],
+      "yaw": 8,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-mars",
+      "name": "Dock_StageMars",
+      "prefab": "{0B0479E79F7D60D5}Prefabs/Props/Industrial/Pallets/MarsBox_01_blue.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        40.63,
+        0,
+        44.52
+      ],
+      "yaw": 100,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-crate",
+      "name": "Dock_StageCrate",
+      "prefab": "{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        39.43,
+        0,
+        45.82
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-cardboard",
+      "name": "Dock_StageCardboard",
+      "prefab": "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        42.73,
+        0,
+        45.72
+      ],
+      "yaw": 40,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-jack",
+      "name": "Dock_StageJack",
+      "prefab": "{4BF528DF7A469909}Prefabs/Props/Construction/PalletJack_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        42.33,
+        0,
+        40.22
+      ],
+      "yaw": 70,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stage-pile",
+      "name": "Dock_StagePile",
+      "prefab": "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        41.53,
+        0,
+        47.42
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-a",
+      "name": "Dock_BarrelA",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        44.43,
+        0,
+        43.82
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "barrel-b",
+      "name": "Dock_BarrelB",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        44.53,
+        0,
+        44.92
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "net",
+      "name": "Dock_Net",
+      "prefab": "{71B834B133AA3DB3}Prefabs/Props/Naval/FishingNet_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        44.33,
+        0,
+        49.22
+      ],
+      "yaw": 30,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "rope",
+      "name": "Dock_Rope",
+      "prefab": "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        42.53,
+        0,
+        49.82
+      ],
+      "yaw": 120,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "trap-a",
+      "name": "Dock_TrapA",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        40.13,
+        0,
+        49.62
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "trap-b",
+      "name": "Dock_TrapB",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        39.53,
+        0,
+        48.42
+      ],
+      "yaw": 80,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern",
+      "name": "Dock_Lantern",
+      "prefab": "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        39.63,
+        0,
+        40.42
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern-glow",
+      "name": "Dock_Lantern_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lantern",
+      "offset": [
+        39.63,
+        0,
+        40.42
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern-east",
+      "name": "Dock_LanternEast",
+      "prefab": "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        43.43,
+        0,
+        48.12
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern-east-glow",
+      "name": "Dock_LanternEast_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lantern",
+      "offset": [
+        43.43,
+        0,
+        48.12
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "sign",
+      "name": "Dock_Sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        44.43,
+        0,
+        39.22
+      ],
+      "yaw": 9,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"export-crane\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}
