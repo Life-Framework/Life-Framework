@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "vernon",
+  "slot": "board",
+  "building": "b03",
+  "shared": true,
+  "kit": "vernon-board",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_vernon_board.layer",
+  "kinds": [
+    "TownBoard"
+  ],
+  "rows": 2,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_vernon_board_Place"
+  },
+  "date": "2026-12-05"
+}

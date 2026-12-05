@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kit": "vernon-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -6.64,
+        -12.44
+      ],
+      "max": [
+        -6.64,
+        -12.44
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit cut for b03 of Vernon (House_Village_E_1L02t, yaw 10, #7227), the same board as Kermovan, Etoupe and Lamentin. The hall faces the road r01 across a grass verge: its entrance, the Town Hall fascia and the green bench are on the stone terrace at the south wall. The board stands on the verge 8 m west of the entrance, in front of the garage doors, turned to face the road to the south; the hall door, the bench, the yellow bench east of the terrace and the bus shelter 12 m south stay clear. A lantern glow hangs 1 m in front of its face for 22:00. Offsets are b03-local (origin the footprint centre 9233.2, 2098.1; world = origin + rotation by 10 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        -6.64,
+        0,
+        -12.44
+      ],
+      "yaw": 180,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-glow",
+      "name": "Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-town-map",
+      "offset": [
+        -6.5,
+        2.3,
+        -13.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}

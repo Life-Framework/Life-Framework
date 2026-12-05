@@ -1,0 +1,24 @@
+GenericEntity Fit_vernon_board_Place {
+ components {
+  LF_PlaceComponent "{087AC615D0C15888}" {
+   m_sKind "TownBoard"
+   m_sId "vernon.board"
+  }
+  LF_FittedBuildingComponent "{61628BAFC473C4D4}" {
+  }
+ }
+ coords 9233.2 61.7 2098.1
+}
+GenericEntity Fit_vernon_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 9224.501 61.7 2087.002
+ angleY -170
+}
+GenericEntity Fit_vernon_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9224.472 64 2086.032
+ angleY 10
+}
