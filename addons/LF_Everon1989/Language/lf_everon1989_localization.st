@@ -10384,6 +10384,21 @@ StringTable {
      Target_en_us "27"
      Comment "Hand-painted number on the doors of the rebel Ural4320 (LF_Ural4320_RebelKit)."
     }
+    CustomStringTableItem "{99C2246EDFCD0BFF}" {
+     Id "LF-Sign_ReginaGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out front."
+     Comment "How line of the Régina garage sign (#7151)."
+    }
+    CustomStringTableItem "{D2B862DA72CF3033}" {
+     Id "LF-Sign_ReginaGarage_Title"
+     Target_en_us "Régina"
+     Comment "Title painted on the Régina garage fascia (#7151). Village name only: 'Régina Garage' would clip like Villeneuf Garage did (#6907). Shown in the prompt as Read: Régina."
+    }
+    CustomStringTableItem "{9B3F0001E9A91C2C}" {
+     Id "LF-Sign_ReginaGarage_What"
+     Target_en_us "The Régina garage in the workshop annex on the main street: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Régina garage sign (#7151)."
+    }
     CustomStringTableItem "{EE309AE6ADFB43D4}" {
      Id "LF-Sign_ReginaHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
@@ -10533,6 +10548,21 @@ StringTable {
      Id "LF-Sign_SafeZone_What"
      Target_en_us "The town square is a safe zone. Within 30 meters of the fountain nobody can hurt anyone: a shot fired on, into, or out of the square does no harm."
      Comment "Safe zone sign card, What section."
+    }
+    CustomStringTableItem "{8EB6BDB6AAB71CDB}" {
+     Id "LF-Sign_SaintPierreBank_How"
+     Target_en_us "Step up to the window and talk to the teller, or use the cash machine on the front wall beside the door."
+     Comment "How line of the Saint-Pierre bank sign (#7056)."
+    }
+    CustomStringTableItem "{A2A9882F5000C254}" {
+     Id "LF-Sign_SaintPierreBank_Title"
+     Target_en_us "Saint-Pierre Bank"
+     Comment "Title painted on the Saint-Pierre bank fascia over the street door (#7056). Shown in the prompt as Read: Saint-Pierre Bank."
+    }
+    CustomStringTableItem "{ACB905470055689C}" {
+     Id "LF-Sign_SaintPierreBank_What"
+     Target_en_us "The harbor town's bank branch on the square: one teller window and a cash machine. Your account lives here."
+     Comment "What line of the Saint-Pierre bank sign (#7056)."
     }
     CustomStringTableItem "{B9B5D55D1FEF147E}" {
      Id "LF-Sign_SaintPierreHall_How"

@@ -1,0 +1,110 @@
+GenericEntity Fit_saint_pierre_bank_Place {
+ components {
+  LF_PlaceComponent "{F5755BE9395B598B}" {
+   m_sKind "Bank"
+   m_sId "saint-pierre.bank"
+  }
+  LF_FittedBuildingComponent "{9E64680A5BC92295}" {
+  }
+ }
+ coords 9678.1 13.9 1533.4
+}
+GenericEntity Fit_saint_pierre_bank_Place_BankCounter {
+ components {
+  LF_PlaceComponent "{CF277DA379F2C84E}" {
+   m_sKind "BankCounter"
+   m_sId "saint-pierre.bank"
+  }
+ }
+ coords 9678.1 13.9 1533.4
+}
+GenericEntity Fit_saint_pierre_bank_clear {
+ components {
+  LF_BaseWorldClearComponent "{C359FE2F41092A1E}" {
+   m_sBuilding "{27CC3110521583D6}Prefabs/Structures/Houses/Town/House_Town_E_2I02/House_Town_E_2I02_v2.et"
+   m_aPrefabs {
+    "{0164749D6EAA4518}Prefabs/Props/Furniture/Bed_01.et"
+    "{0174739265ED5155}Prefabs/Props/Crates/Crate_01_orange.et"
+    "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et"
+    "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et"
+    "{7A63E9272B714EC7}Prefabs/Props/Civilian/AshtrayStreet_01.et"
+    "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et"
+    "{9D9312AA9984A5CE}Prefabs/Props/Garbage/Cardboard/Cardboard_Pile_08.et"
+    "{9FE49438E0414334}Prefabs/Props/Furniture/Sofa_01.et"
+    "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et"
+    "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et"
+    "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et"
+    "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et"
+    "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et"
+    "{C8C36ADC9DFC5FBB}Prefabs/Props/Crates/Crate_01_red.et"
+    "{D21DAFB24F46D64C}Prefabs/Props/Furniture/Nightstand_02.et"
+    "{E3382F292BA2A27D}Prefabs/Props/Furniture/TableCoffee_01.et"
+    "{E7FB58DA735DB7A0}Prefabs/Props/Garbage/Cardboard/Cardboard_Pile_06.et"
+    "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et"
+    "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et"
+   }
+  }
+ }
+ coords 9678.1 13.6 1533.4
+}
+GenericEntity Fit_saint_pierre_bank_bank_counter_1 : "{A1C9DEEA040208BF}Prefabs/Props/Services/Post/CounterPostOffice_01_window.et" {
+ coords 9677.043 13.6 1537.304
+ angleY 50
+}
+GenericEntity Fit_saint_pierre_bank_bank_counter_2 : "{A1C9DEEA040208BF}Prefabs/Props/Services/Post/CounterPostOffice_01_window.et" {
+ coords 9678.014 13.6 1536.147
+ angleY 50
+}
+GenericEntity Fit_saint_pierre_bank_bank_teller_cage : "{6BB3E5BFA7379ED5}Prefabs/Props/Commercial/LF_TellerCage.et" {
+ coords 9677.413 14.506 1536.63
+ angleY 50
+}
+LF_NpcBaseEntity Fit_saint_pierre_bank_bank_teller : "{5B2A1E072C8DD6B7}Prefabs/Characters/Npcs/Outfits/LF_Npc_Teller_2.et" {
+ coords 9676.915 13.851 1536.212
+ angleY 50
+}
+GenericEntity Fit_saint_pierre_bank_bank_plant : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+ coords 9676.787 13.856 1537.454
+ angleY 50
+}
+GenericEntity Fit_saint_pierre_bank_bank_bench : "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et" {
+ coords 9679.2 13.856 1539.479
+ angleY 140
+}
+GenericEntity Fit_saint_pierre_bank_bank_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "bank_saint_pierre"
+   m_vRimColor 0.85 0.68 0.3
+   m_vPaintColor 0.42 0.07 0.07
+   m_vTextColor 0.92 0.78 0.42
+  }
+ }
+ coords 9681.268 16.95 1539.192
+ angleY 50
+}
+GenericEntity Fit_saint_pierre_bank_bank_atm : "{7070D89FFB6DC880}Prefabs/Props/Money/LF_ATM.et" {
+ components {
+  LF_PlaceComponent "{7070D89FFB6DC889}" {
+   m_sId "atm.saint-pierre.b02"
+  }
+ }
+ coords 9682.957 13.63 1537.606
+ angleY 50
+}
+GenericEntity Fit_saint_pierre_bank_bank_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9679.928 17.05 1538.067
+ angleY 50
+}
+GenericEntity Fit_saint_pierre_bank_bank_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9678.626 17.05 1536.974
+ angleY 50
+}
+GenericEntity Fit_saint_pierre_bank_bank_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9676.711 17.05 1535.367
+ angleY 50
+}
+GenericEntity Fit_saint_pierre_bank_bank_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9673.833 17.05 1538.174
+ angleY 50
+}
