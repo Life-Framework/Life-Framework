@@ -42,19 +42,19 @@ GenericEntity Fit_saint_pierre_clothing_electricity_box_small_01 : "{CDE4035B661
  angleY 64
 }
 GenericEntity Fit_saint_pierre_clothing_counter_shop_01 : "{37C56F70D97B0214}Prefabs/Props/Commercial/LF_ClothesShopCounter.et" {
- coords 9708.398 12.111 1480.047
+ coords 9708.398 12.089 1480.047
  angleY 64
 }
 GenericEntity Fit_saint_pierre_clothing_shelf_shop_01 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
- coords 9711.284 12.099 1484.904
+ coords 9711.284 12.085 1484.904
  angleY 154
 }
 GenericEntity Fit_saint_pierre_clothing_shelf_shop_01_2 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
- coords 9712.318 12.099 1477.309
+ coords 9712.318 12.085 1477.309
  angleY -26
 }
 GenericEntity Fit_saint_pierre_clothing_shelf_shop_01_3 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
- coords 9714.655 12.099 1478.448
+ coords 9714.655 12.085 1478.448
  angleY -26
 }
 GenericEntity Fit_saint_pierre_clothing_lf_mannequin_denim : "{F55D2611E095EBAB}Prefabs/Props/Clothing/LF_Mannequin_Denim.et" {
