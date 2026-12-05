@@ -2,8 +2,8 @@
   "schema": 1,
   "template": "village",
   "place": "durras",
-  "status": "proposed",
-  "note": "Card #7043 (island polish #6021) proposes the village template's required slots (hall, board), the village's own pub, the garage in its one real garage building, the turf pole and the street-life and parked-cars drops, so the farm village a driver reaches on the Black Lake road reads as lived in. The tool's own proposal also put a shop on the house b05, a depot on the barn b51 and the hall on the north house b12, plus farm-plot and speedtrap on plots 108 to 160 m out. Durras has no shop, fuel station or factory that suits (a shop would invent a business for a village of homes and farms), so those slots stay unmapped; the barn b51 is 178 m south with no walkable floor and stays a locked barn. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map durras --check --template village` passes.",
+  "status": "approved",
+  "note": "Card #7043 (island polish #6021) proposes the village template's required slots (hall, board), the village's own pub, the garage in its one real garage building, the turf pole and the street-life and parked-cars drops, so the farm village a driver reaches on the Black Lake road reads as lived in. The tool's own proposal also put a shop on the house b05, a depot on the barn b51 and the hall on the north house b12, plus farm-plot and speedtrap on plots 108 to 160 m out. Durras has no shop, fuel station or factory that suits (a shop would invent a business for a village of homes and farms), so those slots stay unmapped; the barn b51 is 178 m south with no walkable floor and stays a locked barn. Approved by the lead 2026-12-05 as proposed: the garage stays on b41 (a real garage, 149 m out is fine) and the turf stays on plot p5 by the road (props go on its level part). `tools\\cli town map durras --check --template village` passes.",
   "dossier": {
     "schema": 1,
     "generated": "2026-12-05",
