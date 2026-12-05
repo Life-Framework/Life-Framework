@@ -122,19 +122,19 @@
       "text": "You. Keep your distance, please."
     },
     "greet": {
-      "text": "Anselme Caron. I sort the parcels at the depot, so if your post is late, blame the ferry, not me."
+      "text": "Hello there. I sort the parcels at the depot, so if your post is late, blame the ferry, not me."
     },
     "greet_friendly": {
       "text": "Hello, hello. No parcel for you today, I am afraid."
     },
     "greet_regular": {
-      "text": "Ah, my friend! Marius made too much soup again. Come by tonight."
+      "text": "Ah, my friend! I made too much soup again. Come by tonight."
     },
     "about_work": {
       "text": "Letters, parcels, the odd crate of machine parts for the farms. If you want work, the depot pays by the drop. Ask at the counter."
     },
     "about_family": {
-      "text": "Marius is my brother. He spends his mornings at the cafe and knows everything before the newspaper does."
+      "text": "I have a brother who spends his mornings at the cafe and knows everything before the newspaper does."
     },
     "about_town": {
       "text": "We came over from the mainland long before all this. Now half the street are new faces from the Zone. Good people. Tired people."
@@ -148,7 +148,7 @@
   },
   "replies": {
     "work": "What do you do at the depot?",
-    "family": "Who is Marius?",
+    "family": "Do you have family here?",
     "town": "Have you lived here long?",
     "bye": "Goodbye.",
     "van": "Tell me about the van run."

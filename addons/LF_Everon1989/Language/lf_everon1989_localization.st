@@ -3321,7 +3321,7 @@ StringTable {
     }
     CustomStringTableItem "{CD365C03E5B40FA0}" {
      Id "LF-Dialogue_ResidentAnselme_AboutFamily"
-     Target_en_us "Marius is my brother. He spends his mornings at the cafe and knows everything before the newspaper does."
+     Target_en_us "I have a brother who spends his mornings at the cafe and knows everything before the newspaper does."
      Comment "Dialogue caption, spoken by the resident_anselme NPC (text only; tools/assets/dialogue/resident_anselme). Changing it needs: tools\\cli asset dialogue resident_anselme"
     }
     CustomStringTableItem "{04C501AFD83A49C8}" {
@@ -3346,7 +3346,7 @@ StringTable {
     }
     CustomStringTableItem "{A38CD21D1F928316}" {
      Id "LF-Dialogue_ResidentAnselme_Greet"
-     Target_en_us "Anselme Caron. I sort the parcels at the depot, so if your post is late, blame the ferry, not me."
+     Target_en_us "Hello there. I sort the parcels at the depot, so if your post is late, blame the ferry, not me."
      Comment "Dialogue caption, spoken by the resident_anselme NPC (text only; tools/assets/dialogue/resident_anselme). Changing it needs: tools\\cli asset dialogue resident_anselme"
     }
     CustomStringTableItem "{86B0D34320EBCD31}" {
@@ -3361,7 +3361,7 @@ StringTable {
     }
     CustomStringTableItem "{F5F45D4080B74718}" {
      Id "LF-Dialogue_ResidentAnselme_GreetRegular"
-     Target_en_us "Ah, my friend! Marius made too much soup again. Come by tonight."
+     Target_en_us "Ah, my friend! I made too much soup again. Come by tonight."
      Comment "Dialogue caption, spoken by the resident_anselme NPC (text only; tools/assets/dialogue/resident_anselme). Changing it needs: tools\\cli asset dialogue resident_anselme"
     }
     CustomStringTableItem "{9FADC716B9FC0BBA}" {
@@ -3376,7 +3376,7 @@ StringTable {
     }
     CustomStringTableItem "{9C7587601E0525A8}" {
      Id "LF-Dialogue_ResidentAnselme_SayFamily"
-     Target_en_us "Who is Marius?"
+     Target_en_us "Do you have family here?"
      Comment "Dialogue reply the player can pick when talking to the resident_anselme NPC."
     }
     CustomStringTableItem "{56A57C39752E93D7}" {
@@ -3396,12 +3396,12 @@ StringTable {
     }
     CustomStringTableItem "{AA8C36A200C82511}" {
      Id "LF-Dialogue_ResidentMireille_AboutAnniversary"
-     Target_en_us "The town anniversary is coming. The mayor has the whole square scrubbed. Bastien does love a speech."
+     Target_en_us "The town anniversary is coming. The mayor has the whole square scrubbed. He does love a speech."
      Comment "Dialogue caption, spoken by the resident_mireille NPC (text only; tools/assets/dialogue/resident_mireille). Changing it needs: tools\\cli asset dialogue resident_mireille"
     }
     CustomStringTableItem "{C9F228A9AA9EAB3C}" {
      Id "LF-Dialogue_ResidentMireille_AboutCafe"
-     Target_en_us "Odilon runs the cafe. He keeps the best table for the mayor and pretends he does not."
+     Target_en_us "The man who runs the cafe keeps the best table for the mayor and pretends he does not."
      Comment "Dialogue caption, spoken by the resident_mireille NPC (text only; tools/assets/dialogue/resident_mireille). Changing it needs: tools\\cli asset dialogue resident_mireille"
     }
     CustomStringTableItem "{54FD7200DA7DFF55}" {
@@ -3416,7 +3416,7 @@ StringTable {
     }
     CustomStringTableItem "{ECD55BE8D4B9C801}" {
      Id "LF-Dialogue_ResidentMireille_Greet"
-     Target_en_us "Good morning. Marius. Forgive me, I only came out for a coffee and a little conversation."
+     Target_en_us "Good morning. Forgive me, I only came out for a coffee and a little conversation."
      Comment "Dialogue caption, spoken by the resident_mireille NPC (text only; tools/assets/dialogue/resident_mireille). Changing it needs: tools\\cli asset dialogue resident_mireille"
     }
     CustomStringTableItem "{D608E1EFD91B9415}" {
@@ -3431,7 +3431,7 @@ StringTable {
     }
     CustomStringTableItem "{1E1D746AB72C4E67}" {
      Id "LF-Dialogue_ResidentMireille_GreetRegular"
-     Target_en_us "There you are! I was just telling Odilon about you."
+     Target_en_us "There you are! I was just telling the whole cafe about you."
      Comment "Dialogue caption, spoken by the resident_mireille NPC (text only; tools/assets/dialogue/resident_mireille). Changing it needs: tools\\cli asset dialogue resident_mireille"
     }
     CustomStringTableItem "{C7DD49231882FF53}" {
@@ -7194,6 +7194,21 @@ StringTable {
      Target_en_us "Armand Roussel"
      Comment "Durras resident durras_roussel: display name (#7138)."
     }
+    CustomStringTableItem "{7173B00000000001}" {
+     Id "LF-Resident_erquy_guillou_Name"
+     Target_en_us "Yves Guillou"
+     Comment "Erquy resident erquy_guillou: display name (#7173)."
+    }
+    CustomStringTableItem "{7173B00000000003}" {
+     Id "LF-Resident_erquy_lemoine_Name"
+     Target_en_us "Étienne Lemoine"
+     Comment "Erquy resident erquy_lemoine: display name (#7173)."
+    }
+    CustomStringTableItem "{7173B00000000002}" {
+     Id "LF-Resident_erquy_thibault_Name"
+     Target_en_us "Marie Thibault"
+     Comment "Erquy resident erquy_thibault: display name (#7173)."
+    }
     CustomStringTableItem "{7089B00000000001}" {
      Id "LF-Resident_etoupe_garnier_Name"
      Target_en_us "Françoise Garnier"
@@ -9263,6 +9278,21 @@ StringTable {
      Id "LF-Sign_Home_DurrasRoussel_Title"
      Target_en_us "Mr. A. Roussel"
      Comment "Brass name plate beside the door of durras_roussel's home on Durras (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. A. Roussel."
+    }
+    CustomStringTableItem "{7184997B8A3FB04E}" {
+     Id "LF-Sign_Home_ErquyGuillou_Title"
+     Target_en_us "Mr. Y. Guillou"
+     Comment "Brass name plate beside the door of erquy_guillou's home on Erquy (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. Y. Guillou."
+    }
+    CustomStringTableItem "{AF97197295285A82}" {
+     Id "LF-Sign_Home_ErquyLemoine_Title"
+     Target_en_us "Mr. E. Lemoine"
+     Comment "Brass name plate beside the door of erquy_lemoine's home on Erquy (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. E. Lemoine."
+    }
+    CustomStringTableItem "{527AC55173F651DA}" {
+     Id "LF-Sign_Home_ErquyThibault_Title"
+     Target_en_us "Mrs. M. Thibault"
+     Comment "Brass name plate beside the door of erquy_thibault's home on Erquy (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. M. Thibault."
     }
     CustomStringTableItem "{47369CE5D9B739B2}" {
      Id "LF-Sign_Home_EtoupeGarnier_Title"

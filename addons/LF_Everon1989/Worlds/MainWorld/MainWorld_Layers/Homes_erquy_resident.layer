@@ -1,0 +1,147 @@
+GenericEntity ResidentHome_erquy_sp_b03 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{E7C8320E41AE00B7}" {
+   m_sKind "House"
+   m_sId "erquy.home.erquy_guillou"
+  }
+ }
+ coords 10951.5 24.8 11701.3
+}
+GenericEntity ResidentPlate_erquy_sp_b03 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_erquy_guillou"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 10941.419 26.2 11697.367
+ angleY -131
+ scale 0.5
+}
+GenericEntity ResidentLight_erquy_sp_b03 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10941.23 26.9 11697.203
+}
+GenericEntity ResidentDoor_erquy_sp_b03 {
+ components {
+  LF_ResidentAnchorComponent "{F38F0988484B0DF4}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 10940.287 24.8 11696.383
+ angleY -131
+}
+GenericEntity ResidentBench_erquy_sp_b03 {
+ components {
+  LF_ResidentAnchorComponent "{03FDEF75D33190BB}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 10938.02 24.8 11696.4
+ angleY -131
+}
+GenericEntity ResidentHome_erquy_sp_b06 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{27BB3A1485817A5E}" {
+   m_sKind "House"
+   m_sId "erquy.home.erquy_thibault"
+  }
+ }
+ coords 10881.6 26.7 11711.2
+}
+GenericEntity ResidentPlate_erquy_sp_b06 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_erquy_thibault"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 10879.045 28.1 11705.8
+ angleY -133
+ scale 0.5
+}
+GenericEntity ResidentLight_erquy_sp_b06 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10878.862 28.8 11705.63
+}
+GenericEntity ResidentDoor_erquy_sp_b06 {
+ components {
+  LF_ResidentAnchorComponent "{76416965BDBD16C1}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 10877.948 24.849 11704.777
+ angleY -133
+}
+GenericEntity ResidentBench_erquy_sp_b06 {
+ components {
+  LF_ResidentAnchorComponent "{36468EB14A2DDDCD}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 10875.682 24.886 11704.715
+ angleY -133
+}
+GenericEntity ResidentHome_erquy_sp_b17 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{F2F46643818B0B2F}" {
+   m_sKind "House"
+   m_sId "erquy.home.erquy_lemoine"
+  }
+ }
+ coords 10946.6 24.6 11655.3
+}
+GenericEntity ResidentPlate_erquy_sp_b17 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_erquy_lemoine"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 10942.46 26 11661.004
+ angleY -74
+ scale 0.5
+}
+GenericEntity ResidentLight_erquy_sp_b17 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10942.22 26.7 11661.073
+}
+GenericEntity ResidentDoor_erquy_sp_b17 {
+ components {
+  LF_ResidentAnchorComponent "{16BAA0CCBFCFBF86}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 10941.018 24.6 11661.417
+ angleY -74
+}
+GenericEntity ResidentBench_erquy_sp_b17 {
+ components {
+  LF_ResidentAnchorComponent "{1E7437F642A43707}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 10939.797 24.6 11663.328
+ angleY -74
+}

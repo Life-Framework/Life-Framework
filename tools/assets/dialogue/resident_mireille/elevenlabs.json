@@ -29,17 +29,17 @@
       "mouth": "9983218797521000587569898985296531321111000"
     },
     "greet": {
-      "hash": "72f9b45260e3e88b",
-      "date": "2026-11-22",
+      "hash": "e8e9cf618a97cf49",
+      "date": "2026-12-05",
       "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
       "voice_name": "Alex - Warm, Empathetic, Confident",
       "model": "eleven_multilingual_v2",
-      "text": "Good morning. Marius. Forgive me, I only came out for a coffee and a little conversation.",
-      "chars": 89,
-      "chars_total": 104,
-      "request_id": "KdloO9jiQuqx8rdCsoE4",
-      "seconds": 5.49,
-      "mouth": "57699999411100000000000169976499992110000054973694211000000000038889349868722641277312444434431133112111111000"
+      "text": "Good morning. Forgive me, I only came out for a coffee and a little conversation.",
+      "chars": 81,
+      "chars_total": 136,
+      "request_id": "iiTNVuStMOnwC0GrZbEH",
+      "seconds": 4.47,
+      "mouth": "196999995311000000000000000035594495210001698782597996348523952168978785431363122111111000"
     },
     "greet_friendly": {
       "hash": "b8ce118abf3198b6",
@@ -55,30 +55,30 @@
       "mouth": "68998686431000149995241000010087439899999259997445425857533361123102000"
     },
     "greet_regular": {
-      "hash": "6bda5807015cc81d",
-      "date": "2026-11-22",
+      "hash": "68c2a1a412411ad1",
+      "date": "2026-12-05",
       "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
       "voice_name": "Alex - Warm, Empathetic, Confident",
       "model": "eleven_multilingual_v2",
-      "text": "There you are! I was just telling Odilon about you.",
-      "chars": 51,
-      "chars_total": 40,
-      "request_id": "MLyUMRWqQcDAlRpYvMBe",
-      "seconds": 2.82,
-      "mouth": "199988985321000000000003764268727888428967976546421111000"
+      "text": "There you are! I was just telling the whole cafe about you.",
+      "chars": 59,
+      "chars_total": 64,
+      "request_id": "sqcK3pdxp8gyqj1J3YJn",
+      "seconds": 3.28,
+      "mouth": "198969863211000000000000008864999979888697674222852487464211111000"
     },
     "about_cafe": {
-      "hash": "d296be75f0fc716f",
-      "date": "2026-11-22",
+      "hash": "9f20013936617fc7",
+      "date": "2026-12-05",
       "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
       "voice_name": "Alex - Warm, Empathetic, Confident",
       "model": "eleven_multilingual_v2",
-      "text": "Odilon runs the cafe. He keeps the best table for the mayor and pretends he does not.",
-      "chars": 85,
-      "chars_total": 68,
-      "request_id": "UhIaP9y2CAjt2GuRsHus",
-      "seconds": 4.48,
-      "mouth": "996999999997464286212110000000000011212294998439757425465657777423311212863421112111101100"
+      "text": "The man who runs the cafe keeps the best table for the mayor and pretends he does not.",
+      "chars": 86,
+      "chars_total": 102,
+      "request_id": "ilT2Mmpb9a2fAWABqW3I",
+      "seconds": 3.77,
+      "mouth": "1799999799736236411876124231326976477672153335756675121245331117551243111000"
     },
     "about_gossip": {
       "hash": "d0dc40114d6d55b8",
@@ -94,17 +94,17 @@
       "mouth": "17589969649958999988346117866537119845532399757933211210153211000000000000117997879689945864676644322986257442364526411016957969324733332631110000"
     },
     "about_anniversary": {
-      "hash": "66eb968367365fba",
-      "date": "2026-11-22",
+      "hash": "078f010402d568c4",
+      "date": "2026-12-05",
       "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
       "voice_name": "Alex - Warm, Empathetic, Confident",
       "model": "eleven_multilingual_v2",
-      "text": "The town anniversary is coming. The mayor has the whole square scrubbed. Bastien does love a speech.",
-      "chars": 100,
-      "chars_total": 40,
-      "request_id": "8wgBxh5fj5tt58r1e6Wg",
-      "seconds": 5.7,
-      "mouth": "1029989998999766978227532211000000000275999999972942787631554521553211000000000422135865431000385535622311110111000"
+      "text": "The town anniversary is coming. The mayor has the whole square scrubbed. He does love a speech.",
+      "chars": 95,
+      "chars_total": 78,
+      "request_id": "GNeEq9iCf97gEbgFLbVG",
+      "seconds": 5.23,
+      "mouth": "103988997498562543515843221000000000254998999996595685621874462139852131000000000010299869845631221011000"
     },
     "bye": {
       "hash": "f33719f526072fc4",
