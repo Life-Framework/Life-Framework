@@ -8299,6 +8299,21 @@ StringTable {
      Target_en_us "A bank of steel lockers where dockhands and fishers keep their gear."
      Comment "Sign card for the Saint-Philippe harbour lockers fascia, What section."
     }
+    CustomStringTableItem "{4E36F3B5EA564727}" {
+     Id "LF-Sign_DurrasPub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
+     Comment "How line of the Durras pub sign (#7131)."
+    }
+    CustomStringTableItem "{52502A53035548F6}" {
+     Id "LF-Sign_DurrasPub_Title"
+     Target_en_us "Durras Pub"
+     Comment "Title painted on the Durras pub fascia on the street wall (#7131). Shown in the prompt as Read: Durras Pub."
+    }
+    CustomStringTableItem "{A8580D32C6CE43AD}" {
+     Id "LF-Sign_DurrasPub_What"
+     Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears who drove in on the Black Lake road."
+     Comment "What line of the Durras pub sign (#7131)."
+    }
     CustomStringTableItem "{8A3D51F7C20E64B9}" {
      Id "LF-Sign_EastRiseSeam_How"
      Target_en_us "Swing a pickaxe at the black coal rocks (not the gray granite) and pick up the coal lumps. The dock's coal freighter takes coal on export orders."
@@ -10453,6 +10468,21 @@ StringTable {
      Id "LF-Sign_SaintPierrePub_What"
      Target_en_us "The harbor town's one pub on the west road: a bottle over the bar, and the barkeeper hears the talk of the whole coast."
      Comment "What line of the Saint-Pierre pub sign (#7055)."
+    }
+    CustomStringTableItem "{B5F667B2C75FB241}" {
+     Id "LF-Sign_SaintPierreShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Saint-Pierre general store sign (#7059)."
+    }
+    CustomStringTableItem "{713835FC72B7D4B4}" {
+     Id "LF-Sign_SaintPierreShop_Title"
+     Target_en_us "Saint-Pierre General Store"
+     Comment "Title painted on the Saint-Pierre general store fascia on the street wall (#7059). Shown in the prompt as Read: Saint-Pierre General Store."
+    }
+    CustomStringTableItem "{53E9D65C188B132D}" {
+     Id "LF-Sign_SaintPierreShop_What"
+     Target_en_us "The harbor town general store: food, tins and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Saint-Pierre general store sign (#7059)."
     }
     CustomStringTableItem "{A67F5E5EC90DB73E}" {
      Id "LF-Sign_SeedFeed_How"

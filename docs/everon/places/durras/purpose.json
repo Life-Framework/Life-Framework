@@ -40,8 +40,8 @@
    "z": 2761.6,
    "doors": 10,
    "purpose": "b",
-   "use": "village pub (the pub slot): barkeeper behind a non-robbable counter, interior lamps and a fascia",
-   "status": "planned",
+   "use": "village pub (the pub slot): fitted, the barkeeper and counter serve it",
+   "status": "exists",
    "card": "DUP",
    "issue": 7131
   },

@@ -1,0 +1,6 @@
+{
+  "market": {
+    "why": "The town hall b45 has no entrance in the dossier, so the walk started at its centre (4418.9, 10647.5): the stairs, the pillar and the licence desk's furniture. The walker wedged there on some runs: of 7 walks to the market b01 frontage, 6 arrived (133 m for a 68.5 m line, out by the east door and round the block by the road) and one stopped 5 m from the start at (4423.7, 10648.9) with solid 0.46 m away, closing 0.9 m in 69 s (#7125). The hall's walls and furniture are no route a player takes: they leave by the east door, so the walk starts on the pavement 5 m outside it, the spot every arriving walk passes (4436.0, 12.88, 10649.8).",
+    "from": { "x": 4436.0, "y": 12.88, "z": 10649.8 }
+  }
+}
