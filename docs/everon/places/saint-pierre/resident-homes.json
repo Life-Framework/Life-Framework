@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "place": "saint-pierre",
+ "homes": [
+  {
+   "id": "sp:b31",
+   "resident": "saintpierre_rousset",
+   "placeId": "saint-pierre.home.saintpierre_rousset"
+  },
+  {
+   "id": "sp:b36",
+   "resident": "saintpierre_laurent",
+   "placeId": "saint-pierre.home.saintpierre_laurent"
+  },
+  {
+   "id": "sp:b51",
+   "resident": "saintpierre_petit",
+   "placeId": "saint-pierre.home.saintpierre_petit"
+  },
+  {
+   "id": "sp:b56",
+   "resident": "saintpierre_mercier",
+   "placeId": "saint-pierre.home.saintpierre_mercier"
+  },
+  {
+   "id": "sp:b57",
+   "resident": "saintpierre_blanc",
+   "placeId": "saint-pierre.home.saintpierre_blanc"
+  },
+  {
+   "id": "sp:b68",
+   "resident": "saintpierre_gauthier",
+   "placeId": "saint-pierre.home.saintpierre_gauthier"
+  },
+  {
+   "id": "sp:b79",
+   "resident": "saintpierre_fournier",
+   "placeId": "saint-pierre.home.saintpierre_fournier"
+  },
+  {
+   "id": "sp:b85",
+   "resident": "saintpierre_lacroix",
+   "placeId": "saint-pierre.home.saintpierre_lacroix"
+  },
+  {
+   "id": "sp:b91",
+   "resident": "saintpierre_boyer",
+   "placeId": "saint-pierre.home.saintpierre_boyer"
+  },
+  {
+   "id": "sp:b94",
+   "resident": "saintpierre_colin",
+   "placeId": "saint-pierre.home.saintpierre_colin"
+  },
+  {
+   "id": "sp:b95",
+   "resident": "saintpierre_masson",
+   "placeId": "saint-pierre.home.saintpierre_masson"
+  },
+  {
+   "id": "sp:b115",
+   "resident": "saintpierre_guerin",
+   "placeId": "saint-pierre.home.saintpierre_guerin"
+  },
+  {
+   "id": "sp:b117",
+   "resident": "saintpierre_barbier",
+   "placeId": "saint-pierre.home.saintpierre_barbier"
+  }
+ ]
+}

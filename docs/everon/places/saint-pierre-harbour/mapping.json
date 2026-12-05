@@ -13,6 +13,7 @@
   "slots": {
     "dock": {
       "building": "b01",
+      "kit": "saint-pierre-harbour-dock",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01 (Office_E_01_ENP), 24.6 m from the centre, the building nearest the quay road; the kit sets the dock against the quay edge (the concrete pier pieces at 10013, 1498 and 10032, 1493 are props in the dossier, 43 m south)"
