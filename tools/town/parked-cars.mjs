@@ -106,7 +106,9 @@ export function refuse(x, z, yaw, world) {
 // road centre line (a kerb: the car's side sits just off the carriageway) and the least distance from the building. `limit` keeps the
 // best few, at least SPREAD metres apart, for a probe to choose among.
 export const SPREAD = 1.5;
-export function candidates(building, world, margin = 14, limit = 1) {
+// `roadMax` (a drop's "roadMax", default 14) is how far a spot may stand from the nearest road centre line: a house set back on its own
+// drive (Étoupe b35 and b44, 37 to 44 m off the main road) has no spot within 14 m of one. Beyond 14 m the nearest spot to the house wins.
+export function candidates(building, world, margin = 14, limit = 1, roadMax = 14) {
   const poly = building.footprint?.corners;
   if (!poly || poly.length < 3) return { list: [], reasons: { "no footprint": 1 } };
   const reasons = {};
@@ -128,7 +130,7 @@ export function candidates(building, world, margin = 14, limit = 1) {
           const z = pz + nz * out;
           if (distToPoly(x, z, poly) > margin - 0.5 || distToPoly(x, z, poly) < 1) continue;
           const road = nearestRoad(x, z, world.roads);
-          if (!Number.isFinite(road.d) || road.d > 14) {
+          if (!Number.isFinite(road.d) || road.d > roadMax) {
             reasons["no road near"] = (reasons["no road near"] ?? 0) + 1;
             continue;
           }
@@ -138,7 +140,7 @@ export function candidates(building, world, margin = 14, limit = 1) {
             reasons[why] = (reasons[why] ?? 0) + 1;
             continue;
           }
-          const score = Math.abs(road.d - 5.6) * 2 + distToPoly(x, z, poly) * 0.3;
+          const score = road.d <= 14 ? Math.abs(road.d - 5.6) * 2 + distToPoly(x, z, poly) * 0.3 : 30 + (road.d - 14) * 0.1 + distToPoly(x, z, poly);
           all.push({ x: r3(x), z: r3(z), yaw, score, road: road.road, roadDistance: r3(road.d) });
         }
       }
@@ -247,7 +249,7 @@ export function plan({ mapping, dossiers, others, slot = SLOT, accept = null, tr
       // A drop's own building is not a reason to refuse, so its polygon stays in `world.buildings` (clearance 0.6 m).
       // With a probe the shortlist must not depend on what was placed before it (its keys are the candidate indices), so the other markers
       // are checked below instead.
-      const { list, reasons } = candidates(b, accept ? { ...world, placed: [] } : world, entry.margin ?? 14, accept ? tries : n > 0 ? 24 : 1);
+      const { list, reasons } = candidates(b, accept ? { ...world, placed: [] } : world, entry.margin ?? 14, accept ? tries : n > 0 ? 24 : 1, drop.roadMax ?? 14);
       if (anchor) list.sort((p, q) => Math.hypot(p.x - anchor.x, p.z - anchor.z) - Math.hypot(q.x - anchor.x, q.z - anchor.z));
       let spot = null;
       for (const c of list) {
