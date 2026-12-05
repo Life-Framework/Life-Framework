@@ -58,6 +58,7 @@
   },
   "general-store": {
    "building": "b25",
+   "kit": "saint-pierre-general-store",
    "why": [
     "ShopModern_E_01 (shop), 483.1 m2, 9 door entities, 100 m E of the scout centre (9782.8, 1592.2)",
     "the modern shop (ShopModern_E_01, 483 m2) on the east road towards the harbour: groceries plus the chandler's shelf (boat and fishing kit) of the world bible"
