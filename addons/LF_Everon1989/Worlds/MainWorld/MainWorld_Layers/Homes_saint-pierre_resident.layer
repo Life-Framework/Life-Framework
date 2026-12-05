@@ -1,0 +1,637 @@
+GenericEntity ResidentHome_saint_pierre_sp_b31 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{0ED29181C2AB3B3A}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_rousset"
+  }
+ }
+ coords 9590.9 23.6 1600.76
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b31 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_rousset"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9593.878 25 1596.506
+ angleY 145
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b31 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9594.021 25.7 1596.301
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b31 {
+ components {
+  LF_ResidentAnchorComponent "{0D4467A6BC629CA6}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9594.738 23.102 1595.277
+ angleY 145
+}
+GenericEntity ResidentBench_saint_pierre_sp_b31 {
+ components {
+  LF_ResidentAnchorComponent "{6BFECEA3DDEBE121}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9594.485 22.949 1593.024
+ angleY 145
+}
+GenericEntity ResidentHome_saint_pierre_sp_b36 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{AC9A908BF5CBF9A9}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_laurent"
+  }
+ }
+ coords 9630.24 24.4 1467.55
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b36 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_laurent"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9626.806 25.8 1461.431
+ angleY -132
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b36 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9626.62 26.5 1461.264
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b36 {
+ components {
+  LF_ResidentAnchorComponent "{38812A94C2E88993}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9625.691 24.4 1460.427
+ angleY -132
+}
+GenericEntity ResidentBench_saint_pierre_sp_b36 {
+ components {
+  LF_ResidentAnchorComponent "{155AABB12C9042AC}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9623.424 24.4 1460.404
+ angleY -132
+}
+GenericEntity ResidentHome_saint_pierre_sp_b51 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{033B3FDCB7AB5BE3}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_petit"
+  }
+ }
+ coords 9634.02 24.4 1457.96
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b51 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_petit"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9630.59 25.8 1451.848
+ angleY -132
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b51 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9630.404 26.5 1451.681
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b51 {
+ components {
+  LF_ResidentAnchorComponent "{2A40487A6C53F9AD}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9629.475 24.4 1450.844
+ angleY -132
+}
+GenericEntity ResidentBench_saint_pierre_sp_b51 {
+ components {
+  LF_ResidentAnchorComponent "{28859A2D18477895}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9627.208 24.163 1450.821
+ angleY -132
+}
+GenericEntity ResidentHome_saint_pierre_sp_b56 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{E84F6E8DE4D3AFA8}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_mercier"
+  }
+ }
+ coords 9776.1 12.3 1636.4
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b56 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_mercier"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9780.187 13.7 1631.146
+ angleY -166
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b56 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9780.127 14.4 1630.903
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b56 {
+ components {
+  LF_ResidentAnchorComponent "{5F9815DBD06CD6D0}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9779.824 12.3 1629.691
+ angleY -166
+}
+GenericEntity ResidentBench_saint_pierre_sp_b56 {
+ components {
+  LF_ResidentAnchorComponent "{28CCB682ACDFC034}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9777.957 11.989 1628.404
+ angleY -166
+}
+GenericEntity ResidentHome_saint_pierre_sp_b57 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{5E383436592ADB4D}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_blanc"
+  }
+ }
+ coords 9749.07 10.7 1454.47
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b57 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_blanc"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9754.055 12.1 1455.899
+ angleY 74
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b57 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9754.295 12.8 1455.968
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b57 {
+ components {
+  LF_ResidentAnchorComponent "{BB069FBF5CEDF954}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9755.497 10.7 1456.312
+ angleY 74
+}
+GenericEntity ResidentBench_saint_pierre_sp_b57 {
+ components {
+  LF_ResidentAnchorComponent "{EE012603FE49908A}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9757.544 10.428 1455.339
+ angleY 74
+}
+GenericEntity ResidentHome_saint_pierre_sp_b68 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{9CA3B0F7FDC1B53C}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_gauthier"
+  }
+ }
+ coords 9803.3 10 1625.1
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b68 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_gauthier"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9813.706 11.4 1624.479
+ angleY 119
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b68 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9813.925 12.1 1624.358
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b68 {
+ components {
+  LF_ResidentAnchorComponent "{A1A2C0C95C744209}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9815.018 9.405 1623.752
+ angleY 119
+}
+GenericEntity ResidentBench_saint_pierre_sp_b68 {
+ components {
+  LF_ResidentAnchorComponent "{FDB752475EBCA736}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9815.778 9.404 1621.616
+ angleY 119
+}
+GenericEntity ResidentHome_saint_pierre_sp_b79 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{AB136FB81D812D2C}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_fournier"
+  }
+ }
+ coords 9624.13 23.7 1425.9
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b79 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_fournier"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9628.157 25.1 1429.279
+ angleY 50
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b79 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9628.349 25.8 1429.44
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b79 {
+ components {
+  LF_ResidentAnchorComponent "{AA1635999F18DA0E}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9629.306 23.7 1430.243
+ angleY 50
+}
+GenericEntity ResidentBench_saint_pierre_sp_b79 {
+ components {
+  LF_ResidentAnchorComponent "{7031CF298A1C34F2}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9631.573 23.7 1430.187
+ angleY 50
+}
+GenericEntity ResidentHome_saint_pierre_sp_b85 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{6B312232BA98FCF1}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_lacroix"
+  }
+ }
+ coords 9808.49 10.8 1653.52
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b85 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_lacroix"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9811.219 12.2 1646.285
+ angleY -152
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b85 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9811.102 12.9 1646.064
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b85 {
+ components {
+  LF_ResidentAnchorComponent "{D86CBD9C5CB3E386}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9810.515 9.933 1644.961
+ angleY -152
+}
+GenericEntity ResidentBench_saint_pierre_sp_b85 {
+ components {
+  LF_ResidentAnchorComponent "{BDA9D2994C55CD21}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9808.392 10.019 1644.164
+ angleY -152
+}
+GenericEntity ResidentHome_saint_pierre_sp_b91 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{664E3EA278480382}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_boyer"
+  }
+ }
+ coords 9640.34 23.9 1405.8
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b91 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_boyer"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9644.389 25.3 1409.078
+ angleY 51
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b91 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9644.583 26 1409.235
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b91 {
+ components {
+  LF_ResidentAnchorComponent "{4DD44AE847D0DB7D}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9645.555 23.588 1410.022
+ angleY 51
+}
+GenericEntity ResidentBench_saint_pierre_sp_b91 {
+ components {
+  LF_ResidentAnchorComponent "{F0D76EBB27074408}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9647.82 23.594 1409.926
+ angleY 51
+}
+GenericEntity ResidentHome_saint_pierre_sp_b94 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{4780FB10857D5118}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_colin"
+  }
+ }
+ coords 9828.21 9.7 1643.07
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b94 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_colin"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9819.809 11.1 1653.446
+ angleY -61
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b94 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9819.59 11.8 1653.567
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b94 {
+ components {
+  LF_ResidentAnchorComponent "{681E502AB2E3BEE9}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9818.497 9.7 1654.173
+ angleY -61
+}
+GenericEntity ResidentBench_saint_pierre_sp_b94 {
+ components {
+  LF_ResidentAnchorComponent "{1926126E281902DF}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9817.737 9.7 1656.309
+ angleY -61
+}
+GenericEntity ResidentHome_saint_pierre_sp_b95 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{742951347401AF85}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_masson"
+  }
+ }
+ coords 9530 31.1 1593.4
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b95 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_masson"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9518.698 32.5 1599.993
+ angleY -75
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b95 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9518.457 33.2 1600.058
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b95 {
+ components {
+  LF_ResidentAnchorComponent "{C9B2C5D7FE5A55DE}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9517.249 31.1 1600.381
+ angleY -75
+}
+GenericEntity ResidentBench_saint_pierre_sp_b95 {
+ components {
+  LF_ResidentAnchorComponent "{5C81D85618A614BE}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9515.995 31.602 1602.27
+ angleY -75
+}
+GenericEntity ResidentHome_saint_pierre_sp_b115 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{7AB280E3CB5FC409}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_guerin"
+  }
+ }
+ coords 9873.3 6.9 1597.1
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b115 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_guerin"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9863.775 8.3 1603.62
+ angleY -81
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b115 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9863.528 9 1603.659
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b115 {
+ components {
+  LF_ResidentAnchorComponent "{13FD95E48518D4B0}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9862.293 7.224 1603.855
+ angleY -81
+}
+GenericEntity ResidentBench_saint_pierre_sp_b115 {
+ components {
+  LF_ResidentAnchorComponent "{95EFAB4A130D8189}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9860.849 7.269 1605.602
+ angleY -81
+}
+GenericEntity ResidentHome_saint_pierre_sp_b117 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{18C78E0B8026C8C6}" {
+   m_sKind "House"
+   m_sId "saint-pierre.home.saintpierre_barbier"
+  }
+ }
+ coords 9869.59 7.5 1625.51
+}
+GenericEntity ResidentPlate_saint_pierre_sp_b117 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_saintpierre_barbier"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 9859.741 8.9 1633.116
+ angleY -76
+ scale 0.5
+}
+GenericEntity ResidentLight_saint_pierre_sp_b117 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 9859.498 9.6 1633.176
+}
+GenericEntity ResidentDoor_saint_pierre_sp_b117 {
+ components {
+  LF_ResidentAnchorComponent "{5232AFC68A959548}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 9858.286 7.5 1633.479
+ angleY -76
+}
+GenericEntity ResidentBench_saint_pierre_sp_b117 {
+ components {
+  LF_ResidentAnchorComponent "{9A923E8E184436BC}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 9856.999 7.929 1635.346
+ angleY -76
+}
