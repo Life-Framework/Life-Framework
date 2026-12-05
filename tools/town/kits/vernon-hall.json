@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "kit": "vernon-hall",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/chotain-pub.json",
+    "also": [
+      "tools/town/kits/levie-hall.json",
+      "tools/town/kits/village-bar.json"
+    ],
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{DE43119351D125AC}Prefabs/Structures/Houses/Village/House_Village_E_1L02/House_Village_E_1L02t.et"
+  },
+  "anchoring": {
+    "floorY": 0.35,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.35
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -3.2,
+        -4.4
+      ],
+      "max": [
+        4.2,
+        4.6
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "A village hall in the big ground-floor room of a House_Village_E_1L02t house (Vernon b03, #7226): a clerk behind a long desk across the room at z -0.8, two waiting chairs on the customer side, ceiling lamps for 22:00, window glows and the Town Hall fascia on the street wall and a bench by the door. The living room and kitchen furniture on the clear list is hidden. Rows are rigid: shift, never stretch."
+  },
+  "clear": [
+    "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
+    "{108B2B2A04700231}Prefabs/Props/Furniture/ClockFloor_01.et",
+    "{148E2BA12B48CFBA}Prefabs/Props/Furniture/PlantRoom_04.et",
+    "{172585DCA4F947FE}Prefabs/Props/Furniture/PhoneTable_01_khaki.et",
+    "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et",
+    "{208028C4307E3772}Prefabs/Props/Furniture/ShelfDecorative_01_barewood.et",
+    "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
+    "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et",
+    "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et",
+    "{2B6D16419B500A87}Prefabs/Props/Furniture/Carpet_02.et",
+    "{683CCDB93A8312EF}Prefabs/Props/Furniture/BenchKitchen_01/BenchKitchen_01_corner_Green.et",
+    "{7251C9DFEC27E1AB}Prefabs/Props/Furniture/Shelf_01_long.et",
+    "{728DD36004461456}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_B.et",
+    "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et",
+    "{937FDADF2A112158}Prefabs/Props/Furniture/CoatRack_03.et",
+    "{97119F9908A3833D}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_C.et",
+    "{9E6BB1D7AA5D0FEB}Prefabs/Props/Furniture/Stove_01.et",
+    "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et",
+    "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et",
+    "{BA3FC18BC11AE7F8}Prefabs/Props/Furniture/KitchenHood_01.et",
+    "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et",
+    "{4BE33BD4C315C615}Prefabs/Props/Civilian/Ashtray_01_Full_base.et",
+    "{147131A9AEAC2176}Prefabs/Props/Decorations/Paintings/PaintingSmall_01_V6.et",
+    "{FF8BD8E8A95DB3D2}Prefabs/Props/Furniture/Fridge_01.et",
+    "{E66C895D628B01A2}Prefabs/Props/Furniture/Kitchen_01_base.et",
+    "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et",
+    "{D416ECE78FF7078E}Prefabs/Props/Furniture/TableSmall_01/TableSmall_01_LightWood.et",
+    "{9DBA8179AFD4FF9F}Prefabs/Props/Furniture/LightTable_02.et",
+    "{E7FB58DA735DB7A0}Prefabs/Props/Garbage/Cardboard/Cardboard_Pile_06.et"
+  ],
+  "rows": [
+    {
+      "id": "hall-desk",
+      "prefab": "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0.39,
+        -0.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "hall-clerk",
+      "name": "Vernon_Hall_Clerk",
+      "prefab": "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0.39,
+        -1.7
+      ],
+      "yaw": 0,
+      "class": "LF_NpcBaseEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-chair-1",
+      "prefab": "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -0.9,
+        0.39,
+        0.8
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "hall-chair-2",
+      "prefab": "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0.9,
+        0.39,
+        0.8
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "hall-lamp-1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0.5,
+        2.8,
+        0.9
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-lamp-1",
+      "free": true
+    },
+    {
+      "id": "hall-lamp-2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        2.8,
+        -2.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-lamp-2",
+      "free": true
+    },
+    {
+      "id": "hall-fill-1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.7,
+        -2.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-fill-1",
+      "free": true
+    },
+    {
+      "id": "hall-fill-2",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        2.5,
+        2.7,
+        -2.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-fill-2",
+      "free": true
+    },
+    {
+      "id": "hall-glow-1",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.2,
+        2.1,
+        -4.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-glow-1",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-glow-2",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        2.2,
+        2.1,
+        -4.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-glow-2",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        0.5,
+        3,
+        -5.5
+      ],
+      "yaw": 180,
+      "wall": "-z",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"hall_vernon\"",
+            "m_vRimColor": "0.85 0.7 0.3",
+            "m_vPaintColor": "0.12 0.22 0.15",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-bench",
+      "name": "Vernon_Hall_Bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -3.2,
+        0,
+        -7.2
+      ],
+      "yaw": 180,
+      "mount": "ground",
+      "lift": 0.06,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}
