@@ -1,0 +1,86 @@
+GenericEntity Fit_regina_hall_Place {
+ components {
+  LF_PlaceComponent "{B5D303118EBD0E7F}" {
+   m_sKind "Hall"
+   m_sId "regina.hall"
+  }
+  LF_FittedBuildingComponent "{17F6CA4921DEC44B}" {
+  }
+ }
+ coords 7164.6 137.7 2353.2
+}
+GenericEntity Fit_regina_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{BE3B5A129CF9D8B1}" {
+   m_sKind "Clerk"
+   m_sId "regina.hall"
+  }
+ }
+ coords 7164.6 137.7 2353.2
+}
+GenericEntity Fit_regina_hall_clear {
+ components {
+  LF_BaseWorldClearComponent "{5F3949799D326BA2}" {
+   m_sBuilding "{E7EC0E80F0645DFE}Prefabs/Structures/Houses/Town/House_Town_E_2I03/House_Town_E_2I03.et"
+   m_aPrefabs {
+    "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et"
+    "{9FE49438E0414334}Prefabs/Props/Furniture/Sofa_01.et"
+    "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et"
+    "{E3382F292BA2A27D}Prefabs/Props/Furniture/TableCoffee_01.et"
+   }
+  }
+ }
+ coords 7164.6 137.5 2353.2
+}
+GenericEntity Fit_regina_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
+ coords 7166.15 137.69 2347.2
+ angleY 180
+}
+GenericEntity Fit_regina_hall_hall_chair_1 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 7165.2 137.69 2348.8
+ angleY 180
+}
+GenericEntity Fit_regina_hall_hall_chair_2 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 7169 137.69 2348.8
+ angleY 180
+}
+GenericEntity Fit_regina_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7165.5 140.4 2347.8
+ angleY 90
+}
+GenericEntity Fit_regina_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 7167.2 140.4 2345.3
+ angleY 90
+}
+GenericEntity Fit_regina_hall_hall_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7167.6 140.3 2347.54
+ angleY 90
+}
+GenericEntity Fit_regina_hall_hall_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 7165.2 140.3 2344.8
+ angleY 90
+}
+GenericEntity Fit_regina_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 7170.3 139.4 2348.9
+ angleY 90
+}
+GenericEntity Fit_regina_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_regina"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 7170.28 140.35 2353.8
+ angleY 90
+}
+LF_NpcBaseEntity Fit_regina_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 7167.2 137.69 2345.8
+}
