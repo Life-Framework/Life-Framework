@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "durras",
+  "status": "proposed",
+  "note": "Card #7043 (island polish #6021) proposes the village template's required slots (hall, board), the village's own pub, the garage in its one real garage building, the turf pole and the street-life and parked-cars drops, so the farm village a driver reaches on the Black Lake road reads as lived in. The tool's own proposal also put a shop on the house b05, a depot on the barn b51 and the hall on the north house b12, plus farm-plot and speedtrap on plots 108 to 160 m out. Durras has no shop, fuel station or factory that suits (a shop would invent a business for a village of homes and farms), so those slots stay unmapped; the barn b51 is 178 m south with no walkable floor and stays a locked barn. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map durras --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-05",
+    "buildings": 52,
+    "freePlots": 8
+  },
+  "slots": {
+    "hall": {
+      "building": "b02",
+      "kit": "durras-hall",
+      "score": 0.7,
+      "why": [
+        "type townhouse",
+        "House_Town_E_2I01, 208.3 m2, 13 door entities, three walkable floors, 25 m from the survey centre and 22 m from the pub: the big house at the middle of the main street, the first public building a driver reaches from the south. The tool's pick was the family house b12 (0.717, 390 m2, 59 m out on the north road); the hall belongs at the crossing, so b12 stays a home for sale",
+        "a variant hall kit is cut for the townhouse shell by the hall card (the house's own floor and offsets); the Mountain-house hall kits do not carry over"
+      ],
+      "alternatives": [
+        {
+          "building": "b12",
+          "score": 0.717
+        },
+        {
+          "building": "b05",
+          "score": 0.664
+        }
+      ]
+    },
+    "pub": {
+      "building": "b01",
+      "kit": "durras-pub",
+      "score": 0.943,
+      "why": [
+        "type pub (first choice)",
+        "near: 304.3 m2, 18.7 m out",
+        "interior yes",
+        "the village's own pub (PubVillage_E_2L01_V4_UGrocha, 304 m2, 10 doors, interior shot by the scout), beside the crossing of the main street; it is the slot template's own plot prefab, so the pub kit is cut for it by the pub card (as Gravette #6794). The one business in the village"
+      ]
+    },
+    "garage": {
+      "building": "b41",
+      "kit": "durras-garage",
+      "score": 0.872,
+      "why": [
+        "type garage (first choice)",
+        "Workshop_02_grey, 8.9 x 15.5 m (138 m2), four door entities and a walkable floor, 10 m off the road r16 on the north road toward the castle bridge: the only real garage building in the survey, 149 m out",
+        "the garage kit is cut for this shell by the garage card; the lead can drop the slot if a mechanic 149 m from the village is too far (the alternatives are sheds)"
+      ],
+      "alternatives": [
+        {
+          "building": "b51",
+          "score": 0.689
+        },
+        {
+          "building": "b07",
+          "score": 0.654
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p5",
+      "kit": "durras-turf",
+      "hostless": true,
+      "why": [
+        "p5 (60 x 58 m, 3480 m2, ground 102.5 to 112.6 m) is the tool's pick and the nearest open plot on a real road: 37 m off the E-W road r21 and 45 m from the house b40, on the south-west edge of the village, clear of every home and of the lake. The ground falls 10 m across the plot, so the fit card seats the pole on its flattest corner by `tools\\cli place`. The alternative p3 (60 x 82 m, flatter at 95 to 101 m) is 132 m east, 55 m from a track and beyond the lake",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground"
+      ],
+      "alternatives": [
+        {
+          "plot": "p3"
+        }
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "durras",
+          "building": "b04"
+        },
+        {
+          "place": "durras",
+          "building": "b05"
+        },
+        {
+          "place": "durras",
+          "building": "b12"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #7043: benches, bins, flower boxes and washing lines on three homes, one drop per house, so the pub end, the south end and the north road of the main street each have a house that reads lived in: b04 (the resident townhouse beside the pub), b05 (the village house on the south main street) and b12 (the family house on the north road)",
+        "none hosts another slot (b01 holds the pub and the board, b02 the hall, p5 the turf pole), so the props never crowd a counter, the board or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "durras",
+          "building": "b05"
+        },
+        {
+          "place": "durras",
+          "building": "b09"
+        },
+        {
+          "place": "durras",
+          "building": "b12"
+        },
+        {
+          "place": "durras",
+          "building": "b17"
+        },
+        {
+          "place": "durras",
+          "building": "b30"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #7043: five parked-car markers, one per home for sale, on the driveways of b05 (the south main street), b09 (the east lane), b12 (the north road), b17 (the junction house) and b30 (the farm east of the lake), so every approach to the village has a car outside a house",
+        "the 14 m margin covers a driveway; none may stand on the board kerb (b01 frontage), the hall's door or the turf pole's plot, which the fit card's contact check enforces"
+      ]
+    },
+    "board": {
+      "building": "b01",
+      "kit": "durras-board",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b01 (the pub), 18.7 m from the centre and beside the hall b02; the kit sets it against the kerb. The tool's pick is the same building and the village has no other public frontage"
+      ]
+    }
+  }
+}
