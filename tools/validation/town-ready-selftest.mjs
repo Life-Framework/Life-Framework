@@ -5,7 +5,7 @@
 // red-proof: 2026-11-17 with verdict() returning [] this printed "FAIL not run counts as not ready: expected 2, got 0" and "a failed check is one problem"; restored, PASS.
 import { readFileSync } from "node:fs";
 import { switchOffLines, parseReach, verdict } from "../town/ready.mjs";
-import { acceptanceMarkers, boardFrontPoint, boardSignPoint, lockedBuildings, observerStand, outsideWall, slotTargets, viaOf } from "../../agent-box/proofs/town-reach.mjs";
+import { acceptanceMarkers, boardFrontPoint, boardSignPoint, fromOf, lockedBuildings, observerStand, outsideWall, slotTargets, viaOf } from "../../agent-box/proofs/town-reach.mjs";
 
 const fails = [];
 const eq = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) fails.push(`${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
@@ -70,6 +70,12 @@ const reachFile = JSON.parse(readFileSync(new URL("../../docs/everon/places/figa
 eq(viaOf(reachFile, "turf").length, 2, "Figari's turf walk goes through two road waypoints");
 eq(viaOf({ turf: { via: [{ x: 1, y: 2, z: 3 }, { x: "a" }] } }, "turf"), [{ x: 1, y: 2, z: 3 }], "a waypoint with no number is dropped");
 eq(viaOf({}, "hall"), [], "a slot with no entry has no waypoints");
+// red-proof: the Saint-Philippe market walk started at the town hall's centre among its stairs and wedged one run in six (#7125); without fromOf the walk had no start of its own.
+const spReach = JSON.parse(readFileSync(new URL("../../docs/everon/places/saint-philippe/reach.json", import.meta.url), "utf8"));
+eq(fromOf(spReach, "market"), { x: 4436, y: 12.88, z: 10649.8 }, "Saint-Philippe's market walk starts outside the town hall's east door");
+eq(fromOf(spReach, "bank"), null, "a slot with no start of its own starts at the arrival building's point");
+eq(fromOf(reachFile, "turf"), null, "a place whose entry names only waypoints has no start of its own");
+eq(fromOf({ turf: { from: { x: 1, z: 3 } } }, "turf"), null, "a start with no height is dropped");
 eq(observerStand("saint-philippe", t), null, "the arrival slot is where the player already stands");
 eq(observerStand("x", []), null, "no target, no stand");
 eq(observerStand("saint-philippe-districts", [{ origin: "house" }]), "Fit_saint_philippe_districts_house_Place", "a dashed place slug names its layer entity with underscores (#7049)");

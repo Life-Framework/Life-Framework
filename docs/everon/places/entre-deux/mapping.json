@@ -36,12 +36,12 @@
       ]
     },
     "turf": {
-      "plot": "p1",
+      "plot": "p2",
       "hostless": true,
       "kit": "entre-deux-turf",
       "why": [
-        "p1 (20 x 24 m, ground 215.3 to 218.2 m, next to the house b18) is the only free plot of the survey, 48 m west of the centre and 28 m off the NW-SE road r07, flat",
-        "the scout's preferred spot is the grass triangle at the r07/r01 road fork (5760, 7024), 11 m from the centre, which the free-plot finder misses (it keeps 4.5 m off a road's centre line): the fit card measures it with `tools\\cli place` and moves the anchor there (docs/everon/places/entre-deux/README.md)",
+        "p2 (hand-added to the dossier, #7144) is the lawn in the triangle of the roads r07, r01 and r02, the scout's preferred pole spot: 20 m from the survey centre, open to the road, the hamlet's meeting place",
+        "the survey's only free plot p1 (5718.8, 7041.6) is a back garden ringed by fence and hedge on all four sides: `town-reach` stalled 26 m short and a player had to vault. The pole id stays `entre-deux`, so a saved turf keeps its key",
         "a hostless plot: the kit anchors on its centre and rests on the probed ground"
       ]
     },

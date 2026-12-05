@@ -58,6 +58,7 @@
   },
   "general-store": {
    "building": "b25",
+   "kit": "saint-pierre-general-store",
    "why": [
     "ShopModern_E_01 (shop), 483.1 m2, 9 door entities, 100 m E of the scout centre (9782.8, 1592.2)",
     "the modern shop (ShopModern_E_01, 483 m2) on the east road towards the harbour: groceries plus the chandler's shelf (boat and fishing kit) of the world bible"
@@ -264,6 +265,7 @@
   },
   "harbour": {
    "building": "b02",
+   "kit": "saint-pierre-harbour",
    "dossier": "saint-pierre-harbour",
    "why": [
     "GuardHouse_01_beige (military), 67.6 m2, 2 floors, 3 door entities, interior yes, at the gate of the harbour site 334 m east of the square (10019.5, 1566.7); b02 is the HARBOUR survey's building (docs/everon/places/saint-pierre-harbour), not the town house b02 of this square's survey",
