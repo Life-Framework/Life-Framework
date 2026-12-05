@@ -19,7 +19,7 @@ GenericEntity Fit_entre_deux_parked_cars_lamp_b08 : "{0E3533EE196F01EC}Prefabs/S
  angleY 0
 }
 GenericEntity Fit_entre_deux_parked_cars_lamp_b11 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
- coords 5752 0 7059.7
+ coords 5750.5 0 7058
  angleY 0
 }
 GenericEntity Fit_entre_deux_parked_cars_lamp_b18 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
