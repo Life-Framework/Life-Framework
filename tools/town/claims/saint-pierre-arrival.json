@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "place": "saint-pierre",
+  "slot": "arrival",
+  "building": "b54",
+  "kit": "saint-pierre-arrival",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-pierre_arrival.layer",
+  "kinds": [
+    "Spawn",
+    "Clerk",
+    "LicenceDesk"
+  ],
+  "rows": 10,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_saint_pierre_arrival_Place"
+  },
+  "date": "2026-12-04"
+}

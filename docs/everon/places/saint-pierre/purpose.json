@@ -515,8 +515,8 @@
    "z": 1445.8,
    "doors": 16,
    "purpose": "b",
-   "use": "town hall (the arrival slot): clerk's desk and job counter",
-   "status": "planned",
+   "use": "town hall (the arrival slot): clerk at the counter, lamps and a Town Hall fascia",
+   "status": "exists",
    "card": "SPRARRIVAL",
    "issue": 7053
   },
