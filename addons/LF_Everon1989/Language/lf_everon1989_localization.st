@@ -10409,6 +10409,21 @@ StringTable {
      Target_en_us "The town hall: the clerk keeps the register and the notices for Saint-Pierre."
      Comment "What line of the Saint-Pierre town hall sign (island polish #7053)."
     }
+    CustomStringTableItem "{B5F667B2C75FB241}" {
+     Id "LF-Sign_SaintPierreShop_How"
+     Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."
+     Comment "How line of the Saint-Pierre general store sign (#7059)."
+    }
+    CustomStringTableItem "{713835FC72B7D4B4}" {
+     Id "LF-Sign_SaintPierreShop_Title"
+     Target_en_us "Saint-Pierre General Store"
+     Comment "Title painted on the Saint-Pierre general store fascia on the street wall (#7059). Shown in the prompt as Read: Saint-Pierre General Store."
+    }
+    CustomStringTableItem "{53E9D65C188B132D}" {
+     Id "LF-Sign_SaintPierreShop_What"
+     Target_en_us "The harbor town general store: food, tins and bottles on the shelves, and the till on the counter."
+     Comment "What line of the Saint-Pierre general store sign (#7059)."
+    }
     CustomStringTableItem "{A67F5E5EC90DB73E}" {
      Id "LF-Sign_SeedFeed_How"
      Target_en_us "Walk in and ask the clerk at the counter. Open every day."

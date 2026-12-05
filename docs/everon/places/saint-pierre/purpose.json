@@ -357,8 +357,8 @@
    "z": 1592.2,
    "doors": 9,
    "purpose": "b",
-   "use": "general store with the chandler's shelf (the general-store slot)",
-   "status": "planned",
+   "use": "general store with the chandler's shelf (the general-store slot): fitted, the clerk and till serve it",
+   "status": "exists",
    "card": "SPRGENERALST",
    "issue": 7059
   },
