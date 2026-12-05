@@ -796,6 +796,11 @@
       "match": "^Fit_etoupe_hall_hall_(?:desk|chair_[12])",
       "kind": "through-wall",
       "why": "The Etoupe hall's clerk desk and waiting chairs stand on the parquet of the House_Mountain_E_1I01 big room (look place:etoupe/hall --interior auto, the desk and chair close-ups of the contact sheet): the island shell's floor mesh varies 2 to 10 cm under them, so the audit reads a few centimetres of gap or sink, and the shell's collision box counts as the surface they stand in. The rows are the Le Moule hall's kit rows; nothing is visibly floating or buried in the pictures."
+    },
+    {
+      "match": "^Fit_regina_hall_hall_(?:chair_[12])",
+      "kind": "contact",
+      "why": "The Regina hall's two waiting chairs stand on the parquet of the House_Town_E_2I03 east room (look place:regina/hall --interior auto, the chair close-ups of the contact sheet): the island shell's floor mesh varies a centimetre under them, so the audit reads 1.0 cm of sink; both chairs sit flat on the boards in the pictures."
     }
   ]
 }

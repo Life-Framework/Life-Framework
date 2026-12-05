@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "regina",
+  "slot": "hall",
+  "building": "b08",
+  "kit": "regina-hall",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_regina_hall.layer",
+  "kinds": [
+    "Hall",
+    "Clerk"
+  ],
+  "rows": 10,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_regina_hall_Place"
+  },
+  "date": "2026-12-05"
+}
