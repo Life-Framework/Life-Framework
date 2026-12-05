@@ -153,6 +153,14 @@ largest side, in metres, per kind of prop:
 `{ "match": "<regex on name or prefab>", "kind": "<problem>", "layer": "<optional>", "why": "..." }`.
 Add an entry only with a reason a reviewer can check in a shot.
 
+**Never put a village's name in a shared rule.** A rule that lists places (`Fit_(?:chotain_|durras_|...)`) is a line
+every new village PR edits, and those PRs conflict on it (AGENTS.md rule 10). The hung ceiling chandeliers of a village
+hall, pub or garage need no entry at all: three rows (`floating`, `contact`, `overhang`) match any
+`Fit_<place>_<slot>_<slot>_lamp_<n>` kit row whose prefab is `LF_LightCeiling_Interior.et`, whatever the place. A row
+that fits the pattern but uses another prefab (an interior fill, a street lamp) or another problem kind is still
+flagged and gets its own, specific entry. `place-audit.mjs selftest` pins this: a made-up village is allowed for the
+three kinds, and a wrong prefab, kind or slot name is not (`ceilingLampRuleSelftest`).
+
 ## The island gate
 
 A finding on the island (the pack's MainWorld) blocks the branch that caused it (#3888,
