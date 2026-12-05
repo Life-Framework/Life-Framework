@@ -7174,6 +7174,26 @@ StringTable {
      Target_en_us "Marcel Roux"
      Comment "Saint-Philippe dock cast (harbour master, #4466): display name."
     }
+    CustomStringTableItem "{7138B00000000002}" {
+     Id "LF-Resident_durras_delmas_Name"
+     Target_en_us "Théo Delmas"
+     Comment "Durras resident durras_delmas: display name (#7138)."
+    }
+    CustomStringTableItem "{7138B00000000004}" {
+     Id "LF-Resident_durras_esteve_Name"
+     Target_en_us "Claude Esteve"
+     Comment "Durras resident durras_esteve: display name (#7138)."
+    }
+    CustomStringTableItem "{7138B00000000001}" {
+     Id "LF-Resident_durras_pichon_Name"
+     Target_en_us "Marthe Pichon"
+     Comment "Durras resident durras_pichon: display name (#7138)."
+    }
+    CustomStringTableItem "{7138B00000000003}" {
+     Id "LF-Resident_durras_roussel_Name"
+     Target_en_us "Armand Roussel"
+     Comment "Durras resident durras_roussel: display name (#7138)."
+    }
     CustomStringTableItem "{7089B00000000001}" {
      Id "LF-Resident_etoupe_garnier_Name"
      Target_en_us "Françoise Garnier"
@@ -9223,6 +9243,26 @@ StringTable {
      Id "LF-Sign_Home_ChotainBesson_Title"
      Target_en_us "The Bessons"
      Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
+    }
+    CustomStringTableItem "{53C5362E854FDF99}" {
+     Id "LF-Sign_Home_DurrasDelmas_Title"
+     Target_en_us "Mr. T. Delmas"
+     Comment "Brass name plate beside the door of durras_delmas's home on Durras (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. T. Delmas."
+    }
+    CustomStringTableItem "{3B0D6D248ACBC8C6}" {
+     Id "LF-Sign_Home_DurrasEsteve_Title"
+     Target_en_us "Mr. C. Esteve"
+     Comment "Brass name plate beside the door of durras_esteve's home on Durras (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. C. Esteve."
+    }
+    CustomStringTableItem "{C5746FE87A0DABFA}" {
+     Id "LF-Sign_Home_DurrasPichon_Title"
+     Target_en_us "Mrs. M. Pichon"
+     Comment "Brass name plate beside the door of durras_pichon's home on Durras (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. M. Pichon."
+    }
+    CustomStringTableItem "{04B6B6A65A7E90FC}" {
+     Id "LF-Sign_Home_DurrasRoussel_Title"
+     Target_en_us "Mr. A. Roussel"
+     Comment "Brass name plate beside the door of durras_roussel's home on Durras (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. A. Roussel."
     }
     CustomStringTableItem "{47369CE5D9B739B2}" {
      Id "LF-Sign_Home_EtoupeGarnier_Title"
