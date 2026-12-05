@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "kit": "saint-pierre-hostel",
+  "system": "hostel",
+  "source": {
+    "file": "tools/town/kits/sources/hostel.layer",
+    "group": "*",
+    "origin": "building",
+    "frame": "building-local",
+    "also": [
+      "addons/LF_Everon1989/Prefabs/Buildings/Hostel/Hostel.et",
+      "addons/LF_Everon1989/Worlds/Everon1989Grid/Everon1989Grid_Layers/Grid_hostel.layer"
+    ]
+  },
+  "scope": "building",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{54F1C704EB440885}Prefabs/Structures/Houses/Town/House_Town_E_2I02/House_Town_E_2I02.et"
+  },
+  "anchoring": {
+    "floorY": 0.259,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.259
+      },
+      {
+        "id": "f1",
+        "y": 3.259
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -7.5,
+        -5.3
+      ],
+      "max": [
+        3.2,
+        3
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "hostel-furniture-01",
+      "name": "Hostel_furniture_01",
+      "prefab": "{75CB9B95DCD2AFE3}Prefabs/Buildings/Hostel/Furniture/Hostel_furniture_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "all",
+      "attach": "floor"
+    },
+    {
+      "id": "hostel-kit-decor-1",
+      "name": "Hostel_kit_decor_1",
+      "prefab": "{8BE469B1C9144671}Prefabs/Props/Furniture/BunkBed_02/BunkBed_02.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6.2,
+        4.06,
+        2.3
+      ],
+      "yaw": 0,
+      "wall": "+z",
+      "floor": "f1",
+      "attach": "floor"
+    },
+    {
+      "id": "hostel-kit-decor-3",
+      "name": "Hostel_kit_decor_3",
+      "prefab": "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -5.6,
+        4.043,
+        4.1
+      ],
+      "yaw": 90,
+      "wall": "+z",
+      "floor": "f1",
+      "attach": "floor",
+      "lift": -0.014
+    },
+    {
+      "id": "hostel-kit-decor-12",
+      "name": "Hostel_kit_decor_12",
+      "prefab": "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -3.6,
+        0.244,
+        -4.9
+      ],
+      "yaw": 10,
+      "wall": "-z",
+      "floor": "f0",
+      "attach": "wall",
+      "lift": -0.014
+    },
+    {
+      "id": "hostel-kit-decor-13",
+      "name": "Hostel_kit_decor_13",
+      "prefab": "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -7.2,
+        0.244,
+        3
+      ],
+      "yaw": 80,
+      "wall": "-x",
+      "floor": "f0",
+      "attach": "wall",
+      "lift": -0.014
+    },
+    {
+      "id": "hostel-kit-decor-22",
+      "name": "Hostel_kit_decor_22",
+      "prefab": "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -4.9,
+        0.242,
+        -3.15
+      ],
+      "yaw": 0,
+      "wall": "-z",
+      "floor": "f0",
+      "attach": "floor",
+      "lift": -0.014
+    },
+    {
+      "id": "hostel-kit-decor-23",
+      "name": "Hostel_kit_decor_23",
+      "prefab": "{9ABAFFCBC76D824B}Prefabs/Props/Civilian/NoticeBoardCork_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -5.7,
+        1.55,
+        -3.45
+      ],
+      "yaw": 0,
+      "wall": "-z",
+      "floor": "f0",
+      "attach": "wall"
+    },
+    {
+      "id": "hostel-fascia",
+      "name": "Hostel_fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -1.5,
+        4.1,
+        6.2
+      ],
+      "yaw": 0,
+      "wall": "+z",
+      "floor": "f1",
+      "attach": "wall",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"hostel\"",
+            "m_vRimColor": "0.9 0.82 0.55",
+            "m_vPaintColor": "0.1 0.26 0.2",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hostel-fill-1",
+      "name": "Hostel_Fill_1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.7,
+        3.45,
+        3.9
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hostel-fill-2",
+      "name": "Hostel_Fill_2",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -3.5,
+        3.4,
+        3
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hostel-fill-3",
+      "name": "Hostel_Fill_3",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        6.5,
+        3.4,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hostel-fill-4",
+      "name": "Hostel_Fill_4",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.2,
+        3.4,
+        -2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hostel-fill-5",
+      "name": "Hostel_Fill_5",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -0.5,
+        6.7,
+        2.8
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f1"
+    },
+    {
+      "id": "hostel-fill-6",
+      "name": "Hostel_Fill_6",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -5.5,
+        6.7,
+        2.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f1"
+    },
+    {
+      "id": "hostel-fill-7",
+      "name": "Hostel_Fill_7",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        6.6,
+        6.7,
+        -2.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f1"
+    },
+    {
+      "id": "hostel-fill-8",
+      "name": "Hostel_Fill_8",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        2.2,
+        6.7,
+        -1
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f1"
+    },
+    {
+      "id": "hostel-door-glow-1",
+      "name": "hostel_door_glow_1",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        2.6,
+        6.3
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hostel-door-glow-2",
+      "name": "hostel_door_glow_2",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -4.6,
+        2.6,
+        6.3
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "stamp": {
+    "schema": 1,
+    "prefab": "{54F1C704EB440885}Prefabs/Structures/Houses/Town/House_Town_E_2I02/House_Town_E_2I02.et",
+    "lanes": [],
+    "clear": []
+  },
+  "store": {
+    "prefab": "{DA1BC03553301847}Prefabs/Buildings/Hostel/Hostel.et",
+    "config": []
+  }
+}

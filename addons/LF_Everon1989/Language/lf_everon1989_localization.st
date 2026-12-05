@@ -3321,7 +3321,7 @@ StringTable {
     }
     CustomStringTableItem "{CD365C03E5B40FA0}" {
      Id "LF-Dialogue_ResidentAnselme_AboutFamily"
-     Target_en_us "Marius is my brother. He spends his mornings at the cafe and knows everything before the newspaper does."
+     Target_en_us "I have a brother who spends his mornings at the cafe and knows everything before the newspaper does."
      Comment "Dialogue caption, spoken by the resident_anselme NPC (text only; tools/assets/dialogue/resident_anselme). Changing it needs: tools\\cli asset dialogue resident_anselme"
     }
     CustomStringTableItem "{04C501AFD83A49C8}" {
@@ -3376,7 +3376,7 @@ StringTable {
     }
     CustomStringTableItem "{9C7587601E0525A8}" {
      Id "LF-Dialogue_ResidentAnselme_SayFamily"
-     Target_en_us "Who is Marius?"
+     Target_en_us "Do you have family here?"
      Comment "Dialogue reply the player can pick when talking to the resident_anselme NPC."
     }
     CustomStringTableItem "{56A57C39752E93D7}" {
@@ -3396,12 +3396,12 @@ StringTable {
     }
     CustomStringTableItem "{AA8C36A200C82511}" {
      Id "LF-Dialogue_ResidentMireille_AboutAnniversary"
-     Target_en_us "The town anniversary is coming. The mayor has the whole square scrubbed. Bastien does love a speech."
+     Target_en_us "The town anniversary is coming. The mayor has the whole square scrubbed. He does love a speech."
      Comment "Dialogue caption, spoken by the resident_mireille NPC (text only; tools/assets/dialogue/resident_mireille). Changing it needs: tools\\cli asset dialogue resident_mireille"
     }
     CustomStringTableItem "{C9F228A9AA9EAB3C}" {
      Id "LF-Dialogue_ResidentMireille_AboutCafe"
-     Target_en_us "Odilon runs the cafe. He keeps the best table for the mayor and pretends he does not."
+     Target_en_us "The man who runs the cafe keeps the best table for the mayor and pretends he does not."
      Comment "Dialogue caption, spoken by the resident_mireille NPC (text only; tools/assets/dialogue/resident_mireille). Changing it needs: tools\\cli asset dialogue resident_mireille"
     }
     CustomStringTableItem "{54FD7200DA7DFF55}" {
@@ -3431,7 +3431,7 @@ StringTable {
     }
     CustomStringTableItem "{1E1D746AB72C4E67}" {
      Id "LF-Dialogue_ResidentMireille_GreetRegular"
-     Target_en_us "There you are! I was just telling Odilon about you."
+     Target_en_us "There you are! I was just telling the whole cafe about you."
      Comment "Dialogue caption, spoken by the resident_mireille NPC (text only; tools/assets/dialogue/resident_mireille). Changing it needs: tools\\cli asset dialogue resident_mireille"
     }
     CustomStringTableItem "{C7DD49231882FF53}" {
@@ -11153,6 +11153,21 @@ StringTable {
      Id "LF-Sign_VehicleLot_What"
      Target_en_us "Cars and trucks for sale. Each comes locked, with one key and its own plates."
      Comment "Sign card for the vehicle lot counter, What section."
+    }
+    CustomStringTableItem "{E14D499A6909C223}" {
+     Id "LF-Sign_VernonHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Vernon town hall sign (island polish #7226)."
+    }
+    CustomStringTableItem "{64A74241C1EB6946}" {
+     Id "LF-Sign_VernonHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Vernon town hall fascia on the street wall (island polish #7226). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{571D00D39F6ED8B6}" {
+     Id "LF-Sign_VernonHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Vernon."
+     Comment "What line of the Vernon town hall sign (island polish #7226)."
     }
     CustomStringTableItem "{2E2BD05042E08F2E}" {
      Id "LF-Sign_VilleneufGarage_How"

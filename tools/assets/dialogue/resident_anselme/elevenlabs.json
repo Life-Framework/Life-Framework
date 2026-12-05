@@ -81,17 +81,17 @@
       "mouth": "699239865333211111111123899955567776443112323311136941799862449982857854478784248751314565227899987643111111748989952499931287477238721687321653543488511111111178733235132214443231000"
     },
     "about_family": {
-      "hash": "c0c9525c90dcf38b",
-      "date": "2026-11-22",
+      "hash": "b84a76ca1365646f",
+      "date": "2026-12-05",
       "voice_id": "LFL24vHvKCbsOiCIYwvv",
       "voice_name": "Bacbuc - Audiobooks",
       "model": "eleven_multilingual_v2",
-      "text": "Marius is my brother. He spends his mornings at the cafe and knows everything before the newspaper does.",
-      "chars": 104,
-      "chars_total": 84,
-      "request_id": "5CiUehMPsrbUR80Ahkys",
-      "seconds": 6.32,
-      "mouth": "6899999963486477883599633211111111110016331689956867899998646324257414787677677973115974676215555421454577732134213222211111000"
+      "text": "I have a brother who spends his mornings at the cafe and knows everything before the newspaper does.",
+      "chars": 100,
+      "chars_total": 124,
+      "request_id": "0l6n7TlnX4GvzinVsUTh",
+      "seconds": 5.58,
+      "mouth": "6999969758995974563310676642654667887776451331465118977741111111479899996894762666552464677973146425466642111000"
     },
     "about_town": {
       "hash": "b9bcbc963ec87f0c",
