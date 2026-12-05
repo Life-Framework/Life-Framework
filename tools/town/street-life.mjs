@@ -169,6 +169,14 @@ export const PLANS = {
     b04: ["bench", "bin", "flowers", "lamp"],
     b06: [],
   },
+  // Durras (#7135): the default plan minus what the strict island audit warned on: the b05 bench stood 0.59 m in the swing of a door
+  // (its yard lamp then stood 0.18 m in the asphalt apron, so b05 keeps its bin and flower box), and the b04 yard lamp finds no clear spot (steps, the carriageway of r18), so the
+  // b04 bench has no lamp within 6 m and is dropped with it; b04 keeps its bin and flower box. The b12 bench sat 3 cm in the slope (LIFTS).
+  durras: {
+    b04: ["bin", "flowers"],
+    b05: ["bin", "flowers"],
+    b12: ["bench", "bin", "flowers", "lamp"],
+  },
   // Laruns (#7034): the default plan minus what the strict island audit warned on at b06: the bench and flower box stood through
   // the hall b04's wall (the two houses share a lane), so b06 keeps its bin. b11's yard lamp finds no clear spot (both lanes are
   // carriageway), so its bench reads dark at 22:00 (follow-up).
@@ -177,6 +185,12 @@ export const PLANS = {
     b06: ["bin"],
     b11: ["bench", "bin", "flowers"],
   },
+};
+
+// A bench lifted over its probed ground (metres), keyed `<place>:<building>:<kind>`, where the island gate's contact check found it
+// sunk into a slope: the probe takes the highest of five points, the audit judges a 3x3 footprint.
+export const LIFTS = {
+  "durras:b12:bench": 0.029,
 };
 
 // A village home with no plan of its own: a bench and a bin at the door, flower boxes under the front wall and a lamp in the yard.
@@ -352,7 +366,7 @@ async function planProp({ kind, building, dossier, root, shell, readGame, others
           refusals[g.why] = 1;
           continue;
         }
-        e.coords = [e.coords[0], g.y, e.coords[2]];
+        e.coords = [e.coords[0], r3(g.y + (LIFTS[`${dossier.place.slug}:${building.id}:${kind}`] ?? 0)), e.coords[2]];
       }
     } else {
       // Along the back wall: the row's facing is away from the house, the frame's long side is across it.
