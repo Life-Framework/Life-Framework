@@ -1,0 +1,110 @@
+{
+ "schema": 1,
+ "place": "saint-pierre",
+ "homes": [
+  {
+   "id": "sp:b12",
+   "houseId": "saint-pierre.home.sp-b12",
+   "tier": "T4",
+   "price": 10000
+  },
+  {
+   "id": "sp:b18",
+   "houseId": "saint-pierre.home.sp-b18",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b22",
+   "houseId": "saint-pierre.home.sp-b22",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b24",
+   "houseId": "saint-pierre.home.sp-b24",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b29",
+   "houseId": "saint-pierre.home.sp-b29",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b45",
+   "houseId": "saint-pierre.home.sp-b45",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b64",
+   "houseId": "saint-pierre.home.sp-b64",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b76",
+   "houseId": "saint-pierre.home.sp-b76",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b88",
+   "houseId": "saint-pierre.home.sp-b88",
+   "tier": "T4",
+   "price": 10000
+  },
+  {
+   "id": "sp:b100",
+   "houseId": "saint-pierre.home.sp-b100",
+   "tier": "T2",
+   "price": 6000
+  },
+  {
+   "id": "sp:b106",
+   "houseId": "saint-pierre.home.sp-b106",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b111",
+   "houseId": "saint-pierre.home.sp-b111",
+   "tier": "T1",
+   "price": 4000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b20",
+   "type": "farm-small",
+   "partOf": "sp:b18",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b60",
+   "type": "farm-small",
+   "partOf": "sp:b45",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b69",
+   "type": "shed",
+   "partOf": "sp:b76",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b77",
+   "type": "shed",
+   "partOf": "sp:b88",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b103",
+   "type": "farm-small",
+   "partOf": "sp:b100",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}
