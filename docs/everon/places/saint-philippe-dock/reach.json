@@ -1,0 +1,14 @@
+{
+  "chandler": {
+    "why": "The dock slot sits on the light tower b01, which has no entrance in the dossier, so every walk started at the tower's centre (4429.5, 1.7, 11090.5). Rays from that point hit solid within 0.7 m on all twelve bearings at 0.4, 1.0 and 1.6 m up: the walker spawns inside the tower's legs. Walks east and north slipped out; the walk to the chandler's b03 door (SW, 44 m) moved 0.3 m in 48 s on 5 of 6 runs. A player stands on the quay beside the tower, so the walk starts on the open ground 6 m south-west of it, which is clear on every bearing.",
+    "from": { "x": 4424.0, "y": 1.7, "z": 11086.0 }
+  },
+  "lockers": {
+    "why": "The same start as the chandler walk (the lockers share b03's door and the light tower b01 start).",
+    "from": { "x": 4424.0, "y": 1.7, "z": 11086.0 }
+  },
+  "fish-counter": {
+    "why": "The same start as the chandler walk: the south walk to the workshop row leaves the light tower's centre the same way and went 165 m for a 125 m line on its one run.",
+    "from": { "x": 4424.0, "y": 1.7, "z": 11086.0 }
+  }
+}

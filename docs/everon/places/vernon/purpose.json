@@ -56,7 +56,7 @@
    "doors": 12,
    "purpose": "b",
    "use": "village hall (the hall slot): clerk's desk and notice counter; the board stands on its kerb",
-   "status": "flight",
+   "status": "exists",
    "card": "VEH",
    "issue": 7226
   },
