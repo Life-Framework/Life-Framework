@@ -20,6 +20,7 @@
     },
     "taxi": {
       "building": "b01",
+      "kit": "saint-pierre-harbour-taxi",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01, 24.6 m from the centre; the kit sets the stand against the kerb of the quay road, away from the quay edge where the dock stands (the bus shelter at 10022, 1599 is the village's own stop and stays)"
