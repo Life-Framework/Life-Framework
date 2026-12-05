@@ -52,6 +52,7 @@
   },
   "clinic": {
    "building": "b01",
+   "kit": "saint-pierre-clinic",
    "why": [
     "ShopHouse_E_2I01t_drugstore (shop), 208.3 m2, 14 door entities, 27 m SW of the scout centre (9666.7, 1543.5)",
     "the vanilla drugstore shop house on the square (ShopHouse_E_2I01t_drugstore): the doctor's surgery and dispensary the world bible asks for. The tool's pick was the cottage b18 (124 m2): the drugstore already reads as a pharmacy front"
