@@ -48,7 +48,7 @@
       "offset": [
         -1.4,
         1.8,
-        4.52
+        3.9
       ],
       "yaw": 0,
       "config": [
@@ -110,26 +110,11 @@
       "offset": [
         -2.2,
         2.3,
-        4.8
+        3.95
       ],
       "yaw": 0,
       "class": "GenericEntity",
       "free": true,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "harbour-rope",
-      "name": "Harbour_Rope",
-      "prefab": "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "offset": [
-        1.8,
-        0.08,
-        0.8
-      ],
-      "yaw": 20,
       "wall": "free",
       "floor": "f0"
     },
@@ -145,22 +130,6 @@
         2.2
       ],
       "yaw": 75,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "harbour-barrel",
-      "name": "Harbour_Barrel",
-      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
-      "role": "dressing",
-      "verb": "on floor",
-      "mount": "terrain",
-      "offset": [
-        1.6,
-        0,
-        6.1
-      ],
-      "yaw": 0,
       "wall": "free",
       "floor": "f0"
     },
