@@ -546,19 +546,24 @@
       "why": "The same bird flock (SCR_Bird) the engine moves: the seagull flock spawns at its row on the dock apron (y 1.59, 0 m over the ground) and the probe finds the flock entity wherever it has wandered (#4586)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|durras_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|erquy_|morton_|lamentin_|lemoule_|etoupe_|kermovan_|saint_pierre_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_[a-z0-9_]+?_([a-z0-9]+(?:_[a-z0-9]+)*)_\\1_lamp_\\d+ [^ ]*LF_LightCeiling_Interior\\.et",
       "kind": "floating",
-      "why": "A ceiling fixture (LF_LightCeiling_Interior, a chandelier hung from the slab of the island host building) has nothing under it but the room: the audit reads the counter or floor 0.4 to 0.9 m below its hanging bottom. The kit row is a free mount at the ceiling height (#4718)."
+      "why": "A ceiling fixture (LF_LightCeiling_Interior, a chandelier hung from the slab of the island host building) has nothing under it but the room: the audit reads the counter or floor 0.4 to 0.9 m below its hanging bottom. The kit row is a free mount at the ceiling height (#4718). The pattern is any place's `Fit_<place>_<slot>_<slot>_lamp_<n>` row on that one prefab, so a new village adds no line here."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|durras_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|erquy_|morton_|lamentin_|lemoule_|etoupe_|kermovan_|saint_pierre_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_[a-z0-9_]+?_([a-z0-9]+(?:_[a-z0-9]+)*)_\\1_lamp_\\d+ [^ ]*LF_LightCeiling_Interior\\.et",
       "kind": "contact",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|durras_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|erquy_|morton_|lamentin_|lemoule_|etoupe_|kermovan_|saint_pierre_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_[a-z0-9_]+?_([a-z0-9]+(?:_[a-z0-9]+)*)_\\1_lamp_\\d+ [^ ]*LF_LightCeiling_Interior\\.et",
       "kind": "overhang",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
+    },
+    {
+      "match": "^Fit_meaux_speedtrap_speedtrap_lamp_\\d ",
+      "kind": "floating",
+      "why": "The two street lamps of the Meaux speed-trap lay-by (LampStreet_E_01_4m, a terrain-frame row) stood under the old per-place ceiling-lamp pattern, which matched them by name only; kept as its own row when that pattern became prefab-specific (#4778)."
     },
     {
       "match": "^Fit_outpost_north_camp_outpost_gate_sandbag_",

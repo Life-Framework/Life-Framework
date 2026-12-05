@@ -10,7 +10,7 @@
   "scope": "room",
   "building": {
     "mode": "inside",
-    "vanilla": "{0B1B8B16E7E9481F}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_Base.et"
+    "vanilla": "{7BFECEE28B046E72}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_V3_UCeperu.et"
   },
   "anchoring": {
     "floorY": 0,
@@ -35,6 +35,9 @@
     "counters": [],
     "adapt": "Meaux's pub (b06, PubVillage_E_2L01_V3_UCeperu) is the cafe's building family (kit/cafe.json frame) and already furnished: a bar along local z -4.5 from x -8.5 to -4.4, tables and chairs on the -z side, the kitchen behind the bar on the +z side, the street door on the +x wall at about z -2. The kit adds the people and light the bare room lacks: the barkeeper behind the bar (`LF_NpcBaseEntity`, the pack's barkeeper with his own buyer id bar_meaux), ceiling lamps so the room is lit at 22:00, and the fascia on the street wall by the +x door. Rows are rigid: shift, never stretch."
   },
+  "clear": [
+    "{234CF9A4AE06D5ED}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_02_Pub_V1.et"
+  ],
   "rows": [
     {
       "id": "bar-barkeeper",
