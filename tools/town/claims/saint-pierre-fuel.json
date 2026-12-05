@@ -8,7 +8,7 @@
   "kinds": [
     "FuelTill"
   ],
-  "rows": 16,
+  "rows": 15,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",

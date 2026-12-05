@@ -25,10 +25,6 @@ GenericEntity Fit_saint_pierre_fuel_till : "{9D3A51E060EFE982}Prefabs/Props/Comm
  coords 9708.172 23.839 1731.131
  angleY -54
 }
-GenericEntity Fit_saint_pierre_fuel_crew_till : "{B57AF09646D41AB4}Prefabs/Props/Commercial/LF_CrewTill_Everon1989.et" {
- coords 9706.79 22.823 1729.315
- angleY 132
-}
 GenericEntity Fit_saint_pierre_fuel_clerk : "{4C624B7D84E8BAFA}Prefabs/Characters/Npcs/Outfits/LF_Npc_FuelClerk_1.et" {
  coords 9707.635 22.8 1731.449
  angleY 132
@@ -102,7 +98,7 @@ GenericEntity Fit_saint_pierre_fuel_kiosk_display : "{FFC606F20579CCA5}Prefabs/B
  angleY 132
 }
 GenericEntity Fit_saint_pierre_fuel_counter_chocolate : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
- coords 9708.066 23.872 1730.388
+ coords 9708.066 23.794 1730.388
  angleY -48
  scale 1.4
 }
@@ -111,7 +107,7 @@ GenericEntity Fit_saint_pierre_fuel_pump_a : "{3328A0000000F001}Prefabs/Props/Fu
  angleY 132
 }
 GenericEntity Fit_saint_pierre_fuel_pump_b : "{3328A0000000F001}Prefabs/Props/Fuel/LF_FuelPump.et" {
- coords 9707.909 0.228 1723.587
+ coords 9707.909 0.002 1723.587
  angleY 132
 }
 GenericEntity Fit_saint_pierre_fuel_fuel_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
