@@ -1,4 +1,4 @@
-﻿# Fishing
+# Fishing
 
 Design context: `addons/LifeFramework/Scripts/Game/Feature/Fishing/Feature.md`, `docs/architecture/fishing.md`.
 
