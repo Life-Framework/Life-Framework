@@ -21,6 +21,7 @@
   },
   "hostel": {
    "building": "b03",
+   "kit": "saint-pierre-hostel",
    "why": [
     "House_Town_E_2I02 (townhouse), 247.9 m2, 15 door entities, 32 m W of the scout centre (9656.9, 1555)",
     "a three-floor town house (15 doors) on the west side of the square, 32 m out: the rooms-to-let house of the town"
