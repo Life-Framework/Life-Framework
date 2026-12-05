@@ -56,7 +56,7 @@
    "doors": 7,
    "purpose": "b",
    "use": "village hall (the hall slot): clerk's desk and notice counter; the board stands on its frontage",
-   "status": "flight",
+   "status": "exists",
    "card": "KMH",
    "issue": 7115
   },

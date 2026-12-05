@@ -1,0 +1,91 @@
+GenericEntity Fit_saint_pierre_harbour_fish_counter_Place {
+ components {
+  LF_PlaceComponent "{58B3804E71DA308B}" {
+   m_sKind "FishCounter"
+   m_sId "saint-pierre-harbour.fish-counter"
+  }
+  LF_FittedBuildingComponent "{B69BE3CF195DA4CB}" {
+  }
+ }
+ coords 10067.9 2.6 1549.5
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_fish_counter : "{2F5749F913C9B23D}Prefabs/Props/Commercial/LF_FishCounter.et" {
+ coords 10068.385 2.553 1550.923
+ angleY 105
+}
+LF_NpcBaseEntity Fit_saint_pierre_harbour_fish_counter_fishmonger : "{BA9D931A066C1997}Prefabs/Characters/Npcs/Outfits/LF_Npc_Trader_1.et" {
+ coords 10067.033 2.6 1551.285
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_stall : "{D8B83A318AE3611E}Prefabs/Props/Commercial/MarketStand_01.et" {
+ coords 10066.623 2.55 1548.6
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_stall_trout : "{B53ED78726EE7B92}Prefabs/Props/Market/LF_FishCrate_Trout.et" {
+ coords 10066.727 3.58 1548.986
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_stall_perch : "{205372D08C3BE977}Prefabs/Props/Market/LF_FishCrate_Perch.et" {
+ coords 10066.52 3.58 1548.213
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_stall_bass : "{BD66C45C63DFAC81}Prefabs/Props/Market/LF_FishDecor_Bass.et" {
+ coords 10066.913 3.657 1548.522
+ angleY -165
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_stall_tuna : "{8A1CDDD1EB92D7E7}Prefabs/Props/Market/LF_FishDecor_TunaSmall.et" {
+ coords 10066.334 3.651 1548.677
+ angleY -165
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_stall_scale : "{2A0C495C5BB7E833}Prefabs/Props/Commercial/ScaleShop_01/ScaleShop_01_Base.et" {
+ coords 10066.352 3.58 1547.585
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+ coords 10068.181 2.554 1552.479
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_price_board : "{B47D2C9E5A1F8036}Prefabs/Props/Market/LF_PriceBoard.et" {
+ coords 10071.826 2.531 1546.378
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_trap_a : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 10066.26 2.553 1553.038
+ angleY 120
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_trap_b : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 10067.241 2.553 1552.834
+ angleY -175
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 10065.756 2.57 1550.385
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_lf_sign_pole : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "fish-counter-saint-pierre"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.12 0.27 0.36
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 10070.13 2.531 1545.072
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_front_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 10069.597 4.7 1546.561
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_hall_glow_back : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 10064.837 5.1 1551.977
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_hall_glow_front : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 10069.398 4.9 1552.774
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fish_counter_stall_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 10064.009 5.1 1548.886
+ angleY 105
+}
