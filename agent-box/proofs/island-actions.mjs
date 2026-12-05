@@ -153,6 +153,9 @@ const STATE = [
   // cannot be aimed from 1 m at pitch -45..40, and moving it down fails validate-action-reach.
   // Only the plates the sweep found unaimable; the other fascias (bakery, butcher, clothing, ...) PASS and stay checked.
   [/saint_philippe_(hostel_hostel_fascia|cafe_cafe_fascia|hardware_hardware_lf_sign_fascia|supermarket_lf_sign_fascia|bank_lf_sign_fascia)$/, "sign only: the plate sits about 4 m up and is read by sight from the street"],
+  // Opening-hours plates (#4834, #6083, gate #7048): a printed face flush on the entrance wall, read by sight. Its LF_Sign context
+  // carries no action (aimed from 0.8 m at every side and pitch: "aim none"; the b06 one only picks the payphone beside it).
+  [/saint_philippe_hours_plates_drop_b\d+$/, "sign only: an opening-hours plate read by sight, no action row"],
 ];
 
 // The gated action class a `--as` run must see offered on the row (a case board also hosts a read-sign row every civilian sees,

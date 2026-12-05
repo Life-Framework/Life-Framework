@@ -100,7 +100,8 @@ Counts as the proof printed them (before the proof fixes below), PASS / FAIL / S
 
 Proof fixes from the sweep, so these rows read PASS or SKIP now: the five clothing-store mannequins and Pascal (a person
 also passes on any action its entity or prefab hosts), and the five overhead fascia plates that failed (hostel, cafe, hardware,
-supermarket, bank: sign-only, read by sight, #6318). Re-run in session: `cafe_till`, `bar_pascal`, `mannequin_denim`,
+supermarket, bank: sign-only, read by sight, #6318) and the six Saint-Philippe opening-hours plates (sign-only, no action
+row, gate #7048). Re-run in session: `cafe_till`, `bar_pascal`, `mannequin_denim`,
 `mannequin_knit` all PASS. The town map board (#6317) is `SKIP` by prefab: `LF_TownBoard` has no mesh and its 12 card
 contexts are 0.12 m spheres 0.2 to 0.6 m off the centre line, so the centre-screen pick never hits one and the harness has
 no yaw verb to aim at each card.
