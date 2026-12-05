@@ -245,7 +245,7 @@ class LF_DialogueScene
 		s_bChoosing = false;
 		s_bWaiting = false;
 		s_iGuardUntilMs = System.GetTickCount() + INPUT_GUARD_MS;
-		SetText("Speaker", LF_DialogueOverrides.Text(config.m_sSpeakerKey));
+		SetText("Speaker", LF_DialogueOverrides.Text(LF_DialogueComponent.SpeakerKeyOf(npc, config)));
 		SetText("Caption", "");
 		SetText("Hint", "");
 		ShowRows();
