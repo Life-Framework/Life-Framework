@@ -1,0 +1,252 @@
+GenericEntity Home_saint_pierre_sp_b12 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b12"
+  }
+ }
+ coords 9702 11.9 1495.5
+}
+GenericEntity HomeSign_saint_pierre_sp_b12 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b12"
+  }
+ }
+ coords 9707.473 11.93 1498.288
+ angleY 63
+}
+GenericEntity Home_saint_pierre_sp_b18 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b18"
+  }
+ }
+ coords 9606.3 24.4 1537
+}
+GenericEntity HomeSign_saint_pierre_sp_b18 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b18"
+  }
+ }
+ coords 9609.894 24.222 1542.63
+ angleY 84
+}
+GenericEntity Home_saint_pierre_sp_b22 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b22"
+  }
+ }
+ coords 9635.6 20.2 1633.3
+}
+GenericEntity HomeSign_saint_pierre_sp_b22 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b22"
+  }
+ }
+ coords 9631.715 20.23 1627.883
+ angleY -93
+}
+GenericEntity Home_saint_pierre_sp_b24 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b24"
+  }
+ }
+ coords 9622.35 24.2 1486.27
+}
+GenericEntity HomeSign_saint_pierre_sp_b24 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b24"
+  }
+ }
+ coords 9619.041 24.23 1489.946
+ angleY -42
+}
+GenericEntity Home_saint_pierre_sp_b29 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b29"
+  }
+ }
+ coords 9626.65 24.2 1477.25
+}
+GenericEntity HomeSign_saint_pierre_sp_b29 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b29"
+  }
+ }
+ coords 9623.171 24.23 1471.09
+ angleY -132
+}
+GenericEntity Home_saint_pierre_sp_b45 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b45"
+  }
+ }
+ coords 9587.56 24.5 1513.93
+}
+GenericEntity HomeSign_saint_pierre_sp_b45 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b45"
+  }
+ }
+ coords 9591.239 24.53 1526.784
+ angleY -6
+}
+GenericEntity Home_saint_pierre_sp_b64 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b64"
+  }
+ }
+ coords 9586.97 25 1487.31
+}
+GenericEntity HomeSign_saint_pierre_sp_b64 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b64"
+  }
+ }
+ coords 9591.398 25.03 1492.184
+ angleY -7
+}
+GenericEntity Home_saint_pierre_sp_b76 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b76"
+  }
+ }
+ coords 9671.2 22.7 1416.3
+}
+GenericEntity HomeSign_saint_pierre_sp_b76 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b76"
+  }
+ }
+ coords 9663.749 22.73 1426.555
+ angleY -36
+}
+GenericEntity Home_saint_pierre_sp_b88 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b88"
+  }
+ }
+ coords 9787.5 5.2 1438.5
+}
+GenericEntity HomeSign_saint_pierre_sp_b88 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b88"
+  }
+ }
+ coords 9793.234 5.23 1440.701
+ angleY 69
+}
+GenericEntity Home_saint_pierre_sp_b100 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b100"
+  }
+ }
+ coords 9723.2 20.3 1393
+}
+GenericEntity HomeSign_saint_pierre_sp_b100 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b100"
+  }
+ }
+ coords 9728.9 19.475 1392.701
+ angleY 93
+}
+GenericEntity Home_saint_pierre_sp_b106 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b106"
+  }
+ }
+ coords 9848 8.3 1632.7
+}
+GenericEntity HomeSign_saint_pierre_sp_b106 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b106"
+  }
+ }
+ coords 9855.563 7.787 1623.912
+ angleY 114
+}
+GenericEntity Home_saint_pierre_sp_b111 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "saint-pierre.home.sp-b111"
+  }
+ }
+ coords 9871.9 3.6 1554.2
+}
+GenericEntity HomeSign_saint_pierre_sp_b111 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "saint-pierre.home.sp-b111"
+  }
+ }
+ coords 9868.073 3.63 1559.628
+ angleY 16
+}
