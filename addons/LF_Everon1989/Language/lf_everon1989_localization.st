@@ -7174,6 +7174,26 @@ StringTable {
      Target_en_us "Marcel Roux"
      Comment "Saint-Philippe dock cast (harbour master, #4466): display name."
     }
+    CustomStringTableItem "{7138B00000000002}" {
+     Id "LF-Resident_durras_delmas_Name"
+     Target_en_us "Théo Delmas"
+     Comment "Durras resident durras_delmas: display name (#7138)."
+    }
+    CustomStringTableItem "{7138B00000000004}" {
+     Id "LF-Resident_durras_esteve_Name"
+     Target_en_us "Claude Esteve"
+     Comment "Durras resident durras_esteve: display name (#7138)."
+    }
+    CustomStringTableItem "{7138B00000000001}" {
+     Id "LF-Resident_durras_pichon_Name"
+     Target_en_us "Marthe Pichon"
+     Comment "Durras resident durras_pichon: display name (#7138)."
+    }
+    CustomStringTableItem "{7138B00000000003}" {
+     Id "LF-Resident_durras_roussel_Name"
+     Target_en_us "Armand Roussel"
+     Comment "Durras resident durras_roussel: display name (#7138)."
+    }
     CustomStringTableItem "{7089B00000000001}" {
      Id "LF-Resident_etoupe_garnier_Name"
      Target_en_us "Françoise Garnier"
@@ -8374,6 +8394,21 @@ StringTable {
      Target_en_us "A bank of steel lockers where dockhands and fishers keep their gear."
      Comment "Sign card for the Saint-Philippe harbour lockers fascia, What section."
     }
+    CustomStringTableItem "{77AA366E629566D9}" {
+     Id "LF-Sign_DurrasGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Durras garage sign (#7132)."
+    }
+    CustomStringTableItem "{B30BA0FD2316A4D7}" {
+     Id "LF-Sign_DurrasGarage_Title"
+     Target_en_us "Durras"
+     Comment "Title painted on the Durras garage fascia (#7132). Village name only: 'Durras Garage' would crowd the plate like Villeneuf Garage did (#6907). Shown in the prompt as Read: Durras."
+    }
+    CustomStringTableItem "{31AA35A4D19AF3DD}" {
+     Id "LF-Sign_DurrasGarage_What"
+     Target_en_us "The Durras garage out on the north road: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Durras garage sign (#7132)."
+    }
     CustomStringTableItem "{4E7A92C1B0D35F68}" {
      Id "LF-Sign_DurrasHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
@@ -9208,6 +9243,26 @@ StringTable {
      Id "LF-Sign_Home_ChotainBesson_Title"
      Target_en_us "The Bessons"
      Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
+    }
+    CustomStringTableItem "{53C5362E854FDF99}" {
+     Id "LF-Sign_Home_DurrasDelmas_Title"
+     Target_en_us "Mr. T. Delmas"
+     Comment "Brass name plate beside the door of durras_delmas's home on Durras (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. T. Delmas."
+    }
+    CustomStringTableItem "{3B0D6D248ACBC8C6}" {
+     Id "LF-Sign_Home_DurrasEsteve_Title"
+     Target_en_us "Mr. C. Esteve"
+     Comment "Brass name plate beside the door of durras_esteve's home on Durras (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. C. Esteve."
+    }
+    CustomStringTableItem "{C5746FE87A0DABFA}" {
+     Id "LF-Sign_Home_DurrasPichon_Title"
+     Target_en_us "Mrs. M. Pichon"
+     Comment "Brass name plate beside the door of durras_pichon's home on Durras (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. M. Pichon."
+    }
+    CustomStringTableItem "{04B6B6A65A7E90FC}" {
+     Id "LF-Sign_Home_DurrasRoussel_Title"
+     Target_en_us "Mr. A. Roussel"
+     Comment "Brass name plate beside the door of durras_roussel's home on Durras (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. A. Roussel."
     }
     CustomStringTableItem "{47369CE5D9B739B2}" {
      Id "LF-Sign_Home_EtoupeGarnier_Title"

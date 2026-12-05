@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "kit": "saint-pierre-hardware",
+  "system": "hardware",
+  "note": "Cut for the vanilla ShopHouse_E_2I01t_householdwares host (b102 of Saint-Pierre). The host already carries its own counter, cashier, shelves, racks and crates, so the kit adds the hardware price-list till on the host cashier spot, a second counter with the miners supply till, a clerk, the fascia and four ceiling lamps, in the frame of saint-pierre-clothing (same shop-house shell). The vanilla Czech DOMACI POTREBY plate is on the clear list. The tool bench and wall goods of the Saint-Philippe b59 kit are left out (the shell has no free wall for the bench). The host CashierShop_01 is on the clear list so the till stands in its place.",
+  "source": {
+    "file": "tools/town/kits/sources/hardware.layer",
+    "origin": "building",
+    "frame": "building-local",
+    "also": [
+      "docs/everon/catalog-props.json",
+      "tools/town/kits/sources/plant-reagent-store.layer"
+    ]
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{F51B9B9BD15BBE64}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_householdwares.et"
+  },
+  "clear": [
+    "{912A784B79C35318}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_HouseholdWares.et",
+    "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et"
+  ],
+  "anchoring": {
+    "floorY": 0.199,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.199
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -1.7,
+        -1.5
+      ],
+      "max": [
+        5.9,
+        7.5
+      ]
+    },
+    "front": "-x",
+    "counters": [
+      {
+        "id": "hardware-miners-counter",
+        "wall": "free",
+        "edgeGap": 0
+      }
+    ],
+    "adapt": "Rows are in the building frame of the ShopHouse_E_2I01t shell (as saint-pierre-clothing). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "wall": "free",
+      "floor": "f0",
+      "id": "hardware-shop-till",
+      "prefab": "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et",
+      "role": "till",
+      "verb": "on floor",
+      "offset": [
+        1.16,
+        1.238,
+        -0.325
+      ],
+      "yaw": 180,
+      "config": [
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sShopName": "\"#LF-Shop_Name_Hardware\"",
+            "m_sShopDescription": "\"#LF-Shop_Desc_Hardware\"",
+            "m_sStockId": "\"hardware\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        }
+      ]
+    },
+    {
+      "wall": "free",
+      "floor": "f0",
+      "id": "hardware-miners-counter",
+      "prefab": "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        2.2,
+        0.189,
+        2.6
+      ],
+      "yaw": 0
+    },
+    {
+      "wall": "free",
+      "floor": "f0",
+      "id": "hardware-miners-till",
+      "prefab": "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et",
+      "role": "till",
+      "verb": "on floor",
+      "offset": [
+        1.8,
+        1.228,
+        2.6
+      ],
+      "yaw": 180,
+      "config": [
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sShopName": "\"#LF-Shop_Name_MinersSupply\"",
+            "m_sShopDescription": "\"#LF-Shop_Desc_MinersSupply\"",
+            "m_sOutletId": "\"miners_supply\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        }
+      ],
+      "attach": "counter:hardware-miners-counter"
+    },
+    {
+      "wall": "free",
+      "floor": "f0",
+      "id": "hardware-clerk",
+      "prefab": "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        1.4,
+        0.199,
+        -1.35
+      ],
+      "yaw": 0,
+      "class": "LF_NpcBaseEntity"
+    },
+    {
+      "id": "hardware-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        2.85,
+        3.03,
+        8.1
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"hardware\"",
+            "m_vRimColor": "0.9 0.78 0.35",
+            "m_vPaintColor": "0.12 0.25 0.4",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.04
+    },
+    {
+      "id": "hardware-lamp-1",
+      "name": "Clothing_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3,
+        3.85,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hardware-lamp-2",
+      "name": "Clothing_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        3.85,
+        1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hardware-lamp-3",
+      "name": "Clothing_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3,
+        3.85,
+        4.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hardware-lamp-4",
+      "name": "Clothing_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        3.85,
+        6
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

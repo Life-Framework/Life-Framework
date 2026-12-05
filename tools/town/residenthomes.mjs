@@ -134,6 +134,15 @@ export const HOMES_BY_PLACE = {
     { row: "sp:b35", resident: "etoupe_garnier", key: "EtoupeGarnier", plate: "Mrs. F. Garnier", doorLight: true },
     { row: "sp:b44", resident: "etoupe_renaud", key: "EtoupeRenaud", plate: "Mr. B. Renaud", doorLight: true },
   ],
+  // Durras (#7138): the four resident homes of the purpose table (card DUN, #7043): the townhouse b04 beside the pub on the west lane (Mrs. M. Pichon), the Village
+  // house b18 at the north-west end (Mr. T. Delmas), the cottage b36 at the south junction (Mr. A. Roussel) and the farmhouse b44 on the west road (Mr. C. Esteve).
+  // The village has no street lamps at its edges, so each home carries a porch light (`doorLight`) for the 22:00 look.
+  durras: [
+    { row: "sp:b04", resident: "durras_pichon", key: "DurrasPichon", plate: "Mrs. M. Pichon", doorLight: true },
+    { row: "sp:b18", resident: "durras_delmas", key: "DurrasDelmas", plate: "Mr. T. Delmas", doorLight: true },
+    { row: "sp:b36", resident: "durras_roussel", key: "DurrasRoussel", plate: "Mr. A. Roussel", doorLight: true },
+    { row: "sp:b44", resident: "durras_esteve", key: "DurrasEsteve", plate: "Mr. C. Esteve", doorLight: true },
+  ],
   // Saint-Pierre (#7081): the thirteen resident homes of the purpose table (card SPRRESID, #7040): the Prefab 2I01/2I02 houses b31, b36, b51, b57, b79 and b91
   // west and north of the square, the village houses b56, b68, b85, b94, b115 and b117 east of it, and the village house b95 on the west lane. The town has no street
   // lamps outside the square, so each home carries a porch light (`doorLight`) for the 22:00 look.
@@ -154,7 +163,7 @@ export const HOMES_BY_PLACE = {
   ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton", lamentin: "Lamentin", lemoule: "Le Moule", etoupe: "Étoupe", "saint-pierre": "Saint-Pierre" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton", lamentin: "Lamentin", lemoule: "Le Moule", etoupe: "Étoupe", "saint-pierre": "Saint-Pierre", durras: "Durras" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";

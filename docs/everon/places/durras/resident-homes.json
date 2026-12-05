@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "place": "durras",
+ "homes": [
+  {
+   "id": "sp:b04",
+   "resident": "durras_pichon",
+   "placeId": "durras.home.durras_pichon"
+  },
+  {
+   "id": "sp:b18",
+   "resident": "durras_delmas",
+   "placeId": "durras.home.durras_delmas"
+  },
+  {
+   "id": "sp:b36",
+   "resident": "durras_roussel",
+   "placeId": "durras.home.durras_roussel"
+  },
+  {
+   "id": "sp:b44",
+   "resident": "durras_esteve",
+   "placeId": "durras.home.durras_esteve"
+  }
+ ]
+}
