@@ -2,7 +2,7 @@
   "schema": 1,
   "template": "village",
   "place": "vernon",
-  "status": "proposed",
+  "status": "approved",
   "note": "Card #7224 (island polish #6021) proposes the village template's required slots (hall, board), the turf pole and the street-life and parked-cars drops, so the farm village 700 m north-west of Saint-Pierre reads as lived-in. The tool's own proposal put the hall in the big house b03, a pub on b02, a shop on b04, a house slot on b25, a garage on the far barn b58 (195 m out, no walkable floor), a depot on the barn b51, the turf pole on p6, the speedtrap on p7, a farm plot on p8 and the board and a taxi on b02. Vernon has no pub, shop, fuel or garage building (every building with a door is a house, a shed, a greenhouse or a barn), and Saint-Pierre (9689, 1558, 700 m south-east, an approved town mapping) already offers the cafe, bank, police, clinic, general store, clothing, hardware, fuel and church, so no slot invents or repeats one: the houses are homes. The barns have no walkable floor and the farm-plot, speedtrap and taxi are dropped. A human or the lead edits it; approval is a reviewed PR holding only this file (label town-mapping). `tools\\cli town map vernon --check --template village` passes.",
   "dossier": {
     "schema": 1,
