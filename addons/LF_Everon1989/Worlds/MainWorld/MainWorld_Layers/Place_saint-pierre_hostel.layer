@@ -18,19 +18,19 @@ GenericEntity Fit_saint_pierre_hostel_hostel_kit_decor_1 : "{8BE469B1C9144671}Pr
  angleY 48
 }
 GenericEntity Fit_saint_pierre_hostel_hostel_kit_decor_3 : "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et" {
- coords 9656.2 19.843 1561.905
+ coords 9656.2 19.829 1561.905
  angleY 138
 }
 GenericEntity Fit_saint_pierre_hostel_hostel_kit_decor_12 : "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et" {
- coords 9650.85 16.044 1554.397
+ coords 9650.85 16.03 1554.397
  angleY 58
 }
 GenericEntity Fit_saint_pierre_hostel_hostel_kit_decor_13 : "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et" {
- coords 9654.312 16.044 1562.358
+ coords 9654.312 16.03 1562.358
  angleY 128
 }
 GenericEntity Fit_saint_pierre_hostel_hostel_kit_decor_22 : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
- coords 9651.28 16.042 1556.534
+ coords 9651.28 16.028 1556.534
  angleY 48
 }
 GenericEntity Fit_saint_pierre_hostel_hostel_kit_decor_23 : "{9ABAFFCBC76D824B}Prefabs/Props/Civilian/NoticeBoardCork_01.et" {
@@ -82,10 +82,10 @@ GenericEntity Fit_saint_pierre_hostel_hostel_fill_8 : "{48C71AB2F68AE20A}Prefabs
  angleY 48
 }
 GenericEntity Fit_saint_pierre_hostel_hostel_door_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- coords 9661.002 18.4 1560.308
+ coords 9659.976 18.4 1560.999
  angleY 48
 }
 GenericEntity Fit_saint_pierre_hostel_hostel_door_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- coords 9659.329 18.4 1562.166
+ coords 9658.504 18.4 1562.634
  angleY 48
 }

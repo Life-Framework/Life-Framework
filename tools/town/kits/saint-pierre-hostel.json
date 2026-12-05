@@ -91,7 +91,8 @@
       "yaw": 90,
       "wall": "+z",
       "floor": "f1",
-      "attach": "floor"
+      "attach": "floor",
+      "lift": -0.014
     },
     {
       "id": "hostel-kit-decor-12",
@@ -107,7 +108,8 @@
       "yaw": 10,
       "wall": "-z",
       "floor": "f0",
-      "attach": "wall"
+      "attach": "wall",
+      "lift": -0.014
     },
     {
       "id": "hostel-kit-decor-13",
@@ -123,7 +125,8 @@
       "yaw": 80,
       "wall": "-x",
       "floor": "f0",
-      "attach": "wall"
+      "attach": "wall",
+      "lift": -0.014
     },
     {
       "id": "hostel-kit-decor-22",
@@ -139,7 +142,8 @@
       "yaw": 0,
       "wall": "-z",
       "floor": "f0",
-      "attach": "floor"
+      "attach": "floor",
+      "lift": -0.014
     },
     {
       "id": "hostel-kit-decor-23",
@@ -320,9 +324,9 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        -1.2,
+        -2.4,
         2.6,
-        6.6
+        6.3
       ],
       "yaw": 0,
       "free": true,
@@ -336,9 +340,9 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        -3.7,
+        -4.6,
         2.6,
-        6.6
+        6.3
       ],
       "yaw": 0,
       "free": true,
