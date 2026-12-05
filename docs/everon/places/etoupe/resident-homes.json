@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "place": "etoupe",
+ "homes": [
+  {
+   "id": "sp:b35",
+   "resident": "etoupe_garnier",
+   "placeId": "etoupe.home.etoupe_garnier"
+  },
+  {
+   "id": "sp:b44",
+   "resident": "etoupe_renaud",
+   "placeId": "etoupe.home.etoupe_renaud"
+  }
+ ]
+}

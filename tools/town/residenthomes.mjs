@@ -127,9 +127,16 @@ export const HOMES_BY_PLACE = {
     { row: "sp:b04", resident: "lemoule_bertrand", key: "LemouleBertrand", plate: "Mr. E. Bertrand", doorLight: true },
     { row: "sp:b13", resident: "lemoule_chevalier", key: "LemouleChevalier", plate: "Mrs. A. Chevalier", doorLight: true },
   ],
+  // Étoupe (#7089): the two resident homes of the purpose table (card ETR, #7041): the Village 1I06 house b35 beside the fuel station on the Saint-Philippe road
+  // (Mrs. F. Garnier) and the Village 1I02 house b44 on the south approach of the main road (Mr. B. Renaud). The hamlet has no street lamps, so each home
+  // carries a porch light (`doorLight`) for the 22:00 look.
+  etoupe: [
+    { row: "sp:b35", resident: "etoupe_garnier", key: "EtoupeGarnier", plate: "Mrs. F. Garnier", doorLight: true },
+    { row: "sp:b44", resident: "etoupe_renaud", key: "EtoupeRenaud", plate: "Mr. B. Renaud", doorLight: true },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton", lamentin: "Lamentin", lemoule: "Le Moule" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton", lamentin: "Lamentin", lemoule: "Le Moule", etoupe: "Étoupe" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";
