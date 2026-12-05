@@ -1,0 +1,33 @@
+GenericEntity Fit_kermovan_turf_Place {
+ components {
+  LF_PlaceComponent "{6688BF10D5C367E8}" {
+   m_sKind "turf-pole"
+   m_sId "kermovan.turf"
+  }
+ }
+ coords 6306.4 7.7 9698.1
+}
+GenericEntity Fit_kermovan_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "kermovan"
+  }
+ }
+ coords 6306.4 7.569 9698.1
+}
+GenericEntity Fit_kermovan_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 6303.2 7.615 9698.1
+ angleY 90
+}
+GenericEntity Fit_kermovan_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 6309.4 7.341 9695.3
+}
+GenericEntity Fit_kermovan_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 6310.6 0 9701.7
+}
+GenericEntity Fit_kermovan_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 6302.8 7.786 9701.3
+}
+GenericEntity Fit_kermovan_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 6309.8 7.571 9698.3
+}

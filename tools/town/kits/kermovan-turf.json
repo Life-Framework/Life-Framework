@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "kit": "kermovan-turf",
+  "system": "turf-pole",
+  "source": {
+    "file": "tools/town/kits/sources/kermovan-turf.layer",
+    "group": "*",
+    "origin": "0,0,0",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -4.5,
+        -3
+      ],
+      "max": [
+        5,
+        4.5
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Kermovan turf pole on free plot p8 (38 x 28 m, 1064 m2, ground 6.1 to 9.3 m, 70 m north-west of the hamlet centre, 32 m off the road r02 and 17 m from the shed b17 to the south): the dressed group stands in a tight north-south line on the plot centre, so the shed and the road verge stay well clear (#7117). Dressed like Durras (#7134): the pole (id kermovan) on open ground, a green street bench with its two sit places facing it from the west, a street bin and a begonia pot to the south-east, a street lamp (self-lit through its glass child) so the pole is findable at 22:00, and a second pot by the bench. Hostless: no building, so the kit never turns, and every row rests on the probed ground (--terrain). Its action context is a 1 m radius at 1.2 m, so nothing stands within 1.5 m of it. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "turf-pole",
+      "name": "Turf_Pole",
+      "prefab": "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_TurfPoleComponent",
+          "set": {
+            "m_sPoleId": "\"{place}\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "Turf_Bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -3.2,
+        0,
+        0
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.046
+    },
+    {
+      "id": "bin",
+      "name": "Turf_Bin",
+      "prefab": "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3,
+        0,
+        -2.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lamp",
+      "name": "Turf_Lamp",
+      "prefab": "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et",
+      "role": "light",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        4.2,
+        0,
+        3.6
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "flowers-a",
+      "name": "Turf_Flowers_A",
+      "prefab": "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -3.6,
+        0,
+        3.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.016
+    },
+    {
+      "id": "flowers-b",
+      "name": "Turf_Flowers_B",
+      "prefab": "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.4,
+        0,
+        0.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.016
+    }
+  ]
+}

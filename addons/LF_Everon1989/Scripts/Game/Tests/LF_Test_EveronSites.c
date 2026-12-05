@@ -47,9 +47,9 @@ class LF_Test_EveronSites : LF_Test
 		if (!sites)
 			return;
 
-		// Three contested sites plus the fifteen village turf poles the overlay (LF_TurfPoles_Everon1989.conf) adds;
+		// Three contested sites plus the sixteen village turf poles the overlay (LF_TurfPoles_Everon1989.conf) adds;
 		// the validator validate-turf-pole-rows keeps the overlay in step with the poles placed on the island.
-		ctx.Equal(18, sites.m_aRules.Count(), "the pack defines three contested sites and fifteen turf poles");
+		ctx.Equal(19, sites.m_aRules.Count(), "the pack defines three contested sites and sixteen turf poles");
 		CheckSite(ctx, sites, "quarry_hideout", 60, 600, 3000, 300);
 		CheckSite(ctx, sites, "farm_compound", 80, 500, 2500, 240);
 		CheckSite(ctx, sites, "hilltop_mast", 45, 700, 3500, 420);
