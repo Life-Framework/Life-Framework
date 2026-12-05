@@ -1,0 +1,24 @@
+GenericEntity Fit_etoupe_board_Place {
+ components {
+  LF_PlaceComponent "{90407F0E0CA4A56F}" {
+   m_sKind "TownBoard"
+   m_sId "etoupe.board"
+  }
+  LF_FittedBuildingComponent "{3029EE59423A33D4}" {
+  }
+ }
+ coords 5344.5 18.8 9977.1
+}
+GenericEntity Fit_etoupe_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 5353.771 18.588 9986.299
+ angleY 98
+}
+GenericEntity Fit_etoupe_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5353.956 21.2 9985.465
+ angleY 98
+}
