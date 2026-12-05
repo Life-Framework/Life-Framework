@@ -49,6 +49,7 @@
     },
     "smokehouse": {
       "building": "b05",
+      "kit": "saint-pierre-harbour-smokehouse",
       "alternatives": [
         {
           "building": "b30"

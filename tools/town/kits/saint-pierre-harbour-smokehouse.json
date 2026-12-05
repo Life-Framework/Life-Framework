@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "kit": "saint-pierre-harbour-smokehouse",
+  "system": "fishing",
+  "source": {
+    "file": "tools/town/kits/smokehouse.json",
+    "origin": "building",
+    "frame": "building-local",
+    "also": []
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{DEBC2FB8DA61B83E}Prefabs/Structures/Industrial/Sheds/ShedMetal_02/ShedMetal_02_short_nowalls.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -8.15,
+        -5.6
+      ],
+      "max": [
+        8.15,
+        7.4
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "Saint-Pierre harbour smokehouse: ShedMetal_02_short_nowalls (b05, 16.3 x 11.2 m, open-sided, no door entity, no walkable floor), on the quay road. Cut from the Saint-Philippe dock smokehouse kit for the wider, deeper shed: every row is on the ground (`\"mount\": \"terrain\"`, the host has no floor to probe). The smoker stands in the west half with its front to +z; the east half is the working side: firewood pile and kindling, net hangers for the drying fish, crates and barrels at the east end, the smoking fire inside the west end and a pole plate on the +z side. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "smoker",
+      "prefab": "{584A1875C182C9A4}Prefabs/Props/Fishing/LF_Smokehouse.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        1.023,
+        0.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true,
+      "mount": "terrain"
+    },
+    {
+      "id": "firewood-pile",
+      "prefab": "{13FD3EC5D111AD6D}Prefabs/Props/Forest/WoodPile/WoodPile_01_A.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4.6,
+        0.047,
+        -2.4
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "net-hanger-a",
+      "prefab": "{996DC070C5A96B7B}Prefabs/Props/Naval/NetHanger_01_short.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2,
+        0.499,
+        0.9
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "net-hanger-b",
+      "prefab": "{996DC070C5A96B7B}Prefabs/Props/Naval/NetHanger_01_short.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2,
+        0.499,
+        1.7
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smoking-fire",
+      "prefab": "{34BA147AE88D0D24}Prefabs/Props/Fishing/LF_SmokehouseFire.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -7.2,
+        0.187,
+        0.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "fish-crate-a",
+      "prefab": "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        6.6,
+        0.003,
+        1
+      ],
+      "yaw": 12,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "fish-crate-b",
+      "prefab": "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et",
+      "role": "dressing",
+      "verb": "on fish-crate-a",
+      "offset": [
+        6.6,
+        0.229,
+        1
+      ],
+      "yaw": -8,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "brine-barrel",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        7,
+        0.017,
+        -2.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "kindling-by-fire",
+      "prefab": "{BA8BCF7C77F24A56}Prefabs/Props/Civilian/WoodKindling_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -6.6,
+        0.01,
+        1.5
+      ],
+      "yaw": 35,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "smokehouse-sign",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        6.8,
+        0,
+        6.4
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"smokehouse\"",
+            "m_vRimColor": "0.12 0.1 0.08",
+            "m_vPaintColor": "0.9 0.86 0.74",
+            "m_vTextColor": "0.12 0.1 0.08"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "lamp-crate-east",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on fish-crate-b",
+      "offset": [
+        6.6,
+        0.455,
+        1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "class": "GameEntity",
+      "mount": "terrain"
+    },
+    {
+      "id": "glow-crate-east",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lamp-crate-east",
+      "offset": [
+        6.6,
+        0.735,
+        1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "class": "GenericEntity",
+      "mount": "terrain"
+    },
+    {
+      "id": "work-crate",
+      "prefab": "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        0.8,
+        0,
+        3.2
+      ],
+      "yaw": -15,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "lamp-work-crate",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on work-crate",
+      "offset": [
+        0.8,
+        0.229,
+        3.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "class": "GameEntity",
+      "mount": "terrain"
+    },
+    {
+      "id": "glow-work-crate",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lamp-work-crate",
+      "offset": [
+        0.8,
+        0.509,
+        3.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "class": "GenericEntity",
+      "mount": "terrain"
+    },
+    {
+      "id": "brine-barrel-b",
+      "prefab": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        7.2,
+        0.017,
+        -1.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "lamp-barrel",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on brine-barrel",
+      "offset": [
+        7,
+        0.95,
+        -2.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "class": "GameEntity",
+      "mount": "terrain"
+    },
+    {
+      "id": "glow-barrel",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on lamp-barrel",
+      "offset": [
+        7,
+        1.23,
+        -2.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "class": "GenericEntity",
+      "mount": "terrain"
+    },
+    {
+      "id": "kindling-by-pile",
+      "prefab": "{BA8BCF7C77F24A56}Prefabs/Props/Civilian/WoodKindling_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        4,
+        0.047,
+        -1.9
+      ],
+      "yaw": 70,
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    }
+  ]
+}
