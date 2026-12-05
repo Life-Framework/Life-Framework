@@ -30,15 +30,15 @@ GenericEntity Fit_durras_hall_clear {
  coords 8807 95.2 2740.5
 }
 GenericEntity Fit_durras_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
- coords 8810.698 95.396 2744.473
+ coords 8810.698 95.375 2744.473
  angleY 74
 }
 GenericEntity Fit_durras_hall_hall_chair_1 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
- coords 8809.961 95.396 2746.863
+ coords 8809.961 95.385 2746.863
  angleY 164
 }
 GenericEntity Fit_durras_hall_hall_chair_2 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
- coords 8810.73 95.396 2747.083
+ coords 8810.73 95.385 2747.083
  angleY 164
 }
 GenericEntity Fit_durras_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
@@ -66,6 +66,6 @@ GenericEntity Fit_durras_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Sig
  angleY 74
 }
 LF_NpcBaseEntity Fit_durras_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
- coords 8809.75 95.396 2745.242
+ coords 8809.75 95.37 2745.242
  angleY 74
 }

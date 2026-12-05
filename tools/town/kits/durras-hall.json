@@ -51,7 +51,11 @@
       "prefab": "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et",
       "role": "furniture",
       "verb": "on floor",
-      "offset": [-2.8, 0.196, 4.65],
+      "offset": [
+        -2.8,
+        0.175,
+        4.65
+      ],
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
@@ -62,7 +66,11 @@
       "prefab": "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
       "role": "furniture",
       "verb": "on floor",
-      "offset": [-5.3, 0.196, 4.6],
+      "offset": [
+        -5.3,
+        0.185,
+        4.6
+      ],
       "yaw": 90,
       "wall": "free",
       "floor": "f0",
@@ -73,7 +81,11 @@
       "prefab": "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
       "role": "furniture",
       "verb": "on floor",
-      "offset": [-5.3, 0.196, 5.4],
+      "offset": [
+        -5.3,
+        0.185,
+        5.4
+      ],
       "yaw": 90,
       "wall": "free",
       "floor": "f0",
@@ -84,7 +96,11 @@
       "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
       "role": "light",
       "verb": "on floor",
-      "offset": [-3.8, 2.95, 4.7],
+      "offset": [
+        -3.8,
+        2.95,
+        4.7
+      ],
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
@@ -96,7 +112,11 @@
       "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
       "role": "light",
       "verb": "on floor",
-      "offset": [-4.9, 2.9, 6.2],
+      "offset": [
+        -4.9,
+        2.9,
+        6.2
+      ],
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
@@ -108,7 +128,11 @@
       "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
       "role": "light",
       "verb": "on floor",
-      "offset": [-2.7, 2.9, 3.7],
+      "offset": [
+        -2.7,
+        2.9,
+        3.7
+      ],
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
@@ -121,7 +145,11 @@
       "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
       "role": "sign",
       "verb": "against wall",
-      "offset": [-3.8, 3.25, 7.6],
+      "offset": [
+        -3.8,
+        3.25,
+        7.6
+      ],
       "yaw": 0,
       "wall": "+z",
       "floor": "f1",
@@ -145,7 +173,11 @@
       "prefab": "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et",
       "role": "npc",
       "verb": "on floor",
-      "offset": [-3.8, 0.196, 3.95],
+      "offset": [
+        -3.8,
+        0.17,
+        3.95
+      ],
       "yaw": 0,
       "class": "LF_NpcBaseEntity",
       "free": true,
