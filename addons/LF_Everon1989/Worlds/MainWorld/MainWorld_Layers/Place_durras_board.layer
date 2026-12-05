@@ -1,0 +1,24 @@
+GenericEntity Fit_durras_board_Place {
+ components {
+  LF_PlaceComponent "{D7905AF736849157}" {
+   m_sKind "TownBoard"
+   m_sId "durras.board"
+  }
+  LF_FittedBuildingComponent "{CC4655EA4C65E7C9}" {
+  }
+ }
+ coords 8799.68 95.7 2761.53
+}
+GenericEntity Fit_durras_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 8811.719 94.885 2759.189
+ angleY 69
+}
+GenericEntity Fit_durras_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 8812.185 98.1 2759.368
+ angleY -111
+}

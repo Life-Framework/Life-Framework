@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kit": "durras-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -6.5,
+        -10.4
+      ],
+      "max": [
+        -6.5,
+        -10.4
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit cut for b01 of Durras (PubVillage_E_2L01_V4_UGrocha, yaw -111, #7133), the same board as Gravette and Morton. The pub stands on the west side of the main street and its east wall is the street frontage (the street door at the middle, the lamp and bin on the pavement, the fascia on the north gable). The board stands on the kerb in front of the south end of that wall, 6.5 m south of the street door, turned to face the road (local yaw 180) so a driver coming up the street reads it; the door, the lamp, the pavement bin and the terrace stay clear. A lantern glow hangs in front of it for 22:00. Offsets are b01-local (world = b01 + rotation by -111 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        -6.5,
+        0,
+        -10.4
+      ],
+      "yaw": 180,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-glow",
+      "name": "Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-town-map",
+      "offset": [
+        -6.5,
+        2.4,
+        -10.9
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}
