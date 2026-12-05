@@ -324,7 +324,7 @@ export function checkPlace(data, opts = {}) {
   const known = data.catalogKinds ?? null;
   for (const row of base.slots) {
     const slot = slotsById.get(row.slot);
-    const promised = slot.places ?? [];
+    const promised = Array.isArray(mapping.slots?.[row.slot]?.places) ? mapping.slots[row.slot].places : (slot.places ?? []);
     if (row.layer !== null) {
       const markers = layerMarkers(row.layer);
       const have = new Set(markers.map((m) => m.kind));
@@ -339,7 +339,7 @@ export function checkPlace(data, opts = {}) {
   // A kind whose system runs a real component, not the marker (#2937): a fitted slot that registers it has the component in its layer,
   // inline or in a prefab it places. A marker alone switches the system on and leaves it nothing to run (an arrest with no cell, a
   // shop with no counter). An error with --complete; otherwise a warning, so a maintainer's own edit is never blocked mid-draft.
-  const wanted = base.slots.filter((r) => r.layer !== null).flatMap((r) => (slotsById.get(r.slot)?.places ?? []).filter((k) => BACKED_KINDS[k]).map((k) => ({ row: r, kind: k, comp: BACKED_KINDS[k] })));
+  const wanted = base.slots.filter((r) => r.layer !== null).flatMap((r) => (Array.isArray(mapping.slots?.[r.slot]?.places) ? mapping.slots[r.slot].places : (slotsById.get(r.slot)?.places ?? [])).filter((k) => BACKED_KINDS[k]).map((k) => ({ row: r, kind: k, comp: BACKED_KINDS[k] })));
   if (wanted.length && !opts.resolve) {
     notes.push(`working components not checked (no prefab resolver): ${[...new Set(wanted.map((w) => `${w.kind} needs ${w.comp}`))].join(", ")}`);
   } else if (wanted.length) {

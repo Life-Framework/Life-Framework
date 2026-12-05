@@ -10424,6 +10424,21 @@ StringTable {
      Target_en_us "The town hall: the clerk keeps the register and the notices for Saint-Pierre."
      Comment "What line of the Saint-Pierre town hall sign (island polish #7053)."
     }
+    CustomStringTableItem "{8037907D4B026B27}" {
+     Id "LF-Sign_SaintPierrePub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
+     Comment "How line of the Saint-Pierre pub sign (#7055)."
+    }
+    CustomStringTableItem "{414BE29168974321}" {
+     Id "LF-Sign_SaintPierrePub_Title"
+     Target_en_us "Saint-Pierre Pub"
+     Comment "Title painted on the Saint-Pierre pub fascia on the street wall (#7055). Shown in the prompt as Read: Saint-Pierre Pub."
+    }
+    CustomStringTableItem "{D64E9A190A956FFB}" {
+     Id "LF-Sign_SaintPierrePub_What"
+     Target_en_us "The harbor town's one pub on the west road: a bottle over the bar, and the barkeeper hears the talk of the whole coast."
+     Comment "What line of the Saint-Pierre pub sign (#7055)."
+    }
     CustomStringTableItem "{A67F5E5EC90DB73E}" {
      Id "LF-Sign_SeedFeed_How"
      Target_en_us "Walk in and ask the clerk at the counter. Open every day."
