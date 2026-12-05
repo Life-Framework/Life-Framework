@@ -7334,6 +7334,71 @@ StringTable {
      Target_en_us "Gaspard Lenoir"
      Comment "Saint-Philippe resident old_man: display name (#2906)."
     }
+    CustomStringTableItem "{7081B0000000000C}" {
+     Id "LF-Resident_saintpierre_barbier_Name"
+     Target_en_us "Noël Barbier"
+     Comment "Saint-Pierre resident saintpierre_barbier: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B00000000004}" {
+     Id "LF-Resident_saintpierre_blanc_Name"
+     Target_en_us "François Blanc"
+     Comment "Saint-Pierre resident saintpierre_blanc: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B00000000008}" {
+     Id "LF-Resident_saintpierre_boyer_Name"
+     Target_en_us "Gérard Boyer"
+     Comment "Saint-Pierre resident saintpierre_boyer: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B00000000009}" {
+     Id "LF-Resident_saintpierre_colin_Name"
+     Target_en_us "Renée Colin"
+     Comment "Saint-Pierre resident saintpierre_colin: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B00000000006}" {
+     Id "LF-Resident_saintpierre_fournier_Name"
+     Target_en_us "Sylvain Fournier"
+     Comment "Saint-Pierre resident saintpierre_fournier: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B00000000005}" {
+     Id "LF-Resident_saintpierre_gauthier_Name"
+     Target_en_us "Élise Gauthier"
+     Comment "Saint-Pierre resident saintpierre_gauthier: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B0000000000B}" {
+     Id "LF-Resident_saintpierre_guerin_Name"
+     Target_en_us "Thérèse Guérin"
+     Comment "Saint-Pierre resident saintpierre_guerin: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B00000000007}" {
+     Id "LF-Resident_saintpierre_lacroix_Name"
+     Target_en_us "Denise Lacroix"
+     Comment "Saint-Pierre resident saintpierre_lacroix: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B00000000001}" {
+     Id "LF-Resident_saintpierre_laurent_Name"
+     Target_en_us "Marguerite Laurent"
+     Comment "Saint-Pierre resident saintpierre_laurent: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B0000000000A}" {
+     Id "LF-Resident_saintpierre_masson_Name"
+     Target_en_us "Victor Masson"
+     Comment "Saint-Pierre resident saintpierre_masson: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B00000000003}" {
+     Id "LF-Resident_saintpierre_mercier_Name"
+     Target_en_us "Jeanne Mercier"
+     Comment "Saint-Pierre resident saintpierre_mercier: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B00000000002}" {
+     Id "LF-Resident_saintpierre_petit_Name"
+     Target_en_us "Claude Petit"
+     Comment "Saint-Pierre resident saintpierre_petit: display name (#7081)."
+    }
+    CustomStringTableItem "{7081B00000000000}" {
+     Id "LF-Resident_saintpierre_rousset_Name"
+     Target_en_us "Armand Rousset"
+     Comment "Saint-Pierre resident saintpierre_rousset: display name (#7081)."
+    }
     CustomStringTableItem "{3804F10000000001}" {
      Id "LF-Resident_shipment_go_between_Name"
      Target_en_us "Hugo Valmy"
@@ -9263,6 +9328,71 @@ StringTable {
      Id "LF-Sign_Home_OldMan_Title"
      Target_en_us "Mr. G. Lenoir"
      Comment "Brass name plate beside the door of old_man's home on Saint-Philippe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: M. G. Lenoir."
+    }
+    CustomStringTableItem "{2DBF7C7CA603C14D}" {
+     Id "LF-Sign_Home_SaintPierreBarbier_Title"
+     Target_en_us "Mr. N. Barbier"
+     Comment "Brass name plate beside the door of saintpierre_barbier's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. N. Barbier."
+    }
+    CustomStringTableItem "{D2803E993FB97685}" {
+     Id "LF-Sign_Home_SaintPierreBlanc_Title"
+     Target_en_us "Mr. F. Blanc"
+     Comment "Brass name plate beside the door of saintpierre_blanc's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. F. Blanc."
+    }
+    CustomStringTableItem "{C81EC1B5B7CCF98C}" {
+     Id "LF-Sign_Home_SaintPierreBoyer_Title"
+     Target_en_us "Mr. G. Boyer"
+     Comment "Brass name plate beside the door of saintpierre_boyer's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. G. Boyer."
+    }
+    CustomStringTableItem "{4F6A16D873B3C923}" {
+     Id "LF-Sign_Home_SaintPierreColin_Title"
+     Target_en_us "Mrs. R. Colin"
+     Comment "Brass name plate beside the door of saintpierre_colin's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. R. Colin."
+    }
+    CustomStringTableItem "{1C0A60479548C720}" {
+     Id "LF-Sign_Home_SaintPierreFournier_Title"
+     Target_en_us "Mr. S. Fournier"
+     Comment "Brass name plate beside the door of saintpierre_fournier's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. S. Fournier."
+    }
+    CustomStringTableItem "{A3C64BE94E974439}" {
+     Id "LF-Sign_Home_SaintPierreGauthier_Title"
+     Target_en_us "Mrs. E. Gauthier"
+     Comment "Brass name plate beside the door of saintpierre_gauthier's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. E. Gauthier."
+    }
+    CustomStringTableItem "{CD4A311BEA15CD39}" {
+     Id "LF-Sign_Home_SaintPierreGuerin_Title"
+     Target_en_us "Mrs. T. Guerin"
+     Comment "Brass name plate beside the door of saintpierre_guerin's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. T. Guerin."
+    }
+    CustomStringTableItem "{2E0868C9CC61E1E9}" {
+     Id "LF-Sign_Home_SaintPierreLacroix_Title"
+     Target_en_us "Mrs. D. Lacroix"
+     Comment "Brass name plate beside the door of saintpierre_lacroix's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. D. Lacroix."
+    }
+    CustomStringTableItem "{2B13BEF8A629FCA1}" {
+     Id "LF-Sign_Home_SaintPierreLaurent_Title"
+     Target_en_us "Mrs. M. Laurent"
+     Comment "Brass name plate beside the door of saintpierre_laurent's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. M. Laurent."
+    }
+    CustomStringTableItem "{AE8786A4807466AB}" {
+     Id "LF-Sign_Home_SaintPierreMasson_Title"
+     Target_en_us "Mr. V. Masson"
+     Comment "Brass name plate beside the door of saintpierre_masson's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. V. Masson."
+    }
+    CustomStringTableItem "{CC32227223FFA68B}" {
+     Id "LF-Sign_Home_SaintPierreMercier_Title"
+     Target_en_us "Mrs. J. Mercier"
+     Comment "Brass name plate beside the door of saintpierre_mercier's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. J. Mercier."
+    }
+    CustomStringTableItem "{D4ABA4C259168FBB}" {
+     Id "LF-Sign_Home_SaintPierrePetit_Title"
+     Target_en_us "Mr. C. Petit"
+     Comment "Brass name plate beside the door of saintpierre_petit's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. C. Petit."
+    }
+    CustomStringTableItem "{D749F4FDCEEED7C5}" {
+     Id "LF-Sign_Home_SaintPierreRousset_Title"
+     Target_en_us "Mr. A. Rousset"
+     Comment "Brass name plate beside the door of saintpierre_rousset's home on Saint-Pierre (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. A. Rousset."
     }
     CustomStringTableItem "{55231116164D7341}" {
      Id "LF-Sign_Home_StoreClerk_Title"
