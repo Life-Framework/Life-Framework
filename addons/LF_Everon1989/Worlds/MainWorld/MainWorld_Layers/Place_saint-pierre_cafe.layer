@@ -1,7 +1,7 @@
 GenericEntity Fit_saint_pierre_cafe_Place {
  components {
-  LF_PlaceComponent "{9F0C3B3BE96DFA59}" {
-   m_sKind "CafeTable"
+  LF_PlaceComponent "{99463F79CEB34732}" {
+   m_sKind "PubBar"
    m_sId "saint-pierre.cafe"
   }
   LF_FittedBuildingComponent "{484C82887109CF3E}" {

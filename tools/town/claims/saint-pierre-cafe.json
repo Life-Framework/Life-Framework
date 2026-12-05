@@ -6,7 +6,7 @@
   "kit": "saint-pierre-cafe",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-pierre_cafe.layer",
   "kinds": [
-    "CafeTable"
+    "PubBar"
   ],
   "rows": 9,
   "destruction": {
