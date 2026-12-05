@@ -72,6 +72,7 @@ eq(viaOf({ turf: { via: [{ x: 1, y: 2, z: 3 }, { x: "a" }] } }, "turf"), [{ x: 1
 eq(viaOf({}, "hall"), [], "a slot with no entry has no waypoints");
 eq(observerStand("saint-philippe", t), null, "the arrival slot is where the player already stands");
 eq(observerStand("x", []), null, "no target, no stand");
+eq(observerStand("saint-philippe-districts", [{ origin: "house" }]), "Fit_saint_philippe_districts_house_Place", "a dashed place slug names its layer entity with underscores (#7049)");
 
 for (const f of fails) console.log(`FAIL  ${f}`);
 console.log(fails.length ? `SUMMARY town-ready-selftest fail ${fails.length}` : "SUMMARY town-ready-selftest ok");
