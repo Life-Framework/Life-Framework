@@ -41,7 +41,7 @@ GenericEntity Fit_kermovan_hall_clear {
  coords 6341.5 5.8 9672.2
 }
 GenericEntity Fit_kermovan_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
- coords 6346.723 6.078 9670.812
+ coords 6346.723 6.067 9670.812
  angleY 107
 }
 GenericEntity Fit_kermovan_hall_hall_chair_1 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
@@ -108,11 +108,11 @@ GenericEntity Fit_kermovan_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/S
  angleY 107
 }
 GameEntity Fit_kermovan_hall_hall_front_lamp : "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et" {
- coords 6335.283 5.567 9670.336
+ coords 6332.415 5.705 9671.213
  angleY -73
 }
 GenericEntity Fit_kermovan_hall_hall_front_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 6335.283 5.964 9670.336
+ coords 6332.415 6.102 9671.213
  angleY -73
 }
 LF_NpcBaseEntity Fit_kermovan_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {

@@ -62,7 +62,7 @@
       "verb": "on floor",
       "offset": [
         0.2,
-        0.278,
+        0.267,
         -5.4
       ],
       "yaw": 180,
@@ -274,7 +274,7 @@
       "offset": [
         -3.6,
         0,
-        5.4
+        8.4
       ],
       "yaw": 0,
       "class": "GameEntity",
@@ -292,7 +292,7 @@
       "offset": [
         -3.6,
         0,
-        5.4
+        8.4
       ],
       "yaw": 0,
       "class": "GenericEntity",
