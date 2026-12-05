@@ -76,6 +76,16 @@ export function viaOf(reach, slot) {
   return (Array.isArray(v) ? v : []).filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z)).map((p) => ({ x: p.x, y: p.y, z: p.z }));
 }
 
+// Pure: where a slot's walk starts when `reach.json` names a spot (`"<slot>": { "from": { x, y, z }, "why": "..." }`), or null for the
+// arrival building's own point. A walker spawned at a hall's centre sits among its stairs, pillar and furniture and wedges there on
+// some runs (Saint-Philippe: the town hall's centre is the staircase; 1 walk in 6 to the market closed 0.9 m of 68.5 in 69 s, #7125).
+// A player walks out of the door, so that walk starts outside it. Only the slots that name a start move: a walk to a slot west of the
+// hall started from the east door is round the whole building and runs out its time budget.
+export function fromOf(reach, slot) {
+  const p = reach?.[slot]?.from;
+  return p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z) ? { x: p.x, y: p.y, z: p.z } : null;
+}
+
 function reachOf(place) {
   const f = join(ROOT, "docs", "everon", "places", place, "reach.json");
   return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
@@ -200,9 +210,18 @@ async function run(args) {
       wait(10000);
     }
     const reachJson = reachOf(place);
-    for (const t of fails.length ? [] : targets) {
+    // `--only a,b` walks just those slots; `--repeat N` walks each N times (a flaky walk shows as one failure among N).
+    const oi = args.indexOf("--only");
+    const only = oi >= 0 ? String(args[oi + 1]).split(",") : null;
+    const ri = args.indexOf("--repeat");
+    const repeat = ri >= 0 ? Math.max(1, Number(args[ri + 1]) || 1) : 1;
+    const picked = only ? targets.filter((t) => only.includes(t.slot)) : targets;
+    if (only && !picked.length) fails.push(`${place}: no mapped slot named ${only.join(",")}`);
+    const walks = [];
+    for (const t of picked) for (let k = 0; k < repeat; k++) walks.push(t);
+    for (const t of fails.length ? [] : walks) {
       // A slot with waypoints is walked leg by leg; the first failed leg is the slot's result.
-      const pts = [t.from, ...viaOf(reachJson, t.slot), t.to];
+      const pts = [fromOf(reachJson, t.slot) ?? t.from, ...viaOf(reachJson, t.slot), t.to];
       let r = null;
       for (let i = 0; i + 1 < pts.length; i++) {
         r = reach(pts[i], pts[i + 1]);
@@ -232,6 +251,6 @@ async function run(args) {
 
 export default {
   name: "town-reach",
-  usage: "town-reach [--place <slug>] [--json]   (run in a --mission island session)",
+  usage: "town-reach [--place <slug> [--only <slot>[,<slot>]] [--repeat N]] [--json]   (run in a --mission island session)",
   run: (ctx) => run(ctx?.args ?? process.argv.slice(2)),
 };
