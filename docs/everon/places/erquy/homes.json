@@ -1,0 +1,86 @@
+{
+ "schema": 1,
+ "place": "erquy",
+ "homes": [
+  {
+   "id": "sp:b01",
+   "houseId": "erquy.home.sp-b01",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b02",
+   "houseId": "erquy.home.sp-b02",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b07",
+   "houseId": "erquy.home.sp-b07",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b15",
+   "houseId": "erquy.home.sp-b15",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b50",
+   "houseId": "erquy.home.sp-b50",
+   "tier": "T5",
+   "price": 13000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b05",
+   "type": "shed",
+   "partOf": "sp:b02",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b10",
+   "type": "garage",
+   "partOf": "sp:b02",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b11",
+   "type": "garage",
+   "partOf": "sp:b07",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b12",
+   "type": "shed",
+   "partOf": "sp:b07",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b27",
+   "type": "shed",
+   "partOf": "sp:b50",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b29",
+   "type": "shed",
+   "partOf": "sp:b15",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b37",
+   "type": "farm",
+   "partOf": "sp:b50",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b44",
+   "type": "farm-small",
+   "partOf": "sp:b50",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}

@@ -9464,6 +9464,21 @@ StringTable {
      Target_en_us "The cell yard for wanted people brought in by the police."
      Comment "Sign card for the jail yard behind the police station, What section."
     }
+    CustomStringTableItem "{A3D7185C20B94E61}" {
+     Id "LF-Sign_KermovanGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Kermovan garage sign (#7118)."
+    }
+    CustomStringTableItem "{5B90E2C47D18A3F6}" {
+     Id "LF-Sign_KermovanGarage_Title"
+     Target_en_us "Kermovan"
+     Comment "Title painted on the Kermovan garage fascia (#7118). Village name only: 'Kermovan Garage' is 15 characters and would clip like Villeneuf Garage did (#6907). Shown in the prompt as Read: Kermovan."
+    }
+    CustomStringTableItem "{C61F4A83E9027D5B}" {
+     Id "LF-Sign_KermovanGarage_What"
+     Target_en_us "The Kermovan garage on the lane to the piers: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Kermovan garage sign (#7118)."
+    }
     CustomStringTableItem "{046A810658611D84}" {
      Id "LF-Sign_KermovanHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."

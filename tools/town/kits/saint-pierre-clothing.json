@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "kit": "saint-pierre-clothing",
+  "system": "clothing",
+  "source": {
+    "file": "addons/LF_Everon1989/Prefabs/Buildings/ClothingStore/ClothingStore_Store.et",
+    "group": "*",
+    "origin": "prefab",
+    "frame": "building-local",
+    "also": [
+      "addons/LF_Everon1989/Prefabs/Buildings/ClothingStore/Furniture/ShopHouse_E_2I01t_furniture_clothesstore_lf_01.et",
+      "addons/LF_Everon1989/Prefabs/Buildings/ClothingStore/ShopHouse_E_2I01t_clothesstore_lf.et"
+    ]
+  },
+  "scope": "room",
+  "building": {
+    "mode": "override",
+    "via": "{5B1494161ABF8F6D}Prefabs/Buildings/ClothingStore/ShopHouse_E_2I01t_clothesstore_lf.et",
+    "vanilla": "{9064E65F34097C8F}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_Base.et"
+  },
+  "clear": [
+    "{7BB30759D09C70B5}Prefabs/Props/Civilian/StepladderWooden_01.et",
+    "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et",
+    "{76E3962626F4B633}Prefabs/Props/Furniture/CoatRack_02.et",
+    "{9C231B6AC1BD0A26}Prefabs/Props/Civilian/Broom_01.et",
+    "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+    "{4A6CAB11852FD31C}Prefabs/Props/Furniture/Chair_01/Chair_01_yellow.et",
+    "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et",
+    "{134DBD739E0790EC}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_ClothesStore.et"
+  ],
+  "anchoring": {
+    "floorY": 0.199,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.199
+      }
+    ],
+    "footprint": {
+      "source": "store-boundary",
+      "min": [
+        -1.67,
+        -8.35
+      ],
+      "max": [
+        5.83,
+        7.45
+      ]
+    },
+    "front": "-x",
+    "counters": [
+      {
+        "id": "counter-shop-01",
+        "wall": "free",
+        "edgeGap": 3.24
+      },
+      {
+        "id": "cashier-shop-01",
+        "wall": "free",
+        "edgeGap": 2.83
+      }
+    ],
+    "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "shop-house-e-2-i01t-furniture-clothesstore-lf-01",
+      "prefab": "{75EAFBE6D0099EB8}Prefabs/Buildings/ClothingStore/Furniture/ShopHouse_E_2I01t_furniture_clothesstore_lf_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "from": "ShopHouse_E_2I01t_clothesstore_lf.et",
+      "wall": "free",
+      "floor": "all"
+    },
+    {
+      "id": "electricity-box-small-01",
+      "prefab": "{CDE4035B661F9555}Prefabs/Structures/BuildingParts/Eletrical/ElectricityBoxes/ElectricityBox_small_01.et",
+      "role": "alarm",
+      "verb": "against wall",
+      "offset": [
+        4.9,
+        2.6,
+        8.08
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_AlarmMountComponent",
+          "set": {
+            "m_vOffset": "0 0.167 0.065",
+            "m_fReach": "10"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0"
+    },
+    {
+      "id": "counter-shop-01",
+      "prefab": "{37C56F70D97B0214}Prefabs/Props/Commercial/LF_ClothesShopCounter.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        1.57,
+        0.189,
+        -0.323
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "shelf-shop-01",
+      "prefab": "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -1.5,
+        0.185,
+        4.4
+      ],
+      "yaw": 90,
+      "wall": "-x",
+      "floor": "f0"
+    },
+    {
+      "id": "shelf-shop-01-2",
+      "prefab": "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        5.75,
+        0.185,
+        2
+      ],
+      "yaw": -90,
+      "wall": "+x",
+      "floor": "f0"
+    },
+    {
+      "id": "shelf-shop-01-3",
+      "prefab": "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        5.75,
+        0.185,
+        4.6
+      ],
+      "yaw": -90,
+      "wall": "+x",
+      "floor": "f0"
+    },
+    {
+      "id": "lf-mannequin-denim",
+      "prefab": "{F55D2611E095EBAB}Prefabs/Props/Clothing/LF_Mannequin_Denim.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        0.199,
+        6.3
+      ],
+      "yaw": -120,
+      "wall": "free",
+      "floor": "f0",
+      "why": "window, faces the street door and the room"
+    },
+    {
+      "id": "lf-mannequin-raincoat",
+      "prefab": "{918EEED162D663F2}Prefabs/Props/Clothing/LF_Mannequin_Raincoat.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        3.8,
+        0.199,
+        6.5
+      ],
+      "yaw": -120,
+      "wall": "free",
+      "floor": "f0",
+      "why": "window right, faces the street door and the room"
+    },
+    {
+      "id": "lf-mannequin-knit",
+      "prefab": "{4DC523B95D7DFD0F}Prefabs/Props/Clothing/LF_Mannequin_Knit.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2.6,
+        0.199,
+        6.3
+      ],
+      "yaw": -120,
+      "wall": "free",
+      "floor": "f0",
+      "why": "window middle, faces the street door and the room"
+    },
+    {
+      "id": "lf-mannequin-suit",
+      "prefab": "{88F59F323FF25661}Prefabs/Props/Clothing/LF_Mannequin_Suit.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5.25,
+        0.199,
+        0
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "why": "east wall where the coat boards hung, faces into the room; out of the street doorway"
+    },
+    {
+      "id": "lf-mannequin-backpack",
+      "prefab": "{F0BD498E7E7D7C6D}Prefabs/Props/Clothing/LF_Mannequin_Backpack.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -0.85,
+        0.199,
+        2.58
+      ],
+      "yaw": 30,
+      "wall": "free",
+      "floor": "f0",
+      "why": "backpack display on the west wall where the coat board hung, faces the street door and the room"
+    },
+    {
+      "id": "village-clothing-store-clerk",
+      "name": "Village_ClothingStore_Clerk",
+      "prefab": "{50F89493E50AA61B}Prefabs/Characters/Npcs/LF_Npc_ClothingClerk.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        1.4,
+        0.199,
+        -1.35
+      ],
+      "yaw": 0,
+      "class": "LF_NpcBaseEntity",
+      "from": "Village_Buildings.layer",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "clothing-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        2.85,
+        3.03,
+        8.1
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"clothing_store\"",
+            "m_vRimColor": "0.9 0.88 0.82",
+            "m_vPaintColor": "0.1 0.2 0.42",
+            "m_vTextColor": "0.96 0.94 0.88"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "+z",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.04
+    },
+    {
+      "id": "clothing-lamp-1",
+      "name": "Clothing_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3,
+        3.85,
+        -1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "clothing-lamp-2",
+      "name": "Clothing_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        3.85,
+        1.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "clothing-lamp-3",
+      "name": "Clothing_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3,
+        3.85,
+        4.5
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "clothing-lamp-4",
+      "name": "Clothing_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.5,
+        3.85,
+        6
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "clothing-painting-east",
+      "name": "clothing_painting_east",
+      "prefab": "{A0683DD8CEF09277}Prefabs/Props/Decorations/Paintings/PaintingBig_01_base.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        5.8,
+        1.75,
+        -1.1
+      ],
+      "yaw": -90,
+      "wall": "+x",
+      "mount": "wall",
+      "floor": "f0",
+      "why": "bare east wall behind the suit mannequin: the long white wall read empty from the door"
+    },
+    {
+      "id": "clothing-painting-west",
+      "name": "clothing_painting_west",
+      "prefab": "{DD918C2BCC564E9D}Prefabs/Props/Decorations/Paintings/PaintingBig_01_V4.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -1.6,
+        1.75,
+        -1.3
+      ],
+      "yaw": 90,
+      "wall": "-x",
+      "mount": "wall",
+      "floor": "f0",
+      "why": "bare west wall between the door and the backpack mannequin"
+    },
+    {
+      "id": "clothing-coat-rack",
+      "name": "Clothing_CoatRack",
+      "prefab": "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        5,
+        0.199,
+        6.7
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0",
+      "why": "empty window corner: a clothes shop wants a rack to hang things on"
+    }
+  ],
+  "note": "Cut for the vanilla ShopHouse_E_2I01t_clothesstore host (b16 of Saint-Pierre, the same prefab as Saint-Philippe b38). It keeps the host furniture, mannequins (outlet clothing_rack), clothes counter, clerk, fascia, lamps and dressing, and leaves out the self-serve shelf store, its till and stock row: LF_Stores registers one live store per key and the second is refused ('store key used twice'), so a second everon_clothingstore would be a dead till. Cut from saint-philippe-clothing. The vanilla Czech Modeva plate (SignCommercial_01_ClothesStore) is on the clear list so the US English fascia reads alone. The two plain display counters (LF_ShopCounter) carried the shelf store's goods and offer no row without it, so they are left out too."
+}

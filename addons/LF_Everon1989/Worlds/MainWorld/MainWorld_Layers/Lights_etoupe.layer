@@ -1,0 +1,36 @@
+GenericEntity Glow_etoupe_sp_b13_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5356.84 22.55 9903.59
+}
+GenericEntity Glow_etoupe_sp_b35_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5281.21 23.41 9824.33
+}
+GenericEntity Glow_etoupe_sp_b44_0 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5339.18 22.47 9800.44
+}
+GenericEntity Glow_etoupe_sp_b44_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5337.12 25.45 9787.6
+}
+GenericEntity Lamp_etoupe_front_et_hall : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5337.28 0 9983.36
+ angleY 57.3
+}
