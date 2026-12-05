@@ -87,6 +87,7 @@
   },
   "gun-counter": {
    "building": "b04",
+   "kit": "saint-pierre-gun-counter",
    "why": [
     "House_Town_E_2I01 (townhouse), 208.3 m2, 13 door entities, 38 m S of the scout centre (9686.6, 1520.8)",
     "the town house south of the square (208 m2): Saint-Pierre has no gun-shop building, so the counter goes in a ground-floor room as at Saint-Philippe; the template requires the slot"
