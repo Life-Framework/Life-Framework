@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{554E8427555C4286}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Erquy_Hall.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
