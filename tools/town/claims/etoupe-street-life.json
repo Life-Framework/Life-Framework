@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "place": "etoupe",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "etoupe",
+      "building": "b10"
+    },
+    {
+      "place": "etoupe",
+      "building": "b17"
+    },
+    {
+      "place": "etoupe",
+      "building": "b44"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_etoupe_street-life.layer",
+  "kinds": [],
+  "rows": 7,
+  "date": "2026-12-05"
+}

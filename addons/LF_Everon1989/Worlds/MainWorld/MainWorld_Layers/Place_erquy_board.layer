@@ -1,0 +1,24 @@
+GenericEntity Fit_erquy_board_Place {
+ components {
+  LF_PlaceComponent "{9160A577E10A19A7}" {
+   m_sKind "TownBoard"
+   m_sId "erquy.board"
+  }
+  LF_FittedBuildingComponent "{73841F511A304462}" {
+  }
+ }
+ coords 10863.1 22.5 11742.9
+}
+GenericEntity Fit_erquy_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 10875.253 22.582 11745.461
+ angleY 38
+}
+GenericEntity Fit_erquy_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10876.068 24.9 11745.205
+ angleY 38
+}
