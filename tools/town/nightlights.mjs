@@ -85,6 +85,11 @@ export const FRONTS = [
   { id: "lr_sale_b06", place: "laruns", sign: [7587.25, 5574.57], from: [7582.5, 5570.5], ground: 80.1, gap: 5, search: 6, clear: 1.2 },
   { id: "lr_sale_b11", place: "laruns", sign: [7528.81, 5592.24], from: [7523.4, 5589.6], ground: 80.8, gap: 5, search: 6 },
   { id: "lr_pub", place: "laruns", sign: [7547.2, 5511], from: [7552, 5508], ground: 83.1, gap: 5, search: 6 },
+  // 2026-12-05 Laruns b11 bench (#7145): the street-life bench (Place_laruns_street-life.layer, yaw -116) was dark at 22:00 because its yard
+  // lamp found no clear spot (both lanes are carriageway). The bench stands against b11's west wall facing the road, so a lamp behind it is
+  // inside the house's shadow; `sign` is the bench, `from` 4 m out along the wall to the south, so the lamp stands at the house's SW corner
+  // on the verge between the wall and the road, in line with the bench.
+  { id: "lr_bench_b11", place: "laruns", sign: [7530.157, 5588.644], from: [7532.56, 5585.44], ground: 80.8, gap: 5, search: 4, road: 2, clear: 1.2 },
   // 2026-12-04 Entre-Deux night fronts (#6218): the four for-sale plates (Homes_entre-deux.layer) have no light of their own, 9 to 20 m
   // from the nearest lit post. (The town board and the hall fascia are already lit at 22:00: a 6 m street lamp pools on the board
   // lawn and the hall's two glows light its fascia.) `from` is the road side a player reads a plate from.
@@ -92,6 +97,9 @@ export const FRONTS = [
   { id: "ed_sale_b11", place: "entre-deux", sign: [5733.8, 7052.3], from: [5738, 7056], ground: 217.7, gap: 5, search: 8 },
   { id: "ed_sale_b12", place: "entre-deux", sign: [5751.9, 7005.6], from: [5758.5, 7003], ground: 211.1, gap: 5 },
   { id: "ed_sale_b24", place: "entre-deux", sign: [5782.5, 7087.3], from: [5782, 7080], ground: 217.7, gap: 3, search: 5, road: 1.5, clear: 1 },
+  // 2026-12-05 Entre-Deux board bench (#7145): the board's 6 m street lamp pools 9 m south of the bench, so only the board face read lit at
+  // 22:00 and the bench sat in shadow. `sign` is the bench (Fit_entre_deux_board_board_bench, yaw -90), `from` 4 m out along its facing.
+  { id: "ed_bench_board", place: "entre-deux", sign: [5770.501, 7028.797], from: [5766.5, 7028.8], ground: 213.64, gap: 5, search: 5 },
   // 2026-12-04 Chotain night fronts (#6210): seven of the eight for-sale plates (Homes_chotain.layer) stand 13 to 70 m from the nearest lit
   // post (b09 is 11 m from a tall lamp and keeps none). `sign` is the plate; `from` is 4 m out along its facing (away from the house).
   // The pub fascia, the town board, the taxi sign and the shop door carry kit glows already (Place_chotain_*.layer).
