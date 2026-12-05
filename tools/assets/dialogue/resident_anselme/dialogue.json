@@ -134,7 +134,7 @@
       "text": "Letters, parcels, the odd crate of machine parts for the farms. If you want work, the depot pays by the drop. Ask at the counter."
     },
     "about_family": {
-      "text": "Marius is my brother. He spends his mornings at the cafe and knows everything before the newspaper does."
+      "text": "I have a brother who spends his mornings at the cafe and knows everything before the newspaper does."
     },
     "about_town": {
       "text": "We came over from the mainland long before all this. Now half the street are new faces from the Zone. Good people. Tired people."
@@ -148,7 +148,7 @@
   },
   "replies": {
     "work": "What do you do at the depot?",
-    "family": "Who is Marius?",
+    "family": "Do you have family here?",
     "town": "Have you lived here long?",
     "bye": "Goodbye.",
     "van": "Tell me about the van run."

@@ -26,6 +26,7 @@
 // red-proof: 2026-11-30 (#5328) with the `{slot}` substitution removed from planFit() this printed "FAIL a {slot} set value did not become the slot id" (observed below).
 // red-proof: 2026-12-01 (#5720) with the `{place}` substitution absent from planFit() this printed "FAIL a {place} set value did not become the place id" (observed below).
 // red-proof: 2026-12-02 (#6121 follow-up) with the lost-row refusal in main() and lostRows() switched off this printed "FAIL a hand row the kit lacks was not reported as lost", the `:"` case and "FAIL a refit over a hand row did not refuse with its name (exit 0)"; with the `:"` spacing tolerance removed from layerEntities() it printed "FAIL a layer row was misread ... (unnamed entity at 1 1 1)"; with the hostless branch of checkReport() off it printed "FAIL --check failed a sound hostless plot (... exit 1): ... 0 problem(s)" and three more (observed below).
+// red-proof: 2026-12-05 with the isLookViewerWorktree() skip removed from worktreeTownClaims() this printed "FAIL the look viewer's claim copy blocked a fit (refit false)" and "(refit true)" (observed).
 // red-proof: with the kit rows' yaw ignored (anchor yaw 0) this printed "FAIL shop row fit-display is not where kit apply puts it" (2026-11-16).
 // red-proof: 2026-11-19 (#3666) with the hostless branch of planFit()/planFitSeated() and the map check left out this printed 7 FAILs: "a hostless plot slot did not plan: mapping: slot shop: a plot needs a prefab to place on it", "the hostless claim is undefined", "a hostless plot on a lake was not refused", "a hostless terrain row did not take the probed height".
 
@@ -264,6 +265,12 @@ for (const where of ["main", "pr"]) {
     const porcelain = (...blocks) => (cmd, args) => (cmd === "git" && args[0] === "worktree" ? { status: 0, stdout: blocks.join("\n") + "\n", stderr: "" } : noGit(cmd, args));
     const viaIntegration = fitMod.planFit(base, ctx(porcelain(mk("integ", "ws/island-integration"))));
     check(viaIntegration.ok, `an integration worktree's claim copy blocked a fit: ${(viaIntegration.errors || []).join("; ")}`);
+    // the shared look viewer holds a copy of the claim after every `look place:<town>/<slot>`: not a rival, with or without --refit
+    check(fitMod.isLookViewerWorktree("D:\\LF\\worktrees\\Life-Framework-look-viewer") && fitMod.isLookViewerWorktree("/x/Life-Framework-look-viewer/") && !fitMod.isLookViewerWorktree("/x/Life-Framework-ws-look-viewer-claims") && !fitMod.isLookViewerWorktree(undefined), "isLookViewerWorktree answers wrong");
+    for (const refitFlag of [false, true]) {
+      const viaViewer = fitMod.planFit({ ...base, refit: refitFlag }, ctx(porcelain(mk("Life-Framework-look-viewer", "ws/town-draft-sample-square-shop"))));
+      check(viaViewer.ok, `the look viewer's claim copy blocked a fit (refit ${refitFlag}): ${(viaViewer.errors || []).join("; ")}`);
+    }
     const viaSibling = fitMod.planFit(base, ctx(porcelain(mk("sib", "ws/town-draft-sample-square-shop-rival"))));
     check(!viaSibling.ok && /already claimed/.test((viaSibling.errors || []).join(" ")), "a real sibling worktree's claim no longer blocks a fit");
   } finally {
