@@ -1,0 +1,65 @@
+GenericEntity Fit_saint_pierre_harbour_lockers_Place {
+ components {
+  LF_PlaceComponent "{B724DEEC1F8AC9FB}" {
+   m_sKind "LockerBank"
+   m_sId "saint-pierre-harbour.lockers"
+  }
+  LF_FittedBuildingComponent "{DC3D2FCFED10BDEF}" {
+  }
+ }
+ coords 10004.1 3.6 1555.7
+}
+GenericEntity Fit_saint_pierre_harbour_lockers_lf_locker_bank : "{271A5DA917F4DF47}Prefabs/Props/Lockers/LF_LockerBank.et" {
+ components {
+  LF_LockerBankComponent "{8C396AE2B9915D0A}" {
+   m_sSiteId "saint_pierre_harbour"
+  }
+ }
+ coords 10010.495 2.92 1549.431
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_lockers_lost_found : "{6C0E8D3B1A5F9247}Prefabs/Props/Lockers/LF_LostAndFoundBox.et" {
+ components {
+  LF_LostAndFoundBoxComponent "{5E2B9A07C41D8F36}" {
+   m_sSiteId "saint_pierre_harbour"
+  }
+ }
+ coords 10011.103 2.92 1550.925
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_lockers_front_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 10010.592 4.8 1549.405
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_lockers_lost_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ coords 10011.006 4.1 1550.951
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_lockers_trap : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 10012.577 2.92 1550.633
+ angleY 125
+}
+GenericEntity Fit_saint_pierre_harbour_lockers_barrel : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 10013.609 2.548 1551.392
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_lockers_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+ coords 10011.282 2.92 1550.049
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_lockers_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10011.282 3.35 1550.049
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_lockers_lf_sign_pole : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "dock-lockers"
+   m_vRimColor 0.9 0.78 0.35
+   m_vPaintColor 0.12 0.27 0.36
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 10013.231 2.512 1547.663
+ angleY 105
+}

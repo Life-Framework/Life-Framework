@@ -446,7 +446,7 @@
    "doors": 3,
    "purpose": "b",
    "use": "village garage (the garage slot): mechanic and respray bay in the workshop",
-   "status": "planned",
+   "status": "exists",
    "card": "ERG",
    "issue": 7167
   },

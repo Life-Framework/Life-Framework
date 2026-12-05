@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "kit": "saint-pierre-harbour-lockers",
+  "system": "lockers",
+  "source": {
+    "file": "tools/town/kits/saint-philippe-dock-lockers.json",
+    "origin": "building",
+    "frame": "building-local",
+    "also": []
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{A33B68467443EBAF}Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01_ENP.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        1.5999999999999996,
+        7.5
+      ],
+      "max": [
+        6,
+        10.9
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "Street furniture on the east frontage of the harbour office b01 (Office_E_01_ENP, 17 x 15 m, the quay road side). The front door stays clear at the north end of the face; the locker bank stands against the wall south of it, on a base-game doorstep slab that is 0.39 m over the terrain (rows on it carry the step height), with the lost-and-found box beside it, a lobster trap and a lantern on the slab, a barrel at the corner and a pole plate on the paving in front (the office wall cannot take a hung fascia). The dock and taxi slots take the rest of this frontage. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "lf-locker-bank",
+      "name": "DockLockers_Bank",
+      "prefab": "{271A5DA917F4DF47}Prefabs/Props/Lockers/LF_LockerBank.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        4.4,
+        0.42,
+        7.8
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_LockerBankComponent",
+          "set": {
+            "m_sSiteId": "\"saint_pierre_harbour\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "lost-found",
+      "name": "DockLockers_LostFound",
+      "prefab": "{6C0E8D3B1A5F9247}Prefabs/Props/Lockers/LF_LostAndFoundBox.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        2.8,
+        0.42,
+        8
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_LostAndFoundBoxComponent",
+          "set": {
+            "m_sSiteId": "\"saint_pierre_harbour\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "front-glow",
+      "name": "DockLockers_FrontGlow",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.4,
+        2.3,
+        7.9
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lost-glow",
+      "name": "DockLockers_LostGlow",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        2.8,
+        1.6,
+        7.9
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "trap",
+      "name": "DockLockers_Trap",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        2.7,
+        0.42,
+        9.5
+      ],
+      "yaw": 20,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "barrel",
+      "name": "DockLockers_Barrel",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        1.7,
+        0,
+        10.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "mount": "terrain",
+      "floor": "f0"
+    },
+    {
+      "id": "lantern",
+      "name": "DockLockers_Lantern",
+      "prefab": "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3.6,
+        0.42,
+        8.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "lantern-glow",
+      "name": "DockLockers_LanternGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3.6,
+        0.85,
+        8.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "lf-sign-pole",
+      "name": "HarborLockers_PolePlate",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        5.4,
+        0,
+        10.9
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"dock-lockers\"",
+            "m_vRimColor": "0.9 0.78 0.35",
+            "m_vPaintColor": "0.12 0.27 0.36",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "mount": "terrain",
+      "floor": "f0"
+    }
+  ],
+  "clear": []
+}
