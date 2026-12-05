@@ -1,0 +1,123 @@
+GenericEntity Fit_saint_pierre_clothing_Place {
+ components {
+  LF_PlaceComponent "{3BBBE91D743D934A}" {
+   m_sKind "ClothingCounter"
+   m_sId "saint-pierre.clothing"
+  }
+  LF_FittedBuildingComponent "{E8889E28713AD59B}" {
+  }
+ }
+ coords 9708 12.1 1481.6
+}
+GenericEntity Fit_saint_pierre_clothing_clear {
+ components {
+  LF_BaseWorldClearComponent "{3E93F0384FD61543}" {
+   m_sBuilding "{92E8F78BCF17D93D}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_clothesstore.et"
+   m_aPrefabs {
+    "{134DBD739E0790EC}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_ClothesStore.et"
+    "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et"
+    "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et"
+    "{4A6CAB11852FD31C}Prefabs/Props/Furniture/Chair_01/Chair_01_yellow.et"
+    "{76E3962626F4B633}Prefabs/Props/Furniture/CoatRack_02.et"
+    "{7BB30759D09C70B5}Prefabs/Props/Civilian/StepladderWooden_01.et"
+    "{9C231B6AC1BD0A26}Prefabs/Props/Civilian/Broom_01.et"
+    "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et"
+   }
+  }
+ }
+ coords 9708 11.9 1481.6
+}
+GenericEntity Fit_saint_pierre_clothing_shop_house_e_2_i01t_furniture_clothesstore_lf_01 : "{75EAFBE6D0099EB8}Prefabs/Buildings/ClothingStore/Furniture/ShopHouse_E_2I01t_furniture_clothesstore_lf_01.et" {
+ coords 9708 11.9 1481.6
+ angleY 64
+}
+GenericEntity Fit_saint_pierre_clothing_electricity_box_small_01 : "{CDE4035B661F9555}Prefabs/Structures/BuildingParts/Eletrical/ElectricityBoxes/ElectricityBox_small_01.et" {
+ components {
+  LF_AlarmMountComponent "{9ACA0BDAD2FE2665}" {
+   m_vOffset 0 0.167 0.065
+   m_fReach 10
+  }
+ }
+ coords 9716.925 14.5 1480.501
+ angleY 64
+}
+GenericEntity Fit_saint_pierre_clothing_counter_shop_01 : "{37C56F70D97B0214}Prefabs/Props/Commercial/LF_ClothesShopCounter.et" {
+ coords 9708.398 12.111 1480.047
+ angleY 64
+}
+GenericEntity Fit_saint_pierre_clothing_shelf_shop_01 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 9711.284 12.099 1484.904
+ angleY 154
+}
+GenericEntity Fit_saint_pierre_clothing_shelf_shop_01_2 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 9712.318 12.099 1477.309
+ angleY -26
+}
+GenericEntity Fit_saint_pierre_clothing_shelf_shop_01_3 : "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et" {
+ coords 9714.655 12.099 1478.448
+ angleY -26
+}
+GenericEntity Fit_saint_pierre_clothing_lf_mannequin_denim : "{F55D2611E095EBAB}Prefabs/Props/Clothing/LF_Mannequin_Denim.et" {
+ coords 9714.32 12.099 1483.014
+ angleY -56
+}
+GenericEntity Fit_saint_pierre_clothing_lf_mannequin_raincoat : "{918EEED162D663F2}Prefabs/Props/Clothing/LF_Mannequin_Raincoat.et" {
+ coords 9715.508 12.099 1481.034
+ angleY -56
+}
+GenericEntity Fit_saint_pierre_clothing_lf_mannequin_knit : "{4DC523B95D7DFD0F}Prefabs/Props/Clothing/LF_Mannequin_Knit.et" {
+ coords 9714.802 12.099 1482.025
+ angleY -56
+}
+GenericEntity Fit_saint_pierre_clothing_lf_mannequin_suit : "{88F59F323FF25661}Prefabs/Props/Clothing/LF_Mannequin_Suit.et" {
+ coords 9710.301 12.099 1476.881
+ angleY -26
+}
+GenericEntity Fit_saint_pierre_clothing_lf_mannequin_backpack : "{F0BD498E7E7D7C6D}Prefabs/Props/Clothing/LF_Mannequin_Backpack.et" {
+ coords 9709.946 12.099 1483.495
+ angleY 94
+}
+LF_NpcBaseEntity Fit_saint_pierre_clothing_village_clothing_store_clerk : "{50F89493E50AA61B}Prefabs/Characters/Npcs/LF_Npc_ClothingClerk.et" {
+ coords 9707.4 12.099 1479.75
+ angleY 64
+}
+GenericEntity Fit_saint_pierre_clothing_clothing_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "clothing_store"
+   m_vRimColor 0.9 0.88 0.82
+   m_vPaintColor 0.1 0.2 0.42
+   m_vTextColor 0.96 0.94 0.88
+  }
+ }
+ coords 9716.085 14.93 1482.372
+ angleY 64
+}
+GenericEntity Fit_saint_pierre_clothing_clothing_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9707.967 15.75 1478.246
+ angleY 64
+}
+GenericEntity Fit_saint_pierre_clothing_clothing_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9710.006 15.75 1480.909
+ angleY 64
+}
+GenericEntity Fit_saint_pierre_clothing_clothing_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9713.36 15.75 1480.876
+ angleY 64
+}
+GenericEntity Fit_saint_pierre_clothing_clothing_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9714.05 15.75 1482.882
+ angleY 64
+}
+GenericEntity Fit_saint_pierre_clothing_clothing_painting_east : "{A0683DD8CEF09277}Prefabs/Props/Decorations/Paintings/PaintingBig_01_base.et" {
+ coords 9709.534 13.65 1475.945
+ angleY -26
+}
+GenericEntity Fit_saint_pierre_clothing_clothing_painting_west : "{DD918C2BCC564E9D}Prefabs/Props/Decorations/Paintings/PaintingBig_01_V4.et" {
+ coords 9704.335 13.65 1486.149
+ angleY 154
+}
+GenericEntity Fit_saint_pierre_clothing_clothing_coat_rack : "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et" {
+ coords 9716.214 12.099 1480.043
+ angleY 64
+}
