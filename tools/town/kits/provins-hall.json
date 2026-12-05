@@ -63,7 +63,7 @@
       "verb": "on floor",
       "offset": [
         0.7,
-        0.452,
+        0.419,
         -1.3
       ],
       "yaw": 90,
@@ -78,7 +78,7 @@
       "verb": "on floor",
       "offset": [
         0.1,
-        0.451,
+        0.418,
         0.7
       ],
       "yaw": 0,
@@ -93,7 +93,7 @@
       "verb": "on floor",
       "offset": [
         2.2,
-        0.451,
+        0.418,
         0.7
       ],
       "yaw": 0,
@@ -273,7 +273,7 @@
       "mount": "ground",
       "wall": "free",
       "floor": "f0",
-      "lift": 0
+      "lift": 0.025
     }
   ]
 }
