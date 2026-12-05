@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "etoupe",
+  "slot": "turf",
+  "plot": "p3",
+  "hostless": true,
+  "kit": "etoupe-turf",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_etoupe_turf.layer",
+  "kinds": [
+    "turf-pole"
+  ],
+  "rows": 6,
+  "destruction": {
+    "mode": "none",
+    "reason": "hostless plot: no building stands in the slot"
+  },
+  "date": "2026-12-05"
+}
