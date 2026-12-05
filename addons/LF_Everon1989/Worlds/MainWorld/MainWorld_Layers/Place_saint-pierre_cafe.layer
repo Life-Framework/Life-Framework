@@ -9,6 +9,17 @@ GenericEntity Fit_saint_pierre_cafe_Place {
  }
  coords 9578.7 24.2 1548.3
 }
+GenericEntity Fit_saint_pierre_cafe_clear {
+ components {
+  LF_BaseWorldClearComponent "{2EF2D5A3EDCAA2B4}" {
+   m_sBuilding "{DA1AA1BD5CBCD864}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_V6_Upirata.et"
+   m_aPrefabs {
+    "{234CF9A4AE06D5ED}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_02_Pub_V1.et"
+   }
+  }
+ }
+ coords 9578.7 24.2 1548.3
+}
 GenericEntity Fit_saint_pierre_cafe_cafe_till : "{DAABD19F1B6C0FD9}Prefabs/Props/Commercial/LF_CafeCounter.et" {
  coords 9583.612 25.218 1553.482
  angleY 175
