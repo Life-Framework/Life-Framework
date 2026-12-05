@@ -136,6 +136,15 @@ export const PLANS = {
     b10: ["bench", "bin", "flowers", "lamp"],
     b19: ["bin", "lamp"],
   },
+  // Entre-Deux (#7036): the default plan minus what the strict island audit warned on or found no spot for: the b24 bench and flower
+  // box stood through the town hall b23's wall (the two houses share a lane), so b24 keeps its bin (its lamp finds no clear spot); the b11 bin
+  // sat 0.8 m sunk into the slope and its bench has no level ground by the steps; b08 has no level ground for a bench or box.
+  "entre-deux": {
+    b08: ["bin", "lamp"],
+    b11: ["flowers", "lamp"],
+    b18: ["bench", "bin", "flowers", "lamp"],
+    b24: ["bin"],
+  },
   // Lamentin (#6955): the default plan minus what the strict island audit warned on at b06: the bench stood through the house wall and
   // clipped a TrashBin_02, the bin sat 0.2 m sunk into the slope. the b06 flower box then clipped the same bin and wall. b06 goes without (a lone yard lamp would stand 9 m off the house with nothing to light, its 25 m wall leaves no clear spot). b01 has no wall for a bin.
   lamentin: {

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "entre-deux",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "entre-deux",
+      "building": "b11"
+    },
+    {
+      "place": "entre-deux",
+      "building": "b18"
+    },
+    {
+      "place": "entre-deux",
+      "building": "b24"
+    },
+    {
+      "place": "entre-deux",
+      "building": "b08"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_entre-deux_street-life.layer",
+  "kinds": [],
+  "rows": 9,
+  "date": "2026-12-04"
+}
