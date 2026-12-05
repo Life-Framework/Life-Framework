@@ -122,13 +122,13 @@
       "text": "You. Keep your distance, please."
     },
     "greet": {
-      "text": "Anselme Caron. I sort the parcels at the depot, so if your post is late, blame the ferry, not me."
+      "text": "Hello there. I sort the parcels at the depot, so if your post is late, blame the ferry, not me."
     },
     "greet_friendly": {
       "text": "Hello, hello. No parcel for you today, I am afraid."
     },
     "greet_regular": {
-      "text": "Ah, my friend! Marius made too much soup again. Come by tonight."
+      "text": "Ah, my friend! I made too much soup again. Come by tonight."
     },
     "about_work": {
       "text": "Letters, parcels, the odd crate of machine parts for the farms. If you want work, the depot pays by the drop. Ask at the counter."
