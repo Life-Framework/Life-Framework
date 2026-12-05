@@ -13,6 +13,7 @@
   "slots": {
     "hall": {
       "building": "b01",
+      "kit": "provins-hall",
       "score": 0.836,
       "why": [
         "type house",

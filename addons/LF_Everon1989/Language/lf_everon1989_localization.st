@@ -10554,6 +10554,21 @@ StringTable {
      Target_en_us "The visitor room. Pick up the wall phone inside and call another player's pager."
      Comment "Sign card for the prison visitor room plate, What section (#6238)."
     }
+    CustomStringTableItem "{3B6D90E4A27C15F8}" {
+     Id "LF-Sign_ProvinsHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Provins town hall sign (island polish #7250)."
+    }
+    CustomStringTableItem "{7F42C8A1D56E093B}" {
+     Id "LF-Sign_ProvinsHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Provins town hall fascia on the street wall (island polish #7250). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{C8E10B5F9A3D472E}" {
+     Id "LF-Sign_ProvinsHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Provins."
+     Comment "What line of the Provins town hall sign (island polish #7250)."
+    }
     CustomStringTableItem "{A1B2C3D4E5F60733}" {
      Id "LF-Sign_QuarryInfo_How"
      Target_en_us "Swing a pickaxe at the rocks and smelt the nuggets at the furnace. Buy or gather cement, gravel and sand from the three stands. Fell a pine and carry the log to the sawmill."
