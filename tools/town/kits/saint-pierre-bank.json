@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "kit": "saint-pierre-bank",
+  "system": "bank",
+  "source": {
+    "file": "addons/LF_Everon1989/Prefabs/Buildings/Bank/Bank_Kit.et",
+    "group": "*",
+    "origin": "prefab",
+    "frame": "building-local",
+    "also": [
+      "addons/LF_Everon1989/Prefabs/Buildings/Bank/Bank.et",
+      "addons/LF_Everon1989/Prefabs/Buildings/Bank/Furniture/Bank_furniture_01.et"
+    ]
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{27CC3110521583D6}Prefabs/Structures/Houses/Town/House_Town_E_2I02/House_Town_E_2I02_v2.et"
+  },
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -4.2,
+        -1
+      ],
+      "max": [
+        -0.6,
+        6.4
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "Saint-Pierre bank branch (b02, House_Town_E_2I02_v2, the townhouse on the south corner of the square; #7056). The stock bank kit is cut for the Office_E_01 shell (vault annex, heist site, locker, staff door), so this variant is a branch office with no vault: the front hall of the townhouse (house frame, +z the street front, the glazed street doors in the recess at x -3.9 to -0.9) becomes the banking hall. Two glazed post-office counter windows close the hall at z 1.7 from the east wall to the plant; the teller (LF_Npc_Teller_2, the account and ATM action) stands behind the west window and the LF_TellerCage on its sill. A waiting bench stands on the west wall. The fascia hangs over the street door and the LF_ATM stands on the front wall beside it. The bedroom, living-room and storage furniture (beds, wardrobe, sofa, crates) on the clear list is hidden house-wide (the kitchen, bathroom and workshop benches keep theirs as staff rooms). Rows are rigid: shift, never stretch. No vault, money bag, locker or heist rows: a branch office, not a second robbable bank."
+  },
+  "rows": [
+    {
+      "id": "bank-counter-1",
+      "name": "Bank_Counter_1",
+      "prefab": "{A1C9DEEA040208BF}Prefabs/Props/Services/Post/CounterPostOffice_01_window.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -3.67,
+        0,
+        1.7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-counter-2",
+      "name": "Bank_Counter_2",
+      "prefab": "{A1C9DEEA040208BF}Prefabs/Props/Services/Post/CounterPostOffice_01_window.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.16,
+        0,
+        1.7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-teller-cage",
+      "name": "Bank_Teller_Cage",
+      "prefab": "{6BB3E5BFA7379ED5}Prefabs/Props/Commercial/LF_TellerCage.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.916,
+        0.906,
+        1.55
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-teller",
+      "name": "Bank_Teller",
+      "prefab": "{5B2A1E072C8DD6B7}Prefabs/Characters/Npcs/Outfits/LF_Npc_Teller_2.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -2.916,
+        0,
+        0.9
+      ],
+      "yaw": 0,
+      "class": "LF_NpcBaseEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-plant",
+      "name": "Bank_Plant",
+      "prefab": "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -3.95,
+        0,
+        1.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-bench",
+      "name": "Bank_Bench",
+      "prefab": "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        -3.95,
+        0,
+        4.75
+      ],
+      "yaw": 90,
+      "wall": "-x",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-fascia",
+      "name": "Bank_Fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -2.4,
+        3.35,
+        6.2
+      ],
+      "yaw": 0,
+      "wall": "+z",
+      "floor": "f0",
+      "attach": "wall",
+      "standoff": 0.12,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"bank_saint_pierre\"",
+            "m_vRimColor": "0.85 0.68 0.3",
+            "m_vPaintColor": "0.42 0.07 0.07",
+            "m_vTextColor": "0.92 0.78 0.42"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bank-atm",
+      "name": "Bank_Atm",
+      "prefab": "{7070D89FFB6DC880}Prefabs/Props/Money/LF_ATM.et",
+      "role": "interactable",
+      "verb": "against wall",
+      "offset": [
+        -0.1,
+        0.03,
+        6.3
+      ],
+      "yaw": 0,
+      "wall": "+z",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"atm.saint-pierre.b02\""
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bank-atm-sign",
+      "name": "Bank_Atm_Sign",
+      "prefab": "{884DF4029C8307DB}Prefabs/Props/Signs/LF_Sign_Plate.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -0.1,
+        2.3,
+        6.3
+      ],
+      "yaw": 0,
+      "scale": 0.7,
+      "wall": "+z",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"atm\"",
+            "m_vRimColor": "0.1 0.3 0.15",
+            "m_vPaintColor": "0.95 0.95 0.92",
+            "m_vTextColor": "0.1 0.3 0.15"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bank-lamp-1",
+      "name": "Bank_Lamp_1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        3.45,
+        4.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-lamp-2",
+      "name": "Bank_Lamp_2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        3.45,
+        2.7
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-lamp-3",
+      "name": "Bank_Lamp_3",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.4,
+        3.45,
+        0.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bank-lamp-4",
+      "name": "Bank_Lamp_4",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -6.4,
+        3.45,
+        -0.2
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "clear": [
+    {
+      "prefab": "{0164749D6EAA4518}Prefabs/Props/Furniture/Bed_01.et"
+    },
+    {
+      "prefab": "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et"
+    },
+    {
+      "prefab": "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et"
+    },
+    {
+      "prefab": "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et"
+    },
+    {
+      "prefab": "{D21DAFB24F46D64C}Prefabs/Props/Furniture/Nightstand_02.et"
+    },
+    {
+      "prefab": "{9FE49438E0414334}Prefabs/Props/Furniture/Sofa_01.et"
+    },
+    {
+      "prefab": "{E3382F292BA2A27D}Prefabs/Props/Furniture/TableCoffee_01.et"
+    },
+    {
+      "prefab": "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et"
+    },
+    {
+      "prefab": "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et"
+    },
+    {
+      "prefab": "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et"
+    },
+    {
+      "prefab": "{7A63E9272B714EC7}Prefabs/Props/Civilian/AshtrayStreet_01.et"
+    },
+    {
+      "prefab": "{0174739265ED5155}Prefabs/Props/Crates/Crate_01_orange.et"
+    },
+    {
+      "prefab": "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et"
+    },
+    {
+      "prefab": "{C8C36ADC9DFC5FBB}Prefabs/Props/Crates/Crate_01_red.et"
+    },
+    {
+      "prefab": "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et"
+    },
+    {
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et"
+    },
+    {
+      "prefab": "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et"
+    },
+    {
+      "prefab": "{9D9312AA9984A5CE}Prefabs/Props/Garbage/Cardboard/Cardboard_Pile_08.et"
+    },
+    {
+      "prefab": "{E7FB58DA735DB7A0}Prefabs/Props/Garbage/Cardboard/Cardboard_Pile_06.et"
+    }
+  ]
+}
