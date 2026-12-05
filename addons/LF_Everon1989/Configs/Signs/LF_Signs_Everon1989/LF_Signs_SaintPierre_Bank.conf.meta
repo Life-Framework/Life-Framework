@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{F82BF475F5ECC9C6}Configs/Signs/LF_Signs_Everon1989/LF_Signs_SaintPierre_Bank.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
