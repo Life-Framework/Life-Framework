@@ -150,6 +150,27 @@
    "doorChildren": 0,
    "enterable": false,
    "measured": true
+  },
+  {
+   "res": "{AB12AB12AB12AB12}Prefabs/Structures/Infrastructure/Naval/BoatShed_01.et",
+   "guid": "AB12AB12AB12AB12",
+   "path": "Prefabs/Structures/Infrastructure/Naval/BoatShed_01.et",
+   "type": "port",
+   "instances": 1,
+   "footprintM": [
+    6,
+    9
+   ],
+   "areaM2": 54,
+   "heightM": 6,
+   "basementM": 0,
+   "floors": 1,
+   "floorLevelsY": [
+    0.2
+   ],
+   "doorChildren": 1,
+   "enterable": true,
+   "measured": true
   }
  ],
  "places": [],
@@ -207,6 +228,13 @@
    6,
    1000,
    1915,
+   0,
+   0
+  ],
+  [
+   7,
+   1040,
+   1935,
    0,
    0
   ],
