@@ -1,0 +1,20 @@
+GenericEntity Fit_durras_parked_cars_car_b05 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 8825.805 95.077 2718.694
+ angleY -18
+}
+GenericEntity Fit_durras_parked_cars_car_b09 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 8827.84 95.169 2710.781
+ angleY -18
+}
+GenericEntity Fit_durras_parked_cars_car_b12 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 8797.693 99.242 2825.897
+ angleY -23
+}
+GenericEntity Fit_durras_parked_cars_car_b17 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 8860.492 95.507 2697.67
+ angleY -16
+}
+GenericEntity Fit_durras_parked_cars_car_b30 : "{C48202E5BB6761C0}Prefabs/Systems/Vehicles/LF_ParkedCarMarker.et" {
+ coords 8904.273 95.225 2765.773
+ angleY -113
+}

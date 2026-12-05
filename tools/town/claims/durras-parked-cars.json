@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "place": "durras",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "durras",
+      "building": "b05"
+    },
+    {
+      "place": "durras",
+      "building": "b09"
+    },
+    {
+      "place": "durras",
+      "building": "b12"
+    },
+    {
+      "place": "durras",
+      "building": "b17"
+    },
+    {
+      "place": "durras",
+      "building": "b30"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_durras_parked-cars.layer",
+  "kinds": [],
+  "rows": 5,
+  "date": "2026-12-05"
+}
