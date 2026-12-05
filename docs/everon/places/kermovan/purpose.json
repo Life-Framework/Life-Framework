@@ -2,7 +2,7 @@
  "schema": 1,
  "place": "kermovan",
  "generated": "2026-12-05",
- "note": "Building purpose allocation for Kermovan (#7042, island polish #6021; the Étoupe table's shape, docs/everon/places/etoupe/purpose.json). Kermovan is a fishing hamlet on Tyrone Bay, 2.2 km from Saint-Philippe and 550 m from the power plant and reserve depot sites, so its homes are the workers' homes and its harbour the hamlet's one trade. The catalog counts 27 enterable buildings in 230 m: the 12 below in `buildings` plus the 2 barns the survey also lists (doors, no walkable floor) and the 15 boathouses and pier sheds of the harbour. `buildings` is the 14 dossier buildings with a door entity and an interior that is not ruled out (`tools\\cli town doors kermovan --planned`). The 15 naval sheds are in `portBuildings`, one row each: `tools\\cli scout` counts quay and pier pieces without listing them (COUNTED_TYPES, tools/scout/types.mjs), so the dossier has no id for them and `town doors` and `locks.mjs` cannot see them yet; the follow-up card #7123 gives the tools a way in and moves these rows into `buildings`. A row with partOf is carried by its parent building's marker (a shed sold with its house, or locked with a resident's house). Slots follow mapping.json and are all `planned` (no card fits them yet): the hall b08 (the board stands on its frontage), the garage b12, and the turf pole on the hostless plot p8; the street-life and parked-cars drops stand on homes and have no row of their own. Kermovan has no pub, no shop and no fuel station: its one public building is the hall and no slot invents a business. Homes: two for sale (the wooden house b11 and the small wooden house b14, each a tier and a houseId; the Saint-Philippe table prices a Wooden 1I01 or 1I02 cottage T1), each with the shed sold with it (b22, b24), and two resident homes (the cottages b15 and b45) for the power-plant and depot workers. Every other building (the greenhouse b01, the sheds b13 and b17, the barns b25 and b33, the works cabin b36 and all 15 naval sheds) is an outbuilding of no home and stays locked (Propriété privée). Nothing on the island exists yet: the homes and locks card writes the sale signs and the lock markers. Prices come from `tiers` (the Saint-Philippe table).",
+ "note": "Building purpose allocation for Kermovan (#7042, island polish #6021; the Étoupe table's shape, docs/everon/places/etoupe/purpose.json). Kermovan is a fishing hamlet on Tyrone Bay, 2.2 km from Saint-Philippe and 550 m from the power plant and reserve depot sites, so its homes are the workers' homes and its harbour the hamlet's one trade. The catalog counts 27 enterable buildings in 230 m: the 12 below plus the 2 barns the survey also lists (doors, no walkable floor) and the 15 boathouses and pier sheds of the harbour. `buildings` is the 29 dossier buildings with a door entity and an interior that is not ruled out (`tools\\cli town doors kermovan --planned`). The 15 naval sheds (b74 to b88) are `buildings` rows like the rest: since #7123 `tools\\\\cli scout` lists an enterable naval piece (boathouse, pier shed, fisherman's shed) as a building with an id, doors and a footprint, so `town doors` and `locks.mjs` see them; only quay and pier pieces are still counted. A row with partOf is carried by its parent building's marker (a shed sold with its house, or locked with a resident's house). Slots follow mapping.json and are all `planned` (no card fits them yet): the hall b08 (the board stands on its frontage), the garage b12, and the turf pole on the hostless plot p8; the street-life and parked-cars drops stand on homes and have no row of their own. Kermovan has no pub, no shop and no fuel station: its one public building is the hall and no slot invents a business. Homes: two for sale (the wooden house b11 and the small wooden house b14, each a tier and a houseId; the Saint-Philippe table prices a Wooden 1I01 or 1I02 cottage T1), each with the shed sold with it (b22, b24), and two resident homes (the cottages b15 and b45) for the power-plant and depot workers. Every other building (the greenhouse b01, the sheds b13 and b17, the barns b25 and b33, the works cabin b36 and all 15 naval sheds) is an outbuilding of no home and stays locked (Propriété privée). Nothing on the island exists yet: the homes and locks card writes the sale signs and the lock markers. Prices come from `tiers` (the Saint-Philippe table).",
  "tiers": {
   "T1": {
    "name": "cottage",
@@ -249,11 +249,11 @@
    "status": "planned",
    "card": "KMR",
    "issue": 7122
-  }
- ],
- "portBuildings": [
+  },
   {
-   "id": "kp:p01",
+   "id": "sp:b74",
+   "survey": "kermovan",
+   "building": "b74",
    "stem": "PierShed_01",
    "type": "port",
    "x": 6339.1,
@@ -266,7 +266,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p02",
+   "id": "sp:b75",
+   "survey": "kermovan",
+   "building": "b75",
    "stem": "FishermanShed_01_V1",
    "type": "port",
    "x": 6348.6,
@@ -279,7 +281,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p03",
+   "id": "sp:b76",
+   "survey": "kermovan",
+   "building": "b76",
    "stem": "BoatShed_01",
    "type": "port",
    "x": 6357.2,
@@ -292,7 +296,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p04",
+   "id": "sp:b77",
+   "survey": "kermovan",
+   "building": "b77",
    "stem": "FishermanShed_01_V2",
    "type": "port",
    "x": 6314.4,
@@ -305,7 +311,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p05",
+   "id": "sp:b78",
+   "survey": "kermovan",
+   "building": "b78",
    "stem": "BoatShed_01",
    "type": "port",
    "x": 6320.3,
@@ -318,7 +326,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p06",
+   "id": "sp:b79",
+   "survey": "kermovan",
+   "building": "b79",
    "stem": "FishermanShed_02_V1",
    "type": "port",
    "x": 6373.3,
@@ -331,7 +341,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p07",
+   "id": "sp:b80",
+   "survey": "kermovan",
+   "building": "b80",
    "stem": "FishermanShed_02_V1",
    "type": "port",
    "x": 6301.8,
@@ -344,7 +356,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p08",
+   "id": "sp:b81",
+   "survey": "kermovan",
+   "building": "b81",
    "stem": "FishermanShed_01_V1",
    "type": "port",
    "x": 6296.2,
@@ -357,7 +371,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p09",
+   "id": "sp:b82",
+   "survey": "kermovan",
+   "building": "b82",
    "stem": "BoatShed_01",
    "type": "port",
    "x": 6318.6,
@@ -370,7 +386,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p10",
+   "id": "sp:b83",
+   "survey": "kermovan",
+   "building": "b83",
    "stem": "FishermanShed_02_V2",
    "type": "port",
    "x": 6286.6,
@@ -383,7 +401,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p11",
+   "id": "sp:b84",
+   "survey": "kermovan",
+   "building": "b84",
    "stem": "FishermanShed_02_V2",
    "type": "port",
    "x": 6420.3,
@@ -396,7 +416,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p12",
+   "id": "sp:b85",
+   "survey": "kermovan",
+   "building": "b85",
    "stem": "FishermanShed_01_V2",
    "type": "port",
    "x": 6426.9,
@@ -409,7 +431,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p13",
+   "id": "sp:b86",
+   "survey": "kermovan",
+   "building": "b86",
    "stem": "BoatShed_01",
    "type": "port",
    "x": 6429.7,
@@ -422,7 +446,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p14",
+   "id": "sp:b87",
+   "survey": "kermovan",
+   "building": "b87",
    "stem": "FishermanShed_01_V2",
    "type": "port",
    "x": 6250.6,
@@ -435,7 +461,9 @@
    "issue": 7121
   },
   {
-   "id": "kp:p15",
+   "id": "sp:b88",
+   "survey": "kermovan",
+   "building": "b88",
    "stem": "FishermanShed_02_V1",
    "type": "port",
    "x": 6246.1,

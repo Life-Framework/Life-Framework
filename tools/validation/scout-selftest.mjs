@@ -10,6 +10,7 @@
 // the top-view projector without the camera height (60 m view -> 132 m) failed "a point 10 m east lands 10 scale-px right of the centre";
 // labelPlan() grouping by slot instead of by building failed "a shared building is one label naming both slots";
 // blockNames() reading Texts at the same index as Ids failed "the string table's offset is found, not assumed".
+// red-proof: 2026-12-05 (#7123) against the old analyse.mjs (every COUNTED_TYPES piece counted, none listed) the boat shed checks printed FAIL: "the boat shed is listed with an id after every other building..." and "with the catalog, 7 buildings and the enterable boat shed (8) are listed...".
 // red-proof: 2026-11-19 (#3666) against the old analyse.mjs (no lakeShapes, markLakes, waterBodies, onWater) the selftest could not load it ("does not provide an export named inPolygon"); the lake checks (waterShare rises, no plot on the lake, shore points dry, a lake-named spline is no road) exist only with the water probe.
 
 import { existsSync, readFileSync } from "node:fs";
@@ -99,7 +100,7 @@ check("places near a point, nearest first", placesNear(entries, 4500, 10770, 200
 const fixture = readFileSync(join(here, "..", "scout", "fixtures", "mini-place.dump.txt"), "utf8");
 const dump = parseDump(fixture);
 check("the dump has its request", dump.request.name === "xz-1000-2000" && dump.request.radius === 100);
-check("the dump has 13 entities, 14+1 trees, 3 roads, doors on their owner", dump.entities.length === 13 && dump.trees.length === 15 && dump.roads.length === 3 && dump.entities[0].doors.length === 2 && dump.entities[5].doors.length === 0);
+check("the dump has 14 entities, 14+1 trees, 3 roads, doors on their owner", dump.entities.length === 14 && dump.trees.length === 15 && dump.roads.length === 3 && dump.entities[0].doors.length === 2 && dump.entities[5].doors.length === 0);
 check("the dump's ground grid is 41 x 41 with a sea strip", dump.grid.nx === 41 && dump.grid.h.length === 41 && dump.grid.water[0][0] === true && dump.grid.water[10][0] === false);
 check("a dump survives format and parse", JSON.stringify(parseDump(formatDump(dump)).entities.map((e) => [e.prefab, e.x, e.doors.length])) === JSON.stringify(dump.entities.map((e) => [e.prefab, e.x, e.doors.length])));
 check("a spline the plugin could not read leaves its variable names", parseDump("RV RoadEntity Points Width").roadVars.RoadEntity.join() === "Points,Width");
@@ -144,28 +145,32 @@ const a = analyse(dump, centre, 100, measured);
 const bt = (type) => a.buildings.filter((b) => b.type === type);
 const church = bt("church")[0];
 const office = bt("government")[0];
-check("13 entities sort into 7 buildings and 4 notable props (+2 lamps counted)", a.buildings.length === 7 && a.summary.props === 5 && a.propCounts["street-lamp"] === 2 && a.propCounts.bench === 1 && a.propCounts["pier-or-dock"] === 1 && a.propCounts["fuel-pump"] === 1);
+check("14 entities sort into 8 buildings (the boat shed last) and 4 notable props (+2 lamps counted)", a.buildings.length === 8 && a.summary.props === 5 && a.propCounts["street-lamp"] === 2 && a.propCounts.bench === 1 && a.propCounts["pier-or-dock"] === 1 && a.propCounts["fuel-pump"] === 1);
 check("the fence is counted, not listed", a.summary.walls === 1);
-check("buildings are nearest first with ids", a.buildings[0].id === "b01" && a.buildings.every((b, i) => i === 0 || b.distance >= a.buildings[i - 1].distance));
+check("buildings are nearest first with ids, the naval shed numbered after them", a.buildings[0].id === "b01" && a.buildings.filter((b) => b.type !== "port").every((b, i, l) => i === 0 || b.distance >= l[i - 1].distance) && a.buildings.at(-1).type === "port" && a.buildings.at(-1).id === "b08");
 check("the church footprint is 12 x 20 from the measure", church.footprint.w === 12 && church.footprint.d === 20 && church.footprint.source === "measure" && church.civic);
 check("the office at yaw 90 spreads east-west", near(Math.max(...office.footprint.corners.map((c) => c[0])) - Math.min(...office.footprint.corners.map((c) => c[0])), 16) && office.facing === "E");
 check("the shed has no measured model: world bounds", bt("shed")[0].footprint.source === "world-bounds");
 check("a door on the church's front is a front entrance facing north, its inner door is not an entrance", church.doors === 2 && church.entrances.length === 1 && church.entrances[0].side === "front" && church.entrances[0].facing === "N");
 check("the office door is on its front too, facing east", office.entrances[0].side === "front" && office.entrances[0].facing === "E");
 check("interior: door means yes, a pub with none is unknown, a shed no, a ruin no", church.interior.value === "yes" && bt("pub")[0].interior.value === "unknown" && bt("shed")[0].interior.value === "no" && bt("ruin")[0].interior.value === "no");
-check("the summary counts", a.summary.homes === 2 && a.summary.civic === 3 && a.summary.ruins === 1 && a.summary.enterable === 4 && a.summary.entrances === 4 && a.summary.doors === 5);
+check("the summary counts", a.summary.homes === 2 && a.summary.civic === 3 && a.summary.ruins === 1 && a.summary.enterable === 5 && a.summary.entrances === 5 && a.summary.doors === 6);
 
 // ------------------------------------------------------------------ the catalog as the source of buildings
 
 const cat = JSON.parse(readFileSync(join(here, "..", "scout", "fixtures", "mini-catalog.json"), "utf8"));
 const placeFile = JSON.parse(readFileSync(join(here, "..", "scout", "fixtures", "mini-place.json"), "utf8"));
 const cb = catalogBuildings(cat, 1000, 2000, 100);
-check("the catalog's buildings within the radius: 8 of 9 instances (one is 4 km away)", cb.length === 8 && cb.every((b) => b.res && b.type && b.footprint));
+check("the catalog's buildings within the radius: 9 of 10 instances (one is 4 km away)", cb.length === 9 && cb.every((b) => b.res && b.type && b.footprint));
 check("a building comes back with its type, extents and floor levels", cb[0].type === "church" && cb[0].footprint[0] === 12 && cb[0].floorLevelsY[1] === 3.4 && cb[0].enterable);
 check("matching by prefab and position", matchByPrefab(placeFile.buildings, cb[0].path, 1020, 2020) !== null && matchByPrefab(placeFile.buildings, cb[0].path, 1100, 2020) === null && matchByPrefab(placeFile.buildings, "Prefabs/Other.et", 1020, 2020) === null);
 const ac = analyse(dump, centre, 100, {}, { catalog: { buildings: cb, placeFile } });
 const cchurch = ac.buildings.find((b) => b.type === "church");
-check("with the catalog, 7 buildings are listed and the pier piece is counted", ac.buildings.length === 7 && ac.summary.portPieces === 1 && !ac.buildings.some((b) => b.type === "port"));
+check("with the catalog, 7 buildings and the enterable boat shed (8) are listed and the pier piece is still counted", ac.buildings.length === 8 && ac.summary.portPieces === 1 && ac.buildings.filter((b) => b.type === "port").length === 1);
+// #7123: an enterable naval shed is a building with an id, doors and a footprint, so `town doors` and locks.mjs see it; ids of the rest do not move.
+const shed = ac.buildings.find((b) => b.stem === "BoatShed_01");
+check("the boat shed is listed with an id after every other building, doors, a catalog footprint and an interior", !!shed && shed.id === "b08" && shed.doors === 1 && shed.footprint.source === "catalog" && shed.footprint.corners.length >= 3 && shed.interior.value === "yes" && shed.entrances.length === 1);
+check("listing the shed renumbers no other building (b01..b07 are the same buildings as before)", ac.buildings.slice(0, 7).every((b) => b.type !== "port") && ac.buildings.slice(0, 7).map((b) => b.id).join() === "b01,b02,b03,b04,b05,b06,b07");
 check("their footprints say catalog, with the catalog's extents", cchurch.footprint.source === "catalog" && cchurch.footprint.w === 12 && cchurch.footprint.d === 20);
 check("floors, first floor and interior come from the catalog", cchurch.floors === 2 && cchurch.firstFloor === 0.2 && cchurch.interior.value === "yes" && /catalog/.test(cchurch.interior.basis));
 check("a doorless building the catalog calls not enterable is no, a shed with a door but no floor is unknown", ac.buildings.find((b) => b.type === "pub").interior.value === "no" && ac.buildings.find((b) => b.type === "shed").interior.value === "no");
@@ -176,10 +181,10 @@ check("a building with no entity in the dump has no entrances and says so", (() 
 })());
 check("the place file adds what stands inside", cchurch.furnitureInside === 66 && /BenchChurch/.test(cchurch.topProps));
 check("catalog buildings have the same civic, home and ruin flags", cchurch.civic && ac.buildings.find((b) => b.type === "house").home && ac.buildings.find((b) => b.type === "ruin").ruin && ac.summary.civic === 3 && ac.summary.homes === 2);
-check("the notes name the source", ac.notes.some((n) => /read from the Everon catalog/.test(n) && /of 7 matched/.test(n)));
+check("the notes name the source", ac.notes.some((n) => /read from the Everon catalog/.test(n) && /of 8 matched/.test(n)));
 const shifted = catalogBuilding(cb[0], { ...dump.entities[0], min: [1015, 12, 2010], max: [1027, 24, 2030] }, centre);
 check("a model offset from its origin is found from the engine's bounds", near(shifted.footprint.cx, 1021) && /centred on the engine/.test(shifted.footprint.note) && catalogBuilding(cb[0], dump.entities[0], centre).footprint.cx === 1020);
-check("with no catalog the dump's entities are typed by path as before", analyse(dump, centre, 100, measured).buildings.length === 7 && analyse(dump, centre, 100, measured).buildings[0].footprint.source !== "catalog");
+check("with no catalog the dump's entities are typed by path as before", analyse(dump, centre, 100, measured).buildings.length === 8 && analyse(dump, centre, 100, measured).buildings[0].footprint.source !== "catalog");
 
 // ------------------------------------------------------------------ roads
 
@@ -276,7 +281,7 @@ check("interiors: only buildings with a door entity, the church first, with a ro
 check("the look area spec and name agree", areaSpec(1000.04, 2000.46, 30) === "1000,2000.5,30" && areaName(1000.04, 2000.46) === "xz-1000-2001");
 
 const dossier = buildDossier({ target, radius: 100, analysis: a, pictures: [{ role: "overview", file: "img/overview-top.jpg", caption: "from above" }, { role: "civic", building: church.id, file: "img/civic-x-wide.jpg", caption: "church" }, { role: "interior", building: church.id, file: null, caption: "inside", missing: "no pictures" }], build: "Arma Reforger build 1", world: "Worlds/CoreOnEveron/CoreOnEveron.ent", at: "2026-11-16", command: 'tools\\cli scout "Saint-Philippe"', nearby: [{ name: "Charlet Bay", kind: "aquatic", distance: 440, direction: "W" }] });
-check("dossier.json carries the schema and every section", dossier.schema === 1 && ["summary", "terrain", "mainStreet", "roads", "junctions", "buildings", "props", "freePlots", "pictures", "notes"].every((k) => k in dossier) && JSON.parse(JSON.stringify(dossier)).buildings.length === 7);
+check("dossier.json carries the schema and every section", dossier.schema === 1 && ["summary", "terrain", "mainStreet", "roads", "junctions", "buildings", "props", "freePlots", "pictures", "notes"].every((k) => k in dossier) && JSON.parse(JSON.stringify(dossier)).buildings.length === 8);
 const md = renderDossier(dossier);
 check("the markdown has its sections", ["# Saint-Philippe: location dossier", "## At a glance", "## Terrain", "## Roads and junctions", "## Civic candidates", "## All buildings", "## Notable props", "## Free plots", "## Limits of this dossier", "## Prefab references"].every((h) => md.includes(h)));
 check("the markdown links the pictures and names the missing one", md.includes("![from above](img/overview-top.jpg)") && /picture `interior b\d\d` missing: no pictures/.test(md));
