@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "place": "durras",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "durras",
+      "building": "b04"
+    },
+    {
+      "place": "durras",
+      "building": "b05"
+    },
+    {
+      "place": "durras",
+      "building": "b12"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_durras_street-life.layer",
+  "kinds": [],
+  "rows": 8,
+  "date": "2026-12-05"
+}
