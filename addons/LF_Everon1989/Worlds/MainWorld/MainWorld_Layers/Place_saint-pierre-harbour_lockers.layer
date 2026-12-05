@@ -32,7 +32,7 @@ GenericEntity Fit_saint_pierre_harbour_lockers_front_glow : "{E24B79E78F3A5685}P
  angleY 105
 }
 GenericEntity Fit_saint_pierre_harbour_lockers_lost_glow : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
- coords 10011.006 4.6 1550.951
+ coords 10011.006 4.1 1550.951
  angleY 105
 }
 GenericEntity Fit_saint_pierre_harbour_lockers_trap : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
@@ -48,7 +48,7 @@ GenericEntity Fit_saint_pierre_harbour_lockers_lantern : "{57354E1D82BCF650}Pref
  angleY 105
 }
 GenericEntity Fit_saint_pierre_harbour_lockers_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 10011.282 4 1550.049
+ coords 10011.282 3.35 1550.049
  angleY 105
 }
 GenericEntity Fit_saint_pierre_harbour_lockers_lf_sign_pole : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
