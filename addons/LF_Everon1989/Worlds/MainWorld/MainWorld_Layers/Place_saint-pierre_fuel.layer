@@ -15,7 +15,10 @@ GenericEntity Fit_saint_pierre_fuel_clear {
    m_sBuilding "{00FD2B4A0BDEC271}Prefabs/Structures/Commercial/FuelStations/FuelStation_E_01/HouseAddons/FuelStation_E_01_building.et"
    m_aPrefabs {
     "Prefabs/Structures/Commercial/FuelStations/FuelStation_E_01/HouseAddons/FuelStation_E_01_fuelsign.et"
+    "{8B67CE440E86A16A}Prefabs/Props/Commercial/Posters/PosterSingle_A1_Moto_V5.et"
+    "{B653EB7C7BEA285D}Prefabs/Props/Commercial/Posters/PosterSingle_A1_Moto_V2.et"
     "{D7EEBCFB81A67398}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_GasStation.et"
+    "{DA07DF9CC72EA773}Prefabs/Props/Commercial/Posters/PosterSingle_A1_Moto_V1.et"
    }
   }
  }
@@ -93,9 +96,21 @@ GenericEntity Fit_saint_pierre_fuel_kiosk_shop {
  coords 9707.935 23.839 1730.438
  angleY 132
 }
-GenericEntity Fit_saint_pierre_fuel_kiosk_display : "{FFC606F20579CCA5}Prefabs/Buildings/FuelStation/FuelKiosk_Display.et" {
- coords 9705.4 22.7 1726.8
- angleY 132
+GenericEntity Fit_saint_pierre_fuel_kiosk_goods_chocolate : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
+ coords 9705.046 23.888 1726.123
+ angleY -48
+}
+GenericEntity Fit_saint_pierre_fuel_kiosk_goods_crackers : "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et" {
+ coords 9704.872 23.888 1725.93
+ angleY -48
+}
+GenericEntity Fit_saint_pierre_fuel_kiosk_goods_soda : "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et" {
+ coords 9705.24 24.377 1726.338
+ angleY -48
+}
+GenericEntity Fit_saint_pierre_fuel_kiosk_goods_water : "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et" {
+ coords 9704.972 24.377 1726.041
+ angleY -48
 }
 GenericEntity Fit_saint_pierre_fuel_counter_chocolate : "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et" {
  coords 9708.066 23.794 1730.388
