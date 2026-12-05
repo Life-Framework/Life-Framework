@@ -299,6 +299,570 @@
      "blocks": []
     }
    ]
+  },
+  {
+   "id": "clinic-host-w1-b1-1",
+   "name": "clinic_host_w1_b1_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.261,
+    0.844,
+    4.357
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-w1-b1-3",
+   "name": "clinic_host_w1_b1_3",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.261,
+    0.819,
+    3.82
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-w1-b2-2",
+   "name": "clinic_host_w1_b2_2",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.261,
+    1.312,
+    4.048
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-w1-b2-4",
+   "name": "clinic_host_w1_b2_4",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.261,
+    1.312,
+    3.416
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-w1-b3-1",
+   "name": "clinic_host_w1_b3_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.261,
+    1.83,
+    4.357
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-w1-b3-3",
+   "name": "clinic_host_w1_b3_3",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.261,
+    1.805,
+    3.82
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-w2-b1-1",
+   "name": "clinic_host_w2_b1_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    5.506,
+    0.844,
+    -1.638
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-w2-b1-3",
+   "name": "clinic_host_w2_b1_3",
+   "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    5.506,
+    0.819,
+    -1.013
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.3
+  },
+  {
+   "id": "clinic-host-w2-b2-2",
+   "name": "clinic_host_w2_b2_2",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    5.506,
+    1.312,
+    -1.329
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-w2-b2-4",
+   "name": "clinic_host_w2_b2_4",
+   "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    5.506,
+    1.312,
+    -0.785
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.3
+  },
+  {
+   "id": "clinic-host-w2-b3-1",
+   "name": "clinic_host_w2_b3_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    5.506,
+    1.83,
+    -1.638
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-w2-b3-3",
+   "name": "clinic_host_w2_b3_3",
+   "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    5.506,
+    1.805,
+    -1.013
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.3
+  },
+  {
+   "id": "clinic-host-w3-b1-1",
+   "name": "clinic_host_w3_b1_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.262,
+    0.844,
+    5.811
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-w3-b1-3",
+   "name": "clinic_host_w3_b1_3",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.262,
+    0.819,
+    5.274
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-w3-b2-2",
+   "name": "clinic_host_w3_b2_2",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.262,
+    1.312,
+    5.502
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-w3-b2-4",
+   "name": "clinic_host_w3_b2_4",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.262,
+    1.312,
+    4.87
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-w3-b3-1",
+   "name": "clinic_host_w3_b3_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.262,
+    1.83,
+    5.811
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-w3-b3-3",
+   "name": "clinic_host_w3_b3_3",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -1.262,
+    1.805,
+    5.274
+   ],
+   "yaw": 90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-w4-b1-1",
+   "name": "clinic_host_w4_b1_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    1.112,
+    0.844,
+    -2.712
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-w4-b1-3",
+   "name": "clinic_host_w4_b1_3",
+   "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    1.737,
+    0.819,
+    -2.712
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.3
+  },
+  {
+   "id": "clinic-host-w4-b2-2",
+   "name": "clinic_host_w4_b2_2",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    1.421,
+    1.312,
+    -2.712
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-w4-b2-4",
+   "name": "clinic_host_w4_b2_4",
+   "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    1.965,
+    1.312,
+    -2.712
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.3
+  },
+  {
+   "id": "clinic-host-w4-b3-1",
+   "name": "clinic_host_w4_b3_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    1.112,
+    1.83,
+    -2.712
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-w4-b3-3",
+   "name": "clinic_host_w4_b3_3",
+   "prefab": "{7E3297C6C4ABF85A}Prefabs/Props/Commercial/LF_PharmDisplay_GauzePack.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    1.737,
+    1.805,
+    -2.712
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.3
+  },
+  {
+   "id": "clinic-host-n1-b1-1",
+   "name": "clinic_host_n1_b1_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    2.682,
+    0.847,
+    -2.76
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-n1-b2-2",
+   "name": "clinic_host_n1_b2_2",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    2.991,
+    1.319,
+    -2.76
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-n1-b3-1",
+   "name": "clinic_host_n1_b3_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    2.682,
+    1.833,
+    -2.76
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-n2-b1-1",
+   "name": "clinic_host_n2_b1_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    5.517,
+    0.847,
+    -2.544
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-n2-b2-2",
+   "name": "clinic_host_n2_b2_2",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    5.517,
+    1.319,
+    -2.235
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-n2-b3-1",
+   "name": "clinic_host_n2_b3_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    5.517,
+    1.833,
+    -2.544
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-c1-b2-2",
+   "name": "clinic_host_c1_b2_2",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    4.9,
+    1.316,
+    6.493
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-c1-b3-1",
+   "name": "clinic_host_c1_b3_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    4.9,
+    1.83,
+    6.723
+   ],
+   "yaw": -90,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-host-c2-b2-2",
+   "name": "clinic_host_c2_b2_2",
+   "prefab": "{A83CE7CE9B0483D0}Prefabs/Props/Commercial/LF_PharmDisplay_Aspirin.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -0.743,
+    1.316,
+    6.37
+   ],
+   "yaw": 180,
+   "free": true,
+   "wall": "free",
+   "floor": "f0",
+   "scale": 1.5
+  },
+  {
+   "id": "clinic-host-c2-b3-1",
+   "name": "clinic_host_c2_b3_1",
+   "prefab": "{C7234D5F2615C3F4}Prefabs/Props/Commercial/LF_PharmDisplay_MedKit.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    -0.973,
+    1.83,
+    6.37
+   ],
+   "yaw": 180,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
   }
  ],
  "stamp": {
@@ -334,6 +898,9 @@
    },
    {
     "prefab": "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et"
+   },
+   {
+    "prefab": "{44A1CCEB43D989CA}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_Drugstore.et"
    }
   ]
  }

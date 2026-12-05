@@ -9,7 +9,7 @@
     "HospitalSite",
     "MedicDesk"
   ],
-  "rows": 12,
+  "rows": 46,
   "destruction": {
     "mode": "hooked",
     "component": "LF_FittedBuildingComponent",
