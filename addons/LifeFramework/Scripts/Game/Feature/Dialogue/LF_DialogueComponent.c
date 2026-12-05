@@ -18,8 +18,51 @@ class LF_DialogueComponent : ScriptComponent
 	[Attribute("", UIWidgets.EditBox, "Standing id: the resident-memory key of a placed NPC that has no resident row (the barkeeper). Empty for everyone else.")]
 	protected string m_sStandingId;
 
+	//! The speaker name key of THIS character, when it differs from its dialogue's (a resident: many share
+	//! one prefab and so one dialogue, each with a name of their own). Server sets it, every client reads it.
+	[RplProp()]
+	protected string m_sSpeakerKey;
+
 	protected ref LF_DialogueConfig m_Config;
 	protected bool m_bLoadAttempted;
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: this character's own speaker name key (a `#` localization key; empty clears it, so the
+	//! dialogue's own speaker shows again).
+	void SetSpeakerKey(string key)
+	{
+		if (m_sSpeakerKey == key)
+			return;
+
+		m_sSpeakerKey = key;
+		Replication.BumpMe();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The key the talk window shows as the speaker: the character's own when it has one, else the
+	//! dialogue's (`shared`).
+	static string PickSpeaker(string own, string shared)
+	{
+		if (!own.IsEmpty())
+			return own;
+
+		return shared;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The speaker name key of a conversation with `npc` (client and server): its own, else the config's.
+	static string SpeakerKeyOf(IEntity npc, LF_DialogueConfig config)
+	{
+		string shared;
+		if (config)
+			shared = config.m_sSpeakerKey;
+
+		LF_DialogueComponent component = LF_Component<LF_DialogueComponent>.Find(npc);
+		if (!component)
+			return shared;
+
+		return PickSpeaker(component.m_sSpeakerKey, shared);
+	}
 
 	//------------------------------------------------------------------------------------------------
 	//! The config, loaded once. Null when it is missing or broken; that is logged once and the NPC
