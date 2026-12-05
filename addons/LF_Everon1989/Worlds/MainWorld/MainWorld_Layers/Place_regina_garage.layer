@@ -148,11 +148,11 @@ GenericEntity Fit_regina_garage_bay_tank_2 : "{10C5A45290A9EEED}Prefabs/Props/In
  angleY -1
 }
 GenericEntity Fit_regina_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
- coords 7195.316 136.967 2376.992
+ coords 7195.322 136.964 2376.642
  angleY -1
 }
 GenericEntity Fit_regina_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
- coords 7199.017 137.112 2376.956
+ coords 7199.02 137.103 2376.806
  angleY -1
 }
 GenericEntity Fit_regina_garage_bay_paint_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
@@ -180,7 +180,7 @@ GenericEntity Fit_regina_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Props/
    m_vTextColor 1 1 1
   }
  }
- coords 7200.515 137.162 2377.082
+ coords 7200.519 137.147 2376.832
  angleY -1
 }
 GameEntity Fit_regina_garage_bay_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
