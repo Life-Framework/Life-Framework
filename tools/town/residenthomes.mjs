@@ -143,9 +143,27 @@ export const HOMES_BY_PLACE = {
     { row: "sp:b36", resident: "durras_roussel", key: "DurrasRoussel", plate: "Mr. A. Roussel", doorLight: true },
     { row: "sp:b44", resident: "durras_esteve", key: "DurrasEsteve", plate: "Mr. C. Esteve", doorLight: true },
   ],
+  // Saint-Pierre (#7081): the thirteen resident homes of the purpose table (card SPRRESID, #7040): the Prefab 2I01/2I02 houses b31, b36, b51, b57, b79 and b91
+  // west and north of the square, the village houses b56, b68, b85, b94, b115 and b117 east of it, and the village house b95 on the west lane. The town has no street
+  // lamps outside the square, so each home carries a porch light (`doorLight`) for the 22:00 look.
+  "saint-pierre": [
+    { row: "sp:b31", resident: "saintpierre_rousset", key: "SaintPierreRousset", plate: "Mr. A. Rousset", doorLight: true },
+    { row: "sp:b36", resident: "saintpierre_laurent", key: "SaintPierreLaurent", plate: "Mrs. M. Laurent", doorLight: true },
+    { row: "sp:b51", resident: "saintpierre_petit", key: "SaintPierrePetit", plate: "Mr. C. Petit", doorLight: true },
+    { row: "sp:b56", resident: "saintpierre_mercier", key: "SaintPierreMercier", plate: "Mrs. J. Mercier", doorLight: true },
+    { row: "sp:b57", resident: "saintpierre_blanc", key: "SaintPierreBlanc", plate: "Mr. F. Blanc", doorLight: true },
+    { row: "sp:b68", resident: "saintpierre_gauthier", key: "SaintPierreGauthier", plate: "Mrs. E. Gauthier", doorLight: true },
+    { row: "sp:b79", resident: "saintpierre_fournier", key: "SaintPierreFournier", plate: "Mr. S. Fournier", doorLight: true },
+    { row: "sp:b85", resident: "saintpierre_lacroix", key: "SaintPierreLacroix", plate: "Mrs. D. Lacroix", doorLight: true },
+    { row: "sp:b91", resident: "saintpierre_boyer", key: "SaintPierreBoyer", plate: "Mr. G. Boyer", doorLight: true },
+    { row: "sp:b94", resident: "saintpierre_colin", key: "SaintPierreColin", plate: "Mrs. R. Colin", doorLight: true },
+    { row: "sp:b95", resident: "saintpierre_masson", key: "SaintPierreMasson", plate: "Mr. V. Masson", doorLight: true },
+    { row: "sp:b115", resident: "saintpierre_guerin", key: "SaintPierreGuerin", plate: "Mrs. T. Guerin", doorLight: true },
+    { row: "sp:b117", resident: "saintpierre_barbier", key: "SaintPierreBarbier", plate: "Mr. N. Barbier", doorLight: true },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton", lamentin: "Lamentin", lemoule: "Le Moule", etoupe: "Étoupe", durras: "Durras" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton", lamentin: "Lamentin", lemoule: "Le Moule", etoupe: "Étoupe", "saint-pierre": "Saint-Pierre", durras: "Durras" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";

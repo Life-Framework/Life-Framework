@@ -1,0 +1,91 @@
+GenericEntity Fit_saint_pierre_harbour_dock_Place {
+ components {
+  LF_PlaceComponent "{B72D2670FDF4F71A}" {
+   m_sKind "Dock"
+   m_sId "saint-pierre-harbour.dock"
+  }
+  LF_FittedBuildingComponent "{84AA9021463F5B5D}" {
+  }
+ }
+ coords 10004.07 3.6 1556.06
+}
+GenericEntity Fit_saint_pierre_harbour_dock_crane_spot : "{897C2A6F02D75762}Prefabs/Props/LF_ExportCraneSpot.et" {
+ coords 10029.169 2.542 1505.925
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_dock_stage_box : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 10035.082 2.552 1505.583
+ angleY 113
+}
+GenericEntity Fit_saint_pierre_harbour_dock_stage_mars : "{0B0479E79F7D60D5}Prefabs/Props/Industrial/Pallets/MarsBox_01_blue.et" {
+ coords 10036.557 2.53 1505.292
+ angleY -155
+}
+GenericEntity Fit_saint_pierre_harbour_dock_stage_crate : "{E4416C4C6938BEEE}Prefabs/Props/Crates/CrateWooden_02/CrateWooden_02_1x1x1.et" {
+ coords 10038.123 2.531 1506.114
+ angleY 125
+}
+GenericEntity Fit_saint_pierre_harbour_dock_stage_cardboard : "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et" {
+ coords 10037.173 2.531 1502.953
+ angleY 145
+}
+GenericEntity Fit_saint_pierre_harbour_dock_stage_jack : "{4BF528DF7A469909}Prefabs/Props/Construction/PalletJack_01.et" {
+ coords 10031.964 2.527 1504.763
+ angleY 175
+}
+GenericEntity Fit_saint_pierre_harbour_dock_stage_pile : "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et" {
+ coords 10039.125 2.53 1503.672
+ angleY 120
+}
+GenericEntity Fit_saint_pierre_harbour_dock_barrel_a : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 10034.898 2.548 1501.802
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_dock_barrel_b : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+ coords 10035.934 2.548 1501.421
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_dock_net : "{71B834B133AA3DB3}Prefabs/Props/Naval/FishingNet_01.et" {
+ coords 10040.139 2.546 1500.501
+ angleY 135
+}
+GenericEntity Fit_saint_pierre_harbour_dock_rope : "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et" {
+ coords 10041.185 2.49 1502.085
+ angleY -135
+}
+GenericEntity Fit_saint_pierre_harbour_dock_trap_a : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 10041.613 2.495 1504.455
+ angleY 120
+}
+GenericEntity Fit_saint_pierre_harbour_dock_trap_b : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 10040.609 2.527 1505.345
+ angleY -175
+}
+GenericEntity Fit_saint_pierre_harbour_dock_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+ coords 10032.856 2.533 1507.319
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_dock_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10032.856 2.533 1507.319
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_dock_lantern_east : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+ coords 10039.31 2.515 1501.655
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_dock_lantern_east_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10039.31 2.533 1501.655
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_dock_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "export-crane"
+   m_vRimColor 0.12 0.1 0.08
+   m_vPaintColor 0.9 0.86 0.74
+   m_vTextColor 0.12 0.1 0.08
+  }
+ }
+ coords 10030.454 2.492 1502.993
+ angleY 114
+}
