@@ -1,0 +1,84 @@
+GenericEntity Home_vernon_sp_b04 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "vernon.home.sp-b04"
+  }
+ }
+ coords 9216.4 61.5 2071.4
+}
+GenericEntity HomeSign_vernon_sp_b04 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "vernon.home.sp-b04"
+  }
+ }
+ coords 9207.974 62.7 2075.722
+ angleY -78
+}
+GenericEntity Home_vernon_sp_b25 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "vernon.home.sp-b25"
+  }
+ }
+ coords 9290 57.3 2061.1
+}
+GenericEntity HomeSign_vernon_sp_b25 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "vernon.home.sp-b25"
+  }
+ }
+ coords 9283.398 57.33 2061.776
+ angleY -33
+}
+GenericEntity Home_vernon_sp_b41 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "vernon.home.sp-b41"
+  }
+ }
+ coords 9177.1 66.2 2124.8
+}
+GenericEntity HomeSign_vernon_sp_b41 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "vernon.home.sp-b41"
+  }
+ }
+ coords 9174.751 65.541 2130.415
+ angleY -63
+}
+GenericEntity Home_vernon_sp_b49 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "vernon.home.sp-b49"
+  }
+ }
+ coords 9351.3 57 2048.6
+}
+GenericEntity HomeSign_vernon_sp_b49 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "vernon.home.sp-b49"
+  }
+ }
+ coords 9350.929 57.03 2037.586
+ angleY 150
+}
