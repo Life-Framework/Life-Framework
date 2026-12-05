@@ -27,6 +27,7 @@
   },
   "cafe": {
    "building": "b46",
+   "kit": "saint-pierre-cafe",
    "why": [
     "PubVillage_E_2L01_V6_Upirata (pub), 304.3 m2, 10 door entities, 111 m W of the scout centre (9578.7, 1548.3)",
     "the vanilla village pub (PubVillage_E_2L01_V6_Upirata) on the west road: the town's one pub. The tool's pick was the drugstore b01; the pub stays the pub"
