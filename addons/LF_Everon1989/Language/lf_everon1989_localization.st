@@ -8344,6 +8344,21 @@ StringTable {
      Target_en_us "The hamlet hall: the clerk keeps the register and the notices for Entre-Deux."
      Comment "What line of the Entre-Deux town hall sign (island polish #6214)."
     }
+    CustomStringTableItem "{A41C7E92D03B58F6}" {
+     Id "LF-Sign_EtoupeHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Etoupe town hall sign (island polish #7083)."
+    }
+    CustomStringTableItem "{5E93B0D7A2164C8F}" {
+     Id "LF-Sign_EtoupeHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Etoupe town hall fascia on the street wall (island polish #7083). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{F1A86D2C7B05E349}" {
+     Id "LF-Sign_EtoupeHall_What"
+     Target_en_us "The hamlet hall at the t-junction: the clerk keeps the register and the notices for Etoupe."
+     Comment "What line of the Etoupe town hall sign (island polish #7083)."
+    }
     CustomStringTableItem "{F962FB99DD0ED9A6}" {
      Id "LF-Sign_EveronSawmill_How"
      Target_en_us "*Saw logs into planks* or *Saw hardwood into boards* at a saw in the hall"
