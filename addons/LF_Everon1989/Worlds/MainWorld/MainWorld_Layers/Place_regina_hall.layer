@@ -45,7 +45,7 @@ GenericEntity Fit_regina_hall_hall_chair_2 : "{0DC4F830876C6671}Prefabs/Props/Fu
  angleY 180
 }
 GenericEntity Fit_regina_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
- coords 7167.2 140.4 2347.8
+ coords 7165.5 140.4 2347.8
  angleY 90
 }
 GenericEntity Fit_regina_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
@@ -53,7 +53,7 @@ GenericEntity Fit_regina_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lig
  angleY 90
 }
 GenericEntity Fit_regina_hall_hall_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
- coords 7169.2 140.3 2348.6
+ coords 7167.6 140.3 2347.54
  angleY 90
 }
 GenericEntity Fit_regina_hall_hall_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {

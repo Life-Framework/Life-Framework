@@ -100,7 +100,7 @@
       "offset": [
         5.4,
         2.9,
-        2.6
+        0.9
       ],
       "yaw": 0,
       "wall": "free",
@@ -130,9 +130,9 @@
       "role": "light",
       "verb": "on floor",
       "offset": [
-        4.6,
+        5.66,
         2.8,
-        4.6
+        3
       ],
       "yaw": 0,
       "wall": "free",
