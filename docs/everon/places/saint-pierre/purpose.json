@@ -470,8 +470,8 @@
    "z": 1548.3,
    "doors": 10,
    "purpose": "b",
-   "use": "the pub (the cafe slot)",
-   "status": "planned",
+   "use": "the pub (the cafe slot): fitted, the barkeeper and counter serve it",
+   "status": "exists",
    "card": "SPRCAFE",
    "issue": 7055
   },
