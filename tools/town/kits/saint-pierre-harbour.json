@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "kit": "saint-pierre-harbour",
+  "system": "reputation",
+  "source": {
+    "file": "addons/LF_Everon1989/Configs/Npcs/LF_Npc_Townsfolk_HarbourMaster.et",
+    "group": "*",
+    "origin": "prefab",
+    "frame": "building-local",
+    "also": [
+      "tools/town/kits/saint-philippe-dock-chandler.json",
+      "tools/town/kits/harbor-life.json",
+      "tools/town/kits/saint-philippe-dock-containers.json",
+      "tools/town/kits/boat-contact.json"
+    ],
+    "note": "cut from harbour-master for GuardHouse_01_beige (HARBOUR survey b02, yaw 18): entrance on the south wall (kit +z) at x -2.84; the sign hangs outside the door, the lantern above it, dressing on the apron"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        0,
+        0
+      ]
+    },
+    "front": "+z",
+    "counters": [],
+    "adapt": "The harbour master office in the gate guard house of the Saint-Pierre harbour (b02, 7.6 x 8.9 m, yaw 18). Building-local frame: +z points south to the road and the entrance (x -2.84 on the south wall, wall at z 4.45); +x points west. The resident (#7081) spawns on the HarbourMaster place; the kit places no body. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "harbour-office-sign",
+      "prefab": "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -1.4,
+        1.8,
+        3.9
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"harbour_office\"",
+            "m_vRimColor": "0.05 0.2 0.35",
+            "m_vPaintColor": "0.93 0.93 0.9",
+            "m_vTextColor": "0.05 0.2 0.35"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "harbour-fill-desk",
+      "name": "Harbour_FillDesk",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0,
+        2.3,
+        -1.7
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-fill-door",
+      "name": "Harbour_FillDoor",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.8,
+        2.3,
+        3
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-door-glow",
+      "name": "Harbour_DoorGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.2,
+        2.3,
+        3.95
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-gear",
+      "name": "Harbour_Gear",
+      "prefab": "{19968B13AD8B3115}Prefabs/Props/Naval/FishingGear_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        1.9,
+        0,
+        2.2
+      ],
+      "yaw": 75,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-trap-1",
+      "name": "Harbour_Trap1",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        2.7,
+        0,
+        5.6
+      ],
+      "yaw": 80,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "harbour-trap-2",
+      "name": "Harbour_Trap2",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        3.4,
+        0,
+        5.4
+      ],
+      "yaw": 100,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}

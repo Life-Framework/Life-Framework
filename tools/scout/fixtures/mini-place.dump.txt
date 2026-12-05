@@ -17,6 +17,8 @@ E 9 StaticModelEntity {JJJJJJJJJJJJJJJJ}Prefabs/Structures/BuildingParts/Industr
 E 10 StaticModelEntity {KKKKKKKKKKKKKKKK}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01_6m.et 1010 12 2005 0 1 1009.85 12 2004.85 1010.15 18 2005.15 -
 E 11 StaticModelEntity {KKKKKKKKKKKKKKKK}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01_6m.et 990 12 1995 0 1 989.85 12 1994.85 990.15 18 1995.15 -
 E 12 StaticModelEntity {LLLLLLLLLLLLLLLL}Prefabs/Structures/Walls/Wooden/WoodenFenceOld_01_4m.et 950 11 2000 0 1 948 11 1999.95 952 12 2000.05 -
+E 13 SCR_DestructibleBuildingEntity {AB12AB12AB12AB12}Prefabs/Structures/Infrastructure/Naval/BoatShed_01.et 1040 10 1935 0 1 1037 10 1930.5 1043 16 1939.5 -
+D 13 {DDDDDDDDDDDDDDDD}Prefabs/Structures/BuildingParts/Doors/Door_House_01.et 1040 10.1 1939.6
 T 1085 2085
 T 1088 2085
 T 1091 2085

@@ -531,7 +531,8 @@ export function planFit(opts, ctx = {}) {
   const rows = applyKit(kit, anchor.x, anchor.z, anchor.yaw, anchor.base ?? anchor.y);
 
   // The slot's markers: the first kind carries `<place>.<slot>`; each further kind is a marker of its own.
-  const kinds = slot.places?.length ? slot.places : [];
+  // A mapping entry may name its own kinds (`"places": ["PubBar"]`) where the template's kind would pull another town's residents (a second CafeTable, #7055).
+  const kinds = Array.isArray(entry.places) ? entry.places : slot.places?.length ? slot.places : [];
   const markers = kinds.map((kind, i) => ({
     name: `Fit_${ident(place)}_${ident(slotId)}_Place${i ? `_${ident(kind)}` : ""}`,
     comps: [{ cls: "LF_PlaceComponent", guid: guidOf(place, slotId, kind), set: { m_sKind: `"${kind}"`, m_sId: `"${place}.${slotId}"` } }],

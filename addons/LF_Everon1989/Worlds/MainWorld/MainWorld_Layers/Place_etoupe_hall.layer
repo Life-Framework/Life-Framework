@@ -1,0 +1,115 @@
+GenericEntity Fit_etoupe_hall_Place {
+ components {
+  LF_PlaceComponent "{6D50787921F8FA12}" {
+   m_sKind "Hall"
+   m_sId "etoupe.hall"
+  }
+  LF_FittedBuildingComponent "{E8A2AB9D6BDC6A6E}" {
+  }
+ }
+ coords 5344.5 18.8 9977.1
+}
+GenericEntity Fit_etoupe_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{9A3B94F414927D1D}" {
+   m_sKind "Clerk"
+   m_sId "etoupe.hall"
+  }
+ }
+ coords 5344.5 18.8 9977.1
+}
+GenericEntity Fit_etoupe_hall_clear {
+ components {
+  LF_BaseWorldClearComponent "{6D39DEFB17540123}" {
+   m_sBuilding "{BEF9077AF9F93AE7}Prefabs/Structures/Houses/Village/House_Mountain_E_1I01/House_Mountain_E_1I01.et"
+   m_aPrefabs {
+    "{03DE957D8161212B}Prefabs/Props/Civilian/Notebook_01_Open.et"
+    "{09AAA51D935DAF1E}Prefabs/Props/Furniture/CupboardOld_01/CupboardOld_01_large.et"
+    "{0BB4B21E4F560431}Prefabs/Props/Furniture/Chest_01.et"
+    "{25ED9C1A5F68A573}Prefabs/Props/Garbage/Bins/BinInterior_01_green.et"
+    "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et"
+    "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et"
+    "{29D63C2C934D5A76}Prefabs/Structures/BuildingParts/Heating/StoveTiled_01_column.et"
+    "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et"
+    "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et"
+    "{4168CE8C08BC74B1}Prefabs/Structures/BuildingParts/Heating/StoveColumn_01_Base.et"
+    "{67326F75C36A0760}Prefabs/Props/Furniture/CupboardOld_01/CupboardOld_01_medium.et"
+    "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et"
+    "{6FD13E995D293853}Prefabs/Props/Furniture/SinkOld_01.et"
+    "{8557BF971CC721B0}Prefabs/Props/Furniture/ShoeCabinetOld_01.et"
+    "{89720F5F4F331029}Prefabs/Structures/BuildingParts/Heating/StoveTiled_01.et"
+    "{8FB2845D48F4E02A}Prefabs/Props/Furniture/TableOld_01/TableOld_01_white.et"
+    "{937FDADF2A112158}Prefabs/Props/Furniture/CoatRack_03.et"
+    "{B68D3829D4442F80}Prefabs/Props/Civilian/RadioSmall_01_Base.et"
+    "{B6E5F2361DD0A2D8}Prefabs/Props/Furniture/BenchWooden_03_base.et"
+    "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et"
+    "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et"
+    "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et"
+    "{E7E1B1B2B433F80A}Prefabs/Props/Furniture/BenchWooden_02_Worn.et"
+   }
+  }
+ }
+ coords 5344.5 18.8 9977.1
+}
+GenericEntity Fit_etoupe_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
+ coords 5343.419 18.766 9985.936
+ angleY 98
+}
+GenericEntity Fit_etoupe_hall_hall_chair_1 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 5346.145 18.777 9987.371
+ angleY -172
+}
+GenericEntity Fit_etoupe_hall_hall_chair_2 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 5347.136 18.777 9987.232
+ angleY -172
+}
+GenericEntity Fit_etoupe_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 5344.198 21.3 9985.726
+ angleY 98
+}
+GenericEntity Fit_etoupe_hall_hall_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 5346.496 21.3 9982.677
+ angleY 98
+}
+GenericEntity Fit_etoupe_hall_hall_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 5342.851 21.2 9986.925
+ angleY 98
+}
+GenericEntity Fit_etoupe_hall_hall_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 5348.375 21.2 9983.119
+ angleY 98
+}
+GenericEntity Fit_etoupe_hall_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5344.611 20.5 9989.101
+ angleY 98
+}
+GenericEntity Fit_etoupe_hall_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 5347.711 20.5 9988.666
+ angleY 98
+}
+GenericEntity Fit_etoupe_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_etoupe"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 5341.156 21.35 9985.851
+ angleY -82
+}
+LF_NpcBaseEntity Fit_etoupe_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 5344.41 18.766 9985.797
+ angleY -82
+}
