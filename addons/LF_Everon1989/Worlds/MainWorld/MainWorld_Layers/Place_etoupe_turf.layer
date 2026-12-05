@@ -1,0 +1,33 @@
+GenericEntity Fit_etoupe_turf_Place {
+ components {
+  LF_PlaceComponent "{6F90A0410432DE5F}" {
+   m_sKind "turf-pole"
+   m_sId "etoupe.turf"
+  }
+ }
+ coords 5443.9 19 10006.9
+}
+GenericEntity Fit_etoupe_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "etoupe"
+  }
+ }
+ coords 5467.9 19.684 10002.9
+}
+GenericEntity Fit_etoupe_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 5465.1 19.74 10005.1
+ angleY 128
+}
+GenericEntity Fit_etoupe_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 5471.3 19.714 10006.1
+}
+GenericEntity Fit_etoupe_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5471.1 0 9999.9
+}
+GenericEntity Fit_etoupe_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 5463.4 19.463 10002.3
+}
+GenericEntity Fit_etoupe_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 5471.7 19.808 10004.3
+}
