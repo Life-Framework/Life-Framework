@@ -47,7 +47,7 @@
   }
  ],
  "summary": {
-  "buildings": 73,
+  "buildings": 88,
   "byType": {
    "farm-small": 1,
    "ruin": 47,
@@ -58,14 +58,15 @@
    "shed": 14,
    "recreation": 2,
    "farm": 2,
-   "industrial": 1
+   "industrial": 1,
+   "port": 15
   },
   "civic": 2,
   "homes": 3,
   "ruins": 47,
-  "enterable": 12,
-  "entrances": 20,
-  "doors": 42,
+  "enterable": 27,
+  "entrances": 42,
+  "doors": 74,
   "props": 87,
   "trees": 504,
   "roads": 11,
@@ -74,7 +75,7 @@
   "waterBodies": 0,
   "walls": 108,
   "otherEntities": 446,
-  "portPieces": 58
+  "portPieces": 29
  },
  "terrain": {
   "min": 0,
@@ -4969,6 +4970,1092 @@
    "entrancesKnown": true,
    "matched": true,
    "id": "b73"
+  },
+  {
+   "prefab": "{3961F81016AAE7CD}Prefabs/Structures/Infrastructure/Naval/Sheds/PierShed_01/PierShed_01.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/PierShed_01/PierShed_01.et",
+   "stem": "PierShed_01",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6339.1,
+   "y": 0.7,
+   "z": 9607.2,
+   "yaw": 19,
+   "facing": "N",
+   "scale": 1,
+   "distance": 63.5,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 13.6,
+    "d": 14.8,
+    "h": 6.4,
+    "area": 201.3,
+    "cx": 6339.1,
+    "cz": 9607.2,
+    "corners": [
+     [
+      6330.26,
+      9602.42
+     ],
+     [
+      6343.12,
+      9597.99
+     ],
+     [
+      6347.94,
+      9611.98
+     ],
+     [
+      6335.08,
+      9616.41
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 6.4,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 10 door entities and a walkable floor"
+   },
+   "doors": 10,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b74"
+  },
+  {
+   "prefab": "{1FFA94F4319C780D}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V1.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V1.et",
+   "stem": "FishermanShed_01_V1",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6348.6,
+   "y": 0.7,
+   "z": 9602.2,
+   "yaw": -161,
+   "facing": "S",
+   "scale": 1,
+   "distance": 64.7,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 5,
+    "d": 6.7,
+    "h": 5.3,
+    "area": 33.5,
+    "cx": 6348.6,
+    "cz": 9602.2,
+    "corners": [
+     [
+      6352.05,
+      9604.55
+     ],
+     [
+      6347.33,
+      9606.18
+     ],
+     [
+      6345.15,
+      9599.85
+     ],
+     [
+      6349.87,
+      9598.22
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6346.6,
+     "y": 1,
+     "z": 9600.1,
+     "side": "front",
+     "facing": "SW",
+     "edge": 0.6
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b75"
+  },
+  {
+   "prefab": "{2B165B5BF9FE270D}Prefabs/Structures/Infrastructure/Naval/Sheds/BoatShed_01/BoatShed_01.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/BoatShed_01/BoatShed_01.et",
+   "stem": "BoatShed_01",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6357.2,
+   "y": 0.2,
+   "z": 9597.7,
+   "yaw": -162,
+   "facing": "S",
+   "scale": 1,
+   "distance": 67.2,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 7,
+    "d": 8.7,
+    "h": 5.7,
+    "area": 60.9,
+    "cx": 6357.2,
+    "cz": 9597.7,
+    "corners": [
+     [
+      6361.87,
+      9600.76
+     ],
+     [
+      6355.22,
+      9602.92
+     ],
+     [
+      6352.53,
+      9594.64
+     ],
+     [
+      6359.18,
+      9592.48
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 3 door entities and a walkable floor"
+   },
+   "doors": 3,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6357.6,
+     "y": 0.8,
+     "z": 9593.3,
+     "side": "front",
+     "facing": "S",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 6354.4,
+     "y": 0.8,
+     "z": 9594.4,
+     "side": "front",
+     "facing": "SW",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 6357.9,
+     "y": 0.9,
+     "z": 9601.7,
+     "side": "back",
+     "facing": "N",
+     "edge": 0.3
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b76"
+  },
+  {
+   "prefab": "{B952B23CBCF785AB}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V2.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V2.et",
+   "stem": "FishermanShed_01_V2",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6314.4,
+   "y": 0.4,
+   "z": 9622.2,
+   "yaw": -162,
+   "facing": "S",
+   "scale": 1,
+   "distance": 67.6,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 5,
+    "d": 6.7,
+    "h": 5.3,
+    "area": 33.5,
+    "cx": 6314.4,
+    "cz": 9622.2,
+    "corners": [
+     [
+      6317.81,
+      9624.61
+     ],
+     [
+      6313.06,
+      9626.16
+     ],
+     [
+      6310.99,
+      9619.79
+     ],
+     [
+      6315.74,
+      9618.24
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6312.4,
+     "y": 0.6,
+     "z": 9620,
+     "side": "front",
+     "facing": "SW",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b77"
+  },
+  {
+   "prefab": "{2B165B5BF9FE270D}Prefabs/Structures/Infrastructure/Naval/Sheds/BoatShed_01/BoatShed_01.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/BoatShed_01/BoatShed_01.et",
+   "stem": "BoatShed_01",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6320.3,
+   "y": -0.1,
+   "z": 9611.5,
+   "yaw": -162,
+   "facing": "S",
+   "scale": 1,
+   "distance": 70.6,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 7,
+    "d": 8.7,
+    "h": 5.7,
+    "area": 60.9,
+    "cx": 6320.3,
+    "cz": 9611.5,
+    "corners": [
+     [
+      6324.97,
+      9614.56
+     ],
+     [
+      6318.32,
+      9616.72
+     ],
+     [
+      6315.63,
+      9608.44
+     ],
+     [
+      6322.28,
+      9606.28
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 3 door entities and a walkable floor"
+   },
+   "doors": 3,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6320.6,
+     "y": 0.6,
+     "z": 9607.2,
+     "side": "front",
+     "facing": "S",
+     "edge": 0.4
+    },
+    {
+     "prefab": "",
+     "x": 6317.4,
+     "y": 0.6,
+     "z": 9608.3,
+     "side": "front",
+     "facing": "SW",
+     "edge": 0.4
+    },
+    {
+     "prefab": "",
+     "x": 6320.9,
+     "y": 0.6,
+     "z": 9615.6,
+     "side": "back",
+     "facing": "N",
+     "edge": 0.3
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b78"
+  },
+  {
+   "prefab": "{73AEA0148D58F723}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V1.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V1.et",
+   "stem": "FishermanShed_02_V1",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6373.3,
+   "y": 0.6,
+   "z": 9592.5,
+   "yaw": -163,
+   "facing": "S",
+   "scale": 1,
+   "distance": 71.8,
+   "bearing": "S",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.3,
+    "d": 6.1,
+    "h": 5.6,
+    "area": 26.2,
+    "cx": 6373.03,
+    "cz": 9592.67,
+    "corners": [
+     [
+      6375.98,
+      9594.97
+     ],
+     [
+      6371.87,
+      9596.22
+     ],
+     [
+      6370.08,
+      9590.38
+     ],
+     [
+      6374.19,
+      9589.13
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.6,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6373.5,
+     "y": 1,
+     "z": 9589.9,
+     "side": "front",
+     "facing": "S",
+     "edge": 0.5
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b79"
+  },
+  {
+   "prefab": "{73AEA0148D58F723}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V1.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V1.et",
+   "stem": "FishermanShed_02_V1",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6301.8,
+   "y": 0.6,
+   "z": 9627.7,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 75,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.3,
+    "d": 6.1,
+    "h": 5.6,
+    "area": 26.2,
+    "cx": 6301.53,
+    "cz": 9627.87,
+    "corners": [
+     [
+      6304.4,
+      9630.26
+     ],
+     [
+      6300.24,
+      9631.37
+     ],
+     [
+      6298.66,
+      9625.48
+     ],
+     [
+      6302.82,
+      9624.37
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.6,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6302.1,
+     "y": 1,
+     "z": 9625.1,
+     "side": "front",
+     "facing": "S",
+     "edge": 0.5
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b80"
+  },
+  {
+   "prefab": "{1FFA94F4319C780D}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V1.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V1.et",
+   "stem": "FishermanShed_01_V1",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6296.2,
+   "y": 1,
+   "z": 9629,
+   "yaw": -161,
+   "facing": "S",
+   "scale": 1,
+   "distance": 79.4,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 5,
+    "d": 6.7,
+    "h": 5.3,
+    "area": 33.5,
+    "cx": 6296.2,
+    "cz": 9629,
+    "corners": [
+     [
+      6299.65,
+      9631.35
+     ],
+     [
+      6294.93,
+      9632.98
+     ],
+     [
+      6292.75,
+      9626.65
+     ],
+     [
+      6297.47,
+      9625.02
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6294.2,
+     "y": 1.3,
+     "z": 9626.9,
+     "side": "front",
+     "facing": "SW",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b81"
+  },
+  {
+   "prefab": "{2B165B5BF9FE270D}Prefabs/Structures/Infrastructure/Naval/Sheds/BoatShed_01/BoatShed_01.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/BoatShed_01/BoatShed_01.et",
+   "stem": "BoatShed_01",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6318.6,
+   "y": 0,
+   "z": 9594.2,
+   "yaw": -163,
+   "facing": "S",
+   "scale": 1,
+   "distance": 85.2,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 7,
+    "d": 8.7,
+    "h": 5.7,
+    "area": 60.9,
+    "cx": 6318.6,
+    "cz": 9594.2,
+    "corners": [
+     [
+      6323.22,
+      9597.34
+     ],
+     [
+      6316.52,
+      9599.38
+     ],
+     [
+      6313.98,
+      9591.06
+     ],
+     [
+      6320.68,
+      9589.02
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 3 door entities and a walkable floor"
+   },
+   "doors": 3,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6319.1,
+     "y": 0.7,
+     "z": 9589.9,
+     "side": "front",
+     "facing": "S",
+     "edge": 0.4
+    },
+    {
+     "prefab": "",
+     "x": 6315.9,
+     "y": 0.7,
+     "z": 9590.9,
+     "side": "front",
+     "facing": "SW",
+     "edge": 0.4
+    },
+    {
+     "prefab": "",
+     "x": 6319.2,
+     "y": 0.7,
+     "z": 9598.3,
+     "side": "back",
+     "facing": "N",
+     "edge": 0.3
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b82"
+  },
+  {
+   "prefab": "{B3F7E2710AE7762C}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V2.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V2.et",
+   "stem": "FishermanShed_02_V2",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6286.6,
+   "y": 0.9,
+   "z": 9628.3,
+   "yaw": -162,
+   "facing": "S",
+   "scale": 1,
+   "distance": 88.4,
+   "bearing": "SW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.3,
+    "d": 6.1,
+    "h": 5.6,
+    "area": 26.2,
+    "cx": 6286.33,
+    "cz": 9628.47,
+    "corners": [
+     [
+      6289.32,
+      9630.71
+     ],
+     [
+      6285.23,
+      9632.04
+     ],
+     [
+      6283.34,
+      9626.23
+     ],
+     [
+      6287.43,
+      9624.9
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.6,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6286.8,
+     "y": 1.4,
+     "z": 9625.7,
+     "side": "front",
+     "facing": "S",
+     "edge": 0.5
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b83"
+  },
+  {
+   "prefab": "{B3F7E2710AE7762C}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V2.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V2.et",
+   "stem": "FishermanShed_02_V2",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6420.3,
+   "y": 1.2,
+   "z": 9592.1,
+   "yaw": -177,
+   "facing": "S",
+   "scale": 1,
+   "distance": 89.3,
+   "bearing": "SE",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.3,
+    "d": 6.1,
+    "h": 5.6,
+    "area": 26.2,
+    "cx": 6420.3,
+    "cz": 9592.1,
+    "corners": [
+     [
+      6422.61,
+      9595.03
+     ],
+     [
+      6418.31,
+      9595.26
+     ],
+     [
+      6417.99,
+      9589.17
+     ],
+     [
+      6422.29,
+      9588.94
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.6,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6421.2,
+     "y": 1.6,
+     "z": 9589.6,
+     "side": "front",
+     "facing": "S",
+     "edge": 0.6
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b84"
+  },
+  {
+   "prefab": "{B952B23CBCF785AB}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V2.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V2.et",
+   "stem": "FishermanShed_01_V2",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6426.9,
+   "y": 1.5,
+   "z": 9592.2,
+   "yaw": -179,
+   "facing": "S",
+   "scale": 1,
+   "distance": 93.3,
+   "bearing": "SE",
+   "footprint": {
+    "source": "catalog",
+    "w": 5,
+    "d": 6.7,
+    "h": 5.3,
+    "area": 33.5,
+    "cx": 6426.9,
+    "cz": 9592.2,
+    "corners": [
+     [
+      6429.46,
+      9595.51
+     ],
+     [
+      6424.46,
+      9595.59
+     ],
+     [
+      6424.34,
+      9588.89
+     ],
+     [
+      6429.34,
+      9588.81
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6425.7,
+     "y": 1.7,
+     "z": 9589.5,
+     "side": "front",
+     "facing": "SW",
+     "edge": 0.6
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b85"
+  },
+  {
+   "prefab": "{2B165B5BF9FE270D}Prefabs/Structures/Infrastructure/Naval/Sheds/BoatShed_01/BoatShed_01.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/BoatShed_01/BoatShed_01.et",
+   "stem": "BoatShed_01",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6429.7,
+   "y": 0.3,
+   "z": 9572.8,
+   "yaw": 180,
+   "facing": "S",
+   "scale": 1,
+   "distance": 110.5,
+   "bearing": "SE",
+   "footprint": {
+    "source": "catalog",
+    "w": 7,
+    "d": 8.7,
+    "h": 5.7,
+    "area": 60.9,
+    "cx": 6429.7,
+    "cz": 9572.8,
+    "corners": [
+     [
+      6433.2,
+      9577.15
+     ],
+     [
+      6426.2,
+      9577.15
+     ],
+     [
+      6426.2,
+      9568.45
+     ],
+     [
+      6433.2,
+      9568.45
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 3 door entities and a walkable floor"
+   },
+   "doors": 3,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6431.4,
+     "y": 1,
+     "z": 9568.8,
+     "side": "front",
+     "facing": "SE",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 6428,
+     "y": 1,
+     "z": 9568.8,
+     "side": "front",
+     "facing": "SW",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 6429,
+     "y": 1,
+     "z": 9576.8,
+     "side": "back",
+     "facing": "N",
+     "edge": 0.3
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b86"
+  },
+  {
+   "prefab": "{B952B23CBCF785AB}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V2.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V2.et",
+   "stem": "FishermanShed_01_V2",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6250.6,
+   "y": 0.9,
+   "z": 9645.4,
+   "yaw": -167,
+   "facing": "S",
+   "scale": 1,
+   "distance": 118.3,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5,
+    "d": 6.7,
+    "h": 5.3,
+    "area": 33.5,
+    "cx": 6250.6,
+    "cz": 9645.4,
+    "corners": [
+     [
+      6253.79,
+      9648.1
+     ],
+     [
+      6248.92,
+      9649.23
+     ],
+     [
+      6247.41,
+      9642.7
+     ],
+     [
+      6252.28,
+      9641.57
+     ]
+    ]
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6248.9,
+     "y": 1.1,
+     "z": 9643,
+     "side": "front",
+     "facing": "SW",
+     "edge": 0.6
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b87"
+  },
+  {
+   "prefab": "{73AEA0148D58F723}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V1.et",
+   "path": "Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V1.et",
+   "stem": "FishermanShed_02_V1",
+   "type": "port",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 6246.1,
+   "y": 0.8,
+   "z": 9645.5,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 122.7,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.3,
+    "d": 6.1,
+    "h": 5.6,
+    "area": 26.2,
+    "cx": 6245.8,
+    "cz": 9645.7,
+    "corners": [
+     [
+      6248.67,
+      9648.09
+     ],
+     [
+      6244.51,
+      9649.2
+     ],
+     [
+      6242.93,
+      9643.31
+     ],
+     [
+      6247.09,
+      9642.2
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 5.6,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 1 door entity and a walkable floor"
+   },
+   "doors": 1,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 6246.4,
+     "y": 1.3,
+     "z": 9642.9,
+     "side": "front",
+     "facing": "S",
+     "edge": 0.5
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b88"
   }
  ],
  "props": [
@@ -6558,7 +7645,7 @@
   }
  ],
  "notes": [
-  "buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 65 of 73 matched an entity of the engine dump, which adds the door positions, and the other 8 have no entrances listed",
-  "58 quay, pier and waterworks pieces are counted, not listed"
+  "buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 79 of 88 matched an entity of the engine dump, which adds the door positions, and the other 9 have no entrances listed",
+  "29 quay, pier and waterworks pieces are counted, not listed (the enterable ones, such as a boathouse, are listed as buildings)"
  ]
 }

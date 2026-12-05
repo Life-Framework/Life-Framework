@@ -1,51 +1,68 @@
-# Entre-Deux: turf pole square, survey for 0.5
+# Entre-Deux: what a player finds there
 
-Scouting card #5686 (TU-9, parent #5645). Nothing is placed and no world file changed. The machine survey is
-[dossier.md](dossier.md) / [dossier.json](dossier.json) (`tools\cli scout Entre-Deux --radius 60 --template village`,
-Everon build 26639613). The radius is the 60 m the 0.5 plan fixes for the two new villages; the pictures are `look`
-shots of vanilla `CoreOnEveron`.
-
-## Verdict: suits a pole
-
-Entre-Deux is the better of the two scouted squares. A chapel with a calvary shrine, a phone booth, mailboxes and
-benches sit around a road fork on a hill, with houses on all sides, so a pole there has a natural meeting point and
-good sight lines. It is 3.9 km straight line from the Saint-Philippe safe zone (4503, 10772), so no overlap.
-
-The dossier's "24 buildings" overstates it: 7 are shed door entities (1.6 to 1.9 m wide, 0.1 m deep), not
-buildings. The rest are 6 houses, a barn, a garage, a chapel, two greenhouses and 6 small sheds.
-
-Same caution as Provins: it is 1.0 km from both Provins and Montignac, so the three form a tight triangle in the
-island centre (see [Provins](../provins/README.md)).
-
-## Where the square is
-
-| Fact | Value |
-|---|---|
-| Survey centre | x 5766.8, z 7035.6, ground 222.0 m (the map label) |
-| Road fork | t-junction r07/r01 at 5760.4, 7024.3 (11 m SSW of centre); r01 is the N-S main street, r02 the E-W road to the north |
-| Social props | calvary shrine at 5746.3, 7035.2 (20 m W); chapel b16 (4.7 x 4.7 m) at 5747.4, 7082.4 with a phone booth and mailboxes beside it (46 m NW); benches 40 to 49 m out on the west and east |
-| Houses | b08 (5787, 7019) and b11, b12, b18 on the road; b23 and b24 on the north side |
-| Ground | 14.3 m of relief, 24% under 3 degrees, 46% 3 to 8, 3% over 15 (steepest 23.8 degrees at 5797, 6986, the south-east corner) |
-| Free plots | one: p1 at 5719, 7042 (20 x 24 m, 48 m W, ground 215.3 to 218.2, next to b18) |
+Ready gate #7032 under the island-polish epic #6012. Entre-Deux is a hill hamlet on the real Everon map, a road fork
+with a calvary shrine, a wayside chapel, a town hall, four homes for sale and a ring of barns and sheds (survey
+[dossier.md](dossier.md), approved slot mapping [mapping.json](mapping.json), building purposes
+[purpose.json](purpose.json), homes [homes.json](homes.json)). `tools\cli town check entre-deux --complete` passes (5
+of 5 mapped slots fitted), `tools\cli town doors entre-deux` passes (16 enterable buildings, each with a purpose and a
+carrier), and every action row listed below was aimed at in an island session (`island-actions`, 12 of 12 rows
+offered). `town-reach --place entre-deux` does **not** pass: the turf walk stalls (see Known gaps, #7144).
 
 ![from above, north up](img/overview-top.jpg)
 
-![the main street, from the south](img/main-street-wide.jpg)
+## Arrival and the walk
 
-The top-down picture shows a grass triangle at the road fork a little south of centre, and the plain lawn east of
-the r01 bend at about 5775 to 5795, 7020 to 7040 (in front of b08). Candidate pole spots for TU-10 to choose from:
+There is no desk to arrive at. A player comes by road or on foot to the **town board** on the lawn beside the farmhouse
+b08, at the r01/r07 road fork. `town-reach --place entre-deux` walks from the board to the other slots:
 
-1. **The grass triangle at the r07/r01 fork**, 5760, 7024 area: central, on the hill's crown, in sight of the
-   shrine and most houses. Preferred. The free-plot finder missed it because it keeps 4.5 m off a road's centre line
-   and the triangle is narrow, so TU-10 must measure it with `tools\cli place`.
-2. **The lawn in front of b08**, east of r01: open and gently sloped, but 30 m from the shrine.
-3. **p1** (5719, 7042): the only plot the finder offers, flat, but at the western edge beside a house.
+| Walk | Walked | Straight line | Result |
+|---|---|---|---|
+| board to the town hall door | 59.6 m | 51.6 m | arrived |
+| board to the turf pole plot | 60.6 m, then stuck | 51.6 m | stalls 25.5 m along |
 
-The numbers come from the dossier, not a walk.
+The turf walk is a real obstacle, not a flaky run. The navmesh route runs into the garden fence of the cottage b11
+(solid at 0.5 to 1 m on three sides at every height from the ground to 2 m, at (5740, 7054)), and the plot itself is
+ringed by a continuous fence and hedge on all four sides (east at x 5726, south at z 7018, west at x 5701 to 5710,
+north the house b18). A scan every 0.75 to 3 m found no gate. A client placed on the plot by `stand` is offered the
+pole and bench rows, so the slot works; only the walk in is closed. Filed as #7144 with the options (open a stretch
+of the east fence with a kit `clear` box and add a `reach.json` via, or move the pole to the scout's preferred spot,
+the grass triangle at the fork).
 
-## Limits
+## The slots
 
-- The chapel interior was shot (`interior-b16-*`) because the scout does that for any civic building; a pole needs
-  none of it.
-- Ground-level pictures show trees and sheds more than the fork; `overview-top.jpg` is the reference. The fit card
-  re-shoots from the fork.
+| Slot | Building | What is there |
+|---|---|---|
+| board | lawn by the farmhouse b08, at the fork | The town board with the map card and a bench, in the street lamp's light. |
+| hall | b23, the farmhouse-style house on the north side | Town hall (mairie): a voiced clerk (talk row) and licence desk, chairs, ceiling lamps, a bench by the door and a green "Town Hall" fascia lit from window glows. |
+| turf | free plot p1, the lawn west of the cottage b11 and beside the house b18 | A turf pole with Status and Take-down rows, a green bench, a bin and a street lamp. Fenced in, see above. |
+| street-life | houses b08, b11, b18, b24 | 8 props: one bench (b18, with the Sit row), three bins (b08, b18, b24), one flower box (b18) and three yard lamps (b08, b11, b18). Filed in #7036. |
+| parked-cars | b08 lawn kerb, b11 and b18 drives, b14 garage | Four parked cars along the road fork and the south road, each with a yard lamp about 4 m along the road so it reads lit at 22:00 (#7038). |
+
+## Homes and locks
+
+Four homes for sale, each with a For sale sign on the entrance wall and its price on the sign's own action row: the
+cottage b11 (Calvary Cottage) $4,000, the village house b12 (South Road) $6,000, the family house b24 (Chapel Lane)
+$8,000 and the farmhouse b08 (Crossroads) $13,000. The shed b06 sells with b08 and the garage b14 with b24.
+
+The wayside chapel b16 is locked ("Fermé") until a chapel slot opens it, the barn b07, the two greenhouses, the
+sheds and the occupied house b18 read as private property ("Propriété privée"). Nothing in the hamlet is an open
+house.
+
+## At 22:00
+
+The sale plates of b08, b11, b12 and b24 stand lit, the hall carries its glows and fascia, the cars sit in their
+lamps' pools and the b18 bench stands in its yard lamp. The 22:00 looks (`look place:entre-deux/<slot> --hour 22`)
+are the contact sheet [night-slots](img/night-slots.jpg), [street life](img/night-street-life.jpg) and [the cars
+from above](img/night-cars.png). The wide shots flag DARK; every front a player walks to is lit except the board
+bench.
+
+## Checks and known gaps
+
+- Aimed actions (`island-actions --entity <every row>`): sale signs b08, b11, b12, b24; board map card and bench; hall
+  fascia, clerk, bench; street-life bench b18; turf pole and turf bench. 12 of 12 offered.
+- The turf plot cannot be walked to (#7144, above).
+- The board bench reads dark at 22:00 (only the board face is lit); filed with the Laruns b11 bench as #7145.
+- The b24 bench and flower box were dropped from the street-life plan (they stood through the town hall's wall) and the
+  b11 bench, bin and flower box (no level ground by the steps, sunk into the slope); b08 has a bin and a lamp only.
+- The four place-kind warnings of `town check` (Hall, Clerk, turf-pole, TownBoard in no system's `m_aPlaces`) are the
+  pack's kinds, found by their own components; they predate this gate.
