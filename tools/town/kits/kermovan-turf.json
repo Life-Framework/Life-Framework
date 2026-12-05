@@ -140,7 +140,7 @@
       "yaw": 0,
       "wall": "free",
       "floor": "f0",
-      "lift": 0.016
+      "lift": 0.005
     }
   ]
 }

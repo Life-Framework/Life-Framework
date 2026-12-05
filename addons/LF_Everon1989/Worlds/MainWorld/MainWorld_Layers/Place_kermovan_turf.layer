@@ -29,5 +29,5 @@ GenericEntity Fit_kermovan_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Dec
  coords 6302.8 7.786 9701.3
 }
 GenericEntity Fit_kermovan_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
- coords 6309.8 7.571 9698.3
+ coords 6309.8 7.56 9698.3
 }
