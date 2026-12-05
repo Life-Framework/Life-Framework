@@ -1,0 +1,39 @@
+{
+ "place": "etoupe",
+ "at": "2026-12-05",
+ "glows": {
+  "Glow_sp_b13_0": {
+   "x": 5356.84,
+   "y": 22.55,
+   "z": 9903.59,
+   "on": "Barn_E_01"
+  },
+  "Glow_sp_b35_0": {
+   "x": 5281.21,
+   "y": 23.41,
+   "z": 9824.33,
+   "on": "House_Village_E_1I06"
+  },
+  "Glow_sp_b35_1": null,
+  "Glow_sp_b44_0": {
+   "x": 5339.18,
+   "y": 22.47,
+   "z": 9800.44,
+   "on": "House_Village_E_1I02_Furniture"
+  },
+  "Glow_sp_b44_1": {
+   "x": 5337.12,
+   "y": 25.45,
+   "z": 9787.6,
+   "on": "House_Village_E_1I02_Furniture"
+  }
+ },
+ "lamps": {
+  "Lamp_front_et_hall": {
+   "y": 19.01,
+   "ty": 19.01,
+   "on": "Eden"
+  }
+ },
+ "rejected": []
+}
