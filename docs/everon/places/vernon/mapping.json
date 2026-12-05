@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "vernon",
+  "status": "proposed",
+  "note": "Card #7224 (island polish #6021) proposes the village template's required slots (hall, board), the turf pole and the street-life and parked-cars drops, so the farm village 700 m north-west of Saint-Pierre reads as lived-in. The tool's own proposal put the hall in the big house b03, a pub on b02, a shop on b04, a house slot on b25, a garage on the far barn b58 (195 m out, no walkable floor), a depot on the barn b51, the turf pole on p6, the speedtrap on p7, a farm plot on p8 and the board and a taxi on b02. Vernon has no pub, shop, fuel or garage building (every building with a door is a house, a shed, a greenhouse or a barn), and Saint-Pierre (9689, 1558, 700 m south-east, an approved town mapping) already offers the cafe, bank, police, clinic, general store, clothing, hardware, fuel and church, so no slot invents or repeats one: the houses are homes. The barns have no walkable floor and the farm-plot, speedtrap and taxi are dropped. A human or the lead edits it; approval is a reviewed PR holding only this file (label town-mapping). `tools\\cli town map vernon --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-05",
+    "buildings": 60,
+    "freePlots": 8
+  },
+  "slots": {
+    "hall": {
+      "building": "b03",
+      "kit": "vernon-hall",
+      "score": 0.777,
+      "why": [
+        "type house (the tool's pick)",
+        "large: 527.4 m2, 23.3 m out",
+        "interior yes",
+        "House_Village_E_1L02t, 527 m2, 12 door entities, two floors, 15 m off the road r01 beside the bus shelter at the middle of the village: the biggest house near the centre and the shell the Laruns hall kit already fits (Laruns b04), so `vernon-hall` is a copy of `laruns-hall` with this house's offsets. The bigger 1L03t b49 (663 m2, 112 m east) stays a home for sale. Saint-Pierre's town hall (its arrival slot) is 700 m away; the village template requires a hall, so Vernon keeps a village hall and the clerk's notice counter is the lead's call to keep or drop"
+      ],
+      "alternatives": [
+        {
+          "building": "b28",
+          "score": 0.719
+        },
+        {
+          "building": "b04",
+          "score": 0.663
+        },
+        {
+          "building": "b02",
+          "score": 0.656
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p7",
+      "kit": "vernon-turf",
+      "hostless": true,
+      "why": [
+        "p7 (26 x 40 m, 1040 m2, ground 52.1 to 56.9 m) is the nearest open plot (101 m south-east of the centre, 25 m off the road r01 towards Saint-Pierre) and falls 4.8 m, the least of the plots near the village (p6 falls 6.6 m and is 123 m out, p4 6 m and 128 m). The tool put the speedtrap here and the turf pole on p6; the fit card seats the pole on p7's flattest corner by `tools\\cli place`, clear of the home b49 (23 m) and the road verge. p6 is the alternative",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground"
+      ],
+      "alternatives": [
+        {
+          "plot": "p6"
+        }
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "vernon",
+          "building": "b02"
+        },
+        {
+          "place": "vernon",
+          "building": "b04"
+        },
+        {
+          "place": "vernon",
+          "building": "b25"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #7224: benches, bins, flower boxes and washing lines on three homes, one drop per house, so the bend by the bus shelter (b02, 22 m from the centre), the lane to the west (b04, 28 m) and the cottage on the south lane (b25, 49 m) each have a house that reads lived in",
+        "none hosts another slot (b03 holds the hall and the board, p7 the turf pole), so the props never crowd a counter, the board or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "vernon",
+          "building": "b04"
+        },
+        {
+          "place": "vernon",
+          "building": "b25"
+        },
+        {
+          "place": "vernon",
+          "building": "b41"
+        },
+        {
+          "place": "vernon",
+          "building": "b49"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #7224: four parked-car markers, one per home for sale, on the driveways of b04 (the western lane), b25 (the cottage on the south lane), b41 (the mountain house on the west road, 82 m out) and b49 (the big house on the east road, 112 m out), so no approach reads empty"
+      ]
+    },
+    "board": {
+      "building": "b03",
+      "kit": "vernon-board",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b03 (the hall house), 15 m off the road r01 beside the bus shelter; the kit sets it against the kerb. The tool's pick b02 is the house on the bend, which stays a home, and the village has no other public frontage (no chapel within 200 m)"
+      ]
+    }
+  }
+}
