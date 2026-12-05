@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "kit": "saint-pierre-harbour-fish-counter",
+  "system": "fishing",
+  "source": {
+    "file": "tools/town/kits/saint-philippe-dock-fish-counter.json",
+    "origin": "building",
+    "frame": "building-local",
+    "also": [
+      "tools/town/kits/garage.json",
+      "tools/town/kits/market.json",
+      "tools/town/kits/saint-philippe-dock-dock.json"
+    ]
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{DC1CA32A90006916}Prefabs/Structures/Houses/Village/HouseAddon_Workshop_E_01/HouseAddon_Workshop_E_01.et"
+  },
+  "anchoring": {
+    "floorY": 0.3,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.3
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -3.8,
+        -3.9
+      ],
+      "max": [
+        3.85,
+        2.6
+      ]
+    },
+    "front": "+z",
+    "counters": [
+      {
+        "id": "fish-counter",
+        "wall": "free",
+        "edgeGap": 3
+      }
+    ],
+    "adapt": "The Saint-Pierre quay shed HouseAddon_Workshop_E_01 (b04, 8.1 x 7.0 m, 56.7 m2, origin at the pivot, the two doors in the +z wall at x -3.2 and 0.3), cut from the Saint-Philippe dock fish counter kit: the fish counter stands in the hall in the middle of the hall in front of the garage doors with the fishmonger behind it, a market stand of crated fish to its east, lobster traps, a bucket and a rusty barrel along the west wall and the shed's own workshop furniture left on the back and east walls, a price board and a pole plate reading Fish Counter on the quay side (the wall above the garage doors is too short for a fascia) and a fascia between the doors. The strip behind the garage doors stays clear. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "fish-counter",
+      "name": "FishCounter_Counter",
+      "prefab": "{2F5749F913C9B23D}Prefabs/Props/Commercial/LF_FishCounter.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        0.3,
+        0.1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.047
+    },
+    {
+      "id": "fishmonger",
+      "name": "FishCounter_Clerk",
+      "prefab": "{BA9D931A066C1997}Prefabs/Characters/Npcs/Outfits/LF_Npc_Trader_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        0.3,
+        -1.3
+      ],
+      "yaw": 0,
+      "class": "LF_NpcBaseEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stall",
+      "name": "FishCounter_Stall",
+      "prefab": "{D8B83A318AE3611E}Prefabs/Props/Commercial/MarketStand_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        1.2,
+        0.3,
+        -1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.05
+    },
+    {
+      "id": "stall-trout",
+      "name": "FishCounter_StallTrout",
+      "prefab": "{B53ED78726EE7B92}Prefabs/Props/Market/LF_FishCrate_Trout.et",
+      "role": "dressing",
+      "verb": "on stall",
+      "offset": [
+        0.8,
+        1.33,
+        -1
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "table:stall"
+    },
+    {
+      "id": "stall-perch",
+      "name": "FishCounter_StallPerch",
+      "prefab": "{205372D08C3BE977}Prefabs/Props/Market/LF_FishCrate_Perch.et",
+      "role": "dressing",
+      "verb": "on stall",
+      "offset": [
+        1.6,
+        1.33,
+        -1
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "table:stall"
+    },
+    {
+      "id": "stall-bass",
+      "name": "FishCounter_StallBass",
+      "prefab": "{BD66C45C63DFAC81}Prefabs/Props/Market/LF_FishDecor_Bass.et",
+      "role": "dressing",
+      "verb": "on stall",
+      "offset": [
+        1.2,
+        1.407,
+        -0.7
+      ],
+      "yaw": 90,
+      "floor": "f0",
+      "attach": "table:stall"
+    },
+    {
+      "id": "stall-tuna",
+      "name": "FishCounter_StallTuna",
+      "prefab": "{8A1CDDD1EB92D7E7}Prefabs/Props/Market/LF_FishDecor_TunaSmall.et",
+      "role": "dressing",
+      "verb": "on stall",
+      "offset": [
+        1.2,
+        1.401,
+        -1.3
+      ],
+      "yaw": 90,
+      "floor": "f0",
+      "attach": "table:stall"
+    },
+    {
+      "id": "stall-scale",
+      "name": "FishCounter_StallScale",
+      "prefab": "{2A0C495C5BB7E833}Prefabs/Props/Commercial/ScaleShop_01/ScaleShop_01_Base.et",
+      "role": "dressing",
+      "verb": "on stall",
+      "offset": [
+        2.25,
+        1.33,
+        -1
+      ],
+      "yaw": 0,
+      "floor": "f0",
+      "attach": "table:stall"
+    },
+    {
+      "id": "bucket",
+      "name": "FishCounter_Bucket",
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -2.95,
+        0.3,
+        -0.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.046
+    },
+    {
+      "id": "price-board",
+      "name": "FishCounter_PriceBoard",
+      "prefab": "{B47D2C9E5A1F8036}Prefabs/Props/Market/LF_PriceBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        2,
+        0,
+        4.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "mount": "terrain",
+      "floor": "f0"
+    },
+    {
+      "id": "trap-a",
+      "name": "FishCounter_TrapA",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -3.2,
+        0.3,
+        -2.5
+      ],
+      "yaw": 15,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.047
+    },
+    {
+      "id": "trap-b",
+      "name": "FishCounter_TrapB",
+      "prefab": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -3.05,
+        0.3,
+        -1.5
+      ],
+      "yaw": 80,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.047
+    },
+    {
+      "id": "barrel",
+      "name": "FishCounter_Barrel",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -0.3,
+        0.3,
+        -2.3
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "lift": -0.03
+    },
+    {
+      "id": "lf-sign-pole",
+      "name": "FishCounter_PolePlate",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        3.7,
+        0,
+        3.3
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"fish-counter-saint-pierre\"",
+            "m_vRimColor": "0.9 0.78 0.35",
+            "m_vPaintColor": "0.12 0.27 0.36",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "front-glow",
+      "name": "FishCounter_FrontGlow",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        2.4,
+        2.4,
+        2.4
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-glow-back",
+      "name": "FishCounter_HallGlowBack",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.6,
+        2.8,
+        -3.6
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-glow-front",
+      "name": "FishCounter_HallGlowFront",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -3.55,
+        2.6,
+        0.6
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "stall-glow",
+      "name": "FishCounter_StallGlow",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.6,
+        2.8,
+        -3.6
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "clear": []
+}
