@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "place": "saint-pierre",
+  "slot": "police",
+  "building": "b09",
+  "kit": "police",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_saint-pierre_police.layer",
+  "kinds": [
+    "PoliceStation",
+    "JailCell",
+    "PoliceDesk",
+    "Armoury"
+  ],
+  "rows": 34,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_saint_pierre_police_Place"
+  },
+  "date": "2026-12-05"
+}
