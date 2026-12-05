@@ -1,4 +1,5 @@
 // red-proof (#6868): with Figari's three residents the town cast was 33 and the old `six to thirty` bound failed this test (2026-12-04 run); the bound is sixty now and the same run is green.
+// red-proof (2026-12-05): Durras, Saint-Pierre and Erquy casts merged in parallel took the town cast to 64 and the pinned sixty failed (main guard a397264f); the ceiling is now MAX_TOWN_CAST (200) and the same run is green.
 // red-proof: before Configs/Residents/LF_Residents_Everon1989.conf and its header line existed, the overlay
 //   was not listed, the two core examples were still in the config and no resident carried a pack prefab,
 //   so `the header lists the residents overlay` and `the core example residents are gone` failed. The
@@ -14,6 +15,8 @@ class LF_Test_EveronResidents : LF_Test
 {
 	//! The home kind of a site resident: a foreman who stands at one work site all day.
 	static const string SITE_KIND = "Workplace";
+	//! A sanity ceiling, not a tuning knob: each town PR adds its own residents (33, 64 and rising), so a tight pin went red on the merge of two parallel town PRs (everon/residents, 2026-12-05). A duplicated overlay is caught by the unique-id check below.
+	static const int MAX_TOWN_CAST = 200;
 	static const ResourceName OVERLAY = "{742981AD457A5EDC}Configs/Residents/LF_Residents_Everon1989.conf";
 
 	//! The place kinds of the 1989 pack: the ones its place layers register plus the ones its town and
@@ -79,7 +82,7 @@ class LF_Test_EveronResidents : LF_Test
 				townCast++;
 		}
 
-		ctx.True(townCast >= 6 && townCast <= 60, string.Format("The island's towns have six to sixty residents, site foremen apart (has %1)", townCast));
+		ctx.True(townCast >= 6 && townCast <= MAX_TOWN_CAST, string.Format("The island's towns have six to 200 residents, site foremen apart (has %1)", townCast));
 
 		// The named cast the card asks for.
 		array<string> cast = { "cafe_owner", "old_man", "night_shift", "teller", "store_clerk", "neighbour_anselme", "neighbour_mireille" };
