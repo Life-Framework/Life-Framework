@@ -2,7 +2,7 @@
   "schema": 1,
   "template": "village",
   "place": "kermovan",
-  "status": "proposed",
+  "status": "approved",
   "note": "Card #7042 (island polish #6021) proposes the village template's required slots (hall, board), a garage, the turf pole and the street-life and parked-cars drops, so the fishing hamlet on Tyrone Bay reads as lived-in. The tool's own proposal put the hall in the farmhouse b08 (kept), a pub on the house b14, a shop on the house b11, a depot on the barn b33 (no walkable floor) and a taxi on the greenhouse b01 (a 16 m2 glasshouse). Kermovan has no pub and no shop: it is two wooden houses, a farmhouse, two cottages, a workshop and a harbour of boathouses and fishermen's sheds, so the pub, shop, fuel, house, depot, factory, farm-plot, speedtrap and taxi slots stay unmapped and the houses are homes. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map kermovan --check --template village` passes.",
   "dossier": {
     "schema": 1,
