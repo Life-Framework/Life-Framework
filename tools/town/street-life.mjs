@@ -141,7 +141,7 @@ export const PLANS = {
   // sat 0.8 m sunk into the slope and its bench has no level ground by the steps; b08 has no level ground for a bench or box.
   "entre-deux": {
     b08: ["bin", "lamp"],
-    b11: ["flowers", "lamp"],
+    b11: ["lamp"],
     b18: ["bench", "bin", "flowers", "lamp"],
     b24: ["bin"],
   },

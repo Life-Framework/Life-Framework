@@ -1,7 +1,3 @@
-SCR_DestructibleEntity Fit_entre_deux_street_life_flowers_b11 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
- coords 5743.377 216.686 7046.922
- angleY 59
-}
 GenericEntity Fit_entre_deux_street_life_lamp_b11 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
  coords 5732.574 0 7043.977
  angleY -121
