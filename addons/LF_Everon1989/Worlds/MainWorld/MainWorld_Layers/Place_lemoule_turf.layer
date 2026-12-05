@@ -1,0 +1,48 @@
+GenericEntity Fit_lemoule_turf_Place {
+ components {
+  LF_PlaceComponent "{DE172562D227E387}" {
+   m_sKind "turf-pole"
+   m_sId "lemoule.turf"
+  }
+ }
+ coords 2613 90.55 5357.8
+}
+GenericEntity Fit_lemoule_turf_clear_box1 {
+ components {
+  LF_BaseWorldClearComponent "{4C79F61E546FEFAF}" {
+   m_vBoxHalfM 8 0 7.25
+   m_fBoxHeightM 12
+   m_fBoxBelowM 4
+   m_fRepeatS 5
+   m_aPrefabs {
+    "{077C695F02F4312C}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_phragmites_australis_1.et"
+    "{516D7C7E2AB8D436}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_phragmites_australis_1b.et"
+   }
+  }
+ }
+ coords 2613 90.55 5357.55
+}
+GenericEntity Fit_lemoule_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "lemoule"
+  }
+ }
+ coords 2613 90.475 5357.8
+}
+GenericEntity Fit_lemoule_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 2610.2 90.007 5360
+ angleY 128
+}
+GenericEntity Fit_lemoule_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 2616.4 89.938 5361
+}
+GenericEntity Fit_lemoule_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 2616.2 0 5354.8
+}
+GenericEntity Fit_lemoule_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 2608.5 90.575 5357.2
+}
+GenericEntity Fit_lemoule_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 2616.8 90.207 5359.2
+}

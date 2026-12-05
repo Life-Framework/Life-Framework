@@ -1,0 +1,87 @@
+GenericEntity Fit_saint_pierre_arrival_Place {
+ components {
+  LF_PlaceComponent "{DABC195F739FD1BE}" {
+   m_sKind "Spawn"
+   m_sId "saint-pierre.arrival"
+  }
+  LF_FittedBuildingComponent "{5902BDD9E7542004}" {
+  }
+ }
+ coords 9712.7 14.6 1445.8
+}
+GenericEntity Fit_saint_pierre_arrival_Place_Clerk {
+ components {
+  LF_PlaceComponent "{0A6613E18ED310FD}" {
+   m_sKind "Clerk"
+   m_sId "saint-pierre.arrival"
+  }
+ }
+ coords 9712.7 14.6 1445.8
+}
+GenericEntity Fit_saint_pierre_arrival_Place_LicenceDesk {
+ components {
+  LF_PlaceComponent "{EA306D5D334E0E9A}" {
+   m_sKind "LicenceDesk"
+   m_sId "saint-pierre.arrival"
+  }
+ }
+ coords 9712.7 14.6 1445.8
+}
+GenericEntity Fit_saint_pierre_arrival_town_hall_furniture_01 : "{73F7E5F730727D8C}Prefabs/Buildings/TownHall/Furniture/TownHall_furniture_01.et" {
+ coords 9712.7 14.4 1445.8
+ angleY 71
+}
+LF_NpcBaseEntity Fit_saint_pierre_arrival_town_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 9719.074 14.6 1440.803
+ angleY 71
+}
+GenericEntity Fit_saint_pierre_arrival_arrival_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9712.201 17.35 1445.099
+ angleY 71
+}
+GenericEntity Fit_saint_pierre_arrival_arrival_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9711.127 17.35 1448.22
+ angleY 71
+}
+GenericEntity Fit_saint_pierre_arrival_arrival_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9713.21 17.35 1442.168
+ angleY 71
+}
+GenericEntity Fit_saint_pierre_arrival_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_saint_pierre"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 9720.012 17.8 1448.317
+ angleY 71
+}
+GenericEntity Fit_saint_pierre_arrival_hall_glow_1 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 9717.554 16.5 1453.817
+ angleY 71
+}
+GenericEntity Fit_saint_pierre_arrival_hall_glow_2 : "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et" {
+ components {
+  LF_NightLightComponent "{56B3030CD27BB27B}" {
+   m_fHourOff 23
+  }
+ }
+ coords 9721.624 16.5 1441.998
+ angleY 71
+}
+GenericEntity Fit_saint_pierre_arrival_arrival_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9718.448 17.35 1440.164
+ angleY 71
+}
+GenericEntity Fit_saint_pierre_arrival_arrival_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9720.069 17.35 1442.52
+ angleY 71
+}

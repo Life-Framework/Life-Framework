@@ -163,8 +163,10 @@ export function slotTargets(dossier, mapping, board = null, locked = new Set()) 
 export function observerStand(place, targets) {
   const origin = targets[0]?.origin;
   if (!origin || origin === "arrival") return null;
-  if (origin === "board") return `Fit_${place}_board_sign_town_map`;
-  return `Fit_${place}_${origin}_Place`;
+  // Layer entity names carry underscores where the place slug has dashes (`Fit_saint_philippe_districts_house_Place`), and the harness refuses a dash.
+  const name = String(place).replace(/-/g, "_");
+  if (origin === "board") return `Fit_${name}_board_sign_town_map`;
+  return `Fit_${name}_${origin}_Place`;
 }
 
 async function run(args) {
