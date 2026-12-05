@@ -1132,8 +1132,34 @@ shelf shop/Water@0 ${row({ c: [70.1, 1.15, 0], h: [0.15, 0.15, 0.15], on: "Count
   islandSelftest(fail);
   noOutputSelftest(fail);
   clutterSweepSelftest(fail);
+  ceilingLampRuleSelftest(fail);
   if (!process.exitCode) console.log("place-audit selftest: OK");
   return process.exitCode ?? 0;
+}
+
+// The ceiling-lamp allow rule names no place: a village hall, pub or garage kit row `Fit_<place>_<slot>_<slot>_lamp_<n>` on
+// the vanilla-looking LF_LightCeiling_Interior is allowed for the three kinds a hung fitting reads as, whichever village it
+// is, and nothing else is (other kinds, other prefabs, a row whose slot is not repeated). Every new village used to add its
+// `<place>_` prefix to three regex lines and the PRs conflicted on them.
+// red-proof: 2026-12-05, with the three rows back on the old `Fit_(?:saint_philippe_|chotain_|...)` list the selftest printed
+// "FAILED ceiling lamp rule: Fit_zzvillage_hall_hall_lamp_1 is not allowed for floating"; with the `LF_LightCeiling_Interior\.et`
+// tail dropped it printed "FAILED ceiling lamp rule: a LF_LightInteriorFill row is allowed for floating"; restored, OK.
+function ceilingLampRuleSelftest(fail) {
+  const allow = readJson(ALLOW_FILE, { allow: [] }).allow ?? [];
+  const CEILING = "Prefabs/Props/Lights/LF_LightCeiling_Interior.et";
+  const row = (name, prefab = CEILING) => ({ name, prefab, layer: "Place_x.layer" });
+  const names = ["Fit_zzvillage_hall_hall_lamp_1", "Fit_zz_village_pub_pub_lamp_12", "Fit_saint_philippe_districts_garage_garage_lamp_3", "Fit_zz_village_town_hall_town_hall_lamp_2"];
+  for (const name of names) {
+    for (const kind of ["floating", "contact", "overhang"]) {
+      if (!allowed(allow, row(name), { kind })) fail(`ceiling lamp rule: ${name} is not allowed for ${kind}`);
+    }
+    if (allowed(allow, row(name), { kind: "sunk" })) fail(`ceiling lamp rule: ${name} is allowed for sunk (only floating, contact, overhang)`);
+    if (allowed(allow, row(name), { kind: "missing" })) fail(`ceiling lamp rule: ${name} is allowed for missing`);
+  }
+  if (allowed(allow, row("Fit_zzvillage_hall_hall_lamp_1", "Prefabs/Props/Lights/LF_LightInteriorFill.et"), { kind: "floating" })) fail("ceiling lamp rule: a LF_LightInteriorFill row is allowed for floating");
+  if (allowed(allow, row("Fit_zzvillage_hall_hall_lamp_1", "Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et"), { kind: "floating" })) fail("ceiling lamp rule: a street lamp row is allowed for floating");
+  if (allowed(allow, row("Fit_zzvillage_hall_pub_lamp_1"), { kind: "floating" })) fail("ceiling lamp rule: a row whose slot is not repeated is allowed for floating");
+  if (allowed(allow, row("Fit_zzvillage_hall_hall_fill_1"), { kind: "floating" })) fail("ceiling lamp rule: a fill row is allowed for floating");
 }
 
 // Contact (#2953): agent-box/fixtures/place-audit-contact/ holds the placement spike's measured rows (out.txt, records.json).
