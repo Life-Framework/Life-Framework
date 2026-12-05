@@ -189,6 +189,12 @@ export const FRONTS = [
   { id: "lm_sale_b06", place: "lemoule", sign: [2601.152, 5433.168], from: [2597.84, 5430.93], ground: 95.93, gap: 5, search: 6 },
   { id: "lm_sale_b21", place: "lemoule", sign: [2585.896, 5491.394], from: [2584.27, 5495.05], ground: 101.73, gap: 5, search: 6 },
   { id: "lm_hall", place: "lemoule", sign: [2576.229, 5387.416], from: [2578.58, 5384.18], ground: 92.3, gap: 5, search: 6 },
+  // 2026-12-05 Etoupe night fronts (#7209): the two for-sale plates (Homes_etoupe.layer: b10, b17) light themselves and both stand in a lamp
+  // pool already (`look 5358.5,10100 --world island --hour 22`: the b17 plate under the road lamp and the street-life yard lamp, the b17
+  // bench 3.4 m from that lamp; the b10 plate in the b10 yard lamp's pool), so they get no row; a first try with a lamp beside the b17 plate and
+  // bench only doubled the lamps. The b44 bench stands in the resident's door light. The hall b01 fascia (Place_etoupe_hall.layer, street
+  // wall, yaw -82) read dark at 22:00 apart from the window glows (PR #7143), so it gets a lamp of its own (`from` is 4 m out along its facing).
+  { id: "et_hall", place: "etoupe", sign: [5341.156, 9985.851], from: [5337.2, 9986.4], ground: 19, gap: 5, search: 6 },
 ];
 // A building whose slot kit already carries its own window glows (Place_<place>_<slot>.layer): the generator writes none for it,
 // so the facade is not lit twice. Entre-Deux hall: Fit_entre_deux_hall_hall_glow_1/2; Laruns hall: Fit_laruns_hall_hall_glow_1/2;
@@ -196,8 +202,8 @@ export const FRONTS = [
 // wall seat was a plum tree. Gravette pub (b02, #6794) is skipped for the same reason: its fascia and ceiling lamps light it and no
 // glow was probed on its wall. Tyrone hall: Fit_tyrone_hall_hall_glow_1/2. Gravette hall (b09): Fit_gravette_hall_hall_glow_1/2. Villeneuf hall (b06): Fit_villeneuf_hall_hall_glow_1/2.
 // Figari hall (b02): Fit_figari_hall_hall_glow_1/2; the shop b11: Fit_figari_shop_shop_glow_1/2. Morton hall (b05): Fit_morton_hall_hall_glow_1/2.
-// Lamentin hall (b05): Fit_lamentin_hall_hall_glow_1/2. Le Moule hall (b02): Fit_lemoule_hall_hall_glow_1/2.
-export const KIT_LIT = { "entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"], gravette: ["sp:b02", "sp:b09"], tyrone: ["sp:b23"], villeneuf: ["sp:b06"], figari: ["sp:b02", "sp:b11"], morton: ["sp:b05"], lamentin: ["sp:b05"], lemoule: ["sp:b02"] };
+// Lamentin hall (b05): Fit_lamentin_hall_hall_glow_1/2. Le Moule hall (b02): Fit_lemoule_hall_hall_glow_1/2. Etoupe hall (b01): Fit_etoupe_hall_hall_glow_1/2.
+export const KIT_LIT = { etoupe: ["sp:b01"],"entre-deux": ["sp:b23"], laruns: ["sp:b04"], chotain: ["sp:b01", "sp:b12"], gravette: ["sp:b02", "sp:b09"], tyrone: ["sp:b23"], villeneuf: ["sp:b06"], figari: ["sp:b02", "sp:b11"], morton: ["sp:b05"], lamentin: ["sp:b05"], lemoule: ["sp:b02"] };
 export const FRONT_OUT = 3.5; // the lamp stands this far out from the sign toward the player ...
 export const FRONT_SIDE = 3; // ... and this far to one side of the sign's axis (never in front of the door)
 export const FRONT_SEARCH = 4; // candidate spots within this of that point, every metre

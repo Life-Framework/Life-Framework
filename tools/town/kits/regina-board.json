@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kit": "regina-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -5.8,
+        13.8
+      ],
+      "max": [
+        -5.8,
+        13.8
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit cut for b08 of Regina (House_Town_E_2I03, yaw 90, #7152), the same board as Etoupe, Le Moule and Morton. The hall townhouse faces the main street r02 (+z local is the east facade, front door at x -0.6, the hall fascia over it); the board stands on the kerb shoulder between the facade and the road, off the hall door line and the stoop, turned to face the road so a driver reads it. A lantern glow hangs over it for 22:00. Offsets are b08-local (world = b08 + rotation by 90 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        -5.8,
+        0,
+        13.8
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-glow",
+      "name": "Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-town-map",
+      "offset": [
+        -5,
+        2.4,
+        14.100000000000001
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}
