@@ -13,6 +13,7 @@
  "slots": {
   "arrival": {
    "building": "b54",
+   "kit": "saint-pierre-arrival",
    "why": [
     "MunicipalOffice_E_01 (government), 429 m2, 16 door entities, 115 m S of the scout centre (9712.7, 1445.8)",
     "the town hall (government office) on the south road, the vanilla civic building: the clerk, the job counter and the town's first stop, as at Saint-Philippe b45"
@@ -260,8 +261,12 @@
    ]
   },
   "harbour": {
-   "none": true,
-   "reason": "the harbour site 250-330 m east (16 garages, 5 industrial) is its own dossier, saint-pierre-harbour, mapped by the split card; the tool's pick (the shed b15) is a garden shed"
+   "building": "b02",
+   "dossier": "saint-pierre-harbour",
+   "why": [
+    "GuardHouse_01_beige (military), 67.6 m2, 2 floors, 3 door entities, interior yes, at the gate of the harbour site 334 m east of the square (10019.5, 1566.7); b02 is the HARBOUR survey's building (docs/everon/places/saint-pierre-harbour), not the town house b02 of this square's survey",
+    "the harbour master's office (the Saint-Philippe harbour master's cabin pattern, the town's `harbour` slot with the harbour-master kit); card #7082 mapped the harbour site"
+   ]
   },
   "market": {
    "none": true,

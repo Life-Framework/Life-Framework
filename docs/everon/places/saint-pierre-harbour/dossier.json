@@ -1,0 +1,5241 @@
+{
+ "schema": 1,
+ "place": {
+  "name": "xz-10023-1540",
+  "key": null,
+  "kind": null,
+  "source": "coordinates",
+  "slug": "saint-pierre-harbour",
+  "x": 10023,
+  "y": 2.4,
+  "z": 1540
+ },
+ "radius": 120,
+ "generated": {
+  "at": "2026-12-04",
+  "tool": "tools\\cli scout",
+  "command": "tools\\cli scout 10023,1540",
+  "view": 60,
+  "gameBuild": "Arma Reforger build 26639613 (installed 2026-11-27)",
+  "world": "Worlds/CoreOnEveron/CoreOnEveron.ent"
+ },
+ "nearbyPlaces": [
+  {
+   "name": "Saint-Pierre",
+   "kind": "urban",
+   "distance": 334,
+   "direction": "W"
+  },
+  {
+   "name": "Saint-Pierre",
+   "kind": "other",
+   "distance": 344,
+   "direction": "W"
+  },
+  {
+   "name": "Fleet Bay",
+   "kind": "aquatic",
+   "distance": 516,
+   "direction": "SE"
+  },
+  {
+   "name": "Pick Creek",
+   "kind": "aquatic",
+   "distance": 598,
+   "direction": "NE"
+  }
+ ],
+ "summary": {
+  "buildings": 31,
+  "byType": {
+   "industrial": 7,
+   "military": 1,
+   "garage": 16,
+   "shed": 1,
+   "industrial-tank": 5,
+   "industrial-tower": 1
+  },
+  "civic": 0,
+  "homes": 0,
+  "ruins": 0,
+  "enterable": 22,
+  "entrances": 48,
+  "doors": 92,
+  "props": 45,
+  "trees": 827,
+  "roads": 92,
+  "junctions": 23,
+  "freePlots": 3,
+  "waterBodies": 0,
+  "walls": 116,
+  "otherEntities": 350,
+  "portPieces": 44
+ },
+ "terrain": {
+  "min": 0,
+  "max": 13.7,
+  "mean": 3.4,
+  "range": 13.6,
+  "flatShare": 0.68,
+  "gentleShare": 0.12,
+  "steepShare": 0.05,
+  "steepest": {
+   "deg": 57.6,
+   "x": 10108,
+   "z": 1470
+  },
+  "tilt": {
+   "deg": 1.8,
+   "fallsToward": "S"
+  },
+  "waterShare": 0.25,
+  "nearestWater": {
+   "distance": 44.7,
+   "direction": "SW"
+  },
+  "notes": [
+   "ground 0 to 13.7 m (13.6 m of relief) within 120 m; mean 3.4 m",
+   "68% of the ground is under 3 degrees, 12% 3 to 8, 5% over 15",
+   "overall the ground falls 1.8 degrees toward the S",
+   "steepest ground 57.6 degrees at 10108, 1470",
+   "open water (the sea or a lake) is 44.7 m away to the SW (25% of the circle is water)"
+  ]
+ },
+ "water": {
+  "bodies": [],
+  "shore": [],
+  "note": "no lake or pond outline in the dump (the sea is read from the ground grid)"
+ },
+ "mainStreet": {
+  "road": "E-W road r05",
+  "roadId": "r05",
+  "buildingsAlong": 13,
+  "at": [
+   10015,
+   1610.1
+  ],
+  "runs": "E-W"
+ },
+ "roads": [
+  {
+   "id": "r05",
+   "name": "E-W road r05",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     9962.6,
+     1596.3
+    ],
+    [
+     9997.7,
+     1605.7
+    ],
+    [
+     10020.7,
+     1611.6
+    ],
+    [
+     10041.4,
+     1610.3
+    ],
+    [
+     10076.4,
+     1602.5
+    ],
+    [
+     10183,
+     1575.9
+    ]
+   ],
+   "length": 226.5
+  },
+  {
+   "id": "r06",
+   "name": "E-W road r06",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     10035.6,
+     1575.2
+    ],
+    [
+     9978.3,
+     1592.2
+    ],
+    [
+     9919.4,
+     1605.8
+    ]
+   ],
+   "length": 120.3
+  },
+  {
+   "id": "r07",
+   "name": "N-S road r07",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10102.2,
+     1617.3
+    ],
+    [
+     10110.3,
+     1649.1
+    ]
+   ],
+   "length": 32.8
+  },
+  {
+   "id": "r08",
+   "name": "N-S road r08",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10109.8,
+     1615.4
+    ],
+    [
+     10118.1,
+     1647.7
+    ]
+   ],
+   "length": 33.3
+  },
+  {
+   "id": "r09",
+   "name": "NE-SW road r09",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     10065.7,
+     1609
+    ],
+    [
+     10079.1,
+     1622.6
+    ],
+    [
+     10099.5,
+     1626.5
+    ]
+   ],
+   "length": 39.9
+  },
+  {
+   "id": "r10",
+   "name": "N-S road r10",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10106.2,
+     1648.7
+    ],
+    [
+     10098.3,
+     1618.1
+    ]
+   ],
+   "length": 31.6
+  },
+  {
+   "id": "r11",
+   "name": "N-S road r11",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10106,
+     1616.4
+    ],
+    [
+     10109.9,
+     1631.8
+    ]
+   ],
+   "length": 15.9
+  },
+  {
+   "id": "r12",
+   "name": "NE-SW road r12",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     10064.2,
+     1606.1
+    ],
+    [
+     10071.5,
+     1616.6
+    ],
+    [
+     10081.1,
+     1623.7
+    ],
+    [
+     10086.6,
+     1625.1
+    ],
+    [
+     10099.7,
+     1626.8
+    ]
+   ],
+   "length": 43.6
+  },
+  {
+   "id": "r13",
+   "name": "N-S road r13",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10105.4,
+     1564.6
+    ],
+    [
+     10107.4,
+     1561.4
+    ],
+    [
+     10111.9,
+     1558.4
+    ],
+    [
+     10112.8,
+     1555.6
+    ],
+    [
+     10117.4,
+     1550.5
+    ],
+    [
+     10120.5,
+     1546.4
+    ],
+    [
+     10124,
+     1539.8
+    ],
+    [
+     10124.5,
+     1532.8
+    ],
+    [
+     10125.3,
+     1528.4
+    ],
+    [
+     10122.4,
+     1515.4
+    ],
+    [
+     10120.5,
+     1509.2
+    ]
+   ],
+   "length": 62.9
+  },
+  {
+   "id": "r14",
+   "name": "N-S road r14",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10133.5,
+     1506
+    ],
+    [
+     10139.2,
+     1527.9
+    ],
+    [
+     10149.5,
+     1566
+    ]
+   ],
+   "length": 62.1
+  },
+  {
+   "id": "r17",
+   "name": "NW-SE road r17",
+   "cls": "RoadEntity",
+   "runs": "NW-SE",
+   "points": [
+    [
+     10028.9,
+     1577.1
+    ],
+    [
+     10099.4,
+     1555.6
+    ],
+    [
+     10119.1,
+     1540.9
+    ],
+    [
+     10118.8,
+     1519.7
+    ],
+    [
+     10116.1,
+     1505.9
+    ]
+   ],
+   "length": 133.5
+  },
+  {
+   "id": "r18",
+   "name": "E-W road r18",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     9896.7,
+     1530.7
+    ],
+    [
+     9906.4,
+     1529.5
+    ],
+    [
+     9944.7,
+     1534.4
+    ],
+    [
+     9969.5,
+     1537.7
+    ],
+    [
+     9989.3,
+     1538.1
+    ],
+    [
+     10081.9,
+     1514.8
+    ],
+    [
+     10189.8,
+     1486.3
+    ]
+   ],
+   "length": 300.3
+  },
+  {
+   "id": "r19",
+   "name": "NW-SE road r19",
+   "cls": "RoadEntity",
+   "runs": "NW-SE",
+   "points": [
+    [
+     10115.1,
+     1521.5
+    ],
+    [
+     10114,
+     1525
+    ],
+    [
+     10112.9,
+     1527.2
+    ],
+    [
+     10110.2,
+     1527.8
+    ],
+    [
+     10108.9,
+     1524.6
+    ]
+   ],
+   "length": 12.3
+  },
+  {
+   "id": "r20",
+   "name": "E-W road r20",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     10136.9,
+     1496
+    ],
+    [
+     10126.7,
+     1499.6
+    ],
+    [
+     10124.1,
+     1497.8
+    ],
+    [
+     10125.5,
+     1491.7
+    ],
+    [
+     10123.7,
+     1486.9
+    ],
+    [
+     10117.6,
+     1488.1
+    ],
+    [
+     10112.9,
+     1490
+    ],
+    [
+     10107.6,
+     1491.7
+    ],
+    [
+     10100.9,
+     1493.7
+    ],
+    [
+     10095.6,
+     1494.7
+    ],
+    [
+     10092.3,
+     1496.5
+    ],
+    [
+     10088,
+     1497
+    ],
+    [
+     10084.5,
+     1498.5
+    ],
+    [
+     10078.1,
+     1499.2
+    ],
+    [
+     10070.3,
+     1501.3
+    ],
+    [
+     10061.7,
+     1504
+    ],
+    [
+     10056.5,
+     1505.9
+    ],
+    [
+     10049.1,
+     1505.7
+    ]
+   ],
+   "length": 103
+  },
+  {
+   "id": "r22",
+   "name": "N-S road r22",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10058.5,
+     1502.5
+    ],
+    [
+     10055.1,
+     1490.9
+    ]
+   ],
+   "length": 12
+  },
+  {
+   "id": "r23",
+   "name": "N-S road r23",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10062.1,
+     1501.5
+    ],
+    [
+     10059.2,
+     1490.2
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r24",
+   "name": "N-S road r24",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10081.5,
+     1496.1
+    ],
+    [
+     10078.5,
+     1485.1
+    ]
+   ],
+   "length": 11.5
+  },
+  {
+   "id": "r25",
+   "name": "N-S road r25",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10075,
+     1487.6
+    ],
+    [
+     10077.6,
+     1497.3
+    ]
+   ],
+   "length": 10
+  },
+  {
+   "id": "r26",
+   "name": "N-S road r26",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10073.8,
+     1498.4
+    ],
+    [
+     10070.7,
+     1487.1
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r27",
+   "name": "N-S road r27",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10066,
+     1500.6
+    ],
+    [
+     10063.1,
+     1489.1
+    ]
+   ],
+   "length": 11.8
+  },
+  {
+   "id": "r28",
+   "name": "N-S road r28",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10085.3,
+     1495.2
+    ],
+    [
+     10082.4,
+     1483.9
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r29",
+   "name": "N-S road r29",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10104.6,
+     1489.8
+    ],
+    [
+     10101.3,
+     1478.3
+    ]
+   ],
+   "length": 12
+  },
+  {
+   "id": "r30",
+   "name": "N-S road r30",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10098.2,
+     1481.3
+    ],
+    [
+     10100.8,
+     1491
+    ]
+   ],
+   "length": 10
+  },
+  {
+   "id": "r31",
+   "name": "N-S road r31",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10097,
+     1492
+    ],
+    [
+     10093.8,
+     1480.7
+    ]
+   ],
+   "length": 11.8
+  },
+  {
+   "id": "r32",
+   "name": "N-S road r32",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10089.1,
+     1494.2
+    ],
+    [
+     10086.3,
+     1482.8
+    ]
+   ],
+   "length": 11.8
+  },
+  {
+   "id": "r33",
+   "name": "N-S road r33",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10108.4,
+     1488.9
+    ],
+    [
+     10105.6,
+     1477.6
+    ]
+   ],
+   "length": 11.6
+  },
+  {
+   "id": "r34",
+   "name": "N-S road r34",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10127.8,
+     1483.5
+    ],
+    [
+     10124.5,
+     1472
+    ]
+   ],
+   "length": 12
+  },
+  {
+   "id": "r35",
+   "name": "N-S road r35",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10121.3,
+     1475
+    ],
+    [
+     10124,
+     1484.7
+    ]
+   ],
+   "length": 10.1
+  },
+  {
+   "id": "r36",
+   "name": "N-S road r36",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10120.1,
+     1485.8
+    ],
+    [
+     10117,
+     1474.4
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r37",
+   "name": "N-S road r37",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10112.3,
+     1487.9
+    ],
+    [
+     10109.4,
+     1476.5
+    ]
+   ],
+   "length": 11.8
+  },
+  {
+   "id": "r39",
+   "name": "E-W road r39",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     10094.7,
+     1505.8
+    ],
+    [
+     10070.8,
+     1511.9
+    ]
+   ],
+   "length": 24.7
+  },
+  {
+   "id": "r40",
+   "name": "E-W road r40",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     10093.6,
+     1501.9
+    ],
+    [
+     10070.3,
+     1508
+    ]
+   ],
+   "length": 24.1
+  },
+  {
+   "id": "r41",
+   "name": "N-S road r41",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10145.1,
+     1532.9
+    ],
+    [
+     10137.6,
+     1505.6
+    ]
+   ],
+   "length": 28.3
+  },
+  {
+   "id": "r43",
+   "name": "N-S road r43",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10069.9,
+     1499.5
+    ],
+    [
+     10066.8,
+     1488.2
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r44",
+   "name": "N-S road r44",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10093.1,
+     1493.2
+    ],
+    [
+     10090,
+     1481.9
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r45",
+   "name": "N-S road r45",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10116.2,
+     1486.9
+    ],
+    [
+     10113.2,
+     1475.6
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r47",
+   "name": "E-W road r47",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     10005.2,
+     1616.1
+    ],
+    [
+     9987.4,
+     1620.9
+    ],
+    [
+     9965.9,
+     1626.7
+    ]
+   ],
+   "length": 40.7
+  },
+  {
+   "id": "r48",
+   "name": "E-W road r48",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     9990.6,
+     1616
+    ],
+    [
+     9965,
+     1623
+    ]
+   ],
+   "length": 26.6
+  },
+  {
+   "id": "r49",
+   "name": "E-W road r49",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     10000.9,
+     1609.1
+    ],
+    [
+     9983.4,
+     1613.8
+    ]
+   ],
+   "length": 18.1
+  },
+  {
+   "id": "r50",
+   "name": "E-W road r50",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     9995.1,
+     1606.8
+    ],
+    [
+     9987.7,
+     1608.7
+    ]
+   ],
+   "length": 7.6
+  },
+  {
+   "id": "r51",
+   "name": "E-W road r51",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     10006.1,
+     1611.8
+    ],
+    [
+     9989.4,
+     1616.4
+    ]
+   ],
+   "length": 17.3
+  },
+  {
+   "id": "r52",
+   "name": "N-S road r52",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9932.1,
+     1608.4
+    ],
+    [
+     9935.7,
+     1633.9
+    ]
+   ],
+   "length": 25.8
+  },
+  {
+   "id": "r53",
+   "name": "N-S road r53",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9928.2,
+     1609.3
+    ],
+    [
+     9931.6,
+     1632.8
+    ]
+   ],
+   "length": 23.8
+  },
+  {
+   "id": "r54",
+   "name": "N-S road r54",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10034.2,
+     1575.6
+    ],
+    [
+     10022.2,
+     1529.7
+    ]
+   ],
+   "length": 47.4
+  },
+  {
+   "id": "r55",
+   "name": "N-S road r55",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9941.5,
+     1534.5
+    ],
+    [
+     9939.8,
+     1563.6
+    ]
+   ],
+   "length": 29.2
+  },
+  {
+   "id": "r56",
+   "name": "NE-SW road r56",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     9898.6,
+     1553.6
+    ],
+    [
+     9905.9,
+     1563.6
+    ],
+    [
+     9919.9,
+     1582.6
+    ]
+   ],
+   "length": 35.9
+  },
+  {
+   "id": "r57",
+   "name": "NE-SW road r57",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     9922.6,
+     1579.7
+    ],
+    [
+     9908.6,
+     1560.6
+    ],
+    [
+     9901.6,
+     1550.6
+    ]
+   ],
+   "length": 35.8
+  },
+  {
+   "id": "r58",
+   "name": "NE-SW road r58",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     9914,
+     1561.1
+    ],
+    [
+     9904.7,
+     1548.3
+    ]
+   ],
+   "length": 15.8
+  },
+  {
+   "id": "r59",
+   "name": "NE-SW road r59",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     9924.6,
+     1568.9
+    ],
+    [
+     9916.9,
+     1558.5
+    ],
+    [
+     9908,
+     1545.9
+    ]
+   ],
+   "length": 28.4
+  },
+  {
+   "id": "r60",
+   "name": "NE-SW road r60",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     9912.7,
+     1539.3
+    ],
+    [
+     9917.5,
+     1545.8
+    ],
+    [
+     9924.9,
+     1555.8
+    ]
+   ],
+   "length": 20.5
+  },
+  {
+   "id": "r61",
+   "name": "NE-SW road r61",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     9916.1,
+     1537.2
+    ],
+    [
+     9925.4,
+     1549.8
+    ]
+   ],
+   "length": 15.6
+  },
+  {
+   "id": "r62",
+   "name": "NE-SW road r62",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     9923.6,
+     1574.1
+    ],
+    [
+     9913.7,
+     1560.8
+    ]
+   ],
+   "length": 16.6
+  },
+  {
+   "id": "r63",
+   "name": "NE-SW road r63",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     9925.4,
+     1563.4
+    ],
+    [
+     9910.4,
+     1542.8
+    ]
+   ],
+   "length": 25.5
+  },
+  {
+   "id": "r64",
+   "name": "NE-SW road r64",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     9919.4,
+     1534.6
+    ],
+    [
+     9926.4,
+     1544.2
+    ]
+   ],
+   "length": 11.8
+  },
+  {
+   "id": "r65",
+   "name": "E-W road r65",
+   "cls": "RoadEntity",
+   "runs": "E-W",
+   "points": [
+    [
+     10048.9,
+     1505
+    ],
+    [
+     10047.5,
+     1507.8
+    ],
+    [
+     10039.3,
+     1512.8
+    ],
+    [
+     10034.9,
+     1513.3
+    ],
+    [
+     10019.1,
+     1517.8
+    ],
+    [
+     10002.7,
+     1520.5
+    ],
+    [
+     9993.5,
+     1522.6
+    ],
+    [
+     9991.8,
+     1520.5
+    ]
+   ],
+   "length": 62.3
+  },
+  {
+   "id": "r66",
+   "name": "N-S road r66",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9992.8,
+     1520.6
+    ],
+    [
+     9990,
+     1509.2
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r67",
+   "name": "N-S road r67",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9996.7,
+     1519.6
+    ],
+    [
+     9993.9,
+     1508.3
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r68",
+   "name": "N-S road r68",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10004.7,
+     1517.6
+    ],
+    [
+     10001.4,
+     1506.1
+    ]
+   ],
+   "length": 12
+  },
+  {
+   "id": "r69",
+   "name": "N-S road r69",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10008.3,
+     1516.4
+    ],
+    [
+     10005.3,
+     1505.2
+    ]
+   ],
+   "length": 11.6
+  },
+  {
+   "id": "r70",
+   "name": "N-S road r70",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10012.2,
+     1515.2
+    ],
+    [
+     10008.9,
+     1503.7
+    ]
+   ],
+   "length": 12
+  },
+  {
+   "id": "r71",
+   "name": "N-S road r71",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9975.6,
+     1522.6
+    ],
+    [
+     9977.1,
+     1511
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r72",
+   "name": "N-S road r72",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9971.6,
+     1521.9
+    ],
+    [
+     9973.2,
+     1510.3
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r73",
+   "name": "N-S road r73",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9948,
+     1518
+    ],
+    [
+     9949.6,
+     1507.6
+    ]
+   ],
+   "length": 10.5
+  },
+  {
+   "id": "r74",
+   "name": "N-S road r74",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9959.9,
+     1520
+    ],
+    [
+     9960.6,
+     1514.3
+    ]
+   ],
+   "length": 5.7
+  },
+  {
+   "id": "r75",
+   "name": "N-S road r75",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9956,
+     1519.3
+    ],
+    [
+     9957.6,
+     1507.7
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r76",
+   "name": "N-S road r76",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9951.9,
+     1518.6
+    ],
+    [
+     9953.5,
+     1508.2
+    ]
+   ],
+   "length": 10.5
+  },
+  {
+   "id": "r77",
+   "name": "N-S road r77",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9932.3,
+     1515.4
+    ],
+    [
+     9933.9,
+     1505
+    ]
+   ],
+   "length": 10.5
+  },
+  {
+   "id": "r78",
+   "name": "N-S road r78",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9944.2,
+     1517.5
+    ],
+    [
+     9945.7,
+     1505.9
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r79",
+   "name": "N-S road r79",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9936.2,
+     1516.1
+    ],
+    [
+     9937.8,
+     1505.7
+    ]
+   ],
+   "length": 10.5
+  },
+  {
+   "id": "r80",
+   "name": "N-S road r80",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9916.6,
+     1512.8
+    ],
+    [
+     9918.1,
+     1502.4
+    ]
+   ],
+   "length": 10.5
+  },
+  {
+   "id": "r81",
+   "name": "N-S road r81",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9928.5,
+     1514.9
+    ],
+    [
+     9930.1,
+     1503.3
+    ]
+   ],
+   "length": 11.6
+  },
+  {
+   "id": "r82",
+   "name": "N-S road r82",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9924.5,
+     1514.2
+    ],
+    [
+     9926.1,
+     1502.6
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r83",
+   "name": "N-S road r83",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9920.5,
+     1513.5
+    ],
+    [
+     9922,
+     1503.1
+    ]
+   ],
+   "length": 10.5
+  },
+  {
+   "id": "r84",
+   "name": "N-S road r84",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9912.7,
+     1512.4
+    ],
+    [
+     9914.3,
+     1501.1
+    ]
+   ],
+   "length": 11.4
+  },
+  {
+   "id": "r85",
+   "name": "N-S road r85",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9908.7,
+     1511.7
+    ],
+    [
+     9910.3,
+     1500.1
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r87",
+   "name": "N-S road r87",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10016,
+     1514.2
+    ],
+    [
+     10013.1,
+     1502.9
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r88",
+   "name": "N-S road r88",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10035.4,
+     1508.8
+    ],
+    [
+     10032.1,
+     1497.3
+    ]
+   ],
+   "length": 12
+  },
+  {
+   "id": "r89",
+   "name": "N-S road r89",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10028.9,
+     1500.3
+    ],
+    [
+     10031.5,
+     1510
+    ]
+   ],
+   "length": 10
+  },
+  {
+   "id": "r90",
+   "name": "N-S road r90",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10027.7,
+     1511
+    ],
+    [
+     10024.6,
+     1499.7
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r91",
+   "name": "N-S road r91",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10019.9,
+     1513.2
+    ],
+    [
+     10017,
+     1501.8
+    ]
+   ],
+   "length": 11.8
+  },
+  {
+   "id": "r92",
+   "name": "N-S road r92",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10039.1,
+     1507.9
+    ],
+    [
+     10036.2,
+     1496.6
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r93",
+   "name": "N-S road r93",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10052,
+     1494
+    ],
+    [
+     10054.6,
+     1503.7
+    ]
+   ],
+   "length": 10
+  },
+  {
+   "id": "r94",
+   "name": "N-S road r94",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10050.8,
+     1504.7
+    ],
+    [
+     10047.7,
+     1493.4
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r95",
+   "name": "N-S road r95",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10043,
+     1506.9
+    ],
+    [
+     10040.1,
+     1495.4
+    ]
+   ],
+   "length": 11.8
+  },
+  {
+   "id": "r96",
+   "name": "N-S road r96",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10000.6,
+     1518.5
+    ],
+    [
+     9997.6,
+     1507.3
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r97",
+   "name": "N-S road r97",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9967.6,
+     1521.2
+    ],
+    [
+     9969.2,
+     1510.8
+    ]
+   ],
+   "length": 10.5
+  },
+  {
+   "id": "r98",
+   "name": "N-S road r98",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9963.7,
+     1520.5
+    ],
+    [
+     9965.3,
+     1510.2
+    ]
+   ],
+   "length": 10.5
+  },
+  {
+   "id": "r99",
+   "name": "N-S road r99",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9941.5,
+     1506.9
+    ],
+    [
+     9940.1,
+     1517
+    ]
+   ],
+   "length": 10.3
+  },
+  {
+   "id": "r100",
+   "name": "N-S road r100",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10023.8,
+     1512.2
+    ],
+    [
+     10020.7,
+     1500.9
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r101",
+   "name": "N-S road r101",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     10046.9,
+     1505.8
+    ],
+    [
+     10043.8,
+     1494.6
+    ]
+   ],
+   "length": 11.7
+  },
+  {
+   "id": "r102",
+   "name": "N-S road r102",
+   "cls": "RoadEntity",
+   "runs": "N-S",
+   "points": [
+    [
+     9960.4,
+     1515.9
+    ],
+    [
+     9961.4,
+     1508.9
+    ]
+   ],
+   "length": 7
+  },
+  {
+   "id": "r103",
+   "name": "NE-SW road r103",
+   "cls": "RoadEntity",
+   "runs": "NE-SW",
+   "points": [
+    [
+     9923.6,
+     1533.7
+    ],
+    [
+     9927.5,
+     1538.7
+    ]
+   ],
+   "length": 6.4
+  }
+ ],
+ "junctions": [
+  {
+   "x": 10104.6,
+   "z": 1489.8,
+   "roads": [
+    "r29",
+    "r20",
+    "r30",
+    "r31",
+    "r33",
+    "r37"
+   ],
+   "arms": 7,
+   "kind": "crossroads"
+  },
+  {
+   "x": 10058.5,
+   "z": 1502.5,
+   "roads": [
+    "r22",
+    "r20",
+    "r23",
+    "r27",
+    "r93"
+   ],
+   "arms": 6,
+   "kind": "crossroads"
+  },
+  {
+   "x": 10081.5,
+   "z": 1496.1,
+   "roads": [
+    "r24",
+    "r20",
+    "r25",
+    "r28",
+    "r32"
+   ],
+   "arms": 6,
+   "kind": "crossroads"
+  },
+  {
+   "x": 10064.2,
+   "z": 1606.1,
+   "roads": [
+    "r12",
+    "r05",
+    "r09"
+   ],
+   "arms": 4,
+   "kind": "crossroads"
+  },
+  {
+   "x": 10000.9,
+   "z": 1609.1,
+   "roads": [
+    "r49",
+    "r05",
+    "r50"
+   ],
+   "arms": 4,
+   "kind": "crossroads"
+  },
+  {
+   "x": 10099.5,
+   "z": 1626.5,
+   "roads": [
+    "r09",
+    "r10",
+    "r12"
+   ],
+   "arms": 4,
+   "kind": "crossroads"
+  },
+  {
+   "x": 10077.7,
+   "z": 1621.2,
+   "roads": [
+    "r09",
+    "r12"
+   ],
+   "arms": 4,
+   "kind": "crossroads"
+  },
+  {
+   "x": 10073.8,
+   "z": 1498.4,
+   "roads": [
+    "r26",
+    "r20",
+    "r43"
+   ],
+   "arms": 4,
+   "kind": "crossroads"
+  },
+  {
+   "x": 10124,
+   "z": 1484.7,
+   "roads": [
+    "r35",
+    "r20",
+    "r36"
+   ],
+   "arms": 4,
+   "kind": "crossroads"
+  },
+  {
+   "x": 10049.1,
+   "z": 1505.7,
+   "roads": [
+    "r20",
+    "r65",
+    "r94",
+    "r101"
+   ],
+   "arms": 4,
+   "kind": "crossroads"
+  },
+  {
+   "x": 10004.7,
+   "z": 1517.6,
+   "roads": [
+    "r68",
+    "r65",
+    "r96"
+   ],
+   "arms": 4,
+   "kind": "crossroads"
+  },
+  {
+   "x": 9962.6,
+   "z": 1596.3,
+   "roads": [
+    "r05",
+    "r06"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 10035.6,
+   "z": 1575.2,
+   "roads": [
+    "r06",
+    "r17",
+    "r54"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 10116.1,
+   "z": 1505.9,
+   "roads": [
+    "r17",
+    "r18"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 10022.2,
+   "z": 1529.8,
+   "roads": [
+    "r18",
+    "r54"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 9941.5,
+   "z": 1534.5,
+   "roads": [
+    "r55",
+    "r18"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 9923.6,
+   "z": 1533.7,
+   "roads": [
+    "r103",
+    "r18"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 10093.1,
+   "z": 1493.2,
+   "roads": [
+    "r44",
+    "r20"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 10116.2,
+   "z": 1486.9,
+   "roads": [
+    "r45",
+    "r20"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 9991.8,
+   "z": 1520.5,
+   "roads": [
+    "r65",
+    "r66",
+    "r67"
+   ],
+   "arms": 3,
+   "kind": "t-junction"
+  },
+  {
+   "x": 9990.6,
+   "z": 1616,
+   "roads": [
+    "r48",
+    "r51"
+   ],
+   "arms": 2,
+   "kind": "bend-or-join"
+  },
+  {
+   "x": 9914,
+   "z": 1561.1,
+   "roads": [
+    "r58",
+    "r62"
+   ],
+   "arms": 2,
+   "kind": "bend-or-join"
+  },
+  {
+   "x": 9960.4,
+   "z": 1515.7,
+   "roads": [
+    "r74",
+    "r102"
+   ],
+   "arms": 2,
+   "kind": "bend-or-join"
+  }
+ ],
+ "buildings": [
+  {
+   "prefab": "{A33B68467443EBAF}Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01_ENP.et",
+   "path": "Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01_ENP.et",
+   "stem": "Office_E_01_ENP",
+   "type": "industrial",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10004.1,
+   "y": 2.5,
+   "z": 1555.7,
+   "yaw": 105,
+   "facing": "E",
+   "scale": 1,
+   "distance": 24.6,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 17,
+    "d": 15,
+    "h": 10.6,
+    "area": 255,
+    "cx": 10004.07,
+    "cz": 1556.06,
+    "corners": [
+     [
+      9999.03,
+      1566.21
+     ],
+     [
+      9994.63,
+      1549.79
+     ],
+     [
+      10009.11,
+      1545.91
+     ],
+     [
+      10013.51,
+      1562.33
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 3,
+   "firstFloor": 1.1,
+   "basement": 6,
+   "height": 10.6,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 13 door entities and a walkable floor (3 floors)"
+   },
+   "doors": 13,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 10011.4,
+     "y": 2.5,
+     "z": 1558.4,
+     "side": "front",
+     "facing": "E",
+     "edge": 1
+    },
+    {
+     "prefab": "",
+     "x": 10001.4,
+     "y": 3.6,
+     "z": 1548.3,
+     "side": "right",
+     "facing": "S",
+     "edge": 0.3
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b01"
+  },
+  {
+   "prefab": "{CCE6A451A226AF4E}Prefabs/Structures/Military/Houses/GuardHouse_01/GuardHouse_01_beige.et",
+   "path": "Prefabs/Structures/Military/Houses/GuardHouse_01/GuardHouse_01_beige.et",
+   "stem": "GuardHouse_01_beige",
+   "type": "military",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10019.5,
+   "y": 2.6,
+   "z": 1566.7,
+   "yaw": 18,
+   "facing": "N",
+   "scale": 1,
+   "distance": 26.9,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 7.6,
+    "d": 8.9,
+    "h": 5.7,
+    "area": 67.6,
+    "cx": 10019.75,
+    "cz": 1567.42,
+    "corners": [
+     [
+      10014.76,
+      1564.36
+     ],
+     [
+      10021.99,
+      1562.01
+     ],
+     [
+      10024.74,
+      1570.48
+     ],
+     [
+      10017.51,
+      1572.83
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0.2,
+   "basement": 2.4,
+   "height": 5.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 3 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 3,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 10021.3,
+     "y": 2.8,
+     "z": 1563,
+     "side": "back",
+     "facing": "S",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b02"
+  },
+  {
+   "prefab": "{80A5B37A1472B084}Prefabs/Structures/Industrial/Garages/Garage_E_02/Garage_E_02.et",
+   "path": "Prefabs/Structures/Industrial/Garages/Garage_E_02/Garage_E_02.et",
+   "stem": "Garage_E_02",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10049.6,
+   "y": 2.5,
+   "z": 1551.3,
+   "yaw": 15,
+   "facing": "N",
+   "scale": 1,
+   "distance": 28.9,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 28.1,
+    "d": 18.9,
+    "h": 8,
+    "area": 531.1,
+    "cx": 10049.6,
+    "cz": 1551.3,
+    "corners": [
+     [
+      10033.58,
+      1545.81
+     ],
+     [
+      10060.73,
+      1538.54
+     ],
+     [
+      10065.62,
+      1556.79
+     ],
+     [
+      10038.47,
+      1564.06
+     ]
+    ]
+   },
+   "floors": 3,
+   "firstFloor": 0.1,
+   "basement": 5.9,
+   "height": 8,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 6 door entities and a walkable floor (3 floors)"
+   },
+   "doors": 14,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 10035.1,
+     "y": 2.6,
+     "z": 1549.4,
+     "side": "left",
+     "facing": "W",
+     "edge": 0.5
+    },
+    {
+     "prefab": "",
+     "x": 10051.5,
+     "y": 2.6,
+     "z": 1542,
+     "side": "back",
+     "facing": "S",
+     "edge": 0.9
+    },
+    {
+     "prefab": "",
+     "x": 10045.4,
+     "y": 2.6,
+     "z": 1561.9,
+     "side": "front",
+     "facing": "N",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 10040.3,
+     "y": 2.6,
+     "z": 1563.2,
+     "side": "front",
+     "facing": "NW",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 10041.6,
+     "y": 2.7,
+     "z": 1562.8,
+     "side": "front",
+     "facing": "NW",
+     "edge": 0.4
+    },
+    {
+     "prefab": "",
+     "x": 10057.7,
+     "y": 2.6,
+     "z": 1558.6,
+     "side": "front",
+     "facing": "NE",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 10052.7,
+     "y": 2.6,
+     "z": 1559.9,
+     "side": "front",
+     "facing": "N",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 10053.9,
+     "y": 2.7,
+     "z": 1559.5,
+     "side": "front",
+     "facing": "NE",
+     "edge": 0.4
+    },
+    {
+     "prefab": "",
+     "x": 10063.9,
+     "y": 2.6,
+     "z": 1556.9,
+     "side": "front",
+     "facing": "E",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 10058.9,
+     "y": 2.6,
+     "z": 1558.3,
+     "side": "front",
+     "facing": "NE",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 10060.1,
+     "y": 2.7,
+     "z": 1557.9,
+     "side": "front",
+     "facing": "NE",
+     "edge": 0.4
+    },
+    {
+     "prefab": "",
+     "x": 10051.6,
+     "y": 2.6,
+     "z": 1560.2,
+     "side": "front",
+     "facing": "N",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 10046.5,
+     "y": 2.6,
+     "z": 1561.6,
+     "side": "front",
+     "facing": "N",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 10047.8,
+     "y": 2.7,
+     "z": 1561.2,
+     "side": "front",
+     "facing": "N",
+     "edge": 0.4
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b03"
+  },
+  {
+   "prefab": "{DC1CA32A90006916}Prefabs/Structures/Houses/Village/HouseAddon_Workshop_E_01/HouseAddon_Workshop_E_01.et",
+   "path": "Prefabs/Structures/Houses/Village/HouseAddon_Workshop_E_01/HouseAddon_Workshop_E_01.et",
+   "stem": "HouseAddon_Workshop_E_01",
+   "type": "shed",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10067.9,
+   "y": 2.3,
+   "z": 1549.5,
+   "yaw": 105,
+   "facing": "E",
+   "scale": 1,
+   "distance": 45.9,
+   "bearing": "E",
+   "footprint": {
+    "source": "catalog",
+    "w": 8.1,
+    "d": 7,
+    "h": 4.7,
+    "area": 56.7,
+    "cx": 10067.2,
+    "cz": 1549.69,
+    "corners": [
+     [
+      10064.87,
+      1554.51
+     ],
+     [
+      10062.77,
+      1546.68
+     ],
+     [
+      10069.53,
+      1544.87
+     ],
+     [
+      10071.63,
+      1552.7
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 1,
+   "firstFloor": 0.3,
+   "basement": 2.6,
+   "height": 4.7,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (1 floor)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 10070.9,
+     "y": 2.6,
+     "z": 1552,
+     "side": "front",
+     "facing": "NE",
+     "edge": 0.5
+    },
+    {
+     "prefab": "",
+     "x": 10070,
+     "y": 2.6,
+     "z": 1548.6,
+     "side": "front",
+     "facing": "E",
+     "edge": 0.5
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b04"
+  },
+  {
+   "prefab": "{DEBC2FB8DA61B83E}Prefabs/Structures/Industrial/Sheds/ShedMetal_02/ShedMetal_02_short_nowalls.et",
+   "path": "Prefabs/Structures/Industrial/Sheds/ShedMetal_02/ShedMetal_02_short_nowalls.et",
+   "stem": "ShedMetal_02_short_nowalls",
+   "type": "industrial",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10029.6,
+   "y": 2.7,
+   "z": 1594.3,
+   "yaw": 105,
+   "facing": "E",
+   "scale": 1,
+   "distance": 54.7,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 16.3,
+    "d": 11.2,
+    "h": 5.2,
+    "area": 182.6,
+    "cx": 10029.6,
+    "cz": 1594.3,
+    "corners": [
+     [
+      10026.3,
+      1603.62
+     ],
+     [
+      10022.08,
+      1587.88
+     ],
+     [
+      10032.9,
+      1584.98
+     ],
+     [
+      10037.12,
+      1600.72
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 5.2,
+   "basement": 0,
+   "height": 5.2,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b05"
+  },
+  {
+   "prefab": "{BBCEDBF2C4E3E896}Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Office.et",
+   "path": "Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Office.et",
+   "stem": "Warehouse_01_Office",
+   "type": "industrial",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10084.5,
+   "y": 2.5,
+   "z": 1529.2,
+   "yaw": -166,
+   "facing": "S",
+   "scale": 1,
+   "distance": 62.4,
+   "bearing": "E",
+   "footprint": {
+    "source": "catalog",
+    "w": 38.3,
+    "d": 19.2,
+    "h": 7.1,
+    "area": 735.4,
+    "cx": 10085.45,
+    "cz": 1527.53,
+    "corners": [
+     [
+      10106.35,
+      1532.21
+     ],
+     [
+      10069.19,
+      1541.48
+     ],
+     [
+      10064.55,
+      1522.85
+     ],
+     [
+      10101.71,
+      1513.58
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 1,
+   "firstFloor": 0,
+   "basement": 4,
+   "height": 7.1,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 6 door entities and a walkable floor (1 floor)"
+   },
+   "doors": 8,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b06"
+  },
+  {
+   "prefab": "{74FAABE8512145EF}Prefabs/Structures/Industrial/Repair/RampVehicle_01/RampVehicle_01_metal.et",
+   "path": "Prefabs/Structures/Industrial/Repair/RampVehicle_01/RampVehicle_01_metal.et",
+   "stem": "RampVehicle_01_metal",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10086.3,
+   "y": 2.5,
+   "z": 1544.3,
+   "yaw": 15,
+   "facing": "N",
+   "scale": 1,
+   "distance": 63.4,
+   "bearing": "E",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.1,
+    "d": 11.1,
+    "h": 1,
+    "area": 56.6,
+    "cx": 10086.3,
+    "cz": 1544.3,
+    "corners": [
+     [
+      10082.4,
+      1539.6
+     ],
+     [
+      10087.33,
+      1538.28
+     ],
+     [
+      10090.2,
+      1549
+     ],
+     [
+      10085.27,
+      1550.32
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 0.7,
+   "basement": 0,
+   "height": 1,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b07"
+  },
+  {
+   "prefab": "{BBCEDBF2C4E3E896}Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Office.et",
+   "path": "Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Office.et",
+   "stem": "Warehouse_01_Office",
+   "type": "industrial",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9964.2,
+   "y": 2.5,
+   "z": 1568.8,
+   "yaw": -163,
+   "facing": "S",
+   "scale": 1,
+   "distance": 65.5,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 38.3,
+    "d": 19.2,
+    "h": 7.1,
+    "area": 735.4,
+    "cx": 9965.06,
+    "cz": 1567.08,
+    "corners": [
+     [
+      9986.18,
+      1570.66
+     ],
+     [
+      9949.55,
+      1581.86
+     ],
+     [
+      9943.94,
+      1563.5
+     ],
+     [
+      9980.57,
+      1552.3
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 1,
+   "firstFloor": 0,
+   "basement": 4,
+   "height": 7.1,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 6 door entities and a walkable floor (1 floor)"
+   },
+   "doors": 8,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b08"
+  },
+  {
+   "prefab": "{1350F724723AAC87}Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_V3.et",
+   "path": "Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_V3.et",
+   "stem": "Warehouse_01_V3",
+   "type": "industrial",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10085.6,
+   "y": 3.2,
+   "z": 1576.5,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 72.5,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 41.3,
+    "d": 19.2,
+    "h": 7.1,
+    "area": 793,
+    "cx": 10085.05,
+    "cz": 1575.21,
+    "corners": [
+     [
+      10107.48,
+      1579.14
+     ],
+     [
+      10067.59,
+      1589.82
+     ],
+     [
+      10062.62,
+      1571.28
+     ],
+     [
+      10102.51,
+      1560.59
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 1,
+   "firstFloor": 0,
+   "basement": 4,
+   "height": 7.1,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (1 floor)"
+   },
+   "doors": 4,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b09"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9980.5,
+   "y": 2.7,
+   "z": 1612.4,
+   "yaw": 15,
+   "facing": "N",
+   "scale": 1,
+   "distance": 84,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9980.63,
+    "cz": 1612.99,
+    "corners": [
+     [
+      9976.98,
+      1608.84
+     ],
+     [
+      9981.72,
+      1607.57
+     ],
+     [
+      9984.28,
+      1617.14
+     ],
+     [
+      9979.54,
+      1618.41
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9979.6,
+     "y": 2.7,
+     "z": 1615.8,
+     "side": "left",
+     "facing": "N",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9982.9,
+     "y": 2.7,
+     "z": 1614.9,
+     "side": "right",
+     "facing": "NE",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b10"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10003.6,
+   "y": 2.6,
+   "z": 1622.4,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 84.7,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 10003.42,
+    "cz": 1621.83,
+    "corners": [
+     [
+      10007.07,
+      1625.98
+     ],
+     [
+      10002.33,
+      1627.25
+     ],
+     [
+      9999.77,
+      1617.68
+     ],
+     [
+      10004.51,
+      1616.41
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 10004.4,
+     "y": 2.6,
+     "z": 1619,
+     "side": "left",
+     "facing": "S",
+     "edge": 0.8
+    },
+    {
+     "prefab": "",
+     "x": 10001.1,
+     "y": 2.6,
+     "z": 1619.9,
+     "side": "right",
+     "facing": "SW",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b11"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9998.9,
+   "y": 2.6,
+   "z": 1623.6,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 87,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9998.75,
+    "cz": 1623.09,
+    "corners": [
+     [
+      10002.4,
+      1627.24
+     ],
+     [
+      9997.66,
+      1628.51
+     ],
+     [
+      9995.1,
+      1618.94
+     ],
+     [
+      9999.84,
+      1617.67
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9999.8,
+     "y": 2.6,
+     "z": 1620.3,
+     "side": "left",
+     "facing": "S",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9996.5,
+     "y": 2.6,
+     "z": 1621.2,
+     "side": "right",
+     "facing": "SW",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b12"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9975.8,
+   "y": 2.7,
+   "z": 1613.7,
+   "yaw": 15,
+   "facing": "N",
+   "scale": 1,
+   "distance": 87.5,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9975.99,
+    "cz": 1614.24,
+    "corners": [
+     [
+      9972.34,
+      1610.09
+     ],
+     [
+      9977.08,
+      1608.82
+     ],
+     [
+      9979.65,
+      1618.39
+     ],
+     [
+      9974.9,
+      1619.66
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9975,
+     "y": 2.7,
+     "z": 1617,
+     "side": "left",
+     "facing": "N",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9978.3,
+     "y": 2.7,
+     "z": 1616.1,
+     "side": "right",
+     "facing": "NE",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b13"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9994.2,
+   "y": 2.6,
+   "z": 1624.9,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 89.7,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9994.06,
+    "cz": 1624.36,
+    "corners": [
+     [
+      9997.71,
+      1628.51
+     ],
+     [
+      9992.97,
+      1629.78
+     ],
+     [
+      9990.41,
+      1620.21
+     ],
+     [
+      9995.15,
+      1618.94
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9995.1,
+     "y": 2.6,
+     "z": 1621.6,
+     "side": "left",
+     "facing": "S",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9991.8,
+     "y": 2.6,
+     "z": 1622.5,
+     "side": "right",
+     "facing": "SW",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b14"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9971.1,
+   "y": 2.7,
+   "z": 1615,
+   "yaw": 15,
+   "facing": "N",
+   "scale": 1,
+   "distance": 91.2,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9971.3,
+    "cz": 1615.51,
+    "corners": [
+     [
+      9967.65,
+      1611.36
+     ],
+     [
+      9972.39,
+      1610.09
+     ],
+     [
+      9974.95,
+      1619.66
+     ],
+     [
+      9970.21,
+      1620.93
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9970.3,
+     "y": 2.7,
+     "z": 1618.3,
+     "side": "left",
+     "facing": "N",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9973.6,
+     "y": 2.7,
+     "z": 1617.4,
+     "side": "right",
+     "facing": "NE",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b15"
+  },
+  {
+   "prefab": "{BE70E3BA6C1911A9}Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Workshop.et",
+   "path": "Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Workshop.et",
+   "stem": "Warehouse_01_Workshop",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10110.1,
+   "y": 3,
+   "z": 1570.1,
+   "yaw": 105,
+   "facing": "E",
+   "scale": 1,
+   "distance": 92.2,
+   "bearing": "E",
+   "footprint": {
+    "source": "catalog",
+    "w": 9.7,
+    "d": 10.4,
+    "h": 5.5,
+    "area": 100.9,
+    "cx": 10110.1,
+    "cz": 1570.1,
+    "corners": [
+     [
+      10106.33,
+      1576.13
+     ],
+     [
+      10103.82,
+      1566.76
+     ],
+     [
+      10113.87,
+      1564.07
+     ],
+     [
+      10116.38,
+      1573.44
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 0.1,
+   "basement": 4,
+   "height": 5.5,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 3 door entities and a walkable floor (1 floor)"
+   },
+   "doors": 4,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 10109.5,
+     "y": 3,
+     "z": 1574.9,
+     "side": "left",
+     "facing": "N",
+     "edge": 0.3
+    },
+    {
+     "prefab": "",
+     "x": 10105.6,
+     "y": 3,
+     "z": 1571.3,
+     "side": "back",
+     "facing": "W",
+     "edge": 0.5
+    },
+    {
+     "prefab": "",
+     "x": 10109.5,
+     "y": 3,
+     "z": 1565.5,
+     "side": "right",
+     "facing": "S",
+     "edge": 0.2
+    },
+    {
+     "prefab": "",
+     "x": 10112,
+     "y": 3,
+     "z": 1564.8,
+     "side": "right",
+     "facing": "S",
+     "edge": 0.2
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b16"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9989.6,
+   "y": 2.6,
+   "z": 1626.2,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 92.4,
+   "bearing": "N",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9989.44,
+    "cz": 1625.61,
+    "corners": [
+     [
+      9993.09,
+      1629.76
+     ],
+     [
+      9988.35,
+      1631.03
+     ],
+     [
+      9985.79,
+      1621.46
+     ],
+     [
+      9990.53,
+      1620.19
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9990.5,
+     "y": 2.6,
+     "z": 1622.8,
+     "side": "left",
+     "facing": "S",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9987.1,
+     "y": 2.6,
+     "z": 1623.7,
+     "side": "right",
+     "facing": "SW",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b17"
+  },
+  {
+   "prefab": "{389D6DF9941FF22D}Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_grey.et",
+   "path": "Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_grey.et",
+   "stem": "FuelTank_01_grey",
+   "type": "industrial-tank",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9930.6,
+   "y": 2.7,
+   "z": 1545.9,
+   "yaw": -5,
+   "facing": "N",
+   "scale": 1,
+   "distance": 92.6,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.2,
+    "d": 4.6,
+    "h": 8.5,
+    "area": 23.9,
+    "cx": 9930.6,
+    "cz": 1545.9,
+    "corners": [
+     [
+      9928.21,
+      1543.38
+     ],
+     [
+      9933.39,
+      1543.84
+     ],
+     [
+      9932.99,
+      1548.42
+     ],
+     [
+      9927.81,
+      1547.96
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 7.2,
+   "basement": 0,
+   "height": 8.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b18"
+  },
+  {
+   "prefab": "{389D6DF9941FF22D}Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_grey.et",
+   "path": "Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_grey.et",
+   "stem": "FuelTank_01_grey",
+   "type": "industrial-tank",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9930.1,
+   "y": 2.7,
+   "z": 1552.4,
+   "yaw": -5,
+   "facing": "N",
+   "scale": 1,
+   "distance": 93.7,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.2,
+    "d": 4.6,
+    "h": 8.5,
+    "area": 23.9,
+    "cx": 9930.1,
+    "cz": 1552.4,
+    "corners": [
+     [
+      9927.71,
+      1549.88
+     ],
+     [
+      9932.89,
+      1550.34
+     ],
+     [
+      9932.49,
+      1554.92
+     ],
+     [
+      9927.31,
+      1554.46
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 7.2,
+   "basement": 0,
+   "height": 8.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b19"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9966.5,
+   "y": 2.7,
+   "z": 1616.2,
+   "yaw": 15,
+   "facing": "N",
+   "scale": 1,
+   "distance": 94.9,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9966.67,
+    "cz": 1616.77,
+    "corners": [
+     [
+      9963.02,
+      1612.62
+     ],
+     [
+      9967.76,
+      1611.35
+     ],
+     [
+      9970.32,
+      1620.92
+     ],
+     [
+      9965.58,
+      1622.19
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9965.6,
+     "y": 2.7,
+     "z": 1619.6,
+     "side": "left",
+     "facing": "N",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9969,
+     "y": 2.7,
+     "z": 1618.7,
+     "side": "right",
+     "facing": "NE",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b20"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9985,
+   "y": 2.6,
+   "z": 1627.4,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 95.3,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9984.81,
+    "cz": 1626.87,
+    "corners": [
+     [
+      9988.46,
+      1631.02
+     ],
+     [
+      9983.72,
+      1632.29
+     ],
+     [
+      9981.16,
+      1622.72
+     ],
+     [
+      9985.9,
+      1621.45
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9985.9,
+     "y": 2.6,
+     "z": 1624.1,
+     "side": "left",
+     "facing": "S",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9982.5,
+     "y": 2.6,
+     "z": 1625,
+     "side": "right",
+     "facing": "SW",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b21"
+  },
+  {
+   "prefab": "{389D6DF9941FF22D}Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_grey.et",
+   "path": "Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_grey.et",
+   "stem": "FuelTank_01_grey",
+   "type": "industrial-tank",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9929.5,
+   "y": 2.7,
+   "z": 1558.9,
+   "yaw": -5,
+   "facing": "N",
+   "scale": 1,
+   "distance": 95.4,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.2,
+    "d": 4.6,
+    "h": 8.5,
+    "area": 23.9,
+    "cx": 9929.5,
+    "cz": 1558.9,
+    "corners": [
+     [
+      9927.11,
+      1556.38
+     ],
+     [
+      9932.29,
+      1556.84
+     ],
+     [
+      9931.89,
+      1561.42
+     ],
+     [
+      9926.71,
+      1560.96
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 7.2,
+   "basement": 0,
+   "height": 8.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b22"
+  },
+  {
+   "prefab": "{389D6DF9941FF22D}Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_grey.et",
+   "path": "Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_01/FuelTank_01_grey.et",
+   "stem": "FuelTank_01_grey",
+   "type": "industrial-tank",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9928.9,
+   "y": 2.7,
+   "z": 1565.3,
+   "yaw": -5,
+   "facing": "N",
+   "scale": 1,
+   "distance": 97.4,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 5.2,
+    "d": 4.6,
+    "h": 8.5,
+    "area": 23.9,
+    "cx": 9928.9,
+    "cz": 1565.3,
+    "corners": [
+     [
+      9926.51,
+      1562.78
+     ],
+     [
+      9931.69,
+      1563.24
+     ],
+     [
+      9931.29,
+      1567.82
+     ],
+     [
+      9926.11,
+      1567.36
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 7.2,
+   "basement": 0,
+   "height": 8.5,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b23"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9980.3,
+   "y": 2.6,
+   "z": 1628.7,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 98.4,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9980.17,
+    "cz": 1628.13,
+    "corners": [
+     [
+      9983.82,
+      1632.28
+     ],
+     [
+      9979.08,
+      1633.55
+     ],
+     [
+      9976.52,
+      1623.98
+     ],
+     [
+      9981.26,
+      1622.71
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9981.2,
+     "y": 2.6,
+     "z": 1625.3,
+     "side": "left",
+     "facing": "S",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9977.9,
+     "y": 2.6,
+     "z": 1626.2,
+     "side": "right",
+     "facing": "SW",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b24"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9975.6,
+   "y": 2.6,
+   "z": 1629.9,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 101.6,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9975.47,
+    "cz": 1629.4,
+    "corners": [
+     [
+      9979.12,
+      1633.54
+     ],
+     [
+      9974.38,
+      1634.81
+     ],
+     [
+      9971.82,
+      1625.25
+     ],
+     [
+      9976.56,
+      1623.98
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9976.5,
+     "y": 2.6,
+     "z": 1626.6,
+     "side": "left",
+     "facing": "S",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9973.2,
+     "y": 2.6,
+     "z": 1627.5,
+     "side": "right",
+     "facing": "SW",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b25"
+  },
+  {
+   "prefab": "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "path": "Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et",
+   "stem": "Garage_E_01",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9971,
+   "y": 2.6,
+   "z": 1631.2,
+   "yaw": -165,
+   "facing": "S",
+   "scale": 1,
+   "distance": 105,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 4.9,
+    "d": 9.9,
+    "h": 3.3,
+    "area": 48.5,
+    "cx": 9970.84,
+    "cz": 1630.65,
+    "corners": [
+     [
+      9974.49,
+      1634.8
+     ],
+     [
+      9969.75,
+      1636.07
+     ],
+     [
+      9967.19,
+      1626.5
+     ],
+     [
+      9971.93,
+      1625.23
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 0,
+   "height": 3.3,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 2 door entities and a walkable floor (2 floors)"
+   },
+   "doors": 2,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 9971.9,
+     "y": 2.6,
+     "z": 1627.9,
+     "side": "left",
+     "facing": "S",
+     "edge": 0.7
+    },
+    {
+     "prefab": "",
+     "x": 9968.6,
+     "y": 2.6,
+     "z": 1628.8,
+     "side": "right",
+     "facing": "SW",
+     "edge": 0.7
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b26"
+  },
+  {
+   "prefab": "{80DF3BD810D032AF}Prefabs/Structures/Industrial/Towers/LightTower_01/LightTower_01.et",
+   "path": "Prefabs/Structures/Industrial/Towers/LightTower_01/LightTower_01.et",
+   "stem": "LightTower_01",
+   "type": "industrial-tower",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10129.2,
+   "y": 2.5,
+   "z": 1535.2,
+   "yaw": 15,
+   "facing": "N",
+   "scale": 1,
+   "distance": 106.3,
+   "bearing": "E",
+   "footprint": {
+    "source": "catalog",
+    "w": 2.3,
+    "d": 1.9,
+    "h": 16.2,
+    "area": 4.4,
+    "cx": 10129.05,
+    "cz": 1534.88,
+    "corners": [
+     [
+      10127.69,
+      1534.26
+     ],
+     [
+      10129.91,
+      1533.66
+     ],
+     [
+      10130.41,
+      1535.5
+     ],
+     [
+      10128.19,
+      1536.1
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": null,
+   "firstFloor": null,
+   "basement": 0,
+   "height": 16.2,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b27"
+  },
+  {
+   "prefab": "{4DC0293EF161C898}Prefabs/Structures/Industrial/Houses/Workshop_02/Workshop_02.et",
+   "path": "Prefabs/Structures/Industrial/Houses/Workshop_02/Workshop_02.et",
+   "stem": "Workshop_02",
+   "type": "garage",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 10104.2,
+   "y": 9.8,
+   "z": 1610.3,
+   "yaw": 106,
+   "facing": "E",
+   "scale": 1,
+   "distance": 107.4,
+   "bearing": "NE",
+   "footprint": {
+    "source": "catalog",
+    "w": 8.9,
+    "d": 15.5,
+    "h": 6.2,
+    "area": 138,
+    "cx": 10102.7,
+    "cz": 1610.69,
+    "corners": [
+     [
+      10096.48,
+      1617.1
+     ],
+     [
+      10094.02,
+      1608.55
+     ],
+     [
+      10108.92,
+      1604.29
+     ],
+     [
+      10111.38,
+      1612.83
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 1,
+   "firstFloor": 0.5,
+   "basement": 3,
+   "height": 6.2,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 4 door entities and a walkable floor (1 floor)"
+   },
+   "doors": 4,
+   "entrances": [
+    {
+     "prefab": "",
+     "x": 10109.5,
+     "y": 10.3,
+     "z": 1608.1,
+     "side": "front",
+     "facing": "E",
+     "edge": 0.5
+    }
+   ],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b28"
+  },
+  {
+   "prefab": "{C7A59DCCFF7BF19F}Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_02/FuelTank_02_Base.et",
+   "path": "Prefabs/Structures/Industrial/Containers/FuelTanks/FuelTank_02/FuelTank_02_Base.et",
+   "stem": "FuelTank_02_Base",
+   "type": "industrial-tank",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9916.2,
+   "y": 2.6,
+   "z": 1578.3,
+   "yaw": 125,
+   "facing": "SE",
+   "scale": 1,
+   "distance": 113.5,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 9.1,
+    "d": 2.8,
+    "h": 3.2,
+    "area": 25.5,
+    "cx": 9915.31,
+    "cz": 1577.03,
+    "corners": [
+     [
+      9916.77,
+      1581.56
+     ],
+     [
+      9911.55,
+      1574.11
+     ],
+     [
+      9913.85,
+      1572.5
+     ],
+     [
+      9919.07,
+      1579.95
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 2,
+   "firstFloor": 0,
+   "basement": 4.5,
+   "height": 3.2,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b29"
+  },
+  {
+   "prefab": "{DEBC2FB8DA61B83E}Prefabs/Structures/Industrial/Sheds/ShedMetal_02/ShedMetal_02_short_nowalls.et",
+   "path": "Prefabs/Structures/Industrial/Sheds/ShedMetal_02/ShedMetal_02_short_nowalls.et",
+   "stem": "ShedMetal_02_short_nowalls",
+   "type": "industrial",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9907.4,
+   "y": 2.5,
+   "z": 1562.4,
+   "yaw": 126,
+   "facing": "SE",
+   "scale": 1,
+   "distance": 117.8,
+   "bearing": "W",
+   "footprint": {
+    "source": "catalog",
+    "w": 16.3,
+    "d": 11.2,
+    "h": 5.2,
+    "area": 182.6,
+    "cx": 9907.4,
+    "cz": 1562.4,
+    "corners": [
+     [
+      9907.66,
+      1572.29
+     ],
+     [
+      9898.08,
+      1559.1
+     ],
+     [
+      9907.14,
+      1552.51
+     ],
+     [
+      9916.72,
+      1565.7
+     ]
+    ]
+   },
+   "floors": 1,
+   "firstFloor": 5.2,
+   "basement": 0,
+   "height": 5.2,
+   "interior": {
+    "value": "no",
+    "basis": "catalog: no door entity and no walkable floor"
+   },
+   "doors": 0,
+   "entrances": [],
+   "entrancesKnown": false,
+   "matched": false,
+   "id": "b30"
+  },
+  {
+   "prefab": "{BBCEDBF2C4E3E896}Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Office.et",
+   "path": "Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Office.et",
+   "stem": "Warehouse_01_Office",
+   "type": "industrial",
+   "civic": false,
+   "home": false,
+   "ruin": false,
+   "name": "",
+   "x": 9951.1,
+   "y": 4.1,
+   "z": 1633.9,
+   "yaw": -76,
+   "facing": "W",
+   "scale": 1,
+   "distance": 118.3,
+   "bearing": "NW",
+   "footprint": {
+    "source": "catalog",
+    "w": 38.3,
+    "d": 19.2,
+    "h": 7.1,
+    "area": 735.4,
+    "cx": 9949.47,
+    "cz": 1632.88,
+    "corners": [
+     [
+      9954.15,
+      1611.98
+     ],
+     [
+      9963.42,
+      1649.14
+     ],
+     [
+      9944.79,
+      1653.78
+     ],
+     [
+      9935.52,
+      1616.62
+     ]
+    ],
+    "note": "centred on the engine's bounds (the catalog gives extents only)"
+   },
+   "floors": 1,
+   "firstFloor": 0,
+   "basement": 4,
+   "height": 7.1,
+   "interior": {
+    "value": "yes",
+    "basis": "catalog: 6 door entities and a walkable floor (1 floor)"
+   },
+   "doors": 8,
+   "entrances": [],
+   "entrancesKnown": true,
+   "matched": true,
+   "id": "b31"
+  }
+ ],
+ "props": [
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 10009.5,
+   "y": 2.1,
+   "z": 1537.7,
+   "yaw": -166,
+   "distance": 13.7,
+   "size": [
+    1.6,
+    11.3,
+    3.7
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 10032.6,
+   "y": 2.5,
+   "z": 1551.1,
+   "yaw": -75,
+   "distance": 14.7,
+   "size": [
+    3.6,
+    11.3,
+    1.6
+   ]
+  },
+  {
+   "prefab": "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et",
+   "stem": "LampStreet_E_01_6m",
+   "kind": "street-lamp",
+   "x": 10016.3,
+   "y": 2.5,
+   "z": 1554.6,
+   "yaw": -115.4,
+   "distance": 16.1,
+   "size": [
+    1.1,
+    6.2,
+    1.1
+   ]
+  },
+  {
+   "prefab": "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et",
+   "stem": "BenchStreet_02",
+   "kind": "bench",
+   "x": 10006.6,
+   "y": 2.9,
+   "z": 1546.2,
+   "yaw": -164.7,
+   "distance": 17.5,
+   "size": [
+    2.3,
+    1,
+    1.3
+   ]
+  },
+  {
+   "prefab": "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et",
+   "stem": "BenchStreet_02",
+   "kind": "bench",
+   "x": 10023.3,
+   "y": 2.7,
+   "z": 1564.4,
+   "yaw": 105.5,
+   "distance": 24.4,
+   "size": [
+    1.3,
+    1,
+    2.3
+   ]
+  },
+  {
+   "prefab": "{DCBA625E523D7841}Prefabs/Structures/Civilian/MessageBoard/Filled/MessageBoardSmall_01_pole_filled_V7.et",
+   "stem": "MessageBoardSmall_01_pole_filled_V7",
+   "kind": "notice-board",
+   "x": 9993.9,
+   "y": 2.1,
+   "z": 1543.4,
+   "yaw": -75.4,
+   "distance": 29.3,
+   "size": [
+    0.4,
+    2.4,
+    1.3
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 10008.7,
+   "y": 2.3,
+   "z": 1576.2,
+   "yaw": 16.4,
+   "distance": 38.9,
+   "size": [
+    1.7,
+    11.3,
+    3.6
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10012.8,
+   "y": -9.4,
+   "z": 1498.2,
+   "yaw": -164.5,
+   "distance": 43.1,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10012.8,
+   "y": -1.4,
+   "z": 1498.1,
+   "yaw": -164.5,
+   "distance": 43.1,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 10065.1,
+   "y": 2.3,
+   "z": 1525.5,
+   "yaw": -168.2,
+   "distance": 44.5,
+   "size": [
+    1.4,
+    11.3,
+    3.7
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 9977.2,
+   "y": 2.1,
+   "z": 1542.7,
+   "yaw": 168.9,
+   "distance": 45.9,
+   "size": [
+    1.4,
+    11.3,
+    3.7
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 9993.5,
+   "y": -9.9,
+   "z": 1503.5,
+   "yaw": -164.5,
+   "distance": 46.9,
+   "size": [
+    21.4,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 9993.5,
+   "y": -1.4,
+   "z": 1503.5,
+   "yaw": -164.5,
+   "distance": 46.9,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10032,
+   "y": -9.3,
+   "z": 1492.8,
+   "yaw": -164.5,
+   "distance": 48,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10032,
+   "y": -1.4,
+   "z": 1492.8,
+   "yaw": -164.5,
+   "distance": 48.1,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{34B1ABE52532D51A}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_corner_30_inner.et",
+   "stem": "PierConcrete_01_corner_30_inner",
+   "kind": "pier-or-dock",
+   "x": 9984.3,
+   "y": -1.4,
+   "z": 1506.1,
+   "yaw": -158.5,
+   "distance": 51.5,
+   "size": [
+    7.7,
+    8.1,
+    9.6
+   ]
+  },
+  {
+   "prefab": "{FF45F0D3CBF5F8A6}Prefabs/Structures/Infrastructure/Bus/BusShed_E_01/BusShed_E_01_green.et",
+   "stem": "BusShed_E_01_green",
+   "kind": "bus-shelter",
+   "x": 10021.7,
+   "y": 2.8,
+   "z": 1598.8,
+   "yaw": -93,
+   "distance": 58.8,
+   "size": [
+    2.6,
+    3.7,
+    4.1
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10051.2,
+   "y": -9.4,
+   "z": 1487.5,
+   "yaw": -164.5,
+   "distance": 59.6,
+   "size": [
+    21.4,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10051.3,
+   "y": -1.4,
+   "z": 1487.4,
+   "yaw": -164.5,
+   "distance": 59.7,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 10047.6,
+   "y": 2.7,
+   "z": 1595,
+   "yaw": -164.6,
+   "distance": 60.3,
+   "size": [
+    1.6,
+    11.3,
+    3.7
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 9971.6,
+   "y": -1.4,
+   "z": 1504.9,
+   "yaw": 170.9,
+   "distance": 62.3,
+   "size": [
+    21.1,
+    8.1,
+    11.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 9971.4,
+   "y": -9.3,
+   "z": 1504.8,
+   "yaw": 171,
+   "distance": 62.5,
+   "size": [
+    21.1,
+    8.1,
+    11.3
+   ]
+  },
+  {
+   "prefab": "{7FCD4E7C25D886A8}Prefabs/Structures/Signs/Traffic/SignBusStop_01.et",
+   "stem": "SignBusStop_01",
+   "kind": "bus-shelter",
+   "x": 10020.5,
+   "y": 2.8,
+   "z": 1602.6,
+   "yaw": -102.3,
+   "distance": 62.6,
+   "size": [
+    0.7,
+    2.9,
+    0.5
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 9975.1,
+   "y": 2.4,
+   "z": 1585.9,
+   "yaw": 13.4,
+   "distance": 66.4,
+   "size": [
+    1.6,
+    11.4,
+    4
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 10089.5,
+   "y": 2.5,
+   "z": 1537.9,
+   "yaw": 14.1,
+   "distance": 66.5,
+   "size": [
+    1.6,
+    11.3,
+    3.7
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 10084.5,
+   "y": 2.5,
+   "z": 1567.3,
+   "yaw": -162.6,
+   "distance": 67.3,
+   "size": [
+    1.8,
+    11.3,
+    3.6
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 9949.7,
+   "y": 2.3,
+   "z": 1540.1,
+   "yaw": 168.9,
+   "distance": 73.3,
+   "size": [
+    1.4,
+    11.3,
+    3.7
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10070.5,
+   "y": -9.3,
+   "z": 1482.1,
+   "yaw": -164.5,
+   "distance": 74.9,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10070.5,
+   "y": -1.4,
+   "z": 1482.1,
+   "yaw": -164.3,
+   "distance": 74.9,
+   "size": [
+    21.5,
+    8.1,
+    13.4
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 9951.8,
+   "y": -1.4,
+   "z": 1501.8,
+   "yaw": 170.9,
+   "distance": 80.8,
+   "size": [
+    21.1,
+    8.1,
+    11.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 9951.7,
+   "y": -9.3,
+   "z": 1501.7,
+   "yaw": 171,
+   "distance": 80.9,
+   "size": [
+    21.1,
+    8.1,
+    11.3
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 10104.4,
+   "y": 2.3,
+   "z": 1515.2,
+   "yaw": -167.5,
+   "distance": 85.1,
+   "size": [
+    1.4,
+    11.2,
+    3.7
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 9935.5,
+   "y": 2.5,
+   "z": 1556.4,
+   "yaw": 82.2,
+   "distance": 89.1,
+   "size": [
+    3.6,
+    11.2,
+    1.2
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10089.6,
+   "y": -1.4,
+   "z": 1476.8,
+   "yaw": -164.5,
+   "distance": 91.8,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10089.7,
+   "y": -9.3,
+   "z": 1476.8,
+   "yaw": -164.5,
+   "distance": 91.9,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 9941,
+   "y": 3.6,
+   "z": 1593.8,
+   "yaw": 11.9,
+   "distance": 98.1,
+   "size": [
+    1.6,
+    11.4,
+    4.2
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 9932.1,
+   "y": -1.4,
+   "z": 1498.6,
+   "yaw": 170.9,
+   "distance": 99.9,
+   "size": [
+    21.1,
+    8.1,
+    11.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 9932,
+   "y": -9.3,
+   "z": 1498.6,
+   "yaw": 171,
+   "distance": 100,
+   "size": [
+    21.1,
+    8.1,
+    11.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10108.9,
+   "y": -1.4,
+   "z": 1471.5,
+   "yaw": -164.5,
+   "distance": 109.9,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10108.9,
+   "y": -9.4,
+   "z": 1471.5,
+   "yaw": -164.5,
+   "distance": 109.9,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{614C7CCF23A6FB40}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LampStreet_E_03_single.et",
+   "stem": "LampStreet_E_03_single",
+   "kind": "street-lamp",
+   "x": 9912.8,
+   "y": 2.6,
+   "z": 1534.6,
+   "yaw": 175.1,
+   "distance": 110.4,
+   "size": [
+    1,
+    11.3,
+    3.6
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 9912.4,
+   "y": -1.4,
+   "z": 1495.5,
+   "yaw": 171,
+   "distance": 119.3,
+   "size": [
+    21.1,
+    8.1,
+    11.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 9912.4,
+   "y": -9.3,
+   "z": 1495.5,
+   "yaw": 171,
+   "distance": 119.3,
+   "size": [
+    21.1,
+    8.1,
+    11.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10128.1,
+   "y": -9.3,
+   "z": 1466.1,
+   "yaw": -164.5,
+   "distance": 128.5,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  },
+  {
+   "prefab": "{DB3F36604A282237}Prefabs/Structures/Infrastructure/Naval/Piers/PierConcrete_01_20m.et",
+   "stem": "PierConcrete_01_20m",
+   "kind": "pier-or-dock",
+   "x": 10128.2,
+   "y": -1.4,
+   "z": 1466.1,
+   "yaw": -164.5,
+   "distance": 128.6,
+   "size": [
+    21.5,
+    8.1,
+    13.3
+   ]
+  }
+ ],
+ "propCounts": {
+  "street-lamp": 15,
+  "pier-or-dock": 25,
+  "bus-shelter": 2,
+  "bench": 2,
+  "notice-board": 1
+ },
+ "freePlots": {
+  "plots": [
+   {
+    "id": "p1",
+    "x": 10041,
+    "z": 1639,
+    "width": 20,
+    "depth": 34,
+    "area": 680,
+    "ground": {
+     "min": 5.8,
+     "max": 12.4
+    },
+    "nearestRoad": {
+     "name": "E-W road r05",
+     "distance": 28.6
+    },
+    "nearestBuilding": {
+     "id": "b11",
+     "type": "garage",
+     "stem": "Garage_E_01",
+     "distance": 36.3
+    },
+    "distance": 100.6
+   },
+   {
+    "id": "p2",
+    "x": 9987,
+    "z": 1643,
+    "width": 28,
+    "depth": 14,
+    "area": 392,
+    "ground": {
+     "min": 2.8,
+     "max": 5.6
+    },
+    "nearestRoad": {
+     "name": "E-W road r47",
+     "distance": 21.2
+    },
+    "nearestBuilding": {
+     "id": "b24",
+     "type": "garage",
+     "stem": "Garage_E_01",
+     "distance": 11.2
+    },
+    "distance": 109.1
+   },
+   {
+    "id": "p3",
+    "x": 10127,
+    "z": 1566,
+    "width": 16,
+    "depth": 24,
+    "area": 384,
+    "ground": {
+     "min": 2.7,
+     "max": 4
+    },
+    "nearestRoad": {
+     "name": "N-S road r13",
+     "distance": 16.9
+    },
+    "nearestBuilding": {
+     "id": "b16",
+     "type": "garage",
+     "stem": "Warehouse_01_Workshop",
+     "distance": 12.2
+    },
+    "distance": 107.2
+   }
+  ],
+  "note": "plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildings, 4.5 m off a road's centre line, 2 m off a tree, on ground under 12 degrees; axis aligned, not the best use of the land"
+ },
+ "pictures": [
+  {
+   "role": "overview",
+   "file": "img/overview-top.jpg",
+   "caption": "from above, north up"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-top-labelled.jpg",
+   "caption": "from above, north up, the mapped buildings labelled"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-wide.jpg",
+   "caption": "wide, from the south"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob270.jpg",
+   "caption": "from the west"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob000.jpg",
+   "caption": "from the north"
+  },
+  {
+   "role": "overview",
+   "file": "img/overview-ob090.jpg",
+   "caption": "from the east"
+  },
+  {
+   "role": "main-street",
+   "file": "img/main-street-wide.jpg",
+   "caption": "E-W road r05 (E-W), looking along it"
+  },
+  {
+   "role": "main-street",
+   "file": "img/main-street-ob090.jpg",
+   "caption": "from the east"
+  }
+ ],
+ "notes": [
+  "buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 29 of 31 matched an entity of the engine dump, which adds the door positions, and the other 2 have no entrances listed",
+  "44 quay, pier and waterworks pieces are counted, not listed"
+ ]
+}
