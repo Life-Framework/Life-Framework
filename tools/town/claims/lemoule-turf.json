@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "lemoule",
+  "slot": "turf",
+  "plot": "p8",
+  "hostless": true,
+  "kit": "lemoule-turf",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_lemoule_turf.layer",
+  "kinds": [
+    "turf-pole"
+  ],
+  "rows": 6,
+  "destruction": {
+    "mode": "none",
+    "reason": "hostless plot: no building stands in the slot"
+  },
+  "date": "2026-12-04"
+}

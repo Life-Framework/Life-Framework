@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "place": "lemoule",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "lemoule",
+      "building": "b01"
+    },
+    {
+      "place": "lemoule",
+      "building": "b04"
+    },
+    {
+      "place": "lemoule",
+      "building": "b06"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_lemoule_street-life.layer",
+  "kinds": [],
+  "rows": 5,
+  "date": "2026-12-04"
+}
