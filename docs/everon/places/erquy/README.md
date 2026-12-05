@@ -36,7 +36,7 @@ garage, the turf pole and the two outposts drops, the shape of [Régina](../regi
 |---|---|---|
 | hall | b20, `House_Village_E_1L03t` (10863.1, 11742.9) | The tool's own pick: 663 m2, 13 doors, 18 m off the main street. Five hall kits already fit this shell (`villeneuf-hall` and four more), so `erquy-hall` is a copy of the village hall rows. The cottage b01 at the junction is too small for a desk and a counter. |
 | board | b20 kerb (shared) | The one public frontage on the main street. The tool's pick b01 is a cottage that stays a home. |
-| garage | b56, `Workshop_01_Main` (10977.4, 11834.7) | 92.7 m2, 5 doors, a walkable floor, at the workshop yard 141 m north. The shell `villeneuf-garage` fits. The tool's pick b58 (`Workshop_02`, 176 m out) has one door and no kit; b10 is a house garage. |
+| garage | b46, `Workshop_01_Garage` (10954.9, 11802.4) | 48.1 m2, 3 doors, a walkable floor, at the workshop yard 103 m north (the lead's choice at approval; b56 was 141 m out). The shell `lamentin-garage` fits (Lamentin b47, #6952). The tool's pick b58 (`Workshop_02`, 176 m out) has one door and no kit; b10 is a house garage. |
 | turf | free plot p3, hostless (10979.7, 11754.2) | 74 x 56 m, ground 21.2 to 24.6 m, 50 m off the road, clear of every home. The tool's pick p5 falls 6 m and is 125 m out; p5 is the alternative. |
 | street-life | drops on b01, b02, b07 | One bench, bin or flower-box drop per house: the junction, the south road and the north road. |
 | parked-cars | drops on b01, b02, b07, b15, b50 | One car outside each home for sale, so every approach is occupied. |
@@ -46,11 +46,9 @@ the cottage b01 and a shop on the house b02 (Erquy has no pub or shop building; 
 on b07 (the homes are for sale instead), a depot on the barn b51 (no walkable floor), and found nothing for fuel or a
 factory. The farm-plot and speedtrap plots (p4, p3) sit 78 to 170 m out and are not used.
 
-**Calls for the lead.** (1) The garage b56 is 141 m from the middle of the village; take b46 (`Workshop_01_Garage`,
-103 m, kits `lamentin-garage` and `levie-garage`) if closer matters more. b10 (57 m2, 42 m out) is a house's garage, sold
-with b02, and is not a candidate.
-(2) The turf plot p3 (3.4 m of fall, 78 m out) versus p5 (6 m of fall, 125 m out). (3) The harbour 270 m west has a pier
-shed and a workshop and no purpose here; it is a place of its own if the lead wants it surveyed.
+**Calls for the lead (decided 2026-12-05).** (1) The garage moves to the closer shell b46 (103 m; b56 was 141 m);
+`erquy-garage` is a copy of `lamentin-garage`. b10 (57 m2, 42 m out) is a house's garage, sold with b02, and is not a
+candidate. (2) The turf pole stays on p3 (p5 is the alternative). (3) No separate harbour survey for now.
 
 ## The purpose table (`purpose.json`)
 
@@ -60,10 +58,10 @@ buildings, 0 errors; the carriers are #7172's job, so each row warns `NO CARRIER
 | Purpose | Buildings | Notes |
 |---|---|---|
 | a, for sale | b01 cottage T1 $4000, b15 cottage T1 $4000, b02 family house T3 $12000, b07 family house T3 $12000, b50 farmhouse T5 $20000 | Five homes nobody lives in, each with a `houseId`. Sold with them: shed b05 and garage b10 (b02), garage b11 and shed b12 (b07), shed b29 (b15), shed b27, barn b37 and greenhouse b44 (b50). |
-| b, slot | hall b20, garage b56 | Both `planned`: the fit cards place them. |
+| b, slot | hall b20, garage b46 | Both `planned`: the fit cards place them. |
 | c, resident | b03 green farmhouse (Mr. Y. Guillou), b06 villa (Mrs. M. Thibault), b17 house (Mr. E. Lemoine) | Locked to players, a brass name plate on the entrance wall. Locked with them: shed b08, greenhouse b13 and barn b19 (b03), shed b04 (b06), shed b21 and barn b28 (b17). |
 | d, civic | chapel b47 | Fermé until a card opens it. |
-| e, locked | sheds b35 and b53, barns b42 and b51, workshops b45, b46, b57 and b58, hayloft b55 | Propriété privée. |
+| e, locked | sheds b35 and b53, barns b42 and b51, workshops b45, b56, b57 and b58, hayloft b55 | Propriété privée. |
 
 Tiers and prices come from the Saint-Philippe table in the file. Home names are neutral descriptions (pack strings come
 with the homes card).
