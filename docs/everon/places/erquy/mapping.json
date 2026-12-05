@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "erquy",
+  "status": "proposed",
+  "note": "Card #7045 (island polish #6021) proposes the village template's required slots (hall, board), a garage, the turf pole and the street-life and parked-cars drops, so the north-east coast village by the east lighthouse reads as lived-in. The tool's own proposal put the hall in the big village house b20, a pub on the cottage b01, a shop on the house b02, a garage on the far workshop b58 (176 m out), a house slot on b07 and a depot on the barn b51. Erquy has no pub, shop or depot building (its one civic building is the chapel b47, fermé; every other building with a door is a house, a barn, a shed or a workshop), so no slot invents a business: the houses are homes, the barn b51 has no walkable floor. The tool's fuel and factory slots found no building; the farm-plot and speedtrap plots and the taxi are dropped (the board is the village's public frontage). The harbour 270 m to the west (a pier, a pier shed and a workshop at 252 m) lies outside the 200 m survey and is not part of this mapping. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map erquy --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-05",
+    "buildings": 58,
+    "freePlots": 8
+  },
+  "slots": {
+    "hall": {
+      "building": "b20",
+      "kit": "erquy-hall",
+      "score": 0.821,
+      "why": [
+        "type house (the tool's pick)",
+        "large: 663 m2, 66.6 m out",
+        "interior yes",
+        "House_Village_E_1L03t, 663 m2, 13 door entities, two floors, 18 m off the main street r01 at the north-west end of the village: the biggest house in Erquy and the shell that five hall kits already fit (Chotain, Entre-Deux, Figari, Gravette, Villeneuf), so `erquy-hall` is a copy of the village hall rows with this house's offsets. The nearer cottage b01 (124 m2, 18 m from the centre) is too small for a clerk's desk and a counter"
+      ],
+      "alternatives": [
+        {
+          "building": "b17",
+          "score": 0.714
+        },
+        {
+          "building": "b02",
+          "score": 0.709
+        },
+        {
+          "building": "b01",
+          "score": 0.63
+        }
+      ]
+    },
+    "garage": {
+      "building": "b56",
+      "kit": "erquy-garage",
+      "why": [
+        "type garage (Workshop_01_Main, 92.7 m2, 5 door entities and a walkable floor), 141 m north of the centre, 11 m off the road r02, at the workshop yard beside the chapel (b45, b46, b57 and the hayloft b55 stand with it)",
+        "the tool's pick b58 (Workshop_02, 138 m2) is 176 m out at the far west end with a single door and no kit for its shell; b56 has the shell the Villeneuf, Gravette and districts garage kits fit, so `erquy-garage` is a copy of `villeneuf-garage`. The nearer b10 (HouseAddon_Garage_E_01, 57 m2, 42 m out) is a house's garage, sold with the home b02, and stays one. A call for the lead: 141 m is far from the middle of the village, but it is the one place with a yard; take b46 (Workshop_01_Garage, 48 m2, 103 m out) if closer matters more"
+      ],
+      "alternatives": [
+        {
+          "building": "b57",
+          "score": 0.87
+        },
+        {
+          "building": "b46",
+          "score": 0.795
+        },
+        {
+          "building": "b58",
+          "score": 0.903
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p3",
+      "kit": "erquy-turf",
+      "hostless": true,
+      "why": [
+        "p3 (74 x 56 m, 4144 m2, ground 21.2 to 24.6 m) is the flattest open plot: 78 m north-east of the centre, 50 m off the road r04 and 31 m from the greenhouse b13, clear of every home. The tool put the speedtrap here and the turf pole on p5 (72 x 44 m, ground 26.4 to 32.4 m, 125 m south-east, 39 m off r01), which falls 6 m across the plot; p3 falls 3.4 m and is nearer, so the fit card seats the pole on its flattest corner by `tools\\cli place`. p5 is the alternative",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground"
+      ],
+      "alternatives": [
+        {
+          "plot": "p5"
+        }
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "erquy",
+          "building": "b01"
+        },
+        {
+          "place": "erquy",
+          "building": "b02"
+        },
+        {
+          "place": "erquy",
+          "building": "b07"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #7045: benches, bins, flower boxes and washing lines on three homes, one drop per house, so the middle of the village (b01, 18 m from the centre at the road junction), the south road (b02, 31 m) and the north road (b07, 38 m) each have a house that reads lived in",
+        "none hosts another slot (b20 holds the hall and the board, b56 the garage, p3 the turf pole), so the props never crowd a counter, the board or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "erquy",
+          "building": "b01"
+        },
+        {
+          "place": "erquy",
+          "building": "b02"
+        },
+        {
+          "place": "erquy",
+          "building": "b07"
+        },
+        {
+          "place": "erquy",
+          "building": "b15"
+        },
+        {
+          "place": "erquy",
+          "building": "b50"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #7045: five parked-car markers, one per home for sale, on the driveways of b01 (the junction), b02 (the south road), b07 (the north road), b15 (the cottage on the south lane) and b50 (the farmhouse at the west end), so every approach to the village has a car outside a house",
+        "the 14 m margin covers a driveway; none may stand on the board kerb (b20 frontage), the hall door or the turf pole plot, which the fit card contact check enforces"
+      ]
+    },
+    "board": {
+      "building": "b20",
+      "kit": "erquy-board",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b20 (the hall house), 18 m off the main street r01; the kit sets it against the kerb. The tool's pick b01 is the cottage at the road junction, which stays a home for sale, and the village has no other public frontage but the chapel b47, 107 m north"
+      ]
+    }
+  }
+}
