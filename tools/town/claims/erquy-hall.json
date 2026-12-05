@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "erquy",
+  "slot": "hall",
+  "building": "b20",
+  "kit": "erquy-hall",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_erquy_hall.layer",
+  "kinds": [
+    "Hall",
+    "Clerk"
+  ],
+  "rows": 12,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_erquy_hall_Place"
+  },
+  "date": "2026-12-05"
+}

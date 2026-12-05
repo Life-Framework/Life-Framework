@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "place": "kermovan",
+ "homes": [
+  {
+   "id": "sp:b11",
+   "houseId": "kermovan.home.sp-b11",
+   "tier": "T1",
+   "price": 4000
+  },
+  {
+   "id": "sp:b14",
+   "houseId": "kermovan.home.sp-b14",
+   "tier": "T1",
+   "price": 4000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b22",
+   "type": "shed",
+   "partOf": "sp:b11",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b24",
+   "type": "shed",
+   "partOf": "sp:b14",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}

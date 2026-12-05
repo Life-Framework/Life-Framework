@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "place": "etoupe",
+ "homes": [
+  {
+   "id": "sp:b10",
+   "houseId": "etoupe.home.sp-b10",
+   "tier": "T3",
+   "price": 8000
+  },
+  {
+   "id": "sp:b17",
+   "houseId": "etoupe.home.sp-b17",
+   "tier": "T5",
+   "price": 13000
+  }
+ ],
+ "leftOut": [
+  {
+   "id": "sp:b12",
+   "type": "shed",
+   "partOf": "sp:b10",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  },
+  {
+   "id": "sp:b15",
+   "type": "farm-small",
+   "partOf": "sp:b17",
+   "reason": "outbuilding of the home it is part of; it shares that house's plot, sign and door pass"
+  }
+ ]
+}
