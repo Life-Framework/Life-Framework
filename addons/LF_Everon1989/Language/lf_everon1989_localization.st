@@ -8374,6 +8374,21 @@ StringTable {
      Target_en_us "A bank of steel lockers where dockhands and fishers keep their gear."
      Comment "Sign card for the Saint-Philippe harbour lockers fascia, What section."
     }
+    CustomStringTableItem "{77AA366E629566D9}" {
+     Id "LF-Sign_DurrasGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Durras garage sign (#7132)."
+    }
+    CustomStringTableItem "{B30BA0FD2316A4D7}" {
+     Id "LF-Sign_DurrasGarage_Title"
+     Target_en_us "Durras"
+     Comment "Title painted on the Durras garage fascia (#7132). Village name only: 'Durras Garage' would crowd the plate like Villeneuf Garage did (#6907). Shown in the prompt as Read: Durras."
+    }
+    CustomStringTableItem "{31AA35A4D19AF3DD}" {
+     Id "LF-Sign_DurrasGarage_What"
+     Target_en_us "The Durras garage out on the north road: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Durras garage sign (#7132)."
+    }
     CustomStringTableItem "{4E7A92C1B0D35F68}" {
      Id "LF-Sign_DurrasHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
