@@ -9369,6 +9369,21 @@ StringTable {
      Target_en_us "The cell yard for wanted people brought in by the police."
      Comment "Sign card for the jail yard behind the police station, What section."
     }
+    CustomStringTableItem "{046A810658611D84}" {
+     Id "LF-Sign_KermovanHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Kermovan town hall sign (island polish #7115)."
+    }
+    CustomStringTableItem "{A652E4DFA15D4536}" {
+     Id "LF-Sign_KermovanHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Kermovan town hall fascia on the street wall (island polish #7115). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{E4DBF35864E3AAF6}" {
+     Id "LF-Sign_KermovanHall_What"
+     Target_en_us "The hamlet hall: the clerk keeps the register and the notices for Kermovan."
+     Comment "What line of the Kermovan town hall sign (island polish #7115)."
+    }
     CustomStringTableItem "{73CF950899F68295}" {
      Id "LF-Sign_LabourOffice_How"
      Target_en_us "Walk up to the counter and *Take* a perk at level 10 or 20, or *Change* it for a fee"
