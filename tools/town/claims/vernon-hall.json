@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "vernon",
+  "slot": "hall",
+  "building": "b03",
+  "kit": "vernon-hall",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_vernon_hall.layer",
+  "kinds": [
+    "Hall",
+    "Clerk"
+  ],
+  "rows": 12,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_vernon_hall_Place"
+  },
+  "date": "2026-12-05"
+}
