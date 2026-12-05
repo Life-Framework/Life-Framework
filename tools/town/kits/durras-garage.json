@@ -411,9 +411,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -6.3,
+        -5.9,
         0,
-        7.5
+        6.8
       ],
       "yaw": 0,
       "wall": "free",
@@ -426,9 +426,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -6.65,
+        -6.25,
         0,
-        7.5
+        6.8
       ],
       "yaw": 0,
       "wall": "free",
@@ -456,9 +456,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -5.9,
+        -4.3,
         0,
-        8.1
+        6.75
       ],
       "yaw": 0,
       "wall": "free",
@@ -524,9 +524,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        -7.4,
+        -5.1,
         0,
-        8.2
+        6.7
       ],
       "yaw": 0,
       "wall": "free",

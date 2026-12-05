@@ -167,11 +167,11 @@ GenericEntity Fit_durras_garage_bay_welder : "{50A752B7D5E679A2}Prefabs/Props/In
  angleY 130
 }
 GenericEntity Fit_durras_garage_bay_tank_1 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
- coords 8778.494 104.548 2912.645
+ coords 8779.19 104.486 2912.239
  angleY -30
 }
 GenericEntity Fit_durras_garage_bay_tank_2 : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
- coords 8778.191 104.558 2912.47
+ coords 8778.887 104.496 2912.064
  angleY -30
 }
 GenericEntity Fit_durras_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
@@ -179,7 +179,7 @@ GenericEntity Fit_durras_garage_bay_drum : "{DF3EF41CE4D441DE}Prefabs/Props/Indu
  angleY -30
 }
 GenericEntity Fit_durras_garage_bay_bucket : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
- coords 8778.54 104.584 2913.365
+ coords 8780.601 104.433 2912.996
  angleY -30
 }
 GenericEntity Fit_durras_garage_bay_paint_1 : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
@@ -207,7 +207,7 @@ GenericEntity Fit_durras_garage_respray_sign : "{B7B489CA36A0E9F8}Prefabs/Props/
    m_vTextColor 1 1 1
   }
  }
- coords 8777.191 104.6 2912.701
+ coords 8779.933 104.436 2912.552
  angleY -30
 }
 GameEntity Fit_durras_garage_bay_lantern : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
