@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{9C41D7E20B5A3F86}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Kermovan_Hall.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
