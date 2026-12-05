@@ -10779,6 +10779,21 @@ StringTable {
      Target_en_us "The harbor town's one pub on the west road: a bottle over the bar, and the barkeeper hears the talk of the whole coast."
      Comment "What line of the Saint-Pierre pub sign (#7055)."
     }
+    CustomStringTableItem "{A3F5192C7E4D08B6}" {
+     Id "LF-Sign_SaintPierreQuay_How"
+     Target_en_us "Bring a rod and a bait can, cast from the quay edge, and strike when the float dips. Nets and crates stay where they are."
+     Comment "Sign card for the Saint-Pierre Fishing Quay plate, How section (#7103)."
+    }
+    CustomStringTableItem "{C80E6B3547F1A92D}" {
+     Id "LF-Sign_SaintPierreQuay_Title"
+     Target_en_us "Fishing Quay"
+     Comment "Title of the pole plate at the fishing spot on the Saint-Pierre harbor quay (Everon 1989 pack, #7103). Printed on the sign and shown in the prompt as Read: Fishing Quay."
+    }
+    CustomStringTableItem "{15D7A04E9B3C6F82}" {
+     Id "LF-Sign_SaintPierreQuay_What"
+     Target_en_us "The quay wall east of the cranes, where the boats tie up and the nets dry. Mackerel run here all day, bass come in at dusk, and now and then a tuna."
+     Comment "Sign card for the Saint-Pierre Fishing Quay plate, What section."
+    }
     CustomStringTableItem "{B5F667B2C75FB241}" {
      Id "LF-Sign_SaintPierreShop_How"
      Target_en_us "Walk in and use the till on the counter to pay or to open the shop. Open every day."

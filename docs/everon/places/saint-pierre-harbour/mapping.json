@@ -80,6 +80,7 @@
     },
     "fishing-quay": {
       "building": "b01",
+      "kit": "saint-pierre-harbour-fishing-quay",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01, sharing it with the dock, taxi and lockers slots: one `LF_FishingSpot` (table harbour, radius 20 m) on the quay wall with its bench, lantern, nets, crate, barrel and pole plate, the 'nets on the quay' and 'boats out' of the world bible; the kit stands it clear of the dock marker"

@@ -1,0 +1,60 @@
+GenericEntity Fit_saint_pierre_harbour_fishing_quay_Place {
+ components {
+  LF_PlaceComponent "{7C9AE7E0CC8C40AD}" {
+   m_sKind "FishingSpot"
+   m_sId "saint-pierre-harbour.fishing-quay"
+  }
+  LF_FittedBuildingComponent "{0CCA8FF0998DF38E}" {
+  }
+ }
+ coords 10004.07 3.6 1556.06
+}
+GenericEntity Fit_saint_pierre_harbour_fishing_quay_spot : "{E8C5BD1716B703E0}Prefabs/Systems/Fishing/LF_FishingSpot.et" {
+ components {
+  LF_FishingSpotComponent "{4A0F573235D2E074}" {
+   m_sId "harbour-quay-saint-pierre"
+   m_sTable "harbour"
+   m_fRadius 20
+   m_iStock 14
+   m_fRegrowSeconds 90
+  }
+ }
+ coords 10057.862 2.525 1488.982
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fishing_quay_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 10062.82 2.533 1490.449
+ angleY -164
+}
+GenericEntity Fit_saint_pierre_harbour_fishing_quay_gear : "{19968B13AD8B3115}Prefabs/Props/Naval/FishingGear_01.et" {
+ coords 10055.815 2.528 1491.466
+ angleY 125
+}
+GenericEntity Fit_saint_pierre_harbour_fishing_quay_crate : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 10059.877 2.529 1492.676
+ angleY 117
+}
+GenericEntity Fit_saint_pierre_harbour_fishing_quay_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 10057.967 2.528 1493.778
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fishing_quay_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
+ coords 10060.609 2.533 1489.923
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fishing_quay_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10060.609 2.533 1489.923
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_fishing_quay_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "fishing-quay-saint-pierre"
+   m_vRimColor 0.12 0.1 0.08
+   m_vPaintColor 0.9 0.86 0.74
+   m_vTextColor 0.12 0.1 0.08
+  }
+ }
+ coords 10066.381 2.525 1491.027
+ angleY 114
+}

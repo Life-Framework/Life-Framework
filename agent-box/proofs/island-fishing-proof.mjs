@@ -17,6 +17,9 @@ const BUYER = process.env.FISH_BUYER ?? "Fit_saint_philippe_dock_wholesale_whole
 const SPOTS = [
   { label: "pond", entity: "Fit_saint_philippe_pond_spot", hour: 10, target: [4676, 15, 10507], offset: [14, 0.5, 0] },
   { label: "cove", entity: "Fit_fishermansbay_cove_spot", hour: 17, target: [4030, 0.9, 10722], offset: [0, 0.5, -12] },
+  // Saint-Pierre harbour fishing quay (#7103): on the quay apron 1.5 m from the edge, looking south over the ocean
+  // (`fishing water 10058 1480` reads OCEAN); the harbour-table spot covers it (radius 20 m).
+  { label: "stpierre", entity: "Fit_saint_pierre_harbour_fishing_quay_spot", hour: 10, target: [10058, 0, 1478], offset: [0, 2.6, 11] },
 ];
 const SPECIES = ["Trout", "Perch", "Carp", "Bass", "Mackerel", "Tuna"];
 const BITE_BUDGET_S = 100;
