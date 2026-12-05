@@ -1,0 +1,315 @@
+GenericEntity Fit_saint_pierre_police_Place {
+ components {
+  LF_PlaceComponent "{372E67F8EF00ECC9}" {
+   m_sKind "PoliceStation"
+   m_sId "saint-pierre.police"
+  }
+  LF_FittedBuildingComponent "{A68991E4CCC91A4E}" {
+  }
+ }
+ coords 9638.5 17.5 1579.9
+}
+GenericEntity Fit_saint_pierre_police_Place_JailCell {
+ components {
+  LF_PlaceComponent "{091146879C757066}" {
+   m_sKind "JailCell"
+   m_sId "saint-pierre.police"
+  }
+ }
+ coords 9638.5 17.5 1579.9
+}
+GenericEntity Fit_saint_pierre_police_Place_PoliceDesk {
+ components {
+  LF_PlaceComponent "{458303CC6A2ECC81}" {
+   m_sKind "PoliceDesk"
+   m_sId "saint-pierre.police"
+  }
+ }
+ coords 9638.5 17.5 1579.9
+}
+GenericEntity Fit_saint_pierre_police_Place_Armoury {
+ components {
+  LF_PlaceComponent "{713794CD9ABFD93C}" {
+   m_sKind "Armoury"
+   m_sId "saint-pierre.police"
+  }
+ }
+ coords 9638.5 17.5 1579.9
+}
+GenericEntity Fit_saint_pierre_police_police_kit_wanted_board : "{3F233EFE851CEBBE}Prefabs/Police/LF_WantedBoard.et" {
+ coords 9642.886 18.65 1577.723
+ angleY 68
+}
+GenericEntity Fit_saint_pierre_police_police_kit_duty_desk : "{034D1397A95787DB}Prefabs/Police/LF_PoliceDutyDesk.et" {
+ coords 9642.173 17.478 1580.953
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_armory {
+ components {
+  MeshObject "{A7C31A9B04D25011}" {
+   Object "{138FB8A2D71B1603}Assets/Props/Furniture/CabinetMetal_01/CabinetMetal_01.xob"
+   Materials {
+    MaterialAssignClass "{A7C31A9B04D25019}" {
+     SourceMaterial "CabinetMetal_01"
+     AssignedMaterial "{50729867FFC0AF7F}Assets/Props/Furniture/CabinetMetal_01/Data/CabinetMetal_01_V1.emat"
+    }
+   }
+  }
+  RigidBody "{A7C31A9B04D25012}" {
+   Mass 10
+   ModelGeometry 1
+   Static 1
+  }
+  ActionsManagerComponent "{A7C31A9B04D25013}" {
+   ActionContexts {
+    UserActionContext "{A7C31A9B04D25014}" {
+     ContextName "default"
+     Radius 3
+     Position PointInfo "{A7C31A9B04D25015}" {
+      Offset 0 1 0
+     }
+    }
+   }
+   additionalActions {
+    LF_ArmoryDrawAction "{A7C31A9B04D25016}" {
+     ParentContextList {
+      "default"
+     }
+    }
+    LF_RankPromoteAction "{A7C31A9B04D25017}" {
+     ParentContextList {
+      "default"
+     }
+    }
+   }
+  }
+  RplComponent "{A7C31A9B04D25018}" {
+   Enabled 1
+  }
+ }
+ coords 9644.845 17.535 1579.012
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_armory_store : "{700A3E2CC5C68520}Prefabs/Police/LF_ArmoryStore.et" {
+ coords 9642.008 17.536 1577.758
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_evidence_locker : "{5D8B2F46A9E1C073}Prefabs/Investigation/LF_EvidenceLocker.et" {
+ components {
+  LF_BreachTargetComponent "{3A7C5E91B4D20F79}" {
+   m_sTargetId "PoliceKit_Police_EvidenceLocker"
+  }
+ }
+ coords 9641.164 17.536 1577.309
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_dispatch_board : "{5BC90DB066B123D4}Prefabs/Comms/LF_DispatchBoard_Police.et" {
+ coords 9643.765 18.75 1578.08
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_case_board : "{C8B78C628082CA0D}Prefabs/Investigation/LF_CaseBoard.et" {
+ coords 9644.195 19 1581.554
+ angleY 68
+}
+GenericEntity Fit_saint_pierre_police_police_kit_handcuffs : "{DE0B6FEBDCECC6FF}Prefabs/Items/Roleplay/Handcuffs.et" {
+ coords 9641.319 18.402 1580.931
+ angleY -2
+}
+GenericEntity Fit_saint_pierre_police_police_kit_duty_clock_hall : "{E7EA9EA108001D70}Prefabs/Props/Civilian/ClockPunch_01.et" {
+ components {
+  SCR_SoundDataComponent "{BC459247BBA4457F}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{B46B5DD6F8897BFD}" {
+     m_sSoundProject "{5A46144CB8BFC66B}Sounds/Structures/Military/Training/RangeCP/Structures_RangeCP.acp"
+     m_sSoundEventName "SOUND_RANGECP_STARTBUTTON"
+    }
+   }
+  }
+  ActionsManagerComponent "{775836274AF8BE66}" {
+   ActionContexts {
+    UserActionContext "{22A17EEEA2399F2D}" {
+     ContextName "LF_DutyClock"
+     Radius 1.58
+     Position PointInfo "{B046DE7E017B07C6}" {
+      Offset -0.0228 0.928 0.1792
+     }
+    }
+   }
+   additionalActions {
+    LF_DutyAction "{E0CCF06A3D9A2E06}" {
+     "Sort Priority" 1
+     ParentContextList {
+      "LF_DutyClock"
+     }
+     UIInfo UIInfo "{857016BF95624B25}" {
+      Name "#LF-Duty_ClockIn"
+      Description "#LF-Duty_ClockDesc"
+     }
+    }
+   }
+  }
+ }
+ coords 9639.808 18.008 1578.659
+ angleY -112
+}
+GenericEntity Fit_saint_pierre_police_police_kit_duty_clock_room : "{E7EA9EA108001D70}Prefabs/Props/Civilian/ClockPunch_01.et" {
+ components {
+  SCR_SoundDataComponent "{BC459247BBA4457F}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{B46B5DD6F8897BFD}" {
+     m_sSoundProject "{5A46144CB8BFC66B}Sounds/Structures/Military/Training/RangeCP/Structures_RangeCP.acp"
+     m_sSoundEventName "SOUND_RANGECP_STARTBUTTON"
+    }
+   }
+  }
+  ActionsManagerComponent "{775836274AF8BE66}" {
+   ActionContexts {
+    UserActionContext "{22A17EEEA2399F2D}" {
+     ContextName "LF_DutyClock"
+     Radius 1.58
+     Position PointInfo "{B046DE7E017B07C6}" {
+      Offset -0.0228 0.928 0.1792
+     }
+    }
+   }
+   additionalActions {
+    LF_DutyAction "{E0CCF06A3D9A2E06}" {
+     "Sort Priority" 1
+     ParentContextList {
+      "LF_DutyClock"
+     }
+     UIInfo UIInfo "{857016BF95624B25}" {
+      Name "#LF-Duty_ClockIn"
+      Description "#LF-Duty_ClockDesc"
+     }
+    }
+   }
+  }
+ }
+ coords 9639.833 18.008 1577.634
+ angleY 68
+}
+GenericEntity Fit_saint_pierre_police_police_kit_decor_1 : "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et" {
+ coords 9642.978 19.7 1584.297
+ angleY -112
+}
+GenericEntity Fit_saint_pierre_police_police_kit_decor_6 : "{9BDAE42023AB3357}Prefabs/Comms/LF_DispatchPhone.et" {
+ coords 9641.866 18.386 1581.044
+ angleY 138
+}
+GenericEntity Fit_saint_pierre_police_police_kit_decor_12 : "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et" {
+ coords 9636.961 21.288 1579.17
+ angleY 158
+}
+GenericEntity Fit_saint_pierre_police_police_kit_decor_13 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 9637.636 21.288 1577.502
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_decor_15 : "{D62A80FF7E61B2FA}Prefabs/Props/Furniture/LightTable_01.et" {
+ coords 9637.188 22.177 1578.076
+ angleY 38
+}
+GenericEntity Fit_saint_pierre_police_police_kit_decor_19 : "{E7AD7B406C39CD56}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V2.et" {
+ coords 9643.719 22.5 1582.548
+ angleY -112
+}
+GenericEntity Fit_saint_pierre_police_police_kit_decor_21 : "{8F17372BAB5A9CF8}Prefabs/Structures/BuildingParts/Lights/LightIndustrial_02.et" {
+ components {
+  MeshObject "{5111E74D5E891458}" {
+   Materials {
+    MaterialAssignClass "{D0C0000000000015}" {
+     SourceMaterial "Glass"
+     AssignedMaterial "{0097A51162CDB55B}Assets/Structures/BuildingsParts/Lights/LampIndustrial_01/Data/Glass_on_orange.emat"
+    }
+   }
+  }
+ }
+ coords 9637.171 20.05 1586.794
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_decor_22 : "{8F17372BAB5A9CF8}Prefabs/Structures/BuildingParts/Lights/LightIndustrial_02.et" {
+ components {
+  MeshObject "{5111E74D5E891458}" {
+   Materials {
+    MaterialAssignClass "{D0C0000000000016}" {
+     SourceMaterial "Glass"
+     AssignedMaterial "{0097A51162CDB55B}Assets/Structures/BuildingsParts/Lights/LampIndustrial_01/Data/Glass_on_orange.emat"
+    }
+   }
+  }
+ }
+ coords 9637.323 19.95 1583.48
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_decor_30 : "{CC26426052C1D1E6}Prefabs/Props/Furniture/PlantRoom_02.et" {
+ coords 9640.153 17.479 1577.009
+ angleY 8
+}
+GenericEntity Fit_saint_pierre_police_police_kit_decor_31 : "{25ED9C1A5F68A573}Prefabs/Props/Garbage/Bins/BinInterior_01_green.et" {
+ coords 9638.151 17.51 1576.092
+ angleY -22
+}
+LF_NpcBaseEntity Fit_saint_pierre_police_police_kit_desk_officer : "{61CE39AA52347555}Prefabs/Characters/Npcs/Outfits/LF_Npc_Police_1.et" {
+ coords 9642.51 17.536 1580.118
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_sign_front : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "police_front"
+   m_vRimColor 0.85 0.85 0.88
+   m_vPaintColor 0.08 0.16 0.38
+   m_vTextColor 0.95 0.95 0.97
+  }
+ }
+ coords 9634.915 20.4 1585.917
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_street_bench : "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et" {
+ coords 9638.547 17.551 1587.792
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_street_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 9637.072 17.339 1587.304
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_flowerpot_1 : "{FB5F6A6C2BC10787}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_octa_begonia_red.et" {
+ coords 9632.668 17.298 1585.525
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_flowerpot_2 : "{FB5F6A6C2BC10787}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_octa_begonia_red.et" {
+ coords 9636.192 17.46 1586.948
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_kit_booking_desk : "{8C7B017B6B96B4DA}Prefabs/Props/Police/LF_BookingDesk.et" {
+ coords 9637.052 17.478 1579.746
+ angleY 68
+}
+GenericEntity Fit_saint_pierre_police_police_kit_booking_inkwell : "{E73C26C2B63B5A06}Prefabs/Props/Civilian/InkwellDecorative_01/InkwellDecorative_01_base.et" {
+ coords 9636.921 18.382 1580.071
+ angleY 68
+}
+GenericEntity Fit_saint_pierre_police_police_kit_booking_typewriter : "{4DBA189750F6F017}Prefabs/Props/Civilian/Typewriter_01/Typewriter_01_grey.et" {
+ coords 9636.947 18.384 1580.997
+ angleY 68
+}
+GenericEntity Fit_saint_pierre_police_police_kit_law_book_lectern : "{A4C17E2B9D305F68}Prefabs/Props/Police/LF_LawBookLectern.et" {
+ coords 9641.462 17.66 1586.272
+ angleY 68
+}
+GenericEntity Fit_saint_pierre_police_police_kit_rank_board : "{6F2A9C41B7D305E8}Prefabs/Props/Police/LF_RankBoard.et" {
+ coords 9643.155 19 1583.992
+ angleY 68
+}
+GenericEntity Fit_saint_pierre_police_police_kit_commendation_plaque : "{B1E4D7A290C86F35}Prefabs/Props/Police/LF_CommendationPlaque.et" {
+ coords 9640.626 19 1577.725
+ angleY -112
+}
+GenericEntity Fit_saint_pierre_police_police_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9641.843 20.2 1579.633
+ angleY -22
+}
+GenericEntity Fit_saint_pierre_police_police_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 9637.269 20.2 1581.344
+ angleY -22
+}

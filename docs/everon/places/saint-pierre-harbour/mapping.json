@@ -27,6 +27,7 @@
     },
     "fish-counter": {
       "building": "b04",
+      "kit": "saint-pierre-harbour-fish-counter",
       "alternatives": [
         {
           "building": "b16"
