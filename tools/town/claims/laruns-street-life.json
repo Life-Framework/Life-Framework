@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "place": "laruns",
+  "slot": "street-life",
+  "drops": [
+    {
+      "place": "laruns",
+      "building": "b05"
+    },
+    {
+      "place": "laruns",
+      "building": "b06"
+    },
+    {
+      "place": "laruns",
+      "building": "b11"
+    }
+  ],
+  "kit": "street-life",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_laruns_street-life.layer",
+  "kinds": [],
+  "rows": 8,
+  "date": "2026-12-04"
+}

@@ -1,0 +1,32 @@
+GenericEntity Fit_laruns_street_life_bench_b05 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7601.831 80.249 5532.478
+ angleY -105
+}
+SCR_DestructibleEntity Fit_laruns_street_life_bin_b05 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7605.72 80.3 5519.44
+ angleY 165
+}
+SCR_DestructibleEntity Fit_laruns_street_life_flowers_b05 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 7603.085 80.119 5527.898
+ angleY -105
+}
+GenericEntity Fit_laruns_street_life_lamp_b05 : "{0E3533EE196F01EC}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_6m.et" {
+ coords 7599.058 0 5528.458
+ angleY -105
+}
+SCR_DestructibleEntity Fit_laruns_street_life_bin_b06 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7587.211 80.1 5574.6
+ angleY 131
+}
+GenericEntity Fit_laruns_street_life_bench_b11 : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 7530.157 80.844 5588.644
+ angleY -116
+}
+SCR_DestructibleEntity Fit_laruns_street_life_bin_b11 : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 7527.341 80.8 5595.359
+ angleY -116
+}
+SCR_DestructibleEntity Fit_laruns_street_life_flowers_b11 : "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et" {
+ coords 7527.995 80.788 5593.125
+ angleY -116
+}

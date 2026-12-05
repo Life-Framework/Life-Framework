@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "laruns",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "laruns",
+      "building": "b02"
+    },
+    {
+      "place": "laruns",
+      "building": "b05"
+    },
+    {
+      "place": "laruns",
+      "building": "b11"
+    },
+    {
+      "place": "laruns",
+      "building": "b09"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_laruns_parked-cars.layer",
+  "kinds": [],
+  "rows": 4,
+  "date": "2026-12-04"
+}

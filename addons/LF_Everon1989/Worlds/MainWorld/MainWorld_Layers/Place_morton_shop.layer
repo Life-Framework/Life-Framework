@@ -89,7 +89,7 @@ GenericEntity Fit_morton_shop_lf_sign_fascia : "{4697D9464B596C24}Prefabs/Props/
    m_vTextColor 0.96 0.93 0.82
   }
  }
- coords 5056.582 19.1 3958.088
+ coords 5056.582 18.4 3958.088
  angleY 103
 }
 LF_NpcBaseEntity Fit_morton_shop_morton_shop_clerk : "{8CCD224BC53CABE7}Prefabs/Characters/Npcs/Outfits/LF_Npc_StoreClerk_1.et" {
