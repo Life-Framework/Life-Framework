@@ -134,9 +134,17 @@ export const HOMES_BY_PLACE = {
     { row: "sp:b35", resident: "etoupe_garnier", key: "EtoupeGarnier", plate: "Mrs. F. Garnier", doorLight: true },
     { row: "sp:b44", resident: "etoupe_renaud", key: "EtoupeRenaud", plate: "Mr. B. Renaud", doorLight: true },
   ],
+  // Erquy (#7173): the three resident homes of the purpose table (card ERN, #7045): the green farmhouse b03 east of the road junction (Mr. Y. Guillou),
+  // the villa b06 beside the cottage b01 (Mrs. M. Thibault) and the house b17 on the south-east lane (Mr. E. Lemoine). The village has no street lamps,
+  // so each home carries a porch light (`doorLight`) for the 22:00 look.
+  erquy: [
+    { row: "sp:b03", resident: "erquy_guillou", key: "ErquyGuillou", plate: "Mr. Y. Guillou", doorLight: true },
+    { row: "sp:b06", resident: "erquy_thibault", key: "ErquyThibault", plate: "Mrs. M. Thibault", doorLight: true },
+    { row: "sp:b17", resident: "erquy_lemoine", key: "ErquyLemoine", plate: "Mr. E. Lemoine", doorLight: true },
+  ],
 };
 export const HOMES = HOMES_BY_PLACE["saint-philippe"];
-const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton", lamentin: "Lamentin", lemoule: "Le Moule", etoupe: "Étoupe" };
+const PLACE_NAMES = { "saint-philippe": "Saint-Philippe", montignac: "Montignac", levie: "Levie", meaux: "Meaux", chotain: "Chotain", tyrone: "Tyrone", gravette: "Gravette", villeneuf: "Villeneuf", figari: "Figari", morton: "Morton", lamentin: "Lamentin", lemoule: "Le Moule", etoupe: "Étoupe", erquy: "Erquy" };
 // The night glow (#6191): the pack's LF_WindowGlow (tools/town/nightlights.mjs), on the plate's wall plane, a little out and above, so the plate
 // and the doorstep in front of it are lit from 18:00 until the hour off (a home goes dark at 23:00, so 22:00 is lit).
 export const GLOW_PREFAB = "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et";

@@ -7174,6 +7174,21 @@ StringTable {
      Target_en_us "Marcel Roux"
      Comment "Saint-Philippe dock cast (harbour master, #4466): display name."
     }
+    CustomStringTableItem "{7173B00000000001}" {
+     Id "LF-Resident_erquy_guillou_Name"
+     Target_en_us "Yves Guillou"
+     Comment "Erquy resident erquy_guillou: display name (#7173)."
+    }
+    CustomStringTableItem "{7173B00000000003}" {
+     Id "LF-Resident_erquy_lemoine_Name"
+     Target_en_us "Étienne Lemoine"
+     Comment "Erquy resident erquy_lemoine: display name (#7173)."
+    }
+    CustomStringTableItem "{7173B00000000002}" {
+     Id "LF-Resident_erquy_thibault_Name"
+     Target_en_us "Marie Thibault"
+     Comment "Erquy resident erquy_thibault: display name (#7173)."
+    }
     CustomStringTableItem "{7089B00000000001}" {
      Id "LF-Resident_etoupe_garnier_Name"
      Target_en_us "Françoise Garnier"
@@ -9143,6 +9158,21 @@ StringTable {
      Id "LF-Sign_Home_ChotainBesson_Title"
      Target_en_us "The Bessons"
      Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
+    }
+    CustomStringTableItem "{7184997B8A3FB04E}" {
+     Id "LF-Sign_Home_ErquyGuillou_Title"
+     Target_en_us "Mr. Y. Guillou"
+     Comment "Brass name plate beside the door of erquy_guillou's home on Erquy (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. Y. Guillou."
+    }
+    CustomStringTableItem "{AF97197295285A82}" {
+     Id "LF-Sign_Home_ErquyLemoine_Title"
+     Target_en_us "Mr. E. Lemoine"
+     Comment "Brass name plate beside the door of erquy_lemoine's home on Erquy (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. E. Lemoine."
+    }
+    CustomStringTableItem "{527AC55173F651DA}" {
+     Id "LF-Sign_Home_ErquyThibault_Title"
+     Target_en_us "Mrs. M. Thibault"
+     Comment "Brass name plate beside the door of erquy_thibault's home on Erquy (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. M. Thibault."
     }
     CustomStringTableItem "{47369CE5D9B739B2}" {
      Id "LF-Sign_Home_EtoupeGarnier_Title"
