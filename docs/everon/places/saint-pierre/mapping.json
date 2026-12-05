@@ -44,6 +44,7 @@
   },
   "police": {
    "building": "b09",
+   "kit": "saint-pierre-police",
    "why": [
     "Villa_E_2I01_Police (police), 194.3 m2, 8 door entities, 55 m NW of the scout centre (9638.5, 1579.9)",
     "the vanilla police villa (Villa_E_2I01_Police): the gendarmerie post of the world bible"

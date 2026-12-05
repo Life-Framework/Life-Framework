@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "durras",
+  "slot": "hall",
+  "building": "b02",
+  "kit": "durras-hall",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_durras_hall.layer",
+  "kinds": [
+    "Hall",
+    "Clerk"
+  ],
+  "rows": 8,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_durras_hall_Place"
+  },
+  "date": "2026-12-05"
+}
