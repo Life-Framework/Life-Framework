@@ -261,6 +261,7 @@
   },
   "harbour": {
    "building": "b02",
+   "kit": "saint-pierre-harbour",
    "dossier": "saint-pierre-harbour",
    "why": [
     "GuardHouse_01_beige (military), 67.6 m2, 2 floors, 3 door entities, interior yes, at the gate of the harbour site 334 m east of the square (10019.5, 1566.7); b02 is the HARBOUR survey's building (docs/everon/places/saint-pierre-harbour), not the town house b02 of this square's survey",
