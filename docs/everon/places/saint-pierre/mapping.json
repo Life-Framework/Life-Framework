@@ -54,6 +54,7 @@
   },
   "clinic": {
    "building": "b01",
+   "kit": "saint-pierre-clinic",
    "why": [
     "ShopHouse_E_2I01t_drugstore (shop), 208.3 m2, 14 door entities, 27 m SW of the scout centre (9666.7, 1543.5)",
     "the vanilla drugstore shop house on the square (ShopHouse_E_2I01t_drugstore): the doctor's surgery and dispensary the world bible asks for. The tool's pick was the cottage b18 (124 m2): the drugstore already reads as a pharmacy front"
@@ -90,6 +91,7 @@
   },
   "fuel": {
    "building": "b101",
+   "kit": "saint-pierre-fuel",
    "why": [
     "FuelStation_E_01_building (fuel), 60 m2, 2 door entities, 169 m N of the scout centre (9705.4, 1726.8)",
     "the vanilla fuel station on the north road (FuelStation_E_01_building, the tank b105 beside it)"
