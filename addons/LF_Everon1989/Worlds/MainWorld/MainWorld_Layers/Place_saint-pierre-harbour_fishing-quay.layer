@@ -19,31 +19,31 @@ GenericEntity Fit_saint_pierre_harbour_fishing_quay_spot : "{E8C5BD1716B703E0}Pr
    m_fRegrowSeconds 90
   }
  }
- coords 10057.862 2.525 1488.982
+ coords 10000.209 2.532 1506.335
  angleY 105
 }
 GenericEntity Fit_saint_pierre_harbour_fishing_quay_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 10062.82 2.533 1490.449
+ coords 10004.821 2.533 1506.549
  angleY -164
 }
 GenericEntity Fit_saint_pierre_harbour_fishing_quay_gear : "{19968B13AD8B3115}Prefabs/Props/Naval/FishingGear_01.et" {
- coords 10055.815 2.528 1491.466
+ coords 9997.816 2.531 1507.566
  angleY 125
 }
 GenericEntity Fit_saint_pierre_harbour_fishing_quay_crate : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
- coords 10059.877 2.529 1492.676
+ coords 10001.877 2.534 1508.776
  angleY 117
 }
 GenericEntity Fit_saint_pierre_harbour_fishing_quay_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
- coords 10057.967 2.528 1493.778
+ coords 9999.967 2.548 1509.878
  angleY 105
 }
 GenericEntity Fit_saint_pierre_harbour_fishing_quay_lantern : "{57354E1D82BCF650}Prefabs/Props/Fishing/LF_LakeLantern.et" {
- coords 10060.609 2.533 1489.923
+ coords 10002.61 2.533 1506.023
  angleY 105
 }
 GenericEntity Fit_saint_pierre_harbour_fishing_quay_lantern_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 10060.609 2.533 1489.923
+ coords 10002.61 2.533 1506.023
  angleY 105
 }
 GenericEntity Fit_saint_pierre_harbour_fishing_quay_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
@@ -55,6 +55,6 @@ GenericEntity Fit_saint_pierre_harbour_fishing_quay_sign : "{B7B489CA36A0E9F8}Pr
    m_vTextColor 0.12 0.1 0.08
   }
  }
- coords 10066.381 2.525 1491.027
+ coords 10008.382 2.531 1507.127
  angleY 114
 }

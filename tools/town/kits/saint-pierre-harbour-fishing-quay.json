@@ -24,12 +24,12 @@
     "footprint": {
       "source": "rows",
       "min": [
-        46.21,
-        66.7
+        45.67,
+        6.51
       ],
       "max": [
-        50.87,
-        77.02
+        49.03,
+        16.83
       ]
     },
     "front": null,
@@ -45,9 +45,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        50.87,
+        49.03,
         0,
-        69.32
+        9.14
       ],
       "yaw": 0,
       "config": [
@@ -74,9 +74,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        48.17,
+        47.63,
         0,
-        73.73
+        13.54
       ],
       "yaw": 91,
       "wall": "free",
@@ -90,9 +90,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        49,
+        48.46,
         0,
-        66.7
+        6.51
       ],
       "yaw": 20,
       "wall": "free",
@@ -106,9 +106,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        46.78,
+        46.24,
         0,
-        70.31
+        10.12
       ],
       "yaw": 12,
       "wall": "free",
@@ -122,9 +122,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        46.21,
+        45.67,
         0,
-        68.18
+        7.99
       ],
       "yaw": 0,
       "wall": "free",
@@ -138,9 +138,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        49.25,
+        48.71,
         0,
-        71.73
+        11.54
       ],
       "yaw": 0,
       "wall": "free",
@@ -153,9 +153,9 @@
       "role": "light",
       "verb": "on lantern",
       "offset": [
-        49.25,
+        48.71,
         0,
-        71.73
+        11.54
       ],
       "yaw": 0,
       "class": "GenericEntity",
@@ -170,9 +170,9 @@
       "verb": "on floor",
       "mount": "terrain",
       "offset": [
-        46.69,
+        46.15,
         0,
-        77.02
+        16.83
       ],
       "yaw": 9,
       "config": [
