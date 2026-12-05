@@ -136,6 +136,15 @@ export const PLANS = {
     b10: ["bench", "bin", "flowers", "lamp"],
     b19: ["bin", "lamp"],
   },
+  // Entre-Deux (#7036): the default plan minus what the strict island audit warned on or found no spot for: the b24 bench and flower
+  // box stood through the town hall b23's wall (the two houses share a lane), so b24 keeps its bin (its lamp finds no clear spot); the b11 bin
+  // sat 0.8 m sunk into the slope and its bench has no level ground by the steps; b08 has no level ground for a bench or box.
+  "entre-deux": {
+    b08: ["bin", "lamp"],
+    b11: ["lamp"],
+    b18: ["bench", "bin", "flowers", "lamp"],
+    b24: ["bin"],
+  },
   // Le Moule (#6934): the default plan minus what the island placement gate refused on the real ground: the b01 flower box overlapped
   // its bench by 9 cm, the b04 bin sat 0.39 m sunk into the slope and its flower box clipped a TrashBin_02, and at b06 the bench stood
   // through a fence and the house wall, its bin floated 0.43 m and its flower box sank 4.4 cm, so b06 goes without. Each bench keeps a
