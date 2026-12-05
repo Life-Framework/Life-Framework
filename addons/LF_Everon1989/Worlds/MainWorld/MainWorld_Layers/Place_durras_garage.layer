@@ -142,7 +142,7 @@ GenericEntity Fit_durras_garage_garage_glow_hall : "{86D9B6CC9F81ADAF}Prefabs/Pr
  angleY -30
 }
 GenericEntity Fit_durras_garage_garage_glow_tyres : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 8790.339 106.7 2907.129
+ coords 8790.339 106.95 2907.129
  angleY -30
 }
 GenericEntity Fit_durras_garage_garage_glow_strip : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
