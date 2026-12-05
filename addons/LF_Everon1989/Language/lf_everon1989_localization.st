@@ -8299,6 +8299,21 @@ StringTable {
      Target_en_us "A bank of steel lockers where dockhands and fishers keep their gear."
      Comment "Sign card for the Saint-Philippe harbour lockers fascia, What section."
     }
+    CustomStringTableItem "{4E7A92C1B0D35F68}" {
+     Id "LF-Sign_DurrasHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Durras town hall sign (island polish #7130)."
+    }
+    CustomStringTableItem "{A1C5073E9D2B48F6}" {
+     Id "LF-Sign_DurrasHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Durras town hall fascia between the two street doors (island polish #7130). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{7B30D9E5C816A24F}" {
+     Id "LF-Sign_DurrasHall_What"
+     Target_en_us "The village hall on the main street beside the pub: the clerk keeps the register and the notices for Durras."
+     Comment "What line of the Durras town hall sign (island polish #7130)."
+    }
     CustomStringTableItem "{4E36F3B5EA564727}" {
      Id "LF-Sign_DurrasPub_How"
      Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
@@ -8358,6 +8373,21 @@ StringTable {
      Id "LF-Sign_EntreDeuxHall_What"
      Target_en_us "The hamlet hall: the clerk keeps the register and the notices for Entre-Deux."
      Comment "What line of the Entre-Deux town hall sign (island polish #6214)."
+    }
+    CustomStringTableItem "{EBA2F934DF3941C5}" {
+     Id "LF-Sign_ErquyHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Erquy town hall sign (island polish #7166)."
+    }
+    CustomStringTableItem "{CD764555C0EB43E5}" {
+     Id "LF-Sign_ErquyHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Erquy town hall fascia on the street wall (island polish #7166). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{C359D50700D14F87}" {
+     Id "LF-Sign_ErquyHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Erquy."
+     Comment "What line of the Erquy town hall sign (island polish #7166)."
     }
     CustomStringTableItem "{A41C7E92D03B58F6}" {
      Id "LF-Sign_EtoupeHall_How"
