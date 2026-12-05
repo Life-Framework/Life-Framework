@@ -14,3 +14,7 @@ GenericEntity Lamp_entre_deux_front_ed_sale_b24 : "{E021E2FFF02ADF0C}Prefabs/Str
  coords 5778.27 0 7084.01
  angleY 52.17
 }
+GenericEntity Lamp_entre_deux_front_ed_bench_board : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 5767 0 7025.8
+ angleY 49.44
+}

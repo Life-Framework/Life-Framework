@@ -2,7 +2,7 @@
  "schema": 1,
  "place": "erquy",
  "generated": "2026-12-05",
- "note": "Building purpose allocation for Erquy (#7045, island polish #6021; the Régina table's shape, docs/everon/places/regina/purpose.json). Every enterable building of the Erquy survey (200 m): the 34 buildings with a door entity and an interior that is not ruled out (the barns and the open sheds whose interior is unknown count, as at Régina). The survey is wider than Le Moule's 120 m because the village is a string along the main street with its workshop yard 100 to 150 m north and its farmhouse b50 116 m west; 200 m takes in the farthest workshop b58 (176 m). The harbour 270 m west (a pier, a pier shed, a workshop at 252 m) is outside the survey and not part of this table. The door-less buildings (the henhouses, the shed door entities and the open sheds) are left out. A row with partOf is carried by its parent building's marker (a garage, shed, barn or greenhouse sold with its house, or locked with a resident's house). Slots follow mapping.json and are all `planned` (no card fits them yet): the hall b20 (the big village house; the board stands on its kerb) and the garage b56 (Workshop_01_Main in the workshop yard); the turf pole stands on the hostless plot p3 and the street-life and parked-cars drops stand on homes, so none of those has a row of its own. Erquy has no pub, no shop, no fuel station and no depot that suits, so no slot invents one; its one civic building is the chapel b47, fermé until a card opens it. Homes: five for sale (b01 and b15 cottages T1, b02 and b07 family houses T3, b50 farmhouse T5, each with a houseId) with the garages, sheds, barn and greenhouse sold with them, and three resident homes (b03, b06, b17) whose outbuildings are locked with them. The remaining buildings (the sheds b35 and b53, the barns b42 and b51, the workshops b45, b46, b57 and b58 and the hayloft b55) belong to no home and stay locked (Propriété privée). Nothing on the island exists yet: the homes and locks card writes the sale signs and the lock markers. Prices come from `tiers` (the Saint-Philippe table: a 1I03 family house or a Mountain house T3, a 1I01 cottage T1, a 1L01 farmhouse T5).",
+ "note": "Building purpose allocation for Erquy (#7045, island polish #6021; the Régina table's shape, docs/everon/places/regina/purpose.json). Every enterable building of the Erquy survey (200 m): the 34 buildings with a door entity and an interior that is not ruled out (the barns and the open sheds whose interior is unknown count, as at Régina). The survey is wider than Le Moule's 120 m because the village is a string along the main street with its workshop yard 100 to 150 m north and its farmhouse b50 116 m west; 200 m takes in the farthest workshop b58 (176 m). The harbour 270 m west (a pier, a pier shed, a workshop at 252 m) is outside the survey and not part of this table. The door-less buildings (the henhouses, the shed door entities and the open sheds) are left out. A row with partOf is carried by its parent building's marker (a garage, shed, barn or greenhouse sold with its house, or locked with a resident's house). Slots follow mapping.json and are all `planned` (no card fits them yet): the hall b20 (the big village house; the board stands on its kerb) and the garage b46 (Workshop_01_Garage in the workshop yard, the lead's choice at approval); the turf pole stands on the hostless plot p3 and the street-life and parked-cars drops stand on homes, so none of those has a row of its own. Erquy has no pub, no shop, no fuel station and no depot that suits, so no slot invents one; its one civic building is the chapel b47, fermé until a card opens it. Homes: five for sale (b01 and b15 cottages T1, b02 and b07 family houses T3, b50 farmhouse T5, each with a houseId) with the garages, sheds, barn and greenhouse sold with them, and three resident homes (b03, b06, b17) whose outbuildings are locked with them. The remaining buildings (the sheds b35 and b53, the barns b42 and b51, the workshops b45, b56, b57 and b58 and the hayloft b55) belong to no home and stay locked (Propriété privée). Nothing on the island exists yet: the homes and locks card writes the sale signs and the lock markers. Prices come from `tiers` (the Saint-Philippe table: a 1I03 family house or a Mountain house T3, a 1I01 cottage T1, a 1L01 farmhouse T5).",
  "tiers": {
   "T1": {
    "name": "cottage",
@@ -444,11 +444,11 @@
    "x": 10954.9,
    "z": 11802.4,
    "doors": 3,
-   "purpose": "e",
-   "use": "workshop (the garage shop of the workshop yard): Propriété privée",
+   "purpose": "b",
+   "use": "village garage (the garage slot): mechanic and respray bay in the workshop",
    "status": "planned",
-   "card": "ERM",
-   "issue": 7172
+   "card": "ERG",
+   "issue": 7167
   },
   {
    "id": "sp:b47",
@@ -538,11 +538,11 @@
    "x": 10977.4,
    "z": 11834.7,
    "doors": 5,
-   "purpose": "b",
-   "use": "village garage (the garage slot): mechanic and respray bay in the workshop",
+   "purpose": "e",
+   "use": "workshop (the large bay of the workshop yard): Propriété privée",
    "status": "planned",
-   "card": "ERG",
-   "issue": 7167
+   "card": "ERM",
+   "issue": 7172
   },
   {
    "id": "sp:b57",

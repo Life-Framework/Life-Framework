@@ -2,8 +2,8 @@
   "schema": 1,
   "template": "village",
   "place": "erquy",
-  "status": "proposed",
-  "note": "Card #7045 (island polish #6021) proposes the village template's required slots (hall, board), a garage, the turf pole and the street-life and parked-cars drops, so the north-east coast village by the east lighthouse reads as lived-in. The tool's own proposal put the hall in the big village house b20, a pub on the cottage b01, a shop on the house b02, a garage on the far workshop b58 (176 m out), a house slot on b07 and a depot on the barn b51. Erquy has no pub, shop or depot building (its one civic building is the chapel b47, fermé; every other building with a door is a house, a barn, a shed or a workshop), so no slot invents a business: the houses are homes, the barn b51 has no walkable floor. The tool's fuel and factory slots found no building; the farm-plot and speedtrap plots and the taxi are dropped (the board is the village's public frontage). The harbour 270 m to the west (a pier, a pier shed and a workshop at 252 m) lies outside the 200 m survey and is not part of this mapping. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map erquy --check --template village` passes.",
+  "status": "approved",
+  "note": "Card #7045 (island polish #6021) proposes the village template's required slots (hall, board), a garage, the turf pole and the street-life and parked-cars drops, so the north-east coast village by the east lighthouse reads as lived-in. The lead approved it with one change: the garage moves from the workshop b56 to the closer shell b46 (the turf pole stays on p3 and the harbour is not surveyed for now). The tool's own proposal put the hall in the big village house b20, a pub on the cottage b01, a shop on the house b02, a garage on the far workshop b58 (176 m out), a house slot on b07 and a depot on the barn b51. Erquy has no pub, shop or depot building (its one civic building is the chapel b47, fermé; every other building with a door is a house, a barn, a shed or a workshop), so no slot invents a business: the houses are homes, the barn b51 has no walkable floor. The tool's fuel and factory slots found no building; the farm-plot and speedtrap plots and the taxi are dropped (the board is the village's public frontage). The harbour 270 m to the west (a pier, a pier shed and a workshop at 252 m) lies outside the 200 m survey and is not part of this mapping. Approved by the lead (2026-12-05). `tools\\cli town map erquy --check --template village` passes.",
   "dossier": {
     "schema": 1,
     "generated": "2026-12-05",
@@ -37,20 +37,19 @@
       ]
     },
     "garage": {
-      "building": "b56",
+      "building": "b46",
       "kit": "erquy-garage",
       "why": [
-        "type garage (Workshop_01_Main, 92.7 m2, 5 door entities and a walkable floor), 141 m north of the centre, 11 m off the road r02, at the workshop yard beside the chapel (b45, b46, b57 and the hayloft b55 stand with it)",
-        "the tool's pick b58 (Workshop_02, 138 m2) is 176 m out at the far west end with a single door and no kit for its shell; b56 has the shell the Villeneuf, Gravette and districts garage kits fit, so `erquy-garage` is a copy of `villeneuf-garage`. The nearer b10 (HouseAddon_Garage_E_01, 57 m2, 42 m out) is a house's garage, sold with the home b02, and stays one. A call for the lead: 141 m is far from the middle of the village, but it is the one place with a yard; take b46 (Workshop_01_Garage, 48 m2, 103 m out) if closer matters more"
+        "type garage (Workshop_01_Garage, 48.1 m2, 8.3 x 5.8 m, 3 door entities and a walkable floor), 103 m north of the centre in the workshop yard beside the chapel (b45, b56, b57 and the hayloft b55 stand with it)",
+        "the lead's call on the approval: b46 is 38 m closer to the village than the bigger workshop b56 (Workshop_01_Main, 141 m out), and it is a proven garage shell, so `erquy-garage` is a copy of `lamentin-garage` (the same `Workshop_01_Garage` shell, fitted on Lamentin b47, #6952). The tool's pick b58 (Workshop_02, 138 m2) is 176 m out at the far west end with a single door and no kit for its shell. The nearer b10 (HouseAddon_Garage_E_01, 57 m2, 42 m out) is a house's garage, sold with the home b02, and stays one. b56 stays a locked workshop (the shell the Villeneuf, Gravette and districts garage kits fit, the fall-back if b46 fails its fit)"
       ],
       "alternatives": [
         {
-          "building": "b57",
-          "score": 0.87
+          "building": "b56"
         },
         {
-          "building": "b46",
-          "score": 0.795
+          "building": "b57",
+          "score": 0.87
         },
         {
           "building": "b58",
@@ -89,7 +88,7 @@
       ],
       "why": [
         "island polish #6021, card #7045: benches, bins, flower boxes and washing lines on three homes, one drop per house, so the middle of the village (b01, 18 m from the centre at the road junction), the south road (b02, 31 m) and the north road (b07, 38 m) each have a house that reads lived in",
-        "none hosts another slot (b20 holds the hall and the board, b56 the garage, p3 the turf pole), so the props never crowd a counter, the board or the pole"
+        "none hosts another slot (b20 holds the hall and the board, b46 the garage, p3 the turf pole), so the props never crowd a counter, the board or the pole"
       ]
     },
     "parked-cars": {

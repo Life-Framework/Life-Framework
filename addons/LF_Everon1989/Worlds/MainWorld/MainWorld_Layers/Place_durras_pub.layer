@@ -1,0 +1,75 @@
+GenericEntity Fit_durras_pub_Place {
+ components {
+  LF_PlaceComponent "{B0EC191448B733E0}" {
+   m_sKind "PubBar"
+   m_sId "durras.pub"
+  }
+  LF_FittedBuildingComponent "{7B3C50F443061EF5}" {
+  }
+ }
+ coords 8798.4 95.7 2761.6
+}
+GenericEntity Fit_durras_pub_clear {
+ components {
+  LF_BaseWorldClearComponent "{1AADC81B7463CCC3}" {
+   m_sBuilding "{2727C76FA6C96B21}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_V4_UGrocha.et"
+   m_aPrefabs {
+    "{234CF9A4AE06D5ED}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_02_Pub_V1.et"
+   }
+  }
+ }
+ coords 8798.4 95.7 2761.6
+}
+GenericEntity Fit_durras_pub_pub_till : "{DAABD19F1B6C0FD9}Prefabs/Props/Commercial/LF_CafeCounter.et" {
+ coords 8804.735 96.718 2758.307
+ angleY -111
+}
+GenericEntity Fit_durras_pub_pub_till_coffee_tin : "{BA8AFA2BBFDE918F}Prefabs/Props/Commercial/LF_ShelfGoods_CoffeeTin.et" {
+ coords 8804.593 96.832 2758.675
+ angleY -21
+ scale 1.3
+}
+LF_NpcBaseEntity Fit_durras_pub_bar_barkeeper : "{4439B0A5C0000003}Configs/Npcs/LF_Npc_Townsfolk_Barkeeper.et" {
+ components {
+  LF_PlaceComponent "{9586E9865DD637CE}" {
+   m_sId "barkeeper_durras"
+  }
+  LF_CounterOutletComponent "{4439B0A5C4000001}" {
+   m_sBuyerId "bar_durras"
+  }
+ }
+ coords 8804.377 95.7 2756.075
+ angleY 69
+}
+GenericEntity Fit_durras_pub_pub_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "pub_durras"
+   m_vRimColor 0.45 0.25 0.12
+   m_vPaintColor 0.96 0.9 0.74
+   m_vTextColor 0.45 0.25 0.12
+  }
+ }
+ coords 8797.536 99.05 2769.989
+ angleY -21
+}
+GenericEntity Fit_durras_pub_pub_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 8804.751 98.9 2757.611
+ angleY -111
+}
+GenericEntity Fit_durras_pub_pub_lamp_2 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 8805.077 98.9 2760.949
+ angleY -111
+}
+GenericEntity Fit_durras_pub_pub_lamp_3 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 8800.013 98.9 2757.399
+ angleY -111
+}
+GenericEntity Fit_durras_pub_pub_lamp_4 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 8799.263 98.9 2763.538
+ angleY -111
+}
+GenericEntity Fit_durras_pub_pub_lamp_5 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 8800.988 98.9 2767.414
+ angleY -111
+}

@@ -1,6 +1,6 @@
 {
  "place": "entre-deux",
- "at": "2026-12-03",
+ "at": "2026-12-05",
  "glows": {},
  "lamps": {
   "Lamp_front_ed_sale_b08": {
@@ -21,6 +21,11 @@
   "Lamp_front_ed_sale_b24": {
    "y": 217.52,
    "ty": 217.52,
+   "on": "Eden"
+  },
+  "Lamp_front_ed_bench_board": {
+   "y": 213.87,
+   "ty": 213.87,
    "on": "Eden"
   }
  },

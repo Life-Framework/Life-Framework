@@ -35,6 +35,9 @@
     "counters": [],
     "adapt": "Saint-Pierre pub (b46, PubVillage_E_2L01_V6_Upirata, the town's one pub on the west road): the same house family as the Morton, Gravette and Montignac pubs, so the kit is cut from morton-pub. The shell is already furnished (a bar along local z -4.5, tables and chairs, the kitchen behind the bar, the street door on the +x wall). The kit adds the cafe counter (LF_CafeCounter on the pub's own cashier: it sells the pack cafe stock and has no rob action), the barkeeper behind the bar (place id barkeeper_saint_pierre, buyer bar_saint_pierre), ceiling lamps so the room is lit at 22:00 and the fascia on the street wall by the +x door. Rows are rigid: shift, never stretch. Saint-Pierre variant (#7055)."
   },
+  "clear": [
+    "{234CF9A4AE06D5ED}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_02_Pub_V1.et"
+  ],
   "rows": [
     {
       "id": "cafe-till",
