@@ -5,11 +5,13 @@
 // red-proof: 2026-11-21, with RELATIVE_Y set to 0x80 it printed "FAILED a Lamps_Base child is in the terrain frame (the flag is
 // inherited)" and "FAILED a row's own Flags line decides over its prefab's" (fail 3); restored, OK. The check and writer cases take an
 // injected frame, so they prove the conversions, not the bit.
+// red-proof: 2026-12-05, with MAX_SLOPE 0 (the old rule) the Kermovan quay case printed "FAILED quay rows 5-6 m under a hillside ... not flagged"
+// and the slope-line case failed (fail 2), and the island with the Kermovan garage layer failed 9 lock rows; at 0.5 OK.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { scratchDir } from "../lib/scratch.mjs";
 import { frameOf, layerY, prefabFlags, RELATIVE_Y, rowFlags, worldYOf } from "../lib/height-frame.mjs";
-import { wrongFrameRows } from "./validate-layer-height-frame.mjs";
+import { MAX_SLOPE, wrongFrameRows } from "./validate-layer-height-frame.mjs";
 import { framedRows } from "../town/fit.mjs";
 import { frameRows } from "../town/nightlights.mjs";
 
@@ -61,6 +63,27 @@ const wrong = wrongFrameRows(recs).map((w) => w.e.name).sort();
 check(wrong.includes("pump_flying"), "a fuel pump at world 18.8 in a terrain-frame row is flagged");
 check(wrong.includes("bin_sunk"), "a street bin at y 0 among world-frame rows at 18 m is flagged");
 check(wrong.length === 2, `only those two are flagged (got ${wrong.join(", ")})`);
+
+// real relief is not a frame error (#7118): a harbour quay at 0.5 with a hillside street 17-25 m up the slope at 5-6 m, the rows
+// Kermovan's lock markers and its garage have. The same gap beside the rows, or a shallow sunk row, still fails.
+const kerm = [
+  at("quay_lock_a", 0.5, "world", 6307, 9621),
+  at("quay_lock_b", 0.4, "world", 6314, 9622),
+  at("quay_lock_c", -0.1, "world", 6320, 9611),
+  at("street_a", 5.9, "world", 6330, 9640),
+  at("street_b", 5.8, "world", 6331, 9638),
+  at("street_c", 6.3, "world", 6325, 9636),
+  at("street_d", 5.6, "world", 6322, 9638),
+  at("street_e", 6.1, "world", 6334, 9636),
+];
+check(wrongFrameRows(kerm).length === 0, `quay rows 5-6 m under a hillside 17-25 m away are real relief, not flagged (got ${wrongFrameRows(kerm).map((w) => w.e.name)})`);
+const sunkNear = [at("slab_sunk", 0.2, "world", 0, 0), ...["a", "b", "c", "d"].map((n, i) => at(`desk_${n}`, 6.4 + i / 10, "world", 4 + i, 1))];
+check(wrongFrameRows(sunkNear).map((w) => w.e.name).join() === "slab_sunk", "a row 6 m under rows 4-7 m beside it is a sunk row (no ground rises that fast)");
+check(MAX_SLOPE === 0.5 && wrongFrameRows(rise(MAX_SLOPE - 0.05)).length === 0 && wrongFrameRows(rise(MAX_SLOPE + 0.05)).length === 1, "the slope bound is the line between relief and a sunk row: 0.45 up is a hill, 0.55 up is not");
+function rise(slope) {
+  const run = 30;
+  return [at("foot", 0, "world", 0, 0), ...[0, 1, 2].map((i) => at(`up_${i}`, run * slope, "world", run, i))];
+}
 
 // town fit: each row written in its prefab's frame at render time
 const pins = { at: (x, z) => (x === 1 && z === 2 ? 18.656 : null) };

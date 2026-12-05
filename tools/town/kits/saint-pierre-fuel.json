@@ -10,7 +10,10 @@
   },
   "clear": [
     "Prefabs/Structures/Commercial/FuelStations/FuelStation_E_01/HouseAddons/FuelStation_E_01_fuelsign.et",
-    "{D7EEBCFB81A67398}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_GasStation.et"
+    "{D7EEBCFB81A67398}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_01_GasStation.et",
+    "{8B67CE440E86A16A}Prefabs/Props/Commercial/Posters/PosterSingle_A1_Moto_V5.et",
+    "{B653EB7C7BEA285D}Prefabs/Props/Commercial/Posters/PosterSingle_A1_Moto_V2.et",
+    "{DA07DF9CC72EA773}Prefabs/Props/Commercial/Posters/PosterSingle_A1_Moto_V1.et"
   ],
   "scope": "room",
   "building": {
@@ -186,17 +189,66 @@
       "floor": "f0"
     },
     {
-      "id": "kiosk-display",
-      "prefab": "{FFC606F20579CCA5}Prefabs/Buildings/FuelStation/FuelKiosk_Display.et",
+      "id": "kiosk-goods-chocolate",
+      "name": "kiosk_goods_chocolate",
+      "prefab": "{F8F5DCF53925D3EB}Prefabs/Props/Commercial/LF_ShelfGoods_Chocolate.et",
       "role": "dressing",
       "verb": "on floor",
       "free": true,
       "offset": [
-        0,
-        0,
-        0
+        0.74,
+        1.188,
+        0.19
       ],
-      "yaw": 0,
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "kiosk-goods-crackers",
+      "name": "kiosk_goods_crackers",
+      "prefab": "{C2D56FE2D748921E}Prefabs/Props/Commercial/LF_ShelfGoods_Crackers.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "free": true,
+      "offset": [
+        1,
+        1.188,
+        0.19
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "kiosk-goods-soda",
+      "name": "kiosk_goods_soda",
+      "prefab": "{7E79D7AAABB59880}Prefabs/Props/Commercial/LF_ShelfGoods_SodaBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "free": true,
+      "offset": [
+        0.45,
+        1.677,
+        0.19
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "kiosk-goods-water",
+      "name": "kiosk_goods_water",
+      "prefab": "{01C6483DD651584C}Prefabs/Props/Commercial/LF_ShelfGoods_WaterBottle.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "free": true,
+      "offset": [
+        0.85,
+        1.677,
+        0.19
+      ],
+      "yaw": 180,
       "wall": "free",
       "floor": "f0"
     },
