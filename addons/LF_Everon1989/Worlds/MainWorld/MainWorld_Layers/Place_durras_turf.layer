@@ -1,0 +1,33 @@
+GenericEntity Fit_durras_turf_Place {
+ components {
+  LF_PlaceComponent "{BCE084C492ABF246}" {
+   m_sKind "turf-pole"
+   m_sId "durras.turf"
+  }
+ }
+ coords 8735 107.55 2670.6
+}
+GenericEntity Fit_durras_turf_turf_pole : "{31CA664AB768752A}Prefabs/Props/Turf/LF_TurfPole.et" {
+ components {
+  LF_TurfPoleComponent "{CF699FDE8607C8BB}" {
+   m_sPoleId "durras"
+  }
+ }
+ coords 8735 106.991 2682.6
+}
+GenericEntity Fit_durras_turf_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
+ coords 8731.8 107.546 2682.6
+ angleY 90
+}
+GenericEntity Fit_durras_turf_bin : "{32CDE9FE3FB35D51}Prefabs/Props/Garbage/Bins/BinStreet_01.et" {
+ coords 8738 106.562 2679.8
+}
+GenericEntity Fit_durras_turf_lamp : "{E021E2FFF02ADF0C}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_01/LampStreet_E_01_4m.et" {
+ coords 8739.2 0 2686.2
+}
+GenericEntity Fit_durras_turf_flowers_a : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 8731.4 107.56 2685.8
+}
+GenericEntity Fit_durras_turf_flowers_b : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
+ coords 8738.4 106.472 2682.8
+}
