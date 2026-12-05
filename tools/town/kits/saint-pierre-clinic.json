@@ -14,7 +14,7 @@
    "tools/town/kits/pharmacy.json"
   ]
  },
- "scope": "building",
+ "scope": "room",
  "building": {
   "mode": "inside",
   "vanilla": "{FF48B5059EB0AC65}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_drugstore.et"
