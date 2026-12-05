@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "kit": "kermovan-hall",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/lemoule-hall.json",
+    "also": [
+      "tools/town/kits/chotain-pub.json",
+      "tools/town/kits/villeneuf-hall.json",
+      "tools/town/kits/tyrone-hall.json"
+    ],
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{CD370ECB385DE67A}Prefabs/Structures/Houses/Farm/FarmHouse_E_1L01/FarmHouse_E_1L01.et"
+  },
+  "anchoring": {
+    "floorY": 0.278,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.278
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -2.2,
+        -8
+      ],
+      "max": [
+        4.9,
+        -3.5
+      ]
+    },
+    "front": "-z",
+    "counters": [],
+    "adapt": "A hamlet hall in the big front room of a FarmHouse_E_1L01 farmhouse (Kermovan b08, #7115), cut from lemoule-hall: a clerk behind a long desk, two waiting chairs along the east wall, ceiling lamps for 22:00, window glows and the Town Hall fascia on the street wall. The dining table, chairs, piano, TV, cupboards and plants of that room are hidden. Rows are rigid: shift, never stretch. No till, safe or labor counter."
+  },
+  "clear": [
+    "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et",
+    "{4107C4893DF2D0D7}Prefabs/Props/Furniture/Chair_02/Chair_02_red.et",
+    "{C0CCCB68B7147DEC}Prefabs/Props/Furniture/Chair_02/Chair_02_Base.et",
+    "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et",
+    "{23EDC2B8CDEE124F}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_F.et",
+    "{97119F9908A3833D}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_C.et",
+    "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et",
+    "{660BD816AA043589}Prefabs/Props/Furniture/Piano_01_Base.et",
+    "{B60865AB934AB9A6}Prefabs/Props/Furniture/StoolPiano_01.et",
+    "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
+    "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et",
+    "{F76340CCD79DCC5A}Prefabs/Props/Civilian/RadioSmall_01_red.et"
+  ],
+  "rows": [
+    {
+      "id": "hall-desk",
+      "prefab": "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0.2,
+        0.267,
+        -5.4
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "hall-chair-1",
+      "prefab": "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        4.3,
+        0.278,
+        -6.6
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "hall-chair-2",
+      "prefab": "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        4.3,
+        0.278,
+        -7.6
+      ],
+      "yaw": -90,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "hall-lamp-1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.2,
+        3.2,
+        -6.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-lamp-1",
+      "free": true
+    },
+    {
+      "id": "hall-lamp-2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3,
+        3.2,
+        -4.6
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-lamp-2",
+      "free": true
+    },
+    {
+      "id": "hall-fill-1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3.2,
+        3.1,
+        -7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-fill-1",
+      "free": true
+    },
+    {
+      "id": "hall-fill-2",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -0.5,
+        3.1,
+        -4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-fill-2",
+      "free": true
+    },
+    {
+      "id": "hall-glow-1",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        2.12,
+        1.75,
+        -8.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-glow-1",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-glow-2",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -2.11,
+        1.75,
+        -8.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-glow-2",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-glow-3",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        4.75,
+        1.75,
+        -5.35
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-glow-3",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        0,
+        3,
+        -8.5
+      ],
+      "yaw": 180,
+      "wall": "-z",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"hall_kermovan\"",
+            "m_vRimColor": "0.85 0.7 0.3",
+            "m_vPaintColor": "0.12 0.22 0.15",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-front-lamp",
+      "name": "Kermovan_Hall_Front_Lamp",
+      "prefab": "{2CB0AA2A87842C18}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_military_USSR.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -3.6,
+        0,
+        8.4
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "mount": "ground",
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.001
+    },
+    {
+      "id": "hall-front-glow",
+      "name": "Kermovan_Hall_Front_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -3.6,
+        0,
+        8.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "mount": "ground",
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.4
+    },
+    {
+      "id": "hall-clerk",
+      "name": "Kermovan_Hall_Clerk",
+      "prefab": "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        1.2,
+        0.278,
+        -6.7
+      ],
+      "yaw": 0,
+      "class": "LF_NpcBaseEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    }
+  ]
+}
