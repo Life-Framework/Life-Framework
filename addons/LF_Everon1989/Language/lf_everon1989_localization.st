@@ -10534,6 +10534,21 @@ StringTable {
      Target_en_us "The town square is a safe zone. Within 30 meters of the fountain nobody can hurt anyone: a shot fired on, into, or out of the square does no harm."
      Comment "Safe zone sign card, What section."
     }
+    CustomStringTableItem "{8EB6BDB6AAB71CDB}" {
+     Id "LF-Sign_SaintPierreBank_How"
+     Target_en_us "Step up to the window and talk to the teller, or use the cash machine on the front wall beside the door."
+     Comment "How line of the Saint-Pierre bank sign (#7056)."
+    }
+    CustomStringTableItem "{A2A9882F5000C254}" {
+     Id "LF-Sign_SaintPierreBank_Title"
+     Target_en_us "Saint-Pierre Bank"
+     Comment "Title painted on the Saint-Pierre bank fascia over the street door (#7056). Shown in the prompt as Read: Saint-Pierre Bank."
+    }
+    CustomStringTableItem "{ACB905470055689C}" {
+     Id "LF-Sign_SaintPierreBank_What"
+     Target_en_us "The harbor town's bank branch on the square: one teller window and a cash machine. Your account lives here."
+     Comment "What line of the Saint-Pierre bank sign (#7056)."
+    }
     CustomStringTableItem "{B9B5D55D1FEF147E}" {
      Id "LF-Sign_SaintPierreHall_How"
      Target_en_us "Walk in and ask the clerk at the counter. Open every day."
