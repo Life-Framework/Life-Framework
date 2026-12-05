@@ -341,6 +341,10 @@ export function mainClaimBlobs(exec, file, ref = "origin/main") {
   return blobs;
 }
 
+// Pure: the shared look-viewer checkout (tools/visual/look-serve.mjs VIEWER_NAME). `look place:<town>/<slot>` mirrors the slot's claim file into it so the
+// viewer Workbench sees the layer; those copies are never claims, and they made `town fit --refit` refuse its own slot after every look.
+export const isLookViewerWorktree = (path) => basename(String(path ?? "").replace(/[\\/]+$/, "")) === "Life-Framework-look-viewer";
+
 // Uncommitted claim files in sibling local worktrees: no network, read from `git worktree list --porcelain`.
 export function worktreeTownClaims(exec, root) {
   const ls = exec("git", ["worktree", "list", "--porcelain"]);
@@ -349,6 +353,7 @@ export function worktreeTownClaims(exec, root) {
   for (const block of String(ls.stdout).split(/\r?\n\r?\n/)) {
     const path = /^worktree (.+)$/m.exec(block)?.[1];
     if (!path || resolve(path) === resolve(root)) continue;
+    if (isLookViewerWorktree(path)) continue;
     if (isIntegrationBranch(/^branch refs\/heads\/(.+)$/m.exec(block)?.[1])) continue;
     const dir = join(path, CLAIMS_DIR);
     if (!existsSync(dir)) continue;

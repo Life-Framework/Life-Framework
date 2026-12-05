@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "place": "erquy",
+ "homes": [
+  {
+   "id": "sp:b03",
+   "resident": "erquy_guillou",
+   "placeId": "erquy.home.erquy_guillou"
+  },
+  {
+   "id": "sp:b06",
+   "resident": "erquy_thibault",
+   "placeId": "erquy.home.erquy_thibault"
+  },
+  {
+   "id": "sp:b17",
+   "resident": "erquy_lemoine",
+   "placeId": "erquy.home.erquy_lemoine"
+  }
+ ]
+}

@@ -1,11 +1,3 @@
-GenericEntity Lock_erquy_sp_b03 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 10951.5 24.8 11701.3
-}
 GenericEntity Lock_erquy_sp_b04 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
   LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
@@ -21,14 +13,6 @@ GenericEntity Lock_erquy_sp_b05 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_B
   }
  }
  coords 10925.3 25 11670.3
-}
-GenericEntity Lock_erquy_sp_b06 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 10881.6 26.7 11711.2
 }
 GenericEntity Lock_erquy_sp_b08 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {
@@ -69,14 +53,6 @@ GenericEntity Lock_erquy_sp_b13 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_B
   }
  }
  coords 10967.1 24.7 11722.7
-}
-GenericEntity Lock_erquy_sp_b17 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
- components {
-  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
-   m_sSignKey "#LF-Everon-Lock_Private"
-  }
- }
- coords 10946.6 24.6 11655.3
 }
 GenericEntity Lock_erquy_sp_b19 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
  components {

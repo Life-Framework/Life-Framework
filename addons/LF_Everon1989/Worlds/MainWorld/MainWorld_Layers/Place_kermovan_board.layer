@@ -1,0 +1,24 @@
+GenericEntity Fit_kermovan_board_Place {
+ components {
+  LF_PlaceComponent "{225FE23BDF7F3E90}" {
+   m_sKind "TownBoard"
+   m_sId "kermovan.board"
+  }
+  LF_FittedBuildingComponent "{DD2D1DF88989DB16}" {
+  }
+ }
+ coords 6339.82 6.1 9670.38
+}
+GenericEntity Fit_kermovan_board_sign_town_map : "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et" {
+ components {
+  LF_SignComponent "{CB0DD0E500C1A1EE}" {
+   m_sSignId "town_map"
+  }
+ }
+ coords 6347.002 5.656 9656.797
+ angleY 180
+}
+GenericEntity Fit_kermovan_board_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 6346.999 8.4 9655.794
+ angleY -73
+}

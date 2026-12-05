@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kit": "kermovan-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -10.89,
+        -10.84
+      ],
+      "max": [
+        -10.89,
+        -10.84
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit cut for b08 of Kermovan (FarmHouse_E_1L01, yaw -73, #7116), the same board as Etoupe, Le Moule, Morton and Villeneuf. The hall farmhouse has no road frontage: its public yard is the south lawn where the vanilla notice board (6345.5, 9659.5) and the street bench stand 13 m from the house. The board stands 3.5 m south-east of that notice board, on the gravel in front of the elder bush, turned to face the road to the south; the benches and the notice board stay clear. A lantern glow hangs 1 m in front of its face (south) for 22:00. Offsets are b08-local (origin the footprint centre 6339.8, 9670.4; world = origin + rotation by -73 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        -10.89,
+        0,
+        -10.84
+      ],
+      "yaw": -107,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-glow",
+      "name": "Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-town-map",
+      "offset": [
+        -11.85,
+        2.3,
+        -11.13
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}

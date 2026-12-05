@@ -1,6 +1,54 @@
-# Provins: turf pole square, survey for 0.5
+# Provins: what a player finds there
 
-Scouting card #5686 (TU-9, parent #5645). Nothing is placed and no world file changed. The machine survey is
+Ready gate #7047 under the island-polish chapter #6021. Provins is a ribbon village in the island's centre, 1.2 km from
+Montignac and 1.0 km from Entre-Deux: eight buildings along one through road (survey [dossier.md](dossier.md), slot
+mapping [mapping.json](mapping.json), building purposes [purpose.json](purpose.json)).
+
+**Gate status: not ready yet.** Only the board slot is fitted, so the full gate cannot pass; the rest is on cards
+(below). Written down on 2026-12-05 from `tools\cli town check provins --complete` (fails: 1 of 5 mapped slots fitted,
+hall, turf, street-life and parked-cars missing), `town doors provins --planned` (ok: 8 buildings, 0 errors, 7 buildings
+with no marker yet) and one `look place:provins/board --hour 22`.
+
+## What stands today
+
+| Slot | Building | What is there |
+|---|---|---|
+| board | b01, the big house (663 m2); the kit sets it against the kerb on its frontage | Town board (map card) on the kerb, a street lamp and a board glow: findable in the dark. |
+
+![board 22:00](../../../website/public/docs-images/7047/place-provins-board-after.png)
+
+At 22:00 the board plate is lit and the road beside it has a warm patch of lamp light; the village around it is dark
+(no windows lit, no fronts), which is what the fit cards below fix. Nothing else in the village is a placed slot: the
+homes carry no sale plates and the outbuildings no locks, so every door is still the vanilla default.
+
+## What the purpose table says it will be
+
+Every enterable building has one purpose ([purpose.json](purpose.json), card #7248):
+
+- **b01** (13 doors, 663 m2): the village hall, with the board on its frontage.
+- **b02** family house, **b04** town house (by the bus stop row), **b06** farmhouse: three homes for sale.
+- **b03** workshop, **b05** and **b08** sheds, **b07** greenhouse: private property, locked (Propriété privée).
+
+Provins has no pub, shop, church or fuel station inside the survey and no slot invents one. The turf pole stands on the
+free plot p1 (or the bus-stop verge) and street life and parked cars dress the homes and the workshop.
+
+## Left to do before the gate can run
+
+| Card | What | Worktree |
+|---|---|---|
+| #7250 | fit the hall slot (b01) | `town-draft-provins-hall` |
+| #7251 | fit the turf slot (plot p1) | `town-draft-provins-turf` |
+| #7252 | fit the street-life slot | `town-draft-provins-street-life` |
+| #7253 | fit the parked-cars slot | `town-draft-provins-parked-cars` |
+| #7249 | homes for sale and locks | `town-draft-provins-homes` |
+
+When those have merged, #7047 reruns: `town check provins --complete`, `town doors provins`, `town-reach --place
+provins` from the board to every slot, an `island-actions` aim at every row, a 22:00 `look` of each slot, and this page
+gets the full "what a player finds" table (as Le Moule's did in #7129).
+
+## Survey for the turf pole (scouting card #5686, TU-9, parent #5645)
+
+Nothing was placed by the survey and no world file changed. The machine survey is
 [dossier.md](dossier.md) / [dossier.json](dossier.json) (`tools\cli scout Provins --radius 60 --template village`,
 Everon build 26639613). The radius is the 60 m the 0.5 plan fixes for the two new villages; the pictures are `look`
 shots of vanilla `CoreOnEveron`.

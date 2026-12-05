@@ -17826,6 +17826,11 @@ CustomStringTableItem "{44869271883D0402}" {
      Target_en_us "I have nothing for you. Not after what I have heard."
      Comment "Toast: a resident who refuses the player offers no errand"
     }
+    CustomStringTableItem "{5D7A1C3E9B24F680}" {
+     Id "LF-Resident_speaker_probe_Name"
+     Target_en_us "Speaker Probe"
+     Comment "Test resident (LF_Test_ResidentSpeakerName): the name its talk window must show instead of the dialogue speaker (#7238)."
+    }
     CustomStringTableItem "{B0874DD8EA66A066}" {
      Id "LF-RestartHold_Held"
      Target_en_us "Restart held: an event is running"

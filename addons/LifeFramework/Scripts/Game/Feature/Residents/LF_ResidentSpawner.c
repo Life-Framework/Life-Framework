@@ -69,6 +69,7 @@ class LF_ResidentSpawner
 
 	protected static ref map<string, ref LF_ResidentLive> s_mLive;
 	protected static ref set<string> s_mCapped;
+	protected static ref set<string> s_mNameless;
 	protected static bool s_bScheduled;
 	protected static int s_iSpawned;
 	protected static int s_iDespawned;
@@ -236,6 +237,7 @@ class LF_ResidentSpawner
 		s_bScheduled = false;
 		s_mLive = null;
 		s_mCapped = null;
+		s_mNameless = null;
 		s_iSpawned = 0;
 		s_iDespawned = 0;
 		s_iCapWarns = 0;
@@ -465,6 +467,7 @@ class LF_ResidentSpawner
 		LF_NpcSpots.Claim(entity);
 		Dormant(entity);
 		LF_ResidentNeeds.Attach(entity, def);
+		NameSpeaker(entity, id);
 		LF_ResidentActivity.Apply(entity, slot.m_sActivity, spot);
 		LF_ResidentLive live = new LF_ResidentLive();
 		live.m_sId = id;
@@ -487,6 +490,43 @@ class LF_ResidentSpawner
 
 		LF_Debug.Info(FEATURE, string.Format("resident '%1' appeared at %2 anchor '%3', %4", id, slot.m_sRole, slot.m_sAnchor, activity));
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The speaker name key of resident `id`: `LF-Resident_<id>_Name`, the name their dialogue window shows.
+	static string SpeakerKeyOf(string id)
+	{
+		// Built in two pieces: the key is derived per resident, not a literal row (regen-localization).
+		return "#" + "LF-Resident_" + id + "_Name";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Residents share prefabs, so they share dialogues, and a dialogue has one speaker name: every
+	//! neighbour on the coat prefab said "Marius Caron" (#7238). The resident's own name key rides on the
+	//! character (replicated), and the talk window shows it. A resident with no name row keeps the dialogue's.
+	protected static void NameSpeaker(notnull IEntity entity, string id)
+	{
+		LF_DialogueComponent dialogue = LF_Component<LF_DialogueComponent>.Find(entity);
+		if (!dialogue)
+			return;
+
+		// A resident with no name row is asked once a boot: the lookup of a missing string logs an engine
+		// warning, and a resident spawns again each time a player walks back into range.
+		if (!s_mNameless)
+			s_mNameless = new set<string>();
+
+		if (s_mNameless.Contains(id))
+			return;
+
+		string key = SpeakerKeyOf(id);
+		if (WidgetManager.Translate(key) == key)
+		{
+			s_mNameless.Insert(id);
+			LF_Debug.Warn(FEATURE, string.Format("resident '%1' has no name row %2: the talk window shows the dialogue's speaker", id, key));
+			return;
+		}
+
+		dialogue.SetSpeakerKey(key);
 	}
 
 	//------------------------------------------------------------------------------------------------

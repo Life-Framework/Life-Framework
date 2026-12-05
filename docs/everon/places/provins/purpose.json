@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "place": "provins",
+ "generated": "2026-12-05",
+ "note": "Building purpose allocation for Provins (#7248, island polish #6021; the Lamentin and Le Moule tables' shape, docs/everon/places/lamentin/purpose.json). Every enterable building of the Provins survey (60 m), once: all 8 buildings have a door entity and an interior. A row with partOf is carried by its parent building's marker. Slots follow mapping.json: the hall b01 (a 663 m2 house, the village's one big building, with the board kit on its frontage); the turf pole stands on the hostless plot p1 and the street-life and parked-cars drops stand on homes and the workshop, so none of those has a row of its own. Provins has no pub, no shop, no fuel station and no church inside the survey: no slot invents one. Homes: three for sale (b02, b04 and b06, each a tier and a houseId). The workshop b03 and the sheds and greenhouse b05, b07 and b08 are outbuildings of no sold home and stay locked (Propriété privée). Nothing for b02, b04 and b06 exists in the world yet: the homes and locks card (#7249) writes the sale signs and the lock markers. Prices come from `tiers` (the Saint-Philippe table: a 1I03 family house T3, a House_Village_E_1L01 farmhouse T5, a House_Town_E_2I02 town house T4).",
+ "tiers": {
+  "T1": {
+   "name": "cottage",
+   "price": 4000
+  },
+  "T2": {
+   "name": "village house",
+   "price": 8000
+  },
+  "T3": {
+   "name": "family house",
+   "price": 12000
+  },
+  "T4": {
+   "name": "town house",
+   "price": 15000
+  },
+  "T5": {
+   "name": "farmhouse",
+   "price": 20000
+  },
+  "T6": {
+   "name": "villa",
+   "price": 30000
+  }
+ },
+ "buildings": [
+  {
+   "id": "sp:b01",
+   "survey": "provins",
+   "building": "b01",
+   "stem": "House_Village_E_1L03t",
+   "type": "house",
+   "x": 5501.3,
+   "z": 6109.3,
+   "doors": 13,
+   "purpose": "b",
+   "use": "village hall (the hall slot): clerk's desk and notice counter; the town board stands on its frontage",
+   "status": "planned",
+   "card": "PVH",
+   "issue": 7250
+  },
+  {
+   "id": "sp:b02",
+   "survey": "provins",
+   "building": "b02",
+   "stem": "House_Village_E_1I03_Furniture",
+   "type": "house",
+   "x": 5505.1,
+   "z": 6063,
+   "doors": 9,
+   "purpose": "a",
+   "use": "family house",
+   "tier": "T3",
+   "price": 12000,
+   "houseId": "provins.home.sp-b02",
+   "homeName": "Provins North Road House",
+   "status": "planned",
+   "card": "PVM",
+   "issue": 7249
+  },
+  {
+   "id": "sp:b03",
+   "survey": "provins",
+   "building": "b03",
+   "stem": "Workshop_01_Garage",
+   "type": "garage",
+   "x": 5485.3,
+   "z": 6118.9,
+   "doors": 3,
+   "purpose": "e",
+   "use": "outbuilding (workshop): Propriété privée",
+   "status": "planned",
+   "card": "PVM",
+   "issue": 7249
+  },
+  {
+   "id": "sp:b04",
+   "survey": "provins",
+   "building": "b04",
+   "stem": "House_Town_E_2I02_v2",
+   "type": "townhouse",
+   "x": 5521.1,
+   "z": 6099.1,
+   "doors": 15,
+   "purpose": "a",
+   "use": "town house",
+   "tier": "T4",
+   "price": 15000,
+   "houseId": "provins.home.sp-b04",
+   "homeName": "Provins Bus Stop Townhouse",
+   "status": "planned",
+   "card": "PVM",
+   "issue": 7249
+  },
+  {
+   "id": "sp:b05",
+   "survey": "provins",
+   "building": "b05",
+   "stem": "Shed_01",
+   "type": "shed",
+   "x": 5509.9,
+   "z": 6134.8,
+   "doors": 1,
+   "purpose": "e",
+   "use": "outbuilding (shed): Propriété privée",
+   "status": "planned",
+   "card": "PVM",
+   "issue": 7249
+  },
+  {
+   "id": "sp:b06",
+   "survey": "provins",
+   "building": "b06",
+   "stem": "House_Village_E_1L01_Furniture",
+   "type": "house",
+   "x": 5540.7,
+   "z": 6081,
+   "doors": 7,
+   "purpose": "a",
+   "use": "farmhouse",
+   "tier": "T5",
+   "price": 20000,
+   "houseId": "provins.home.sp-b06",
+   "homeName": "Provins East Farmhouse",
+   "status": "planned",
+   "card": "PVM",
+   "issue": 7249
+  },
+  {
+   "id": "sp:b07",
+   "survey": "provins",
+   "building": "b07",
+   "stem": "Greenhouse_01",
+   "type": "farm-small",
+   "x": 5530.9,
+   "z": 6124.5,
+   "doors": 1,
+   "purpose": "e",
+   "use": "outbuilding (greenhouse): Propriété privée",
+   "status": "planned",
+   "card": "PVM",
+   "issue": 7249
+  },
+  {
+   "id": "sp:b08",
+   "survey": "provins",
+   "building": "b08",
+   "stem": "Shed_01",
+   "type": "shed",
+   "x": 5497.4,
+   "z": 6029.3,
+   "doors": 1,
+   "purpose": "e",
+   "use": "outbuilding (shed): Propriété privée",
+   "status": "planned",
+   "card": "PVM",
+   "issue": 7249
+  }
+ ]
+}

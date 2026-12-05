@@ -9,7 +9,7 @@
       "places": ["Dock"]
     },
     {
-      "id": "taxi", "required": false, "kit": "taxi", "host": "street", "poi": "none",
+      "id": "taxi", "required": false, "kit": "taxi", "host": "street", "poi": "none", "margin": 25,
       "needs": { "interior": "optional", "prefer": "near", "maxDistance": 90 },
       "places": ["TaxiRank"]
     },
