@@ -7174,6 +7174,16 @@ StringTable {
      Target_en_us "Marcel Roux"
      Comment "Saint-Philippe dock cast (harbour master, #4466): display name."
     }
+    CustomStringTableItem "{7089B00000000001}" {
+     Id "LF-Resident_etoupe_garnier_Name"
+     Target_en_us "Françoise Garnier"
+     Comment "Étoupe resident etoupe_garnier: display name (#7089)."
+    }
+    CustomStringTableItem "{7089B00000000002}" {
+     Id "LF-Resident_etoupe_renaud_Name"
+     Target_en_us "Bernard Renaud"
+     Comment "Étoupe resident etoupe_renaud: display name (#7089)."
+    }
     CustomStringTableItem "{6868B00000000003}" {
      Id "LF-Resident_figari_duval_Name"
      Target_en_us "Henri Duval"
@@ -9118,6 +9128,16 @@ StringTable {
      Id "LF-Sign_Home_ChotainBesson_Title"
      Target_en_us "The Bessons"
      Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
+    }
+    CustomStringTableItem "{47369CE5D9B739B2}" {
+     Id "LF-Sign_Home_EtoupeGarnier_Title"
+     Target_en_us "Mrs. F. Garnier"
+     Comment "Brass name plate beside the door of etoupe_garnier's home on Étoupe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. F. Garnier."
+    }
+    CustomStringTableItem "{0218C994EA2A13BD}" {
+     Id "LF-Sign_Home_EtoupeRenaud_Title"
+     Target_en_us "Mr. B. Renaud"
+     Comment "Brass name plate beside the door of etoupe_renaud's home on Étoupe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. B. Renaud."
     }
     CustomStringTableItem "{F52525F008F80492}" {
      Id "LF-Sign_Home_FigariDuval_Title"

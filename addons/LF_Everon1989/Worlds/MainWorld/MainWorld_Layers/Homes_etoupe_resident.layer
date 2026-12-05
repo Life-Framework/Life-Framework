@@ -1,0 +1,98 @@
+GenericEntity ResidentHome_etoupe_sp_b35 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{EEB83108D9E17F72}" {
+   m_sKind "House"
+   m_sId "etoupe.home.etoupe_garnier"
+  }
+ }
+ coords 5274.35 21.6 9830.03
+}
+GenericEntity ResidentPlate_etoupe_sp_b35 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_etoupe_garnier"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 5275.59 23 9834.085
+ angleY 17
+ scale 0.5
+}
+GenericEntity ResidentLight_etoupe_sp_b35 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5275.663 23.7 9834.324
+}
+GenericEntity ResidentDoor_etoupe_sp_b35 {
+ components {
+  LF_ResidentAnchorComponent "{B05C82DC12C94A1E}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 5276.029 21.289 9835.519
+ angleY 17
+}
+GenericEntity ResidentBench_etoupe_sp_b35 {
+ components {
+  LF_ResidentAnchorComponent "{CD2405FE4F7C7617}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 5277.96 21.302 9836.707
+ angleY 17
+}
+GenericEntity ResidentHome_etoupe_sp_b44 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+  }
+  LF_PlaceComponent "{FBBE1FAEB2EAEEC4}" {
+   m_sKind "House"
+   m_sId "etoupe.home.etoupe_renaud"
+  }
+ }
+ coords 5343.6 20.3 9793.2
+}
+GenericEntity ResidentPlate_etoupe_sp_b44 : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "home_etoupe_renaud"
+   m_vRimColor 0.42 0.3 0.1
+   m_vPaintColor 0.72 0.55 0.22
+   m_vTextColor 0.1 0.07 0.03
+  }
+ }
+ coords 5339.147 21.7 9784.905
+ angleY -167
+ scale 0.5
+}
+GenericEntity ResidentLight_etoupe_sp_b44 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 5339.091 22.4 9784.661
+}
+GenericEntity ResidentDoor_etoupe_sp_b44 {
+ components {
+  LF_ResidentAnchorComponent "{5927B831088ED931}" {
+   m_sAnchorId "door"
+  }
+ }
+ coords 5338.81 20.089 9783.443
+ angleY -167
+}
+GenericEntity ResidentBench_etoupe_sp_b44 {
+ components {
+  LF_ResidentAnchorComponent "{8FFAD3692BACB981}" {
+   m_sAnchorId "bench"
+  }
+ }
+ coords 5336.966 20.048 9782.124
+ angleY -167
+}
