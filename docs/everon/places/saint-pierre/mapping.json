@@ -70,6 +70,7 @@
   },
   "clothing": {
    "building": "b16",
+   "kit": "saint-pierre-clothing",
    "why": [
     "ShopHouse_E_2I01t_clothesstore (shop), 208.3 m2, 14 door entities, 79 m S of the scout centre (9708, 1481.6)",
     "the vanilla clothes-store shop house south of the square"
