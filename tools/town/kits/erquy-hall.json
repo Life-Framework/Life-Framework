@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "kit": "erquy-hall",
+  "system": "",
+  "source": {
+    "file": "tools/town/kits/villeneuf-hall.json",
+    "also": [
+      "tools/town/kits/chotain-pub.json",
+      "docs/everon/catalog-props.json",
+      "tools/town/kits/arrival.json",
+      "tools/town/kits/levie-turf.json"
+    ],
+    "origin": "building",
+    "frame": "building-local"
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{B2172573ED15AA82}Prefabs/Structures/Houses/Village/House_Village_E_1L03/House_Village_E_1L03t.et"
+  },
+  "anchoring": {
+    "floorY": 0.455,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.455
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -3,
+        -3.5
+      ],
+      "max": [
+        4,
+        3
+      ]
+    },
+    "front": "-z",
+    "counters": [],
+    "adapt": "The Erquy town hall in the front wing of a House_Village_E_1L03t house (Erquy b20, #7166), a copy of `villeneuf-hall` for the same shell: a voiced `LF_Npc_Office_1` clerk behind a long desk in the living room, two waiting chairs, two ceiling lamps and two fills for 22:00, two window glows (off at 23) and a street bench by the door, under a Town Hall fascia on the street wall. The living-room furniture (piano, sofa, armchair, tables, TV, cupboards) is hidden. The board of card #7168 shares this frontage, so both doors and the kerb beside the bench stay clear. Rows are rigid: shift, never stretch. No till, safe or labor counter."
+  },
+  "clear": [
+    "{183080E8479F2893}Prefabs/Props/Furniture/Piano_01_black.et",
+    "{B60865AB934AB9A6}Prefabs/Props/Furniture/StoolPiano_01.et",
+    "{A0A76057A66049D0}Prefabs/Props/Furniture/Sofa_02/Sofa_02_orange.et",
+    "{EE22BB8259C1A594}Prefabs/Props/Furniture/Armchair_03.et",
+    "{E3382F292BA2A27D}Prefabs/Props/Furniture/TableCoffee_01.et",
+    "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et",
+    "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et",
+    "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et",
+    "{B6E5F2361DD0A2D8}Prefabs/Props/Furniture/BenchWooden_03_base.et",
+    "{AA25BAA17DCF0A0A}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_D.et",
+    "{23EDC2B8CDEE124F}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_F.et",
+    "{1ED9E780B8829B78}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_A.et"
+  ],
+  "rows": [
+    {
+      "id": "hall-desk",
+      "prefab": "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0.7,
+        0.435,
+        -1.3
+      ],
+      "yaw": 90,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "hall-chair-1",
+      "prefab": "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        0.1,
+        0.435,
+        0.7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "hall-chair-2",
+      "prefab": "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        2.2,
+        0.435,
+        0.7
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "free": true
+    },
+    {
+      "id": "hall-lamp-1",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        2.9,
+        -1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-lamp-1",
+      "free": true
+    },
+    {
+      "id": "hall-lamp-2",
+      "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3,
+        2.9,
+        -1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-lamp-2",
+      "free": true
+    },
+    {
+      "id": "hall-fill-1",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0.5,
+        2.8,
+        -3.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-fill-1",
+      "free": true
+    },
+    {
+      "id": "hall-fill-2",
+      "prefab": "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1,
+        2.8,
+        2.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-fill-2",
+      "free": true
+    },
+    {
+      "id": "hall-glow-1",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0.9,
+        2.1,
+        -4.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-glow-1",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-glow-2",
+      "prefab": "{E24B79E78F3A5685}Prefabs/Props/Lights/LF_WindowGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        3.3,
+        2.1,
+        -4.8
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "name": "hall-glow-2",
+      "free": true,
+      "config": [
+        {
+          "component": "LF_NightLightComponent",
+          "set": {
+            "m_fHourOff": "23"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        2.6,
+        3,
+        -5.5
+      ],
+      "yaw": 180,
+      "wall": "-z",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"hall_erquy\"",
+            "m_vRimColor": "0.85 0.7 0.3",
+            "m_vPaintColor": "0.12 0.22 0.15",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "hall-clerk",
+      "name": "Erquy_Hall_Clerk",
+      "prefab": "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        1.8,
+        0.435,
+        -1.3
+      ],
+      "yaw": -90,
+      "class": "LF_NpcBaseEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "hall-bench",
+      "name": "Erquy_Hall_Bench",
+      "prefab": "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et",
+      "role": "furniture",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        0,
+        -7.2
+      ],
+      "yaw": 180,
+      "mount": "ground",
+      "wall": "free",
+      "floor": "f0",
+      "lift": 0.029
+    }
+  ]
+}
