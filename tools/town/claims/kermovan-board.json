@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "place": "kermovan",
+  "slot": "board",
+  "building": "b08",
+  "shared": true,
+  "kit": "kermovan-board",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_kermovan_board.layer",
+  "kinds": [
+    "TownBoard"
+  ],
+  "rows": 2,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_kermovan_board_Place"
+  },
+  "date": "2026-12-05"
+}

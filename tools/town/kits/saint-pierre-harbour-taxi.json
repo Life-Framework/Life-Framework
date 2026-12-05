@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "kit": "saint-pierre-harbour-taxi",
+  "system": "taxi",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Street_Jobs.layer",
+    "group": "Roadmap_Job_TaxiPad",
+    "origin": "Roadmap_Job_TaxiPad",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        15.8,
+        18.16
+      ],
+      "max": [
+        18.1,
+        21.76
+      ]
+    },
+    "front": null,
+    "adapt": "Street kit for the taxi rank of the Saint-Pierre harbour, cut from the Montignac pavement kit and framed on the harbour office b01 (Office_E_01_ENP, yaw 105). The rank stands on the north kerb of the quay road r18, 20 m south-east of the office and 8 m east of the quay road lamp, well away from the dock apron and the locker bank: the pad is lifted 1.5 m onto the stand pole sign (the pad has no mesh: the engine finds it only when the aim ray ends on a solid within 0.6 m of its origin, so on the ground it was offered only at pitch -45 and the sign plate won every higher aim, #6685, taxi-rank-aim), the cab parks along the kerb on the road beside the pole, nose east, wearing the taxi livery and locked as a job car, and a lantern glow lights the pole at 22:00. The plate faces the road. Terrain-mounted: the quay yard is not the office floor. Rows are rigid: shift, never stretch.",
+    "counters": []
+  },
+  "rows": [
+    {
+      "id": "job-taxi-pad",
+      "name": "Roadmap_Job_TaxiPad",
+      "prefab": null,
+      "role": "interactable",
+      "verb": "on floor",
+      "offset": [
+        15.9,
+        0,
+        18.16
+      ],
+      "yaw": 90,
+      "config": [
+        {
+          "component": "LF_JobSiteComponent",
+          "set": {
+            "m_eSite": "TAXI"
+          },
+          "blocks": []
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        },
+        {
+          "component": "RplComponent",
+          "set": {
+            "Enabled": "1"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain",
+      "lift": 1.5
+    },
+    {
+      "id": "taxi-stand-sign",
+      "name": "TaxiStand_Sign",
+      "prefab": "{2FD0DE951C3DC94E}Prefabs/Jobs/LF_TaxiStand.et",
+      "role": "sign",
+      "verb": "on floor",
+      "offset": [
+        15.9,
+        0,
+        18.16
+      ],
+      "yaw": 90,
+      "class": "GenericEntity",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "taxi-cab",
+      "name": "Roadmap_Job_TaxiPad_Cab",
+      "prefab": "{E84B8E35FC8F4B7B}Prefabs/Vehicles/Liveries/LF_S105_Taxi.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        18.1,
+        0,
+        21.76
+      ],
+      "yaw": 0,
+      "class": "Vehicle",
+      "floor": "f0",
+      "wall": "free",
+      "mount": "terrain",
+      "config": [
+        {
+          "component": "LF_VehicleLockComponent",
+          "guid": "54D6FBC0EA806FE5",
+          "set": {
+            "m_bDebugLocked": "1",
+            "m_bJobCar": "1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "taxi-stand-glow",
+      "name": "TaxiStand_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        15.8,
+        0,
+        18.16
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "mount": "terrain",
+      "wall": "free",
+      "floor": "f0",
+      "lift": 1.6
+    }
+  ]
+}
