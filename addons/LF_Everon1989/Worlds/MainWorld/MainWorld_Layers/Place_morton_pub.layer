@@ -9,6 +9,17 @@ GenericEntity Fit_morton_pub_Place {
  }
  coords 5107.3 14.9 4039.1
 }
+GenericEntity Fit_morton_pub_clear {
+ components {
+  LF_BaseWorldClearComponent "{DC67D1E97AB0F452}" {
+   m_sBuilding "{D13E0BC1C8B07819}Prefabs/Structures/Commercial/Pubs/PubVillage_E_2L01/PubVillage_E_2L01_V5_Mortonka.et"
+   m_aPrefabs {
+    "{234CF9A4AE06D5ED}Prefabs/Structures/BuildingParts/Signs/Commercial/SignCommercial_02_Pub_V1.et"
+   }
+  }
+ }
+ coords 5107.3 14.9 4039.1
+}
 GenericEntity Fit_morton_pub_pub_till : "{DAABD19F1B6C0FD9}Prefabs/Props/Commercial/LF_CafeCounter.et" {
  coords 5101.344 15.918 4043.038
  angleY 75
