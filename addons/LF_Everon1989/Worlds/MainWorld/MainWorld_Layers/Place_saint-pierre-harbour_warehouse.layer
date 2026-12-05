@@ -1,0 +1,120 @@
+GenericEntity Fit_saint_pierre_harbour_warehouse_Place {
+ components {
+  LF_PlaceComponent "{9C51F89D10E92008}" {
+   m_sKind "Warehouse"
+   m_sId "saint-pierre-harbour.warehouse"
+  }
+  LF_FittedBuildingComponent "{F856B08FF614C914}" {
+  }
+ }
+ coords 10084.5 2.5 1529.2
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_pallet_1 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 10095.705 2.5 1528.674
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_crate_1_a : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 10095.705 2.64 1528.674
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_pallet_2 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 10094.641 2.5 1524.404
+ angleY -76
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_crate_2_a : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+ coords 10094.641 2.64 1524.404
+ angleY -76
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_pallet_4 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 10087.606 2.5 1527.189
+ angleY -76
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_crate_4_a : "{ABA40158860E5B6B}Prefabs/Props/Crates/Crate_01_brown.et" {
+ coords 10087.606 2.64 1527.189
+ angleY -76
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_pallet_5 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 10082.121 2.5 1532.06
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_crate_5_a : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+ coords 10082.121 2.64 1532.06
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_pallet_6 : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 10081.057 2.5 1527.791
+ angleY -76
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_crate_6_a : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+ coords 10081.057 2.64 1527.791
+ angleY -76
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_palletbox_1 : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 10078.774 2.5 1533.101
+ angleY -76
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_palletbox_2 : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
+ coords 10077.612 2.5 1528.444
+ angleY -76
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_boxes_1 : "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et" {
+ coords 10098.228 2.5 1528.457
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_boxes_2 : "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et" {
+ coords 10096.97 2.5 1523.411
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_scene_pallet : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
+ coords 10099.054 2.5 1525.571
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_scene_crate : "{C8C36ADC9DFC5FBB}Prefabs/Props/Crates/Crate_01_red.et" {
+ coords 10099.054 2.64 1525.571
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_scene_sample : "{00DD12BB38DAD61B}Prefabs/Systems/Events/LF_EventMarker_Item.et" {
+ components {
+  LF_EventWaypointComponent "{6ECC42BB4549A820}" {
+   m_sSceneId "shipment_docks"
+  }
+ }
+ coords 10099.054 2.863 1525.571
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_export_board : "{4411C0DE5A1F8036}Prefabs/Props/LF_ExportOrderBoard.et" {
+ coords 10075.725 2.263 1520.875
+ angleY -166
+}
+GameEntity Fit_saint_pierre_harbour_warehouse_lamp_1 : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 10095.705 2.84 1528.674
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_glow_1 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10095.705 3.12 1528.674
+ angleY -166
+}
+GameEntity Fit_saint_pierre_harbour_warehouse_lamp_2 : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 10087.606 2.84 1527.189
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_glow_2 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10087.606 3.12 1527.189
+ angleY -166
+}
+GameEntity Fit_saint_pierre_harbour_warehouse_lamp_3 : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 10081.057 2.84 1527.791
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_glow_3 : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10081.057 3.12 1527.791
+ angleY -166
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_board_stool : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+ coords 10077.375 2.295 1520.464
+ angleY -146
+}
+GenericEntity Fit_saint_pierre_harbour_warehouse_board_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10077.375 3.041 1520.464
+ angleY -166
+}
