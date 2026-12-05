@@ -1,0 +1,599 @@
+{
+  "schema": 1,
+  "kit": "durras-garage",
+  "system": "store",
+  "source": {
+    "file": "tools/town/kits/sources/garage.layer",
+    "origin": "building",
+    "frame": "building-local",
+    "also": [
+      "docs/everon/catalog-props.json",
+      "docs/everon/saint-philippe.json",
+      "tools/town/kits/sources/orchard.layer"
+    ]
+  },
+  "scope": "room",
+  "building": {
+    "mode": "inside",
+    "vanilla": "{CF7E43120709D9BE}Prefabs/Structures/Industrial/Houses/Workshop_02/Workshop_02_grey.et"
+  },
+  "anchoring": {
+    "floorY": 0.496,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0.496
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -2.3,
+        -4.1
+      ],
+      "max": [
+        2.3,
+        8.2
+      ]
+    },
+    "front": "+z",
+    "counters": [
+      {
+        "id": "shop-counter",
+        "wall": "free",
+        "edgeGap": 1.2
+      }
+    ],
+    "adapt": "Durras garage on b41 (#7132), a variant of lemoule-garage cut for the grey Workshop_02 shell (Workshop_02_grey, 8.9 x 15.5 m, the shop door in the +z end like the Saint-Philippe chandler on the same prefab). The mechanic counter stands in the front hall with the mechanic behind it; parts shelves and a tyre stack line the east wall; the respray bay, gas bottles and pole sign stand on the ground in front. The host's own chandeliers light the shed at 22:00; a door lantern, a hall lantern and the bay lantern light the work site, and the fascia lights itself. Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "shop-counter",
+      "prefab": "{70C282F48D580FB8}Prefabs/Props/Commercial/LF_ShopCounter.et",
+      "role": "counter",
+      "verb": "on floor",
+      "offset": [
+        -2,
+        0.54,
+        4.1
+      ],
+      "yaw": 0,
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "shop-till",
+      "prefab": "{4E4E1620C6B02E1F}Prefabs/Props/Commercial/EL_FuelTill.et",
+      "role": "till",
+      "verb": "on shop-counter",
+      "offset": [
+        -1.5,
+        1.58,
+        4
+      ],
+      "yaw": 180,
+      "name": "Mechanic_Till",
+      "config": [
+        {
+          "component": "LF_ShopComponent",
+          "set": {
+            "m_sShopName": "\"#LF-Shop_Name_Mechanic\"",
+            "m_sShopDescription": "\"#LF-Shop_Desc_Mechanic\"",
+            "m_sStockId": "\"mechanic\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "ActionsManagerComponent",
+          "set": {},
+          "blocks": [
+            "ActionContexts",
+            "additionalActions"
+          ]
+        }
+      ],
+      "floor": "f0"
+    },
+    {
+      "id": "mechanic",
+      "prefab": "{2C553E1AEE62231E}Prefabs/Characters/Npcs/Outfits/LF_Npc_Mechanic_1.et",
+      "role": "npc",
+      "verb": "on floor",
+      "offset": [
+        -2,
+        0.535,
+        3.05
+      ],
+      "yaw": 0,
+      "name": "Mechanic_Clerk",
+      "class": "LF_NpcBaseEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "shelf-1",
+      "prefab": "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        3.285,
+        0.454,
+        1.45
+      ],
+      "yaw": -90,
+      "wall": "-z",
+      "mount": "wall",
+      "floor": "f0"
+    },
+    {
+      "id": "parts-shelf",
+      "prefab": "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et",
+      "role": "dressing",
+      "verb": "against wall",
+      "offset": [
+        3.285,
+        0.454,
+        -0.5
+      ],
+      "yaw": -90,
+      "wall": "-z",
+      "mount": "wall",
+      "floor": "f0"
+    },
+    {
+      "id": "parts-oil-1",
+      "prefab": "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et",
+      "role": "dressing",
+      "verb": "on parts-shelf",
+      "offset": [
+        3.085,
+        1.57,
+        -0.8
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "parts-oil-2",
+      "prefab": "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et",
+      "role": "dressing",
+      "verb": "on parts-shelf",
+      "offset": [
+        3.085,
+        1.57,
+        -1.2
+      ],
+      "yaw": 25,
+      "floor": "f0"
+    },
+    {
+      "id": "parts-jerry-1",
+      "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
+      "role": "dressing",
+      "verb": "on parts-shelf",
+      "offset": [
+        3.085,
+        1.09,
+        -0.85
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "parts-jerry-2",
+      "prefab": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
+      "role": "dressing",
+      "verb": "on parts-shelf",
+      "offset": [
+        3.085,
+        1.09,
+        -1.35
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "tyre-1",
+      "prefab": "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        2,
+        0.54,
+        -3.4
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "free": true,
+      "floor": "f0"
+    },
+    {
+      "id": "tyre-2",
+      "prefab": "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et",
+      "role": "dressing",
+      "verb": "on tyre-1",
+      "offset": [
+        2,
+        0.76,
+        -3.4
+      ],
+      "yaw": 35,
+      "floor": "f0"
+    },
+    {
+      "id": "tyre-3",
+      "prefab": "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et",
+      "role": "dressing",
+      "verb": "on tyre-2",
+      "offset": [
+        2,
+        0.98,
+        -3.4
+      ],
+      "yaw": 80,
+      "floor": "f0"
+    },
+    {
+      "id": "air-tank",
+      "prefab": "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "offset": [
+        -3,
+        0.54,
+        -1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "free": true,
+      "floor": "f0"
+    },
+    {
+      "id": "counter-toolbox",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on shop-counter",
+      "offset": [
+        -2.45,
+        1.58,
+        4.3
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "lf-sign-fascia",
+      "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+      "role": "sign",
+      "verb": "against wall",
+      "offset": [
+        -1.5,
+        3,
+        6.05
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"garage_durras\"",
+            "m_vRimColor": "0.9 0.78 0.35",
+            "m_vPaintColor": "0.35 0.12 0.1",
+            "m_vTextColor": "0.96 0.93 0.82"
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "-x",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-door-glow",
+      "name": "Garage_DoorGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        -1.5,
+        2.6,
+        6.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-glow-hall",
+      "name": "Garage_HallGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        0.4,
+        2.7,
+        5.4
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-glow-tyres",
+      "name": "Garage_TyreGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        1.2,
+        2.6,
+        -3.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "garage-glow-strip",
+      "name": "Garage_StripGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on floor",
+      "offset": [
+        2.6,
+        2.7,
+        -1.5
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "free": true,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "livery-bay",
+      "prefab": "{837750C2B0CBF9D9}Prefabs/Props/LF_LiveryBay.et",
+      "role": "interactable",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -4.2,
+        0,
+        8
+      ],
+      "yaw": 180,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_PlaceComponent",
+          "set": {
+            "m_sId": "\"durras.livery-bay\""
+          },
+          "blocks": []
+        },
+        {
+          "component": "LF_VehicleSpawnPointComponent",
+          "set": {
+            "m_sShopId": "\"durras.livery-bay\"",
+            "m_vOffset": "4 0 0"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bay-welder",
+      "prefab": "{50A752B7D5E679A2}Prefabs/Props/Industrial/Repair/GasWelder_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.4,
+        0,
+        7.2
+      ],
+      "yaw": 160,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bay-tank-1",
+      "prefab": "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -6.3,
+        0,
+        7.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bay-tank-2",
+      "prefab": "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -6.65,
+        0,
+        7.5
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bay-drum",
+      "prefab": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -2.2,
+        0,
+        8.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bay-bucket",
+      "prefab": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+      "role": "dressing",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -5.9,
+        0,
+        8.1
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bay-paint-1",
+      "prefab": "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et",
+      "role": "dressing",
+      "verb": "on livery-bay",
+      "offset": [
+        -3.74,
+        1.15,
+        8
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "bay-paint-2",
+      "prefab": "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et",
+      "role": "dressing",
+      "verb": "on livery-bay",
+      "offset": [
+        -4.09,
+        1.15,
+        8
+      ],
+      "yaw": 50,
+      "floor": "f0"
+    },
+    {
+      "id": "bay-paint-3",
+      "prefab": "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et",
+      "role": "dressing",
+      "verb": "on livery-bay",
+      "offset": [
+        -4.64,
+        1.15,
+        8
+      ],
+      "yaw": 0,
+      "floor": "f0"
+    },
+    {
+      "id": "bay-toolbox",
+      "prefab": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+      "role": "dressing",
+      "verb": "on livery-bay",
+      "offset": [
+        -4.94,
+        1.15,
+        8.1
+      ],
+      "yaw": 10,
+      "floor": "f0"
+    },
+    {
+      "id": "respray-sign",
+      "name": "Sign_Respray",
+      "prefab": "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et",
+      "role": "sign",
+      "verb": "on floor",
+      "mount": "terrain",
+      "offset": [
+        -7.4,
+        0,
+        8.2
+      ],
+      "yaw": 0,
+      "wall": "free",
+      "floor": "f0",
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"respray\"",
+            "m_vRimColor": "1 1 1",
+            "m_vPaintColor": "0.55 0.12 0.1",
+            "m_vTextColor": "1 1 1"
+          },
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "bay-lantern",
+      "name": "DurrasGarage_BayLantern",
+      "prefab": "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et",
+      "role": "dressing",
+      "verb": "on livery-bay",
+      "offset": [
+        -3.25,
+        1.2,
+        8
+      ],
+      "yaw": 0,
+      "class": "GameEntity",
+      "wall": "free",
+      "floor": "f0"
+    },
+    {
+      "id": "bay-glow",
+      "name": "DurrasGarage_BayGlow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on bay-lantern",
+      "offset": [
+        -3.25,
+        1.48,
+        8
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0"
+    }
+  ],
+  "clear": [
+    "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et",
+    "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et",
+    "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et",
+    "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et",
+    "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et",
+    "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et",
+    "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et",
+    "{AC98FF880BD0F2C2}Prefabs/Props/Furniture/Chair_01/Chair_01_base.et",
+    "{CFB893B8084ECD2B}Prefabs/Props/Furniture/Armchair_01.et",
+    "{D416ECE78FF7078E}Prefabs/Props/Furniture/TableSmall_01/TableSmall_01_LightWood.et",
+    "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et",
+    "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
+    "{E521AEA6D14589B1}Prefabs/Props/Military/AmmoBoxes/AmmoBox_545x39_2160rnd.et",
+    "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et",
+    "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et",
+    "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et",
+    "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et"
+  ]
+}
