@@ -29,17 +29,17 @@
       "mouth": "9983218797521000587569898985296531321111000"
     },
     "greet": {
-      "hash": "72f9b45260e3e88b",
-      "date": "2026-11-22",
+      "hash": "e8e9cf618a97cf49",
+      "date": "2026-12-05",
       "voice_id": "9oROzDqQCuiJ6qYnKIbQ",
       "voice_name": "Alex - Warm, Empathetic, Confident",
       "model": "eleven_multilingual_v2",
-      "text": "Good morning. Marius. Forgive me, I only came out for a coffee and a little conversation.",
-      "chars": 89,
-      "chars_total": 104,
-      "request_id": "KdloO9jiQuqx8rdCsoE4",
-      "seconds": 5.49,
-      "mouth": "57699999411100000000000169976499992110000054973694211000000000038889349868722641277312444434431133112111111000"
+      "text": "Good morning. Forgive me, I only came out for a coffee and a little conversation.",
+      "chars": 81,
+      "chars_total": 136,
+      "request_id": "iiTNVuStMOnwC0GrZbEH",
+      "seconds": 4.47,
+      "mouth": "196999995311000000000000000035594495210001698782597996348523952168978785431363122111111000"
     },
     "greet_friendly": {
       "hash": "b8ce118abf3198b6",

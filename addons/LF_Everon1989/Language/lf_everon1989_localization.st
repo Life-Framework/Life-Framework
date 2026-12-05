@@ -3346,7 +3346,7 @@ StringTable {
     }
     CustomStringTableItem "{A38CD21D1F928316}" {
      Id "LF-Dialogue_ResidentAnselme_Greet"
-     Target_en_us "Anselme Caron. I sort the parcels at the depot, so if your post is late, blame the ferry, not me."
+     Target_en_us "Hello there. I sort the parcels at the depot, so if your post is late, blame the ferry, not me."
      Comment "Dialogue caption, spoken by the resident_anselme NPC (text only; tools/assets/dialogue/resident_anselme). Changing it needs: tools\\cli asset dialogue resident_anselme"
     }
     CustomStringTableItem "{86B0D34320EBCD31}" {
@@ -3361,7 +3361,7 @@ StringTable {
     }
     CustomStringTableItem "{F5F45D4080B74718}" {
      Id "LF-Dialogue_ResidentAnselme_GreetRegular"
-     Target_en_us "Ah, my friend! Marius made too much soup again. Come by tonight."
+     Target_en_us "Ah, my friend! I made too much soup again. Come by tonight."
      Comment "Dialogue caption, spoken by the resident_anselme NPC (text only; tools/assets/dialogue/resident_anselme). Changing it needs: tools\\cli asset dialogue resident_anselme"
     }
     CustomStringTableItem "{9FADC716B9FC0BBA}" {
@@ -3416,7 +3416,7 @@ StringTable {
     }
     CustomStringTableItem "{ECD55BE8D4B9C801}" {
      Id "LF-Dialogue_ResidentMireille_Greet"
-     Target_en_us "Good morning. Marius. Forgive me, I only came out for a coffee and a little conversation."
+     Target_en_us "Good morning. Forgive me, I only came out for a coffee and a little conversation."
      Comment "Dialogue caption, spoken by the resident_mireille NPC (text only; tools/assets/dialogue/resident_mireille). Changing it needs: tools\\cli asset dialogue resident_mireille"
     }
     CustomStringTableItem "{D608E1EFD91B9415}" {

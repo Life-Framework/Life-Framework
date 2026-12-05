@@ -29,17 +29,17 @@
       "mouth": "6999841010037529779314411158631100001100"
     },
     "greet": {
-      "hash": "11614a7db001d1df",
-      "date": "2026-11-22",
+      "hash": "1642838cc6c89236",
+      "date": "2026-12-05",
       "voice_id": "LFL24vHvKCbsOiCIYwvv",
       "voice_name": "Bacbuc - Audiobooks",
       "model": "eleven_multilingual_v2",
-      "text": "Anselme Caron. I sort the parcels at the depot, so if your post is late, blame the ferry, not me.",
-      "chars": 97,
-      "chars_total": 39,
-      "request_id": "HRiY6AmWjmQ2wW8yypuT",
-      "seconds": 6.42,
-      "mouth": "689745799987522664433201102111011026856997556269995476573465685149974346752562199963364366776123555655545565444454123321001112000"
+      "text": "Hello there. I sort the parcels at the depot, so if your post is late, blame the ferry, not me.",
+      "chars": 95,
+      "chars_total": 77,
+      "request_id": "B2UtgKJkBmchXnpIr8Sf",
+      "seconds": 6.07,
+      "mouth": "15999997995431111111111587549824622998435535413537962597743355531353101444212323589941245566552299876544421167874310012000"
     },
     "greet_friendly": {
       "hash": "f41fa6652ec8a98e",
@@ -55,17 +55,17 @@
       "mouth": "5779998999855762178853351344634679666554215554210000100"
     },
     "greet_regular": {
-      "hash": "c92758a95cc34e9f",
-      "date": "2026-11-22",
+      "hash": "bc57cc1b64ad9735",
+      "date": "2026-12-05",
       "voice_id": "LFL24vHvKCbsOiCIYwvv",
       "voice_name": "Bacbuc - Audiobooks",
       "model": "eleven_multilingual_v2",
-      "text": "Ah, my friend! Marius made too much soup again. Come by tonight.",
-      "chars": 64,
-      "chars_total": 52,
-      "request_id": "eecPq7x2XFQeaPTfSJ4v",
-      "seconds": 3.62,
-      "mouth": "9999999932227776553114667764235531566323364143444313778982554431111111000"
+      "text": "Ah, my friend! I made too much soup again. Come by tonight.",
+      "chars": 59,
+      "chars_total": 76,
+      "request_id": "RWHtyihK4m1V7YGoRHwd",
+      "seconds": 3.05,
+      "mouth": "8999999632588887888962487733438625577627668734676432111110100"
     },
     "about_work": {
       "hash": "f390dec686651a72",
