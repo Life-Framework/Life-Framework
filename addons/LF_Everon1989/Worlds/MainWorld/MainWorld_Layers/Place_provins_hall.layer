@@ -103,6 +103,6 @@ LF_NpcBaseEntity Fit_provins_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Charac
  angleY -58
 }
 GenericEntity Fit_provins_hall_hall_bench : "{BE839ACB6CB2726A}Prefabs/Props/Seats/LF_Seat_BenchStreet_01_green.et" {
- coords 5496.213 96.02 6103.989
+ coords 5496.213 96.166 6103.989
  angleY -148
 }

@@ -273,7 +273,7 @@
       "mount": "ground",
       "wall": "free",
       "floor": "f0",
-      "lift": 0.025
+      "lift": 0
     }
   ]
 }
