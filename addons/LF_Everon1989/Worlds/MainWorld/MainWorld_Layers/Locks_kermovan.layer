@@ -1,0 +1,200 @@
+GenericEntity Lock_kermovan_sp_b01 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6361 6 9662.8
+}
+GenericEntity Lock_kermovan_sp_b13 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6330.1 5.9 9688.6
+}
+GenericEntity Lock_kermovan_sp_b15 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6361.57 4.4 9614.04
+}
+GenericEntity Lock_kermovan_sp_b17 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6310 6.9 9677.9
+}
+GenericEntity Lock_kermovan_sp_b22 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6380 1.9 9598.9
+}
+GenericEntity Lock_kermovan_sp_b24 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6325.3 0.8 9611
+}
+GenericEntity Lock_kermovan_sp_b25 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6367.5 0.7 9596.1
+}
+GenericEntity Lock_kermovan_sp_b33 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6307.4 0.5 9621.7
+}
+GenericEntity Lock_kermovan_sp_b36 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6422.4 6.5 9612.8
+}
+GenericEntity Lock_kermovan_sp_b45 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6277.4 3.4 9656.59
+}
+GenericEntity Lock_kermovan_sp_b74 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6339.1 0.7 9607.2
+}
+GenericEntity Lock_kermovan_sp_b75 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6348.6 0.7 9602.2
+}
+GenericEntity Lock_kermovan_sp_b76 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6357.2 0.2 9597.7
+}
+GenericEntity Lock_kermovan_sp_b77 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6314.4 0.4 9622.2
+}
+GenericEntity Lock_kermovan_sp_b78 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6320.3 -0.1 9611.5
+}
+GenericEntity Lock_kermovan_sp_b79 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6373.03 0.6 9592.67
+}
+GenericEntity Lock_kermovan_sp_b80 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6301.53 0.6 9627.87
+}
+GenericEntity Lock_kermovan_sp_b81 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6296.2 1 9629
+}
+GenericEntity Lock_kermovan_sp_b82 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6318.6 0 9594.2
+}
+GenericEntity Lock_kermovan_sp_b83 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6286.33 0.9 9628.47
+}
+GenericEntity Lock_kermovan_sp_b84 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6420.3 1.2 9592.1
+}
+GenericEntity Lock_kermovan_sp_b85 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6426.9 1.5 9592.2
+}
+GenericEntity Lock_kermovan_sp_b86 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6429.7 0.3 9572.8
+}
+GenericEntity Lock_kermovan_sp_b87 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6250.6 0.9 9645.4
+}
+GenericEntity Lock_kermovan_sp_b88 : "{9D4A2E6B1F83C570}Prefabs/Systems/Houses/LF_BuildingLock.et" {
+ components {
+  LF_BuildingLockComponent "{5C81D0A7E3F2B469}" {
+   m_sSignKey "#LF-Everon-Lock_Private"
+  }
+ }
+ coords 6245.8 0.8 9645.7
+}

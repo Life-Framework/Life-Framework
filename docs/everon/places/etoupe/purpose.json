@@ -215,7 +215,7 @@
    "z": 9843.6,
    "doors": 2,
    "purpose": "d",
-   "use": "fuel-station shop: the roadfuel site's building (#3379), left vanilla by that card; no slot or shop is invented here, and the homes card writes a Closed lock on it unless the roadfuel site opens it",
+   "use": "fuel-station shop: fermé, the roadfuel site's building (#3379), left vanilla by that card; no slot or shop is invented here, and the homes card writes a Closed lock on it unless the roadfuel site opens it",
    "status": "planned",
    "card": "ETM",
    "issue": 7088

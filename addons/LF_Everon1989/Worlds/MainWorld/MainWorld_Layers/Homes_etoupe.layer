@@ -1,0 +1,42 @@
+GenericEntity Home_etoupe_sp_b10 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "etoupe.home.sp-b10"
+  }
+ }
+ coords 5377.1 17.6 10020.3
+}
+GenericEntity HomeSign_etoupe_sp_b10 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "etoupe.home.sp-b10"
+  }
+ }
+ coords 5382.812 17.63 10014.562
+ angleY 90
+}
+GenericEntity Home_etoupe_sp_b17 : "{4D1B7E92A6C03F58}Prefabs/Systems/Houses/LF_HouseMarker.et" {
+ components {
+  LF_BuildingLockComponent "{A3F1C5D7092E4B68}" {
+   m_sSignKey "#LF-Everon-Lock_ForSale"
+   m_sOwnedSignKey "#LF-Everon-Lock_Private"
+  }
+  LF_HouseManagerComponent "{6E2F9A13B7D40C85}" {
+   m_sDebugIdentifier "etoupe.home.sp-b17"
+  }
+ }
+ coords 5369.3 16.6 10097.7
+}
+GenericEntity HomeSign_etoupe_sp_b17 : "{2F815241C89039BC}Prefabs/Props/Property/LF_HouseSaleSign.et" {
+ components {
+  LF_HouseSaleComponent "{59380F11830D8A96}" {
+   m_sHouseId "etoupe.home.sp-b17"
+  }
+ }
+ coords 5358.471 16.63 10097.828
+ angleY -109
+}

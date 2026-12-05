@@ -1,0 +1,340 @@
+{
+ "schema": 1,
+ "kit": "saint-pierre-clinic",
+ "system": "medic",
+ "source": {
+  "file": "tools/town/kits/sources/clinic.layer",
+  "group": "clinic_*,lf_*,electricity_*",
+  "origin": "building",
+  "frame": "building-local",
+  "also": [
+   "addons/LF_Everon1989/Prefabs/Buildings/Clinic/Clinic_Kit.et",
+   "addons/LF_Everon1989/Prefabs/Buildings/Clinic/Clinic.et",
+   "addons/LF_Everon1989/Worlds/Everon1989Grid/Everon1989Grid_Layers/Grid_clinic.layer",
+   "tools/town/kits/pharmacy.json"
+  ]
+ },
+ "scope": "room",
+ "building": {
+  "mode": "inside",
+  "vanilla": "{FF48B5059EB0AC65}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_drugstore.et"
+ },
+ "anchoring": {
+  "floorY": 0.196,
+  "floors": [
+   {
+    "id": "f0",
+    "y": 0.196
+   },
+   {
+    "id": "f1",
+    "y": 3.196
+   }
+  ],
+  "footprint": {
+   "source": "rows",
+   "min": [
+    -1.3,
+    -1.3
+   ],
+   "max": [
+    5.7,
+    7.4
+   ]
+  },
+  "front": "+z",
+  "counters": [
+   {
+    "id": "lf-medic-duty-desk",
+    "wall": "free",
+    "edgeGap": 0
+   },
+   {
+    "id": "lf-hospital-till",
+    "wall": "free",
+    "edgeGap": 0
+   }
+  ],
+  "adapt": "Counter rows keep `wall`: put that wall of the kit against the building wall named by the dossier (counter wall = longest inner wall). `front` is the street side: turn the kit so it faces the entrance. Rows are rigid: shift, never stretch."
+ },
+ "rows": [
+  {
+   "id": "lf-medic-duty-desk",
+   "name": "lf_medic_duty_desk",
+   "prefab": "{A0B78CD65C661B15}Prefabs/Medic/LF_MedicDutyDesk.et",
+   "role": "counter",
+   "verb": "on floor",
+   "offset": [
+    4,
+    0.16,
+    -0.323
+   ],
+   "yaw": 0,
+   "wall": "free",
+   "floor": "f0",
+   "attach": "floor",
+   "lift": -0.04
+  },
+  {
+   "id": "clinic-doctor",
+   "name": "clinic_doctor",
+   "prefab": "{C001B9088678C653}Prefabs/Characters/Npcs/Outfits/LF_Npc_Medic_1.et",
+   "role": "npc",
+   "verb": "on floor",
+   "offset": [
+    3.7,
+    0.16,
+    -1.25
+   ],
+   "yaw": 0,
+   "class": "LF_NpcBaseEntity",
+   "wall": "free",
+   "floor": "f0",
+   "attach": "floor"
+  },
+  {
+   "id": "lf-hospital-till",
+   "name": "lf_hospital_till",
+   "prefab": "{2D106F570E87D5D9}Prefabs/Props/Commercial/LF_HospitalTill.et",
+   "role": "till",
+   "verb": "on floor",
+   "offset": [
+    1.4,
+    0.16,
+    -0.45
+   ],
+   "yaw": 0,
+   "wall": "free",
+   "floor": "f0",
+   "attach": "floor",
+   "config": [
+    {
+     "component": "LF_HospitalTillComponent",
+     "set": {
+      "m_sTargetId": "\"SaintPierre_Clinic_Till\""
+     },
+     "blocks": []
+    }
+   ],
+   "lift": -0.04
+  },
+  {
+   "id": "lf-hospital-cabinet",
+   "name": "lf_hospital_cabinet",
+   "prefab": "{E9A69A99981C062C}Prefabs/Props/Commercial/LF_HospitalCabinet.et",
+   "role": "dressing",
+   "verb": "against wall",
+   "offset": [
+    5,
+    0.21,
+    5.3
+   ],
+   "yaw": -90,
+   "wall": "+x",
+   "floor": "f0",
+   "attach": "wall",
+   "config": [
+    {
+     "component": "LF_BreachTargetComponent",
+     "set": {
+      "m_sTargetId": "\"SaintPhilippe_Clinic_Cabinet\""
+     },
+     "blocks": []
+    },
+    {
+     "component": "LF_HospitalCabinetComponent",
+     "set": {
+      "m_sTargetId": "\"SaintPhilippe_Clinic_Cabinet\""
+     },
+     "blocks": []
+    }
+   ]
+  },
+  {
+   "id": "lf-dispatch-board-medic",
+   "name": "lf_dispatch_board_medic",
+   "prefab": "{38D6A62C995DACCA}Prefabs/Comms/LF_DispatchBoard_Medic.et",
+   "role": "board",
+   "verb": "against wall",
+   "offset": [
+    5.75,
+    1.5,
+    2
+   ],
+   "yaw": -90,
+   "wall": "+x",
+   "floor": "f0",
+   "attach": "wall"
+  },
+  {
+   "id": "lf-hospital-bed",
+   "name": "lf_hospital_bed",
+   "prefab": "{B643FBB194A8C8D9}Prefabs/Medic/LF_HospitalBed.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    4.3,
+    0.16,
+    1
+   ],
+   "yaw": 90,
+   "wall": "free",
+   "floor": "f0",
+   "attach": "floor",
+   "lift": -0.04
+  },
+  {
+   "id": "lf-hospital-bed-2",
+   "name": "lf_hospital_bed_2",
+   "prefab": "{B643FBB194A8C8D9}Prefabs/Medic/LF_HospitalBed.et",
+   "role": "dressing",
+   "verb": "on floor",
+   "offset": [
+    4.3,
+    0.16,
+    3.1
+   ],
+   "yaw": -90,
+   "wall": "free",
+   "floor": "f0",
+   "attach": "floor",
+   "lift": -0.04
+  },
+  {
+   "id": "lf-sign-fascia",
+   "name": "lf_sign_fascia",
+   "prefab": "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et",
+   "role": "sign",
+   "verb": "against wall",
+   "offset": [
+    -3.8,
+    3.25,
+    7.5
+   ],
+   "yaw": 0,
+   "wall": "+z",
+   "floor": "f1",
+   "attach": "wall",
+   "config": [
+    {
+     "component": "LF_SignComponent",
+     "set": {
+      "m_sSignId": "\"clinic\"",
+      "m_vRimColor": "0.1 0.3 0.18",
+      "m_vPaintColor": "0.94 0.94 0.9",
+      "m_vTextColor": "0.08 0.4 0.2"
+     },
+     "blocks": []
+    }
+   ]
+  },
+  {
+   "id": "lf-clinic-shortage-notice",
+   "name": "lf_clinic_shortage_notice",
+   "prefab": "{D747400072C9C9F6}Prefabs/Props/Signs/LF_ClinicShortageNotice.et",
+   "role": "sign",
+   "verb": "against wall",
+   "offset": [
+    5.75,
+    1.75,
+    6.3
+   ],
+   "yaw": -90,
+   "wall": "+x",
+   "floor": "f0",
+   "attach": "wall"
+  },
+  {
+   "id": "clinic-lamp-1",
+   "name": "Clinic_Lamp_1",
+   "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+   "role": "light",
+   "verb": "on floor",
+   "offset": [
+    3.2,
+    2.95,
+    0.3
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "clinic-lamp-2",
+   "name": "Clinic_Lamp_2",
+   "prefab": "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et",
+   "role": "light",
+   "verb": "on floor",
+   "offset": [
+    3.2,
+    2.95,
+    2.6
+   ],
+   "yaw": 0,
+   "free": true,
+   "wall": "free",
+   "floor": "f0"
+  },
+  {
+   "id": "medic-fleet-board",
+   "prefab": "{7626F19FBE72C466}Prefabs/Props/Medic/LF_MedicCarPoolBoard.et",
+   "free": true,
+   "role": "board",
+   "verb": "against wall",
+   "offset": [
+    5.75,
+    1.5,
+    4
+   ],
+   "yaw": -90,
+   "wall": "+x",
+   "floor": "f0",
+   "config": [
+    {
+     "component": "LF_MedicCarPoolComponent",
+     "set": {
+      "m_vBayOffset": "9 -1 5"
+     },
+     "blocks": []
+    }
+   ]
+  }
+ ],
+ "stamp": {
+  "schema": 1,
+  "prefab": "{FF48B5059EB0AC65}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/ShopHouse_E_2I01t_drugstore.et",
+  "lanes": [
+   {
+    "from": "entrance",
+    "to": "lf-medic-duty-desk",
+    "width": 1.2
+   },
+   {
+    "from": "entrance",
+    "to": "lf-hospital-till",
+    "width": 1.2
+   }
+  ],
+  "clear": [
+   {
+    "prefab": "{E214337C6E1931C5}Prefabs/Props/Commercial/CounterShop_01.et"
+   },
+   {
+    "prefab": "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et"
+   },
+   {
+    "prefab": "{D24CDD53ECAA296C}Prefabs/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01_Base.et"
+   },
+   {
+    "prefab": "{B7669B7F8B7923F6}Prefabs/Props/Commercial/ShelfShop_01.et"
+   },
+   {
+    "prefab": "{EA34FD3A068E550A}Prefabs/Props/Commercial/NewspaperStand_01.et"
+   },
+   {
+    "prefab": "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et"
+   }
+  ]
+ }
+}
