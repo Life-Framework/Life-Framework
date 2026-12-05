@@ -290,7 +290,7 @@
    "doors": 13,
    "purpose": "b",
    "use": "village hall (the hall slot): clerk's desk and notice counter; the board stands on its kerb",
-   "status": "planned",
+   "status": "exists",
    "card": "ERH",
    "issue": 7166
   },
@@ -446,7 +446,7 @@
    "doors": 3,
    "purpose": "b",
    "use": "village garage (the garage slot): mechanic and respray bay in the workshop",
-   "status": "planned",
+   "status": "exists",
    "card": "ERG",
    "issue": 7167
   },

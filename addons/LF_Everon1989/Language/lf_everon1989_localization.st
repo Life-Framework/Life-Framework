@@ -7174,6 +7174,16 @@ StringTable {
      Target_en_us "Marcel Roux"
      Comment "Saint-Philippe dock cast (harbour master, #4466): display name."
     }
+    CustomStringTableItem "{7089B00000000001}" {
+     Id "LF-Resident_etoupe_garnier_Name"
+     Target_en_us "Françoise Garnier"
+     Comment "Étoupe resident etoupe_garnier: display name (#7089)."
+    }
+    CustomStringTableItem "{7089B00000000002}" {
+     Id "LF-Resident_etoupe_renaud_Name"
+     Target_en_us "Bernard Renaud"
+     Comment "Étoupe resident etoupe_renaud: display name (#7089)."
+    }
     CustomStringTableItem "{6868B00000000003}" {
      Id "LF-Resident_figari_duval_Name"
      Target_en_us "Henri Duval"
@@ -8314,6 +8324,21 @@ StringTable {
      Target_en_us "The Durras garage out on the north road: car parts over the counter, tires and tools along the walls, and a respray bench out front."
      Comment "What line of the Durras garage sign (#7132)."
     }
+    CustomStringTableItem "{4E7A92C1B0D35F68}" {
+     Id "LF-Sign_DurrasHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Durras town hall sign (island polish #7130)."
+    }
+    CustomStringTableItem "{A1C5073E9D2B48F6}" {
+     Id "LF-Sign_DurrasHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Durras town hall fascia between the two street doors (island polish #7130). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{7B30D9E5C816A24F}" {
+     Id "LF-Sign_DurrasHall_What"
+     Target_en_us "The village hall on the main street beside the pub: the clerk keeps the register and the notices for Durras."
+     Comment "What line of the Durras town hall sign (island polish #7130)."
+    }
     CustomStringTableItem "{4E36F3B5EA564727}" {
      Id "LF-Sign_DurrasPub_How"
      Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
@@ -8373,6 +8398,36 @@ StringTable {
      Id "LF-Sign_EntreDeuxHall_What"
      Target_en_us "The hamlet hall: the clerk keeps the register and the notices for Entre-Deux."
      Comment "What line of the Entre-Deux town hall sign (island polish #6214)."
+    }
+    CustomStringTableItem "{5D1E88A07C3B24F6}" {
+     Id "LF-Sign_ErquyGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Erquy garage sign (#7167)."
+    }
+    CustomStringTableItem "{A9C3E17B56D20F84}" {
+     Id "LF-Sign_ErquyGarage_Title"
+     Target_en_us "Erquy"
+     Comment "Title painted on the Erquy garage fascia (#7167). Village name only: a longer 'Erquy Garage' risks clipping the fascia (as Villeneuf did, #6907). Shown in the prompt as Read: Erquy."
+    }
+    CustomStringTableItem "{31F7C0B8E9A4D625}" {
+     Id "LF-Sign_ErquyGarage_What"
+     Target_en_us "The Erquy garage in the workshop yard by the chapel: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Erquy garage sign (#7167)."
+    }
+    CustomStringTableItem "{EBA2F934DF3941C5}" {
+     Id "LF-Sign_ErquyHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Erquy town hall sign (island polish #7166)."
+    }
+    CustomStringTableItem "{CD764555C0EB43E5}" {
+     Id "LF-Sign_ErquyHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Erquy town hall fascia on the street wall (island polish #7166). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{C359D50700D14F87}" {
+     Id "LF-Sign_ErquyHall_What"
+     Target_en_us "The village hall: the clerk keeps the register and the notices for Erquy."
+     Comment "What line of the Erquy town hall sign (island polish #7166)."
     }
     CustomStringTableItem "{A41C7E92D03B58F6}" {
      Id "LF-Sign_EtoupeHall_How"
@@ -9103,6 +9158,16 @@ StringTable {
      Id "LF-Sign_Home_ChotainBesson_Title"
      Target_en_us "The Bessons"
      Comment "Brass name plate beside the door of chotain_besson's home on Chotain (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: The Bessons."
+    }
+    CustomStringTableItem "{47369CE5D9B739B2}" {
+     Id "LF-Sign_Home_EtoupeGarnier_Title"
+     Target_en_us "Mrs. F. Garnier"
+     Comment "Brass name plate beside the door of etoupe_garnier's home on Étoupe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mrs. F. Garnier."
+    }
+    CustomStringTableItem "{0218C994EA2A13BD}" {
+     Id "LF-Sign_Home_EtoupeRenaud_Title"
+     Target_en_us "Mr. B. Renaud"
+     Comment "Brass name plate beside the door of etoupe_renaud's home on Étoupe (Everon 1989 pack, #3233). Printed on the plate and shown in the prompt as Read: Mr. B. Renaud."
     }
     CustomStringTableItem "{F52525F008F80492}" {
      Id "LF-Sign_Home_FigariDuval_Title"
@@ -10318,6 +10383,21 @@ StringTable {
      Id "LF-Sign_RebelKit_Ural_Title"
      Target_en_us "27"
      Comment "Hand-painted number on the doors of the rebel Ural4320 (LF_Ural4320_RebelKit)."
+    }
+    CustomStringTableItem "{EE309AE6ADFB43D4}" {
+     Id "LF-Sign_ReginaHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Regina town hall sign (island polish #7150)."
+    }
+    CustomStringTableItem "{5F705F0929AB099A}" {
+     Id "LF-Sign_ReginaHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Regina town hall fascia on the street wall (island polish #7150). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{736732B710D24A74}" {
+     Id "LF-Sign_ReginaHall_What"
+     Target_en_us "The village hall on the main street by the crossroads: the clerk keeps the register and the notices for Regina."
+     Comment "What line of the Regina town hall sign (island polish #7150)."
     }
     CustomStringTableItem "{6FE6312861E955B2}" {
      Id "LF-Sign_Registry_How"

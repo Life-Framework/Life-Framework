@@ -1,0 +1,71 @@
+GenericEntity Fit_durras_hall_Place {
+ components {
+  LF_PlaceComponent "{0F74861ADB49714D}" {
+   m_sKind "Hall"
+   m_sId "durras.hall"
+  }
+  LF_FittedBuildingComponent "{6B3ADD42A862076E}" {
+  }
+ }
+ coords 8807 95.4 2740.5
+}
+GenericEntity Fit_durras_hall_Place_Clerk {
+ components {
+  LF_PlaceComponent "{BE1DA68ED41177F0}" {
+   m_sKind "Clerk"
+   m_sId "durras.hall"
+  }
+ }
+ coords 8807 95.4 2740.5
+}
+GenericEntity Fit_durras_hall_clear {
+ components {
+  LF_BaseWorldClearComponent "{66E40DCFB937FBC3}" {
+   m_sBuilding "{38A5F3E4578087AB}Prefabs/Structures/Houses/Town/House_Town_E_2I01/House_Town_E_2I01.et"
+   m_aPrefabs {
+    "{7A63E9272B714EC7}Prefabs/Props/Furniture/AshtrayStreet_01.et"
+   }
+  }
+ }
+ coords 8807 95.2 2740.5
+}
+GenericEntity Fit_durras_hall_hall_desk : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
+ coords 8810.698 95.375 2744.473
+ angleY 74
+}
+GenericEntity Fit_durras_hall_hall_chair_1 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 8809.961 95.385 2746.863
+ angleY 164
+}
+GenericEntity Fit_durras_hall_hall_chair_2 : "{0DC4F830876C6671}Prefabs/Props/Furniture/Chair_02/Chair_02_green.et" {
+ coords 8810.73 95.385 2747.083
+ angleY 164
+}
+GenericEntity Fit_durras_hall_hall_lamp_1 : "{0E2929AAD09289D1}Prefabs/Props/Lights/LF_LightCeiling_Interior.et" {
+ coords 8810.471 98.15 2745.448
+ angleY 74
+}
+GenericEntity Fit_durras_hall_hall_fill_1 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 8811.609 98.1 2746.919
+ angleY 74
+}
+GenericEntity Fit_durras_hall_hall_fill_2 : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 8809.812 98.1 2744.115
+ angleY 74
+}
+GenericEntity Fit_durras_hall_hall_fascia : "{4697D9464B596C24}Prefabs/Props/Signs/LF_Sign_Fascia.et" {
+ components {
+  LF_SignComponent "{6E3FF3980D87CACE}" {
+   m_sSignId "hall_durras"
+   m_vRimColor 0.85 0.7 0.3
+   m_vPaintColor 0.12 0.22 0.15
+   m_vTextColor 0.96 0.93 0.82
+  }
+ }
+ coords 8813.245 98.45 2746.244
+ angleY 74
+}
+LF_NpcBaseEntity Fit_durras_hall_hall_clerk : "{B56AEE932B667E9C}Prefabs/Characters/Npcs/Outfits/LF_Npc_Office_1.et" {
+ coords 8809.75 95.37 2745.242
+ angleY 74
+}

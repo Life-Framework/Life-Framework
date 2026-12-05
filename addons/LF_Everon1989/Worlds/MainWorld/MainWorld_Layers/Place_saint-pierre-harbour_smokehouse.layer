@@ -1,0 +1,95 @@
+GenericEntity Fit_saint_pierre_harbour_smokehouse_Place {
+ components {
+  LF_PlaceComponent "{875B9DAB0930C4B4}" {
+   m_sKind "Smokehouse"
+   m_sId "saint-pierre-harbour.smokehouse"
+  }
+  LF_FittedBuildingComponent "{1350CC4DB86CC0FA}" {
+  }
+ }
+ coords 10029.6 7.9 1594.3
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_smoker : "{584A1875C182C9A4}Prefabs/Props/Fishing/LF_Smokehouse.et" {
+ coords 10030.414 2.688 1596.566
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_firewood_pile : "{13FD3EC5D111AD6D}Prefabs/Props/Forest/WoodPile/WoodPile_01_A.et" {
+ coords 10026.091 2.688 1590.478
+ angleY -165
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_net_hanger_a : "{996DC070C5A96B7B}Prefabs/Props/Naval/NetHanger_01_short.et" {
+ coords 10029.952 2.688 1592.135
+ angleY -165
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_net_hanger_b : "{996DC070C5A96B7B}Prefabs/Props/Naval/NetHanger_01_short.et" {
+ coords 10030.724 2.688 1591.928
+ angleY -165
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_smoking_fire : "{34BA147AE88D0D24}Prefabs/Props/Fishing/LF_SmokehouseFire.et" {
+ coords 10031.85 2.688 1601.151
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_fish_crate_a : "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et" {
+ coords 10028.858 2.672 1587.666
+ angleY 117
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_fish_crate_b : "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et" {
+ coords 10028.858 2.673 1587.666
+ angleY 97
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_brine_barrel : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 10025.084 2.636 1588.263
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_kindling_by_fire : "{BA8BCF7C77F24A56}Prefabs/Props/Civilian/WoodKindling_01.et" {
+ coords 10032.757 2.698 1600.287
+ angleY 140
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_smokehouse_sign : "{B7B489CA36A0E9F8}Prefabs/Props/Signs/LF_Sign_PolePlate.et" {
+ components {
+  LF_SignComponent "{026619B31213409D}" {
+   m_sSignId "smokehouse"
+   m_vRimColor 0.12 0.1 0.08
+   m_vPaintColor 0.9 0.86 0.74
+   m_vTextColor 0.12 0.1 0.08
+  }
+ }
+ coords 10034.022 2.658 1586.075
+ angleY 105
+}
+GameEntity Fit_saint_pierre_harbour_smokehouse_lamp_crate_east : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 10028.858 2.654 1587.666
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_glow_crate_east : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10028.858 2.649 1587.666
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_work_crate : "{F6D1E024E82511F9}Prefabs/Props/Crates/Crate_01_base.et" {
+ coords 10032.484 2.691 1592.699
+ angleY 90
+}
+GameEntity Fit_saint_pierre_harbour_smokehouse_lamp_work_crate : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 10032.484 2.688 1592.699
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_glow_work_crate : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10032.484 2.688 1592.699
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_brine_barrel_b : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ coords 10026.191 2.632 1587.759
+ angleY 105
+}
+GameEntity Fit_saint_pierre_harbour_smokehouse_lamp_barrel : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+ coords 10025.084 2.593 1588.263
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_glow_barrel : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10025.084 2.586 1588.263
+ angleY 105
+}
+GenericEntity Fit_saint_pierre_harbour_smokehouse_kindling_by_pile : "{BA8BCF7C77F24A56}Prefabs/Props/Civilian/WoodKindling_01.et" {
+ coords 10026.729 2.698 1590.928
+ angleY 175
+}

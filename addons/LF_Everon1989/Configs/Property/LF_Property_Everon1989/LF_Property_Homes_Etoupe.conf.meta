@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{F2C32C852773F662}Configs/Property/LF_Property_Everon1989/LF_Property_Homes_Etoupe.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
