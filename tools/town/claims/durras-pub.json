@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "place": "durras",
+  "slot": "pub",
+  "building": "b01",
+  "kit": "durras-pub",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_durras_pub.layer",
+  "kinds": [
+    "PubBar"
+  ],
+  "rows": 9,
+  "destruction": {
+    "mode": "hooked",
+    "component": "LF_FittedBuildingComponent",
+    "marker": "Fit_durras_pub_Place"
+  },
+  "date": "2026-12-05"
+}

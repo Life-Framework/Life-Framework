@@ -8299,6 +8299,21 @@ StringTable {
      Target_en_us "A bank of steel lockers where dockhands and fishers keep their gear."
      Comment "Sign card for the Saint-Philippe harbour lockers fascia, What section."
     }
+    CustomStringTableItem "{4E36F3B5EA564727}" {
+     Id "LF-Sign_DurrasPub_How"
+     Target_en_us "Walk in and talk to the barkeeper at the bar, or order food and drink at the counter. Open every day."
+     Comment "How line of the Durras pub sign (#7131)."
+    }
+    CustomStringTableItem "{52502A53035548F6}" {
+     Id "LF-Sign_DurrasPub_Title"
+     Target_en_us "Durras Pub"
+     Comment "Title painted on the Durras pub fascia on the street wall (#7131). Shown in the prompt as Read: Durras Pub."
+    }
+    CustomStringTableItem "{A8580D32C6CE43AD}" {
+     Id "LF-Sign_DurrasPub_What"
+     Target_en_us "The village pub: a bottle over the bar, and the barkeeper hears who drove in on the Black Lake road."
+     Comment "What line of the Durras pub sign (#7131)."
+    }
     CustomStringTableItem "{8A3D51F7C20E64B9}" {
      Id "LF-Sign_EastRiseSeam_How"
      Target_en_us "Swing a pickaxe at the black coal rocks (not the gray granite) and pick up the coal lumps. The dock's coal freighter takes coal on export orders."
@@ -9398,6 +9413,21 @@ StringTable {
      Id "LF-Sign_Jail_What"
      Target_en_us "The cell yard for wanted people brought in by the police."
      Comment "Sign card for the jail yard behind the police station, What section."
+    }
+    CustomStringTableItem "{046A810658611D84}" {
+     Id "LF-Sign_KermovanHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Kermovan town hall sign (island polish #7115)."
+    }
+    CustomStringTableItem "{A652E4DFA15D4536}" {
+     Id "LF-Sign_KermovanHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Kermovan town hall fascia on the street wall (island polish #7115). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{E4DBF35864E3AAF6}" {
+     Id "LF-Sign_KermovanHall_What"
+     Target_en_us "The hamlet hall: the clerk keeps the register and the notices for Kermovan."
+     Comment "What line of the Kermovan town hall sign (island polish #7115)."
     }
     CustomStringTableItem "{73CF950899F68295}" {
      Id "LF-Sign_LabourOffice_How"
