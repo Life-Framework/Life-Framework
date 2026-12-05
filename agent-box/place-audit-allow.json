@@ -379,6 +379,16 @@
       "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Figari, Tyrone and Gravette boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board and the kiosk corner lit (look place:villeneuf/board --hour 22, #6876)."
     },
     {
+      "match": "^Fit_etoupe_board_sign_town_map ",
+      "kind": "action-off-mesh",
+      "why": "The Etoupe town map board is the LF_TownBoard carrier, as at Morton, Villeneuf, Gravette and Le Moule: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it (the 85 m it reports is the nearest building mesh the island index holds). The panel and its posts render on the shoulder at the north end of the hall's facade, facing the main road (look place:etoupe/board, 22:00 too, #7084), and `aim` offers a town card from in front of it (island-actions)."
+    },
+    {
+      "match": "^Fit_etoupe_board_board_glow ",
+      "kind": "unattached-light",
+      "why": "The board's night light is a LF_LanternGlow beside the runtime-built panel, the same row as the Morton, Villeneuf, Gravette and Le Moule boards: the panel and its posts have no static mesh for the audit to find, so it reads the light as attached to nothing. The 22:00 look shows the board face lit beside the hall's north end (look place:etoupe/board --hour 22, #7084)."
+    },
+    {
       "match": "^Fit_lemoule_board_sign_town_map ",
       "kind": "action-off-mesh",
       "why": "The Le Moule town map board is the LF_TownBoard carrier, as at Morton, Villeneuf, Gravette and Tyrone: it has no static mesh, LF_SignComponent builds the panel at runtime and the Read cards sit on that panel 1.25 to 1.8 m up, so the audit reads the board as a point with no mesh near it (the 92 m it reports is the nearest building mesh the island index holds). The panel and its posts render on the tarmac outside the churchyard wall, east of the gate, facing the crossroads side (look place:lemoule/board, 22:00 too, #6932), and `aim` offers a town card from in front of it (island-actions)."
@@ -536,17 +546,17 @@
       "why": "The same bird flock (SCR_Bird) the engine moves: the seagull flock spawns at its row on the dock apron (y 1.59, 0 m over the ground) and the probe finds the flock entity wherever it has wandered (#4586)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|morton_|lamentin_|lemoule_|kermovan_|saint_pierre_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|morton_|lamentin_|lemoule_|etoupe_|kermovan_|saint_pierre_|levie_|meaux_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "floating",
       "why": "A ceiling fixture (LF_LightCeiling_Interior, a chandelier hung from the slab of the island host building) has nothing under it but the room: the audit reads the counter or floor 0.4 to 0.9 m below its hanging bottom. The kit row is a free mount at the ceiling height (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|morton_|lamentin_|lemoule_|kermovan_|saint_pierre_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|morton_|lamentin_|lemoule_|etoupe_|kermovan_|saint_pierre_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "contact",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
     {
-      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|morton_|lamentin_|lemoule_|kermovan_|saint_pierre_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
+      "match": "^Fit_(?:saint_philippe_(?:districts_)?|chotain_|entre_deux_|figari_|gravette_|tyrone_|villeneuf_|morton_|lamentin_|lemoule_|etoupe_|kermovan_|saint_pierre_|levie_|montignac_)([a-z_]+)_\\1_lamp_\\d",
       "kind": "overhang",
       "why": "A ceiling chandelier (LF_LightCeiling_Interior) hangs over a counter or a bare floor with nothing under its bounds: the audit reads the gap as hovering or hanging off its support. It is hung from the slab by its rod (#4718)."
     },
@@ -766,6 +776,21 @@
       "match": "^Fit_roadfarm_kiosk_kiosk_fascia(_rear|_door|_back)? ",
       "kind": "odd-scale",
       "why": "The farm-road kiosk's Newsstand plates (#6967) cover the vanilla Czech fascia decal on each face: LF_Sign_Fascia is 4.3 m wide at scale 1, so scale 0.6 (0.7 over the door) makes it 2.6 m (3 m) to fit the 4.7 m booth. The day and 22:00 close-ups in the PR show them over the band, inside the roof edge (the audit exempts only names that start with Sign_)."
+    },
+    {
+      "match": "^Fit_etoupe_hall_hall_(?:desk)",
+      "kind": "contact",
+      "why": "The Etoupe hall's clerk desk and waiting chairs stand on the parquet of the House_Mountain_E_1I01 big room (look place:etoupe/hall --interior auto, the desk and chair close-ups of the contact sheet): the island shell's floor mesh varies 2 to 10 cm under them, so the audit reads a few centimetres of gap or sink, and the shell's collision box counts as the surface they stand in. The rows are the Le Moule hall's kit rows; nothing is visibly floating or buried in the pictures."
+    },
+    {
+      "match": "^Fit_etoupe_hall_hall_(?:chair_[12])",
+      "kind": "contact",
+      "why": "The Etoupe hall's clerk desk and waiting chairs stand on the parquet of the House_Mountain_E_1I01 big room (look place:etoupe/hall --interior auto, the desk and chair close-ups of the contact sheet): the island shell's floor mesh varies 2 to 10 cm under them, so the audit reads a few centimetres of gap or sink, and the shell's collision box counts as the surface they stand in. The rows are the Le Moule hall's kit rows; nothing is visibly floating or buried in the pictures."
+    },
+    {
+      "match": "^Fit_etoupe_hall_hall_(?:desk|chair_[12])",
+      "kind": "through-wall",
+      "why": "The Etoupe hall's clerk desk and waiting chairs stand on the parquet of the House_Mountain_E_1I01 big room (look place:etoupe/hall --interior auto, the desk and chair close-ups of the contact sheet): the island shell's floor mesh varies 2 to 10 cm under them, so the audit reads a few centimetres of gap or sink, and the shell's collision box counts as the surface they stand in. The rows are the Le Moule hall's kit rows; nothing is visibly floating or buried in the pictures."
     }
   ]
 }

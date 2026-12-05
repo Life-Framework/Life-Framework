@@ -21,16 +21,14 @@ not ruled out. 11 roads, 2 junctions, 8 free plots, 58 quay and pier pieces coun
 
 ![from above, north up, mapped buildings and slots labelled](img/overview-top-labelled.jpg)
 
-## Why the dossier is short of boathouses
+## The boathouses are in the dossier
 
 The Everon catalog counts **27** enterable buildings in 230 m: the 12 on land, the 2 barns (doors, no walkable floor) and
-**15 naval sheds** (`PierShed_01`, three `BoatShed_01`, four `FishermanShed_01` and five `FishermanShed_02`). `tools\cli
-scout` keeps naval pieces out of the building table (`COUNTED_TYPES`: `port`, `waterworks`) because a harbour is
-hundreds of quay pieces, so the dossier has 14 enterable buildings and no id for a boathouse. `town doors` and
-`locks.mjs` read only the dossier, so they cannot see them. This card does not widen the scout (it owns only this
-folder): `purpose.json` gives the 15 sheds one row each in `portBuildings` (ids `kp:p01` to `kp:p15`, from the catalog,
-coordinates and door counts included) and the follow-up card **#7123** makes the scout list the enterable ones and moves
-those rows into `buildings`. Until then the homes and locks card #7121 writes their Private locks by hand.
+**15 naval sheds** (`PierShed_01`, three `BoatShed_01`, four `FishermanShed_01` and five `FishermanShed_02`). Since #7123
+`tools\cli scout` lists an enterable naval piece as a building (ids after every land building, so the dossier's
+`b01` to `b73` did not move); the sheds are `b74` to `b88` and only quay and pier pieces are still counted.
+`purpose.json` gives each shed a `buildings` row (`sp:b74` to `sp:b88`), so `town doors` and `locks.mjs` see them.
+The homes and locks card #7121 writes their Private locks.
 
 ## The mapping (`mapping.json`, status `proposed`)
 
@@ -69,7 +67,7 @@ with the homes card).
 
 ## A call for the lead
 
-The pier shed `kp:p01` (`PierShed_01` at (6339.1, 9607.2), 202 m2, 10 doors) is the largest building of the harbour and
+The pier shed `sp:b74` (`PierShed_01` at (6339.1, 9607.2), 202 m2, 10 doors) is the largest building of the harbour and
 stands on the main pier. It is locked like the others; if the power-plant workers' fishing spot should have a landing,
 this is where it fits. No card is filed for it.
 

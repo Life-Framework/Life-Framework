@@ -9,11 +9,12 @@ Generated 2026-12-05 by `tools\cli scout`. Do not edit by hand; run `tools\cli s
 
 ## At a glance
 
-73 buildings (3 homes, 2 civic, 47 ruins), 12 enterable (a door entity below them), 20 entrances from outside among 42 door entities; 11 road(s), 2 junction(s); 87 notable props; 504 trees, bushes and other generated vegetation; 8 free plot(s).
+88 buildings (3 homes, 2 civic, 47 ruins), 27 enterable (a door entity below them), 42 entrances from outside among 74 door entities; 11 road(s), 2 junction(s); 87 notable props; 504 trees, bushes and other generated vegetation; 8 free plot(s).
 
 | Type | Count |
 | --- | --- |
 | ruin | 47 |
+| port | 15 |
 | shed | 14 |
 | military | 2 |
 | house | 2 |
@@ -175,6 +176,21 @@ Public-facing buildings a town plan would use (church, chapel, government, polic
 | b71 | ruin | HouseRuin_01_BrickPile_Big | 6418.1 | 9838.1 | 90 | E | 5 x 4.7 (23.5 m2) | 0 | no | - | - |
 | b72 | ruin | HouseRuin_01_Wall | 6403.5 | 9842.7 | 0 | N | 11.6 x 0.7 (8.1 m2) | 0 | no | - | - |
 | b73 | ruin | HouseRuin_01_BrickPile_Big | 6405.2 | 9843.9 | 169 | S | 4.9 x 4.6 (22.6 m2) | 0 | no | - | - |
+| b74 | port | PierShed_01 | 6339.1 | 9607.2 | 19 | N | 13.6 x 14.8 (201.3 m2) | - | yes | ? | - |
+| b75 | port | FishermanShed_01_V1 | 6348.6 | 9602.2 | -161 | S | 5 x 6.7 (33.5 m2) | - | yes | 1 | - |
+| b76 | port | BoatShed_01 | 6357.2 | 9597.7 | -162 | S | 7 x 8.7 (60.9 m2) | - | yes | 3 | - |
+| b77 | port | FishermanShed_01_V2 | 6314.4 | 9622.2 | -162 | S | 5 x 6.7 (33.5 m2) | - | yes | 1 | - |
+| b78 | port | BoatShed_01 | 6320.3 | 9611.5 | -162 | S | 7 x 8.7 (60.9 m2) | - | yes | 3 | - |
+| b79 | port | FishermanShed_02_V1 | 6373.3 | 9592.5 | -163 | S | 4.3 x 6.1 (26.2 m2) | - | yes | 1 | - |
+| b80 | port | FishermanShed_02_V1 | 6301.8 | 9627.7 | -165 | S | 4.3 x 6.1 (26.2 m2) | - | yes | 1 | - |
+| b81 | port | FishermanShed_01_V1 | 6296.2 | 9629 | -161 | S | 5 x 6.7 (33.5 m2) | - | yes | 1 | - |
+| b82 | port | BoatShed_01 | 6318.6 | 9594.2 | -163 | S | 7 x 8.7 (60.9 m2) | - | yes | 3 | - |
+| b83 | port | FishermanShed_02_V2 | 6286.6 | 9628.3 | -162 | S | 4.3 x 6.1 (26.2 m2) | - | yes | 1 | - |
+| b84 | port | FishermanShed_02_V2 | 6420.3 | 9592.1 | -177 | S | 4.3 x 6.1 (26.2 m2) | - | yes | 1 | - |
+| b85 | port | FishermanShed_01_V2 | 6426.9 | 9592.2 | -179 | S | 5 x 6.7 (33.5 m2) | - | yes | 1 | - |
+| b86 | port | BoatShed_01 | 6429.7 | 9572.8 | 180 | S | 7 x 8.7 (60.9 m2) | - | yes | 3 | - |
+| b87 | port | FishermanShed_01_V2 | 6250.6 | 9645.4 | -167 | S | 5 x 6.7 (33.5 m2) | - | yes | 1 | - |
+| b88 | port | FishermanShed_02_V1 | 6246.1 | 9645.5 | -165 | S | 4.3 x 6.1 (26.2 m2) | - | yes | 1 | - |
 
 Footprint: `catalog` and `measure` are the model's own extents turned by the yaw; `world-bounds` is the engine's axis-aligned box. Yaw is Enfusion's (0 faces +z north, 90 faces +x east). Interior `yes` means door entities and a walkable floor (a heuristic, not walked); `unknown` means door entities but no walkable floor. Entrances are the doors on the outline; `?` means the building was not found in the engine dump. Furniture is the count of furnishing props inside the footprint where the place file has it.
 
@@ -285,8 +301,8 @@ plots are open rectangles at least 10 m on the short side, kept 2.5 m off buildi
 
 ## Limits of this dossier
 
-- buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 65 of 73 matched an entity of the engine dump, which adds the door positions, and the other 8 have no entrances listed
-- 58 quay, pier and waterworks pieces are counted, not listed
+- buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; 79 of 88 matched an entity of the engine dump, which adds the door positions, and the other 9 have no entrances listed
+- 29 quay, pier and waterworks pieces are counted, not listed (the enterable ones, such as a boathouse, are listed as buildings)
 - picture `interior b15` missing: look --interior returned no pictures (exit 3)
 - picture `interior b45` missing: look --interior returned no pictures (exit 3)
 
@@ -320,3 +336,9 @@ Every distinct building prefab, as the world file refers to it.
 | `{3E7CF4C5E180F5D1}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Windows.et` | ruin | 2 |
 | `{8C3EF42812208AB4}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Entry.et` | ruin | 2 |
 | `{4B2072D6C07CC8C1}Prefabs/Structures/Ruins/HouseRuins/HouseRuin_01/HouseRuin_01_Chimney.et` | ruin | 1 |
+| `{3961F81016AAE7CD}Prefabs/Structures/Infrastructure/Naval/Sheds/PierShed_01/PierShed_01.et` | port | 1 |
+| `{1FFA94F4319C780D}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V1.et` | port | 2 |
+| `{2B165B5BF9FE270D}Prefabs/Structures/Infrastructure/Naval/Sheds/BoatShed_01/BoatShed_01.et` | port | 4 |
+| `{B952B23CBCF785AB}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_01/FishermanShed_01_V2.et` | port | 3 |
+| `{73AEA0148D58F723}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V1.et` | port | 3 |
+| `{B3F7E2710AE7762C}Prefabs/Structures/Infrastructure/Naval/Sheds/FishermanShed_02/FishermanShed_02_V2.et` | port | 2 |

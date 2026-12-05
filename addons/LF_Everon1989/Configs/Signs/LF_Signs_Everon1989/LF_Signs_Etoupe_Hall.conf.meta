@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{2C81765D6B41145A}Configs/Signs/LF_Signs_Everon1989/LF_Signs_Etoupe_Hall.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
