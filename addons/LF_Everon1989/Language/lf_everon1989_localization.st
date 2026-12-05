@@ -8374,6 +8374,21 @@ StringTable {
      Target_en_us "The hamlet hall: the clerk keeps the register and the notices for Entre-Deux."
      Comment "What line of the Entre-Deux town hall sign (island polish #6214)."
     }
+    CustomStringTableItem "{5D1E88A07C3B24F6}" {
+     Id "LF-Sign_ErquyGarage_How"
+     Target_en_us "Walk in and use the till on the counter to buy parts. The respray bench stands out in front."
+     Comment "How line of the Erquy garage sign (#7167)."
+    }
+    CustomStringTableItem "{A9C3E17B56D20F84}" {
+     Id "LF-Sign_ErquyGarage_Title"
+     Target_en_us "Erquy"
+     Comment "Title painted on the Erquy garage fascia (#7167). Village name only: a longer 'Erquy Garage' risks clipping the fascia (as Villeneuf did, #6907). Shown in the prompt as Read: Erquy."
+    }
+    CustomStringTableItem "{31F7C0B8E9A4D625}" {
+     Id "LF-Sign_ErquyGarage_What"
+     Target_en_us "The Erquy garage in the workshop yard by the chapel: car parts over the counter, tires and tools along the walls, and a respray bench out front."
+     Comment "What line of the Erquy garage sign (#7167)."
+    }
     CustomStringTableItem "{EBA2F934DF3941C5}" {
      Id "LF-Sign_ErquyHall_How"
      Target_en_us "Walk in and ask the clerk at the desk. Open every day."
