@@ -44,7 +44,7 @@
         "edgeGap": 1.2
       }
     ],
-    "adapt": "Durras garage on b41 (#7132), a variant of lemoule-garage cut for the grey Workshop_02 shell (Workshop_02_grey, 8.9 x 15.5 m, the shop door in the +z end like the Saint-Philippe chandler on the same prefab). The mechanic counter stands in the front hall with the mechanic behind it; parts shelves and a tyre stack line the east wall; the respray bay, gas bottles and pole sign stand on the ground in front. The host's own chandeliers light the shed at 22:00; a door lantern, a hall lantern and the bay lantern light the work site, and the fascia lights itself. Rows are rigid: shift, never stretch."
+    "adapt": "Durras garage on b41 (#7132), a variant of lemoule-garage cut for the grey Workshop_02 shell (Workshop_02_grey, 8.9 x 15.5 m, the shop door in the +z end like the Saint-Philippe chandler on the same prefab). The mechanic counter stands in the front hall with the mechanic behind it; parts shelves and a tyre stack line the east wall; the respray bay, gas bottles and pole sign stand on the ground in front. The host's own chandeliers light the shed at 22:00; a door lantern, a hall lantern, a strip lantern over the shelf and tyres and the bay lantern light the work site, and the fascia lights itself. Rows are rigid: shift, never stretch."
   },
   "rows": [
     {
@@ -200,9 +200,9 @@
       "role": "dressing",
       "verb": "on floor",
       "offset": [
-        2,
+        1.9,
         0.54,
-        -3.4
+        -2.2
       ],
       "yaw": 0,
       "wall": "free",
@@ -215,9 +215,9 @@
       "role": "dressing",
       "verb": "on tyre-1",
       "offset": [
-        2,
+        1.9,
         0.76,
-        -3.4
+        -2.2
       ],
       "yaw": 35,
       "floor": "f0"
@@ -228,9 +228,9 @@
       "role": "dressing",
       "verb": "on tyre-2",
       "offset": [
-        2,
+        1.9,
         0.98,
-        -3.4
+        -2.2
       ],
       "yaw": 80,
       "floor": "f0"
@@ -316,23 +316,6 @@
         0.4,
         2.7,
         5.4
-      ],
-      "yaw": 0,
-      "class": "GenericEntity",
-      "free": true,
-      "wall": "free",
-      "floor": "f0"
-    },
-    {
-      "id": "garage-glow-tyres",
-      "name": "Garage_TyreGlow",
-      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
-      "role": "light",
-      "verb": "on floor",
-      "offset": [
-        1.2,
-        2.85,
-        -3.2
       ],
       "yaw": 0,
       "class": "GenericEntity",

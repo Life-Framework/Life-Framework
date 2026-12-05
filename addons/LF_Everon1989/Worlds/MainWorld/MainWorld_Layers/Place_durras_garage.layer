@@ -102,15 +102,15 @@ GenericEntity Fit_durras_garage_parts_jerry_2 : "{62B2ADC4243454F9}Prefabs/Props
  angleY -30
 }
 GenericEntity Fit_durras_garage_tyre_1 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
- coords 8791.132 104.64 2907.356
+ coords 8790.445 104.64 2908.345
  angleY -30
 }
 GenericEntity Fit_durras_garage_tyre_2 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
- coords 8791.132 104.86 2907.356
+ coords 8790.445 104.86 2908.345
  angleY 5
 }
 GenericEntity Fit_durras_garage_tyre_3 : "{6095B175AA9804DC}Prefabs/Props/VehicleParts/Tires/Tire_UAZ469.et" {
- coords 8791.132 105.08 2907.356
+ coords 8790.445 105.08 2908.345
  angleY 50
 }
 GenericEntity Fit_durras_garage_air_tank : "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et" {
@@ -139,10 +139,6 @@ GenericEntity Fit_durras_garage_garage_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Pr
 }
 GenericEntity Fit_durras_garage_garage_glow_hall : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
  coords 8785.346 106.8 2914.177
- angleY -30
-}
-GenericEntity Fit_durras_garage_garage_glow_tyres : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
- coords 8790.339 106.95 2907.129
  angleY -30
 }
 GenericEntity Fit_durras_garage_garage_glow_strip : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
