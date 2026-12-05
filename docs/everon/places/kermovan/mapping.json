@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "template": "village",
+  "place": "kermovan",
+  "status": "proposed",
+  "note": "Card #7042 (island polish #6021) proposes the village template's required slots (hall, board), a garage, the turf pole and the street-life and parked-cars drops, so the fishing hamlet on Tyrone Bay reads as lived-in. The tool's own proposal put the hall in the farmhouse b08 (kept), a pub on the house b14, a shop on the house b11, a depot on the barn b33 (no walkable floor) and a taxi on the greenhouse b01 (a 16 m2 glasshouse). Kermovan has no pub and no shop: it is two wooden houses, a farmhouse, two cottages, a workshop and a harbour of boathouses and fishermen's sheds, so the pub, shop, fuel, house, depot, factory, farm-plot, speedtrap and taxi slots stay unmapped and the houses are homes. Awaiting the lead's approval: a reviewed PR holding only this file (label town-mapping). `tools\\cli town map kermovan --check --template village` passes.",
+  "dossier": {
+    "schema": 1,
+    "generated": "2026-12-05",
+    "buildings": 73,
+    "freePlots": 8
+  },
+  "slots": {
+    "hall": {
+      "building": "b08",
+      "kit": "kermovan-hall",
+      "score": 0.729,
+      "why": [
+        "type farmhouse",
+        "large: 343.4 m2, 27.1 m out",
+        "interior yes",
+        "FarmHouse_E_1L01, 343.4 m2, 2 floors, 7 door entities, 27 m west of the hamlet centre, 22 m from the notice board and the street bench: the one big building at the middle of the hamlet and the tool's own pick (0.729). The family house b11 (0.715) and b14 (0.663) stay homes. The hall kit is cut for the farmhouse shell (the Tyrone and Laruns halls are cut for other houses), so the fit card cuts a variant with this house's floor, offsets and a clear list of its own furniture"
+      ],
+      "alternatives": [
+        {
+          "building": "b11",
+          "score": 0.715
+        },
+        {
+          "building": "b14",
+          "score": 0.663
+        }
+      ]
+    },
+    "garage": {
+      "building": "b12",
+      "kit": "kermovan-garage",
+      "score": 0.766,
+      "why": [
+        "type garage (first choice)",
+        "far: 138 m2, 43.8 m out",
+        "Workshop_02, 138 m2, one floor, 4 door entities, on the south-west lane toward the piers: the only workshop in the hamlet and the tool's own pick (0.766), a real bay for a boat-engine and car mechanic, so the hamlet's 'garage' invents no business. The shed b40 (0.743) and b39 (0.731) have no walkable floor"
+      ],
+      "alternatives": [
+        {
+          "building": "b40",
+          "score": 0.743
+        },
+        {
+          "building": "b39",
+          "score": 0.731
+        }
+      ]
+    },
+    "turf": {
+      "plot": "p8",
+      "kit": "kermovan-turf",
+      "hostless": true,
+      "why": [
+        "p8 (38 x 28 m, 1064 m2, ground 6.1 to 9.3 m) is the tool's pick: 70 m north-west of the centre, 32 m off the road r02 and 17 m from the shed b17, flat enough for a pole and its yard and clear of every home. The pole stands at the settlement's edge on the road a driver takes from the power plant, which is where a turf claim belongs. p4 (50 x 48 m, 57 m east) is nearer but sits beside the ruin block b02 to b09 and the east lane",
+        "a hostless plot: the kit anchors on its centre and rests on the probed ground; the fit card measures it with `tools\\cli place`"
+      ],
+      "alternatives": [
+        {
+          "plot": "p4"
+        }
+      ]
+    },
+    "street-life": {
+      "drops": [
+        {
+          "place": "kermovan",
+          "building": "b11"
+        },
+        {
+          "place": "kermovan",
+          "building": "b14"
+        },
+        {
+          "place": "kermovan",
+          "building": "b15"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #7042: benches, bins, flower boxes and washing lines on three homes, one drop per house, so the quay lane, the west lane and the south approach each have a house that reads lived in: b11 (the wooden family house by the south road, 41 m out), b14 (the small wooden house by the west piers, 49 m) and b15 (the cottage nearest the quay, 51 m)",
+        "none hosts another slot (b08 holds the hall and the board, b12 the garage, p8 the turf pole), so the props never crowd a counter, the board or the pole"
+      ]
+    },
+    "parked-cars": {
+      "drops": [
+        {
+          "place": "kermovan",
+          "building": "b11"
+        },
+        {
+          "place": "kermovan",
+          "building": "b14"
+        },
+        {
+          "place": "kermovan",
+          "building": "b45"
+        }
+      ],
+      "why": [
+        "island polish #6021, card #7042: three parked-car markers, one per home, on the driveways of b11 (the south road), b14 (the west piers) and b45 (the cottage at the west end of the lane), so each approach to the hamlet has a car outside a house",
+        "the 14 m margin covers a driveway; none may stand on the board kerb (b08 frontage), the turf pole's plot or a door, which the fit card's contact check enforces"
+      ]
+    },
+    "board": {
+      "building": "b08",
+      "kit": "kermovan-board",
+      "shared": true,
+      "why": [
+        "street furniture on the frontage of b08 (the hall farmhouse), 27 m from the centre, beside the vanilla notice board (6345.5, 9659.5) and the street bench; the kit sets it against the kerb. The tool's pick was the greenhouse b01 (16 m2, beside the well): the hamlet's one public frontage is the hall"
+      ]
+    }
+  }
+}
