@@ -2,7 +2,7 @@
   "schema": 1,
   "place": "entre-deux",
   "slot": "turf",
-  "plot": "p1",
+  "plot": "p2",
   "hostless": true,
   "kit": "entre-deux-turf",
   "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_entre-deux_turf.layer",
@@ -14,5 +14,5 @@
     "mode": "none",
     "reason": "hostless plot: no building stands in the slot"
   },
-  "date": "2026-12-03"
+  "date": "2026-12-05"
 }
