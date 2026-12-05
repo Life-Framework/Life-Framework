@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kit": "etoupe-board",
+  "system": "board",
+  "source": {
+    "file": "addons/LifeFramework/Worlds/DebugWorld/DebugWorld_Layers/Signs.layer",
+    "group": "Sign_TownMap",
+    "origin": "Sign_TownMap",
+    "frame": "origin-entity"
+  },
+  "scope": "room",
+  "anchoring": {
+    "floorY": 0,
+    "floors": [
+      {
+        "id": "f0",
+        "y": 0
+      }
+    ],
+    "footprint": {
+      "source": "rows",
+      "min": [
+        -10.4,
+        7.9
+      ],
+      "max": [
+        -10.4,
+        7.9
+      ]
+    },
+    "front": null,
+    "counters": [],
+    "adapt": "Street kit cut for b01 of Etoupe (House_Mountain_E_1I01, yaw 98, #7084), the same board as Le Moule, Morton and Villeneuf. The hall house faces the main road r01 across a 3 m dirt shoulder; the board stands on that shoulder at the north end of the facade, about 10 m north of the stop sign and the front door (the stoop 4 m south of it stays clear), and 1 m off the wall, turned to face the road so a driver reads it; the bench (5349.2, 9974.6) and the door stay clear. A lantern glow hangs over it for 22:00. Offsets are b01-local (world = b01 + rotation by 98 deg). Rows are rigid: shift, never stretch."
+  },
+  "rows": [
+    {
+      "id": "sign-town-map",
+      "name": "Sign_TownMap",
+      "prefab": "{EE587A113AF85FC5}Prefabs/Props/Signs/LF_TownBoard.et",
+      "role": "board",
+      "verb": "on floor",
+      "offset": [
+        -10.4,
+        0,
+        7.9
+      ],
+      "yaw": 0,
+      "config": [
+        {
+          "component": "LF_SignComponent",
+          "set": {
+            "m_sSignId": "\"town_map\""
+          },
+          "blocks": []
+        }
+      ],
+      "wall": "free",
+      "floor": "f0",
+      "mount": "terrain"
+    },
+    {
+      "id": "board-glow",
+      "name": "Board_Glow",
+      "prefab": "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et",
+      "role": "light",
+      "verb": "on sign-town-map",
+      "offset": [
+        -9.6,
+        2.4,
+        8.2
+      ],
+      "yaw": 0,
+      "class": "GenericEntity",
+      "wall": "free",
+      "floor": "f0",
+      "mount": "free"
+    }
+  ]
+}

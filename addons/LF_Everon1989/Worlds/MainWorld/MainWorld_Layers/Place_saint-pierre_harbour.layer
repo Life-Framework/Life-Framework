@@ -1,0 +1,47 @@
+GenericEntity Fit_saint_pierre_harbour_Place {
+ components {
+  LF_PlaceComponent "{7E26D7D91835975F}" {
+   m_sKind "HarbourMaster"
+   m_sId "saint-pierre.harbour"
+  }
+  LF_FittedBuildingComponent "{ECEA95656B4E4482}" {
+  }
+ }
+ coords 10019.75 2.8 1567.42
+}
+GenericEntity Fit_saint_pierre_harbour_harbour_office_sign : "{9182BD264965878C}Prefabs/Props/Signs/LF_Sign_PlateSmall.et" {
+ components {
+  LF_SignComponent "{A19037297E81C6EC}" {
+   m_sSignId "harbour_office"
+   m_vRimColor 0.05 0.2 0.35
+   m_vPaintColor 0.93 0.93 0.9
+   m_vTextColor 0.05 0.2 0.35
+  }
+ }
+ coords 10019.876 4.6 1563.278
+ angleY -162
+}
+GenericEntity Fit_saint_pierre_harbour_harbour_fill_desk : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 10020.275 5.1 1569.037
+ angleY -162
+}
+GenericEntity Fit_saint_pierre_harbour_harbour_fill_door : "{48C71AB2F68AE20A}Prefabs/Props/Lights/LF_LightInteriorFill.et" {
+ coords 10020.535 5.1 1564.011
+ angleY -162
+}
+GenericEntity Fit_saint_pierre_harbour_harbour_door_glow : "{86D9B6CC9F81ADAF}Prefabs/Props/Lights/LF_LanternGlow.et" {
+ coords 10020.622 5.1 1562.983
+ angleY -162
+}
+GenericEntity Fit_saint_pierre_harbour_harbour_gear : "{19968B13AD8B3115}Prefabs/Props/Naval/FishingGear_01.et" {
+ coords 10017.263 2.8 1565.915
+ angleY -87
+}
+GenericEntity Fit_saint_pierre_harbour_harbour_trap_1 : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 10015.452 2.531 1562.928
+ angleY -82
+}
+GenericEntity Fit_saint_pierre_harbour_harbour_trap_2 : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+ coords 10014.848 2.531 1563.335
+ angleY -62
+}

@@ -1,89 +1,64 @@
-# Laruns: turf pole square, survey for 0.5
+# Laruns: what a player finds there
 
-Extra scout under epic #5642, chapter 2 (turf, #5645), card TU-10 (#5687). The lead swapped Provins for Laruns as the
-sixth pole village (comment on #5687, 2026-12-01): Provins is thin, has no civic building and clusters with
-Entre-Deux and Montignac. Nothing is placed and no world file changed. The machine survey is
-[dossier.md](dossier.md) / [dossier.json](dossier.json) (`tools\cli scout 7558,5541 --radius 60 --slug laruns
---template village`, Everon build 26639613, centre (7558, 5541) from `docs/architecture/everon-world.md`). The radius
-is the 60 m the 0.5 plan fixes (PR #5491), the same as [Provins](../provins/README.md) and
-[Entre-Deux](../entre-deux/README.md). The pictures are `look` shots of vanilla `CoreOnEveron`. The dossier's title
-reads `xz-7558-5541` because the map has no label at this point; the place is Laruns.
-
-## Verdict: suits a pole, better than Provins
-
-Laruns has what Provins lacked: a real square. A small white chapel (b01) stands on a stone terrace at the fork of the
-village roads, with a phone booth, a notice board, a bus stop sign, mailboxes, benches and flower planters around it, a
-pub (b02, 304 m2, 3 floors) 37 m south-west, four houses and a garage. 12 buildings in 60 m (4 homes, 2 civic, 5 sheds
-and a garage), 8 with a door entity, 21 outside entrances. 8 roads, 6 junctions, three free plots. Everything a pole
-needs is there: a place a crew can stand, a rival can see, and a pub for them to be seen from.
-
-Two cautions for the lead:
-
-1. **It sits next to Chotain and Levie.** Laruns (7558, 5541) is 0.67 km from Chotain (7086, 6012) and 0.81 km from
-   Levie (7464, 4739); Chotain to Levie is 1.33 km. The swap trades the Provins / Entre-Deux / Montignac triangle (1.0
-   to 1.2 km sides) for an east triangle of the same tightness: Chotain, Laruns and Levie are one crew's short loop. It
-   is 2.3 km from Entre-Deux, 4.97 km from Meaux and 6.06 km from the Saint-Philippe safe zone (4503, 10772), so there
-   is no safe-zone overlap. It is 1.17 km south of the Correctional Center (7447, 6705), which suits a prison-break
-   crew.
-2. **The slope west of the pub is steep** (28.8 degrees at 7503, 5526). It is outside every pole candidate below.
-
-## Where the square is
-
-| Fact | Value |
-|---|---|
-| Survey centre | x 7558, z 5541, ground 82.2 m (the map's coordinate, no label) |
-| Focal point | chapel b01 (Chapel_01_base, 4.7 x 4.7 m) at 7568.0, 5554.3 on a stone terrace behind a low retaining wall; the road fork wraps round it (the engine's own road r01/r02/r08 crossroads is at 7524.6, 5560.1, a second crossroads at 7568.9, 5504.5) |
-| Village furniture | phone booth 7556.1, 5551.7; bench 7569.8, 5538.8; notice board 7570.4, 5548.9; benches 7562.0, 5526.4 and 7571.2, 5512.6; flower planters beside the benches and along the terrace; bus stop sign 7584.3, 5550.0; mailboxes 7582, 5548.5 |
-| Civic | chapel b01 (16.6 m NE of centre), pub b02 (7539.6, 5508.4, 37 m SW) |
-| Ground | 77.9 to 87.9 m (10 m of relief), 60% under 3 degrees, 22% 3 to 8, 2% over 15 (the 28.8 degree bank at 7503, 5526 is outside the square) |
-| Free plots | p1 7580, 5523 (16 x 32 m, 28 m from centre); p2 7527, 5530 (14 x 30 m, by the pub); p3 7556, 5583 (24 x 12 m, by r01) |
+Ready gate #7032 under the island-polish epic #6012. Laruns is a hillside hamlet on the real Everon map, a white
+chapel on a stone terrace at the fork of the village roads, with a pub, four houses and a garage around it (survey
+[dossier.md](dossier.md), approved slot mapping [mapping.json](mapping.json), building purposes
+[purpose.json](purpose.json), homes [homes.json](homes.json)). `tools\cli town check laruns --complete` passes (5 of 5
+mapped slots fitted), `tools\cli town doors laruns` passes (9 enterable buildings, each with a purpose and a carrier),
+`town-reach --place laruns` passed on its first run, and every action row listed below was aimed at in an island
+session (`island-actions`, 12 of 12 rows offered).
 
 ![from above, north up](img/overview-top.jpg)
 
-![from the east: the chapel terrace, the lawn below it and the road fork](img/overview-ob090.jpg)
+## Arrival and the walk
 
-![from the west: the pub's garden, the chapel and the sea](img/overview-ob270.jpg)
+There is no desk to arrive at. A player comes by road or on foot to the **town board** on the chapel's frontage, at
+the fork of the village roads, with a phone booth, mailboxes, benches and flower planters around it.
+`town-reach --place laruns` walks from the board to the other slots in one run:
 
-## Preferred pole spot: the village lawn, below the chapel terrace
+| Walk | Walked | Straight line |
+|---|---|---|
+| board to the hall door | 51.5 m | 46.8 m |
+| board to the turf pole plot | 50.3 m | 34.8 m |
 
-**x 7582, z 5530** (ground 80.5 to 82.7 m, flat; plan on plus or minus 3 m, the fit card measures it with
-`tools\cli place`). It is plot p1 of the dossier, the grass wedge between the village's two roads:
+Both arrive; nothing stalls on a prop. The hamlet has no garage, shop or depot slot.
 
-- bounded by a kerb on the east (7591 to 7595 along z 5501 to 5531, the road side), a pavement strip on the west
-  (7562 to 7573), the stone retaining wall of the chapel terrace on the north (z 5540 to 5544) and the crossroads at
-  7569, 5504 on the south, so about 17 x 33 m of open grass and nothing else on it (the one entity inside is a
-  `ProbeExterior`, a lighting probe, at 7584, 5509);
-- it is the village's gathering spot: the bench row (7570, 5539), the street lamp (7568, 5536) and the bin (7565, 5535)
-  stand along its north-west edge, the chapel and its notice board look down on it from the terrace 28 m away, and a
-  crew standing at the pole is in plain sight from both roads and from the crossroads;
-- clear of cover: the one big linden (about 7572, 5543) shades the terrace corner and the bench, 16 m from the spot, so
-  its canopy does not cover the pole;
-- it is not a road: nothing to drive over, and no vanilla prop stands on the spot.
+## The slots
 
-![the lawn, from the west](img/pole-lawn-wide.jpg)
+| Slot | Building | What is there |
+|---|---|---|
+| board | chapel b01 frontage | The town board with the map card and a bench beside it, lit at night. The chapel itself is open and a landmark; the board stands against its kerb. |
+| hall | b04, the 527 m2 village house east of the chapel | Town hall: a voiced clerk (talk row) behind a desk, two waiting chairs, ceiling lamps, a bench by the door, a green "Town Hall" fascia lit from two window glows. |
+| turf | free plot p1, the village lawn below the chapel terrace | A turf pole with Status and Take-down rows, a green bench, a street bin, flower pots and a street lamp that lights all of it. |
+| street-life | houses b05, b06, b11 | 8 props: two benches (b05, b11, both with the Sit row), three bins (b05, b06, b11), two flower boxes (b05, b11) and one yard lamp (b05). Filed in #7034. |
+| parked-cars | b02 pub kerb, b05 and b11 drives, b09 garage | Four parked cars along the village roads, each with a yard lamp 4 m along the road so it reads lit at 22:00 (#7035). |
 
-![the lawn from the east: terrace, linden and the road behind](img/pole-lawn-ob090.jpg)
+## Homes and locks
 
-## Other spots
+Three homes for sale, each with a For sale sign on the entrance wall and its price on the sign's own action row: the
+village house b05 $6,000, the family houses b06 and b11 $8,000 each. The garden shed b03 sells with b11 and the tool
+shed b10 with b06.
 
-2. **The paved apron in front of the chapel** (about 7560, 5548; wide shot below). It is the square proper: a flat
-   paved bay with flower planters, the chapel at one end, the phone booth beside it. It is also the road fork's widened
-   turning area, so a pole there stands in the traffic. Keep it as the camera's focal point, not the pole's home.
-3. **The grass wedge by the phone booth and bus stop** (about 7551, 5551), west of the chapel. Small and kerbed, with
-   trees and street furniture on it; about 10 x 8 m by eye. A pole fits, but it is cramped.
-4. **p2** (7527, 5530), the open 14 x 30 m lot beside the pub: flat (82.7 to 84.2 m) and 19.6 m from road r02, but
-   off the chapel and the crossroads and next to the steep bank. A reserve if the lawn is refused.
-5. **p3** (7556, 5583), 24 x 12 m beside r01: flat but on the village's back edge, 12.6 m from house b11.
+The pub b02 is locked behind an "Opening soon" sign until a pub card fits it; the lock-up garage b09 reads as private
+property; the chapel and the hall are the open civic buildings. Nothing in the hamlet is an open house.
 
-![the paved apron in front of the chapel](img/pole-apron-wide.jpg)
+## At 22:00
 
-![the apron from above: planters, chapel (top right), grass wedge (top left)](img/pole-apron-top.jpg)
+The for-sale plates of b05, b06 and b11 stand lit, the pub door and the hall's north wall carry light, the hall
+fascia reads green from its window glows, the turf pole stands in its street lamp's pool and the four parked cars sit
+in their lamps' pools. The 22:00 looks (`look place:laruns/<slot> --hour 22`) are the contact sheet
+[night-slots](img/night-slots.jpg) (board, hall, turf, sale plates, parked-car lamps), [street life](img/night-street-life.jpg)
+and [the cars from above](img/night-cars.png). The wide shots flag DARK because the hamlet is a loose spread of
+roads with small lamp pools; every front a player walks to is lit.
 
-## Limits
+## Checks and known gaps
 
-- Coordinates come from the dossier and the engine dump, to about 1 to 3 m. They are not a walk; TU-11's fit card
-  measures the spot with `tools\cli place` and re-shoots it.
-- The two close-up shots of the lawn sit under the linden and a birch, so they are mostly foliage; use the
-  `overview-top.jpg` and `pole-apron-top.jpg` pictures for the layout.
-- The pub's interior and the chapel's were shot by the scout ([dossier.md](dossier.md)); a pole needs neither.
-- Nothing outside the 60 m radius was surveyed, by design.
+- Aimed actions (`island-actions --entity <every row>`): sale signs b05, b06, b11; board map card and bench; hall
+  fascia, clerk, bench; street-life benches b05, b11; turf pole and turf bench. 12 of 12 offered.
+- The b11 street-life bench stands outside any lamp's pool at 22:00 (its yard lamp finds no clear spot: both lanes
+  are carriageway); filed with the Entre-Deux board bench as #7145.
+- The b06 bench and flower box were dropped from the street-life plan (they stood through the hall's wall); b06 keeps
+  its bin.
+- The four place-kind warnings of `town check` (Hall, Clerk, turf-pole, TownBoard in no system's `m_aPlaces`) are the
+  pack's kinds, found by their own components; they predate this gate.
+- A shop would fit in the pub b02 if the lead wants one: Laruns has none on purpose.

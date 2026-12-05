@@ -208,7 +208,9 @@ export function sortEntities(dump, centre, measured = {}, catalog = null) {
   const counts = { walls: 0, vegetation: dump.trees.length, roadParts: 0, other: 0, infrastructure: 0 };
   const propCounts = {};
   const used = new Set();
-  const nearby = dump.entities.filter((e) => classify(e.prefab).group === "building");
+  const naval = [];
+  // The dump's entities the catalog's buildings are matched to for their door positions: a naval shed is one.
+  const nearby = dump.entities.filter((e) => ["building", "infrastructure"].includes(classify(e.prefab).group));
   for (const e of dump.entities) {
     const c = classify(e.prefab);
     const d = dist2(e.x, e.z, centre.x, centre.z);
@@ -222,22 +224,33 @@ export function sortEntities(dump, centre, measured = {}, catalog = null) {
     } else if (c.group === "wall") counts.walls++;
     else if (c.group === "road-part") counts.roadParts++;
     else if (c.group === "vegetation") counts.vegetation++;
-    else if (c.group === "infrastructure") counts.infrastructure++;
-    else counts.other++;
+    else if (c.group === "infrastructure") {
+      // Without the catalog a naval piece with a door entity under it is the enterable kind (a boathouse); a quay stays counted.
+      if (!catalog && e.doors.length > 0) {
+        const fp = footprint(e, measured[e.prefab.replace(/^\{[0-9A-Fa-f]{16}\}/, "")] ?? null);
+        naval.push({ ...buildingBase(e, c, centre), footprint: fp, interior: interiorOf(c.type, e.doors.length, c.ruin), doors: e.doors.length, entrances: entrances(e, fp) });
+      } else if (!(catalog && matchByPrefab(catalog.buildings.filter((b) => b.enterable), e.prefab.replace(/^\{[0-9A-Fa-f]{16}\}/, ""), e.x, e.z))) counts.infrastructure++; // an enterable piece the catalog lists is a building, not a counted piece
+    } else counts.other++;
   }
+  // An enterable naval piece (boathouse, pier shed, fisherman's shed, lighthouse; catalog `enterable`) is a building a
+  // character walks into, so it is listed with an id, doors and a footprint like any other. It is numbered AFTER every
+  // other building, so re-scouting a place that already has a dossier never renumbers the ids its purpose.json cites.
   if (catalog) {
     for (const c of catalog.buildings) {
-      if (COUNTED_TYPES.has(c.type)) {
+      const isNaval = COUNTED_TYPES.has(c.type);
+      if (isNaval && !c.enterable) {
         counts.infrastructure++;
         continue;
       }
       const m = matchByPrefab(nearby.map((e) => ({ ...e, path: e.prefab.replace(/^\{[0-9A-Fa-f]{16}\}/, "") })), c.path, c.x, c.z);
       if (m) used.add(m);
       const row = catalog.placeFile ? matchByPrefab(catalog.placeFile.buildings, c.path, c.x, c.z) : null;
-      buildings.push(catalogBuilding(c, m, centre, row, dump.grid ? heightAt(dump.grid, c.x, c.z) : null));
+      (isNaval ? naval : buildings).push(catalogBuilding(c, m, centre, row, dump.grid ? heightAt(dump.grid, c.x, c.z) : null));
     }
   }
   buildings.sort((a, b) => a.distance - b.distance);
+  naval.sort((a, b) => a.distance - b.distance);
+  buildings.push(...naval);
   buildings.forEach((b, i) => (b.id = `b${String(i + 1).padStart(2, "0")}`));
   props.sort((a, b) => a.distance - b.distance);
   return { buildings, props, counts, propCounts };
@@ -718,7 +731,7 @@ export function analyse(dump, centre, radius, measured = {}, opts = {}) {
   if (opts.catalog) {
     const loose = buildings.filter((b) => !b.matched).length;
     notes.push(`buildings (types, footprints, floors, interiors) are read from the Everon catalog, docs/everon/catalog-buildings.json; ${buildings.length - loose} of ${buildings.length} matched an entity of the engine dump, which adds the door positions${loose ? `, and the other ${loose} have no entrances listed` : ""}`);
-    if (counts.infrastructure) notes.push(`${counts.infrastructure} quay, pier and waterworks pieces are counted, not listed`);
+    if (counts.infrastructure) notes.push(`${counts.infrastructure} quay, pier and waterworks pieces are counted, not listed (the enterable ones, such as a boathouse, are listed as buildings)`);
   }
   if (buildings.some((b) => b.footprint.source === "world-bounds")) notes.push("some footprints are the engine's world bounds (axis aligned, so a turned building reads larger than it is): their `footprint.source` is `world-bounds`, not `measure`");
   return {
