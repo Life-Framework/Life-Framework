@@ -9,8 +9,12 @@
 // Checked on the island's layers (MainWorld: real terrain; the town and the grid stand on flat terrain at 0, where both
 // frames agree):
 //   terrain frame  y above TERRAIN_FRAME_MAX_Y (3 m) fails: a world height copied into a row that counts from the ground;
-//   world frame    y under 3 m while the world-frame rows within NEAR_M stand at least GAP_M higher (their median) fails:
-//                  a height over the ground in a row that counts from the world's zero.
+//   world frame    y under 3 m while the world-frame rows within NEAR_M stand at least GAP_M higher (their median) fails,
+//                  unless the ground itself could explain the gap: the rows around stand MAX_SLOPE (0.5, a 27 degree hillside)
+//                  times their distance higher at most. A harbour quay at 0.5 under a hillside street 20 m up the slope at
+//                  5.9 is real relief (Kermovan, #7118: the lock markers sit at the dossier's ground y); a bin at 0 beside
+//                  desks at 18 m 5 m away is not, no ground rises 18 m in 5 m. A height over the ground in a row that counts
+//                  from the world's zero is what is left.
 // A row nested in another entity's block is in its parent's frame and is not checked.
 //
 // Vanilla prefab chains are read from the game paks; with no game install (the GitHub runner) the check says so and
@@ -33,6 +37,7 @@ import { islandLayersDir } from "../lib/worlds.mjs";
 
 export const NEAR_M = 40;
 export const GAP_M = 5;
+export const MAX_SLOPE = 0.5; // metres of ground rise per metre run that a row may be asked to stand on
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const KNOWN_DIR = join(ROOT, "tools", "validation", "height-frame-known");
 
@@ -50,9 +55,11 @@ export function wrongFrameRows(records) {
     if (e.frame === "terrain" && e.y > TERRAIN_FRAME_MAX_Y) {
       out.push({ e, why: `its prefab flags carry RELATIVE_Y, so the engine reads y ${e.y} over the terrain: it stands ${e.y} m up. Write the height over the ground (height-frame.mjs layerY)` });
     } else if (e.frame === "world" && e.y < TERRAIN_FRAME_MAX_Y) {
-      const near = world.filter((o) => o !== e && Math.hypot(o.x - e.x, o.z - e.z) <= NEAR_M).map((o) => o.y);
-      const m = median(near);
-      if (m !== null && m - e.y >= GAP_M) out.push({ e, why: `its prefab reads y as a world height (no RELATIVE_Y), and y ${e.y} lies ${Math.round((m - e.y) * 10) / 10} m under the rows around it (median ${m}): a height over the ground written into a world-frame row` });
+      const around = world.filter((o) => o !== e && Math.hypot(o.x - e.x, o.z - e.z) <= NEAR_M);
+      const m = median(around.map((o) => o.y));
+      // what the steepest plausible hillside leaves of each neighbour's height over this row: negative when the ground can explain it
+      const unexplained = median(around.map((o) => o.y - e.y - MAX_SLOPE * Math.hypot(o.x - e.x, o.z - e.z)));
+      if (m !== null && m - e.y >= GAP_M && unexplained > 0) out.push({ e, why: `its prefab reads y as a world height (no RELATIVE_Y), and y ${e.y} lies ${Math.round((m - e.y) * 10) / 10} m under the rows around it (median ${m}): a height over the ground written into a world-frame row` });
     }
   }
   return out;

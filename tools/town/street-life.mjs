@@ -154,6 +154,14 @@ export const PLANS = {
     b04: ["bench", "lamp"],
     b06: [],
   },
+  // Étoupe (#7086): the default plan minus what the strict island audit refused on the real ground: the b10 bench stood 0.35 m in the
+  // swing of a metal gate, the b17 bin sat 0.24 m sunk into the slope, and the b44 flower box overlapped the bench by 10 cm. The b10 and
+  // b44 yard lamps and the b17 flower box find no clear spot (steps, no wall), so b10 and b44 benches/bins read dark at 22:00 (night-fronts follow-up).
+  etoupe: {
+    b10: ["bin", "flowers", "lamp"],
+    b17: ["bench", "flowers", "lamp"],
+    b44: ["bench", "bin", "lamp"],
+  },
   // Lamentin (#6955): the default plan minus what the strict island audit warned on at b06: the bench stood through the house wall and
   // clipped a TrashBin_02, the bin sat 0.2 m sunk into the slope. the b06 flower box then clipped the same bin and wall. b06 goes without (a lone yard lamp would stand 9 m off the house with nothing to light, its 25 m wall leaves no clear spot). b01 has no wall for a bin.
   lamentin: {

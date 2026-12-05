@@ -122,7 +122,7 @@
    "doors": 2,
    "purpose": "b",
    "use": "village garage (the garage slot): mechanic and respray bay in the workshop annex",
-   "status": "planned",
+   "status": "exists",
    "card": "REG",
    "issue": 7151
   },

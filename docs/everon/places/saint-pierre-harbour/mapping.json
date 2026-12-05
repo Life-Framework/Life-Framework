@@ -43,6 +43,7 @@
     },
     "lockers": {
       "building": "b01",
+      "kit": "saint-pierre-harbour-lockers",
       "shared": true,
       "why": [
         "street furniture on the frontage of b01, 24.6 m from the centre; the locker bank (LF_LockerBank) where fishers and dockhands keep their gear, set against the kerb clear of the office doors"
