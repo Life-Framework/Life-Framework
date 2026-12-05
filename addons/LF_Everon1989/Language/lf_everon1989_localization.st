@@ -10274,6 +10274,21 @@ StringTable {
      Target_en_us "27"
      Comment "Hand-painted number on the doors of the rebel Ural4320 (LF_Ural4320_RebelKit)."
     }
+    CustomStringTableItem "{EE309AE6ADFB43D4}" {
+     Id "LF-Sign_ReginaHall_How"
+     Target_en_us "Walk in and ask the clerk at the desk. Open every day."
+     Comment "How line of the Regina town hall sign (island polish #7150)."
+    }
+    CustomStringTableItem "{5F705F0929AB099A}" {
+     Id "LF-Sign_ReginaHall_Title"
+     Target_en_us "Town Hall"
+     Comment "Title painted on the Regina town hall fascia on the street wall (island polish #7150). Shown in the prompt as Read: Town Hall."
+    }
+    CustomStringTableItem "{736732B710D24A74}" {
+     Id "LF-Sign_ReginaHall_What"
+     Target_en_us "The village hall on the main street by the crossroads: the clerk keeps the register and the notices for Regina."
+     Comment "What line of the Regina town hall sign (island polish #7150)."
+    }
     CustomStringTableItem "{6FE6312861E955B2}" {
      Id "LF-Sign_Registry_How"
      Target_en_us "Talk to the clerk at the counter. New in town: say so, and you are handed your card. A lost card is replaced for a fee."
