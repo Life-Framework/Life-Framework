@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "place": "entre-deux",
+  "slot": "parked-cars",
+  "drops": [
+    {
+      "place": "entre-deux",
+      "building": "b08"
+    },
+    {
+      "place": "entre-deux",
+      "building": "b11"
+    },
+    {
+      "place": "entre-deux",
+      "building": "b18"
+    },
+    {
+      "place": "entre-deux",
+      "building": "b14"
+    }
+  ],
+  "kit": "parked-cars",
+  "size": "small",
+  "layer": "addons/LF_Everon1989/Worlds/MainWorld/MainWorld_Layers/Place_entre-deux_parked-cars.layer",
+  "kinds": [],
+  "rows": 4,
+  "date": "2026-12-05"
+}
